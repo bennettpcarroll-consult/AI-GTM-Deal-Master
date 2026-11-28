@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Building2, Check, ChevronDown, Crown, MessageSquareWarning, Repeat, ShieldAlert, Sparkles, Target, Users, X, Zap } from 'lucide-react';
-import { IconTile, SignalIcon } from './glyph';
+import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND, PILLAR_TINT } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, signalDefinitions } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
@@ -11,6 +11,7 @@ import { chooseMove, currentBeat, roomDone, roomProgress, setUpRoom, trustLabel,
 import { dayKey, recordActivity } from '@/lib/engagement';
 import { queueMisses } from '@/lib/sharpen';
 import { gradeSession, type GradeResult } from '@/lib/grader';
+import { drillGlyph } from '@/lib/path';
 import type { Turn } from '@/lib/simulator';
 import { pathDrillSkillIds, pathTierSkillIds, proofCount, skillMastery } from '@/lib/skills';
 import { recordSession, type SessionMiss, type SessionRecord, type Trajectory } from '@/lib/store';
@@ -178,7 +179,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       >
         <div className="flex animate-rise flex-col gap-3 pt-5">
           <IconTile tint={tint} color={color} size="lg">
-            {isBoss ? <Crown className="h-8 w-8" strokeWidth={1.75} /> : <Target className="h-8 w-8" strokeWidth={1.75} />}
+            {isBoss ? <Crown className="h-8 w-8" strokeWidth={1.75} /> : <Glyph name={drillGlyph(curriculum, trajectory, tier, drillIndex)} className="h-8 w-8" />}
           </IconTile>
           <h1 className="t-title mt-1">{title}</h1>
           <p className="t-lede">{scene ? scene.setting : isBoss ? rubric.boss_fight.learner_brief : drill?.prompt}</p>

@@ -8,6 +8,7 @@
       "id": "commercial_insight",
       "code": "E1",
       "label": "Commercial insight",
+      "glyph": "presentation",
       "definition": "Reframe the problem with an insight the buyer had not considered, backed by a number.",
       "evidence": "The buyer reacts to the reframe as new.",
       "talk_track": {
@@ -37,6 +38,7 @@
       "id": "value_messaging",
       "code": "E2",
       "label": "Value messaging",
+      "glyph": "users",
       "definition": "Before and after, positive outcomes and proof, in the buyer’s terms.",
       "evidence": "The buyer repeats the outcome in their own words.",
       "talk_track": {
@@ -66,6 +68,7 @@
       "id": "answer_first",
       "code": "E3",
       "label": "Answer first",
+      "glyph": "message-square-text",
       "definition": "Give the recommendation first, then three supporting reasons.",
       "evidence": "The executive engages with the recommendation.",
       "talk_track": {
@@ -95,6 +98,7 @@
       "id": "business_case",
       "code": "E4",
       "label": "Business case",
+      "glyph": "calculator",
       "definition": "A multi-year ROI and the cost of waiting that finance accepts.",
       "evidence": "Finance accepts the inputs and the method.",
       "talk_track": {

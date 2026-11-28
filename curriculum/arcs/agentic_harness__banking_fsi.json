@@ -43,6 +43,7 @@
     {
      "id": "d1",
      "title": "Find the pain and the number",
+     "glyph": "chart-line",
      "setting": "First meeting. Priya asked for it after her team trialled your tracing. Daniel from model risk joins for twenty minutes.",
      "beats": [
       {
@@ -233,6 +234,7 @@
     {
      "id": "d2",
      "title": "Coach or champion",
+     "glyph": "user-check",
      "setting": "A week later. Priya has been talking you up internally and wants to move.",
      "beats": [
       {
@@ -396,6 +398,7 @@
     {
      "id": "d3",
      "title": "Map the path to signature",
+     "glyph": "signature",
      "setting": "Priya has the CIO's interest. Elena, the CISO, joins to talk about what happens after a pilot.",
      "beats": [
       {
@@ -734,6 +737,7 @@
     {
      "id": "d1",
      "title": "Teach the insight",
+     "glyph": "presentation",
      "setting": "Marcus has put you in front of Helen Brandt, the CRO. She thinks observability is a tooling line item.",
      "beats": [
       {
@@ -896,6 +900,7 @@
     {
      "id": "d2",
      "title": "Tailor value to the committee",
+     "glyph": "users",
      "setting": "Helen and Marcus are both in, and each cares about something different. Procurement is drafting an RFP.",
      "beats": [
       {
@@ -1058,6 +1063,7 @@
     {
      "id": "d3",
      "title": "Hold the cost of inaction",
+     "glyph": "hourglass",
      "setting": "Tom Reyes from procurement joins. The platform group already licenses a hyperscaler that includes agent tracing.",
      "beats": [
       {
@@ -1407,6 +1413,7 @@
     {
      "id": "d1",
      "title": "Set the exit gates",
+     "glyph": "milestone",
      "setting": "Helen's committee approved a proof of value. Daniel and Sam Lee, who runs platform engineering, want to scope it.",
      "beats": [
       {
@@ -1601,6 +1608,7 @@
     {
      "id": "d2",
      "title": "Forecast and price the usage",
+     "glyph": "gauge",
      "setting": "The pilot is scoped. Grace Kim, Head of FinOps, needs a forecast before Helen's committee will price it.",
      "beats": [
       {
@@ -1835,6 +1843,7 @@
     {
      "id": "d3",
      "title": "Ramp and residency",
+     "glyph": "trending-up",
      "setting": "The pilot cleared the day 14 gate. Now the ramp has to be committed, and the data has to stay where Elena wants it.",
      "beats": [
       {
@@ -2275,6 +2284,7 @@
     {
      "id": "d1",
      "title": "Answer first to the COO",
+     "glyph": "message-square-text",
      "setting": "The pilot cleared every gate. Victoria Hale, the COO, has five minutes before the executive committee pre-read.",
      "beats": [
       {
@@ -2468,6 +2478,7 @@
     {
      "id": "d2",
      "title": "Build the CFO business case",
+     "glyph": "calculator",
      "setting": "James Moreau, the CFO, has the business case on his desk. Grace from FinOps sits in.",
      "beats": [
       {
@@ -2662,6 +2673,7 @@
     {
      "id": "d3",
      "title": "Adoption and the paper critical path",
+     "glyph": "route",
      "setting": "James is in. Victoria wants proof the frontline will use it, and Nina Ford, Deputy General Counsel, owns the contract.",
      "beats": [
       {

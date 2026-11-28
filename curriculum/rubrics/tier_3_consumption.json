@@ -87,6 +87,7 @@
     {
       "id": "d1",
       "title": "Re-clear risk and security for production",
+      "glyph": "shield-check",
       "target_signals": [
         "paper_process",
         "decision_process"
@@ -99,6 +100,7 @@
     {
       "id": "d2",
       "title": "Defend the workload against the hyperscaler",
+      "glyph": "swords",
       "target_signals": [
         "economic_buyer",
         "competition"
@@ -112,6 +114,7 @@
     {
       "id": "d3",
       "title": "Architect the commit ramp",
+      "glyph": "trending-up",
       "target_signals": [
         "metrics",
         "identify_pain"

@@ -5,8 +5,21 @@ export const VERTICAL_IDS = ['banking_fsi', 'insurance', 'law_firms', 'consumer_
 export const SIGNAL_IDS = ['metrics', 'economic_buyer', 'decision_criteria', 'decision_process', 'paper_process', 'identify_pain', 'champion', 'competition'] as const;
 export const TIERS = [1, 2, 3, 4] as const;
 export const ICON_IDS = ['target', 'node-graph', 'users', 'layers'] as const;
-/** Presentation symbols. Rendered by src/components/glyph.tsx. */
-export const GLYPH_IDS = ['cpu', 'sparkles', 'database', 'workflow', 'bot', 'landmark', 'shopping-bag', 'umbrella', 'scale', 'compass', 'target', 'gauge', 'briefcase'] as const;
+/**
+ * Presentation symbols, one thin-stroke set. Rendered by src/components/glyph.tsx.
+ * Markets, verticals, skill families, skills and path modules all draw from this list.
+ */
+export const GLYPH_IDS = [
+  // Markets, verticals and skill families
+  'cpu', 'sparkles', 'database', 'workflow', 'bot', 'landmark', 'shopping-bag', 'umbrella', 'scale', 'compass', 'target', 'gauge', 'briefcase',
+  // Skills and drill topics
+  'chart-line', 'wallet', 'list-checks', 'route', 'pen-line', 'signature', 'flame', 'user-check', 'swords',
+  'search', 'message-circle-question', 'ear', 'handshake', 'shield', 'shield-check', 'calendar-check',
+  'presentation', 'users', 'message-square-text', 'calculator', 'hourglass',
+  'coins', 'milestone', 'trending-up', 'receipt', 'sprout',
+  // Path steps that are not drills
+  'newspaper', 'lightbulb', 'flag', 'graduation-cap'
+] as const;
 export type GlyphId = (typeof GLYPH_IDS)[number];
 export const FAMILY_IDS = ['fundamentals', 'meddpicc', 'consumption', 'executive'] as const;
 export const SCENARIO_REVEAL_IDS = ['forecast', 'ramp'] as const;
@@ -213,6 +226,8 @@ export const rubricSchema = z.object({
       z.object({
         id: z.string().regex(/^d[1-3]$/),
         title: nonEmpty,
+        /** The drill's topic icon on the path. Falls back to its first skill's glyph. */
+        glyph: z.enum(GLYPH_IDS).optional(),
         prompt: nonEmpty,
         target_signals: z.array(signalIdSchema).min(1).max(3),
         practices_skills: z.array(skillIdSchema).min(1),
@@ -237,6 +252,8 @@ export const skillSchema = z.object({
   id: skillIdSchema,
   code: z.string().regex(/^[FMCE][1-8]$/, 'Expected a code such as F1 or M8'),
   label: nonEmpty,
+  /** Every skill carries a topic icon, so any new drill that practises it gets one for free. */
+  glyph: z.enum(GLYPH_IDS),
   definition: nonEmpty,
   evidence: nonEmpty,
   talk_track: z.object({
@@ -382,6 +399,8 @@ export type ArcBeat = z.infer<typeof arcBeatSchema>;
 
 const arcSceneSchema = z.object({
   title: nonEmpty,
+  /** The scene's topic icon on the path. Falls back to the glyph of the first skill it plays. */
+  glyph: z.enum(GLYPH_IDS).optional(),
   setting: nonEmpty,
   beats: z.array(arcBeatSchema).min(3)
 });

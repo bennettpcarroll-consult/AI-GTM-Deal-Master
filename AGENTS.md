@@ -19,7 +19,7 @@ This repo follows the spec in the PRD. Read the PRD section that matches your ch
    - One decision per screen: `FocusScreen` with a sticky footer for flows, `AppShell` with the bottom nav for hubs. Feedback arrives as a profit or leak sheet with a short "why".
    - Say each thing once. A buyer quote appears once, in the conversation. A feedback drawer on a pass shows a short verdict ("Economic buyer verified"), one line on why, and Continue, with no disclosures: the buyer's proof is already marked in the conversation. A miss names the failure in one line and folds the elite move into a single disclosure. Secondary state such as the MEDDPICC tracker is a collapsed pill, never a permanent row.
    - The deal room reads as one dialogue (Benney, 2026-11-26). Follow `docs/dialogue-style.md`: every buyer reply answers the exact move, comes from the person addressed, and is never generic or reused. The buyer raises a topic before the seller asks about it, and no line is said twice. `tests/rubric/dialogue.test.ts` plays every session on every path in CI to enforce this.
-   - Symbols over codes. Markets, verticals and skill families carry a `glyph` in their JSON, rendered by `src/components/glyph.tsx` inside an `IconTile`. Never show internal codes (F1, M2) to learners. Show mastery as a `MasteryBadge` (word plus symbol), not a bar meter.
+   - Symbols over codes. Markets, verticals and skill families carry a `glyph` in their JSON, rendered by `src/components/glyph.tsx` inside an `IconTile`. Every skill and path module carries a topic `glyph` too (drill and arc scene `glyph`, falling back to the first skill's), so path nodes show what they teach, never a generic play symbol. Never show internal codes (F1, M2) to learners. Show mastery as a `MasteryBadge` (word plus symbol), not a bar meter.
    - Thin-stroke lucide icons, four-bar mastery and signal indicators, dashed borders for unverified or locked states.
    - Gamification stays performance based: streak, daily goal of 5 reps and proof points. Keep it enterprise in tone: no confetti, mascots or cartoon copy.
 5. Zero typing. Learners never write free text. The deal room (`src/lib/deal-room.ts`) offers three moves per beat (elite, weak, trap) and runs the chosen line through the buyer simulator, so proof still comes only from buyer turns. A hidden buyer state (trust, risk alarm, urgency) turns traps into objections, and a buyer with no trust can end the meeting. Elite lines live in each vertical's `talk_tracks`; weak and trap lines live on the skill.
@@ -64,6 +64,8 @@ Every CI run feeds the next change:
 4. When a feature closes, run the `bmad-retrospective` skill. If a lesson changes how future work is done, add it under "Lessons from CI" below in one line. Keep that list short and delete lessons that stop applying.
 
 ## Lessons from CI
+
+- 2026-11-28: progression anchoring on the path. Exactly one node wears the gradient and an "Up next" marker; done is green with a check badge, locked is dashed with a padlock badge, and every node keeps its topic icon. Finished and locked pillars fold to one line, a course bar shows pillar progress, and the path scrolls to the current step. `tests/rubric/path.test.ts` checks icons on every trajectory.
 
 - 2026-11-26: a change to the learner journey must apply to every trajectory, not only the reference arc, and the old route must be retired with a test. Testers often keep a tab open across deploys; `src/components/fresh-build.tsx` reloads a tab when `version.json` shows a newer build, so QA always sees the latest release.
 
