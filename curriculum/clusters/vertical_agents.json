@@ -7,14 +7,12 @@
   "archetypal_vendors": [
     "Factory AI",
     "Cognition (Devin)",
-    "Sierra",
-    "Harvey",
-    "Salesforce Agentforce"
+    "Sierra"
   ],
   "card_vendors": [
-    "Sierra",
-    "Harvey",
-    "Agentforce"
+    "Cognition",
+    "Factory AI",
+    "Sierra"
   ],
   "pricing_unit": {
     "model": "Outcome-based pricing per resolution, with action credits or flex credits",
@@ -50,7 +48,7 @@
     "value_messaging"
   ],
   "market_map": {
-    "competition": "Factory AI ships agents into your own VPC with bring-your-own keys, while Cognition runs Devin as a hosted service, and Sierra and Harvey own one function each."
+    "competition": "Factory AI ships agents into your own VPC with bring-your-own keys, while Cognition runs Devin as a hosted service, and Sierra owns a single function end to end."
   },
   "lesson": {
     "cards": [
