@@ -8,6 +8,7 @@
       "id": "pricing_unit_fluency",
       "code": "C1",
       "label": "Pricing unit fluency",
+      "glyph": "coins",
       "definition": "Explain the pricing unit in the buyer’s workload terms, not the rate card.",
       "evidence": "The buyer restates the cost in their own workload terms.",
       "talk_track": {
@@ -37,6 +38,7 @@
       "id": "bounded_pov",
       "code": "C2",
       "label": "Bounded proof of value",
+      "glyph": "milestone",
       "definition": "Agree scope, exit criteria and an end date before any pilot starts.",
       "evidence": "Scope, exit criteria and end date are agreed before the pilot.",
       "talk_track": {
@@ -66,6 +68,7 @@
       "id": "ramp_commit",
       "code": "C3",
       "label": "Ramp and commit design",
+      "glyph": "trending-up",
       "definition": "Size the commit to the forecast, with on-demand headroom while usage proves out.",
       "evidence": "The buyer accepts a ramp schedule and a commit level.",
       "talk_track": {
@@ -113,6 +116,7 @@
       "id": "usage_forecast",
       "code": "C4",
       "label": "Usage forecast",
+      "glyph": "gauge",
       "definition": "Build the volume forecast from the buyer’s own workload numbers.",
       "evidence": "The buyer supplies current volume, growth and seasonality.",
       "talk_track": {
@@ -160,6 +164,7 @@
       "id": "adoption_plan",
       "code": "C5",
       "label": "Adoption plan",
+      "glyph": "sprout",
       "definition": "Plan who uses it, for what, and the usage target in the first 90 days.",
       "evidence": "The buyer names users, use cases and a usage target.",
       "talk_track": {
@@ -189,6 +194,7 @@
       "id": "cost_to_serve",
       "code": "C6",
       "label": "Cost-to-serve awareness",
+      "glyph": "receipt",
       "definition": "Trade, never give: any discount narrows scope so the unit cost still works.",
       "evidence": "A concession is traded for something of equal value.",
       "talk_track": {

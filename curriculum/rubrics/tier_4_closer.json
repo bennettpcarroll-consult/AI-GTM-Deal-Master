@@ -60,6 +60,7 @@
     {
       "id": "d1",
       "title": "Executive answer first",
+      "glyph": "message-square-text",
       "target_signals": [
         "economic_buyer",
         "metrics"
@@ -72,6 +73,7 @@
     {
       "id": "d2",
       "title": "Multi-year business case",
+      "glyph": "calculator",
       "target_signals": [
         "metrics",
         "decision_criteria"
@@ -85,6 +87,7 @@
     {
       "id": "d3",
       "title": "Adoption and change management",
+      "glyph": "sprout",
       "target_signals": [
         "champion",
         "identify_pain"

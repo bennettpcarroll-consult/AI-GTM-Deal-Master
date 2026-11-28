@@ -60,6 +60,7 @@
     {
       "id": "d1",
       "title": "Metrics and economic buyer",
+      "glyph": "chart-line",
       "target_signals": [
         "metrics",
         "economic_buyer"
@@ -75,6 +76,7 @@
     {
       "id": "d2",
       "title": "Decision criteria and process",
+      "glyph": "list-checks",
       "target_signals": [
         "decision_criteria",
         "decision_process"
@@ -87,6 +89,7 @@
     {
       "id": "d3",
       "title": "Champion and paper process",
+      "glyph": "user-check",
       "target_signals": [
         "champion",
         "paper_process"

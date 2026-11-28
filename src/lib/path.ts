@@ -1,6 +1,7 @@
 import type { Curriculum } from './curriculum/load';
-import { TIERS, type ArcPillar, type Tier } from './curriculum/schema';
+import { TIERS, type ArcPillar, type GlyphId, type Tier } from './curriculum/schema';
 import { arcPillar } from './deal-room';
+import { pathDrillSkillIds } from './skills';
 import { drillKey, drillsPassed, tierUnlocked, type AppState, type Trajectory } from './store';
 
 /**
@@ -14,8 +15,41 @@ export interface PathNode {
   key: string;
   href: string;
   title: string;
-  kind: 'lesson' | 'concept' | 'drill' | 'recap' | 'review';
+  kind: PathNodeKind;
   state: NodeState;
+  /** The topic icon. Drills show what they teach; other steps show what they are. */
+  glyph: GlyphId;
+}
+
+export type PathNodeKind = 'lesson' | 'concept' | 'drill' | 'recap' | 'review';
+
+/** Icons for the steps that are not drills. Drills get a topic icon from `drillGlyph`. */
+export const KIND_GLYPHS: Record<Exclude<PathNodeKind, 'drill'>, GlyphId> = {
+  lesson: 'newspaper',
+  concept: 'lightbulb',
+  recap: 'flag',
+  review: 'graduation-cap'
+};
+
+/**
+ * A drill's topic icon, from metadata only: the authored scene's glyph, then the rubric drill's,
+ * then the glyph of the first skill the drill plays on this path. Every skill has one, so a new
+ * drill or arc always gets a fitting icon without UI work.
+ */
+export function drillGlyph(curriculum: Curriculum, trajectory: Pick<Trajectory, 'clusterId' | 'verticalId'>, tier: Tier, drillIndex: number): GlyphId {
+  const scene = arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier)?.drills[drillIndex];
+  if (scene?.glyph) return scene.glyph;
+  const drill = curriculum.rubrics[tier].drills[drillIndex];
+  if (!scene && drill?.glyph) return drill.glyph;
+  const lead = pathDrillSkillIds(curriculum, trajectory, tier, drillIndex)[0];
+  return curriculum.skills.find((skill) => skill.id === lead)?.glyph ?? 'target';
+}
+
+/** Course progress: steps done out of all steps, and which pillar the learner is in. */
+export function courseProgress(pillars: PillarPath[]): { done: number; total: number; pillar: number } {
+  const nodes = pillars.flatMap((pillar) => pillar.nodes);
+  const active = pillars.find((pillar) => pillar.nodes.some((node) => node.state === 'current')) ?? pillars[pillars.length - 1];
+  return { done: nodes.filter((node) => node.state === 'done').length, total: nodes.length, pillar: active?.tier ?? 1 };
 }
 
 export interface PillarPath {
@@ -39,6 +73,7 @@ export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Tra
       href: `/room/${tier}/drill-${index + 1}`,
       title: pillar?.drills[index]?.title ?? drill.title,
       kind: 'drill',
+      glyph: drillGlyph(curriculum, trajectory, tier, index),
       state: !unlocked ? 'locked' : trajectory.drills[drillKey(tier, drill.id)]?.passed ? 'done' : 'open'
     }));
     const allDrills = drillsPassed(trajectory, tier) === rubric.drills.length;
@@ -48,16 +83,17 @@ export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Tra
       href: `/recap/${tier}`,
       title: 'Pillar recap',
       kind: 'recap',
+      glyph: KIND_GLYPHS.recap,
       state: !unlocked ? 'locked' : complete ? 'done' : allDrills ? 'open' : 'locked'
     };
     const concept: PathNode[] = pillar
-      ? [{ key: 'concept', href: `/concept/${tier}`, title: 'The big idea', kind: 'concept', state: !unlocked ? 'locked' : conceptsDone.includes(`${trajectory.id}:${tier}`) ? 'done' : 'open' }]
+      ? [{ key: 'concept', href: `/concept/${tier}`, title: 'The big idea', kind: 'concept', glyph: KIND_GLYPHS.concept, state: !unlocked ? 'locked' : conceptsDone.includes(`${trajectory.id}:${tier}`) ? 'done' : 'open' }]
       : [];
     const briefing: PathNode[] =
-      tier === 1 ? [{ key: 'briefing', href: '/briefing', title: 'Market briefing', kind: 'lesson', state: briefingDone ? 'done' : 'open' }] : [];
+      tier === 1 ? [{ key: 'briefing', href: '/briefing', title: 'Market briefing', kind: 'lesson', glyph: KIND_GLYPHS.lesson, state: briefingDone ? 'done' : 'open' }] : [];
     const review: PathNode[] =
       tier === 4
-        ? [{ key: 'review', href: '/review', title: 'Final review', kind: 'review', state: trajectory.finalReview?.passed ? 'done' : complete || state.reviewer ? 'open' : 'locked' }]
+        ? [{ key: 'review', href: '/review', title: 'Final review', kind: 'review', glyph: KIND_GLYPHS.review, state: trajectory.finalReview?.passed ? 'done' : complete || state.reviewer ? 'open' : 'locked' }]
         : [];
     return { tier, pillar, nodes: [...briefing, ...concept, ...drills, recap, ...review] };
   });

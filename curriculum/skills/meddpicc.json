@@ -8,6 +8,7 @@
       "id": "metrics",
       "code": "M1",
       "label": "Metrics",
+      "glyph": "chart-line",
       "definition": "The quantified outcome the buyer must hit, stated in their own numbers.",
       "evidence": "The buyer states a target number in their own words.",
       "talk_track": {
@@ -42,6 +43,7 @@
       "id": "economic_buyer",
       "code": "M2",
       "label": "Economic buyer",
+      "glyph": "wallet",
       "definition": "The person who can approve the spend and sign.",
       "evidence": "The buyer names who signs, and up to what amount.",
       "talk_track": {
@@ -76,6 +78,7 @@
       "id": "decision_criteria",
       "code": "M3",
       "label": "Decision criteria",
+      "glyph": "list-checks",
       "definition": "How the buyer will score vendors.",
       "evidence": "The buyer lists the criteria and which one breaks a tie.",
       "talk_track": {
@@ -110,6 +113,7 @@
       "id": "decision_process",
       "code": "M4",
       "label": "Decision process",
+      "glyph": "route",
       "definition": "The steps and approvers between a good pilot and a signed deal.",
       "evidence": "The buyer walks through the approval steps and who owns each one.",
       "talk_track": {
@@ -144,6 +148,7 @@
       "id": "paper_process",
       "code": "M5",
       "label": "Paper process",
+      "glyph": "pen-line",
       "definition": "Legal, security and procurement steps and their lead times.",
       "evidence": "The buyer gives lead times for legal, security and procurement.",
       "talk_track": {
@@ -178,6 +183,7 @@
       "id": "identify_pain",
       "code": "M6",
       "label": "Identify pain",
+      "glyph": "flame",
       "definition": "The business problem, tied to a cost or a risk.",
       "evidence": "The buyer ties the pain to a cost or a risk.",
       "talk_track": {
@@ -212,6 +218,7 @@
       "id": "champion",
       "code": "M7",
       "label": "Champion",
+      "glyph": "user-check",
       "definition": "An insider with access, influence and a personal stake in your win.",
       "evidence": "The buyer shows access to the economic buyer and a personal stake.",
       "talk_track": {
@@ -246,6 +253,7 @@
       "id": "competition",
       "code": "M8",
       "label": "Competition",
+      "glyph": "swords",
       "definition": "The real alternatives, including building it yourself or doing nothing.",
       "evidence": "The buyer names the real alternatives.",
       "talk_track": {

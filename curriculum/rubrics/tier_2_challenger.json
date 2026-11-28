@@ -67,6 +67,7 @@
     {
       "id": "d1",
       "title": "Teach a commercial insight",
+      "glyph": "presentation",
       "target_signals": [
         "identify_pain",
         "metrics"
@@ -79,6 +80,7 @@
     {
       "id": "d2",
       "title": "Tailor value to the committee",
+      "glyph": "users",
       "target_signals": [
         "economic_buyer",
         "decision_criteria"
@@ -91,6 +93,7 @@
     {
       "id": "d3",
       "title": "Quantify the cost of inaction",
+      "glyph": "hourglass",
       "target_signals": [
         "identify_pain",
         "competition"

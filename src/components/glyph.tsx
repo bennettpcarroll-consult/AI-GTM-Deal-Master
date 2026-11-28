@@ -20,6 +20,28 @@ import {
   Flame,
   UserCheck,
   Swords,
+  Signature,
+  Search,
+  MessageCircleQuestion,
+  Ear,
+  Handshake,
+  Shield,
+  ShieldCheck,
+  CalendarCheck,
+  Presentation,
+  Users,
+  MessageSquareText,
+  Calculator,
+  Hourglass,
+  Coins,
+  Milestone,
+  TrendingUp,
+  Receipt,
+  Sprout,
+  Newspaper,
+  Lightbulb,
+  Flag,
+  GraduationCap,
   type LucideIcon
 } from 'lucide-react';
 import type { CSSProperties } from 'react';
@@ -38,12 +60,43 @@ const GLYPHS: Record<GlyphId, LucideIcon> = {
   compass: Compass,
   target: Target,
   gauge: Gauge,
-  briefcase: Briefcase
+  briefcase: Briefcase,
+  'chart-line': ChartLine,
+  wallet: Wallet,
+  'list-checks': ListChecks,
+  route: Route,
+  'pen-line': PenLine,
+  signature: Signature,
+  flame: Flame,
+  'user-check': UserCheck,
+  swords: Swords,
+  search: Search,
+  'message-circle-question': MessageCircleQuestion,
+  ear: Ear,
+  handshake: Handshake,
+  shield: Shield,
+  'shield-check': ShieldCheck,
+  'calendar-check': CalendarCheck,
+  presentation: Presentation,
+  users: Users,
+  'message-square-text': MessageSquareText,
+  calculator: Calculator,
+  hourglass: Hourglass,
+  coins: Coins,
+  milestone: Milestone,
+  'trending-up': TrendingUp,
+  receipt: Receipt,
+  sprout: Sprout,
+  newspaper: Newspaper,
+  lightbulb: Lightbulb,
+  flag: Flag,
+  'graduation-cap': GraduationCap
 };
 
-export function Glyph({ name, className = 'h-5 w-5' }: { name: GlyphId; className?: string }) {
+/** One stroke weight for the whole set; path nodes pass a slightly heavier one to read at a glance. */
+export function Glyph({ name, className = 'h-5 w-5', strokeWidth = 1.75 }: { name: GlyphId; className?: string; strokeWidth?: number }) {
   const Icon = GLYPHS[name];
-  return <Icon className={className} strokeWidth={1.75} aria-hidden="true" />;
+  return <Icon className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
 }
 
 /** A soft rounded tile holding a glyph or icon. The standard way to put a symbol next to text. */

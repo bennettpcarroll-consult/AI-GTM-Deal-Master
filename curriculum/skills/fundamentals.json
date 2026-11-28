@@ -8,6 +8,7 @@
       "id": "account_research",
       "code": "F1",
       "label": "Account research",
+      "glyph": "search",
       "definition": "Arrive with a point of view on the account before the first question.",
       "evidence": "The buyer confirms or corrects your account hypothesis.",
       "talk_track": {
@@ -37,6 +38,7 @@
       "id": "discovery_questioning",
       "code": "F2",
       "label": "Discovery questioning",
+      "glyph": "message-circle-question",
       "definition": "Ask open, layered questions that uncover how work happens today.",
       "evidence": "The buyer describes their current process in their own steps.",
       "talk_track": {
@@ -67,6 +69,7 @@
       "id": "listening_summarizing",
       "code": "F3",
       "label": "Listening and summarizing",
+      "glyph": "ear",
       "definition": "Play the buyer’s words back so they know you heard the real problem.",
       "evidence": "The buyer confirms your summary, or corrects it.",
       "talk_track": {
@@ -96,6 +99,7 @@
       "id": "upfront_contract",
       "code": "F4",
       "label": "Up-front contract",
+      "glyph": "handshake",
       "definition": "Agree the agenda, the time and the possible outcomes at the start.",
       "evidence": "The buyer agrees to the agenda and how the call will end.",
       "talk_track": {
@@ -125,6 +129,7 @@
       "id": "objection_handling",
       "code": "F5",
       "label": "Objection handling",
+      "glyph": "shield",
       "definition": "Understand an objection before you answer it: acknowledge, clarify, respond, confirm.",
       "evidence": "The buyer narrows the objection to one root cause you can address.",
       "talk_track": {
@@ -154,6 +159,7 @@
       "id": "next_step_control",
       "code": "F6",
       "label": "Next-step control",
+      "glyph": "calendar-check",
       "definition": "End every conversation with a dated next step and a named owner.",
       "evidence": "The buyer commits to a named owner and a date.",
       "talk_track": {
