@@ -23,7 +23,7 @@ export default function FrontDoor() {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[1120px] flex-col px-6 pb-10 pt-8 sm:px-10">
-      <span className="font-display text-[17px] font-extrabold">Deal Master</span>
+      <span className="t-brand">Deal Master</span>
 
       <div className="grid flex-1 content-center gap-y-14 py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-x-24 lg:gap-y-12">
         <h1 className="hero lg:col-start-1 lg:row-start-1 lg:self-end">

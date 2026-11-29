@@ -31,7 +31,7 @@ export default function SettingsPage() {
               <div className="flex flex-col gap-0.5">
                 <p className="t-item">
                   {trajectoryLabel(trajectory)}
-                  {isActive && <span className="ml-2 rounded-full bg-profit-soft px-2 py-0.5 text-[12px] text-profit-ink">Active</span>}
+                  {isActive && <span className="ml-2 rounded-full bg-profit-soft px-2 py-0.5 t-chip text-profit-ink">Active</span>}
                 </p>
                 <p className="t-small">
                   {bossesPassed(trajectory)} of 4 pillars complete · {plural(trajectory.sessions.length, 'session')}

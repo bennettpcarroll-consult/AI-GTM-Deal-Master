@@ -31,7 +31,7 @@ export default function SkillsPage() {
         {(['Certified', 'Proven', 'Practiced'] as const).map((label, index) => (
           <div key={label} className="panel flex flex-col items-center gap-0.5 p-3">
             <dt className="t-small order-2">{label}</dt>
-            <dd className="order-1 font-display text-[26px] font-extrabold tabular-nums">{counts[index]}</dd>
+            <dd className="order-1 t-figure">{counts[index]}</dd>
           </div>
         ))}
       </dl>
@@ -83,11 +83,11 @@ export default function SkillsPage() {
                               const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
                               const label = `Pillar ${rubric.pillar} · ${rubric.drills[drillIndex]?.title}`;
                               return unlocked ? (
-                                <Link key={label} href={`/room/${tier}/drill-${drillIndex + 1}`} className="btn-quiet min-h-[40px] px-3 text-[13px]">
+                                <Link key={label} href={`/room/${tier}/drill-${drillIndex + 1}`} className="btn-quiet min-h-[40px] px-3 t-small">
                                   {label}
                                 </Link>
                               ) : (
-                                <span key={label} className="inline-flex min-h-[40px] items-center rounded-full border border-dashed border-rule-strong px-3 text-[13px] font-semibold text-slate">
+                                <span key={label} className="inline-flex min-h-[40px] items-center rounded-full border border-dashed border-rule-strong px-3 t-small font-semibold text-slate">
                                   {label} · locked
                                 </span>
                               );

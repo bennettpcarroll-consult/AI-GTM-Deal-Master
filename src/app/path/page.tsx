@@ -2,21 +2,21 @@
 
 import Link from 'next/link';
 import { useEffect } from 'react';
-import { ArrowRight, Award, Check, ChevronDown, Lock } from 'lucide-react';
+import { Award, Check, ChevronDown, Lock } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { Glyph } from '@/components/glyph';
 import { PillarIcon } from '@/components/pillar-icon';
 import { Loading } from '@/components/ui';
-import { PILLAR_TINT } from '@/lib/brand';
+import { PILLAR_BAND } from '@/lib/brand';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
-import { courseProgress, pathFor, type PathNode, type PillarPath } from '@/lib/path';
+import { pathFor, type PathNode, type PillarPath } from '@/lib/path';
 import { setReviewer, tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
 /** Zig-zag offsets so the path reads as a trail, not a list. */
 // Path buttons press their inner face, never the link itself: a link that moves under the pointer on press can swallow the click.
-const OFFSETS = ['0px', '64px', '-48px', '24px', '-24px'];
+const OFFSETS = ['0px', '48px', '-40px', '24px', '-24px', '40px'];
 
 export default function PathPage() {
   const { state, update } = useAppState();
@@ -48,19 +48,17 @@ export default function PathPage() {
   }
 
   const allNodes = pathFor(curriculum, state, trajectory);
-  const course = courseProgress(allNodes);
   return (
     <AppShell state={state} trajectory={trajectory}>
       {/* The path opens straight on the pillars: no daily goal, no optional side quests. Reps live in their own tab. */}
       {state.reviewer && (
-        <p className="t-small -mt-1 mb-4 flex items-center justify-between gap-3 rounded-full bg-people-soft px-4 py-2 font-semibold text-people-ink">
+        <p className="t-small -mt-1 mb-4 flex items-center justify-between gap-3 rounded-full bg-deep px-4 py-2 font-semibold text-ink">
           Reviewer mode · all pillars open
           <button type="button" className="underline underline-offset-2" onClick={() => update((current) => setReviewer(current, false))}>
             Exit
           </button>
         </p>
       )}
-      <CourseBar pillars={allNodes} />
       {allNodes.map(({ tier, pillar, nodes }, pillarIndex) => {
         const rubric = curriculum.rubrics[tier];
         const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
@@ -69,16 +67,16 @@ export default function PathPage() {
         const pillarCurrent = nodes.find((node) => node.state === 'current');
         const stage = pillar?.stage ?? rubric.transition_banner.title;
         const trail = (
-          <ol className="mt-6 flex flex-col items-center gap-5">
+          <ol className="mt-8 flex flex-col items-center gap-6">
             {nodes.map((node, index) => (
               <li
                 key={node.key}
-                className="flex flex-col items-center gap-2"
+                className="flex flex-col items-center gap-2.5"
                 style={{ transform: `translateX(${OFFSETS[index] ?? '0px'})` }}
               >
                 <PathButton node={node} />
                 <span
-                  className={`max-w-[160px] text-center text-[13px] leading-tight ${
+                  className={`max-w-[208px] text-balance text-center t-body leading-snug ${
                     node.state === 'current' ? 'font-bold text-ink' : node.state === 'locked' ? 'font-semibold text-slate' : 'font-semibold text-charcoal'
                   }`}
                 >
@@ -92,9 +90,9 @@ export default function PathPage() {
         if (!unlocked || complete) {
           // Finished and locked pillars fold to one short line: number, role and a state symbol. Order says what unlocks next.
           return (
-            <details key={tier} className={`group ${pillarIndex === 0 ? '' : 'mt-2.5'}`}>
+            <details key={tier} className={`group ${pillarIndex === 0 ? '' : 'mt-3'}`}>
               <summary
-                className="flex min-h-[60px] cursor-pointer list-none items-center gap-3 rounded-[18px] bg-deep px-3.5 py-2.5 [&::-webkit-details-marker]:hidden"
+                className="flex cursor-pointer list-none items-center gap-3.5 rounded-panel bg-deep p-3.5 [&::-webkit-details-marker]:hidden"
                 aria-label={`Pillar ${rubric.pillar}, ${rubric.role_title}, ${complete ? 'complete' : 'locked'}`}
               >
                 <span
@@ -111,7 +109,7 @@ export default function PathPage() {
                 </span>
                 <span className="flex flex-1 flex-col leading-tight">
                   <span className="t-label">Pillar {rubric.pillar}</span>
-                  <span className={`text-[15px] font-bold ${complete ? 'text-ink' : 'text-charcoal'}`}>{rubric.role_title}</span>
+                  <span className={`t-body font-bold ${complete ? 'text-ink' : 'text-charcoal'}`}>{rubric.role_title}</span>
                 </span>
                 <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
               </summary>
@@ -122,37 +120,31 @@ export default function PathPage() {
 
         return (
           <section key={tier} className={pillarIndex === 0 ? '' : 'mt-8'} aria-labelledby={`pillar-${tier}`}>
-            <div className="flex items-center gap-4 rounded-[20px] p-4" style={{ background: PILLAR_TINT[tier as Tier] }}>
-              <div className="flex flex-1 flex-col gap-1">
-                <p className="t-label" style={{ color: rubric.text_color }}>
-                  Pillar {rubric.pillar} · {rubric.role_title}
-                </p>
-                <h2 id={`pillar-${tier}`} className="t-heading">
-                  {stage}
-                </h2>
-                <div className="mt-1.5 flex items-center gap-2.5">
-                  <Meter value={passedSteps} max={nodes.length} label={`Pillar ${rubric.pillar} progress`} track="bg-paper" />
-                  <span className="t-small shrink-0 font-semibold tabular-nums text-charcoal">
-                    {passedSteps} of {nodes.length}
-                  </span>
+            {/* The unit header: the one element at the top. Where you are (pillar and title) and how far through the course,
+                on a solid band in the pillar's own colour. The next step is the gradient node below it, not a second button. */}
+            <header className="rounded-panel p-5 text-white" style={{ background: PILLAR_BAND[tier as Tier] }}>
+              <div className="flex items-start gap-3.5">
+                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                  <p className="t-label text-white/80">
+                    Pillar {rubric.pillar} · {rubric.role_title}
+                  </p>
+                  <h2 id={`pillar-${tier}`} className="t-heading text-white">
+                    {stage}
+                  </h2>
                 </div>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/15 text-white" aria-hidden="true">
+                  <PillarIcon name={rubric.icon} className="h-5 w-5" />
+                </span>
               </div>
-              <span className="grid h-12 w-12 shrink-0 place-items-center self-start rounded-2xl bg-paper" style={{ color: rubric.text_color }} aria-hidden="true">
-                <PillarIcon name={rubric.icon} className="h-6 w-6" />
-              </span>
-            </div>
-            {pillarCurrent && (
-              <Link href={pillarCurrent.href} className="btn-lit mt-3">
-                {course.done === 0 ? 'Start' : 'Continue'} <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </Link>
-            )}
+              <CourseSegments pillars={allNodes} />
+            </header>
             {trail}
           </section>
         );
       })}
 
       <section
-        className="mt-2.5 flex min-h-[60px] items-center gap-3 rounded-[18px] border-2 border-dashed border-rule-strong px-3.5 py-2.5"
+        className="mt-3 flex items-center gap-3.5 rounded-panel border-2 border-dashed border-rule-strong p-3"
         aria-label={trajectory.finalReview?.passed ? 'Certificate earned' : 'Certificate, earned after the final review'}
       >
         <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${trajectory.finalReview?.passed ? 'bg-profit text-white' : 'bg-deep text-slate'}`} aria-hidden="true">
@@ -160,43 +152,43 @@ export default function PathPage() {
         </span>
         <span className="flex flex-1 flex-col leading-tight">
           <span className="t-label">{trajectory.finalReview?.passed ? 'Earned' : 'After the final review'}</span>
-          <span className="text-[15px] font-bold text-charcoal">Deal playbook certificate</span>
+          <span className="t-body font-bold text-charcoal">Deal playbook certificate</span>
         </span>
       </section>
     </AppShell>
   );
 }
 
-/** A thin progress track. Completed progress is profit green everywhere, the same green as a done step. */
-function Meter({ value, max, label, track = 'bg-deep' }: { value: number; max: number; label: string; track?: string }) {
-  const percent = max === 0 ? 0 : Math.round((value / max) * 100);
+/** Course progress inside the unit header: one segment per pillar, filled by the steps done. */
+function CourseSegments({ pillars }: { pillars: PillarPath[] }) {
   return (
-    <span className={`block h-1.5 flex-1 overflow-hidden rounded-full ${track}`} role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
-      <span className="block h-full rounded-full bg-profit transition-[width] duration-500 ease-out" style={{ width: `${percent}%` }} />
-    </span>
-  );
-}
-
-/** Where am I in the course: one segment per pillar, filled by the steps done. */
-function CourseBar({ pillars }: { pillars: PillarPath[] }) {
-  return (
-    <div className="mb-5 flex items-center gap-3">
-      <span className="t-label shrink-0">Course</span>
-      <span className="flex flex-1 gap-1">
-        {pillars.map(({ tier, nodes }) => (
-          <Meter key={tier} value={nodes.filter((node) => node.state === 'done').length} max={nodes.length} label={`Pillar 0${tier}`} />
-        ))}
-      </span>
+    <div className="mt-4 flex gap-1.5">
+      {pillars.map(({ tier, nodes }) => {
+        const done = nodes.filter((node) => node.state === 'done').length;
+        return (
+          <span
+            key={tier}
+            className="block h-1.5 flex-1 overflow-hidden rounded-full bg-white/25"
+            role="progressbar"
+            aria-label={`Pillar 0${tier}`}
+            aria-valuenow={done}
+            aria-valuemin={0}
+            aria-valuemax={nodes.length}
+          >
+            <span className="block h-full rounded-full bg-white transition-[width] duration-500 ease-out" style={{ width: `${Math.round((done / nodes.length) * 100)}%` }} />
+          </span>
+        );
+      })}
     </div>
   );
 }
 
 function PathButton({ node }: { node: PathNode }) {
-  const size = node.kind === 'review' ? 'h-[88px] w-[88px] rounded-[28px]' : 'h-[76px] w-[76px] rounded-full';
+  const size = 'h-[72px] w-[72px] rounded-full';
   const kindLabel = { lesson: 'Lesson', concept: 'Concept', drill: 'Drill', recap: 'Recap', review: 'Final review' }[node.kind];
   const label = `${kindLabel}: ${node.title}, ${node.state === 'current' ? 'start here' : node.state === 'open' ? 'upcoming' : node.state}`;
   // Every node shows its topic. The state reads from the fill, plus a small badge for done and locked.
-  const glyph = <Glyph name={node.glyph} className="h-8 w-8" strokeWidth={node.state === 'current' ? 2.25 : 2} />;
+  const glyph = <Glyph name={node.glyph} className="h-[30px] w-[30px]" strokeWidth={node.state === 'current' ? 2.25 : 2} />;
 
   if (node.state === 'locked') {
     return (
@@ -234,7 +226,7 @@ function PathButton({ node }: { node: PathNode }) {
   return (
     <span className="relative flex scroll-mb-28 scroll-mt-20 flex-col items-center" data-current="true">
       <span className="t-label relative mb-3 whitespace-nowrap rounded-full border border-rule-strong bg-paper px-2.5 py-1 text-ink shadow-sm after:absolute after:left-1/2 after:top-full after:-ml-[5px] after:border-x-[5px] after:border-t-[5px] after:border-x-transparent after:border-t-rule-strong">
-        Up next
+        Start
       </span>
       <Link href={node.href} aria-label={label} className={`group block ${size}`}>
         <span

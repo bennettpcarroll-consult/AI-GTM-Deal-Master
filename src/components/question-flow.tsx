@@ -130,7 +130,7 @@ export function QuestionFlow({
               </span>
               <p className={`t-heading ${correct ? 'text-profit-ink' : 'text-leak-ink'}`}>{correct ? (isMove ? 'Strong move.' : 'Correct.') : 'Not quite.'}</p>
               {!correct && picked !== null && (question.trustCost?.[picked] ?? 0) > 0 && (
-                <span className="ml-auto rounded-full bg-paper px-2.5 py-1 text-[13px] font-bold tabular-nums text-leak-ink">Trust −{question.trustCost![picked]}</span>
+                <span className="ml-auto rounded-full bg-paper px-2.5 py-1 t-small font-bold tabular-nums text-leak-ink">Trust −{question.trustCost![picked]}</span>
               )}
             </div>
             {!correct && (
@@ -157,7 +157,7 @@ export function QuestionFlow({
               {stepLabel} · {index + 1} of {questions.length}
             </p>
           )}
-          <p className={stepLabel ? 'text-[14px] font-semibold text-people-ink' : 't-label'}>{question.kicker}</p>
+          <p className={stepLabel ? 't-label text-ink' : 't-label'}>{question.kicker}</p>
         </div>
         {question.speaker ? (
           <div className="flex flex-col gap-3">
@@ -186,7 +186,7 @@ export function QuestionFlow({
                 disabled={checked}
                 onClick={() => setPicked(optionIndex)}
               >
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border-2 border-rule-strong text-[13px] font-bold text-slate" aria-hidden="true">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
                   {optionIndex + 1}
                 </span>
                 <span className="t-body">{option}</span>

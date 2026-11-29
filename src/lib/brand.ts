@@ -14,6 +14,14 @@ export const BRAND = {
   peopleInk: '#8a3cc7'
 } as const;
 
+/** Each pillar's solid unit-header colour: vivid, never brown, and dark enough for white text. Identity only, never an action. */
+export const PILLAR_BAND: Record<1 | 2 | 3 | 4, string> = {
+  1: '#d9480f',
+  2: '#1f6fd1',
+  3: '#8a3cc7',
+  4: '#12806b'
+};
+
 /** Soft washes behind each pillar. */
 export const PILLAR_TINT: Record<1 | 2 | 3 | 4, string> = {
   1: '#fff0e8',

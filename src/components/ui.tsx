@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { Award, ChevronLeft, Circle, CircleCheck, CircleDot, X } from 'lucide-react';
 import type { Mastery } from '@/lib/skills';
 
-/** A rounded progress track. Progress and steps are people violet by default. */
-export function ProgressBar({ value, max, label, color = '#c77dff' }: { value: number; max: number; label: string; color?: string }) {
+/** A rounded progress track. Progress is profit green everywhere, the same green as a done step on the path. */
+export function ProgressBar({ value, max, label }: { value: number; max: number; label: string }) {
   const percent = max === 0 ? 0 : Math.min(100, Math.round((value / max) * 100));
   return (
     <div
@@ -15,7 +15,7 @@ export function ProgressBar({ value, max, label, color = '#c77dff' }: { value: n
       aria-valuemin={0}
       aria-valuemax={max}
     >
-      <div className="h-full rounded-full transition-[width] duration-500 ease-out" style={{ width: `${percent}%`, background: color }} />
+      <div className="h-full rounded-full bg-profit transition-[width] duration-500 ease-out" style={{ width: `${percent}%` }} />
     </div>
   );
 }
@@ -32,7 +32,7 @@ export function MasteryBadge({ level }: { level: Mastery }) {
   const style = MASTERY_STYLE[level];
   const Icon = style.icon;
   return (
-    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-bold ${style.className}`}>
+    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 t-chip font-bold ${style.className}`}>
       <Icon className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden="true" />
       {style.label}
     </span>
@@ -45,7 +45,7 @@ export function SignalState({ bars, label }: { bars: number; label: string }) {
   const partial = bars === 3;
   const Icon = verified ? CircleCheck : partial ? CircleDot : Circle;
   return (
-    <span className={`inline-flex items-center gap-1.5 text-[13px] font-semibold ${verified ? 'text-profit-ink' : partial ? 'text-ink' : 'text-slate'}`}>
+    <span className={`inline-flex items-center gap-1.5 t-small font-semibold ${verified ? 'text-profit-ink' : partial ? 'text-ink' : 'text-slate'}`}>
       <Icon className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
       {label}
       <span className="sr-only">{verified ? ', verified' : partial ? ', partial' : ', open'}</span>
@@ -110,7 +110,7 @@ export function PeopleGrid({ people, color, tint, label }: { people: { name: str
       <ul className="grid grid-cols-2 gap-x-3 gap-y-3">
         {people.map((person) => (
           <li key={person.name} className="flex min-w-0 items-center gap-2.5">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[13px] font-bold" style={{ background: tint, color }} aria-hidden="true">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full t-small font-bold" style={{ background: tint, color }} aria-hidden="true">
               {person.name
                 .split(' ')
                 .map((part) => part[0])
@@ -118,11 +118,11 @@ export function PeopleGrid({ people, color, tint, label }: { people: { name: str
                 .slice(0, 2)}
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="truncate text-[14px] font-semibold leading-tight text-ink">
+              <span className="truncate t-body font-semibold leading-tight text-ink">
                 {person.name}
                 {person.back && <span className="font-normal text-slate"> · back</span>}
               </span>
-              <span className="text-[12px] leading-tight text-slate">{person.role}</span>
+              <span className="t-chip leading-tight text-slate">{person.role}</span>
             </span>
           </li>
         ))}
