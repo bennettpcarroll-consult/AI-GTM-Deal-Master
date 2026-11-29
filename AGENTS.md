@@ -13,7 +13,9 @@ This repo follows the spec in the PRD. Read the PRD section that matches your ch
    - Proof points come only from verified buyer proof. Never award points for time spent, clicks or learner text.
 4. Profit, Not Pilots design system, light mode only:
    - Paper #FFFFFF surfaces, deep #F4F5F7 panels, ink #0E1116 text, slate #5E6672 secondary text.
-   - Fonts: Bricolage Grotesque for display and stats, Geist for everything else. Use the type roles in `src/app/globals.css` (`t-display`, `t-title`, `t-heading`, `t-body`, `t-label`, ...) instead of ad hoc sizes.
+   - Fonts: Bricolage Grotesque for display and stats, Geist for everything else. One strict type ramp in `src/app/globals.css`: `t-display` 40 > `t-title` 28 > `t-heading` 20 > `t-item` 16 > `t-body` 15 > `t-small` 13 > `t-label` 12 (plus `t-figure` for stat numbers, `t-quote`, `t-chip`, `t-brand`). No ad hoc `text-[Npx]` in components; `tests/rubric/design-system.test.ts` enforces it (Benney, 2026-11-29).
+   - Colour jobs never overlap: the brand gradient is the one action per view; ink marks selection and the active tab; profit green is done and progress; pillar colours are identity only (labels, icons, the accent on the ink unit header). Violet is the people pillar, not a UI accent. Radii: `rounded-panel` for rows, headers and panels, `rounded-xl` for 40px icon tiles, `rounded-full` for nodes and pills.
+   - Flow screens open the same way: close or back plus progress in the top bar, then icon tile, kicker (`t-label`), title (`t-title`), lede (`t-lede`). The path opens on one ink unit header (pillar, title, four course segments) and the current node is the action, with a Start tooltip; there is no second Start button.
    - Pillars (base, soft, ink): value #FF9E6B / #FFF0E8 / #B85A24, work #4C9DFF / #E8F2FF / #1F6FD1, people #C77DFF / #F6EBFF / #8A3CC7, scale #2EC4A6 / #E2F8F3 / #12806B. Profit #0B9F6E (ink #08734F) for verified proof. Leak #F03E3E (ink #C92A2A) for red flags.
    - The spectrum gradient (`.btn-lit`) appears once per view, on the primary action only.
    - One decision per screen: `FocusScreen` with a sticky footer for flows, `AppShell` with the bottom nav for hubs. Feedback arrives as a profit or leak sheet with a short "why".
@@ -65,7 +67,7 @@ Every CI run feeds the next change:
 
 ## Lessons from CI
 
-- 2026-11-28: progression anchoring on the path. Exactly one node wears the gradient and an "Up next" marker; done is green with a check badge, locked is dashed with a padlock badge, and every node keeps its topic icon. Finished and locked pillars fold to one line, a course bar shows pillar progress, and the path scrolls to the current step. `tests/rubric/path.test.ts` checks icons on every trajectory. Folded pillar rows say only number and role with a state symbol; symbols carry state, so never add "Pass X to unlock" style text beside them.
+- 2026-11-28: progression anchoring on the path. Exactly one node wears the gradient and a "Start" marker; done is green with a check badge, locked is dashed with a padlock badge, and every node keeps its topic icon. Finished and locked pillars fold to one line, a course bar shows pillar progress, and the path scrolls to the current step. `tests/rubric/path.test.ts` checks icons on every trajectory. Folded pillar rows say only number and role with a state symbol; symbols carry state, so never add "Pass X to unlock" style text beside them.
 
 - 2026-11-26: a change to the learner journey must apply to every trajectory, not only the reference arc, and the old route must be retired with a test. Testers often keep a tab open across deploys; `src/components/fresh-build.tsx` reloads a tab when `version.json` shows a newer build, so QA always sees the latest release.
 

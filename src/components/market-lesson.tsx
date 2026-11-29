@@ -26,7 +26,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow }: { curr
         </IconTile>
         <div className="flex flex-col">
           <p className="t-label">{eyebrow}</p>
-          <p className="text-[14px] font-semibold" style={{ color: style.ink }}>
+          <p className="t-body font-semibold" style={{ color: style.ink }}>
             {cluster.display_name}
           </p>
         </div>
@@ -37,7 +37,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow }: { curr
 
       {index === 1 && (
         <>
-          <p className="t-body text-[18px] leading-[1.5]">{card.body}</p>
+          <p className="t-lede text-ink">{card.body}</p>
           <div>
             <p className="t-label mb-2.5">What shows up on the invoice</p>
             <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -46,7 +46,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow }: { curr
                   <IconTile tint={style.tint} color={style.ink} size="sm">
                     <Receipt className="h-4 w-4" strokeWidth={2} />
                   </IconTile>
-                  <span className="text-[15px] font-semibold leading-snug">{unit}</span>
+                  <span className="t-body font-semibold leading-snug">{unit}</span>
                 </li>
               ))}
             </ul>
@@ -58,7 +58,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow }: { curr
       {index === 2 && (
         <div className="rounded-card p-6" style={{ background: style.tint }}>
           <Coins className="mb-4 h-8 w-8" style={{ color: style.ink }} strokeWidth={1.75} aria-hidden="true" />
-          <p className="font-display text-[22px] font-bold leading-[1.3] tracking-[-0.015em]">{card.body}</p>
+          <p className="t-heading">{card.body}</p>
         </div>
       )}
 
@@ -70,7 +70,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow }: { curr
                 <IconTile tint="#ffffff" color="#c92a2a" size="sm">
                   <Swords className="h-4 w-4" strokeWidth={2} />
                 </IconTile>
-                <span className="text-[15px] font-semibold leading-snug">{threat}</span>
+                <span className="t-body font-semibold leading-snug">{threat}</span>
               </li>
             ))}
           </ul>
@@ -103,7 +103,7 @@ function ValueChain({ curriculum, cluster, body }: { curriculum: Curriculum; clu
   const layers = Object.values(curriculum.clusters).sort((a, b) => b.stack_order - a.stack_order);
   return (
     <>
-      <p className="t-body text-[18px] leading-[1.5]">{body}</p>
+      <p className="t-lede text-ink">{body}</p>
       <figure className="flex flex-col gap-2" aria-label="The AI value chain">
         <figcaption className="t-label flex justify-between">
           <span>Closer to the customer</span>
@@ -122,9 +122,9 @@ function ValueChain({ curriculum, cluster, body }: { curriculum: Curriculum; clu
                 <IconTile tint={here ? style.tint : '#ffffff'} color={here ? style.ink : '#5e6672'} size="sm">
                   <Glyph name={layer.glyph} className="h-4 w-4" />
                 </IconTile>
-                <span className={`flex-1 text-[15px] ${here ? 'font-bold' : 'font-semibold text-slate'}`}>{layer.display_name}</span>
+                <span className={`flex-1 t-body ${here ? 'font-bold' : 'font-semibold text-slate'}`}>{layer.display_name}</span>
                 {here && (
-                  <span className="rounded-full px-2.5 py-1 text-[12px] font-bold text-white" style={{ background: style.ink }}>
+                  <span className="rounded-full px-2.5 py-1 t-chip font-bold text-white" style={{ background: style.ink }}>
                     You sell here
                   </span>
                 )}

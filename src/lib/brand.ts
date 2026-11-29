@@ -14,6 +14,14 @@ export const BRAND = {
   peopleInk: '#8a3cc7'
 } as const;
 
+/** Each pillar's base accent, legible on the ink unit header. Identity only, never an action. */
+export const PILLAR_BASE: Record<1 | 2 | 3 | 4, string> = {
+  1: '#ff9e6b',
+  2: '#4c9dff',
+  3: '#c77dff',
+  4: '#2ec4a6'
+};
+
 /** Soft washes behind each pillar. */
 export const PILLAR_TINT: Record<1 | 2 | 3 | 4, string> = {
   1: '#fff0e8',

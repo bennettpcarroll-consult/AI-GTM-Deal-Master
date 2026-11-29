@@ -108,13 +108,13 @@ export function ConceptPage() {
           <p className="t-label flex items-center gap-1.5 text-leak-ink">
             <X className="h-4 w-4" aria-hidden="true" /> Sounds fine, earns nothing
           </p>
-          <p className="t-quote mt-1.5 text-[16px]">“{concept.weak}”</p>
+          <p className="t-quote mt-1.5">“{concept.weak}”</p>
         </div>
         <div className="rounded-panel bg-profit-soft p-4">
           <p className="t-label flex items-center gap-1.5 text-profit-ink">
             <Check className="h-4 w-4" aria-hidden="true" /> Elite
           </p>
-          <p className="t-quote mt-1.5 text-[16px]">“{concept.strong}”</p>
+          <p className="t-quote mt-1.5">“{concept.strong}”</p>
         </div>
       </section>
       <div className="mt-4 flex flex-col gap-3 border-t border-rule pb-2 pt-5">

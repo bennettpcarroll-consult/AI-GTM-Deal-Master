@@ -117,7 +117,7 @@ export function RecapPage() {
         ].map(([label, value]) => (
           <div key={label} className="panel flex flex-col items-center gap-0.5 p-3">
             <dt className="t-small order-2">{label}</dt>
-            <dd className="order-1 font-display text-[22px] font-extrabold tabular-nums">{value}</dd>
+            <dd className="order-1 t-figure">{value}</dd>
           </div>
         ))}
       </dl>
@@ -126,7 +126,7 @@ export function RecapPage() {
         <p className="t-label">What you can now do</p>
         <ul className="flex flex-wrap gap-2">
           {skills.map((label) => (
-            <li key={label} className="flex items-center gap-1.5 rounded-full bg-profit-soft px-3 py-1.5 text-[13px] font-semibold text-profit-ink">
+            <li key={label} className="flex items-center gap-1.5 rounded-full bg-profit-soft px-3 py-1.5 t-small font-semibold text-profit-ink">
               <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
               {label}
             </li>
@@ -140,7 +140,7 @@ export function RecapPage() {
           <ul className="flex flex-col gap-3">
             {quotes.map((turn) => (
               <li key={`${turn.id}-${turn.content}`} className="flex flex-col gap-0.5 border-l-[3px] pl-3" style={{ borderColor: BRAND.profit }}>
-                <span className="t-quote text-[15px]">“{turn.content}”</span>
+                <span className="t-quote">“{turn.content}”</span>
                 <span className="t-small">{turn.speakerRole}</span>
               </li>
             ))}
@@ -149,7 +149,7 @@ export function RecapPage() {
       )}
 
       {queued > 0 && (
-        <p className="mb-2 mt-6 flex items-center gap-2 rounded-panel bg-value-soft px-3 py-2.5 text-[14px] font-semibold text-value-ink">
+        <p className="mb-2 mt-6 flex items-center gap-2 rounded-panel bg-value-soft px-3 py-2.5 t-body font-semibold text-value-ink">
           <Repeat className="h-4 w-4 shrink-0" aria-hidden="true" />
           {queued === 1 ? '1 move you missed comes back' : `${queued} moves you missed come back`} in your daily reps.
         </p>
