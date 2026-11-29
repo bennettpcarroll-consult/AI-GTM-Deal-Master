@@ -21,7 +21,12 @@ export default function SkillsPage() {
 
   return (
     <AppShell state={state} trajectory={trajectory}>
-      <h1 className="t-title">Skills</h1>
+      <div className="flex items-baseline justify-between gap-3">
+        <h1 className="t-title">Skills</h1>
+        <Link href="/signals" className="t-small font-semibold hover:text-ink hover:underline">
+          Field signals
+        </Link>
+      </div>
 
       <dl className="mt-5 grid grid-cols-3 gap-2">
         {([4, 3, 2] as const).map((level, index) => (

@@ -10,7 +10,9 @@ import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curricul
 import { chooseMove, currentBeat, roomDone, roomProgress, setUpRoom, trustLabel, type ArcScene, type Beat, type Outcome, type Pick, type RoomState } from '@/lib/deal-room';
 import { dayKey, recordActivity } from '@/lib/engagement';
 import { queueMisses } from '@/lib/sharpen';
+import { briefingSignals, drillSignal, loadFieldSignals } from '@/lib/field-signals';
 import { gradeSession, type GradeResult } from '@/lib/grader';
+import { FieldSignalCard } from './field-signal';
 import { drillGlyph } from '@/lib/path';
 import type { Turn } from '@/lib/simulator';
 import { pathDrillSkillIds, pathTierSkillIds, proofCount, skillMastery } from '@/lib/skills';
@@ -60,6 +62,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     () => (isBoss ? pathTierSkillIds(curriculum, trajectory, tier) : pathDrillSkillIds(curriculum, trajectory, tier, drillIndex)),
     [curriculum, trajectory, tier, drillIndex, isBoss]
   );
+  // One cited proof point before a drill, tied to the skills it practices. Never inside the room itself.
+  const fieldSignal = useMemo(() => {
+    if (isBoss) return undefined;
+    const registry = loadFieldSignals().signals;
+    const shown = briefingSignals(registry, cluster.id, vertical.id).map((signal) => signal.id);
+    return drillSignal(registry, { clusterId: cluster.id, verticalId: vertical.id, skills: skillIds, exclude: shown });
+  }, [isBoss, cluster.id, vertical.id, skillIds]);
   const skills = skillIds.map((id) => curriculum.skills.find((skill) => skill.id === id)).filter((skill): skill is Skill => Boolean(skill));
   const signalSkill = (signal: SignalId) => curriculum.skills.find((skill) => skill.signal === signal);
   const signalLabel = (signal: SignalId) => signals.find((definition) => definition.id === signal)?.label ?? signal;
@@ -236,6 +245,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               </IconTile>
               <p className="t-body flex-1 text-charcoal">{meetLine(payload.personas.map((persona) => persona.role))}</p>
             </div>
+          </section>
+        )}
+
+        {fieldSignal && (
+          <section className="mt-2 flex flex-col gap-2 pb-2" aria-label="Field signal">
+            <p className="t-label">Field signal</p>
+            <FieldSignalCard signal={fieldSignal} />
           </section>
         )}
       </FocusScreen>
