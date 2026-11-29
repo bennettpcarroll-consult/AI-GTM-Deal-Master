@@ -100,6 +100,8 @@ export interface AppState {
   sharpen?: SharpenItem[];
   /** Reviewer mode (?preview=1): every pillar is open, so a hiring manager can see the executive material. */
   reviewer?: boolean;
+  /** Sound and haptic cues in the deal room. On unless the learner turns them off. */
+  sound?: boolean;
 }
 
 export function drillKey(tier: Tier, drillId: string): string {

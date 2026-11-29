@@ -117,6 +117,10 @@ export interface Outcome {
   /** Authored beats only: the failure mode behind a wrong pick, and what the buyer said back. */
   failure?: { id: string; label: string; lesson: string };
   reply?: string;
+  /** What the buyer actually heard, and who heard it: "CFO hears: ...". */
+  heard?: { by: string; thought: string };
+  /** The buyer's posture after this move. */
+  posture: Posture;
 }
 
 /** Openers set up the meeting and closers lock the next step. Everything else sits between signals. */
@@ -178,6 +182,14 @@ function replyTo(skill: Skill, beatKind: BeatKind, kind: MoveKind): string | und
   if (beatKind === 'pin' && kind === 'weak') return replies.settle ?? replies.weak;
   if (beatKind === 'pin' && kind === 'trap') return replies.assume ?? replies.trap;
   return kind === 'elite' ? replies.elite : replies[kind];
+}
+
+/** What the buyer heard in a move. Pin beats have their own settle and assume moves. */
+function heardFor(skill: Skill, beatKind: BeatKind, kind: MoveKind): string {
+  const heard = skill.heard;
+  if (beatKind === 'pin' && kind === 'weak') return heard.settle ?? heard.weak;
+  if (beatKind === 'pin' && kind === 'trap') return heard.assume ?? heard.trap;
+  return heard[kind];
 }
 
 /** True once any buyer has said this exact line in the meeting. */
@@ -381,20 +393,14 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
     }
   }
 
+  // Play it forward: a move stands. The buyer answers it, the beat closes and the meeting moves on,
+  // so no beat is asked twice. An open beat that earns nothing skips its pin, since there is nothing to pin.
   if (beat.kind === 'objection') {
-    // A drill keeps the objection open until it is handled. A boss fight moves on either way.
-    if (handled || boss) next = { ...next, objection: null, attempts: 0, objectionIndex: next.objectionIndex + 1 };
-    else next = { ...next, attempts: next.attempts + 1 };
-  } else if (beat.kind === 'rep') {
-    if (move.kind === 'elite' || boss) next = { ...next, cursor: next.cursor + 1, attempts: 0 };
-    else next = { ...next, attempts: next.attempts + 1 };
-  } else if (evidence) {
+    next = { ...next, objection: null, attempts: 0, objectionIndex: next.objectionIndex + 1 };
+  } else if (evidence && evidence.level === 'partial') {
     next = { ...next, attempts: 0 };
-  } else if (boss || move.kind === 'elite') {
-    // A boss fight never repeats a missed beat. An elite line that earns nothing also moves on, so a gap in the content cannot trap the learner.
-    next = { ...next, cursor: next.cursor + 1, attempts: 0 };
   } else {
-    next = { ...next, attempts: next.attempts + 1 };
+    next = { ...next, cursor: next.cursor + 1, attempts: 0 };
   }
 
   // The hidden buyer state talks back: a raised risk alarm becomes an objection, and boss fights add pressure on a beat.
@@ -406,13 +412,15 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
     const role = rc.roles[next.objectionIndex % rc.roles.length] ?? 'Buyer';
     next = { ...next, objection: text, sim: addBuyerTurn(next.sim, { speakerRole: role, content: text, objection: true }) };
   }
-  if (boss && mood.trust <= rules.mood.walkout_trust) {
+  // A buyer with no trust left ends the meeting, in a drill as in a boss fight.
+  if (mood.trust <= rules.mood.walkout_trust) {
     const role = rc.roles[0] ?? 'Buyer';
     next = { ...next, objection: null, walkedOut: true, sim: addBuyerTurn(next.sim, { speakerRole: role, content: rules.walkout }) };
   }
   next = settle(rc, next);
 
   const skill = beat.skillId ? rc.curriculum.skills.find((candidate) => candidate.id === beat.skillId) : undefined;
+  const thought = beat.kind === 'objection' ? rules.objection_heard[move.kind] : skill ? heardFor(skill, beat.kind, move.kind) : undefined;
   const verdict =
     move.kind === 'weak'
       ? rules.verdicts.weak
@@ -434,9 +442,38 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
       why: beat.kind === 'objection' ? rules.objection_why : (skill?.talk_track.move ?? ''),
       elite,
       evidence,
-      trust: effect.trust >= 0 ? 'up' : 'down'
+      trust: effect.trust >= 0 ? 'up' : 'down',
+      posture: posture(next.mood, next.walkedOut),
+      ...(thought ? { heard: { by: reactionRole ?? 'Buyer', thought } } : {})
     }
   };
+}
+
+/**
+ * First-pick accuracy for a generated room: elite picks over every move the meeting offered.
+ * A signal is worth two moves (open, then pin), so a missed open also forfeits its pin, and a
+ * meeting cut short by a walkout counts the beats it never reached.
+ */
+export function firstPickScore(rs: RoomState): number {
+  if (rs.arcLength !== undefined) {
+    const clean = rs.picks.filter((pick) => pick.kind === 'elite').length;
+    return Math.round((100 * clean) / Math.max(1, rs.arcLength));
+  }
+  const units = rs.plan.reduce((sum, item) => sum + (item.kind === 'rep' ? 1 : 2), 0);
+  const objections = rs.sim.turns.filter((turn) => turn.objection).length;
+  const clean = rs.picks.filter((pick) => pick.kind === 'elite').length;
+  return Math.round((100 * clean) / Math.max(1, units + objections));
+}
+
+export type Posture = 'leaning_in' | 'open' | 'guarded' | 'checking_out' | 'gone';
+
+/** The buyer's posture in one word, read from the hidden state after every move. */
+export function posture(mood: Mood, walkedOut: boolean): Posture {
+  if (walkedOut) return 'gone';
+  if (mood.trust <= 25) return 'checking_out';
+  if (mood.trust < 45 || mood.risk >= 50) return 'guarded';
+  if (mood.trust >= 70) return 'leaning_in';
+  return 'open';
 }
 
 /** How the buyer feels at the end, in words. The numbers stay hidden. */
@@ -673,16 +710,9 @@ function chooseArcMove(rc: RoomContext, scene: ArcScene, rs: RoomState, beat: Be
     ...(option.failure ? { failure: option.failure } : {})
   };
 
-  const advance = option.kind === 'elite' || scene.kind === 'capstone';
-  let next: RoomState = {
-    ...rs,
-    sim,
-    mood,
-    picks: [...rs.picks, pick],
-    cursor: advance ? rs.cursor + 1 : rs.cursor,
-    attempts: advance ? 0 : rs.attempts + 1
-  };
-  if (scene.kind === 'capstone' && mood.trust <= rules.mood.walkout_trust) {
+  // Play it forward: every pick stands and the scene moves on.
+  let next: RoomState = { ...rs, sim, mood, picks: [...rs.picks, pick], cursor: rs.cursor + 1, attempts: 0 };
+  if (mood.trust <= rules.mood.walkout_trust) {
     const role = castLabel(scene.cast[authored.speaker]);
     next = { ...next, walkedOut: true, sim: addBuyerTurn(next.sim, { speakerRole: role, content: rules.walkout }) };
   }
@@ -710,6 +740,8 @@ function chooseArcMove(rc: RoomContext, scene: ArcScene, rs: RoomState, beat: Be
       evidence,
       trust: effect.trust >= 0 ? 'up' : 'down',
       reply: option.reply,
+      posture: posture(next.mood, next.walkedOut),
+      ...(option.kind === 'elite' && authored.skill ? { heard: { by: scene.cast[option.reply_by ?? authored.speaker]?.role ?? 'Buyer', thought: skillOf(rc.curriculum, authored.skill).heard.elite } } : {}),
       ...(mode ? { failure: mode } : {})
     }
   };

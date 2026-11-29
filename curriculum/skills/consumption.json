@@ -26,6 +26,11 @@
           "trap": "Not worrying is how bills surprise us. I need it in terms finance can check."
         }
       },
+      "heard": {
+        "elite": "Finally, a number I can put in a budget.",
+        "weak": "A rate card. So the maths is my problem.",
+        "trap": "Do not worry? That is what vendors say before the bill."
+      },
       "curveball": {
         "speaker": "CFO",
         "line": "Usage pricing scares me. I cannot budget for a number that moves.",
@@ -55,6 +60,11 @@
           "weak": "Open-ended pilots drift here. We still have two running from last year.",
           "trap": "Three teams at once is a rollout, not a pilot. Nobody will own the result."
         }
+      },
+      "heard": {
+        "elite": "Clear exit criteria. This will not drag on.",
+        "weak": "Free and open-ended. That pilot never ends.",
+        "trap": "Three teams at once. That is my risk, not theirs."
       },
       "curveball": {
         "speaker": "VP Engineering",
@@ -89,6 +99,13 @@
           "settle": "Later is how we end up overcommitted. I would rather size it now.",
           "assume": "We have been burned by that before. Shelfware is hard to explain."
         }
+      },
+      "heard": {
+        "elite": "They are not trying to overload year one.",
+        "weak": "A discount for overcommitting. Finance will see through it.",
+        "trap": "Three years before anything is proven? No.",
+        "settle": "So the hardest question gets pushed to the end.",
+        "assume": "The biggest commit helps them. The risk sits with me."
       },
       "probes": {
         "partial": [
@@ -138,6 +155,13 @@
           "assume": "We are not average. Our peaks would break that assumption."
         }
       },
+      "heard": {
+        "elite": "They want our real volume, not a guess.",
+        "weak": "Team size? Our bill follows volume, not seats.",
+        "trap": "Our typical customer? We are not typical.",
+        "settle": "They stopped before getting a real number.",
+        "assume": "They will size us wrong and bill us for it."
+      },
       "probes": {
         "partial": [
           "\\bvolume",
@@ -182,6 +206,11 @@
           "trap": "Waiting for it to catch up is what I have to explain upstairs."
         }
       },
+      "heard": {
+        "elite": "They care whether people actually use it.",
+        "weak": "More training. That is not why usage is flat.",
+        "trap": "Wait until next quarter while we pay for shelfware?"
+      },
       "curveball": {
         "speaker": "COO",
         "line": "We signed. Now my managers say their teams have no time to learn a new tool.",
@@ -211,6 +240,11 @@
           "weak": "That was quick. It makes me wonder what the original price was based on.",
           "trap": "If you can match it that easily, I am not sure what I was paying for."
         }
+      },
+      "heard": {
+        "elite": "They held the price and still gave me something.",
+        "weak": "Fifteen percent that fast. The price had padding.",
+        "trap": "Matched on the spot. So what was the real price?"
       },
       "curveball": {
         "speaker": "Procurement",

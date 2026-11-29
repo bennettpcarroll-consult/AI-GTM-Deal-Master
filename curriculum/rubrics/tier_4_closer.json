@@ -15,7 +15,7 @@
     "AWS PRFAQ",
     "MuleSoft Catalyst and C4E"
   ],
-  "core_gate_pass_min": 95,
+  "core_gate_pass_min": 75,
   "boss_pass_min": 90,
   "auto_fail_flags": [
     {

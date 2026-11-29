@@ -287,6 +287,17 @@ export const skillSchema = z.object({
     seller_led: z.boolean().optional()
   }),
   /**
+   * What the buyer actually heard: one short first-person thought per move, shown in the feedback
+   * sheet as "<role> hears". Each answers that exact move, like a reply (docs/dialogue-style.md).
+   */
+  heard: z.object({
+    elite: nonEmpty,
+    weak: nonEmpty,
+    trap: nonEmpty,
+    settle: nonEmpty.optional(),
+    assume: nonEmpty.optional()
+  }),
+  /**
    * A rapid-fire executive curveball for daily reps: a situation no drill plays, so reps never
    * repeat a deal-room line. Elite, weak (polite but empty) and trap (premature pitch) replies.
    */
@@ -349,7 +360,18 @@ export const roomSchema = z.object({
   objection_replies: moveKindRecord(nonEmpty),
   objection_moves: moveKindRecord(nonEmpty),
   objection_why: nonEmpty,
+  /** What the buyer heard in each generic objection move. */
+  objection_heard: moveKindRecord(nonEmpty),
   walkout: nonEmpty,
+  /** The buyer's posture in one word, read from the hidden state after every move. */
+  posture: z.object({ leaning_in: nonEmpty, open: nonEmpty, guarded: nonEmpty, checking_out: nonEmpty, gone: nonEmpty }),
+  /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */
+  forecast: z.object({
+    stages: z.tuple([nonEmpty, nonEmpty, nonEmpty, nonEmpty]),
+    /** Share of the path's proof slots verified to reach Best case, then Commit. */
+    best_case_at: z.number().min(0).max(1),
+    commit_at: z.number().min(0).max(1)
+  }),
   verdicts: z.object({
     proven: nonEmpty,
     partial: nonEmpty,

@@ -16,7 +16,7 @@
     "Databricks Field Engineering",
     "Palantir proof of value"
   ],
-  "core_gate_pass_min": 90,
+  "core_gate_pass_min": 75,
   "boss_pass_min": 85,
   "auto_fail_flags": [
     {

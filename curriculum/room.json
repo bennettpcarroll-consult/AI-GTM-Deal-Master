@@ -33,7 +33,29 @@
     "trap": "Understood. I can build a first-year discount in to offset that risk."
   },
   "objection_why": "Acknowledge it, isolate it, then answer it. A discount or a dismissal tells the buyer the concern was real.",
+  "objection_heard": {
+    "elite": "They checked this is the real blocker before answering it.",
+    "weak": "Everyone worried, it worked out. So my concern was brushed off.",
+    "trap": "A discount. So they think the concern is real too."
+  },
   "walkout": "I think we will leave it there for today. Send me something in writing.",
+  "posture": {
+    "leaning_in": "Leaning in",
+    "open": "Open",
+    "guarded": "Guarded",
+    "checking_out": "Checking out",
+    "gone": "Gone"
+  },
+  "forecast": {
+    "stages": [
+      "Pipeline",
+      "Best case",
+      "Commit",
+      "Closed won"
+    ],
+    "best_case_at": 0.25,
+    "commit_at": 0.6
+  },
   "verdicts": {
     "proven": "verified",
     "partial": "Opened. Now pin it down.",

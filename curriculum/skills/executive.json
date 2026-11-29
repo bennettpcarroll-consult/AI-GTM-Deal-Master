@@ -26,6 +26,11 @@
           "trap": "Three features is still a pitch. I do not know why we should change anything."
         }
       },
+      "heard": {
+        "elite": "That is a number about us I did not have.",
+        "weak": "Industry trends. I have read those already.",
+        "trap": "A feature tour. They have not learned our problem."
+      },
       "curveball": {
         "speaker": "Board member",
         "line": "Everyone is talking about AI. What do you know that we do not?",
@@ -55,6 +60,11 @@
           "weak": "Every vendor in my inbox says that. What changes for my team?",
           "trap": "An analyst rating is not a reason. What would change for us?"
         }
+      },
+      "heard": {
+        "elite": "Before and after, with proof. I can repeat that upstairs.",
+        "weak": "Smarter and faster. Every vendor says that.",
+        "trap": "An analyst ranking is not our outcome."
       },
       "curveball": {
         "speaker": "CEO",
@@ -86,6 +96,11 @@
           "trap": "I do not have time for options. What is your recommendation?"
         }
       },
+      "heard": {
+        "elite": "Straight to the point. They respect my time.",
+        "weak": "More framing. Where is the answer?",
+        "trap": "Options and trade-offs. They want me to decide for them."
+      },
       "curveball": {
         "speaker": "CEO",
         "line": "I read your proposal. Too long. What is the decision you need from me?",
@@ -115,6 +130,11 @@
           "weak": "Most customers are not us. Finance will need our own numbers.",
           "trap": "A pricing deadline is your problem, not a reason for us to buy."
         }
+      },
+      "heard": {
+        "elite": "My numbers, my ROI. I can defend that.",
+        "weak": "Most customers is not a case for us.",
+        "trap": "A deadline discount before we have a case."
       },
       "curveball": {
         "speaker": "CFO",

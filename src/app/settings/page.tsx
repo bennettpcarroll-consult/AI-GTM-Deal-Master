@@ -4,13 +4,16 @@ import Link from 'next/link';
 import { Check, Plus } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { LIST_ROW, ListGroup, Loading } from '@/components/ui';
-import { bossesPassed, emptyAppState, resetTrajectory, setActiveTrajectory } from '@/lib/store';
+import { loadCurriculum } from '@/lib/curriculum/load';
+import { forecastFor } from '@/lib/forecast';
+import { emptyAppState, resetTrajectory, setActiveTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 import { trajectoryLabel } from '@/lib/views';
 
 /** Settings as grouped rows: labels and values only. Explanations live in the confirm dialogs. */
 export default function SettingsPage() {
   const { state, update } = useAppState();
+  const curriculum = loadCurriculum();
   if (!state) return <Loading />;
   const active = state.trajectories.find((trajectory) => trajectory.id === state.activeTrajectoryId);
 
@@ -30,7 +33,8 @@ export default function SettingsPage() {
               onClick={() => !isActive && update((current) => setActiveTrajectory(current, trajectory.id))}
             >
               <span className="min-w-0 flex-1 truncate">{trajectoryLabel(trajectory)}</span>
-              <span className="t-small tabular-nums">{bossesPassed(trajectory)}/4</span>
+              {/* Each path is a deal in your book: its forecast category, closed won once the final review is passed. */}
+              <span className={`t-small font-semibold ${forecastFor(curriculum, trajectory).stage === 3 ? 'text-profit-ink' : ''}`}>{forecastFor(curriculum, trajectory).label}</span>
               <span className="grid w-5 place-items-center" aria-hidden="true">
                 {isActive && <Check className="h-4 w-4 text-ink" strokeWidth={3} />}
               </span>
@@ -47,6 +51,19 @@ export default function SettingsPage() {
           <span className="flex-1">MEDDPICC</span>
           <span className="font-bold tabular-nums">{state.globalCompetencies.meddpicc}%</span>
         </div>
+      </ListGroup>
+
+      <ListGroup label="Deal room">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={state.sound !== false}
+          className={`${LIST_ROW} hover:bg-deep`}
+          onClick={() => update((current) => ({ ...current, sound: current.sound === false }))}
+        >
+          <span className="flex-1 text-left">Sound</span>
+          <span className="t-small font-semibold">{state.sound !== false ? 'On' : 'Off'}</span>
+        </button>
       </ListGroup>
 
       <ListGroup label="Data">

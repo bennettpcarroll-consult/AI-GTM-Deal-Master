@@ -26,6 +26,11 @@
           "trap": "You are fitting us to your slide before you know how we work."
         }
       },
+      "heard": {
+        "elite": "They did their homework on us.",
+        "weak": "They are asking what they could have read.",
+        "trap": "Their product first, our business second."
+      },
       "curveball": {
         "speaker": "CEO",
         "line": "Thirty seconds. Why are you in my calendar?",
@@ -57,6 +62,11 @@
         },
         "seller_led": true
       },
+      "heard": {
+        "elite": "They want to see how the work really runs.",
+        "weak": "A generic question. I will give a generic answer.",
+        "trap": "They diagnosed us before asking anything."
+      },
       "curveball": {
         "speaker": "COO",
         "line": "My team already told your competitor everything. Why should we repeat it?",
@@ -86,6 +96,11 @@
           "weak": "Before you note anything, I am not sure that landed. The hours are the problem.",
           "trap": "You went straight to your platform. I have not finished explaining the problem."
         }
+      },
+      "heard": {
+        "elite": "They heard what actually matters to me.",
+        "weak": "Noted and moved on. Did they even get it?",
+        "trap": "They turned my problem into their pitch."
       },
       "curveball": {
         "speaker": "CFO",
@@ -117,6 +132,11 @@
           "trap": "A demo tailored to what? We have not told you our situation yet."
         }
       },
+      "heard": {
+        "elite": "A clear agenda, and I am allowed to say no.",
+        "weak": "An overview with questions at the end. A standard pitch.",
+        "trap": "A demo before they know what we need."
+      },
       "curveball": {
         "speaker": "CRO",
         "line": "I have a hard stop in fifteen. Go.",
@@ -147,6 +167,11 @@
           "trap": "Every vendor tells us that. I need an answer for the day it does happen."
         }
       },
+      "heard": {
+        "elite": "They want my real worry before they answer it.",
+        "weak": "Standard indemnity. My worry was not heard.",
+        "trap": "Never happened? Then they have not seen our case."
+      },
       "curveball": {
         "speaker": "CISO",
         "line": "Your last release had a public security incident. Why would I trust you?",
@@ -176,6 +201,11 @@
           "weak": "A recap will sit in my inbox. Put the time on the calendar while we are here.",
           "trap": "If we wait for that, this goes cold. Nobody here owns the next step yet."
         }
+      },
+      "heard": {
+        "elite": "A date, a person and a purpose. Easy yes.",
+        "weak": "Another recap email for my inbox.",
+        "trap": "Loop back? This just lost its momentum."
       },
       "curveball": {
         "speaker": "VP Operations",
