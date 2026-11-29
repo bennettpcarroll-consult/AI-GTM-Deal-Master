@@ -272,6 +272,23 @@ export const skillSchema = z.object({
    * repeat a deal-room line. Elite, weak (polite but empty) and trap (premature pitch) replies.
    */
   curveball: z.object({ speaker: nonEmpty, line: nonEmpty, elite: nonEmpty, weak: nonEmpty, trap: nonEmpty }),
+  /**
+   * A later pillar's own version of a rep beat, for a skill practised in more than one pillar, so no
+   * pillar replays another's lines (heuristic invalidation, docs/game-design-rubric.md).
+   */
+  tiers: z
+    .record(
+      z.enum(['2', '3', '4']),
+      z.object({
+        buyer_line: nonEmpty,
+        strong: nonEmpty,
+        weak: nonEmpty,
+        off_move: nonEmpty,
+        replies: z.object({ elite: nonEmpty, weak: nonEmpty, trap: nonEmpty }),
+        heard: z.object({ elite: nonEmpty, weak: nonEmpty, trap: nonEmpty })
+      })
+    )
+    .optional(),
   signal: signalIdSchema.optional(),
   probes: probesSchema.optional(),
   scenario_reveal: z.enum(SCENARIO_REVEAL_IDS).optional()

@@ -94,6 +94,29 @@ describe('interesting decisions (Meier, hard gate): no form tell', () => {
   });
 });
 
+describe('heuristic invalidation (Koster)', () => {
+  it('never offers the same winning line in two pillars of a path, so an early habit cannot carry a later pillar', () => {
+    for (const clusterId of CLUSTER_IDS) {
+      for (const verticalId of VERTICAL_IDS) {
+        const pillarOf = new Map<string, Tier>();
+        for (const tier of TIERS) {
+          for (const drillIndex of [0, 1, 2]) {
+            const { rc, state } = setUpRoom(curriculum, { clusterId, verticalId, tier, mode: 'drill', drillIndex });
+            let rs = state;
+            while (!roomDone(rs)) {
+              const elite = currentBeat(rc, rs)!.moves.find((move) => move.kind === 'elite')!.text;
+              const earlier = pillarOf.get(elite);
+              if (earlier !== undefined) expect(earlier, `${clusterId} x ${verticalId}: "${elite}" wins in Pillar 0${earlier} and again in Pillar 0${tier}`).toBe(tier);
+              pillarOf.set(elite, tier);
+              rs = chooseMove(rc, rs, pickIndex(rc, rs, 'elite')).state;
+            }
+          }
+        }
+      }
+    }
+  });
+});
+
 describe('legible, player-caused failure (Wright, hard gate)', () => {
   it('loses the room to repeated traps on every path, and the debrief can name the move that lost it', () => {
     for (const session of SESSIONS) {

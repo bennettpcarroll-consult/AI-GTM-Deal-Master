@@ -142,6 +142,24 @@
         "elite": "Because the cost of waiting is the biggest: using your volumes, each quarter of delay costs about this much.",
         "weak": "Our payback is under a year, which is faster than most projects.",
         "trap": "Because our pricing goes up next quarter, so waiting costs you more."
+      },
+      "tiers": {
+        "4": {
+          "buyer_line": "Year one I can follow. Show me what the full three years look like.",
+          "strong": "Over three years, payback lands inside year one, and even if adoption slips a quarter it still clears your hurdle rate.",
+          "weak": "The value compounds every year as more teams adopt it, so the three-year picture only gets stronger.",
+          "off_move": "Sign the full three years now and I can lock today's rate across the whole term, whatever list prices do.",
+          "replies": {
+            "elite": "A downside that still clears the hurdle is what my committee will test. Send me that scenario.",
+            "weak": "Compounding is a slide, not a model. I need each year laid out.",
+            "trap": "Locking a rate is your win. I asked what the three years return."
+          },
+          "heard": {
+            "elite": "They showed me the downside before I asked for it.",
+            "weak": "Compounding, with no years and no numbers.",
+            "trap": "They want the term locked, not the case made."
+          }
+        }
       }
     }
   ]

@@ -7,7 +7,7 @@ On 2026-11-29 Benney shared an outside PRD that scores the product against ten g
 | Interesting decisions (Meier, hard gate) | Kept | No form tell: on every path, the elite move is never the only question, options stay within 2x length, and no length rule (longest, shortest, in between) finds the elite move in more than half the beats. Distractors stay B-grade (`audit.test.ts`). |
 | One more turn (Meier) | Kept | A passed room names the next step and links straight to it. The gate walks every path step by step: each step names a new next step until the final review. |
 | Feedback parity (Koster, hard gate) | Kept, without gauges | Every pick on every path returns a verdict, a reason, a posture, and on a miss what the buyer heard or the named failure. Numeric gauges and per-tap deltas were rejected as false precision. |
-| Heuristic invalidation (Koster) | Kept | Next: no elite line repeats across pillars on a path (below). |
+| Heuristic invalidation (Koster) | Kept | No winning line is offered in two pillars of a path. A skill practised in two pillars plays the later pillar's own lines (`tiers` on the skill). Pillar 04's multi-year case no longer replays Pillar 02's business case or Pillar 03's commit ramp. |
 | Interest curve and surprise (Schell) | Kept | The twist beat: on drill 2 of every pillar, someone new cuts in once, past the midpoint, never on the first or last beat, and the person who cut in answers the move. The miss counts in the score. |
 | Juice and endogenous value (Schell) | Partly | The posture word, sound, deal bell and forecast already exist. Combos, battlecards and a dossier were rejected as clutter. Judged by eye. |
 | World 1-1 (Miyamoto) | Kept | 35 words or fewer before a tap (`live-deal.test.ts`). |
@@ -29,4 +29,4 @@ Also rejected: timers (they test reading speed, not judgment), stakeholder ranki
 
 The fix was in the wrong moves, not the right ones. Skill-level weak and trap lines are now questions whenever the elite move asks one, and they vary in length so they no longer bracket the elite move. In the Northbridge arc, one distractor per beat gained a specific, defensible detail.
 
-Still open: 87 elite lines are offered in more than one pillar of the same path, so Pillar 01 habits keep paying off.
+Cross-pillar winning lines: 87 repeats (business case and the commit ramp replayed in Pillar 04) down to 0.
