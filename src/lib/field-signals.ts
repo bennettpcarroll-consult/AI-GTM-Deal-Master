@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import registry from '../../curriculum/field_signals.json';
-import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from './curriculum/schema';
+import type { Curriculum } from './curriculum/load';
+import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Tier, type VerticalId } from './curriculum/schema';
+import { pathDrillSkillIds } from './skills';
 
 /**
  * Field signals: real, dated, cited customer proof from public announcements.
@@ -10,7 +12,7 @@ import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from './cu
  *   1. layer + vertical + skill
  *   2. layer + vertical
  *   3. layer + skill
- * Before a drill, the layer's newest signal is the last resort, so no pair goes without proof.
+ * `pathSignals` plans a whole path at once, so no card repeats on it and vendors rotate.
  * Signals are passive context. They never enter the deal room and are never quizzed.
  */
 
@@ -103,16 +105,69 @@ export function briefingSignals(signals: FieldSignal[], clusterId: ClusterId, ve
   return signals.filter((signal) => signal.cluster === clusterId).sort(newestFirst).slice(0, 1);
 }
 
+export interface PathDrill {
+  /** Stable key, e.g. "2-d3". */
+  key: string;
+  skills: string[];
+}
+
+/** "<tier>-d<n>", the key a drill's card is filed under in a plan. */
+export function signalKey(tier: Tier, drillIndex: number): string {
+  return `${tier}-d${drillIndex + 1}`;
+}
+
+/** The plan for one learner path: every drill in course order with the skills it practices there. */
+export function planForPath(signals: FieldSignal[], curriculum: Curriculum, path: { clusterId: ClusterId; verticalId: VerticalId }): PathSignalPlan {
+  const drills = TIERS.flatMap((tier) =>
+    curriculum.rubrics[tier].drills.map((_, index) => ({ key: signalKey(tier, index), skills: pathDrillSkillIds(curriculum, path, tier, index) }))
+  );
+  return pathSignals(signals, { ...path, drills });
+}
+
+export interface PathSignalPlan {
+  briefing: FieldSignal[];
+  drills: Record<string, FieldSignal | undefined>;
+}
+
 /**
- * The one signal shown before a drill. Prefers proof the briefing did not already show, so the
- * learner never reads the same card twice in a row.
+ * Plans every card on one path at once so none repeats: the briefing first, then each drill in
+ * path order takes the best unused card: same vertical first, then the vendor shown least so far,
+ * then proof on the drill's skills, then a new customer, then the newest. Cards rotate across the
+ * layer's companies instead of looping one vendor's story.
  */
-export function drillSignal(signals: FieldSignal[], query: SignalQuery & { exclude?: string[] }): FieldSignal | undefined {
-  const exclude = new Set(query.exclude ?? []);
-  const matches = matchSignals(signals, query);
-  // Last resort for a pair with no proof on this skill yet: the layer's newest signal.
-  const layer = signals.filter((signal) => signal.cluster === query.clusterId).sort(newestFirst);
-  return [...matches, ...layer].find((signal) => !exclude.has(signal.id)) ?? matches[0] ?? layer[0];
+export function pathSignals(signals: FieldSignal[], query: { clusterId: ClusterId; verticalId: VerticalId; drills: PathDrill[] }): PathSignalPlan {
+  const briefing = briefingSignals(signals, query.clusterId, query.verticalId);
+  const used = new Set(briefing.map((signal) => signal.id));
+  const vendorsSeen = new Map<string, number>();
+  const customersSeen = new Set<string>();
+  const see = (signal: FieldSignal) => {
+    used.add(signal.id);
+    vendorsSeen.set(signal.vendor, (vendorsSeen.get(signal.vendor) ?? 0) + 1);
+    customersSeen.add(signal.customer);
+  };
+  briefing.forEach(see);
+
+  const layer = signals.filter((signal) => signal.cluster === query.clusterId);
+  const drills: Record<string, FieldSignal | undefined> = {};
+  for (const drill of query.drills) {
+    const skills = new Set(drill.skills);
+    const sameVertical = (signal: FieldSignal) => Number(signal.vertical === query.verticalId);
+    const sharesSkill = (signal: FieldSignal) => Number(signal.skills.some((skill) => skills.has(skill)));
+    // Stay in the learner's vertical, rotate vendors inside it, then prefer proof on this drill's skills.
+    const pick = layer
+      .filter((signal) => !used.has(signal.id))
+      .sort(
+        (a, b) =>
+          sameVertical(b) - sameVertical(a) ||
+          (vendorsSeen.get(a.vendor) ?? 0) - (vendorsSeen.get(b.vendor) ?? 0) ||
+          sharesSkill(b) - sharesSkill(a) ||
+          Number(customersSeen.has(a.customer)) - Number(customersSeen.has(b.customer)) ||
+          newestFirst(a, b)
+      )[0];
+    drills[drill.key] = pick;
+    if (pick) see(pick);
+  }
+  return { briefing, drills };
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

@@ -5,10 +5,10 @@ import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import {
   briefingSignals,
-  drillSignal,
   filterSignals,
   loadFieldSignals,
   matchSignals,
+  planForPath,
   staleSignals,
   wordCount,
   type FieldSignal
@@ -27,7 +27,8 @@ const skillIds = new Set(curriculum.skills.map((skill) => skill.id));
 describe('field signal registry', () => {
   it('keeps every card short, sourced and unique', () => {
     expect(new Set(signals.map((signal) => signal.id)).size).toBe(signals.length);
-    expect(new Set(signals.map((signal) => signal.source.url)).size).toBe(signals.length);
+    // One page can name several customers (a vendor's roundup), but never the same customer twice.
+    expect(new Set(signals.map((signal) => `${signal.source.url} ${signal.customer}`)).size).toBe(signals.length);
     for (const signal of signals) {
       expect(wordCount(signal.headline), signal.id).toBeLessThanOrEqual(12);
       expect(signal.headline, signal.id).not.toMatch(/[—–]/);
@@ -69,25 +70,25 @@ describe('field signal matching', () => {
     expect(matches.every((signal) => signal.cluster === 'vertical_agents')).toBe(true);
   });
 
-  it('gives every briefing and every drill on all 30 paths a signal, without repeating the briefing', () => {
+  it('gives every briefing and all 12 drills on all 30 paths their own card: none repeats on a path', () => {
     for (const clusterId of CLUSTER_IDS) {
       for (const verticalId of VERTICAL_IDS) {
-        const briefing = briefingSignals(signals, clusterId, verticalId);
-        expect(briefing.length, `${clusterId} x ${verticalId} briefing`).toBeGreaterThan(0);
-        const shown = briefing.map((signal) => signal.id);
-        for (const tier of TIERS) {
-          curriculum.rubrics[tier].drills.forEach((drill) => {
-            const signal = drillSignal(signals, { clusterId, verticalId, skills: drill.practices_skills, exclude: shown });
-            expect(signal, `${clusterId} x ${verticalId} tier ${tier} ${drill.id}`).toBeDefined();
-            expect(signal!.cluster).toBe(clusterId);
-          });
-        }
+        const where = `${clusterId} x ${verticalId}`;
+        const plan = planForPath(signals, curriculum, { clusterId, verticalId });
+        expect(plan.briefing.length, `${where} briefing`).toBeGreaterThan(0);
+        const drillCards = TIERS.flatMap((tier) => curriculum.rubrics[tier].drills.map((_, index) => plan.drills[`${tier}-d${index + 1}`]));
+        expect(drillCards.every(Boolean), `${where} every drill has a card`).toBe(true);
+        const ids = [...plan.briefing, ...drillCards].map((signal) => signal!.id);
+        expect(new Set(ids).size, `${where} no repeats`).toBe(ids.length);
+        expect(drillCards.every((signal) => signal!.cluster === clusterId)).toBe(true);
+        // Breadth: a path rotates across companies, not one vendor's story on loop.
+        expect(new Set(drillCards.map((signal) => signal!.vendor)).size, `${where} vendors`).toBeGreaterThanOrEqual(3);
       }
     }
   });
 
   it('searches customer, vendor and headline, and filters by layer and vertical', () => {
-    expect(filterSignals(signals, { clusterId: 'all', verticalId: 'all', query: 'itaú' }).map((signal) => signal.id)).toEqual(['itau-devin']);
+    expect(filterSignals(signals, { clusterId: 'all', verticalId: 'all', query: 'itaú' }).map((signal) => signal.id)).toContain('itau-devin');
     expect(filterSignals(signals, { clusterId: 'all', verticalId: 'all', query: 'pinecone' }).every((signal) => signal.vendor === 'Pinecone')).toBe(true);
     expect(filterSignals(signals, { clusterId: 'agentic_harness', verticalId: 'healthcare' }).every((signal) => signal.cluster === 'agentic_harness' && signal.vertical === 'healthcare')).toBe(true);
     expect(filterSignals(signals, { clusterId: 'all', verticalId: 'all' })).toHaveLength(signals.length);

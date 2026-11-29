@@ -7,12 +7,12 @@
   "archetypal_vendors": [
     "Factory AI",
     "Cognition (Devin)",
-    "Sierra"
+    "Wonderful"
   ],
   "card_vendors": [
     "Cognition",
     "Factory AI",
-    "Sierra"
+    "Wonderful"
   ],
   "pricing_unit": {
     "model": "Outcome-based pricing per resolution, with action credits or flex credits",
@@ -48,7 +48,7 @@
     "value_messaging"
   ],
   "market_map": {
-    "competition": "Factory AI ships agents into your own VPC with bring-your-own keys, while Cognition runs Devin as a hosted service, and Sierra owns a single function end to end."
+    "competition": "Factory AI ships agents into your own VPC with bring-your-own keys, while Cognition runs Devin as a hosted service, and Wonderful embeds teams to run customer-facing agents end to end."
   },
   "lesson": {
     "cards": [
