@@ -442,7 +442,9 @@ export const interruptSchema = z.object({
   replies: moveKindRecord(nonEmpty),
   heard: moveKindRecord(nonEmpty),
   /** One line on why the elite move holds the deal. */
-  why: nonEmpty
+  why: nonEmpty,
+  /** The named failure mode behind each wrong move (curriculum/failure_modes.json). */
+  failures: z.object({ weak: skillIdSchema, trap: skillIdSchema })
 });
 export type Interrupt = z.infer<typeof interruptSchema>;
 

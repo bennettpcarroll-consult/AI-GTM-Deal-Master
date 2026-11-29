@@ -818,7 +818,8 @@ function chooseInterruptMove(rc: RoomContext, interrupt: Interrupt, rs: RoomStat
     risk: clamp(rs.mood.risk + effect.risk),
     urgency: clamp(rs.mood.urgency + effect.urgency)
   };
-  const pick: Pick = { beatId: beat.id, beatKind: 'interrupt', skillId: null, signal: null, kind: move.kind, text: move.text, elite: interrupt.moves.elite, prompt: interrupt.line };
+  const failure = move.kind === 'elite' ? undefined : interrupt.failures[move.kind];
+  const pick: Pick = { beatId: beat.id, beatKind: 'interrupt', skillId: null, signal: null, kind: move.kind, text: move.text, elite: interrupt.moves.elite, prompt: interrupt.line, ...(failure ? { failure } : {}) };
   let next: RoomState = { ...rs, sim, mood, picks: [...rs.picks, pick], interrupting: false, interrupted: true };
   if (mood.trust <= rules.mood.walkout_trust) {
     next = { ...next, walkedOut: true, sim: addBuyerTurn(next.sim, { speakerRole: interrupt.speaker, content: rules.walkout }) };
@@ -836,7 +837,8 @@ function chooseInterruptMove(rc: RoomContext, interrupt: Interrupt, rs: RoomStat
       trust: effect.trust >= 0 ? 'up' : 'down',
       reply: reply.content,
       posture: posture(next.mood, next.walkedOut),
-      heard: { by: interrupt.speaker, thought: interrupt.heard[move.kind] }
+      heard: { by: interrupt.speaker, thought: interrupt.heard[move.kind] },
+      ...(failure && rc.curriculum.failureModes[failure] ? { failure: rc.curriculum.failureModes[failure] } : {})
     }
   };
 }

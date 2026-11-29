@@ -1,4 +1,2945 @@
 {
   "id": "interrupts",
-  "paths": {}
+  "paths": {
+    "agentic_harness__banking_fsi": {
+      "1": {
+        "speaker": "Head of Engineering",
+        "line": "Jumping in. My engineers already log every agent run themselves. What does a harness add that we lack?",
+        "moves": {
+          "elite": "Good test. When an agent run goes wrong today, how long does it take your engineers to replay exactly what it did?",
+          "weak": "Home-built logging is a great start. A harness just makes it a bit more polished for the team.",
+          "trap": "Our harness replaces all of that in a day. Can I show you a demo of the replay view right now?"
+        },
+        "replies": {
+          "elite": "Days, honestly. Sometimes we never reconstruct it.",
+          "weak": "Polished is not worth a budget line.",
+          "trap": "I did not ask for a demo. I asked what we lack."
+        },
+        "heard": {
+          "elite": "They asked about our worst day, not our logging.",
+          "weak": "A bit more polished. So, not much.",
+          "trap": "A demo instead of an answer."
+        },
+        "why": "Find the gap in the home-built option by asking about its worst day.",
+        "failures": {
+          "weak": "generic_value",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CIO",
+        "line": "Our cloud provider bundles agent tracing for free now. Why would we pay you separately?",
+        "moves": {
+          "elite": "Worth a fair look. Does the bundled tracing meet your audit needs, and who on your side has checked that?",
+          "weak": "Bundled tools are usually quite basic, so most teams outgrow them within a year or so of going live.",
+          "trap": "We will price below the bundle for the first year if you sign now. Would that settle it for you?"
+        },
+        "replies": {
+          "elite": "Nobody has checked it against audit yet. I will get that answered.",
+          "weak": "Usually is not my situation.",
+          "trap": "Below free is not a business model I trust."
+        },
+        "heard": {
+          "elite": "They want the bundle tested against our audit needs.",
+          "weak": "They called the bundle basic. Every vendor does.",
+          "trap": "Pricing below free. Something is off."
+        },
+        "why": "Test a free bundle against the requirement that justifies paying.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "discount_before_value"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "Trace volume tripled when we added two agents. At ten more, what happens to our tracing bill?",
+        "moves": {
+          "elite": "Let's model it on your runs. How many steps does a typical run take, and would sampling routine runs keep it in budget?",
+          "weak": "Volume usually levels off once the agents stabilize, so ten more probably will not triple it again.",
+          "trap": "We can cap your bill at today's price for unlimited agents. Shall I write that into the renewal?"
+        },
+        "replies": {
+          "elite": "About thirty steps. Sampling routine runs would cut it a lot.",
+          "weak": "Probably is not a forecast.",
+          "trap": "Unlimited at today's price sounds like a trap in year two."
+        },
+        "heard": {
+          "elite": "They want to model it, and they offered sampling.",
+          "weak": "Probably will not triple. That is a guess.",
+          "trap": "Unlimited now, a bill shock later."
+        },
+        "why": "Forecast from runs and steps, and offer a lever that bends the cost.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "max_commit"
+        }
+      },
+      "4": {
+        "speaker": "Chief Audit Executive",
+        "line": "One condition before I sign. If an agent makes a bad call, I need the trace kept for seven years. Can you do that?",
+        "moves": {
+          "elite": "Let's be precise. Which agent decisions need seven years, and could routine runs keep a shorter retention to control cost?",
+          "weak": "Retention is configurable, so I am sure we can set something up that works for your team.",
+          "trap": "Seven years is no problem at all, and we can include it free. Could we sign today, then?"
+        },
+        "replies": {
+          "elite": "Only decisions that touch customers. Routine runs can drop after a year.",
+          "weak": "Sure is not a retention policy.",
+          "trap": "Free seven-year storage. I will need that in writing, and I doubt it."
+        },
+        "heard": {
+          "elite": "They split retention by risk. That I can approve.",
+          "weak": "Configurable, they are sure. Not specific.",
+          "trap": "Free, and sign today. Too easy."
+        },
+        "why": "Scope a retention demand by risk so it is compliant and affordable.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "over_promise"
+        }
+      }
+    },
+    "agentic_harness__consumer_brands": {
+      "1": {
+        "speaker": "Head of Engineering",
+        "line": "Jumping in. My engineers already log every agent run themselves. What does a harness add that we lack?",
+        "moves": {
+          "elite": "Good test. When an agent run goes wrong today, how long does it take your engineers to replay exactly what it did?",
+          "weak": "Home-built logging is a great start. A harness just makes it a bit more polished for the team.",
+          "trap": "Our harness replaces all of that in a day. Can I show you a demo of the replay view right now?"
+        },
+        "replies": {
+          "elite": "Days, honestly. Sometimes we never reconstruct it.",
+          "weak": "Polished is not worth a budget line.",
+          "trap": "I did not ask for a demo. I asked what we lack."
+        },
+        "heard": {
+          "elite": "They asked about our worst day, not our logging.",
+          "weak": "A bit more polished. So, not much.",
+          "trap": "A demo instead of an answer."
+        },
+        "why": "Find the gap in the home-built option by asking about its worst day.",
+        "failures": {
+          "weak": "generic_value",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CIO",
+        "line": "Our cloud provider bundles agent tracing for free now. Why would we pay you separately?",
+        "moves": {
+          "elite": "Worth a fair look. Does the bundled tracing meet your audit needs, and who on your side has checked that?",
+          "weak": "Bundled tools are usually quite basic, so most teams outgrow them within a year or so of going live.",
+          "trap": "We will price below the bundle for the first year if you sign now. Would that settle it for you?"
+        },
+        "replies": {
+          "elite": "Nobody has checked it against audit yet. I will get that answered.",
+          "weak": "Usually is not my situation.",
+          "trap": "Below free is not a business model I trust."
+        },
+        "heard": {
+          "elite": "They want the bundle tested against our audit needs.",
+          "weak": "They called the bundle basic. Every vendor does.",
+          "trap": "Pricing below free. Something is off."
+        },
+        "why": "Test a free bundle against the requirement that justifies paying.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "discount_before_value"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "Trace volume tripled when we added two agents. At ten more, what happens to our tracing bill?",
+        "moves": {
+          "elite": "Let's model it on your runs. How many steps does a typical run take, and would sampling routine runs keep it in budget?",
+          "weak": "Volume usually levels off once the agents stabilize, so ten more probably will not triple it again.",
+          "trap": "We can cap your bill at today's price for unlimited agents. Shall I write that into the renewal?"
+        },
+        "replies": {
+          "elite": "About thirty steps. Sampling routine runs would cut it a lot.",
+          "weak": "Probably is not a forecast.",
+          "trap": "Unlimited at today's price sounds like a trap in year two."
+        },
+        "heard": {
+          "elite": "They want to model it, and they offered sampling.",
+          "weak": "Probably will not triple. That is a guess.",
+          "trap": "Unlimited now, a bill shock later."
+        },
+        "why": "Forecast from runs and steps, and offer a lever that bends the cost.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "max_commit"
+        }
+      },
+      "4": {
+        "speaker": "Chief Audit Executive",
+        "line": "One condition before I sign. If an agent makes a bad call, I need the trace kept for seven years. Can you do that?",
+        "moves": {
+          "elite": "Let's be precise. Which agent decisions need seven years, and could routine runs keep a shorter retention to control cost?",
+          "weak": "Retention is configurable, so I am sure we can set something up that works for your team.",
+          "trap": "Seven years is no problem at all, and we can include it free. Could we sign today, then?"
+        },
+        "replies": {
+          "elite": "Only decisions that touch customers. Routine runs can drop after a year.",
+          "weak": "Sure is not a retention policy.",
+          "trap": "Free seven-year storage. I will need that in writing, and I doubt it."
+        },
+        "heard": {
+          "elite": "They split retention by risk. That I can approve.",
+          "weak": "Configurable, they are sure. Not specific.",
+          "trap": "Free, and sign today. Too easy."
+        },
+        "why": "Scope a retention demand by risk so it is compliant and affordable.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "over_promise"
+        }
+      }
+    },
+    "agentic_harness__healthcare": {
+      "1": {
+        "speaker": "Head of Engineering",
+        "line": "Jumping in. My engineers already log every agent run themselves. What does a harness add that we lack?",
+        "moves": {
+          "elite": "Good test. When an agent run goes wrong today, how long does it take your engineers to replay exactly what it did?",
+          "weak": "Home-built logging is a great start. A harness just makes it a bit more polished for the team.",
+          "trap": "Our harness replaces all of that in a day. Can I show you a demo of the replay view right now?"
+        },
+        "replies": {
+          "elite": "Days, honestly. Sometimes we never reconstruct it.",
+          "weak": "Polished is not worth a budget line.",
+          "trap": "I did not ask for a demo. I asked what we lack."
+        },
+        "heard": {
+          "elite": "They asked about our worst day, not our logging.",
+          "weak": "A bit more polished. So, not much.",
+          "trap": "A demo instead of an answer."
+        },
+        "why": "Find the gap in the home-built option by asking about its worst day.",
+        "failures": {
+          "weak": "generic_value",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CIO",
+        "line": "Our cloud provider bundles agent tracing for free now. Why would we pay you separately?",
+        "moves": {
+          "elite": "Worth a fair look. Does the bundled tracing meet your audit needs, and who on your side has checked that?",
+          "weak": "Bundled tools are usually quite basic, so most teams outgrow them within a year or so of going live.",
+          "trap": "We will price below the bundle for the first year if you sign now. Would that settle it for you?"
+        },
+        "replies": {
+          "elite": "Nobody has checked it against audit yet. I will get that answered.",
+          "weak": "Usually is not my situation.",
+          "trap": "Below free is not a business model I trust."
+        },
+        "heard": {
+          "elite": "They want the bundle tested against our audit needs.",
+          "weak": "They called the bundle basic. Every vendor does.",
+          "trap": "Pricing below free. Something is off."
+        },
+        "why": "Test a free bundle against the requirement that justifies paying.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "discount_before_value"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "Trace volume tripled when we added two agents. At ten more, what happens to our tracing bill?",
+        "moves": {
+          "elite": "Let's model it on your runs. How many steps does a typical run take, and would sampling routine runs keep it in budget?",
+          "weak": "Volume usually levels off once the agents stabilize, so ten more probably will not triple it again.",
+          "trap": "We can cap your bill at today's price for unlimited agents. Shall I write that into the renewal?"
+        },
+        "replies": {
+          "elite": "About thirty steps. Sampling routine runs would cut it a lot.",
+          "weak": "Probably is not a forecast.",
+          "trap": "Unlimited at today's price sounds like a trap in year two."
+        },
+        "heard": {
+          "elite": "They want to model it, and they offered sampling.",
+          "weak": "Probably will not triple. That is a guess.",
+          "trap": "Unlimited now, a bill shock later."
+        },
+        "why": "Forecast from runs and steps, and offer a lever that bends the cost.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "max_commit"
+        }
+      },
+      "4": {
+        "speaker": "Chief Audit Executive",
+        "line": "One condition before I sign. If an agent makes a bad call, I need the trace kept for seven years. Can you do that?",
+        "moves": {
+          "elite": "Let's be precise. Which agent decisions need seven years, and could routine runs keep a shorter retention to control cost?",
+          "weak": "Retention is configurable, so I am sure we can set something up that works for your team.",
+          "trap": "Seven years is no problem at all, and we can include it free. Could we sign today, then?"
+        },
+        "replies": {
+          "elite": "Only decisions that touch customers. Routine runs can drop after a year.",
+          "weak": "Sure is not a retention policy.",
+          "trap": "Free seven-year storage. I will need that in writing, and I doubt it."
+        },
+        "heard": {
+          "elite": "They split retention by risk. That I can approve.",
+          "weak": "Configurable, they are sure. Not specific.",
+          "trap": "Free, and sign today. Too easy."
+        },
+        "why": "Scope a retention demand by risk so it is compliant and affordable.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "over_promise"
+        }
+      }
+    },
+    "agentic_harness__insurance": {
+      "1": {
+        "speaker": "Head of Engineering",
+        "line": "Jumping in. My engineers already log every agent run themselves. What does a harness add that we lack?",
+        "moves": {
+          "elite": "Good test. When an agent run goes wrong today, how long does it take your engineers to replay exactly what it did?",
+          "weak": "Home-built logging is a great start. A harness just makes it a bit more polished for the team.",
+          "trap": "Our harness replaces all of that in a day. Can I show you a demo of the replay view right now?"
+        },
+        "replies": {
+          "elite": "Days, honestly. Sometimes we never reconstruct it.",
+          "weak": "Polished is not worth a budget line.",
+          "trap": "I did not ask for a demo. I asked what we lack."
+        },
+        "heard": {
+          "elite": "They asked about our worst day, not our logging.",
+          "weak": "A bit more polished. So, not much.",
+          "trap": "A demo instead of an answer."
+        },
+        "why": "Find the gap in the home-built option by asking about its worst day.",
+        "failures": {
+          "weak": "generic_value",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CIO",
+        "line": "Our cloud provider bundles agent tracing for free now. Why would we pay you separately?",
+        "moves": {
+          "elite": "Worth a fair look. Does the bundled tracing meet your audit needs, and who on your side has checked that?",
+          "weak": "Bundled tools are usually quite basic, so most teams outgrow them within a year or so of going live.",
+          "trap": "We will price below the bundle for the first year if you sign now. Would that settle it for you?"
+        },
+        "replies": {
+          "elite": "Nobody has checked it against audit yet. I will get that answered.",
+          "weak": "Usually is not my situation.",
+          "trap": "Below free is not a business model I trust."
+        },
+        "heard": {
+          "elite": "They want the bundle tested against our audit needs.",
+          "weak": "They called the bundle basic. Every vendor does.",
+          "trap": "Pricing below free. Something is off."
+        },
+        "why": "Test a free bundle against the requirement that justifies paying.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "discount_before_value"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "Trace volume tripled when we added two agents. At ten more, what happens to our tracing bill?",
+        "moves": {
+          "elite": "Let's model it on your runs. How many steps does a typical run take, and would sampling routine runs keep it in budget?",
+          "weak": "Volume usually levels off once the agents stabilize, so ten more probably will not triple it again.",
+          "trap": "We can cap your bill at today's price for unlimited agents. Shall I write that into the renewal?"
+        },
+        "replies": {
+          "elite": "About thirty steps. Sampling routine runs would cut it a lot.",
+          "weak": "Probably is not a forecast.",
+          "trap": "Unlimited at today's price sounds like a trap in year two."
+        },
+        "heard": {
+          "elite": "They want to model it, and they offered sampling.",
+          "weak": "Probably will not triple. That is a guess.",
+          "trap": "Unlimited now, a bill shock later."
+        },
+        "why": "Forecast from runs and steps, and offer a lever that bends the cost.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "max_commit"
+        }
+      },
+      "4": {
+        "speaker": "Chief Audit Executive",
+        "line": "One condition before I sign. If an agent makes a bad call, I need the trace kept for seven years. Can you do that?",
+        "moves": {
+          "elite": "Let's be precise. Which agent decisions need seven years, and could routine runs keep a shorter retention to control cost?",
+          "weak": "Retention is configurable, so I am sure we can set something up that works for your team.",
+          "trap": "Seven years is no problem at all, and we can include it free. Could we sign today, then?"
+        },
+        "replies": {
+          "elite": "Only decisions that touch customers. Routine runs can drop after a year.",
+          "weak": "Sure is not a retention policy.",
+          "trap": "Free seven-year storage. I will need that in writing, and I doubt it."
+        },
+        "heard": {
+          "elite": "They split retention by risk. That I can approve.",
+          "weak": "Configurable, they are sure. Not specific.",
+          "trap": "Free, and sign today. Too easy."
+        },
+        "why": "Scope a retention demand by risk so it is compliant and affordable.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "over_promise"
+        }
+      }
+    },
+    "agentic_harness__law_firms": {
+      "1": {
+        "speaker": "Head of Engineering",
+        "line": "Jumping in. My engineers already log every agent run themselves. What does a harness add that we lack?",
+        "moves": {
+          "elite": "Good test. When an agent run goes wrong today, how long does it take your engineers to replay exactly what it did?",
+          "weak": "Home-built logging is a great start. A harness just makes it a bit more polished for the team.",
+          "trap": "Our harness replaces all of that in a day. Can I show you a demo of the replay view right now?"
+        },
+        "replies": {
+          "elite": "Days, honestly. Sometimes we never reconstruct it.",
+          "weak": "Polished is not worth a budget line.",
+          "trap": "I did not ask for a demo. I asked what we lack."
+        },
+        "heard": {
+          "elite": "They asked about our worst day, not our logging.",
+          "weak": "A bit more polished. So, not much.",
+          "trap": "A demo instead of an answer."
+        },
+        "why": "Find the gap in the home-built option by asking about its worst day.",
+        "failures": {
+          "weak": "generic_value",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CIO",
+        "line": "Our cloud provider bundles agent tracing for free now. Why would we pay you separately?",
+        "moves": {
+          "elite": "Worth a fair look. Does the bundled tracing meet your audit needs, and who on your side has checked that?",
+          "weak": "Bundled tools are usually quite basic, so most teams outgrow them within a year or so of going live.",
+          "trap": "We will price below the bundle for the first year if you sign now. Would that settle it for you?"
+        },
+        "replies": {
+          "elite": "Nobody has checked it against audit yet. I will get that answered.",
+          "weak": "Usually is not my situation.",
+          "trap": "Below free is not a business model I trust."
+        },
+        "heard": {
+          "elite": "They want the bundle tested against our audit needs.",
+          "weak": "They called the bundle basic. Every vendor does.",
+          "trap": "Pricing below free. Something is off."
+        },
+        "why": "Test a free bundle against the requirement that justifies paying.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "discount_before_value"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "Trace volume tripled when we added two agents. At ten more, what happens to our tracing bill?",
+        "moves": {
+          "elite": "Let's model it on your runs. How many steps does a typical run take, and would sampling routine runs keep it in budget?",
+          "weak": "Volume usually levels off once the agents stabilize, so ten more probably will not triple it again.",
+          "trap": "We can cap your bill at today's price for unlimited agents. Shall I write that into the renewal?"
+        },
+        "replies": {
+          "elite": "About thirty steps. Sampling routine runs would cut it a lot.",
+          "weak": "Probably is not a forecast.",
+          "trap": "Unlimited at today's price sounds like a trap in year two."
+        },
+        "heard": {
+          "elite": "They want to model it, and they offered sampling.",
+          "weak": "Probably will not triple. That is a guess.",
+          "trap": "Unlimited now, a bill shock later."
+        },
+        "why": "Forecast from runs and steps, and offer a lever that bends the cost.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "max_commit"
+        }
+      },
+      "4": {
+        "speaker": "Chief Audit Executive",
+        "line": "One condition before I sign. If an agent makes a bad call, I need the trace kept for seven years. Can you do that?",
+        "moves": {
+          "elite": "Let's be precise. Which agent decisions need seven years, and could routine runs keep a shorter retention to control cost?",
+          "weak": "Retention is configurable, so I am sure we can set something up that works for your team.",
+          "trap": "Seven years is no problem at all, and we can include it free. Could we sign today, then?"
+        },
+        "replies": {
+          "elite": "Only decisions that touch customers. Routine runs can drop after a year.",
+          "weak": "Sure is not a retention policy.",
+          "trap": "Free seven-year storage. I will need that in writing, and I doubt it."
+        },
+        "heard": {
+          "elite": "They split retention by risk. That I can approve.",
+          "weak": "Configurable, they are sure. Not specific.",
+          "trap": "Free, and sign today. Too easy."
+        },
+        "why": "Scope a retention demand by risk so it is compliant and affordable.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "over_promise"
+        }
+      }
+    },
+    "agentic_harness__software_tech": {
+      "1": {
+        "speaker": "Head of Engineering",
+        "line": "Jumping in. My engineers already log every agent run themselves. What does a harness add that we lack?",
+        "moves": {
+          "elite": "Good test. When an agent run goes wrong today, how long does it take your engineers to replay exactly what it did?",
+          "weak": "Home-built logging is a great start. A harness just makes it a bit more polished for the team.",
+          "trap": "Our harness replaces all of that in a day. Can I show you a demo of the replay view right now?"
+        },
+        "replies": {
+          "elite": "Days, honestly. Sometimes we never reconstruct it.",
+          "weak": "Polished is not worth a budget line.",
+          "trap": "I did not ask for a demo. I asked what we lack."
+        },
+        "heard": {
+          "elite": "They asked about our worst day, not our logging.",
+          "weak": "A bit more polished. So, not much.",
+          "trap": "A demo instead of an answer."
+        },
+        "why": "Find the gap in the home-built option by asking about its worst day.",
+        "failures": {
+          "weak": "generic_value",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CIO",
+        "line": "Our cloud provider bundles agent tracing for free now. Why would we pay you separately?",
+        "moves": {
+          "elite": "Worth a fair look. Does the bundled tracing meet your audit needs, and who on your side has checked that?",
+          "weak": "Bundled tools are usually quite basic, so most teams outgrow them within a year or so of going live.",
+          "trap": "We will price below the bundle for the first year if you sign now. Would that settle it for you?"
+        },
+        "replies": {
+          "elite": "Nobody has checked it against audit yet. I will get that answered.",
+          "weak": "Usually is not my situation.",
+          "trap": "Below free is not a business model I trust."
+        },
+        "heard": {
+          "elite": "They want the bundle tested against our audit needs.",
+          "weak": "They called the bundle basic. Every vendor does.",
+          "trap": "Pricing below free. Something is off."
+        },
+        "why": "Test a free bundle against the requirement that justifies paying.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "discount_before_value"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "Trace volume tripled when we added two agents. At ten more, what happens to our tracing bill?",
+        "moves": {
+          "elite": "Let's model it on your runs. How many steps does a typical run take, and would sampling routine runs keep it in budget?",
+          "weak": "Volume usually levels off once the agents stabilize, so ten more probably will not triple it again.",
+          "trap": "We can cap your bill at today's price for unlimited agents. Shall I write that into the renewal?"
+        },
+        "replies": {
+          "elite": "About thirty steps. Sampling routine runs would cut it a lot.",
+          "weak": "Probably is not a forecast.",
+          "trap": "Unlimited at today's price sounds like a trap in year two."
+        },
+        "heard": {
+          "elite": "They want to model it, and they offered sampling.",
+          "weak": "Probably will not triple. That is a guess.",
+          "trap": "Unlimited now, a bill shock later."
+        },
+        "why": "Forecast from runs and steps, and offer a lever that bends the cost.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "max_commit"
+        }
+      },
+      "4": {
+        "speaker": "Chief Audit Executive",
+        "line": "One condition before I sign. If an agent makes a bad call, I need the trace kept for seven years. Can you do that?",
+        "moves": {
+          "elite": "Let's be precise. Which agent decisions need seven years, and could routine runs keep a shorter retention to control cost?",
+          "weak": "Retention is configurable, so I am sure we can set something up that works for your team.",
+          "trap": "Seven years is no problem at all, and we can include it free. Could we sign today, then?"
+        },
+        "replies": {
+          "elite": "Only decisions that touch customers. Routine runs can drop after a year.",
+          "weak": "Sure is not a retention policy.",
+          "trap": "Free seven-year storage. I will need that in writing, and I doubt it."
+        },
+        "heard": {
+          "elite": "They split retention by risk. That I can approve.",
+          "weak": "Configurable, they are sure. Not specific.",
+          "trap": "Free, and sign today. Too easy."
+        },
+        "why": "Scope a retention demand by risk so it is compliant and affordable.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "over_promise"
+        }
+      }
+    },
+    "compute_infra__banking_fsi": {
+      "1": {
+        "speaker": "VP Cloud Engineering",
+        "line": "Sorry to cut in. Our cloud team says they can reserve GPU capacity for model validation and backtesting runs themselves next quarter. Why would we need you?",
+        "moves": {
+          "elite": "Fair challenge. What would your cloud team have to guarantee on capacity and timing, and what if next quarter slips?",
+          "weak": "That could work for a while. We would still love to stay close as a backup option for you, just in case.",
+          "trap": "Our reserved pricing beats anything your cloud team can get. Shall I send you a quote for next quarter today?"
+        },
+        "replies": {
+          "elite": "They cannot guarantee anything before the next budget cycle. If it slips, that lands on me.",
+          "weak": "A backup vendor is not something I fund.",
+          "trap": "I did not ask for a quote. I asked why we need you."
+        },
+        "heard": {
+          "elite": "They asked what our own team can actually promise.",
+          "weak": "They will settle for being the backup.",
+          "trap": "Straight to a quote. They did not answer me."
+        },
+        "why": "Test the alternative against what it must guarantee before you argue against it.",
+        "failures": {
+          "weak": "hand_over_control",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CFO",
+        "line": "I just saw the forecast. If spend on model validation and backtesting runs doubles next year, this stops being a rounding error. What protects us?",
+        "moves": {
+          "elite": "Which number would you need capped, the monthly spend or the cost per run, before you would let it scale?",
+          "weak": "Usage tends to settle once teams get used to it, so the forecast is probably on the high side.",
+          "trap": "We can lock a two-year rate today, so any growth in spend stays at this year's price for you. Shall we?"
+        },
+        "replies": {
+          "elite": "Cost per run. If that holds, I can defend the total growing.",
+          "weak": "Probably is not a control. I need something I can enforce.",
+          "trap": "A locked rate on volume we cannot forecast is a bet, not protection."
+        },
+        "heard": {
+          "elite": "They asked which cost I actually have to defend.",
+          "weak": "They are guessing our usage will settle.",
+          "trap": "They want a two-year lock before the facts."
+        },
+        "why": "Find the one number finance must control, then design the deal around it.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "max_commit"
+        }
+      },
+      "3": {
+        "speaker": "VP Finance",
+        "line": "Last month's GPU bill came in 40 percent over plan. Before anything expands, I need to know what drove it.",
+        "moves": {
+          "elite": "Let's find it together. Which jobs drove the spike, and would a per-team budget alert have caught it in the first week?",
+          "weak": "I will ask our team to look into the bill and come back to you with an explanation next week.",
+          "trap": "We can credit back part of last month so the bill lands on plan. Shall we move on to the expansion?"
+        },
+        "replies": {
+          "elite": "Two teams reran jobs nobody had capped. An alert in week one would have stopped it.",
+          "weak": "Next week, the expansion vote has already happened.",
+          "trap": "Credits hide the problem. I need to know what drove it."
+        },
+        "heard": {
+          "elite": "They want the cause and a guardrail, not an excuse.",
+          "weak": "They will look into it. So, nothing yet.",
+          "trap": "Credits, to make the problem disappear before the vote."
+        },
+        "why": "Diagnose a bill shock and add a guardrail before you ask for more spend.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "I have read the order form. There is no exit clause if your capacity falls short. I will not sign it like that.",
+        "moves": {
+          "elite": "That is fair. What exit terms would you need if capacity falls short, and can we draft them with your team this week?",
+          "weak": "Capacity shortfalls are very rare for us, so in practice that clause has never been needed by a customer.",
+          "trap": "Could we sign as it stands and add an exit side letter after, so the order still lands this quarter?"
+        },
+        "replies": {
+          "elite": "Ninety days to exit, with credits if capacity misses two months running. Send your draft by Friday.",
+          "weak": "Rare is not a contract term.",
+          "trap": "A side letter after signature is the clause I asked for, only weaker."
+        },
+        "heard": {
+          "elite": "They asked for my terms and offered a date.",
+          "weak": "Rare, so they will not write it down.",
+          "trap": "Sign now, fix later. That is how we get burned."
+        },
+        "why": "Treat a late redline as a term to draft, not an obstacle to route around.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "sequential_paper"
+        }
+      }
+    },
+    "compute_infra__consumer_brands": {
+      "1": {
+        "speaker": "VP Cloud Engineering",
+        "line": "Sorry to cut in. Our cloud team says they can reserve GPU capacity for product recommendation inference themselves next quarter. Why would we need you?",
+        "moves": {
+          "elite": "Fair challenge. What would your cloud team have to guarantee on capacity and timing, and what if next quarter slips?",
+          "weak": "That could work for a while. We would still love to stay close as a backup option for you, just in case.",
+          "trap": "Our reserved pricing beats anything your cloud team can get. Shall I send you a quote for next quarter today?"
+        },
+        "replies": {
+          "elite": "They cannot guarantee anything before the next budget cycle. If it slips, that lands on me.",
+          "weak": "A backup vendor is not something I fund.",
+          "trap": "I did not ask for a quote. I asked why we need you."
+        },
+        "heard": {
+          "elite": "They asked what our own team can actually promise.",
+          "weak": "They will settle for being the backup.",
+          "trap": "Straight to a quote. They did not answer me."
+        },
+        "why": "Test the alternative against what it must guarantee before you argue against it.",
+        "failures": {
+          "weak": "hand_over_control",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CFO",
+        "line": "I just saw the forecast. If spend on product recommendation inference doubles next year, this stops being a rounding error. What protects us?",
+        "moves": {
+          "elite": "Which number would you need capped, the monthly spend or the cost per run, before you would let it scale?",
+          "weak": "Usage tends to settle once teams get used to it, so the forecast is probably on the high side.",
+          "trap": "We can lock a two-year rate today, so any growth in spend stays at this year's price for you. Shall we?"
+        },
+        "replies": {
+          "elite": "Cost per run. If that holds, I can defend the total growing.",
+          "weak": "Probably is not a control. I need something I can enforce.",
+          "trap": "A locked rate on volume we cannot forecast is a bet, not protection."
+        },
+        "heard": {
+          "elite": "They asked which cost I actually have to defend.",
+          "weak": "They are guessing our usage will settle.",
+          "trap": "They want a two-year lock before the facts."
+        },
+        "why": "Find the one number finance must control, then design the deal around it.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "max_commit"
+        }
+      },
+      "3": {
+        "speaker": "VP Finance",
+        "line": "Last month's GPU bill came in 40 percent over plan. Before anything expands, I need to know what drove it.",
+        "moves": {
+          "elite": "Let's find it together. Which jobs drove the spike, and would a per-team budget alert have caught it in the first week?",
+          "weak": "I will ask our team to look into the bill and come back to you with an explanation next week.",
+          "trap": "We can credit back part of last month so the bill lands on plan. Shall we move on to the expansion?"
+        },
+        "replies": {
+          "elite": "Two teams reran jobs nobody had capped. An alert in week one would have stopped it.",
+          "weak": "Next week, the expansion vote has already happened.",
+          "trap": "Credits hide the problem. I need to know what drove it."
+        },
+        "heard": {
+          "elite": "They want the cause and a guardrail, not an excuse.",
+          "weak": "They will look into it. So, nothing yet.",
+          "trap": "Credits, to make the problem disappear before the vote."
+        },
+        "why": "Diagnose a bill shock and add a guardrail before you ask for more spend.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "I have read the order form. There is no exit clause if your capacity falls short. I will not sign it like that.",
+        "moves": {
+          "elite": "That is fair. What exit terms would you need if capacity falls short, and can we draft them with your team this week?",
+          "weak": "Capacity shortfalls are very rare for us, so in practice that clause has never been needed by a customer.",
+          "trap": "Could we sign as it stands and add an exit side letter after, so the order still lands this quarter?"
+        },
+        "replies": {
+          "elite": "Ninety days to exit, with credits if capacity misses two months running. Send your draft by Friday.",
+          "weak": "Rare is not a contract term.",
+          "trap": "A side letter after signature is the clause I asked for, only weaker."
+        },
+        "heard": {
+          "elite": "They asked for my terms and offered a date.",
+          "weak": "Rare, so they will not write it down.",
+          "trap": "Sign now, fix later. That is how we get burned."
+        },
+        "why": "Treat a late redline as a term to draft, not an obstacle to route around.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "sequential_paper"
+        }
+      }
+    },
+    "compute_infra__healthcare": {
+      "1": {
+        "speaker": "VP Cloud Engineering",
+        "line": "Sorry to cut in. Our cloud team says they can reserve GPU capacity for radiology imaging inference themselves next quarter. Why would we need you?",
+        "moves": {
+          "elite": "Fair challenge. What would your cloud team have to guarantee on capacity and timing, and what if next quarter slips?",
+          "weak": "That could work for a while. We would still love to stay close as a backup option for you, just in case.",
+          "trap": "Our reserved pricing beats anything your cloud team can get. Shall I send you a quote for next quarter today?"
+        },
+        "replies": {
+          "elite": "They cannot guarantee anything before the next budget cycle. If it slips, that lands on me.",
+          "weak": "A backup vendor is not something I fund.",
+          "trap": "I did not ask for a quote. I asked why we need you."
+        },
+        "heard": {
+          "elite": "They asked what our own team can actually promise.",
+          "weak": "They will settle for being the backup.",
+          "trap": "Straight to a quote. They did not answer me."
+        },
+        "why": "Test the alternative against what it must guarantee before you argue against it.",
+        "failures": {
+          "weak": "hand_over_control",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CFO",
+        "line": "I just saw the forecast. If spend on radiology imaging inference doubles next year, this stops being a rounding error. What protects us?",
+        "moves": {
+          "elite": "Which number would you need capped, the monthly spend or the cost per run, before you would let it scale?",
+          "weak": "Usage tends to settle once teams get used to it, so the forecast is probably on the high side.",
+          "trap": "We can lock a two-year rate today, so any growth in spend stays at this year's price for you. Shall we?"
+        },
+        "replies": {
+          "elite": "Cost per run. If that holds, I can defend the total growing.",
+          "weak": "Probably is not a control. I need something I can enforce.",
+          "trap": "A locked rate on volume we cannot forecast is a bet, not protection."
+        },
+        "heard": {
+          "elite": "They asked which cost I actually have to defend.",
+          "weak": "They are guessing our usage will settle.",
+          "trap": "They want a two-year lock before the facts."
+        },
+        "why": "Find the one number finance must control, then design the deal around it.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "max_commit"
+        }
+      },
+      "3": {
+        "speaker": "VP Finance",
+        "line": "Last month's GPU bill came in 40 percent over plan. Before anything expands, I need to know what drove it.",
+        "moves": {
+          "elite": "Let's find it together. Which jobs drove the spike, and would a per-team budget alert have caught it in the first week?",
+          "weak": "I will ask our team to look into the bill and come back to you with an explanation next week.",
+          "trap": "We can credit back part of last month so the bill lands on plan. Shall we move on to the expansion?"
+        },
+        "replies": {
+          "elite": "Two teams reran jobs nobody had capped. An alert in week one would have stopped it.",
+          "weak": "Next week, the expansion vote has already happened.",
+          "trap": "Credits hide the problem. I need to know what drove it."
+        },
+        "heard": {
+          "elite": "They want the cause and a guardrail, not an excuse.",
+          "weak": "They will look into it. So, nothing yet.",
+          "trap": "Credits, to make the problem disappear before the vote."
+        },
+        "why": "Diagnose a bill shock and add a guardrail before you ask for more spend.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "I have read the order form. There is no exit clause if your capacity falls short. I will not sign it like that.",
+        "moves": {
+          "elite": "That is fair. What exit terms would you need if capacity falls short, and can we draft them with your team this week?",
+          "weak": "Capacity shortfalls are very rare for us, so in practice that clause has never been needed by a customer.",
+          "trap": "Could we sign as it stands and add an exit side letter after, so the order still lands this quarter?"
+        },
+        "replies": {
+          "elite": "Ninety days to exit, with credits if capacity misses two months running. Send your draft by Friday.",
+          "weak": "Rare is not a contract term.",
+          "trap": "A side letter after signature is the clause I asked for, only weaker."
+        },
+        "heard": {
+          "elite": "They asked for my terms and offered a date.",
+          "weak": "Rare, so they will not write it down.",
+          "trap": "Sign now, fix later. That is how we get burned."
+        },
+        "why": "Treat a late redline as a term to draft, not an obstacle to route around.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "sequential_paper"
+        }
+      }
+    },
+    "compute_infra__insurance": {
+      "1": {
+        "speaker": "VP Cloud Engineering",
+        "line": "Sorry to cut in. Our cloud team says they can reserve GPU capacity for catastrophe model runs themselves next quarter. Why would we need you?",
+        "moves": {
+          "elite": "Fair challenge. What would your cloud team have to guarantee on capacity and timing, and what if next quarter slips?",
+          "weak": "That could work for a while. We would still love to stay close as a backup option for you, just in case.",
+          "trap": "Our reserved pricing beats anything your cloud team can get. Shall I send you a quote for next quarter today?"
+        },
+        "replies": {
+          "elite": "They cannot guarantee anything before the next budget cycle. If it slips, that lands on me.",
+          "weak": "A backup vendor is not something I fund.",
+          "trap": "I did not ask for a quote. I asked why we need you."
+        },
+        "heard": {
+          "elite": "They asked what our own team can actually promise.",
+          "weak": "They will settle for being the backup.",
+          "trap": "Straight to a quote. They did not answer me."
+        },
+        "why": "Test the alternative against what it must guarantee before you argue against it.",
+        "failures": {
+          "weak": "hand_over_control",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CFO",
+        "line": "I just saw the forecast. If spend on catastrophe model runs doubles next year, this stops being a rounding error. What protects us?",
+        "moves": {
+          "elite": "Which number would you need capped, the monthly spend or the cost per run, before you would let it scale?",
+          "weak": "Usage tends to settle once teams get used to it, so the forecast is probably on the high side.",
+          "trap": "We can lock a two-year rate today, so any growth in spend stays at this year's price for you. Shall we?"
+        },
+        "replies": {
+          "elite": "Cost per run. If that holds, I can defend the total growing.",
+          "weak": "Probably is not a control. I need something I can enforce.",
+          "trap": "A locked rate on volume we cannot forecast is a bet, not protection."
+        },
+        "heard": {
+          "elite": "They asked which cost I actually have to defend.",
+          "weak": "They are guessing our usage will settle.",
+          "trap": "They want a two-year lock before the facts."
+        },
+        "why": "Find the one number finance must control, then design the deal around it.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "max_commit"
+        }
+      },
+      "3": {
+        "speaker": "VP Finance",
+        "line": "Last month's GPU bill came in 40 percent over plan. Before anything expands, I need to know what drove it.",
+        "moves": {
+          "elite": "Let's find it together. Which jobs drove the spike, and would a per-team budget alert have caught it in the first week?",
+          "weak": "I will ask our team to look into the bill and come back to you with an explanation next week.",
+          "trap": "We can credit back part of last month so the bill lands on plan. Shall we move on to the expansion?"
+        },
+        "replies": {
+          "elite": "Two teams reran jobs nobody had capped. An alert in week one would have stopped it.",
+          "weak": "Next week, the expansion vote has already happened.",
+          "trap": "Credits hide the problem. I need to know what drove it."
+        },
+        "heard": {
+          "elite": "They want the cause and a guardrail, not an excuse.",
+          "weak": "They will look into it. So, nothing yet.",
+          "trap": "Credits, to make the problem disappear before the vote."
+        },
+        "why": "Diagnose a bill shock and add a guardrail before you ask for more spend.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "I have read the order form. There is no exit clause if your capacity falls short. I will not sign it like that.",
+        "moves": {
+          "elite": "That is fair. What exit terms would you need if capacity falls short, and can we draft them with your team this week?",
+          "weak": "Capacity shortfalls are very rare for us, so in practice that clause has never been needed by a customer.",
+          "trap": "Could we sign as it stands and add an exit side letter after, so the order still lands this quarter?"
+        },
+        "replies": {
+          "elite": "Ninety days to exit, with credits if capacity misses two months running. Send your draft by Friday.",
+          "weak": "Rare is not a contract term.",
+          "trap": "A side letter after signature is the clause I asked for, only weaker."
+        },
+        "heard": {
+          "elite": "They asked for my terms and offered a date.",
+          "weak": "Rare, so they will not write it down.",
+          "trap": "Sign now, fix later. That is how we get burned."
+        },
+        "why": "Treat a late redline as a term to draft, not an obstacle to route around.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "sequential_paper"
+        }
+      }
+    },
+    "compute_infra__law_firms": {
+      "1": {
+        "speaker": "VP Cloud Engineering",
+        "line": "Sorry to cut in. Our cloud team says they can reserve GPU capacity for e-discovery document review themselves next quarter. Why would we need you?",
+        "moves": {
+          "elite": "Fair challenge. What would your cloud team have to guarantee on capacity and timing, and what if next quarter slips?",
+          "weak": "That could work for a while. We would still love to stay close as a backup option for you, just in case.",
+          "trap": "Our reserved pricing beats anything your cloud team can get. Shall I send you a quote for next quarter today?"
+        },
+        "replies": {
+          "elite": "They cannot guarantee anything before the next budget cycle. If it slips, that lands on me.",
+          "weak": "A backup vendor is not something I fund.",
+          "trap": "I did not ask for a quote. I asked why we need you."
+        },
+        "heard": {
+          "elite": "They asked what our own team can actually promise.",
+          "weak": "They will settle for being the backup.",
+          "trap": "Straight to a quote. They did not answer me."
+        },
+        "why": "Test the alternative against what it must guarantee before you argue against it.",
+        "failures": {
+          "weak": "hand_over_control",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CFO",
+        "line": "I just saw the forecast. If spend on e-discovery document review doubles next year, this stops being a rounding error. What protects us?",
+        "moves": {
+          "elite": "Which number would you need capped, the monthly spend or the cost per run, before you would let it scale?",
+          "weak": "Usage tends to settle once teams get used to it, so the forecast is probably on the high side.",
+          "trap": "We can lock a two-year rate today, so any growth in spend stays at this year's price for you. Shall we?"
+        },
+        "replies": {
+          "elite": "Cost per run. If that holds, I can defend the total growing.",
+          "weak": "Probably is not a control. I need something I can enforce.",
+          "trap": "A locked rate on volume we cannot forecast is a bet, not protection."
+        },
+        "heard": {
+          "elite": "They asked which cost I actually have to defend.",
+          "weak": "They are guessing our usage will settle.",
+          "trap": "They want a two-year lock before the facts."
+        },
+        "why": "Find the one number finance must control, then design the deal around it.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "max_commit"
+        }
+      },
+      "3": {
+        "speaker": "VP Finance",
+        "line": "Last month's GPU bill came in 40 percent over plan. Before anything expands, I need to know what drove it.",
+        "moves": {
+          "elite": "Let's find it together. Which jobs drove the spike, and would a per-team budget alert have caught it in the first week?",
+          "weak": "I will ask our team to look into the bill and come back to you with an explanation next week.",
+          "trap": "We can credit back part of last month so the bill lands on plan. Shall we move on to the expansion?"
+        },
+        "replies": {
+          "elite": "Two teams reran jobs nobody had capped. An alert in week one would have stopped it.",
+          "weak": "Next week, the expansion vote has already happened.",
+          "trap": "Credits hide the problem. I need to know what drove it."
+        },
+        "heard": {
+          "elite": "They want the cause and a guardrail, not an excuse.",
+          "weak": "They will look into it. So, nothing yet.",
+          "trap": "Credits, to make the problem disappear before the vote."
+        },
+        "why": "Diagnose a bill shock and add a guardrail before you ask for more spend.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "I have read the order form. There is no exit clause if your capacity falls short. I will not sign it like that.",
+        "moves": {
+          "elite": "That is fair. What exit terms would you need if capacity falls short, and can we draft them with your team this week?",
+          "weak": "Capacity shortfalls are very rare for us, so in practice that clause has never been needed by a customer.",
+          "trap": "Could we sign as it stands and add an exit side letter after, so the order still lands this quarter?"
+        },
+        "replies": {
+          "elite": "Ninety days to exit, with credits if capacity misses two months running. Send your draft by Friday.",
+          "weak": "Rare is not a contract term.",
+          "trap": "A side letter after signature is the clause I asked for, only weaker."
+        },
+        "heard": {
+          "elite": "They asked for my terms and offered a date.",
+          "weak": "Rare, so they will not write it down.",
+          "trap": "Sign now, fix later. That is how we get burned."
+        },
+        "why": "Treat a late redline as a term to draft, not an obstacle to route around.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "sequential_paper"
+        }
+      }
+    },
+    "compute_infra__software_tech": {
+      "1": {
+        "speaker": "VP Cloud Engineering",
+        "line": "Sorry to cut in. Our cloud team says they can reserve GPU capacity for inference for AI features in the product themselves next quarter. Why would we need you?",
+        "moves": {
+          "elite": "Fair challenge. What would your cloud team have to guarantee on capacity and timing, and what if next quarter slips?",
+          "weak": "That could work for a while. We would still love to stay close as a backup option for you, just in case.",
+          "trap": "Our reserved pricing beats anything your cloud team can get. Shall I send you a quote for next quarter today?"
+        },
+        "replies": {
+          "elite": "They cannot guarantee anything before the next budget cycle. If it slips, that lands on me.",
+          "weak": "A backup vendor is not something I fund.",
+          "trap": "I did not ask for a quote. I asked why we need you."
+        },
+        "heard": {
+          "elite": "They asked what our own team can actually promise.",
+          "weak": "They will settle for being the backup.",
+          "trap": "Straight to a quote. They did not answer me."
+        },
+        "why": "Test the alternative against what it must guarantee before you argue against it.",
+        "failures": {
+          "weak": "hand_over_control",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CFO",
+        "line": "I just saw the forecast. If spend on inference for AI features in the product doubles next year, this stops being a rounding error. What protects us?",
+        "moves": {
+          "elite": "Which number would you need capped, the monthly spend or the cost per run, before you would let it scale?",
+          "weak": "Usage tends to settle once teams get used to it, so the forecast is probably on the high side.",
+          "trap": "We can lock a two-year rate today, so any growth in spend stays at this year's price for you. Shall we?"
+        },
+        "replies": {
+          "elite": "Cost per run. If that holds, I can defend the total growing.",
+          "weak": "Probably is not a control. I need something I can enforce.",
+          "trap": "A locked rate on volume we cannot forecast is a bet, not protection."
+        },
+        "heard": {
+          "elite": "They asked which cost I actually have to defend.",
+          "weak": "They are guessing our usage will settle.",
+          "trap": "They want a two-year lock before the facts."
+        },
+        "why": "Find the one number finance must control, then design the deal around it.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "max_commit"
+        }
+      },
+      "3": {
+        "speaker": "VP Finance",
+        "line": "Last month's GPU bill came in 40 percent over plan. Before anything expands, I need to know what drove it.",
+        "moves": {
+          "elite": "Let's find it together. Which jobs drove the spike, and would a per-team budget alert have caught it in the first week?",
+          "weak": "I will ask our team to look into the bill and come back to you with an explanation next week.",
+          "trap": "We can credit back part of last month so the bill lands on plan. Shall we move on to the expansion?"
+        },
+        "replies": {
+          "elite": "Two teams reran jobs nobody had capped. An alert in week one would have stopped it.",
+          "weak": "Next week, the expansion vote has already happened.",
+          "trap": "Credits hide the problem. I need to know what drove it."
+        },
+        "heard": {
+          "elite": "They want the cause and a guardrail, not an excuse.",
+          "weak": "They will look into it. So, nothing yet.",
+          "trap": "Credits, to make the problem disappear before the vote."
+        },
+        "why": "Diagnose a bill shock and add a guardrail before you ask for more spend.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "I have read the order form. There is no exit clause if your capacity falls short. I will not sign it like that.",
+        "moves": {
+          "elite": "That is fair. What exit terms would you need if capacity falls short, and can we draft them with your team this week?",
+          "weak": "Capacity shortfalls are very rare for us, so in practice that clause has never been needed by a customer.",
+          "trap": "Could we sign as it stands and add an exit side letter after, so the order still lands this quarter?"
+        },
+        "replies": {
+          "elite": "Ninety days to exit, with credits if capacity misses two months running. Send your draft by Friday.",
+          "weak": "Rare is not a contract term.",
+          "trap": "A side letter after signature is the clause I asked for, only weaker."
+        },
+        "heard": {
+          "elite": "They asked for my terms and offered a date.",
+          "weak": "Rare, so they will not write it down.",
+          "trap": "Sign now, fix later. That is how we get burned."
+        },
+        "why": "Treat a late redline as a term to draft, not an obstacle to route around.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "sequential_paper"
+        }
+      }
+    },
+    "data_context__banking_fsi": {
+      "1": {
+        "speaker": "Head of Data Engineering",
+        "line": "Sorry to jump in. Half the data behind KYC and AML investigation search still sits in systems your platform cannot read yet.",
+        "moves": {
+          "elite": "That matters. Which sources hold that half, and which of them would the work actually fail without on day one?",
+          "weak": "We have connectors for most systems, so I am sure we can cover the gaps as we go.",
+          "trap": "Then the fastest route is to copy everything into our platform first. Shall we scope that migration now?"
+        },
+        "replies": {
+          "elite": "Two of them really matter. The rest is nice to have.",
+          "weak": "Sure is not a plan for the two we cannot live without.",
+          "trap": "Copying everything is a year-long project, not a fast route."
+        },
+        "heard": {
+          "elite": "They want to know which gaps actually matter.",
+          "weak": "They will cover gaps as they go. Vague.",
+          "trap": "A migration pitch before they know the data."
+        },
+        "why": "Separate the data needed on day one from the data that can wait.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CIO",
+        "line": "Our warehouse vendor says they can cover KYC and AML investigation search in their next release. Why buy something new?",
+        "moves": {
+          "elite": "Worth checking. What date have they committed to, and would it meet your criteria on access controls?",
+          "weak": "Their roadmap tends to slip, so we would not rely on it if we were in your position right now.",
+          "trap": "We are cheaper than their add-on will be anyway. Shall I put a side-by-side quote together for you?"
+        },
+        "replies": {
+          "elite": "No date, and access controls were not mentioned. I will ask them.",
+          "weak": "You would say that about a competitor.",
+          "trap": "I asked why buy something new, not for a quote."
+        },
+        "heard": {
+          "elite": "They tested the roadmap against our criteria.",
+          "weak": "They are knocking the competitor. Predictable.",
+          "trap": "A quote, when I asked about need."
+        },
+        "why": "Test a roadmap promise against a date and the buyer's criteria.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "rate_card"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "Credits for KYC and AML investigation search ran out three weeks early. Finance wants to know if this will happen every quarter.",
+        "moves": {
+          "elite": "Let's check before we answer. Which queries burned the credits early, and would a monthly cap per team keep it inside plan?",
+          "weak": "Running out early shows strong adoption. Is that not exactly what you wanted from the rollout?",
+          "trap": "We can top up the credits now at a discount, so nobody notices the overrun this quarter."
+        },
+        "replies": {
+          "elite": "A few heavy queries from one team. A cap per team would keep it in plan.",
+          "weak": "Strong adoption that blows the budget is still a problem for me.",
+          "trap": "Nobody noticing is exactly what worries finance."
+        },
+        "heard": {
+          "elite": "They want the cause and a cap, not praise.",
+          "weak": "They framed an overrun as a win.",
+          "trap": "Hide the overrun with a discount. No."
+        },
+        "why": "Explain an overrun and propose a control before you sell more credits.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Privacy Officer",
+        "line": "Before anyone signs, I need to know where the indexed copies of our data live and who can delete them.",
+        "moves": {
+          "elite": "That should be in writing. Where would you need them hosted, and would a deletion clause with a 30-day deadline cover it?",
+          "weak": "Our standard security documentation covers that in detail, so I can send it across after the meeting.",
+          "trap": "It is all encrypted, so where it lives does not really matter. Could we sign today and confirm details later?"
+        },
+        "replies": {
+          "elite": "In our region, with deletion inside 30 days, written into the agreement. Then I sign off.",
+          "weak": "Documentation is not a commitment.",
+          "trap": "Where it lives is the whole question."
+        },
+        "heard": {
+          "elite": "They offered the clause I would have asked for.",
+          "weak": "Send documentation later. Still no answer.",
+          "trap": "Encrypted, so sign now. That is not an answer."
+        },
+        "why": "Turn a data question into a written term with a deadline.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "data_context__consumer_brands": {
+      "1": {
+        "speaker": "Head of Data Engineering",
+        "line": "Sorry to jump in. Half the data behind demand forecasting across sales and inventory data still sits in systems your platform cannot read yet.",
+        "moves": {
+          "elite": "That matters. Which sources hold that half, and which of them would the work actually fail without on day one?",
+          "weak": "We have connectors for most systems, so I am sure we can cover the gaps as we go.",
+          "trap": "Then the fastest route is to copy everything into our platform first. Shall we scope that migration now?"
+        },
+        "replies": {
+          "elite": "Two of them really matter. The rest is nice to have.",
+          "weak": "Sure is not a plan for the two we cannot live without.",
+          "trap": "Copying everything is a year-long project, not a fast route."
+        },
+        "heard": {
+          "elite": "They want to know which gaps actually matter.",
+          "weak": "They will cover gaps as they go. Vague.",
+          "trap": "A migration pitch before they know the data."
+        },
+        "why": "Separate the data needed on day one from the data that can wait.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CIO",
+        "line": "Our warehouse vendor says they can cover demand forecasting across sales and inventory data in their next release. Why buy something new?",
+        "moves": {
+          "elite": "Worth checking. What date have they committed to, and would it meet your criteria on access controls?",
+          "weak": "Their roadmap tends to slip, so we would not rely on it if we were in your position right now.",
+          "trap": "We are cheaper than their add-on will be anyway. Shall I put a side-by-side quote together for you?"
+        },
+        "replies": {
+          "elite": "No date, and access controls were not mentioned. I will ask them.",
+          "weak": "You would say that about a competitor.",
+          "trap": "I asked why buy something new, not for a quote."
+        },
+        "heard": {
+          "elite": "They tested the roadmap against our criteria.",
+          "weak": "They are knocking the competitor. Predictable.",
+          "trap": "A quote, when I asked about need."
+        },
+        "why": "Test a roadmap promise against a date and the buyer's criteria.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "rate_card"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "Credits for demand forecasting across sales and inventory data ran out three weeks early. Finance wants to know if this will happen every quarter.",
+        "moves": {
+          "elite": "Let's check before we answer. Which queries burned the credits early, and would a monthly cap per team keep it inside plan?",
+          "weak": "Running out early shows strong adoption. Is that not exactly what you wanted from the rollout?",
+          "trap": "We can top up the credits now at a discount, so nobody notices the overrun this quarter."
+        },
+        "replies": {
+          "elite": "A few heavy queries from one team. A cap per team would keep it in plan.",
+          "weak": "Strong adoption that blows the budget is still a problem for me.",
+          "trap": "Nobody noticing is exactly what worries finance."
+        },
+        "heard": {
+          "elite": "They want the cause and a cap, not praise.",
+          "weak": "They framed an overrun as a win.",
+          "trap": "Hide the overrun with a discount. No."
+        },
+        "why": "Explain an overrun and propose a control before you sell more credits.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Privacy Officer",
+        "line": "Before anyone signs, I need to know where the indexed copies of our data live and who can delete them.",
+        "moves": {
+          "elite": "That should be in writing. Where would you need them hosted, and would a deletion clause with a 30-day deadline cover it?",
+          "weak": "Our standard security documentation covers that in detail, so I can send it across after the meeting.",
+          "trap": "It is all encrypted, so where it lives does not really matter. Could we sign today and confirm details later?"
+        },
+        "replies": {
+          "elite": "In our region, with deletion inside 30 days, written into the agreement. Then I sign off.",
+          "weak": "Documentation is not a commitment.",
+          "trap": "Where it lives is the whole question."
+        },
+        "heard": {
+          "elite": "They offered the clause I would have asked for.",
+          "weak": "Send documentation later. Still no answer.",
+          "trap": "Encrypted, so sign now. That is not an answer."
+        },
+        "why": "Turn a data question into a written term with a deadline.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "data_context__healthcare": {
+      "1": {
+        "speaker": "Head of Data Engineering",
+        "line": "Sorry to jump in. Half the data behind clinical trial matching across patient records still sits in systems your platform cannot read yet.",
+        "moves": {
+          "elite": "That matters. Which sources hold that half, and which of them would the work actually fail without on day one?",
+          "weak": "We have connectors for most systems, so I am sure we can cover the gaps as we go.",
+          "trap": "Then the fastest route is to copy everything into our platform first. Shall we scope that migration now?"
+        },
+        "replies": {
+          "elite": "Two of them really matter. The rest is nice to have.",
+          "weak": "Sure is not a plan for the two we cannot live without.",
+          "trap": "Copying everything is a year-long project, not a fast route."
+        },
+        "heard": {
+          "elite": "They want to know which gaps actually matter.",
+          "weak": "They will cover gaps as they go. Vague.",
+          "trap": "A migration pitch before they know the data."
+        },
+        "why": "Separate the data needed on day one from the data that can wait.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CIO",
+        "line": "Our warehouse vendor says they can cover clinical trial matching across patient records in their next release. Why buy something new?",
+        "moves": {
+          "elite": "Worth checking. What date have they committed to, and would it meet your criteria on access controls?",
+          "weak": "Their roadmap tends to slip, so we would not rely on it if we were in your position right now.",
+          "trap": "We are cheaper than their add-on will be anyway. Shall I put a side-by-side quote together for you?"
+        },
+        "replies": {
+          "elite": "No date, and access controls were not mentioned. I will ask them.",
+          "weak": "You would say that about a competitor.",
+          "trap": "I asked why buy something new, not for a quote."
+        },
+        "heard": {
+          "elite": "They tested the roadmap against our criteria.",
+          "weak": "They are knocking the competitor. Predictable.",
+          "trap": "A quote, when I asked about need."
+        },
+        "why": "Test a roadmap promise against a date and the buyer's criteria.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "rate_card"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "Credits for clinical trial matching across patient records ran out three weeks early. Finance wants to know if this will happen every quarter.",
+        "moves": {
+          "elite": "Let's check before we answer. Which queries burned the credits early, and would a monthly cap per team keep it inside plan?",
+          "weak": "Running out early shows strong adoption. Is that not exactly what you wanted from the rollout?",
+          "trap": "We can top up the credits now at a discount, so nobody notices the overrun this quarter."
+        },
+        "replies": {
+          "elite": "A few heavy queries from one team. A cap per team would keep it in plan.",
+          "weak": "Strong adoption that blows the budget is still a problem for me.",
+          "trap": "Nobody noticing is exactly what worries finance."
+        },
+        "heard": {
+          "elite": "They want the cause and a cap, not praise.",
+          "weak": "They framed an overrun as a win.",
+          "trap": "Hide the overrun with a discount. No."
+        },
+        "why": "Explain an overrun and propose a control before you sell more credits.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Privacy Officer",
+        "line": "Before anyone signs, I need to know where the indexed copies of our data live and who can delete them.",
+        "moves": {
+          "elite": "That should be in writing. Where would you need them hosted, and would a deletion clause with a 30-day deadline cover it?",
+          "weak": "Our standard security documentation covers that in detail, so I can send it across after the meeting.",
+          "trap": "It is all encrypted, so where it lives does not really matter. Could we sign today and confirm details later?"
+        },
+        "replies": {
+          "elite": "In our region, with deletion inside 30 days, written into the agreement. Then I sign off.",
+          "weak": "Documentation is not a commitment.",
+          "trap": "Where it lives is the whole question."
+        },
+        "heard": {
+          "elite": "They offered the clause I would have asked for.",
+          "weak": "Send documentation later. Still no answer.",
+          "trap": "Encrypted, so sign now. That is not an answer."
+        },
+        "why": "Turn a data question into a written term with a deadline.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "data_context__insurance": {
+      "1": {
+        "speaker": "Head of Data Engineering",
+        "line": "Sorry to jump in. Half the data behind policy wording search for coverage disputes still sits in systems your platform cannot read yet.",
+        "moves": {
+          "elite": "That matters. Which sources hold that half, and which of them would the work actually fail without on day one?",
+          "weak": "We have connectors for most systems, so I am sure we can cover the gaps as we go.",
+          "trap": "Then the fastest route is to copy everything into our platform first. Shall we scope that migration now?"
+        },
+        "replies": {
+          "elite": "Two of them really matter. The rest is nice to have.",
+          "weak": "Sure is not a plan for the two we cannot live without.",
+          "trap": "Copying everything is a year-long project, not a fast route."
+        },
+        "heard": {
+          "elite": "They want to know which gaps actually matter.",
+          "weak": "They will cover gaps as they go. Vague.",
+          "trap": "A migration pitch before they know the data."
+        },
+        "why": "Separate the data needed on day one from the data that can wait.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CIO",
+        "line": "Our warehouse vendor says they can cover policy wording search for coverage disputes in their next release. Why buy something new?",
+        "moves": {
+          "elite": "Worth checking. What date have they committed to, and would it meet your criteria on access controls?",
+          "weak": "Their roadmap tends to slip, so we would not rely on it if we were in your position right now.",
+          "trap": "We are cheaper than their add-on will be anyway. Shall I put a side-by-side quote together for you?"
+        },
+        "replies": {
+          "elite": "No date, and access controls were not mentioned. I will ask them.",
+          "weak": "You would say that about a competitor.",
+          "trap": "I asked why buy something new, not for a quote."
+        },
+        "heard": {
+          "elite": "They tested the roadmap against our criteria.",
+          "weak": "They are knocking the competitor. Predictable.",
+          "trap": "A quote, when I asked about need."
+        },
+        "why": "Test a roadmap promise against a date and the buyer's criteria.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "rate_card"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "Credits for policy wording search for coverage disputes ran out three weeks early. Finance wants to know if this will happen every quarter.",
+        "moves": {
+          "elite": "Let's check before we answer. Which queries burned the credits early, and would a monthly cap per team keep it inside plan?",
+          "weak": "Running out early shows strong adoption. Is that not exactly what you wanted from the rollout?",
+          "trap": "We can top up the credits now at a discount, so nobody notices the overrun this quarter."
+        },
+        "replies": {
+          "elite": "A few heavy queries from one team. A cap per team would keep it in plan.",
+          "weak": "Strong adoption that blows the budget is still a problem for me.",
+          "trap": "Nobody noticing is exactly what worries finance."
+        },
+        "heard": {
+          "elite": "They want the cause and a cap, not praise.",
+          "weak": "They framed an overrun as a win.",
+          "trap": "Hide the overrun with a discount. No."
+        },
+        "why": "Explain an overrun and propose a control before you sell more credits.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Privacy Officer",
+        "line": "Before anyone signs, I need to know where the indexed copies of our data live and who can delete them.",
+        "moves": {
+          "elite": "That should be in writing. Where would you need them hosted, and would a deletion clause with a 30-day deadline cover it?",
+          "weak": "Our standard security documentation covers that in detail, so I can send it across after the meeting.",
+          "trap": "It is all encrypted, so where it lives does not really matter. Could we sign today and confirm details later?"
+        },
+        "replies": {
+          "elite": "In our region, with deletion inside 30 days, written into the agreement. Then I sign off.",
+          "weak": "Documentation is not a commitment.",
+          "trap": "Where it lives is the whole question."
+        },
+        "heard": {
+          "elite": "They offered the clause I would have asked for.",
+          "weak": "Send documentation later. Still no answer.",
+          "trap": "Encrypted, so sign now. That is not an answer."
+        },
+        "why": "Turn a data question into a written term with a deadline.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "data_context__law_firms": {
+      "1": {
+        "speaker": "Head of Data Engineering",
+        "line": "Sorry to jump in. Half the data behind precedent and know-how search still sits in systems your platform cannot read yet.",
+        "moves": {
+          "elite": "That matters. Which sources hold that half, and which of them would the work actually fail without on day one?",
+          "weak": "We have connectors for most systems, so I am sure we can cover the gaps as we go.",
+          "trap": "Then the fastest route is to copy everything into our platform first. Shall we scope that migration now?"
+        },
+        "replies": {
+          "elite": "Two of them really matter. The rest is nice to have.",
+          "weak": "Sure is not a plan for the two we cannot live without.",
+          "trap": "Copying everything is a year-long project, not a fast route."
+        },
+        "heard": {
+          "elite": "They want to know which gaps actually matter.",
+          "weak": "They will cover gaps as they go. Vague.",
+          "trap": "A migration pitch before they know the data."
+        },
+        "why": "Separate the data needed on day one from the data that can wait.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CIO",
+        "line": "Our warehouse vendor says they can cover precedent and know-how search in their next release. Why buy something new?",
+        "moves": {
+          "elite": "Worth checking. What date have they committed to, and would it meet your criteria on access controls?",
+          "weak": "Their roadmap tends to slip, so we would not rely on it if we were in your position right now.",
+          "trap": "We are cheaper than their add-on will be anyway. Shall I put a side-by-side quote together for you?"
+        },
+        "replies": {
+          "elite": "No date, and access controls were not mentioned. I will ask them.",
+          "weak": "You would say that about a competitor.",
+          "trap": "I asked why buy something new, not for a quote."
+        },
+        "heard": {
+          "elite": "They tested the roadmap against our criteria.",
+          "weak": "They are knocking the competitor. Predictable.",
+          "trap": "A quote, when I asked about need."
+        },
+        "why": "Test a roadmap promise against a date and the buyer's criteria.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "rate_card"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "Credits for precedent and know-how search ran out three weeks early. Finance wants to know if this will happen every quarter.",
+        "moves": {
+          "elite": "Let's check before we answer. Which queries burned the credits early, and would a monthly cap per team keep it inside plan?",
+          "weak": "Running out early shows strong adoption. Is that not exactly what you wanted from the rollout?",
+          "trap": "We can top up the credits now at a discount, so nobody notices the overrun this quarter."
+        },
+        "replies": {
+          "elite": "A few heavy queries from one team. A cap per team would keep it in plan.",
+          "weak": "Strong adoption that blows the budget is still a problem for me.",
+          "trap": "Nobody noticing is exactly what worries finance."
+        },
+        "heard": {
+          "elite": "They want the cause and a cap, not praise.",
+          "weak": "They framed an overrun as a win.",
+          "trap": "Hide the overrun with a discount. No."
+        },
+        "why": "Explain an overrun and propose a control before you sell more credits.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Privacy Officer",
+        "line": "Before anyone signs, I need to know where the indexed copies of our data live and who can delete them.",
+        "moves": {
+          "elite": "That should be in writing. Where would you need them hosted, and would a deletion clause with a 30-day deadline cover it?",
+          "weak": "Our standard security documentation covers that in detail, so I can send it across after the meeting.",
+          "trap": "It is all encrypted, so where it lives does not really matter. Could we sign today and confirm details later?"
+        },
+        "replies": {
+          "elite": "In our region, with deletion inside 30 days, written into the agreement. Then I sign off.",
+          "weak": "Documentation is not a commitment.",
+          "trap": "Where it lives is the whole question."
+        },
+        "heard": {
+          "elite": "They offered the clause I would have asked for.",
+          "weak": "Send documentation later. Still no answer.",
+          "trap": "Encrypted, so sign now. That is not an answer."
+        },
+        "why": "Turn a data question into a written term with a deadline.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "data_context__software_tech": {
+      "1": {
+        "speaker": "Head of Data Engineering",
+        "line": "Sorry to jump in. Half the data behind code and documentation search for engineers still sits in systems your platform cannot read yet.",
+        "moves": {
+          "elite": "That matters. Which sources hold that half, and which of them would the work actually fail without on day one?",
+          "weak": "We have connectors for most systems, so I am sure we can cover the gaps as we go.",
+          "trap": "Then the fastest route is to copy everything into our platform first. Shall we scope that migration now?"
+        },
+        "replies": {
+          "elite": "Two of them really matter. The rest is nice to have.",
+          "weak": "Sure is not a plan for the two we cannot live without.",
+          "trap": "Copying everything is a year-long project, not a fast route."
+        },
+        "heard": {
+          "elite": "They want to know which gaps actually matter.",
+          "weak": "They will cover gaps as they go. Vague.",
+          "trap": "A migration pitch before they know the data."
+        },
+        "why": "Separate the data needed on day one from the data that can wait.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "CIO",
+        "line": "Our warehouse vendor says they can cover code and documentation search for engineers in their next release. Why buy something new?",
+        "moves": {
+          "elite": "Worth checking. What date have they committed to, and would it meet your criteria on access controls?",
+          "weak": "Their roadmap tends to slip, so we would not rely on it if we were in your position right now.",
+          "trap": "We are cheaper than their add-on will be anyway. Shall I put a side-by-side quote together for you?"
+        },
+        "replies": {
+          "elite": "No date, and access controls were not mentioned. I will ask them.",
+          "weak": "You would say that about a competitor.",
+          "trap": "I asked why buy something new, not for a quote."
+        },
+        "heard": {
+          "elite": "They tested the roadmap against our criteria.",
+          "weak": "They are knocking the competitor. Predictable.",
+          "trap": "A quote, when I asked about need."
+        },
+        "why": "Test a roadmap promise against a date and the buyer's criteria.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "rate_card"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "Credits for code and documentation search for engineers ran out three weeks early. Finance wants to know if this will happen every quarter.",
+        "moves": {
+          "elite": "Let's check before we answer. Which queries burned the credits early, and would a monthly cap per team keep it inside plan?",
+          "weak": "Running out early shows strong adoption. Is that not exactly what you wanted from the rollout?",
+          "trap": "We can top up the credits now at a discount, so nobody notices the overrun this quarter."
+        },
+        "replies": {
+          "elite": "A few heavy queries from one team. A cap per team would keep it in plan.",
+          "weak": "Strong adoption that blows the budget is still a problem for me.",
+          "trap": "Nobody noticing is exactly what worries finance."
+        },
+        "heard": {
+          "elite": "They want the cause and a cap, not praise.",
+          "weak": "They framed an overrun as a win.",
+          "trap": "Hide the overrun with a discount. No."
+        },
+        "why": "Explain an overrun and propose a control before you sell more credits.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Privacy Officer",
+        "line": "Before anyone signs, I need to know where the indexed copies of our data live and who can delete them.",
+        "moves": {
+          "elite": "That should be in writing. Where would you need them hosted, and would a deletion clause with a 30-day deadline cover it?",
+          "weak": "Our standard security documentation covers that in detail, so I can send it across after the meeting.",
+          "trap": "It is all encrypted, so where it lives does not really matter. Could we sign today and confirm details later?"
+        },
+        "replies": {
+          "elite": "In our region, with deletion inside 30 days, written into the agreement. Then I sign off.",
+          "weak": "Documentation is not a commitment.",
+          "trap": "Where it lives is the whole question."
+        },
+        "heard": {
+          "elite": "They offered the clause I would have asked for.",
+          "weak": "Send documentation later. Still no answer.",
+          "trap": "Encrypted, so sign now. That is not an answer."
+        },
+        "why": "Turn a data question into a written term with a deadline.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "foundation_models__banking_fsi": {
+      "1": {
+        "speaker": "CISO",
+        "line": "Quick one before you go on. Staff already use a free chatbot for credit memo drafting for commercial lending. Does that change your pitch?",
+        "moves": {
+          "elite": "It might. How much of that is happening today, and what would you need to see to move it onto something you control?",
+          "weak": "That happens everywhere. Once the official tool is live, people usually stop using the free ones.",
+          "trap": "That is exactly why you need us. Shall we roll out to everyone this month and shut the free tools off?"
+        },
+        "replies": {
+          "elite": "Hundreds of drafts a week, from what we can see. I need logging and retention I control.",
+          "weak": "Usually is not a policy. I need it stopped.",
+          "trap": "Shutting tools off without a plan just drives it underground."
+        },
+        "heard": {
+          "elite": "They want to size the shadow use before selling.",
+          "weak": "They think it fixes itself. It does not.",
+          "trap": "A rollout pitch dressed up as security."
+        },
+        "why": "Size the shadow use first. It is the real case for control.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "Head of Procurement",
+        "line": "Another model provider just quoted half your token price for credit memo drafting for commercial lending. Give me one reason not to take it.",
+        "moves": {
+          "elite": "Before price, did they pass the same quality bar on your own samples, and who checked the output?",
+          "weak": "Their model is good, but ours is generally stronger on quality for this kind of work.",
+          "trap": "I can match half price if you commit to a larger token volume for the next two years. Would that work?"
+        },
+        "replies": {
+          "elite": "Nobody has tested them on our samples yet. Fair point.",
+          "weak": "Generally stronger is what they said about you.",
+          "trap": "So your first price was not real either."
+        },
+        "heard": {
+          "elite": "They want the same test before the same price.",
+          "weak": "Generally stronger. No proof on our work.",
+          "trap": "They halved the price the moment we pushed."
+        },
+        "why": "Move a price fight onto a like-for-like test on the buyer's own work.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "negotiate_against_self"
+        }
+      },
+      "3": {
+        "speaker": "CFO",
+        "line": "Token spend is up threefold since the pilot, and nobody can tell me which teams are driving it.",
+        "moves": {
+          "elite": "Then let's make it visible first. Could we tag tokens by team this week, so each line owns its usage before anything grows?",
+          "weak": "That growth is a good sign. It means people are finding real value in credit memo drafting for commercial lending.",
+          "trap": "We can move you to an unlimited plan, so token growth never shows up as a surprise again. Interested?"
+        },
+        "replies": {
+          "elite": "Tagging by team I can live with. Then each budget owner answers for their own line.",
+          "weak": "Value I cannot attribute is just cost.",
+          "trap": "Unlimited is a bigger bill with less visibility."
+        },
+        "heard": {
+          "elite": "They offered visibility before asking for more spend.",
+          "weak": "They called a cost problem good news.",
+          "trap": "Unlimited. So the bill just moves somewhere else."
+        },
+        "why": "Make usage attributable before you expand it. Ownership controls spend.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "max_commit"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "I am late to this, but I have to ask. Who is liable if credit memo drafting for commercial lending gets something wrong and it reaches a customer?",
+        "moves": {
+          "elite": "Fair question. Which outputs carry that risk today, and would human review on those before release meet your standard?",
+          "weak": "Our terms include standard liability language, and the model is very accurate here. Is that enough to go on?",
+          "trap": "We would take full liability for any output, so you can sign without worrying about review at all."
+        },
+        "replies": {
+          "elite": "The customer-facing ones. Review on those, logged, would meet my standard.",
+          "weak": "Standard language and very accurate is what everyone says.",
+          "trap": "Nobody takes full liability. That is not a serious offer."
+        },
+        "heard": {
+          "elite": "They want to bound the risk, not wave it away.",
+          "weak": "Standard terms and accuracy claims. No answer.",
+          "trap": "Full liability. So they have not read their own contract."
+        },
+        "why": "Bound liability to the risky outputs and the control that covers them.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "over_promise"
+        }
+      }
+    },
+    "foundation_models__consumer_brands": {
+      "1": {
+        "speaker": "CISO",
+        "line": "Quick one before you go on. Staff already use a free chatbot for product copy and campaign content. Does that change your pitch?",
+        "moves": {
+          "elite": "It might. How much of that is happening today, and what would you need to see to move it onto something you control?",
+          "weak": "That happens everywhere. Once the official tool is live, people usually stop using the free ones.",
+          "trap": "That is exactly why you need us. Shall we roll out to everyone this month and shut the free tools off?"
+        },
+        "replies": {
+          "elite": "Hundreds of drafts a week, from what we can see. I need logging and retention I control.",
+          "weak": "Usually is not a policy. I need it stopped.",
+          "trap": "Shutting tools off without a plan just drives it underground."
+        },
+        "heard": {
+          "elite": "They want to size the shadow use before selling.",
+          "weak": "They think it fixes itself. It does not.",
+          "trap": "A rollout pitch dressed up as security."
+        },
+        "why": "Size the shadow use first. It is the real case for control.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "Head of Procurement",
+        "line": "Another model provider just quoted half your token price for product copy and campaign content. Give me one reason not to take it.",
+        "moves": {
+          "elite": "Before price, did they pass the same quality bar on your own samples, and who checked the output?",
+          "weak": "Their model is good, but ours is generally stronger on quality for this kind of work.",
+          "trap": "I can match half price if you commit to a larger token volume for the next two years. Would that work?"
+        },
+        "replies": {
+          "elite": "Nobody has tested them on our samples yet. Fair point.",
+          "weak": "Generally stronger is what they said about you.",
+          "trap": "So your first price was not real either."
+        },
+        "heard": {
+          "elite": "They want the same test before the same price.",
+          "weak": "Generally stronger. No proof on our work.",
+          "trap": "They halved the price the moment we pushed."
+        },
+        "why": "Move a price fight onto a like-for-like test on the buyer's own work.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "negotiate_against_self"
+        }
+      },
+      "3": {
+        "speaker": "CFO",
+        "line": "Token spend is up threefold since the pilot, and nobody can tell me which teams are driving it.",
+        "moves": {
+          "elite": "Then let's make it visible first. Could we tag tokens by team this week, so each line owns its usage before anything grows?",
+          "weak": "That growth is a good sign. It means people are finding real value in product copy and campaign content.",
+          "trap": "We can move you to an unlimited plan, so token growth never shows up as a surprise again. Interested?"
+        },
+        "replies": {
+          "elite": "Tagging by team I can live with. Then each budget owner answers for their own line.",
+          "weak": "Value I cannot attribute is just cost.",
+          "trap": "Unlimited is a bigger bill with less visibility."
+        },
+        "heard": {
+          "elite": "They offered visibility before asking for more spend.",
+          "weak": "They called a cost problem good news.",
+          "trap": "Unlimited. So the bill just moves somewhere else."
+        },
+        "why": "Make usage attributable before you expand it. Ownership controls spend.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "max_commit"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "I am late to this, but I have to ask. Who is liable if product copy and campaign content gets something wrong and it reaches a customer?",
+        "moves": {
+          "elite": "Fair question. Which outputs carry that risk today, and would human review on those before release meet your standard?",
+          "weak": "Our terms include standard liability language, and the model is very accurate here. Is that enough to go on?",
+          "trap": "We would take full liability for any output, so you can sign without worrying about review at all."
+        },
+        "replies": {
+          "elite": "The customer-facing ones. Review on those, logged, would meet my standard.",
+          "weak": "Standard language and very accurate is what everyone says.",
+          "trap": "Nobody takes full liability. That is not a serious offer."
+        },
+        "heard": {
+          "elite": "They want to bound the risk, not wave it away.",
+          "weak": "Standard terms and accuracy claims. No answer.",
+          "trap": "Full liability. So they have not read their own contract."
+        },
+        "why": "Bound liability to the risky outputs and the control that covers them.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "over_promise"
+        }
+      }
+    },
+    "foundation_models__healthcare": {
+      "1": {
+        "speaker": "CISO",
+        "line": "Quick one before you go on. Staff already use a free chatbot for patient portal message drafting. Does that change your pitch?",
+        "moves": {
+          "elite": "It might. How much of that is happening today, and what would you need to see to move it onto something you control?",
+          "weak": "That happens everywhere. Once the official tool is live, people usually stop using the free ones.",
+          "trap": "That is exactly why you need us. Shall we roll out to everyone this month and shut the free tools off?"
+        },
+        "replies": {
+          "elite": "Hundreds of drafts a week, from what we can see. I need logging and retention I control.",
+          "weak": "Usually is not a policy. I need it stopped.",
+          "trap": "Shutting tools off without a plan just drives it underground."
+        },
+        "heard": {
+          "elite": "They want to size the shadow use before selling.",
+          "weak": "They think it fixes itself. It does not.",
+          "trap": "A rollout pitch dressed up as security."
+        },
+        "why": "Size the shadow use first. It is the real case for control.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "Head of Procurement",
+        "line": "Another model provider just quoted half your token price for patient portal message drafting. Give me one reason not to take it.",
+        "moves": {
+          "elite": "Before price, did they pass the same quality bar on your own samples, and who checked the output?",
+          "weak": "Their model is good, but ours is generally stronger on quality for this kind of work.",
+          "trap": "I can match half price if you commit to a larger token volume for the next two years. Would that work?"
+        },
+        "replies": {
+          "elite": "Nobody has tested them on our samples yet. Fair point.",
+          "weak": "Generally stronger is what they said about you.",
+          "trap": "So your first price was not real either."
+        },
+        "heard": {
+          "elite": "They want the same test before the same price.",
+          "weak": "Generally stronger. No proof on our work.",
+          "trap": "They halved the price the moment we pushed."
+        },
+        "why": "Move a price fight onto a like-for-like test on the buyer's own work.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "negotiate_against_self"
+        }
+      },
+      "3": {
+        "speaker": "CFO",
+        "line": "Token spend is up threefold since the pilot, and nobody can tell me which teams are driving it.",
+        "moves": {
+          "elite": "Then let's make it visible first. Could we tag tokens by team this week, so each line owns its usage before anything grows?",
+          "weak": "That growth is a good sign. It means people are finding real value in patient portal message drafting.",
+          "trap": "We can move you to an unlimited plan, so token growth never shows up as a surprise again. Interested?"
+        },
+        "replies": {
+          "elite": "Tagging by team I can live with. Then each budget owner answers for their own line.",
+          "weak": "Value I cannot attribute is just cost.",
+          "trap": "Unlimited is a bigger bill with less visibility."
+        },
+        "heard": {
+          "elite": "They offered visibility before asking for more spend.",
+          "weak": "They called a cost problem good news.",
+          "trap": "Unlimited. So the bill just moves somewhere else."
+        },
+        "why": "Make usage attributable before you expand it. Ownership controls spend.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "max_commit"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "I am late to this, but I have to ask. Who is liable if patient portal message drafting gets something wrong and it reaches a customer?",
+        "moves": {
+          "elite": "Fair question. Which outputs carry that risk today, and would human review on those before release meet your standard?",
+          "weak": "Our terms include standard liability language, and the model is very accurate here. Is that enough to go on?",
+          "trap": "We would take full liability for any output, so you can sign without worrying about review at all."
+        },
+        "replies": {
+          "elite": "The customer-facing ones. Review on those, logged, would meet my standard.",
+          "weak": "Standard language and very accurate is what everyone says.",
+          "trap": "Nobody takes full liability. That is not a serious offer."
+        },
+        "heard": {
+          "elite": "They want to bound the risk, not wave it away.",
+          "weak": "Standard terms and accuracy claims. No answer.",
+          "trap": "Full liability. So they have not read their own contract."
+        },
+        "why": "Bound liability to the risky outputs and the control that covers them.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "over_promise"
+        }
+      }
+    },
+    "foundation_models__insurance": {
+      "1": {
+        "speaker": "CISO",
+        "line": "Quick one before you go on. Staff already use a free chatbot for underwriting submission summaries. Does that change your pitch?",
+        "moves": {
+          "elite": "It might. How much of that is happening today, and what would you need to see to move it onto something you control?",
+          "weak": "That happens everywhere. Once the official tool is live, people usually stop using the free ones.",
+          "trap": "That is exactly why you need us. Shall we roll out to everyone this month and shut the free tools off?"
+        },
+        "replies": {
+          "elite": "Hundreds of drafts a week, from what we can see. I need logging and retention I control.",
+          "weak": "Usually is not a policy. I need it stopped.",
+          "trap": "Shutting tools off without a plan just drives it underground."
+        },
+        "heard": {
+          "elite": "They want to size the shadow use before selling.",
+          "weak": "They think it fixes itself. It does not.",
+          "trap": "A rollout pitch dressed up as security."
+        },
+        "why": "Size the shadow use first. It is the real case for control.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "Head of Procurement",
+        "line": "Another model provider just quoted half your token price for underwriting submission summaries. Give me one reason not to take it.",
+        "moves": {
+          "elite": "Before price, did they pass the same quality bar on your own samples, and who checked the output?",
+          "weak": "Their model is good, but ours is generally stronger on quality for this kind of work.",
+          "trap": "I can match half price if you commit to a larger token volume for the next two years. Would that work?"
+        },
+        "replies": {
+          "elite": "Nobody has tested them on our samples yet. Fair point.",
+          "weak": "Generally stronger is what they said about you.",
+          "trap": "So your first price was not real either."
+        },
+        "heard": {
+          "elite": "They want the same test before the same price.",
+          "weak": "Generally stronger. No proof on our work.",
+          "trap": "They halved the price the moment we pushed."
+        },
+        "why": "Move a price fight onto a like-for-like test on the buyer's own work.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "negotiate_against_self"
+        }
+      },
+      "3": {
+        "speaker": "CFO",
+        "line": "Token spend is up threefold since the pilot, and nobody can tell me which teams are driving it.",
+        "moves": {
+          "elite": "Then let's make it visible first. Could we tag tokens by team this week, so each line owns its usage before anything grows?",
+          "weak": "That growth is a good sign. It means people are finding real value in underwriting submission summaries.",
+          "trap": "We can move you to an unlimited plan, so token growth never shows up as a surprise again. Interested?"
+        },
+        "replies": {
+          "elite": "Tagging by team I can live with. Then each budget owner answers for their own line.",
+          "weak": "Value I cannot attribute is just cost.",
+          "trap": "Unlimited is a bigger bill with less visibility."
+        },
+        "heard": {
+          "elite": "They offered visibility before asking for more spend.",
+          "weak": "They called a cost problem good news.",
+          "trap": "Unlimited. So the bill just moves somewhere else."
+        },
+        "why": "Make usage attributable before you expand it. Ownership controls spend.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "max_commit"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "I am late to this, but I have to ask. Who is liable if underwriting submission summaries gets something wrong and it reaches a customer?",
+        "moves": {
+          "elite": "Fair question. Which outputs carry that risk today, and would human review on those before release meet your standard?",
+          "weak": "Our terms include standard liability language, and the model is very accurate here. Is that enough to go on?",
+          "trap": "We would take full liability for any output, so you can sign without worrying about review at all."
+        },
+        "replies": {
+          "elite": "The customer-facing ones. Review on those, logged, would meet my standard.",
+          "weak": "Standard language and very accurate is what everyone says.",
+          "trap": "Nobody takes full liability. That is not a serious offer."
+        },
+        "heard": {
+          "elite": "They want to bound the risk, not wave it away.",
+          "weak": "Standard terms and accuracy claims. No answer.",
+          "trap": "Full liability. So they have not read their own contract."
+        },
+        "why": "Bound liability to the risky outputs and the control that covers them.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "over_promise"
+        }
+      }
+    },
+    "foundation_models__law_firms": {
+      "1": {
+        "speaker": "CISO",
+        "line": "Quick one before you go on. Staff already use a free chatbot for first drafts of transactional agreements. Does that change your pitch?",
+        "moves": {
+          "elite": "It might. How much of that is happening today, and what would you need to see to move it onto something you control?",
+          "weak": "That happens everywhere. Once the official tool is live, people usually stop using the free ones.",
+          "trap": "That is exactly why you need us. Shall we roll out to everyone this month and shut the free tools off?"
+        },
+        "replies": {
+          "elite": "Hundreds of drafts a week, from what we can see. I need logging and retention I control.",
+          "weak": "Usually is not a policy. I need it stopped.",
+          "trap": "Shutting tools off without a plan just drives it underground."
+        },
+        "heard": {
+          "elite": "They want to size the shadow use before selling.",
+          "weak": "They think it fixes itself. It does not.",
+          "trap": "A rollout pitch dressed up as security."
+        },
+        "why": "Size the shadow use first. It is the real case for control.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "Head of Procurement",
+        "line": "Another model provider just quoted half your token price for first drafts of transactional agreements. Give me one reason not to take it.",
+        "moves": {
+          "elite": "Before price, did they pass the same quality bar on your own samples, and who checked the output?",
+          "weak": "Their model is good, but ours is generally stronger on quality for this kind of work.",
+          "trap": "I can match half price if you commit to a larger token volume for the next two years. Would that work?"
+        },
+        "replies": {
+          "elite": "Nobody has tested them on our samples yet. Fair point.",
+          "weak": "Generally stronger is what they said about you.",
+          "trap": "So your first price was not real either."
+        },
+        "heard": {
+          "elite": "They want the same test before the same price.",
+          "weak": "Generally stronger. No proof on our work.",
+          "trap": "They halved the price the moment we pushed."
+        },
+        "why": "Move a price fight onto a like-for-like test on the buyer's own work.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "negotiate_against_self"
+        }
+      },
+      "3": {
+        "speaker": "CFO",
+        "line": "Token spend is up threefold since the pilot, and nobody can tell me which teams are driving it.",
+        "moves": {
+          "elite": "Then let's make it visible first. Could we tag tokens by team this week, so each line owns its usage before anything grows?",
+          "weak": "That growth is a good sign. It means people are finding real value in first drafts of transactional agreements.",
+          "trap": "We can move you to an unlimited plan, so token growth never shows up as a surprise again. Interested?"
+        },
+        "replies": {
+          "elite": "Tagging by team I can live with. Then each budget owner answers for their own line.",
+          "weak": "Value I cannot attribute is just cost.",
+          "trap": "Unlimited is a bigger bill with less visibility."
+        },
+        "heard": {
+          "elite": "They offered visibility before asking for more spend.",
+          "weak": "They called a cost problem good news.",
+          "trap": "Unlimited. So the bill just moves somewhere else."
+        },
+        "why": "Make usage attributable before you expand it. Ownership controls spend.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "max_commit"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "I am late to this, but I have to ask. Who is liable if first drafts of transactional agreements gets something wrong and it reaches a customer?",
+        "moves": {
+          "elite": "Fair question. Which outputs carry that risk today, and would human review on those before release meet your standard?",
+          "weak": "Our terms include standard liability language, and the model is very accurate here. Is that enough to go on?",
+          "trap": "We would take full liability for any output, so you can sign without worrying about review at all."
+        },
+        "replies": {
+          "elite": "The customer-facing ones. Review on those, logged, would meet my standard.",
+          "weak": "Standard language and very accurate is what everyone says.",
+          "trap": "Nobody takes full liability. That is not a serious offer."
+        },
+        "heard": {
+          "elite": "They want to bound the risk, not wave it away.",
+          "weak": "Standard terms and accuracy claims. No answer.",
+          "trap": "Full liability. So they have not read their own contract."
+        },
+        "why": "Bound liability to the risky outputs and the control that covers them.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "over_promise"
+        }
+      }
+    },
+    "foundation_models__software_tech": {
+      "1": {
+        "speaker": "CISO",
+        "line": "Quick one before you go on. Staff already use a free chatbot for AI support answers inside the product. Does that change your pitch?",
+        "moves": {
+          "elite": "It might. How much of that is happening today, and what would you need to see to move it onto something you control?",
+          "weak": "That happens everywhere. Once the official tool is live, people usually stop using the free ones.",
+          "trap": "That is exactly why you need us. Shall we roll out to everyone this month and shut the free tools off?"
+        },
+        "replies": {
+          "elite": "Hundreds of drafts a week, from what we can see. I need logging and retention I control.",
+          "weak": "Usually is not a policy. I need it stopped.",
+          "trap": "Shutting tools off without a plan just drives it underground."
+        },
+        "heard": {
+          "elite": "They want to size the shadow use before selling.",
+          "weak": "They think it fixes itself. It does not.",
+          "trap": "A rollout pitch dressed up as security."
+        },
+        "why": "Size the shadow use first. It is the real case for control.",
+        "failures": {
+          "weak": "accept_vague",
+          "trap": "early_pitch"
+        }
+      },
+      "2": {
+        "speaker": "Head of Procurement",
+        "line": "Another model provider just quoted half your token price for AI support answers inside the product. Give me one reason not to take it.",
+        "moves": {
+          "elite": "Before price, did they pass the same quality bar on your own samples, and who checked the output?",
+          "weak": "Their model is good, but ours is generally stronger on quality for this kind of work.",
+          "trap": "I can match half price if you commit to a larger token volume for the next two years. Would that work?"
+        },
+        "replies": {
+          "elite": "Nobody has tested them on our samples yet. Fair point.",
+          "weak": "Generally stronger is what they said about you.",
+          "trap": "So your first price was not real either."
+        },
+        "heard": {
+          "elite": "They want the same test before the same price.",
+          "weak": "Generally stronger. No proof on our work.",
+          "trap": "They halved the price the moment we pushed."
+        },
+        "why": "Move a price fight onto a like-for-like test on the buyer's own work.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "negotiate_against_self"
+        }
+      },
+      "3": {
+        "speaker": "CFO",
+        "line": "Token spend is up threefold since the pilot, and nobody can tell me which teams are driving it.",
+        "moves": {
+          "elite": "Then let's make it visible first. Could we tag tokens by team this week, so each line owns its usage before anything grows?",
+          "weak": "That growth is a good sign. It means people are finding real value in AI support answers inside the product.",
+          "trap": "We can move you to an unlimited plan, so token growth never shows up as a surprise again. Interested?"
+        },
+        "replies": {
+          "elite": "Tagging by team I can live with. Then each budget owner answers for their own line.",
+          "weak": "Value I cannot attribute is just cost.",
+          "trap": "Unlimited is a bigger bill with less visibility."
+        },
+        "heard": {
+          "elite": "They offered visibility before asking for more spend.",
+          "weak": "They called a cost problem good news.",
+          "trap": "Unlimited. So the bill just moves somewhere else."
+        },
+        "why": "Make usage attributable before you expand it. Ownership controls spend.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "max_commit"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "I am late to this, but I have to ask. Who is liable if AI support answers inside the product gets something wrong and it reaches a customer?",
+        "moves": {
+          "elite": "Fair question. Which outputs carry that risk today, and would human review on those before release meet your standard?",
+          "weak": "Our terms include standard liability language, and the model is very accurate here. Is that enough to go on?",
+          "trap": "We would take full liability for any output, so you can sign without worrying about review at all."
+        },
+        "replies": {
+          "elite": "The customer-facing ones. Review on those, logged, would meet my standard.",
+          "weak": "Standard language and very accurate is what everyone says.",
+          "trap": "Nobody takes full liability. That is not a serious offer."
+        },
+        "heard": {
+          "elite": "They want to bound the risk, not wave it away.",
+          "weak": "Standard terms and accuracy claims. No answer.",
+          "trap": "Full liability. So they have not read their own contract."
+        },
+        "why": "Bound liability to the risky outputs and the control that covers them.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "over_promise"
+        }
+      }
+    },
+    "vertical_agents__banking_fsi": {
+      "1": {
+        "speaker": "Head of Operations",
+        "line": "Before you go further, my team leads are worried this agent will cost them their jobs. I need an answer for them.",
+        "moves": {
+          "elite": "That is the right worry. Which part of the work do your leads most want off their desks, and which must stay with them?",
+          "weak": "Most teams find the agent just takes the boring work. Can we reassure them on that?",
+          "trap": "The savings come from fewer people, so it is better to be upfront with them about cuts now."
+        },
+        "replies": {
+          "elite": "The repetitive checks. Judgment calls stay with them. That I can tell them.",
+          "weak": "Reassurance is not something I can give forty people.",
+          "trap": "Then you have just lost my team's support."
+        },
+        "heard": {
+          "elite": "They let my leads choose what the agent takes.",
+          "weak": "Do not worry. That will not reassure anyone.",
+          "trap": "They just told me to announce cuts."
+        },
+        "why": "Let the people affected define what the agent takes and what stays.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "over_promise"
+        }
+      },
+      "2": {
+        "speaker": "Chief Procurement Officer",
+        "line": "A rival agent vendor offered fraud alert reviews on a pure outcome price. Why should we pay your pricing model?",
+        "moves": {
+          "elite": "Fair question. How do they define an outcome, and who on your side decides when one counts?",
+          "weak": "Outcome pricing sounds attractive, but it usually costs more once the definitions get settled.",
+          "trap": "We can switch to outcome pricing too and undercut them on the definition. Shall I draft that today?"
+        },
+        "replies": {
+          "elite": "Their outcome is whatever their agent marks as done. Nobody on our side checks it.",
+          "weak": "Usually again. Show me where it costs more.",
+          "trap": "Undercut on the definition. That is a race to the bottom."
+        },
+        "heard": {
+          "elite": "They asked who decides what counts.",
+          "weak": "Usually costs more. No numbers.",
+          "trap": "Matching their model sight unseen. Desperate."
+        },
+        "why": "Probe how the rival defines an outcome before you compete on price.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "negotiate_against_self"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "The agent handled twice the volume we planned for fraud alert reviews last month. That doubled the bill. Was that agreed?",
+        "moves": {
+          "elite": "Let's check what drove it. Were those all cases you wanted the agent to handle, or did some fall outside the agreed scope?",
+          "weak": "Higher volume means the agent is doing more of the work, which is a good sign for the program.",
+          "trap": "We can waive last month's overage this once. Shall we raise the volume cap for next quarter?"
+        },
+        "replies": {
+          "elite": "Some were outside scope. A routing rule would have kept them with the team.",
+          "weak": "A good sign that I did not budget for.",
+          "trap": "Raising the cap is how this happens again."
+        },
+        "heard": {
+          "elite": "They checked scope before defending the bill.",
+          "weak": "A good sign, they say. I see a bill.",
+          "trap": "Waive it, then raise the cap. No."
+        },
+        "why": "Check volume against agreed scope before you defend or expand it.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Head of Internal Audit",
+        "line": "Audit signs off the controls, so one question. When your agent gets a case wrong, how do we find out, and how fast?",
+        "moves": {
+          "elite": "Fair. How quickly would you need to know, and would a daily sample reviewed by your team meet that standard?",
+          "weak": "Our accuracy is very high, so errors are rare and usually caught by our own quality checks.",
+          "trap": "Errors are on us, so you will not need your own review at all. Could we sign this week?"
+        },
+        "replies": {
+          "elite": "Within a day. A daily sample my team reviews would meet it.",
+          "weak": "Rare and usually is not how I sign off a control.",
+          "trap": "No review on our side is exactly what I cannot sign."
+        },
+        "heard": {
+          "elite": "They let us set the detection standard.",
+          "weak": "Very high accuracy, usually caught. Not enough.",
+          "trap": "Skip our review and sign. That is a no."
+        },
+        "why": "Agree how errors surface and how fast before you ask for signature.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__consumer_brands": {
+      "1": {
+        "speaker": "Head of Operations",
+        "line": "Before you go further, my team leads are worried this agent will cost them their jobs. I need an answer for them.",
+        "moves": {
+          "elite": "That is the right worry. Which part of the work do your leads most want off their desks, and which must stay with them?",
+          "weak": "Most teams find the agent just takes the boring work. Can we reassure them on that?",
+          "trap": "The savings come from fewer people, so it is better to be upfront with them about cuts now."
+        },
+        "replies": {
+          "elite": "The repetitive checks. Judgment calls stay with them. That I can tell them.",
+          "weak": "Reassurance is not something I can give forty people.",
+          "trap": "Then you have just lost my team's support."
+        },
+        "heard": {
+          "elite": "They let my leads choose what the agent takes.",
+          "weak": "Do not worry. That will not reassure anyone.",
+          "trap": "They just told me to announce cuts."
+        },
+        "why": "Let the people affected define what the agent takes and what stays.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "over_promise"
+        }
+      },
+      "2": {
+        "speaker": "Chief Procurement Officer",
+        "line": "A rival agent vendor offered customer service conversations on a pure outcome price. Why should we pay your pricing model?",
+        "moves": {
+          "elite": "Fair question. How do they define an outcome, and who on your side decides when one counts?",
+          "weak": "Outcome pricing sounds attractive, but it usually costs more once the definitions get settled.",
+          "trap": "We can switch to outcome pricing too and undercut them on the definition. Shall I draft that today?"
+        },
+        "replies": {
+          "elite": "Their outcome is whatever their agent marks as done. Nobody on our side checks it.",
+          "weak": "Usually again. Show me where it costs more.",
+          "trap": "Undercut on the definition. That is a race to the bottom."
+        },
+        "heard": {
+          "elite": "They asked who decides what counts.",
+          "weak": "Usually costs more. No numbers.",
+          "trap": "Matching their model sight unseen. Desperate."
+        },
+        "why": "Probe how the rival defines an outcome before you compete on price.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "negotiate_against_self"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "The agent handled twice the volume we planned for customer service conversations last month. That doubled the bill. Was that agreed?",
+        "moves": {
+          "elite": "Let's check what drove it. Were those all cases you wanted the agent to handle, or did some fall outside the agreed scope?",
+          "weak": "Higher volume means the agent is doing more of the work, which is a good sign for the program.",
+          "trap": "We can waive last month's overage this once. Shall we raise the volume cap for next quarter?"
+        },
+        "replies": {
+          "elite": "Some were outside scope. A routing rule would have kept them with the team.",
+          "weak": "A good sign that I did not budget for.",
+          "trap": "Raising the cap is how this happens again."
+        },
+        "heard": {
+          "elite": "They checked scope before defending the bill.",
+          "weak": "A good sign, they say. I see a bill.",
+          "trap": "Waive it, then raise the cap. No."
+        },
+        "why": "Check volume against agreed scope before you defend or expand it.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Head of Internal Audit",
+        "line": "Audit signs off the controls, so one question. When your agent gets a case wrong, how do we find out, and how fast?",
+        "moves": {
+          "elite": "Fair. How quickly would you need to know, and would a daily sample reviewed by your team meet that standard?",
+          "weak": "Our accuracy is very high, so errors are rare and usually caught by our own quality checks.",
+          "trap": "Errors are on us, so you will not need your own review at all. Could we sign this week?"
+        },
+        "replies": {
+          "elite": "Within a day. A daily sample my team reviews would meet it.",
+          "weak": "Rare and usually is not how I sign off a control.",
+          "trap": "No review on our side is exactly what I cannot sign."
+        },
+        "heard": {
+          "elite": "They let us set the detection standard.",
+          "weak": "Very high accuracy, usually caught. Not enough.",
+          "trap": "Skip our review and sign. That is a no."
+        },
+        "why": "Agree how errors surface and how fast before you ask for signature.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__healthcare": {
+      "1": {
+        "speaker": "Head of Operations",
+        "line": "Before you go further, my team leads are worried this agent will cost them their jobs. I need an answer for them.",
+        "moves": {
+          "elite": "That is the right worry. Which part of the work do your leads most want off their desks, and which must stay with them?",
+          "weak": "Most teams find the agent just takes the boring work. Can we reassure them on that?",
+          "trap": "The savings come from fewer people, so it is better to be upfront with them about cuts now."
+        },
+        "replies": {
+          "elite": "The repetitive checks. Judgment calls stay with them. That I can tell them.",
+          "weak": "Reassurance is not something I can give forty people.",
+          "trap": "Then you have just lost my team's support."
+        },
+        "heard": {
+          "elite": "They let my leads choose what the agent takes.",
+          "weak": "Do not worry. That will not reassure anyone.",
+          "trap": "They just told me to announce cuts."
+        },
+        "why": "Let the people affected define what the agent takes and what stays.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "over_promise"
+        }
+      },
+      "2": {
+        "speaker": "Chief Procurement Officer",
+        "line": "A rival agent vendor offered ambient clinical documentation on a pure outcome price. Why should we pay your pricing model?",
+        "moves": {
+          "elite": "Fair question. How do they define an outcome, and who on your side decides when one counts?",
+          "weak": "Outcome pricing sounds attractive, but it usually costs more once the definitions get settled.",
+          "trap": "We can switch to outcome pricing too and undercut them on the definition. Shall I draft that today?"
+        },
+        "replies": {
+          "elite": "Their outcome is whatever their agent marks as done. Nobody on our side checks it.",
+          "weak": "Usually again. Show me where it costs more.",
+          "trap": "Undercut on the definition. That is a race to the bottom."
+        },
+        "heard": {
+          "elite": "They asked who decides what counts.",
+          "weak": "Usually costs more. No numbers.",
+          "trap": "Matching their model sight unseen. Desperate."
+        },
+        "why": "Probe how the rival defines an outcome before you compete on price.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "negotiate_against_self"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "The agent handled twice the volume we planned for ambient clinical documentation last month. That doubled the bill. Was that agreed?",
+        "moves": {
+          "elite": "Let's check what drove it. Were those all cases you wanted the agent to handle, or did some fall outside the agreed scope?",
+          "weak": "Higher volume means the agent is doing more of the work, which is a good sign for the program.",
+          "trap": "We can waive last month's overage this once. Shall we raise the volume cap for next quarter?"
+        },
+        "replies": {
+          "elite": "Some were outside scope. A routing rule would have kept them with the team.",
+          "weak": "A good sign that I did not budget for.",
+          "trap": "Raising the cap is how this happens again."
+        },
+        "heard": {
+          "elite": "They checked scope before defending the bill.",
+          "weak": "A good sign, they say. I see a bill.",
+          "trap": "Waive it, then raise the cap. No."
+        },
+        "why": "Check volume against agreed scope before you defend or expand it.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Head of Internal Audit",
+        "line": "Audit signs off the controls, so one question. When your agent gets a case wrong, how do we find out, and how fast?",
+        "moves": {
+          "elite": "Fair. How quickly would you need to know, and would a daily sample reviewed by your team meet that standard?",
+          "weak": "Our accuracy is very high, so errors are rare and usually caught by our own quality checks.",
+          "trap": "Errors are on us, so you will not need your own review at all. Could we sign this week?"
+        },
+        "replies": {
+          "elite": "Within a day. A daily sample my team reviews would meet it.",
+          "weak": "Rare and usually is not how I sign off a control.",
+          "trap": "No review on our side is exactly what I cannot sign."
+        },
+        "heard": {
+          "elite": "They let us set the detection standard.",
+          "weak": "Very high accuracy, usually caught. Not enough.",
+          "trap": "Skip our review and sign. That is a no."
+        },
+        "why": "Agree how errors surface and how fast before you ask for signature.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__insurance": {
+      "1": {
+        "speaker": "Head of Operations",
+        "line": "Before you go further, my team leads are worried this agent will cost them their jobs. I need an answer for them.",
+        "moves": {
+          "elite": "That is the right worry. Which part of the work do your leads most want off their desks, and which must stay with them?",
+          "weak": "Most teams find the agent just takes the boring work. Can we reassure them on that?",
+          "trap": "The savings come from fewer people, so it is better to be upfront with them about cuts now."
+        },
+        "replies": {
+          "elite": "The repetitive checks. Judgment calls stay with them. That I can tell them.",
+          "weak": "Reassurance is not something I can give forty people.",
+          "trap": "Then you have just lost my team's support."
+        },
+        "heard": {
+          "elite": "They let my leads choose what the agent takes.",
+          "weak": "Do not worry. That will not reassure anyone.",
+          "trap": "They just told me to announce cuts."
+        },
+        "why": "Let the people affected define what the agent takes and what stays.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "over_promise"
+        }
+      },
+      "2": {
+        "speaker": "Chief Procurement Officer",
+        "line": "A rival agent vendor offered claims document processing on a pure outcome price. Why should we pay your pricing model?",
+        "moves": {
+          "elite": "Fair question. How do they define an outcome, and who on your side decides when one counts?",
+          "weak": "Outcome pricing sounds attractive, but it usually costs more once the definitions get settled.",
+          "trap": "We can switch to outcome pricing too and undercut them on the definition. Shall I draft that today?"
+        },
+        "replies": {
+          "elite": "Their outcome is whatever their agent marks as done. Nobody on our side checks it.",
+          "weak": "Usually again. Show me where it costs more.",
+          "trap": "Undercut on the definition. That is a race to the bottom."
+        },
+        "heard": {
+          "elite": "They asked who decides what counts.",
+          "weak": "Usually costs more. No numbers.",
+          "trap": "Matching their model sight unseen. Desperate."
+        },
+        "why": "Probe how the rival defines an outcome before you compete on price.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "negotiate_against_self"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "The agent handled twice the volume we planned for claims document processing last month. That doubled the bill. Was that agreed?",
+        "moves": {
+          "elite": "Let's check what drove it. Were those all cases you wanted the agent to handle, or did some fall outside the agreed scope?",
+          "weak": "Higher volume means the agent is doing more of the work, which is a good sign for the program.",
+          "trap": "We can waive last month's overage this once. Shall we raise the volume cap for next quarter?"
+        },
+        "replies": {
+          "elite": "Some were outside scope. A routing rule would have kept them with the team.",
+          "weak": "A good sign that I did not budget for.",
+          "trap": "Raising the cap is how this happens again."
+        },
+        "heard": {
+          "elite": "They checked scope before defending the bill.",
+          "weak": "A good sign, they say. I see a bill.",
+          "trap": "Waive it, then raise the cap. No."
+        },
+        "why": "Check volume against agreed scope before you defend or expand it.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Head of Internal Audit",
+        "line": "Audit signs off the controls, so one question. When your agent gets a case wrong, how do we find out, and how fast?",
+        "moves": {
+          "elite": "Fair. How quickly would you need to know, and would a daily sample reviewed by your team meet that standard?",
+          "weak": "Our accuracy is very high, so errors are rare and usually caught by our own quality checks.",
+          "trap": "Errors are on us, so you will not need your own review at all. Could we sign this week?"
+        },
+        "replies": {
+          "elite": "Within a day. A daily sample my team reviews would meet it.",
+          "weak": "Rare and usually is not how I sign off a control.",
+          "trap": "No review on our side is exactly what I cannot sign."
+        },
+        "heard": {
+          "elite": "They let us set the detection standard.",
+          "weak": "Very high accuracy, usually caught. Not enough.",
+          "trap": "Skip our review and sign. That is a no."
+        },
+        "why": "Agree how errors surface and how fast before you ask for signature.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__law_firms": {
+      "1": {
+        "speaker": "Head of Operations",
+        "line": "Before you go further, my team leads are worried this agent will cost them their jobs. I need an answer for them.",
+        "moves": {
+          "elite": "That is the right worry. Which part of the work do your leads most want off their desks, and which must stay with them?",
+          "weak": "Most teams find the agent just takes the boring work. Can we reassure them on that?",
+          "trap": "The savings come from fewer people, so it is better to be upfront with them about cuts now."
+        },
+        "replies": {
+          "elite": "The repetitive checks. Judgment calls stay with them. That I can tell them.",
+          "weak": "Reassurance is not something I can give forty people.",
+          "trap": "Then you have just lost my team's support."
+        },
+        "heard": {
+          "elite": "They let my leads choose what the agent takes.",
+          "weak": "Do not worry. That will not reassure anyone.",
+          "trap": "They just told me to announce cuts."
+        },
+        "why": "Let the people affected define what the agent takes and what stays.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "over_promise"
+        }
+      },
+      "2": {
+        "speaker": "Chief Procurement Officer",
+        "line": "A rival agent vendor offered contract review on a pure outcome price. Why should we pay your pricing model?",
+        "moves": {
+          "elite": "Fair question. How do they define an outcome, and who on your side decides when one counts?",
+          "weak": "Outcome pricing sounds attractive, but it usually costs more once the definitions get settled.",
+          "trap": "We can switch to outcome pricing too and undercut them on the definition. Shall I draft that today?"
+        },
+        "replies": {
+          "elite": "Their outcome is whatever their agent marks as done. Nobody on our side checks it.",
+          "weak": "Usually again. Show me where it costs more.",
+          "trap": "Undercut on the definition. That is a race to the bottom."
+        },
+        "heard": {
+          "elite": "They asked who decides what counts.",
+          "weak": "Usually costs more. No numbers.",
+          "trap": "Matching their model sight unseen. Desperate."
+        },
+        "why": "Probe how the rival defines an outcome before you compete on price.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "negotiate_against_self"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "The agent handled twice the volume we planned for contract review last month. That doubled the bill. Was that agreed?",
+        "moves": {
+          "elite": "Let's check what drove it. Were those all cases you wanted the agent to handle, or did some fall outside the agreed scope?",
+          "weak": "Higher volume means the agent is doing more of the work, which is a good sign for the program.",
+          "trap": "We can waive last month's overage this once. Shall we raise the volume cap for next quarter?"
+        },
+        "replies": {
+          "elite": "Some were outside scope. A routing rule would have kept them with the team.",
+          "weak": "A good sign that I did not budget for.",
+          "trap": "Raising the cap is how this happens again."
+        },
+        "heard": {
+          "elite": "They checked scope before defending the bill.",
+          "weak": "A good sign, they say. I see a bill.",
+          "trap": "Waive it, then raise the cap. No."
+        },
+        "why": "Check volume against agreed scope before you defend or expand it.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Head of Internal Audit",
+        "line": "Audit signs off the controls, so one question. When your agent gets a case wrong, how do we find out, and how fast?",
+        "moves": {
+          "elite": "Fair. How quickly would you need to know, and would a daily sample reviewed by your team meet that standard?",
+          "weak": "Our accuracy is very high, so errors are rare and usually caught by our own quality checks.",
+          "trap": "Errors are on us, so you will not need your own review at all. Could we sign this week?"
+        },
+        "replies": {
+          "elite": "Within a day. A daily sample my team reviews would meet it.",
+          "weak": "Rare and usually is not how I sign off a control.",
+          "trap": "No review on our side is exactly what I cannot sign."
+        },
+        "heard": {
+          "elite": "They let us set the detection standard.",
+          "weak": "Very high accuracy, usually caught. Not enough.",
+          "trap": "Skip our review and sign. That is a no."
+        },
+        "why": "Agree how errors surface and how fast before you ask for signature.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__software_tech": {
+      "1": {
+        "speaker": "Head of Operations",
+        "line": "Before you go further, my team leads are worried this agent will cost them their jobs. I need an answer for them.",
+        "moves": {
+          "elite": "That is the right worry. Which part of the work do your leads most want off their desks, and which must stay with them?",
+          "weak": "Most teams find the agent just takes the boring work. Can we reassure them on that?",
+          "trap": "The savings come from fewer people, so it is better to be upfront with them about cuts now."
+        },
+        "replies": {
+          "elite": "The repetitive checks. Judgment calls stay with them. That I can tell them.",
+          "weak": "Reassurance is not something I can give forty people.",
+          "trap": "Then you have just lost my team's support."
+        },
+        "heard": {
+          "elite": "They let my leads choose what the agent takes.",
+          "weak": "Do not worry. That will not reassure anyone.",
+          "trap": "They just told me to announce cuts."
+        },
+        "why": "Let the people affected define what the agent takes and what stays.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "over_promise"
+        }
+      },
+      "2": {
+        "speaker": "Chief Procurement Officer",
+        "line": "A rival agent vendor offered code migrations and bug fixes by coding agents on a pure outcome price. Why should we pay your pricing model?",
+        "moves": {
+          "elite": "Fair question. How do they define an outcome, and who on your side decides when one counts?",
+          "weak": "Outcome pricing sounds attractive, but it usually costs more once the definitions get settled.",
+          "trap": "We can switch to outcome pricing too and undercut them on the definition. Shall I draft that today?"
+        },
+        "replies": {
+          "elite": "Their outcome is whatever their agent marks as done. Nobody on our side checks it.",
+          "weak": "Usually again. Show me where it costs more.",
+          "trap": "Undercut on the definition. That is a race to the bottom."
+        },
+        "heard": {
+          "elite": "They asked who decides what counts.",
+          "weak": "Usually costs more. No numbers.",
+          "trap": "Matching their model sight unseen. Desperate."
+        },
+        "why": "Probe how the rival defines an outcome before you compete on price.",
+        "failures": {
+          "weak": "trash_competitor",
+          "trap": "negotiate_against_self"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance",
+        "line": "The agent handled twice the volume we planned for code migrations and bug fixes by coding agents last month. That doubled the bill. Was that agreed?",
+        "moves": {
+          "elite": "Let's check what drove it. Were those all cases you wanted the agent to handle, or did some fall outside the agreed scope?",
+          "weak": "Higher volume means the agent is doing more of the work, which is a good sign for the program.",
+          "trap": "We can waive last month's overage this once. Shall we raise the volume cap for next quarter?"
+        },
+        "replies": {
+          "elite": "Some were outside scope. A routing rule would have kept them with the team.",
+          "weak": "A good sign that I did not budget for.",
+          "trap": "Raising the cap is how this happens again."
+        },
+        "heard": {
+          "elite": "They checked scope before defending the bill.",
+          "weak": "A good sign, they say. I see a bill.",
+          "trap": "Waive it, then raise the cap. No."
+        },
+        "why": "Check volume against agreed scope before you defend or expand it.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Head of Internal Audit",
+        "line": "Audit signs off the controls, so one question. When your agent gets a case wrong, how do we find out, and how fast?",
+        "moves": {
+          "elite": "Fair. How quickly would you need to know, and would a daily sample reviewed by your team meet that standard?",
+          "weak": "Our accuracy is very high, so errors are rare and usually caught by our own quality checks.",
+          "trap": "Errors are on us, so you will not need your own review at all. Could we sign this week?"
+        },
+        "replies": {
+          "elite": "Within a day. A daily sample my team reviews would meet it.",
+          "weak": "Rare and usually is not how I sign off a control.",
+          "trap": "No review on our side is exactly what I cannot sign."
+        },
+        "heard": {
+          "elite": "They let us set the detection standard.",
+          "weak": "Very high accuracy, usually caught. Not enough.",
+          "trap": "Skip our review and sign. That is a no."
+        },
+        "why": "Agree how errors surface and how fast before you ask for signature.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "dodge_governance"
+        }
+      }
+    }
+  }
 }

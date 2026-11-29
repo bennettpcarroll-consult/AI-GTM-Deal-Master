@@ -117,6 +117,44 @@ describe('heuristic invalidation (Koster)', () => {
   });
 });
 
+describe('the twist beat on every path (Schell, Miyamoto)', () => {
+  const wordCount = (text: string) => text.trim().split(/\s+/).length;
+
+  it('gives every path a written interrupt for every pillar, each line its own, short and plain', () => {
+    for (const clusterId of CLUSTER_IDS) {
+      for (const verticalId of VERTICAL_IDS) {
+        const id = trajectoryId(clusterId, verticalId);
+        const pillars = curriculum.interrupts[id];
+        expect(pillars, `${id} has no interrupts`).toBeDefined();
+        const seen = new Set<string>();
+        for (const tier of TIERS) {
+          const interrupt = pillars![String(tier) as '1' | '2' | '3' | '4'];
+          const lines = [interrupt.line, ...Object.values(interrupt.moves), ...Object.values(interrupt.replies), ...Object.values(interrupt.heard), interrupt.why];
+          for (const line of lines) {
+            expect(seen.has(line), `${id}: "${line}" is used twice`).toBe(false);
+            seen.add(line);
+            expect(/!|—/.test(line), `${id}: "${line}"`).toBe(false);
+            expect(wordCount(line), `${id}: "${line}"`).toBeLessThanOrEqual(35);
+          }
+          for (const heard of Object.values(interrupt.heard)) expect(wordCount(heard), `${id}: "${heard}"`).toBeLessThanOrEqual(12);
+        }
+      }
+    }
+  });
+
+  it('plays the interrupt in drill 2 of every pillar on every path, from someone other than the last speaker', () => {
+    for (const session of SESSIONS.filter((candidate) => candidate.drillIndex === INTERRUPT_DRILL)) {
+      const { rc, state } = setUpRoom(curriculum, { ...session, mode: 'drill' });
+      let rs = state;
+      while (!roomDone(rs)) rs = chooseMove(rc, rs, pickIndex(rc, rs, 'elite')).state;
+      const at = rs.sim.turns.findIndex((turn) => turn.interrupt);
+      expect(at, `${session.where}: no interrupt`).toBeGreaterThan(0);
+      const before = rs.sim.turns.slice(0, at).reverse().find((turn) => turn.speaker === 'buyer');
+      expect(before?.speakerRole, `${session.where}: the interrupt comes from the person already speaking`).not.toBe(rs.sim.turns[at]!.speakerRole);
+    }
+  });
+});
+
 describe('legible, player-caused failure (Wright, hard gate)', () => {
   it('loses the room to repeated traps on every path, and the debrief can name the move that lost it', () => {
     for (const session of SESSIONS) {
@@ -196,7 +234,8 @@ function withFixtureInterrupts(base: Curriculum): Curriculum {
       trap: `Fixture reply trap ${path} ${tier}: nobody skips security here.`
     },
     heard: { elite: 'They asked what the new date breaks.', weak: 'They will say yes to anything.', trap: 'They want to cut corners.' },
-    why: 'Find out what the new date breaks before you promise it.'
+    why: 'Find out what the new date breaks before you promise it.',
+    failures: { weak: 'over_promise', trap: 'dodge_governance' }
   });
   const interrupts = Object.fromEntries(
     CLUSTER_IDS.flatMap((clusterId) => VERTICAL_IDS.map((verticalId) => trajectoryId(clusterId, verticalId))).map((path) => [path, { '1': make(path, 1), '2': make(path, 2), '3': make(path, 3), '4': make(path, 4) }])
