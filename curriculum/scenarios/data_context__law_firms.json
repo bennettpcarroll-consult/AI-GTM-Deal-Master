@@ -2,23 +2,23 @@
   "id": "data_context__law_firms",
   "cluster_id": "data_context",
   "vertical_id": "law_firms",
-  "situation": "A Law Firms & Corporate Legal account is evaluating Data & Context for contract review. It would pay through pure consumption. Billable hours fund the partnership, so tools that speed up work can look like a threat to revenue, and no single leader decides alone.",
-  "workload": "contract review",
+  "situation": "A Law Firms & Corporate Legal account is evaluating Data & Context for precedent and know-how search. It would pay through prepaid platform credits. Billable hours fund the partnership, so tools that speed up work can look like a threat to revenue, and no single leader decides alone.",
+  "workload": "precedent and know-how search",
   "consumption_profile": {
-    "unit": "queries",
-    "current_volume": "18,000 contracts a month",
+    "unit": "credits",
+    "current_volume": "120,000 precedent searches a month",
     "growth": "about 20 percent a year",
-    "seasonality": "it peaks at quarter-end deal closings",
+    "seasonality": "it climbs every September when new associates start",
     "reveals": {
       "forecast": {
-        "speaker": "Innovation Partner",
-        "partial": "There is a lot of volume in contract review and it keeps growing, but I would need to pull the exact numbers.",
-        "verbatim": "We handle 18,000 contracts a month today, growing about 20 percent a year, and it peaks at quarter-end deal closings."
+        "speaker": "Knowledge Management Director",
+        "partial": "Precedent and know-how search keeps growing, but I would need to pull the exact numbers.",
+        "verbatim": "We run 120,000 precedent searches a month today, growing about 20 percent a year, and it climbs every September when new associates start."
       },
       "ramp": {
-        "speaker": "Innovation Partner",
-        "partial": "We will not sign a large commit on queries before we see real usage.",
-        "verbatim": "We can commit to 50 percent of that forecast in year one and run the rest on demand until usage proves out."
+        "speaker": "Knowledge Management Director",
+        "partial": "We will not sign a large commit on credits before we see real usage.",
+        "verbatim": "We can commit to 55 percent of that forecast in year one and run the rest on demand until usage proves out."
       }
     }
   }

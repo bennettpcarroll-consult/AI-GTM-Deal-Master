@@ -1,0 +1,248 @@
+{
+  "id": "software_tech",
+  "display_name": "Software & Technology Companies",
+  "short_name": "Software & Tech",
+  "glyph": "code",
+  "regulatory_and_risk_profile": [
+    "Source code and customer data kept out of vendor training",
+    "SOC 2 and ISO 27001 scope extended to every new AI vendor",
+    "Customer contracts that require notice before a new sub-processor",
+    "Data residency for EU customers under GDPR",
+    "FedRAMP boundaries on any government product line"
+  ],
+  "paper_process_blockers": [
+    "Thirty days of notice to enterprise customers before a new sub-processor",
+    "Security review of where source code and prompts are stored",
+    "Procurement checks against existing cloud commit drawdown",
+    "Architecture review board sign-off for anything in the product path"
+  ],
+  "dominant_friction": "Engineers would rather build it themselves, and the CFO measures every AI dollar against operating margin and gross margin.",
+  "value_frame": "Lead with roadmap delivered per engineer, gross margin on AI features and a security posture that never puts source code or customer data at risk.",
+  "buying_committee": [
+    {
+      "role": "CTO",
+      "kpis": [
+        "Roadmap delivered on time",
+        "R&D spend as a share of revenue",
+        "Engineering retention"
+      ],
+      "primary_fear": "We lock into a vendor that a model release makes obsolete in six months."
+    },
+    {
+      "role": "CISO",
+      "kpis": [
+        "Audit findings",
+        "Sub-processor count",
+        "Time to close security reviews"
+      ],
+      "primary_fear": "Our source code or a customer's data leaks through a vendor we approved."
+    },
+    {
+      "role": "CFO",
+      "kpis": [
+        "Operating margin",
+        "Gross margin",
+        "Cloud commit drawdown"
+      ],
+      "primary_fear": "AI costs scale faster than revenue and gross margin slides for everyone to see."
+    },
+    {
+      "role": "VP Platform Engineering",
+      "kpis": [
+        "Cycle time",
+        "Change failure rate",
+        "Developer satisfaction"
+      ],
+      "primary_fear": "We roll out another tool engineers ignore, and I own the failed adoption."
+    }
+  ],
+  "signature_objections": [
+    "Our staff engineers can build this on open models in a quarter. Why would we pay you?",
+    "We already have AI credits in our cloud contract. Why spend outside it?",
+    "The next model release could make your product a feature. What happens to us then?"
+  ],
+  "buyer_reveals": {
+    "metrics": {
+      "speaker": "VP Platform Engineering",
+      "setup": "Leadership wants faster delivery, and my team owns the cycle time dashboard.",
+      "partial": "Cycle time is what the board sees. My engineers also watch change failure rate, because faster means nothing if more releases break.",
+      "verbatim": "Cycle time down thirty percent on the core platform within two quarters, with change failure rate held under five percent."
+    },
+    "economic_buyer": {
+      "speaker": "CTO",
+      "setup": "Engineering tools come out of my R&D budget, but the CFO reviews anything that scales with headcount.",
+      "partial": "I approve tools inside the R&D budget. An enterprise agreement across every engineering team goes to the CFO.",
+      "verbatim": "It comes out of R&D, and I can sign up to one and a half million a year. Above that, the CFO has the final say against our margin target."
+    },
+    "decision_criteria": {
+      "speaker": "CISO",
+      "setup": "My team reviews every AI vendor on where source code goes and whether it ever trains a model.",
+      "partial": "Both are table stakes. The tie-breaker is whether you fit our single sign-on and audit logging without exceptions.",
+      "verbatim": "Any vendor that retains our source code or trains on it is out. So is one that cannot run inside our own cloud account for regulated customers."
+    },
+    "decision_process": {
+      "speaker": "CTO",
+      "setup": "Engineering tools start with a pilot against a control team, then platform engineering decides on rollout.",
+      "partial": "Platform engineering reviews the pilot data, then security signs off and the CFO sees the cost per engineer.",
+      "verbatim": "Security signs first, then platform engineering sets the rollout order by team. The CFO approves cost per engineer, and I decide at quarterly planning."
+    },
+    "paper_process": {
+      "speaker": "CISO",
+      "setup": "Any new AI sub-processor that touches customer data means we notify our own customers first.",
+      "partial": "Security can start now. Our enterprise customers get thirty days of notice on a new sub-processor, and a few can object.",
+      "verbatim": "Four weeks for the security review, with the thirty-day customer notice running alongside the pilot. Start this week and production is clear next quarter."
+    },
+    "identify_pain": {
+      "speaker": "CFO",
+      "setup": "R&D is now a third of revenue, and the board wants margin without cutting the roadmap.",
+      "partial": "We delayed two product launches last year to hold margin. Too much engineering time goes to maintenance work instead of new features.",
+      "verbatim": "Forty percent of engineering time goes to maintenance and migrations. That delayed two launches worth about thirty million in new annual revenue."
+    },
+    "champion": {
+      "speaker": "VP Platform Engineering",
+      "setup": "I would need to bring the CTO's staff along before annual planning in January.",
+      "partial": "I would run the pilot with two platform teams and let the data argue for me.",
+      "verbatim": "Two teams, eight weeks, measured against a control team on cycle time. I will present the results at annual planning myself."
+    },
+    "competition": {
+      "speaker": "CTO",
+      "setup": "Half my staff engineers think we should build this ourselves on open models.",
+      "partial": "Building is on the table. We also have AI credits bundled into our cloud contract.",
+      "verbatim": "We are comparing you against an in-house build on open models and the credits in our cloud contract. Credits win on price unless you prove a real gap."
+    }
+  },
+  "veto_holder": {
+    "role": "CISO",
+    "reason": "No vendor touches source code or customer data without a no-training clause, a clean security review and customer notice."
+  },
+  "talk_tracks": {
+    "metrics": {
+      "open": "What number has to move on cycle time for this to be worth it, and by when?",
+      "pin": "How much do you need to cut cycle time, and what change failure rate must hold?"
+    },
+    "economic_buyer": {
+      "open": "Who signs off on engineering tools like this, and up to what amount?",
+      "pin": "For an enterprise agreement, whose budget does this come out of, and who has the final say?"
+    },
+    "decision_criteria": {
+      "open": "How will you score vendors on where source code goes and model training? Which criterion breaks a tie?",
+      "pin": "What would rule us out with security, regardless of price?"
+    },
+    "decision_process": {
+      "open": "After a successful pilot, what happens on day one, day ten and day thirty for platform engineering?",
+      "pin": "Who else needs to approve before the rollout? Walk me through the approval path."
+    },
+    "paper_process": {
+      "open": "Can security start the sub-processor review in parallel with the pilot?",
+      "pin": "How long does the security review take, including the thirty-day customer notice?"
+    },
+    "identify_pain": {
+      "open": "What does it cost you when the roadmap gets cut to hold margin?",
+      "pin": "What happens if you do nothing and engineering time keeps going to maintenance?"
+    },
+    "champion": {
+      "open": "If I am not in the room, how would you make the case to the CTO's staff?",
+      "pin": "What would you need to take this to annual planning in January with confidence?"
+    },
+    "competition": {
+      "open": "What happens if you build this in-house on open models, or do nothing?",
+      "pin": "What are you comparing us against, including the credits in your cloud contract?"
+    }
+  },
+  "rep_overrides": {
+    "account_research": {
+      "buyer_line": "What do you already know about how engineering runs here?",
+      "strong": "I saw you moved two product lines to usage pricing this year and froze engineering hiring. What prompted that?"
+    },
+    "discovery_questioning": {
+      "strong": "Walk me through how this gets done today, step by step."
+    },
+    "listening_summarizing": {
+      "buyer_line": "One thing before we go on. The bigger issue for us is maintenance crowding out new features, not engineer headcount.",
+      "strong": "So the real cost is maintenance crowding out new features, not headcount. Did I get that right?"
+    },
+    "commercial_insight": {
+      "strong": "Software companies your size lose more roadmap to maintenance than to hiring gaps. Here is the number."
+    },
+    "value_messaging": {
+      "strong": "Today, a framework migration takes a team a quarter. After, three weeks, proven at a company your size."
+    },
+    "answer_first": {
+      "strong": "My recommendation: start with the platform teams, where the maintenance load is heaviest. Three reasons."
+    },
+    "identify_pain": {
+      "strong": "What does maintenance work cost you each year in delayed launches?"
+    },
+    "champion": {
+      "strong": "If I am not in the room, how would you make the case to the CTO?"
+    }
+  },
+  "tier_overrides": {
+    "3": {
+      "buyer_reveals": {
+        "paper_process": {
+          "speaker": "CISO",
+          "setup": "The pilot ran on internal repositories only. Customer-facing product code means a new security review.",
+          "partial": "Security can open it early. Our government product line also needs the vendor inside its FedRAMP boundary.",
+          "verbatim": "Eight weeks for the security review and the FedRAMP boundary assessment together. Start now and the commercial product lines go live this quarter."
+        },
+        "decision_process": {
+          "speaker": "CTO",
+          "setup": "The platform teams are live. Now the product groups want it, and each general manager runs their own engineering budget.",
+          "partial": "Each general manager has a say, and the architecture review board checks anything in the product path. Nobody has set the order.",
+          "verbatim": "The architecture review board clears each group, then its general manager signs, then I confirm at quarterly planning. About a month per product group."
+        },
+        "economic_buyer": {
+          "speaker": "CTO",
+          "setup": "Every product group together is a bigger number than the platform pilot I approved.",
+          "partial": "Each general manager funds their own engineering tools. A company-wide agreement is a different conversation.",
+          "verbatim": "Groups fund their own usage. A company-wide agreement needs the CFO's sign-off, and it is judged against gross margin, not only R&D."
+        },
+        "competition": {
+          "speaker": "CTO",
+          "setup": "Our cloud provider just offered a native agent service, drawn down from our existing commit.",
+          "partial": "It burns credits we already pay for. Some general managers want one less vendor.",
+          "verbatim": "Only the native agent service. You stay if cycle time keeps beating it and the general managers see that in their own delivery reports."
+        },
+        "metrics": {
+          "speaker": "VP Platform Engineering",
+          "setup": "The CTO's staff will not expand on platform results alone.",
+          "partial": "The platform teams cut cycle time. Product groups care more about escaped defects and incident minutes.",
+          "verbatim": "Escaped defects down a quarter in the product groups within two quarters, with cycle time held where the platform teams got it."
+        },
+        "identify_pain": {
+          "speaker": "CFO",
+          "setup": "Usage outside the platform teams has been flat since launch.",
+          "partial": "Product engineers still do migrations by hand, so the contractor budget for them never ended.",
+          "verbatim": "We pay for seats nobody uses and still pay contractors for every migration. The board sees us paying twice for the same work."
+        }
+      },
+      "talk_tracks": {
+        "paper_process": {
+          "open": "Can security start the product code review now, in parallel with the internal pilot?",
+          "pin": "How long does the security review take once the FedRAMP boundary question is settled?"
+        },
+        "decision_process": {
+          "open": "For the product groups, what are the steps from one live team to every group?",
+          "pin": "Who else needs to approve after the general managers and the architecture review board? Walk me through the approval path."
+        },
+        "economic_buyer": {
+          "open": "Across the product groups, whose budget does this come out of?",
+          "pin": "Who signs for a company-wide agreement, and who has the final say?"
+        },
+        "competition": {
+          "open": "Would you move to the native agent service, or do nothing and keep both?",
+          "pin": "What are you comparing us against beyond the native agent service?"
+        },
+        "metrics": {
+          "open": "Which number must hold beyond the platform teams before the CTO's staff will expand?",
+          "pin": "How much do you need to cut escaped defects in the product groups, and by when?"
+        },
+        "identify_pain": {
+          "open": "What does it cost you when usage is flat outside the platform teams?",
+          "pin": "What happens if you do nothing and product engineers keep migrating by hand?"
+        }
+      }
+    }
+  }
+}

@@ -79,14 +79,14 @@ describe('skill model', () => {
 describe('consumption evidence', () => {
   it('reveals a forecast only from the buyer, and needs a second verbatim probe for full proof', () => {
     const { ctx, state } = consumptionContext(3, 'drill', 2);
-    const first = sendLearnerMessage(ctx, state, 'How many claims documents do you process per month?');
+    const first = sendLearnerMessage(ctx, state, 'How many coverage searches do you run per month?');
     expect(first.skillEvidence.usage_forecast?.level).toBe('partial');
     const second = sendLearnerMessage(ctx, first, 'What volume do you see today, and what do you expect next year?');
     const evidence = second.skillEvidence.usage_forecast;
     expect(evidence?.level).toBe('verbatim');
     const turn = second.turns.find((candidate) => candidate.id === evidence?.transcript_turn_id);
     expect(turn?.speaker).toBe('buyer');
-    expect(turn?.content).toContain('400,000 claims documents a month');
+    expect(turn?.content).toContain('50,000 coverage searches a month');
   });
 
   it('never raises skill evidence from learner text alone', () => {

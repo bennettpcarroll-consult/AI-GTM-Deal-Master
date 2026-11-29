@@ -1,0 +1,25 @@
+{
+  "id": "agentic_harness__healthcare",
+  "cluster_id": "agentic_harness",
+  "vertical_id": "healthcare",
+  "situation": "An academic health system is building its own prior authorization agents and needs an Agentic Harness to trace and evaluate them, paid in trace units. A wrong submission delays a patient's care and gets audited.",
+  "workload": "prior authorization agents",
+  "consumption_profile": {
+    "unit": "trace units",
+    "current_volume": "45,000 prior authorization requests a month",
+    "growth": "about 18 percent a year",
+    "seasonality": "it spikes in January when payer rules reset",
+    "reveals": {
+      "forecast": {
+        "speaker": "CFO",
+        "partial": "Prior authorization volume is up every year and the payers keep adding rules. Revenue cycle has the exact numbers.",
+        "verbatim": "We file about 45,000 prior authorization requests a month, up roughly 18 percent a year. January is the worst, when payer rules reset."
+      },
+      "ramp": {
+        "speaker": "CFO",
+        "partial": "I will not sign for trace volume on agents that are still in testing.",
+        "verbatim": "We can commit half of that forecast in year one and pay on demand for the rest while the agents prove their approval rates."
+      }
+    }
+  }
+}

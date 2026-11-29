@@ -1,0 +1,25 @@
+{
+  "id": "vertical_agents__healthcare",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "healthcare",
+  "situation": "An academic health system is evaluating Vertical Agents for ambient clinical documentation, paid per documented encounter. Physicians sign every note, and many still distrust AI in the chart.",
+  "workload": "ambient clinical documentation",
+  "consumption_profile": {
+    "unit": "documented encounters",
+    "current_volume": "250,000 patient encounters a month",
+    "growth": "about 8 percent a year",
+    "seasonality": "it peaks in winter with flu and respiratory visits",
+    "reveals": {
+      "forecast": {
+        "speaker": "CMIO",
+        "partial": "We see a huge number of patient encounters, and the new outpatient sites add more. I would have to check the monthly figure.",
+        "verbatim": "About 250,000 patient encounters a month, growing around 8 percent a year. Flu and respiratory visits push winter well above that."
+      },
+      "ramp": {
+        "speaker": "CMIO",
+        "partial": "We will not pay for every encounter before physicians actually use it.",
+        "verbatim": "We can commit to 60 percent of encounters in year one and pay per encounter beyond that until adoption proves out."
+      }
+    }
+  }
+}

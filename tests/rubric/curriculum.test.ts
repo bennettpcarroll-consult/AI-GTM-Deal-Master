@@ -6,9 +6,9 @@ import { composeScenario, interleave, trajectoryId } from '../../src/lib/compose
 const curriculum = loadCurriculum();
 
 describe('curriculum packs', () => {
-  it('loads 5 clusters, 4 verticals, 5 frameworks, and 4 tier rubrics', () => {
+  it('loads 5 clusters, 6 verticals, 5 frameworks, and 4 tier rubrics', () => {
     expect(Object.keys(curriculum.clusters)).toHaveLength(5);
-    expect(Object.keys(curriculum.verticals)).toHaveLength(4);
+    expect(Object.keys(curriculum.verticals)).toHaveLength(6);
     expect(Object.keys(curriculum.frameworks)).toHaveLength(5);
     expect(Object.keys(curriculum.rubrics)).toHaveLength(4);
   });
@@ -45,8 +45,8 @@ describe('curriculum packs', () => {
         }
       }
     }
-    expect(ids.size).toBe(20);
-    expect(scenarios).toBe(20 * 4 * 4);
+    expect(ids.size).toBe(30);
+    expect(scenarios).toBe(30 * 4 * 4);
   });
 
   it('is deterministic for the same inputs', () => {

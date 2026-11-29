@@ -33,7 +33,7 @@ function setUp(clusterId: ClusterId, verticalId: VerticalId, tier: Tier, mode: '
 }
 
 describe('zero-typing deal room', () => {
-  it('passes every drill and boss fight in all 20 trajectories when the learner always picks the elite move', () => {
+  it('passes every drill and boss fight in all 30 trajectories when the learner always picks the elite move', () => {
     for (const clusterId of CLUSTER_IDS) {
       for (const verticalId of VERTICAL_IDS) {
         for (const tier of TIERS) {

@@ -1,0 +1,25 @@
+{
+  "id": "foundation_models__software_tech",
+  "cluster_id": "foundation_models",
+  "vertical_id": "software_tech",
+  "situation": "A public SaaS company wants Foundation Models to answer customer support questions inside its product, paid per token. Wrong answers reach paying customers, and token costs hit gross margin.",
+  "workload": "AI support answers inside the product",
+  "consumption_profile": {
+    "unit": "tokens",
+    "current_volume": "3 million customer questions a month",
+    "growth": "about 45 percent a year",
+    "seasonality": "it spikes for two weeks after every major release",
+    "reveals": {
+      "forecast": {
+        "speaker": "CTO",
+        "partial": "Support questions climb with every customer we add. I would need the exact volume from the support team.",
+        "verbatim": "Around 3 million customer questions a month, up about 45 percent a year. Each major release brings two weeks at nearly double that."
+      },
+      "ramp": {
+        "speaker": "CTO",
+        "partial": "We will not commit to a token volume until answer quality holds in production.",
+        "verbatim": "We can commit 40 percent of that forecast in year one and pay as we go for the rest while answer quality proves out."
+      }
+    }
+  }
+}

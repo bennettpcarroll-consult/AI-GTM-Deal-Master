@@ -7,6 +7,8 @@ import bankingFsi from '../../../curriculum/verticals/banking_fsi.json';
 import insurance from '../../../curriculum/verticals/insurance.json';
 import lawFirms from '../../../curriculum/verticals/law_firms.json';
 import consumerBrands from '../../../curriculum/verticals/consumer_brands.json';
+import healthcare from '../../../curriculum/verticals/healthcare.json';
+import softwareTech from '../../../curriculum/verticals/software_tech.json';
 import meddpicc from '../../../curriculum/frameworks/meddpicc.json';
 import commandOfTheMessage from '../../../curriculum/frameworks/command_of_the_message.json';
 import challenger from '../../../curriculum/frameworks/challenger.json';
@@ -44,6 +46,16 @@ import scnVerticalagentsBankingfsi from '../../../curriculum/scenarios/vertical_
 import scnVerticalagentsInsurance from '../../../curriculum/scenarios/vertical_agents__insurance.json';
 import scnVerticalagentsLawfirms from '../../../curriculum/scenarios/vertical_agents__law_firms.json';
 import scnVerticalagentsConsumerbrands from '../../../curriculum/scenarios/vertical_agents__consumer_brands.json';
+import scnComputeinfraHealthcare from '../../../curriculum/scenarios/compute_infra__healthcare.json';
+import scnComputeinfraSoftwaretech from '../../../curriculum/scenarios/compute_infra__software_tech.json';
+import scnFoundationmodelsHealthcare from '../../../curriculum/scenarios/foundation_models__healthcare.json';
+import scnFoundationmodelsSoftwaretech from '../../../curriculum/scenarios/foundation_models__software_tech.json';
+import scnDatacontextHealthcare from '../../../curriculum/scenarios/data_context__healthcare.json';
+import scnDatacontextSoftwaretech from '../../../curriculum/scenarios/data_context__software_tech.json';
+import scnAgenticharnessHealthcare from '../../../curriculum/scenarios/agentic_harness__healthcare.json';
+import scnAgenticharnessSoftwaretech from '../../../curriculum/scenarios/agentic_harness__software_tech.json';
+import scnVerticalagentsHealthcare from '../../../curriculum/scenarios/vertical_agents__healthcare.json';
+import scnVerticalagentsSoftwaretech from '../../../curriculum/scenarios/vertical_agents__software_tech.json';
 import { z } from 'zod';
 import {
   CLUSTER_IDS,
@@ -109,6 +121,8 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'verticals/insurance.json', data: insurance },
   { file: 'verticals/law_firms.json', data: lawFirms },
   { file: 'verticals/consumer_brands.json', data: consumerBrands },
+  { file: 'verticals/healthcare.json', data: healthcare },
+  { file: 'verticals/software_tech.json', data: softwareTech },
   { file: 'frameworks/meddpicc.json', data: meddpicc },
   { file: 'frameworks/command_of_the_message.json', data: commandOfTheMessage },
   { file: 'frameworks/challenger.json', data: challenger },
@@ -145,7 +159,17 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/vertical_agents__banking_fsi.json', data: scnVerticalagentsBankingfsi },
   { file: 'scenarios/vertical_agents__insurance.json', data: scnVerticalagentsInsurance },
   { file: 'scenarios/vertical_agents__law_firms.json', data: scnVerticalagentsLawfirms },
-  { file: 'scenarios/vertical_agents__consumer_brands.json', data: scnVerticalagentsConsumerbrands }
+  { file: 'scenarios/vertical_agents__consumer_brands.json', data: scnVerticalagentsConsumerbrands },
+  { file: 'scenarios/compute_infra__healthcare.json', data: scnComputeinfraHealthcare },
+  { file: 'scenarios/compute_infra__software_tech.json', data: scnComputeinfraSoftwaretech },
+  { file: 'scenarios/foundation_models__healthcare.json', data: scnFoundationmodelsHealthcare },
+  { file: 'scenarios/foundation_models__software_tech.json', data: scnFoundationmodelsSoftwaretech },
+  { file: 'scenarios/data_context__healthcare.json', data: scnDatacontextHealthcare },
+  { file: 'scenarios/data_context__software_tech.json', data: scnDatacontextSoftwaretech },
+  { file: 'scenarios/agentic_harness__healthcare.json', data: scnAgenticharnessHealthcare },
+  { file: 'scenarios/agentic_harness__software_tech.json', data: scnAgenticharnessSoftwaretech },
+  { file: 'scenarios/vertical_agents__healthcare.json', data: scnVerticalagentsHealthcare },
+  { file: 'scenarios/vertical_agents__software_tech.json', data: scnVerticalagentsSoftwaretech }
 ];
 
 export class CurriculumError extends Error {

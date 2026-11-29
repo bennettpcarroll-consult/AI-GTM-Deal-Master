@@ -1,0 +1,25 @@
+{
+  "id": "compute_infra__software_tech",
+  "cluster_id": "compute_infra",
+  "vertical_id": "software_tech",
+  "situation": "A public SaaS company needs Compute & Cloud Infra to serve the AI features inside its product, paid in GPU hours. Every inference dollar lands in cost of revenue, so the CFO watches gross margin.",
+  "workload": "inference for AI features in the product",
+  "consumption_profile": {
+    "unit": "GPU hours",
+    "current_volume": "40 million AI feature requests a month",
+    "growth": "about 60 percent a year",
+    "seasonality": "it peaks on weekdays during US business hours",
+    "reveals": {
+      "forecast": {
+        "speaker": "CFO",
+        "partial": "AI feature usage is the fastest-growing line in our cost of revenue, but finance would have to pull the request counts.",
+        "verbatim": "About 40 million AI feature requests a month, growing around 60 percent a year. Weekday US business hours run at roughly three times the overnight load."
+      },
+      "ramp": {
+        "speaker": "CFO",
+        "partial": "I will not reserve capacity for the full forecast while usage is still this new.",
+        "verbatim": "We can reserve half of that forecast in year one and run the peaks on demand until the usage curve settles."
+      }
+    }
+  }
+}

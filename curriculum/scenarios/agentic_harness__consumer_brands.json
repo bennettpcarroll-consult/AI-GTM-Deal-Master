@@ -2,23 +2,23 @@
   "id": "agentic_harness__consumer_brands",
   "cluster_id": "agentic_harness",
   "vertical_id": "consumer_brands",
-  "situation": "A Consumer Brands & Retail account is evaluating Agentic Harness for customer service conversations. It would pay through seats growing into VPC usage. A brand failure can go viral in an afternoon, and seasonal spikes make variable costs swing sharply.",
-  "workload": "customer service conversations",
+  "situation": "A Consumer Brands & Retail account is evaluating Agentic Harness for tracing for shopping assistant agents. It would pay through trace units. A brand failure can go viral in an afternoon, and seasonal spikes make variable costs swing sharply.",
+  "workload": "tracing for shopping assistant agents",
   "consumption_profile": {
-    "unit": "agent runs",
-    "current_volume": "2.5 million conversations a month",
-    "growth": "about 25 percent a year",
-    "seasonality": "it triples over the holiday peak",
+    "unit": "trace units",
+    "current_volume": "10 million agent runs a month",
+    "growth": "about 50 percent a year",
+    "seasonality": "it spikes on every promotion day",
     "reveals": {
       "forecast": {
         "speaker": "VP Digital / E-Commerce",
-        "partial": "There is a lot of volume in customer service conversations and it keeps growing, but I would need to pull the exact numbers.",
-        "verbatim": "We handle 2.5 million conversations a month today, growing about 25 percent a year, and it triples over the holiday peak."
+        "partial": "Tracing for shopping assistant agents keeps growing, but I would need to pull the exact numbers.",
+        "verbatim": "We run 10 million agent runs a month today, growing about 50 percent a year, and it spikes on every promotion day."
       },
       "ramp": {
         "speaker": "VP Digital / E-Commerce",
-        "partial": "We will not sign a large commit on agent runs before we see real usage.",
-        "verbatim": "We can commit to 40 percent of that forecast in year one and run the rest on demand until usage proves out."
+        "partial": "We will not sign a large commit on trace units before we see real usage.",
+        "verbatim": "We can commit to 45 percent of that forecast in year one and run the rest on demand until usage proves out."
       }
     }
   }
