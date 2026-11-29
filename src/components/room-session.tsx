@@ -10,7 +10,7 @@ import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curricul
 import { chooseMove, currentBeat, roomDone, roomProgress, setUpRoom, trustLabel, type ArcScene, type Beat, type Outcome, type Pick, type RoomState } from '@/lib/deal-room';
 import { dayKey, recordActivity } from '@/lib/engagement';
 import { queueMisses } from '@/lib/sharpen';
-import { briefingSignals, drillSignal, loadFieldSignals } from '@/lib/field-signals';
+import { loadFieldSignals, planForPath, signalKey } from '@/lib/field-signals';
 import { gradeSession, type GradeResult } from '@/lib/grader';
 import { FieldSignalCard } from './field-signal';
 import { drillGlyph } from '@/lib/path';
@@ -65,10 +65,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // One cited proof point before a drill, tied to the skills it practices. Never inside the room itself.
   const fieldSignal = useMemo(() => {
     if (isBoss) return undefined;
-    const registry = loadFieldSignals().signals;
-    const shown = briefingSignals(registry, cluster.id, vertical.id).map((signal) => signal.id);
-    return drillSignal(registry, { clusterId: cluster.id, verticalId: vertical.id, skills: skillIds, exclude: shown });
-  }, [isBoss, cluster.id, vertical.id, skillIds]);
+    const plan = planForPath(loadFieldSignals().signals, curriculum, { clusterId: cluster.id, verticalId: vertical.id });
+    return plan.drills[signalKey(tier, drillIndex)];
+  }, [isBoss, curriculum, cluster.id, vertical.id, tier, drillIndex]);
   const skills = skillIds.map((id) => curriculum.skills.find((skill) => skill.id === id)).filter((skill): skill is Skill => Boolean(skill));
   const signalLabel = (signal: SignalId) => signals.find((definition) => definition.id === signal)?.label ?? signal;
 

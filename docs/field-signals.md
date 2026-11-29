@@ -5,21 +5,18 @@ Real, dated, cited customer proof from public announcements. One registry, `curr
 ## Where they show
 
 - Market briefing, card 1: up to two signals for the learner's layer and vertical, under "Who plays here".
-- Before each drill: one signal tied to the skills the drill practices, never one the briefing just showed.
+- Before each drill: one signal. The whole path (briefing plus 12 drills) is planned at once, so no card repeats on a path and vendors rotate.
 - `/signals`: the full list, searchable and filterable by layer and vertical. Linked from the briefing and the Skills page.
 
 Never inside the deal room, and never quizzed.
 
 ## Matching
 
-1. layer + vertical + skill
-2. layer + vertical
-3. layer + skill
-4. before a drill only: the layer's newest signal
+`planForPath` walks the path in order. Each drill takes the best unused card for its layer: same vertical first, then the vendor shown least so far, then proof on the drill's skills, then a new customer, then the newest.
 
 ## Adding a signal
 
-1. Open the primary source (the customer's or vendor's own release, case study or a reputable outlet). Drop anything you cannot confirm on the page itself.
+1. Open the primary source (the customer's or vendor's own release, case study or a reputable outlet). Drop anything you cannot confirm on the page itself. A vendor roundup page (for example Google Cloud's list of customer use cases) may back several cards, one per customer.
 2. Add an entry: `id`, `kind` (`win`, `expansion`, `shift`, `governance`), `cluster`, `vertical` (omit for cross-industry), `skills` (drill skill ids), `customer`, `vendor`, `headline` (12 words or fewer, names the customer, no em dashes, figures exactly as the source states them), `date` (announcement date), `source` (`name`, `url`), `checked` (today).
 3. Undated case studies set `"undated": true` and use the month you checked as `date`. They show as "Case study".
 4. Run `pnpm test:rubric` and `pnpm curriculum:validate`.
