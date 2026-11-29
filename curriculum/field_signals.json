@@ -4614,6 +4614,682 @@
         "url": "https://wonderful.ai/customers/mercado-libre-and-wonderful-built-an-ai-native-operation"
       },
       "checked": "2026-11-29"
+    },
+    {
+      "id": "reducto-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "software_tech",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan",
+        "usage_forecast",
+        "answer_first"
+      ],
+      "customer": "Reducto",
+      "vendor": "Cognition",
+      "headline": "Reducto cut weekly on-call pages from 3 to 5 to roughly zero",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/reducto"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "dxc-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "insurance",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "commercial_insight"
+      ],
+      "customer": "DXC",
+      "vendor": "Anthropic",
+      "headline": "DXC cuts claims document backlogs from days to minutes",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/dxc"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "newfront-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "insurance",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "answer_first"
+      ],
+      "customer": "Newfront",
+      "vendor": "Anthropic",
+      "headline": "Newfront cuts document processing costs 60% with Claude",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/newfront"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "athena-intelligence-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "Athena Intelligence",
+      "vendor": "Anthropic",
+      "headline": "Athena Intelligence cuts analyst workflows from days to hours",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/athena"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "eve-legal-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "law_firms",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "listening_summarizing"
+      ],
+      "customer": "Eve Legal",
+      "vendor": "Anthropic",
+      "headline": "Eve Legal helps plaintiff firms settle cases 60 days faster",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/eve-legal"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "gc-ai-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "law_firms",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "value_messaging"
+      ],
+      "customer": "GC AI",
+      "vendor": "Anthropic",
+      "headline": "GC AI saves legal teams 14 hours a week on average",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/gc-ai"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "league-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "healthcare",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "League",
+      "vendor": "Anthropic",
+      "headline": "League halves product development cycle times with Claude",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/league"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "evenup-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "law_firms",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "account_research"
+      ],
+      "customer": "EvenUp",
+      "vendor": "Anthropic",
+      "headline": "EvenUp cuts demand drafting from 15 hours to 15 minutes",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/evenup"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "section-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "software_tech",
+      "skills": [
+        "answer_first",
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "Section",
+      "vendor": "Anthropic",
+      "headline": "Section says half its team gained at least 10% productivity",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/section"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "gilbert-tobin-openai",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "law_firms",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "commercial_insight"
+      ],
+      "customer": "Gilbert + Tobin",
+      "vendor": "OpenAI",
+      "headline": "Gilbert + Tobin cuts recruitment research from four hours to 20 minutes",
+      "date": "2026-09",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/gilbert-tobin"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "mufg-openai",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "banking_fsi",
+      "skills": [
+        "answer_first",
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "MUFG",
+      "vendor": "OpenAI",
+      "headline": "MUFG staff report 20 to 30% less workload on research tasks",
+      "date": "2026-07",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/mufg"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "gradient-labs-openai",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "banking_fsi",
+      "skills": [
+        "answer_first",
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "Gradient Labs",
+      "vendor": "OpenAI",
+      "headline": "Gradient Labs customers report CSAT scores as high as 98%",
+      "date": "2026-04",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/gradient-labs"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "bny-openai",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "banking_fsi",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "listening_summarizing"
+      ],
+      "customer": "BNY",
+      "vendor": "OpenAI",
+      "headline": "BNY Contract Review Assistant cuts legal review time 75%",
+      "date": "2025-12",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/bny/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "singular-bank-openai",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "banking_fsi",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "value_messaging"
+      ],
+      "customer": "Singular Bank",
+      "vendor": "OpenAI",
+      "headline": "Singular Bank bankers save 60 to 90 minutes daily",
+      "date": "2026-05",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/singular-bank"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "coreweave-cohere-2",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "discovery_questioning"
+      ],
+      "customer": "CoreWeave",
+      "vendor": "Cohere",
+      "headline": "CoreWeave brings average support resolution time to 2 to 5 days",
+      "date": "2026-02",
+      "source": {
+        "name": "Cohere",
+        "url": "https://cohere.com/customer-stories/coreweave"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "five-sigma-langchain",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "insurance",
+      "skills": [
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "Five Sigma",
+      "vendor": "LangChain",
+      "headline": "Five Sigma's Clive automates insurance claims work with LangChain and Vertex AI",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Coverager",
+        "url": "https://coverager.com/google-case-study-five-sigmas-clive-redefines-claims-management-with-langchain-and-vertex-ai/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "clearcover-arize",
+      "kind": "governance",
+      "cluster": "agentic_harness",
+      "vertical": "insurance",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "bounded_pov",
+        "objection_handling"
+      ],
+      "customer": "Clearcover",
+      "vendor": "Arize",
+      "headline": "Clearcover's ML team frees 400+ hours a year with Arize",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Arize",
+        "url": "https://arize.com/wp-content/uploads/2023/06/Arize_CaseStudy_Clearcover-1.pdf"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "axa-luxembourg-mulesoft",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "insurance",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "commercial_insight"
+      ],
+      "customer": "AXA Luxembourg",
+      "vendor": "MuleSoft",
+      "headline": "AXA Luxembourg delivers integrations 30% faster with MuleSoft APIs",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "MuleSoft",
+        "url": "https://www.mulesoft.com/case-studies/api/axa-luxembourg-insurance-company"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "liberty-mulesoft",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "insurance",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "value_messaging"
+      ],
+      "customer": "Liberty",
+      "vendor": "MuleSoft",
+      "headline": "Liberty saves $3.2 million and 14,000 claims hours with MuleSoft",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "MuleSoft",
+        "url": "https://www.mulesoft.com/case-studies/api/liberty-holdings"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "orange-business-langchain-2",
+      "kind": "expansion",
+      "cluster": "agentic_harness",
+      "vertical": "consumer_brands",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan",
+        "usage_forecast",
+        "answer_first"
+      ],
+      "customer": "Orange Business",
+      "vendor": "LangChain",
+      "headline": "Orange Business Live Intelligence, built on LangChain, reaches 150+ customers",
+      "date": "2026-10",
+      "source": {
+        "name": "LangChain",
+        "url": "https://langchain.com/blog/how-orange-business-built-live-intelligence-on-langchain-and-langsmith"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "willkie-snowflake",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "law_firms",
+      "skills": [
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "Willkie",
+      "vendor": "Snowflake",
+      "headline": "Willkie selects Snowflake AI Data Cloud to power client counsel insights",
+      "date": "2026-11",
+      "source": {
+        "name": "Willkie",
+        "url": "https://www.willkie.com/news/2026/11/willkie-selects-snowflake-to-power-ai-driven-insights-for-faster-more-informed-client-counsel"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "thomson-reuters-snowflake",
+      "kind": "expansion",
+      "cluster": "data_context",
+      "vertical": "law_firms",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "ramp_commit",
+        "adoption_plan"
+      ],
+      "customer": "Thomson Reuters",
+      "vendor": "Snowflake",
+      "headline": "Thomson Reuters runs key workloads up to 3.4x faster on Snowflake",
+      "date": "2026-06",
+      "source": {
+        "name": "Snowflake",
+        "url": "https://www.snowflake.com/en/news/press-releases/thomson-reuters-powers-trusted-enterprise-ai-at-scale-on-snowflake/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "a-diagnostics-manufactur-databricks",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "healthcare",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "discovery_questioning"
+      ],
+      "customer": "A diagnostics manufacturer",
+      "vendor": "Databricks",
+      "headline": "A diagnostics manufacturer cuts contract analysis time 95% on Databricks",
+      "date": "2025-08",
+      "source": {
+        "name": "Databricks",
+        "url": "https://www.databricks.com/en/blog/cracking-complex-contracts-genai-azure-databricks"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "included-health-langchain",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "healthcare",
+      "skills": [
+        "answer_first",
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "Included Health",
+      "vendor": "LangChain",
+      "headline": "Included Health's Dot agent drove a 75% lift in chat engagement",
+      "date": "2026-09",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/how-included-health-built-federated-agents-for-healthcare-navigation-with-deep-agents-and-langgraph"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "madrigal-pharmaceuticals-langchain-2",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "healthcare",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "Madrigal Pharmaceuticals",
+      "vendor": "LangChain",
+      "headline": "Madrigal Pharmaceuticals went from prototype to enterprise use in weeks",
+      "date": "2026-04",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/customers-madrigal"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "numan-langchain",
+      "kind": "governance",
+      "cluster": "agentic_harness",
+      "vertical": "healthcare",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "bounded_pov",
+        "objection_handling"
+      ],
+      "customer": "Numan",
+      "vendor": "LangChain",
+      "headline": "Numan cut a model provider migration from weeks to one day",
+      "date": "2026-10",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/how-numan-built-an-eval-first-ai-health-coach-with-langgraph-and-langsmith"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "mufg-bank-langchain-2",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "banking_fsi",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "MUFG Bank",
+      "vendor": "LangChain",
+      "headline": "MUFG Bank cut client presentation prep from hours to minutes",
+      "date": "2025-02",
+      "source": {
+        "name": "LangChain",
+        "url": "https://blog.langchain.dev/customers-mufgbank/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "stripe-langchain-2",
+      "kind": "expansion",
+      "cluster": "agentic_harness",
+      "vertical": "banking_fsi",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "ramp_commit",
+        "adoption_plan"
+      ],
+      "customer": "Stripe",
+      "vendor": "LangChain",
+      "headline": "Stripe's Kai knowledge agent reached over 5,000 users in about 4 weeks",
+      "date": "2026-08",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/how-stripe-built-their-knowledge-ai-platform-on-deep-agents"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "klarna-langchain-2",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "banking_fsi",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "listening_summarizing"
+      ],
+      "customer": "Klarna",
+      "vendor": "LangChain",
+      "headline": "Klarna cut average customer query resolution time by 80%",
+      "date": "2025-02",
+      "source": {
+        "name": "LangChain",
+        "url": "https://blog.langchain.dev/customers-klarna/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "c-h-robinson-langchain",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "consumer_brands",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "value_messaging"
+      ],
+      "customer": "C.H. Robinson",
+      "vendor": "LangChain",
+      "headline": "C.H. Robinson saves over 600 hours a day automating email orders",
+      "date": "2025-03",
+      "source": {
+        "name": "LangChain",
+        "url": "https://blog.langchain.dev/customers-chrobinson/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "rippling-langchain-2",
+      "kind": "expansion",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "ramp_commit",
+        "adoption_plan"
+      ],
+      "customer": "Rippling",
+      "vendor": "LangChain",
+      "headline": "Rippling AI shipped in about 6 months and now serves 1M+ users",
+      "date": "2026-06",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/how-rippling-went-ai-native-across-every-product-in-6-months-with-deep-agents-and-langsmith"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "wordsmith-langchain-2",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "law_firms",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "answer_first"
+      ],
+      "customer": "Wordsmith",
+      "vendor": "LangChain",
+      "headline": "Wordsmith cut legal AI task costs up to 10x with cheaper models",
+      "date": "2024-07",
+      "source": {
+        "name": "LangChain",
+        "url": "https://blog.langchain.com/customers-wordsmith/"
+      },
+      "checked": "2026-11-29"
     }
   ]
 }
