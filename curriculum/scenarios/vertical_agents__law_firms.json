@@ -2,7 +2,7 @@
   "id": "vertical_agents__law_firms",
   "cluster_id": "vertical_agents",
   "vertical_id": "law_firms",
-  "situation": "A Law Firms & Corporate Legal account is evaluating Vertical Agents for contract review. It would pay through a price per resolution. Billable hours fund the partnership, so tools that speed up work can look like a threat to revenue, and no single leader decides alone.",
+  "situation": "A corporate firm runs diligence on thousands of contracts per M&A deal and pays a review provider per document. A contract review agent priced per resolution would replace that, if partners trust its findings enough to sign the diligence report.",
   "workload": "contract review",
   "consumption_profile": {
     "unit": "resolutions",
@@ -11,14 +11,383 @@
     "seasonality": "it peaks at quarter-end deal closings",
     "reveals": {
       "forecast": {
-        "speaker": "Innovation Partner",
+        "speaker": "Head of Legal Operations",
         "partial": "There is a lot of volume in contract review and it keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We handle 18,000 contracts a month today, growing about 20 percent a year, and it peaks at quarter-end deal closings."
       },
       "ramp": {
-        "speaker": "Innovation Partner",
+        "speaker": "Head of Legal Operations",
         "partial": "We will not sign a large commit on resolutions before we see real usage.",
         "verbatim": "We can commit to 50 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "M&A Practice Chair",
+        "kpis": [
+          "Diligence margin on fixed fees",
+          "Deals closed on schedule"
+        ],
+        "primary_fear": "The agent misses a change-of-control clause and the client's deal unwinds."
+      },
+      {
+        "role": "Head of Legal Operations",
+        "kpis": [
+          "Cost per contract reviewed",
+          "Review provider spend"
+        ],
+        "primary_fear": "We pay per resolution for contracts a junior could clear in a minute."
+      },
+      {
+        "role": "Firm General Counsel",
+        "kpis": [
+          "Malpractice claims",
+          "Vendor liability terms"
+        ],
+        "primary_fear": "Nobody can say whether the firm or the vendor owns a missed clause."
+      },
+      {
+        "role": "Managing Partner",
+        "kpis": [
+          "Profit per equity partner",
+          "Realization"
+        ],
+        "primary_fear": "Diligence gets faster and the partnership bills fewer hours with nothing to show for it."
+      }
+    ],
+    "veto_holder": {
+      "role": "Firm General Counsel",
+      "reason": "Every clause the agent marks as clear must sit beside the exact text it read, and a lawyer signs every red flag, or no finding goes into a diligence report."
+    },
+    "signature_objections": [
+      "Our review provider charges per document and staffs up for every deal. Why pay per resolution instead?",
+      "If the agent marks a change-of-control clause as clear and it is not, who carries that?",
+      "What counts as one resolution when a single contract has forty amendments?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "M&A Practice Chair",
+        "setup": "On fixed-fee diligence, review hours decide whether a deal makes money.",
+        "partial": "Speed matters, but one missed clause costs more than every hour we save.",
+        "verbatim": "Diligence on two thousand contracts in three days instead of two weeks, with zero missed change-of-control clauses on our test deals."
+      },
+      "economic_buyer": {
+        "speaker": "Head of Legal Operations",
+        "setup": "Review spend sits in the legal operations budget, which today pays the review provider.",
+        "partial": "I can move that spend to per-resolution pricing up to a cap. Above it, the practice chairs decide.",
+        "verbatim": "Up to seven hundred thousand a year, I move from the provider line. Above that, the M&A chair sponsors it and the management committee signs."
+      },
+      "decision_criteria": {
+        "speaker": "Firm General Counsel",
+        "setup": "My office will evaluate vendors on whether a lawyer can check every finding, who carries a missed clause, and price per resolution.",
+        "partial": "Checkable findings are pass or fail. Liability matters nearly as much, because the diligence report carries our name.",
+        "verbatim": "A finding marked clear without the clause text beside it rules you out. After that, liability terms, then price per resolution."
+      },
+      "decision_process": {
+        "speaker": "M&A Practice Chair",
+        "setup": "If the agent holds up on a closed deal, the partners will want it on the next live one.",
+        "partial": "Legal operations reruns the closed deal first. Then general counsel on liability terms, then the M&A partners vote.",
+        "verbatim": "Two closed deals rerun against the original review, liability cleared, then a partner vote. About five weeks."
+      },
+      "paper_process": {
+        "speaker": "Firm General Counsel",
+        "setup": "Any vendor reading client contracts goes through my office, closed deals included.",
+        "partial": "We can start now. Some clients' engagement letters also need updating before an agent reads their contracts.",
+        "verbatim": "Four weeks to update engagement letters for our top deal clients, run alongside the liability terms. Start both now."
+      },
+      "identify_pain": {
+        "speaker": "Head of Legal Operations",
+        "setup": "Every big deal, we fly in a review provider's team and pay per document whether the contract is simple or not.",
+        "partial": "Simple contracts cost as much as complex ones. And the provider's reviewers still escalate half of them to our associates.",
+        "verbatim": "Last year we paid the provider three point two million, and associates re-reviewed forty percent of what it sent back."
+      },
+      "champion": {
+        "speaker": "M&A Practice Chair",
+        "setup": "The management committee will approve this, and my partners will ask who checked each finding.",
+        "partial": "I would back it. I am less sure partners will sign a diligence report built on agent findings.",
+        "verbatim": "Rerun our last closed deal and show every finding with its clause text. With that, I take it to the management committee myself."
+      },
+      "competition": {
+        "speaker": "Head of Legal Operations",
+        "setup": "We already pay a review provider, and our contract platform has started adding clause extraction.",
+        "partial": "Building our own is out. The provider is the default because it staffs up for every deal.",
+        "verbatim": "The review provider at its per-document rate is the benchmark. Beat it on cost per deal and on what associates have to re-review."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on review hours has to move, and by when?",
+        "pin": "How much do you need to cut review hours, if one missed clause costs more?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for per-resolution pricing from the legal operations budget, and up to what amount?",
+        "pin": "If the chairs decide above the cap, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How will you evaluate vendors on checking every finding, liability and price per resolution?",
+        "pin": "What would rule us out on checkable findings, regardless of price?"
+      },
+      "decision_process": {
+        "open": "After a successful run on a closed deal, what happens on day one?",
+        "pin": "After general counsel on liability terms, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can legal start reviewing client contracts in parallel with the closed deals?",
+        "pin": "How long will legal take on engagement letters before an agent reads contracts?"
+      },
+      "identify_pain": {
+        "open": "What does the review provider's team cost you on every big deal?",
+        "pin": "What happens if you do nothing and reviewers keep escalating half of them?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the partners?",
+        "pin": "What would you need to take this to your partners, so they sign a diligence report built on agent findings?"
+      },
+      "competition": {
+        "open": "What happens if you keep the review provider, or do nothing?",
+        "pin": "What are you comparing us against: the review provider, or your contract platform?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about how the firm works?",
+        "strong": "I saw two of your largest clients moved M&A work to fixed fees this year. What prompted that?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how diligence on a two-thousand-contract deal gets staffed today, start to finish."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is reading every finding twice, not review speed.",
+        "strong": "So the real cost is reading every finding twice, not review speed. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Firms like yours pay more for associates re-reading provider work than for the provider itself. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, two weeks of diligence on a mid-size deal. After, three days, with every finding beside its clause."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with M&A diligence on fixed-fee deals. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What do associate hours spent re-reading provider findings cost the firm on each deal?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the M&A partners before the next deal?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "M&A Practice Chair",
+            "setup": "My partners think review is slow. I think the problem is that nobody trusts a finding without re-reading the contract.",
+            "partial": "Right. Provider reviewers flag a clause, and an associate opens the contract again to check it.",
+            "verbatim": "Every finding gets read twice. On our last big deal that was eleven hundred associate hours the client refused to pay."
+          },
+          "metrics": {
+            "speaker": "Head of Legal Operations",
+            "setup": "If double reading is the real cost, I need a target the M&A partners will recognise.",
+            "partial": "We could track how many agent findings an associate accepts without reopening the contract. Nobody measures it.",
+            "verbatim": "Eighty-five percent of agent findings accepted without reopening the contract, within two deals."
+          },
+          "economic_buyer": {
+            "speaker": "M&A Practice Chair",
+            "setup": "Deal fees pay the partners, but legal operations pays for review. Somebody has to approve which line resolutions sit on.",
+            "partial": "Resolutions follow deals, so each deal team could carry them in its fee estimate. The platform stays with legal operations.",
+            "verbatim": "Each deal team carries resolutions in its fee estimate, legal operations keeps the platform, and the management committee approves it."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Legal Operations",
+            "setup": "Each of us ranks vendors on something else: general counsel on checkable findings, the chair on missed clauses, me on price per deal.",
+            "partial": "Checkable findings are the gate. Past that, missed clauses and price per deal pull apart.",
+            "verbatim": "Missed clauses break the tie. An agent that never misses a change-of-control clause beats one that costs less per deal."
+          },
+          "competition": {
+            "speaker": "M&A Practice Chair",
+            "setup": "The alternative some partners like is training a junior team in-house to do first-pass review.",
+            "partial": "It is possible. Juniors cost less than the provider, but they leave after two years and every deal still needs a partner check.",
+            "verbatim": "We would compare you against an in-house junior team. Nobody has priced the turnover or the partner time."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when nobody trusts a finding?",
+            "pin": "How much time do associates lose checking each contract again?"
+          },
+          "metrics": {
+            "open": "What target on double reading would the partners need to see?",
+            "pin": "How will you measure it across findings accepted without reopening?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve which line resolutions sit on?",
+            "pin": "If each deal team carries them in its fee estimate, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on missed clauses and price per deal?",
+            "pin": "How do you compare vendors past the gate on checkable findings?"
+          },
+          "competition": {
+            "open": "What is the alternative, training a junior team in-house?",
+            "pin": "What are you comparing us against, if juniors leave after two years?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Managing Partner",
+            "setup": "Some partners say we can wait, because faster diligence means fewer billable hours.",
+            "partial": "Clients already push back on diligence bills. Two of our largest asked for fixed fees on every deal this year.",
+            "verbatim": "If we cannot quote fixed-fee diligence by next spring, we lose both clients' M&A work. That is about twelve million in fees."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait on faster diligence?",
+            "pin": "What happens if you do nothing and clients push back on diligence bills?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Firm General Counsel",
+            "setup": "The rerun used closed deals. Live deals mean the agent reads contracts under signed NDAs, so my office reviews it again.",
+            "partial": "We can start early. Some NDAs bar any third party from the data room, so each one needs checking.",
+            "verbatim": "Three weeks to check NDAs on the next ten deals. Start now and the next signing uses it."
+          },
+          "decision_process": {
+            "speaker": "Head of Legal Operations",
+            "setup": "M&A diligence runs on the agent. Now the finance and real estate groups want lease and loan reviews on it.",
+            "partial": "Leases and loan agreements have different red flags, so each needs its own closed-deal rerun. Nobody has set the order.",
+            "verbatim": "A closed-deal rerun per group, then general counsel on liability, then the group chair signs. About four weeks each, real estate first."
+          },
+          "economic_buyer": {
+            "speaker": "Managing Partner",
+            "setup": "Three groups paying per resolution is a firm agreement, not a line in legal operations.",
+            "partial": "M&A came from the provider budget. Real estate and finance never used the provider, so their money is new.",
+            "verbatim": "Each group funds resolutions from its own fees. I sign the firm agreement, and legal operations sets the price tiers."
+          },
+          "competition": {
+            "speaker": "Head of Legal Operations",
+            "setup": "With the agent live, the review provider cut its per-document rate and offered its own AI-assisted tier.",
+            "partial": "The new rate is close to yours. Our contract platform's clause extraction also shipped this quarter.",
+            "verbatim": "The provider's AI tier at the new rate, and clause extraction in our platform. You win only on missed clauses and associate re-review."
+          },
+          "metrics": {
+            "speaker": "M&A Practice Chair",
+            "setup": "I will back more resolutions only if associates stop re-reading the agent's work.",
+            "partial": "Review got faster on M&A. Real estate associates still re-read most findings.",
+            "verbatim": "Associate re-reads under ten percent of agent findings on every deal, across all three groups."
+          },
+          "identify_pain": {
+            "speaker": "Head of Legal Operations",
+            "setup": "Resolutions have flattened, and the chair asks why deal teams went back to the provider.",
+            "partial": "Partners on rushed deals call the provider out of habit, because its team answers the phone at midnight.",
+            "verbatim": "On rushed deals we pay the provider and the agent for the same contracts. Two cost lines for one review."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start reviewing NDAs in parallel with live deals?",
+            "pin": "How long will legal take on NDAs that bar any third party?"
+          },
+          "decision_process": {
+            "open": "What are the steps from M&A diligence to lease and loan reviews?",
+            "pin": "After each closed-deal rerun, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign a firm agreement across three groups?",
+            "pin": "If the money is new for real estate and finance, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the provider's AI tier, or do nothing?",
+            "pin": "What are you comparing us against: the provider's new rate, or clause extraction in your platform?"
+          },
+          "metrics": {
+            "open": "What target on re-reading must hold before you back more resolutions?",
+            "pin": "How much do you need to cut re-reading by real estate associates, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that deal teams went back to the provider?",
+            "pin": "What happens if you do nothing and the provider keeps the rushed deals?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Managing Partner",
+            "setup": "The management committee decides this week on a three-year agreement for contract review.",
+            "partial": "The committee wants the review provider contract ended in the same decision.",
+            "verbatim": "I take it in. The committee approves three years only with the provider's notice of termination attached."
+          },
+          "metrics": {
+            "speaker": "Managing Partner",
+            "setup": "The committee watches profit per equity partner and realization on M&A.",
+            "partial": "Finance reports realization monthly. Partner profit comes out once a year, after the books close.",
+            "verbatim": "Realization on M&A above ninety percent and profit per equity partner up four percent within a year."
+          },
+          "decision_criteria": {
+            "speaker": "Firm General Counsel",
+            "setup": "Before price, the partners ask whether every finding can still be checked as the agent changes.",
+            "partial": "Checked findings mean every clause beside its text, every year. Price means resolutions staying below the provider.",
+            "verbatim": "A clean audit of a closed deal each year, every finding beside its clause. One missed change-of-control clause and we terminate."
+          },
+          "champion": {
+            "speaker": "M&A Practice Chair",
+            "setup": "Sixty associates are used to reading every contract themselves. Trusting agent findings changes how they learn the work.",
+            "partial": "I will back it and present it, but I need to show partners that associates still learn diligence.",
+            "verbatim": "Twelve associates on the agent for one deal, each reviewing its red flags with a partner. I bring that result to the committee myself."
+          },
+          "identify_pain": {
+            "speaker": "Managing Partner",
+            "setup": "Our last review tool stalled because partners never changed how they staffed deals.",
+            "partial": "Deal teams kept booking provider reviewers by default, so the tool sat beside them.",
+            "verbatim": "If staffing stays the same, we pay for the agent and the provider on every deal. The provider contract has to end with the rollout."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year agreement for contract review?",
+            "pin": "Once the provider contract is ended, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number on realization or profit per partner does the committee need to see move?",
+            "pin": "How will you measure it before the books close?"
+          },
+          "decision_criteria": {
+            "open": "How do you compare checked findings against price?",
+            "pin": "What would rule us out as the agent changes?"
+          },
+          "champion": {
+            "open": "How would you make the case to sixty associates used to reading every contract?",
+            "pin": "How would you present it, so partners see associates still learn diligence?"
+          },
+          "identify_pain": {
+            "open": "What does a review tool that stalled cost you?",
+            "pin": "What happens if you do nothing and deal teams keep booking provider reviewers?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Legal Operations",
+            "setup": "Per-resolution prices should fall as the agent improves, so the committee will ask why we lock three years.",
+            "partial": "Year one is M&A diligence. By year three a resolution has to cost less than a provider document, on every contract type.",
+            "verbatim": "Price per resolution below the provider's per-document rate by year three, on leases, loans and M&A contracts."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on price per resolution makes three years worth it?",
+            "pin": "How much do you need to cut the price per resolution by year three?"
+          }
+        }
       }
     }
   }

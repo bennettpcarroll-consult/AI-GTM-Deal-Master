@@ -2,7 +2,7 @@
   "id": "agentic_harness__banking_fsi",
   "cluster_id": "agentic_harness",
   "vertical_id": "banking_fsi",
-  "situation": "A Tier-1 Banking & FSI account is evaluating Agentic Harness for audit trails for customer service agents. It would pay through trace units. Risk committees block anything they cannot audit, even when the business case is strong.",
+  "situation": "A Tier-1 bank has customer service agents in production that can read accounts and draft complaint responses. Its platform team logs agent runs in its own stack, but nobody can replay why an agent took an action, and month-end volume breaks the logging.",
   "workload": "audit trails for customer service agents",
   "consumption_profile": {
     "unit": "trace units",
@@ -11,14 +11,229 @@
     "seasonality": "it peaks around month-end statement cycles",
     "reveals": {
       "forecast": {
-        "speaker": "CISO",
+        "speaker": "VP Platform Engineering",
         "partial": "Audit trails for customer service agents keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 8 million agent runs a month today, growing about 40 percent a year, and it peaks around month-end statement cycles."
       },
       "ramp": {
-        "speaker": "CISO",
+        "speaker": "VP Platform Engineering",
         "partial": "We will not sign a large commit on trace units before we see real usage.",
         "verbatim": "We can commit to 45 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "VP Platform Engineering",
+        "kpis": [
+          "Agent incidents",
+          "Platform run cost"
+        ],
+        "primary_fear": "Our home-grown logging falls over at month-end and we lose the evidence."
+      },
+      {
+        "role": "Head of Conversational AI",
+        "kpis": [
+          "Containment rate",
+          "Release cadence"
+        ],
+        "primary_fear": "A prompt change ships and quietly breaks complaint handling."
+      },
+      {
+        "role": "Head of Operational Risk",
+        "kpis": [
+          "Complaint findings",
+          "Incident replay time"
+        ],
+        "primary_fear": "We cannot show a regulator why an agent told a customer something."
+      },
+      {
+        "role": "CISO",
+        "kpis": [
+          "Agent permissions",
+          "Trace data exposure"
+        ],
+        "primary_fear": "An agent calls a tool it should never touch and nobody sees it."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Operational Risk",
+      "reason": "Every agent action on a customer account must be replayable step by step, or the agent goes back to the sandbox."
+    },
+    "signature_objections": [
+      "Our platform team already logs every agent call in our own stack. Why pay for traces?",
+      "Trace data holds customer account details. Where does it live, and who can read it?",
+      "Month-end runs triple our agent volume. Does your trace bill triple with it?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Conversational AI",
+        "setup": "Every prompt change is a gamble right now. We find regressions from customer complaints.",
+        "partial": "We count complaints after a release, but nobody measures regressions before one ships.",
+        "verbatim": "Zero releases that raise complaint volume, and every regression caught in evals before it reaches customers."
+      },
+      "economic_buyer": {
+        "speaker": "VP Platform Engineering",
+        "setup": "Tooling for agents comes out of my platform budget, so traces would land on my line.",
+        "partial": "I sign developer seats myself. Trace volume at production scale needs a co-signer.",
+        "verbatim": "Seats I sign without asking. Production trace volume above half a million a year needs the CIO."
+      },
+      "decision_criteria": {
+        "speaker": "Head of Operational Risk",
+        "setup": "We will score vendors on replay, permission tracking and trace data location.",
+        "partial": "Replay is pass or fail. Permission tracking and data location we weigh against cost.",
+        "verbatim": "Any agent action we cannot replay end to end. That is out on day one. After that, permission tracking, then data location."
+      },
+      "decision_process": {
+        "speaker": "VP Platform Engineering",
+        "setup": "If the pilot holds at month-end, I will want this in front of the architecture forum quickly.",
+        "partial": "The forum checks how traces leave our network. Then operational risk and security, in some order.",
+        "verbatim": "Architecture forum, then security on trace data, then operational risk signs, then procurement. About eight weeks."
+      },
+      "paper_process": {
+        "speaker": "CISO",
+        "setup": "Security reviews any vendor that stores customer data, and traces count, even in a pilot.",
+        "partial": "Security can start. Legal will want the trace store inside our own cloud account, with redaction of account numbers.",
+        "verbatim": "Six weeks for security and legal together, if traces stay in our account. Start them with the pilot."
+      },
+      "identify_pain": {
+        "speaker": "Head of Operational Risk",
+        "setup": "When a complaint escalates, my team reconstructs what the agent did from scattered logs.",
+        "partial": "Days per case. And sometimes the logs are gone, because month-end overwrites them.",
+        "verbatim": "Last quarter we could not reconstruct nine escalated complaints. Two went to the ombudsman with no explanation from us."
+      },
+      "champion": {
+        "speaker": "Head of Conversational AI",
+        "setup": "Operational risk will have to approve this, and the regulator will ask about it after them.",
+        "partial": "I want it, because my releases are blocked. I am less sure how to explain traces to operational risk.",
+        "verbatim": "A replay of a real escalated complaint, step by step. With that, I will take it to operational risk myself."
+      },
+      "competition": {
+        "speaker": "VP Platform Engineering",
+        "setup": "To be candid, my team built our current logging in-house, and our observability vendor is adding agent features.",
+        "partial": "Building more is possible. The observability vendor's agent features come free with our renewal.",
+        "verbatim": "Our own logging plus the observability vendor's free features. You need to beat that on replay at month-end volume."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on regressions has to move for this to be worth it, and by when?",
+        "pin": "How will you measure it before a release ships?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for tooling from the platform budget, and up to what amount?",
+        "pin": "For trace volume at production scale, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How will you score vendors on replay, permission tracking and data location?",
+        "pin": "What would rule us out on day one, before permissions or cost?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot at month-end, what happens on day one at the architecture forum?",
+        "pin": "Who else signs off on how traces leave the network after the forum?"
+      },
+      "paper_process": {
+        "open": "Can security review the trace store now, in parallel with the pilot?",
+        "pin": "How long will legal take on the trace store terms?"
+      },
+      "identify_pain": {
+        "open": "What does reconstructing one escalated complaint cost you?",
+        "pin": "What happens if you do nothing and month-end keeps overwriting logs?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to operational risk?",
+        "pin": "What would you need to take this to operational risk with confidence?"
+      },
+      "competition": {
+        "open": "What happens if you expand your own logging, or do nothing?",
+        "pin": "What are you comparing us against, including your own logging?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I read that operational risk took over sign-off for customer-facing agents this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Banks like yours spend more reconstructing agent incidents than running the agents. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, three days to reconstruct a complaint. After, ten minutes, proven at a bank your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: trace complaint agents first, where replay is mandatory. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is replay, not uptime.",
+        "strong": "So the real cost is replay, not uptime. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "CISO",
+            "setup": "The pilot ran on test accounts. Live customer data in traces means security reopens the review and tests redaction.",
+            "partial": "We can start early. Production also needs redaction proven on live data and a retention limit on traces.",
+            "verbatim": "Seven weeks, and redaction on live data signs off first. Start now and production traces run by month-end."
+          },
+          "decision_process": {
+            "speaker": "VP Platform Engineering",
+            "setup": "Complaint agents are traced. Now the mortgage and card teams want their agents on it too.",
+            "partial": "Each team's agents go through the architecture forum, because their tools touch different systems. Nobody has sequenced them.",
+            "verbatim": "Forum per team, then security re-checks permissions, then the team head signs. About three weeks each, cards first."
+          },
+          "economic_buyer": {
+            "speaker": "VP Platform Engineering",
+            "setup": "Trace units for three teams is a different budget conversation from one pilot.",
+            "partial": "The pilot sat in my platform budget. Three teams means trace units by team, and finance wants showback.",
+            "verbatim": "Each team pays for its trace units. The CIO signs the platform deal, and I approve the showback rules."
+          },
+          "competition": {
+            "speaker": "VP Platform Engineering",
+            "setup": "Now that it works, our observability vendor is offering agent tracing free if we extend.",
+            "partial": "Free is tempting. My team also thinks we could export traces to open-source tools ourselves.",
+            "verbatim": "Free tracing on extension, and an open-source build. You win only on replay quality and cost per traced run at month-end."
+          },
+          "metrics": {
+            "speaker": "Head of Conversational AI",
+            "setup": "I will not sign for more trace units until releases in production actually speed up.",
+            "partial": "The pilot caught regressions. In production I track releases shipped per month without a complaint spike.",
+            "verbatim": "Four releases a month with no complaint spike, across all three teams, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Head of Conversational AI",
+            "setup": "Trace volume has flattened, and I have to explain why only one team uses it.",
+            "partial": "The other teams log the old way out of habit. So replay only works for complaints.",
+            "verbatim": "When a mortgage agent fails, we are back to scattered logs. We pay for traces and still reconstruct by hand."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security test redaction on live data in parallel with the pilot?",
+            "pin": "How long does the production review take with redaction and trace retention in scope?"
+          },
+          "decision_process": {
+            "open": "For each team, what are the steps from complaint agents to mortgage and card agents?",
+            "pin": "Who else signs off on each team's agent tools after the forum?"
+          },
+          "economic_buyer": {
+            "open": "For trace units across three teams, whose budget does this come from?",
+            "pin": "Who signs the platform deal, and who has the final sign-off on showback?"
+          },
+          "competition": {
+            "open": "Would you take the free tracing, or do nothing?",
+            "pin": "What are you comparing us against: free tracing, or open-source tools?"
+          },
+          "metrics": {
+            "open": "What target on releases must hold before you sign for more trace units?",
+            "pin": "How much do you need to improve releases shipped without a spike, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does the flat trace volume cost you?",
+            "pin": "What happens if you do nothing and other teams keep logging the old way?"
+          }
+        }
       }
     }
   }

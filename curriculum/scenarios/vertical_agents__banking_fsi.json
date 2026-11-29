@@ -2,7 +2,7 @@
   "id": "vertical_agents__banking_fsi",
   "cluster_id": "vertical_agents",
   "vertical_id": "banking_fsi",
-  "situation": "A Tier-1 Banking & FSI account is evaluating Vertical Agents for fraud alert reviews. It would pay through a price per resolution. Risk committees block anything they cannot audit, even when the business case is strong.",
+  "situation": "A Tier-1 bank sends most first-level fraud alert reviews to an offshore BPO. A vertical agent would clear alerts end to end and bill per resolved alert, so the deal turns on who owns a wrong closure and whether the price beats the BPO's.",
   "workload": "fraud alert reviews",
   "consumption_profile": {
     "unit": "resolutions",
@@ -11,14 +11,373 @@
     "seasonality": "volume spikes in November and December",
     "reveals": {
       "forecast": {
-        "speaker": "CIO",
+        "speaker": "Head of Fraud Operations",
         "partial": "There is a lot of volume in fraud alert reviews and it keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We handle 1.2 million alerts a month today, growing about 15 percent a year, and volume spikes in November and December."
       },
       "ramp": {
-        "speaker": "CIO",
+        "speaker": "Head of Fraud Operations",
         "partial": "We will not sign a large commit on resolutions before we see real usage.",
         "verbatim": "We can commit to 60 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Head of Fraud Operations",
+        "kpis": [
+          "Cost per alert cleared",
+          "Alerts past SLA"
+        ],
+        "primary_fear": "The agent clears a real fraud case and the customer loses money."
+      },
+      {
+        "role": "Chief Risk Officer",
+        "kpis": [
+          "Fraud losses",
+          "Regulatory exam findings"
+        ],
+        "primary_fear": "An unexplained alert closure becomes an exam finding."
+      },
+      {
+        "role": "Head of Model Risk (MRM)",
+        "kpis": [
+          "Validation cycle time",
+          "Disposition accuracy"
+        ],
+        "primary_fear": "We approve an agent whose closure logic we cannot replay for examiners."
+      },
+      {
+        "role": "Head of Vendor Management",
+        "kpis": [
+          "BPO contract cost",
+          "Vendor concentration"
+        ],
+        "primary_fear": "We pay the BPO's minimum volume and the agent's per-alert fee at once."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Model Risk (MRM)",
+      "reason": "No agent closes a fraud alert until its disposition logic is validated and every closure can be replayed for an examiner."
+    },
+    "signature_objections": [
+      "If your agent clears an alert that turns out to be fraud, who refunds the customer, you or us?",
+      "Our BPO contract has a minimum volume until next June. Why would we pay for alerts twice?",
+      "Per-resolution pricing sounds fine until November volume doubles. What stops the bill doubling too?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Fraud Operations",
+        "setup": "The fraud queue is judged on false positives. Most alerts the BPO clears turn out to be nothing.",
+        "partial": "We track false positives, but nobody has agreed a target, and missed fraud cannot go up.",
+        "verbatim": "Below two percent false positives, with no rise in missed fraud. If the agent cannot hit that, we do not move forward."
+      },
+      "economic_buyer": {
+        "speaker": "Head of Fraud Operations",
+        "setup": "The BPO contract sits in my operations budget, so the agent would replace spend I already own.",
+        "partial": "I can move money from the BPO line to the agent. Anything that raises total spend needs a co-signer.",
+        "verbatim": "Inside the current BPO spend, I sign it. If the agent adds cost while the BPO minimum runs, the Chief Risk Officer signs."
+      },
+      "decision_criteria": {
+        "speaker": "Head of Model Risk (MRM)",
+        "setup": "We will score vendors on three things: closure accuracy, a replayable disposition for every alert, and price per resolution.",
+        "partial": "Accuracy and the replay are pass or fail. Price per resolution only matters once both pass.",
+        "verbatim": "Any closure we cannot replay step by step. That rules you out on day one. After that, accuracy on missed fraud, then price per resolution."
+      },
+      "decision_process": {
+        "speaker": "Head of Vendor Management",
+        "setup": "If the shadow test works, we will want to move volume off the BPO quickly.",
+        "partial": "Moving volume is a vendor change. Model risk validates first, then the BPO contract terms decide the timing.",
+        "verbatim": "Model risk validates on the shadow results, then vendor management issues notice to the BPO, then procurement signs. Ninety days, set by the BPO notice period."
+      },
+      "paper_process": {
+        "speaker": "Head of Vendor Management",
+        "setup": "InfoSec reviews every vendor that sees transaction data, including a shadow test.",
+        "partial": "InfoSec can start now. Legal will also need liability terms for a wrongly cleared alert, and that takes a while.",
+        "verbatim": "Eight weeks for the liability terms. If you want live volume before November, legal has to start alongside the shadow test."
+      },
+      "identify_pain": {
+        "speaker": "Head of Fraud Operations",
+        "setup": "The BPO is behind on SLA, and the last audit noticed.",
+        "partial": "A lot of alerts sit past their SLA, and the BPO adds headcount only after we complain.",
+        "verbatim": "Forty-one open audit findings on late alert reviews, and the BPO wants a fifteen percent rate rise to staff up."
+      },
+      "champion": {
+        "speaker": "Head of Fraud Operations",
+        "setup": "The risk committee will have to approve this, and the examiners will look at it after them.",
+        "partial": "I want it, and I will push it. I am less sure what the examiners will ask about closures.",
+        "verbatim": "A replay pack for every closure in the shadow test. With that, I will take it to the risk committee myself."
+      },
+      "competition": {
+        "speaker": "Head of Vendor Management",
+        "setup": "I should be honest: the BPO is pitching its own automation to keep the contract.",
+        "partial": "Building it ourselves is unlikely. The BPO's offer is cheap because it bundles automation into the renewal.",
+        "verbatim": "The BPO's bundled automation at renewal is the benchmark. You have to beat its cost per alert and its accuracy on missed fraud."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What number has to move on the fraud queue for this to be worth it, and by when?",
+        "pin": "How much do you need to cut false positives this year without raising missed fraud?"
+      },
+      "economic_buyer": {
+        "open": "Who signs to replace BPO spend with the agent, and up to what amount?",
+        "pin": "If it raises total spend, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How will you score vendors on closure accuracy, the replay and price per resolution?",
+        "pin": "What would rule us out on day one, regardless of price per resolution?"
+      },
+      "decision_process": {
+        "open": "After a successful shadow test, what happens on day one with the BPO?",
+        "pin": "Who else signs off before you move volume off the BPO?"
+      },
+      "paper_process": {
+        "open": "Can InfoSec start reviewing in parallel with the shadow test?",
+        "pin": "How long will legal take on liability terms for a wrongly cleared alert?"
+      },
+      "identify_pain": {
+        "open": "What does the BPO missing SLA cost you?",
+        "pin": "What happens if you do nothing and the BPO gets its rate rise?"
+      },
+      "champion": {
+        "open": "How would you make the case to the risk committee before the examiners see it?",
+        "pin": "What would you need to take this to the examiners with confidence?"
+      },
+      "competition": {
+        "open": "What happens if you renew the BPO with its automation, or do nothing?",
+        "pin": "What are you comparing us against beyond the BPO renewal?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I read that fraud operations took over the BPO contract from procurement last quarter. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Banks like yours spend more clearing noise alerts than they lose to missed fraud. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, four days per alert through the BPO. After, minutes, proven at a bank your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with card alerts, where the BPO is furthest behind. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is BPO cost, not missed fraud.",
+        "strong": "So the real cost is BPO cost, not missed fraud. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Fraud Operations",
+            "setup": "My team thinks the BPO is the problem. I think the rules engine sending them alerts is worse.",
+            "partial": "It is. The rules fire on anything unusual, so ninety percent of what the BPO reviews is noise.",
+            "verbatim": "Nine of every ten alerts. We pay the BPO eleven million a year to prove nothing happened."
+          },
+          "metrics": {
+            "speaker": "Head of Fraud Operations",
+            "setup": "If noise is the real cost, I need a number the risk committee will hold the agent to.",
+            "partial": "We could track cost per real fraud caught, not cost per alert. Nobody reports it that way today.",
+            "verbatim": "Cost per confirmed fraud case down forty percent within a year, with missed fraud no higher than today."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Risk Officer",
+            "setup": "Fraud operations owns the BPO. I own fraud losses. Your agent moves both numbers.",
+            "partial": "If losses move, my budget is involved. If only operations cost moves, it stays with fraud operations.",
+            "verbatim": "Operations funds the per-resolution fees. I approve any change that could move fraud losses, and the CFO sees both in one paper."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Model Risk (MRM)",
+            "setup": "Each reviewer will judge this differently: model risk on replay, fraud on missed cases, vendor management on exit cost.",
+            "partial": "Replay is pass or fail for me. Between vendors that pass, fraud and vendor management want different things.",
+            "verbatim": "The tie-breaker is missed fraud. Two vendors equal on price, the one with fewer missed cases in shadow wins."
+          },
+          "competition": {
+            "speaker": "Head of Vendor Management",
+            "setup": "The alternative some here prefer is to tune the rules engine and keep the BPO.",
+            "partial": "Tuning is possible. It has been tried twice, and the noise came back within a quarter.",
+            "verbatim": "We would compare you against a rules tuning project and the BPO renewal. Nobody has costed the third attempt at tuning."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does the rules engine sending alerts cost you?",
+            "pin": "How much time does the BPO spend on noise?"
+          },
+          "metrics": {
+            "open": "What number on cost per real fraud would the risk committee need to see?",
+            "pin": "How much do you need to cut cost per real fraud case, and by when?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve something that moves both fraud losses and operations cost?",
+            "pin": "Which budget does this come from if only operations cost moves?"
+          },
+          "decision_criteria": {
+            "open": "How do you compare vendors on replay, missed cases and exit cost?",
+            "pin": "Between vendors that pass the replay, which criterion breaks the tie?"
+          },
+          "competition": {
+            "open": "What is the alternative if you tune the rules engine?",
+            "pin": "What else is on your list beyond tuning?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Fraud Operations",
+            "setup": "Some here think we can ride out the BPO contract until June and decide then.",
+            "partial": "Waiting means November on the current BPO, at current staffing, with the audit findings still open.",
+            "verbatim": "Last November we cleared alerts eleven days late on average. Another peak like that and the findings become a formal enforcement letter."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to ride out the contract until June?",
+            "pin": "What happens if you do nothing before the November peak?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Head of Vendor Management",
+            "setup": "The shadow test never touched a customer. Live closures change the scope, so InfoSec opens a new review.",
+            "partial": "We can open it early. Production also needs the liability cap agreed and the BPO exit terms signed.",
+            "verbatim": "Eight weeks for the production review, and the liability cap has to be signed first. Start now and you make the quarter."
+          },
+          "decision_process": {
+            "speaker": "Head of Fraud Operations",
+            "setup": "Card alerts are live. Now wire fraud and account takeover teams want the agent on their queues.",
+            "partial": "Each new queue goes back through model risk, then a change board. Nobody has mapped the order.",
+            "verbatim": "Model risk validates each queue first, then the change board, then the queue owner signs. About six weeks each, wire fraud first."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Fraud Operations",
+            "setup": "Three queues at per-resolution prices is a different budget conversation from card alerts alone.",
+            "partial": "Card alerts came out of my BPO budget. Wire fraud and account takeover are funded by other lines.",
+            "verbatim": "Each queue owner funds its own resolutions. The Chief Risk Officer signs anything that spans more than one queue. I approve the card queue."
+          },
+          "competition": {
+            "speaker": "Head of Vendor Management",
+            "setup": "Now that it works, the BPO has cut its price to keep the wire fraud queue.",
+            "partial": "Their cut is real. My team also thinks we could run the agent's playbooks on our own rules engine.",
+            "verbatim": "The BPO at its new rate, and an internal copy of your playbooks. You win only on missed fraud and cost per resolution at full volume."
+          },
+          "metrics": {
+            "speaker": "Head of Model Risk (MRM)",
+            "setup": "The risk committee will not widen the contract on shadow closures alone.",
+            "partial": "The shadow test hit its false positive target. In production we also report closures overturned on second review.",
+            "verbatim": "Overturned closures under one percent across all three queues within two quarters, with false positives held under the shadow rate."
+          },
+          "identify_pain": {
+            "speaker": "Head of Fraud Operations",
+            "setup": "Resolutions on the card queue have gone flat, and I have to explain why to the committee.",
+            "partial": "The agent clears simple alerts, but complex ones still go to the BPO. So the savings stalled.",
+            "verbatim": "We pay per resolution and still pay the BPO minimum for the complex queue. That is two cost bases, and the committee sees both."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can InfoSec start reviewing for production now, in parallel with the shadow test?",
+            "pin": "How long does the production review take once the liability cap and BPO exit terms are in scope?"
+          },
+          "decision_process": {
+            "open": "For each new queue, what are the steps from card alerts to wire fraud and account takeover?",
+            "pin": "Who else signs off on each new queue after model risk, and in what order?"
+          },
+          "economic_buyer": {
+            "open": "For resolutions across three queues, whose budget does this come from?",
+            "pin": "Who signs for more than one queue, and who has the final sign-off?"
+          },
+          "competition": {
+            "open": "Would you leave wire fraud with the BPO at its new rate, or do nothing?",
+            "pin": "What are you comparing us against: the BPO's new rate, or your own playbooks?"
+          },
+          "metrics": {
+            "open": "Which number on closures must hold before the committee widens the contract?",
+            "pin": "How much do you need to cut overturned closures in production, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does the stalled card queue cost you each month?",
+            "pin": "What happens if you do nothing and complex alerts keep going to the BPO?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Risk Officer",
+            "setup": "You have five minutes before the risk committee votes on ending the BPO contract.",
+            "partial": "The committee wants the BPO exit and the agent contract in one decision, not two.",
+            "verbatim": "I bring both to the risk committee. The CFO signs the agent contract only if the BPO exit date is in the same paper."
+          },
+          "metrics": {
+            "speaker": "Chief Risk Officer",
+            "setup": "The committee trusts the fraud loss report and the cost report. Nothing else.",
+            "partial": "Fraud losses are flat. Cost per alert is in the cost report. Nobody has shown both together.",
+            "verbatim": "Cost per alert down half within a year, with fraud losses flat or lower in every quarter."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Model Risk (MRM)",
+            "setup": "The board will evaluate a three-year agent contract on replay and override rights before volume pricing.",
+            "partial": "Control means we can replay and override any closure. Cost means volume bands that actually fall.",
+            "verbatim": "A replay for every closure, every year, and the right to pull a queue back in thirty days. Miss either and we rebid."
+          },
+          "champion": {
+            "speaker": "Head of Fraud Operations",
+            "setup": "Moving investigators from clearing alerts to reviewing the agent's closures is a change program.",
+            "partial": "I will sponsor it, but I need to present proof that investigators trust the closures they check.",
+            "verbatim": "Twenty investigators reviewing agent closures in week one, with overturn rates on a dashboard. I will present that to the risk committee myself."
+          },
+          "identify_pain": {
+            "speaker": "Head of Fraud Operations",
+            "setup": "Our last automation project failed because investigators re-checked every closure by hand.",
+            "partial": "Nobody trusted it, so we paid for the tool and kept full headcount.",
+            "verbatim": "If investigators re-check every closure, we pay per resolution and keep the BPO cost. That is the failure I will not repeat."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will approve ending the BPO contract at the risk committee?",
+            "pin": "Whose budget does this come from once the BPO exit is set?"
+          },
+          "metrics": {
+            "open": "Which number in the loss and cost reports does the committee need to see move?",
+            "pin": "How will you measure it against fraud losses each quarter?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate replay and override rights against volume pricing?",
+            "pin": "What would rule us out on overrides or volume bands?"
+          },
+          "champion": {
+            "open": "How would you make the case to your investigators without me there?",
+            "pin": "How would you position it for the risk committee?"
+          },
+          "identify_pain": {
+            "open": "What does a failed project like that cost you?",
+            "pin": "What happens if you do nothing and investigators re-check every closure?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Fraud Operations",
+            "setup": "A three-year per-resolution deal gets judged on what happens when alert volume grows.",
+            "partial": "Year one is replacing the BPO. By year three it has to be a falling price per resolution as volume climbs.",
+            "verbatim": "Price per resolution down ten percent a year through tiered volume bands, with accuracy guarantees renewed each year."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number in year three proves the deal was worth it?",
+            "pin": "How much do you need to cut price per resolution as volume climbs?"
+          }
+        }
       }
     }
   }

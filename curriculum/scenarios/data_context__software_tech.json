@@ -2,7 +2,7 @@
   "id": "data_context__software_tech",
   "cluster_id": "data_context",
   "vertical_id": "software_tech",
-  "situation": "A public SaaS company wants a Data & Context platform so engineers and agents can search its code and internal documentation, paid in credits. The CISO will not let source code leave its own cloud account.",
+  "situation": "A public SaaS company wants engineers and its coding agents to search code, design docs and runbooks across thousands of repositories. The CISO will not let source code leave its own cloud account, and searches jump during quarterly planning and large migrations.",
   "workload": "code and documentation search for engineers",
   "consumption_profile": {
     "unit": "credits",
@@ -19,6 +19,365 @@
         "speaker": "VP Platform Engineering",
         "partial": "I am not prepaying credits for agent searches we cannot forecast yet.",
         "verbatim": "We can commit 55 percent of that forecast in year one and pay on demand for the rest until agent usage settles."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "VP Platform Engineering",
+        "kpis": [
+          "Time to an answer",
+          "Index freshness"
+        ],
+        "primary_fear": "Engineers and agents act on a stale answer from last month's code."
+      },
+      {
+        "role": "CISO",
+        "kpis": [
+          "Source code exposure",
+          "Repository access findings"
+        ],
+        "primary_fear": "Search shows code from a restricted repository to someone without access."
+      },
+      {
+        "role": "CTO",
+        "kpis": [
+          "Engineering productivity",
+          "Tools to maintain"
+        ],
+        "primary_fear": "We run a second index beside the code host that nobody owns."
+      },
+      {
+        "role": "Head of Developer Experience",
+        "kpis": [
+          "Onboarding time",
+          "Developer satisfaction"
+        ],
+        "primary_fear": "New engineers spend weeks asking where things live."
+      }
+    ],
+    "veto_holder": {
+      "role": "CISO",
+      "reason": "The index runs inside our own cloud account and honors every repository permission, or no engineer and no agent queries it."
+    },
+    "signature_objections": [
+      "Our code host already has search. Why build another index?",
+      "Agents will query this thousands of times a day. Do credits scale with agent calls?",
+      "During a migration, code changes hourly. How stale is an answer?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Developer Experience",
+        "setup": "New engineers take months to ship confidently, and most of that is finding where things live.",
+        "partial": "Search speed is the headline. But a fast answer from a deprecated service sends people the wrong way.",
+        "verbatim": "New engineers merging a production change in their second week, with zero answers from deprecated services on our test set."
+      },
+      "economic_buyer": {
+        "speaker": "CTO",
+        "setup": "Developer tooling comes out of the R&D budget, which I own.",
+        "partial": "I sign platform spend up to a cap. Agent usage is the part that worries finance, because it scales with automation, not headcount.",
+        "verbatim": "Up to six hundred thousand a year, I sign. Above that, the CFO co-signs, because agent queries grow faster than headcount."
+      },
+      "decision_criteria": {
+        "speaker": "CISO",
+        "setup": "Before cost, I check that the index stays in our account and honors repository permissions, then freshness, then cost per query.",
+        "partial": "Permissions are pass or fail. Freshness matters nearly as much, because agents act on what they find.",
+        "verbatim": "One result from a repository the user cannot open rules you out. After that, freshness within minutes of a commit, then cost per thousand queries."
+      },
+      "decision_process": {
+        "speaker": "VP Platform Engineering",
+        "setup": "If the pilot on three teams' repositories holds, I want it company-wide before the next migration.",
+        "partial": "Security tests permissions first. Then the architecture review on running in our account, then procurement.",
+        "verbatim": "Security runs a permission test on restricted repositories, architecture review signs the deployment, then procurement. About six weeks."
+      },
+      "paper_process": {
+        "speaker": "CISO",
+        "setup": "Any vendor whose software touches source code goes through security review, pilot included.",
+        "partial": "Security can start now. The index must deploy into our cloud account, with no copy of code leaving it, including for support.",
+        "verbatim": "Five weeks for the in-account deployment review and the support access terms. Start both with the pilot."
+      },
+      "identify_pain": {
+        "speaker": "Head of Developer Experience",
+        "setup": "Engineers ask the same questions in chat every day: where does this live, who owns it, is it still used.",
+        "partial": "Senior engineers answer them, so the people we need most lose hours a week.",
+        "verbatim": "Our staff engineers spend about six hours a week answering where-is-it questions. That is roughly three million a year in senior time."
+      },
+      "champion": {
+        "speaker": "VP Platform Engineering",
+        "setup": "The CTO will approve this, and the CISO will ask whether search can leak a restricted repository.",
+        "partial": "I want it. I am less sure how to show the CISO that permissions hold on every query, including agents.",
+        "verbatim": "A permission test with a thousand queries from users and agents against restricted repositories, with zero leaks. With that, I take it to the CTO myself."
+      },
+      "competition": {
+        "speaker": "CTO",
+        "setup": "Our code host has built-in search, and the platform team says they could stand up an open-source vector database.",
+        "partial": "The code host only searches code, not our design docs or runbooks. The open-source build needs someone to own it.",
+        "verbatim": "The code host's built-in search is the benchmark. Beat it on design docs, runbooks and freshness, inside our account."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on new engineers do you need to hit, and by when?",
+        "pin": "How will you measure it, if a fast answer is from a deprecated service?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for developer tooling from the R&D budget, and up to what amount?",
+        "pin": "If agent usage scales with automation, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare permissions, freshness and cost per query?",
+        "pin": "What would rule us out on permissions, regardless of freshness?"
+      },
+      "decision_process": {
+        "open": "What happens on day one, once the pilot on three teams' repositories holds?",
+        "pin": "Once security tests permissions, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can security start on source code in parallel with the pilot?",
+        "pin": "How long will security take on support, with no copy leaving the account?"
+      },
+      "identify_pain": {
+        "open": "What does it cost you when engineers ask the same questions every day?",
+        "pin": "What happens if you do nothing and senior engineers keep answering them?"
+      },
+      "champion": {
+        "open": "How would you make the case to the CISO without me there?",
+        "pin": "What would you need to take this to the CISO, if permissions must hold on every query?"
+      },
+      "competition": {
+        "open": "What happens if you keep the code host's search, or do nothing?",
+        "pin": "What are you comparing us against: the code host, or an open-source vector database?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw you announced a data center exit and a four-hundred-service migration this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Software companies like yours lose more senior engineering time to where-is-it questions than to slow builds. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, a chat thread to find who owns a service. After, the current answer in seconds, inside your account."
+      },
+      "answer_first": {
+        "strong": "My recommendation: index the services in the migration first. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is stale runbooks, not slow search.",
+        "strong": "So the real cost is stale runbooks, not slow search. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Platform Engineering",
+            "setup": "Leadership thinks engineers search badly. I think the problem is that design docs and runbooks go stale and nobody knows which.",
+            "partial": "Right. Half the runbooks describe services we retired, and they look exactly like current ones.",
+            "verbatim": "Last quarter two incidents ran long because on-call followed a runbook for a retired service. One cost us a service credit to a top customer."
+          },
+          "metrics": {
+            "speaker": "VP Platform Engineering",
+            "setup": "If stale docs are the real cost, I need a target the CTO will recognise.",
+            "partial": "We could track how often the top result is current and linked to live code. Nobody measures it.",
+            "verbatim": "Ninety-five percent of searches returning a current top result tied to live code, within two quarters."
+          },
+          "economic_buyer": {
+            "speaker": "CTO",
+            "setup": "Platform pays for search, but agent teams drive most of the queries. Who funds agent queries needs approving.",
+            "partial": "If agent teams drive queries, they should fund credits for their agents. Platform funds the index.",
+            "verbatim": "Platform funds the index. Agent teams fund their query credits, and the CFO approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Developer Experience",
+            "setup": "Each of us weighs this differently: security on permissions, platform on freshness, my team on answer quality.",
+            "partial": "Permissions are the gate. Past that, freshness and answer quality pull apart.",
+            "verbatim": "Freshness breaks the tie. An answer from this morning's code beats a nicer one from last month."
+          },
+          "competition": {
+            "speaker": "VP Platform Engineering",
+            "setup": "The alternative my staff engineers want is building it on an open-source vector database ourselves.",
+            "partial": "It is possible. They built one for a hackathon. Keeping permissions in sync with the code host is the part nobody wants to own.",
+            "verbatim": "We would compare you against an open-source build. Nobody has staffed keeping permissions in sync."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when docs go stale and nobody knows which?",
+            "pin": "How much time do you lose when half the runbooks describe retired services?"
+          },
+          "metrics": {
+            "open": "What target on stale docs would the CTO need to see?",
+            "pin": "How will you measure it against live code?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve who funds agent queries?",
+            "pin": "If agent teams should fund credits, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on freshness and answer quality?",
+            "pin": "How do you compare freshness against answer quality?"
+          },
+          "competition": {
+            "open": "What is the alternative, building it on an open-source vector database?",
+            "pin": "What are you comparing us against, if nobody wants to own keeping permissions in sync?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "CTO",
+            "setup": "Some here say we can wait for the code host to add docs search next year.",
+            "partial": "Next year means the big platform migration runs on chat questions and stale runbooks.",
+            "verbatim": "The migration touches four hundred services over two quarters. Every week lost to where-is-it questions pushes the cutover and the data center exit."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait for the code host to add docs search?",
+            "pin": "What happens if you do nothing while the big platform migration runs?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "CISO",
+            "setup": "The pilot covered three teams. Company-wide means restricted repositories for payments and security tooling, so security reviews again.",
+            "partial": "We can start early. Restricted repositories also need access reviews every quarter, and the index has to follow them.",
+            "verbatim": "Four weeks to wire quarterly access reviews into the index. Start now and every team is searchable next quarter."
+          },
+          "decision_process": {
+            "speaker": "VP Platform Engineering",
+            "setup": "Engineers search it daily. Now the coding agents and the support team want to query it too.",
+            "partial": "Agents and support see code differently, so security retests permissions for each. Nobody has set the order.",
+            "verbatim": "A permission retest per group, then architecture review, then the group's lead signs. About three weeks each, coding agents first."
+          },
+          "economic_buyer": {
+            "speaker": "CTO",
+            "setup": "Agents and support on the same index is a different budget from engineers.",
+            "partial": "Engineers came from R&D. Support sits in customer success, which wants its own credit allocation.",
+            "verbatim": "Each group funds its own credits. I sign the platform agreement, and platform engineering sets the allocation rules."
+          },
+          "competition": {
+            "speaker": "CTO",
+            "setup": "With search live, the code host bundled docs search into our enterprise renewal.",
+            "partial": "It is tempting. Platform also thinks the open-source build could handle agent queries cheaply.",
+            "verbatim": "The bundled docs search, and an open-source build for agent queries. You win only on permissions and freshness at agent volume."
+          },
+          "metrics": {
+            "speaker": "Head of Developer Experience",
+            "setup": "I will back more credits only if incident time comes down.",
+            "partial": "Onboarding got faster. Next I want on-call to find the right runbook first time.",
+            "verbatim": "Time to the right runbook during incidents under five minutes, and incident duration down a fifth, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "VP Platform Engineering",
+            "setup": "Credits flattened, and the CTO asks why agents barely use it.",
+            "partial": "Agent teams still feed their agents a copy of the repository at startup, because that is how they built them.",
+            "verbatim": "Agents work from copies hours old and open pull requests against code that moved. We pay for the index and still review stale changes."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start on restricted repositories in parallel with the pilot?",
+            "pin": "How long will security take on access reviews every quarter?"
+          },
+          "decision_process": {
+            "open": "What are the steps from engineers to coding agents and the support team?",
+            "pin": "After each permission retest, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for agents and support on the same index?",
+            "pin": "If customer success wants its own credit allocation, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the bundled docs search, or do nothing?",
+            "pin": "What are you comparing us against: the bundle, or an open-source build for agent queries?"
+          },
+          "metrics": {
+            "open": "What target on incident time must hold before you back more credits?",
+            "pin": "How much do you need to cut time to the right runbook, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you when agents barely use it?",
+            "pin": "What happens if you do nothing and agent teams still feed agents a copy at startup?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "CTO",
+            "setup": "The CFO reviews three years of developer platform spend with the annual plan.",
+            "partial": "The CFO wants the old wiki and its search license retired in the same plan.",
+            "verbatim": "I present it. Three years goes ahead only with the wiki license ending at renewal."
+          },
+          "metrics": {
+            "speaker": "CTO",
+            "setup": "The board trusts two numbers: R&D as a share of revenue and features shipped per quarter.",
+            "partial": "R&D share is in finance. Features shipped come from product. Neither mentions search.",
+            "verbatim": "R&D down a point as a share of revenue, with features shipped per quarter up a fifth, within a year."
+          },
+          "decision_criteria": {
+            "speaker": "CISO",
+            "setup": "The board will evaluate the agreement on permission integrity before cost.",
+            "partial": "Permission integrity means no result from a repository the user or agent cannot open, every year. Cost means credits falling per query.",
+            "verbatim": "A clean permission audit each quarter across users and agents. One leak from a restricted repository and we terminate."
+          },
+          "champion": {
+            "speaker": "Head of Developer Experience",
+            "setup": "Nine hundred engineers have their own bookmarks, chat channels and senior people they ask.",
+            "partial": "I will sponsor it and present it, but I need proof that search answers what senior engineers used to.",
+            "verbatim": "Fifty engineers using search for a month, with chat questions to senior engineers counted before and after. I take that to the board myself."
+          },
+          "identify_pain": {
+            "speaker": "VP Platform Engineering",
+            "setup": "Our last internal portal faded because teams kept their docs in their own wikis.",
+            "partial": "Nobody moved the team wikis into the index, so every team kept two places.",
+            "verbatim": "If team wikis stay outside search, engineers keep asking in chat and the index answers half the questions. The wikis move in with the rollout."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign three years of developer platform spend?",
+            "pin": "If the wiki license is retired, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number in R&D share or features shipped does the board need to see move?",
+            "pin": "How will you measure it with finance and product together?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the agreement on permission integrity against cost?",
+            "pin": "What would rule us out at the permission audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to nine hundred engineers without me there?",
+            "pin": "How would you present it, so search answers what senior engineers used to?"
+          },
+          "identify_pain": {
+            "open": "What does an internal portal that faded cost you?",
+            "pin": "What happens if you do nothing and teams keep two places?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "VP Platform Engineering",
+            "setup": "Agents will soon run more queries than engineers, so three years has to price agent volume.",
+            "partial": "Year one is engineers. By year three agents run most queries, at a cost per query that falls as volume grows.",
+            "verbatim": "Cost per thousand agent queries down half by year three, with freshness within minutes for every repository."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on agent volume makes three years worth it?",
+            "pin": "How will you measure it as volume grows?"
+          }
+        }
       }
     }
   }

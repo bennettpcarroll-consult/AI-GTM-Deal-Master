@@ -2,7 +2,7 @@
   "id": "agentic_harness__healthcare",
   "cluster_id": "agentic_harness",
   "vertical_id": "healthcare",
-  "situation": "An academic health system is building its own prior authorization agents and needs an Agentic Harness to trace and evaluate them, paid in trace units. A wrong submission delays a patient's care and gets audited.",
+  "situation": "An academic health system runs its own prior authorization agents that read the chart, pick the payer rule and submit requests. Engineers can see what was sent but not why, and volume spikes every January when payer rules reset.",
   "workload": "prior authorization agents",
   "consumption_profile": {
     "unit": "trace units",
@@ -19,6 +19,365 @@
         "speaker": "CFO",
         "partial": "I will not sign for trace volume on agents that are still in testing.",
         "verbatim": "We can commit half of that forecast in year one and pay on demand for the rest while the agents prove their approval rates."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "VP Revenue Cycle",
+        "kpis": [
+          "Denial rate",
+          "Days to authorization"
+        ],
+        "primary_fear": "An agent submits the wrong codes and a payer denies a week of surgeries."
+      },
+      {
+        "role": "Director of AI Engineering",
+        "kpis": [
+          "Agent releases per month",
+          "Payer rule regressions caught"
+        ],
+        "primary_fear": "A payer changes its rules in January and our agents keep submitting the old way."
+      },
+      {
+        "role": "CFO",
+        "kpis": [
+          "Cost to collect",
+          "Write-offs from denials"
+        ],
+        "primary_fear": "We pay for agents and still write off denials."
+      },
+      {
+        "role": "Chief Compliance Officer",
+        "kpis": [
+          "Payer audit findings",
+          "False claims exposure"
+        ],
+        "primary_fear": "An agent attaches notes that overstate medical necessity, and a false claims inquiry follows."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Compliance Officer",
+      "reason": "Every authorization an agent submits must be replayable, with the clinical evidence it attached and the payer rule it followed, or agents stop submitting."
+    },
+    "signature_objections": [
+      "In January payer rules reset and our agent runs double. Does the trace bill double too?",
+      "Our clearinghouse already logs every submission. Why another log?",
+      "Traces will carry clinical notes. Who can read them, and where do they sit?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Director of AI Engineering",
+        "setup": "Every payer rule change risks a wave of denials, and we find out from the denial queue.",
+        "partial": "We count denials weeks after submission. Nobody measures rule regressions before a release ships.",
+        "verbatim": "Every release replayed on two thousand past authorizations for each top payer, with no rise in denials after any release."
+      },
+      "economic_buyer": {
+        "speaker": "VP Revenue Cycle",
+        "setup": "Agent tooling comes out of the revenue cycle budget, which I run.",
+        "partial": "Seats are easy. The trace bill in January is not, and anything that swings with payer resets needs the CFO.",
+        "verbatim": "Seats are mine. Trace units above two hundred thousand a year need the CFO, because January doubles."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Compliance Officer",
+        "setup": "Before cost, I check that every submission replays with its evidence, then payer rule testing, then trace cost in January.",
+        "partial": "Replay is pass or fail. Payer rule testing matters nearly as much, because a rule change can deny a week of cases.",
+        "verbatim": "Any submission we cannot replay with its evidence rules you out. After that, release tests against payer rules, then trace cost in January."
+      },
+      "decision_process": {
+        "speaker": "VP Revenue Cycle",
+        "setup": "If a pilot holds through the January payer reset, I want the rollout approved by spring.",
+        "partial": "Compliance replays a sample of January submissions first. Then privacy on the traces, then the revenue cycle committee.",
+        "verbatim": "Two hundred January cases replayed, privacy signs off, and the committee votes. About six weeks."
+      },
+      "paper_process": {
+        "speaker": "Chief Compliance Officer",
+        "setup": "Any vendor storing traces with clinical notes goes through privacy review and a business associate agreement, pilot included.",
+        "partial": "Privacy can start now. Traces must hold only the note excerpts the agent attached, not the whole chart.",
+        "verbatim": "Five weeks for the agreement and excerpt-only traces. Start both with the pilot."
+      },
+      "identify_pain": {
+        "speaker": "VP Revenue Cycle",
+        "setup": "When a payer denies an authorization, my team rebuilds what the agent sent from the clearinghouse log and the chart.",
+        "partial": "It takes an hour per denial, and in January we cannot keep up, so surgeries get rescheduled.",
+        "verbatim": "Last January, a payer rule change denied three hundred surgical authorizations before anyone noticed. Ninety surgeries moved, and the write-offs passed two million."
+      },
+      "champion": {
+        "speaker": "Director of AI Engineering",
+        "setup": "Compliance will have to approve this, and payer auditors may ask how an agent decided what to attach.",
+        "partial": "I want it. Engineering has held every release since January, and compliance needs to see what a trace shows before that changes.",
+        "verbatim": "Show me one of last January's denials step by step: the rule the agent read, the note it attached, the release it ran. Then compliance hears it from me."
+      },
+      "competition": {
+        "speaker": "VP Revenue Cycle",
+        "setup": "Our clearinghouse logs every submission, and our EHR vendor has started tracing its own automation.",
+        "partial": "The clearinghouse shows what was sent, not why. The EHR tracing only covers the EHR's own automation, not our agents.",
+        "verbatim": "Clearinghouse logs plus the EHR's tracing is the benchmark. Beat it on why each agent attached what it did, and on trace cost in January."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on denials after a rule change do you need to hit?",
+        "pin": "How will you measure it, if you count denials weeks after submission?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for agent tooling from the revenue cycle budget, and up to what amount?",
+        "pin": "For the trace bill in January, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare replay, payer rule testing and trace cost?",
+        "pin": "What would rule us out on replay, regardless of cost?"
+      },
+      "decision_process": {
+        "open": "After a pilot through the January reset, what happens on day one?",
+        "pin": "Once compliance replays January submissions, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can legal start on traces with clinical notes in parallel with the pilot?",
+        "pin": "How long will legal take on traces that hold only note excerpts?"
+      },
+      "identify_pain": {
+        "open": "What does rebuilding what the agent sent cost you?",
+        "pin": "What happens if you do nothing and surgeries get rescheduled again?"
+      },
+      "champion": {
+        "open": "How would you make the case to compliance without me there?",
+        "pin": "What would you need to take this to compliance, if payer auditors ask what an agent attached?"
+      },
+      "competition": {
+        "open": "What happens if you keep the clearinghouse logs, or do nothing?",
+        "pin": "What are you comparing us against: the clearinghouse, or the EHR's tracing?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw your largest payer added twenty procedures to prior authorization for January. How is your team preparing?"
+      },
+      "commercial_insight": {
+        "strong": "Health systems like yours write off more from one bad payer reset than they spend on tracing all year. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, an hour to rebuild one denial. After, the agent's rule and evidence in a minute."
+      },
+      "answer_first": {
+        "strong": "My recommendation: trace imaging authorizations before the January reset. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is expired payer rules, not agent speed.",
+        "strong": "So the real cost is expired payer rules, not agent speed. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Director of AI Engineering",
+            "setup": "Leadership blames the payers for denials. I think the problem is that we cannot see which payer rule an agent used.",
+            "partial": "Right. Payers publish rule changes as PDFs, and the agents read whichever version was loaded last.",
+            "verbatim": "Twice last year an agent used an expired rule for weeks. About twelve hundred authorizations were resubmitted by hand."
+          },
+          "metrics": {
+            "speaker": "Director of AI Engineering",
+            "setup": "If stale payer rules are the real cost, I need a target revenue cycle leadership will hold me to.",
+            "partial": "We could check every submission against the current payer rule before it goes. Today we spot-check after denials.",
+            "verbatim": "Zero submissions on an expired rule within a quarter, each one checked at send time."
+          },
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "Revenue cycle gets the denial savings, and engineering pays for tracing. What revenue cycle funds needs approving.",
+            "partial": "If revenue cycle captures the savings, it should fund trace units in January. Engineering funds the seats.",
+            "verbatim": "Engineering funds seats. Revenue cycle funds January trace units from denial savings, and I approve the split."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Compliance Officer",
+            "setup": "We each weigh this differently: compliance on replay, engineering on rule testing, finance on January cost.",
+            "partial": "Replay is the gate. Past that, rule testing and January cost pull apart.",
+            "verbatim": "Rule testing breaks the tie. A vendor that catches an expired rule before January beats one that is cheaper in January."
+          },
+          "competition": {
+            "speaker": "Director of AI Engineering",
+            "setup": "The alternative my team prefers is writing a rule checker ourselves against the payer PDFs.",
+            "partial": "It is possible. Every payer formats its rules differently, and the checker breaks with each new PDF.",
+            "verbatim": "We would compare you against a home-built rule checker. Nobody has priced maintaining it across forty payers."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when you cannot see which payer rule an agent used?",
+            "pin": "How much do you lose when agents read whichever version was loaded last?"
+          },
+          "metrics": {
+            "open": "What target do you need on stale payer rules for revenue cycle leadership?",
+            "pin": "How much do you need to improve checking before it goes, and by when?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve what revenue cycle funds?",
+            "pin": "If revenue cycle should fund trace units in January, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on rule testing and January cost?",
+            "pin": "How do you compare rule testing against January cost?"
+          },
+          "competition": {
+            "open": "What is the alternative, writing a rule checker against the payer PDFs?",
+            "pin": "What are you comparing us against, if the checker breaks with each new PDF?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Revenue Cycle",
+            "setup": "Some here want to wait until after January to start tracing, so nothing changes during the reset.",
+            "partial": "January is when rules change and denials spike. Waiting means the worst month runs blind.",
+            "verbatim": "Our largest payer moves twenty procedures to prior authorization this January. Another blind reset puts about five million in surgeries at risk."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait until after January?",
+            "pin": "What happens if you do nothing and the worst month runs blind?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Compliance Officer",
+            "setup": "The pilot traced outpatient imaging. Surgery and oncology bring more sensitive notes into traces, so compliance reviews again.",
+            "partial": "We can start early. Oncology traces also carry genetic results, which state law treats separately.",
+            "verbatim": "Four weeks to agree how genetic results appear in traces. Start now and surgery is traced before January."
+          },
+          "decision_process": {
+            "speaker": "Director of AI Engineering",
+            "setup": "Imaging authorizations are traced. Now surgery and pharmacy want their agents on it.",
+            "partial": "Each service uses different payer rules, so compliance replays a sample for each. Nobody has set the order.",
+            "verbatim": "A replay sample per service, then privacy, then the service line head signs. About three weeks each, surgery first."
+          },
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "Surgery and pharmacy on the same tracing is a bigger line than imaging.",
+            "partial": "Imaging came from revenue cycle. Pharmacy runs its own budget and wants its own trace allocation.",
+            "verbatim": "Each service funds its trace units. I sign the platform contract, and revenue cycle approves which agents run."
+          },
+          "competition": {
+            "speaker": "VP Revenue Cycle",
+            "setup": "With tracing live, the clearinghouse added agent tracing to its renewal at no extra cost.",
+            "partial": "It is tempting. Engineering also wants open-source tracing on our cloud for pharmacy.",
+            "verbatim": "Clearinghouse tracing in the renewal, and open-source tracing for pharmacy. You win only on evidence replay and January cost."
+          },
+          "metrics": {
+            "speaker": "VP Revenue Cycle",
+            "setup": "I will back more trace units only if the denial rate falls.",
+            "partial": "Releases are safer now. Next I want fewer resubmissions and first-pass approvals up.",
+            "verbatim": "First-pass approval on authorizations above ninety-two percent across imaging, surgery and pharmacy within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Director of AI Engineering",
+            "setup": "Trace volume flattened, and the CFO asks why pharmacy never shows up.",
+            "partial": "Pharmacy's agents run on a vendor tool that never connected to tracing.",
+            "verbatim": "When a pharmacy authorization is denied, we are back to the chart and the fax log. Pharmacy is a third of our denials."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start on surgery and oncology notes in parallel with the pilot?",
+            "pin": "How long will legal take on genetic results under state law?"
+          },
+          "decision_process": {
+            "open": "What are the steps from imaging to surgery and pharmacy?",
+            "pin": "After each replay sample, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for surgery and pharmacy on the same tracing?",
+            "pin": "If pharmacy wants its own trace allocation, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the clearinghouse's tracing in the renewal, or do nothing?",
+            "pin": "What are you comparing us against: the clearinghouse, or open-source tracing on your cloud?"
+          },
+          "metrics": {
+            "open": "What target on the denial rate must hold before you back more trace units?",
+            "pin": "How much do you need to cut resubmissions, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that pharmacy never shows up?",
+            "pin": "What happens if you do nothing and pharmacy's agents never connect?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "The board finance committee reviews three years of revenue cycle automation this quarter.",
+            "partial": "The committee will only approve it alongside a date to end the clearinghouse logging contract.",
+            "verbatim": "I bring it. Three years goes ahead only with the clearinghouse logging contract ended on the same date."
+          },
+          "metrics": {
+            "speaker": "VP Revenue Cycle",
+            "setup": "The board trusts two numbers: cost to collect and days in accounts receivable.",
+            "partial": "Cost to collect is in my report. Days in receivable are in finance. Neither mentions agents.",
+            "verbatim": "Cost to collect down half a point and days in receivable down four within a year."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Compliance Officer",
+            "setup": "Payer auditors pick cases at random, so the board cares how fast we can show our work.",
+            "partial": "Any authorization pulled for audit has to come back with its rule and its evidence. Cost matters second.",
+            "verbatim": "Two payer audits a year, each answered from traces inside a week. A finding on agent evidence and we rebid."
+          },
+          "champion": {
+            "speaker": "Director of AI Engineering",
+            "setup": "Twenty-five engineers and analysts change agent prompts whenever a payer emails a rule update.",
+            "partial": "I will back a release gate and present it once I can prove it catches rule errors before January.",
+            "verbatim": "Every December rule update goes through the gate first, with catches on a report. That report is what the CFO sees from me."
+          },
+          "identify_pain": {
+            "speaker": "VP Revenue Cycle",
+            "setup": "Our last automation stalled because analysts kept submitting urgent cases by hand through the payer portals.",
+            "partial": "Urgent cases went through the portals outside the agents, and nobody stopped it.",
+            "verbatim": "If urgent cases skip the agents, they skip tracing too, and those are the cases auditors pick. The portal route closes with the rollout."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign three years of revenue cycle automation?",
+            "pin": "Once the clearinghouse logging contract has an end date, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number in cost to collect or days in receivable does the board need to see move?",
+            "pin": "How will you measure it against days in receivable?"
+          },
+          "decision_criteria": {
+            "open": "How do you compare payer audits against cost?",
+            "pin": "What would rule us out at a payer audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to twenty-five engineers and analysts without me there?",
+            "pin": "How would you present it, if it must prove it catches rule errors?"
+          },
+          "identify_pain": {
+            "open": "What does automation that stalled cost you?",
+            "pin": "What happens if you do nothing and analysts keep submitting urgent cases by hand?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Director of AI Engineering",
+            "setup": "Payers add new authorization rules every January, and each year we add agents for more services.",
+            "partial": "Year one is imaging. By year three every service's agents trace and replay, through three January resets.",
+            "verbatim": "Every authorization agent traced by year three, and each January reset replayed in a week before it goes live."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on January resets makes three years worth it?",
+            "pin": "How will you measure it through three January resets?"
+          }
+        }
       }
     }
   }

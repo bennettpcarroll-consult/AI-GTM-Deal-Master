@@ -2,7 +2,7 @@
   "id": "vertical_agents__insurance",
   "cluster_id": "vertical_agents",
   "vertical_id": "insurance",
-  "situation": "An Insurance (Underwriting & Claims) account is evaluating Vertical Agents for claims document processing. It would pay through a price per resolution. Combined-ratio pressure makes every change look expensive, and every denial must be explainable to a regulator.",
+  "situation": "A personal lines insurer wants a claims agent to process claims documents end to end, from repair estimates to medical bills, and bill per resolved document. The deal turns on adjuster trust, explainable denials and a price per resolution that holds when volume doubles after a storm.",
   "workload": "claims document processing",
   "consumption_profile": {
     "unit": "resolutions",
@@ -19,6 +19,377 @@
         "speaker": "Head of Claims",
         "partial": "We will not sign a large commit on resolutions before we see real usage.",
         "verbatim": "We can commit to 50 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Underwriting Officer",
+        "kpis": [
+          "Loss ratio",
+          "Combined ratio",
+          "Quote-to-bind time"
+        ],
+        "primary_fear": "Automated pricing drifts, and we find out only after a bad loss year."
+      },
+      {
+        "role": "Head of Claims",
+        "kpis": [
+          "Claims cycle time",
+          "Severity leakage",
+          "Policyholder satisfaction"
+        ],
+        "primary_fear": "Automation denies a valid claim and triggers a regulatory complaint."
+      },
+      {
+        "role": "General Counsel",
+        "kpis": [
+          "Regulatory exam outcomes",
+          "Litigation exposure"
+        ],
+        "primary_fear": "We cannot explain a denial to a regulator in plain language."
+      },
+      {
+        "role": "Chief Actuary",
+        "kpis": [
+          "Reserve adequacy",
+          "Model documentation"
+        ],
+        "primary_fear": "A model change goes live without actuarial sign-off."
+      }
+    ],
+    "veto_holder": {
+      "role": "General Counsel",
+      "reason": "Every automated claim decision needs a reason an adjuster can read to a policyholder."
+    },
+    "signature_objections": [
+      "Our combined ratio is already under pressure. Why add a per-resolution fee on top of adjuster salaries?",
+      "When a claim gets denied by your model, what does the adjuster tell the policyholder?",
+      "Catastrophe season triples our claim volume for six weeks. Does your pricing spike with it?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Underwriting Officer",
+        "setup": "Claims cycle time is the number everyone here watches.",
+        "partial": "We track cycle time and loss ratio every month, and the board counts every point, but the AI piece is not in the scorecard yet.",
+        "verbatim": "Cycle time from twenty-one days to seven, and at least two points on loss ratio, or this does not get funded."
+      },
+      "economic_buyer": {
+        "speaker": "Head of Claims",
+        "setup": "Claims would be the first team to use tools like this, so I can sponsor the pilot.",
+        "partial": "I can approve claims tools up to a pilot cap. Shared tools get more complicated.",
+        "verbatim": "The pilot comes out of my claims operations budget, and I approve it alone. The production tier goes to the CFO."
+      },
+      "decision_criteria": {
+        "speaker": "General Counsel",
+        "setup": "Compliance will score every vendor, and explainability and fair-claims rules are at the top of the list.",
+        "partial": "Both carry the most weight for my team. Explainability would probably break a tie.",
+        "verbatim": "A denial without a plain-language reason an adjuster can read to a policyholder. We will not go live without that."
+      },
+      "decision_process": {
+        "speaker": "General Counsel",
+        "setup": "After a pilot, nothing moves here without the right reviews.",
+        "partial": "It depends what the pilot touches. Pricing goes through actuarial review, and anything on live claim files goes through compliance.",
+        "verbatim": "Compliance approves the claims-handling change before any live claim file is touched. If pricing is affected, actuarial review and a rate filing follow on a sixty-day clock."
+      },
+      "paper_process": {
+        "speaker": "General Counsel",
+        "setup": "Legal and compliance will want to see exactly how this changes our claims handling.",
+        "partial": "They can look early, but no automation runs on live claim files until compliance signs off.",
+        "verbatim": "About six weeks from the day they receive the claims-handling change."
+      },
+      "identify_pain": {
+        "speaker": "Head of Claims",
+        "setup": "Simple claims are piling up, and we think severity leakage on them is getting worse.",
+        "partial": "Real money, though we have not pinned it down. Adjusters are buried in simple claims, and the backlog keeps growing with catastrophe season coming.",
+        "verbatim": "We already have 4,000 open claims. Another catastrophe season on top of that, and severity leakage on simple auto claims gets worse every quarter."
+      },
+      "champion": {
+        "speaker": "Chief Underwriting Officer",
+        "setup": "Leadership will want to hear about this from one of us, and the regulators will ask questions after.",
+        "partial": "I would back it. My team has been asking for something like this. The regulators are what worries me.",
+        "verbatim": "The audit trail design in writing. With that, I will take this to the leadership team myself."
+      },
+      "competition": {
+        "speaker": "Head of Claims",
+        "setup": "Our core policy vendor has been pitching us too.",
+        "partial": "Doing nothing is not really an option. Their claims module is one we have been meaning to look at.",
+        "verbatim": "They are offering their claims automation free if we renew, so you have to show a better loss-ratio case than that."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on claims cycle time makes this worth it, and by when?",
+        "pin": "How much do you need to cut cycle time, and how many points of loss ratio must it improve?"
+      },
+      "economic_buyer": {
+        "open": "Who signs the PO for claims tools, and up to what amount?",
+        "pin": "Beyond the pilot cap, whose budget does this come out of, and who has the final sign-off?"
+      },
+      "decision_criteria": {
+        "open": "How will you score vendors on explainability and fair-claims compliance? Which criterion breaks a tie?",
+        "pin": "What would rule us out with your compliance team, regardless of price?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot, what happens on day one, day ten and day thirty?",
+        "pin": "Who else needs to approve before a live claim file is touched? Walk me through the approval path."
+      },
+      "paper_process": {
+        "open": "Can legal and compliance start reviewing the claims-handling change in parallel with the pilot?",
+        "pin": "How long does the compliance review take before automation can run on a live claim file?"
+      },
+      "identify_pain": {
+        "open": "What does severity leakage on simple claims cost you each quarter?",
+        "pin": "What happens if you do nothing and the backlog keeps growing through catastrophe season?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the leadership team?",
+        "pin": "What would you need to take this to leadership and the regulators with confidence?"
+      },
+      "competition": {
+        "open": "What happens if you build this in-house with your core vendor, or do nothing?",
+        "pin": "What are you comparing us against, including your core policy vendor's claims module?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about how we run claims here?",
+        "strong": "I saw your simple auto claims now route through a new triage desk. What prompted that?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how a claim gets handled today, start to finish."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is the backlog on simple claims, not the complex ones.",
+        "strong": "So the real cost is the simple-claim backlog, not the complex claims. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Carriers like yours lose more to severity leakage on simple claims than to fraud. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, twenty-one days per simple claim. After, seven, proven with a carrier your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with simple auto claims. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does a slow claim cost you each month, in adjuster hours and leakage?"
+      },
+      "champion": {
+        "strong": "If I am not in the room, how would you make the case to your Chief Underwriting Officer?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Claims",
+            "setup": "My team blames volume. I think the real cost is documents that come in incomplete.",
+            "partial": "It is. A claim stalls when a repair estimate or a medical bill is missing, and adjusters chase it by phone.",
+            "verbatim": "Thirty percent of claims stall on a missing document. Each stall adds nine days, and severity creeps up while the claim waits."
+          },
+          "metrics": {
+            "speaker": "Head of Claims",
+            "setup": "If stalls are the real cost, I need a target the claims committee will hold the agent to.",
+            "partial": "We could track how fast a missing document gets requested. Nobody reports that today.",
+            "verbatim": "Every missing document requested within one hour of first notice, and stalled claims under ten percent within two quarters."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "Claims pays per resolution, but faster claims also move loss ratio, and that lands on underwriting.",
+            "partial": "If loss ratio moves, underwriting has a stake. Per-resolution fees alone stay in the claims budget.",
+            "verbatim": "Claims funds the per-resolution fees. I approve any claim change that touches loss ratio, and the CFO sees both together."
+          },
+          "decision_criteria": {
+            "speaker": "General Counsel",
+            "setup": "Each reviewer weighs the agent differently: legal on explainable denials, claims on speed, actuarial on reserves.",
+            "partial": "Explainable denials are pass or fail. Between vendors that pass, speed and reserves trade off.",
+            "verbatim": "Reserve accuracy breaks the tie. An agent that sets reserves our actuaries trust beats a faster one they keep correcting."
+          },
+          "competition": {
+            "speaker": "Head of Claims",
+            "setup": "The alternative some here prefer is more adjusters through our staffing agency before storm season.",
+            "partial": "Agency adjusters are fast to hire and slow to learn. Last season half of them left before it ended.",
+            "verbatim": "We would compare you against agency adjusters at storm rates. Nobody has costed the rework from adjusters who leave mid-season."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does an incomplete document cost you?",
+            "pin": "How much time does each stall add to a claim?"
+          },
+          "metrics": {
+            "open": "What target on stalled claims must the agent hit?",
+            "pin": "How much do you need to cut the time before a missing document gets requested?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it if faster claims move loss ratio?",
+            "pin": "Which budget does this come from if only per-resolution fees move?"
+          },
+          "decision_criteria": {
+            "open": "How do you compare vendors on explainable denials, speed and reserves?",
+            "pin": "Once denials are explainable, which criterion breaks the tie?"
+          },
+          "competition": {
+            "open": "What is the alternative, more agency adjusters before storm season?",
+            "pin": "What else is on your list beyond agency adjusters?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "Some here say we can wait a year and see how the agent works for other carriers.",
+            "partial": "Waiting means another storm season with the same backlog and the same leakage.",
+            "verbatim": "Leakage on simple claims cost us about two points of loss ratio last year. Another year like that and our rate filing gets harder to defend."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait for other carriers to go first?",
+            "pin": "What happens if you do nothing through another storm season?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "General Counsel",
+            "setup": "The pilot ran on closed claim files. Moving onto open claims means legal and compliance review it again.",
+            "partial": "They can start early. Open claims also trigger state notice rules in two of our states.",
+            "verbatim": "Seven weeks for the open-claims review, and the two state notices go out first. Start now and you are live before storm season."
+          },
+          "decision_process": {
+            "speaker": "General Counsel",
+            "setup": "Simple auto claims are live. Claims now wants the same on property, and that is a new approval.",
+            "partial": "Property changes the claims-handling guidelines, so compliance and the actuaries both review it. The order is not set.",
+            "verbatim": "Actuarial signs off the reserving impact first, then compliance approves the new guidelines, then the Head of Claims launches. About eight weeks."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Claims",
+            "setup": "Adding property takes this past my pilot budget, so the funding changes.",
+            "partial": "Auto came out of my operations budget. Property sits under a different line of business, so some costs would be shared.",
+            "verbatim": "The property line pays for its own usage, and the CFO signs anything shared across lines. I keep approving auto."
+          },
+          "competition": {
+            "speaker": "Head of Claims",
+            "setup": "Our cloud provider now offers a claims document service natively, and it is cheaper on paper.",
+            "partial": "It is cheaper per page. Our data team also thinks they could rebuild your workflow on it.",
+            "verbatim": "We would compare you to the native service and a rebuild by our data team. You win only if your loss-ratio case beats both."
+          },
+          "metrics": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "I will back a bigger commit only on numbers from live claims, not the pilot.",
+            "partial": "Auto cycle time came down. For property, the board watches reopened claims as closely as speed.",
+            "verbatim": "Property cycle time down by a third within two quarters, with reopened claims under four percent."
+          },
+          "identify_pain": {
+            "speaker": "Head of Claims",
+            "setup": "Adjusters stopped using the tool on anything beyond the simplest auto claims.",
+            "partial": "They trust it for glass and towing, but still key in the rest by hand. So the backlog barely moved.",
+            "verbatim": "We pay for automation and still staff the full adjuster bench for anything above glass. That is two cost bases on one backlog."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal and compliance start reviewing open claims now, in parallel with the pilot?",
+            "pin": "How long does the compliance review take once the state notice rules are in scope?"
+          },
+          "decision_process": {
+            "open": "For property, what are the steps from live auto claims to production?",
+            "pin": "Who else needs to approve after compliance and the actuaries? Walk me through the approval path."
+          },
+          "economic_buyer": {
+            "open": "With property in scope, whose budget does this come out of?",
+            "pin": "Who signs for the property line, and who has the final sign-off on shared costs?"
+          },
+          "competition": {
+            "open": "Would you use the cheaper native service, or do nothing?",
+            "pin": "What are you comparing us against: the native service, or a rebuild by your data team?"
+          },
+          "metrics": {
+            "open": "Which number must hold on live claims before you back anything bigger?",
+            "pin": "How much do you need to cut property cycle time, and where must reopened claims sit?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you when adjusters stop using the tool?",
+            "pin": "What happens if you do nothing and adjusters still key the rest in by hand?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Head of Claims",
+            "setup": "You have five minutes before the CFO decides on a three-year per-resolution contract.",
+            "partial": "The CFO wants agency adjuster spend cut in the same decision, not added on top.",
+            "verbatim": "I bring the contract. The CFO signs it only if the agency adjuster cut is in the same paper."
+          },
+          "metrics": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "The CFO trusts two numbers: loss ratio and loss adjustment expense.",
+            "partial": "Loss ratio is in my report. Adjustment expense is in claims. Nobody has shown them together.",
+            "verbatim": "Loss adjustment expense down twelve percent and loss ratio down a point within a year."
+          },
+          "decision_criteria": {
+            "speaker": "General Counsel",
+            "setup": "The board will evaluate a three-year agent contract on denial explanations before price.",
+            "partial": "Every denial explained in plain language, every year. Price means storm surges that stay inside the bands.",
+            "verbatim": "A plain-language reason on every denial, audited each year. Miss that once and the agent comes out of claims."
+          },
+          "champion": {
+            "speaker": "Head of Claims",
+            "setup": "Moving six hundred adjusters from processing documents to reviewing the agent's work is a change program.",
+            "partial": "I will sponsor it, but I need to present proof that adjusters trust what they review.",
+            "verbatim": "Forty adjusters reviewing agent work in week one, with override rates on a dashboard. I will present that to the leadership team myself."
+          },
+          "identify_pain": {
+            "speaker": "Head of Claims",
+            "setup": "The last automation project failed because adjusters re-keyed every document to be safe.",
+            "partial": "Nobody stopped the re-keying, so we paid for the tool and kept full headcount.",
+            "verbatim": "If adjusters re-key everything, we pay per resolution and keep the full bench. That is the failure I will not repeat."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year per-resolution contract?",
+            "pin": "If agency adjuster spend is cut, which budget does this come out of?"
+          },
+          "metrics": {
+            "open": "Which number in loss ratio or adjustment expense does the CFO need to see move?",
+            "pin": "How will you measure it, with loss ratio and adjustment expense together?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the contract on denial explanations against price?",
+            "pin": "What would rule us out after a storm surge?"
+          },
+          "champion": {
+            "open": "How would you make the case to your adjusters without me there?",
+            "pin": "How would you present it, if adjusters must trust what they review?"
+          },
+          "identify_pain": {
+            "open": "What does a failed project like that cost you?",
+            "pin": "What happens if you do nothing and adjusters re-key every document?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Claims",
+            "setup": "A three-year per-resolution deal gets judged on what happens in a bad storm year.",
+            "partial": "Year one is the backlog. By year three it has to be a price per resolution that falls as volume grows, storms included.",
+            "verbatim": "Price per resolution down eight percent a year through volume bands, with storm surges priced inside the bands."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number in year three proves the per-resolution deal was worth it?",
+            "pin": "How much do you need to cut price per resolution in a storm year?"
+          }
+        }
       }
     }
   }

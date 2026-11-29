@@ -2,7 +2,7 @@
   "id": "compute_infra__law_firms",
   "cluster_id": "compute_infra",
   "vertical_id": "law_firms",
-  "situation": "A Law Firms & Corporate Legal account is evaluating Compute & Cloud Infra for e-discovery document review. It would pay through reserved GPU hours. Billable hours fund the partnership, so tools that speed up work can look like a threat to revenue, and no single leader decides alone.",
+  "situation": "A litigation-heavy law firm runs AI-assisted document review for discovery on its own servers, and a big case can land nine million documents in a month. It is weighing burst GPU capacity against its litigation support vendor's per-gigabyte pricing, and each client's guidelines limit where documents may go.",
   "workload": "e-discovery document review",
   "consumption_profile": {
     "unit": "GPU hours",
@@ -11,14 +11,373 @@
     "seasonality": "it spikes when a large case reaches discovery",
     "reveals": {
       "forecast": {
-        "speaker": "Innovation Partner",
+        "speaker": "Director of Litigation Support",
         "partial": "E-discovery document review keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 9 million discovery documents a month today, growing about 25 percent a year, and it spikes when a large case reaches discovery."
       },
       "ramp": {
-        "speaker": "Innovation Partner",
+        "speaker": "Director of Litigation Support",
         "partial": "We will not sign a large commit on GPU hours before we see real usage.",
         "verbatim": "We can commit to 50 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Director of Litigation Support",
+        "kpis": [
+          "Documents reviewed per day",
+          "Production deadlines met"
+        ],
+        "primary_fear": "A large case lands and review cannot finish before the court's deadline."
+      },
+      {
+        "role": "Firm CIO",
+        "kpis": [
+          "Infrastructure cost",
+          "Data center footprint"
+        ],
+        "primary_fear": "We buy servers for one mega-case that sit idle afterwards."
+      },
+      {
+        "role": "Head of Litigation",
+        "kpis": [
+          "Matters won on schedule",
+          "Client cost complaints"
+        ],
+        "primary_fear": "A client refuses to pay for review costs it never agreed to."
+      },
+      {
+        "role": "Firm General Counsel",
+        "kpis": [
+          "Client guideline breaches",
+          "Data handling incidents"
+        ],
+        "primary_fear": "A client's documents end up in a region its guidelines forbid."
+      }
+    ],
+    "veto_holder": {
+      "role": "Firm General Counsel",
+      "reason": "Client documents stay in the regions and environments each client's guidelines allow, or the matter cannot use the capacity."
+    },
+    "signature_objections": [
+      "Our litigation support vendor charges per gigabyte and carries the hardware risk. Why take that on ourselves?",
+      "Half our clients restrict where their documents can be processed. Can you prove where every document ran?",
+      "Big cases arrive with no warning. Will capacity be there the week we need it?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Director of Litigation Support",
+        "setup": "When a big case lands, review throughput is the number the partners ask me about every day.",
+        "partial": "Throughput is the headline. But the court deadline is fixed, so what matters is finishing first-pass review in time.",
+        "verbatim": "First-pass review of five million documents in ten days, with production deadlines never missed."
+      },
+      "economic_buyer": {
+        "speaker": "Firm CIO",
+        "setup": "Infrastructure spend sits in my budget, even when a case drives it.",
+        "partial": "I sign capacity up to a cap. Anything billed to clients needs the litigation partners to agree.",
+        "verbatim": "Up to half a million, I sign. Above that, the Head of Litigation decides what gets billed to clients, and the managing partner signs."
+      },
+      "decision_criteria": {
+        "speaker": "Firm General Counsel",
+        "setup": "We will score providers on three things: proof of location for every document, capacity on short notice, and cost per document.",
+        "partial": "Proof of location is pass or fail. Short-notice capacity matters more than price, because a missed deadline is a sanction.",
+        "verbatim": "Any document processed outside a client's allowed regions rules you out. After that, capacity within forty-eight hours, then cost per document."
+      },
+      "decision_process": {
+        "speaker": "Firm CIO",
+        "setup": "If the benchmark case works, the technology committee will want to see it.",
+        "partial": "The committee looks at cost. Then general counsel checks client guidelines, then finance, in some order.",
+        "verbatim": "After the benchmark: technology committee, then general counsel clears client guidelines, then finance signs. About six weeks."
+      },
+      "paper_process": {
+        "speaker": "Firm General Counsel",
+        "setup": "Every new place we process client documents goes through my office, benchmark included.",
+        "partial": "My office can start now. Some clients also need written notice before their documents move.",
+        "verbatim": "Four weeks for the clients that need notice, and we can run the rest in parallel. Start notices with the benchmark."
+      },
+      "identify_pain": {
+        "speaker": "Director of Litigation Support",
+        "setup": "When a mega-case hits, our servers fall behind and we send overflow to the vendor at their rates.",
+        "partial": "Overflow goes out at their per-gigabyte price, and clients push back on the bill.",
+        "verbatim": "Last year overflow cost us one point eight million, and two clients cut our review invoices by a third."
+      },
+      "champion": {
+        "speaker": "Head of Litigation",
+        "setup": "The executive committee will have to approve this, and clients will ask how their documents are handled.",
+        "partial": "I want faster review. I am less sure the committee will accept running client documents in the cloud.",
+        "verbatim": "A benchmark on a closed case, with a location log for every document. With that, I will take it to the executive committee myself."
+      },
+      "competition": {
+        "speaker": "Firm CIO",
+        "setup": "We have options: our litigation support vendor, and more servers in our data center.",
+        "partial": "More servers is real, but they sit idle between big cases. The vendor is easy because it carries the risk.",
+        "verbatim": "The vendor at its per-gigabyte rate is the benchmark. Beat it on cost per document for a five-million-document case, with capacity in forty-eight hours."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on review throughput has to move, and by when?",
+        "pin": "How much do you need to cut first-pass review time before a court deadline?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for capacity from the infrastructure budget, and up to what amount?",
+        "pin": "When review cost is billed to clients, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How will you score providers on proof of location, short-notice capacity and cost per document?",
+        "pin": "What would rule us out on location, regardless of cost per document?"
+      },
+      "decision_process": {
+        "open": "After a successful benchmark case, what happens on day one at the technology committee?",
+        "pin": "After the technology committee looks at cost, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can legal start reviewing in parallel with the benchmark case?",
+        "pin": "How long will legal take on client notice before documents move?"
+      },
+      "identify_pain": {
+        "open": "What does sending overflow to the vendor cost you?",
+        "pin": "What happens if you do nothing and clients keep cutting review invoices?"
+      },
+      "champion": {
+        "open": "How would you make the case to the executive committee without me there?",
+        "pin": "What would you need to take this to the committee if clients ask about the cloud?"
+      },
+      "competition": {
+        "open": "What happens if you buy more servers, or do nothing?",
+        "pin": "What are you comparing us against: the vendor, or more servers?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I read that litigation support moved under the Head of Litigation last year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Firms like yours lose more to client invoice cuts on review than they spend on review capacity. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, two weeks to scale review for a big case. After, forty-eight hours, proven at a firm your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: burst only the mega-cases first. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is client pushback on cost, not speed.",
+        "strong": "So the real cost is client pushback on cost, not speed. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Litigation",
+            "setup": "My team thinks review is slow because of volume. I think it is because we cannot scale up fast enough.",
+            "partial": "It takes us two weeks to add capacity. By then the review schedule has already slipped.",
+            "verbatim": "Every big case starts two weeks behind. That is how we lost a motion deadline last year and had to ask the court for an extension."
+          },
+          "metrics": {
+            "speaker": "Director of Litigation Support",
+            "setup": "If scaling is the real issue, I need a target the litigation partners will understand.",
+            "partial": "We could track how fast review starts after documents arrive. Nobody measures that today.",
+            "verbatim": "Review running within forty-eight hours of documents arriving, on any case up to ten million documents."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Litigation",
+            "setup": "The firm pays for infrastructure, but clients pay for review capacity. Your pricing has to fit both.",
+            "partial": "If we can bill it as a review cost, clients fund it. If not, it comes out of firm profit.",
+            "verbatim": "Clients fund review capacity through cost recovery. I approve which matters qualify, and the CIO funds the platform."
+          },
+          "decision_criteria": {
+            "speaker": "Firm General Counsel",
+            "setup": "Each reviewer weighs providers differently: my office on location, litigation on speed, finance on cost recovery.",
+            "partial": "Location is pass or fail. Between providers that pass, speed and cost recovery pull apart.",
+            "verbatim": "Cost recovery breaks the tie. A provider whose costs we can bill to clients beats a cheaper one we cannot."
+          },
+          "competition": {
+            "speaker": "Firm CIO",
+            "setup": "The alternative my team likes is a second data center for overflow.",
+            "partial": "It is possible. The lease is five years, and big cases come maybe four times a year.",
+            "verbatim": "We would compare you against a second data center on a five-year lease. Nobody has priced the empty months."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does two weeks to add capacity cost you?",
+            "pin": "How much time does a slipped review schedule cost a big case?"
+          },
+          "metrics": {
+            "open": "What target on review start time would the litigation partners need?",
+            "pin": "How will you measure it once documents arrive?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve the review capacity that clients pay for?",
+            "pin": "Which budget does this come from if it comes out of firm profit?"
+          },
+          "decision_criteria": {
+            "open": "How do you compare providers on location, speed and cost recovery?",
+            "pin": "If two providers pass on location, which criterion breaks the tie?"
+          },
+          "competition": {
+            "open": "What is the alternative, a second data center for overflow?",
+            "pin": "What else is on your list beyond a second data center?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Litigation",
+            "setup": "Some here say we can wait, because the vendor handles overflow today.",
+            "partial": "The vendor handles it at a price clients are refusing. Two panel reviews are coming up this year.",
+            "verbatim": "Two of our largest clients review their panel firms this year. Review cost is on both scorecards, and losing either is ten million in fees."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait while the vendor handles overflow?",
+            "pin": "What happens if you do nothing before the panel reviews?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Firm General Counsel",
+            "setup": "The benchmark used a closed case. Live matters mean current client documents, so my office reviews it again.",
+            "partial": "We can start early. Live matters also bring legal hold rules, because documents under hold cannot be deleted.",
+            "verbatim": "Five weeks, with legal hold rules agreed first. Start now and the next big case runs on it."
+          },
+          "decision_process": {
+            "speaker": "Director of Litigation Support",
+            "setup": "Discovery review is live. Now investigations and arbitration want to use the same capacity.",
+            "partial": "Each practice has different client guidelines, so general counsel reviews each one. Nobody has set the order.",
+            "verbatim": "Guideline review per practice, then the technology committee, then the practice head signs. About three weeks each, investigations first."
+          },
+          "economic_buyer": {
+            "speaker": "Firm CIO",
+            "setup": "Investigations and arbitration on the same capacity is a different budget conversation from one benchmark.",
+            "partial": "Discovery came from my budget. The other practices bill clients differently, so cost recovery changes.",
+            "verbatim": "Each practice recovers its own GPU hours from clients. The managing partner signs the capacity deal, and I approve the allocation."
+          },
+          "competition": {
+            "speaker": "Firm CIO",
+            "setup": "Now that it works, the litigation support vendor has cut its per-gigabyte price to keep our overflow.",
+            "partial": "The cut is real. Our cloud provider is also offering GPUs if we extend our commit.",
+            "verbatim": "The vendor at its new rate, and GPUs on our commit. You win only on cost per document and forty-eight-hour capacity at full volume."
+          },
+          "metrics": {
+            "speaker": "Head of Litigation",
+            "setup": "I will back more capacity only if clients pay the review invoices in full.",
+            "partial": "Review got faster. Now I want to see it in how much of the review bill clients actually pay.",
+            "verbatim": "Ninety-five percent of review invoices paid without reduction, across all three practices, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Firm CIO",
+            "setup": "GPU hours dropped after the first big case, and finance is asking why we kept a reservation sitting idle between cases.",
+            "partial": "Between big cases, the team goes back to the old servers out of habit. So the reservation sits idle.",
+            "verbatim": "We pay for a reservation between cases and still run the old servers. That is two cost bases for one practice."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start reviewing live matters now, in parallel with the benchmark?",
+            "pin": "How long will legal take once legal hold rules are in scope?"
+          },
+          "decision_process": {
+            "open": "What are the steps from discovery review to investigations and arbitration?",
+            "pin": "Beyond general counsel, who else signs off, and in what order?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign a capacity deal across investigations and arbitration?",
+            "pin": "Which budget does this come from if each practice recovers its own GPU hours?"
+          },
+          "competition": {
+            "open": "Would you keep overflow with the vendor at its new rate, or do nothing?",
+            "pin": "What are you comparing us against: the vendor's new rate, or your cloud provider's GPUs?"
+          },
+          "metrics": {
+            "open": "What target on review invoices must hold before you back more capacity?",
+            "pin": "How much do you need to improve how much of the review bill clients pay?"
+          },
+          "identify_pain": {
+            "open": "What does a reservation sitting idle between cases cost you?",
+            "pin": "What happens if you do nothing and the team keeps the old servers?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Head of Litigation",
+            "setup": "You have five minutes before the executive committee votes on a three-year capacity deal.",
+            "partial": "The committee wants the old servers retired in the same vote, not kept as a fallback.",
+            "verbatim": "I sponsor it. The managing partner signs only if retiring the old servers is in the same paper."
+          },
+          "metrics": {
+            "speaker": "Head of Litigation",
+            "setup": "The executive committee trusts realization on litigation matters and client panel results.",
+            "partial": "Realization is in the finance report. Panel results come from clients. Nobody has tied either to review cost.",
+            "verbatim": "Realization on review work back above ninety percent, and both panel reviews passed."
+          },
+          "decision_criteria": {
+            "speaker": "Firm General Counsel",
+            "setup": "The board will evaluate the three-year deal on client guideline compliance before cost.",
+            "partial": "Compliance means a location log for every document, every year. Cost means the rate review actually happens.",
+            "verbatim": "A clean location audit every year, across every client. Miss it once and we move the work back."
+          },
+          "champion": {
+            "speaker": "Director of Litigation Support",
+            "setup": "Getting forty review managers off our own servers is a change program.",
+            "partial": "I will sponsor it, but I need to present proof that review runs as fast on the new capacity.",
+            "verbatim": "Ten review managers trained in week one, with throughput on a dashboard. I will present that to the executive committee myself."
+          },
+          "identify_pain": {
+            "speaker": "Firm CIO",
+            "setup": "The last migration stalled because review managers kept a few matters on the old servers.",
+            "partial": "We never switched the servers off, so every new case found a reason to stay.",
+            "verbatim": "If the old servers stay on, we pay twice and the savings vanish. That is the failure I will not repeat."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year capacity deal?",
+            "pin": "If the old servers are retired, which budget does this come out of?"
+          },
+          "metrics": {
+            "open": "Which number in realization or panel results does the committee need to see move?",
+            "pin": "How will you measure it, with realization and panel results together?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the deal on guideline compliance against cost?",
+            "pin": "What would rule us out at the location audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to your review managers without me there?",
+            "pin": "How would you present it, if review must run as fast?"
+          },
+          "identify_pain": {
+            "open": "What does a stalled migration cost you?",
+            "pin": "What happens if you do nothing and the servers are never switched off?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Firm CIO",
+            "setup": "GPU prices keep falling, so the committee will ask why we lock a rate for three years.",
+            "partial": "Year one is case capacity. By year three it has to be a rate under on-demand, or we overpaid.",
+            "verbatim": "A burst rate at least eighteen percent under on-demand in year three, with forty-eight-hour capacity guaranteed."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target by year three makes it worth it to lock this rate?",
+            "pin": "How much do you need to cut the rate below on-demand?"
+          }
+        }
       }
     }
   }

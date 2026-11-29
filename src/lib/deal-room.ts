@@ -1,5 +1,5 @@
 import { scenarioFor, signalDefinitions, type Curriculum } from './curriculum/load';
-import { SIGNAL_IDS, type Arc, type ArcBeat, type ArcPillar, type ClusterId, type Interrupt, type RoomRules, type Rubric, type SignalId, type Skill, type Tier, type Vertical, type VerticalId, verticalForTier } from './curriculum/schema';
+import { SIGNAL_IDS, type Arc, type ArcBeat, type ArcPillar, type ClusterId, type Interrupt, type RoomRules, type Rubric, type SignalId, type Skill, type Tier, type DealVertical, type VerticalId, dealVertical } from './curriculum/schema';
 import { composeScenario, type ScenarioPayload, type SessionMode } from './composer';
 import { sendLearnerMessage, startSimulation, type SimContext, type SimState, type Turn } from './simulator';
 import { buildSkillProbes } from './skills';
@@ -88,7 +88,7 @@ export interface RoomContext {
   sim: SimContext;
   rules: RoomRules;
   curriculum: Curriculum;
-  vertical: Vertical;
+  vertical: DealVertical;
   mode: SessionMode;
   objections: string[];
   roles: string[];
@@ -512,7 +512,8 @@ export interface RoomInput {
 
 export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: ScenarioPayload; rc: RoomContext; state: RoomState } {
   const cluster = curriculum.clusters[input.clusterId];
-  const vertical = verticalForTier(curriculum.verticals[input.verticalId], input.tier);
+  const scenario = scenarioFor(curriculum, input.clusterId, input.verticalId);
+  const vertical = dealVertical(curriculum.verticals[input.verticalId], scenario, input.tier, input.mode === 'drill' ? input.drillIndex : undefined);
   const rubric = curriculum.rubrics[input.tier];
   const payload = composeScenario({ cluster, vertical, rubric, mode: input.mode, drillIndex: input.drillIndex });
   const signals = signalDefinitions(curriculum);
@@ -526,7 +527,7 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
     signals,
     objections: [],
     personaRoles: roles,
-    skillProbes: buildSkillProbes(curriculum, scenarioFor(curriculum, cluster.id, vertical.id)).filter((probe) => evidenceSkills.has(probe.skill))
+    skillProbes: buildSkillProbes(curriculum, scenario).filter((probe) => evidenceSkills.has(probe.skill))
   };
   const labelFor = (key: string) =>
     signals.find((signal) => signal.id === key)?.label ?? curriculum.skills.find((skill) => skill.id === key)?.label ?? key;

@@ -2,7 +2,7 @@
   "id": "compute_infra__banking_fsi",
   "cluster_id": "compute_infra",
   "vertical_id": "banking_fsi",
-  "situation": "A Tier-1 Banking & FSI account is evaluating Compute & Cloud Infra for model validation and backtesting runs. It would pay through reserved GPU hours. Risk committees block anything they cannot audit, even when the business case is strong.",
+  "situation": "A Tier-1 bank runs model validation and stress-test backtests on an on-prem grid that overruns every March and idles the rest of the year. It is weighing reserved cloud GPUs against its existing primary cloud commit, and every critical workload needs a tested exit plan.",
   "workload": "model validation and backtesting runs",
   "consumption_profile": {
     "unit": "GPU hours",
@@ -19,6 +19,365 @@
         "speaker": "Head of Model Risk (MRM)",
         "partial": "We will not sign a large commit on GPU hours before we see real usage.",
         "verbatim": "We can commit to 50 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Head of Risk Technology",
+        "kpis": [
+          "Backtest run time",
+          "Grid utilization"
+        ],
+        "primary_fear": "The grid runs out of room in March and validation slips behind the stress test."
+      },
+      {
+        "role": "FinOps Director",
+        "kpis": [
+          "Commit draw-down",
+          "Effective GPU-hour rate"
+        ],
+        "primary_fear": "We sign a reservation that sits half empty for nine months."
+      },
+      {
+        "role": "Head of Model Risk (MRM)",
+        "kpis": [
+          "Validations on time",
+          "Reproducible results"
+        ],
+        "primary_fear": "A model gives a different answer on new hardware and we cannot explain why."
+      },
+      {
+        "role": "Head of Third-Party Risk",
+        "kpis": [
+          "Concentration risk",
+          "Exit plans tested"
+        ],
+        "primary_fear": "A critical risk workload depends on one provider with no tested way out."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Third-Party Risk",
+      "reason": "No critical risk workload moves to a provider without an exit plan tested end to end."
+    },
+    "signature_objections": [
+      "Our primary cloud already gives us GPUs inside the commit. Why pay a second provider?",
+      "If your region runs out of capacity in March, what happens to our stress-test submission?",
+      "Regulators expect an exit plan for critical workloads. How would we leave you in ninety days?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Risk Technology",
+        "setup": "The stress-test grid is our bottleneck. Backtest run time is what the business sees.",
+        "partial": "Run time matters, but queue time is worse. Validators wait days for a slot on the grid in March.",
+        "verbatim": "A full backtest in under six hours, and no validator waiting more than a day for capacity in March."
+      },
+      "economic_buyer": {
+        "speaker": "FinOps Director",
+        "setup": "Any GPU spend draws down our cloud commit, and I track every dollar of that commit.",
+        "partial": "Spend inside the commit I can approve. A new reservation outside it needs a co-signer.",
+        "verbatim": "Inside our existing commit, I approve it. A new three-year reservation goes to the CFO, because it is a balance-sheet commitment."
+      },
+      "decision_criteria": {
+        "speaker": "Head of Risk Technology",
+        "setup": "We will score providers on three things: capacity before April, reproducible runs, and price per GPU hour.",
+        "partial": "Reproducibility is what model risk cares about. Price is what finance cares about. Capacity is what I care about.",
+        "verbatim": "No guaranteed capacity in the March window rules you out on day one. After that, reproducible environments, then price per GPU hour."
+      },
+      "decision_process": {
+        "speaker": "Head of Third-Party Risk",
+        "setup": "Moving a critical risk workload to a new provider triggers our third-party risk process.",
+        "partial": "Third-party risk wants a concentration assessment and an exit plan. Then the resilience committee looks at it.",
+        "verbatim": "After the pilot: concentration assessment, a tested exit plan, the resilience committee, then procurement. About twelve weeks."
+      },
+      "paper_process": {
+        "speaker": "Head of Third-Party Risk",
+        "setup": "Security and legal review any change in where risk data is processed, so a new cloud region means a new review.",
+        "partial": "Security can run alongside. Legal has to amend our cloud agreement, and the regulator needs a notice of material outsourcing.",
+        "verbatim": "Ten weeks for the amendment and the regulator notice together. Start both with the pilot or you miss April."
+      },
+      "identify_pain": {
+        "speaker": "Head of Risk Technology",
+        "setup": "Every March our on-prem grid runs out of room, and validation work slips behind the stress test.",
+        "partial": "We rent overflow capacity at spot prices, and some runs still finish after the validators' deadline.",
+        "verbatim": "Last March we paid three times list for overflow, and two models missed validation. Model risk reported both to the board."
+      },
+      "champion": {
+        "speaker": "Head of Model Risk (MRM)",
+        "setup": "The resilience committee will have to approve this, and examiners will read their minutes.",
+        "partial": "I want it, because my validators lose the most in March. I am less sure how to defend a single-cloud dependency.",
+        "verbatim": "A tested exit plan and reproducible runs on both clouds. With that, I will take it to the resilience committee myself."
+      },
+      "competition": {
+        "speaker": "FinOps Director",
+        "setup": "I should say: we already have a large commit with our primary cloud, plus an on-prem grid.",
+        "partial": "Building more on-prem is unlikely. But the primary cloud's GPUs come out of a commit we already pay for.",
+        "verbatim": "The incumbent commit is the benchmark. Beat its effective GPU-hour rate after discounts, or win on capacity in March."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on backtest run time has to move for this to be worth it, and by when?",
+        "pin": "How much do you need to cut queue time for validators in March?"
+      },
+      "economic_buyer": {
+        "open": "Who signs off on new GPU spend against the cloud commit, and up to what amount?",
+        "pin": "For a new reservation outside the commit, whose budget does this come from, and who has the final say?"
+      },
+      "decision_criteria": {
+        "open": "How will you score providers on capacity before April, reproducibility and price per GPU hour?",
+        "pin": "What would rule us out on day one, before reproducibility or price?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot, what happens on day one in the third-party risk process?",
+        "pin": "Once third-party risk has the exit plan, who else signs off before the resilience committee?"
+      },
+      "paper_process": {
+        "open": "Before the new region carries risk data, can security start reviewing it in parallel with the pilot?",
+        "pin": "How long will legal take on the amendment and the regulator notice?"
+      },
+      "identify_pain": {
+        "open": "What does running out of grid room each March cost you?",
+        "pin": "What happens if you do nothing and overflow keeps landing at spot prices?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the resilience committee?",
+        "pin": "What would you need to take this to the committee and defend the single-cloud dependency?"
+      },
+      "competition": {
+        "open": "What happens if you expand the on-prem grid, or do nothing and use the primary cloud?",
+        "pin": "What are you comparing us against, including the commit you already pay for?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I read that risk technology took over the stress-test grid from central IT last year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Banks like yours spend more on idle GPUs nine months a year than on the March peak. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, a full backtest takes two days in March. After, six hours, proven at a bank your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: move only the March overflow first. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is the March queue, not run speed.",
+        "strong": "So the real cost is the March queue, not run speed. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Risk Technology",
+            "setup": "My team thinks our problem is too few GPUs. Finance thinks it is too much idle hardware.",
+            "partial": "We have never added it up. The grid sits at twenty percent of capacity for nine months and overruns for three.",
+            "verbatim": "About four million a year. We own hardware for the March peak and pay for it all year."
+          },
+          "metrics": {
+            "speaker": "Head of Risk Technology",
+            "setup": "If we stop owning for the peak, I need a utilization target finance will hold me to.",
+            "partial": "We could track blended cost per backtest across on-prem and cloud. Today nobody reports it.",
+            "verbatim": "Blended cost per backtest down forty percent, with utilization above seventy percent on the hardware we keep."
+          },
+          "economic_buyer": {
+            "speaker": "FinOps Director",
+            "setup": "Finance funds the grid as capital and the cloud as operating spend. Your proposal moves money between the two.",
+            "partial": "Retiring grid capital into operating spend changes our ratios, so the CFO and the controller both care.",
+            "verbatim": "I approve the cloud draw-down. Retiring grid capital needs the CFO, and the controller signs off the accounting treatment."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Model Risk (MRM)",
+            "setup": "Each reviewer has a different test: model risk wants reproducibility, finance wants unit cost, resilience wants an exit.",
+            "partial": "Reproducibility is pass or fail for me. Between providers that pass, finance and resilience trade off.",
+            "verbatim": "The tie-breaker is the exit. If two providers match on cost, the one we can leave in ninety days wins."
+          },
+          "competition": {
+            "speaker": "FinOps Director",
+            "setup": "The obvious alternative is to buy another rack of GPU hardware for the grid and keep everything on-prem.",
+            "partial": "Buying is possible. Lead times are nine months, and the March peak would still overrun it.",
+            "verbatim": "We would compare you against a four million hardware refresh and our primary cloud's reserved GPUs. Nobody has priced the idle months."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does the idle hardware cost you for the rest of the year?",
+            "pin": "How much does it cost you to own hardware for the peak all year?"
+          },
+          "metrics": {
+            "open": "Which target on utilization would you need to hit for finance?",
+            "pin": "How much do you need to cut blended cost per backtest, and by when?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve moving money from capital to operating spend?",
+            "pin": "Which budget does this come from once grid capital is retired, and who has the final sign-off?"
+          },
+          "decision_criteria": {
+            "open": "How would you weigh reproducibility, unit cost and the exit across those reviewers?",
+            "pin": "If two providers match on reproducibility and cost, which criterion breaks the tie?"
+          },
+          "competition": {
+            "open": "What is the alternative if you keep everything on-prem?",
+            "pin": "What are you comparing us against, beyond buying hardware?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Risk Technology",
+            "setup": "Some here say waiting a year is free, because the grid still works most of the time.",
+            "partial": "It is not free. Every March we miss validation dates, and the stress test does not move.",
+            "verbatim": "Two models missed validation last cycle. Another miss and the regulator asks why our capital models run late, and that becomes a finding."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait a year on the grid?",
+            "pin": "What happens if you do nothing and miss validation dates again in March?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Head of Third-Party Risk",
+            "setup": "The pilot ran on synthetic portfolios. Production means real positions, and that reopens the outsourcing review.",
+            "partial": "We can open it early. Production also needs the exit plan tested end to end, not just written down.",
+            "verbatim": "Eight weeks, with the exit test done first. Start now and the April stress test runs on the new capacity."
+          },
+          "decision_process": {
+            "speaker": "Head of Risk Technology",
+            "setup": "Backtesting is live. Now market risk and the trading desks want their own workloads on the same reservation.",
+            "partial": "Each new workload is a new change on a critical system. Nobody has agreed which goes first.",
+            "verbatim": "Resilience committee per workload, then a change board, then the desk head signs. About four weeks each, market risk first."
+          },
+          "economic_buyer": {
+            "speaker": "FinOps Director",
+            "setup": "Three desks on one shared reservation is a different budget conversation from one pilot.",
+            "partial": "The pilot came from the risk technology budget. A shared reservation needs showback by desk, and the CFO has views on that.",
+            "verbatim": "Each desk pays for its GPU hours through showback. The CFO signs the reservation, and I approve the allocation rules."
+          },
+          "competition": {
+            "speaker": "FinOps Director",
+            "setup": "Now that it works, our primary cloud is offering the same GPUs at a deep discount if we extend our commit.",
+            "partial": "The discount is real. My team also wants a neocloud quote for the heaviest runs.",
+            "verbatim": "Their discount on a five-year extension, and a neocloud at spot rates. You win only on guaranteed March capacity and effective cost per backtest."
+          },
+          "metrics": {
+            "speaker": "Head of Model Risk (MRM)",
+            "setup": "Before a bigger reservation, I want production numbers from the validators, not pilot numbers.",
+            "partial": "The pilot hit its run-time target. In production I also track how many validations finish before their deadline.",
+            "verbatim": "Every model validated before its deadline this cycle, and run time under six hours at full volume. Then I back a bigger reservation."
+          },
+          "identify_pain": {
+            "speaker": "Head of Risk Technology",
+            "setup": "GPU hours have gone flat since launch, and finance is asking why we reserved so much.",
+            "partial": "The desks still run their old CPU jobs out of habit. So the reservation sits half empty.",
+            "verbatim": "We pay for a reservation running at half and still pay for the old grid. That is two cost bases for one workload."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start reviewing production now, in parallel with the pilot on synthetic portfolios?",
+            "pin": "How long does the review take once the exit plan has to be tested end to end?"
+          },
+          "decision_process": {
+            "open": "For each new workload, what are the steps from backtesting in production to market risk and the desks?",
+            "pin": "Who else signs off on each desk's workload, and which desk goes first?"
+          },
+          "economic_buyer": {
+            "open": "For a shared reservation across desks, whose budget does this come from?",
+            "pin": "Who signs the reservation, and who has the final sign-off on showback by desk?"
+          },
+          "competition": {
+            "open": "Would you take the discount on the extension, or do nothing?",
+            "pin": "What are you comparing us against: their discount, or a neocloud quote?"
+          },
+          "metrics": {
+            "open": "What target must hold in production before you reserve more GPUs?",
+            "pin": "How much do you need to improve on-time validations before the deadline, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does reserving that much cost you while GPU hours are flat?",
+            "pin": "What happens if you do nothing and the desks keep their old CPU jobs?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "FinOps Director",
+            "setup": "You have five minutes before the capital committee reviews the multi-year commit.",
+            "partial": "The committee wants the old grid retired, not a second platform running beside it.",
+            "verbatim": "I bring the multi-year commit. The CFO approves it at the capital committee only if grid retirement is in the same paper."
+          },
+          "metrics": {
+            "speaker": "Head of Risk Technology",
+            "setup": "The capital committee only trusts numbers that already appear in our cost reports.",
+            "partial": "Cost per backtest is in my report. Idle capacity is in finance's. Nobody has joined them.",
+            "verbatim": "Cost per backtest down a third over three years, and no idle on-prem capacity by year two."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Third-Party Risk",
+            "setup": "The board will evaluate the multi-year commit on resilience before price.",
+            "partial": "Resilience means the exit plan staying tested every year. Price means the rate review actually happening.",
+            "verbatim": "A passed exit test every year, and capacity in March every year. Miss either once and we start moving workloads off."
+          },
+          "champion": {
+            "speaker": "Head of Model Risk (MRM)",
+            "setup": "Moving validators off grid habits they have had for ten years is a change program.",
+            "partial": "I will sponsor it, but I need to present proof that runs reproduce exactly on the new capacity.",
+            "verbatim": "Ten validators trained in week one and a reproduction report on fifty models. I will present that to the model risk committee myself."
+          },
+          "identify_pain": {
+            "speaker": "Head of Risk Technology",
+            "setup": "The last grid migration slipped a year because desks kept running jobs on the old servers.",
+            "partial": "We never switched the old servers off, so nobody had a reason to move.",
+            "verbatim": "If the old grid stays on, we pay twice and the March problem comes back. That is the failure I will not repeat."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will approve the multi-year commit at the capital committee?",
+            "pin": "Whose budget does this come from when the old grid is retired?"
+          },
+          "metrics": {
+            "open": "Which number does the capital committee need to see move?",
+            "pin": "How will you measure it across cost per backtest and idle capacity?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the commit on resilience against price?",
+            "pin": "What would rule us out once the commit is signed?"
+          },
+          "champion": {
+            "open": "If I am not in the room, how would you make the case to your validators?",
+            "pin": "How would you present it to the model risk committee?"
+          },
+          "identify_pain": {
+            "open": "What does a slipped migration cost you?",
+            "pin": "What happens if you do nothing and the old servers are never switched off?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Risk Technology",
+            "setup": "GPU prices fall every year, so the board will ask why we lock in a three-year rate.",
+            "partial": "Year one is March capacity. By year three it has to be a rate still below on-demand, or we look foolish.",
+            "verbatim": "An effective GPU-hour rate at least fifteen percent under on-demand in year three, with a price review every year."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number in year three proves the rate was worth it to the board?",
+            "pin": "How much do you need to cut the rate below on-demand by year three?"
+          }
+        }
       }
     }
   }

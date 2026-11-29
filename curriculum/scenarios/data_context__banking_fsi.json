@@ -2,7 +2,7 @@
   "id": "data_context__banking_fsi",
   "cluster_id": "data_context",
   "vertical_id": "banking_fsi",
-  "situation": "A Tier-1 Banking & FSI account is evaluating Data & Context for KYC and AML investigation search. It would pay through prepaid platform credits. Risk committees block anything they cannot audit, even when the business case is strong.",
+  "situation": "A Tier-1 bank wants investigators to search KYC and AML case files across its warehouse, document store and case system in one place. The data already lives in an incumbent warehouse, so every new copy, index or egress bill gets challenged.",
   "workload": "KYC and AML investigation search",
   "consumption_profile": {
     "unit": "credits",
@@ -11,14 +11,373 @@
     "seasonality": "it surges whenever new sanctions lists land",
     "reveals": {
       "forecast": {
-        "speaker": "Chief Risk Officer",
+        "speaker": "Head of Financial Crime Technology",
         "partial": "KYC and AML investigation search keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 220,000 investigation searches a month today, growing about 20 percent a year, and it surges whenever new sanctions lists land."
       },
       "ramp": {
-        "speaker": "Chief Risk Officer",
+        "speaker": "Head of Financial Crime Technology",
         "partial": "We will not sign a large commit on credits before we see real usage.",
         "verbatim": "We can commit to 55 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Data Officer",
+        "kpis": [
+          "Data platform run cost",
+          "BCBS 239 lineage findings"
+        ],
+        "primary_fear": "A second copy of customer data that nobody can trace back to source."
+      },
+      {
+        "role": "Head of Financial Crime Technology",
+        "kpis": [
+          "Investigation cycle time",
+          "Alerts past review deadline"
+        ],
+        "primary_fear": "Investigators act on stale or partial records and miss a linked account."
+      },
+      {
+        "role": "Data Governance Lead",
+        "kpis": [
+          "Entitlement exceptions",
+          "Lineage coverage"
+        ],
+        "primary_fear": "Search shows an investigator a record their entitlements forbid."
+      },
+      {
+        "role": "Enterprise Architect",
+        "kpis": [
+          "Platform count",
+          "Egress spend"
+        ],
+        "primary_fear": "Our embeddings end up locked in a vector store we cannot leave."
+      }
+    ],
+    "veto_holder": {
+      "role": "Data Governance Lead",
+      "reason": "Retrieval must enforce the same row-level entitlements as the warehouse, or nothing reaches an investigator."
+    },
+    "signature_objections": [
+      "Our warehouse already runs vector search on this data. Why pay to copy it somewhere else?",
+      "If your index shows an investigator a record outside their entitlements, who explains that to the regulator?",
+      "Every time the embedding model changes we re-index millions of case files. Who pays for those credits?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Financial Crime Technology",
+        "setup": "Investigators spend most of a case just finding records. Case cycle time is what my team is measured on.",
+        "partial": "Cycle time is the headline, but recall matters more. If search misses a linked account, the case is wrong.",
+        "verbatim": "Case cycle time from nine days to four by Q3, with recall on linked accounts at 98 percent or better on our test set."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Data Officer",
+        "setup": "The data platform budget sits with me, so any new spend on search lands on my line.",
+        "partial": "I sign platform spend up to a cap. Above it, financial crime shares the cost, and that needs a co-signer.",
+        "verbatim": "Up to two million, I sign from the data platform budget. Above that, financial crime co-funds and the CFO has the final sign-off."
+      },
+      "decision_criteria": {
+        "speaker": "Data Governance Lead",
+        "setup": "We have a scorecard for this: entitlements, lineage and retrieval quality on our own case files.",
+        "partial": "Entitlements are pass or fail. Lineage and retrieval quality we weigh against cost, and the architects push hard on lock-in.",
+        "verbatim": "Any result an investigator is not entitled to see. One leak in testing and you are out. After that, lineage to the source table, then cost."
+      },
+      "decision_process": {
+        "speaker": "Enterprise Architect",
+        "setup": "If the proof on our test set holds up, I will want this through the architecture board quickly.",
+        "partial": "The board looks at where the index lives and what it copies. Data governance and model risk come after, in some order.",
+        "verbatim": "Architecture board, then governance signs the entitlement test, then model risk, then procurement. About ten weeks if nothing loops back."
+      },
+      "paper_process": {
+        "speaker": "Chief Data Officer",
+        "setup": "Security and legal review every vendor that touches customer records, and that includes a proof.",
+        "partial": "Security can start early. Legal will want data-sharing terms that keep the index inside our own cloud tenancy.",
+        "verbatim": "Eight weeks for legal on the data-sharing terms. Start them alongside the proof and we can be live next quarter."
+      },
+      "identify_pain": {
+        "speaker": "Head of Financial Crime Technology",
+        "setup": "Our investigators search five systems per case, and the regulator's last review flagged the backlog.",
+        "partial": "Hours we can measure. What worries me is the backlog the regulator flagged, which grows every month.",
+        "verbatim": "Twelve thousand alerts are past their review deadline. If that number grows again it becomes a formal finding, with my name on it."
+      },
+      "champion": {
+        "speaker": "Head of Financial Crime Technology",
+        "setup": "Data governance will have to approve this, and the regulator will ask how it works after them.",
+        "partial": "I would back it. I am less sure how to explain retrieval to the regulator in plain terms.",
+        "verbatim": "A lineage report that traces every answer to its source record. With that, I will take it to the governance committee myself."
+      },
+      "competition": {
+        "speaker": "Enterprise Architect",
+        "setup": "To be candid, our warehouse vendor already offers vector search inside the platform.",
+        "partial": "Doing nothing is off the table. The warehouse option is the default because the data never moves.",
+        "verbatim": "The warehouse's native vector search is the benchmark. Beat it on recall over our case files and on total credits, or the data stays put."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on case cycle time has to move for this to be worth it, and by when?",
+        "pin": "How much do you need to cut cycle time while holding recall on linked accounts?"
+      },
+      "economic_buyer": {
+        "open": "Who signs the PO for new search spend on the data platform, and up to what amount?",
+        "pin": "Above that cap, whose budget does this come out of, and who has the final sign-off?"
+      },
+      "decision_criteria": {
+        "open": "How will you score vendors on entitlements, lineage and retrieval quality? Which one breaks a tie?",
+        "pin": "What would rule us out on day one, before lineage or cost come into it?"
+      },
+      "decision_process": {
+        "open": "After a successful proof on the test set, what happens on day one at the architecture board?",
+        "pin": "After the board, who else signs off before investigators use the index?"
+      },
+      "paper_process": {
+        "open": "Can security start reviewing in parallel with the proof, not after it?",
+        "pin": "How long does legal usually take on data-sharing terms like that?"
+      },
+      "identify_pain": {
+        "open": "What does searching five systems per case cost you in investigator hours?",
+        "pin": "What happens if you do nothing and the flagged backlog grows every month?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to data governance?",
+        "pin": "What would you need to take this to the regulator and data governance with confidence?"
+      },
+      "competition": {
+        "open": "What happens if you build this on the warehouse's own vector search, or do nothing?",
+        "pin": "What are you comparing us against besides the warehouse option?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I read that the data office took over financial crime platforms last quarter. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Banks like yours lose more investigator time to repeat searches than to missing data. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, nine days per case across five systems. After, four days, proven at a bank your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: index the AML case files where they already sit. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is stale records, not slow search.",
+        "strong": "So the real cost is stale records, not slow search. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Financial Crime Technology",
+            "setup": "My investigators blame too many systems. I think repeat searches are driving more of the delay.",
+            "partial": "An investigator finds a record, does not trust that it is current, and searches again. Nobody counts it.",
+            "verbatim": "Forty percent of searches are repeats of a search run that same day. That is wasted investigator time and wasted credits."
+          },
+          "metrics": {
+            "speaker": "Head of Financial Crime Technology",
+            "setup": "If freshness is the real issue, I need a metric for it that the regulator would recognise.",
+            "partial": "We could track how old a record is when an investigator sees it. Nobody owns that today.",
+            "verbatim": "Every record searchable within fifteen minutes of a change in the source system, for all KYC and sanctions data, by year end."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Data Officer",
+            "setup": "Financial crime funds the investigators and I fund the platform. A joint case would need both of us.",
+            "partial": "Investigator savings belong to financial crime, so they should fund part of it. My cap only covers the platform layer.",
+            "verbatim": "I approve the platform layer. The Head of Financial Crime signs the investigator savings case, and both go to the CFO as one request."
+          },
+          "decision_criteria": {
+            "speaker": "Data Governance Lead",
+            "setup": "Three reviewers will weigh this differently: governance on entitlements, architecture on egress, financial crime on recall.",
+            "partial": "Entitlements stay pass or fail for everyone. After that, architecture and financial crime pull in opposite directions.",
+            "verbatim": "The tie-breaker is egress. If two vendors pass entitlements, the one that keeps data in the warehouse account wins."
+          },
+          "competition": {
+            "speaker": "Enterprise Architect",
+            "setup": "My team says the obvious alternative is to build retrieval ourselves on open-source tools.",
+            "partial": "Building is plausible. We have the engineers, but we have never run search at this scale with entitlements.",
+            "verbatim": "We would compare you against an internal build on pgvector with our own entitlement layer. It is cheaper on paper and nobody has costed the people."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What is driving the repeat searches, if not the number of systems?",
+            "pin": "How much time do the repeat searches cost your investigators each week?"
+          },
+          "metrics": {
+            "open": "Which metric on freshness would you need to hit for the regulator?",
+            "pin": "How will you measure it, and who will own that number?"
+          },
+          "economic_buyer": {
+            "open": "Who signs for the investigators, and who would approve a joint case?",
+            "pin": "Whose budget does this come from for the platform layer and the investigator savings together?"
+          },
+          "decision_criteria": {
+            "open": "How will you weigh entitlements, egress and recall across those three reviewers?",
+            "pin": "If two vendors both pass entitlements, which criterion breaks the tie?"
+          },
+          "competition": {
+            "open": "What is the alternative if your team builds this in-house?",
+            "pin": "What are you comparing us against, if your engineers build search with entitlements?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Financial Crime Technology",
+            "setup": "Some people here think the backlog is cheaper to live with, because contractors clear it and nothing new gets bought.",
+            "partial": "It is not cheaper. We add contractors every quarter, and the April exam will ask about the backlog again.",
+            "verbatim": "Two million a year in backlog contractors, and the next exam is in April. If the backlog is still open then, it becomes a finding."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does the backlog cost you today in contractors?",
+            "pin": "What happens if you do nothing before the April exam?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Data Officer",
+            "setup": "The proof ran on a masked copy. Production means live customer records, so security reopens its review.",
+            "partial": "We can open it early. Production also brings EU data residency and a retention schedule for the index itself.",
+            "verbatim": "Six weeks, and EU residency signs off first. Start now and the second business line goes live this quarter."
+          },
+          "decision_process": {
+            "speaker": "Enterprise Architect",
+            "setup": "Search is live for AML. Now sanctions screening and fraud want their own indexes on the same data.",
+            "partial": "Each new index goes back to the architecture board, because it changes what we copy and where. Nobody has sequenced it.",
+            "verbatim": "Architecture board, then governance re-runs the entitlement test on the new data, then the business line head signs. About five weeks each."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Data Officer",
+            "setup": "Paying credits for three business lines on one platform is a different budget conversation from one proof.",
+            "partial": "The proof came from my platform budget. Credits across three lines need a chargeback model, and finance owns that.",
+            "verbatim": "Each line pays for its own queries through chargeback. The CFO signs the model, and I approve the shared index layer."
+          },
+          "competition": {
+            "speaker": "Enterprise Architect",
+            "setup": "Now that it works, our warehouse vendor is offering to rebuild the same search natively, with credits thrown in.",
+            "partial": "Their credits are tempting. My team also thinks open-source vectors on our own cluster would be cheaper at this scale.",
+            "verbatim": "Native search with their credits, and a pgvector build by my team. You win only if recall holds and cost per query beats both at full volume."
+          },
+          "metrics": {
+            "speaker": "Head of Financial Crime Technology",
+            "setup": "Before anyone commits more credits, I want to see how investigators use it in production.",
+            "partial": "The proof hit its recall target. In production we also track how many answers investigators accept without searching again.",
+            "verbatim": "Eighty percent of answers accepted without a second search, across all three lines, within two quarters. Below that, the commit stays flat."
+          },
+          "identify_pain": {
+            "speaker": "Head of Financial Crime Technology",
+            "setup": "Usage on the AML index has flattened, and I have to explain the credit spend to the CFO.",
+            "partial": "Investigators trust it for entity lookups but still search by hand on complex networks. So the hardest queries run twice.",
+            "verbatim": "We pay twice for the hardest cases, and those are the ones the regulator samples. That is double spend on our riskiest work."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start reviewing for production now, in parallel with the masked-copy proof?",
+            "pin": "How long does the production review take once EU residency and index retention are in scope?"
+          },
+          "decision_process": {
+            "open": "For each new index, what are the steps from AML in production to sanctions and fraud?",
+            "pin": "Who else signs off on what each new index will copy, after the architecture board?"
+          },
+          "economic_buyer": {
+            "open": "For credits across three business lines, whose budget does this come from?",
+            "pin": "Who signs the chargeback model, and who has the final sign-off on credits across all three lines?"
+          },
+          "competition": {
+            "open": "Would you move it to the warehouse's native search, or do nothing?",
+            "pin": "What are you comparing us against: their credits, or open-source vectors on your own cluster?"
+          },
+          "metrics": {
+            "open": "Which number on investigators in production must hold first?",
+            "pin": "How much do you need to improve the share of answers accepted without a second search, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does the flat usage cost you each month in credits?",
+            "pin": "What happens if you do nothing and the hardest queries still run twice?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Data Officer",
+            "setup": "You have five minutes before the CFO review. The renewal means a rise in total data spend, and I need to know who to ask.",
+            "partial": "The CFO will ask why data spend rises while we consolidate. Retiring the old case search tool is my answer.",
+            "verbatim": "I sign the platform renewal. The CFO signs anything that raises our total data spend, so the case has to show consolidation."
+          },
+          "metrics": {
+            "speaker": "Chief Data Officer",
+            "setup": "The CFO only trusts numbers that already show up in our own reporting.",
+            "partial": "Cycle time is in the financial crime report. Platform cost is in mine. Nobody has put them on one page.",
+            "verbatim": "Cost per investigation down a third over three years, with the old case search tool retired by year two."
+          },
+          "decision_criteria": {
+            "speaker": "Data Governance Lead",
+            "setup": "The board will evaluate the multi-year case on risk first and cost second.",
+            "partial": "Risk means entitlements and lineage holding as data grows. Cost means credits staying predictable through renewal.",
+            "verbatim": "A clean lineage audit every year, and no credit overrun above ten percent in any quarter. Miss either and the renewal is in doubt."
+          },
+          "champion": {
+            "speaker": "Head of Financial Crime Technology",
+            "setup": "Rolling this out to six hundred investigators and their team leads is a change program, not a software install.",
+            "partial": "I can sponsor it, but I would have to present real usage, and the team leads need to see it beat their own search habits.",
+            "verbatim": "Give me twenty team leads trained in week one, with their acceptance rates on a dashboard. I will present the rollout to the executive committee myself."
+          },
+          "identify_pain": {
+            "speaker": "Head of Financial Crime Technology",
+            "setup": "The last rollout of a search tool failed because investigators went back to their old shortcuts.",
+            "partial": "Training was one session, and nobody checked usage after week two. Within a month it was shelfware.",
+            "verbatim": "If investigators fall back to old habits, we pay for the platform and still miss the backlog target. That is the outcome I cannot repeat."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who signs the renewal, and who has to approve a rise in total data spend?",
+            "pin": "Whose budget does this come from if it retires the old case search tool?"
+          },
+          "metrics": {
+            "open": "Which number does the CFO need to see move?",
+            "pin": "How much do you need to cut cost per investigation, and by when?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the case on risk versus cost?",
+            "pin": "What would rule us out at renewal?"
+          },
+          "champion": {
+            "open": "How would you make the case to the team leads without me there?",
+            "pin": "How would you present it to the executive committee?"
+          },
+          "identify_pain": {
+            "open": "What does a failed rollout cost you?",
+            "pin": "What happens if you do nothing about training this time?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Data Officer",
+            "setup": "A three-year case gets judged on whether year three still holds.",
+            "partial": "Year one is investigator time. By year three it has to be platform retirement, and credits that grow slower than volume.",
+            "verbatim": "Two platforms retired by year three, and credit spend growing slower than investigation volume every year."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number has to move by year three for the multi-year case to hold?",
+            "pin": "How will you measure it, if credit spend has to grow slower than volume?"
+          }
+        }
       }
     }
   }

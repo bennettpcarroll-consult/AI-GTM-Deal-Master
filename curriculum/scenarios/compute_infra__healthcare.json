@@ -2,7 +2,7 @@
   "id": "compute_infra__healthcare",
   "cluster_id": "compute_infra",
   "vertical_id": "healthcare",
-  "situation": "An academic health system wants Compute & Cloud Infra to run AI reads on radiology images, paid in GPU hours. Margins run near one percent, so idle capacity is a cost the CFO will see.",
+  "situation": "An academic health system runs AI reads on CT and MRI studies next to its PACS, and volume peaks in the fourth quarter as patients use up deductibles. It is weighing burst GPUs in the cloud against more servers in its own data center, and stroke scans cannot wait.",
   "workload": "radiology imaging inference",
   "consumption_profile": {
     "unit": "GPU hours",
@@ -19,6 +19,365 @@
         "speaker": "CIO",
         "partial": "I will not reserve GPUs for every study before the reads prove accurate.",
         "verbatim": "We can reserve 55 percent of that forecast in year one and burst the rest on demand while the radiologists validate the reads."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chair of Radiology",
+        "kpis": [
+          "Report turnaround",
+          "Critical findings flagged on time"
+        ],
+        "primary_fear": "A stroke scan sits in the queue because the AI read did not run."
+      },
+      {
+        "role": "CIO",
+        "kpis": [
+          "Data center footprint",
+          "Infrastructure cost"
+        ],
+        "primary_fear": "We buy GPUs for the reading room that sit idle overnight."
+      },
+      {
+        "role": "CFO",
+        "kpis": [
+          "Operating margin",
+          "Imaging revenue per scanner"
+        ],
+        "primary_fear": "Capacity spend grows faster than imaging revenue."
+      },
+      {
+        "role": "Director of Imaging Informatics",
+        "kpis": [
+          "PACS uptime",
+          "Imaging algorithms in production"
+        ],
+        "primary_fear": "Every new imaging algorithm needs its own server."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chair of Radiology",
+      "reason": "Stroke and bleed studies must get their AI read within two minutes of the scan, day or night, or radiologists stop trusting the flags."
+    },
+    "signature_objections": [
+      "Our images are huge. How long does a CT study take to reach your GPUs and come back?",
+      "Imaging peaks in the fourth quarter. Will burst capacity be there in December?",
+      "Every algorithm vendor wants its own server today. Why would one platform be cheaper?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chair of Radiology",
+        "setup": "Turnaround on critical findings is what the emergency department asks me about every week.",
+        "partial": "Average turnaround looks fine. The problem is the overnight queue, where flags wait behind routine studies.",
+        "verbatim": "AI reads on every stroke and bleed study within two minutes, around the clock, with no routine study waiting over an hour."
+      },
+      "economic_buyer": {
+        "speaker": "CIO",
+        "setup": "Imaging compute sits in the infrastructure budget, which I hold.",
+        "partial": "I sign capacity up to a cap. Anything above it competes with every capital request at the finance committee.",
+        "verbatim": "Up to six hundred thousand a year, I sign. Above that, the CFO takes it to the finance committee with imaging's case."
+      },
+      "decision_criteria": {
+        "speaker": "Director of Imaging Informatics",
+        "setup": "Before cost, we look at stroke read time, then whether images stay in a covered environment, then cost per study.",
+        "partial": "Stroke read time is pass or fail. The covered environment matters nearly as much, because every study carries patient identifiers.",
+        "verbatim": "Any stroke read over two minutes in the test rules you out. After that, a signed business associate agreement for every region, then cost per study."
+      },
+      "decision_process": {
+        "speaker": "CIO",
+        "setup": "If a burst test on last December's volume holds, I need sign-off before this year's peak.",
+        "partial": "Imaging informatics checks the PACS link first. Then privacy on the agreement, then the finance committee.",
+        "verbatim": "Informatics tests the round trip to the PACS, privacy signs, and the finance committee votes. About six weeks, live by October."
+      },
+      "paper_process": {
+        "speaker": "Director of Imaging Informatics",
+        "setup": "Any provider that processes studies needs a business associate agreement before a single image moves.",
+        "partial": "Privacy can start now. DICOM headers carry names and record numbers, so they have to be stripped or the agreement covers them.",
+        "verbatim": "Five weeks for the agreement and header handling. Start it with the burst test."
+      },
+      "identify_pain": {
+        "speaker": "Chair of Radiology",
+        "setup": "Last December the imaging servers fell behind for most of a week.",
+        "partial": "Routine studies piled up and the AI flags on stroke scans came out late, sometimes after a radiologist had already read them.",
+        "verbatim": "Twice that week a bleed flag arrived forty minutes after the patient had left the scanner. Our stroke certification review now asks about it."
+      },
+      "champion": {
+        "speaker": "Director of Imaging Informatics",
+        "setup": "The finance committee will approve this, and radiologists will ask whether cloud reads are as fast as the servers next door.",
+        "partial": "I want it. I am less sure how to show the committee that cloud reads beat the servers on a stroke.",
+        "verbatim": "A burst test on last December's volume with stroke read times side by side. With that, I take it to the finance committee myself."
+      },
+      "competition": {
+        "speaker": "CIO",
+        "setup": "We could buy more GPU servers for our data center, or use the algorithm vendor's hosted cloud.",
+        "partial": "Servers are familiar but idle at night. The vendor's cloud only runs its own algorithms.",
+        "verbatim": "More servers in our data center is the benchmark. Beat it on cost per study through December, with stroke reads under two minutes."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on critical findings do you need to hit, and by when?",
+        "pin": "How will you measure it when flags wait behind routine studies?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for imaging compute from the infrastructure budget, and up to what amount?",
+        "pin": "If it competes with capital requests, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare stroke read time, covered environment and cost per study?",
+        "pin": "What would rule us out on stroke read time, regardless of cost?"
+      },
+      "decision_process": {
+        "open": "After the burst test, what happens on day one before this year's peak?",
+        "pin": "Once imaging informatics checks the PACS link, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can legal start on the business associate agreement in parallel with the burst GPUs?",
+        "pin": "How long will legal take on DICOM headers with names and record numbers?"
+      },
+      "identify_pain": {
+        "open": "What does a week behind on the imaging servers cost you?",
+        "pin": "What happens if you do nothing and flags come out late again?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the finance committee?",
+        "pin": "What would you need to take this to the committee, if cloud reads must beat the servers on a stroke?"
+      },
+      "competition": {
+        "open": "What happens if you add GPU servers to your data center, or do nothing?",
+        "pin": "What are you comparing us against: more servers, or the vendor's hosted cloud?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw the health system earned comprehensive stroke certification last year. What prompted the push?"
+      },
+      "commercial_insight": {
+        "strong": "Health systems like yours spend more on idle imaging servers than on the peak they were bought for. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, late stroke flags in December. After, every flag inside two minutes, all year."
+      },
+      "answer_first": {
+        "strong": "My recommendation: burst only the December peak first. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is servers per algorithm, not GPU speed.",
+        "strong": "So the real cost is servers per algorithm, not GPU speed. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "CIO",
+            "setup": "Radiology thinks we need more GPUs. I think the problem is that every algorithm runs on its own server.",
+            "partial": "It is. We have nine algorithms on nine servers, and each one sits idle most of the night.",
+            "verbatim": "Nine servers run at fifteen percent on average, and the tenth algorithm is waiting for a server we have not bought."
+          },
+          "metrics": {
+            "speaker": "Director of Imaging Informatics",
+            "setup": "If one server per algorithm is the real cost, I need a target the CFO will recognise.",
+            "partial": "We could track utilization across all algorithms on shared capacity. Nobody measures it today.",
+            "verbatim": "All imaging algorithms on shared capacity at above sixty percent utilization, within two quarters."
+          },
+          "economic_buyer": {
+            "speaker": "Chair of Radiology",
+            "setup": "Radiology earns the imaging revenue, and infrastructure pays for the GPUs. That has never been settled.",
+            "partial": "If imaging gets faster reads and more studies, radiology should fund GPU hours on peak months. Infrastructure keeps the base.",
+            "verbatim": "Infrastructure funds the base. Radiology funds peak GPU hours from imaging revenue, and the CFO approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "CFO",
+            "setup": "Each of us looks at it differently: radiology at read time, informatics at servers, me at cost per study.",
+            "partial": "Read time is the gate. Past that, server count and cost per study pull apart.",
+            "verbatim": "Cost per study breaks the tie. Capacity that serves ten algorithms beats a faster box for one."
+          },
+          "competition": {
+            "speaker": "CIO",
+            "setup": "The alternative the PACS vendor offers is its own AI hosting, inside the PACS contract.",
+            "partial": "It is possible. It runs only the algorithms the PACS vendor certifies, and our best two are not on the list.",
+            "verbatim": "We would compare you against PACS vendor hosting. Nobody has priced losing our two best algorithms."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when every algorithm runs on its own server?",
+            "pin": "How much do you lose when each one sits idle most of the night?"
+          },
+          "metrics": {
+            "open": "What target on servers per algorithm would the CFO need to see?",
+            "pin": "How will you measure it across all algorithms?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve how radiology and infrastructure settle it?",
+            "pin": "If radiology should fund peak GPU hours, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on servers and cost per study?",
+            "pin": "How do you compare server count against cost per study?"
+          },
+          "competition": {
+            "open": "What is the alternative, hosting inside the PACS contract?",
+            "pin": "What are you comparing us against, if the PACS vendor runs only algorithms it certifies?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chair of Radiology",
+            "setup": "Some here say we can wait for next year's capital cycle and buy servers then.",
+            "partial": "Next year's cycle means another December on the current servers. Stroke certification is reviewed in the spring.",
+            "verbatim": "Our stroke center certification review is in April. Another December of late flags goes into that review."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait for next year's capital cycle?",
+            "pin": "What happens if you do nothing before stroke certification?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Director of Imaging Informatics",
+            "setup": "The burst test used past studies. Live studies mean real-time patient images, so privacy reviews it again.",
+            "partial": "We can start early. Live reads also write results back into the PACS, so the hospital's security team tests the write-back.",
+            "verbatim": "Four weeks for the write-back tests and the privacy review together. Start now and live studies burst before December."
+          },
+          "decision_process": {
+            "speaker": "CIO",
+            "setup": "Radiology runs on the new capacity. Now cardiology and pathology want their algorithms on it.",
+            "partial": "Pathology slides are larger than any CT, so each needs its own load test. Nobody has set the order.",
+            "verbatim": "A load test per department, then privacy on the agreement, then the department chair signs. About four weeks each, cardiology first."
+          },
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "Three departments on shared GPUs changes how imaging compute gets charged.",
+            "partial": "Radiology came from infrastructure. Cardiology and pathology each want GPU hours charged to their own lines.",
+            "verbatim": "Each department funds its own GPU hours. I sign the capacity agreement, and the CIO sets the allocation."
+          },
+          "competition": {
+            "speaker": "CIO",
+            "setup": "With radiology live, the PACS vendor dropped its AI hosting price and added our two missing algorithms.",
+            "partial": "It is a real offer. Pathology also wants its scanner vendor's own servers.",
+            "verbatim": "The PACS vendor's new hosting price, and pathology's scanner servers. You win only on stroke read time and cost per study across departments."
+          },
+          "metrics": {
+            "speaker": "Chair of Radiology",
+            "setup": "I will back more GPU hours only if radiologists read more studies per shift.",
+            "partial": "Flags come out on time now. Next I want to see studies per radiologist go up.",
+            "verbatim": "Studies read per radiologist per shift up twelve percent across all three departments within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "CIO",
+            "setup": "GPU hours dropped in January, and finance asks why the old imaging servers are still running.",
+            "partial": "Informatics kept three algorithms on the old servers because nobody moved their licenses.",
+            "verbatim": "We pay for burst capacity and still run three old servers. Two cost bases for one reading room."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start on live studies in parallel with the burst test?",
+            "pin": "How long will security take on the write-back into the PACS?"
+          },
+          "decision_process": {
+            "open": "What are the steps from radiology to cardiology and pathology?",
+            "pin": "Once each one has its own load test, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for three departments on shared GPUs?",
+            "pin": "If cardiology and pathology want their own lines, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the PACS vendor's new hosting price, or do nothing?",
+            "pin": "What are you comparing us against: the PACS vendor, or the scanner servers?"
+          },
+          "metrics": {
+            "open": "What target on studies per shift must hold before you back more GPU hours?",
+            "pin": "How much do you need to improve studies per radiologist, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the old imaging servers are still running?",
+            "pin": "What happens if you do nothing about their licenses?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "The board finance committee takes up a three-year imaging capacity plan this quarter.",
+            "partial": "The committee wants the old imaging servers decommissioned in the same plan.",
+            "verbatim": "I bring it. The committee approves three years only with a decommission date for every old server."
+          },
+          "metrics": {
+            "speaker": "Chair of Radiology",
+            "setup": "The board trusts two numbers: imaging revenue per scanner and stroke door-to-treatment time.",
+            "partial": "Imaging revenue is in finance. Door-to-treatment is in the stroke registry. Neither mentions compute.",
+            "verbatim": "Imaging revenue per scanner up six percent, and median door-to-treatment for stroke down ten minutes, within a year."
+          },
+          "decision_criteria": {
+            "speaker": "Chair of Radiology",
+            "setup": "The board will evaluate the plan on stroke reliability before cost.",
+            "partial": "Stroke reliability means every flag inside two minutes, every year, through every new algorithm. Cost means GPU hours staying flat per study.",
+            "verbatim": "A clean stroke-time audit each year. One month with flags over two minutes and we bring reads back on site."
+          },
+          "champion": {
+            "speaker": "Director of Imaging Informatics",
+            "setup": "Sixty radiologists check the AI flags today against images on the servers next door.",
+            "partial": "I will sponsor moving them and present it, but I need proof that reads in the cloud are as fast.",
+            "verbatim": "Ten radiologists on cloud reads for one month, with flag times on a dashboard. I take that to the board myself."
+          },
+          "identify_pain": {
+            "speaker": "CIO",
+            "setup": "The last infrastructure move stalled because informatics kept the old servers as a fallback.",
+            "partial": "Nobody set a date to switch them off, so every new algorithm landed on them by default.",
+            "verbatim": "Every algorithm that lands on an old server is one more machine to patch and power. The switch-off date goes in the plan."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year imaging capacity plan?",
+            "pin": "Once the old servers are decommissioned, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number in imaging revenue or door-to-treatment does the board need to see move?",
+            "pin": "How will you measure it from the stroke registry?"
+          },
+          "decision_criteria": {
+            "open": "Before cost, how do you compare stroke reliability each year?",
+            "pin": "What would rule us out at the stroke-time audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to sixty radiologists without me there?",
+            "pin": "How would you present it, if cloud reads must be as fast?"
+          },
+          "identify_pain": {
+            "open": "What does an infrastructure move that stalled cost you?",
+            "pin": "What happens if you do nothing and the switch-off has no date?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Director of Imaging Informatics",
+            "setup": "New imaging algorithms arrive every quarter, and each new model is heavier than the last.",
+            "partial": "Year one is nine algorithms. By year three it is thirty, on the same capacity plan.",
+            "verbatim": "Thirty algorithms on shared capacity by year three, with cost per study no higher than year one."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on new algorithms makes three years worth it?",
+            "pin": "How will you measure it with thirty algorithms?"
+          }
+        }
       }
     }
   }

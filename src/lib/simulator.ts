@@ -1,4 +1,4 @@
-import { SIGNAL_IDS, type SignalDefinition, type SignalId, type Vertical } from './curriculum/schema';
+import { SIGNAL_IDS, type SignalDefinition, type SignalId, type DealVertical } from './curriculum/schema';
 import type { SessionMode } from './composer';
 import { matchesAny, matchingIndices } from './patterns';
 
@@ -39,7 +39,7 @@ export interface Binding {
 }
 
 export interface SimContext {
-  vertical: Vertical;
+  vertical: DealVertical;
   signals: SignalDefinition[];
   objections: string[];
   personaRoles: string[];

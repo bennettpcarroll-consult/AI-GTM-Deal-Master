@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { addOrActivateTrajectory, drillKey, emptyAppState, pillarStage, recordSession, resetTrajectory, setActiveTrajectory, tierUnlocked, weakestTier, type SessionRecord } from '../../src/lib/store';
-import { loadCurriculum, signalDefinitions } from '../../src/lib/curriculum/load';
+import { loadCurriculum, pathVertical, signalDefinitions } from '../../src/lib/curriculum/load';
 import { SIGNAL_IDS, type Tier } from '../../src/lib/curriculum/schema';
 import { composeScenario, trajectoryId } from '../../src/lib/composer';
 import { sendLearnerMessage, startSimulation, type SimContext } from '../../src/lib/simulator';
@@ -90,7 +90,7 @@ describe('state store', () => {
   });
 
   it('records a real graded session end to end', () => {
-    const vertical = curriculum.verticals.banking_fsi;
+    const vertical = pathVertical(curriculum, 'compute_infra', 'banking_fsi', 1);
     const rubric = curriculum.rubrics[1];
     const payload = composeScenario({ cluster: curriculum.clusters.compute_infra, vertical, rubric, mode: 'drill', drillIndex: 0 });
     const ctx: SimContext = { vertical, signals: signalDefinitions(curriculum), objections: payload.objection_queue, personaRoles: payload.personas.map((p) => p.role) };

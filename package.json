@@ -15,6 +15,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "curriculum:validate": "tsx scripts/validate-curriculum.ts",
+    "deals:check": "tsx scripts/check-deals.ts",
     "test": "vitest run",
     "test:rubric": "vitest run tests/rubric",
     "db:generate": "drizzle-kit generate",

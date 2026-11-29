@@ -2,7 +2,7 @@
   "id": "data_context__law_firms",
   "cluster_id": "data_context",
   "vertical_id": "law_firms",
-  "situation": "A Law Firms & Corporate Legal account is evaluating Data & Context for precedent and know-how search. It would pay through prepaid platform credits. Billable hours fund the partnership, so tools that speed up work can look like a threat to revenue, and no single leader decides alone.",
+  "situation": "A global law firm wants lawyers to search its precedent and know-how across the document management system, where decades of signed deals sit behind matter-level security. The deal turns on ethical walls carrying into search, finding the version that was actually signed, and the document system vendor's own AI search.",
   "workload": "precedent and know-how search",
   "consumption_profile": {
     "unit": "credits",
@@ -19,6 +19,365 @@
         "speaker": "Knowledge Management Director",
         "partial": "We will not sign a large commit on credits before we see real usage.",
         "verbatim": "We can commit to 55 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Knowledge Management Director",
+        "kpis": [
+          "Precedent reuse",
+          "Know-how currency"
+        ],
+        "primary_fear": "Lawyers find a draft that was never signed and treat it as precedent."
+      },
+      {
+        "role": "Firm CIO",
+        "kpis": [
+          "Platform cost",
+          "Systems to support"
+        ],
+        "primary_fear": "We build an index beside the document system that drifts out of sync."
+      },
+      {
+        "role": "Risk and Conflicts Counsel",
+        "kpis": [
+          "Ethical wall breaches",
+          "Conflict clearance time"
+        ],
+        "primary_fear": "Search shows a lawyer a document from a matter they are walled off from."
+      },
+      {
+        "role": "Practice Group Leader",
+        "kpis": [
+          "Associate ramp time",
+          "Realization"
+        ],
+        "primary_fear": "New associates spend their first year rebuilding precedents we already have."
+      }
+    ],
+    "veto_holder": {
+      "role": "Risk and Conflicts Counsel",
+      "reason": "Search must honor every ethical wall in the document system, or no lawyer gets results."
+    },
+    "signature_objections": [
+      "Our document system vendor is shipping its own AI search. Why add a second index?",
+      "If search shows a walled lawyer a document from the other side of a conflict, who answers to the client?",
+      "Every September our new associates double search volume. Do your credits double too?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Practice Group Leader",
+        "setup": "New associates take months to find their feet. Time to a usable precedent is what partners complain about.",
+        "partial": "Speed is the headline. But a fast result that turns out to be an unsigned draft wastes more partner time than it saves.",
+        "verbatim": "A usable signed precedent in under five minutes, with zero unsigned drafts in results on our test set."
+      },
+      "economic_buyer": {
+        "speaker": "Firm CIO",
+        "setup": "Anything that indexes the document system runs through the technology budget, which I hold.",
+        "partial": "I sign platform spend up to a cap. Above that, practices that benefit would need to share the cost.",
+        "verbatim": "Up to four hundred thousand, I sign. Above that, the practice group leaders co-fund and the management committee decides."
+      },
+      "decision_criteria": {
+        "speaker": "Risk and Conflicts Counsel",
+        "setup": "We will score vendors on three things: ethical walls in search, finding the signed version, and how fresh the index stays.",
+        "partial": "Walls are pass or fail. The signed version matters nearly as much, because precedent means what the client signed.",
+        "verbatim": "One result from a walled matter in testing and you are out. After that, the signed version every time, then freshness."
+      },
+      "decision_process": {
+        "speaker": "Firm CIO",
+        "setup": "If the wall test passes, the technology committee will want to see where the index lives.",
+        "partial": "The committee checks how the index syncs with the document system. Then risk and the knowledge team, in some order.",
+        "verbatim": "Technology committee, then risk signs the wall test, then knowledge management approves content, then procurement. About seven weeks."
+      },
+      "paper_process": {
+        "speaker": "Risk and Conflicts Counsel",
+        "setup": "My team reviews any vendor that can see client documents, including during a wall test.",
+        "partial": "Security can start now. Some clients' guidelines also require notice before their documents are indexed anywhere new.",
+        "verbatim": "Four weeks for the client notices, run alongside security. Start both with the wall test."
+      },
+      "identify_pain": {
+        "speaker": "Practice Group Leader",
+        "setup": "Associates rebuild precedents from scratch because they cannot find the ones we already have.",
+        "partial": "Hours are written off when partners refuse to bill rebuilt work. That shows up in realization.",
+        "verbatim": "We write off about seven percent of associate time on rebuilt precedents. That is roughly four million in fees a year."
+      },
+      "champion": {
+        "speaker": "Knowledge Management Director",
+        "setup": "The management committee will have to approve this, and risk will ask hard questions first.",
+        "partial": "I would back it. I am less sure how to prove to risk that walls hold in every search.",
+        "verbatim": "A wall test on a thousand searches by walled lawyers, with zero leaks. With that, I will take it to the management committee myself."
+      },
+      "competition": {
+        "speaker": "Firm CIO",
+        "setup": "I should be candid: the document system vendor has AI search on its roadmap for next year.",
+        "partial": "Waiting for it is tempting. It will only search what the document system holds, not our know-how wiki.",
+        "verbatim": "The document system's own search is the benchmark, because it inherits walls for free. Beat it on know-how coverage and signed versions, or we wait."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on time to a usable precedent has to move, and by when?",
+        "pin": "How will you measure it, if unsigned drafts waste partner time?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for indexing the document system from the technology budget, and up to what amount?",
+        "pin": "Above that cap, which budget does this come from if practices share the cost?"
+      },
+      "decision_criteria": {
+        "open": "How will you score vendors on ethical walls, the signed version and freshness?",
+        "pin": "What would rule us out on walls, regardless of freshness?"
+      },
+      "decision_process": {
+        "open": "After the wall test, what happens on day one about where the index lives?",
+        "pin": "Once the committee checks the sync, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can security start reviewing in parallel with the wall test?",
+        "pin": "How long will legal take on the client notices before indexing?"
+      },
+      "identify_pain": {
+        "open": "What does rebuilding precedents from scratch cost you?",
+        "pin": "What happens if you do nothing and partners keep refusing to bill rebuilt work?"
+      },
+      "champion": {
+        "open": "How would you make the case to the management committee without me there?",
+        "pin": "What would you need to take this to risk, so walls hold in every search?"
+      },
+      "competition": {
+        "open": "What happens if you wait for the document system's search, or do nothing?",
+        "pin": "What are you comparing us against: the document system's search, or something else?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I read that knowledge management moved into the CIO's group this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Firms like yours lose more to rebuilt precedents than to slow research. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, an hour to find a signed precedent. After, five minutes, proven at a firm your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with corporate precedents, where signed versions matter most. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is unsigned drafts, not slow search.",
+        "strong": "So the real cost is unsigned drafts, not slow search. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Knowledge Management Director",
+            "setup": "My partners think associates search badly. I think the problem is that nobody marks which version was signed.",
+            "partial": "It is. The document system holds every draft, and nothing says which one the client signed.",
+            "verbatim": "Two out of three search results are drafts. Associates pick the wrong one about a third of the time, and partners catch it late."
+          },
+          "metrics": {
+            "speaker": "Knowledge Management Director",
+            "setup": "If signed versions are the real issue, I need a target the partners will recognise.",
+            "partial": "We could track how often the top result is the signed version. Nobody measures it today.",
+            "verbatim": "The signed version as the top result ninety-five percent of the time, within two quarters."
+          },
+          "economic_buyer": {
+            "speaker": "Practice Group Leader",
+            "setup": "Practices keep the realization gain, and technology pays for search. That split between us needs agreeing.",
+            "partial": "If practices capture the gain, practices should fund the search credits. Technology funds the platform.",
+            "verbatim": "Technology funds the platform. Practices fund credits by headcount, and the management committee approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "Risk and Conflicts Counsel",
+            "setup": "Each reviewer weighs this differently: risk on walls, knowledge on signed versions, the CIO on sync.",
+            "partial": "Walls are non-negotiable. Between vendors that hold walls, signed versions and sync trade off.",
+            "verbatim": "Signed versions break the tie. Search that finds the signed deal beats one that syncs faster but returns drafts."
+          },
+          "competition": {
+            "speaker": "Firm CIO",
+            "setup": "The alternative my team proposes is tagging signed versions by hand in the document system.",
+            "partial": "Tagging is possible. It needs a team of paralegals and it falls behind within months.",
+            "verbatim": "We would compare you against a paralegal tagging project. Nobody has costed keeping it current."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when nobody marks the signed version?",
+            "pin": "How much time do partners lose when nothing says which one the client signed?"
+          },
+          "metrics": {
+            "open": "What target on signed versions would the partners need to see?",
+            "pin": "How will you measure it on the top result?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve that split between practices and technology?",
+            "pin": "Which budget does this come from if practices fund the credits?"
+          },
+          "decision_criteria": {
+            "open": "How do you compare vendors on walls, signed versions and sync?",
+            "pin": "If two vendors hold walls, which criterion breaks the tie?"
+          },
+          "competition": {
+            "open": "What is the alternative, tagging signed versions by hand?",
+            "pin": "What are you comparing us against, if tagging falls behind?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Practice Group Leader",
+            "setup": "Some here say we can wait for the document system's own search next year.",
+            "partial": "Waiting means another September intake learning to search the old way.",
+            "verbatim": "Ninety new associates start in September. Another year of rebuilt precedents is about four million in write-offs again."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait for the document system's search?",
+            "pin": "What happens if you do nothing before the September intake?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Risk and Conflicts Counsel",
+            "setup": "The wall test used a sample. Firm-wide search means every client's documents, so risk reviews it again.",
+            "partial": "We can start early. Firm-wide also brings records retention, because the index must drop documents when we do.",
+            "verbatim": "Five weeks, with retention signed first. Start now and every practice searches it next quarter."
+          },
+          "decision_process": {
+            "speaker": "Knowledge Management Director",
+            "setup": "Corporate precedents are live. Now litigation and finance want their know-how searchable.",
+            "partial": "Each practice has its own walls and its own know-how, so risk retests each. Nobody has set the order.",
+            "verbatim": "A wall retest per practice, then the technology committee, then the practice leader signs. About three weeks each, finance first."
+          },
+          "economic_buyer": {
+            "speaker": "Firm CIO",
+            "setup": "Litigation and finance on the same index is a different budget conversation from one practice.",
+            "partial": "Corporate came from my budget. The others would want their own credit allocation by headcount.",
+            "verbatim": "Each practice funds its credits by headcount. The management committee signs the platform deal, and I approve allocations."
+          },
+          "competition": {
+            "speaker": "Firm CIO",
+            "setup": "Now that it works, the document system vendor is offering its AI search early, at no charge for a year.",
+            "partial": "No charge is tempting. My team also thinks open-source search on an export could work.",
+            "verbatim": "The free year from the vendor, and an open-source build on an export. You win only on walls, signed versions and know-how coverage."
+          },
+          "metrics": {
+            "speaker": "Practice Group Leader",
+            "setup": "I will back more credits only if write-offs on associate time come down.",
+            "partial": "Search got faster. Now I want to see realization move.",
+            "verbatim": "Rebuilt-precedent write-offs below two percent in corporate, litigation and finance by midyear."
+          },
+          "identify_pain": {
+            "speaker": "Knowledge Management Director",
+            "setup": "Search credits have flattened, and the CIO is asking why partners stopped using it.",
+            "partial": "Associates search, but partners still email each other for precedents. So the best know-how stays in inboxes.",
+            "verbatim": "Partners hold the best precedents in inboxes, and search never sees them. We pay for credits and still rebuild."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start reviewing firm-wide search now, in parallel with the wall test?",
+            "pin": "How long will legal take once the index must drop documents when we do?"
+          },
+          "decision_process": {
+            "open": "What are the steps from corporate precedents to litigation and finance?",
+            "pin": "Who else signs off after the wall retest for each practice?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign a platform deal across litigation and finance?",
+            "pin": "Which budget does this come from if each practice has its own credit allocation?"
+          },
+          "competition": {
+            "open": "Would you take their search at no charge, or do nothing?",
+            "pin": "What are you comparing us against: their search, or an open-source build?"
+          },
+          "metrics": {
+            "open": "What target on write-offs must hold before you back more credits?",
+            "pin": "How much do you need to improve realization, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you when partners stop using search?",
+            "pin": "What happens if you do nothing and the best know-how stays in inboxes?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Practice Group Leader",
+            "setup": "You have five minutes before the management committee decides on a three-year knowledge platform.",
+            "partial": "The committee wants the old know-how wiki retired in the same decision.",
+            "verbatim": "I sponsor it. The wiki retirement and the platform go to the managing partner as one decision."
+          },
+          "metrics": {
+            "speaker": "Practice Group Leader",
+            "setup": "The committee trusts realization and associate retention. Nothing else moves partners.",
+            "partial": "Realization is in finance. Retention is in HR. Nobody has tied either to search.",
+            "verbatim": "Realization up three points and first-year associate attrition down by a quarter within a year."
+          },
+          "decision_criteria": {
+            "speaker": "Risk and Conflicts Counsel",
+            "setup": "The board will evaluate the three-year deal on wall integrity before cost.",
+            "partial": "Wall integrity means every search, every year, through every upgrade. Cost means credits staying predictable.",
+            "verbatim": "A clean wall audit every year, including after the upgrade. One leak and we terminate."
+          },
+          "champion": {
+            "speaker": "Knowledge Management Director",
+            "setup": "Getting partners to put their best precedents where search can see them is a change program.",
+            "partial": "I will sponsor it, but I need to present proof that partners get found, not just associates.",
+            "verbatim": "Twenty partners contributing precedents in month one, with reuse on a dashboard. I will present that to the management committee myself."
+          },
+          "identify_pain": {
+            "speaker": "Practice Group Leader",
+            "setup": "Our last knowledge project faded because partners never contributed.",
+            "partial": "Nobody asked partners to change, so the wiki filled with associate notes and went stale.",
+            "verbatim": "If partners keep precedents in inboxes, we pay for search and still rebuild. That is the failure I will not repeat."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year knowledge platform?",
+            "pin": "If the wiki is retired, which budget does this come out of?"
+          },
+          "metrics": {
+            "open": "Which number in realization or retention does the committee need to see move?",
+            "pin": "How will you measure it, with realization and retention together?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the deal on wall integrity against cost?",
+            "pin": "What would rule us out after the upgrade?"
+          },
+          "champion": {
+            "open": "How would you make the case to your partners without me there?",
+            "pin": "How would you present it, so the partners see their own precedents found?"
+          },
+          "identify_pain": {
+            "open": "What does a knowledge project that faded cost you?",
+            "pin": "What happens if you do nothing and partners never contribute?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Firm CIO",
+            "setup": "A three-year deal has to survive the document system's next upgrade.",
+            "partial": "Year one is precedents. By year three the index has to follow the upgraded document system, and credits cannot grow with headcount.",
+            "verbatim": "One index across the upgrade by year three, with credits growing slower than headcount."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target makes three years worth it through the upgrade?",
+            "pin": "How will you measure it as headcount and credits grow?"
+          }
+        }
       }
     }
   }

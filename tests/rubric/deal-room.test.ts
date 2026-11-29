@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadCurriculum } from '../../src/lib/curriculum/load';
+import { loadCurriculum, scenarioFor } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Tier, type VerticalId } from '../../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, firstPickScore, posture, roomDone, roomProgress, setUpRoom, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import { gradeSession } from '../../src/lib/grader';
@@ -173,12 +173,14 @@ describe('zero-typing deal room', () => {
     expect(gradeSession(curriculum.rubrics[2], end.sim).passed).toBe(false);
   });
 
-  it('uses the industry talk track, so a law firm never hears the bank line', () => {
+  it("uses the path's own talk track, so a law firm never hears the bank line", () => {
     const law = setUp('vertical_agents', 'law_firms', 1, 'drill', 0);
     let rs = law.state;
     while (currentBeat(law.rc, rs)?.kind === 'rep') rs = chooseMove(law.rc, rs, pickIndex(law.rc, rs, 'elite')).state;
     const texts = currentBeat(law.rc, rs)!.moves.map((move) => move.text).join(' ');
-    expect(texts).toContain('fixed-fee');
-    expect(texts).not.toContain('fraud');
+    const own = scenarioFor(curriculum, 'vertical_agents', 'law_firms').deal.talk_tracks;
+    const bank = scenarioFor(curriculum, 'vertical_agents', 'banking_fsi').deal.talk_tracks;
+    expect(Object.values(own).some((track) => texts.includes(track.open))).toBe(true);
+    for (const track of Object.values(bank)) expect(texts).not.toContain(track.open);
   });
 });

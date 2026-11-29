@@ -2,7 +2,7 @@
   "id": "foundation_models__law_firms",
   "cluster_id": "foundation_models",
   "vertical_id": "law_firms",
-  "situation": "A Law Firms & Corporate Legal account is evaluating Foundation Models for first drafts of transactional agreements. It would pay through a committed token budget. Billable hours fund the partnership, so tools that speed up work can look like a threat to revenue, and no single leader decides alone.",
+  "situation": "A corporate law firm wants a frontier model to produce first drafts of transactional agreements from its own precedent bank. Partners judge it on defined terms and cross-references that hold, client confidentiality in every prompt, and whether the cost fits fixed-fee deals.",
   "workload": "first drafts of transactional agreements",
   "consumption_profile": {
     "unit": "tokens",
@@ -11,14 +11,373 @@
     "seasonality": "it peaks at quarter-end deal closings",
     "reveals": {
       "forecast": {
-        "speaker": "Managing Partner",
+        "speaker": "Chief Innovation Officer",
         "partial": "First drafts of transactional agreements keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 14,000 first drafts a month today, growing about 15 percent a year, and it peaks at quarter-end deal closings."
       },
       "ramp": {
-        "speaker": "Managing Partner",
+        "speaker": "Chief Innovation Officer",
         "partial": "We will not sign a large commit on tokens before we see real usage.",
         "verbatim": "We can commit to 40 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Corporate Practice Chair",
+        "kpis": [
+          "Fixed-fee margin",
+          "Associate hours per draft"
+        ],
+        "primary_fear": "A draft goes to a client with a broken cross-reference and a partner's name on it."
+      },
+      {
+        "role": "Chief Innovation Officer",
+        "kpis": [
+          "Cost per draft",
+          "Models in production"
+        ],
+        "primary_fear": "We build our drafting on a model that changes behavior every few months."
+      },
+      {
+        "role": "Knowledge Management Director",
+        "kpis": [
+          "Precedent reuse",
+          "Template currency"
+        ],
+        "primary_fear": "The model drafts from an outdated precedent nobody would sign today."
+      },
+      {
+        "role": "Firm General Counsel",
+        "kpis": [
+          "Client confidentiality incidents",
+          "Outside counsel guideline breaches"
+        ],
+        "primary_fear": "A client's deal terms leak into a prompt that another client's draft can see."
+      }
+    ],
+    "veto_holder": {
+      "role": "Firm General Counsel",
+      "reason": "No client matter goes into a prompt unless the provider contractually keeps it out of training and isolated from every other client."
+    },
+    "signature_objections": [
+      "Several clients ban AI on their matters. How do we draft for them at all?",
+      "If the model invents a defined term and a partner misses it, whose name is on the malpractice claim?",
+      "We bill most deals as fixed fees. How do token costs not eat the margin on a long agreement?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Corporate Practice Chair",
+        "setup": "On fixed-fee deals, associate hours on first drafts decide whether we make money.",
+        "partial": "Hours are the headline. But a fast draft with broken cross-references costs more partner time than it saves.",
+        "verbatim": "First drafts in four hours instead of two days, with zero broken cross-references on our test set of past agreements."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Innovation Officer",
+        "setup": "Model spend comes from the innovation budget, which I control.",
+        "partial": "I sign token spend up to a cap. Anything bigger is a partnership decision.",
+        "verbatim": "Up to six hundred thousand a year, I sign. Above that, the Corporate Practice Chair sponsors it and the management committee decides."
+      },
+      "decision_criteria": {
+        "speaker": "Knowledge Management Director",
+        "setup": "We will score models on three things: defined terms and cross-references, drafting from our own precedents, and cost per draft.",
+        "partial": "Defined terms are pass or fail. Precedent fidelity matters nearly as much, because partners spot a foreign style at once.",
+        "verbatim": "One invented defined term on our test set rules you out. After that, fidelity to our precedents, then cost per draft."
+      },
+      "decision_process": {
+        "speaker": "Chief Innovation Officer",
+        "setup": "If the test set holds up, the technology committee will want it quickly.",
+        "partial": "The committee checks cost and quality. Then general counsel reviews client confidentiality, then the practice chairs vote.",
+        "verbatim": "Technology committee, then general counsel clears confidentiality, then the corporate practice votes. About seven weeks."
+      },
+      "paper_process": {
+        "speaker": "Firm General Counsel",
+        "setup": "My office reviews every provider that sees client matter data, even for a test set.",
+        "partial": "We can start now. I need written terms that prompts are never used for training and are isolated by client.",
+        "verbatim": "Five weeks for those terms. Start with the test set and the first matters can use it next quarter."
+      },
+      "identify_pain": {
+        "speaker": "Corporate Practice Chair",
+        "setup": "Associates spend nights on first drafts that partners rewrite anyway.",
+        "partial": "Hours are visible. What hurts is fixed-fee deals where we blow through the budget on drafting.",
+        "verbatim": "We wrote off nine percent of fixed-fee corporate work last year, mostly on first drafts. That is about six million in fees."
+      },
+      "champion": {
+        "speaker": "Knowledge Management Director",
+        "setup": "The corporate partners will have to approve this, and they are protective of their own templates.",
+        "partial": "I would back it. I am less sure how to show partners that the model drafts in their style, from their precedents.",
+        "verbatim": "Side-by-side drafts on twenty past deals, each clause traced to our precedent. With that, I will take it to the corporate partners myself."
+      },
+      "competition": {
+        "speaker": "Chief Innovation Officer",
+        "setup": "I should say: we already license a legal AI application, and our cloud provider offers other models.",
+        "partial": "Building our own model is out. The legal application is already in use, so it is the default.",
+        "verbatim": "The legal application we license is the benchmark. Beat it on drafting from our own precedents, at a cost per draft that fits fixed fees."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on first-draft hours do you need to hit, and by when?",
+        "pin": "How will you measure it, if broken cross-references cost partner time?"
+      },
+      "economic_buyer": {
+        "open": "Who signs model spend from the innovation budget, and up to what amount?",
+        "pin": "Above that cap, whose budget does this come from for the partnership?"
+      },
+      "decision_criteria": {
+        "open": "How will you score models on defined terms, our own precedents and cost per draft?",
+        "pin": "What would rule us out on defined terms, regardless of cost per draft?"
+      },
+      "decision_process": {
+        "open": "What happens on day one at the technology committee after the test set?",
+        "pin": "After general counsel reviews confidentiality, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can legal start reviewing in parallel with the test set?",
+        "pin": "How long will legal take on terms for training and client isolation?"
+      },
+      "identify_pain": {
+        "open": "What does a first draft that partners rewrite cost you?",
+        "pin": "What happens if you do nothing and fixed-fee deals keep blowing through the budget?"
+      },
+      "champion": {
+        "open": "How would you make the case to the corporate partners without me there?",
+        "pin": "What would you need to take this to the partners, so they see their own precedents?"
+      },
+      "competition": {
+        "open": "What happens if you stay with the legal application, or do nothing?",
+        "pin": "What are you comparing us against: the legal application, or your cloud provider's models?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I read that knowledge management moved under the Chief Innovation Officer this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Firms like yours lose more fixed-fee margin to the wrong starting precedent than to slow typing. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, two days to a first draft. After, four hours, proven at a firm your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with share purchase agreements, where precedents are strongest. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is partner rewrites, not associate speed.",
+        "strong": "So the real cost is partner rewrites, not associate speed. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Corporate Practice Chair",
+            "setup": "My partners think drafting is slow. I think the real problem is that nobody can find the right precedent.",
+            "partial": "It is. Associates start from whatever deal they last worked on, not the best precedent.",
+            "verbatim": "Half our first drafts start from the wrong precedent. Partners then spend three hours fixing what the right one already solved."
+          },
+          "metrics": {
+            "speaker": "Knowledge Management Director",
+            "setup": "If precedent choice is the real issue, I need a target the partners will recognise.",
+            "partial": "We could track how often a draft starts from the approved precedent. Nobody measures it.",
+            "verbatim": "Ninety percent of drafts starting from the approved precedent within two quarters, from about half today."
+          },
+          "economic_buyer": {
+            "speaker": "Corporate Practice Chair",
+            "setup": "The practice keeps the margin, and innovation pays for the tokens. That split between us needs agreeing.",
+            "partial": "If the corporate practice captures the margin, it should fund the tokens. Innovation funds the platform.",
+            "verbatim": "Innovation funds the platform. The corporate practice funds tokens from fixed-fee margin, and the management committee approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "Firm General Counsel",
+            "setup": "Each reviewer weighs this differently: my office on confidentiality, knowledge on precedents, the chair on margin.",
+            "partial": "Confidentiality is pass or fail. Between models that pass, precedents and margin trade off.",
+            "verbatim": "Precedent fidelity breaks the tie. A model that drafts like our partners beats a cheaper one that drafts like a textbook."
+          },
+          "competition": {
+            "speaker": "Chief Innovation Officer",
+            "setup": "The alternative some partners prefer is a better template library with no model at all.",
+            "partial": "Templates help for standard deals. They break on anything bespoke, and most of our work is bespoke.",
+            "verbatim": "We would compare you against a template overhaul. It costs less up front, and nobody has priced the bespoke deals it cannot handle."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when nobody can find the right precedent?",
+            "pin": "How much time does starting from the last deal cost partners?"
+          },
+          "metrics": {
+            "open": "What target on precedent choice would partners need to see?",
+            "pin": "How much do you need to improve drafts that start from the approved precedent?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve that split between the practice and innovation?",
+            "pin": "Which budget does this come from if the practice funds the tokens?"
+          },
+          "decision_criteria": {
+            "open": "How do you compare models on confidentiality, precedents and margin?",
+            "pin": "If two models pass on confidentiality, which criterion breaks the tie?"
+          },
+          "competition": {
+            "open": "What is the alternative, a better template library?",
+            "pin": "What else is on your list, if templates break on bespoke deals?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Corporate Practice Chair",
+            "setup": "Some here say we can wait, because the legal application works well enough.",
+            "partial": "It works for summaries. Clients now expect fixed fees we cannot hit without faster drafting.",
+            "verbatim": "Two clients moved deals to a rival firm that quoted twenty percent lower fixed fees. Another year of that and we lose the mid-market."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait with the legal application?",
+            "pin": "What happens if you do nothing and clients expect fixed fees you cannot hit?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Firm General Counsel",
+            "setup": "Live matters change the scope: current client data goes into prompts, and each client's outside counsel guidelines apply.",
+            "partial": "We can start early. Clearing guidelines one client at a time is slow, so we would start with the top fifty.",
+            "verbatim": "Six weeks to clear the top fifty clients' guidelines. Start now and their deals use it next quarter."
+          },
+          "decision_process": {
+            "speaker": "Chief Innovation Officer",
+            "setup": "Corporate drafting is live. Now finance and real estate want the same for their agreements.",
+            "partial": "Each practice has different precedents, so each needs its own test set. Nobody has set the order.",
+            "verbatim": "A test set per practice, then the technology committee, then the practice chair signs. About four weeks each, finance first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Innovation Officer",
+            "setup": "Finance and real estate on the same model means an enterprise agreement, not a single-practice pilot.",
+            "partial": "Corporate came from my budget. Each other practice would want its own token allocation.",
+            "verbatim": "Each practice funds its own tokens. The management committee signs the enterprise agreement, and I approve allocations."
+          },
+          "competition": {
+            "speaker": "Chief Innovation Officer",
+            "setup": "With drafting live, the legal application vendor wants to bundle its own drafting into our renewal at no charge.",
+            "partial": "No charge is tempting. My team also wants to route simple drafts to a cheaper model.",
+            "verbatim": "The bundled drafting, and a router for simple drafts. You win only on bespoke deals and precedent fidelity."
+          },
+          "metrics": {
+            "speaker": "Corporate Practice Chair",
+            "setup": "I will commit more tokens only if live deals show it in margin.",
+            "partial": "First drafts got faster. Now I want to see write-offs on fixed-fee work come down.",
+            "verbatim": "Fixed-fee write-offs under four percent across all three practices within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Knowledge Management Director",
+            "setup": "Token spend has flattened, and the chair wants to know why associates stopped using it.",
+            "partial": "Associates use it for simple agreements but still draft bespoke deals by hand. So the hours stalled.",
+            "verbatim": "Bespoke deals are where the hours are, and they still run the old way. We pay for tokens and keep the write-offs."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start on outside counsel guidelines now, in parallel with the pilot?",
+            "pin": "How long will legal need to clear the top fifty clients?"
+          },
+          "decision_process": {
+            "open": "What are the steps from corporate drafting to finance and real estate?",
+            "pin": "Who else reviews each practice after its test set?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign an enterprise agreement for finance and real estate?",
+            "pin": "Which budget does this come from if each practice has its own token allocation?"
+          },
+          "competition": {
+            "open": "Would you take the bundle at no charge, or do nothing?",
+            "pin": "What are you comparing us against: the bundle, or a router for simple drafts?"
+          },
+          "metrics": {
+            "open": "What target on margin must hold before you back more tokens?",
+            "pin": "How much do you need to cut write-offs on fixed-fee work, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does the stalled usage cost you?",
+            "pin": "What happens if you do nothing and bespoke deals are still drafted by hand?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Corporate Practice Chair",
+            "setup": "You have five minutes before the management committee reviews our model agreement.",
+            "partial": "The committee wants the legal application consolidated into one agreement, not two vendors.",
+            "verbatim": "I sponsor it. The managing partner signs only if consolidating the legal application is in the same paper."
+          },
+          "metrics": {
+            "speaker": "Corporate Practice Chair",
+            "setup": "The committee trusts two numbers: realization on corporate work and fixed-fee margin.",
+            "partial": "Realization is in the finance report. Fixed-fee margin is in mine. Nobody has tied either to the model.",
+            "verbatim": "Realization above ninety-two percent and fixed-fee margin up five points within a year."
+          },
+          "decision_criteria": {
+            "speaker": "Firm General Counsel",
+            "setup": "The board will evaluate the three-year agreement on client isolation before cost.",
+            "partial": "Isolation means no client's data ever reaches another client's draft. Cost means the rate follows the market.",
+            "verbatim": "A clean isolation audit every year. One breach and we terminate."
+          },
+          "champion": {
+            "speaker": "Knowledge Management Director",
+            "setup": "Getting three hundred associates to start from the model instead of their last deal is a change program.",
+            "partial": "I will sponsor it, but I need to present proof that partners rewrite less.",
+            "verbatim": "Thirty associates live in week one, with partner edits per draft on a dashboard. I will present that to the management committee myself."
+          },
+          "identify_pain": {
+            "speaker": "Corporate Practice Chair",
+            "setup": "Our last drafting tool died because associates kept starting from their old deals.",
+            "partial": "Nobody made the tool the default, so old habits won.",
+            "verbatim": "If associates keep starting from old deals, we pay for tokens and keep the write-offs. That is the failure I will not repeat."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the model agreement at the management committee?",
+            "pin": "If the legal application is consolidated, which budget does this come out of?"
+          },
+          "metrics": {
+            "open": "Which number in realization or fixed-fee margin does the committee need to see move?",
+            "pin": "How will you measure it, with realization and margin together?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the agreement on client isolation against cost?",
+            "pin": "What would rule us out at the isolation audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to your associates without me there?",
+            "pin": "How would you present it, if partners must rewrite less?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you when a drafting tool has died?",
+            "pin": "What happens if you do nothing and old habits win again?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Innovation Officer",
+            "setup": "Token prices fall every year, so the committee will ask why we commit for three.",
+            "partial": "Year one is drafting hours. By year three it has to be a falling rate and new model versions that keep our precedent style.",
+            "verbatim": "A rate that drops with your list price each year, and every new version retested on our precedents within sixty days."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target by year three makes a token commitment worth it?",
+            "pin": "How will you measure it, if new versions must keep our precedent style?"
+          }
+        }
       }
     }
   }
