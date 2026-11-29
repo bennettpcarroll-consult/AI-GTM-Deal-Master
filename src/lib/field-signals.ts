@@ -135,6 +135,9 @@ export interface PathSignalPlan {
  * then proof on the drill's skills, then a new customer, then the newest. Cards rotate across the
  * layer's companies instead of looping one vendor's story.
  */
+/** Most drill cards one vendor gets on a path before other vendors' cards win priority. */
+const VENDOR_CAP = 4;
+
 export function pathSignals(signals: FieldSignal[], query: { clusterId: ClusterId; verticalId: VerticalId; drills: PathDrill[] }): PathSignalPlan {
   const briefing = briefingSignals(signals, query.clusterId, query.verticalId);
   const used = new Set(briefing.map((signal) => signal.id));
@@ -151,9 +154,12 @@ export function pathSignals(signals: FieldSignal[], query: { clusterId: ClusterI
   const drills: Record<string, FieldSignal | undefined> = {};
   for (const drill of query.drills) {
     const skills = new Set(drill.skills);
-    const sameVertical = (signal: FieldSignal) => Number(signal.vertical === query.verticalId);
+    // A vendor that already fills a third of the drills loses its same-vertical priority, so one
+    // or two vendors cannot crowd out the layer's other partners.
+    const sameVertical = (signal: FieldSignal) =>
+      Number(signal.vertical === query.verticalId && (vendorsSeen.get(signal.vendor) ?? 0) < VENDOR_CAP);
     const sharesSkill = (signal: FieldSignal) => Number(signal.skills.some((skill) => skills.has(skill)));
-    // Stay in the learner's vertical, rotate vendors inside it, then prefer proof on this drill's skills.
+    // Stay in the learner's vertical, rotate vendors, then prefer proof on this drill's skills.
     const pick = layer
       .filter((signal) => !used.has(signal.id))
       .sort(
