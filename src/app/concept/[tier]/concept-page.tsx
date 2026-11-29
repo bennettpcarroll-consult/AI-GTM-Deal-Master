@@ -34,7 +34,7 @@ export function ConceptPage() {
       <FocusScreen top={<span />} footer={<Link href="/path" className="btn-lit">Back to my path</Link>}>
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
           <h1 className="t-title">No concept card here</h1>
-          <p className="t-lede">This path does not have a concept card for that pillar yet.</p>
+          <p className="t-lede">Not available on this path yet.</p>
         </div>
       </FocusScreen>
     );
