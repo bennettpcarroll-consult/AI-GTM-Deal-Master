@@ -159,6 +159,19 @@ describe('mastery, reps and engagement', () => {
     expect(currentEngagement(state, '2026-11-27').streak).toBe(0);
     expect(recordActivity(state, { reps: 1, proofs: 0 }, '2026-11-28').engagement?.streak).toBe(1);
   });
+
+  it('is a weekday habit: a weekend never breaks the streak, and weekend practice still counts', () => {
+    // 2026-11-27 is a Friday and 2026-11-30 the Monday after.
+    let state = recordActivity(base, { reps: 1, proofs: 0 }, '2026-11-26');
+    state = recordActivity(state, { reps: 1, proofs: 0 }, '2026-11-27');
+    expect(currentEngagement(state, '2026-11-29').streak).toBe(2);
+    expect(currentEngagement(state, '2026-11-30').streak).toBe(2);
+    expect(recordActivity(state, { reps: 1, proofs: 0 }, '2026-11-30').engagement?.streak).toBe(3);
+    expect(currentEngagement(state, '2026-12-01').streak).toBe(0);
+    const weekend = recordActivity(state, { reps: 1, proofs: 0 }, '2026-11-28');
+    expect(weekend.engagement?.streak).toBe(3);
+    expect(recordActivity(weekend, { reps: 1, proofs: 0 }, '2026-11-30').engagement?.streak).toBe(4);
+  });
 });
 
 describe('talk tracks the coach teaches', () => {

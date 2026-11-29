@@ -1,5 +1,5 @@
 import { scenarioFor, signalDefinitions, type Curriculum } from './curriculum/load';
-import { SIGNAL_IDS, type Arc, type ArcBeat, type ArcPillar, type ClusterId, type RoomRules, type Rubric, type SignalId, type Skill, type Tier, type DealVertical, type VerticalId, dealVertical } from './curriculum/schema';
+import { SIGNAL_IDS, type Arc, type ArcBeat, type ArcPillar, type ClusterId, type Interrupt, type RoomRules, type Rubric, type SignalId, type Skill, type Tier, type DealVertical, type VerticalId, dealVertical } from './curriculum/schema';
 import { composeScenario, type ScenarioPayload, type SessionMode } from './composer';
 import { sendLearnerMessage, startSimulation, type SimContext, type SimState, type Turn } from './simulator';
 import { buildSkillProbes } from './skills';
@@ -13,7 +13,10 @@ import { buildSkillProbes } from './skills';
  */
 
 export type MoveKind = 'elite' | 'weak' | 'trap';
-export type BeatKind = 'rep' | 'open' | 'pin' | 'objection';
+export type BeatKind = 'rep' | 'open' | 'pin' | 'objection' | 'interrupt';
+
+/** The drill in each pillar that carries the mid-room interrupt: drill 2 of 3, so one room in three twists. */
+export const INTERRUPT_DRILL = 1;
 
 export interface Move {
   kind: MoveKind;
@@ -75,6 +78,10 @@ export interface RoomState {
   walkedOut: boolean;
   /** Authored scenes only: how many beats are in play. */
   arcLength?: number;
+  /** The mid-room interrupt is on the table, and every other beat waits for it. */
+  interrupting?: boolean;
+  /** The interrupt has been answered. It comes once per room. */
+  interrupted?: boolean;
 }
 
 export interface RoomContext {
@@ -88,6 +95,8 @@ export interface RoomContext {
   labelFor: (key: string) => string;
   /** Set when the trajectory has an authored arc. The room then plays these beats instead of the generated plan. */
   arc: ArcScene | null;
+  /** Set on the pillar's interrupt drill: someone new cuts in after the midpoint and changes the frame. */
+  interrupt: Interrupt | null;
 }
 
 /** One authored scene: a drill, a capstone, a fast-track capstone or a targeted retry. */
@@ -226,7 +235,7 @@ function settle(rc: RoomContext, rs: RoomState): RoomState {
   const item = next.plan[next.cursor];
   // Every beat opens on a buyer line: the skill's own setup for a rep or a fresh signal, the partial answer for a pin.
   const fresh = item && (item.kind === 'rep' || (item.kind === 'signal' ? next.sim.bindings[item.signal].bars === 1 : !next.sim.skillEvidence[item.skillId]));
-  if (!next.objection && !next.walkedOut && item && fresh) {
+  if (!next.objection && !next.interrupting && !next.walkedOut && item && fresh) {
     const buyer = item.kind === 'signal' ? rc.vertical.buyer_reveals[item.signal].setup : repLines(rc, item.skillId).buyer;
     // Seller-led beats need no setup once the meeting is under way, and no buyer line is ever said twice.
     const sellerLed = skillOf(rc.curriculum, item.skillId).rep.seller_led && next.sim.turns.length > 0;
@@ -252,7 +261,7 @@ export function startRoom(rc: RoomContext, sim: SimState, plan: PlanItem[]): Roo
 }
 
 export function roomDone(rs: RoomState): boolean {
-  return rs.walkedOut || (rs.cursor >= (rs.arcLength ?? rs.plan.length) && !rs.objection);
+  return rs.walkedOut || (rs.cursor >= (rs.arcLength ?? rs.plan.length) && !rs.objection && !rs.interrupting);
 }
 
 function shuffle(moves: Move[], seed: string): Move[] {
@@ -270,6 +279,7 @@ export function currentBeat(rc: RoomContext, rs: RoomState): Beat | null {
 
 function beatInPlay(rc: RoomContext, rs: RoomState): Beat | null {
   if (roomDone(rs)) return null;
+  if (rs.interrupting && rc.interrupt) return interruptBeat(rc, rc.interrupt, rs);
   if (rc.arc) return arcBeat(rc.arc, rs);
   if (rs.objection) {
     const id = `objection-${rs.objectionIndex}`;
@@ -343,6 +353,7 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
   const beat = currentBeat(rc, rs);
   const move = beat?.moves[index];
   if (!beat || !move) throw new Error('No move to choose');
+  if (beat.kind === 'interrupt' && rc.interrupt) return chooseInterruptMove(rc, rc.interrupt, rs, beat, move);
   if (rc.arc) return chooseArcMove(rc, rc.arc, rs, beat, move);
   const elite = beat.moves.find((candidate) => candidate.kind === 'elite')!.text;
   const rules = rc.rules;
@@ -417,7 +428,7 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
     const role = rc.roles[0] ?? 'Buyer';
     next = { ...next, objection: null, walkedOut: true, sim: addBuyerTurn(next.sim, { speakerRole: role, content: rules.walkout }) };
   }
-  next = settle(rc, next);
+  next = settle(rc, cutIn(rc, next));
 
   const skill = beat.skillId ? rc.curriculum.skills.find((candidate) => candidate.id === beat.skillId) : undefined;
   const thought = beat.kind === 'objection' ? rules.objection_heard[move.kind] : skill ? heardFor(skill, beat.kind, move.kind) : undefined;
@@ -455,14 +466,16 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
  * meeting cut short by a walkout counts the beats it never reached.
  */
 export function firstPickScore(rs: RoomState): number {
+  // An interrupt that fired is one more move the meeting offered.
+  const interrupts = rs.interrupted || rs.interrupting ? 1 : 0;
   if (rs.arcLength !== undefined) {
     const clean = rs.picks.filter((pick) => pick.kind === 'elite').length;
-    return Math.round((100 * clean) / Math.max(1, rs.arcLength));
+    return Math.round((100 * clean) / Math.max(1, rs.arcLength + interrupts));
   }
   const units = rs.plan.reduce((sum, item) => sum + (item.kind === 'rep' ? 1 : 2), 0);
   const objections = rs.sim.turns.filter((turn) => turn.objection).length;
   const clean = rs.picks.filter((pick) => pick.kind === 'elite').length;
-  return Math.round((100 * clean) / Math.max(1, units + objections));
+  return Math.round((100 * clean) / Math.max(1, units + objections + interrupts));
 }
 
 export type Posture = 'leaning_in' | 'open' | 'guarded' | 'checking_out' | 'gone';
@@ -519,7 +532,7 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
   const labelFor = (key: string) =>
     signals.find((signal) => signal.id === key)?.label ?? curriculum.skills.find((skill) => skill.id === key)?.label ?? key;
   const arcScene = arcSceneFor(curriculum, input);
-  const rc: RoomContext = { sim, rules: curriculum.room, curriculum, vertical, mode: input.mode, objections: payload.objection_queue, roles, labelFor, arc: arcScene };
+  const rc: RoomContext = { sim, rules: curriculum.room, curriculum, vertical, mode: input.mode, objections: payload.objection_queue, roles, labelFor, arc: arcScene, interrupt: interruptFor(curriculum, input) };
   if (arcScene) return { payload, rc, state: startArcRoom(rc, arcScene, input.mode) };
   // The first beat's buyer line opens the meeting, so the generic simulator opener is dropped.
   const opened = startSimulation(sim, { mode: input.mode, targetSignals: payload.target_signals });
@@ -609,7 +622,7 @@ function startArcRoom(rc: RoomContext, scene: ArcScene, mode: SessionMode): Room
 
 /** Has the speaker of the next beat say their line, once. Lines are unique across an arc, so content identifies them. */
 function settleArc(rc: RoomContext, scene: ArcScene, rs: RoomState): RoomState {
-  if (rs.walkedOut) return rs;
+  if (rs.walkedOut || rs.interrupting) return rs;
   const beat = scene.beats[rs.cursor];
   if (!beat || rs.sim.turns.some((turn) => turn.speaker === 'buyer' && turn.content === beat.line)) return rs;
   return { ...rs, sim: addBuyerTurn(rs.sim, { speakerRole: castLabel(scene.cast[beat.speaker]), content: beat.line }) };
@@ -717,7 +730,7 @@ function chooseArcMove(rc: RoomContext, scene: ArcScene, rs: RoomState, beat: Be
     const role = castLabel(scene.cast[authored.speaker]);
     next = { ...next, walkedOut: true, sim: addBuyerTurn(next.sim, { speakerRole: role, content: rules.walkout }) };
   }
-  next = settleArc(rc, scene, next);
+  next = settleArc(rc, scene, cutIn(rc, next));
 
   const mode = option.failure ? rc.curriculum.failureModes[option.failure] : undefined;
   const verdict =
@@ -744,6 +757,71 @@ function chooseArcMove(rc: RoomContext, scene: ArcScene, rs: RoomState, beat: Be
       posture: posture(next.mood, next.walkedOut),
       ...(option.kind === 'elite' && authored.skill ? { heard: { by: scene.cast[option.reply_by ?? authored.speaker]?.role ?? 'Buyer', thought: skillOf(rc.curriculum, authored.skill).heard.elite } } : {}),
       ...(mode ? { failure: mode } : {})
+    }
+  };
+}
+
+// ---------------------------------------------------------------------------
+// The mid-room interrupt (the twist beat). On drill 2 of every pillar, once the
+// meeting passes its midpoint, someone new cuts in and changes the frame. The
+// learner answers them before the meeting goes on. It never carries proof: it
+// tests whether the seller holds the deal when the ground moves.
+// ---------------------------------------------------------------------------
+
+/** The interrupt for a session, if this is the pillar's interrupt drill and the path has one written. */
+export function interruptFor(curriculum: Curriculum, input: Omit<RoomInput, 'beatIds' | 'fastTrack'>): Interrupt | null {
+  if (input.mode !== 'drill' || input.drillIndex !== INTERRUPT_DRILL) return null;
+  return curriculum.interrupts[`${input.clusterId}__${input.verticalId}`]?.[String(input.tier) as '1' | '2' | '3' | '4'] ?? null;
+}
+
+/** Cuts in once the meeting is past its midpoint, never on the opening beat and never after the last one. */
+function cutIn(rc: RoomContext, rs: RoomState): RoomState {
+  if (!rc.interrupt || rs.interrupted || rs.interrupting || rs.walkedOut || rs.objection) return rs;
+  const { value, max } = roomProgress(rs);
+  if (value < 1 || value * 2 < max || value >= max) return rs;
+  // Never between an open and its pin: the pin answers the buyer's partial answer, so it must follow it.
+  const item = rc.arc ? undefined : rs.plan[rs.cursor];
+  if (item && (item.kind === 'signal' ? rs.sim.bindings[item.signal].bars === 3 : item.kind === 'evidence' && Boolean(rs.sim.skillEvidence[item.skillId]))) return rs;
+  return { ...rs, interrupting: true, sim: addBuyerTurn(rs.sim, { speakerRole: rc.interrupt.speaker, content: rc.interrupt.line, interrupt: true }) };
+}
+
+function interruptBeat(rc: RoomContext, interrupt: Interrupt, rs: RoomState): Beat {
+  const id = 'interrupt';
+  const moves: Move[] = (['elite', 'weak', 'trap'] as const).map((kind) => ({ kind, text: interrupt.moves[kind] }));
+  return { id, kind: 'interrupt', skillId: null, signal: null, moves: shuffle(moves, `${id}:${interrupt.line}`), goal: rc.rules.interrupt.goal };
+}
+
+function chooseInterruptMove(rc: RoomContext, interrupt: Interrupt, rs: RoomState, beat: Beat, move: Move): { state: RoomState; outcome: Outcome } {
+  const rules = rc.rules;
+  const before = rs.sim;
+  const learner: Turn = { id: `turn-${before.turns.length + 1}`, speaker: 'learner', speakerRole: 'You', content: move.text };
+  const reply: Turn = { id: `turn-${before.turns.length + 2}`, speaker: 'buyer', speakerRole: interrupt.speaker, content: interrupt.replies[move.kind] };
+  const sim: SimState = { ...before, turns: [...before.turns, learner, reply], learnerMessages: [...before.learnerMessages, move.text] };
+  const effect = rules.effects[move.kind];
+  const mood: Mood = {
+    trust: clamp(rs.mood.trust + effect.trust),
+    risk: clamp(rs.mood.risk + effect.risk),
+    urgency: clamp(rs.mood.urgency + effect.urgency)
+  };
+  const pick: Pick = { beatId: beat.id, beatKind: 'interrupt', skillId: null, signal: null, kind: move.kind, text: move.text, elite: interrupt.moves.elite, prompt: interrupt.line };
+  let next: RoomState = { ...rs, sim, mood, picks: [...rs.picks, pick], interrupting: false, interrupted: true };
+  if (mood.trust <= rules.mood.walkout_trust) {
+    next = { ...next, walkedOut: true, sim: addBuyerTurn(next.sim, { speakerRole: interrupt.speaker, content: rules.walkout }) };
+  }
+  next = settle(rc, next);
+  return {
+    state: next,
+    outcome: {
+      kind: move.kind,
+      beatKind: 'interrupt',
+      verdict: move.kind === 'elite' ? rules.verdicts.interrupt : rules.verdicts[move.kind],
+      why: interrupt.why,
+      elite: interrupt.moves.elite,
+      evidence: null,
+      trust: effect.trust >= 0 ? 'up' : 'down',
+      reply: reply.content,
+      posture: posture(next.mood, next.walkedOut),
+      heard: { by: interrupt.speaker, thought: interrupt.heard[move.kind] }
     }
   };
 }

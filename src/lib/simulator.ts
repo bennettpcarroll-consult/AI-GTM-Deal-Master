@@ -14,6 +14,8 @@ export interface Turn {
   /** Set when the buyer turn is evidence for a non-MEDDPICC skill, such as a usage forecast. */
   skill?: string;
   objection?: boolean;
+  /** The mid-room interrupt: someone new cut in. */
+  interrupt?: boolean;
 }
 
 /** Buyer evidence for a skill outside MEDDPICC. Like signals, it always cites a buyer turn. */
