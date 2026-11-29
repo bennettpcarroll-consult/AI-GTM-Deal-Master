@@ -31,26 +31,21 @@
   /* Brand gradient text. */
   .text-brand { @apply bg-gradient-to-r from-[#d9480f] via-[#c2255c] to-[#7048e8] bg-clip-text text-transparent; }
 
-  /* Front door: each old buying pattern is struck out and the new one slides in. */
-  .shift { @apply grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-4 rounded-card bg-ink px-5 py-7 sm:gap-x-7 sm:px-8 sm:py-8; }
-  .shift li { @apply contents; }
-  .shift s {
-    @apply relative justify-self-start whitespace-nowrap text-[15px] font-semibold text-white/50 no-underline sm:text-[17px];
-  }
+  /* Front door: the hero line, then each old buying pattern struck out as the new one rises. */
+  .hero { @apply font-display text-[54px] font-extrabold leading-[0.94] tracking-[-0.045em] sm:text-[76px] lg:text-[88px]; }
+  .shift { @apply flex flex-col; }
+  .shift li { @apply flex flex-col items-start gap-1.5 border-t border-rule py-5 first:border-t-0 first:pt-0 last:pb-0 sm:py-6; }
+  .shift s { @apply relative text-[15px] font-medium text-slate no-underline sm:text-[16px]; }
   .shift s::after {
     content: '';
-    @apply absolute inset-x-[-2px] top-[52%] h-[2px] origin-left rounded-full bg-white/60;
+    @apply absolute inset-x-[-2px] top-[52%] h-[1.5px] origin-left rounded-full bg-slate/70;
   }
   .shift strong {
-    @apply justify-self-start whitespace-nowrap font-display text-[23px] font-extrabold leading-none tracking-[-0.03em] sm:text-[32px];
-    background-image: linear-gradient(90deg, #ff8a4c, #f06595 50%, #a78bfa);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    @apply bg-gradient-to-r from-[#d9480f] via-[#c2255c] to-[#7048e8] bg-clip-text font-display text-[30px] font-extrabold leading-[1.05] tracking-[-0.035em] text-transparent sm:text-[40px];
   }
   @media (prefers-reduced-motion: no-preference) {
     .shift s::after { animation: strike 420ms cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0ms) both; }
-    .shift strong { animation: morph-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--d, 0ms) + 300ms) both; }
+    .shift strong { animation: morph-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--d, 0ms) + 280ms) both; }
   }
 
   /* Surfaces */
@@ -95,6 +90,6 @@
 
 @keyframes strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes morph-in {
-  from { opacity: 0; transform: translateX(-14px); filter: blur(4px); }
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
   to { opacity: 1; transform: translateX(0); filter: blur(0); }
 }
