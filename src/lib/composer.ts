@@ -5,7 +5,7 @@ import {
   type Rubric,
   type SignalId,
   type Tier,
-  type Vertical,
+  type DealVertical,
   type VerticalId
 } from './curriculum/schema';
 
@@ -37,7 +37,7 @@ export interface ScenarioPayload {
 
 export interface ComposeInput {
   cluster: Cluster;
-  vertical: Vertical;
+  vertical: DealVertical;
   rubric: Rubric;
   mode: SessionMode;
   drillIndex?: number;

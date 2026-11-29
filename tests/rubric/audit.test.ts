@@ -68,9 +68,9 @@ describe('audit: no repeated questions', () => {
     for (const skill of curriculum.skills) {
       for (const line of [skill.talk_track.strong, skill.talk_track.weak, skill.talk_track.pin, skill.talk_track.settle, skill.talk_track.assume, skill.rep.buyer_line, skill.rep.off_move]) if (line) roomLines.add(line);
     }
-    for (const vertical of Object.values(curriculum.verticals)) {
-      for (const ladder of Object.values(vertical.talk_tracks)) [ladder.open, ladder.pin].forEach((line) => roomLines.add(line));
-      for (const override of Object.values(vertical.rep_overrides ?? {})) [override.strong, override.buyer_line].forEach((line) => line && roomLines.add(line));
+    for (const { deal } of Object.values(curriculum.scenarios)) {
+      for (const ladder of Object.values(deal.talk_tracks)) [ladder.open, ladder.pin].forEach((line) => roomLines.add(line));
+      for (const override of Object.values(deal.rep_overrides ?? {})) [override.strong, override.buyer_line].forEach((line) => line && roomLines.add(line));
     }
     const reps = dailyReps(curriculum, {}, '2026-11-28', curriculum.skills.length);
     expect(reps).toHaveLength(curriculum.skills.length);
@@ -118,8 +118,6 @@ describe('audit: no repeated questions', () => {
 describe('audit: one customer flow per trajectory', () => {
   it('gives every layer in a vertical its own workload and volume, voiced by a member of that buying committee', () => {
     for (const verticalId of VERTICAL_IDS) {
-      const vertical = curriculum.verticals[verticalId];
-      const roles = new Set(vertical.buying_committee.map((member) => member.role));
       const scenarios = CLUSTER_IDS.map((clusterId) => curriculum.scenarios[`${clusterId}__${verticalId}`]!);
       for (const field of ['workload', 'situation'] as const) {
         const values = scenarios.map((scenario) => scenario[field]);
@@ -128,15 +126,19 @@ describe('audit: one customer flow per trajectory', () => {
       const volumes = scenarios.map((scenario) => scenario.consumption_profile.current_volume);
       expect(new Set(volumes).size, `${verticalId}: two layers share a volume`).toBe(volumes.length);
       for (const scenario of scenarios) {
+        const roles = new Set(scenario.deal.buying_committee.map((member) => member.role));
         for (const reveal of Object.values(scenario.consumption_profile.reveals)) expect(roles.has(reveal.speaker), `${scenario.id}: ${reveal.speaker} is not on the buying committee`).toBe(true);
       }
     }
   });
 
-  it('gives every vertical its own veto holder reason and signature objections', () => {
+  it('gives every vertical, and every path, its own veto holder reason and signature objections', () => {
     const reasons = VERTICAL_IDS.map((id) => curriculum.verticals[id].veto_holder.reason);
     expect(new Set(reasons).size).toBe(reasons.length);
-    const objections = VERTICAL_IDS.flatMap((id) => curriculum.verticals[id].signature_objections);
+    const deals = Object.values(curriculum.scenarios).map((scenario) => scenario.deal);
+    const pathReasons = deals.map((deal) => deal.veto_holder.reason);
+    expect(new Set(pathReasons).size).toBe(pathReasons.length);
+    const objections = deals.flatMap((deal) => deal.signature_objections);
     expect(new Set(objections).size).toBe(objections.length);
   });
 });

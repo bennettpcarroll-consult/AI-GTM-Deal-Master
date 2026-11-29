@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadCurriculum, signalDefinitions } from '../../src/lib/curriculum/load';
+import { loadCurriculum, pathVertical, signalDefinitions } from '../../src/lib/curriculum/load';
 import type { Tier } from '../../src/lib/curriculum/schema';
 import { composeScenario } from '../../src/lib/composer';
 import { assertEvidenceInvariant, gradeSession } from '../../src/lib/grader';
@@ -9,7 +9,7 @@ const curriculum = loadCurriculum();
 
 function run(tier: Tier, mode: 'drill' | 'boss', messages: string[], drillIndex = 0): { rubric: (typeof curriculum.rubrics)[Tier]; state: SimState } {
   const rubric = curriculum.rubrics[tier];
-  const vertical = curriculum.verticals.banking_fsi;
+  const vertical = pathVertical(curriculum, 'foundation_models', 'banking_fsi', tier);
   const payload = composeScenario({ cluster: curriculum.clusters.foundation_models, vertical, rubric, mode, drillIndex });
   const ctx: SimContext = {
     vertical,

@@ -2,7 +2,7 @@
   "id": "agentic_harness__consumer_brands",
   "cluster_id": "agentic_harness",
   "vertical_id": "consumer_brands",
-  "situation": "A Consumer Brands & Retail account is evaluating Agentic Harness for tracing for shopping assistant agents. It would pay through trace units. A brand failure can go viral in an afternoon, and seasonal spikes make variable costs swing sharply.",
+  "situation": "A retailer's shopping assistant agents answer product questions, build baskets and apply promotions on its site and app. Engineers can see the conversations but not why an agent quoted a price or picked a product, and runs spike on every promotion day.",
   "workload": "tracing for shopping assistant agents",
   "consumption_profile": {
     "unit": "trace units",
@@ -11,14 +11,373 @@
     "seasonality": "it spikes on every promotion day",
     "reveals": {
       "forecast": {
-        "speaker": "VP Digital / E-Commerce",
+        "speaker": "Head of AI Platform Engineering",
         "partial": "Tracing for shopping assistant agents keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 10 million agent runs a month today, growing about 50 percent a year, and it spikes on every promotion day."
       },
       "ramp": {
-        "speaker": "VP Digital / E-Commerce",
+        "speaker": "Head of AI Platform Engineering",
         "partial": "We will not sign a large commit on trace units before we see real usage.",
         "verbatim": "We can commit to 45 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Head of Conversational Commerce",
+        "kpis": [
+          "Assisted revenue",
+          "Conversations that end in a basket"
+        ],
+        "primary_fear": "The assistant recommends an out-of-stock product all promotion day."
+      },
+      {
+        "role": "Head of AI Platform Engineering",
+        "kpis": [
+          "Agent releases per week",
+          "Regressions caught before release"
+        ],
+        "primary_fear": "A prompt change on Thursday breaks promo logic for the weekend sale."
+      },
+      {
+        "role": "Director of Pricing and Promotions",
+        "kpis": [
+          "Promotion margin",
+          "Pricing complaints"
+        ],
+        "primary_fear": "The assistant stacks two promo codes and sells a hero product below cost."
+      },
+      {
+        "role": "Privacy Officer",
+        "kpis": [
+          "Deletion requests met on time",
+          "Shopper consent"
+        ],
+        "primary_fear": "Traces keep a shopper's conversation after the shopper asked us to delete it."
+      }
+    ],
+    "veto_holder": {
+      "role": "Director of Pricing and Promotions",
+      "reason": "Every price or discount the assistant quotes must be replayable against the promotion rules live at that minute, or the assistant stays off promotion days."
+    },
+    "signature_objections": [
+      "Promotion days push our agent runs up fivefold. Does the trace bill do the same?",
+      "Our session replay tool already shows every conversation. Why add traces?",
+      "When a shopper asks us to delete their data, how do traces forget them too?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of AI Platform Engineering",
+        "setup": "Every release before a promotion is a gamble on pricing logic.",
+        "partial": "We count pricing complaints after a sale ends. Nobody measures promo errors before a release ships.",
+        "verbatim": "Zero wrong discounts on two thousand replayed promo conversations before any release, with releases every week."
+      },
+      "economic_buyer": {
+        "speaker": "Head of Conversational Commerce",
+        "setup": "Assistant tooling comes out of the digital budget, which I run.",
+        "partial": "I approve engineer seats. Trace volume on promo days swings too much, so the CFO co-signs above a line.",
+        "verbatim": "Seats are mine. Trace units above two hundred and fifty thousand a year need the CFO, because promo calendars change monthly."
+      },
+      "decision_criteria": {
+        "speaker": "Director of Pricing and Promotions",
+        "setup": "Before cost, I look at whether every quoted price replays against the promo rules, then release testing, then trace cost on promo days.",
+        "partial": "Price replay is pass or fail. Release testing matters nearly as much, because a bad release on a sale day costs margin by the minute.",
+        "verbatim": "Any quote we cannot replay against the rules live at that minute rules you out. Then release tests, then what promo days cost."
+      },
+      "decision_process": {
+        "speaker": "Head of AI Platform Engineering",
+        "setup": "If the pilot survives a promotion weekend, I want rollout approved before the holiday.",
+        "partial": "Pricing replays the weekend's quotes first. Then privacy on shopper data, then procurement.",
+        "verbatim": "Pricing replays a promotion weekend, privacy clears deletion handling, then procurement. About five weeks, live before Black Friday."
+      },
+      "paper_process": {
+        "speaker": "Privacy Officer",
+        "setup": "Any vendor holding shopper conversations goes through privacy review, pilot included.",
+        "partial": "Privacy can start now. A deletion request has to reach every trace that holds that shopper, within thirty days.",
+        "verbatim": "Four weeks for privacy, if deletion requests reach traces automatically. Start it with the pilot."
+      },
+      "identify_pain": {
+        "speaker": "Director of Pricing and Promotions",
+        "setup": "Last Labor Day sale, the assistant stacked a loyalty discount on a sitewide code for six hours.",
+        "partial": "Nobody could see why it did that until the sale ended. We found it from the margin report.",
+        "verbatim": "Six hours of stacked discounts sold eleven thousand orders below margin. That was about eight hundred thousand dollars."
+      },
+      "champion": {
+        "speaker": "Head of AI Platform Engineering",
+        "setup": "Pricing will have to approve this, and the CFO asked about the Labor Day sale twice.",
+        "partial": "I want it, because releases before sales are frozen until pricing trusts them. I am less sure how to show pricing what a trace proves.",
+        "verbatim": "A replay of the stacked-discount conversation, with the release and the promo rule that caused it. With that, I take it to pricing myself."
+      },
+      "competition": {
+        "speaker": "Head of Conversational Commerce",
+        "setup": "Our session replay tool shows every conversation, and the commerce platform has added assistant analytics.",
+        "partial": "Session replay shows what the shopper saw, not why the agent chose it. The platform analytics come free with our plan.",
+        "verbatim": "Session replay plus the platform's free analytics is the benchmark. Beat it on why the agent quoted a price, and on trace cost on promo days."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on promo errors has to move, and by when?",
+        "pin": "How will you measure it before the sale ends?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for assistant tooling from the digital budget, and up to what amount?",
+        "pin": "When promo days swing trace volume, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare price replay, release testing and trace cost?",
+        "pin": "What would rule us out on price replay, regardless of cost?"
+      },
+      "decision_process": {
+        "open": "Walk me through the approval path once the pilot survives a promotion weekend.",
+        "pin": "Once pricing replays the weekend's quotes, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can legal start on shopper conversations in parallel with the pilot?",
+        "pin": "How long will legal take once deletion requests have to reach every trace?"
+      },
+      "identify_pain": {
+        "open": "What does six hours of stacked discounts cost you?",
+        "pin": "What happens if you do nothing and nobody could see why again?"
+      },
+      "champion": {
+        "open": "How would you make the case to pricing without me there?",
+        "pin": "What would you need to take this to pricing, so pricing trusts the releases?"
+      },
+      "competition": {
+        "open": "What happens if you keep session replay, or do nothing?",
+        "pin": "What are you comparing us against: session replay, or the platform's assistant analytics?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw the shopping assistant now handles a fifth of your online orders. What prompted the push?"
+      },
+      "commercial_insight": {
+        "strong": "Retailers like yours lose more margin to one bad promo release than they spend on tracing all year. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, a margin report the day after a sale. After, a replay of any quote in minutes."
+      },
+      "answer_first": {
+        "strong": "My recommendation: trace the shopping assistant before Black Friday. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is discounts, not uptime.",
+        "strong": "So the real cost is discounts, not uptime. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Conversational Commerce",
+            "setup": "The team blames the model when the assistant pushes products that are out of stock. I think it reads stale inventory.",
+            "partial": "It does. The assistant calls an inventory tool that caches for an hour, and nobody can see which answer it got.",
+            "verbatim": "On promo days a third of out-of-stock recommendations come from that cache. Each one is an abandoned basket."
+          },
+          "metrics": {
+            "speaker": "Head of AI Platform Engineering",
+            "setup": "If stale tool answers are the real cost, I need a target the digital team will hold me to.",
+            "partial": "We could trace every tool call the assistant makes and flag stale answers. Today we see none of them.",
+            "verbatim": "Every inventory and price tool call traced on promo days, with stale answers under one percent."
+          },
+          "economic_buyer": {
+            "speaker": "Director of Pricing and Promotions",
+            "setup": "Pricing keeps the margin when promos run clean, and digital pays for tracing. That split needs agreeing.",
+            "partial": "If pricing protects margin with traces, pricing should fund trace units on promo days. Digital funds the seats.",
+            "verbatim": "Digital funds seats. Pricing funds trace units on promo days, and the CFO approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "Privacy Officer",
+            "setup": "We each judge this on a different thing: pricing on replay, engineering on release tests, my office on deletion.",
+            "partial": "Replay is the gate. Past that, release tests and deletion handling pull apart.",
+            "verbatim": "Deletion breaks the tie for me. A vendor whose traces forget a shopper on request beats one with slightly better release tests."
+          },
+          "competition": {
+            "speaker": "Head of AI Platform Engineering",
+            "setup": "The alternative my engineers prefer is logging tool calls to the warehouse and building dashboards.",
+            "partial": "It is possible. The warehouse lags by a day, so a promo bug shows up after the sale is over.",
+            "verbatim": "We would compare you against warehouse logs with day-old dashboards. They explain the sale after the margin is gone."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when the assistant pushes products that are out of stock?",
+            "pin": "How much do you lose when nobody can see which answer it got?"
+          },
+          "metrics": {
+            "open": "What target do you need on stale tool answers for the digital team?",
+            "pin": "How much do you need to cut stale answers, and by when?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve that split with pricing?",
+            "pin": "If pricing should fund trace units on promo days, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on release tests and deletion?",
+            "pin": "How do you compare release tests against deletion handling?"
+          },
+          "competition": {
+            "open": "What is the alternative, logging tool calls to the warehouse?",
+            "pin": "What are you comparing us against, if the warehouse lags by a day?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Director of Pricing and Promotions",
+            "setup": "Merchandising wants tracing pushed to January so nothing changes before the holidays.",
+            "partial": "The holiday season is twelve promo days in six weeks. Waiting means every one runs blind.",
+            "verbatim": "Last holiday the assistant handled a fifth of online orders. Twelve blind promo days at that share puts several million in margin at risk."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to push tracing to January?",
+            "pin": "What happens if you do nothing through twelve promo days?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Privacy Officer",
+            "setup": "The pilot traced the website. The app adds location and payment tokens to conversations, so privacy reviews it again.",
+            "partial": "We can start early. Location data needs its own consent, and traces must drop it when consent is withdrawn.",
+            "verbatim": "Five weeks, with consent handling agreed first. Start now and the app is traced before Black Friday."
+          },
+          "decision_process": {
+            "speaker": "Head of AI Platform Engineering",
+            "setup": "The shopping assistant is traced. Now the returns agent and the stylist agent want the same.",
+            "partial": "Each agent calls different tools, so pricing and privacy review each one. Nobody has set the order.",
+            "verbatim": "A tool review per agent, then pricing replays promo cases, then the agent's owner signs. About three weeks each, returns first."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Conversational Commerce",
+            "setup": "Returns and the stylist on the same tracing is a bigger number than one assistant.",
+            "partial": "The assistant came from my budget. Returns sits in customer care, which wants its own trace allocation.",
+            "verbatim": "Each agent's owner funds its trace units. The CFO signs the platform contract, and I approve which agents run on it."
+          },
+          "competition": {
+            "speaker": "Head of Conversational Commerce",
+            "setup": "With tracing live, the commerce platform now bundles agent tracing into its premium plan.",
+            "partial": "It is tempting. Engineering also wants an open-source tracer on the warehouse for the stylist.",
+            "verbatim": "Bundled tracing in the premium plan, and an open-source tracer for the stylist. You win only on price replay and promo-day cost."
+          },
+          "metrics": {
+            "speaker": "Head of AI Platform Engineering",
+            "setup": "I will not sign for more trace units until promo releases speed up.",
+            "partial": "Pricing trusts releases now. Next I want weekly releases in sale weeks, which we still freeze.",
+            "verbatim": "Weekly releases through every sale week, with zero wrong discounts, across all three agents by spring."
+          },
+          "identify_pain": {
+            "speaker": "Director of Pricing and Promotions",
+            "setup": "Trace volume flattened, and finance asks why returns never shows up in it.",
+            "partial": "The returns team ships its agent from a separate repository that never reached tracing.",
+            "verbatim": "Last month the returns agent refunded shipping on orders that never qualified. Nobody could replay it, so we refunded first and asked later."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start on location in the app in parallel with the pilot?",
+            "pin": "How long will legal take on consent for location data?"
+          },
+          "decision_process": {
+            "open": "What are the steps from the shopping assistant to the returns and stylist agents?",
+            "pin": "After each tool review, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for returns and the stylist on the same tracing?",
+            "pin": "If customer care wants its own trace allocation, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the premium plan's tracing, or do nothing?",
+            "pin": "What are you comparing us against: the premium plan, or an open-source tracer?"
+          },
+          "metrics": {
+            "open": "What target on promo releases must hold before you sign for more trace units?",
+            "pin": "How much do you need to improve releases in sale weeks, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you when returns never shows up in trace volume?",
+            "pin": "What happens if you do nothing and the separate repository never reaches tracing?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Head of Conversational Commerce",
+            "setup": "Friday the CFO decides on three years of assistant tracing, and the paper is mine.",
+            "partial": "The CFO wants the warehouse logging and its dashboards switched off in the same paper.",
+            "verbatim": "I bring it. The CFO signs three years only with a date for the warehouse dashboards to go dark."
+          },
+          "metrics": {
+            "speaker": "Head of Conversational Commerce",
+            "setup": "The CFO trusts two numbers: online margin and assisted revenue.",
+            "partial": "Margin comes from pricing. Assisted revenue comes from digital analytics. Neither report mentions traces.",
+            "verbatim": "Promo-day margin up two points and assisted revenue up a quarter within a year."
+          },
+          "decision_criteria": {
+            "speaker": "Director of Pricing and Promotions",
+            "setup": "The CFO will evaluate the contract on quote replay before cost.",
+            "partial": "Quote replay means every quote replayable, every promo day, every year. Cost means promo days staying predictable.",
+            "verbatim": "A clean replay audit of every Black Friday quote, each year. One unreplayable discount and we rebid."
+          },
+          "champion": {
+            "speaker": "Head of AI Platform Engineering",
+            "setup": "Twenty engineers ship agent changes from their own branches whenever they like.",
+            "partial": "I will sponsor a release gate and present it, but I need proof the gate catches promo bugs before sales.",
+            "verbatim": "Run the next promotion through the gate and show every promo bug it stopped. Then I take it to the CFO."
+          },
+          "identify_pain": {
+            "speaker": "Head of Conversational Commerce",
+            "setup": "Our last agent tooling stalled because teams pushed hotfixes straight to production on sale days.",
+            "partial": "Nobody closed the hotfix route, so every sale day skipped the checks.",
+            "verbatim": "If hotfixes skip tracing on sale days, we pay for traces on the quiet days only. The hotfix route closes with the rollout."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign three years of assistant tracing?",
+            "pin": "Once the warehouse logging is switched off, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number in margin or assisted revenue does the CFO need to see move?",
+            "pin": "How will you measure it on promo days?"
+          },
+          "decision_criteria": {
+            "open": "How do you compare quote replay against cost?",
+            "pin": "What would rule us out at the replay audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to twenty engineers without me there?",
+            "pin": "How would you present it, if the gate must catch promo bugs before sales?"
+          },
+          "identify_pain": {
+            "open": "What does agent tooling that stalled cost you?",
+            "pin": "What happens if you do nothing and nobody closes the hotfix route?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of AI Platform Engineering",
+            "setup": "Over three years the promo calendar will triple, and every new promo type needs replay, so cost per type matters.",
+            "partial": "Year one is sitewide codes. By year three it is loyalty tiers, bundles and personal offers, all replayable.",
+            "verbatim": "Every promo type replayable within a day of launch by year three, with trace cost per promo day flat."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on each new promo type makes three years worth it?",
+            "pin": "How will you measure it on loyalty tiers and bundles?"
+          }
+        }
       }
     }
   }

@@ -24,21 +24,22 @@ const BANNED = [
   /!/
 ];
 
-function buyerLines(verticalId: VerticalId): string[] {
-  const vertical = curriculum.verticals[verticalId];
+/** Every buyer line one path can play: the shared skill replies plus this layer's deal in this industry. */
+function buyerLines(clusterId: ClusterId, verticalId: VerticalId): string[] {
+  const scenario = scenarioFor(curriculum, clusterId, verticalId);
+  const deal = scenario.deal;
   const room = curriculum.room;
   const skills = curriculum.skills.flatMap((skill) => {
-    const override = vertical.rep_overrides?.[skill.id];
+    const override = deal.rep_overrides?.[skill.id];
     return [override?.buyer_line ?? skill.rep.buyer_line, ...Object.values(skill.rep.replies)];
   });
-  const tierReveals = Object.values(vertical.tier_overrides ?? {}).flatMap((override) => Object.values(override.buyer_reveals));
-  const reveals = [...Object.values(vertical.buyer_reveals), ...tierReveals].flatMap((reveal) => (reveal ? [reveal.setup, reveal.partial, reveal.verbatim] : []));
-  const scenarios = CLUSTER_IDS.flatMap((clusterId) => {
-    const { reveals: lines } = scenarioFor(curriculum, clusterId, verticalId).consumption_profile;
-    return [lines.forecast.partial, lines.forecast.verbatim, lines.ramp.partial, lines.ramp.verbatim];
-  });
-  return [...skills, ...Object.values(room.objection_replies), room.walkout, ...vertical.signature_objections, ...reveals, ...[...new Set(scenarios)]];
+  const tierReveals = Object.values(deal.tier_overrides ?? {}).flatMap((override) => Object.values(override.buyer_reveals));
+  const reveals = [...Object.values(deal.buyer_reveals), ...tierReveals].flatMap((reveal) => (reveal ? [reveal.setup, reveal.partial, reveal.verbatim] : []));
+  const { reveals: lines } = scenario.consumption_profile;
+  const consumption = [lines.forecast.partial, lines.forecast.verbatim, lines.ramp.partial, lines.ramp.verbatim];
+  return [...skills, ...Object.values(room.objection_replies), room.walkout, ...deal.signature_objections, ...reveals, ...consumption];
 }
+const PATHS = CLUSTER_IDS.flatMap((clusterId) => VERTICAL_IDS.map((verticalId) => ({ clusterId, verticalId, where: `${clusterId} x ${verticalId}` })));
 
 /** Plain words that are not facts about the account, so a seller may use them first. */
 const COMMON = new Set(['without', 'raising', 'keeps', 'keep', 'while', 'beyond', 'hold', 'staffed', 'handled', 'question', 'start', 'finish', 'improve']);
@@ -63,9 +64,9 @@ const sellerWords = new Set(
 );
 /** Words that only the account's own people would know: from its buyer lines, not the generic seller playbook. */
 function accountTerms(clusterId: ClusterId, verticalId: VerticalId): Set<string> {
-  const vertical = curriculum.verticals[verticalId];
   const scenario = scenarioFor(curriculum, clusterId, verticalId);
-  const corpus = JSON.stringify([vertical.buyer_reveals, vertical.signature_objections, vertical.rep_overrides ?? {}, vertical.talk_tracks, vertical.tier_overrides ?? {}, scenario.consumption_profile, scenario.workload]);
+  const { deal } = scenario;
+  const corpus = JSON.stringify([deal.buyer_reveals, deal.signature_objections, deal.rep_overrides ?? {}, deal.talk_tracks, deal.tier_overrides ?? {}, scenario.consumption_profile, scenario.workload]);
   return new Set(words(corpus).filter((word) => !sellerWords.has(word) && !COMMON.has(word)));
 }
 const known = (context: Set<string>, word: string) => [...context].some((seen) => seen.startsWith(word.slice(0, Math.min(5, word.length))));
@@ -106,19 +107,19 @@ function sixWordRuns(text: string): string[] {
 
 describe('dialogue: written lines', () => {
   it('uses no canned or gushing phrasing in any buyer line', () => {
-    for (const verticalId of VERTICAL_IDS) {
-      for (const line of buyerLines(verticalId)) {
-        for (const pattern of BANNED) expect(pattern.test(line), `${verticalId}: "${line}" matches ${pattern}`).toBe(false);
+    for (const { clusterId, verticalId, where } of PATHS) {
+      for (const line of buyerLines(clusterId, verticalId)) {
+        for (const pattern of BANNED) expect(pattern.test(line), `${where}: "${line}" matches ${pattern}`).toBe(false);
       }
     }
   });
 
   it('never reuses a buyer reply or line, so no reaction can repeat', () => {
-    for (const verticalId of VERTICAL_IDS) {
+    for (const { clusterId, verticalId, where } of PATHS) {
       const seen = new Map<string, number>();
-      for (const line of buyerLines(verticalId)) seen.set(line, (seen.get(line) ?? 0) + 1);
+      for (const line of buyerLines(clusterId, verticalId)) seen.set(line, (seen.get(line) ?? 0) + 1);
       const repeated = [...seen.entries()].filter(([, count]) => count > 1).map(([line]) => line);
-      expect(repeated, verticalId).toEqual([]);
+      expect(repeated, where).toEqual([]);
     }
   });
 

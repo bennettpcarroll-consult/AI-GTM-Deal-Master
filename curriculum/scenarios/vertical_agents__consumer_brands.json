@@ -2,7 +2,7 @@
   "id": "vertical_agents__consumer_brands",
   "cluster_id": "vertical_agents",
   "vertical_id": "consumer_brands",
-  "situation": "A Consumer Brands & Retail account is evaluating Vertical Agents for customer service conversations. It would pay through a price per resolution. A brand failure can go viral in an afternoon, and seasonal spikes make variable costs swing sharply.",
+  "situation": "A consumer brand's contact center triples over the holidays, staffed by a BPO that bills temps by the hour. A customer service agent priced per resolution would answer questions and issue refunds, if refunds stay inside the returns policy.",
   "workload": "customer service conversations",
   "consumption_profile": {
     "unit": "resolutions",
@@ -11,14 +11,383 @@
     "seasonality": "it triples over the holiday peak",
     "reveals": {
       "forecast": {
-        "speaker": "VP Digital / E-Commerce",
+        "speaker": "Head of Customer Care",
         "partial": "There is a lot of volume in customer service conversations and it keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We handle 2.5 million conversations a month today, growing about 25 percent a year, and it triples over the holiday peak."
       },
       "ramp": {
-        "speaker": "VP Digital / E-Commerce",
+        "speaker": "Head of Customer Care",
         "partial": "We will not sign a large commit on resolutions before we see real usage.",
         "verbatim": "We can commit to 40 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Head of Customer Care",
+        "kpis": [
+          "Cost per contact",
+          "Customer satisfaction"
+        ],
+        "primary_fear": "Holiday temps answer badly for six weeks and customers remember it."
+      },
+      {
+        "role": "CFO",
+        "kpis": [
+          "Refund leakage",
+          "Contact center spend"
+        ],
+        "primary_fear": "The agent hands out refunds outside the returns policy."
+      },
+      {
+        "role": "CMO",
+        "kpis": [
+          "Brand sentiment",
+          "Social mentions"
+        ],
+        "primary_fear": "A screenshot of the agent arguing with a customer goes viral."
+      },
+      {
+        "role": "Head of Returns Operations",
+        "kpis": [
+          "Return processing time",
+          "Return fraud rate"
+        ],
+        "primary_fear": "The agent approves refunds on items that were never sent back."
+      }
+    ],
+    "veto_holder": {
+      "role": "CFO",
+      "reason": "The agent can only issue refunds and credits inside the written returns policy, each one logged against its order, or it answers questions and nothing more."
+    },
+    "signature_objections": [
+      "Our BPO bills by the hour and staffs up for the holidays. Why switch to paying per resolution?",
+      "If a customer comes back two days later with the same problem, do we still pay for the first resolution?",
+      "If the agent approves a refund outside policy, who pays for it?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Customer Care",
+        "setup": "The holiday surge is where cost per contact goes wrong every year.",
+        "partial": "Cost is the headline. But a cheap answer that brings the customer back tomorrow costs twice.",
+        "verbatim": "Cost per contact down forty percent over the holidays, with repeat contacts within seven days under ten percent."
+      },
+      "economic_buyer": {
+        "speaker": "Head of Customer Care",
+        "setup": "Contact center spend sits in my budget, and most of it goes to the BPO.",
+        "partial": "I can move BPO hours to per-resolution pricing up to a cap. Above that, the CFO signs.",
+        "verbatim": "Up to one point five million a year, I move from the BPO line. Above that, the CFO signs and the BPO's notice period starts."
+      },
+      "decision_criteria": {
+        "speaker": "CFO",
+        "setup": "Before price, I check that refunds stay inside the returns policy, then repeat contacts, then price per resolution.",
+        "partial": "Policy is pass or fail. Repeat contacts matter nearly as much, because a resolution that comes back is not one.",
+        "verbatim": "One refund outside the written policy in the pilot rules you out. Then repeat contacts, then what each resolution costs."
+      },
+      "decision_process": {
+        "speaker": "Head of Customer Care",
+        "setup": "If a pilot holds through a weekend sale, I want the holiday plan approved fast.",
+        "partial": "Returns operations checks every refund first. Then the CMO on tone, then the CFO.",
+        "verbatim": "Returns operations audits a thousand refunds, the CMO signs tone, then the CFO signs. About four weeks, live before November."
+      },
+      "paper_process": {
+        "speaker": "CFO",
+        "setup": "Anything that can touch an order or a refund goes through security, pilot included.",
+        "partial": "Security can start now. Card data never reaches the agent, so refunds have to run through the order system, not the chat.",
+        "verbatim": "Four weeks for security, if refunds run through the order system only. Start it with the pilot."
+      },
+      "identify_pain": {
+        "speaker": "Head of Customer Care",
+        "setup": "Every holiday we hire six hundred temps through the BPO, and they learn on our customers.",
+        "partial": "The first three weeks are the worst. Wait times hit twenty minutes and refunds go out wrong.",
+        "verbatim": "Last holiday, satisfaction fell eighteen points in December and the temps issued about a million in refunds outside policy."
+      },
+      "champion": {
+        "speaker": "Head of Returns Operations",
+        "setup": "The CFO will approve this, and will ask who checks the agent's refunds.",
+        "partial": "I would back it. I am less sure how to show the CFO that every refund matches policy.",
+        "verbatim": "A pilot week with every refund matched to its order and policy line. With that, I take it to the CFO myself."
+      },
+      "competition": {
+        "speaker": "CFO",
+        "setup": "Our BPO runs the contact center today, and the commerce platform bundles a basic chatbot.",
+        "partial": "Building our own is out. The BPO is the default because it scales for the holidays.",
+        "verbatim": "The BPO at its holiday hourly rate is the benchmark. Beat it on cost per resolution and repeat contacts, without refunds leaking."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on cost per contact do you need over the holidays?",
+        "pin": "How will you measure it when a customer is back tomorrow?"
+      },
+      "economic_buyer": {
+        "open": "Who signs when BPO spend goes to resolutions, and up to what amount?",
+        "pin": "When the CFO signs, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare refunds, repeat contacts and price per resolution?",
+        "pin": "What would rule us out on refunds, regardless of price?"
+      },
+      "decision_process": {
+        "open": "Walk me through the decision process from a weekend sale to the holiday plan.",
+        "pin": "Once returns operations checks every refund, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can security start on refunds in parallel with the pilot?",
+        "pin": "How long will security take once refunds run through the order system?"
+      },
+      "identify_pain": {
+        "open": "What does the BPO's holiday hire cost you?",
+        "pin": "What happens if you do nothing and refunds go out wrong again?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case on refunds?",
+        "pin": "What would you need to take this to the CFO, so every refund matches policy?"
+      },
+      "competition": {
+        "open": "What happens if you keep the BPO, or do nothing?",
+        "pin": "What are you comparing us against: the BPO, or the platform's chatbot?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about how we run care here?",
+        "strong": "I saw you moved return status into the app this year. What prompted that?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how a return question gets handled today, start to finish."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is repeat contacts, not the holiday surge.",
+        "strong": "So the real cost is repeat contacts, not the holiday surge. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Brands like yours pay more for customers calling twice than for the first call. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, twenty-minute waits in December. After, return status answered in seconds, refunds inside policy."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with return status questions before the holidays. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What do repeat calls about returns cost you each December?"
+      },
+      "champion": {
+        "strong": "If I am not in the room, how would you make the case to the CFO on refunds?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Customer Care",
+            "setup": "My team thinks the problem is volume. I think it is that a third of contacts are customers asking where their return is.",
+            "partial": "It is. Return status lives in the warehouse system, and agents cannot see it, so customers call twice.",
+            "verbatim": "A third of holiday contacts are return status. Each costs us about six dollars, and most of them call back."
+          },
+          "metrics": {
+            "speaker": "Head of Returns Operations",
+            "setup": "If return status is the real driver, I need a target the CFO will recognise.",
+            "partial": "We could track how many return questions are answered without a human. Nobody measures it.",
+            "verbatim": "Eighty percent of return status questions answered without a human, with repeat calls on returns halved."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Returns Operations",
+            "setup": "Returns saves on fewer calls, but customer care pays for resolutions. That needs agreeing between us.",
+            "partial": "If returns captures the savings, returns should fund resolutions on return questions. Care funds the rest.",
+            "verbatim": "Care funds general resolutions. Returns funds resolutions on return questions, and the CFO approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "CMO",
+            "setup": "We each judge it differently: finance on refunds, care on repeat contacts, me on tone.",
+            "partial": "Refund policy is the gate. Past that, repeat contacts and tone pull apart.",
+            "verbatim": "Tone breaks the tie for me. An agent customers like talking to beats one that resolves slightly more."
+          },
+          "competition": {
+            "speaker": "Head of Customer Care",
+            "setup": "The alternative my team proposes is moving the BPO to a cheaper offshore site for the holidays.",
+            "partial": "It is possible. Offshore costs less per hour, but repeat contacts went up the last time we tried.",
+            "verbatim": "We would compare you against the offshore BPO site. Nobody has priced the repeat contacts it brings."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when a third of contacts ask where their return is?",
+            "pin": "How much do you lose when customers call twice?"
+          },
+          "metrics": {
+            "open": "What target on return status would the CFO need to see?",
+            "pin": "How will you measure it on questions answered without a human?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve that between returns and customer care?",
+            "pin": "If returns should fund resolutions on return questions, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on repeat contacts and tone?",
+            "pin": "How do you compare repeat contacts against tone?"
+          },
+          "competition": {
+            "open": "What is the alternative, a cheaper offshore BPO site?",
+            "pin": "What are you comparing us against, if repeat contacts went up last time?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "CMO",
+            "setup": "Some here say we can wait one more holiday on the BPO.",
+            "partial": "One more holiday on temps means another December of twenty-minute waits. Those show up on social media within a day.",
+            "verbatim": "Last December, wait-time complaints were our top social topic for two weeks. Our main rival answers in seconds now."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait one more holiday on the BPO?",
+            "pin": "What happens if you do nothing and the waits show up on social media again?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "CFO",
+            "setup": "The pilot handled questions only. Letting the agent issue refunds puts it in the order system, so security reviews again.",
+            "partial": "We can start early. Refunds above fifty dollars also need a fraud check before they go out.",
+            "verbatim": "Five weeks, with the fraud check wired in first. Start now and refunds run on it before the holidays."
+          },
+          "decision_process": {
+            "speaker": "Head of Customer Care",
+            "setup": "Web chat runs on the agent. Now voice and the app want it too.",
+            "partial": "Each channel has its own scripts and refund limits, so returns operations retests each. Nobody has set the order.",
+            "verbatim": "A refund retest per channel, then the CMO on tone, then I sign. About three weeks each, the app first."
+          },
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "Voice and the app on resolutions is most of the BPO contract, not a pilot line.",
+            "partial": "Web chat came from the care budget. Voice is where the BPO contract sits, and ending it has a notice period.",
+            "verbatim": "Each channel funds its resolutions. I sign the agreement and the BPO notice together, and care sets the channel limits."
+          },
+          "competition": {
+            "speaker": "Head of Customer Care",
+            "setup": "With the agent live, the BPO offered its own AI agents at a lower hourly rate.",
+            "partial": "The rate is real. The commerce platform's chatbot also got an upgrade this quarter.",
+            "verbatim": "The BPO's AI tier, and the upgraded platform chatbot. You win only on repeat contacts and refunds inside policy."
+          },
+          "metrics": {
+            "speaker": "CFO",
+            "setup": "I will back more resolutions only if refund leakage comes down.",
+            "partial": "Cost per contact fell. Now I want refunds outside policy near zero.",
+            "verbatim": "Refunds outside policy under a tenth of a percent across chat, voice and the app within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Head of Customer Care",
+            "setup": "Resolutions have flattened, and the CFO asks why voice never moved.",
+            "partial": "Customers who call still reach a BPO agent first, because the phone menu was never changed.",
+            "verbatim": "Voice is half our contacts, and it still runs on the BPO. We pay for resolutions and the BPO hours."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start on refunds in the order system in parallel with the pilot?",
+            "pin": "How long will security take on the fraud check above fifty dollars?"
+          },
+          "decision_process": {
+            "open": "What are the steps from web chat to voice and the app?",
+            "pin": "After each refund retest, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for voice and the app on resolutions?",
+            "pin": "If ending the BPO contract has a notice period, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the BPO's AI agents, or do nothing?",
+            "pin": "What are you comparing us against: the BPO's AI agents, or the platform's chatbot?"
+          },
+          "metrics": {
+            "open": "What target on refund leakage must hold before you back more resolutions?",
+            "pin": "How much do you need to cut refunds outside policy, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that voice never moved?",
+            "pin": "What happens if you do nothing and the phone menu is never changed?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "The executive team signs off three years of customer care spend in March.",
+            "partial": "The team wants the BPO contract ended in the same decision, with its notice served.",
+            "verbatim": "I sign it. Three years only goes ahead with the BPO notice served on the same day."
+          },
+          "metrics": {
+            "speaker": "CMO",
+            "setup": "The executive team trusts two numbers: repeat purchase rate and net promoter score.",
+            "partial": "Repeat purchase comes from the loyalty team. Promoter scores come from a quarterly survey. Neither mentions the agent.",
+            "verbatim": "Repeat purchase rate up two points among customers the agent served, and promoter score up ten."
+          },
+          "decision_criteria": {
+            "speaker": "CFO",
+            "setup": "The executive team will evaluate the agreement on refund control before price.",
+            "partial": "Refund control means every refund inside policy, every year, in every channel. Price means resolutions staying below the BPO.",
+            "verbatim": "A clean refund audit each year across chat, voice and the app. One pattern of refunds outside policy and we terminate."
+          },
+          "champion": {
+            "speaker": "Head of Customer Care",
+            "setup": "Two hundred in-house care agents worry the AI agent is coming for their jobs.",
+            "partial": "I will sponsor it and present it, but I need proof that care agents move to harder cases, not out.",
+            "verbatim": "Thirty care agents moved to complex returns in month one, with their satisfaction scores on a dashboard. I take that to the executive team myself."
+          },
+          "identify_pain": {
+            "speaker": "Head of Customer Care",
+            "setup": "Our last chatbot faded because the BPO kept routing customers to its own agents.",
+            "partial": "The BPO is paid by the hour, so nobody there wanted the chatbot to resolve anything.",
+            "verbatim": "If the BPO still routes the calls, we pay per resolution and per hour for the same customer. Routing has to move to us."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign three years of customer care spend?",
+            "pin": "Once the BPO notice is served, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number in repeat purchase or promoter score does the executive team need to see move?",
+            "pin": "How will you measure it with the quarterly survey?"
+          },
+          "decision_criteria": {
+            "open": "Before price, how will you evaluate refund control each year?",
+            "pin": "What would rule us out at the refund audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to two hundred care agents without me there?",
+            "pin": "How would you present it, if care agents move to harder cases?"
+          },
+          "identify_pain": {
+            "open": "What does a chatbot that faded cost you?",
+            "pin": "What happens if you do nothing and the BPO keeps routing customers?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Customer Care",
+            "setup": "Resolution prices should fall as the agent learns, so finance will ask why we lock three years when voice calls are still on the BPO.",
+            "partial": "Year one is chat. By year three most voice calls resolve with the agent too, at a lower price per resolution.",
+            "verbatim": "Price per resolution down a fifth by year three, with voice at sixty percent resolved by the agent."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on voice calls makes three years worth it?",
+            "pin": "How will you measure it on voice by year three?"
+          }
+        }
       }
     }
   }

@@ -2,7 +2,7 @@
   "id": "compute_infra__software_tech",
   "cluster_id": "compute_infra",
   "vertical_id": "software_tech",
-  "situation": "A public SaaS company needs Compute & Cloud Infra to serve the AI features inside its product, paid in GPU hours. Every inference dollar lands in cost of revenue, so the CFO watches gross margin.",
+  "situation": "A public SaaS company serves AI features inside its product from GPUs on its cloud commit, and requests peak on US weekday mornings. Inference sits in cost of revenue, and EU customers contracted for EU processing.",
   "workload": "inference for AI features in the product",
   "consumption_profile": {
     "unit": "GPU hours",
@@ -19,6 +19,365 @@
         "speaker": "CFO",
         "partial": "I will not reserve capacity for the full forecast while usage is still this new.",
         "verbatim": "We can reserve half of that forecast in year one and run the peaks on demand until the usage curve settles."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "CFO",
+        "kpis": [
+          "Gross margin",
+          "Cost of revenue per customer"
+        ],
+        "primary_fear": "AI features push gross margin below what investors expect."
+      },
+      {
+        "role": "VP Infrastructure",
+        "kpis": [
+          "GPU utilization",
+          "Latency at peak"
+        ],
+        "primary_fear": "A big customer's AI feature times out on a Monday morning."
+      },
+      {
+        "role": "Head of AI Product",
+        "kpis": [
+          "Feature adoption",
+          "AI features shipped per quarter"
+        ],
+        "primary_fear": "We ration a feature because GPUs ran out."
+      },
+      {
+        "role": "Head of Trust",
+        "kpis": [
+          "Security questionnaires closed",
+          "EU residency commitments"
+        ],
+        "primary_fear": "An EU customer's requests run in a US region, against their contract."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Trust",
+      "reason": "Every EU customer's requests run only in EU regions, provably, or those customers lose the AI features."
+    },
+    "signature_objections": [
+      "Our cloud commit already includes GPUs. Why add a second provider?",
+      "Usage peaks on US weekday mornings. Why pay for capacity at night?",
+      "Our EU customers contracted for EU processing. Can you prove where each request ran?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "CFO",
+        "setup": "AI features now sit in cost of revenue, and investors ask about gross margin every quarter.",
+        "partial": "Margin is the headline. But a cheaper GPU that misses latency costs us renewals.",
+        "verbatim": "Inference cost per AI request down forty percent within two quarters, with latency under one second for every enterprise tenant."
+      },
+      "economic_buyer": {
+        "speaker": "CFO",
+        "setup": "Inference sits in cost of revenue, which I own.",
+        "partial": "I sign capacity commits up to a cap. Above it, the audit committee sees it, because it moves gross margin guidance.",
+        "verbatim": "Up to two million a year, I sign. Above that, the audit committee reviews it before we update guidance."
+      },
+      "decision_criteria": {
+        "speaker": "Head of Trust",
+        "setup": "Before cost, we check that EU requests stay in EU regions, then latency at the Monday peak, then cost per request.",
+        "partial": "EU residency is pass or fail. Latency matters nearly as much, because enterprise contracts carry a response time commitment.",
+        "verbatim": "Any EU request processed outside an EU region rules you out. After that, latency at peak, then cost per thousand requests."
+      },
+      "decision_process": {
+        "speaker": "VP Infrastructure",
+        "setup": "If the load test on last quarter's peak holds, I want it in production before the next release.",
+        "partial": "Trust checks region pinning first. Then the CFO on the commit, then procurement.",
+        "verbatim": "Trust audits region pinning, the CFO approves the commit, then procurement. About five weeks."
+      },
+      "paper_process": {
+        "speaker": "Head of Trust",
+        "setup": "Any provider serving customer prompts goes through our security review, load test included.",
+        "partial": "Security can start now. Our enterprise contracts list sub-processors, so a new provider means customer notice.",
+        "verbatim": "Thirty days of customer notice for the sub-processor change, run alongside the security review. Start both with the load test."
+      },
+      "identify_pain": {
+        "speaker": "VP Infrastructure",
+        "setup": "On Monday mornings our GPUs saturate and AI requests queue for seconds.",
+        "partial": "We throttle the free tier to protect enterprise tenants. Even then, the biggest customers see slow answers.",
+        "verbatim": "Last quarter two enterprise customers cited AI latency in renewal talks, and one took a twelve percent discount to stay."
+      },
+      "champion": {
+        "speaker": "Head of AI Product",
+        "setup": "The CFO will approve this, and will ask why we cannot ration the AI features instead.",
+        "partial": "I want it. I am less sure how to show the CFO that rationing costs more than capacity.",
+        "verbatim": "Feature adoption by tenant against throttled minutes last quarter, priced as renewal risk. With that, I take it to the CFO myself."
+      },
+      "competition": {
+        "speaker": "VP Infrastructure",
+        "setup": "Our hyperscaler commit includes GPUs, and two neoclouds have quoted us lower rates.",
+        "partial": "The commit is easy because it is already budgeted. The neoclouds are cheaper but have no EU regions we trust yet.",
+        "verbatim": "GPUs on our commit are the benchmark. Beat them on cost per request at Monday peak, with EU residency intact."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on gross margin do you need from AI features, and by when?",
+        "pin": "How will you measure it, if a cheaper GPU misses latency?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for inference in cost of revenue, and up to what amount?",
+        "pin": "If it moves gross margin guidance, who has the final say?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare EU regions, peak latency and cost per request?",
+        "pin": "What would rule us out on EU residency, regardless of cost?"
+      },
+      "decision_process": {
+        "open": "Walk me through the approval path once the load test on last quarter's peak holds.",
+        "pin": "Once trust checks region pinning, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can security start on customer prompts in parallel with the load test?",
+        "pin": "How long will legal take on customer notice for a new sub-processor?"
+      },
+      "identify_pain": {
+        "open": "What does a saturated Monday morning cost you?",
+        "pin": "What happens if you do nothing and you throttle the free tier every Monday?"
+      },
+      "champion": {
+        "open": "How would you make the case to the CFO without me there?",
+        "pin": "What would you need to take this to the CFO, if rationing costs more than capacity?"
+      },
+      "competition": {
+        "open": "What happens if you keep the commit GPUs, or do nothing?",
+        "pin": "What are you comparing us against: the commit, or the neoclouds?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw you moved AI features into every paid tier this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "SaaS companies like yours lose more margin to the largest model on simple requests than to GPU prices. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, queued requests every Monday morning. After, under a second at peak, with EU requests kept in the EU."
+      },
+      "answer_first": {
+        "strong": "My recommendation: move the Monday peak first. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is the largest model on simple requests, not GPU supply.",
+        "strong": "So the real cost is the largest model on simple requests, not GPU supply. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of AI Product",
+            "setup": "The team thinks the problem is GPU supply. I think it is that every feature calls the largest model, even for simple requests.",
+            "partial": "It does. Nobody built routing, so autocomplete and long reports hit the same model.",
+            "verbatim": "About seventy percent of requests are simple enough for a model a tenth the size. We pay large-model prices on all of them."
+          },
+          "metrics": {
+            "speaker": "VP Infrastructure",
+            "setup": "If model choice is the real cost, I need a target the CFO will recognise.",
+            "partial": "We could track the share of requests served by smaller models. Nobody measures it.",
+            "verbatim": "Sixty percent of requests on smaller models within a quarter, with no drop in feature satisfaction."
+          },
+          "economic_buyer": {
+            "speaker": "Head of AI Product",
+            "setup": "Product gets the adoption, and finance carries the inference cost. Who pays for growth needs approving.",
+            "partial": "If a feature drives upgrades, product should fund its GPU hours from the upgrade revenue. Finance funds the base.",
+            "verbatim": "Finance funds base capacity. Product funds GPU hours for paid features from upgrade revenue, and the CFO approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "CFO",
+            "setup": "Each of us looks at this differently: trust at residency, infrastructure at latency, me at margin.",
+            "partial": "Residency is the gate. Past that, latency and margin pull apart.",
+            "verbatim": "Margin breaks the tie. Capacity that gets us to our margin target beats a slightly faster option that does not."
+          },
+          "competition": {
+            "speaker": "VP Infrastructure",
+            "setup": "The alternative my team proposes is buying GPUs for our own colocation cage.",
+            "partial": "It is possible. Hardware takes six months to arrive, and we would need a second cage in the EU.",
+            "verbatim": "We would compare you against owned GPUs in two colocation cages. Nobody has priced the EU cage or the six-month wait."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when every feature calls the largest model?",
+            "pin": "How much do you lose when simple requests hit the same model?"
+          },
+          "metrics": {
+            "open": "What target on model choice would the CFO need to see?",
+            "pin": "How will you measure it on requests served by smaller models?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve who pays for growth?",
+            "pin": "If product should fund GPU hours from upgrade revenue, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on latency and margin?",
+            "pin": "How do you compare latency against margin?"
+          },
+          "competition": {
+            "open": "What is the alternative, buying GPUs for your own cage?",
+            "pin": "What are you comparing us against, if hardware takes six months to arrive?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "CFO",
+            "setup": "Some here say we can wait for GPU prices to fall and ration the features until then.",
+            "partial": "Rationing means enterprise tenants keep hitting limits. Renewals are concentrated in the next two quarters.",
+            "verbatim": "Forty percent of our enterprise revenue renews in the next two quarters. AI features are on every renewal scorecard."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait for GPU prices to fall?",
+            "pin": "What happens if you do nothing while renewals are concentrated in two quarters?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Head of Trust",
+            "setup": "The load test used synthetic prompts. Live traffic carries customer data, so security reviews again.",
+            "partial": "We can start early. Some enterprise customers also need a signed addendum before their data reaches a new provider.",
+            "verbatim": "Five weeks for the addenda with our top fifty customers. Start now and their tenants move next quarter."
+          },
+          "decision_process": {
+            "speaker": "Head of AI Product",
+            "setup": "Search summaries run on the new capacity. Now the reporting and code assistant features want it.",
+            "partial": "Each feature has its own latency commitment, so infrastructure load tests each. Nobody has set the order.",
+            "verbatim": "A load test per feature, then trust on regions, then the feature's product lead signs. About three weeks each, reporting first."
+          },
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "Three features on the new capacity is a different commit from one feature.",
+            "partial": "Search summaries came from finance. Reporting is a paid add-on, so product wants its GPU hours charged there.",
+            "verbatim": "Each paid feature funds its GPU hours from add-on revenue. I sign the capacity agreement, and infrastructure sets the allocation."
+          },
+          "competition": {
+            "speaker": "VP Infrastructure",
+            "setup": "With capacity live, a neocloud with new EU regions quoted thirty percent under our rate.",
+            "partial": "That is a real number. My team also wants to run an open-weight model on our own host for simple requests.",
+            "verbatim": "The neocloud quote, and a self-hosted open-weight model. You win only on Monday peak and proven EU residency."
+          },
+          "metrics": {
+            "speaker": "Head of AI Product",
+            "setup": "I will back more capacity only if paid AI add-ons grow.",
+            "partial": "Latency is fixed. Next I want add-on revenue to show it.",
+            "verbatim": "AI add-on revenue up thirty percent across all three features within two quarters, with gross margin holding."
+          },
+          "identify_pain": {
+            "speaker": "CFO",
+            "setup": "GPU hours flattened, and my team asks why the original GPUs still run full.",
+            "partial": "Engineers kept the old routing to the original GPUs for the code assistant, because its configs live there.",
+            "verbatim": "We pay for new capacity and still burn the commit at full price. Two cost lines for one feature."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start on customer data in parallel with live traffic?",
+            "pin": "How long will legal take on a signed addendum before data reaches a new provider?"
+          },
+          "decision_process": {
+            "open": "What are the steps from search summaries to reporting and the code assistant?",
+            "pin": "Once infrastructure load tests each feature, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for three features on the new capacity?",
+            "pin": "If reporting is charged to product, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the neocloud quote, or do nothing?",
+            "pin": "What are you comparing us against: the neocloud, or your own host for simple requests?"
+          },
+          "metrics": {
+            "open": "What target on add-on revenue must hold before you back more capacity?",
+            "pin": "How much do you need to improve add-on revenue, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the original GPUs still run full?",
+            "pin": "What happens if you do nothing and engineers keep the old routing?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "Investors get our three-year margin model in February, and inference is the biggest line in it.",
+            "partial": "The board wants the margin model to show inference falling as a share of revenue every year.",
+            "verbatim": "I sign it. The board approves three years only if inference drops below eight percent of revenue by year three."
+          },
+          "metrics": {
+            "speaker": "CFO",
+            "setup": "Investors trust two numbers: gross margin and net revenue retention.",
+            "partial": "Gross margin is in my report. Net retention comes from customer success. Neither breaks out AI features.",
+            "verbatim": "Gross margin up two points and net revenue retention above one hundred and fifteen percent within a year."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Trust",
+            "setup": "The board will evaluate the plan on residency proof before cost.",
+            "partial": "Residency proof means every EU request logged to an EU region, every year. Cost means the rate falling with each generation.",
+            "verbatim": "A clean residency audit each year across every EU tenant. One request outside the EU and those tenants move back."
+          },
+          "champion": {
+            "speaker": "Head of AI Product",
+            "setup": "Every product team picks its own model and its own retries, and none of them sees the GPU bill.",
+            "partial": "I will sponsor a shared gateway and present it, but teams need proof it does not slow their feature.",
+            "verbatim": "Put the gateway in front of two features for a month and show latency unchanged and cost per request falling. Then I take it to the CFO."
+          },
+          "identify_pain": {
+            "speaker": "VP Infrastructure",
+            "setup": "Our last cost project faded because each team's AI spend stayed invisible to the team.",
+            "partial": "Nobody showed teams their own GPU bill, so nobody changed a model choice.",
+            "verbatim": "Without a bill per team, every feature drifts back to the largest model. Cost per team goes on the dashboard on day one."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the margin model for investors?",
+            "pin": "If inference has to fall as a share of revenue, which budget does this come out of?"
+          },
+          "metrics": {
+            "open": "Which number in gross margin or net retention do investors need to see move?",
+            "pin": "How will you measure it when AI features break out?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the plan on residency proof against cost?",
+            "pin": "What would rule us out at the residency audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to product teams that pick their own model?",
+            "pin": "How would you present it, so teams see the gateway does not slow them?"
+          },
+          "identify_pain": {
+            "open": "What does a cost project that faded cost you?",
+            "pin": "What happens if you do nothing and each team's AI spend is invisible?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "VP Infrastructure",
+            "setup": "GPU generations change every year, so three years of capacity has to move with them.",
+            "partial": "Year one is current GPUs. By year three we want the newest generation at the same price per request.",
+            "verbatim": "Upgrades to each new GPU generation within ninety days of release, with cost per thousand requests falling every year."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on GPU generations makes three years worth it?",
+            "pin": "How will you measure it as generations change?"
+          }
+        }
       }
     }
   }

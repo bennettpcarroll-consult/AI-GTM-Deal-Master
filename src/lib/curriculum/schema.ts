@@ -119,40 +119,10 @@ export const verticalSchema = z.object({
       })
     )
     .min(3),
-  signature_objections: z.array(nonEmpty).min(1),
-  buyer_reveals: z.object(buyerRevealsShape),
   /** The person who can kill the deal, shown on onboarding as "What you will face". */
-  veto_holder: z.object({ role: nonEmpty, reason: nonEmpty }),
-  /** Industry versions of the elite deal-room lines, so a law firm never hears a bank's question. */
-  talk_tracks: z.object(talkTracksShape),
-  /** Industry versions of a skill's buyer line or strong reply, used in deal-room beats. */
-  rep_overrides: z.record(skillIdSchema, z.object({ buyer_line: nonEmpty.optional(), strong: nonEmpty.optional() })).optional(),
-  /**
-   * Pillar-specific buyer lines and ladders, keyed by tier. A pillar that revisits a signal plays a new
-   * situation (Pillar 03 is post-land expansion), so no pillar replays another pillar's questions.
-   */
-  tier_overrides: z
-    .record(
-      z.enum(['2', '3', '4']),
-      z.object({
-        buyer_reveals: z.object(buyerRevealsShape).partial(),
-        talk_tracks: z.object(talkTracksShape).partial()
-      })
-    )
-    .optional()
+  veto_holder: z.object({ role: nonEmpty, reason: nonEmpty })
 });
 export type Vertical = z.infer<typeof verticalSchema>;
-
-/** The vertical as one pillar plays it: its tier overrides laid over the base lines. */
-export function verticalForTier(vertical: Vertical, tier: number): Vertical {
-  const override = vertical.tier_overrides?.[String(tier) as '2' | '3' | '4'];
-  if (!override) return vertical;
-  return {
-    ...vertical,
-    buyer_reveals: { ...vertical.buyer_reveals, ...override.buyer_reveals },
-    talk_tracks: { ...vertical.talk_tracks, ...override.talk_tracks }
-  };
-}
 
 export const signalDefinitionSchema = z.object({
   id: signalIdSchema,
@@ -319,6 +289,47 @@ export type SkillFamily = z.infer<typeof skillFamilySchema>;
 
 const revealLineSchema = z.object({ speaker: nonEmpty, partial: nonEmpty, verbatim: nonEmpty });
 
+const committeeSchema = z
+  .array(
+    z.object({
+      role: nonEmpty,
+      kpis: z.array(nonEmpty).min(1),
+      primary_fear: nonEmpty
+    })
+  )
+  .min(3);
+
+/**
+ * The deal one layer of the AI stack plays in one industry (Benney, 2026-11-29: every layer had the same
+ * customer conversation). A compute deal turns on capacity and commits, a data deal on data gravity and
+ * retrieval, so the buyers, their lines, the seller's elite questions and the objections live here, per path.
+ */
+export const pathDealSchema = z.object({
+  buying_committee: committeeSchema,
+  veto_holder: z.object({ role: nonEmpty, reason: nonEmpty }),
+  signature_objections: z.array(nonEmpty).min(2),
+  buyer_reveals: z.object(buyerRevealsShape),
+  /** The seller's elite lines for this deal, so a data deal never hears a compute question. */
+  talk_tracks: z.object(talkTracksShape),
+  /** This deal's version of a skill's buyer line or strong reply, used in deal-room beats. */
+  rep_overrides: z.record(skillIdSchema, z.object({ buyer_line: nonEmpty.optional(), strong: nonEmpty.optional() })).optional(),
+  /**
+   * Pillar-specific buyer lines and ladders, keyed by tier ("2"), or by tier and drill ("2.3") when two drills
+   * in one pillar play the same signal. A pillar that revisits a signal plays a new situation (Pillar 03 is
+   * post-land expansion), so no pillar or drill replays another one's questions.
+   */
+  tier_overrides: z
+    .record(
+      z.string().regex(/^[234](\.[123])?$/, 'Use a tier ("2") or a tier and drill ("2.3")'),
+      z.object({
+        buyer_reveals: z.object(buyerRevealsShape).partial(),
+        talk_tracks: z.object(talkTracksShape).partial()
+      })
+    )
+    .optional()
+});
+export type PathDeal = z.infer<typeof pathDealSchema>;
+
 export const scenarioSchema = z.object({
   id: z.string().regex(/^[a-z_]+__[a-z_]+$/),
   cluster_id: z.enum(CLUSTER_IDS),
@@ -331,9 +342,25 @@ export const scenarioSchema = z.object({
     growth: nonEmpty,
     seasonality: nonEmpty,
     reveals: z.object({ forecast: revealLineSchema, ramp: revealLineSchema })
-  })
+  }),
+  deal: pathDealSchema
 });
 export type Scenario = z.infer<typeof scenarioSchema>;
+
+/** The industry facts plus the deal this layer plays there, as one pillar plays it. Everything the room needs. */
+export type DealVertical = Omit<Vertical, 'buying_committee' | 'veto_holder'> & PathDeal;
+
+export function dealVertical(vertical: Vertical, scenario: Scenario, tier: number, drillIndex?: number): DealVertical {
+  const { deal } = scenario;
+  const pillar = deal.tier_overrides?.[String(tier)];
+  const drill = drillIndex === undefined ? undefined : deal.tier_overrides?.[`${tier}.${drillIndex + 1}`];
+  return {
+    ...vertical,
+    ...deal,
+    buyer_reveals: { ...deal.buyer_reveals, ...pillar?.buyer_reveals, ...drill?.buyer_reveals },
+    talk_tracks: { ...deal.talk_tracks, ...pillar?.talk_tracks, ...drill?.talk_tracks }
+  };
+}
 
 export const diagnosticSchema = z.object({
   id: nonEmpty,

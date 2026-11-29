@@ -1,4 +1,4 @@
-import { buildCurriculum, CurriculumError, type Curriculum } from '../src/lib/curriculum/load';
+import { buildCurriculum, CurriculumError, pathVertical, type Curriculum } from '../src/lib/curriculum/load';
 import { composeScenario, trajectoryId } from '../src/lib/composer';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../src/lib/curriculum/schema';
 import { loadFieldSignals, staleSignals } from '../src/lib/field-signals';
@@ -32,7 +32,7 @@ function main(): number {
         try {
           const boss = composeScenario({
             cluster: curriculum.clusters[clusterId],
-            vertical: curriculum.verticals[verticalId],
+            vertical: pathVertical(curriculum, clusterId, verticalId, tier),
             rubric,
             mode: 'boss'
           });
@@ -44,7 +44,7 @@ function main(): number {
           rubric.drills.forEach((_, drillIndex) => {
             composeScenario({
               cluster: curriculum.clusters[clusterId],
-              vertical: curriculum.verticals[verticalId],
+              vertical: pathVertical(curriculum, clusterId, verticalId, tier),
               rubric,
               mode: 'drill',
               drillIndex

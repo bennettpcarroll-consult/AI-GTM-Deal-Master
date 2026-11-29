@@ -2,7 +2,7 @@
   "id": "data_context__healthcare",
   "cluster_id": "data_context",
   "vertical_id": "healthcare",
-  "situation": "An academic health system wants a Data & Context platform to match patients to clinical trials from their records, paid in credits. Research teams need the data governed to the same standard as the chart.",
+  "situation": "An academic health system wants research coordinators to match patients to clinical trials by searching their records, including pathology and imaging notes. Notes load into the research warehouse weekly, and searches spike each quarter when new oncology trials open.",
   "workload": "clinical trial matching across patient records",
   "consumption_profile": {
     "unit": "credits",
@@ -11,14 +11,373 @@
     "seasonality": "it spikes each quarter when new oncology trials open",
     "reveals": {
       "forecast": {
-        "speaker": "CIO",
+        "speaker": "Chief Research Information Officer",
         "partial": "Research runs a lot of matching searches and the trial portfolio keeps growing. The exact count sits with the research institute.",
         "verbatim": "Roughly 60,000 trial-matching searches a month, growing about 30 percent a year, with spikes each quarter when new oncology trials open."
       },
       "ramp": {
-        "speaker": "CIO",
+        "speaker": "Chief Research Information Officer",
         "partial": "I am not prepaying credits for the research side until enrollment actually moves.",
         "verbatim": "We can commit half of that forecast in year one and run the rest on demand until enrollment numbers prove out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Director of Clinical Research",
+        "kpis": [
+          "Trials enrolled on time",
+          "Screening hours per enrollment"
+        ],
+        "primary_fear": "An oncology trial closes early because we could not find eligible patients."
+      },
+      {
+        "role": "Chief Research Information Officer",
+        "kpis": [
+          "Research data platform cost",
+          "Data sources in the warehouse"
+        ],
+        "primary_fear": "We build a second copy of the record that drifts from the warehouse."
+      },
+      {
+        "role": "IRB Chair",
+        "kpis": [
+          "Protocol deviations",
+          "Consent issues"
+        ],
+        "primary_fear": "A coordinator sees records of patients the protocol did not cover."
+      },
+      {
+        "role": "Oncology Service Line Chief",
+        "kpis": [
+          "Patients offered a trial",
+          "New patient referrals"
+        ],
+        "primary_fear": "Our patients go to a rival center for trials we also run."
+      }
+    ],
+    "veto_holder": {
+      "role": "IRB Chair",
+      "reason": "Search can only surface patients the approved protocol covers, and every match must show which part of the record made the patient eligible, or no coordinator uses it."
+    },
+    "signature_objections": [
+      "Half the eligibility criteria live in pathology notes, not structured fields. How do you read those?",
+      "Our research warehouse already holds the records. Why index them again?",
+      "When a new oncology trial opens, searches spike for a week. Do credits spike with them?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Director of Clinical Research",
+        "setup": "Every new trial is judged on how fast it enrolls its first patients.",
+        "partial": "Screening speed is the headline. But a match that fails screening on day two wastes a coordinator's afternoon.",
+        "verbatim": "First patient enrolled within thirty days of a trial opening, with eighty percent of matches passing coordinator screening."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Research Information Officer",
+        "setup": "Anything that indexes patient records for research runs through the research data budget, which I hold.",
+        "partial": "I sign platform spend up to a cap. Above it, the cancer center would co-fund, because its trials benefit most.",
+        "verbatim": "Up to four hundred thousand a year, I sign. Above that, the cancer center co-funds and the research dean signs."
+      },
+      "decision_criteria": {
+        "speaker": "IRB Chair",
+        "setup": "Before cost, I look at whether matches stay inside the protocol, then whether each match shows its evidence, then freshness.",
+        "partial": "Protocol scope is pass or fail. Evidence matters nearly as much, because coordinators must check eligibility against the source.",
+        "verbatim": "One match outside protocol scope in the test rules you out. After that, evidence linked to the note or lab, then how fresh the records are."
+      },
+      "decision_process": {
+        "speaker": "Chief Research Information Officer",
+        "setup": "If the test on last year's trials holds up, the cancer center will want it for the spring openings.",
+        "partial": "The IRB reviews protocol scope first. Then privacy, then the research committee.",
+        "verbatim": "The IRB clears scope on three trials, privacy signs off on access, then the research committee. About seven weeks."
+      },
+      "paper_process": {
+        "speaker": "IRB Chair",
+        "setup": "Any vendor that reads patient records for research needs privacy review and a business associate agreement, test included.",
+        "partial": "Privacy can start now. Research access must follow the minimum necessary rule, so the index shows only fields a protocol needs.",
+        "verbatim": "Five weeks for the agreement and field-level access rules. Start both with the test."
+      },
+      "identify_pain": {
+        "speaker": "Director of Clinical Research",
+        "setup": "Coordinators screen patients by reading charts one by one, starting from clinic lists.",
+        "partial": "Most of the criteria sit in pathology and imaging notes, so each chart takes forty minutes.",
+        "verbatim": "Last year four oncology trials closed early for low enrollment. Each one cost about three hundred thousand in startup work we never recovered."
+      },
+      "champion": {
+        "speaker": "Oncology Service Line Chief",
+        "setup": "The research committee will approve this, and the IRB will ask how we know matches stay in scope.",
+        "partial": "I would back it. I am less sure how to show the IRB that search never reaches outside a protocol.",
+        "verbatim": "A test on three closed trials showing every match, its evidence, and zero patients outside scope. With that, I take it to the research committee myself."
+      },
+      "competition": {
+        "speaker": "Chief Research Information Officer",
+        "setup": "Our EHR vendor has a cohort tool, and the research warehouse runs queries today.",
+        "partial": "Both see structured fields only. The criteria that matter sit in notes.",
+        "verbatim": "The EHR cohort tool plus warehouse queries is the benchmark. Beat it on criteria in notes, with evidence every coordinator can check."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on first enrollment do you need to hit, and by when?",
+        "pin": "How will you measure it, if a match fails screening on day two?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for indexing patient records from the research data budget, and up to what amount?",
+        "pin": "If the cancer center would co-fund, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare protocol scope, evidence and freshness?",
+        "pin": "What would rule us out on protocol scope, regardless of freshness?"
+      },
+      "decision_process": {
+        "open": "After the test on last year's trials, walk me through the approval path.",
+        "pin": "Once the IRB reviews protocol scope, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can legal start on patient records for research in parallel with the test?",
+        "pin": "How long will legal take on fields a protocol needs?"
+      },
+      "identify_pain": {
+        "open": "What does reading charts one by one cost you?",
+        "pin": "What happens if you do nothing and each chart takes forty minutes?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the research committee?",
+        "pin": "What would you need to take this to the IRB, so search never reaches outside a protocol?"
+      },
+      "competition": {
+        "open": "What happens if you keep the EHR cohort tool, or do nothing?",
+        "pin": "What are you comparing us against: the cohort tool, or warehouse queries?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw the cancer center opened twelve new oncology trials this year. What prompted the push?"
+      },
+      "commercial_insight": {
+        "strong": "Cancer centers like yours lose more to trials that close early than they spend on screening. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, forty minutes a chart to screen. After, a ranked list with evidence from the notes."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with oncology trials opening this spring. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is stale records, not coordinator time.",
+        "strong": "So the real cost is stale records, not coordinator time. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Oncology Service Line Chief",
+            "setup": "Research thinks the problem is coordinator time. I think it is that our records are a week stale when coordinators search them.",
+            "partial": "It is. The warehouse loads notes weekly, so a patient's new pathology result is invisible for days.",
+            "verbatim": "Patients get a new diagnosis, start standard treatment within the week, and are no longer eligible by the time we find them. That is about a third of our candidates."
+          },
+          "metrics": {
+            "speaker": "Chief Research Information Officer",
+            "setup": "If stale records are the real cost, I need a target the cancer center will recognise.",
+            "partial": "We could track how long a new pathology note takes to become searchable. Nobody measures it.",
+            "verbatim": "New pathology and lab results searchable within four hours, for every oncology patient, within two quarters."
+          },
+          "economic_buyer": {
+            "speaker": "Oncology Service Line Chief",
+            "setup": "The cancer center gains trial revenue, and research data pays for the index. How we split it needs agreeing.",
+            "partial": "If the cancer center captures the trial revenue, it should fund search credits for oncology. Research data funds the platform.",
+            "verbatim": "Research data funds the platform. The cancer center funds oncology credits from trial revenue, and the research dean approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "Director of Clinical Research",
+            "setup": "Each of us looks at a different thing: the IRB at scope, the warehouse team at freshness, my coordinators at evidence.",
+            "partial": "Scope is the gate. Past that, freshness and evidence pull apart.",
+            "verbatim": "Evidence breaks the tie. A match coordinators can verify in two minutes beats a fresher one they have to dig for."
+          },
+          "competition": {
+            "speaker": "Chief Research Information Officer",
+            "setup": "The alternative my team proposes is hiring abstractors to code key criteria into the warehouse.",
+            "partial": "It is possible. Abstractors cost money every month, and each new trial brings new criteria.",
+            "verbatim": "We would compare you against an abstraction team. Nobody has priced recoding criteria for every new trial."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when records are a week stale?",
+            "pin": "How much do you lose while a new pathology result is invisible for days?"
+          },
+          "metrics": {
+            "open": "What target on stale records would the cancer center need to see?",
+            "pin": "How will you measure it as notes become searchable?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve how the cancer center and research data split it?",
+            "pin": "If the cancer center should fund search credits, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on freshness and evidence?",
+            "pin": "How do you compare freshness against evidence?"
+          },
+          "competition": {
+            "open": "What is the alternative, hiring abstractors?",
+            "pin": "What are you comparing us against, if each new trial brings new criteria?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Director of Clinical Research",
+            "setup": "Some here say we can wait for the EHR vendor to add note search to its cohort tool.",
+            "partial": "Waiting means another round of spring trial openings screened by hand. Sponsors now pick sites on enrollment speed.",
+            "verbatim": "Two sponsors dropped us from site lists this year for slow enrollment. Another spring like the last and we lose a third."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait for note search in the cohort tool?",
+            "pin": "What happens if you do nothing before the spring openings?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "IRB Chair",
+            "setup": "The test used closed trials. Live recruitment means coordinators contact real patients, so the IRB reviews again.",
+            "partial": "We can start early. Contacting patients also needs their treating physician's agreement first, recorded with each match.",
+            "verbatim": "Four weeks to build physician approval into each match. Start now and the spring trials recruit with it."
+          },
+          "decision_process": {
+            "speaker": "Director of Clinical Research",
+            "setup": "Oncology trials run on search. Now cardiology and neurology want their trials matched.",
+            "partial": "Each specialty's criteria sit in different notes, so each needs its own scope test. Nobody has set the order.",
+            "verbatim": "A scope test per specialty, then the IRB, then the department research lead signs. About four weeks each, cardiology first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Research Information Officer",
+            "setup": "Cardiology and neurology on the same index means credits across three research budgets.",
+            "partial": "Oncology came through the cancer center. Cardiology and neurology each fund research from their own grants.",
+            "verbatim": "Each department funds credits from its own research budget. The research dean signs the platform agreement, and I set the allocation rules."
+          },
+          "competition": {
+            "speaker": "Chief Research Information Officer",
+            "setup": "With search live, the EHR vendor added note search to its cohort tool in a beta.",
+            "partial": "It is tempting. My team also wants an open-source search on a warehouse copy of the notes.",
+            "verbatim": "The EHR beta and an open-source build on warehouse notes. You win only on evidence and protocol scope at full volume."
+          },
+          "metrics": {
+            "speaker": "Oncology Service Line Chief",
+            "setup": "I will back more credits only if more of our patients get offered a trial.",
+            "partial": "Screening got faster. Next I want the share of eligible patients offered a trial to rise.",
+            "verbatim": "Share of eligible cancer patients offered a trial up from eight to fifteen percent across all three departments within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Director of Clinical Research",
+            "setup": "Credits flattened, and the dean asks why coordinators went back to clinic lists.",
+            "partial": "Physicians still refer patients they remember, and coordinators chase those first because the physician is waiting.",
+            "verbatim": "Remembered referrals come first and search results wait. We pay for credits and still miss the patients nobody remembers."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start on contacting real patients in parallel with live recruitment?",
+            "pin": "How long will legal take on the physician's agreement for each match?"
+          },
+          "decision_process": {
+            "open": "What are the steps from oncology trials to cardiology and neurology?",
+            "pin": "Once the scope test is done for a specialty, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for cardiology and neurology on the same index?",
+            "pin": "If cardiology and neurology fund research from grants, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the EHR beta, or do nothing?",
+            "pin": "What are you comparing us against: the beta, or an open-source build on the notes?"
+          },
+          "metrics": {
+            "open": "What target on patients offered a trial must hold before you back more credits?",
+            "pin": "How much do you need to improve the share offered a trial, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that coordinators went back to clinic lists?",
+            "pin": "What happens if you do nothing and coordinators chase remembered patients first?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Oncology Service Line Chief",
+            "setup": "The research dean takes a three-year research data plan to the board next month.",
+            "partial": "The board wants the abstraction contract ended in the same plan, not run beside search.",
+            "verbatim": "I sponsor it. The dean signs three years only with the abstraction contract ending in the same paper."
+          },
+          "metrics": {
+            "speaker": "Oncology Service Line Chief",
+            "setup": "The board trusts two numbers: trial enrollment and new patient referrals to the cancer center.",
+            "partial": "Enrollment is in the research report. Referrals come from the service line. Neither mentions search.",
+            "verbatim": "Trial enrollment up a third and new cancer referrals up eight percent within a year."
+          },
+          "decision_criteria": {
+            "speaker": "IRB Chair",
+            "setup": "The board will evaluate the plan on protocol integrity before cost.",
+            "partial": "Protocol integrity means no match outside scope, every year, through the warehouse move. Cost means credits staying predictable.",
+            "verbatim": "A clean scope audit each year on matches we pick. One patient surfaced outside a protocol and we stop."
+          },
+          "champion": {
+            "speaker": "Director of Clinical Research",
+            "setup": "Forty coordinators trust their clinic lists and their relationships with physicians.",
+            "partial": "I will sponsor it and present it, but I need proof that search finds patients the lists miss.",
+            "verbatim": "Eight coordinators on search for the spring openings, with patients found outside clinic lists on a dashboard. I take that to the board myself."
+          },
+          "identify_pain": {
+            "speaker": "Director of Clinical Research",
+            "setup": "Our last recruitment tool faded because physicians kept referring by hallway conversation.",
+            "partial": "Nobody asked physicians to check search before a referral, so the tool stayed a backup.",
+            "verbatim": "If referrals keep skipping search, we pay for credits and recruitment stays where it was. Search has to be the first step."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year research data plan?",
+            "pin": "If the abstraction contract is ended, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number in enrollment or referrals does the board need to see move?",
+            "pin": "How will you measure it with enrollment and referrals together?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the plan on protocol integrity against cost?",
+            "pin": "What would rule us out at the scope audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to forty coordinators without me there?",
+            "pin": "How would you present it, so search finds patients the lists miss?"
+          },
+          "identify_pain": {
+            "open": "What does a recruitment tool that faded cost you?",
+            "pin": "What happens if you do nothing and physicians keep referring by hallway conversation?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Research Information Officer",
+            "setup": "Over three years the health system moves to a new data warehouse, and trial criteria keep getting longer.",
+            "partial": "Year one is oncology on the old warehouse. By year three it is every specialty on the new one, with one index.",
+            "verbatim": "Every specialty searchable on the new warehouse by year three, with credits growing slower than trial count."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on the new warehouse makes three years worth it?",
+            "pin": "How will you measure it with one index?"
+          }
+        }
       }
     }
   }

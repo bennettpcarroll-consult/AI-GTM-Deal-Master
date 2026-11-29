@@ -2,7 +2,7 @@
   "id": "agentic_harness__software_tech",
   "cluster_id": "agentic_harness",
   "vertical_id": "software_tech",
-  "situation": "A public SaaS company runs AI agents in its product and needs an Agentic Harness to trace and evaluate them, paid in trace units. Staff engineers believe they could build this on open-source tools.",
+  "situation": "A public SaaS company runs AI agents in its product and tests every new model release on them, which spikes agent runs. Engineers can see that runs happened but not why answers got worse, and staff engineers believe they could build tracing on open-source tools.",
   "workload": "tracing and evaluation for production agents",
   "consumption_profile": {
     "unit": "trace units",
@@ -19,6 +19,365 @@
         "speaker": "VP Platform Engineering",
         "partial": "We will not commit to trace volume before we know which agents survive the next model upgrade.",
         "verbatim": "We can commit 45 percent of that forecast in year one and pay on demand above it while the agent roster settles."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "VP Platform Engineering",
+        "kpis": [
+          "Agent incidents",
+          "Time to find a regression"
+        ],
+        "primary_fear": "A model upgrade breaks tool calls for one customer segment and nobody sees it for a week."
+      },
+      {
+        "role": "Head of Applied AI",
+        "kpis": [
+          "Model upgrades shipped per quarter",
+          "Eval coverage"
+        ],
+        "primary_fear": "We stay on an old model for months because nobody trusts the evals."
+      },
+      {
+        "role": "CFO",
+        "kpis": [
+          "Gross margin",
+          "Tooling cost per agent run"
+        ],
+        "primary_fear": "Trace storage costs more than the agents."
+      },
+      {
+        "role": "Head of Trust",
+        "kpis": [
+          "Customer data in traces",
+          "Customer data requests"
+        ],
+        "primary_fear": "One customer's traces show up where another customer can see them."
+      }
+    ],
+    "veto_holder": {
+      "role": "VP Platform Engineering",
+      "reason": "No model upgrade reaches customers unless it passes evals built from real traces in every customer segment."
+    },
+    "signature_objections": [
+      "Our staff engineers can build this on open-source tracing in a quarter. Why pay?",
+      "Every model test spikes our agent runs tenfold. Does the bill spike with it?",
+      "Traces hold customer data under our customer agreements. Who can see them?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Applied AI",
+        "setup": "New models come out monthly, and we stay on old ones because nobody trusts our evals.",
+        "partial": "Upgrade speed is the headline. But an upgrade that breaks tool calls for one segment costs more than staying put.",
+        "verbatim": "Each new model evaluated on real traces in under a week, with zero tool-call regressions reaching customers."
+      },
+      "economic_buyer": {
+        "speaker": "VP Platform Engineering",
+        "setup": "Agent tooling comes out of the platform budget, which I run.",
+        "partial": "Seats are mine to sign. Trace volume sits in cost of revenue, so the CFO watches it against gross margin.",
+        "verbatim": "Up to four hundred thousand a year, I sign. Above that, the CFO co-signs, because trace volume moves gross margin."
+      },
+      "decision_criteria": {
+        "speaker": "Head of Applied AI",
+        "setup": "Before cost, I check that evals run on real traces from every customer segment, then how fast an upgrade can be judged, then trace cost per run.",
+        "partial": "Real-trace evals are pass or fail. Upgrade speed matters nearly as much, because every month on an old model costs us.",
+        "verbatim": "An eval that misses a regression our customers then find rules you out. After that, a full upgrade verdict inside a week, then cost per thousand runs."
+      },
+      "decision_process": {
+        "speaker": "VP Platform Engineering",
+        "setup": "If the pilot catches a real regression on the next model release, I want rollout approved fast.",
+        "partial": "Applied AI reviews the eval results first. Then trust on customer data, then procurement.",
+        "verbatim": "Applied AI signs the eval results, trust clears customer data in traces, then procurement. About five weeks."
+      },
+      "paper_process": {
+        "speaker": "Head of Trust",
+        "setup": "Any vendor storing traces with customer data goes through security review, pilot included.",
+        "partial": "Security can start now. Our customer agreements say how long their data may be kept outside our own systems.",
+        "verbatim": "Five weeks for security, if traces expire on each customer's schedule. Start it with the pilot."
+      },
+      "identify_pain": {
+        "speaker": "Head of Applied AI",
+        "setup": "We are two model generations behind, because the last upgrade broke tool calls for our largest segment.",
+        "partial": "It took nine days to find, from support tickets. Since then nobody wants to upgrade without proof.",
+        "verbatim": "Staying on the old model costs us about forty percent more per run than the current one, and competitors ship features it cannot do."
+      },
+      "champion": {
+        "speaker": "Head of Applied AI",
+        "setup": "The CTO will approve this, and will ask why the staff engineers cannot build it.",
+        "partial": "I want it. I am less sure how to show the CTO that a home-built stack would not have caught the last regression.",
+        "verbatim": "A replay of the broken upgrade on our own traces, showing the eval that would have stopped it. With that, I take it to the CTO myself."
+      },
+      "competition": {
+        "speaker": "VP Platform Engineering",
+        "setup": "Staff engineers want to build on open-source tracing, and our APM vendor sells an agent add-on.",
+        "partial": "Building is on the table, because the engineers like owning it. The APM add-on shows latency, not whether an answer got worse.",
+        "verbatim": "A home-built open-source stack is the benchmark. Beat it on evals from real traces and on what it costs us to run, engineers included."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on new models do you need to hit, and by when?",
+        "pin": "How will you measure it on tool calls in each segment?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for agent tooling from the platform budget, and up to what amount?",
+        "pin": "If trace volume sits in cost of revenue, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare real-trace evals, how fast an upgrade is judged, and trace cost?",
+        "pin": "What would rule us out on real-trace evals, regardless of cost?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot on the next model release, what happens on day one?",
+        "pin": "Once applied AI reviews the eval results, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can security start on customer data in traces in parallel with the pilot?",
+        "pin": "How long will legal take on data kept outside your own systems?"
+      },
+      "identify_pain": {
+        "open": "What does it cost you to be two model generations behind?",
+        "pin": "What happens if you do nothing and nobody wants to upgrade without proof?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case against the staff engineers building it?",
+        "pin": "What would you need to take this to the CTO, if a home-built stack would not have caught it?"
+      },
+      "competition": {
+        "open": "What happens if your staff engineers build it, or do nothing?",
+        "pin": "What are you comparing us against: a stack your engineers build, or the APM add-on?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw you shipped agents into three product lines this year. What prompted the push?"
+      },
+      "commercial_insight": {
+        "strong": "SaaS companies like yours lose more margin staying on old models than they spend on evals. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, nine days to find a broken upgrade. After, a verdict on real traces before it ships."
+      },
+      "answer_first": {
+        "strong": "My recommendation: gate the next model upgrade on the support agent first. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is upgrade fear, not uptime.",
+        "strong": "So the real cost is upgrade fear, not uptime. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Platform Engineering",
+            "setup": "The team thinks the problem is model quality. I think it is that prompts change daily and nobody knows which change broke what.",
+            "partial": "Right. Twelve teams ship prompt changes straight to production, and traces do not record the prompt version.",
+            "verbatim": "Last quarter we had eleven agent incidents, and seven took more than a day to trace to a prompt change."
+          },
+          "metrics": {
+            "speaker": "VP Platform Engineering",
+            "setup": "If untracked prompt changes are the real cost, I need a target the CTO will hold me to.",
+            "partial": "We could record the prompt version on every trace and gate changes on evals. Today a regression takes a day to find.",
+            "verbatim": "Every prompt change gated on evals and versioned in traces, with time to find a regression under an hour."
+          },
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "Product teams get faster upgrades, and platform pays for traces. Who funds trace volume needs approving.",
+            "partial": "If product teams drive the volume, they should fund trace units for their agents. Platform funds the seats.",
+            "verbatim": "Platform funds seats. Each product team funds its trace units, and I approve the split each quarter."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Trust",
+            "setup": "We each weigh this differently: applied AI on evals, platform on time to find regressions, my team on customer data.",
+            "partial": "Real-trace evals are the gate. Past that, time to find regressions and customer data handling pull apart.",
+            "verbatim": "Customer data breaks the tie for me. A vendor that keeps each customer's traces separate beats one that finds regressions slightly faster."
+          },
+          "competition": {
+            "speaker": "Head of Applied AI",
+            "setup": "The alternative my team prefers is a spreadsheet of golden prompts we run by hand before each upgrade.",
+            "partial": "It is possible. It covers forty cases, and our customers send millions of different requests.",
+            "verbatim": "We would compare you against forty golden prompts in a spreadsheet. Nobody has counted the regressions it missed."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when nobody knows which change broke what?",
+            "pin": "How much time do you lose when traces do not record the prompt version?"
+          },
+          "metrics": {
+            "open": "What target do you need on prompt changes for the CTO?",
+            "pin": "How much do you need to cut time to find a regression, and by when?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve who funds trace volume?",
+            "pin": "If product teams should fund trace units, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on regressions and customer data?",
+            "pin": "How do you compare time to find regressions against customer data handling?"
+          },
+          "competition": {
+            "open": "What is the alternative, a spreadsheet of golden prompts?",
+            "pin": "What are you comparing us against, if it covers forty cases?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "CFO",
+            "setup": "Some here say we can wait and stay on the current model until next year.",
+            "partial": "Waiting means paying forty percent more per run while competitors ship on newer models.",
+            "verbatim": "Agent runs are a fifth of our cost of revenue. Another year on the old model costs about three million in margin."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to stay on the current model until next year?",
+            "pin": "What happens if you do nothing while competitors ship on newer models?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Head of Trust",
+            "setup": "The pilot traced internal agents. Customer-facing agents put customer data in traces, so security reviews again.",
+            "partial": "We can start early. Some enterprise customers also want to see their own traces, so access has to be split by customer.",
+            "verbatim": "Four weeks to split trace access by customer. Start now and customer agents are traced next quarter."
+          },
+          "decision_process": {
+            "speaker": "Head of Applied AI",
+            "setup": "The support agent is traced and gated. Now the onboarding and analytics agents want the same.",
+            "partial": "Each agent calls different tools, so applied AI builds an eval set for each. Nobody has set the order.",
+            "verbatim": "An eval set per agent, then trust on data, then the product lead signs. About three weeks each, analytics first."
+          },
+          "economic_buyer": {
+            "speaker": "VP Platform Engineering",
+            "setup": "Onboarding and analytics on the same tracing is a bigger line than one agent.",
+            "partial": "The support agent came from my budget. Analytics is a paid add-on, so its product team wants its trace units charged there.",
+            "verbatim": "Each agent's product team funds its trace units. The CFO signs the platform contract, and I approve which agents run on it."
+          },
+          "competition": {
+            "speaker": "VP Platform Engineering",
+            "setup": "With tracing live, the APM vendor added agent evals to its renewal at no extra charge.",
+            "partial": "It is tempting. Staff engineers also want to move traces to an open-source store to cut cost.",
+            "verbatim": "APM evals in the renewal, and an open-source trace store. You win only on real-trace evals and cost at upgrade time."
+          },
+          "metrics": {
+            "speaker": "Head of Applied AI",
+            "setup": "I will not sign for more trace units until model upgrades speed up.",
+            "partial": "Regressions get caught now. Next I want upgrades shipped within weeks of a model release.",
+            "verbatim": "Each new model in production within three weeks of release, across all three agents, with no regression reaching customers."
+          },
+          "identify_pain": {
+            "speaker": "VP Platform Engineering",
+            "setup": "Trace volume flattened, and the CFO asks why analytics barely shows up.",
+            "partial": "The analytics team ships from a separate service that still logs to its own files.",
+            "verbatim": "When the analytics agent gives a wrong chart, we are back to log files. Analytics is our fastest-growing add-on."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start on customer-facing agents in parallel with the pilot?",
+            "pin": "How long will security take on access split by customer?"
+          },
+          "decision_process": {
+            "open": "What are the steps from the support agent to onboarding and analytics?",
+            "pin": "Once applied AI builds an eval set for each, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for onboarding and analytics on the same tracing?",
+            "pin": "If analytics trace units are charged to its product team, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take APM evals in the renewal, or do nothing?",
+            "pin": "What are you comparing us against: the renewal, or an open-source trace store?"
+          },
+          "metrics": {
+            "open": "What target on model upgrades must hold before you sign for more trace units?",
+            "pin": "How much do you need to improve upgrades shipped within weeks, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that analytics barely shows up?",
+            "pin": "What happens if you do nothing and analytics still logs to its own files?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "VP Platform Engineering",
+            "setup": "The CFO reviews three years of agent platform spend with next year's margin plan.",
+            "partial": "The CFO wants the home-built logging pipeline shut down in the same plan.",
+            "verbatim": "I bring it. Three years goes ahead only with a date to shut down the home-built pipeline."
+          },
+          "metrics": {
+            "speaker": "CFO",
+            "setup": "Gross margin and AI feature revenue are the two numbers the board reads first.",
+            "partial": "Margin is in my report. AI revenue comes from product. Neither ties to upgrades.",
+            "verbatim": "Gross margin up a point from cheaper models, and AI feature revenue up a third within a year."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Trust",
+            "setup": "The board will evaluate the contract on customer trust before cost.",
+            "partial": "Customer trust means every customer's traces kept separate, every year. Cost means trace units falling per run.",
+            "verbatim": "A clean customer data audit each year. One customer's traces visible to another and we terminate."
+          },
+          "champion": {
+            "speaker": "Head of Applied AI",
+            "setup": "Twelve product teams ship prompts their own way, and most have never written an eval.",
+            "partial": "I will sponsor an eval gate and present it, once releases with the gate ship as fast as releases without.",
+            "verbatim": "Two teams on the gate for a month, with regressions caught and release dates unchanged. Then I take it to the CTO."
+          },
+          "identify_pain": {
+            "speaker": "VP Platform Engineering",
+            "setup": "Our last platform tool faded because teams kept a quick path that skipped it for urgent fixes.",
+            "partial": "Nobody removed the quick path, so every urgent prompt change went around the gate.",
+            "verbatim": "Urgent changes are the ones that break things. If they skip the gate, we pay for evals that never see the risky releases."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the agent platform for three years?",
+            "pin": "Once the home-built pipeline is shut down, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "What target on gross margin would the board need to see?",
+            "pin": "How will you measure it per model upgrade?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the contract on customer trust against cost?",
+            "pin": "What would rule us out on separate traces?"
+          },
+          "champion": {
+            "open": "How would you make the case to teams that have never written an eval?",
+            "pin": "How would you present it, if most teams have never written an eval?"
+          },
+          "identify_pain": {
+            "open": "What does a platform tool that faded cost you?",
+            "pin": "What happens if you do nothing and nobody removes the quick path?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Applied AI",
+            "setup": "We will add agents every quarter and switch models several times over three years.",
+            "partial": "Year one is three agents. By year three it is every agent, with each model switch judged on real traces in days.",
+            "verbatim": "Every agent gated on real-trace evals by year three, with each model switch decided within five days."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on switching models makes three years worth it?",
+            "pin": "How will you measure it across every agent?"
+          }
+        }
       }
     }
   }

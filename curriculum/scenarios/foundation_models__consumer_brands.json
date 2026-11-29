@@ -2,7 +2,7 @@
   "id": "foundation_models__consumer_brands",
   "cluster_id": "foundation_models",
   "vertical_id": "consumer_brands",
-  "situation": "A Consumer Brands & Retail account is evaluating Foundation Models for product copy and campaign content. It would pay through a committed token budget. A brand failure can go viral in an afternoon, and seasonal spikes make variable costs swing sharply.",
+  "situation": "A beauty and household brand wants a frontier model to write product pages and campaign copy in fourteen markets. Every line has to sound like the brand and make only claims the claims team approved, and launch season doubles the volume.",
   "workload": "product copy and campaign content",
   "consumption_profile": {
     "unit": "tokens",
@@ -11,14 +11,373 @@
     "seasonality": "it peaks before spring and fall launches",
     "reveals": {
       "forecast": {
-        "speaker": "CMO",
+        "speaker": "Head of Content Operations",
         "partial": "Product copy and campaign content keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 80,000 product and campaign assets a month today, growing about 20 percent a year, and it peaks before spring and fall launches."
       },
       "ramp": {
-        "speaker": "CMO",
+        "speaker": "Head of Content Operations",
         "partial": "We will not sign a large commit on tokens before we see real usage.",
         "verbatim": "We can commit to 40 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Brand Director",
+        "kpis": [
+          "Brand voice score",
+          "Assets approved first time"
+        ],
+        "primary_fear": "Copy that sounds like every other brand ships on a hero product page."
+      },
+      {
+        "role": "Head of Content Operations",
+        "kpis": [
+          "Assets per week",
+          "Agency spend"
+        ],
+        "primary_fear": "Launches slip because copy waits in agency queues."
+      },
+      {
+        "role": "Product Claims Counsel",
+        "kpis": [
+          "Claims substantiation",
+          "Regulator inquiries"
+        ],
+        "primary_fear": "The model adds a clinical claim to a page and a regulator asks for the study."
+      },
+      {
+        "role": "Head of Marketing Technology",
+        "kpis": [
+          "Cost per asset",
+          "Tools in the content stack"
+        ],
+        "primary_fear": "A model update changes the brand voice the week before a launch."
+      }
+    ],
+    "veto_holder": {
+      "role": "Product Claims Counsel",
+      "reason": "No copy goes live with a product claim that is not on the approved claims list, word for word, in that market."
+    },
+    "signature_objections": [
+      "Our agency already writes in our voice. Why would a model do better?",
+      "If the model writes dermatologist tested on a product that was not, who answers to the regulator?",
+      "Launch season doubles our copy volume. Does the token bill double with it?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Content Operations",
+        "setup": "Before a launch, copy waiting in agency queues is what holds up the product pages.",
+        "partial": "Speed is the headline. But copy that fails brand review goes back to the queue anyway.",
+        "verbatim": "Product pages for a launch written in two days instead of three weeks, with ninety percent passing brand review first time."
+      },
+      "economic_buyer": {
+        "speaker": "Head of Marketing Technology",
+        "setup": "Model spend sits in the marketing technology budget, which I run.",
+        "partial": "I sign usage up to a cap. Anything that replaces agency fees is the CMO's call.",
+        "verbatim": "Up to three hundred thousand a year, I sign. Replacing agency spend needs the CMO, who holds the agency contract."
+      },
+      "decision_criteria": {
+        "speaker": "Product Claims Counsel",
+        "setup": "Before cost, I look at approved claims, then brand voice, then cost per asset.",
+        "partial": "Claims are pass or fail. Brand voice matters nearly as much, because the brand director rejects anything generic.",
+        "verbatim": "One unapproved claim on our test set of past launches rules you out. After that, brand voice scored by the brand team, then cost per asset."
+      },
+      "decision_process": {
+        "speaker": "Head of Marketing Technology",
+        "setup": "If the test set of past launches holds up, the content team will want it before spring.",
+        "partial": "Claims counsel reviews the test copy first. Then the brand director scores voice, then procurement.",
+        "verbatim": "Claims counsel clears the test set, the brand director signs voice, then procurement. About six weeks, live before the spring launch."
+      },
+      "paper_process": {
+        "speaker": "Product Claims Counsel",
+        "setup": "Any provider that sees unreleased products goes through legal, test set included.",
+        "partial": "Legal can start now. Unreleased launch details cannot be used to train anything, and we need that in writing.",
+        "verbatim": "Four weeks for written terms on unreleased products. Start them with the test set."
+      },
+      "identify_pain": {
+        "speaker": "Head of Content Operations",
+        "setup": "Every launch, copy for fourteen markets goes through the agency, then translation, then claims review.",
+        "partial": "Each step adds a week. Product pages go live after the launch campaign has started.",
+        "verbatim": "Last spring the hero serum launched with pages missing in six markets for nine days. About two million in launch sales went to retailers' own pages."
+      },
+      "champion": {
+        "speaker": "Brand Director",
+        "setup": "The CMO will approve this, and will ask whether a model can sound like us in Japanese.",
+        "partial": "I would back it. I am less sure how to show the CMO the voice holds in every market.",
+        "verbatim": "Side-by-side copy on our last three launches in five markets, scored blind by my team. With that, I take it to the CMO myself."
+      },
+      "competition": {
+        "speaker": "Head of Marketing Technology",
+        "setup": "Our agency writes the copy today, and our marketing suite has added its own generator.",
+        "partial": "Building a model is out. The agency is the default because it knows the voice.",
+        "verbatim": "The agency on its retainer is the benchmark. Beat it on voice and approved claims, at a cost per asset that undercuts the retainer."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on launch copy do you need to hit, and by when?",
+        "pin": "How much do you need to cut copy that goes back to the queue?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for model spend from the marketing technology budget, and up to what amount?",
+        "pin": "If this replaces agency fees, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare models on approved claims, brand voice and cost per asset?",
+        "pin": "What would rule us out on claims, regardless of cost per asset?"
+      },
+      "decision_process": {
+        "open": "Walk me through the review process once the test set holds up.",
+        "pin": "Once claims counsel reviews the test copy, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can legal start on unreleased products in parallel with the test set?",
+        "pin": "How long will legal take on terms in writing for launch details?"
+      },
+      "identify_pain": {
+        "open": "What does copy going through the agency, translation and claims review cost you?",
+        "pin": "What happens if you do nothing and pages go live after the campaign starts?"
+      },
+      "champion": {
+        "open": "How would you make the case to the CMO without me there?",
+        "pin": "What would you need to take this to the CMO, so the voice holds in every market?"
+      },
+      "competition": {
+        "open": "What happens if you keep the agency, or do nothing?",
+        "pin": "What are you comparing us against: the agency, or the suite's generator?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw the brand moved to same-day launches in every market this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Brands like yours lose more launch sales to late pages than they spend on agencies. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, three weeks to launch copy in fourteen markets. After, two days, with every claim from your approved list."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with hero product pages for the fall launch. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is claims review, not writing speed.",
+        "strong": "So the real cost is claims review, not writing speed. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Brand Director",
+            "setup": "My team blames the agency for slow copy. I think the problem is that claims review rejects most first drafts.",
+            "partial": "It does. Writers guess at what claims are allowed, and counsel sends them back.",
+            "verbatim": "Sixty percent of first drafts come back from claims review. Each round costs a week, and launches slip."
+          },
+          "metrics": {
+            "speaker": "Product Claims Counsel",
+            "setup": "If rejected drafts are the real cost, I need a target the brand team will recognise.",
+            "partial": "We could track how many drafts pass claims review first time. Nobody measures it.",
+            "verbatim": "Ninety-five percent of drafts passing claims review first time within two launches, from forty today."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Content Operations",
+            "setup": "Content operations saves agency fees, but marketing technology pays for tokens. Somebody has to approve who funds what.",
+            "partial": "If content operations captures the agency savings, it should fund tokens. Marketing technology funds the platform.",
+            "verbatim": "Marketing technology funds the platform. Content operations funds tokens from the agency line, and the CMO approves the move."
+          },
+          "decision_criteria": {
+            "speaker": "Brand Director",
+            "setup": "Each of us has a different test: counsel on claims, my team on voice, marketing technology on cost.",
+            "partial": "Claims are the gate. Past that, voice and cost pull apart.",
+            "verbatim": "Voice breaks the tie. A model that sounds like us beats a cheaper one that sounds like a catalogue."
+          },
+          "competition": {
+            "speaker": "Head of Marketing Technology",
+            "setup": "The alternative my team likes is an open-weight model tuned on our own copy, hosted in our cloud.",
+            "partial": "It is possible. Tuning needs ten thousand approved pages, and the model has to be retuned every season.",
+            "verbatim": "We would compare you against that tuned model. Nobody has costed retuning it every season."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when claims review rejects most first drafts?",
+            "pin": "How much time do writers lose guessing at what claims are allowed?"
+          },
+          "metrics": {
+            "open": "What target on rejected drafts would the brand team need to see?",
+            "pin": "How will you measure it when drafts pass first time?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve who funds what?",
+            "pin": "If content operations funds tokens from agency savings, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on voice and cost?",
+            "pin": "How do you compare models past the claims gate?"
+          },
+          "competition": {
+            "open": "What is the alternative, an open-weight model tuned on your own copy?",
+            "pin": "What are you comparing us against, if it needs retuning each season?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Brand Director",
+            "setup": "Some here say we can wait, because the agency contract runs another year.",
+            "partial": "Another year on the agency means two more launches with pages late in some markets.",
+            "verbatim": "Our main rival now launches in every market on the same day. Two more late launches and retailers give them the shelf space."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait another year on the agency?",
+            "pin": "What happens if you do nothing for two more launches?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Product Claims Counsel",
+            "setup": "The test set used past launches. Live launches mean unreleased formulas in prompts, so legal reviews it again.",
+            "partial": "We can start early. Some markets also need claims checked against local law, not just our list.",
+            "verbatim": "Five weeks to load local claims rules for the fourteen markets, run alongside the review. Start now and the fall launch uses it."
+          },
+          "decision_process": {
+            "speaker": "Head of Content Operations",
+            "setup": "Product pages run on the model. Now social and retail partner copy want the same.",
+            "partial": "Each channel has its own claims limits, so counsel retests each. Nobody has set the order.",
+            "verbatim": "A claims retest per channel, then the brand director on voice, then the channel head signs. About three weeks each, retail partners first."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Marketing Technology",
+            "setup": "Social and retail partner copy on the same model is a bigger token line than product pages.",
+            "partial": "Product pages came from my budget. Social and retail partners each want their own token allocation.",
+            "verbatim": "Each channel funds its own tokens. The CMO signs the model agreement, and I approve allocations."
+          },
+          "competition": {
+            "speaker": "Head of Marketing Technology",
+            "setup": "With copy live, the agency offered its own AI-assisted rate at half its retainer.",
+            "partial": "Half the retainer is real money. Marketing technology also wants a small model for basic product pages.",
+            "verbatim": "The agency's AI rate at half the retainer, and a small model for basic pages. You win only on hero products, where voice and claims matter."
+          },
+          "metrics": {
+            "speaker": "Brand Director",
+            "setup": "I will back more tokens only if conversion moves, not just shipping speed.",
+            "partial": "Pages go live on time now. Next I want to see conversion on the pages the model wrote.",
+            "verbatim": "Conversion on model-written product pages up three percent across all channels within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Head of Content Operations",
+            "setup": "Token spend flattened, and the CMO asks why regional teams stopped using it.",
+            "partial": "Regional teams still send local copy to their own agencies out of habit. So half the markets never moved.",
+            "verbatim": "Six markets still pay local agencies for copy we already generate. We pay for tokens and keep the agency bills."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start on unreleased formulas in parallel with live launches?",
+            "pin": "How long will legal take on local law for each market?"
+          },
+          "decision_process": {
+            "open": "What are the steps from product pages to social and retail partner copy?",
+            "pin": "After each claims retest, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for social and retail partner copy on the same model?",
+            "pin": "If social and retail partners each get a token allocation, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the agency's AI rate, or do nothing?",
+            "pin": "What are you comparing us against: the agency's rate, or a small model for basic pages?"
+          },
+          "metrics": {
+            "open": "What target on conversion must hold before you back more tokens?",
+            "pin": "How much do you need to improve conversion on pages the model wrote, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that regional teams stopped using it?",
+            "pin": "What happens if you do nothing and regional teams keep their own agencies?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Head of Marketing Technology",
+            "setup": "The CMO takes the three-year model agreement to the executive team next week, and I am writing the paper.",
+            "partial": "The executive team wants the agency retainer cut in the same paper, not run alongside.",
+            "verbatim": "I write it. The CMO signs three years only if the agency retainer shrinks by half in the same paper."
+          },
+          "metrics": {
+            "speaker": "Brand Director",
+            "setup": "The executive team trusts two numbers: launch revenue in the first ninety days and brand health scores.",
+            "partial": "Launch revenue is in the commercial report. Brand health comes from the quarterly tracker. Nobody connects either to copy.",
+            "verbatim": "First-ninety-day launch revenue up five percent and brand health flat or better across every market."
+          },
+          "decision_criteria": {
+            "speaker": "Product Claims Counsel",
+            "setup": "The executive team will evaluate the agreement on claims safety before cost.",
+            "partial": "Claims safety means no unapproved claim, in any market, through every model version. Cost means tokens tracking volume.",
+            "verbatim": "A clean claims audit each year across all fourteen markets. One unapproved claim live and we terminate."
+          },
+          "champion": {
+            "speaker": "Brand Director",
+            "setup": "Forty regional marketers write their own copy today and trust their own ear for the voice.",
+            "partial": "I will sponsor the change and present it, but I need proof regional teams approve the copy too.",
+            "verbatim": "Ten regional marketers using it in week one, with approval rates per market on a dashboard. I take that to the CMO myself."
+          },
+          "identify_pain": {
+            "speaker": "Head of Content Operations",
+            "setup": "Our last content tool died because regional teams kept their agency briefs going in parallel.",
+            "partial": "Nobody cancelled the regional agency contracts, so the tool was always optional.",
+            "verbatim": "If regional agencies keep their contracts, we pay twice and the voice splits by market. The contracts end with the rollout."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year model agreement?",
+            "pin": "If the retainer is cut, which budget does this come out of?"
+          },
+          "metrics": {
+            "open": "Which number in launch revenue or brand health does the executive team need to see move?",
+            "pin": "How will you measure it against the quarterly tracker?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the agreement on claims safety against cost?",
+            "pin": "What would rule us out at the claims audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to forty regional marketers without me there?",
+            "pin": "How would you present it, so regional teams approve the copy too?"
+          },
+          "identify_pain": {
+            "open": "What does a content tool that died cost you?",
+            "pin": "What happens if you do nothing and nobody cancels the regional agency contracts?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Marketing Technology",
+            "setup": "Models change every few months, and each change can shift the voice. Three years means several changes.",
+            "partial": "Year one is product pages. By year three every new model version has to keep our voice before it touches a page.",
+            "verbatim": "Every new model version scored on five hundred approved pages before it ships, with voice scores no lower than today."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on the voice has to hold through each model change?",
+            "pin": "How will you measure it before a version touches a page?"
+          }
+        }
       }
     }
   }

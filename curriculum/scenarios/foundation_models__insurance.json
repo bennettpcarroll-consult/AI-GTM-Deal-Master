@@ -2,7 +2,7 @@
   "id": "foundation_models__insurance",
   "cluster_id": "foundation_models",
   "vertical_id": "insurance",
-  "situation": "An Insurance (Underwriting & Claims) account is evaluating Foundation Models for underwriting submission summaries. It would pay through a committed token budget. Combined-ratio pressure makes every change look expensive, and every denial must be explainable to a regulator.",
+  "situation": "A commercial insurer wants a frontier model to summarize broker submissions, from schedules of values to loss runs, before underwriters quote. Submissions run to hundreds of pages, so the deal turns on extraction accuracy, long-document cost and which model version underwriters can rely on.",
   "workload": "underwriting submission summaries",
   "consumption_profile": {
     "unit": "tokens",
@@ -11,14 +11,373 @@
     "seasonality": "it peaks before January renewals",
     "reveals": {
       "forecast": {
-        "speaker": "Chief Underwriting Officer",
+        "speaker": "Head of Underwriting Operations",
         "partial": "Underwriting submission summaries keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 30,000 broker submissions a month today, growing about 12 percent a year, and it peaks before January renewals."
       },
       "ramp": {
-        "speaker": "Chief Underwriting Officer",
+        "speaker": "Head of Underwriting Operations",
         "partial": "We will not sign a large commit on tokens before we see real usage.",
         "verbatim": "We can commit to 40 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Underwriting Officer",
+        "kpis": [
+          "Quote turnaround",
+          "Hit ratio on quoted risks"
+        ],
+        "primary_fear": "A summary misstates an exposure and we bind a risk at the wrong price."
+      },
+      {
+        "role": "Head of Underwriting Operations",
+        "kpis": [
+          "Submissions triaged per day",
+          "Underwriter hours per quote"
+        ],
+        "primary_fear": "Underwriters double-check every summary and the hours never come back."
+      },
+      {
+        "role": "Head of AI",
+        "kpis": [
+          "Cost per submission",
+          "Model versions in use"
+        ],
+        "primary_fear": "We tune prompts for one model and the next version breaks them."
+      },
+      {
+        "role": "Chief Actuary",
+        "kpis": [
+          "Pricing adequacy",
+          "Model documentation"
+        ],
+        "primary_fear": "Summaries feed pricing without documentation an actuary can defend."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Underwriting Officer",
+      "reason": "No summary reaches an underwriter unless every exposure figure ties back to the broker's own schedule."
+    },
+    "signature_objections": [
+      "A three-hundred-page submission costs real money in tokens. Why would we pay that on risks we decline?",
+      "If the model drops a location from a schedule of values and we bind it, who carries that?",
+      "Your next model version will read submissions differently. Who pays to retest our prompts?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Underwriting Officer",
+        "setup": "Brokers go with whoever quotes first. Quote turnaround is how my team gets judged.",
+        "partial": "Turnaround is the headline. But a fast quote on a misread schedule is worse than a slow one.",
+        "verbatim": "Quotes out in two days instead of six, with every total insured value matching the broker schedule on our test set."
+      },
+      "economic_buyer": {
+        "speaker": "Head of AI",
+        "setup": "Model spend runs through the AI budget I hold, across every line of business.",
+        "partial": "I sign token budgets up to a cap. A commitment above it needs underwriting to co-fund.",
+        "verbatim": "Up to eight hundred thousand a year, I sign. Above that, the Chief Underwriting Officer co-funds and the CFO has the final say."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Underwriting Officer",
+        "setup": "We will score models on three things: extraction accuracy on schedules, cost per submission, and how they handle long documents.",
+        "partial": "Extraction accuracy is pass or fail. Cost and long documents we weigh together, because long submissions drive the cost.",
+        "verbatim": "Any missed location or wrong insured value on our test set rules you out. After that, cost per submission, then speed on long documents."
+      },
+      "decision_process": {
+        "speaker": "Head of AI",
+        "setup": "If the test set holds up, I want this in front of the underwriting committee quickly.",
+        "partial": "The committee checks accuracy by line of business. Then actuarial and procurement, in some order.",
+        "verbatim": "After the test set: the underwriting committee by line, then actuarial documentation, then procurement. About nine weeks."
+      },
+      "paper_process": {
+        "speaker": "Head of AI",
+        "setup": "Procurement and legal review any model provider that sees broker data, even on a test set.",
+        "partial": "Procurement can start now. Legal wants written terms that broker submissions are not used for training and are deleted after processing.",
+        "verbatim": "Five weeks for legal on the broker-data terms. Start them with the test set and you can be live for January renewals."
+      },
+      "identify_pain": {
+        "speaker": "Head of Underwriting Operations",
+        "setup": "Underwriters spend most of their week reading submissions instead of pricing risks.",
+        "partial": "Hours are easy to count. What hurts is the submissions we never get to, because brokers place them elsewhere.",
+        "verbatim": "We decline to quote about a third of submissions for lack of time. Some of those are exactly the risks we want."
+      },
+      "champion": {
+        "speaker": "Head of Underwriting Operations",
+        "setup": "The underwriting committee will have to approve this, and they are protective of underwriter judgment.",
+        "partial": "I would back it. I am less sure how to show the committee the model never drops a location.",
+        "verbatim": "Results on two hundred past submissions, with every location traced to the schedule. With that, I will take it to the committee myself."
+      },
+      "competition": {
+        "speaker": "Head of AI",
+        "setup": "I should say: our cloud provider offers other models in its marketplace, and our policy platform vendor has an ingestion tool.",
+        "partial": "Building our own is out. The ingestion tool is cheap because it comes with the policy platform.",
+        "verbatim": "The policy platform's ingestion tool is the benchmark on price. Beat it on extraction from messy loss runs, or it wins by default."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on quote turnaround do you need to hit, and by when?",
+        "pin": "How will you measure it, if a misread schedule is worse than a slow quote?"
+      },
+      "economic_buyer": {
+        "open": "Who signs model spend from the AI budget, and up to what amount?",
+        "pin": "Above that cap, whose budget does this come from if underwriting has to co-fund?"
+      },
+      "decision_criteria": {
+        "open": "How will you score models on extraction accuracy, cost per submission and long documents?",
+        "pin": "What would rule us out on schedules, regardless of cost?"
+      },
+      "decision_process": {
+        "open": "What happens on day one with the underwriting committee after the test set?",
+        "pin": "Once the committee has checked accuracy by line, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can procurement start reviewing now, in parallel with the test set?",
+        "pin": "How long will legal take on the broker-data terms?"
+      },
+      "identify_pain": {
+        "open": "What does reading submissions cost your underwriters each week?",
+        "pin": "What happens if you do nothing and a third of submissions go unquoted?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case for summaries to the underwriting committee?",
+        "pin": "What would you need to take this to the committee, if the model must never drop a location?"
+      },
+      "competition": {
+        "open": "What happens if you use the ingestion tool, or do nothing?",
+        "pin": "What are you comparing us against: the ingestion tool, or the marketplace models?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I read that underwriting operations moved under the Chief Underwriting Officer this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Insurers like yours lose more business to slow broker follow-up than to price. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, six days to quote a submission. After, two, proven at an insurer your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with property schedules, where extraction is checkable. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is missed locations, not slow reading.",
+        "strong": "So the real cost is missed locations, not slow reading. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "My team thinks reading is the slow part. I think the slow part is chasing brokers for missing information.",
+            "partial": "It is. Half of submissions arrive incomplete, and underwriters wait days for the broker to send the rest.",
+            "verbatim": "Half our submissions need a second round with the broker. Each one adds three days, and most lost quotes die in that wait."
+          },
+          "metrics": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "If incomplete submissions are the real cost, I need a target the brokers will notice.",
+            "partial": "We could track how fast we tell a broker what is missing. Nobody measures that today.",
+            "verbatim": "Every incomplete submission flagged back to the broker within four hours, from about two days today."
+          },
+          "economic_buyer": {
+            "speaker": "Head of AI",
+            "setup": "Underwriting gets the hours back and I pay for the tokens. That split needs agreeing.",
+            "partial": "If underwriting captures the time, underwriting should fund part of the tokens. My cap covers the platform.",
+            "verbatim": "I fund the platform and the first tranche of tokens. Underwriting funds usage above that, and the CFO approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Actuary",
+            "setup": "Each reviewer looks at this differently: underwriting wants speed, I want documentation, AI wants cost.",
+            "partial": "Documentation is pass or fail for pricing. Between models that pass, speed and cost pull apart.",
+            "verbatim": "Documentation breaks the tie. A model whose output we can trace into pricing beats a cheaper one we cannot."
+          },
+          "competition": {
+            "speaker": "Head of AI",
+            "setup": "The alternative my team likes is extraction rules on our own document tools.",
+            "partial": "Rules work on clean forms. Brokers send everything from spreadsheets to scanned faxes, and rules break.",
+            "verbatim": "We would compare you against extraction rules plus manual review. Nobody has costed maintaining rules for every broker format."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does chasing brokers for missing information cost you?",
+            "pin": "How much time do underwriters lose waiting on a broker?"
+          },
+          "metrics": {
+            "open": "What target on incomplete submissions do you need to hit?",
+            "pin": "How much do you need to cut the time to tell a broker what is missing?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve that split on the tokens?",
+            "pin": "Which budget does this come from above your platform cap?"
+          },
+          "decision_criteria": {
+            "open": "How do you compare models on speed, documentation and cost?",
+            "pin": "Between models that pass on documentation, which criterion breaks the tie?"
+          },
+          "competition": {
+            "open": "What is the alternative if you build extraction rules on your own tools?",
+            "pin": "What else is on your list, beyond extraction rules?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Underwriting Operations",
+            "setup": "Some here say we can wait, because underwriters still get the important submissions done.",
+            "partial": "They get them done late. Brokers have started sending their best risks to carriers that quote faster.",
+            "verbatim": "Our hit ratio on new business fell from twenty-two to sixteen percent in a year. Another year like that and the brokers stop sending us first looks."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait on important submissions?",
+            "pin": "What happens if you do nothing while brokers send their best risks to faster carriers?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Head of AI",
+            "setup": "The test set used closed submissions. Live submissions mean current broker data, so legal reopens the terms.",
+            "partial": "We can start early. Live use also needs EU processing for our London market business.",
+            "verbatim": "Six weeks, with EU processing agreed first. Start now and London quotes on it before January renewals."
+          },
+          "decision_process": {
+            "speaker": "Head of Underwriting Operations",
+            "setup": "Property submissions are live. Now casualty and marine want the same for their own submissions.",
+            "partial": "Each line has different documents, so each needs its own test set and committee review. Nobody has set the order.",
+            "verbatim": "A test set per line, then the underwriting committee, then the line head signs. About four weeks each, casualty first."
+          },
+          "economic_buyer": {
+            "speaker": "Head of AI",
+            "setup": "Casualty and marine on the same model means an enterprise agreement, not a single-line pilot.",
+            "partial": "Property came from my budget. Casualty and marine would each want their own token allocation.",
+            "verbatim": "Each line funds its own tokens. The CFO signs the enterprise agreement, and I approve the allocation by line."
+          },
+          "competition": {
+            "speaker": "Head of AI",
+            "setup": "Now that it works, a rival model in our cloud marketplace is quoting half your token rate.",
+            "partial": "Half is tempting. My team also wants to route short submissions to a smaller model.",
+            "verbatim": "The rival at half your rate, and a smaller model for the short ones. You win only on long, messy submissions."
+          },
+          "metrics": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "I will commit more tokens only if live quotes show it, not the test set.",
+            "partial": "Turnaround came down on property. Now I want to see it in hit ratio on new business.",
+            "verbatim": "Hit ratio on new business back above twenty percent across all three lines within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Head of Underwriting Operations",
+            "setup": "Token spend has flattened, and finance is asking why underwriters stopped using it.",
+            "partial": "Underwriters use it for property schedules but still read loss runs themselves. So the hours stalled.",
+            "verbatim": "Loss runs are where the hours are, and underwriters still read them page by page. We pay for tokens and keep the reading time."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start now on live submissions, in parallel with the test set?",
+            "pin": "How long does legal need once EU processing is in scope?"
+          },
+          "decision_process": {
+            "open": "What are the steps from property to casualty and marine?",
+            "pin": "Who else reviews each line after its test set?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign an enterprise agreement for casualty and marine?",
+            "pin": "Which budget does this come from if each line has its own token allocation?"
+          },
+          "competition": {
+            "open": "Would you move to the rival model, or do nothing?",
+            "pin": "What are you comparing us against: the rival model, or a router for short submissions?"
+          },
+          "metrics": {
+            "open": "What number on live quotes must hold before you back more tokens?",
+            "pin": "How much do you need to improve hit ratio on new business, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does the stalled usage cost you?",
+            "pin": "What happens if you do nothing and underwriters still read loss runs themselves?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "You have five minutes before the executive committee reviews our model agreement.",
+            "partial": "The committee wants underwriting results tied to the agreement, not just token cost.",
+            "verbatim": "I sponsor it. The CFO approves the agreement at the executive committee only if hit ratio is in the business case."
+          },
+          "metrics": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "The committee trusts the underwriting scorecard. Hit ratio and loss ratio, nothing else.",
+            "partial": "Hit ratio is on the scorecard. So is loss ratio. Nobody has linked either to the model.",
+            "verbatim": "Hit ratio up four points with loss ratio flat or better, every quarter for a year."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Actuary",
+            "setup": "The board will evaluate a three-year model agreement on documentation before cost.",
+            "partial": "Documentation means every version change is documented before pricing uses it. Cost means the rate follows the market.",
+            "verbatim": "Sixty days' notice before any version change, with a documented retest. Miss that once and we rebid."
+          },
+          "champion": {
+            "speaker": "Head of Underwriting Operations",
+            "setup": "Getting two hundred underwriters to trust a summary over their own reading is a change program.",
+            "partial": "I will sponsor it, but I need to present proof that summaries save time without missing anything.",
+            "verbatim": "Twenty underwriters live in week one, with time per quote on a dashboard. I will present that to the executive committee myself."
+          },
+          "identify_pain": {
+            "speaker": "Head of Underwriting Operations",
+            "setup": "Our last document tool failed because underwriters kept printing submissions to read.",
+            "partial": "We allowed it, so the old habit never went away.",
+            "verbatim": "If underwriters keep reading everything themselves, we pay for tokens and save nothing. That is the failure I cannot repeat."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will approve the model agreement at the executive committee?",
+            "pin": "Whose budget does this come from if underwriting results carry the case?"
+          },
+          "metrics": {
+            "open": "Which number on the underwriting scorecard does the committee need to see move?",
+            "pin": "How will you measure it against loss ratio?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the agreement on documentation against cost?",
+            "pin": "What would rule us out once versions start changing?"
+          },
+          "champion": {
+            "open": "How would you make the case to your underwriters without me there?",
+            "pin": "How would you present it to the committee in time per quote?"
+          },
+          "identify_pain": {
+            "open": "What does a tool that failed like that cost you?",
+            "pin": "What happens if you do nothing and underwriters keep printing submissions?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of AI",
+            "setup": "Token prices fall every year, so the committee will ask why we commit for three.",
+            "partial": "Year one is turnaround. By year three it has to be a falling rate and new versions we can adopt without retesting everything.",
+            "verbatim": "A token rate that drops with your list price, and every new version validated on our test set within sixty days."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number in year three makes a three-year token commitment worth it?",
+            "pin": "How will you measure it as new model versions come out?"
+          }
+        }
       }
     }
   }

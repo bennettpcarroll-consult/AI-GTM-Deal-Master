@@ -73,6 +73,8 @@ import {
   skillFamilySchema,
   rubricSchema,
   verticalSchema,
+  dealVertical,
+  type DealVertical,
   type Arc,
   type Cluster,
   type FailureMode,
@@ -344,8 +346,8 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   else diagnosticPack.items.forEach((item, index) => requireSkill(item.skill_id, `diagnostic item ${index + 1}`));
 
   if (!roomPack) issues.push('missing room.json');
-  for (const id of VERTICAL_IDS) {
-    for (const skillId of Object.keys(verticals[id]?.rep_overrides ?? {})) requireSkill(skillId, `vertical ${id} rep_overrides`);
+  for (const scenario of Object.values(scenarios)) {
+    for (const skillId of Object.keys(scenario.deal.rep_overrides ?? {})) requireSkill(skillId, `scenario ${scenario.id} rep_overrides`);
   }
 
   const failureIds = new Set((failurePack ?? []).map((mode) => mode.id));
@@ -424,6 +426,11 @@ export function signalDefinitions(curriculum: Curriculum): SignalDefinition[] {
   const signals = curriculum.frameworks.meddpicc?.signals;
   if (!signals) throw new Error('The meddpicc framework has no signal definitions');
   return signals;
+}
+
+/** The industry plus the deal this layer plays in it, as one pillar plays it. */
+export function pathVertical(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, tier: number, drillIndex?: number): DealVertical {
+  return dealVertical(curriculum.verticals[verticalId], scenarioFor(curriculum, clusterId, verticalId), tier, drillIndex);
 }
 
 export function scenarioFor(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId): Scenario {

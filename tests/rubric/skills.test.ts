@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildCurriculum, CurriculumError, CURRICULUM_SOURCES, loadCurriculum, scenarioFor, signalDefinitions } from '../../src/lib/curriculum/load';
+import { buildCurriculum, CurriculumError, CURRICULUM_SOURCES, loadCurriculum, pathVertical, scenarioFor, signalDefinitions } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, SIGNAL_IDS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { composeScenario } from '../../src/lib/composer';
 import { sendLearnerMessage, startSimulation, type SimContext } from '../../src/lib/simulator';
@@ -24,7 +24,7 @@ const curriculum = loadCurriculum();
 
 function consumptionContext(tier: 1 | 2 | 3 | 4, mode: 'drill' | 'boss', drillIndex = 0) {
   const cluster = curriculum.clusters.data_context;
-  const vertical = curriculum.verticals.insurance;
+  const vertical = pathVertical(curriculum, 'data_context', 'insurance', tier);
   const rubric = curriculum.rubrics[tier];
   const payload = composeScenario({ cluster, vertical, rubric, mode, drillIndex });
   const ctx: SimContext = {

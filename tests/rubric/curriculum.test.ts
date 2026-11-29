@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildCurriculum, CurriculumError, CURRICULUM_SOURCES, loadCurriculum } from '../../src/lib/curriculum/load';
+import { buildCurriculum, CurriculumError, CURRICULUM_SOURCES, loadCurriculum, pathVertical } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { composeScenario, interleave, trajectoryId } from '../../src/lib/composer';
 
@@ -23,7 +23,7 @@ describe('curriculum packs', () => {
           const rubric = curriculum.rubrics[tier];
           const boss = composeScenario({
             cluster: curriculum.clusters[clusterId],
-            vertical: curriculum.verticals[verticalId],
+            vertical: pathVertical(curriculum, clusterId, verticalId, tier),
             rubric,
             mode: 'boss'
           });
@@ -34,7 +34,7 @@ describe('curriculum packs', () => {
           rubric.drills.forEach((drill, drillIndex) => {
             const payload = composeScenario({
               cluster: curriculum.clusters[clusterId],
-              vertical: curriculum.verticals[verticalId],
+              vertical: pathVertical(curriculum, clusterId, verticalId, tier),
               rubric,
               mode: 'drill',
               drillIndex
@@ -52,7 +52,7 @@ describe('curriculum packs', () => {
   it('is deterministic for the same inputs', () => {
     const input = {
       cluster: curriculum.clusters.vertical_agents,
-      vertical: curriculum.verticals.consumer_brands,
+      vertical: pathVertical(curriculum, 'vertical_agents', 'consumer_brands', 2),
       rubric: curriculum.rubrics[2],
       mode: 'boss' as const
     };

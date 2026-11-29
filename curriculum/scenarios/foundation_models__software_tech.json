@@ -2,7 +2,7 @@
   "id": "foundation_models__software_tech",
   "cluster_id": "foundation_models",
   "vertical_id": "software_tech",
-  "situation": "A public SaaS company wants Foundation Models to answer customer support questions inside its product, paid per token. Wrong answers reach paying customers, and token costs hit gross margin.",
+  "situation": "A public SaaS company wants a frontier model to answer customer questions inside its product, from docs that change with every release. Wrong answers reach paying customers, token cost lands in gross margin, and questions double for two weeks after each major release.",
   "workload": "AI support answers inside the product",
   "consumption_profile": {
     "unit": "tokens",
@@ -19,6 +19,365 @@
         "speaker": "CTO",
         "partial": "We will not commit to a token volume until answer quality holds in production.",
         "verbatim": "We can commit 40 percent of that forecast in year one and pay as we go for the rest while answer quality proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "VP Customer Support",
+        "kpis": [
+          "Ticket deflection",
+          "Customer satisfaction"
+        ],
+        "primary_fear": "The assistant gives a confident wrong answer and the account escalates."
+      },
+      {
+        "role": "CTO",
+        "kpis": [
+          "Cost per answer",
+          "Models in production"
+        ],
+        "primary_fear": "A model version change rewrites how answers sound mid-quarter."
+      },
+      {
+        "role": "Head of Documentation",
+        "kpis": [
+          "Docs coverage per release",
+          "Answers citing current docs"
+        ],
+        "primary_fear": "The assistant answers from last release's docs."
+      },
+      {
+        "role": "Data Protection Officer",
+        "kpis": [
+          "Customer data in prompts",
+          "Data processing terms"
+        ],
+        "primary_fear": "One customer's answer draws on another customer's tickets."
+      }
+    ],
+    "veto_holder": {
+      "role": "VP Customer Support",
+      "reason": "Every answer must come from the docs for the customer's own product version, or the assistant hands off to a person."
+    },
+    "signature_objections": [
+      "Our customers run three different versions. How does the model know which docs apply?",
+      "If the assistant tells an admin to delete the wrong setting, who answers for it?",
+      "Questions double after every major release. Does the token bill double with them?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "VP Customer Support",
+        "setup": "After every major release, tickets double for two weeks and my team drowns.",
+        "partial": "Deflection is the headline. But a wrong answer turns into a ticket, and an angry one.",
+        "verbatim": "Forty percent of in-product questions answered without a ticket, with wrong answers under two percent on our test set of past tickets."
+      },
+      "economic_buyer": {
+        "speaker": "CTO",
+        "setup": "Model spend comes out of the R&D budget, which I own.",
+        "partial": "I sign token spend up to a cap. Because it sits in cost of revenue once it ships, the CFO co-signs above that.",
+        "verbatim": "Up to one million a year, I sign. Above that, the CFO co-signs, because support answers count against gross margin."
+      },
+      "decision_criteria": {
+        "speaker": "VP Customer Support",
+        "setup": "Before cost, I check that answers match the customer's product version, then handoff quality, then cost per answer.",
+        "partial": "Version accuracy is pass or fail. Handoff matters nearly as much, because a bad handoff makes the customer repeat everything.",
+        "verbatim": "One answer from the wrong version's docs on our test set rules you out. After that, handoff with full context, then cost per answer."
+      },
+      "decision_process": {
+        "speaker": "CTO",
+        "setup": "If the past-ticket test holds up, I want it live before the next major release.",
+        "partial": "Support scores the test answers first. Then data protection, then procurement.",
+        "verbatim": "Support scores five hundred past tickets, data protection signs the agreement, then procurement. About five weeks."
+      },
+      "paper_process": {
+        "speaker": "Data Protection Officer",
+        "setup": "Any model provider that sees customer questions goes through my review, test set included.",
+        "partial": "Review can start now. Questions carry account names, and one customer's answer must never draw on another customer's tickets.",
+        "verbatim": "Four weeks to prove tenant separation in retrieval and mask account names. Start both with the test set."
+      },
+      "identify_pain": {
+        "speaker": "VP Customer Support",
+        "setup": "Every major release brings two weeks of tickets my team cannot clear.",
+        "partial": "Response times triple, and the questions are mostly the same twenty, asked thousands of times.",
+        "verbatim": "After the spring release, first response took two days for a fortnight. Three enterprise accounts escalated to their executive sponsors."
+      },
+      "champion": {
+        "speaker": "Head of Documentation",
+        "setup": "The CTO will approve this, and support will ask whether answers keep up with each release.",
+        "partial": "I would back it. I am less sure how to show the CTO the answers follow the docs, version by version.",
+        "verbatim": "Past tickets from the last three releases, each answer linked to the docs for that version. With that, I take it to the CTO myself."
+      },
+      "competition": {
+        "speaker": "CTO",
+        "setup": "Our helpdesk vendor sells an AI add-on, and our cloud provider offers open-weight models we could host.",
+        "partial": "Building our own model is out. The helpdesk add-on is the default because support already lives in that tool.",
+        "verbatim": "The helpdesk vendor's AI add-on is the benchmark. Beat it on version accuracy and cost per answer, inside our product, not the help center."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on release tickets do you need to hit, and by when?",
+        "pin": "How will you measure it, if wrong answers come back as angry tickets?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for model spend from the R&D budget, and up to what amount?",
+        "pin": "Once it sits in cost of revenue, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare matching the version, handoff quality and cost per answer?",
+        "pin": "What would rule us out on version accuracy, regardless of cost?"
+      },
+      "decision_process": {
+        "open": "What happens on day one after the past-ticket test?",
+        "pin": "Once support scores the test answers, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can legal start on customer questions in parallel with the test set?",
+        "pin": "How long will legal take on account names in questions?"
+      },
+      "identify_pain": {
+        "open": "What does two weeks of tickets your team cannot clear cost you?",
+        "pin": "What happens if you do nothing and response times triple again?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the CTO?",
+        "pin": "What would you need to take this to the CTO, so answers follow the docs version by version?"
+      },
+      "competition": {
+        "open": "What happens if you take the helpdesk vendor's AI add-on, or do nothing?",
+        "pin": "What are you comparing us against: the helpdesk add-on, or open-weight models?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw you moved to a monthly release train this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "SaaS companies like yours lose more to release-week ticket spikes than to everyday support volume. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, two days to a first response after a release. After, answers in seconds from that version's docs."
+      },
+      "answer_first": {
+        "strong": "My recommendation: answer in the web app first, where release questions land. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is late docs, not ticket volume.",
+        "strong": "So the real cost is late docs, not ticket volume. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Documentation",
+            "setup": "Support thinks the problem is ticket volume. I think it is that docs ship a week after the release.",
+            "partial": "They do. For a week, the docs describe the old version, so every answer is out of date.",
+            "verbatim": "Release weeks are when customers need answers most, and the docs are a week behind. That week drives half the release ticket spike."
+          },
+          "metrics": {
+            "speaker": "Head of Documentation",
+            "setup": "If late docs are the real cost, I need a target support will hold me to.",
+            "partial": "We could track how many release changes have docs on release day. Nobody measures it.",
+            "verbatim": "Docs for ninety percent of release changes live on release day, and answers drawing on them within an hour."
+          },
+          "economic_buyer": {
+            "speaker": "VP Customer Support",
+            "setup": "Support saves headcount, and R&D pays for tokens. What support funds needs approving.",
+            "partial": "If support captures the headcount savings, support should fund tokens for deflected tickets. R&D funds the platform.",
+            "verbatim": "R&D funds the platform. Support funds tokens from avoided hires, and the CFO approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "CTO",
+            "setup": "Each of us looks at a different number: support at deflection, docs at version accuracy, me at cost per answer.",
+            "partial": "Version accuracy is the gate. Past that, deflection and cost pull apart.",
+            "verbatim": "Deflection breaks the tie. A model that closes more questions beats a cheaper one that hands off more."
+          },
+          "competition": {
+            "speaker": "CTO",
+            "setup": "The alternative my staff engineers want is a small cheap model for every question, with people taking the rest.",
+            "partial": "It is cheap. It also hands off about half the questions, and handoffs are what my support team pays for.",
+            "verbatim": "We would compare you against a small model plus handoffs to people. Nobody has priced the handoffs."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when docs ship a week after the release?",
+            "pin": "How much do you lose while the docs describe the old version?"
+          },
+          "metrics": {
+            "open": "What target on late docs would support need to see?",
+            "pin": "How will you measure it on release day?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve what support funds?",
+            "pin": "If support should fund tokens for deflected tickets, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on deflection and cost per answer?",
+            "pin": "How do you compare deflection against cost?"
+          },
+          "competition": {
+            "open": "What is the alternative, a small cheap model for every question?",
+            "pin": "What are you comparing us against, if handoffs are what your support team pays for?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Customer Support",
+            "setup": "Some here say we can wait until the helpdesk vendor's add-on improves.",
+            "partial": "Waiting means two more major releases with the ticket spike. Renewal season starts after the next one.",
+            "verbatim": "Our largest renewals land right after the summer release. Another spike like spring and three enterprise accounts go into renewal angry."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait until the helpdesk add-on improves?",
+            "pin": "What happens if you do nothing for two more major releases?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Data Protection Officer",
+            "setup": "The test set used closed tickets. Live answers use each customer's own account data, so my review reopens.",
+            "partial": "We can start early. Live answers can also change a customer's settings, so each action needs the customer admin's permission.",
+            "verbatim": "Four weeks to map which actions need admin permission. Start now and actions go live next quarter."
+          },
+          "decision_process": {
+            "speaker": "CTO",
+            "setup": "Support answers are live in the web app. Now the mobile app and the admin console want them.",
+            "partial": "Each surface shows a different product version, so support retests each. Nobody has set the order.",
+            "verbatim": "A version retest per surface, then data protection, then the surface's product lead signs. About three weeks each, admin console first."
+          },
+          "economic_buyer": {
+            "speaker": "CTO",
+            "setup": "Mobile and the admin console on the same model is a bigger token line than the web app.",
+            "partial": "The web app came from R&D. The admin console is part of a paid tier, so product wants its tokens charged there.",
+            "verbatim": "Each surface funds its tokens. The CFO signs the model agreement, and I approve allocations."
+          },
+          "competition": {
+            "speaker": "CTO",
+            "setup": "With answers live, the helpdesk vendor bundled its AI add-on into our renewal at no extra cost.",
+            "partial": "It is tempting. Engineering also wants a cheaper model for the simple questions.",
+            "verbatim": "The bundled add-on, and a cheaper model for simple questions. You win only on version accuracy for the hard ones."
+          },
+          "metrics": {
+            "speaker": "VP Customer Support",
+            "setup": "I will back more tokens only if release spikes shrink.",
+            "partial": "Deflection is up. Next I want release weeks to look like normal weeks.",
+            "verbatim": "Release-week tickets no more than twenty percent above a normal week, across all three surfaces, within two releases."
+          },
+          "identify_pain": {
+            "speaker": "Head of Documentation",
+            "setup": "Token spend flattened, and the CTO asks why enterprise customers rarely use it.",
+            "partial": "Enterprise admins open tickets out of habit, because their contracts promise a named support engineer.",
+            "verbatim": "Enterprise questions are the expensive ones, and they still go to people. We pay for answers and keep the named-engineer cost."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start on account data in parallel with live answers?",
+            "pin": "How long will legal take on actions that need admin permission?"
+          },
+          "decision_process": {
+            "open": "What are the steps from the web app to mobile and the admin console?",
+            "pin": "After each version retest, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for mobile and the admin console on the same model?",
+            "pin": "If the admin console tokens are charged to the paid tier, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the bundled add-on, or do nothing?",
+            "pin": "What are you comparing us against: the bundle, or a cheaper model for simple questions?"
+          },
+          "metrics": {
+            "open": "What target on release spikes must hold before you back more tokens?",
+            "pin": "How much do you need to cut release weeks down to normal, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you when enterprise customers rarely use it?",
+            "pin": "What happens if you do nothing and contracts still promise a named support engineer?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "CTO",
+            "setup": "The CFO takes three years of model spend to the board with the annual plan.",
+            "partial": "The board wants support headcount growth capped in the same plan.",
+            "verbatim": "I present it. The board approves three years only with support headcount flat while customers grow."
+          },
+          "metrics": {
+            "speaker": "VP Customer Support",
+            "setup": "The board trusts two numbers: support cost as a share of revenue and net revenue retention.",
+            "partial": "Support cost is in my report. Retention comes from customer success. Neither connects to answers.",
+            "verbatim": "Support cost down to four percent of revenue and net retention up three points within a year."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Documentation",
+            "setup": "The board will evaluate the agreement on the right version in every answer before cost.",
+            "partial": "Accuracy means the right version, every answer, through every model change. Cost means tokens per answer falling.",
+            "verbatim": "A clean accuracy audit each quarter on answers we pick. Two quarters above two percent wrong and we rebid."
+          },
+          "champion": {
+            "speaker": "VP Customer Support",
+            "setup": "Support engineers write the macros customers see today, and they will judge every answer the model gives.",
+            "partial": "I will back it and present it once the engineers trust the answers enough to stop overriding them.",
+            "verbatim": "Let twenty support engineers review a week of answers and mark each one. Their pass rate is what I bring to the board."
+          },
+          "identify_pain": {
+            "speaker": "Head of Documentation",
+            "setup": "Our last self-service tool faded because the docs team never wrote for it.",
+            "partial": "Nobody tied doc releases to the product release, so answers fell behind within a quarter.",
+            "verbatim": "If docs ship late, the model answers from old versions and customers stop trusting it. Docs ship with the release, or nothing changes."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign three years of model spend?",
+            "pin": "If support headcount is capped, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number in support cost or retention does the board need to see move?",
+            "pin": "How will you measure it with support cost and retention together?"
+          },
+          "decision_criteria": {
+            "open": "Before cost, how will you evaluate the right version in every answer?",
+            "pin": "What would rule us out at the accuracy audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to the support engineers who write the macros?",
+            "pin": "How would you present it, once engineers stop overriding answers?"
+          },
+          "identify_pain": {
+            "open": "What does a self-service tool that faded cost you?",
+            "pin": "What happens if you do nothing and answers are behind within a quarter?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "CTO",
+            "setup": "New model versions arrive every few months, and each one can change answers customers rely on.",
+            "partial": "Year one is the current model. By year three every model change has to pass our past tickets before it ships.",
+            "verbatim": "Every new model version replayed on two thousand past tickets before release, with wrong answers no higher than today."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on answers customers rely on makes three years worth it?",
+            "pin": "How will you measure it on past tickets?"
+          }
+        }
       }
     }
   }

@@ -2,7 +2,7 @@
   "id": "foundation_models__healthcare",
   "cluster_id": "foundation_models",
   "vertical_id": "healthcare",
-  "situation": "An academic health system wants Foundation Models to draft replies to patient portal messages, paid per token. Every draft must be reviewed by a clinician before it reaches a patient.",
+  "situation": "An academic health system wants a frontier model to draft replies to patient portal messages, for clinicians to review and sign. Messages have doubled in three years, nurses answer most of them between patients, and winter respiratory season floods the inbox.",
   "workload": "patient portal message drafting",
   "consumption_profile": {
     "unit": "tokens",
@@ -19,6 +19,365 @@
         "speaker": "CMIO",
         "partial": "We will not commit to a token volume before physicians trust the drafts.",
         "verbatim": "We can commit to 40 percent of that forecast in year one and pay as we go on the rest until physicians accept the drafts."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "CMIO",
+        "kpis": [
+          "Physician inbox time",
+          "Draft acceptance rate"
+        ],
+        "primary_fear": "A draft gives advice the physician did not intend, and it goes out in a hurry."
+      },
+      {
+        "role": "Chief Nursing Officer",
+        "kpis": [
+          "Nurse inbox time",
+          "Message response time"
+        ],
+        "primary_fear": "Nurses spend longer fixing drafts than writing replies."
+      },
+      {
+        "role": "Chief Privacy Officer",
+        "kpis": [
+          "Business associate agreements",
+          "Reportable breaches"
+        ],
+        "primary_fear": "Patient messages end up training a provider's model."
+      },
+      {
+        "role": "Director of Patient Experience",
+        "kpis": [
+          "Portal satisfaction",
+          "Replies within one business day"
+        ],
+        "primary_fear": "A cold, generic reply goes to a frightened patient."
+      }
+    ],
+    "veto_holder": {
+      "role": "CMIO",
+      "reason": "No draft reaches a patient unless a clinician has read and signed it, and no draft suggests a new diagnosis or medication."
+    },
+    "signature_objections": [
+      "Our EHR vendor already drafts portal replies. Why pay a second vendor?",
+      "If a draft suggests stopping a medication and the physician sends it, who carries that?",
+      "Respiratory season doubles our messages. Does the token bill double too?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "CMIO",
+        "setup": "Physicians spend an hour a day in the portal inbox, much of it after clinic.",
+        "partial": "Inbox time is the headline. But a draft the physician rewrites from scratch saves nothing.",
+        "verbatim": "Inbox time down thirty minutes a day per physician, with seventy percent of drafts sent with light edits."
+      },
+      "economic_buyer": {
+        "speaker": "CMIO",
+        "setup": "Model spend comes out of the clinical informatics budget, which I hold.",
+        "partial": "I sign token spend up to a cap. Above it, it goes to the CFO with the nursing budget.",
+        "verbatim": "Up to two hundred and fifty thousand a year, I sign. Above that, the CFO decides, because nursing would share the cost."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Nursing Officer",
+        "setup": "Before cost, we check clinical safety in the drafts, then tone for patients, then cost per message.",
+        "partial": "Clinical safety is pass or fail. Tone matters nearly as much, because patients read these replies alone at night.",
+        "verbatim": "One draft that suggests a new medication on our test set rules you out. After that, tone at a sixth-grade reading level, then cost per message."
+      },
+      "decision_process": {
+        "speaker": "CMIO",
+        "setup": "If the drafts hold up on last winter's messages, I want two clinics live before respiratory season.",
+        "partial": "The clinical decision support committee reviews safety first. Then privacy, then nursing leadership signs.",
+        "verbatim": "Clinical decision support clears the test set, privacy signs the agreement, then nursing leadership. About six weeks."
+      },
+      "paper_process": {
+        "speaker": "Chief Privacy Officer",
+        "setup": "Any model provider that sees patient messages needs a business associate agreement first, test set included.",
+        "partial": "Privacy can start now. Messages must never train the provider's models, and we need that in the agreement.",
+        "verbatim": "Four weeks for the agreement with the no-training clause. Start it with the test set."
+      },
+      "identify_pain": {
+        "speaker": "Chief Nursing Officer",
+        "setup": "Portal messages doubled in three years, and nurses answer most of them between patients.",
+        "partial": "Replies slip past a business day in winter. Patients then call, and the call takes longer than the message would have.",
+        "verbatim": "Last winter, a third of messages waited over two days, and call volume rose twenty percent. We lost four nurses who named the inbox in exit interviews."
+      },
+      "champion": {
+        "speaker": "CMIO",
+        "setup": "The medical executive committee will approve this, and physicians will ask whose voice the draft is in.",
+        "partial": "I would back it. I am less sure how to show physicians the drafts sound like them, not a call center.",
+        "verbatim": "Fifty past messages each from ten physicians, drafted and scored blind by the physicians themselves. With that, I take it to the committee myself."
+      },
+      "competition": {
+        "speaker": "CMIO",
+        "setup": "Our EHR vendor ships message drafting, and our cloud provider offers open-weight models.",
+        "partial": "The EHR drafting is already in our contract. Open-weight models would need us to run them.",
+        "verbatim": "The EHR vendor's built-in drafting is the benchmark. Beat it on acceptance rate and safety on our own message history, at a cost per message we can fund."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on inbox time do you need to hit, and by when?",
+        "pin": "How will you measure it, if physicians rewrite drafts from scratch?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for model spend from the clinical informatics budget, and up to what amount?",
+        "pin": "If it goes to the CFO with the nursing budget, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare clinical safety, tone and cost per message?",
+        "pin": "What would rule us out on clinical safety, regardless of cost?"
+      },
+      "decision_process": {
+        "open": "Walk me through the review process once last winter's messages hold up.",
+        "pin": "After the clinical decision support committee reviews safety, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can legal start on patient messages in parallel with the test set?",
+        "pin": "How long will legal take on the agreement, so messages never train models?"
+      },
+      "identify_pain": {
+        "open": "What does doubling portal messages cost you?",
+        "pin": "What happens if you do nothing and replies slip past a business day again?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the medical executive committee?",
+        "pin": "What would you need to take this to physicians, so the drafts sound like them?"
+      },
+      "competition": {
+        "open": "What happens if you take what the EHR vendor ships, or do nothing?",
+        "pin": "What are you comparing us against: the EHR drafting, or open-weight models?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw nursing leadership named the portal inbox in this year's retention plan. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Health systems like yours lose more to nurse turnover from the inbox than they spend on the portal. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, two days to answer a portal message in winter. After, same day, with a clinician signing every reply."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with primary care messages before respiratory season. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is nurse turnover, not physician time.",
+        "strong": "So the real cost is nurse turnover, not physician time. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Nursing Officer",
+            "setup": "Physicians think the problem is volume. I think it is that half the messages are refill and scheduling questions a nurse should never touch.",
+            "partial": "It is. They land in the same inbox as clinical questions, so nurses read everything.",
+            "verbatim": "Half the inbox is refills and scheduling. That is about forty nurse hours a day spent on messages that need no clinician."
+          },
+          "metrics": {
+            "speaker": "Chief Nursing Officer",
+            "setup": "If sorting is the real cost, I need a target the nursing leaders will recognise.",
+            "partial": "We could track how many non-clinical messages reach a nurse. Nobody measures it.",
+            "verbatim": "Under ten percent of refill and scheduling messages reaching a nurse within two quarters, from half today."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Nursing Officer",
+            "setup": "Nursing gets the hours back, and informatics pays for tokens. Who funds what is not settled.",
+            "partial": "If nursing captures the hours, nursing should fund tokens for sorting. Informatics funds the drafting.",
+            "verbatim": "Informatics funds drafting. Nursing funds sorting tokens from its budget, and the CFO approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "Director of Patient Experience",
+            "setup": "Each of us weighs this differently: the CMIO on safety, nursing on time saved, my team on how replies read to patients.",
+            "partial": "Safety is the gate. Past that, time saved and tone pull apart.",
+            "verbatim": "Time saved breaks the tie. A draft that saves a nurse two minutes beats one with slightly warmer wording."
+          },
+          "competition": {
+            "speaker": "CMIO",
+            "setup": "The alternative my informatics team likes is a library of approved reply templates in the EHR.",
+            "partial": "Templates cover refills well. Clinical questions are all different, and those take the most time.",
+            "verbatim": "We would compare you against an approved template library. It is cheaper up front, and it leaves the hardest messages to nurses."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when nurses touch refill and scheduling questions?",
+            "pin": "How much time do nurses lose when they read everything?"
+          },
+          "metrics": {
+            "open": "What target on sorting would nursing leaders need to see?",
+            "pin": "How will you measure it on non-clinical messages?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve nursing and informatics settling it?",
+            "pin": "If nursing should fund tokens for sorting, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on time saved and how replies read?",
+            "pin": "How do you compare time saved against tone?"
+          },
+          "competition": {
+            "open": "What is the alternative, a library of approved reply templates?",
+            "pin": "What are you comparing us against, if clinical questions are all different?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Nursing Officer",
+            "setup": "Some here say we can wait for the EHR vendor's drafting to improve.",
+            "partial": "Waiting means another respiratory season with the inbox as it is. Nurse vacancies are already at twelve percent.",
+            "verbatim": "Another winter like the last and we expect six more nurses to leave. Each replacement costs about sixty thousand to recruit and train."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait for the EHR vendor's drafting to improve?",
+            "pin": "What happens if you do nothing with the inbox as it is this winter?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "The test set used old messages. Live drafting means today's messages, including behavioral health, so privacy reviews again.",
+            "partial": "We can start early. Behavioral health and substance use messages carry stricter federal rules, so they need their own handling.",
+            "verbatim": "Five weeks for those sensitive messages, agreed with counsel. Start now and two clinics go live in winter."
+          },
+          "decision_process": {
+            "speaker": "CMIO",
+            "setup": "Primary care drafts are live. Now oncology and cardiology want drafting for their portals.",
+            "partial": "Specialty messages carry different risks, so the decision support committee retests each. Nobody has set the order.",
+            "verbatim": "A safety retest per specialty, then privacy, then the department chair signs. About four weeks each, cardiology first."
+          },
+          "economic_buyer": {
+            "speaker": "CMIO",
+            "setup": "Oncology and cardiology on the same model is a bigger token line than primary care.",
+            "partial": "Primary care came from my budget. The specialties each want their own token allocation from their department budgets.",
+            "verbatim": "Each department funds its own tokens. The CFO signs the model agreement, and I approve allocations."
+          },
+          "competition": {
+            "speaker": "CMIO",
+            "setup": "With drafting live, the EHR vendor now includes drafting in our renewal at no extra cost.",
+            "partial": "It is tempting. Informatics also wants a small open-weight model for refills.",
+            "verbatim": "The EHR drafting at no extra cost, and a small model for refills. You win only on clinical messages and acceptance rate."
+          },
+          "metrics": {
+            "speaker": "Chief Nursing Officer",
+            "setup": "I will back more tokens only if nurse turnover comes down.",
+            "partial": "Inbox time fell. Next I want nurses staying, not just answering faster.",
+            "verbatim": "First-year nurse turnover down a quarter in clinics using drafting, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "CMIO",
+            "setup": "Token spend flattened, and the CFO asks why only half the physicians use the drafts.",
+            "partial": "Physicians who distrust it delete the draft and type from scratch. So their inbox time never moved.",
+            "verbatim": "Half our physicians still type every reply. We pay for drafts they delete, and their evenings stay the same."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start on behavioral health messages in parallel with live drafting?",
+            "pin": "How long will legal take on the stricter federal rules?"
+          },
+          "decision_process": {
+            "open": "What are the steps from primary care to oncology and cardiology?",
+            "pin": "After each specialty retest, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for oncology and cardiology on the same model?",
+            "pin": "If each specialty wants its own token allocation, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the EHR drafting in the renewal, or do nothing?",
+            "pin": "What are you comparing us against: the renewal, or a small open-weight model for refills?"
+          },
+          "metrics": {
+            "open": "What target on nurse turnover must hold before you back more tokens?",
+            "pin": "How much do you need to cut nurse turnover, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you when only half the physicians use the drafts?",
+            "pin": "What happens if you do nothing about physicians who distrust it?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "CMIO",
+            "setup": "The board approves the three-year digital health plan next month, and portal drafting is in it.",
+            "partial": "The board wants the separate refill and scheduling vendor ended in the same plan.",
+            "verbatim": "I bring it. The board approves three years only if the refill vendor's contract ends in the same plan."
+          },
+          "metrics": {
+            "speaker": "Director of Patient Experience",
+            "setup": "The board trusts two numbers: patient experience scores and nurse retention.",
+            "partial": "Experience scores come from surveys. Retention is in HR. Neither mentions the portal.",
+            "verbatim": "Portal experience scores up five points and nurse retention up three points within a year."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Nursing Officer",
+            "setup": "The board will evaluate the plan on patient safety before cost.",
+            "partial": "Safety means no unsafe draft reaches a patient, every year, through every model version. Cost means tokens staying flat per message.",
+            "verbatim": "A clean safety audit each year on drafts we pick. One unsafe draft sent and we switch drafting off."
+          },
+          "champion": {
+            "speaker": "CMIO",
+            "setup": "Four hundred physicians answer the portal their own way, and many have never used a draft.",
+            "partial": "I will sponsor it and present it, but I need proof that physicians who start with drafts get their evenings back.",
+            "verbatim": "Forty physicians on drafts in month one, with after-hours inbox time per physician on a dashboard. I take that to the medical executive committee myself."
+          },
+          "identify_pain": {
+            "speaker": "Chief Nursing Officer",
+            "setup": "Our last inbox tool faded because messages kept arriving outside it, by phone and fax.",
+            "partial": "Nobody routed the phone line into the portal, so half the questions never reached the tool.",
+            "verbatim": "If questions keep arriving by phone, we pay for drafts and still staff the phones. The phone line moves into the portal with the rollout."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year digital health plan?",
+            "pin": "If the refill vendor is ended, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number in experience scores or nurse retention does the board need to see move?",
+            "pin": "How will you measure it from surveys and HR together?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the plan on patient safety against cost?",
+            "pin": "What would rule us out at the safety audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to four hundred physicians without me there?",
+            "pin": "How would you present it, so physicians get their evenings back?"
+          },
+          "identify_pain": {
+            "open": "What does an inbox tool that faded cost you?",
+            "pin": "What happens if you do nothing and questions keep arriving by phone?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "CMIO",
+            "setup": "A new model version lands every few months, and each one can change how drafts read.",
+            "partial": "Year one is primary care. By year three every new model version has to pass our safety set before it touches a patient.",
+            "verbatim": "Every new model version run against two thousand past messages before release, with zero unsafe drafts and acceptance no lower than today."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target makes three years worth it as model versions change?",
+            "pin": "How will you measure it on the safety set?"
+          }
+        }
       }
     }
   }

@@ -2,7 +2,7 @@
   "id": "vertical_agents__healthcare",
   "cluster_id": "vertical_agents",
   "vertical_id": "healthcare",
-  "situation": "An academic health system is evaluating Vertical Agents for ambient clinical documentation, paid per documented encounter. Physicians sign every note, and many still distrust AI in the chart.",
+  "situation": "An academic health system pays a scribe service by the hour so physicians can chart during visits. An ambient documentation agent priced per documented encounter would draft the note from the visit recording, if every statement in the note can be traced to what was said.",
   "workload": "ambient clinical documentation",
   "consumption_profile": {
     "unit": "documented encounters",
@@ -19,6 +19,375 @@
         "speaker": "CMIO",
         "partial": "We will not pay for every encounter before physicians actually use it.",
         "verbatim": "We can commit to 60 percent of encounters in year one and pay per encounter beyond that until adoption proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "CMIO",
+        "kpis": [
+          "After-hours charting per physician",
+          "Note accuracy"
+        ],
+        "primary_fear": "A note records an exam that never happened, and the physician signs it."
+      },
+      {
+        "role": "CFO",
+        "kpis": [
+          "Physician turnover cost",
+          "Scribe service spend"
+        ],
+        "primary_fear": "We pay per encounter and keep paying the scribe service."
+      },
+      {
+        "role": "VP Revenue Integrity",
+        "kpis": [
+          "Coding accuracy",
+          "Payer audit findings on visit levels"
+        ],
+        "primary_fear": "Drafted notes push visit levels up, and a payer audit claws the revenue back."
+      },
+      {
+        "role": "Chief Privacy Officer",
+        "kpis": [
+          "Recording consent",
+          "Recording retention"
+        ],
+        "primary_fear": "A visit is recorded without the patient agreeing to it."
+      }
+    ],
+    "veto_holder": {
+      "role": "CMIO",
+      "reason": "Every statement in a drafted note must link to the moment in the visit recording it came from, and a physician signs every note, or nothing files to the chart."
+    },
+    "signature_objections": [
+      "Our physicians like their scribes, and the scribe service bills by the hour. Why pay per encounter instead?",
+      "If a note records an exam that did not happen and the physician signs it, who carries that?",
+      "Does an encounter count if the physician deletes the draft and writes the note anyway?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "CMIO",
+        "setup": "Physicians lose their evenings to charting, and the board now tracks it.",
+        "partial": "Evening charting is the headline. But a note the physician has to fix line by line saves nothing.",
+        "verbatim": "An hour a day less after-hours charting per physician within two quarters, with eighty percent of notes signed with light edits."
+      },
+      "economic_buyer": {
+        "speaker": "CFO",
+        "setup": "The scribe service sits in the physician services budget, and I approve that line.",
+        "partial": "I can move scribe spend to encounters up to a cap. A system-wide rollout goes to the board's finance committee.",
+        "verbatim": "Up to two million a year, I move from the scribe line. Above that, the finance committee signs, with the scribe notice period in the paper."
+      },
+      "decision_criteria": {
+        "speaker": "VP Revenue Integrity",
+        "setup": "Before price, we check that every statement traces to the recording, then coding accuracy, then price per encounter.",
+        "partial": "Tracing is pass or fail. Coding matters nearly as much, because a note that inflates visit levels becomes a payer audit.",
+        "verbatim": "One statement we cannot trace to the recording rules you out. After that, visit levels matching our coders, then price per encounter."
+      },
+      "decision_process": {
+        "speaker": "CMIO",
+        "setup": "If primary care physicians sign the drafts for a month, I want the rollout before the budget closes in June.",
+        "partial": "AI governance reviews a sample of notes first. Then revenue integrity on coding, then the medical executive committee.",
+        "verbatim": "Governance audits five hundred notes, revenue integrity checks visit levels, then the medical executive committee votes. About seven weeks."
+      },
+      "paper_process": {
+        "speaker": "Chief Privacy Officer",
+        "setup": "Recording a visit needs patient consent and a business associate agreement before the first visit.",
+        "partial": "Legal can start now. Some states need every person in the room to agree to recording, not just the patient.",
+        "verbatim": "Four weeks for the agreement and a consent script that covers every state we see patients in. Start both now."
+      },
+      "identify_pain": {
+        "speaker": "CFO",
+        "setup": "Physician turnover is one of the biggest lines on my cost report, and charting is the reason they give.",
+        "partial": "Each physician we lose costs recruiting fees and months of lost visits. The scribe service helps some, but scribes quit too.",
+        "verbatim": "We lost eleven physicians last year. At about half a million each in recruiting and lost visits, that is over five million."
+      },
+      "champion": {
+        "speaker": "CMIO",
+        "setup": "The medical executive committee will approve this, and physicians will ask whether the note says what they said.",
+        "partial": "I would back it. I am less sure how to show physicians every line traces to the visit.",
+        "verbatim": "Twenty primary care physicians for a month, each note with its recording links, scored by the physicians themselves. With that, I take it to the committee myself."
+      },
+      "competition": {
+        "speaker": "CFO",
+        "setup": "We pay a scribe service today, and our EHR vendor is adding its own ambient drafting.",
+        "partial": "Building our own is out. The scribe service is the default because physicians know their scribes.",
+        "verbatim": "The scribe service at its hourly rate is the benchmark. Beat it on cost per encounter and on notes signed with light edits."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on evening charting do you need to hit, and by when?",
+        "pin": "How will you measure it, if physicians fix each note line by line?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for moving the scribe service line to encounters, and up to what amount?",
+        "pin": "For a system-wide rollout, who has the final say?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare traces, coding accuracy and price per encounter?",
+        "pin": "What would rule us out on tracing, regardless of price?"
+      },
+      "decision_process": {
+        "open": "Walk me through the approval path from a month of signed drafts to June.",
+        "pin": "Once AI governance reviews the notes, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can legal start on patient consent in parallel with the first visits?",
+        "pin": "How long will legal take when every person in the room has to agree?"
+      },
+      "identify_pain": {
+        "open": "What does physician turnover from charting cost you?",
+        "pin": "What happens if you do nothing and scribes quit too?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case for ambient documentation?",
+        "pin": "What would you need to take this to physicians, so every line traces to the visit?"
+      },
+      "competition": {
+        "open": "What happens if you keep the scribe service, or do nothing?",
+        "pin": "What are you comparing us against: the scribe service, or the EHR vendor's drafting?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about how our health system runs?",
+        "strong": "I saw you opened two outpatient sites this year and posted fourteen physician openings. What is driving that?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how a visit gets documented today, start to finish."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is visits coded too low, not charting time.",
+        "strong": "So the real cost is visits coded too low, not charting time. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Health systems your size lose more to downgraded visits than they spend on scribes. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, two hours of charting after clinic. After, a signed note before the next patient, every line traced to the visit."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start in primary care, where the charting burden is heaviest. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does charting burnout cost you each year in physicians who leave?"
+      },
+      "champion": {
+        "strong": "What would you need to bring this to the board's finance committee in June?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Revenue Integrity",
+            "setup": "Physicians think the problem is time. I think it is that notes miss details that support the visit level.",
+            "partial": "Right. Rushed notes leave out the history and the decision making, so coders drop the level.",
+            "verbatim": "Our coders downgrade about one visit in six for missing documentation. That is roughly four million a year in revenue we earned and never billed."
+          },
+          "metrics": {
+            "speaker": "VP Revenue Integrity",
+            "setup": "If missing details are the real cost, I need a target the CFO will recognise.",
+            "partial": "We could track how many visits coders downgrade for documentation. Nobody reports it monthly.",
+            "verbatim": "Downgrades for documentation under one visit in twenty within two quarters, with no rise in payer audit findings."
+          },
+          "economic_buyer": {
+            "speaker": "CMIO",
+            "setup": "Revenue integrity gains the billing, and physician services pays for encounters. Who funds which encounters needs approving.",
+            "partial": "If revenue integrity captures the coding gain, it could fund encounters in specialties where levels drop most. Physician services funds the rest.",
+            "verbatim": "Physician services funds most encounters. Revenue integrity funds specialty encounters from the coding gain, and the CFO approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "CFO",
+            "setup": "Each of us has a different test: the CMIO on tracing, revenue integrity on coding, me on price against the scribes.",
+            "partial": "Tracing is the gate. Past that, coding and price pull apart.",
+            "verbatim": "Coding breaks the tie. An agent that keeps visit levels right beats one that costs less per encounter."
+          },
+          "competition": {
+            "speaker": "CMIO",
+            "setup": "The alternative some chiefs prefer is more scribes, moved to remote work to cut the hourly rate.",
+            "partial": "It is possible. Remote scribes cost less, but turnover among them is even higher.",
+            "verbatim": "We would compare you against remote scribes. Nobody has priced training replacements every quarter."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when notes miss details that support the visit level?",
+            "pin": "How much do you lose when coders drop the level?"
+          },
+          "metrics": {
+            "open": "What target on missing details would the CFO need to see?",
+            "pin": "How will you measure it on visits coders downgrade?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve who funds which encounters?",
+            "pin": "If revenue integrity could fund specialty encounters, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on coding and price?",
+            "pin": "How do you compare coding against price per encounter?"
+          },
+          "competition": {
+            "open": "What is the alternative, more scribes moved to remote work?",
+            "pin": "What are you comparing us against, if turnover among remote scribes is even higher?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "CFO",
+            "setup": "Some chiefs want to hold off until the EHR upgrade next year includes ambient notes.",
+            "partial": "Next year means another year of physicians leaving. Two outpatient sites open this spring with fourteen open positions.",
+            "verbatim": "We cannot staff the new sites while physicians leave at this rate. Each empty position is about a million in visits a year."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to hold off until the EHR upgrade?",
+            "pin": "What happens if you do nothing before the new sites open?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "The pilot ran in primary care clinics. Inpatient units and behavioral health mean more sensitive recordings, so privacy reviews again.",
+            "partial": "We can start early. Behavioral health recordings carry stricter federal rules, and some patients will refuse.",
+            "verbatim": "Five weeks for behavioral health consent and a refusal path in the workflow. Start now and inpatient goes live this quarter."
+          },
+          "decision_process": {
+            "speaker": "CMIO",
+            "setup": "Primary care is live. Now cardiology and the emergency department want ambient notes.",
+            "partial": "Specialty notes have their own templates, so governance audits each. Nobody has set the order.",
+            "verbatim": "A note audit per specialty, then revenue integrity on coding, then the department chair signs. About four weeks each, cardiology first."
+          },
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "Cardiology and the emergency department on encounters is most of the scribe contract, not a pilot.",
+            "partial": "Primary care came from physician services. The emergency department has its own scribe contract with a notice period.",
+            "verbatim": "Each department funds its encounters. I sign the agreement and the scribe notices together, and the CMIO sets the rollout order."
+          },
+          "competition": {
+            "speaker": "CMIO",
+            "setup": "With ambient notes live, the EHR vendor shipped its own drafting in our upgrade at no extra license cost.",
+            "partial": "It comes with the upgrade. Some chairs say it is good enough and want one less vendor.",
+            "verbatim": "The EHR vendor's drafting in the upgrade, and the scribe service's own AI tier. You win only on tracing and specialty notes."
+          },
+          "metrics": {
+            "speaker": "CMIO",
+            "setup": "The medical executive committee will not expand on primary care numbers alone.",
+            "partial": "Primary care got its evenings back. The emergency department cares more about door-to-note time.",
+            "verbatim": "Door-to-note time in the emergency department down by half, with coding downgrades held where primary care got them."
+          },
+          "identify_pain": {
+            "speaker": "CFO",
+            "setup": "Encounters flattened, and the board asks why the scribe bill did not fall.",
+            "partial": "Specialists kept their scribes and use the agent only on busy days. So the scribe contract never shrank.",
+            "verbatim": "We pay per encounter and still pay the scribes. Two costs for the same note."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start on behavioral health recordings in parallel with inpatient units?",
+            "pin": "How long will legal take on a refusal path for patients who say no?"
+          },
+          "decision_process": {
+            "open": "What are the steps from primary care to cardiology and the emergency department?",
+            "pin": "Once governance audits each specialty, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for cardiology and the emergency department on encounters?",
+            "pin": "If the emergency department scribe contract has a notice period, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the drafting in the upgrade, or do nothing?",
+            "pin": "What are you comparing us against: the upgrade, or one less vendor?"
+          },
+          "metrics": {
+            "open": "What target beyond primary care must hold before the committee will expand?",
+            "pin": "How much do you need to cut door-to-note time, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the scribe bill did not fall?",
+            "pin": "What happens if you do nothing and specialists keep their scribes?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "The board finance committee votes on three years of ambient documentation in June.",
+            "partial": "The committee wants the scribe service ended in the same vote, not kept as a fallback.",
+            "verbatim": "I present it. Three years passes only with notice served on the scribe service the same week."
+          },
+          "metrics": {
+            "speaker": "CMIO",
+            "setup": "The board trusts two numbers: physician retention and visits per physician per day.",
+            "partial": "Retention is in HR. Visits per day come from scheduling. Neither report mentions charting.",
+            "verbatim": "Physician turnover down a third and one more visit per physician per day within a year."
+          },
+          "decision_criteria": {
+            "speaker": "VP Revenue Integrity",
+            "setup": "The board will evaluate the agreement on coding integrity before price.",
+            "partial": "Coding integrity means visit levels matching our coders, every year, in every department. Price means encounters below the old scribe rate.",
+            "verbatim": "A clean coding audit each year on notes we pick. One payer finding tied to drafted notes and we terminate."
+          },
+          "champion": {
+            "speaker": "CMIO",
+            "setup": "Eight hundred physicians chart their own way, and many trust their scribe more than any software.",
+            "partial": "I will sponsor it and present it, but I need proof that physicians who drop their scribe still finish on time.",
+            "verbatim": "Fifty physicians without scribes for a month, with after-hours charting per physician on a dashboard. I take that to the board myself."
+          },
+          "identify_pain": {
+            "speaker": "CFO",
+            "setup": "Our last documentation tool stalled because departments kept their scribe contracts as a safety net.",
+            "partial": "Nobody set end dates on the scribe contracts, so every department kept both.",
+            "verbatim": "If scribe contracts run beside the agent, we pay twice for every note. The end dates go in the board paper."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign three years of ambient documentation?",
+            "pin": "Once the scribe service is ended, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number in retention or visits per day does the board need to see move?",
+            "pin": "How will you measure it from HR and scheduling together?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the agreement on coding integrity against price?",
+            "pin": "What would rule us out at the coding audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to physicians who trust their scribe more?",
+            "pin": "How would you present it, so physicians who drop their scribe still finish on time?"
+          },
+          "identify_pain": {
+            "open": "What does a documentation tool that stalled cost you?",
+            "pin": "What happens if you do nothing and every department keeps both?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "CFO",
+            "setup": "Encounter prices should fall as volume grows, so the board will ask why we lock three years.",
+            "partial": "Year one is outpatient. By year three it covers inpatient and the emergency department, at a lower price per encounter.",
+            "verbatim": "Price per encounter down a quarter by year three, with every department live and the scribe line at zero."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on the scribe service makes three years worth it?",
+            "pin": "How much do you need to cut the price per encounter by year three?"
+          }
+        }
       }
     }
   }

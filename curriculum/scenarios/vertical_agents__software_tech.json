@@ -2,7 +2,7 @@
   "id": "vertical_agents__software_tech",
   "cluster_id": "vertical_agents",
   "vertical_id": "software_tech",
-  "situation": "A public SaaS company is evaluating Vertical Agents to take on code migrations and bug fixes, paid in agent credit units. Engineers decide whether agent output is trusted, and the CISO decides where the code may go.",
+  "situation": "A public SaaS company pays a contractor for framework and database migrations, and its staff engineers review every change. Coding agents priced per ticket would take on migrations and bug fixes, if their changes pass the same tests and code-owner review as an engineer's.",
   "workload": "code migrations and bug fixes by coding agents",
   "consumption_profile": {
     "unit": "agent credit units",
@@ -19,6 +19,375 @@
         "speaker": "CTO",
         "partial": "We will not prepay agent credits before engineers trust the output.",
         "verbatim": "We can commit half of that forecast in year one and buy the rest on demand until engineers merge agent work without rewrites."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "CTO",
+        "kpis": [
+          "Roadmap delivered",
+          "Engineering time on maintenance"
+        ],
+        "primary_fear": "We pay for agent changes that seniors take longer to review than to write."
+      },
+      {
+        "role": "VP Platform Engineering",
+        "kpis": [
+          "Change failure rate",
+          "Review time per change"
+        ],
+        "primary_fear": "An agent's change passes review and breaks production at quarter-end."
+      },
+      {
+        "role": "CFO",
+        "kpis": [
+          "Contractor spend",
+          "R&D as a share of revenue"
+        ],
+        "primary_fear": "We pay agent credits and keep paying the migration contractor."
+      },
+      {
+        "role": "CISO",
+        "kpis": [
+          "Agent access to repositories",
+          "Secrets exposure"
+        ],
+        "primary_fear": "An agent with write access commits a secret or touches a repository it should not."
+      }
+    ],
+    "veto_holder": {
+      "role": "VP Platform Engineering",
+      "reason": "Every agent change goes through the same tests and a human code owner's review as any engineer's, or the agent loses merge rights."
+    },
+    "signature_objections": [
+      "Our migration contractor bills per engineer-month and knows our codebase. Why pay per ticket?",
+      "If an agent's change breaks production, who carries the incident?",
+      "Do we pay for a ticket the agent attempted but a person had to redo?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "CTO",
+        "setup": "Maintenance eats forty percent of engineering time, and the board asks why the roadmap slips.",
+        "partial": "Maintenance time is the headline. But an agent change that seniors rewrite saves nothing.",
+        "verbatim": "Maintenance down to twenty percent of engineering time within two quarters, with eighty percent of agent changes merged without rework."
+      },
+      "economic_buyer": {
+        "speaker": "CTO",
+        "setup": "Migrations today come out of the contractor line in R&D, which I own.",
+        "partial": "I can move contractor spend to agent credits up to a cap. Above it, the CFO signs against the margin target.",
+        "verbatim": "Up to one and a half million a year, I move from the contractor line. Above that, the CFO signs, with the contractor notice in the same paper."
+      },
+      "decision_criteria": {
+        "speaker": "VP Platform Engineering",
+        "setup": "Before price, I check that agent changes pass the same tests and code-owner review as ours, then rework rate, then price per ticket.",
+        "partial": "The review gate is pass or fail. Rework matters nearly as much, because a change a senior has to redo costs twice.",
+        "verbatim": "Any agent change merged without a code owner's review rules you out. After that, rework under twenty percent, then price per ticket."
+      },
+      "decision_process": {
+        "speaker": "CTO",
+        "setup": "If agents clear a month of the migration backlog, I want rollout approved before quarterly planning.",
+        "partial": "Platform engineering reviews the merged changes first. Then security on repository access, then the CFO.",
+        "verbatim": "Platform engineering audits two hundred merged changes, security clears access, then the CFO signs. About five weeks."
+      },
+      "paper_process": {
+        "speaker": "CISO",
+        "setup": "Any agent with write access to our repositories goes through security review, pilot included.",
+        "partial": "Security can start now. Agents need scoped tokens per repository, and no agent may read our secrets store.",
+        "verbatim": "Four weeks for scoped access and secrets isolation. Start it with the pilot."
+      },
+      "identify_pain": {
+        "speaker": "CFO",
+        "setup": "We pay a contractor for every framework migration, and the roadmap still slips.",
+        "partial": "Contractors take a quarter per migration, and our seniors review every change they send.",
+        "verbatim": "Last year migrations cost two point four million in contractor fees, and two launches slipped a quarter while seniors reviewed contractor code."
+      },
+      "champion": {
+        "speaker": "VP Platform Engineering",
+        "setup": "The CTO will approve this, and staff engineers will ask who answers when an agent change breaks production.",
+        "partial": "I would back it. I am less sure how to show staff engineers that agent changes meet our bar.",
+        "verbatim": "Two hundred merged agent changes with their review comments, test results and zero production incidents. With that, I take it to the CTO myself."
+      },
+      "competition": {
+        "speaker": "CTO",
+        "setup": "We pay a migration contractor today, and our cloud contract includes coding assistant credits.",
+        "partial": "Building our own agents is on the table. The contractor is the default because it knows the codebase.",
+        "verbatim": "The contractor at its engineer-month rate is the benchmark. Beat it on cost per migration and on how much review time seniors spend."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on maintenance time do you need to hit, and by when?",
+        "pin": "How will you measure it, if seniors rewrite agent changes?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for agents priced per ticket from the contractor line, and up to what amount?",
+        "pin": "If the CFO signs against the margin target, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare code-owner review, rework and price per ticket?",
+        "pin": "What would rule us out on the review gate, regardless of price?"
+      },
+      "decision_process": {
+        "open": "Walk me through the decision process from a month of the backlog to quarterly planning.",
+        "pin": "Once platform engineering reviews the merged changes, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can security start on write access in parallel with the pilot?",
+        "pin": "How long will security take on scoped tokens per repository?"
+      },
+      "identify_pain": {
+        "open": "What does a contractor for every framework migration cost you?",
+        "pin": "What happens if you do nothing and seniors keep reviewing every change?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the staff engineers?",
+        "pin": "What would you need to take this to staff engineers, so agent changes meet your bar?"
+      },
+      "competition": {
+        "open": "What happens if you keep the contractor, or do nothing?",
+        "pin": "What are you comparing us against: the contractor, or the coding assistant credits?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about how engineering runs here?",
+        "strong": "I saw your old database loses vendor support next year. How are you planning the migration?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how a framework migration gets done today, step by step."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is senior review time, not engineer headcount.",
+        "strong": "So the real cost is senior review time, not engineer headcount. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Software companies your size spend more senior time reviewing contractor code than the contractors cost. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, a framework migration takes a contractor team a quarter. After, three weeks, every change through your own review."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with the database migration, where the deadline is fixed. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does maintenance work cost you each year in delayed launches?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the staff engineers before quarterly planning?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Platform Engineering",
+            "setup": "The CTO thinks the problem is engineering capacity. I think it is that seniors spend half their week reviewing changes.",
+            "partial": "It is. Every change needs a code owner, and the owners are the same thirty people.",
+            "verbatim": "Thirty staff engineers spend half their week on review. That is the team that designs everything new."
+          },
+          "metrics": {
+            "speaker": "VP Platform Engineering",
+            "setup": "If review load is the real cost, I need a target the CTO will hold me to.",
+            "partial": "We could track review minutes per change for agent and contractor changes. Nobody measures it.",
+            "verbatim": "Review time on agent changes under ten minutes each, a third of what contractor changes take today."
+          },
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "R&D saves contractor fees, but platform pays for agent credits. Who funds which tickets needs approving.",
+            "partial": "If product groups get the migrations done, they could fund credits for their own tickets. Platform funds the shared work.",
+            "verbatim": "Platform funds shared migrations. Product groups fund their tickets, and I approve the split each quarter."
+          },
+          "decision_criteria": {
+            "speaker": "CTO",
+            "setup": "Each of us scores this differently: platform on the review gate, security on access, me on rework.",
+            "partial": "The review gate is the bar. Past that, access scope and rework pull apart.",
+            "verbatim": "Rework breaks the tie. An agent whose changes merge clean beats one with tighter access but more redo."
+          },
+          "competition": {
+            "speaker": "VP Platform Engineering",
+            "setup": "The alternative my staff engineers propose is codemods and scripts for each migration, written by us.",
+            "partial": "It is possible. Codemods handle the mechanical half, and every edge case still goes to a person.",
+            "verbatim": "We would compare you against codemods plus people for the edge cases. Nobody has counted the edge cases."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when seniors spend half their week reviewing changes?",
+            "pin": "How much time do you lose when the owners are the same thirty people?"
+          },
+          "metrics": {
+            "open": "What target on review load would the CTO need to see?",
+            "pin": "How will you measure it on review minutes per change?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve who funds which tickets?",
+            "pin": "If product groups could fund credits, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on access and rework?",
+            "pin": "How do you compare access scope against rework?"
+          },
+          "competition": {
+            "open": "What is the alternative, codemods written by your staff engineers?",
+            "pin": "What are you comparing us against, if every edge case still goes to a person?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "CFO",
+            "setup": "Some here say we can wait until next year's planning to try agents.",
+            "partial": "Waiting means the database migration runs on contractors through next year. Its deadline is the vendor's end of support.",
+            "verbatim": "The old database loses vendor support in eleven months. If the migration slips past that, extended support costs about a million a year."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait until next year's planning?",
+            "pin": "What happens if you do nothing before the vendor's end of support?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "CISO",
+            "setup": "The pilot ran on internal services. Product code for regulated customers means a fresh security review.",
+            "partial": "We can start early. Our government product line also needs any agent inside its compliance boundary.",
+            "verbatim": "Eight weeks for the boundary assessment. Start now and the commercial lines run agents this quarter."
+          },
+          "decision_process": {
+            "speaker": "CTO",
+            "setup": "Platform teams run agents on migrations. Now the product groups want them for bug fixes.",
+            "partial": "Bug fixes touch customer-facing code, so platform reviews merge rights per group. Nobody has set the order.",
+            "verbatim": "A merge-rights review per group, then security on access, then the general manager signs. About a month per group."
+          },
+          "economic_buyer": {
+            "speaker": "CTO",
+            "setup": "Product groups on agent credits is a company-wide agreement, not the platform pilot.",
+            "partial": "Platform came from the contractor line. Each general manager funds their own engineering tools.",
+            "verbatim": "Each group funds its tickets. The CFO signs the company agreement against gross margin, and I set merge rights."
+          },
+          "competition": {
+            "speaker": "CTO",
+            "setup": "With agents live, the contractor offered its own AI-assisted rate at half its engineer-month price.",
+            "partial": "Half price is real. Our cloud provider also launched a native coding agent drawn from our commit.",
+            "verbatim": "The contractor's AI rate, and the cloud's coding agent on our commit. You win only on rework and review time."
+          },
+          "metrics": {
+            "speaker": "VP Platform Engineering",
+            "setup": "I will back more credits only if escaped defects stay flat as agents merge more.",
+            "partial": "Migrations got faster. Product groups care more about defects that reach customers.",
+            "verbatim": "Escaped defects flat or lower in every product group while agent merges triple, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "CFO",
+            "setup": "Credits flattened, and the board asks why the contractor line did not fall.",
+            "partial": "Product groups kept their contractors for bug fixes, because the contractors are already in their standups.",
+            "verbatim": "We pay for agent credits and still pay contractors for bug fixes. Two lines for the same tickets."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start on code for regulated customers in parallel with the pilot?",
+            "pin": "How long will security take on the compliance boundary?"
+          },
+          "decision_process": {
+            "open": "What are the steps from platform migrations to bug fixes in the product groups?",
+            "pin": "Once platform reviews merge rights, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign a company-wide agreement for the product groups?",
+            "pin": "If each general manager funds their own tools, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the contractor's AI-assisted rate, or do nothing?",
+            "pin": "What are you comparing us against: the contractor's rate, or the cloud's coding agent?"
+          },
+          "metrics": {
+            "open": "What target on escaped defects must hold before you back more credits?",
+            "pin": "How much do you need to improve defects that reach customers, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the contractor line did not fall?",
+            "pin": "What happens if you do nothing and product groups keep their contractors?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "CTO",
+            "setup": "The CFO puts three years of agent credits into the annual plan next month.",
+            "partial": "The CFO wants the contractor agreement ended in the same plan, not renewed as a fallback.",
+            "verbatim": "I bring it. Three years goes ahead only with the contractor notice served at renewal."
+          },
+          "metrics": {
+            "speaker": "CTO",
+            "setup": "The board watches whether launches land in their planned quarter, and how much the roadmap pays for maintenance.",
+            "partial": "Launch dates come from product reviews. Maintenance cost sits inside R&D, where nobody separates it.",
+            "verbatim": "Every planned launch in its quarter, and maintenance spend down by half, within a year."
+          },
+          "decision_criteria": {
+            "speaker": "VP Platform Engineering",
+            "setup": "The board will evaluate the agreement on change safety before price.",
+            "partial": "Change safety means every agent change through tests and an owner's review, every year. Price means tickets cheaper than contractors.",
+            "verbatim": "A clean change audit each quarter. One production incident from an unreviewed agent change and we terminate."
+          },
+          "champion": {
+            "speaker": "VP Platform Engineering",
+            "setup": "Thirty staff engineers own most of the code, and they decide whether agent changes are trusted.",
+            "partial": "I will sponsor it and present it, but staff engineers need proof their review time actually falls.",
+            "verbatim": "Ten staff engineers reviewing agent changes for a month, with review minutes per change on a dashboard. I take that to the CTO myself."
+          },
+          "identify_pain": {
+            "speaker": "CFO",
+            "setup": "Our last automation tool stalled because product groups kept contractors as a backup.",
+            "partial": "Nobody ended the contractor agreements, so every hard ticket went back to them.",
+            "verbatim": "If contractors stay, agents get the easy tickets and we pay twice for the hard ones. The agreements end with the rollout."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign three years of agent credits?",
+            "pin": "Once the contractor agreement is ended, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number on launches does the board need to see move?",
+            "pin": "How will you measure it, if maintenance cost sits inside R&D?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the agreement on change safety against price?",
+            "pin": "What would rule us out at the change audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to thirty staff engineers without me there?",
+            "pin": "How would you present it, so staff engineers see their review time fall?"
+          },
+          "identify_pain": {
+            "open": "What does an automation tool that stalled cost you?",
+            "pin": "What happens if you do nothing and the contractor agreements are not ended?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "CFO",
+            "setup": "Agent prices should fall as models improve, so the board will ask why we lock three years before agents take routine bugs.",
+            "partial": "Year one is migrations. By year three agents fix most routine bugs too, at a lower price per ticket.",
+            "verbatim": "Price per ticket down a third by year three, with routine bug fixes mostly done by agents."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on routine bugs makes three years worth it?",
+            "pin": "How will you measure it on routine bugs?"
+          }
+        }
       }
     }
   }

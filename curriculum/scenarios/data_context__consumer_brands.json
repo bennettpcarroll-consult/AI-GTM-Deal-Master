@@ -2,7 +2,7 @@
   "id": "data_context__consumer_brands",
   "cluster_id": "data_context",
   "vertical_id": "consumer_brands",
-  "situation": "A Consumer Brands & Retail account is evaluating Data & Context for demand forecasting across sales and inventory data. It would pay through prepaid platform credits. A brand failure can go viral in an afternoon, and seasonal spikes make variable costs swing sharply.",
+  "situation": "A consumer goods company wants planners to forecast demand by item and store from retailer sales feeds, its own shipments and the promotions calendar. Retailer feeds land late and in different formats, and the summer inventory buy rides on the forecast.",
   "workload": "demand forecasting across sales and inventory data",
   "consumption_profile": {
     "unit": "credits",
@@ -11,14 +11,373 @@
     "seasonality": "it peaks ahead of the big inventory buys in summer",
     "reveals": {
       "forecast": {
-        "speaker": "CFO",
+        "speaker": "VP Demand Planning",
         "partial": "Demand forecasting across sales and inventory data keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 40 million item-by-store forecasts a month today, growing about 10 percent a year, and it peaks ahead of the big inventory buys in summer."
       },
       "ramp": {
-        "speaker": "CFO",
+        "speaker": "VP Demand Planning",
         "partial": "We will not sign a large commit on credits before we see real usage.",
         "verbatim": "We can commit to 55 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "VP Demand Planning",
+        "kpis": [
+          "Forecast accuracy by item and store",
+          "Planner hours per cycle"
+        ],
+        "primary_fear": "Planners override the forecast by hand because they do not trust last week's data."
+      },
+      {
+        "role": "Chief Data Officer",
+        "kpis": [
+          "Warehouse cost",
+          "One version of sales data"
+        ],
+        "primary_fear": "Another copy of retailer sales drifts from the warehouse."
+      },
+      {
+        "role": "VP Merchandising",
+        "kpis": [
+          "Sell-through",
+          "Markdown spend"
+        ],
+        "primary_fear": "We overbuy for summer on a stale forecast and clear it at forty percent off."
+      },
+      {
+        "role": "Head of Retail Partnerships",
+        "kpis": [
+          "Retailer data agreements",
+          "Scorecard ratings"
+        ],
+        "primary_fear": "We use a retailer's sales feed in a way its data agreement forbids."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Retail Partnerships",
+      "reason": "Each retailer's sales feed can only be used the way its data agreement allows, or that retailer's data comes out of the forecast."
+    },
+    "signature_objections": [
+      "Our warehouse vendor ships its own forecasting functions. Why move data out to you?",
+      "Retailer feeds arrive three to ten days late. How does the forecast know what it is missing?",
+      "Before the summer buy, planners rerun forecasts all week. Do credits spike with every rerun?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "VP Demand Planning",
+        "setup": "The summer buy is where a bad forecast costs us most.",
+        "partial": "Accuracy is the headline. But accuracy on stale data still leads to the wrong buy.",
+        "verbatim": "Forecast error by item and store down from thirty-eight to twenty-five percent, on data no more than two days old, before the summer buy."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Data Officer",
+        "setup": "Anything that reads warehouse data runs through the data platform budget, which I hold.",
+        "partial": "I sign platform spend up to a cap. Above it, planning and merchandising share the cost.",
+        "verbatim": "Up to five hundred thousand a year, I sign. Above that, merchandising co-funds and the CFO decides."
+      },
+      "decision_criteria": {
+        "speaker": "Head of Retail Partnerships",
+        "setup": "My team looks first at whether each retailer's data stays within its agreement, then freshness, then accuracy.",
+        "partial": "Agreement compliance is pass or fail. Freshness matters nearly as much, because a forecast on last week's feed buys the wrong stock.",
+        "verbatim": "Any retailer feed used outside its agreement rules you out. After that, how late a feed can land and still count, then accuracy by store."
+      },
+      "decision_process": {
+        "speaker": "Chief Data Officer",
+        "setup": "If the backtest on last summer holds, the planning team will want it before the buy.",
+        "partial": "Data governance checks where the data sits first. Then retail partnerships on agreements, then planning signs.",
+        "verbatim": "Backtest last summer, data governance clears the copy question, retail partnerships clears each feed, then planning signs. About six weeks."
+      },
+      "paper_process": {
+        "speaker": "Head of Retail Partnerships",
+        "setup": "Each retailer's data agreement lists who may process its feed, and a new vendor needs adding.",
+        "partial": "My team can start now. Three large retailers need thirty days' written notice before a new processor touches their data.",
+        "verbatim": "Thirty days of notice to the three large retailers, run alongside security review. Start both with the backtest."
+      },
+      "identify_pain": {
+        "speaker": "VP Merchandising",
+        "setup": "Last summer we bought to a forecast that ran on retailer data almost two weeks old.",
+        "partial": "Planners did not know which feeds were late, so the forecast treated missing sales as no sales.",
+        "verbatim": "We underbought the top sixty items and overbought the tail. Markdowns on the tail cost nine million, and the stockouts lost about as much."
+      },
+      "champion": {
+        "speaker": "VP Demand Planning",
+        "setup": "The CFO will approve this, and will ask why planners still override the forecast.",
+        "partial": "I would back it. I am less sure how to show the CFO the forecast knows which feeds are late.",
+        "verbatim": "A backtest on last summer showing every late feed flagged and the buy it would have changed. With that, I take it to the CFO myself."
+      },
+      "competition": {
+        "speaker": "Chief Data Officer",
+        "setup": "Our warehouse vendor ships forecasting functions, and the planning suite we license has its own engine.",
+        "partial": "Moving data out of the warehouse is the hard sell. The planning suite is the default because planners already live in it.",
+        "verbatim": "The warehouse's own forecasting is the benchmark, because the data never moves. Beat it on late feeds and store-level accuracy, or we stay put."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on forecast accuracy do you need before the summer buy?",
+        "pin": "How will you measure it when the data is stale?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for forecasting on warehouse data from the platform budget, and up to what amount?",
+        "pin": "If planning and merchandising share the cost, which budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare forecasts on retailer agreements, freshness and accuracy?",
+        "pin": "What would rule us out on retailer agreements, regardless of accuracy?"
+      },
+      "decision_process": {
+        "open": "What happens on day one, once the backtest on last summer holds?",
+        "pin": "Once data governance checks where the data sits, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can security start on each retailer's feed in parallel with the data agreements?",
+        "pin": "How long will legal take on written notice to the large retailers?"
+      },
+      "identify_pain": {
+        "open": "What does a forecast on retailer data two weeks old cost you?",
+        "pin": "What happens if you do nothing and the forecast treats missing sales as no sales?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the CFO?",
+        "pin": "What would you need to take this to the CFO, if the forecast must know which feeds are late?"
+      },
+      "competition": {
+        "open": "What happens if you keep the planning suite's engine, or do nothing?",
+        "pin": "What are you comparing us against: the warehouse, or the planning suite?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw your largest retailer started scoring suppliers on on-shelf availability this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Brands like yours lose more to forecasts on late feeds than to weak models. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, forecasts on data up to two weeks old. After, every feed in by Monday morning."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with beauty before the summer buy. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is late retailer feeds, not the forecast model.",
+        "strong": "So the real cost is late retailer feeds, not the forecast model. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Demand Planning",
+            "setup": "Leadership thinks planners are slow. I think the problem is that nobody knows which retailer feeds have landed.",
+            "partial": "Right. Feeds arrive on different days in different formats, and planners check them by hand every Monday.",
+            "verbatim": "Planners spend two days a week checking feeds instead of planning. That is eighty planners and about a third of their time."
+          },
+          "metrics": {
+            "speaker": "VP Demand Planning",
+            "setup": "If feed checking is the real cost, I need a target the CFO will recognise.",
+            "partial": "We could track how many feeds are in the forecast by Monday morning. Nobody measures it.",
+            "verbatim": "Ninety-five percent of retailer feeds loaded before planners start the week, within two quarters, from about sixty today."
+          },
+          "economic_buyer": {
+            "speaker": "VP Merchandising",
+            "setup": "Merchandising gets the markdown savings, and the data budget pays for forecasting. That split is open.",
+            "partial": "If merchandising captures the savings, merchandising should fund forecast credits. Data funds the platform.",
+            "verbatim": "Data funds the platform. Merchandising funds credits from markdown savings, and the CFO approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Data Officer",
+            "setup": "Each of us weighs it differently: partnerships on agreements, planning on freshness, me on warehouse cost.",
+            "partial": "Agreements are the gate. Past that, freshness and warehouse cost pull apart.",
+            "verbatim": "Freshness breaks the tie. A forecast on yesterday's feeds beats a cheaper one on last week's."
+          },
+          "competition": {
+            "speaker": "VP Demand Planning",
+            "setup": "The alternative some planners want is a better spreadsheet model with feeds pulled in by script.",
+            "partial": "It is possible. Scripts break every time a retailer changes its file format, about monthly.",
+            "verbatim": "We would compare you against planners' spreadsheets fed by scripts. Nobody has counted the Mondays lost to broken scripts."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when nobody knows which feeds have landed?",
+            "pin": "How much time do planners lose checking feeds by hand?"
+          },
+          "metrics": {
+            "open": "What target on feed checking would the CFO need to see?",
+            "pin": "How will you measure it by Monday morning?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve that split with merchandising?",
+            "pin": "If merchandising should fund forecast credits, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on freshness and warehouse cost?",
+            "pin": "How do you compare forecasts past the agreements gate?"
+          },
+          "competition": {
+            "open": "What is the alternative, a better spreadsheet model?",
+            "pin": "What are you comparing us against, if scripts break every time a retailer changes format?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Merchandising",
+            "setup": "Some here say we can wait for the warehouse vendor's forecasting to mature.",
+            "partial": "Waiting means another summer buy on the old forecast. Retailers are cutting shelf space for brands with stockouts.",
+            "verbatim": "Our biggest retailer cut our shelf space ten percent after last summer's stockouts. Another summer like it and we lose a second aisle."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait for the warehouse vendor's forecasting?",
+            "pin": "What happens if you do nothing before another summer buy?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Head of Retail Partnerships",
+            "setup": "The backtest used last year's feeds. Live forecasting adds daily feeds from new retailers, and each one has its own agreement.",
+            "partial": "We can start early. Two retailers also require their data deleted when an agreement ends.",
+            "verbatim": "Five weeks to map deletion terms for every live feed. Start now and the fall forecast runs on it."
+          },
+          "decision_process": {
+            "speaker": "VP Demand Planning",
+            "setup": "Store forecasts are live for beauty. Now household and baby care want theirs.",
+            "partial": "Each category has different retailers and promotions, so each needs its own backtest. Nobody has set the order.",
+            "verbatim": "A backtest per category, then retail partnerships on feeds, then the category head signs. About four weeks each, household first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Data Officer",
+            "setup": "Three categories on the same forecast means credits across three category budgets.",
+            "partial": "Beauty came from my platform budget. Household and baby care each want their own credit allocation.",
+            "verbatim": "Each category funds its own credits. The CFO signs the platform agreement, and I set the allocation rules."
+          },
+          "competition": {
+            "speaker": "Chief Data Officer",
+            "setup": "With forecasting live, the planning suite vendor now offers retailer feed connectors at no extra charge.",
+            "partial": "It is tempting. My team also thinks the warehouse's own functions could run the simple categories.",
+            "verbatim": "Free connectors in the planning suite, and warehouse functions for simple categories. You win only on late feeds and store-level accuracy."
+          },
+          "metrics": {
+            "speaker": "VP Merchandising",
+            "setup": "I will back more credits only if markdowns come down.",
+            "partial": "Forecasts got fresher. Now I want to see it in the clearance aisle.",
+            "verbatim": "Markdown spend down a fifth across all three categories by next summer."
+          },
+          "identify_pain": {
+            "speaker": "VP Demand Planning",
+            "setup": "Credits have flattened, and the CFO asks why planners went back to spreadsheets.",
+            "partial": "Planners still override store forecasts for promotions, because the promotions calendar never reached the forecast.",
+            "verbatim": "Promotion weeks are where forecasts miss most, and they still run on overrides. We pay for credits and plan by hand."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start on new retailers' agreements in parallel with live forecasting?",
+            "pin": "How long will legal take on deleting data when an agreement ends?"
+          },
+          "decision_process": {
+            "open": "What are the steps from beauty to household and baby care?",
+            "pin": "After each backtest, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for credits across three category budgets?",
+            "pin": "If household and baby care want their own allocation, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the suite's connectors at no charge, or do nothing?",
+            "pin": "What are you comparing us against: the suite, or warehouse functions for simple categories?"
+          },
+          "metrics": {
+            "open": "What target on markdowns must hold before you back more credits?",
+            "pin": "How much do you need to cut clearance, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that planners went back to spreadsheets?",
+            "pin": "What happens if you do nothing and the promotions calendar never reaches the forecast?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "VP Merchandising",
+            "setup": "The CFO signs the three-year planning budget this month, and I am presenting the forecast case.",
+            "partial": "The CFO wants the planning suite's forecasting engine retired in the same budget.",
+            "verbatim": "I present it. The CFO signs three years only with the suite's engine switched off in the same budget."
+          },
+          "metrics": {
+            "speaker": "VP Merchandising",
+            "setup": "The CFO trusts two numbers: gross margin after markdowns and retailer scorecard ratings.",
+            "partial": "Margin is in finance. Scorecards arrive from each retailer quarterly, and neither mentions the forecast.",
+            "verbatim": "Gross margin up a point after markdowns, and on-shelf availability above ninety-seven percent on every top retailer scorecard."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Retail Partnerships",
+            "setup": "The CFO will evaluate the agreement on retailer trust before cost.",
+            "partial": "Retailer trust means every feed used within its agreement, every year. Cost means credits staying flat before the summer buy.",
+            "verbatim": "A clean agreement audit each year across every retailer feed. One misused feed and we terminate."
+          },
+          "champion": {
+            "speaker": "VP Demand Planning",
+            "setup": "Eighty planners trust their own overrides more than any forecast. Changing that is the real rollout.",
+            "partial": "I will sponsor it and present it, but I need proof that planners override less and buy better.",
+            "verbatim": "Fifteen planners on the forecast without overrides for one category, with buy accuracy on a dashboard. I take that to the CFO myself."
+          },
+          "identify_pain": {
+            "speaker": "VP Demand Planning",
+            "setup": "Our last forecasting tool faded because planners kept their own spreadsheets next to it.",
+            "partial": "Nobody locked the spreadsheets out of the buy process, so they stayed the real plan.",
+            "verbatim": "If spreadsheets stay in the buy, we pay for forecasts nobody uses. The buy has to run from the forecast only."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year planning budget?",
+            "pin": "If the suite's engine is retired, which budget does this come out of?"
+          },
+          "metrics": {
+            "open": "Which number in margin or scorecards does the CFO need to see move?",
+            "pin": "How will you measure it across margin and scorecards?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the agreement on retailer trust against cost?",
+            "pin": "What would rule us out at the agreement audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to eighty planners without me there?",
+            "pin": "How would you present it, if planners must override less?"
+          },
+          "identify_pain": {
+            "open": "What does a forecasting tool that faded cost you?",
+            "pin": "What happens if you do nothing and the spreadsheets are the real plan?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Data Officer",
+            "setup": "Over three years we will add retailers and move to a new warehouse region. The forecast has to follow.",
+            "partial": "Year one is the top retailers. By year three every retailer feed is in, on one copy of sales data.",
+            "verbatim": "Every retailer feed in the forecast by year three, on the warehouse copy only, with credits growing slower than feeds."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on retailer feeds makes three years worth it?",
+            "pin": "How will you measure it on one copy of sales data?"
+          }
+        }
       }
     }
   }

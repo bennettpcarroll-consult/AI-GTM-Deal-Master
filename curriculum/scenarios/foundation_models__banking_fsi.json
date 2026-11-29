@@ -2,7 +2,7 @@
   "id": "foundation_models__banking_fsi",
   "cluster_id": "foundation_models",
   "vertical_id": "banking_fsi",
-  "situation": "A Tier-1 Banking & FSI account is evaluating Foundation Models for credit memo drafting for commercial lending. It would pay through a committed token budget. Risk committees block anything they cannot audit, even when the business case is strong.",
+  "situation": "A Tier-1 bank wants a frontier model to draft commercial credit memos from borrower financials. Model risk must validate the exact model version, so every provider is judged on accuracy with figures, version stability and cost per memo.",
   "workload": "credit memo drafting for commercial lending",
   "consumption_profile": {
     "unit": "tokens",
@@ -11,14 +11,373 @@
     "seasonality": "it peaks at quarter-end as loans close",
     "reveals": {
       "forecast": {
-        "speaker": "CIO",
+        "speaker": "Chief Credit Officer",
         "partial": "Credit memo drafting for commercial lending keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 6,000 credit memos a month today, growing about 15 percent a year, and it peaks at quarter-end as loans close."
       },
       "ramp": {
-        "speaker": "CIO",
+        "speaker": "Chief Credit Officer",
         "partial": "We will not sign a large commit on tokens before we see real usage.",
         "verbatim": "We can commit to 40 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Credit Officer",
+        "kpis": [
+          "Memo turnaround",
+          "Mid-market win rate"
+        ],
+        "primary_fear": "A drafted memo with a wrong figure gets approved and becomes a loss."
+      },
+      {
+        "role": "Head of AI Platform",
+        "kpis": [
+          "Cost per memo",
+          "Models in production"
+        ],
+        "primary_fear": "We build on a model version that is retired before it pays back."
+      },
+      {
+        "role": "Head of Model Risk (MRM)",
+        "kpis": [
+          "Validation cycle time",
+          "Version changes per year"
+        ],
+        "primary_fear": "A provider changes the model under us and our validation no longer holds."
+      },
+      {
+        "role": "Chief Procurement Officer",
+        "kpis": [
+          "Contract cycle time",
+          "Rate card variance"
+        ],
+        "primary_fear": "We sign a token commitment that the market undercuts within a year."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Model Risk (MRM)",
+      "reason": "No model version touches a credit decision without validation, and every version change restarts it."
+    },
+    "signature_objections": [
+      "If your model invents a figure in a credit memo and it gets approved, who answers to the regulator?",
+      "You will retire this model version within a year. Who pays for our revalidation?",
+      "An open-weight model on our own GPUs costs a fraction of your token rate. Why pay the difference?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Credit Officer",
+        "setup": "Turnaround on credit memos is days, and loan closings slip at quarter-end.",
+        "partial": "Turnaround is the headline. But a fast memo with a wrong covenant is worse than a slow one.",
+        "verbatim": "First draft in under two hours, with zero misstated figures on our test set of four hundred past memos."
+      },
+      "economic_buyer": {
+        "speaker": "Head of AI Platform",
+        "setup": "Every model contract here runs through the enterprise AI budget, which I hold.",
+        "partial": "I sign token commitments up to a cap. Provisioned throughput above it needs a business co-sponsor.",
+        "verbatim": "Up to one million in token commitments, I sign. Above that, the Chief Credit Officer co-sponsors and the CFO has the final sign-off."
+      },
+      "decision_criteria": {
+        "speaker": "Head of AI Platform",
+        "setup": "We run every model through our own evals: accuracy on our memos, cost per memo, and latency.",
+        "partial": "Accuracy on figures is pass or fail. Cost and latency we trade off, and model risk adds version stability.",
+        "verbatim": "Any invented figure on our four-hundred-memo test set rules you out at any price. After that, version stability, then cost per memo."
+      },
+      "decision_process": {
+        "speaker": "Head of Model Risk (MRM)",
+        "setup": "If the evals hold up, model risk validation comes next, and it is not quick.",
+        "partial": "We validate the model, the prompts and the retrieval together. Then the credit policy committee and procurement, in some order.",
+        "verbatim": "Validation, then the credit policy committee, then procurement. Twelve weeks, and any version change restarts validation."
+      },
+      "paper_process": {
+        "speaker": "Chief Procurement Officer",
+        "setup": "Procurement and legal review every model provider, even for an eval.",
+        "partial": "Procurement can start early. Legal wants it in writing that borrower financials in prompts are never used for training or kept past thirty days.",
+        "verbatim": "Six weeks for legal on the borrower-data terms. Start them with the eval and you can draft memos for this quarter-end."
+      },
+      "identify_pain": {
+        "speaker": "Chief Credit Officer",
+        "setup": "Relationship managers spend their evenings drafting memos instead of meeting borrowers.",
+        "partial": "Hours we can measure. What hurts more is losing deals at quarter-end because the memo was not ready.",
+        "verbatim": "We lost eleven mid-market loans last quarter to faster banks. About forty million in commitments, mostly because our memos were late."
+      },
+      "champion": {
+        "speaker": "Chief Credit Officer",
+        "setup": "The credit policy committee will have to approve this, and they are conservative.",
+        "partial": "I will push it. I am less sure how to present proof that the model never invents a number.",
+        "verbatim": "Side-by-side results on our four hundred memos, with every figure traced to the spreadsheet. With that, I take it to the committee myself."
+      },
+      "competition": {
+        "speaker": "Head of AI Platform",
+        "setup": "I should say: our cloud marketplace already gives us other models, and my team could host an open-weight one.",
+        "partial": "Training our own is out. The open-weight option is real because it runs in our own cloud and only costs GPUs.",
+        "verbatim": "An open-weight model on our own GPUs is the benchmark on cost. Beat it on figure accuracy by enough to justify your token rate."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on memo turnaround do you need to hit, and by when?",
+        "pin": "How will you measure it, if a wrong covenant is worse than a slow memo?"
+      },
+      "economic_buyer": {
+        "open": "Who signs model contracts from the enterprise AI budget, and up to what amount?",
+        "pin": "For provisioned throughput above that cap, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How will you score models on accuracy, cost per memo and latency?",
+        "pin": "What would rule us out on figures, regardless of cost per memo?"
+      },
+      "decision_process": {
+        "open": "After the evals, what happens on day one of model risk validation?",
+        "pin": "What are the steps after validation, and who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can procurement start reviewing in parallel with the eval?",
+        "pin": "How long will legal need on the borrower terms?"
+      },
+      "identify_pain": {
+        "open": "What does memo drafting cost your relationship managers each week?",
+        "pin": "What happens if you do nothing and keep losing deals at quarter-end?"
+      },
+      "champion": {
+        "open": "How would you make the case to the credit policy committee without me there?",
+        "pin": "How would you present it, if the model must never invent a number?"
+      },
+      "competition": {
+        "open": "What happens if you host an open-weight model yourselves, or do nothing?",
+        "pin": "What are you comparing us against on cost, the open-weight option or the marketplace?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I read that credit analysts moved under the Chief Credit Officer this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Banks like yours lose more mid-market deals to memo rework than to pricing. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, three days to a reviewed memo. After, one day, proven at a lender your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with renewals, where memos follow a pattern. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is wrong figures, not slow drafts.",
+        "strong": "So the real cost is wrong figures, not slow drafts. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Credit Officer",
+            "setup": "My team thinks drafting is the slow part. I suspect the rework after credit review is worse.",
+            "partial": "It is. Reviewers return memos for missing covenants or stale financials, sometimes twice.",
+            "verbatim": "A third of memos go back at least once. Each return adds two days, and that is where quarter-end deals die."
+          },
+          "metrics": {
+            "speaker": "Chief Credit Officer",
+            "setup": "If rework is the real cost, I need a first-pass rate the committee will accept.",
+            "partial": "We could track memos approved on first review. Nobody measures that today.",
+            "verbatim": "Eighty-five percent of memos approved on first review by the end of next quarter, from about two thirds today."
+          },
+          "economic_buyer": {
+            "speaker": "Head of AI Platform",
+            "setup": "Lending pays for relationship managers and I pay for AI. This saves lending time but sits on my budget, so lending paying for part of it is fair.",
+            "partial": "If lending captures the savings, lending should fund part of the tokens. My cap covers the platform only.",
+            "verbatim": "I fund the platform and the first million in tokens. Lending funds usage beyond that, and the CFO approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Model Risk (MRM)",
+            "setup": "Each reviewer weighs this differently: model risk on stability, credit on accuracy, platform on cost.",
+            "partial": "Accuracy is pass or fail. After that, I care most about how often the model version changes under us.",
+            "verbatim": "Version stability breaks the tie. A provider that pins a version for eighteen months beats a cheaper one that changes quarterly."
+          },
+          "competition": {
+            "speaker": "Head of AI Platform",
+            "setup": "Some engineers say the obvious alternative is to fine-tune an open model on our past memos.",
+            "partial": "Fine-tuning is plausible. We have the memos, but nobody here has run model training in production.",
+            "verbatim": "We would compare you against a fine-tuned open model and the marketplace models in our commit. Nobody has costed retraining every year."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does the rework after credit review cost you?",
+            "pin": "How much time does each return add to a deal?"
+          },
+          "metrics": {
+            "open": "What target on first-pass rate would the committee need to see?",
+            "pin": "How much do you need to improve approvals on first review, and by when?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve lending paying for part of the tokens?",
+            "pin": "Which budget does this come from beyond your platform cap?"
+          },
+          "decision_criteria": {
+            "open": "How do you compare models on stability, accuracy and cost?",
+            "pin": "Once accuracy is a pass, which criterion breaks the tie?"
+          },
+          "competition": {
+            "open": "What is the alternative if you fine-tune an open model on past memos?",
+            "pin": "What else is on your list, beyond an open model on past memos?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Credit Officer",
+            "setup": "Some here think we can wait a year, since relationship managers still get the memos out.",
+            "partial": "They get them out late. Faster banks are already quoting terms in two days, and we lose the borrower.",
+            "verbatim": "Our win rate on mid-market loans fell from forty to thirty percent this year. Another year like that and we lose the segment."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait a year?",
+            "pin": "What happens if you do nothing while faster banks keep quoting in two days?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Procurement Officer",
+            "setup": "The eval ran on anonymized memos. Production means live borrower financials, so legal reopens the data terms.",
+            "partial": "We can start early. Production also needs UK processing for our UK book and a thirty-day cap on log retention.",
+            "verbatim": "Seven weeks, with UK processing signed first. Start now and the UK desk drafts on it by quarter-end."
+          },
+          "decision_process": {
+            "speaker": "Head of Model Risk (MRM)",
+            "setup": "Memo drafting is live. Now treasury and wealth want the same model for their own documents.",
+            "partial": "Each new use goes back through validation, because the risk tier is different. Nobody has ranked them.",
+            "verbatim": "Validation per use case, then the business risk committee, then the line head signs. About six weeks each, treasury first."
+          },
+          "economic_buyer": {
+            "speaker": "Head of AI Platform",
+            "setup": "Tokens for three business lines means an enterprise agreement, not a pilot order.",
+            "partial": "The pilot sat on my budget. Treasury and wealth would each want their own provisioned throughput, priced separately.",
+            "verbatim": "Each line buys its own throughput. The CFO signs the enterprise agreement, and I approve which model each line uses."
+          },
+          "competition": {
+            "speaker": "Head of AI Platform",
+            "setup": "Now that it works, our cloud provider is offering a rival model through the marketplace, priced well under yours.",
+            "partial": "Their price is tempting. My team also thinks routing simple memos to a cheaper model would cut the bill.",
+            "verbatim": "A marketplace model at half your rate, and a router sending simple memos elsewhere. You win only if accuracy on complex credits pays for the gap."
+          },
+          "metrics": {
+            "speaker": "Chief Credit Officer",
+            "setup": "Before a bigger token commitment, I want production numbers from credit review, not eval numbers.",
+            "partial": "The eval hit its accuracy target. In production I track memos approved without a reviewer edit.",
+            "verbatim": "Seventy percent of memos approved without an edit across all three lines in two quarters. Below that, the commitment stays where it is."
+          },
+          "identify_pain": {
+            "speaker": "Chief Credit Officer",
+            "setup": "Token spend has flattened since launch, and finance wants to know why adoption stalled.",
+            "partial": "Relationship managers use it for simple renewals, but complex credits are still written by hand.",
+            "verbatim": "The complex credits are where the hours are, and they still run the old way. We pay for tokens and keep the full drafting workload."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start now on production terms, in parallel with the eval on anonymized memos?",
+            "pin": "How long does legal need once UK processing and log retention are in scope?"
+          },
+          "decision_process": {
+            "open": "For each new use, what are the steps from memo drafting to treasury and wealth?",
+            "pin": "Who else reviews each new use after validation?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign an enterprise agreement that covers all three lines?",
+            "pin": "Which budget does this come from if each line has its own throughput?"
+          },
+          "competition": {
+            "open": "Would you move to the marketplace model, or do nothing?",
+            "pin": "What are you comparing us against: the rival model, or routing simple memos?"
+          },
+          "metrics": {
+            "open": "What number from credit review must hold before you back more tokens?",
+            "pin": "How much do you need to improve memos approved without an edit, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does the stalled adoption cost you each month?",
+            "pin": "What happens if you do nothing and complex credits are still written by hand?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Head of AI Platform",
+            "setup": "You have five minutes before the executive committee reviews our enterprise AI agreement.",
+            "partial": "The committee wants one model strategy that consolidates the other contracts each business line signed.",
+            "verbatim": "I bring the agreement. The CFO approves it at the executive committee only if it consolidates the other model contracts."
+          },
+          "metrics": {
+            "speaker": "Chief Credit Officer",
+            "setup": "The executive committee trusts numbers from our lending scorecard, nothing else.",
+            "partial": "Turnaround is on the scorecard. Win rate on mid-market loans is too. Nobody has tied either to AI.",
+            "verbatim": "Mid-market win rate back to forty percent within a year, with memo turnaround under one day."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Model Risk (MRM)",
+            "setup": "The board will evaluate a three-year model agreement on control before cost.",
+            "partial": "Control means we decide when versions change. Cost means the rate follows the market down.",
+            "verbatim": "Ninety days' notice before any version retires, and validation support for each upgrade. Miss that once and we rebid."
+          },
+          "champion": {
+            "speaker": "Chief Credit Officer",
+            "setup": "Getting four hundred relationship managers to trust a drafted memo is a change program.",
+            "partial": "I will sponsor it, but I need to present proof that reviewers send back fewer drafted memos.",
+            "verbatim": "Thirty relationship managers live in week one, with return rates on a dashboard. I will present that to the executive committee myself."
+          },
+          "identify_pain": {
+            "speaker": "Chief Credit Officer",
+            "setup": "Our last drafting tool died because relationship managers kept their own templates.",
+            "partial": "We let people opt out, so the old templates never went away.",
+            "verbatim": "If the old templates survive, we pay for tokens and keep the rework. That is the failure I cannot repeat."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will approve the enterprise AI agreement at the executive committee?",
+            "pin": "Whose budget does this come from if it consolidates the other contracts?"
+          },
+          "metrics": {
+            "open": "Which number on the lending scorecard does the committee need to see move?",
+            "pin": "How will you measure it against win rate on mid-market loans?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the agreement on control against cost?",
+            "pin": "What would rule us out once versions start changing?"
+          },
+          "champion": {
+            "open": "How would you make the case to your relationship managers without me there?",
+            "pin": "How would you frame it for the executive committee?"
+          },
+          "identify_pain": {
+            "open": "What does a drafting tool that died cost you?",
+            "pin": "What happens if you do nothing and the old templates never go away?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of AI Platform",
+            "setup": "Token prices drop every year, so the board will ask why we commit for three.",
+            "partial": "Year one is turnaround. By year three it has to be a price that tracks the market, and new model versions without a fresh validation.",
+            "verbatim": "Validated upgrades to each new version within ninety days, and a rate that drops with your list price every year."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number in year three makes the commitment worth it?",
+            "pin": "How will you measure it as new model versions come out?"
+          }
+        }
       }
     }
   }

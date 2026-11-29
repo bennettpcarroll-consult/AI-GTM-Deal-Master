@@ -2,7 +2,7 @@
   "id": "agentic_harness__insurance",
   "cluster_id": "agentic_harness",
   "vertical_id": "insurance",
-  "situation": "An Insurance (Underwriting & Claims) account is evaluating Agentic Harness for tracing for claims triage agents. It would pay through trace units. Combined-ratio pressure makes every change look expensive, and every denial must be explainable to a regulator.",
+  "situation": "An insurer runs claims triage agents that read first notice of loss, set severity and route claims to adjusters. Its engineers can see that agents ran but not why they chose a route, and volume jumps tenfold after every catastrophe event.",
   "workload": "tracing for claims triage agents",
   "consumption_profile": {
     "unit": "trace units",
@@ -11,14 +11,373 @@
     "seasonality": "it jumps after every catastrophe event",
     "reveals": {
       "forecast": {
-        "speaker": "Head of Claims",
+        "speaker": "VP Claims Technology",
         "partial": "Tracing for claims triage agents keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 300,000 agent runs a month today, growing about 30 percent a year, and it jumps after every catastrophe event."
       },
       "ramp": {
-        "speaker": "Head of Claims",
+        "speaker": "VP Claims Technology",
         "partial": "We will not sign a large commit on trace units before we see real usage.",
         "verbatim": "We can commit to 45 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "VP Claims Technology",
+        "kpis": [
+          "Agent incidents",
+          "Platform cost per claim"
+        ],
+        "primary_fear": "A triage agent misroutes claims for days before anyone notices."
+      },
+      {
+        "role": "Head of AI Engineering",
+        "kpis": [
+          "Prompt releases per month",
+          "Regressions caught before release"
+        ],
+        "primary_fear": "A prompt change ships on Friday and breaks severity scoring by Monday."
+      },
+      {
+        "role": "Chief Compliance Officer",
+        "kpis": [
+          "Market conduct findings",
+          "Complaint ratio"
+        ],
+        "primary_fear": "We cannot show a state examiner why an agent routed a claim the way it did."
+      },
+      {
+        "role": "CISO",
+        "kpis": [
+          "Agent tool permissions",
+          "Claimant data exposure"
+        ],
+        "primary_fear": "A triage agent gains access to payment tools it was never meant to touch."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Compliance Officer",
+      "reason": "Every routing decision an agent makes must be replayable for a market conduct exam, or the agent comes out of production."
+    },
+    "signature_objections": [
+      "After a hurricane our agent runs jump tenfold. Does your trace bill jump tenfold too?",
+      "Our engineers already log agent calls to our own data lake. Why pay for another place to look?",
+      "Traces will hold claimant medical details. Where do they live, and who can read them?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of AI Engineering",
+        "setup": "Every prompt release is a gamble. We find severity scoring regressions from adjuster complaints.",
+        "partial": "We count misroutes after the fact, but nobody measures regressions before a release goes out.",
+        "verbatim": "No release that raises misroutes, and every severity regression caught in evals before it ships."
+      },
+      "economic_buyer": {
+        "speaker": "VP Claims Technology",
+        "setup": "Agent tooling comes out of the claims technology budget, which I run.",
+        "partial": "I approve developer seats myself. Production trace volume at catastrophe scale needs a co-signer.",
+        "verbatim": "Seats are mine to sign. Trace volume above four hundred thousand a year needs the CIO, because catastrophe months are unpredictable."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Compliance Officer",
+        "setup": "We will score vendors on three things: replay of routing decisions, permission tracking, and cost when volume spikes.",
+        "partial": "Replay is pass or fail. Permission tracking and spike cost we weigh together.",
+        "verbatim": "Any routing decision we cannot replay for an examiner rules you out. After that, permission tracking, then trace cost in catastrophe months."
+      },
+      "decision_process": {
+        "speaker": "VP Claims Technology",
+        "setup": "If the pilot survives a catastrophe month, I will want sign-off fast.",
+        "partial": "Compliance looks at replay first. Then security on claimant data, then procurement. The order is not fixed.",
+        "verbatim": "After the pilot: compliance tests replay on real claims, then security, then procurement. About seven weeks."
+      },
+      "paper_process": {
+        "speaker": "CISO",
+        "setup": "Security reviews any vendor that stores claimant data, and traces count, even in a pilot. Redaction is the first question.",
+        "partial": "Security can start now. Legal wants medical details redacted before traces leave our network.",
+        "verbatim": "Five weeks for security and legal together, if redaction happens before traces leave. Start both with the pilot."
+      },
+      "identify_pain": {
+        "speaker": "Chief Compliance Officer",
+        "setup": "When a claimant complains about routing, my team rebuilds what the agent did from scattered logs.",
+        "partial": "It takes days per complaint. And after a catastrophe, the logs roll over before we get to them.",
+        "verbatim": "Last storm season we could not explain fourteen routing decisions to the state examiner. Two became formal findings."
+      },
+      "champion": {
+        "speaker": "Head of AI Engineering",
+        "setup": "Compliance will have to approve this, and the state examiners may ask about it after that.",
+        "partial": "I want it, because my releases are frozen. I am less sure how to explain traces to compliance.",
+        "verbatim": "A replay of a real misrouted claim, step by step, with the prompt version that caused it. With that, I take it to compliance myself."
+      },
+      "competition": {
+        "speaker": "VP Claims Technology",
+        "setup": "To be candid, our engineers log to the data lake today, and our APM vendor is adding agent tracing.",
+        "partial": "Building more on the data lake is possible. The APM vendor's tracing comes with our renewal.",
+        "verbatim": "The data lake plus the APM vendor's tracing. You need to beat that on replay and on cost in a catastrophe month."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on severity regressions has to move, and by when?",
+        "pin": "How will you measure it before a release goes out?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for agent tooling from the claims technology budget, and up to what amount?",
+        "pin": "For trace volume at catastrophe scale, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How will you score vendors on replay, permission tracking and spike cost?",
+        "pin": "What would rule us out on replay, regardless of spike cost?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot through a catastrophe month, what happens on day one?",
+        "pin": "Once compliance looks at replay, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can security review redaction of claimant data in parallel with the pilot?",
+        "pin": "How long will legal take once redaction of medical details is in scope?"
+      },
+      "identify_pain": {
+        "open": "What does rebuilding one routing decision from scattered logs cost you?",
+        "pin": "What happens if you do nothing and logs roll over again after a catastrophe?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to compliance?",
+        "pin": "What would you need to take this to compliance and the state examiners?"
+      },
+      "competition": {
+        "open": "What happens if you build this on the data lake, or do nothing?",
+        "pin": "What are you comparing us against: the data lake, or the APM vendor's tracing?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I read that claims technology took over the triage agents from the innovation team this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Insurers like yours spend more re-triaging claims after a bad release than running the agents. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, a week to find a routing regression. After, minutes, proven at an insurer your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: trace auto triage first, where examiners look hardest. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is the examiner, not uptime.",
+        "strong": "So the real cost is the examiner, not uptime. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of AI Engineering",
+            "setup": "My team thinks the problem is bad prompts. I think the problem is that we ship them blind.",
+            "partial": "We test a prompt on twenty claims by hand. Then it meets ten thousand real ones.",
+            "verbatim": "Three releases last year misrouted claims for a week each. Adjusters re-triaged about nine thousand claims by hand."
+          },
+          "metrics": {
+            "speaker": "Head of AI Engineering",
+            "setup": "If shipping blind is the real cost, I need a target that claims leadership will hold me to.",
+            "partial": "We could track how many real claim types each release is tested on. Today it is a handful.",
+            "verbatim": "Every release tested against a thousand real claims across all claim types, with misroutes held under one percent."
+          },
+          "economic_buyer": {
+            "speaker": "VP Claims Technology",
+            "setup": "Claims operations gets the benefit when misroutes fall, and I pay for the tooling. That split is open.",
+            "partial": "If adjusters save time, claims operations should fund part of the trace units. I cover the seats.",
+            "verbatim": "I fund seats. Claims operations funds trace units in catastrophe months, and the CFO approves the split."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Compliance Officer",
+            "setup": "Each reviewer weighs this differently: compliance on replay, engineering on evals, security on permissions.",
+            "partial": "Replay is non-negotiable. Between vendors that have it, evals and permissions trade off.",
+            "verbatim": "Evals break the tie. The vendor that catches a regression before release beats one that only explains it after."
+          },
+          "competition": {
+            "speaker": "VP Claims Technology",
+            "setup": "The alternative my engineers prefer is to build an eval suite on the data lake ourselves.",
+            "partial": "It is possible. They have tried twice, and both times catastrophe season pulled them off it.",
+            "verbatim": "We would compare you against a home-built eval suite. It looks free until catastrophe season takes the engineers again."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you to ship prompts blind?",
+            "pin": "How much time did adjusters lose re-triaging claims by hand?"
+          },
+          "metrics": {
+            "open": "What target would claims leadership need to see on shipping blind?",
+            "pin": "How much do you need to improve claim types tested per release, and by when?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve that split with claims operations?",
+            "pin": "Which budget does this come from in catastrophe months?"
+          },
+          "decision_criteria": {
+            "open": "How do you compare vendors on replay, evals and permissions?",
+            "pin": "Once replay is there, which criterion breaks the tie?"
+          },
+          "competition": {
+            "open": "What is the alternative if your engineers build an eval suite?",
+            "pin": "What else is on your list beyond an eval suite your engineers build?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Compliance Officer",
+            "setup": "Some here say we can wait until after storm season to fix tracing.",
+            "partial": "Storm season is exactly when routing goes wrong and logs roll over. Waiting means another season blind.",
+            "verbatim": "The examiner has scheduled a market conduct review for next spring. Another season of unexplained routing becomes a pattern finding."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait until after storm season?",
+            "pin": "What happens if you do nothing and spend another season blind?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "CISO",
+            "setup": "The pilot ran on closed claims. Open claims mean live medical details in traces, so security reopens the review.",
+            "partial": "We can open it early. Open claims also bring state retention rules for claim records.",
+            "verbatim": "Six weeks, and the state retention rules sign off first. Start now and open claims are traced before storm season."
+          },
+          "decision_process": {
+            "speaker": "VP Claims Technology",
+            "setup": "Auto triage agents are traced. Now property and workers' comp want their agents on it too.",
+            "partial": "Each line's agents use different tools, so security reviews permissions again. Nobody has set the order.",
+            "verbatim": "Permission review per line, then compliance tests replay, then the line head signs. About three weeks each, property first."
+          },
+          "economic_buyer": {
+            "speaker": "VP Claims Technology",
+            "setup": "Property and workers' comp on the same platform is a different budget conversation from one pilot.",
+            "partial": "Auto came from my budget. Each other line would fund its own trace units.",
+            "verbatim": "Each line pays for its trace units. The CIO signs the platform contract, and I approve which agents each line runs."
+          },
+          "competition": {
+            "speaker": "VP Claims Technology",
+            "setup": "Now that it works, our APM vendor is offering agent tracing free on a three-year renewal.",
+            "partial": "Free is tempting. My team also wants to export traces to open-source tools on the data lake.",
+            "verbatim": "The renewal offer, and an export to the data lake. You win only on replay quality and cost in a catastrophe month."
+          },
+          "metrics": {
+            "speaker": "Head of AI Engineering",
+            "setup": "I will not sign for more trace units until releases speed up in production.",
+            "partial": "The pilot caught regressions. In production I track how many releases ship per month with no misroute spike.",
+            "verbatim": "Three releases a month with no misroute spike, across all three lines, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "VP Claims Technology",
+            "setup": "Trace volume has flattened, and I have to explain why only auto uses it.",
+            "partial": "The other lines log the old way out of habit. So replay only works on auto claims.",
+            "verbatim": "When a property agent misroutes, we are back to scattered logs. We pay for traces and still rebuild by hand."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start on open claims and live medical details in parallel with the pilot?",
+            "pin": "How long will legal and security take on state retention rules for claim records?"
+          },
+          "decision_process": {
+            "open": "What are the steps from auto triage to property and workers' comp?",
+            "pin": "Who else signs off after the permission review for each line?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign the platform contract for property and workers' comp?",
+            "pin": "Which budget does this come from if each line has to fund its own trace units?"
+          },
+          "competition": {
+            "open": "Would you take free tracing on the renewal, or do nothing?",
+            "pin": "What are you comparing us against: free tracing, or open-source tools on the data lake?"
+          },
+          "metrics": {
+            "open": "What target on releases must hold before you sign for more trace units?",
+            "pin": "How much do you need to improve releases without a misroute spike, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does the flat trace volume cost you?",
+            "pin": "What happens if you do nothing and the other lines keep their habit?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "VP Claims Technology",
+            "setup": "You have five minutes before the CIO reviews a three-year agent platform contract.",
+            "partial": "The CIO wants the data lake logging retired in the same decision, not kept alongside.",
+            "verbatim": "I bring the contract. The CIO signs it only if retiring the data lake logging is in the same paper."
+          },
+          "metrics": {
+            "speaker": "Chief Compliance Officer",
+            "setup": "Leadership trusts two numbers from me: market conduct findings and the complaint ratio.",
+            "partial": "Findings are in my report. The complaint ratio is in claims. Nobody has tied either to agent tracing.",
+            "verbatim": "Zero routing findings at the next market conduct exam, with the complaint ratio below the state average."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Compliance Officer",
+            "setup": "The board will evaluate the three-year contract on exam readiness before cost.",
+            "partial": "Exam readiness means any decision replayable on demand, every year. Cost means catastrophe months staying predictable.",
+            "verbatim": "A replay for any routing decision within an hour, at every exam. Miss that once and we rebid."
+          },
+          "champion": {
+            "speaker": "Head of AI Engineering",
+            "setup": "Getting thirty engineers to test every release against real claims is a change program.",
+            "partial": "I will sponsor it, but I need to present proof that evals catch what adjusters used to catch.",
+            "verbatim": "Ten engineers on eval gates in week one, with regressions caught on a dashboard. I will present that to claims leadership myself."
+          },
+          "identify_pain": {
+            "speaker": "VP Claims Technology",
+            "setup": "Our last tooling rollout stalled because engineers kept shipping straight from their laptops.",
+            "partial": "Nobody enforced the release gate, so the old way never stopped.",
+            "verbatim": "If engineers skip the gate, we pay for evals and still ship regressions. That is the failure I will not repeat."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year agent platform contract?",
+            "pin": "If the data lake logging is retired, which budget does this sit in?"
+          },
+          "metrics": {
+            "open": "Which number in findings or complaints does leadership need to see move?",
+            "pin": "How will you measure it, with findings and the complaint ratio together?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the contract on exam readiness against cost?",
+            "pin": "What would rule us out at an exam?"
+          },
+          "champion": {
+            "open": "How would you make the case to your engineers without me there?",
+            "pin": "How would you present it, with evals catching what adjusters used to?"
+          },
+          "identify_pain": {
+            "open": "What does a stalled rollout like that cost you?",
+            "pin": "What happens if you do nothing and nobody enforces the gate?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of AI Engineering",
+            "setup": "A three-year deal on traces has to hold up as we add agents every quarter.",
+            "partial": "Year one is auto triage. By year three it has to be every claims agent, with trace cost per claim falling.",
+            "verbatim": "Every claims agent traced by year three, with trace cost per claim down thirty percent from year one."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on agents traced makes three years worth it?",
+            "pin": "How much do you need to cut trace cost per claim by year three?"
+          }
+        }
       }
     }
   }

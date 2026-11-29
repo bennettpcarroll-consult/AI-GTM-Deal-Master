@@ -6,7 +6,7 @@ import { AppShell } from '@/components/app-shell';
 import { Glyph } from '@/components/glyph';
 import { LIST_ROW, ListGroup, Loading, MasteryBadge } from '@/components/ui';
 import { FAMILY_COLOR } from '@/lib/brand';
-import { loadCurriculum } from '@/lib/curriculum/load';
+import { loadCurriculum, scenarioFor } from '@/lib/curriculum/load';
 import { masteryMap, whereTaught } from '@/lib/skills';
 import { tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -70,7 +70,7 @@ export default function SkillsPage() {
                         <div className="grid gap-2">
                           <div className="rounded-xl bg-profit-soft p-3">
                             <p className="t-label text-profit-ink">Strong move</p>
-                            <p className="t-body mt-1">“{(trajectory && curriculum.verticals[trajectory.verticalId].rep_overrides?.[skill.id]?.strong) ?? skill.talk_track.strong}”</p>
+                            <p className="t-body mt-1">“{(trajectory && scenarioFor(curriculum, trajectory.clusterId, trajectory.verticalId).deal.rep_overrides?.[skill.id]?.strong) ?? skill.talk_track.strong}”</p>
                           </div>
                           <div className="rounded-xl bg-deep p-3">
                             <p className="t-label">Instead of</p>

@@ -2,7 +2,7 @@
   "id": "agentic_harness__law_firms",
   "cluster_id": "agentic_harness",
   "vertical_id": "law_firms",
-  "situation": "A Law Firms & Corporate Legal account is evaluating Agentic Harness for tracing AI research assistants. It would pay through trace units. Billable hours fund the partnership, so tools that speed up work can look like a threat to revenue, and no single leader decides alone.",
+  "situation": "A litigation firm's research agents pull case law and draft the memos behind its briefs. Engineers can see that an agent ran, but not which sources it opened, and runs climb sharply during trial preparation.",
   "workload": "tracing AI research assistants",
   "consumption_profile": {
     "unit": "trace units",
@@ -11,14 +11,373 @@
     "seasonality": "it climbs during trial preparation",
     "reveals": {
       "forecast": {
-        "speaker": "General Counsel",
+        "speaker": "Head of Legal Engineering",
         "partial": "Tracing AI research assistants keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 400,000 agent runs a month today, growing about 35 percent a year, and it climbs during trial preparation."
       },
       "ramp": {
-        "speaker": "General Counsel",
+        "speaker": "Head of Legal Engineering",
         "partial": "We will not sign a large commit on trace units before we see real usage.",
         "verbatim": "We can commit to 45 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Head of Legal Engineering",
+        "kpis": [
+          "Agent updates per month",
+          "Research agent incidents"
+        ],
+        "primary_fear": "An agent update quietly starts citing overruled cases."
+      },
+      {
+        "role": "Director of Research Services",
+        "kpis": [
+          "Cite-check hours",
+          "Citation error rate"
+        ],
+        "primary_fear": "Librarians spend longer checking agent memos than writing them by hand."
+      },
+      {
+        "role": "Firm General Counsel",
+        "kpis": [
+          "Court sanctions",
+          "Malpractice claims"
+        ],
+        "primary_fear": "A brief cites a case the agent misread, and a judge sanctions the firm."
+      },
+      {
+        "role": "Head of Litigation",
+        "kpis": [
+          "Briefs filed on time",
+          "Client cost complaints"
+        ],
+        "primary_fear": "A filing slips because nobody trusts the agent's research."
+      }
+    ],
+    "veto_holder": {
+      "role": "Firm General Counsel",
+      "reason": "Every citation in an agent's memo must trace back to the source the agent actually opened, or the agent stays off court filings."
+    },
+    "signature_objections": [
+      "During trial preparation our agents run several times as often. Does the trace bill follow the trial calendar?",
+      "Our research vendor already checks citations inside its own tool. What does tracing add on top?",
+      "Research memos carry privileged strategy. Who on your side can open a trace?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Legal Engineering",
+        "setup": "Every agent update risks bad citations, and we only hear about them from the librarians.",
+        "partial": "We count bad citations after a memo goes out. Nobody measures them before an update ships.",
+        "verbatim": "Zero fabricated citations on two hundred past memos before any update ships, with updates every two weeks."
+      },
+      "economic_buyer": {
+        "speaker": "Head of Litigation",
+        "setup": "Research tooling comes out of the litigation technology line, which I control.",
+        "partial": "I approve engineer seats. Trace volume during a long trial is harder to predict, so finance co-signs.",
+        "verbatim": "Seats are mine. Trace units above three hundred thousand a year need the CFO, because trial months swing."
+      },
+      "decision_criteria": {
+        "speaker": "Firm General Counsel",
+        "setup": "Before price, my office looks at citation tracing to every source, then privilege, then cost in trial months.",
+        "partial": "Tracing is pass or fail. Privilege matters nearly as much, because traces hold our strategy.",
+        "verbatim": "Any memo citation we cannot trace to its source rules you out. After that, privilege controls, then trace cost during trials."
+      },
+      "decision_process": {
+        "speaker": "Head of Legal Engineering",
+        "setup": "If a trace pilot holds through a trial, I want the rollout approved quickly.",
+        "partial": "The librarians check citation traces first. Then general counsel on privilege, then the litigation committee.",
+        "verbatim": "Research services audits fifty memos, general counsel clears privilege, then the litigation committee signs. About six weeks."
+      },
+      "paper_process": {
+        "speaker": "Firm General Counsel",
+        "setup": "Any vendor holding traces of our research memos goes through my office, pilot included.",
+        "partial": "Review can start now. Some clients' guidelines also forbid their matter names leaving our network.",
+        "verbatim": "Five weeks, if matter names are stripped before traces leave. Start the review with the pilot."
+      },
+      "identify_pain": {
+        "speaker": "Director of Research Services",
+        "setup": "When a judge questions a citation, my librarians rebuild what the agent read from memory and chat logs.",
+        "partial": "It takes a day per memo. In trial weeks we cannot keep up, so memos go out half checked.",
+        "verbatim": "Last year two briefs cited cases the agent misread. One drew a show-cause order, and the client moved its next appeal."
+      },
+      "champion": {
+        "speaker": "Head of Legal Engineering",
+        "setup": "The litigation committee will have to approve this, and judges now ask how AI research was checked.",
+        "partial": "I want it, because agent updates have been on hold since the show-cause order. I am less sure how to show the committee what a trace proves.",
+        "verbatim": "A replay of the misread citation, showing the source the agent opened and the update that changed it. With that, I take it to the committee myself."
+      },
+      "competition": {
+        "speaker": "Head of Litigation",
+        "setup": "Our research vendor checks citations inside its own tool, and IT logs agent calls to our cloud.",
+        "partial": "The vendor's check only covers its own database. Our agents also read briefs from the document system.",
+        "verbatim": "The vendor's built-in citation check plus our cloud logs. Beat that on tracing sources outside the vendor's database."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on bad citations has to move, and by when?",
+        "pin": "How will you measure it before an update ships?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for research tooling from the litigation line, and up to what amount?",
+        "pin": "During a long trial, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How will you score vendors on citation tracing, privilege and cost in trial months?",
+        "pin": "What would rule us out on tracing, regardless of cost?"
+      },
+      "decision_process": {
+        "open": "What happens on day one, once the trace pilot holds through a trial?",
+        "pin": "Once the librarians check citation traces, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can legal start reviewing traces of research memos in parallel with the pilot?",
+        "pin": "How long will legal take when guidelines forbid matter names leaving our network?"
+      },
+      "identify_pain": {
+        "open": "What does rebuilding what the agent read cost you?",
+        "pin": "What happens if you do nothing and memos go out half checked?"
+      },
+      "champion": {
+        "open": "How would you make the case to the litigation committee without me there?",
+        "pin": "What would you need to take this to the committee, if judges ask how research was checked?"
+      },
+      "competition": {
+        "open": "What happens if you keep the vendor's check, or do nothing?",
+        "pin": "What are you comparing us against: the vendor's check, or the cloud logs?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw your litigation group started disclosing AI research use to courts this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Firms like yours spend more hours re-checking agent memos than the agents save. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, a day to show a judge where a citation came from. After, one click on the trace."
+      },
+      "answer_first": {
+        "strong": "My recommendation: trace litigation research agents first, where judges check hardest. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is misread cases, not invented ones.",
+        "strong": "So the real cost is misread cases, not invented ones. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Director of Research Services",
+            "setup": "Partners blame the model for bad citations. I think the problem is that nobody knows which update changed what.",
+            "partial": "Right. Legal engineering ships prompt and tool changes weekly, and nothing records which memo ran on which version.",
+            "verbatim": "Four updates last year raised citation errors for weeks before anyone linked them. My team re-checked about six hundred memos by hand."
+          },
+          "metrics": {
+            "speaker": "Head of Legal Engineering",
+            "setup": "If untracked updates are the real cost, the partners need a target they will hold me to.",
+            "partial": "We could gate each update on a set of past memos. Today we spot-check five.",
+            "verbatim": "Every update tested on two hundred past memos across practice areas, with citation errors held under half a percent."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Litigation",
+            "setup": "Clients benefit when research gets faster, but the firm pays for tracing. Whether that is billable needs settling.",
+            "partial": "If tracing is part of research quality, we can recover trace units as a disbursement on large matters. Seats stay firm overhead.",
+            "verbatim": "Seats are firm overhead. Trace units on large matters are recovered from clients, and the finance partner approves which matters qualify."
+          },
+          "decision_criteria": {
+            "speaker": "Director of Research Services",
+            "setup": "Each of us scores vendors differently: general counsel on tracing, my team on error rates, engineering on update speed.",
+            "partial": "Tracing is the gate. Among vendors that pass it, error rates and update speed pull against each other.",
+            "verbatim": "Error rates break the tie. A vendor that catches a misread case before a memo ships beats one that ships updates faster."
+          },
+          "competition": {
+            "speaker": "Head of Legal Engineering",
+            "setup": "The alternative my engineers prefer is building citation checks into our own agents.",
+            "partial": "It is possible. They built one checker, and it only catches cases that do not exist, not cases the agent misread.",
+            "verbatim": "We would compare you against our own checker. It catches invented cases and misses misread ones, which are the ones judges find."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does it cost you when nobody knows which update changed what?",
+            "pin": "How much time does your team lose when nothing records which version a memo ran on?"
+          },
+          "metrics": {
+            "open": "What target do you need on untracked updates for the partners?",
+            "pin": "How much do you need to improve the gate on each update, and by when?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve whether tracing is billable?",
+            "pin": "If seats stay firm overhead, whose budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on error rates and update speed?",
+            "pin": "How do you compare vendors that pass on tracing?"
+          },
+          "competition": {
+            "open": "What is the alternative, building checks into your own agents?",
+            "pin": "What are you comparing us against, if your checker only catches cases that do not exist?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Litigation",
+            "setup": "Some partners want to wait until the research vendor ships its own tracing next year.",
+            "partial": "Next year means another trial season of memos we cannot trace. Judges are asking more often now.",
+            "verbatim": "We have three jury trials this spring. One more show-cause order on AI research and our insurer reprices the malpractice cover."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait until the vendor ships its tracing?",
+            "pin": "What happens if you do nothing and judges keep asking?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Firm General Counsel",
+            "setup": "The pilot traced memos on closed matters. On live matters a trace could be requested in discovery, so my office reopens the review.",
+            "partial": "We can reopen it now. Each trace needs a privilege label, the same as the memo it came from.",
+            "verbatim": "Four weeks to agree privilege labels on traces. Start now and the spring trials run traced."
+          },
+          "decision_process": {
+            "speaker": "Head of Legal Engineering",
+            "setup": "Litigation research agents are traced. Now the regulatory and tax groups want their agents on it.",
+            "partial": "Their agents read different sources, so research services re-audits citations for each. Nobody has set the order.",
+            "verbatim": "A citation audit per group, then general counsel on privilege, then the group head signs. About four weeks each, regulatory first."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Litigation",
+            "setup": "Regulatory and tax on the same tracing is a firm-wide contract, not one group's line.",
+            "partial": "Litigation came from my line. The other groups bill research differently, so each wants its own trace allocation.",
+            "verbatim": "Each group funds its own trace units. The finance partner signs the firm contract, and I approve which agents each group runs."
+          },
+          "competition": {
+            "speaker": "Head of Legal Engineering",
+            "setup": "With tracing live, the research vendor now offers its own agent tracing inside a renewal.",
+            "partial": "It is tempting. IT also wants an open-source viewer on our cloud logs. Neither sees agents running on the document system.",
+            "verbatim": "Their renewal offer, and a viewer IT builds. You win only on sources outside their tool and cost in trial months."
+          },
+          "metrics": {
+            "speaker": "Director of Research Services",
+            "setup": "I will back more trace units only if cite-checking time actually falls.",
+            "partial": "Updates are safer now. What my team still feels is the hours spent checking per memo.",
+            "verbatim": "Cite-check time per memo down from three hours to forty minutes in all three groups by summer."
+          },
+          "identify_pain": {
+            "speaker": "Head of Legal Engineering",
+            "setup": "Trace volume has flattened, and finance asks why only litigation agents show up.",
+            "partial": "The other groups still run agents from scripts on their own laptops, so nothing reaches tracing.",
+            "verbatim": "A tax memo cited a superseded ruling last month, and nobody could see which sources the agent opened. Tracing covers a third of our research."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can legal start on traces from live matters in parallel with the pilot?",
+            "pin": "How long will legal take on a privilege label for each trace?"
+          },
+          "decision_process": {
+            "open": "What are the steps from litigation research to the regulatory and tax groups?",
+            "pin": "Once research services re-audits citations, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign a firm-wide tracing contract?",
+            "pin": "If each group wants its own trace allocation, whose budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take tracing inside the renewal, or do nothing?",
+            "pin": "What are you comparing us against: the renewal, or an open-source viewer on your cloud logs?"
+          },
+          "metrics": {
+            "open": "What target on cite-check time must hold before you back more trace units?",
+            "pin": "How much do you need to cut checking time per memo, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you when only litigation agents show up in traces?",
+            "pin": "What happens if you do nothing and agents still run from laptops?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Head of Litigation",
+            "setup": "The executive committee votes tomorrow on a three-year research platform, and I set its agenda.",
+            "partial": "The committee wants the old chat-log tracing switched off in the same vote.",
+            "verbatim": "I present it. The managing partner will sign three years only alongside a date to switch off the chat-log tracing."
+          },
+          "metrics": {
+            "speaker": "Head of Litigation",
+            "setup": "The committee trusts two numbers: realization on litigation work and filings with no court orders on AI.",
+            "partial": "The docket team tracks court orders, and finance tracks realization. Neither report mentions tracing.",
+            "verbatim": "Litigation realization up two points, and zero AI-related court orders across a year of filings."
+          },
+          "decision_criteria": {
+            "speaker": "Firm General Counsel",
+            "setup": "Partners will evaluate this contract on citation integrity before price.",
+            "partial": "Integrity means every memo traceable, every year, through every model change. Price means trial months staying predictable.",
+            "verbatim": "A clean citation audit each year on memos we pick. One untraceable citation in a filing and we rebid."
+          },
+          "champion": {
+            "speaker": "Director of Research Services",
+            "setup": "Fifty librarians re-read every source today. Asking them to trust traces changes their whole job.",
+            "partial": "I will sponsor it and present it, but I need proof that traces catch what a full cite-check catches.",
+            "verbatim": "Run the next trial's memos through traces alongside our full check, and show the same errors caught. Then I take it to the committee."
+          },
+          "identify_pain": {
+            "speaker": "Head of Legal Engineering",
+            "setup": "Our last research tool faded because associates kept running the agent in a browser tab outside the firm's setup.",
+            "partial": "Nobody blocked the side door, so the untraced route stayed open.",
+            "verbatim": "Every memo that runs outside tracing is one we cannot defend to a judge. The side door has to close on day one."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year research platform?",
+            "pin": "Once the chat-log tracing is switched off, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "What target on realization would the committee need to see?",
+            "pin": "How will you measure it across filings and realization?"
+          },
+          "decision_criteria": {
+            "open": "Before price, how will you evaluate the contract on citation integrity?",
+            "pin": "What would rule us out at the citation audit?"
+          },
+          "champion": {
+            "open": "How would you make the case to your librarians without me there?",
+            "pin": "How would you present it, if traces must catch what a cite-check catches?"
+          },
+          "identify_pain": {
+            "open": "What does a research tool that faded cost you?",
+            "pin": "What happens if you do nothing and nobody blocks the side door?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Legal Engineering",
+            "setup": "Over three years the underlying models will change at least twice, and each change could alter which sources the agents trust.",
+            "partial": "Year one is catching our own updates. By year three it has to catch a model change before a memo goes out.",
+            "verbatim": "Every model change replayed against five hundred past memos within two weeks, before any agent switches."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on model changes would make three years worth it?",
+            "pin": "How will you measure it when a model changes?"
+          }
+        }
       }
     }
   }

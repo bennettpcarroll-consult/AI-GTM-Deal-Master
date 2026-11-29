@@ -2,7 +2,7 @@
   "id": "data_context__insurance",
   "cluster_id": "data_context",
   "vertical_id": "insurance",
-  "situation": "An Insurance (Underwriting & Claims) account is evaluating Data & Context for policy wording search for coverage disputes. It would pay through prepaid platform credits. Combined-ratio pressure makes every change look expensive, and every denial must be explainable to a regulator.",
+  "situation": "A property and casualty insurer wants claims handlers and coverage counsel to search thirty years of policy forms and endorsements during coverage disputes. The wordings sit in a legacy policy system and a document archive, so the deal turns on finding the exact wording in force on the date of loss.",
   "workload": "policy wording search for coverage disputes",
   "consumption_profile": {
     "unit": "credits",
@@ -11,14 +11,373 @@
     "seasonality": "it spikes after every major storm",
     "reveals": {
       "forecast": {
-        "speaker": "General Counsel",
+        "speaker": "Head of Claims Litigation",
         "partial": "Policy wording search for coverage disputes keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 50,000 coverage searches a month today, growing about 10 percent a year, and it spikes after every major storm."
       },
       "ramp": {
-        "speaker": "General Counsel",
+        "speaker": "Head of Claims Litigation",
         "partial": "We will not sign a large commit on credits before we see real usage.",
         "verbatim": "We can commit to 50 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Head of Coverage Counsel",
+        "kpis": [
+          "Disputes resolved before litigation",
+          "Coverage opinions per week"
+        ],
+        "primary_fear": "We cite the wrong edition of a form in a dispute and lose the argument."
+      },
+      {
+        "role": "Chief Data Officer",
+        "kpis": [
+          "Data platform cost",
+          "Policy data quality"
+        ],
+        "primary_fear": "Another copy of policy data that drifts from the system of record."
+      },
+      {
+        "role": "Head of Claims Litigation",
+        "kpis": [
+          "Litigation spend",
+          "Bad-faith exposure"
+        ],
+        "primary_fear": "A slow coverage answer turns a claim into a bad-faith suit."
+      },
+      {
+        "role": "Enterprise Architect",
+        "kpis": [
+          "Legacy systems retired",
+          "Integration cost"
+        ],
+        "primary_fear": "We build an index on top of a policy system we are about to replace."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Coverage Counsel",
+      "reason": "Search must return the exact wording in force on the date of loss, with its endorsements, or it cannot be cited in a dispute."
+    },
+    "signature_objections": [
+      "Our policy forms changed editions dozens of times. How do you know which wording applied on the loss date?",
+      "We are replacing the policy system in two years. Why index data that is about to move?",
+      "After a big storm, coverage searches jump tenfold. Do your credits jump with them?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Coverage Counsel",
+        "setup": "Coverage opinions take too long. Time to a coverage position is what the claims team chases us on.",
+        "partial": "Speed is the headline. But a fast answer on the wrong form edition is worse than no answer.",
+        "verbatim": "A coverage position in one day instead of five, with the right form edition every time on our test set of past disputes."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Data Officer",
+        "setup": "Anything that indexes policy data runs through the data platform budget, which is mine.",
+        "partial": "I sign platform spend up to a cap. Above it, claims would need to co-fund, because they get the savings.",
+        "verbatim": "Up to a million a year, I sign from the data platform. Above that, claims co-funds and the CFO has the final say."
+      },
+      "decision_criteria": {
+        "speaker": "Head of Coverage Counsel",
+        "setup": "We will score vendors on three things: form edition accuracy, endorsement linking, and how fresh the index stays.",
+        "partial": "Edition accuracy is pass or fail. Endorsement linking matters nearly as much, because endorsements change coverage.",
+        "verbatim": "One wrong form edition on our test set rules you out. After that, endorsement linking, then how fast new policies appear in search."
+      },
+      "decision_process": {
+        "speaker": "Enterprise Architect",
+        "setup": "The architecture board meets monthly, and it will want to know where your index sits before any proof goes further.",
+        "partial": "The board cares about the policy system replacement. Then data governance and legal, in some order.",
+        "verbatim": "Architecture board first, then data governance on the copy of policy data, then legal signs off on citing search results. About eight weeks."
+      },
+      "paper_process": {
+        "speaker": "Chief Data Officer",
+        "setup": "Security and legal review any vendor that holds policyholder data, and that includes a proof.",
+        "partial": "Security can start now. Legal wants policyholder names masked in the index and the data kept in our own cloud account.",
+        "verbatim": "Six weeks for legal on masking and data location. Start it alongside the proof and we are live before storm season."
+      },
+      "identify_pain": {
+        "speaker": "Head of Claims Litigation",
+        "setup": "Coverage disputes that drag past thirty days turn into litigation far too often.",
+        "partial": "The delay is finding the wording. Counsel digs through the archive and the policy system by hand.",
+        "verbatim": "Forty percent of disputes that pass thirty days end in litigation, at about eighty thousand dollars each in defense cost alone."
+      },
+      "champion": {
+        "speaker": "Head of Coverage Counsel",
+        "setup": "The general counsel will have to approve citing search results, and regulators may ask how we reached a position.",
+        "partial": "I would back it. I am less sure how to show the general counsel that the index never mixes up editions.",
+        "verbatim": "Every result linked to the source document and its edition date. With that, I will take it to the general counsel myself."
+      },
+      "competition": {
+        "speaker": "Enterprise Architect",
+        "setup": "I should be candid: the new policy system vendor is promising search in its next release.",
+        "partial": "Doing nothing until then is tempting. Their search will only cover policies written in the new system.",
+        "verbatim": "The new policy system's built-in search is the benchmark. It will not cover thirty years of old forms, so you win on history, or not at all."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on time to a coverage position has to move, and by when?",
+        "pin": "How much do you need to cut time to a position, with no wrong form edition?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for indexing policy data from the platform budget, and up to what amount?",
+        "pin": "If claims gets the savings, which budget does this come out of above your cap?"
+      },
+      "decision_criteria": {
+        "open": "How will you score vendors on form edition accuracy, endorsement linking and freshness?",
+        "pin": "What would rule us out on endorsement linking?"
+      },
+      "decision_process": {
+        "open": "What happens on day one at the architecture board, before the proof goes further?",
+        "pin": "Beyond the board and the replacement question, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can security start reviewing in parallel with the proof?",
+        "pin": "How long will legal take on masked names and the cloud account?"
+      },
+      "identify_pain": {
+        "open": "What does a dispute that drags past thirty days cost you?",
+        "pin": "What happens if you do nothing and counsel keeps digging through the archive by hand?"
+      },
+      "champion": {
+        "open": "How would you make the case to the general counsel without me there?",
+        "pin": "What would you need to take this to the general counsel, if editions must never mix?"
+      },
+      "competition": {
+        "open": "What happens if you wait for the new policy system's search, or do nothing?",
+        "pin": "What are you comparing us against besides the new policy system?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I read that coverage counsel moved into the claims organization this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Insurers like yours lose more to late endorsements than to weak coverage arguments. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, five days to a coverage position. After, one day, proven at an insurer your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: index property wordings first, where disputes cost most. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is endorsements, not base forms.",
+        "strong": "So the real cost is endorsements, not base forms. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Coverage Counsel",
+            "setup": "My team thinks the problem is the archive. I think the problem is endorsements nobody can find.",
+            "partial": "It is. The base form is easy. The endorsement that changed coverage sits in a different system.",
+            "verbatim": "One in four disputes we lose turns on an endorsement we found too late. That is millions in claims paid on coverage we did not owe."
+          },
+          "metrics": {
+            "speaker": "Head of Coverage Counsel",
+            "setup": "If endorsements are the real issue, I need a target the claims committee will recognise.",
+            "partial": "We could track how often the full endorsement history is in front of counsel on day one. Nobody measures it.",
+            "verbatim": "The full endorsement history on day one for ninety-five percent of disputes within two quarters."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Data Officer",
+            "setup": "Claims gets the savings and I pay for the index. Somebody has to agree who funds what.",
+            "partial": "If claims captures the savings, claims should fund the search credits. I fund the platform layer.",
+            "verbatim": "I fund the platform. Claims funds the search credits, and the CFO signs the split in one request."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Claims Litigation",
+            "setup": "Each reviewer will judge this differently: counsel on editions, data on freshness, litigation on speed.",
+            "partial": "Editions are pass or fail. Between vendors that pass, freshness and speed trade off.",
+            "verbatim": "Speed breaks the tie for me. A vendor that answers in seconds beats one that is slightly fresher but slow."
+          },
+          "competition": {
+            "speaker": "Enterprise Architect",
+            "setup": "The alternative my team proposes is to scan the archive into the data warehouse and search it there.",
+            "partial": "Scanning is possible. Nobody has solved how to link endorsements to base forms in the warehouse.",
+            "verbatim": "We would compare you against a scanning project into the warehouse. It looks cheap until someone has to link endorsements by hand."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does an endorsement nobody can find cost you?",
+            "pin": "How much does it cost you when that endorsement sits in a different system?"
+          },
+          "metrics": {
+            "open": "What target on endorsements would you need to hit for the claims committee?",
+            "pin": "How will you measure it on day one?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve how claims funds part of the index?",
+            "pin": "Which budget does this come from beyond the platform layer?"
+          },
+          "decision_criteria": {
+            "open": "How do you compare vendors on editions, freshness and speed?",
+            "pin": "If two vendors get editions right, which criterion breaks the tie?"
+          },
+          "competition": {
+            "open": "What is the alternative if you scan the archive into the warehouse?",
+            "pin": "What are you comparing us against, beyond scanning into the warehouse?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Claims Litigation",
+            "setup": "Some here say we can wait for the new policy system and fix search then.",
+            "partial": "Waiting means two more storm seasons on manual search, and the new system will not hold the old forms.",
+            "verbatim": "Two storm seasons of manual search is roughly six hundred more disputes past thirty days. At our litigation rate, that is about twenty million."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait for the new policy system?",
+            "pin": "What happens if you do nothing for two more storm seasons?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Data Officer",
+            "setup": "The proof used masked policies. Live disputes need real policyholder names, so security reopens the review.",
+            "partial": "We can start early. Live use also brings the records retention schedule, because the index must drop policies when we do.",
+            "verbatim": "Six weeks, and the retention schedule signs off first. Start now and live disputes use it before storm season."
+          },
+          "decision_process": {
+            "speaker": "Enterprise Architect",
+            "setup": "Property wordings are live. Now auto and commercial lines want their forms searchable too.",
+            "partial": "Each line has its own form library, so each needs an edition audit and a board review. Nobody has set the order.",
+            "verbatim": "An edition audit per line, then the architecture board, then the line head signs. About five weeks each, commercial first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Data Officer",
+            "setup": "Auto and commercial lines on the same index means search credits across three budgets.",
+            "partial": "Property came from my platform budget. The other lines would each want their own credit allocation.",
+            "verbatim": "Each line funds its own credits. The CFO signs the platform agreement, and I approve the allocation rules."
+          },
+          "competition": {
+            "speaker": "Enterprise Architect",
+            "setup": "Now that it works, our warehouse vendor is offering document search on the same data, bundled into our renewal.",
+            "partial": "Bundled is tempting. My team also thinks open-source search on the scanned archive could work.",
+            "verbatim": "Bundled warehouse search, and an open-source build on the scans. You win only on edition accuracy and endorsement linking at full volume."
+          },
+          "metrics": {
+            "speaker": "Head of Coverage Counsel",
+            "setup": "I will back more credits only on live disputes, not test results.",
+            "partial": "The test set hit its edition target. On live disputes I track how many positions hold up when challenged.",
+            "verbatim": "Ninety-eight percent of coverage positions holding when the policyholder challenges them, across all three lines, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Head of Claims Litigation",
+            "setup": "Search credits have flattened, and finance wants to know why counsel went quiet on it.",
+            "partial": "Counsel trusts it for base forms but still digs for endorsements by hand. So the slowest disputes stayed slow.",
+            "verbatim": "The endorsement disputes are the expensive ones, and they still run the old way. We pay for search and keep the litigation cost."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start reviewing live policyholder data now, in parallel with the proof?",
+            "pin": "How long does the review take once the retention schedule is in scope?"
+          },
+          "decision_process": {
+            "open": "What are the steps from property wordings to auto and commercial lines?",
+            "pin": "Who else reviews each line after the edition audit?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for search credits across three budgets?",
+            "pin": "Who has the final say on each line's credit allocation?"
+          },
+          "competition": {
+            "open": "Would you take the bundled warehouse search, or do nothing?",
+            "pin": "What are you comparing us against: bundled search, or an open-source build?"
+          },
+          "metrics": {
+            "open": "What target on live disputes must hold before you back more credits?",
+            "pin": "How much do you need to improve positions that hold when challenged?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you when search credits flatten like this?",
+            "pin": "What happens if you do nothing and counsel still digs for endorsements by hand?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Data Officer",
+            "setup": "You have five minutes before the CFO signs the three-year data budget.",
+            "partial": "The CFO wants the archive retired in the same plan, not kept alongside the index.",
+            "verbatim": "I bring the data budget. The CFO signs it only if retiring the archive is in the same paper."
+          },
+          "metrics": {
+            "speaker": "Head of Claims Litigation",
+            "setup": "The CFO trusts litigation spend and claims leakage. Those are the two numbers.",
+            "partial": "Litigation spend is in my report. Leakage is in the claims report. Nobody has tied either to search.",
+            "verbatim": "Litigation spend on coverage disputes down a quarter in a year, with leakage on endorsement disputes cut by half."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Coverage Counsel",
+            "setup": "The board will evaluate the three-year agreement on citation accuracy before cost.",
+            "partial": "Citation accuracy means every edition right, every year, through the system move. Cost means credits staying predictable.",
+            "verbatim": "A clean edition audit every year, including after the system move. Miss it once and we rebid."
+          },
+          "champion": {
+            "speaker": "Head of Coverage Counsel",
+            "setup": "Getting sixty coverage lawyers to trust search over their own archive habits is a change program.",
+            "partial": "I will sponsor it, but I need to present proof that search finds endorsements they missed.",
+            "verbatim": "Ten lawyers trained in week one, with endorsement finds on a dashboard. I will present that to the general counsel myself."
+          },
+          "identify_pain": {
+            "speaker": "Head of Claims Litigation",
+            "setup": "Our last search tool failed because counsel kept their own folders of favorite forms.",
+            "partial": "Nobody retired the folders, so the tool never became the source.",
+            "verbatim": "If counsel keeps private folders, we pay for search and still cite the wrong edition. That is the failure I will not repeat."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year data budget?",
+            "pin": "If the archive retires, which budget does this come out of for search?"
+          },
+          "metrics": {
+            "open": "Which number in litigation spend or leakage does the CFO need to see move?",
+            "pin": "How will you measure it, with litigation spend and leakage side by side?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the agreement on citation accuracy against cost?",
+            "pin": "What would rule us out after the system move?"
+          },
+          "champion": {
+            "open": "How would you make the case to your coverage lawyers without me there?",
+            "pin": "How would you present it, with endorsements they missed?"
+          },
+          "identify_pain": {
+            "open": "What does a search tool that failed like that cost you?",
+            "pin": "What happens if you do nothing and nobody retires the folders?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Data Officer",
+            "setup": "A three-year case has to survive the move to the new policy system.",
+            "partial": "Year one is old forms. By year three the index has to cover the new system too, or we pay twice.",
+            "verbatim": "One index covering old and new policy systems by year three, with search credits growing slower than dispute volume."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target makes the case worth it after the move to the new system?",
+            "pin": "How will you measure it once the new policy system is covered?"
+          }
+        }
       }
     }
   }

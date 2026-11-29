@@ -2,7 +2,7 @@
   "id": "compute_infra__consumer_brands",
   "cluster_id": "compute_infra",
   "vertical_id": "consumer_brands",
-  "situation": "A Consumer Brands & Retail account is evaluating Compute & Cloud Infra for product recommendation inference. It would pay through reserved GPU hours. A brand failure can go viral in an afternoon, and seasonal spikes make variable costs swing sharply.",
+  "situation": "A retailer serves product recommendations on every page from GPUs in its cloud account, and Black Friday week triples the calls. It is weighing burst capacity against its cloud commit, and slow recommendations quietly fall back to bestsellers.",
   "workload": "product recommendation inference",
   "consumption_profile": {
     "unit": "GPU hours",
@@ -11,14 +11,373 @@
     "seasonality": "it triples over Black Friday week",
     "reveals": {
       "forecast": {
-        "speaker": "VP Digital / E-Commerce",
+        "speaker": "Head of Personalization Engineering",
         "partial": "Product recommendation inference keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 600 million recommendation calls a month today, growing about 30 percent a year, and it triples over Black Friday week."
       },
       "ramp": {
-        "speaker": "VP Digital / E-Commerce",
+        "speaker": "Head of Personalization Engineering",
         "partial": "We will not sign a large commit on GPU hours before we see real usage.",
         "verbatim": "We can commit to 50 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "VP E-Commerce",
+        "kpis": [
+          "Revenue per session",
+          "Conversion on peak days"
+        ],
+        "primary_fear": "Pages slow down on Black Friday and shoppers leave."
+      },
+      {
+        "role": "Head of Personalization Engineering",
+        "kpis": [
+          "Recommendation latency",
+          "Cost per thousand recommendations"
+        ],
+        "primary_fear": "Recommendations time out and every shopper sees the same bestsellers."
+      },
+      {
+        "role": "CFO",
+        "kpis": [
+          "Gross margin",
+          "Cloud spend as a share of revenue"
+        ],
+        "primary_fear": "We pay for peak capacity that sits idle eleven months a year."
+      },
+      {
+        "role": "Head of Cloud Platform",
+        "kpis": [
+          "Cloud commit drawdown",
+          "GPU utilization"
+        ],
+        "primary_fear": "Spend outside our cloud commit leaves the commit short at renewal."
+      }
+    ],
+    "veto_holder": {
+      "role": "VP E-Commerce",
+      "reason": "Recommendations must come back in under fifty milliseconds through Black Friday, or the site serves bestsellers and the capacity is wasted."
+    },
+    "signature_objections": [
+      "Our cloud commit has two years left to burn. Why spend GPU money outside it?",
+      "Black Friday is one week. Why pay for capacity the other fifty-one?",
+      "If recommendations slow down at midnight on Black Friday, how fast can you add GPUs?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Personalization Engineering",
+        "setup": "On peak days, latency is the number the e-commerce team watches every minute.",
+        "partial": "Latency is the headline. But when it slips, the site quietly falls back to bestsellers, and revenue per session drops.",
+        "verbatim": "Recommendations under fifty milliseconds for the whole of Black Friday week, with zero fallback to bestsellers."
+      },
+      "economic_buyer": {
+        "speaker": "CFO",
+        "setup": "Cloud spend sits in my budget, and the e-commerce team only feels it in a peak month.",
+        "partial": "I sign capacity up to a cap. Anything outside the cloud commit goes to the audit committee as well.",
+        "verbatim": "Up to eight hundred thousand a year, I sign. Above that, or outside the commit, the audit committee reviews it first."
+      },
+      "decision_criteria": {
+        "speaker": "VP E-Commerce",
+        "setup": "We will judge providers on latency at peak, how fast capacity can be added, and cost per thousand recommendations.",
+        "partial": "Peak latency is pass or fail. Adding capacity fast matters nearly as much, because Black Friday traffic does not wait.",
+        "verbatim": "Any hour over fifty milliseconds in the peak test rules you out. After that, capacity within an hour, then cost per thousand recommendations."
+      },
+      "decision_process": {
+        "speaker": "Head of Cloud Platform",
+        "setup": "If the load test holds at Black Friday volume, I need the commit question settled fast.",
+        "partial": "Platform checks how the spend counts against our cloud commit. Then the CFO, then the e-commerce team signs off on latency.",
+        "verbatim": "Load test at triple volume, then platform confirms commit treatment, then the CFO signs. About five weeks, so we are live by October."
+      },
+      "paper_process": {
+        "speaker": "Head of Cloud Platform",
+        "setup": "Any provider that touches shopper data goes through security review, load test included.",
+        "partial": "Security can start now. Shopper IDs in recommendation requests have to be hashed before they leave our account.",
+        "verbatim": "Four weeks for security, if shopper IDs are hashed first. Start it with the load test."
+      },
+      "identify_pain": {
+        "speaker": "VP E-Commerce",
+        "setup": "Last Black Friday, recommendations slowed down for three hours at the evening peak.",
+        "partial": "When that happens the site falls back to bestsellers, and every shopper sees the same ten products.",
+        "verbatim": "Revenue per session fell eighteen percent for those three hours. That was about four million in sales on our biggest night."
+      },
+      "champion": {
+        "speaker": "Head of Personalization Engineering",
+        "setup": "The CFO will have to approve this and will ask why the cloud commit is not enough.",
+        "partial": "I want it. I am less sure how to show finance that commit GPUs cannot hold latency at peak.",
+        "verbatim": "A load test at triple volume on both, with latency side by side. With that, I take it to the CFO myself."
+      },
+      "competition": {
+        "speaker": "Head of Cloud Platform",
+        "setup": "We could run more GPUs inside our cloud commit, or move recommendations to CPUs with a smaller model.",
+        "partial": "The commit is easy because it is already paid for. CPUs are cheap but add latency on the heavy models.",
+        "verbatim": "GPUs on our cloud commit are the benchmark. Beat them on cost per thousand recommendations at Black Friday volume, with the commit still drawn down."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on latency do you need through Black Friday week?",
+        "pin": "How will you measure it, if the site quietly falls back to bestsellers?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for capacity beyond the cloud commit, and up to what amount?",
+        "pin": "Above your cap, who has the final say?"
+      },
+      "decision_criteria": {
+        "open": "How will you score providers on peak latency, capacity added fast and cost per thousand?",
+        "pin": "What would rule us out on peak latency, regardless of cost?"
+      },
+      "decision_process": {
+        "open": "After a successful load test, what happens on day one with the commit question?",
+        "pin": "Once platform checks the commit, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can security start on shopper data in parallel with the load test?",
+        "pin": "How long will security take once shopper IDs are hashed before they leave?"
+      },
+      "identify_pain": {
+        "open": "What does three hours of slowed recommendations cost you?",
+        "pin": "What happens if you do nothing and the site falls back again?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the CFO for more capacity?",
+        "pin": "What would you need to take this to finance, if the GPUs you have cannot hold latency at peak?"
+      },
+      "competition": {
+        "open": "What happens if you run more GPUs on your commit, or do nothing?",
+        "pin": "What are you comparing us against: commit GPUs, or CPUs with a smaller model?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I saw personalization moved from marketing to engineering this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Retailers like yours lose more on fallback nights than they spend on GPUs all year. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, three hours of bestsellers on Black Friday. After, under fifty milliseconds all week."
+      },
+      "answer_first": {
+        "strong": "My recommendation: burst only Black Friday week first. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is flash sales, not Black Friday.",
+        "strong": "So the real cost is flash sales, not Black Friday. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP E-Commerce",
+            "setup": "The team thinks the problem is Black Friday. I think it is that every flash sale behaves like a small Black Friday now.",
+            "partial": "It is. We run a flash sale most weeks, and capacity takes two days to add.",
+            "verbatim": "Flash sales run twice a month, and each one starts with an hour of fallback to bestsellers. That is about a million in sales a quarter."
+          },
+          "metrics": {
+            "speaker": "Head of Personalization Engineering",
+            "setup": "If flash sales are the real problem, I need a target the e-commerce team will hold me to.",
+            "partial": "We could track how long capacity takes to arrive before a sale. Nobody measures it.",
+            "verbatim": "Capacity added within thirty minutes of a sale starting, with latency under fifty milliseconds from the first minute."
+          },
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "E-commerce gets the revenue on flash sales, and my budget pays for the GPUs. That split needs settling between us.",
+            "partial": "If peak capacity drives e-commerce revenue, e-commerce should fund the burst hours. I fund the baseline.",
+            "verbatim": "I fund the baseline. E-commerce funds burst hours on sale days, and I approve the split at the quarterly review."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Cloud Platform",
+            "setup": "We each look at this differently: e-commerce at latency, finance at cost, my team at the commit.",
+            "partial": "Latency is the gate. Past that, cost and commit drawdown pull against each other.",
+            "verbatim": "Commit drawdown breaks the tie. Capacity that counts toward our commit beats a cheaper option that does not."
+          },
+          "competition": {
+            "speaker": "CFO",
+            "setup": "The alternative finance likes is buying our own GPUs for the data center we still lease.",
+            "partial": "It is possible. We would own the hardware for a peak that lasts a week.",
+            "verbatim": "We would compare you against owned GPUs in our leased data center, idle fifty-one weeks a year."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does every flash sale behaving like a small Black Friday cost you?",
+            "pin": "How much do you lose while capacity takes two days?"
+          },
+          "metrics": {
+            "open": "What target on flash sale capacity do you need to hit?",
+            "pin": "How will you measure it before a sale?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve that split with e-commerce?",
+            "pin": "If e-commerce should fund the burst hours, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on cost and the commit?",
+            "pin": "How do you compare cost against commit drawdown?"
+          },
+          "competition": {
+            "open": "What is the alternative, buying your own GPUs?",
+            "pin": "What are you comparing us against, if you own hardware for one week?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP E-Commerce",
+            "setup": "Some on the team say we can wait and squeeze one more peak out of the commit.",
+            "partial": "One more peak on the commit means another Black Friday with fallback. Our biggest rival already personalizes every page.",
+            "verbatim": "Our largest rival grew online share two points last holiday on personalization alone. Another fallback night and we give them the season."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to squeeze one more peak out of the commit?",
+            "pin": "What happens if you do nothing while your rival personalizes every page?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Head of Cloud Platform",
+            "setup": "The load test used hashed shopper IDs. Live traffic adds loyalty data to requests, so security reviews it again.",
+            "partial": "We can start early. Loyalty data also falls under state privacy laws, so opt-outs have to reach the recommendation model.",
+            "verbatim": "Five weeks, with opt-outs flowing first. Start now and live traffic runs on it before the holiday."
+          },
+          "decision_process": {
+            "speaker": "Head of Personalization Engineering",
+            "setup": "Recommendations run on the new capacity. Now search ranking and the app want it too.",
+            "partial": "Each has its own latency budget, so each needs its own load test. Nobody has set the order.",
+            "verbatim": "A load test per team, then platform on the commit, then the team's VP signs. About three weeks each, search first."
+          },
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "Search and the app sharing this capacity changes who pays for it.",
+            "partial": "Recommendations came from my baseline. Search and the app each want their own burst allocation.",
+            "verbatim": "Each team funds its own burst hours. I sign the capacity agreement, and platform sets the allocation rules."
+          },
+          "competition": {
+            "speaker": "Head of Cloud Platform",
+            "setup": "With recommendations live, our cloud provider offered a bigger commit discount if we bring the GPUs back.",
+            "partial": "It is tempting. My team also thinks a smaller model on CPUs could handle off-peak traffic.",
+            "verbatim": "The bigger commit discount, and CPUs for off-peak. You win only on peak latency and burst cost."
+          },
+          "metrics": {
+            "speaker": "VP E-Commerce",
+            "setup": "I will back more capacity only if revenue per session moves on sale days.",
+            "partial": "Latency is fixed. Now I want to see sale days earn more per shopper.",
+            "verbatim": "Revenue per session up six percent on sale days across recommendations, search and the app, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Head of Cloud Platform",
+            "setup": "Our January cloud bill shows the reservation half used while commit GPUs ran full.",
+            "partial": "Off-peak, engineers send traffic back to the commit GPUs because the dashboards live there.",
+            "verbatim": "We pay twice in the quiet months: the reservation idles while the commit runs. Finance wants one route for all traffic."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start on loyalty data in parallel with live traffic?",
+            "pin": "How long will security take once opt-outs have to reach the model?"
+          },
+          "decision_process": {
+            "open": "What are the steps from recommendations to search ranking and the app?",
+            "pin": "After each load test, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for search and the app sharing this capacity?",
+            "pin": "If each team has its own burst allocation, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the bigger discount, or do nothing?",
+            "pin": "What are you comparing us against: the discount, or CPUs off-peak?"
+          },
+          "metrics": {
+            "open": "What target on revenue per session must hold before you back more capacity?",
+            "pin": "How much do you need to improve sale days per shopper, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does the reservation half used in January cost you?",
+            "pin": "What happens if you do nothing and engineers still send traffic back?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "CFO",
+            "setup": "The board approves the three-year cloud plan next week, and I am presenting it.",
+            "partial": "The board wants the commit renegotiated around this capacity, not two plans side by side.",
+            "verbatim": "I sign it. The board approves three years only if the commit is cut to match, in the same plan."
+          },
+          "metrics": {
+            "speaker": "VP E-Commerce",
+            "setup": "The board trusts online revenue growth and gross margin. Nothing else gets airtime.",
+            "partial": "Revenue growth is in my report. Margin is in finance. Neither line mentions recommendations.",
+            "verbatim": "Online revenue up four percent on personalization, with cloud spend falling as a share of revenue."
+          },
+          "decision_criteria": {
+            "speaker": "VP E-Commerce",
+            "setup": "The board will evaluate the three-year plan on peak reliability before cost.",
+            "partial": "Reliability means every Black Friday under fifty milliseconds. Cost means the rate stays under the commit.",
+            "verbatim": "One Black Friday with fallback to bestsellers and we bring the work back in-house."
+          },
+          "champion": {
+            "speaker": "Head of Personalization Engineering",
+            "setup": "Twelve engineering teams call recommendations from their own services, each with its own timeouts.",
+            "partial": "I will sponsor moving them and present it, but I need proof that every team keeps its latency.",
+            "verbatim": "Three teams moved in month one, with latency per team on a dashboard. I take that to the CFO myself."
+          },
+          "identify_pain": {
+            "speaker": "Head of Cloud Platform",
+            "setup": "The last capacity move stalled because teams kept a fallback path to the commit GPUs.",
+            "partial": "Nobody removed the fallback, so every slow day sent traffic back.",
+            "verbatim": "If the fallback stays, we pay for both and the latency gain disappears on the days it matters."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will sign the three-year cloud plan?",
+            "pin": "If the commit is cut to match, which budget does this come out of?"
+          },
+          "metrics": {
+            "open": "Which number in online revenue or margin does the board need to see move?",
+            "pin": "How will you measure it with revenue growth and margin side by side?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the plan on peak reliability against cost?",
+            "pin": "What would rule us out on Black Friday?"
+          },
+          "champion": {
+            "open": "How would you make the case to twelve engineering teams without me there?",
+            "pin": "How would you present it, if every team keeps its latency?"
+          },
+          "identify_pain": {
+            "open": "What does a capacity move that stalled cost you?",
+            "pin": "What happens if you do nothing and nobody removes the fallback?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Personalization Engineering",
+            "setup": "The recommendation model doubles in size every year, so three years of capacity has to grow with it.",
+            "partial": "Year one is today's model. By year three it is a model four times larger, at the same latency.",
+            "verbatim": "Latency under fifty milliseconds on a model four times larger by year three, with cost per thousand recommendations flat."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target on model size makes three years worth it?",
+            "pin": "How will you measure it on a larger model?"
+          }
+        }
       }
     }
   }

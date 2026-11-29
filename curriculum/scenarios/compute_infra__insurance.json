@@ -2,7 +2,7 @@
   "id": "compute_infra__insurance",
   "cluster_id": "compute_infra",
   "vertical_id": "insurance",
-  "situation": "An Insurance (Underwriting & Claims) account is evaluating Compute & Cloud Infra for catastrophe model runs. It would pay through reserved GPU hours. Combined-ratio pressure makes every change look expensive, and every denial must be explainable to a regulator.",
+  "situation": "A global insurer runs catastrophe models on an on-prem cluster that cannot finish every scenario before the June reinsurance renewals. It is weighing burst GPU capacity against its primary cloud commit, and the modeling vendor's license decides where the models may run.",
   "workload": "catastrophe model runs",
   "consumption_profile": {
     "unit": "GPU hours",
@@ -11,14 +11,373 @@
     "seasonality": "it peaks before the June reinsurance renewals",
     "reveals": {
       "forecast": {
-        "speaker": "Chief Actuary",
+        "speaker": "Head of Catastrophe Modeling",
         "partial": "Catastrophe model runs keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 2,500 catastrophe model runs a month today, growing about 20 percent a year, and it peaks before the June reinsurance renewals."
       },
       "ramp": {
-        "speaker": "Chief Actuary",
+        "speaker": "Head of Catastrophe Modeling",
         "partial": "We will not sign a large commit on GPU hours before we see real usage.",
         "verbatim": "We can commit to 55 percent of that forecast in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Head of Catastrophe Modeling",
+        "kpis": [
+          "Scenario runs finished on time",
+          "Model run time"
+        ],
+        "primary_fear": "Runs are still queued when the reinsurance brokers need results."
+      },
+      {
+        "role": "Chief Reinsurance Officer",
+        "kpis": [
+          "Reinsurance cost",
+          "Renewal terms secured"
+        ],
+        "primary_fear": "We go into June renewals with half the scenarios and pay for it in price."
+      },
+      {
+        "role": "Head of Infrastructure",
+        "kpis": [
+          "Cluster utilization",
+          "Cloud spend"
+        ],
+        "primary_fear": "We buy a cluster for six weeks of peak that idles the rest of the year."
+      },
+      {
+        "role": "FinOps Lead",
+        "kpis": [
+          "Committed spend draw-down",
+          "Unit cost per run"
+        ],
+        "primary_fear": "Burst capacity lands outside the commit at list price."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Catastrophe Modeling",
+      "reason": "No capacity plan is approved unless every renewal run finishes on time and matches the modeling vendor's certified results."
+    },
+    "signature_objections": [
+      "Our modeling vendor certifies results on specific hardware. What happens if your GPUs give a different loss number?",
+      "We need capacity for six weeks a year. Why should we pay for a reservation all year?",
+      "Our primary cloud commit has GPUs in it already. Why spend outside it before June?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Catastrophe Modeling",
+        "setup": "Before June renewals, the question is how many scenarios we can run. Coverage of the event set is the number.",
+        "partial": "Coverage is the headline, but turnaround matters too. Brokers want refreshed results within days, not weeks.",
+        "verbatim": "Every scenario in the full event set before May fifteenth, with any rerun back to brokers in forty-eight hours."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Reinsurance Officer",
+        "setup": "Better modeling saves us money on reinsurance, and that budget is mine.",
+        "partial": "I can fund modeling capacity up to a cap from the reinsurance budget. A multi-year commitment needs a co-signer.",
+        "verbatim": "Up to a million a year, I fund it from reinsurance savings. A multi-year reservation needs the CFO, because it sits on the balance sheet."
+      },
+      "decision_criteria": {
+        "speaker": "Head of Catastrophe Modeling",
+        "setup": "We will score providers on certified results, capacity in May, and cost per scenario run.",
+        "partial": "Certified results are pass or fail. Capacity in May beats price, because a late run costs more than any discount.",
+        "verbatim": "Any loss number that differs from the vendor's certified output rules you out. After that, guaranteed May capacity, then cost per run."
+      },
+      "decision_process": {
+        "speaker": "Head of Infrastructure",
+        "setup": "If the benchmark runs match, I will want this approved before the May window.",
+        "partial": "We need the modeling vendor to certify the new hardware. Then architecture and finance, in some order.",
+        "verbatim": "After the benchmark: vendor certification, then the architecture board, then finance signs the reservation. About ten weeks."
+      },
+      "paper_process": {
+        "speaker": "FinOps Lead",
+        "setup": "Procurement handles any new cloud provider, even for a benchmark, and the modeling vendor's license has its own terms.",
+        "partial": "Procurement can start now. The license may need an amendment to run in a second cloud.",
+        "verbatim": "Six weeks for the license amendment, running alongside procurement. Start both with the benchmark or you miss May."
+      },
+      "identify_pain": {
+        "speaker": "Chief Reinsurance Officer",
+        "setup": "Last June we went into renewals with partial results, and the reinsurers priced in the uncertainty.",
+        "partial": "We could not show the full event set. Some treaties renewed at higher rates than our modeled loss justified.",
+        "verbatim": "About nine million in extra reinsurance cost, because two treaties renewed on incomplete modeling."
+      },
+      "champion": {
+        "speaker": "Head of Catastrophe Modeling",
+        "setup": "The reinsurance committee will have to approve this, and the rating agencies ask about our modeling after that.",
+        "partial": "I would push it. I am less sure the committee will trust cloud results over our own cluster.",
+        "verbatim": "A side-by-side run on last year's event set, matching to the dollar. With that, I will take it to the reinsurance committee myself."
+      },
+      "competition": {
+        "speaker": "Head of Infrastructure",
+        "setup": "We have options: our primary cloud commit, and a cluster expansion my team has priced.",
+        "partial": "Expanding the cluster is real. My team likes owning the hardware, even if it idles most of the year.",
+        "verbatim": "A cluster expansion at three million, and GPUs from our primary cloud commit. You need to beat both on May capacity and cost per run."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on event set coverage has to move before renewals, and by when?",
+        "pin": "How much do you need to cut turnaround on refreshed results for brokers?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for modeling capacity from the reinsurance budget, and up to what amount?",
+        "pin": "For a multi-year commitment, whose budget does this come from, and who has the final say?"
+      },
+      "decision_criteria": {
+        "open": "How will you score providers on certified results, May capacity and cost per scenario run?",
+        "pin": "Once certified results pass, which criterion breaks the tie?"
+      },
+      "decision_process": {
+        "open": "After a successful benchmark, what happens on day one with the modeling vendor?",
+        "pin": "Who else needs to approve once the vendor certifies the hardware?"
+      },
+      "paper_process": {
+        "open": "Can procurement start on the new provider now, in parallel with the benchmark?",
+        "pin": "How long does legal usually take on the license amendment?"
+      },
+      "identify_pain": {
+        "open": "What does going into renewals with partial results cost you?",
+        "pin": "What happens if you do nothing and June arrives with partial results again?"
+      },
+      "champion": {
+        "open": "How would you make the case to the reinsurance committee without me there?",
+        "pin": "What would you need to take this to the committee so they trust cloud results?"
+      },
+      "competition": {
+        "open": "What happens if you expand the cluster, or do nothing?",
+        "pin": "What are you comparing us against: the cluster expansion or your primary cloud commit?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "strong": "I read that catastrophe modeling moved under the Chief Reinsurance Officer this year. What prompted that?"
+      },
+      "commercial_insight": {
+        "strong": "Insurers like yours lose more in reinsurance price than they spend on compute for modeling. Here is the number."
+      },
+      "value_messaging": {
+        "strong": "Today, partial results by June. After, the full event set by May first, proven at an insurer your size."
+      },
+      "answer_first": {
+        "strong": "My recommendation: burst only the May window first. Three reasons."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is the June deadline, not run cost.",
+        "strong": "So the real cost is the June deadline, not run cost. Did I get that right?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Catastrophe Modeling",
+            "setup": "My team thinks we need a bigger cluster. I think the problem is that it idles most of the year.",
+            "partial": "Most runs happen in a six-week window. The rest of the year it sits close to empty.",
+            "verbatim": "We run eighty percent of our scenarios in six weeks and pay for the cluster all year. That idle time is about two million a year."
+          },
+          "metrics": {
+            "speaker": "Head of Catastrophe Modeling",
+            "setup": "If timing is the real issue, I need a target that the reinsurance committee understands.",
+            "partial": "We could track how early full results reach the brokers. Today nobody reports that date.",
+            "verbatim": "Full results to brokers by May first, two weeks earlier than ever, at no higher cost per scenario than last year."
+          },
+          "economic_buyer": {
+            "speaker": "FinOps Lead",
+            "setup": "Infrastructure owns the cluster as capital and reinsurance gets the benefit. Splitting the cost between them is the open question.",
+            "partial": "Moving from cluster capital to burst cloud spend changes which budget pays. The CFO decides that.",
+            "verbatim": "I approve spend inside the commit. Burst capacity outside it is split with reinsurance, and the CFO signs the split."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Reinsurance Officer",
+            "setup": "Each reviewer cares about something different: modeling wants certified results, finance wants cost, I want dates.",
+            "partial": "Certified results are non-negotiable. Between providers that meet them, dates and cost pull against each other.",
+            "verbatim": "Dates break the tie. A provider that guarantees May capacity beats a cheaper one that offers best effort."
+          },
+          "competition": {
+            "speaker": "Head of Infrastructure",
+            "setup": "The alternative my team prefers is to rent spot GPUs in May and hope they are available.",
+            "partial": "Spot is cheap when it works. Last May, spot capacity disappeared for four days during a regional event.",
+            "verbatim": "We would compare you against spot rental and our commit's GPUs. Nobody has priced losing four days in May."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does a cluster that idles most of the year cost you?",
+            "pin": "How much does it cost you to size for a six-week window?"
+          },
+          "metrics": {
+            "open": "Which target on timing would the reinsurance committee need to see?",
+            "pin": "How will you measure it once full results reach the brokers?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve splitting the cost between infrastructure and reinsurance?",
+            "pin": "Which budget does this come from for burst cloud spend?"
+          },
+          "decision_criteria": {
+            "open": "How would you weigh certified results, dates and cost across those reviewers?",
+            "pin": "Between providers that meet certified results, which criterion breaks the tie?"
+          },
+          "competition": {
+            "open": "What is the alternative if you rent spot GPUs in May?",
+            "pin": "What are you comparing us against, beyond spot GPUs?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Reinsurance Officer",
+            "setup": "Some here say we can wait another year, because we got through last June.",
+            "partial": "We got through it by paying more. The rating agency also noted our modeling gaps in its last review.",
+            "verbatim": "Another partial renewal costs us millions again, and the rating agency has said it will look at modeling at our next review."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait another year?",
+            "pin": "What happens if you do nothing before the rating agency's next review?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "FinOps Lead",
+            "setup": "The benchmark used last year's event set. Live renewals mean current exposure data, and that reopens the security review.",
+            "partial": "We can start early. Current exposures also bring residency rules for our European book.",
+            "verbatim": "Six weeks, and the European residency sign-off comes first. Start now and the full event set runs before May."
+          },
+          "decision_process": {
+            "speaker": "Head of Catastrophe Modeling",
+            "setup": "Property catastrophe runs are live. Now casualty and cyber want their models on the same capacity.",
+            "partial": "Each model comes from a different vendor, so each needs its own certification. Nobody has set the order.",
+            "verbatim": "Vendor certification per model, then the architecture board, then the line head signs. About five weeks each, cyber first."
+          },
+          "economic_buyer": {
+            "speaker": "FinOps Lead",
+            "setup": "Casualty and cyber joining the reservation is a different budget conversation from one benchmark.",
+            "partial": "The benchmark came from reinsurance. Casualty and cyber would each fund their own runs through showback.",
+            "verbatim": "Each line pays for its runs through showback. The CFO signs the reservation, and I approve the allocation."
+          },
+          "competition": {
+            "speaker": "Head of Infrastructure",
+            "setup": "Now that it works, our primary cloud is offering GPUs at a discount if we extend our commit by two years.",
+            "partial": "The discount is real. The modeling vendor also offers its own hosted platform now.",
+            "verbatim": "Their discounted commit, and the modeling vendor's hosted platform. You win only on May capacity and cost per scenario at full volume."
+          },
+          "metrics": {
+            "speaker": "Chief Reinsurance Officer",
+            "setup": "I will back a larger reservation only if this June's renewals show it paid off.",
+            "partial": "Full results went out early. Now I want to see it in what we paid for reinsurance.",
+            "verbatim": "Reinsurance cost at least four percent lower on the treaties we modeled in full, compared with last year's terms."
+          },
+          "identify_pain": {
+            "speaker": "Head of Infrastructure",
+            "setup": "GPU hours dropped off after June, and finance wants to know why we kept an idle reservation.",
+            "partial": "Outside renewals, the modelers go back to the old cluster out of habit. So the reservation sits idle.",
+            "verbatim": "We pay for a reservation that idles after June and still run the old cluster. That is two cost bases for one workload."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start reviewing current exposure data now, in parallel with the benchmark?",
+            "pin": "How long does the security review take once European residency is in scope?"
+          },
+          "decision_process": {
+            "open": "For each model, what are the steps from property runs to casualty and cyber?",
+            "pin": "Who else signs off once each vendor certifies its model?"
+          },
+          "economic_buyer": {
+            "open": "Which budget does this come from once casualty and cyber join the reservation?",
+            "pin": "Who has the final say on showback for casualty and cyber?"
+          },
+          "competition": {
+            "open": "Would you take the discount, or do nothing?",
+            "pin": "What are you comparing us against: the discount, or the vendor's hosted platform?"
+          },
+          "metrics": {
+            "open": "What target on reinsurance cost must hold before you back a larger reservation?",
+            "pin": "How much do you need to cut what you pay for reinsurance?"
+          },
+          "identify_pain": {
+            "open": "What does an idle reservation after June cost you?",
+            "pin": "What happens if you do nothing and the modelers keep the old cluster?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Reinsurance Officer",
+            "setup": "You have five minutes before the CFO decides on a three-year capacity deal.",
+            "partial": "The CFO wants the old cluster retired in the same decision, not run in parallel.",
+            "verbatim": "I bring the capacity deal. The CFO signs it only if the cluster retirement date is in the same paper."
+          },
+          "metrics": {
+            "speaker": "Chief Reinsurance Officer",
+            "setup": "The CFO trusts two numbers: reinsurance spend and the cost of running the models.",
+            "partial": "Reinsurance spend is in my report. Model run cost is in infrastructure's. Nobody has put them side by side.",
+            "verbatim": "Combined reinsurance and modeling cost down six percent a year for three years, with the full event set every June."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Catastrophe Modeling",
+            "setup": "The board will evaluate the three-year deal on certified results before price.",
+            "partial": "Certified results every year, through every vendor model update. Price means the rate review actually happens.",
+            "verbatim": "A clean certification after every vendor model update, and May capacity each year. Miss either and we rebid."
+          },
+          "champion": {
+            "speaker": "Head of Catastrophe Modeling",
+            "setup": "Getting forty modelers off a cluster they have used for a decade is a change program.",
+            "partial": "I will sponsor it, but I need to present results my modelers can reproduce on their own.",
+            "verbatim": "Ten modelers trained in week one, and a reproduction report on last year's event set. I will present that to the reinsurance committee myself."
+          },
+          "identify_pain": {
+            "speaker": "Head of Infrastructure",
+            "setup": "The last time we moved models, half the team kept running on the old cluster for a year.",
+            "partial": "We never switched the old cluster off, so nobody had to move.",
+            "verbatim": "If the old cluster stays on, we pay twice and lose the savings. That is the outcome I cannot repeat."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who will approve the three-year capacity deal?",
+            "pin": "Whose budget does this come from once the cluster is retired?"
+          },
+          "metrics": {
+            "open": "Which number in reinsurance and run cost does the CFO need to see move?",
+            "pin": "How will you measure it across both reports?"
+          },
+          "decision_criteria": {
+            "open": "How will you evaluate the deal on certified results against price?",
+            "pin": "What would rule us out after a vendor model update?"
+          },
+          "champion": {
+            "open": "How would you make the case to your modelers without me there?",
+            "pin": "How would you present it to the reinsurance committee?"
+          },
+          "identify_pain": {
+            "open": "What does a half-finished move cost you?",
+            "pin": "What happens if you do nothing and the old cluster is never switched off?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Infrastructure",
+            "setup": "GPU prices keep falling, so the CFO will ask why we lock a rate for three years.",
+            "partial": "Year one is May capacity. By year three it has to be a rate below on-demand, or we overpaid.",
+            "verbatim": "A burst rate at least twenty percent under on-demand in year three, with May capacity guaranteed every year."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What target in year three makes a three-year rate worth it?",
+            "pin": "How much do you need to cut the burst rate by year three?"
+          }
+        }
       }
     }
   }
