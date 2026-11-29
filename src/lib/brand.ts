@@ -14,12 +14,12 @@ export const BRAND = {
   peopleInk: '#8a3cc7'
 } as const;
 
-/** Each pillar's base accent, legible on the ink unit header. Identity only, never an action. */
-export const PILLAR_BASE: Record<1 | 2 | 3 | 4, string> = {
-  1: '#ff9e6b',
-  2: '#4c9dff',
-  3: '#c77dff',
-  4: '#2ec4a6'
+/** Each pillar's solid unit-header colour: vivid, never brown, and dark enough for white text. Identity only, never an action. */
+export const PILLAR_BAND: Record<1 | 2 | 3 | 4, string> = {
+  1: '#d9480f',
+  2: '#1f6fd1',
+  3: '#8a3cc7',
+  4: '#12806b'
 };
 
 /** Soft washes behind each pillar. */

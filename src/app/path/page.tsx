@@ -7,7 +7,7 @@ import { AppShell } from '@/components/app-shell';
 import { Glyph } from '@/components/glyph';
 import { PillarIcon } from '@/components/pillar-icon';
 import { Loading } from '@/components/ui';
-import { PILLAR_BASE } from '@/lib/brand';
+import { PILLAR_BAND } from '@/lib/brand';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
 import { pathFor, type PathNode, type PillarPath } from '@/lib/path';
@@ -121,18 +121,18 @@ export default function PathPage() {
         return (
           <section key={tier} className={pillarIndex === 0 ? '' : 'mt-8'} aria-labelledby={`pillar-${tier}`}>
             {/* The unit header: the one element at the top. Where you are (pillar and title) and how far through the course,
-                on a calm ink band. The next step is the gradient node below it, not a second button. */}
-            <header className="rounded-panel bg-ink p-5 text-white">
+                on a solid band in the pillar's own colour. The next step is the gradient node below it, not a second button. */}
+            <header className="rounded-panel p-5 text-white" style={{ background: PILLAR_BAND[tier as Tier] }}>
               <div className="flex items-start gap-3.5">
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                  <p className="t-label" style={{ color: PILLAR_BASE[tier as Tier] }}>
+                  <p className="t-label text-white/80">
                     Pillar {rubric.pillar} · {rubric.role_title}
                   </p>
                   <h2 id={`pillar-${tier}`} className="t-heading text-white">
                     {stage}
                   </h2>
                 </div>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10" style={{ color: PILLAR_BASE[tier as Tier] }} aria-hidden="true">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/15 text-white" aria-hidden="true">
                   <PillarIcon name={rubric.icon} className="h-5 w-5" />
                 </span>
               </div>
@@ -168,7 +168,7 @@ function CourseSegments({ pillars }: { pillars: PillarPath[] }) {
         return (
           <span
             key={tier}
-            className="block h-1.5 flex-1 overflow-hidden rounded-full bg-white/20"
+            className="block h-1.5 flex-1 overflow-hidden rounded-full bg-white/25"
             role="progressbar"
             aria-label={`Pillar 0${tier}`}
             aria-valuenow={done}
