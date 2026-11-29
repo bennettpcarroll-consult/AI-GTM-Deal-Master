@@ -62,11 +62,16 @@
     "rep": "Strong move.",
     "objection": "Objection handled.",
     "weak": "Too soft. Nothing to cite.",
-    "trap": "Red flag. That cost trust."
+    "trap": "Red flag. That cost trust.",
+    "interrupt": "Frame held."
   },
   "objection_replies": {
     "elite": "That is the main one. If we can get comfortable there, the rest is workable.",
     "weak": "It is a real problem for us, and I need more than reassurance.",
     "trap": "This is not about price. A discount does not answer the question."
+  },
+  "interrupt": {
+    "goal": "Hold the deal",
+    "tag": "Curveball"
   }
 }

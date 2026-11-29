@@ -25,6 +25,7 @@ import skillsExecutive from '../../../curriculum/skills/executive.json';
 import diagnostic from '../../../curriculum/diagnostic.json';
 import room from '../../../curriculum/room.json';
 import failureModes from '../../../curriculum/failure_modes.json';
+import interrupts from '../../../curriculum/interrupts.json';
 import arcAgenticharnessBankingfsi from '../../../curriculum/arcs/agentic_harness__banking_fsi.json';
 import scnComputeinfraBankingfsi from '../../../curriculum/scenarios/compute_infra__banking_fsi.json';
 import scnComputeinfraInsurance from '../../../curriculum/scenarios/compute_infra__insurance.json';
@@ -64,6 +65,7 @@ import {
   VERTICAL_IDS,
   FAMILY_IDS,
   arcSchema,
+  interruptsSchema,
   failureModesSchema,
   clusterSchema,
   diagnosticSchema,
@@ -74,6 +76,7 @@ import {
   rubricSchema,
   verticalSchema,
   type Arc,
+  type Interrupt,
   type Cluster,
   type FailureMode,
   type ClusterId,
@@ -104,6 +107,8 @@ export interface Curriculum {
   failureModes: Record<string, FailureMode>;
   /** Authored deal arcs by trajectory id (<cluster>__<vertical>). Other trajectories use the generated room. */
   arcs: Record<string, Arc>;
+  /** Mid-room interrupts by trajectory id, then pillar. */
+  interrupts: Record<string, Record<'1' | '2' | '3' | '4', Interrupt>>;
 }
 
 export interface CurriculumSource {
@@ -139,6 +144,7 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'diagnostic.json', data: diagnostic },
   { file: 'room.json', data: room },
   { file: 'failure_modes.json', data: failureModes },
+  { file: 'interrupts.json', data: interrupts },
   { file: 'arcs/agentic_harness__banking_fsi.json', data: arcAgenticharnessBankingfsi },
   { file: 'scenarios/compute_infra__banking_fsi.json', data: scnComputeinfraBankingfsi },
   { file: 'scenarios/compute_infra__insurance.json', data: scnComputeinfraInsurance },
@@ -208,6 +214,7 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   let roomPack: RoomRules | null = null;
   let failurePack: FailureMode[] | null = null;
   const arcs: Record<string, Arc> = {};
+  let interruptPack: Curriculum['interrupts'] | null = null;
 
   for (const source of sources) {
     const folder = source.file.split('/')[0];
@@ -257,6 +264,8 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
       roomPack = parseSource(source, roomSchema, issues);
     } else if (source.file === 'failure_modes.json') {
       failurePack = parseSource(source, failureModesSchema, issues)?.modes ?? null;
+    } else if (source.file === 'interrupts.json') {
+      interruptPack = parseSource(source, interruptsSchema, issues)?.paths ?? null;
     } else if (folder === 'arcs') {
       const arc = parseSource(source, arcSchema, issues);
       if (!arc) continue;
@@ -352,7 +361,10 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   if (!failurePack) issues.push('missing failure_modes.json');
   for (const arc of Object.values(arcs)) arcIssues(arc, { skillIds, failureIds, rubrics }).forEach((issue) => issues.push(`arc ${arc.id}: ${issue}`));
 
-  if (issues.length > 0 || !diagnosticPack || !roomPack || !failurePack) throw new CurriculumError(issues);
+  if (!interruptPack) issues.push('missing interrupts.json');
+  for (const id of Object.keys(interruptPack ?? {})) if (!scenarios[id]) issues.push(`interrupts.json: unknown trajectory "${id}"`);
+
+  if (issues.length > 0 || !diagnosticPack || !roomPack || !failurePack || !interruptPack) throw new CurriculumError(issues);
 
   return {
     clusters: clusters as Record<ClusterId, Cluster>,
@@ -365,7 +377,8 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
     diagnostic: diagnosticPack,
     room: roomPack,
     failureModes: Object.fromEntries(failurePack.map((mode) => [mode.id, mode])),
-    arcs
+    arcs,
+    interrupts: interruptPack
   };
 }
 

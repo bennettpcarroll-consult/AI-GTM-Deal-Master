@@ -378,10 +378,35 @@ export const roomSchema = z.object({
     rep: nonEmpty,
     objection: nonEmpty,
     weak: nonEmpty,
-    trap: nonEmpty
-  })
+    trap: nonEmpty,
+    /** An elite answer to a mid-room interrupt. */
+    interrupt: nonEmpty
+  }),
+  /** The mid-room interrupt (the twist beat): its coaching goal and the tag on its line. */
+  interrupt: z.object({ goal: nonEmpty, tag: nonEmpty })
 });
 export type RoomRules = z.infer<typeof roomSchema>;
+
+/**
+ * A mid-room interrupt: someone new cuts in on drill 2 of a pillar and changes the frame.
+ * Every move carries its own reply from the person who cut in and its own heard line.
+ */
+export const interruptSchema = z.object({
+  speaker: nonEmpty,
+  line: nonEmpty,
+  moves: moveKindRecord(nonEmpty),
+  replies: moveKindRecord(nonEmpty),
+  heard: moveKindRecord(nonEmpty),
+  /** One line on why the elite move holds the deal. */
+  why: nonEmpty
+});
+export type Interrupt = z.infer<typeof interruptSchema>;
+
+/** Interrupts by trajectory id (<cluster>__<vertical>), one per pillar. */
+export const interruptsSchema = z.object({
+  id: z.literal('interrupts'),
+  paths: z.record(z.string().regex(/^[a-z_]+__[a-z_]+$/), z.object({ '1': interruptSchema, '2': interruptSchema, '3': interruptSchema, '4': interruptSchema }))
+});
 
 /** Named ways a seller loses a buyer. Every wrong option in an authored arc points at one. */
 export const failureModesSchema = z.object({
