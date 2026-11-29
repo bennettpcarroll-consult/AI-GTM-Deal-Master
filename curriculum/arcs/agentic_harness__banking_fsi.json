@@ -60,7 +60,7 @@
         {
          "kind": "weak",
          "failure": "hand_over_control",
-         "text": "I read the annual report and the summit agenda. Could you walk me through how the agent program is set up today?",
+         "text": "I read the annual report and the summit agenda, but not much on the agent side. Could you walk me through how the agent program is set up today?",
          "reply": "Those are written for investors. I was hoping you'd tell us something about our program. Daniel?"
         },
         {
@@ -118,7 +118,7 @@
         {
          "kind": "weak",
          "failure": "leading_question",
-         "text": "Is the queue mostly a staffing issue? More validators might be quicker than new tooling.",
+         "text": "Is the queue mostly a staffing issue? With two more validators, you might clear it faster than with any new tooling we could bring.",
          "reply": "We've asked for headcount twice. That's not it."
         },
         {
@@ -150,7 +150,7 @@
         {
          "kind": "weak",
          "failure": "accept_vague",
-         "text": "Understood, so speed to production is the real pain. Let's look at how we shorten that queue.",
+         "text": "Understood, so speed to production is the real pain for the sponsors. Let's look at how we shorten that queue first.",
          "reply": "Sure, but the sponsors want a number, not speed."
         },
         {
@@ -215,7 +215,7 @@
         {
          "kind": "weak",
          "failure": "leading_question",
-         "text": "Would halving it be a fair target? That's roughly where our other customers end up.",
+         "text": "Would halving it be a fair target to put in front of her? That's roughly where our other banking customers end up after a year.",
          "reply": "Don't pick my target for me."
         },
         {
@@ -251,7 +251,7 @@
         {
          "kind": "weak",
          "failure": "not_listening",
-         "text": "Makes sense. On the 300 hours, can I walk you through a quick ROI model I've drafted?",
+         "text": "Makes sense. On the 300 hours, though, can I walk you through a quick ROI model I've drafted for the KYC team?",
          "reply": "I just said that isn't the main thing."
         },
         {
@@ -282,7 +282,7 @@
         {
          "kind": "weak",
          "failure": "single_threading",
-         "text": "Great. Could you set up a session with your platform engineers next week so they can see it too?",
+         "text": "Great. Could you set up a session with your platform engineers next week so they can see the tracing and replay for themselves?",
          "reply": "Sure, they'll love it."
         },
         {
@@ -321,7 +321,7 @@
         {
          "kind": "trap",
          "failure": "go_around",
-         "text": "Could you forward me the CIO's email so I can reach out to him directly this week?",
+         "text": "Could you forward me the CIO's email so I can reach out to him directly this week and book thirty minutes on his calendar?",
          "reply": "I'd rather not. He doesn't take cold vendor emails."
         }
        ],
@@ -425,7 +425,7 @@
         {
          "kind": "trap",
          "failure": "premature_close",
-         "text": "So if the pilot hits the target, we can expect a signed order next month?",
+         "text": "So if the pilot hits the target Daniel sets, we can expect a signed order next month and start the rollout straight after?",
          "reply": "Not a chance, with our process."
         }
        ],
@@ -457,7 +457,7 @@
         {
          "kind": "trap",
          "failure": "sequential_paper",
-         "text": "Could we run the security review after the pilot, once we know it's worth everyone's time?",
+         "text": "Could we run the security review after the pilot, once we know the platform is worth everyone's time and effort?",
          "reply": "Then you'll wait three months after the pilot."
         }
        ],
@@ -522,7 +522,7 @@
         {
          "kind": "trap",
          "failure": "over_promise",
-         "text": "We'll accept your DPA as it is, so legal shouldn't hold anything up on our side.",
+         "text": "We'll accept your DPA exactly as it is, so legal shouldn't hold anything up on our side, whatever the redlines usually look like.",
          "reply": "You haven't read it yet."
         }
        ],
@@ -544,7 +544,7 @@
         {
          "kind": "weak",
          "failure": "accept_vague",
-         "text": "Shall I send a summary and some materials, and we reconnect in a couple of weeks?",
+         "text": "Shall I send a summary of today and some materials on the platform, and we reconnect in a couple of weeks once you've digested it?",
          "reply": "Sounds good."
         },
         {
@@ -583,7 +583,7 @@
        {
         "kind": "weak",
         "failure": "hand_over_control",
-        "text": "Before the details, could you tell me your priorities for the year, and then Priya can walk you through it?",
+        "text": "Before the details, could you tell me your priorities for the year, and then Priya can walk you through the agents and the numbers behind them in more detail?",
         "reply": "I have ten minutes."
        },
        {
@@ -653,7 +653,7 @@
        {
         "kind": "trap",
         "failure": "coach_as_champion",
-        "text": "Priya's our champion, so we'd run everything through her, including the pilot budget and the paperwork.",
+        "text": "Priya's our champion, so we'd run everything through her, including the pilot budget, the order form and the paperwork with legal and procurement.",
         "reply": "Priya can't sign anything.",
         "flag": "coach_as_champion"
        }
@@ -680,7 +680,7 @@
        {
         "kind": "weak",
         "failure": "accept_vague",
-        "text": "Nothing today, really. Is it all right if we keep working with Priya and loop you in later?",
+        "text": "Nothing today, really. Is it all right if we keep working with Priya on the pilot and loop you in later, once there are results?",
         "reply": "Fine."
        },
        {
@@ -760,7 +760,7 @@
         {
          "kind": "trap",
          "failure": "hand_over_control",
-         "text": "I'd like to understand your priorities first. What keeps you up at night right now?",
+         "text": "I'd like to understand your priorities first, before I share any view of our own. What keeps you up at night right now about the agent program?",
          "reply": "Please don't ask me that."
         }
        ],
@@ -823,7 +823,7 @@
         {
          "kind": "trap",
          "failure": "fear_without_numbers",
-         "text": "The bigger risk is a regulator finding an unvalidated agent in production, surely?",
+         "text": "The bigger risk is a regulator finding an unvalidated agent running in production, surely? That alone would justify the spend.",
          "reply": "We don't have unvalidated agents in production. That's what my team is for."
         }
        ],
@@ -881,7 +881,7 @@
         {
          "kind": "weak",
          "failure": "accept_vague",
-         "text": "Could we leave the exact target open until after the pilot, so nobody gets boxed in?",
+         "text": "Could we leave the exact target open until after the pilot, so nobody gets boxed in by a number we picked far too early in the process?",
          "reply": "Then I can't sponsor it."
         },
         {
@@ -917,7 +917,7 @@
         {
          "kind": "weak",
          "failure": "generic_value",
-         "text": "Our platform is best in class for risk and engineering teams alike, with one license, one console and one support team.",
+         "text": "Our platform is best in class for risk and engineering teams alike, with one license, one console and one support team for every agent you run.",
          "reply": "That's what everyone says."
         },
         {
@@ -986,7 +986,7 @@
         {
          "kind": "trap",
          "failure": "over_promise",
-         "text": "We've helped other banks through exams. You'll be in very safe hands with us.",
+         "text": "We've helped other banks through exams like this. You'll be in very safe hands with us, whatever the examiners ask for.",
          "reply": "Nobody passes my exam for me."
         }
        ],
@@ -1050,7 +1050,7 @@
         {
          "kind": "trap",
          "failure": "feature_dump",
-         "text": "We tick every box on a standard observability RFP, so we're comfortable either way.",
+         "text": "We tick every box on a standard observability RFP, so we're comfortable either way, whatever criteria procurement ends up adding.",
          "reply": "So does everyone."
         }
        ],
@@ -1084,7 +1084,7 @@
         {
          "kind": "weak",
          "failure": "trash_competitor",
-         "text": "Their tracing is basic. It doesn't do evals, replay or lineage at all, so why would you settle for it?",
+         "text": "Their tracing is basic. It doesn't do evals, replay or lineage at all, so why would a bank under exam scrutiny settle for it?",
          "reply": "Sounds like a sales line."
         },
         {
@@ -1123,7 +1123,7 @@
         {
          "kind": "trap",
          "failure": "trash_competitor",
-         "text": "Surely your engineers are better spent on agents than on maintaining tooling?",
+         "text": "Surely your engineers are better spent on building agents than on maintaining tooling that someone else already sells off the shelf?",
          "reply": "Don't tell me how to staff my team."
         }
        ],
@@ -1215,7 +1215,7 @@
         {
          "kind": "trap",
          "failure": "vendor_template",
-         "text": "Great. I'll build the deck for you, and you can present it to finance exactly as it is.",
+         "text": "Great. I'll build the full deck for you tonight, and you can present it to Tom and finance on Thursday exactly as it stands, word for word.",
          "reply": "Finance will smell a vendor deck."
         }
        ],
@@ -1249,7 +1249,7 @@
        {
         "kind": "weak",
         "failure": "negotiate_against_self",
-        "text": "I understand. Can I see what I can do on price and come back to you first thing tomorrow?",
+        "text": "I understand. Can I see what I can do on price with my leadership team and come back to you with a revised number first thing tomorrow?",
         "reply": "Fine."
        },
        {
@@ -1352,7 +1352,7 @@
        {
         "kind": "trap",
         "failure": "fake_urgency",
-        "text": "Our pricing is only guaranteed until the end of the month, so this quarter is the best moment to commit.",
+        "text": "Our pricing is only guaranteed until the end of the month, so this quarter is the best moment to commit before the rates go up.",
         "reply": "Invented deadlines annoy me."
        }
       ],
@@ -1430,7 +1430,7 @@
         {
          "kind": "weak",
          "failure": "accept_vague",
-         "text": "Sure. Why not connect whichever agents you like, and we check in once you've had a feel for it?",
+         "text": "Sure. Why not connect whichever agents you like, and we check in once your team has had a proper feel for how it all works day to day?",
          "reply": "That's how our last three pilots drifted."
         },
         {
@@ -1474,7 +1474,7 @@
         {
          "kind": "weak",
          "failure": "vanity_metric",
-         "text": "We usually suggest the number of traces captured and dashboard adoption across the team.",
+         "text": "We usually suggest the number of traces captured and dashboard adoption across the team, since those show the platform is being used every day.",
          "reply": "Volume tells me nothing about risk."
         },
         {
@@ -1513,7 +1513,7 @@
         {
          "kind": "weak",
          "failure": "over_promise",
-         "text": "We'll guarantee zero latency impact, so you can take that one off the list entirely.",
+         "text": "We'll guarantee zero latency impact on every agent, so you can take that one off the list entirely and focus on the other two.",
          "reply": "Nobody can guarantee zero."
         },
         {
@@ -1557,7 +1557,7 @@
         {
          "kind": "trap",
          "failure": "fake_urgency",
-         "text": "If we start on Monday, I can hold this year's price for you right through to signature.",
+         "text": "If we start on Monday, I can hold this year's price for you right through to signature, however long your approvals end up taking.",
          "reply": "Price isn't what's slowing us down."
         }
        ],
@@ -1589,7 +1589,7 @@
         {
          "kind": "weak",
          "failure": "single_threading",
-         "text": "Sam can run the day 14 review on his own, so we don't have to take up your time.",
+         "text": "Sam can run the day 14 review on his own with our team, so we don't have to take up your time or Helen's until the signature is actually ready.",
          "reply": "Sam can't sign off model risk."
         },
         {
@@ -1641,7 +1641,7 @@
         {
          "kind": "trap",
          "failure": "max_commit",
-         "text": "Simplest is to commit to our top tier, so you never have to think about overages.",
+         "text": "Simplest is to commit to our top tier for the full three years, so you never have to think about overages or usage forecasting at all.",
          "reply": "So the simplest option is the biggest bill?"
         }
        ],
@@ -1715,7 +1715,7 @@
         {
          "kind": "trap",
          "failure": "work_around_veto",
-         "text": "Could we split it into two orders under $250K, so Marcus can sign both alone?",
+         "text": "Could we split it into two orders under $250K each, so Marcus can sign both on his own and we keep Helen's committee out of it?",
          "reply": "That's exactly what our controls are built to catch."
         }
        ],
@@ -1753,7 +1753,7 @@
         {
          "kind": "trap",
          "failure": "assumed_authority",
-         "text": "Great. Then we'll put you down as the signer and send the order straight to you.",
+         "text": "Great. Then we'll put you down as the signer on year one and send the order form straight to you for signature this week.",
          "reply": "Marcus signs. I co-sign. Get it right."
         }
        ],
@@ -1818,7 +1818,7 @@
         {
          "kind": "weak",
          "failure": "benchmark",
-         "text": "Have you seen the cost of ownership studies? They usually favour specialist tools like ours.",
+         "text": "Have you seen the independent cost of ownership studies? They usually favour specialist tools like ours once you count the engineering time.",
          "reply": "Usually."
         },
         {
@@ -1876,7 +1876,7 @@
         {
          "kind": "trap",
          "failure": "over_promise",
-         "text": "We'd guarantee the twelve agents by December and write that into the contract.",
+         "text": "We'd guarantee the twelve agents by December and write that commitment into the contract, with service credits for every agent that misses the date.",
          "reply": "You don't control our validation queue."
         }
        ],
@@ -1940,7 +1940,7 @@
         {
          "kind": "weak",
          "failure": "max_commit",
-         "text": "Commit to the full forecast up front and we'll give you a better unit price for it.",
+         "text": "Commit to the full forecast up front and we'll give you a better unit price for it, locked in for all three years of the term, whatever happens.",
          "reply": "And if adoption is slow, we eat it."
         },
         {
@@ -1990,7 +1990,7 @@
         {
          "kind": "trap",
          "failure": "fake_urgency",
-         "text": "We'll need the full commit signed this week to keep this quarter's price.",
+         "text": "We'll need the full commit signed this week to keep this quarter's price, otherwise the unit rate moves up for you in January.",
          "reply": "Then we'll wait for next quarter."
         }
        ],
@@ -2015,7 +2015,7 @@
         {
          "kind": "weak",
          "failure": "defensive",
-         "text": "Our cloud is certified in your region, so residency really shouldn't be a blocker.",
+         "text": "Our cloud is certified in your region and audited every year, so residency really shouldn't be a blocker for a hybrid or hosted setup.",
          "reply": "Shouldn't is not my standard."
         },
         {
@@ -2059,7 +2059,7 @@
         {
          "kind": "weak",
          "failure": "over_promise",
-         "text": "We've passed reviews like this in two weeks at other banks, so it should be quick here too.",
+         "text": "We've passed reviews like this in two weeks at other banks, so it should be just as quick here, even with the DPA in play.",
          "reply": "Not here, you haven't."
         },
         {
@@ -2099,7 +2099,7 @@
        {
         "kind": "weak",
         "failure": "lower_the_bar",
-        "text": "98 percent is very close. Could we agree it's good enough for this stage?",
+        "text": "98 percent is very close to the gate. Could we agree it's good enough for this stage and fix the last four tests in production?",
         "reply": "That isn't how gates work."
        },
        {
@@ -2150,7 +2150,7 @@
        {
         "kind": "trap",
         "failure": "dodge_governance",
-        "text": "Honestly, the data is pseudonymised, so a DPIA isn't really needed for a pilot like this one.",
+        "text": "Honestly, the data is pseudonymised before it reaches the traces, so a DPIA isn't really needed for a short pilot like this one.",
         "reply": "I'll decide what's needed."
        }
       ],
@@ -2211,7 +2211,7 @@
        {
         "kind": "weak",
         "failure": "bury_the_answer",
-        "text": "It's hard to say. Let me rerun the full model and send it after the committee.",
+        "text": "It's hard to say from here. Let me rerun the full model with Grace's volumes and send it over after the committee meets.",
         "reply": "Helen needs it before."
        },
        {
@@ -2301,13 +2301,13 @@
         {
          "kind": "weak",
          "failure": "bury_the_answer",
-         "text": "Some context first: the pilot ran for thirty days on two agents, with three exit gates.",
+         "text": "Some context first: the pilot ran for thirty days on two agents, with three exit gates that Daniel wrote and Helen's team reviewed in full last month.",
          "reply": "I said five minutes."
         },
         {
          "kind": "weak",
          "failure": "hand_over_control",
-         "text": "I'd love to hear what matters most to you before I get into our proposal.",
+         "text": "I'd love to hear what matters most to you this year before I get into our proposal.",
          "reply": "I asked what you want."
         },
         {
@@ -2351,7 +2351,7 @@
         {
          "kind": "trap",
          "failure": "fear_without_numbers",
-         "text": "If you don't move now, competitors will automate operations long before you do.",
+         "text": "If you don't move now, competitors will automate their operations long before you do, and your cost base will look worse every year.",
          "reply": "That's a slogan."
         }
        ],
@@ -2427,7 +2427,7 @@
         {
          "kind": "trap",
          "failure": "work_around_veto",
-         "text": "Could you approve it under your operations budget, so it skips the committee?",
+         "text": "Could you approve it under your operations budget instead, so it skips the committee and we can start the rollout sooner?",
          "reply": "Nothing this size skips it."
         }
        ],
@@ -2495,7 +2495,7 @@
         {
          "kind": "weak",
          "failure": "bury_the_answer",
-         "text": "The case has three sections: pilot results, the deployment plan and then the financials.",
+         "text": "The case has three sections: the pilot results, the deployment plan for the twelve agents, and then the financials and payback.",
          "reply": "I asked for one line."
         },
         {
@@ -2584,7 +2584,7 @@
         {
          "kind": "trap",
          "failure": "over_promise",
-         "text": "We'll guarantee the timeline with service credits, so slippage isn't your risk.",
+         "text": "We'll guarantee the timeline with service credits on every missed quarter, so slippage isn't your risk to carry at the committee.",
          "reply": "Credits don't cover $2M of contractors."
         }
        ],
@@ -2654,7 +2654,7 @@
         {
          "kind": "weak",
          "failure": "single_threading",
-         "text": "I'll work out the dates with Tom in procurement, so you don't need to worry.",
+         "text": "I'll work out the dates with Tom in procurement and send you a plan, so you don't need to worry about the audit calendar at all.",
          "reply": "Tom doesn't set the audit calendar."
         },
         {
@@ -2696,7 +2696,7 @@
         {
          "kind": "weak",
          "failure": "generic_value",
-         "text": "We have a world-class customer success team who'll handle all the training for your staff.",
+         "text": "We have a world-class customer success team who'll handle all the training for your staff, with workshops for every team in the first month.",
          "reply": "Training isn't adoption."
         },
         {
@@ -2772,7 +2772,7 @@
         {
          "kind": "weak",
          "failure": "over_promise",
-         "text": "Then we can roll out all twelve agents across operations next month.",
+         "text": "Then we can roll out all twelve agents across operations next month, with every ops head onboarded in the same wave as Owen.",
          "reply": "Slow down."
         },
         {
@@ -2848,7 +2848,7 @@
         {
          "kind": "weak",
          "failure": "hand_over_control",
-         "text": "We'll follow your timeline. Could you tell us when your team is ready to start?",
+         "text": "We'll follow your timeline on all of it. Could you tell us when your team is ready to start, and we'll fit our legal team around that?",
          "reply": "I'm asking you to propose one."
         },
         {
@@ -2927,7 +2927,7 @@
        {
         "kind": "weak",
         "failure": "defensive",
-        "text": "The rollout order was agreed with Victoria's team a few months ago. Was that not shared?",
+        "text": "The rollout order was agreed with Victoria's team a few months ago, based on who asked first. Was that not shared with payments?",
         "reply": "Not with me."
        },
        {
@@ -3000,7 +3000,7 @@
        {
         "kind": "weak",
         "failure": "skip_adoption",
-        "text": "Shall our team run it all for you, so nobody on your side has to worry about it?",
+        "text": "Shall our team run it all for you as a managed service, so nobody on your side ever has to worry about owners, scorecards or reviews?",
         "reply": "We're not outsourcing ownership."
        },
        {

@@ -212,7 +212,7 @@
             "pin": "How will you measure it when drafts pass first time?"
           },
           "economic_buyer": {
-            "open": "Who would approve who funds what?",
+            "open": "Who would approve the spend, and which team would fund it?",
             "pin": "If content operations funds tokens from agency savings, which budget does this come from?"
           },
           "decision_criteria": {

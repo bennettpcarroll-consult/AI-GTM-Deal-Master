@@ -19,7 +19,7 @@
       },
       "rep": {
         "buyer_line": "We think our process is pretty good already.",
-        "off_move": "Our platform covers that end to end. Let me show you the three features customers use most.",
+        "off_move": "Our platform covers that end to end. Let me show you the three features our customers use most every day.",
         "replies": {
           "elite": "That is not how we have looked at it. Show me the number.",
           "weak": "We read the same analyst reports. Tell me something about us I do not already know.",
@@ -49,7 +49,7 @@
       "talk_track": {
         "move": "State before, after, and proof from a similar customer.",
         "strong": "Today, four hours per case. After, twenty minutes, proven with a customer your size.",
-        "weak": "We help teams like yours work smarter and move faster with AI.",
+        "weak": "We help teams like yours work smarter, move faster and get more out of every hour with AI.",
         "proof": "Buyer repeats the outcome in their words"
       },
       "rep": {
@@ -119,12 +119,12 @@
       "talk_track": {
         "move": "Show multi-year ROI and the cost of a year’s delay, from their inputs.",
         "strong": "Using your numbers, three-year ROI is 4x, and the cost of waiting a year is about 2 million dollars.",
-        "weak": "Most customers see payback inside the first year.",
+        "weak": "Most customers see payback inside the first year, so the case usually makes itself.",
         "proof": "Finance accepts the inputs and the method"
       },
       "rep": {
         "buyer_line": "Finance will ask why we should spend this now.",
-        "off_move": "If you sign this quarter, I can hold the current pricing for you.",
+        "off_move": "If you sign this quarter, I can hold the current pricing for you and add onboarding at no cost for the first year.",
         "replies": {
           "elite": "The cost of waiting is the line finance will react to. Send me the model behind it.",
           "weak": "Most customers are not us. Finance will need our own numbers.",

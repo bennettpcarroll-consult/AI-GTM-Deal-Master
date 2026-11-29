@@ -45,6 +45,55 @@ describe('feedback parity (Koster, hard gate)', () => {
   });
 });
 
+describe('interesting decisions (Meier, hard gate): no form tell', () => {
+  /** The elite move's place by length among a beat's options: 0 is the shortest. */
+  const rankOf = (moves: { kind: MoveKind; text: string }[]) => {
+    const elite = moves.find((move) => move.kind === 'elite')!.text.length;
+    return { rank: moves.filter((move) => move.kind !== 'elite' && move.text.length < elite).length, size: moves.length };
+  };
+
+  it('never makes the elite move the only question, and keeps every option within 2x the length of the others', () => {
+    for (const session of SESSIONS) {
+      const { rc, state } = setUpRoom(curriculum, { ...session, mode: 'drill' });
+      let rs = state;
+      while (!roomDone(rs)) {
+        const beat = currentBeat(rc, rs)!;
+        const where = `${session.where} ${beat.id}`;
+        const elite = beat.moves.find((move) => move.kind === 'elite')!;
+        if (elite.text.includes('?')) expect(beat.moves.filter((move) => move.text.includes('?')).length, `${where}: "${elite.text}" is the only question`).toBeGreaterThan(1);
+        const lengths = beat.moves.map((move) => move.text.length);
+        expect(Math.max(...lengths) / Math.min(...lengths), `${where}: ${beat.moves.map((move) => move.text).join(' | ')}`).toBeLessThanOrEqual(2);
+        rs = chooseMove(rc, rs, pickIndex(rc, rs, 'elite')).state;
+      }
+    }
+  });
+
+  it('lets no length rule (longest, shortest or in between) find the elite move in more than half the beats of any path', () => {
+    for (const clusterId of CLUSTER_IDS) {
+      for (const verticalId of VERTICAL_IDS) {
+        const counts = new Map<string, number>();
+        let beats = 0;
+        for (const tier of TIERS) {
+          for (const drillIndex of [0, 1, 2]) {
+            const { rc, state } = setUpRoom(curriculum, { clusterId, verticalId, tier, mode: 'drill', drillIndex });
+            let rs = state;
+            while (!roomDone(rs)) {
+              const { rank, size } = rankOf(currentBeat(rc, rs)!.moves);
+              const rule = rank === 0 ? 'shortest' : rank === size - 1 ? 'longest' : `middle ${rank} of ${size}`;
+              counts.set(rule, (counts.get(rule) ?? 0) + 1);
+              beats += 1;
+              rs = chooseMove(rc, rs, pickIndex(rc, rs, 'elite')).state;
+            }
+          }
+        }
+        for (const [rule, count] of counts) {
+          expect(Math.round((100 * count) / beats), `${clusterId} x ${verticalId}: "pick the ${rule}" finds the elite move`).toBeLessThanOrEqual(50);
+        }
+      }
+    }
+  });
+});
+
 describe('legible, player-caused failure (Wright, hard gate)', () => {
   it('loses the room to repeated traps on every path, and the debrief can name the move that lost it', () => {
     for (const session of SESSIONS) {
