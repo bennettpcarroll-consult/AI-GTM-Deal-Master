@@ -28,7 +28,7 @@ export default function ReviewPage() {
       <FocusScreen top={<span />} footer={<Link href="/path" className="btn-lit">Back to my path</Link>}>
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
           <h1 className="t-title">Final review is locked</h1>
-          <p className="t-lede">Finish all four pillars and the final review opens here.</p>
+          <p className="t-lede">Finish all four pillars.</p>
         </div>
       </FocusScreen>
     );
@@ -66,7 +66,7 @@ export default function ReviewPage() {
           <h1 className="t-display">
             {result.correct} of {result.total}
           </h1>
-          <p className="t-lede">{result.passed ? 'Course complete. Your deal playbook certificate is unlocked.' : `You need ${Math.ceil(result.total * FINAL_REVIEW_PASS)} to pass. The moves you missed are in your daily reps.`}</p>
+          <p className="t-lede">{result.passed ? 'Course complete. Certificate unlocked.' : `${Math.ceil(result.total * FINAL_REVIEW_PASS)} to pass. Misses return in reps.`}</p>
         </div>
       </FocusScreen>
     );

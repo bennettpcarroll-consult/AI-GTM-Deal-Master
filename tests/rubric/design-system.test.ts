@@ -26,6 +26,6 @@ describe('design system', () => {
     const shell = sources.find(({ path }) => path.endsWith('app-shell.tsx'))!.text;
     expect(shell).not.toMatch(/text-people-ink/);
     const ui = sources.find(({ path }) => path.endsWith('components/ui.tsx'))!.text;
-    expect(ui).not.toMatch(/#c77dff/i);
+    expect(ui).not.toMatch(/#c77dff|people-soft|people-ink/i);
   });
 });

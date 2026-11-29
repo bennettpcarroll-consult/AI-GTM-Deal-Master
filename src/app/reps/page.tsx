@@ -73,11 +73,10 @@ export default function RepsPage() {
           </span>
           <p className="t-label">Set complete</p>
           <h1 className="t-display">
-            {result.correct} of {result.total}
+            {result.correct}/{result.total}
           </h1>
-          <p className="t-lede">strong moves</p>
-          <p className="t-body">
-            Buyer trust {result.trust}% · {engagement.streak}-day streak
+          <p className="t-small">
+            Trust {result.trust}% · {engagement.streak}-day streak
           </p>
         </div>
       </FocusScreen>

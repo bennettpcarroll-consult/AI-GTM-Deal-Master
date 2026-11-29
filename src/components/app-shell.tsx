@@ -123,14 +123,14 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                 <p className="t-item flex items-center gap-2 text-value-ink">
                   <Flame className="h-4 w-4" aria-hidden="true" /> {engagement.streak}-day streak
                 </p>
-                <p className="t-small mt-1">Practice on consecutive days to keep it.</p>
+                <p className="t-small mt-1">Practice daily to keep it.</p>
               </>
             ) : (
               <>
                 <p className="t-item flex items-center gap-2 text-profit-ink">
                   <Target className="h-4 w-4" aria-hidden="true" /> {engagement.points} proof points
                 </p>
-                <p className="t-small mt-1">Ten points each time a buyer confirms a signal in their own words. Nothing else earns them.</p>
+                <p className="t-small mt-1">+10 when a buyer confirms a signal.</p>
               </>
             )}
           </div>

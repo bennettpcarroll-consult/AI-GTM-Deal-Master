@@ -22,7 +22,7 @@ export function ProgressBar({ value, max, label }: { value: number; max: number;
 
 const MASTERY_STYLE = {
   1: { label: 'Not started', icon: Circle, className: 'bg-deep text-slate' },
-  2: { label: 'Practiced', icon: CircleDot, className: 'bg-people-soft text-people-ink' },
+  2: { label: 'Practiced', icon: CircleDot, className: 'bg-deep text-charcoal' },
   3: { label: 'Proven', icon: CircleCheck, className: 'bg-profit-soft text-profit-ink' },
   4: { label: 'Certified', icon: Award, className: 'bg-value-soft text-value-ink' }
 } as const;
@@ -138,3 +138,22 @@ export function Loading({ text = 'Loading…' }: { text?: string }) {
     </div>
   );
 }
+
+/**
+ * A grouped list: a short caps label, then rows in one bordered panel split by hairlines.
+ * The one pattern for hub screens (Skills, Settings), so lists read as a set, not a stack of cards.
+ */
+export function ListGroup({ label, right, children }: { label: ReactNode; right?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="mt-8 flex flex-col gap-2.5">
+      <div className="flex items-center justify-between gap-3 px-1">
+        <h2 className="t-label flex items-center gap-2">{label}</h2>
+        {right && <span className="t-small font-semibold tabular-nums">{right}</span>}
+      </div>
+      <div className="divide-y divide-hairline overflow-hidden rounded-panel border border-hairline bg-paper">{children}</div>
+    </section>
+  );
+}
+
+/** One row of a ListGroup: a title on the left, a short value or symbol on the right. */
+export const LIST_ROW = 'flex min-h-[56px] w-full items-center gap-3 px-4 py-3 text-left t-body font-semibold text-ink';
