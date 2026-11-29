@@ -65,7 +65,7 @@ Every CI run feeds the next change:
 
 ## Lessons from CI
 
-- 2026-11-28: progression anchoring on the path. Exactly one node wears the gradient and an "Up next" marker; done is green with a check badge, locked is dashed with a padlock badge, and every node keeps its topic icon. Finished and locked pillars fold to one line, a course bar shows pillar progress, and the path scrolls to the current step. `tests/rubric/path.test.ts` checks icons on every trajectory.
+- 2026-11-28: progression anchoring on the path. Exactly one node wears the gradient and an "Up next" marker; done is green with a check badge, locked is dashed with a padlock badge, and every node keeps its topic icon. Finished and locked pillars fold to one line, a course bar shows pillar progress, and the path scrolls to the current step. `tests/rubric/path.test.ts` checks icons on every trajectory. Folded pillar rows say only number and role with a state symbol; symbols carry state, so never add "Pass X to unlock" style text beside them.
 
 - 2026-11-26: a change to the learner journey must apply to every trajectory, not only the reference arc, and the old route must be retired with a test. Testers often keep a tab open across deploys; `src/components/fresh-build.tsx` reloads a tab when `version.json` shows a newer build, so QA always sees the latest release.
 

@@ -60,7 +60,7 @@ export default function PathPage() {
           </button>
         </p>
       )}
-      <CourseBar pillars={allNodes} pillar={course.pillar} />
+      <CourseBar pillars={allNodes} />
       {allNodes.map(({ tier, pillar, nodes }, pillarIndex) => {
         const rubric = curriculum.rubrics[tier];
         const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
@@ -90,31 +90,31 @@ export default function PathPage() {
         );
 
         if (!unlocked || complete) {
-          // Finished and locked pillars fold to one line, so the path keeps its focus on the active pillar. Tap to open.
+          // Finished and locked pillars fold to one short line: number, role and a state symbol. Order says what unlocks next.
           return (
-            <details key={tier} className={`group ${pillarIndex === 0 ? '' : 'mt-3'}`}>
-              <summary className="flex min-h-[64px] cursor-pointer list-none items-center gap-3 rounded-[20px] bg-deep px-4 py-3 [&::-webkit-details-marker]:hidden">
-                {complete ? (
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-profit text-white" aria-hidden="true">
-                    <Check className="h-5 w-5" strokeWidth={3} />
-                  </span>
-                ) : (
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-paper text-slate" aria-hidden="true">
-                    <Lock className="h-[18px] w-[18px]" />
-                  </span>
-                )}
-                <span className="flex flex-1 flex-col">
-                  <span className="t-label">Pillar {rubric.pillar} · {rubric.role_title}</span>
-                  <span className="text-[15px] font-bold">{stage}</span>
+            <details key={tier} className={`group ${pillarIndex === 0 ? '' : 'mt-2.5'}`}>
+              <summary
+                className="flex min-h-[60px] cursor-pointer list-none items-center gap-3 rounded-[18px] bg-deep px-3.5 py-2.5 [&::-webkit-details-marker]:hidden"
+                aria-label={`Pillar ${rubric.pillar}, ${rubric.role_title}, ${complete ? 'complete' : 'locked'}`}
+              >
+                <span
+                  className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-xl ${complete ? 'bg-profit text-white' : 'bg-paper'}`}
+                  style={complete ? undefined : { color: rubric.text_color }}
+                  aria-hidden="true"
+                >
+                  {complete ? <Check className="h-5 w-5" strokeWidth={3} /> : <PillarIcon name={rubric.icon} className="h-5 w-5" />}
+                  {!complete && (
+                    <span className="absolute -bottom-1 -right-1 grid h-[18px] w-[18px] place-items-center rounded-full bg-paper text-slate ring-2 ring-deep">
+                      <Lock className="h-2.5 w-2.5" strokeWidth={2.75} />
+                    </span>
+                  )}
                 </span>
-                {complete ? (
-                  <span className="t-small font-semibold text-profit-ink">Complete</span>
-                ) : (
-                  <span className="t-small hidden sm:inline">Pass Pillar 0{tier - 1} to unlock</span>
-                )}
+                <span className="flex flex-1 flex-col leading-tight">
+                  <span className="t-label">Pillar {rubric.pillar}</span>
+                  <span className={`text-[15px] font-bold ${complete ? 'text-ink' : 'text-charcoal'}`}>{rubric.role_title}</span>
+                </span>
                 <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
               </summary>
-              {!complete && <p className="t-small mt-3 px-1 sm:hidden">Finish the Pillar 0{tier - 1} drills to unlock.</p>}
               {trail}
             </details>
           );
@@ -130,7 +130,6 @@ export default function PathPage() {
                 <h2 id={`pillar-${tier}`} className="t-heading">
                   {stage}
                 </h2>
-                {pillar && <p className="t-small text-charcoal">{pillar.problem}</p>}
                 <div className="mt-1.5 flex items-center gap-2.5">
                   <Meter value={passedSteps} max={nodes.length} label={`Pillar ${rubric.pillar} progress`} track="bg-paper" />
                   <span className="t-small shrink-0 font-semibold tabular-nums text-charcoal">
@@ -144,7 +143,7 @@ export default function PathPage() {
             </div>
             {pillarCurrent && (
               <Link href={pillarCurrent.href} className="btn-lit mt-3">
-                {continueLabel(pillarCurrent)} <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                {course.done === 0 ? 'Start' : 'Continue'} <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
             )}
             {trail}
@@ -152,12 +151,17 @@ export default function PathPage() {
         );
       })}
 
-      <section className="mt-10 flex items-center gap-4 rounded-[20px] border-2 border-dashed border-rule-strong p-5">
-        <Award className="h-8 w-8 shrink-0 text-slate" aria-hidden="true" />
-        <div className="flex flex-col gap-0.5">
-          <p className="t-item">Deal playbook certificate</p>
-          <p className="t-small">{trajectory.finalReview?.passed ? 'Unlocked. All 4 pillars and the final review complete.' : 'Unlocks after all 4 pillars and the final review.'}</p>
-        </div>
+      <section
+        className="mt-2.5 flex min-h-[60px] items-center gap-3 rounded-[18px] border-2 border-dashed border-rule-strong px-3.5 py-2.5"
+        aria-label={trajectory.finalReview?.passed ? 'Certificate earned' : 'Certificate, earned after the final review'}
+      >
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${trajectory.finalReview?.passed ? 'bg-profit text-white' : 'bg-deep text-slate'}`} aria-hidden="true">
+          <Award className="h-5 w-5" />
+        </span>
+        <span className="flex flex-1 flex-col leading-tight">
+          <span className="t-label">{trajectory.finalReview?.passed ? 'Earned' : 'After the final review'}</span>
+          <span className="text-[15px] font-bold text-charcoal">Deal playbook certificate</span>
+        </span>
       </section>
     </AppShell>
   );
@@ -173,8 +177,8 @@ function Meter({ value, max, label, track = 'bg-deep' }: { value: number; max: n
   );
 }
 
-/** Where am I in the course: one segment per pillar, filled by the steps done, and the pillar the learner is in. */
-function CourseBar({ pillars, pillar }: { pillars: PillarPath[]; pillar: number }) {
+/** Where am I in the course: one segment per pillar, filled by the steps done. */
+function CourseBar({ pillars }: { pillars: PillarPath[] }) {
   return (
     <div className="mb-5 flex items-center gap-3">
       <span className="t-label shrink-0">Course</span>
@@ -183,17 +187,8 @@ function CourseBar({ pillars, pillar }: { pillars: PillarPath[]; pillar: number 
           <Meter key={tier} value={nodes.filter((node) => node.state === 'done').length} max={nodes.length} label={`Pillar 0${tier}`} />
         ))}
       </span>
-      <span className="t-small shrink-0 font-semibold tabular-nums text-charcoal">Pillar {pillar} of 4</span>
     </div>
   );
-}
-
-function continueLabel(node: PathNode): string {
-  if (node.kind === 'lesson') return 'Start the market briefing';
-  if (node.kind === 'concept') return 'Learn the big idea';
-  if (node.kind === 'recap') return 'See your pillar recap';
-  if (node.kind === 'review') return 'Take the final review';
-  return `Continue: ${node.title}`;
 }
 
 function PathButton({ node }: { node: PathNode }) {

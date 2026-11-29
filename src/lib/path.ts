@@ -81,7 +81,7 @@ export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Tra
     const recap: PathNode = {
       key: 'recap',
       href: `/recap/${tier}`,
-      title: 'Pillar recap',
+      title: 'Recap',
       kind: 'recap',
       glyph: KIND_GLYPHS.recap,
       state: !unlocked ? 'locked' : complete ? 'done' : allDrills ? 'open' : 'locked'
