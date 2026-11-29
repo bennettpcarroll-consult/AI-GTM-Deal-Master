@@ -21,7 +21,9 @@ The deal room should read like a real enterprise meeting, written by a careful s
 
 - No buyer line is said twice in a session, and no two buyer lines repeat a run of six words. A buyer line never restates what another buyer line just said.
 - No reply text is reused across skills, objections or vertical lines.
-- A move the learner already tried on a beat is removed on the retry, so the learner never says the same line twice either.
+- Every move stands, so no beat is asked twice and the learner never says the same line twice either.
+- A beat that follows a wrong move must still make sense: the next line may not depend on facts only the elite reply would have revealed. The dialogue gate plays weak-first and trap-first paths to check this.
+- What the buyer heard (`skill.heard`) is a first-person thought that answers the exact move, 12 words or fewer, never reused.
 - A drill raises at most one objection.
 - The screen shows each line once, in one bubble style. Speaker names appear once per run of consecutive lines. Evidence and objections carry a small tag, not a different layout.
 

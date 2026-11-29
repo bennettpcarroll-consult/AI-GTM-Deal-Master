@@ -3,7 +3,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { BarChart3, Check, ChevronDown, Dumbbell, Flame, Home, Plus, Settings, Target } from 'lucide-react';
+import { BarChart3, Check, ChevronDown, Dumbbell, Flame, Home, Plus, Settings, TrendingUp } from 'lucide-react';
+import { loadCurriculum } from '@/lib/curriculum/load';
+import { forecastFor } from '@/lib/forecast';
 import { currentEngagement } from '@/lib/engagement';
 import { setActiveTrajectory, type AppState, type Trajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -16,13 +18,15 @@ const NAV = [
   { href: '/settings', label: 'Settings', icon: Settings }
 ] as const;
 
-type Panel = 'trajectory' | 'streak' | 'points' | null;
+type Panel = 'trajectory' | 'streak' | 'forecast' | null;
 
 /** Home layout: stats header, a single content column, and the bottom tab bar, all in one column. */
 export function AppShell({ state, trajectory, children }: { state: AppState; trajectory?: Trajectory; children: ReactNode }) {
   const pathname = usePathname();
   const { update } = useAppState();
   const engagement = currentEngagement(state);
+  const curriculum = loadCurriculum();
+  const forecast = trajectory ? forecastFor(curriculum, trajectory) : null;
   const [open, setOpen] = useState<Panel>(null);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -75,17 +79,19 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
               <Flame className="h-[18px] w-[18px]" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
               {engagement.streak}
             </button>
-            <button
-              type="button"
-              onClick={() => toggle('points')}
-              aria-expanded={open === 'points'}
-              aria-label={`${engagement.points} proof points`}
-              title="Proof points"
-              className="flex min-h-[44px] items-center gap-1.5 rounded-full px-2.5 t-body font-bold tabular-nums text-profit-ink hover:bg-deep"
-            >
-              <Target className="h-[18px] w-[18px]" aria-hidden="true" />
-              {engagement.points}
-            </button>
+            {forecast && (
+              <button
+                type="button"
+                onClick={() => toggle('forecast')}
+                aria-expanded={open === 'forecast'}
+                aria-label={`Deal forecast: ${forecast.label}`}
+                title="Deal forecast"
+                className="flex min-h-[44px] items-center gap-1.5 rounded-full px-2.5 t-body font-bold text-profit-ink hover:bg-deep"
+              >
+                <TrendingUp className="h-[18px] w-[18px]" aria-hidden="true" />
+                {forecast.label}
+              </button>
+            )}
           </div>
         </div>
 
@@ -107,6 +113,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                   className={`flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 text-left t-body hover:bg-deep ${active ? 'font-bold' : 'font-semibold'}`}
                 >
                   <span className="flex-1">{trajectoryLabel(candidate)}</span>
+                  <span className="t-small font-semibold text-slate">{forecastFor(curriculum, candidate).label}</span>
                   {active && <Check className="h-4 w-4 text-profit-ink" strokeWidth={3} aria-hidden="true" />}
                 </button>
               );
@@ -116,7 +123,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
             </Link>
           </div>
         )}
-        {(open === 'streak' || open === 'points') && (
+        {(open === 'streak' || (open === 'forecast' && forecast)) && (
           <div className="absolute right-4 top-full z-50 mt-2 w-[min(300px,calc(100%-2rem))] animate-drop rounded-panel border border-rule-strong bg-paper p-4 opacity-100 shadow-float" role="status">
             {open === 'streak' ? (
               <>
@@ -126,12 +133,24 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                 <p className="t-small mt-1">Practice daily to keep it.</p>
               </>
             ) : (
-              <>
-                <p className="t-item flex items-center gap-2 text-profit-ink">
-                  <Target className="h-4 w-4" aria-hidden="true" /> {engagement.points} proof points
-                </p>
-                <p className="t-small mt-1">+10 when a buyer confirms a signal.</p>
-              </>
+              forecast && (
+                <>
+                  <p className="t-item flex items-center gap-2 text-profit-ink">
+                    <TrendingUp className="h-4 w-4" aria-hidden="true" /> {forecast.label}
+                  </p>
+                  <ol className="mt-3 flex gap-1" aria-label="Forecast stages">
+                    {curriculum.room.forecast.stages.map((stage, index) => (
+                      <li key={stage} className="flex flex-1 flex-col gap-1.5">
+                        <span className={`h-1.5 rounded-full ${index <= forecast.stage ? 'bg-profit' : 'bg-deep'}`} aria-hidden="true" />
+                        <span className={`t-chip ${index === forecast.stage ? 'font-bold text-ink' : 'text-slate'}`}>{stage}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="t-small mt-3 tabular-nums">
+                    {forecast.verified}/{forecast.slots} signals verified
+                  </p>
+                </>
+              )
             )}
           </div>
         )}

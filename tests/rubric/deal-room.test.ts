@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Tier, type VerticalId } from '../../src/lib/curriculum/schema';
-import { chooseMove, currentBeat, roomDone, roomProgress, setUpRoom, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
+import { chooseMove, currentBeat, firstPickScore, posture, roomDone, roomProgress, setUpRoom, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import { gradeSession } from '../../src/lib/grader';
 
 const curriculum = loadCurriculum();
@@ -85,26 +85,61 @@ describe('zero-typing deal room', () => {
     expect(pinned.outcome.verdict).toContain('verified');
   });
 
-  it('repeats a missed beat in a drill, reshuffled, and shows the elite line', () => {
+  it('plays a wrong move forward: the beat closes, the buyer answers it and the elite line shows', () => {
     const { rc, state } = setUp('compute_infra', 'insurance', 1, 'drill', 0);
     const before = currentBeat(rc, state)!;
     const { state: after, outcome } = chooseMove(rc, state, pickIndex(rc, state, 'weak'));
-    expect(currentBeat(rc, after)!.id).toBe(before.id);
-    expect(after.attempts).toBe(1);
+    expect(currentBeat(rc, after)!.id).not.toBe(before.id);
+    expect(after.attempts).toBe(0);
     expect(outcome.elite).toBe(before.moves.find((move) => move.kind === 'elite')!.text);
     expect(outcome.kind).toBe('weak');
+    expect(outcome.heard?.thought).toBeTruthy();
   });
 
-  it('raises an objection after a trap, and clears it only when the learner handles it', () => {
+  it('never asks the same beat twice on any path, whatever the learner picks', () => {
+    for (const clusterId of CLUSTER_IDS) {
+      for (const verticalId of VERTICAL_IDS) {
+        for (const tier of TIERS) {
+          for (const kind of ['weak', 'trap'] as const) {
+            const { rc, state } = setUp(clusterId, verticalId, tier, 'drill', 0);
+            const seen = new Set<string>();
+            play(rc, state, (rs) => {
+              const id = currentBeat(rc, rs)!.id;
+              expect(seen.has(id), `${clusterId} x ${verticalId} tier ${tier}: ${id} asked twice`).toBe(false);
+              seen.add(id);
+              return kind;
+            });
+          }
+        }
+      }
+    }
+  });
+
+  it('raises an objection after a trap and moves on whether or not the learner handles it', () => {
     const { rc, state } = setUp('data_context', 'banking_fsi', 1, 'drill', 0);
     const trapped = chooseMove(rc, state, pickIndex(rc, state, 'trap')).state;
     expect(trapped.objection).not.toBeNull();
     expect(currentBeat(rc, trapped)?.kind).toBe('objection');
     expect(trapped.sim.turns.at(-1)?.objection).toBe(true);
     const dismissed = chooseMove(rc, trapped, pickIndex(rc, trapped, 'weak')).state;
-    expect(currentBeat(rc, dismissed)?.kind).toBe('objection');
-    const handled = chooseMove(rc, dismissed, pickIndex(rc, dismissed, 'elite')).state;
-    expect(handled.objection).toBeNull();
+    expect(dismissed.objection).toBeNull();
+    expect(currentBeat(rc, dismissed)?.kind).not.toBe('objection');
+  });
+
+  it('grades drills on first picks: elite passes at 100, all traps end in a walkout and fail', () => {
+    for (const clusterId of CLUSTER_IDS) {
+      for (const verticalId of VERTICAL_IDS) {
+        const { rc, state } = setUp(clusterId, verticalId, 1, 'drill', 1);
+        const clean = play(rc, state, () => 'elite');
+        const best = gradeSession(curriculum.rubrics[1], clean.sim, { firstPick: firstPickScore(clean), walkedOut: clean.walkedOut });
+        expect(best.score, `${clusterId} x ${verticalId}`).toBe(100);
+        expect(best.passed).toBe(true);
+        const lost = play(rc, state, () => 'trap');
+        expect(lost.walkedOut, `${clusterId} x ${verticalId}`).toBe(true);
+        expect(posture(lost.mood, lost.walkedOut)).toBe('gone');
+        expect(gradeSession(curriculum.rubrics[1], lost.sim, { firstPick: firstPickScore(lost), walkedOut: lost.walkedOut }).passed).toBe(false);
+      }
+    }
   });
 
   it('trips the matching red flag when the learner picks a trap in a boss fight', () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { TIERS, type ArcBeat, type Tier } from '../../src/lib/curriculum/schema';
-import { chooseMove, currentBeat, roomDone, setUpRoom, type MoveKind, type RoomContext, type RoomInput, type RoomState } from '../../src/lib/deal-room';
+import { chooseMove, currentBeat, roomDone, setUpRoom, type MoveKind, type RoomContext, type RoomInput, type RoomState, firstPickScore } from '../../src/lib/deal-room';
 import { gradeSession } from '../../src/lib/grader';
 import { addDays, dueSharpen, queueMisses, reviewSharpen } from '../../src/lib/sharpen';
 import { emptyAppState } from '../../src/lib/store';
@@ -167,16 +167,16 @@ describe('authored deal room', () => {
     expect(pinned.outcome.evidence?.level).toBe('verbatim');
   });
 
-  it('repeats a missed drill beat with the buyer pushing back, and scores first-try accuracy', () => {
+  it('plays a missed drill beat forward with the buyer pushing back, and scores first-pick accuracy', () => {
     const { rc, state } = room({ tier: 2, mode: 'drill', drillIndex: 0 });
     const first = currentBeat(rc, state)!;
     const missed = chooseMove(rc, state, first.moves.findIndex((move) => move.kind === 'weak'));
-    expect(currentBeat(rc, missed.state)!.id).toBe(first.id);
-    expect(missed.state.sim.turns.at(-1)?.content).toBe(missed.outcome.reply);
+    expect(currentBeat(rc, missed.state)!.id).not.toBe(first.id);
+    expect(missed.state.sim.turns.some((turn) => turn.content === missed.outcome.reply)).toBe(true);
     const end = play(rc, missed.state, () => 'elite');
-    const grade = gradeSession(curriculum.rubrics[2], end.sim);
-    expect(grade.passed).toBe(true);
+    const grade = gradeSession(curriculum.rubrics[2], end.sim, { firstPick: firstPickScore(end), walkedOut: end.walkedOut });
     expect(grade.score).toBeLessThan(100);
+    expect(grade.score).toBe(firstPickScore(end));
   });
 
   it('trips the matching red flag when the learner takes a flagged trap in a capstone', () => {

@@ -80,10 +80,19 @@ export function evaluateAutoFails(rubric: Rubric, state: SimState): AutoFailHit[
  * A boss fight passes on the average score, with no auto-fail flags. A drill also needs
  * verbatim (4-bar) proof on every target signal, so one strong signal cannot carry a partial one.
  */
-export function gradeSession(rubric: Rubric, state: SimState): GradeResult {
+export function gradeSession(rubric: Rubric, state: SimState, room?: { firstPick: number; walkedOut: boolean }): GradeResult {
   assertEvidenceInvariant(state.bindings, state.turns);
   assertSkillEvidenceInvariant(state.skillEvidence, state.turns);
   const authored = state.authored;
+  if (room && state.mode === 'drill') {
+    // Play it forward: every move stands, so a drill grades first-pick accuracy. A buyer who walks out fails it.
+    const autoFails = evaluateAutoFails(rubric, state);
+    const verifiedCount = state.targetSignals.filter((signal) => state.bindings[signal].bars === 4).length;
+    const gate = rubric.core_gate_pass_min;
+    const score = room.firstPick;
+    const passed = score >= gate && !room.walkedOut && autoFails.length === 0;
+    return { bindings: state.bindings, targetSignals: state.targetSignals, score, gate, passed, autoFails, verifiedCount, skillEvidence: state.skillEvidence };
+  }
   // Authored scenes score first-try accuracy, so the number reflects judgement, not persistence.
   const score = authored ? Math.round((100 * authored.clean) / Math.max(1, authored.beats)) : scoreSignals(state.bindings, state.targetSignals);
   const gate = state.mode === 'boss' ? rubric.boss_pass_min : rubric.core_gate_pass_min;

@@ -7,7 +7,9 @@ import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND, PILLAR_TINT } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, signalDefinitions } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
-import { chooseMove, currentBeat, roomDone, roomProgress, setUpRoom, trustLabel, type ArcScene, type Beat, type Outcome, type Pick, type RoomState } from '@/lib/deal-room';
+import { chooseMove, currentBeat, firstPickScore, posture, roomDone, roomProgress, setUpRoom, trustLabel, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
+import { forecastFor, type Forecast } from '@/lib/forecast';
+import { play } from './sound';
 import { dayKey, recordActivity } from '@/lib/engagement';
 import { queueMisses } from '@/lib/sharpen';
 import { loadFieldSignals, planForPath, signalKey } from '@/lib/field-signals';
@@ -75,7 +77,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [room, setRoom] = useState<RoomState>(setup.state);
   const [picked, setPicked] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<Outcome | null>(null);
-  const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; points: number; room: RoomState } | null>(null);
+  const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; room: RoomState; before: Forecast; after: Forecast } | null>(null);
+  const { state: appState } = useAppState();
+  const soundOn = appState?.sound !== false;
   const movesRef = useRef<HTMLDivElement>(null);
 
   const sim = room.sim;
@@ -101,12 +105,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     const { state, outcome } = chooseMove(rc, room, picked);
     setRoom(state);
     setPicked(null);
+    play(outcome.kind === 'elite' ? 'tick' : 'miss', soundOn);
     // Boss fights run without coaching. Drills show the verdict and why before the next beat.
     if (!isBoss) setFeedback(outcome);
   };
 
   const finish = () => {
-    const result = gradeSession(rubric, room.sim);
+    const result = gradeSession(rubric, room.sim, isBoss ? undefined : { firstPick: firstPickScore(room), walkedOut: room.walkedOut });
     const record: SessionRecord = {
       id: `s-${Date.now().toString(36)}`,
       tier,
@@ -128,7 +133,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       const recorded = recordActivity(recordSession(current, trajectory.id, record), { reps: 1, proofs: points });
       return record.misses ? queueMisses(recorded, trajectory.id, record.misses, today) : recorded;
     });
-    setDebrief({ grade: result, record, points, room });
+    const before = forecastFor(curriculum, trajectory);
+    const after = forecastFor(curriculum, { ...trajectory, sessions: [...trajectory.sessions, record] });
+    if (after.stage > before.stage) play('bell', soundOn);
+    setDebrief({ grade: result, record, room, before, after });
     setPhase('debrief');
     window.scrollTo({ top: 0 });
   };
@@ -159,7 +167,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     // The brief carries only what is new for this drill: its objective, the signals to win and any new faces.
     // Static rules and the account story show once, on the learner's first room in this path, then fold away.
     const firstRoom = trajectory.sessions.length === 0;
-    const rules = isBoss ? 'No coaching. Zero red flags.' : scene ? 'Missed moves come back until they land.' : `Pass at ${rubric.core_gate_pass_min}%. Only the buyer’s words count.`;
+    const rules = isBoss ? 'No coaching. Zero red flags.' : `Every move stands. Pass at ${rubric.core_gate_pass_min}%.`;
     const newPeople = scene ? newFaces(scene, tier, drillIndex) : [];
     return (
       <FocusScreen
@@ -241,7 +249,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       <Debrief
         grade={debrief.grade}
         record={debrief.record}
-        points={debrief.points}
+        before={debrief.before}
+        after={debrief.after}
         room={debrief.room}
         title={title}
         kicker={kicker}
@@ -288,7 +297,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
         {beat && !feedback && (
           <div ref={movesRef} key={`${beat.id}-${room.attempts}`} className="mt-6 flex animate-rise flex-col gap-2.5 border-t border-rule pt-5" role="group" aria-label="Your move">
-            <MoveHeading beat={beat} isBoss={isBoss} retry={room.attempts > 0} color={color} tint={tint} signalLabel={signalLabel} skillLabel={(id) => curriculum.skills.find((skill) => skill.id === id)?.label ?? ''} />
+            <MoveHeading beat={beat} isBoss={isBoss} color={color} tint={tint} signalLabel={signalLabel} skillLabel={(id) => curriculum.skills.find((skill) => skill.id === id)?.label ?? ''} posture={posture(room.mood, room.walkedOut)} buyer={lastBuyerRole(sim.turns)} />
             {beat.moves.map((move, index) => (
               <button key={move.text} type="button" className="choice" aria-pressed={picked === index} onClick={() => setPicked(index)}>
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
@@ -308,19 +317,21 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 function MoveHeading({
   beat,
   isBoss,
-  retry,
   color,
   tint,
   signalLabel,
-  skillLabel
+  skillLabel,
+  posture: mood,
+  buyer
 }: {
   beat: Beat;
   isBoss: boolean;
-  retry: boolean;
   color: string;
   tint: string;
   signalLabel: (signal: SignalId) => string;
   skillLabel: (id: string) => string;
+  posture: Posture;
+  buyer: string | undefined;
 }) {
   const scaffold = !isBoss && !(beat.speaker && !beat.goal);
   const goal = !scaffold
@@ -335,9 +346,10 @@ function MoveHeading({
             : skillLabel(beat.skillId ?? '')));
   return (
     <div className="mb-1 flex flex-col gap-1.5">
-      <p className="t-label">
-        Your move{retry && !isBoss ? ' · Try another line' : ''}
-      </p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="t-label">Your move</p>
+        <PostureChip posture={mood} buyer={buyer} />
+      </div>
       {goal && (
         <p className="flex items-center gap-2 t-body font-bold" style={{ color }}>
           <span className="grid h-6 w-6 place-items-center rounded-md" style={{ background: tint, color }} aria-hidden="true">
@@ -364,7 +376,10 @@ function MoveHeading({
 function FeedbackDrawer({ outcome, onContinue }: { outcome: Outcome; onContinue: () => void }) {
   const good = outcome.kind === 'elite';
   const headline = !good && outcome.failure ? outcome.failure.label : outcome.verdict;
-  const line = good ? outcome.why : (outcome.failure?.lesson ?? outcome.why);
+  // What the buyer heard replaces the verdict's "why": the lesson in the buyer's own head. An authored miss keeps its named lesson.
+  const authoredMiss = !good && outcome.failure;
+  const heard = !authoredMiss ? outcome.heard : undefined;
+  const line = heard ? null : good ? outcome.why : (outcome.failure?.lesson ?? outcome.why);
   return (
     <div className={`-mx-5 max-h-[70dvh] animate-rise overflow-y-auto rounded-t-card px-5 pb-2 pt-5 ${good ? 'bg-profit-soft' : 'bg-leak-soft'}`} role="status">
       <div className="mb-2 flex items-center gap-3">
@@ -373,19 +388,25 @@ function FeedbackDrawer({ outcome, onContinue }: { outcome: Outcome; onContinue:
         </span>
         <p className={`t-item ${good ? 'text-profit-ink' : 'text-leak-ink'}`}>{headline}</p>
       </div>
+      {heard && (
+        <p className="mb-4 flex flex-col gap-0.5">
+          <span className="t-label">{heard.by} hears</span>
+          <span className="t-body italic text-charcoal">“{heard.thought}”</span>
+        </p>
+      )}
       {line && <p className="t-small mb-4 text-charcoal">{line}</p>}
       {!good && (
         <div className="mb-4 rounded-panel bg-paper/70">
           <Disclosure label="See the elite move">
             <span className="flex flex-col gap-1.5">
               <span>“{outcome.elite}”</span>
-              {outcome.failure && <span className="t-small">{outcome.why}</span>}
+              {(outcome.failure || heard) && outcome.why && <span className="t-small">{outcome.why}</span>}
             </span>
           </Disclosure>
         </div>
       )}
       <button type="button" onClick={onContinue} className={good ? 'btn-profit' : 'btn-leak'} autoFocus>
-        {good ? 'Continue' : 'Try again'}
+        Continue
       </button>
     </div>
   );
@@ -471,6 +492,32 @@ function SignalTracker({
   );
 }
 
+function lastBuyerRole(turns: Turn[]): string | undefined {
+  return [...turns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole;
+}
+
+const POSTURE_DOT: Record<Posture, string> = {
+  leaning_in: 'bg-profit',
+  open: 'bg-rule-strong',
+  guarded: 'bg-leak',
+  checking_out: 'bg-leak-ink',
+  gone: 'bg-leak-ink'
+};
+
+/** The buyer's posture in one word. It re-animates whenever it changes, so every move visibly lands. */
+function PostureChip({ posture: mood, buyer }: { posture: Posture; buyer: string | undefined }) {
+  const label = loadCurriculum().room.posture[mood];
+  return (
+    <span key={mood} className="flex min-w-0 animate-pop items-center gap-1.5 t-small font-semibold text-ink" aria-live="polite">
+      <span className={`h-2 w-2 shrink-0 rounded-full ${POSTURE_DOT[mood]}`} aria-hidden="true" />
+      <span className="truncate">
+        {buyer ? <span className="text-slate">{buyer.split(',')[0]} · </span> : null}
+        {label}
+      </span>
+    </span>
+  );
+}
+
 /** "You'll meet the CMO, the CFO and 2 others." Names at most two roles so the line stays short. */
 function meetLine(roles: string[]): string {
   if (roles.length === 0) return 'You will meet the buying committee.';
@@ -524,7 +571,8 @@ function ChatTurn({ turn, showName, spaced, fresh }: { turn: Turn; showName: boo
 function Debrief({
   grade,
   record,
-  points,
+  before,
+  after,
   room,
   title,
   kicker,
@@ -540,7 +588,8 @@ function Debrief({
 }: {
   grade: GradeResult;
   record: SessionRecord;
-  points: number;
+  before: Forecast;
+  after: Forecast;
   room: RoomState;
   title: string;
   kicker: string;
@@ -594,16 +643,21 @@ function Debrief({
 
       <dl className="mt-6 grid grid-cols-3 gap-2">
         {[
-          // Each number says something new: points won, the buyer's trust and the signals the buyer proved.
-          ['Points', `+${points * 10}`],
+          // Each number says something new: where the deal is forecast, the buyer's trust and the signals the buyer proved.
+          ['Forecast', after.label],
           ['Trust', trustLabel(room.mood, room.walkedOut)],
           ['Signals', `${grade.verifiedCount}/${grade.targetSignals.length}`]
-        ].map(([label, value]) => (
-          <div key={label} className="panel flex flex-col items-center gap-0.5 p-3">
-            <dt className="t-small order-2">{label}</dt>
-            <dd className="order-1 t-figure">{value}</dd>
-          </div>
-        ))}
+        ].map(([label, value]) => {
+          // The forecast tile lights up when this session moved the deal up a category.
+          const moved = label === 'Forecast' && after.stage > before.stage;
+          return (
+            <div key={label} className={`panel flex flex-col items-center gap-0.5 p-3 ${moved ? 'animate-pop' : ''}`}>
+              <dt className={`t-small order-2 ${moved ? 'font-semibold text-profit-ink' : ''}`}>{moved ? `Up from ${before.label}` : label}</dt>
+              {/* A stage name is a word, not a number, so it sits a step down the ramp to fit the tile. */}
+              <dd className={`order-1 ${label === 'Forecast' ? 't-heading flex min-h-[40px] items-center text-center font-bold' : 't-figure'} ${moved ? 'text-profit-ink' : ''}`}>{value}</dd>
+            </div>
+          );
+        })}
       </dl>
 
       {walkoutRole && (
