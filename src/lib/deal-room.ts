@@ -97,6 +97,8 @@ export interface RoomContext {
   arc: ArcScene | null;
   /** Set on the pillar's interrupt drill: someone new cuts in after the midpoint and changes the frame. */
   interrupt: Interrupt | null;
+  /** The pillar in play, so a skill practised in two pillars plays this pillar's own lines. */
+  tier: Tier;
 }
 
 /** One authored scene: a drill, a capstone, a fast-track capstone or a targeted retry. */
@@ -151,6 +153,19 @@ function skillOf(curriculum: Curriculum, id: string): Skill {
   const skill = curriculum.skills.find((candidate) => candidate.id === id);
   if (!skill) throw new Error(`Unknown skill "${id}"`);
   return skill;
+}
+
+/** A skill as this pillar plays it: a later pillar's own lines replace the defaults, so no pillar replays another. */
+export function skillAt(curriculum: Curriculum, id: string, tier: Tier): Skill {
+  const skill = skillOf(curriculum, id);
+  const own = skill.tiers?.[String(tier) as '2' | '3' | '4'];
+  if (!own) return skill;
+  return {
+    ...skill,
+    talk_track: { ...skill.talk_track, strong: own.strong, weak: own.weak },
+    rep: { ...skill.rep, buyer_line: own.buyer_line, off_move: own.off_move, replies: { ...skill.rep.replies, ...own.replies } },
+    heard: { ...skill.heard, ...own.heard }
+  };
 }
 
 export function buildPlan(curriculum: Curriculum, rubric: Rubric, mode: SessionMode, drillIndex: number): PlanItem[] {
@@ -213,7 +228,7 @@ function itemDone(rs: RoomState, item: PlanItem): boolean {
 }
 
 function repLines(rc: RoomContext, skillId: string): { buyer: string; strong: string } {
-  const skill = skillOf(rc.curriculum, skillId);
+  const skill = skillAt(rc.curriculum, skillId, rc.tier);
   const override = rc.vertical.rep_overrides?.[skillId];
   return { buyer: override?.buyer_line ?? skill.rep.buyer_line, strong: override?.strong ?? skill.talk_track.strong };
 }
@@ -238,7 +253,7 @@ function settle(rc: RoomContext, rs: RoomState): RoomState {
   if (!next.objection && !next.interrupting && !next.walkedOut && item && fresh) {
     const buyer = item.kind === 'signal' ? rc.vertical.buyer_reveals[item.signal].setup : repLines(rc, item.skillId).buyer;
     // Seller-led beats need no setup once the meeting is under way, and no buyer line is ever said twice.
-    const sellerLed = skillOf(rc.curriculum, item.skillId).rep.seller_led && next.sim.turns.length > 0;
+    const sellerLed = skillAt(rc.curriculum, item.skillId, rc.tier).rep.seller_led && next.sim.turns.length > 0;
     if (!sellerLed && !said(next.sim, buyer)) {
       next = { ...next, sim: addBuyerTurn(next.sim, { speakerRole: setupSpeaker(rc, item, next.cursor), content: buyer }) };
     }
@@ -301,7 +316,7 @@ function beatInPlay(rc: RoomContext, rs: RoomState): Beat | null {
   }
   const item = rs.plan[rs.cursor];
   if (!item) return null;
-  const skill = skillOf(rc.curriculum, item.skillId);
+  const skill = skillAt(rc.curriculum, item.skillId, rc.tier);
   let kind: BeatKind;
   let moves: Move[];
   if (item.kind === 'rep') {
@@ -359,7 +374,7 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
   const rules = rc.rules;
   const before = rs.sim;
   // The buyer answers the exact line the learner chose, and the person who was just speaking answers it.
-  const written = beat.kind === 'objection' ? rules.objection_replies[move.kind] : beat.skillId ? replyTo(skillOf(rc.curriculum, beat.skillId), beat.kind, move.kind) : undefined;
+  const written = beat.kind === 'objection' ? rules.objection_replies[move.kind] : beat.skillId ? replyTo(skillAt(rc.curriculum, beat.skillId, rc.tier), beat.kind, move.kind) : undefined;
   const reaction = written && !said(before, written) ? written : '';
   const reactionRole = [...before.turns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole;
   const planned = rs.plan[rs.cursor];
@@ -430,7 +445,7 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
   }
   next = settle(rc, cutIn(rc, next));
 
-  const skill = beat.skillId ? rc.curriculum.skills.find((candidate) => candidate.id === beat.skillId) : undefined;
+  const skill = beat.skillId ? skillAt(rc.curriculum, beat.skillId, rc.tier) : undefined;
   const thought = beat.kind === 'objection' ? rules.objection_heard[move.kind] : skill ? heardFor(skill, beat.kind, move.kind) : undefined;
   const verdict =
     move.kind === 'weak'
@@ -532,7 +547,7 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
   const labelFor = (key: string) =>
     signals.find((signal) => signal.id === key)?.label ?? curriculum.skills.find((skill) => skill.id === key)?.label ?? key;
   const arcScene = arcSceneFor(curriculum, input);
-  const rc: RoomContext = { sim, rules: curriculum.room, curriculum, vertical, mode: input.mode, objections: payload.objection_queue, roles, labelFor, arc: arcScene, interrupt: interruptFor(curriculum, input) };
+  const rc: RoomContext = { sim, rules: curriculum.room, curriculum, vertical, mode: input.mode, objections: payload.objection_queue, roles, labelFor, arc: arcScene, interrupt: interruptFor(curriculum, input), tier: input.tier };
   if (arcScene) return { payload, rc, state: startArcRoom(rc, arcScene, input.mode) };
   // The first beat's buyer line opens the meeting, so the generic simulator opener is dropped.
   const opened = startSimulation(sim, { mode: input.mode, targetSignals: payload.target_signals });

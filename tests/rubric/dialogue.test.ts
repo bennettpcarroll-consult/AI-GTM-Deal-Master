@@ -31,7 +31,8 @@ function buyerLines(clusterId: ClusterId, verticalId: VerticalId): string[] {
   const room = curriculum.room;
   const skills = curriculum.skills.flatMap((skill) => {
     const override = deal.rep_overrides?.[skill.id];
-    return [override?.buyer_line ?? skill.rep.buyer_line, ...Object.values(skill.rep.replies)];
+    const tiers = Object.values(skill.tiers ?? {}).flatMap((own) => [own.buyer_line, ...Object.values(own.replies)]);
+    return [override?.buyer_line ?? skill.rep.buyer_line, ...Object.values(skill.rep.replies), ...tiers];
   });
   const tierReveals = Object.values(deal.tier_overrides ?? {}).flatMap((override) => Object.values(override.buyer_reveals));
   const reveals = [...Object.values(deal.buyer_reveals), ...tierReveals].flatMap((reveal) => (reveal ? [reveal.setup, reveal.partial, reveal.verbatim] : []));
@@ -59,6 +60,7 @@ const POINT_OF_VIEW = new Set(['account_research', 'commercial_insight', 'value_
 const sellerWords = new Set(
   [
     ...curriculum.skills.map((skill) => [skill.talk_track.strong, skill.talk_track.weak, skill.talk_track.pin, skill.talk_track.settle, skill.talk_track.assume, skill.rep.off_move].join(' ')),
+    ...curriculum.skills.flatMap((skill) => Object.values(skill.tiers ?? {}).map((own) => [own.strong, own.weak, own.off_move].join(' '))),
     ...Object.values(curriculum.room.objection_moves)
   ].flatMap((text) => words(text))
 );
