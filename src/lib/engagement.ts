@@ -15,21 +15,31 @@ export function dayKey(date: Date = new Date()): string {
   return `${y}-${m}-${d}`;
 }
 
-function previousDay(day: string): string {
+/**
+ * The last working day before `day`. The streak is a weekday habit (Benney, 2026-11-29): a
+ * weekend never breaks it, and practice on a weekend still counts.
+ */
+export function previousWorkday(day: string): string {
   const [y, m, d] = day.split('-').map(Number) as [number, number, number];
-  return dayKey(new Date(y, m - 1, d - 1));
+  const date = new Date(y, m - 1, d - 1);
+  while (date.getDay() === 0 || date.getDay() === 6) date.setDate(date.getDate() - 1);
+  return dayKey(date);
 }
 
-/** The engagement counters as they read on `today`, so a missed day shows a broken streak. */
+/** True when the streak survives to `today`: practice today, or on any day since the last workday. */
+function alive(lastActiveDay: string | null, today: string): boolean {
+  return lastActiveDay !== null && lastActiveDay <= today && lastActiveDay >= previousWorkday(today);
+}
+
+/** The engagement counters as they read on `today`, so a missed workday shows a broken streak. */
 export function currentEngagement(state: AppState, today: string = dayKey()): Engagement {
   const engagement = state.engagement ?? emptyEngagement();
   const repsToday = engagement.today === today ? engagement.repsToday : 0;
-  const alive = engagement.lastActiveDay === today || (engagement.lastActiveDay !== null && engagement.lastActiveDay === previousDay(today));
-  return { ...engagement, today, repsToday, streak: alive ? engagement.streak : 0 };
+  return { ...engagement, today, repsToday, streak: alive(engagement.lastActiveDay, today) ? engagement.streak : 0 };
 }
 
 /**
- * Records practice. Any rep keeps the streak alive for the day.
+ * Records practice. Any rep keeps the streak alive for the day, and weekends never break it.
  * Points are added only for verified buyer proof, passed in by the caller.
  */
 export function recordActivity(
@@ -40,7 +50,7 @@ export function recordActivity(
   const before = state.engagement ?? emptyEngagement();
   let streak = before.streak;
   if (before.lastActiveDay !== today) {
-    streak = before.lastActiveDay === previousDay(today) ? before.streak + 1 : 1;
+    streak = alive(before.lastActiveDay, today) ? before.streak + 1 : 1;
   }
   const repsToday = (before.today === today ? before.repsToday : 0) + activity.reps;
   const repSkills = [...new Set([...before.repSkills, ...(activity.skills ?? [])])];

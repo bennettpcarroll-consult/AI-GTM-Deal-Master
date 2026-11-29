@@ -20,6 +20,13 @@ const HINTS = {
   build: 'Usually a client/server boundary or an unused import that only the production build catches.',
 };
 
+// Rubric gates with a cause of their own, matched on the failing test file.
+const FILE_HINTS = [
+  { match: /game-design\.test/, hint: 'A game-design lens failed (docs/game-design-rubric.md). Fix the content or the engine; never loosen the lens.' },
+  { match: /dialogue\.test/, hint: 'A deal-room line broke docs/dialogue-style.md: a repeat, an echo, or a fact named before the buyer raised it.' },
+  { match: /field-signals\.test/, hint: 'A field signal is stale, unchecked or future-dated. Re-verify it against its primary page.' },
+];
+
 const git = (cmd) => {
   try {
     return execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
@@ -45,6 +52,12 @@ const results = CHECKS.map((check) => {
   const outcome = outcomeOf(check.id);
   return { ...check, outcome, evidence: outcome === 'failure' ? excerpt(check.id, check.pattern) : [] };
 });
+for (const r of results) {
+  if (r.id !== 'rubric' || r.outcome !== 'failure') continue;
+  const log = existsSync('ci-logs/rubric.log') ? readFileSync('ci-logs/rubric.log', 'utf8') : '';
+  const extra = FILE_HINTS.filter((h) => h.match.test(log)).map((h) => h.hint);
+  if (extra.length) r.fileHints = extra;
+}
 const failed = results.filter((r) => r.outcome === 'failure');
 
 const run = {
@@ -57,7 +70,7 @@ const run = {
   commits: git('git log --oneline -10').split('\n').filter(Boolean),
   changed_files: git('git diff --name-only HEAD~1 HEAD').split('\n').filter(Boolean),
   status: failed.length ? 'failed' : 'passed',
-  checks: results.map(({ id, label, command, outcome, evidence }) => ({ id, label, command, outcome, evidence, hint: outcome === 'failure' ? HINTS[id] : null })),
+  checks: results.map(({ id, label, command, outcome, evidence, fileHints }) => ({ id, label, command, outcome, evidence, hint: outcome === 'failure' ? HINTS[id] : null, ...(fileHints ? { file_hints: fileHints } : {}) })),
 };
 
 const md = [
@@ -75,6 +88,7 @@ const md = [
     `## ${r.label} failed`,
     '',
     `Likely cause: ${HINTS[r.id]}`,
+    ...(r.fileHints ?? []).map((hint) => `- ${hint}`),
     '',
     r.evidence.length ? '```' : '_No matching error lines. Open the log in the run artifact._',
     ...r.evidence,

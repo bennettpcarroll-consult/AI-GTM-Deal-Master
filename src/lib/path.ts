@@ -102,6 +102,11 @@ export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Tra
   return pillars;
 }
 
+/** The step the learner plays next: the one current node, if the course is not finished. */
+export function nextStep(pillars: PillarPath[]): PathNode | undefined {
+  return pillars.flatMap(({ nodes }) => nodes).find((node) => node.state === 'current');
+}
+
 /**
  * Reads a /room/[tier]/[mode] segment. Drills play in the room. The old "boss" route no longer
  * plays anything: it sends the learner to the pillar recap, so a saved link or an open tab

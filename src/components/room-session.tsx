@@ -15,7 +15,7 @@ import { queueMisses } from '@/lib/sharpen';
 import { loadFieldSignals, planForPath, signalKey } from '@/lib/field-signals';
 import { gradeSession, type GradeResult } from '@/lib/grader';
 import { FieldSignalCard } from './field-signal';
-import { drillGlyph } from '@/lib/path';
+import { drillGlyph, nextStep, pathFor } from '@/lib/path';
 import type { Turn } from '@/lib/simulator';
 import { pathDrillSkillIds, pathTierSkillIds, proofCount, skillMastery } from '@/lib/skills';
 import { recordSession, type SessionMiss, type SessionRecord, type Trajectory } from '@/lib/store';
@@ -355,6 +355,8 @@ function MoveHeading({
           <span className="grid h-6 w-6 place-items-center rounded-md" style={{ background: tint, color }} aria-hidden="true">
             {beat.kind === 'objection' ? (
               <MessageSquareWarning className="h-3.5 w-3.5" />
+            ) : beat.kind === 'interrupt' ? (
+              <Zap className="h-3.5 w-3.5" />
             ) : beat.signal ? (
               <SignalIcon signal={beat.signal} className="h-3.5 w-3.5" />
             ) : (
@@ -546,7 +548,7 @@ function Conversation({ turns, freshFrom }: { turns: Turn[]; freshFrom: number }
 
 function ChatTurn({ turn, showName, spaced, fresh }: { turn: Turn; showName: boolean; spaced: boolean; fresh: boolean }) {
   const isLearner = turn.speaker === 'learner';
-  const tag = turn.objection ? 'Objection' : turn.reveal === 'verbatim' ? 'Verified' : turn.reveal === 'partial' ? 'Partial answer' : null;
+  const tag = turn.objection ? 'Objection' : turn.interrupt ? loadCurriculum().room.interrupt.tag : turn.reveal === 'verbatim' ? 'Verified' : turn.reveal === 'partial' ? 'Partial answer' : null;
   const bubble = isLearner
     ? 'rounded-[20px_20px_4px_20px] bg-work-soft'
     : turn.reveal === 'verbatim'
@@ -561,6 +563,7 @@ function ChatTurn({ turn, showName, spaced, fresh }: { turn: Turn; showName: boo
       {tag && (
         <span className={`flex items-center gap-1 t-chip font-semibold ${turn.objection ? 'text-leak-ink' : turn.reveal === 'verbatim' ? 'text-profit-ink' : 'text-slate'}`}>
           {turn.reveal === 'verbatim' && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+          {turn.interrupt && <Zap className="h-3.5 w-3.5" aria-hidden="true" />}
           {tag}
         </span>
       )}
@@ -610,6 +613,12 @@ function Debrief({
   // Misses worth replaying: the last miss on each beat, newest first. Drills repeat a missed beat, so one beat can hold several.
   const misses = [...new Map(room.picks.filter((pick) => pick.kind !== 'elite').map((pick) => [pick.beatId, pick] as const)).values()].reverse();
   const walkoutRole = room.walkedOut ? record.transcript.at(-1)?.speakerRole : undefined;
+  // The move that lost the room, so a walkout reads as the learner's own choice, not bad luck.
+  const lostOn = room.walkedOut ? room.picks.filter((pick) => pick.kind !== 'elite').at(-1) : undefined;
+  // One more turn: a passed room names the next step and goes straight to it.
+  const { state: appState } = useAppState();
+  const trajectory = appState?.trajectories.find((candidate) => candidate.id === trajectoryId);
+  const upNext = grade.passed && appState && trajectory ? nextStep(pathFor(curriculum, appState, trajectory)) : undefined;
   const proofTurn = (id: string | null | undefined) => (id ? record.transcript.find((turn) => turn.id === id && turn.speaker === 'buyer') : undefined);
 
   return (
@@ -622,9 +631,12 @@ function Debrief({
               <Repeat className="h-5 w-5" aria-hidden="true" /> Retry the {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
             </button>
           ) : (
-            <Link href="/path" className="btn-lit">
-              {grade.passed ? 'Continue' : 'Back to my path'}
-            </Link>
+            <>
+              {upNext && <p className="t-small mb-1 text-center">Up next · {upNext.title}</p>}
+              <Link href={upNext?.href ?? '/path'} className="btn-lit">
+                {grade.passed ? 'Continue' : 'Back to my path'}
+              </Link>
+            </>
           )}
           <button type="button" onClick={onRetake} className="btn-quiet w-full">
             {grade.passed ? 'Practice again' : canRetry ? 'Replay the whole capstone' : 'Try again'}
@@ -661,9 +673,10 @@ function Debrief({
       </dl>
 
       {walkoutRole && (
-        <p className="mt-4 rounded-panel bg-leak-soft p-4 t-body font-semibold text-leak-ink" role="status">
-          The {walkoutRole} ended the meeting.
-        </p>
+        <div className="mt-4 flex flex-col gap-1 rounded-panel bg-leak-soft p-4" role="status">
+          <p className="t-body font-semibold text-leak-ink">The {walkoutRole} ended the meeting.</p>
+          {lostOn && <p className="t-small text-leak-ink">Lost on “{lostOn.text}”</p>}
+        </div>
       )}
 
       {grade.autoFails.length > 0 && (

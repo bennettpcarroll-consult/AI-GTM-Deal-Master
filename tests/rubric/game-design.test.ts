@@ -1,0 +1,187 @@
+import { describe, expect, it } from 'vitest';
+import { loadCurriculum, type Curriculum } from '../../src/lib/curriculum/load';
+import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Interrupt, type Tier, type VerticalId } from '../../src/lib/curriculum/schema';
+import { trajectoryId } from '../../src/lib/composer';
+import { chooseMove, currentBeat, firstPickScore, INTERRUPT_DRILL, roomDone, roomProgress, setUpRoom, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
+import { nextStep, pathFor } from '../../src/lib/path';
+import { addOrActivateTrajectory, drillKey, emptyAppState } from '../../src/lib/store';
+
+/**
+ * The game-design gate (docs/game-design-rubric.md). The ten lenses from the 2026-11-29 rubric
+ * review, turned into checks that give the same answer on every run. Each block names its lens.
+ * Write content to pass it; never loosen it to fit content.
+ */
+const curriculum = loadCurriculum();
+
+type Session = { where: string; clusterId: ClusterId; verticalId: VerticalId; tier: Tier; drillIndex: number };
+const SESSIONS: Session[] = CLUSTER_IDS.flatMap((clusterId) =>
+  VERTICAL_IDS.flatMap((verticalId) =>
+    TIERS.flatMap((tier) => [0, 1, 2].map((drillIndex) => ({ where: `${clusterId} x ${verticalId}, tier ${tier} drill ${drillIndex + 1}`, clusterId, verticalId, tier, drillIndex })))
+  )
+);
+
+function pickIndex(rc: RoomContext, rs: RoomState, kind: MoveKind): number {
+  const moves = currentBeat(rc, rs)!.moves;
+  const index = moves.findIndex((move) => move.kind === kind);
+  return index >= 0 ? index : moves.findIndex((move) => move.kind === 'elite');
+}
+
+describe('feedback parity (Koster, hard gate)', () => {
+  it('answers every pick on every path with a verdict, a reason, what the buyer heard or the failure, and a posture', () => {
+    const kinds: MoveKind[] = ['weak', 'elite', 'trap', 'elite'];
+    for (const session of SESSIONS) {
+      const { rc, state } = setUpRoom(curriculum, { ...session, mode: 'drill' });
+      let rs = state;
+      for (let step = 0; step < 60 && !roomDone(rs); step += 1) {
+        const { state: next, outcome } = chooseMove(rc, rs, pickIndex(rc, rs, kinds[step % kinds.length]!));
+        const where = `${session.where}, pick ${step + 1}`;
+        expect(outcome.verdict, where).toBeTruthy();
+        expect(Boolean(outcome.heard?.thought || outcome.failure?.lesson || outcome.why), `${where}: no reason given`).toBe(true);
+        if (outcome.kind !== 'elite') expect(Boolean(outcome.heard?.thought || outcome.failure), `${where}: a miss must say what the buyer heard`).toBe(true);
+        expect(outcome.posture, where).toBeTruthy();
+        rs = next;
+      }
+    }
+  });
+});
+
+describe('legible, player-caused failure (Wright, hard gate)', () => {
+  it('loses the room to repeated traps on every path, and the debrief can name the move that lost it', () => {
+    for (const session of SESSIONS) {
+      const { rc, state } = setUpRoom(curriculum, { ...session, mode: 'drill' });
+      let rs = state;
+      while (!roomDone(rs)) rs = chooseMove(rc, rs, pickIndex(rc, rs, 'trap')).state;
+      expect(rs.walkedOut, `${session.where}: three traps must cost the room`).toBe(true);
+      expect(rs.picks.filter((pick) => pick.kind === 'trap').length, session.where).toBeLessThanOrEqual(3);
+      expect(rs.picks.at(-1)?.kind, session.where).not.toBe('elite');
+    }
+  });
+
+  it('never fails a room for one soft move: a single weak rep still passes', () => {
+    for (const session of SESSIONS) {
+      const { rc, state } = setUpRoom(curriculum, { ...session, mode: 'drill' });
+      let rs = state;
+      let slipped = false;
+      while (!roomDone(rs)) {
+        const beat = currentBeat(rc, rs)!;
+        const kind: MoveKind = !slipped && beat.kind === 'rep' ? 'weak' : 'elite';
+        slipped ||= kind === 'weak';
+        rs = chooseMove(rc, rs, pickIndex(rc, rs, kind)).state;
+      }
+      expect(firstPickScore(rs), session.where).toBeGreaterThanOrEqual(curriculum.rubrics[session.tier].core_gate_pass_min);
+    }
+  });
+});
+
+describe('one more turn (Meier)', () => {
+  it('names the next step after every step of the course on every path, until the final review', () => {
+    for (const clusterId of CLUSTER_IDS) {
+      for (const verticalId of VERTICAL_IDS) {
+        const id = trajectoryId(clusterId, verticalId);
+        let state = { ...addOrActivateTrajectory(emptyAppState(), clusterId, verticalId, []), lessonsDone: [clusterId] };
+        const seen: string[] = [];
+        for (let step = 0; step < 40; step += 1) {
+          const trajectory = state.trajectories[0]!;
+          const next = nextStep(pathFor(curriculum, state, trajectory));
+          if (!next) break;
+          expect(seen, `${id}: "${next.title}" came up twice`).not.toContain(next.href);
+          seen.push(next.href);
+          // Pass the step the learner was sent to.
+          const drill = /^\/room\/(\d)\/drill-(\d)$/.exec(next.href);
+          const recap = /^\/recap\/(\d)$/.exec(next.href);
+          const concept = /^\/concept\/(\d)$/.exec(next.href);
+          state = {
+            ...state,
+            conceptsDone: concept ? [...(state.conceptsDone ?? []), `${trajectory.id}:${concept[1]}`] : state.conceptsDone,
+            trajectories: state.trajectories.map((candidate) => ({
+              ...candidate,
+              drills: drill ? { ...candidate.drills, [drillKey(Number(drill[1]) as Tier, `d${drill[2]}`)]: { passed: true, bestScore: 90, credited: false } } : candidate.drills,
+              boss: recap ? { ...candidate.boss, [recap[1]!]: { passed: true, bestScore: 100 } } : candidate.boss,
+              ...(next.href === '/review' ? { finalReview: { passed: true, score: 100 } } : {})
+            }))
+          } as typeof state;
+        }
+        expect(seen.at(-1), id).toBe('/review');
+        expect(seen.filter((href) => href.startsWith('/room/')).length, id).toBe(12);
+      }
+    }
+  });
+});
+
+/** A copy of the curriculum with one written interrupt per pillar on every path, so the engine is tested before the content lands. */
+function withFixtureInterrupts(base: Curriculum): Curriculum {
+  const make = (path: string, tier: Tier): Interrupt => ({
+    speaker: 'Fixture Auditor',
+    line: `Fixture line ${path} ${tier}: the board moved the deadline up a quarter.`,
+    moves: {
+      elite: `Fixture elite ${path} ${tier}: what changes for you if the date moves?`,
+      weak: `Fixture weak ${path} ${tier}: we can probably make the earlier date work.`,
+      trap: `Fixture trap ${path} ${tier}: then let us skip the security review.`
+    },
+    replies: {
+      elite: `Fixture reply elite ${path} ${tier}: the audit window closes in March.`,
+      weak: `Fixture reply weak ${path} ${tier}: probably is not a plan.`,
+      trap: `Fixture reply trap ${path} ${tier}: nobody skips security here.`
+    },
+    heard: { elite: 'They asked what the new date breaks.', weak: 'They will say yes to anything.', trap: 'They want to cut corners.' },
+    why: 'Find out what the new date breaks before you promise it.'
+  });
+  const interrupts = Object.fromEntries(
+    CLUSTER_IDS.flatMap((clusterId) => VERTICAL_IDS.map((verticalId) => trajectoryId(clusterId, verticalId))).map((path) => [path, { '1': make(path, 1), '2': make(path, 2), '3': make(path, 3), '4': make(path, 4) }])
+  );
+  return { ...base, interrupts };
+}
+
+describe('interest curve and the twist beat (Schell, Miyamoto)', () => {
+  const fixture = withFixtureInterrupts(curriculum);
+
+  it('cuts in once on drill 2 of every pillar, past the midpoint, never on the first or last beat', () => {
+    for (const session of SESSIONS) {
+      for (const strategy of ['elite', 'weak', 'trap'] as MoveKind[]) {
+        const { rc, state } = setUpRoom(fixture, { ...session, mode: 'drill' });
+        expect(Boolean(rc.interrupt), session.where).toBe(session.drillIndex === INTERRUPT_DRILL);
+        let rs = state;
+        let firedAt: { value: number; max: number } | null = null;
+        let picks = 0;
+        while (!roomDone(rs)) {
+          const beat = currentBeat(rc, rs)!;
+          if (beat.kind === 'interrupt' && !firedAt) firedAt = roomProgress(rs);
+          // Play the strategy on the interrupt and elite elsewhere, so the room reaches it.
+          rs = chooseMove(rc, rs, pickIndex(rc, rs, beat.kind === 'interrupt' ? strategy : 'elite')).state;
+          picks += 1;
+        }
+        const cuts = rs.sim.turns.filter((turn) => turn.interrupt);
+        if (session.drillIndex !== INTERRUPT_DRILL) {
+          expect(cuts.length, session.where).toBe(0);
+          continue;
+        }
+        const where = `${session.where} (${strategy})`;
+        expect(cuts.length, where).toBe(1);
+        expect(firedAt, where).not.toBeNull();
+        expect(firedAt!.value, `${where}: too early`).toBeGreaterThanOrEqual(1);
+        expect(firedAt!.value * 2, `${where}: before the midpoint`).toBeGreaterThanOrEqual(firedAt!.max);
+        expect(firedAt!.value, `${where}: after the last beat`).toBeLessThan(firedAt!.max);
+        // The person who cut in answers the move, and the meeting goes on with a fresh buyer line.
+        const at = rs.sim.turns.findIndex((turn) => turn.interrupt);
+        expect(rs.sim.turns[at + 1]?.speaker, where).toBe('learner');
+        expect(rs.sim.turns[at + 2]?.speakerRole, where).toBe('Fixture Auditor');
+        const contents = rs.sim.turns.map((turn) => turn.content);
+        expect(contents.filter((line, index) => contents.indexOf(line) !== index), `${where}: repeated lines`).toEqual([]);
+        expect(rs.picks.filter((pick) => pick.beatKind === 'interrupt').length, where).toBe(1);
+        expect(picks, where).toBe(rs.picks.length);
+      }
+    }
+  });
+
+  it('counts the interrupt as a move the meeting offered, so a miss on it costs the score', () => {
+    const session = SESSIONS.find((candidate) => candidate.drillIndex === INTERRUPT_DRILL && candidate.clusterId === 'compute_infra')!;
+    const play = (kind: MoveKind) => {
+      const { rc, state } = setUpRoom(fixture, { ...session, mode: 'drill' });
+      let rs = state;
+      while (!roomDone(rs)) rs = chooseMove(rc, rs, pickIndex(rc, rs, currentBeat(rc, rs)!.kind === 'interrupt' ? kind : 'elite')).state;
+      return firstPickScore(rs);
+    };
+    expect(play('elite')).toBe(100);
+    expect(play('weak')).toBeLessThan(100);
+  });
+});
