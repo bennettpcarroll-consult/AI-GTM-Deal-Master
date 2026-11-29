@@ -3772,6 +3772,848 @@
         "url": "https://www.ivp.com/content/wonderful-agents-for-the-international-enterprise/"
       },
       "checked": "2026-11-29"
+    },
+    {
+      "id": "avantia-group-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "insurance",
+      "skills": [
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "Avantia Group",
+      "vendor": "Google Cloud",
+      "headline": "Avantia Group boosts fraud detection sixfold with Vertex AI and Gemini",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/avantia"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "axa-switzerland-google-cloud",
+      "kind": "expansion",
+      "cluster": "compute_infra",
+      "vertical": "insurance",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "ramp_commit",
+        "adoption_plan"
+      ],
+      "customer": "AXA Switzerland",
+      "vendor": "Google Cloud",
+      "headline": "AXA Switzerland cuts medical document extraction from 25 minutes to seconds",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/axa-switzerland-ai"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "cake-digital-bank-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "banking_fsi",
+      "skills": [
+        "answer_first",
+        "commercial_insight",
+        "value_messaging"
+      ],
+      "customer": "Cake Digital Bank",
+      "vendor": "Google Cloud",
+      "headline": "Cake Digital Bank's AI biometric system serves 15M+ customers",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/cake-digital-bank"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "federal-bank-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "banking_fsi",
+      "skills": [
+        "answer_first",
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "Federal Bank",
+      "vendor": "Google Cloud",
+      "headline": "Federal Bank offers 24/7 multilingual support with a Vertex AI chatbot",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/federalbank"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "mediconcen-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "insurance",
+      "skills": [
+        "bounded_pov",
+        "objection_handling",
+        "upfront_contract",
+        "answer_first"
+      ],
+      "customer": "MediConCen",
+      "vendor": "Google Cloud",
+      "headline": "MediConCen reaches 98% claims data extraction accuracy with Gemini",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/mediconcen"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "rogo-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "banking_fsi",
+      "skills": [
+        "answer_first",
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "Rogo",
+      "vendor": "Google Cloud",
+      "headline": "Rogo cuts hallucination rates from 34.1% to 3.9% with Gemini",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/rogo"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "sanitas-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "insurance",
+      "skills": [
+        "commercial_insight",
+        "value_messaging"
+      ],
+      "customer": "Sanitas",
+      "vendor": "Google Cloud",
+      "headline": "Sanitas runs eight AI services, including a Vertex AI sales assistant",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/sanitas-ai"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "starling-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "banking_fsi",
+      "skills": [
+        "answer_first",
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "Starling",
+      "vendor": "Google Cloud",
+      "headline": "Starling cuts customer service referrals 50% with a Gemini help center",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/starling"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "astrazeneca-aws",
+      "kind": "expansion",
+      "cluster": "compute_infra",
+      "vertical": "healthcare",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan",
+        "usage_forecast",
+        "answer_first"
+      ],
+      "customer": "AstraZeneca",
+      "vendor": "AWS",
+      "headline": "AstraZeneca's Development Assistant scales to over 1,000 users",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "AWS",
+        "url": "https://aws.amazon.com/solutions/case-studies/astrazeneca-case-study/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "constantinople-aws",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "banking_fsi",
+      "skills": [
+        "answer_first",
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "Constantinople",
+      "vendor": "AWS",
+      "headline": "Constantinople's AI automates 68% of Tyro customer chats",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "AWS",
+        "url": "https://aws.amazon.com/solutions/case-studies/constantinople-case-study/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "eka-care-aws",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "healthcare",
+      "skills": [
+        "commercial_insight",
+        "value_messaging"
+      ],
+      "customer": "Eka Care",
+      "vendor": "AWS",
+      "headline": "Eka Care reduces error rates after moving to Amazon Bedrock",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "AWS",
+        "url": "https://aws.amazon.com/solutions/case-studies/generative-ai-ekacare/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "aquant-pinecone",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "discovery_questioning"
+      ],
+      "customer": "Aquant",
+      "vendor": "Pinecone",
+      "headline": "Aquant cuts average resolution time 49% with Pinecone",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Pinecone",
+        "url": "https://pinecone.io/customers/aquant"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "smokeball-aws",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "law_firms",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "value_messaging"
+      ],
+      "customer": "Smokeball",
+      "vendor": "AWS",
+      "headline": "Smokeball saves lawyers up to 3 hours daily with Amazon Bedrock",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "AWS",
+        "url": "https://aws.amazon.com/solutions/case-studies/smokeball/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "lawpath-aws",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "law_firms",
+      "skills": [
+        "answer_first",
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "Lawpath",
+      "vendor": "AWS",
+      "headline": "Lawpath cuts customer service inquiries 25% with Claude on Bedrock",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "AWS",
+        "url": "https://aws.amazon.com/solutions/case-studies/lawpath-case-study/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "robin-ai-aws",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "law_firms",
+      "skills": [
+        "commercial_insight",
+        "value_messaging"
+      ],
+      "customer": "Robin AI",
+      "vendor": "AWS",
+      "headline": "Robin AI processes hundreds of contract pages in seconds",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "AWS",
+        "url": "https://aws.amazon.com/solutions/case-studies/robin-ai-bedrock/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "manz-aws",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "law_firms",
+      "skills": [
+        "bounded_pov",
+        "objection_handling",
+        "upfront_contract",
+        "answer_first"
+      ],
+      "customer": "MANZ",
+      "vendor": "AWS",
+      "headline": "MANZ legal AI beats traditional research tools on accuracy by 20%",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "AWS",
+        "url": "https://aws.amazon.com/solutions/case-studies/manz-deepset-anthropic/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "lexbe-aws",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "law_firms",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan",
+        "usage_forecast",
+        "answer_first"
+      ],
+      "customer": "Lexbe",
+      "vendor": "AWS",
+      "headline": "Lexbe lifted document review recall from 5% to 90% on Bedrock",
+      "date": "2025-08",
+      "source": {
+        "name": "AWS",
+        "url": "https://aws.amazon.com/blogs/machine-learning/unlocking-enhanced-legal-document-review-with-lexbe-and-amazon-bedrock"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "conde-nast-aws",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "consumer_brands",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "Condé Nast",
+      "vendor": "AWS",
+      "headline": "Condé Nast cut contract processing from weeks to hours with Bedrock",
+      "date": "2025-11",
+      "source": {
+        "name": "AWS",
+        "url": "https://aws.amazon.com/blogs/machine-learning/how-conde-nast-accelerated-contract-processing-and-rights-analysis-with-amazon-bedrock"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "predictice-aws",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "law_firms",
+      "skills": [
+        "answer_first",
+        "commercial_insight",
+        "value_messaging"
+      ],
+      "customer": "Predictice",
+      "vendor": "AWS",
+      "headline": "Predictice serves over 5,000 legal professionals daily on AWS",
+      "date": "2025-10",
+      "source": {
+        "name": "AWS",
+        "url": "https://aws.amazon.com/aws-startups/learn/securing-justice-in-the-cloud-predictice-and-aws-transform-legal-work/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "vizient-langchain-2",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "healthcare",
+      "skills": [
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "Vizient",
+      "vendor": "LangChain",
+      "headline": "Vizient routes healthcare insight requests to the right APIs with LangGraph",
+      "date": "2025-02",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/customers-vizient"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fastweb-and-vodafone-langchain",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "consumer_brands",
+      "skills": [
+        "answer_first",
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "Fastweb and Vodafone",
+      "vendor": "LangChain",
+      "headline": "Fastweb and Vodafone's Super TOBi agent reports 82% resolution rate",
+      "date": "2025-12",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/customers-vodafone-italy"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "atropos-health-arize",
+      "kind": "governance",
+      "cluster": "agentic_harness",
+      "vertical": "healthcare",
+      "skills": [
+        "bounded_pov",
+        "objection_handling",
+        "upfront_contract",
+        "commercial_insight"
+      ],
+      "customer": "Atropos Health",
+      "vendor": "Arize",
+      "headline": "Atropos Health measures Auto Summary quality beyond physician edits with Arize",
+      "date": "2026-02",
+      "source": {
+        "name": "Arize",
+        "url": "https://arize.com/customers/atropos-health-llm-observability/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "rush-mulesoft",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "healthcare",
+      "skills": [
+        "answer_first",
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "Rush",
+      "vendor": "MuleSoft",
+      "headline": "Rush expects Agentforce to handle about 15% of incoming inquiries",
+      "date": "2025-11",
+      "source": {
+        "name": "Salesforce",
+        "url": "https://www.salesforce.com/au/customer-stories/rush/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "moody-s-mulesoft",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "banking_fsi",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan",
+        "usage_forecast",
+        "answer_first"
+      ],
+      "customer": "Moody's",
+      "vendor": "MuleSoft",
+      "headline": "Moody's active users book 20% more meetings with Agentforce",
+      "date": "2026-07",
+      "source": {
+        "name": "Salesforce",
+        "url": "https://www.salesforce.com/customer-stories/moodys/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "crosby-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "law_firms",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan",
+        "usage_forecast",
+        "answer_first"
+      ],
+      "customer": "Crosby",
+      "vendor": "Cognition",
+      "headline": "Crosby kept on-call at one engineer as legal staff grew 5x",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/crosby"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "finch-legal-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "law_firms",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "value_messaging"
+      ],
+      "customer": "Finch Legal",
+      "vendor": "Cognition",
+      "headline": "Finch Legal merged around 3,000 PRs with Devin, saving about 20 months",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/finch"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "tavrn-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "law_firms",
+      "skills": [
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "Tavrn",
+      "vendor": "Cognition",
+      "headline": "Tavrn's eight engineers ship like a team of fifty with Devin",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/tavrn"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "latent-health-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "healthcare",
+      "skills": [
+        "answer_first",
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "Latent Health",
+      "vendor": "Cognition",
+      "headline": "Latent Health grew merged PRs per engineer 30% after adding Devin",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/latent"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "a-colombian-insurer-wonderful",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "insurance",
+      "skills": [
+        "answer_first",
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "A Colombian insurer",
+      "vendor": "Wonderful",
+      "headline": "A Colombian insurer resolves 30% of medical authorization calls without advisors",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Wonderful",
+        "url": "https://wonderful.ai/customers/colombian-insurer-medical-authorizations"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "emergencias-wonderful",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "healthcare",
+      "skills": [
+        "answer_first",
+        "commercial_insight",
+        "value_messaging"
+      ],
+      "customer": "Emergencias",
+      "vendor": "Wonderful",
+      "headline": "Emergencias' AI agent reaches 87% containment across its contact center",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Wonderful",
+        "url": "https://wonderful.ai/customers/emergencias"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "a-european-dental-group-wonderful",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "healthcare",
+      "skills": [
+        "answer_first",
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "A European dental group",
+      "vendor": "Wonderful",
+      "headline": "A European dental group's agents complete 5,000+ bookings monthly",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Wonderful",
+        "url": "https://wonderful.ai/customers/european-dental-patient-access"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ahead-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "AHEAD",
+      "vendor": "Cognition",
+      "headline": "AHEAD built three APIs in a day, down from four weeks",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/ahead"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "bilt-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "skills": [
+        "answer_first",
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "Bilt",
+      "vendor": "Cognition",
+      "headline": "Bilt merged 800+ PRs with Devin since February",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/bilt"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ebanx-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "skills": [
+        "answer_first",
+        "commercial_insight",
+        "value_messaging"
+      ],
+      "customer": "EBANX",
+      "vendor": "Cognition",
+      "headline": "EBANX has Devin author 92% of merged PRs in core payments",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/ebanx"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "wayfair-cognition",
+      "kind": "expansion",
+      "cluster": "vertical_agents",
+      "vertical": "consumer_brands",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan",
+        "usage_forecast",
+        "answer_first"
+      ],
+      "customer": "Wayfair",
+      "vendor": "Cognition",
+      "headline": "Wayfair's 1,600+ engineers merged 40,000+ PRs written with Devin",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/wayfair"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "wpp-enterprise-solutions-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "consumer_brands",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "account_research"
+      ],
+      "customer": "WPP Enterprise Solutions",
+      "vendor": "Cognition",
+      "headline": "WPP Enterprise Solutions finished Halfords rebuild in 25% less time",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/wpp-enterprise-solutions"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fe-fundinfo-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "skills": [
+        "answer_first",
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "FE fundinfo",
+      "vendor": "Cognition",
+      "headline": "FE fundinfo gained 10% engineering capacity across 1,800 repos",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/fefundinfo"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "rv-tech-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "software_tech",
+      "skills": [
+        "bounded_pov",
+        "objection_handling",
+        "upfront_contract",
+        "answer_first"
+      ],
+      "customer": "RV Tech",
+      "vendor": "Cognition",
+      "headline": "RV Tech grew test generation velocity 10x with Devin",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/rvtech"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "maccabi-wonderful",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "healthcare",
+      "skills": [
+        "answer_first",
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "Maccabi",
+      "vendor": "Wonderful",
+      "headline": "Maccabi's agent handles 45,000 calls daily, booking 1,400 appointments",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Wonderful",
+        "url": "https://wonderful.ai/customers/maccabi"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "mercado-libre-wonderful",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "consumer_brands",
+      "skills": [
+        "answer_first",
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "Mercado Libre",
+      "vendor": "Wonderful",
+      "headline": "Mercado Libre agents resolve about 99% of conversations without humans",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Wonderful",
+        "url": "https://wonderful.ai/customers/mercado-libre-and-wonderful-built-an-ai-native-operation"
+      },
+      "checked": "2026-11-29"
     }
   ]
 }
