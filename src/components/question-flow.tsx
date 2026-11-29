@@ -161,9 +161,10 @@ export function QuestionFlow({
         </div>
         {question.speaker ? (
           <div className="flex flex-col gap-3">
-            <p className="t-small font-semibold text-charcoal">{question.speaker} says</p>
+            <p className="t-small font-semibold text-charcoal">{question.speaker}</p>
             <blockquote className="t-quote rounded-[4px_24px_24px_24px] bg-deep px-5 py-4">{question.prompt}</blockquote>
-            <p className="t-item">{question.ask ?? 'What is your strongest reply?'}</p>
+            {/* The choices make the ask obvious, so a generic "what is your reply" line never repeats on every card. */}
+            {question.ask && <p className="t-item">{question.ask}</p>}
           </div>
         ) : (
           <div className="flex flex-col gap-2">
