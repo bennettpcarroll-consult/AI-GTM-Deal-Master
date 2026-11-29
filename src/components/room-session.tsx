@@ -163,9 +163,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             <p className="t-small mb-3 text-center">
               {scene
                 ? isBoss
-                  ? 'No coaching. Land the core moves first time, with zero red flags.'
-                  : 'Tap your move. A missed move comes back until you land it.'
-                : `Pass at ${isBoss ? rubric.boss_pass_min : rubric.core_gate_pass_min}%. ${isBoss ? 'No coaching, zero red flags.' : 'Tap your move. A signal only counts when the buyer says it.'}`}
+                  ? 'No coaching. Zero red flags.'
+                  : 'Missed moves come back until they land.'
+                : `Pass at ${isBoss ? rubric.boss_pass_min : rubric.core_gate_pass_min}%. ${isBoss ? 'No coaching.' : 'Only the buyer’s words count.'}`}
             </p>
             <button type="button" className="btn-lit" onClick={() => setPhase('room')}>
               Enter the room
