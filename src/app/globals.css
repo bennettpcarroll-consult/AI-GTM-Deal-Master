@@ -28,6 +28,31 @@
   .t-small { @apply text-[13px] leading-[1.45] text-slate; }
   .t-label { @apply text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.08em] text-slate; }
 
+  /* Brand gradient text. */
+  .text-brand { @apply bg-gradient-to-r from-[#d9480f] via-[#c2255c] to-[#7048e8] bg-clip-text text-transparent; }
+
+  /* Front door: each old buying pattern is struck out and the new one slides in. */
+  .shift { @apply grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-4 rounded-card bg-ink px-5 py-7 sm:gap-x-7 sm:px-8 sm:py-8; }
+  .shift li { @apply contents; }
+  .shift s {
+    @apply relative justify-self-start whitespace-nowrap text-[15px] font-semibold text-white/50 no-underline sm:text-[17px];
+  }
+  .shift s::after {
+    content: '';
+    @apply absolute inset-x-[-2px] top-[52%] h-[2px] origin-left rounded-full bg-white/60;
+  }
+  .shift strong {
+    @apply justify-self-start whitespace-nowrap font-display text-[23px] font-extrabold leading-none tracking-[-0.03em] sm:text-[32px];
+    background-image: linear-gradient(90deg, #ff8a4c, #f06595 50%, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shift s::after { animation: strike 420ms cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0ms) both; }
+    .shift strong { animation: morph-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--d, 0ms) + 300ms) both; }
+  }
+
   /* Surfaces */
   .card { @apply rounded-card border border-hairline bg-paper shadow-card; }
   .panel { @apply rounded-panel bg-deep; }
@@ -66,4 +91,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+
+@keyframes strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes morph-in {
+  from { opacity: 0; transform: translateX(-14px); filter: blur(4px); }
+  to { opacity: 1; transform: translateX(0); filter: blur(0); }
 }
