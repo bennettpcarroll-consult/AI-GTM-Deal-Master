@@ -22,7 +22,9 @@ const VERTICAL_MARKERS: Record<(typeof VERTICAL_IDS)[number], RegExp> = {
   banking_fsi: /\b(fraud|banks?|alerts?|examiners?|model risk|kyc|aml|false positives?|analysts|analyst hours)\b/i,
   consumer_brands: /\b(holiday|carts?|checkout|shoppers?|pci|brand sites?|peak season)\b/i,
   insurance: /\b(claims?|adjusters?|underwrit\w*|policyholders?|actuar\w*|loss ratio|catastrophe)\b/i,
-  law_firms: /\b((?<!what )matters|associates|litigation|billable|realization|write-offs?|ethical walls?|partnership)\b/i
+  law_firms: /\b((?<!what )matters|associates|litigation|billable|realization|write-offs?|ethical walls?|partnership)\b/i,
+  healthcare: /\b(patients?|physicians?|clinicians?|charting|hipaa|epic|ehr|business associate)\b/i,
+  software_tech: /\b(source code|cycle time|sub-processors?|staff engineers?|open models|migrations?)\b/i
 };
 
 describe('audit: distractors', () => {
@@ -110,6 +112,32 @@ describe('audit: no repeated questions', () => {
   it('gives Pillar 03 its own drill titles, distinct from every other pillar', () => {
     const titles = ([1, 2, 4] as Tier[]).flatMap((tier) => curriculum.rubrics[tier].drills.map((drill) => drill.title));
     for (const drill of curriculum.rubrics[3].drills) expect(titles).not.toContain(drill.title);
+  });
+});
+
+describe('audit: one customer flow per trajectory', () => {
+  it('gives every layer in a vertical its own workload and volume, voiced by a member of that buying committee', () => {
+    for (const verticalId of VERTICAL_IDS) {
+      const vertical = curriculum.verticals[verticalId];
+      const roles = new Set(vertical.buying_committee.map((member) => member.role));
+      const scenarios = CLUSTER_IDS.map((clusterId) => curriculum.scenarios[`${clusterId}__${verticalId}`]!);
+      for (const field of ['workload', 'situation'] as const) {
+        const values = scenarios.map((scenario) => scenario[field]);
+        expect(new Set(values).size, `${verticalId}: two layers share a ${field}`).toBe(values.length);
+      }
+      const volumes = scenarios.map((scenario) => scenario.consumption_profile.current_volume);
+      expect(new Set(volumes).size, `${verticalId}: two layers share a volume`).toBe(volumes.length);
+      for (const scenario of scenarios) {
+        for (const reveal of Object.values(scenario.consumption_profile.reveals)) expect(roles.has(reveal.speaker), `${scenario.id}: ${reveal.speaker} is not on the buying committee`).toBe(true);
+      }
+    }
+  });
+
+  it('gives every vertical its own veto holder reason and signature objections', () => {
+    const reasons = VERTICAL_IDS.map((id) => curriculum.verticals[id].veto_holder.reason);
+    expect(new Set(reasons).size).toBe(reasons.length);
+    const objections = VERTICAL_IDS.flatMap((id) => curriculum.verticals[id].signature_objections);
+    expect(new Set(objections).size).toBe(objections.length);
   });
 });
 

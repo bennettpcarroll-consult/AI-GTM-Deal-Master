@@ -2,23 +2,23 @@
   "id": "data_context__consumer_brands",
   "cluster_id": "data_context",
   "vertical_id": "consumer_brands",
-  "situation": "A Consumer Brands & Retail account is evaluating Data & Context for customer service conversations. It would pay through pure consumption. A brand failure can go viral in an afternoon, and seasonal spikes make variable costs swing sharply.",
-  "workload": "customer service conversations",
+  "situation": "A Consumer Brands & Retail account is evaluating Data & Context for demand forecasting across sales and inventory data. It would pay through prepaid platform credits. A brand failure can go viral in an afternoon, and seasonal spikes make variable costs swing sharply.",
+  "workload": "demand forecasting across sales and inventory data",
   "consumption_profile": {
-    "unit": "queries",
-    "current_volume": "2.5 million conversations a month",
-    "growth": "about 25 percent a year",
-    "seasonality": "it triples over the holiday peak",
+    "unit": "credits",
+    "current_volume": "40 million item-by-store forecasts a month",
+    "growth": "about 10 percent a year",
+    "seasonality": "it peaks ahead of the big inventory buys in summer",
     "reveals": {
       "forecast": {
-        "speaker": "VP Digital / E-Commerce",
-        "partial": "There is a lot of volume in customer service conversations and it keeps growing, but I would need to pull the exact numbers.",
-        "verbatim": "We handle 2.5 million conversations a month today, growing about 25 percent a year, and it triples over the holiday peak."
+        "speaker": "CFO",
+        "partial": "Demand forecasting across sales and inventory data keeps growing, but I would need to pull the exact numbers.",
+        "verbatim": "We run 40 million item-by-store forecasts a month today, growing about 10 percent a year, and it peaks ahead of the big inventory buys in summer."
       },
       "ramp": {
-        "speaker": "VP Digital / E-Commerce",
-        "partial": "We will not sign a large commit on queries before we see real usage.",
-        "verbatim": "We can commit to 40 percent of that forecast in year one and run the rest on demand until usage proves out."
+        "speaker": "CFO",
+        "partial": "We will not sign a large commit on credits before we see real usage.",
+        "verbatim": "We can commit to 55 percent of that forecast in year one and run the rest on demand until usage proves out."
       }
     }
   }

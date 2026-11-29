@@ -1,0 +1,25 @@
+{
+  "id": "compute_infra__healthcare",
+  "cluster_id": "compute_infra",
+  "vertical_id": "healthcare",
+  "situation": "An academic health system wants Compute & Cloud Infra to run AI reads on radiology images, paid in GPU hours. Margins run near one percent, so idle capacity is a cost the CFO will see.",
+  "workload": "radiology imaging inference",
+  "consumption_profile": {
+    "unit": "GPU hours",
+    "current_volume": "350,000 imaging studies a month",
+    "growth": "about 12 percent a year",
+    "seasonality": "it peaks in the fourth quarter as patients use up deductibles",
+    "reveals": {
+      "forecast": {
+        "speaker": "CIO",
+        "partial": "Imaging volume grows every year and the scanners never sit idle, but I would have to pull the study counts.",
+        "verbatim": "We read about 350,000 imaging studies a month, growing around 12 percent a year. The fourth quarter runs hottest as patients use up their deductibles."
+      },
+      "ramp": {
+        "speaker": "CIO",
+        "partial": "I will not reserve GPUs for every study before the reads prove accurate.",
+        "verbatim": "We can reserve 55 percent of that forecast in year one and burst the rest on demand while the radiologists validate the reads."
+      }
+    }
+  }
+}

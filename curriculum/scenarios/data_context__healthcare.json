@@ -1,0 +1,25 @@
+{
+  "id": "data_context__healthcare",
+  "cluster_id": "data_context",
+  "vertical_id": "healthcare",
+  "situation": "An academic health system wants a Data & Context platform to match patients to clinical trials from their records, paid in credits. Research teams need the data governed to the same standard as the chart.",
+  "workload": "clinical trial matching across patient records",
+  "consumption_profile": {
+    "unit": "credits",
+    "current_volume": "60,000 trial-matching searches a month",
+    "growth": "about 30 percent a year",
+    "seasonality": "it spikes each quarter when new oncology trials open",
+    "reveals": {
+      "forecast": {
+        "speaker": "CIO",
+        "partial": "Research runs a lot of matching searches and the trial portfolio keeps growing. The exact count sits with the research institute.",
+        "verbatim": "Roughly 60,000 trial-matching searches a month, growing about 30 percent a year, with spikes each quarter when new oncology trials open."
+      },
+      "ramp": {
+        "speaker": "CIO",
+        "partial": "I am not prepaying credits for the research side until enrollment actually moves.",
+        "verbatim": "We can commit half of that forecast in year one and run the rest on demand until enrollment numbers prove out."
+      }
+    }
+  }
+}

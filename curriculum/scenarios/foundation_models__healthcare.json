@@ -1,0 +1,25 @@
+{
+  "id": "foundation_models__healthcare",
+  "cluster_id": "foundation_models",
+  "vertical_id": "healthcare",
+  "situation": "An academic health system wants Foundation Models to draft replies to patient portal messages, paid per token. Every draft must be reviewed by a clinician before it reaches a patient.",
+  "workload": "patient portal message drafting",
+  "consumption_profile": {
+    "unit": "tokens",
+    "current_volume": "120,000 patient messages a month",
+    "growth": "about 25 percent a year",
+    "seasonality": "it surges in winter with respiratory season",
+    "reveals": {
+      "forecast": {
+        "speaker": "CMIO",
+        "partial": "Portal messages have become a second inbox for every physician, and the count keeps climbing. I would need the exact figures from informatics.",
+        "verbatim": "About 120,000 patient messages a month, up roughly 25 percent a year. Winter respiratory season pushes it well past that."
+      },
+      "ramp": {
+        "speaker": "CMIO",
+        "partial": "We will not commit to a token volume before physicians trust the drafts.",
+        "verbatim": "We can commit to 40 percent of that forecast in year one and pay as we go on the rest until physicians accept the drafts."
+      }
+    }
+  }
+}

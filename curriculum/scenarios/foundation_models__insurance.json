@@ -2,23 +2,23 @@
   "id": "foundation_models__insurance",
   "cluster_id": "foundation_models",
   "vertical_id": "insurance",
-  "situation": "An Insurance (Underwriting & Claims) account is evaluating Foundation Models for claims document processing. It would pay through a committed token budget. Combined-ratio pressure makes every change look expensive, and every denial must be explainable to a regulator.",
-  "workload": "claims document processing",
+  "situation": "An Insurance (Underwriting & Claims) account is evaluating Foundation Models for underwriting submission summaries. It would pay through a committed token budget. Combined-ratio pressure makes every change look expensive, and every denial must be explainable to a regulator.",
+  "workload": "underwriting submission summaries",
   "consumption_profile": {
     "unit": "tokens",
-    "current_volume": "400,000 claims documents a month",
-    "growth": "about 10 percent a year",
-    "seasonality": "volume doubles after a major storm",
+    "current_volume": "30,000 broker submissions a month",
+    "growth": "about 12 percent a year",
+    "seasonality": "it peaks before January renewals",
     "reveals": {
       "forecast": {
-        "speaker": "Head of Claims",
-        "partial": "There is a lot of volume in claims document processing and it keeps growing, but I would need to pull the exact numbers.",
-        "verbatim": "We handle 400,000 claims documents a month today, growing about 10 percent a year, and volume doubles after a major storm."
+        "speaker": "Chief Underwriting Officer",
+        "partial": "Underwriting submission summaries keeps growing, but I would need to pull the exact numbers.",
+        "verbatim": "We run 30,000 broker submissions a month today, growing about 12 percent a year, and it peaks before January renewals."
       },
       "ramp": {
-        "speaker": "Head of Claims",
+        "speaker": "Chief Underwriting Officer",
         "partial": "We will not sign a large commit on tokens before we see real usage.",
-        "verbatim": "We can commit to 50 percent of that forecast in year one and run the rest on demand until usage proves out."
+        "verbatim": "We can commit to 40 percent of that forecast in year one and run the rest on demand until usage proves out."
       }
     }
   }

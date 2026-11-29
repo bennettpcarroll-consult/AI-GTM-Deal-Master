@@ -1,0 +1,25 @@
+{
+  "id": "data_context__software_tech",
+  "cluster_id": "data_context",
+  "vertical_id": "software_tech",
+  "situation": "A public SaaS company wants a Data & Context platform so engineers and agents can search its code and internal documentation, paid in credits. The CISO will not let source code leave its own cloud account.",
+  "workload": "code and documentation search for engineers",
+  "consumption_profile": {
+    "unit": "credits",
+    "current_volume": "9 million searches a month",
+    "growth": "about 35 percent a year",
+    "seasonality": "it jumps during quarterly planning and large migrations",
+    "reveals": {
+      "forecast": {
+        "speaker": "VP Platform Engineering",
+        "partial": "Engineers search constantly, and agents now search even more than people do. I would have to pull the numbers.",
+        "verbatim": "About 9 million searches a month, growing around 35 percent a year. Quarterly planning and large migrations push it much higher."
+      },
+      "ramp": {
+        "speaker": "VP Platform Engineering",
+        "partial": "I am not prepaying credits for agent searches we cannot forecast yet.",
+        "verbatim": "We can commit 55 percent of that forecast in year one and pay on demand for the rest until agent usage settles."
+      }
+    }
+  }
+}

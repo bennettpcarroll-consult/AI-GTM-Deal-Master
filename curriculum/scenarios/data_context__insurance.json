@@ -2,22 +2,22 @@
   "id": "data_context__insurance",
   "cluster_id": "data_context",
   "vertical_id": "insurance",
-  "situation": "An Insurance (Underwriting & Claims) account is evaluating Data & Context for claims document processing. It would pay through pure consumption. Combined-ratio pressure makes every change look expensive, and every denial must be explainable to a regulator.",
-  "workload": "claims document processing",
+  "situation": "An Insurance (Underwriting & Claims) account is evaluating Data & Context for policy wording search for coverage disputes. It would pay through prepaid platform credits. Combined-ratio pressure makes every change look expensive, and every denial must be explainable to a regulator.",
+  "workload": "policy wording search for coverage disputes",
   "consumption_profile": {
-    "unit": "queries",
-    "current_volume": "400,000 claims documents a month",
+    "unit": "credits",
+    "current_volume": "50,000 coverage searches a month",
     "growth": "about 10 percent a year",
-    "seasonality": "volume doubles after a major storm",
+    "seasonality": "it spikes after every major storm",
     "reveals": {
       "forecast": {
-        "speaker": "Head of Claims",
-        "partial": "There is a lot of volume in claims document processing and it keeps growing, but I would need to pull the exact numbers.",
-        "verbatim": "We handle 400,000 claims documents a month today, growing about 10 percent a year, and volume doubles after a major storm."
+        "speaker": "General Counsel",
+        "partial": "Policy wording search for coverage disputes keeps growing, but I would need to pull the exact numbers.",
+        "verbatim": "We run 50,000 coverage searches a month today, growing about 10 percent a year, and it spikes after every major storm."
       },
       "ramp": {
-        "speaker": "Head of Claims",
-        "partial": "We will not sign a large commit on queries before we see real usage.",
+        "speaker": "General Counsel",
+        "partial": "We will not sign a large commit on credits before we see real usage.",
         "verbatim": "We can commit to 50 percent of that forecast in year one and run the rest on demand until usage proves out."
       }
     }

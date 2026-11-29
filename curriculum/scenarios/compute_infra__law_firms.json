@@ -2,18 +2,18 @@
   "id": "compute_infra__law_firms",
   "cluster_id": "compute_infra",
   "vertical_id": "law_firms",
-  "situation": "A Law Firms & Corporate Legal account is evaluating Compute & Cloud Infra for contract review. It would pay through reserved GPU capacity. Billable hours fund the partnership, so tools that speed up work can look like a threat to revenue, and no single leader decides alone.",
-  "workload": "contract review",
+  "situation": "A Law Firms & Corporate Legal account is evaluating Compute & Cloud Infra for e-discovery document review. It would pay through reserved GPU hours. Billable hours fund the partnership, so tools that speed up work can look like a threat to revenue, and no single leader decides alone.",
+  "workload": "e-discovery document review",
   "consumption_profile": {
     "unit": "GPU hours",
-    "current_volume": "18,000 contracts a month",
-    "growth": "about 20 percent a year",
-    "seasonality": "it peaks at quarter-end deal closings",
+    "current_volume": "9 million discovery documents a month",
+    "growth": "about 25 percent a year",
+    "seasonality": "it spikes when a large case reaches discovery",
     "reveals": {
       "forecast": {
         "speaker": "Innovation Partner",
-        "partial": "There is a lot of volume in contract review and it keeps growing, but I would need to pull the exact numbers.",
-        "verbatim": "We handle 18,000 contracts a month today, growing about 20 percent a year, and it peaks at quarter-end deal closings."
+        "partial": "E-discovery document review keeps growing, but I would need to pull the exact numbers.",
+        "verbatim": "We run 9 million discovery documents a month today, growing about 25 percent a year, and it spikes when a large case reaches discovery."
       },
       "ramp": {
         "speaker": "Innovation Partner",

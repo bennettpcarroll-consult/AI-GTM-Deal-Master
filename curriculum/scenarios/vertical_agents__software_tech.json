@@ -1,0 +1,25 @@
+{
+  "id": "vertical_agents__software_tech",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "software_tech",
+  "situation": "A public SaaS company is evaluating Vertical Agents to take on code migrations and bug fixes, paid in agent credit units. Engineers decide whether agent output is trusted, and the CISO decides where the code may go.",
+  "workload": "code migrations and bug fixes by coding agents",
+  "consumption_profile": {
+    "unit": "agent credit units",
+    "current_volume": "6,000 engineering tickets a month",
+    "growth": "about 25 percent a year",
+    "seasonality": "it piles up before each quarterly release",
+    "reveals": {
+      "forecast": {
+        "speaker": "CTO",
+        "partial": "The ticket backlog grows faster than we hire, but I would need the exact count from platform engineering.",
+        "verbatim": "We close about 6,000 engineering tickets a month, growing around 25 percent a year. The weeks before each quarterly release run far heavier."
+      },
+      "ramp": {
+        "speaker": "CTO",
+        "partial": "We will not prepay agent credits before engineers trust the output.",
+        "verbatim": "We can commit half of that forecast in year one and buy the rest on demand until engineers merge agent work without rewrites."
+      }
+    }
+  }
+}

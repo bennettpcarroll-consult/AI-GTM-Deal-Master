@@ -1,0 +1,25 @@
+{
+  "id": "agentic_harness__software_tech",
+  "cluster_id": "agentic_harness",
+  "vertical_id": "software_tech",
+  "situation": "A public SaaS company runs AI agents in its product and needs an Agentic Harness to trace and evaluate them, paid in trace units. Staff engineers believe they could build this on open-source tools.",
+  "workload": "tracing and evaluation for production agents",
+  "consumption_profile": {
+    "unit": "trace units",
+    "current_volume": "12 million agent runs a month",
+    "growth": "about 80 percent a year",
+    "seasonality": "it spikes whenever we test a new model release",
+    "reveals": {
+      "forecast": {
+        "speaker": "VP Platform Engineering",
+        "partial": "Agent runs grow faster than anything else we operate. Exact counts sit in our observability bill.",
+        "verbatim": "Around 12 million agent runs a month, growing about 80 percent a year. Every new model release we test adds a spike on top."
+      },
+      "ramp": {
+        "speaker": "VP Platform Engineering",
+        "partial": "We will not commit to trace volume before we know which agents survive the next model upgrade.",
+        "verbatim": "We can commit 45 percent of that forecast in year one and pay on demand above it while the agent roster settles."
+      }
+    }
+  }
+}

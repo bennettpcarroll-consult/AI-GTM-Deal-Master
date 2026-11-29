@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const CLUSTER_IDS = ['compute_infra', 'foundation_models', 'data_context', 'agentic_harness', 'vertical_agents'] as const;
-export const VERTICAL_IDS = ['banking_fsi', 'insurance', 'law_firms', 'consumer_brands'] as const;
+export const VERTICAL_IDS = ['banking_fsi', 'insurance', 'law_firms', 'consumer_brands', 'healthcare', 'software_tech'] as const;
 export const SIGNAL_IDS = ['metrics', 'economic_buyer', 'decision_criteria', 'decision_process', 'paper_process', 'identify_pain', 'champion', 'competition'] as const;
 export const TIERS = [1, 2, 3, 4] as const;
 export const ICON_IDS = ['target', 'node-graph', 'users', 'layers'] as const;
@@ -11,7 +11,7 @@ export const ICON_IDS = ['target', 'node-graph', 'users', 'layers'] as const;
  */
 export const GLYPH_IDS = [
   // Markets, verticals and skill families
-  'cpu', 'sparkles', 'database', 'workflow', 'bot', 'landmark', 'shopping-bag', 'umbrella', 'scale', 'compass', 'target', 'gauge', 'briefcase',
+  'cpu', 'sparkles', 'database', 'workflow', 'bot', 'landmark', 'shopping-bag', 'umbrella', 'scale', 'stethoscope', 'code', 'compass', 'target', 'gauge', 'briefcase',
   // Skills and drill topics
   'chart-line', 'wallet', 'list-checks', 'route', 'pen-line', 'signature', 'flame', 'user-check', 'swords',
   'search', 'message-circle-question', 'ear', 'handshake', 'shield', 'shield-check', 'calendar-check',
