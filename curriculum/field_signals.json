@@ -1,0 +1,779 @@
+{
+  "recheck_days": 180,
+  "max_age_months": 30,
+  "signals": [
+    {
+      "id": "itau-devin",
+      "kind": "expansion",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "skills": [
+        "business_case",
+        "objection_handling",
+        "ramp_commit"
+      ],
+      "customer": "Itaú",
+      "vendor": "Cognition",
+      "headline": "Itaú: 75%+ of tech teams on Devin, .NET to Java 6x faster",
+      "date": "2026-09-22",
+      "source": {
+        "name": "Cognition",
+        "url": "https://cognition.com/blog/devin-comes-to-sao-paulo"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fiserv-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "skills": [
+        "account_research",
+        "commercial_insight"
+      ],
+      "customer": "Fiserv",
+      "vendor": "Cognition",
+      "headline": "Fiserv deploys Devin to modernize core banking technology",
+      "date": "2026-05-28",
+      "source": {
+        "name": "Fiserv",
+        "url": "https://investors.fiserv.com/news-releases/news-release-details/fiserv-and-cognition-partner-modernize-banking-technology-and"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "goldman-devin",
+      "kind": "shift",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "skills": [
+        "bounded_pov",
+        "adoption_plan"
+      ],
+      "customer": "Goldman Sachs",
+      "vendor": "Cognition",
+      "headline": "Goldman Sachs tests Devin, plans hundreds of instances in a hybrid workforce",
+      "date": "2025-07-11",
+      "source": {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/2025/07/11/goldman-sachs-is-testing-viral-ai-agent-devin-as-a-new-employee/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "nubank-devin",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency"
+      ],
+      "customer": "Nubank",
+      "vendor": "Cognition",
+      "headline": "Nubank: 20x cost savings on migration scope delegated to Devin",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Cognition",
+        "url": "https://devin.ai/customers/nubank"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "guardian-sierra",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "insurance",
+      "skills": [
+        "account_research",
+        "discovery_questioning",
+        "usage_forecast"
+      ],
+      "customer": "Guardian Life",
+      "vendor": "Sierra",
+      "headline": "Guardian hands 1M dental verification calls a year to Sierra",
+      "date": "2026-11-05",
+      "source": {
+        "name": "The Next Web",
+        "url": "https://thenextweb.com/news/guardian-life-sierra-ai-agents-insurance-customer-service"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "cigna-sierra",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "healthcare",
+      "skills": [
+        "value_messaging",
+        "listening_summarizing"
+      ],
+      "customer": "The Cigna Group",
+      "vendor": "Sierra",
+      "headline": "The Cigna Group taps Sierra to move faster on member AI",
+      "date": "2026-11-03",
+      "source": {
+        "name": "The Cigna Group",
+        "url": "https://newsroom.thecignagroup.com/how-the-cigna-group-and-sierra-are-connecting-the-health-care-experience"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "siriusxm-sierra",
+      "kind": "expansion",
+      "cluster": "vertical_agents",
+      "vertical": "consumer_brands",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan"
+      ],
+      "customer": "SiriusXM",
+      "vendor": "Sierra",
+      "headline": "SiriusXM expands from Sierra support agents to its Agent Data Platform",
+      "date": "2025-12-04",
+      "source": {
+        "name": "Sierra",
+        "url": "https://sierra.ai/blog/siriusxm-adp-announcement"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "safelite-sierra",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "consumer_brands",
+      "skills": [
+        "bounded_pov",
+        "value_messaging"
+      ],
+      "customer": "Safelite",
+      "vendor": "Sierra",
+      "headline": "Safelite launches Scarlett, a Sierra agent for customer service",
+      "date": "2025-11-18",
+      "source": {
+        "name": "Sierra",
+        "url": "https://sierra.ai/customers/safelite"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "groq-factory",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "answer_first"
+      ],
+      "customer": "Groq",
+      "vendor": "Factory AI",
+      "headline": "Groq ships medium-complexity features 3x faster with Factory Droids",
+      "date": "2025-12-30",
+      "source": {
+        "name": "Factory",
+        "url": "https://factory.ai/case-studies/groq"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ey-factory",
+      "kind": "expansion",
+      "cluster": "vertical_agents",
+      "skills": [
+        "adoption_plan",
+        "ramp_commit",
+        "next_step_control"
+      ],
+      "customer": "EY",
+      "vendor": "Factory AI",
+      "headline": "EY rolls out Factory Droids to 5,000+ engineers globally",
+      "date": "2026-03-04",
+      "source": {
+        "name": "Factory",
+        "url": "https://factory.ai/case-studies/ey"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "bbva-openai",
+      "kind": "expansion",
+      "cluster": "foundation_models",
+      "vertical": "banking_fsi",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan",
+        "usage_forecast"
+      ],
+      "customer": "BBVA",
+      "vendor": "OpenAI",
+      "headline": "BBVA takes ChatGPT Enterprise to all 120,000 employees, a 10x expansion",
+      "date": "2025-12-12",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/bbva-collaboration-expansion/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "morgan-stanley-openai",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "banking_fsi",
+      "skills": [
+        "account_research",
+        "discovery_questioning",
+        "business_case"
+      ],
+      "customer": "Morgan Stanley",
+      "vendor": "OpenAI",
+      "headline": "Morgan Stanley: 98% of advisor teams use its OpenAI assistant",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/morgan-stanley/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "allianz-anthropic",
+      "kind": "governance",
+      "cluster": "foundation_models",
+      "vertical": "insurance",
+      "skills": [
+        "next_step_control",
+        "bounded_pov",
+        "listening_summarizing"
+      ],
+      "customer": "Allianz",
+      "vendor": "Anthropic",
+      "headline": "Allianz signs a global responsible-AI partnership with Anthropic",
+      "date": "2026-01-09",
+      "source": {
+        "name": "Allianz",
+        "url": "https://www.allianz.com/en/mediacenter/news/media-releases/260109-allianz-and-anthropic-forge-global-partnership.html"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "aig-claude",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "insurance",
+      "skills": [
+        "account_research",
+        "business_case",
+        "commercial_insight"
+      ],
+      "customer": "AIG",
+      "vendor": "Anthropic",
+      "headline": "AIG cuts underwriting submission review time by more than 90% with Claude",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/aig-case-study"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "harvey-claude",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "law_firms",
+      "skills": [
+        "bounded_pov",
+        "listening_summarizing"
+      ],
+      "customer": "Harvey",
+      "vendor": "Anthropic",
+      "headline": "Harvey deploys Claude across its legal platform in under a month",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/harvey"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "freshfields-gemini",
+      "kind": "expansion",
+      "cluster": "foundation_models",
+      "vertical": "law_firms",
+      "skills": [
+        "adoption_plan",
+        "ramp_commit"
+      ],
+      "customer": "Freshfields",
+      "vendor": "Google",
+      "headline": "Freshfields: 5,000+ professionals use AI tools built on Gemini",
+      "date": "2026-04-15",
+      "source": {
+        "name": "Freshfields",
+        "url": "https://www.freshfields.com/en/our-thinking/news/news-search/2026/04/freshfields-reports-google-cloud-collaboration-delivering-transformation-at-scale"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "walmart-openai",
+      "kind": "shift",
+      "cluster": "foundation_models",
+      "vertical": "consumer_brands",
+      "skills": [
+        "commercial_insight",
+        "account_research"
+      ],
+      "customer": "Walmart",
+      "vendor": "OpenAI",
+      "headline": "Walmart lets shoppers buy directly inside ChatGPT",
+      "date": "2025-10-14",
+      "source": {
+        "name": "Walmart",
+        "url": "https://corporate.walmart.com/news/2025/10/14/walmart-partners-with-openai-to-create-ai-first-shopping-experiences"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "claude-healthcare",
+      "kind": "shift",
+      "cluster": "foundation_models",
+      "vertical": "healthcare",
+      "skills": [
+        "commercial_insight",
+        "bounded_pov",
+        "value_messaging"
+      ],
+      "customer": "Premier, Commure",
+      "vendor": "Anthropic",
+      "headline": "Anthropic launches Claude for Healthcare for providers and payers",
+      "date": "2026-01-11",
+      "source": {
+        "name": "Anthropic",
+        "url": "https://www.anthropic.com/news/healthcare-life-sciences"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "salesforce-anthropic",
+      "kind": "governance",
+      "cluster": "foundation_models",
+      "vertical": "software_tech",
+      "skills": [
+        "next_step_control",
+        "value_messaging",
+        "listening_summarizing"
+      ],
+      "customer": "Salesforce",
+      "vendor": "Anthropic",
+      "headline": "Salesforce brings Claude into Agentforce for regulated industries",
+      "date": "2025-10-14",
+      "source": {
+        "name": "Salesforce",
+        "url": "https://www.salesforce.com/news/press-releases/2025/10/14/anthropic-regulated-industries-partnership-expansion-announcement/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "simpego-bedrock",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "insurance",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case"
+      ],
+      "customer": "Simpego",
+      "vendor": "AWS",
+      "headline": "Simpego resolves 95% of claim documents on Bedrock without manual touch",
+      "date": "2026-08-04",
+      "source": {
+        "name": "AWS",
+        "url": "https://aws.amazon.com/blogs/alps/how-simpego-uses-amazon-bedrock-to-resolve-swiss-insurance-claims/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "freshfields-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "law_firms",
+      "skills": [
+        "account_research",
+        "discovery_questioning",
+        "commercial_insight"
+      ],
+      "customer": "Freshfields",
+      "vendor": "Google Cloud",
+      "headline": "Freshfields picks Google Cloud to roll out Gemini firmwide",
+      "date": "2025-04-08",
+      "source": {
+        "name": "Freshfields",
+        "url": "https://www.freshfields.com/en/our-thinking/news/news-search/2025/04/freshfields-and-google-cloud-accelerate-legal-innovation-through-strategic-ai-collaboration"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "lilly-nvidia",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "healthcare",
+      "skills": [
+        "usage_forecast",
+        "ramp_commit",
+        "commercial_insight"
+      ],
+      "customer": "Eli Lilly",
+      "vendor": "NVIDIA",
+      "headline": "Eli Lilly builds pharma's most powerful AI supercomputer on 1,000+ NVIDIA B300s",
+      "date": "2025-10-28",
+      "source": {
+        "name": "Eli Lilly",
+        "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-partners-nvidia-build-industrys-most-powerful-ai"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "coreweave-openai",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "software_tech",
+      "skills": [
+        "ramp_commit",
+        "usage_forecast",
+        "pricing_unit_fluency"
+      ],
+      "customer": "OpenAI",
+      "vendor": "CoreWeave",
+      "headline": "OpenAI signs a CoreWeave compute contract worth up to $11.9B",
+      "date": "2025-03-10",
+      "source": {
+        "name": "CoreWeave",
+        "url": "https://www.coreweave.com/blog/coreweave-announces-agreement-with-openai-to-deliver-ai-infrastructure"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "bedrock-trusted-access",
+      "kind": "governance",
+      "cluster": "compute_infra",
+      "skills": [
+        "bounded_pov",
+        "next_step_control"
+      ],
+      "customer": "Bedrock customers",
+      "vendor": "AWS",
+      "headline": "Bedrock previews Claude data controls: prompts never retained by Anthropic or AWS",
+      "date": "2026-11-23",
+      "source": {
+        "name": "AWS",
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fannie-mae-palantir",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "banking_fsi",
+      "skills": [
+        "account_research",
+        "commercial_insight",
+        "objection_handling"
+      ],
+      "customer": "Fannie Mae",
+      "vendor": "Palantir",
+      "headline": "Fannie Mae launches a Palantir-built AI crime detection unit",
+      "date": "2025-05-28",
+      "source": {
+        "name": "Fannie Mae",
+        "url": "https://www.fanniemae.com/newsroom/fannie-mae-news/fannie-mae-launches-ai-fraud-detection-technology-partnership-palantir"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "vanguard-pinecone",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "banking_fsi",
+      "skills": [
+        "bounded_pov",
+        "business_case"
+      ],
+      "customer": "Vanguard",
+      "vendor": "Pinecone",
+      "headline": "Vanguard lifts support answer accuracy 12% with Pinecone hybrid retrieval",
+      "date": "2025-03-25",
+      "source": {
+        "name": "Pinecone",
+        "url": "https://www.pinecone.io/customers/vanguard/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "allianz-direct-databricks",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "insurance",
+      "skills": [
+        "bounded_pov",
+        "value_messaging"
+      ],
+      "customer": "Allianz Direct",
+      "vendor": "Databricks",
+      "headline": "Allianz Direct proof of concept: 15% more accurate agent answers on Databricks",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Databricks",
+        "url": "https://www.databricks.com/customers/allianz-direct"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "disco-pinecone",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "law_firms",
+      "skills": [
+        "pricing_unit_fluency",
+        "cost_to_serve"
+      ],
+      "customer": "DISCO",
+      "vendor": "Pinecone",
+      "headline": "DISCO picks Pinecone serverless as the retrieval layer for legal AI",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Pinecone",
+        "url": "https://www.pinecone.io/customers/disco/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "coop-databricks",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "consumer_brands",
+      "skills": [
+        "usage_forecast",
+        "bounded_pov",
+        "discovery_questioning"
+      ],
+      "customer": "Co-op",
+      "vendor": "Databricks",
+      "headline": "Co-op pilots a Databricks agent handling 23,000 queries a week",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Databricks",
+        "url": "https://www.databricks.com/customers/co-op"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "healthee-snowflake",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "healthcare",
+      "skills": [
+        "commercial_insight",
+        "business_case",
+        "objection_handling"
+      ],
+      "customer": "Healthee",
+      "vendor": "Snowflake",
+      "headline": "Healthee builds AI features up to 5x faster on Snowflake Cortex",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Snowflake",
+        "url": "https://www.snowflake.com/en/customers/all-customers/case-study/healthee/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "gong-pinecone",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "software_tech",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case"
+      ],
+      "customer": "Gong",
+      "vendor": "Pinecone",
+      "headline": "Gong cuts vector search costs 10x on Pinecone serverless",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Pinecone",
+        "url": "https://www.pinecone.io/customers/gong/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "klarna-langchain",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "banking_fsi",
+      "skills": [
+        "business_case",
+        "account_research",
+        "commercial_insight"
+      ],
+      "customer": "Klarna",
+      "vendor": "LangChain",
+      "headline": "Klarna cuts query resolution time 80% with LangGraph and LangSmith",
+      "date": "2025-02-12",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/customers-klarna"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "eve-braintrust",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "law_firms",
+      "skills": [
+        "bounded_pov",
+        "discovery_questioning"
+      ],
+      "customer": "Eve",
+      "vendor": "Braintrust",
+      "headline": "Eve gates new models on 400+ plaintiff law evals in Braintrust",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Braintrust",
+        "url": "https://www.braintrust.dev/customers/eve"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "abridge-langsmith",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "healthcare",
+      "skills": [
+        "bounded_pov",
+        "value_messaging",
+        "objection_handling"
+      ],
+      "customer": "Abridge",
+      "vendor": "LangChain",
+      "headline": "Abridge gains 17% note accuracy with LangSmith evals",
+      "date": "2026-09-14",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/scaling-agents-in-healthcare-life-sciences-lessons-from-madrigal-pharmaceuticals-abridge-and-vizient"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "uber-arize",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "ramp_commit",
+        "bounded_pov",
+        "adoption_plan"
+      ],
+      "customer": "Uber",
+      "vendor": "Arize",
+      "headline": "Uber ties production agent traces to evals with Arize AX",
+      "date": "2026-11-11",
+      "source": {
+        "name": "Arize",
+        "url": "https://arize.com/customers/how-uber-is-making-evals-the-operating-system-for-production-ai-agents-with-arize/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "notion-braintrust",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "adoption_plan",
+        "usage_forecast",
+        "listening_summarizing"
+      ],
+      "customer": "Notion",
+      "vendor": "Braintrust",
+      "headline": "Notion keeps 70 engineers on one eval workflow in Braintrust",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Braintrust",
+        "url": "https://www.braintrust.dev/customers/notion"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "us-bank-aws",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "banking_fsi",
+      "skills": [
+        "ramp_commit",
+        "usage_forecast",
+        "account_research"
+      ],
+      "customer": "U.S. Bank",
+      "vendor": "AWS",
+      "headline": "U.S. Bank moves hundreds of mission-critical apps to AWS for AI",
+      "date": "2026-05-07",
+      "source": {
+        "name": "AWS",
+        "url": "https://press.aboutamazon.com/aws/2026/5/u-s-bank-expands-collaboration-with-aws-to-accelerate-progressive-technology-transformation-and-ai-driven-customer-experience-innovation"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "thefork-arize",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "consumer_brands",
+      "skills": [
+        "cost_to_serve",
+        "bounded_pov"
+      ],
+      "customer": "TheFork",
+      "vendor": "Arize",
+      "headline": "TheFork cuts p95 latency by tracing duplicate embedding calls in Arize",
+      "date": "2026-07-17",
+      "source": {
+        "name": "Arize",
+        "url": "https://arize.com/customers/how-thefork-uses-evals-to-boost-conversions-with-arize-ax-on-aws/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "latam-langchain",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "consumer_brands",
+      "skills": [
+        "objection_handling",
+        "value_messaging",
+        "business_case"
+      ],
+      "customer": "LATAM Airlines",
+      "vendor": "LangChain",
+      "headline": "LATAM cuts its CX agent's out-of-scope rate from 13% to 1%",
+      "date": "2026-08-04",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/customer-experience-cx-agents-in-production-lessons-from-lyft-vodafone-and-latam-airlines"
+      },
+      "checked": "2026-11-29"
+    }
+  ]
+}

@@ -1,8 +1,11 @@
+import Link from 'next/link';
 import { Coins, Layers, Lightbulb, Receipt, Swords } from 'lucide-react';
 import { FAMILY_COLOR, FAMILY_TINT, LAYER_STYLE } from '@/lib/brand';
 import type { Curriculum } from '@/lib/curriculum/load';
 import type { Cluster } from '@/lib/curriculum/schema';
 import { familyOf } from '@/lib/skills';
+import type { FieldSignal } from '@/lib/field-signals';
+import { FieldSignalCard } from './field-signal';
 import { Glyph, IconTile } from './glyph';
 
 const CARD_ICONS = [Layers, Receipt, Coins, Swords];
@@ -12,7 +15,7 @@ const CARD_ICONS = [Layers, Receipt, Coins, Swords];
  * cluster JSON, so the lesson shows where the market sits, what is bought, how the money
  * works and what threatens the deal, instead of a single sentence on an empty screen.
  */
-export function MarketLessonCard({ curriculum, cluster, index, eyebrow }: { curriculum: Curriculum; cluster: Cluster; index: number; eyebrow: string }) {
+export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = [] }: { curriculum: Curriculum; cluster: Cluster; index: number; eyebrow: string; proof?: FieldSignal[] }) {
   const card = cluster.lesson.cards[index];
   const style = LAYER_STYLE[cluster.stack_order] ?? LAYER_STYLE[1]!;
   const Icon = CARD_ICONS[index] ?? Lightbulb;
@@ -34,6 +37,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow }: { curr
       <h1 className="t-title">{card.title}</h1>
 
       {index === 0 && <ValueChain curriculum={curriculum} cluster={cluster} body={card.body} />}
+      {index === 0 && proof.length > 0 && <InTheField signals={proof} />}
 
       {index === 1 && (
         <>
@@ -138,5 +142,22 @@ function ValueChain({ curriculum, cluster, body }: { curriculum: Curriculum; clu
         <span className="font-semibold text-ink">Who plays here:</span> {cluster.archetypal_vendors.join(', ')}
       </p>
     </>
+  );
+}
+
+/** Real, cited customer proof for this layer and vertical, under the vendor names it grounds. */
+function InTheField({ signals }: { signals: FieldSignal[] }) {
+  return (
+    <section className="flex flex-col gap-2" aria-label="In the field">
+      <div className="flex items-baseline justify-between">
+        <p className="t-label">In the field</p>
+        <Link href="/signals" className="t-small font-semibold hover:text-ink hover:underline">
+          All signals
+        </Link>
+      </div>
+      {signals.map((signal) => (
+        <FieldSignalCard key={signal.id} signal={signal} />
+      ))}
+    </section>
   );
 }

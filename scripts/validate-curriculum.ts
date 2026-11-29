@@ -1,6 +1,7 @@
 import { buildCurriculum, CurriculumError, type Curriculum } from '../src/lib/curriculum/load';
 import { composeScenario, trajectoryId } from '../src/lib/composer';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../src/lib/curriculum/schema';
+import { loadFieldSignals, staleSignals } from '../src/lib/field-signals';
 
 function loadOrReport(): Curriculum | null {
   try {
@@ -61,6 +62,10 @@ function main(): number {
     problems.push(`expected ${CLUSTER_IDS.length * VERTICAL_IDS.length} trajectories, found ${trajectories.size}`);
   }
 
+  // Field signals: every card must be recent and re-checked against its source within the window.
+  const fieldSignals = loadFieldSignals();
+  for (const report of staleSignals(fieldSignals, new Date())) problems.push(`field signal ${report.id}: ${report.reason}`);
+
   if (problems.length > 0) {
     console.error(`Curriculum check failed with ${problems.length} problem(s):`);
     for (const problem of problems) console.error(`- ${problem}`);
@@ -70,6 +75,7 @@ function main(): number {
   console.log(
     `Curriculum OK: ${CLUSTER_IDS.length} clusters, ${VERTICAL_IDS.length} verticals, ${Object.keys(curriculum.frameworks).length} frameworks, ${TIERS.length} rubrics.`
   );
+  console.log(`Field signals OK: ${fieldSignals.signals.length} cited cards, none stale.`);
   console.log(`Composed ${scenarios} scenarios across ${trajectories.size} cluster x vertical trajectories.`);
   return 0;
 }

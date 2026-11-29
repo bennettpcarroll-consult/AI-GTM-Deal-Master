@@ -9,6 +9,7 @@ import { QuestionFlow } from '@/components/question-flow';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { recordActivity } from '@/lib/engagement';
+import { briefingSignals, loadFieldSignals } from '@/lib/field-signals';
 import { lessonQuizQuestions } from '@/lib/questions';
 import { useAppState } from '@/lib/use-app-state';
 
@@ -57,7 +58,13 @@ export default function BriefingPage() {
         }
       >
         <div key={card} className="animate-rise pt-6">
-          <MarketLessonCard curriculum={curriculum} cluster={cluster} index={card} eyebrow={`Market briefing · ${card + 1} of ${cards.length}`} />
+          <MarketLessonCard
+            curriculum={curriculum}
+            cluster={cluster}
+            index={card}
+            eyebrow={`Market briefing · ${card + 1} of ${cards.length}`}
+            proof={briefingSignals(loadFieldSignals().signals, cluster.id, trajectory.verticalId)}
+          />
         </div>
       </FocusScreen>
     );

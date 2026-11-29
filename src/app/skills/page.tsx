@@ -22,7 +22,12 @@ export default function SkillsPage() {
   return (
     <AppShell state={state} trajectory={trajectory}>
       <div className="flex flex-col gap-2">
-        <p className="t-label">Skill map</p>
+        <div className="flex items-baseline justify-between">
+          <p className="t-label">Skill map</p>
+          <Link href="/signals" className="t-small font-semibold hover:text-ink hover:underline">
+            Field signals
+          </Link>
+        </div>
         <h1 className="t-title">24 skills. One career.</h1>
         <p className="t-lede">Every drill builds named skills. Tap a skill to see its talk track and where you practice it.</p>
       </div>
