@@ -438,6 +438,8 @@ export type RoomRules = z.infer<typeof roomSchema>;
 export const interruptSchema = z.object({
   speaker: nonEmpty,
   line: nonEmpty,
+  /** The one sentence of `line` that puts the deal at risk: the answer to "Catch the line". */
+  catch: nonEmpty,
   moves: moveKindRecord(nonEmpty),
   replies: moveKindRecord(nonEmpty),
   heard: moveKindRecord(nonEmpty),

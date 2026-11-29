@@ -77,6 +77,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [room, setRoom] = useState<RoomState>(setup.state);
   const [picked, setPicked] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<Outcome | null>(null);
+  // "Catch the line": on an interrupt, the learner taps the risky sentence first. Not scored, so it never changes a grade.
+  const [caught, setCaught] = useState<{ beatId: string; pick: number; seen: boolean } | null>(null);
   const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; room: RoomState; before: Forecast; after: Forecast } | null>(null);
   const { state: appState } = useAppState();
   const soundOn = appState?.sound !== false;
@@ -85,6 +87,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const sim = room.sim;
   const beat = currentBeat(rc, room);
   const done = roomDone(room);
+  const catching = Boolean(beat?.catchLine && beat.catchLine.risk >= 0 && !(caught?.beatId === beat.id && caught.seen));
+  const catchResult = beat?.catchLine && caught?.beatId === beat.id && !caught.seen ? caught : null;
   const progress = roomProgress(room);
   const drill = rubric.drills[drillIndex];
   const title = scene ? scene.title : isBoss ? rubric.boss_fight.title.replace(/^Boss fight · /, '') : (drill?.title ?? '');
@@ -102,6 +106,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   const check = () => {
     if (picked === null || !beat || feedback) return;
+    if (catching) {
+      if (catchResult) return;
+      setCaught({ beatId: beat.id, pick: picked, seen: false });
+      setPicked(null);
+      play(picked === beat.catchLine?.risk ? 'tick' : 'miss', soundOn);
+      return;
+    }
     const { state, outcome } = chooseMove(rc, room, picked);
     setRoom(state);
     setPicked(null);
@@ -149,12 +160,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
       const number = Number(event.key);
-      if (!feedback && beat && Number.isInteger(number) && number >= 1 && number <= beat.moves.length) {
+      const options = catching ? (beat?.catchLine?.sentences.length ?? 0) : (beat?.moves.length ?? 0);
+      if (!feedback && !catchResult && beat && Number.isInteger(number) && number >= 1 && number <= options) {
         event.preventDefault();
         setPicked(number - 1);
       } else if (event.key === 'Enter' && !(target instanceof HTMLButtonElement) && !(target instanceof HTMLAnchorElement)) {
         event.preventDefault();
         if (feedback) setFeedback(null);
+        else if (catchResult) setCaught({ ...catchResult, seen: true });
         else if (done) finish();
         else check();
       }
@@ -269,6 +282,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   const footer = feedback ? (
     <FeedbackDrawer outcome={feedback} onContinue={() => setFeedback(null)} />
+  ) : catchResult && beat?.catchLine ? (
+    <CatchDrawer good={catchResult.pick === beat.catchLine.risk} risk={beat.catchLine.sentences[beat.catchLine.risk] ?? ''} onContinue={() => setCaught({ ...catchResult, seen: true })} />
   ) : done ? (
     <button type="button" onClick={finish} className="btn-lit">
       {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
@@ -295,7 +310,29 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       <div className="flex flex-1 flex-col py-6">
         <Conversation turns={sim.turns} freshFrom={lastLearnerIndex} />
 
-        {beat && !feedback && (
+        {beat?.catchLine && catching && !feedback && (
+          <div key={`catch-${beat.id}`} className="mt-6 flex animate-rise flex-col gap-2.5 border-t border-rule pt-5" role="group" aria-label="Catch the line">
+            <div className="mb-1 flex flex-col gap-0.5">
+              <p className="flex items-center gap-2 t-body font-bold" style={{ color }}>
+                <span className="grid h-6 w-6 place-items-center rounded-md" style={{ background: tint, color }} aria-hidden="true">
+                  <Zap className="h-3.5 w-3.5" />
+                </span>
+                Catch the line
+              </p>
+              <p className="t-small">Tap the sentence that puts the deal at risk.</p>
+            </div>
+            {beat.catchLine.sentences.map((sentence, index) => {
+              const shown = catchResult !== null;
+              return (
+                <button key={sentence} type="button" className="choice" aria-pressed={shown ? index === catchResult?.pick : picked === index} disabled={shown} onClick={() => setPicked(index)}>
+                  <span className="t-body italic">“{sentence}”</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {beat && !feedback && !catching && (
           <div ref={movesRef} key={`${beat.id}-${room.attempts}`} className="mt-6 flex animate-rise flex-col gap-2.5 border-t border-rule pt-5" role="group" aria-label="Your move">
             <MoveHeading beat={beat} isBoss={isBoss} color={color} tint={tint} signalLabel={signalLabel} skillLabel={(id) => curriculum.skills.find((skill) => skill.id === id)?.label ?? ''} posture={posture(room.mood, room.walkedOut)} buyer={lastBuyerRole(sim.turns)} />
             {beat.moves.map((move, index) => (
@@ -366,6 +403,24 @@ function MoveHeading({
           {goal}
         </p>
       )}
+    </div>
+  );
+}
+
+/** The verdict on "Catch the line": one line, then the moves. */
+function CatchDrawer({ good, risk, onContinue }: { good: boolean; risk: string; onContinue: () => void }) {
+  return (
+    <div className={`-mx-5 animate-rise rounded-t-card px-5 pb-2 pt-5 ${good ? 'bg-profit-soft' : 'bg-leak-soft'}`} role="status">
+      <div className="mb-2 flex items-center gap-3">
+        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-white ${good ? 'bg-profit-ink' : 'bg-leak-ink'}`}>
+          {good ? <Check className="h-5 w-5" aria-hidden="true" /> : <X className="h-5 w-5" aria-hidden="true" />}
+        </span>
+        <p className={`t-item ${good ? 'text-profit-ink' : 'text-leak-ink'}`}>{good ? 'Caught it.' : 'Missed the risk.'}</p>
+      </div>
+      {!good && <p className="t-small mb-4 text-charcoal">The risk was “{risk}”</p>}
+      <button type="button" onClick={onContinue} className={good ? 'btn-profit mt-2' : 'btn-leak'} autoFocus>
+        Answer it
+      </button>
     </div>
   );
 }
