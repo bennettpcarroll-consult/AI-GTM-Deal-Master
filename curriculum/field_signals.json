@@ -5290,6 +5290,914 @@
         "url": "https://blog.langchain.com/customers-wordsmith/"
       },
       "checked": "2026-11-29"
+    },
+    {
+      "id": "cognition-coreweave",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "software_tech",
+      "skills": [
+        "answer_first",
+        "commercial_insight",
+        "value_messaging"
+      ],
+      "customer": "Cognition",
+      "vendor": "CoreWeave",
+      "headline": "Cognition sees up to 4.8x token throughput on Vera Rubin NVL72",
+      "date": "2026-09",
+      "source": {
+        "name": "CoreWeave",
+        "url": "https://coreweave.com/news/coreweave-delivers-nvidia-vera-rubin-nvl72-performance-at-production-scale-starting-with-cognition"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "stratagem-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "consumer_brands",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan",
+        "usage_forecast",
+        "answer_first"
+      ],
+      "customer": "Stratagem",
+      "vendor": "Google Cloud",
+      "headline": "Stratagem cuts retail client call center volume 30% using Gemini",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/stratagem"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "relex-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "RELEX",
+      "vendor": "Google Cloud",
+      "headline": "RELEX cuts campaign management from over four hours to under two minutes",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/relex"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "best-buy-google-cloud-2",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "consumer_brands",
+      "skills": [
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "Best Buy",
+      "vendor": "Google Cloud",
+      "headline": "Best Buy built its Gift Finder shopping assistant on Gemini",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/bestbuy"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "bunnings-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "consumer_brands",
+      "skills": [
+        "commercial_insight",
+        "value_messaging"
+      ],
+      "customer": "Bunnings",
+      "vendor": "Google Cloud",
+      "headline": "Bunnings doubles online conversions with its Buddy shopping assistant",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/bunnings"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "replenit-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "consumer_brands",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "answer_first"
+      ],
+      "customer": "Replenit",
+      "vendor": "Google Cloud",
+      "headline": "Replenit cuts AI pipeline costs 90% running Gemma on Cloud TPUs",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/replenit"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "kohl-s-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "consumer_brands",
+      "skills": [
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "Kohl's",
+      "vendor": "Google Cloud",
+      "headline": "Kohl's associates query governed data conversationally with Gemini",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/kohls"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fairprice-group-google-cloud",
+      "kind": "win",
+      "cluster": "compute_infra",
+      "vertical": "consumer_brands",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "listening_summarizing"
+      ],
+      "customer": "FairPrice Group",
+      "vendor": "Google Cloud",
+      "headline": "FairPrice Group cuts ad creation time 10x with Google Cloud",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Google Cloud",
+        "url": "https://cloud.google.com/customers/fairpricegroup"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "cleverbridge-snowflake",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "commercial_insight"
+      ],
+      "customer": "Cleverbridge",
+      "vendor": "Snowflake",
+      "headline": "Cleverbridge gets 33% faster time to insight with Snowflake Cortex AI",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Snowflake",
+        "url": "https://www.snowflake.com/en/customers/all-customers/case-study/cleverbridge/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ts-imagine-snowflake",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "banking_fsi",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "value_messaging"
+      ],
+      "customer": "TS Imagine",
+      "vendor": "Snowflake",
+      "headline": "TS Imagine cuts LLM costs 30% with Cortex AI, saving 4,000 hours",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Snowflake",
+        "url": "https://snowflake.com/en/customers/all-customers/case-study/ts-imagine"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "lippert-databricks",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "consumer_brands",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "account_research"
+      ],
+      "customer": "Lippert",
+      "vendor": "Databricks",
+      "headline": "Lippert cuts agent onboarding time 85% with Databricks Agent Bricks",
+      "date": "2025-08",
+      "source": {
+        "name": "Databricks",
+        "url": "https://www.databricks.com/es/customers/lippert"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "zeb-databricks",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "listening_summarizing"
+      ],
+      "customer": "zeb",
+      "vendor": "Databricks",
+      "headline": "zeb cuts SuperInsight development time 40% using Databricks",
+      "date": "2024-08",
+      "source": {
+        "name": "Databricks",
+        "url": "https://www.databricks.com/customers/zeb"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "obviant-pinecone",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "software_tech",
+      "skills": [
+        "answer_first",
+        "commercial_insight",
+        "value_messaging"
+      ],
+      "customer": "Obviant",
+      "vendor": "Pinecone",
+      "headline": "Obviant improves recommendation relevance 30% with Pinecone",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Pinecone",
+        "url": "https://www.pinecone.io/customers/obviant/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "jenova-pinecone",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "consumer_brands",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "answer_first"
+      ],
+      "customer": "Jenova",
+      "vendor": "Pinecone",
+      "headline": "Jenova reaches $1M ARR and 200k+ signups with Pinecone",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Pinecone",
+        "url": "https://pinecone.io/customers/jenova/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "zoominfo-pinecone",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "software_tech",
+      "skills": [
+        "answer_first",
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "ZoomInfo",
+      "vendor": "Pinecone",
+      "headline": "ZoomInfo sees over 50% higher engagement from Pinecone recommendations",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Pinecone",
+        "url": "https://pinecone.io/customers/zoominfo/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "deep-talk-pinecone",
+      "kind": "win",
+      "cluster": "data_context",
+      "vertical": "software_tech",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "value_messaging"
+      ],
+      "customer": "Deep Talk",
+      "vendor": "Pinecone",
+      "headline": "Deep Talk saved about 3 weeks of engineering setup using Pinecone",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Pinecone",
+        "url": "https://www.pinecone.io/customers/deep-talk/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "hippo-cognition",
+      "kind": "expansion",
+      "cluster": "vertical_agents",
+      "vertical": "insurance",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan",
+        "usage_forecast",
+        "commercial_insight"
+      ],
+      "customer": "Hippo",
+      "vendor": "Cognition",
+      "headline": "Hippo deploys Devin across its engineering team for insurance software",
+      "date": "2026-06",
+      "source": {
+        "name": "Nasdaq",
+        "url": "https://www.nasdaq.com/press-release/hippo-deploys-devin-cognitions-ai-software-engineer-drive-faster-software-development"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "synechron-cognition",
+      "kind": "shift",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "skills": [
+        "commercial_insight",
+        "account_research",
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "Synechron",
+      "vendor": "Cognition",
+      "headline": "Synechron partners with Cognition to bring Devin into banks",
+      "date": "2026-02",
+      "source": {
+        "name": "CFOtech",
+        "url": "https://cfotech.com.au/story/synechron-teams-with-cognition-to-bring-devin-into-banks"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "infosys-cognition",
+      "kind": "expansion",
+      "cluster": "vertical_agents",
+      "vertical": "software_tech",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan",
+        "usage_forecast",
+        "account_research"
+      ],
+      "customer": "Infosys",
+      "vendor": "Cognition",
+      "headline": "Infosys deploys Devin across its organization and global client base",
+      "date": "2026-01",
+      "source": {
+        "name": "Cognition",
+        "url": "https://cognition.com/blog/infosys-cognition"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "comarch-cognition",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "listening_summarizing"
+      ],
+      "customer": "Comarch",
+      "vendor": "Cognition",
+      "headline": "Comarch uses Devin to rebuild its ERP XL system in 18 months",
+      "date": "2026-11",
+      "source": {
+        "name": "TheNextWeb",
+        "url": "https://thenextweb.com/news/cognition-mckinsey-alliance-devin-ai-software-engineering"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "adventhealth-openai",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "healthcare",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "commercial_insight"
+      ],
+      "customer": "AdventHealth",
+      "vendor": "OpenAI",
+      "headline": "AdventHealth cuts administrative task time 80% with ChatGPT for Healthcare",
+      "date": "2026-05",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/adventhealth"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "boston-children-s-openai",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "healthcare",
+      "skills": [
+        "answer_first",
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "Boston Children's",
+      "vendor": "OpenAI",
+      "headline": "Boston Children's diagnoses 40+ rare conditions that had gone unresolved",
+      "date": "2026-05",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/boston-childrens-hospital/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "anima-openai",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "healthcare",
+      "skills": [
+        "answer_first",
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "Anima",
+      "vendor": "OpenAI",
+      "headline": "Anima cuts clinic phone waits by at least 75% using OpenAI models",
+      "date": "2026-10",
+      "source": {
+        "name": "OpenAI",
+        "url": "https://openai.com/index/anima/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "carta-healthcare-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "healthcare",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "listening_summarizing"
+      ],
+      "customer": "Carta Healthcare",
+      "vendor": "Anthropic",
+      "headline": "Carta Healthcare cuts clinical data abstraction time by up to 66%",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/carta-healthcare"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "wondr-health-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "healthcare",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "commercial_insight"
+      ],
+      "customer": "Wondr Health",
+      "vendor": "Anthropic",
+      "headline": "Wondr Health cuts onboarding from 30 to 60 minutes to 10",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/wondr-health"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "juno-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "healthcare",
+      "skills": [
+        "ramp_commit",
+        "adoption_plan",
+        "usage_forecast",
+        "answer_first"
+      ],
+      "customer": "Juno",
+      "vendor": "Anthropic",
+      "headline": "Juno lifted next day retention 10% across 4,000 users with Claude",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/juno"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "banner-health-anthropic",
+      "kind": "expansion",
+      "cluster": "foundation_models",
+      "vertical": "healthcare",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "value_messaging"
+      ],
+      "customer": "Banner Health",
+      "vendor": "Anthropic",
+      "headline": "Banner Health says 85% of BannerWise users saw time savings",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/banner-health"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "advantage-solutions-anthropic",
+      "kind": "expansion",
+      "cluster": "foundation_models",
+      "vertical": "consumer_brands",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "ramp_commit",
+        "adoption_plan"
+      ],
+      "customer": "Advantage Solutions",
+      "vendor": "Anthropic",
+      "headline": "Advantage Solutions on track to redirect 70,000+ labor hours a year",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/advantage-solutions"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "elation-health-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "healthcare",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "commercial_insight"
+      ],
+      "customer": "Elation Health",
+      "vendor": "Anthropic",
+      "headline": "Elation Health cuts median time to first chart insight 61%",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/elation-health"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "lyft-anthropic",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "consumer_brands",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "discovery_questioning"
+      ],
+      "customer": "Lyft",
+      "vendor": "Anthropic",
+      "headline": "Lyft cuts customer support resolution time by over 87% with Claude",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Anthropic",
+        "url": "https://claude.com/customers/lyft"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "snowflake-mistral-ai",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "software_tech",
+      "skills": [
+        "bounded_pov",
+        "objection_handling",
+        "upfront_contract",
+        "answer_first"
+      ],
+      "customer": "Snowflake",
+      "vendor": "Mistral AI",
+      "headline": "Snowflake reaches 2x greater text to SQL accuracy with Mistral",
+      "date": "2026-11",
+      "undated": true,
+      "source": {
+        "name": "Mistral AI",
+        "url": "https://mistral.ai/customers/snowflake/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "monday-service-langchain",
+      "kind": "governance",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "bounded_pov",
+        "objection_handling",
+        "upfront_contract",
+        "answer_first"
+      ],
+      "customer": "monday Service",
+      "vendor": "LangChain",
+      "headline": "monday Service cut eval feedback loops 8.7x, from 162 to 18 seconds",
+      "date": "2026-02",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/customers-monday"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "cisco-outshift-langchain",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "commercial_insight",
+        "value_messaging"
+      ],
+      "customer": "Cisco Outshift",
+      "vendor": "LangChain",
+      "headline": "Cisco Outshift cut CI/CD setup from a week to under an hour",
+      "date": "2025-05",
+      "source": {
+        "name": "LangChain",
+        "url": "https://blog.langchain.dev/cisco-outshift/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "snyk-langchain",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "answer_first",
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "Snyk",
+      "vendor": "LangChain",
+      "headline": "Snyk Assist resolves 85%+ of sessions without a support ticket",
+      "date": "2026-10",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/how-snyk-turned-an-internal-support-agent-into-a-customer-feature"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "box-langchain-2",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "account_research"
+      ],
+      "customer": "Box",
+      "vendor": "LangChain",
+      "headline": "Box gained 3x iteration speed building Box Agent on Deep Agents",
+      "date": "2026-06",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/building-box-ai-how-an-enterprise-content-platform-went-ai-native-with-deep-agents"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "schneider-electric-langchain",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "listening_summarizing",
+        "next_step_control"
+      ],
+      "customer": "Schneider Electric",
+      "vendor": "LangChain",
+      "headline": "Schneider Electric cuts quotation workflows from hours or days to minutes",
+      "date": "2026-07",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/how-schneider-electric-built-their-llmops-foundations-at-enterprise-scale-with-langsmith"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "appfolio-langchain-2",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "value_messaging"
+      ],
+      "customer": "AppFolio",
+      "vendor": "LangChain",
+      "headline": "AppFolio's early Realm X users report saving over 10 hours a week",
+      "date": "2024-12",
+      "source": {
+        "name": "LangChain",
+        "url": "https://blog.langchain.dev/customers-appfolio/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "trellix-langchain-2",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "Trellix",
+      "vendor": "LangChain",
+      "headline": "Trellix cuts log parsing time from days to minutes with Sidekick",
+      "date": "2025-04",
+      "source": {
+        "name": "LangChain",
+        "url": "https://blog.langchain.dev/customers-trellix/"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "minimal-langchain",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "consumer_brands",
+      "skills": [
+        "answer_first",
+        "account_research",
+        "discovery_questioning"
+      ],
+      "customer": "Minimal",
+      "vendor": "LangChain",
+      "headline": "Minimal reports 80%+ efficiency gains in ecommerce customer support",
+      "date": "2025-01",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/how-minimal-built-a-multi-agent-customer-support-system-with-langgraph-langsmith"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "harmonic-langchain-2",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "answer_first",
+        "listening_summarizing"
+      ],
+      "customer": "Harmonic",
+      "vendor": "LangChain",
+      "headline": "Harmonic's rebuilt Scout lifts retention 4x and session time 10x",
+      "date": "2026-06",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/how-harmonic-rebuilt-scout-on-deep-agents-and-4xd-retention-with-langsmith"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "docentpro-langchain",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "consumer_brands",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "commercial_insight"
+      ],
+      "customer": "DocentPro",
+      "vendor": "LangChain",
+      "headline": "DocentPro ported its audio guides to LangGraph in two days",
+      "date": "2025-04",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/customers-docentpro"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "remote-langchain",
+      "kind": "win",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "business_case",
+        "value_messaging",
+        "discovery_questioning",
+        "listening_summarizing"
+      ],
+      "customer": "Remote",
+      "vendor": "LangChain",
+      "headline": "Remote cuts customer data migrations from days to hours",
+      "date": "2026-01",
+      "source": {
+        "name": "LangChain",
+        "url": "https://www.langchain.com/blog/customers-remote"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "lovable-langchain",
+      "kind": "shift",
+      "cluster": "agentic_harness",
+      "vertical": "software_tech",
+      "skills": [
+        "cost_to_serve",
+        "pricing_unit_fluency",
+        "business_case",
+        "value_messaging"
+      ],
+      "customer": "Lovable",
+      "vendor": "LangChain",
+      "headline": "Lovable, running agents on LangSmith, reached $25M ARR in four months",
+      "date": "2025-03",
+      "source": {
+        "name": "LangChain",
+        "url": "https://blog.langchain.com/customers-lovable/"
+      },
+      "checked": "2026-11-29"
     }
   ]
 }

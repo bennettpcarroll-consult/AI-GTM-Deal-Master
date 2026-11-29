@@ -12,7 +12,7 @@ Never inside the deal room, and never quizzed.
 
 ## Matching
 
-`planForPath` walks the path in order. Each drill takes the best unused card for its layer: same vertical first, then the vendor shown least so far, then proof on the drill's skills, then a new customer, then the newest.
+`planForPath` walks the path in order. Each drill takes the best unused card for its layer: same vertical first (unless that card's vendor already has 4 drill cards on the path), then the vendor shown least so far, then proof on the drill's skills, then a new customer, then the newest.
 
 ## Adding a signal
 
