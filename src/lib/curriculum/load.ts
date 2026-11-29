@@ -364,7 +364,12 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   for (const arc of Object.values(arcs)) arcIssues(arc, { skillIds, failureIds, rubrics }).forEach((issue) => issues.push(`arc ${arc.id}: ${issue}`));
 
   if (!interruptPack) issues.push('missing interrupts.json');
-  for (const id of Object.keys(interruptPack ?? {})) if (!scenarios[id]) issues.push(`interrupts.json: unknown trajectory "${id}"`);
+  for (const [id, pillars] of Object.entries(interruptPack ?? {})) {
+    if (!scenarios[id]) issues.push(`interrupts.json: unknown trajectory "${id}"`);
+    for (const [tier, interrupt] of Object.entries(pillars)) {
+      for (const mode of Object.values(interrupt.failures)) if (!failureIds.has(mode)) issues.push(`interrupts.json: ${id} tier ${tier} names unknown failure mode "${mode}"`);
+    }
+  }
 
   if (issues.length > 0 || !diagnosticPack || !roomPack || !failurePack || !interruptPack) throw new CurriculumError(issues);
 
