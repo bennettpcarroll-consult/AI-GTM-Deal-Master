@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { ArrowRight, Check, Lightbulb, X } from 'lucide-react';
 import { IconTile } from '@/components/glyph';
 import { QuestionFlow } from '@/components/question-flow';
-import { FocusScreen, Loading, PeopleGrid, StepBar } from '@/components/ui';
+import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { PILLAR_TINT } from '@/lib/brand';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { TIERS, type Tier } from '@/lib/curriculum/schema';
@@ -44,14 +44,6 @@ export function ConceptPage() {
   const tint = PILLAR_TINT[tier];
   const { concept } = pillar;
   const arc = curriculum.arcs[trajectory.id];
-  // Everyone who speaks in this pillar's drills, in order. Anyone who spoke in an earlier pillar is marked as back.
-  const speaksIn = (drills: typeof pillar.drills) => new Set(drills.flatMap((drill) => drill.beats.flatMap((beat) => [beat.speaker, ...beat.options.map((option) => option.reply_by).filter((id): id is string => Boolean(id))])));
-  const earlier = speaksIn((arc?.pillars ?? []).filter((candidate) => candidate.tier < tier).flatMap((candidate) => candidate.drills));
-  const people = [...speaksIn(pillar.drills)]
-    .map((id) => pillar.cast.find((member) => member.id === id))
-    .filter((member): member is NonNullable<typeof member> => Boolean(member))
-    .map((member) => ({ name: member.name, role: member.role, back: earlier.has(member.id) }));
-
   const finish = () => {
     update((current) =>
       recordActivity({ ...current, conceptsDone: [...new Set([...(current.conceptsDone ?? []), `${trajectory.id}:${tier}`])] }, { reps: 1, proofs: 0 })
@@ -117,15 +109,12 @@ export function ConceptPage() {
           <p className="t-quote mt-1.5">“{concept.strong}”</p>
         </div>
       </section>
-      <div className="mt-4 flex flex-col gap-3 border-t border-rule pb-2 pt-5">
-        {/* The account is introduced once, on the first pillar. Later pillars only add new faces. */}
-        {tier === 1 && arc && (
-          <p className="t-body text-charcoal">
-            <span className="font-semibold text-ink">Your account: {arc.account.name}.</span> {arc.account.summary}
-          </p>
-        )}
-        <PeopleGrid people={people} color={color} tint={tint} label={tier === 1 ? 'Who you will meet' : `Who you will meet at ${arc?.account.name ?? 'the account'}`} />
-      </div>
+      {/* The account is introduced once, on the first pillar. Who is in the room shows on each drill brief, new faces only. */}
+      {tier === 1 && arc && (
+        <p className="mt-4 border-t border-rule pb-2 pt-5 t-body text-charcoal">
+          <span className="font-semibold text-ink">{arc.account.name}.</span> {arc.account.summary}
+        </p>
+      )}
     </FocusScreen>
   );
 }
