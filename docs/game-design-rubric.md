@@ -4,7 +4,7 @@ On 2026-11-29 Benney shared an outside PRD that scores the product against ten g
 
 | Lens | Verdict | How it is enforced |
 | --- | --- | --- |
-| Interesting decisions (Meier, hard gate) | Kept | Distractors are B-grade (`audit.test.ts`), arc options stay within 2x length (`arc-quality.test.ts`). Next: the length and question-mark tells on generated rooms (below). |
+| Interesting decisions (Meier, hard gate) | Kept | No form tell: on every path, the elite move is never the only question, options stay within 2x length, and no length rule (longest, shortest, in between) finds the elite move in more than half the beats. Distractors stay B-grade (`audit.test.ts`). |
 | One more turn (Meier) | Kept | A passed room names the next step and links straight to it. The gate walks every path step by step: each step names a new next step until the final review. |
 | Feedback parity (Koster, hard gate) | Kept, without gauges | Every pick on every path returns a verdict, a reason, a posture, and on a miss what the buyer heard or the named failure. Numeric gauges and per-tap deltas were rejected as false precision. |
 | Heuristic invalidation (Koster) | Kept | Next: no elite line repeats across pillars on a path (below). |
@@ -17,9 +17,16 @@ On 2026-11-29 Benney shared an outside PRD that scores the product against ten g
 
 Also rejected: timers (they test reading speed, not judgment), stakeholder ranking (no single defensible order), a field signal on the recap (fatigue), and phasing that ships one flagship room first (every fix applies to all 30 paths).
 
-## Baseline measured on 2026-11-29 (generated rooms, elite play, 360 drills)
+## Form tells, before and after (2026-11-29, elite play over 2,064 drill beats on 30 paths)
 
-- The elite move is the longest option in 66% of beats (chance is 33%), and it is the only question in 52%. A player can win on form alone.
-- 377 elite lines are offered in more than one pillar of the same path, so Pillar 01 habits keep paying off.
+| Tell | Before | After |
+| --- | --- | --- |
+| Elite is the only question | 52% | 0% |
+| Elite is the longest option | 66% (50% after the layer rewrite) | 29% |
+| Elite is the shortest option | not measured | 35% |
+| Options more than 2x apart | 281 beats | 0 |
+| Northbridge arc: elite is the longest | 75 of 79 beats | 22 of 79 |
 
-Both become gates once the layer-by-layer content rewrite lands, because that rewrite changes the lines being measured.
+The fix was in the wrong moves, not the right ones. Skill-level weak and trap lines are now questions whenever the elite move asks one, and they vary in length so they no longer bracket the elite move. In the Northbridge arc, one distractor per beat gained a specific, defensible detail.
+
+Still open: 87 elite lines are offered in more than one pillar of the same path, so Pillar 01 habits keep paying off.

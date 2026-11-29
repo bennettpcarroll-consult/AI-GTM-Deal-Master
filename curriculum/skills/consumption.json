@@ -14,7 +14,7 @@
       "talk_track": {
         "move": "Translate the unit into cost per piece of the buyer’s work.",
         "strong": "At your volume, that is about this much per case and this much per month.",
-        "weak": "Pricing is per million tokens. I can share the rate card after this.",
+        "weak": "Pricing is per million tokens. I can share the full rate card with you after this call.",
         "proof": "Buyer restates the cost in workload terms"
       },
       "rep": {
@@ -49,12 +49,12 @@
       "talk_track": {
         "move": "Bound the pilot: one workload, a pass bar, and a stop date.",
         "strong": "Four weeks, one workload, and we stop if accuracy is under 95 percent. Agreed?",
-        "weak": "Sure. We can start with a free pilot and expand scope as your team gets comfortable.",
+        "weak": "Sure. Let us start with a free pilot and expand as you get comfortable.",
         "proof": "Buyer agrees scope, exit criteria and an end date"
       },
       "rep": {
         "buyer_line": "Can we just pilot it for a while and see how it goes?",
-        "off_move": "Let us pilot it across all three teams at once, so you see the full value quickly.",
+        "off_move": "Shall we pilot it across all three teams at once, so you see the full value quickly?",
         "replies": {
           "elite": "Agreed. A fixed end date makes it easier to get the team's time.",
           "weak": "Open-ended pilots drift here. We still have two running from last year.",
@@ -87,12 +87,12 @@
         "weak": "If you sign for the full forecast upfront, I can get you our best discount.",
         "proof": "Buyer accepts a ramp schedule",
         "pin": "Can we ramp the commit in phases, so year-one volume matches real usage?",
-        "settle": "Let us figure out the commit size later.",
-        "assume": "Let us lock the biggest commit we can, so you get the best discount."
+        "settle": "Can we figure out the commit size later, once the pilot is behind us?",
+        "assume": "Can we lock the biggest commit, for the best discount?"
       },
       "rep": {
         "buyer_line": "Procurement will want to know exactly what we are signing up for in year one.",
-        "off_move": "Most customers sign a three-year deal, so procurement gets price certainty.",
+        "off_move": "Most customers sign a three-year deal, so procurement gets price certainty and we lock today's rates.",
         "replies": {
           "weak": "I need the commit sized to what we will actually use, not to the discount.",
           "trap": "Three years on volume we have not seen yet is not certainty. It is risk.",
@@ -139,15 +139,15 @@
       "talk_track": {
         "move": "Ask for today’s volume, next year’s growth and the peaks.",
         "strong": "How much volume do you handle a month today, and what do you expect next year?",
-        "weak": "Roughly what size is the team that would use this?",
+        "weak": "Roughly what size is the team that would use this, and where do they sit?",
         "proof": "Buyer supplies the volume numbers",
         "pin": "What does peak-season volume look like versus a normal month?",
-        "settle": "Okay, lots of volume. Got it.",
-        "assume": "I will assume you look like our average customer."
+        "settle": "Okay, lots of volume. Shall we size it on that for now?",
+        "assume": "Can I assume you look like our average customer and size it from there?"
       },
       "rep": {
         "buyer_line": "Before we talk price, you should know our volumes are not small.",
-        "off_move": "No problem. I will size it on our typical customer profile and we can true up later.",
+        "off_move": "No problem. Shall I size it on our typical profile and true up later?",
         "replies": {
           "weak": "Headcount will not tell you much. Our volume swings a lot through the year.",
           "trap": "If you size this on a typical profile, the bill will surprise both of us.",
@@ -194,12 +194,12 @@
       "talk_track": {
         "move": "Name the first users and their week-one use case.",
         "strong": "Who are the first 50 users, and what does week-one adoption look like for them?",
-        "weak": "Let me set up a refresher training session for the whole team.",
+        "weak": "Shall I set up a refresher training session for the whole team next week?",
         "proof": "Buyer names users and a usage target"
       },
       "rep": {
         "buyer_line": "Usage is at 30 percent of what we forecast. What now?",
-        "off_move": "That is normal early on. Usage usually catches up by the second quarter.",
+        "off_move": "That is normal early on. Usage usually catches up by the second quarter, once habits form.",
         "replies": {
           "elite": "The senior team leads would go first. Week one is a stretch, but we can name them.",
           "weak": "Training everyone again will not fix it. People do not see why they should use it.",
@@ -229,7 +229,7 @@
       "talk_track": {
         "move": "Trade a concession for scope, term or volume.",
         "strong": "If we discount, we narrow the scope, so the unit cost still works for both of us.",
-        "weak": "Let me see what I can do. I can probably get approval for 15 percent.",
+        "weak": "Let me see what I can do. I can probably get approval for 15 percent if we sign this month.",
         "proof": "Buyer agrees a trade for any concession"
       },
       "rep": {
