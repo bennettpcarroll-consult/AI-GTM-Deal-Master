@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadCurriculum, type Curriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Interrupt, type Tier, type VerticalId } from '../../src/lib/curriculum/schema';
 import { trajectoryId } from '../../src/lib/composer';
-import { chooseMove, currentBeat, firstPickScore, INTERRUPT_DRILL, roomDone, roomProgress, setUpRoom, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
+import { chooseMove, currentBeat, firstPickScore, INTERRUPT_DRILL, roomDone, roomProgress, setUpRoom, splitSentences, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import { nextStep, pathFor } from '../../src/lib/path';
 import { addOrActivateTrajectory, drillKey, emptyAppState } from '../../src/lib/store';
 
@@ -155,6 +155,47 @@ describe('the twist beat on every path (Schell, Miyamoto)', () => {
   });
 });
 
+describe('catch the line (listening, zero typing)', () => {
+  const all = Object.entries(curriculum.interrupts).flatMap(([id, pillars]) => Object.entries(pillars).map(([tier, interrupt]) => ({ where: `${id} P${tier}`, interrupt })));
+
+  it('gives every interrupt one risky sentence among real alternatives', () => {
+    for (const { where, interrupt } of all) {
+      const sentences = splitSentences(interrupt.line);
+      expect(sentences.length, `${where}: needs a decoy sentence`).toBeGreaterThanOrEqual(2);
+      expect(sentences.filter((sentence) => sentence === interrupt.catch).length, `${where}: catch must be one sentence of the line`).toBe(1);
+      // A filler sentence ("Sorry to cut in.") is no decoy: every option carries a claim.
+      for (const sentence of sentences) expect(sentence.split(/\s+/).length, `${where}: "${sentence}" is filler`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('never gives the risky sentence away by position or length', () => {
+    const share = (hit: (sentences: string[], at: number) => boolean) =>
+      all.filter(({ interrupt }) => {
+        const sentences = splitSentences(interrupt.line);
+        return hit(sentences, sentences.indexOf(interrupt.catch));
+      }).length / all.length;
+    expect(share((_, at) => at === 0), 'first sentence').toBeLessThanOrEqual(0.6);
+    expect(share((sentences, at) => at === sentences.length - 1), 'last sentence').toBeLessThanOrEqual(0.6);
+    expect(share((sentences, at) => sentences[at]!.length === Math.max(...sentences.map((sentence) => sentence.length))), 'longest sentence').toBeLessThanOrEqual(0.6);
+  });
+
+  it('offers the catch on the interrupt beat of every path', () => {
+    for (const session of SESSIONS.filter((candidate) => candidate.drillIndex === INTERRUPT_DRILL)) {
+      const { rc, state } = setUpRoom(curriculum, { ...session, mode: 'drill' });
+      let rs = state;
+      let found = false;
+      while (!roomDone(rs) && !found) {
+        const beat = currentBeat(rc, rs)!;
+        if (beat.kind === 'interrupt') {
+          expect(beat.catchLine?.risk, session.where).toBeGreaterThanOrEqual(0);
+          found = true;
+        } else rs = chooseMove(rc, rs, pickIndex(rc, rs, 'elite')).state;
+      }
+      expect(found, `${session.where}: no interrupt beat`).toBe(true);
+    }
+  });
+});
+
 describe('legible, player-caused failure (Wright, hard gate)', () => {
   it('loses the room to repeated traps on every path, and the debrief can name the move that lost it', () => {
     for (const session of SESSIONS) {
@@ -222,7 +263,8 @@ describe('one more turn (Meier)', () => {
 function withFixtureInterrupts(base: Curriculum): Curriculum {
   const make = (path: string, tier: Tier): Interrupt => ({
     speaker: 'Fixture Auditor',
-    line: `Fixture line ${path} ${tier}: the board moved the deadline up a quarter.`,
+    line: `Fixture line ${path} ${tier}: the board moved the deadline up a quarter. Budget is fine.`,
+    catch: `Fixture line ${path} ${tier}: the board moved the deadline up a quarter.`,
     moves: {
       elite: `Fixture elite ${path} ${tier}: what changes for you if the date moves?`,
       weak: `Fixture weak ${path} ${tier}: we can probably make the earlier date work.`,

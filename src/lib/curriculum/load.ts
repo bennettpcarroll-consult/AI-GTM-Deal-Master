@@ -368,6 +368,8 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
     if (!scenarios[id]) issues.push(`interrupts.json: unknown trajectory "${id}"`);
     for (const [tier, interrupt] of Object.entries(pillars)) {
       for (const mode of Object.values(interrupt.failures)) if (!failureIds.has(mode)) issues.push(`interrupts.json: ${id} tier ${tier} names unknown failure mode "${mode}"`);
+      const sentences = interrupt.line.split(/(?<=[.?])\s+/);
+      if (sentences.length < 2 || sentences.filter((sentence) => sentence === interrupt.catch).length !== 1) issues.push(`interrupts.json: ${id} tier ${tier} catch must be exactly one sentence of a line with two or more`);
     }
   }
 

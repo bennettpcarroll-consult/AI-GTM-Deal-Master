@@ -39,6 +39,13 @@ export interface Beat {
   /** Authored beats only: who speaks, and the move's goal while the coaching scaffold is on. */
   speaker?: CastMember;
   goal?: string;
+  /** Interrupt beats only: tap the sentence that puts the deal at risk before you answer. Not scored. */
+  catchLine?: { sentences: string[]; risk: number };
+}
+
+/** Splits a buyer line into sentences, the units "Catch the line" offers. */
+export function splitSentences(line: string): string[] {
+  return line.split(/(?<=[.?])\s+/).filter(Boolean);
 }
 
 export type PlanItem =
@@ -803,7 +810,16 @@ function cutIn(rc: RoomContext, rs: RoomState): RoomState {
 function interruptBeat(rc: RoomContext, interrupt: Interrupt, rs: RoomState): Beat {
   const id = 'interrupt';
   const moves: Move[] = (['elite', 'weak', 'trap'] as const).map((kind) => ({ kind, text: interrupt.moves[kind] }));
-  return { id, kind: 'interrupt', skillId: null, signal: null, moves: shuffle(moves, `${id}:${interrupt.line}`), goal: rc.rules.interrupt.goal };
+  const sentences = splitSentences(interrupt.line);
+  return {
+    id,
+    kind: 'interrupt',
+    skillId: null,
+    signal: null,
+    moves: shuffle(moves, `${id}:${interrupt.line}`),
+    goal: rc.rules.interrupt.goal,
+    catchLine: { sentences, risk: sentences.indexOf(interrupt.catch) }
+  };
 }
 
 function chooseInterruptMove(rc: RoomContext, interrupt: Interrupt, rs: RoomState, beat: Beat, move: Move): { state: RoomState; outcome: Outcome } {
