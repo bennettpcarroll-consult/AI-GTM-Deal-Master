@@ -24,6 +24,7 @@ const HINTS = {
 const FILE_HINTS = [
   { match: /game-design\.test/, hint: 'A game-design lens failed (docs/game-design-rubric.md). Fix the content or the engine; never loosen the lens.' },
   { match: /dialogue\.test/, hint: 'A deal-room line broke docs/dialogue-style.md: a repeat, an echo, or a fact named before the buyer raised it.' },
+  { match: /qa-themes\.test/, hint: 'An outside-QA theme gate failed (docs/qa-method.md, T1 to T10): shared copy took a company side, a seat never-phrase appeared, a default reply answers a rewritten line, an objection repeated on a path, or the qa-ratchet grew. Fix the content on every path; lower qa-ratchet.json only when it improves.' },
   { match: /field-signals\.test/, hint: 'A field signal is stale, unchecked or future-dated. Re-verify it against its primary page.' },
 ];
 

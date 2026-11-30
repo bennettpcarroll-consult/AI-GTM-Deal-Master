@@ -90,7 +90,8 @@ export function gradeSession(rubric: Rubric, state: SimState, room?: { firstPick
     const verifiedCount = state.targetSignals.filter((signal) => state.bindings[signal].bars === 4).length;
     const gate = rubric.core_gate_pass_min;
     const score = room.firstPick;
-    const passed = score >= gate && !room.walkedOut && autoFails.length === 0;
+    // A drill is won on proof: it never passes with a target signal left unverified, whatever the score (QA 2026-11-30, A-040, A-041).
+    const passed = score >= gate && !room.walkedOut && autoFails.length === 0 && verifiedCount === state.targetSignals.length;
     return { bindings: state.bindings, targetSignals: state.targetSignals, score, gate, passed, autoFails, verifiedCount, skillEvidence: state.skillEvidence };
   }
   // Authored scenes score first-try accuracy, so the number reflects judgement, not persistence.

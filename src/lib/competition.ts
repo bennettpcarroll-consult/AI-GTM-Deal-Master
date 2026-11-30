@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import registry from '../../curriculum/competition.json';
-import { CLUSTER_IDS, type ClusterId, type VerticalId } from './curriculum/schema';
+import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from './curriculum/schema';
 import { loadFieldSignals, monthsBetween, newestFirst, type FieldSignal } from './field-signals';
 
 /**
@@ -37,8 +37,19 @@ export const playerSchema = z
     value: z.string().optional(),
     /** Seats only: the rival the buyer raises most often, keyed by rival id. Must have a counter. */
     rival: z.string().optional(),
+    /**
+     * Seats only: the industries this company really sells into, when it is not all of them (Harvey sells to law
+     * firms). Onboarding offers only these, so no learner plays an impossible path (QA 2026-11-30, B-022).
+     */
+    verticals: z.array(z.enum(VERTICAL_IDS)).min(1).optional(),
     /** Seats only: product names a buyer would say ("ChatGPT", "Bedrock"), so gates can tell which company a line names. */
     products: z.array(z.string().min(1)).optional(),
+    /**
+     * Seats only: phrases that contradict how this company sells (Wonderful never prices per resolution; self-hosted
+     * Mistral never quotes a token price). No line on any of its paths may use one, shared deal lines included.
+     * A QA finding of the form "the room says X, which is wrong for this company" lands here (docs/qa-method.md).
+     */
+    never: z.array(z.string().min(1)).optional(),
     /** The vendor name used in field_signals.json, so the newest customer proof can show beside the player. */
     vendor: z.string().optional(),
     /** Their unique selling proposition, one line. */
@@ -90,6 +101,17 @@ export function seatById(competition: Competition, clusterId: ClusterId, seatId?
 /** The field-signal vendor name of the learner's company, so its own proof can lead. */
 export function seatVendor(clusterId: ClusterId, seatId?: string, competition: Competition = loadCompetition()): string | undefined {
   return seatById(competition, clusterId, seatId)?.vendor;
+}
+
+/** The industries a learner can pick for this company: its own list, else every industry. */
+export function seatVerticals(seat: Player | undefined): VerticalId[] {
+  return seat?.verticals ?? [...VERTICAL_IDS];
+}
+
+/** "OpenAI · Anthropic · Google +2": every company in the category is counted, so none looks missing (QA 2026-11-30, B-013). */
+export function companiesLine(names: string[], shown = 3): string {
+  const rest = names.length - shown;
+  return `${names.slice(0, shown).join(' · ')}${rest > 0 ? ` +${rest}` : ''}`;
 }
 
 /** A player by id in a layer. */

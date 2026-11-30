@@ -1,0 +1,198 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { briefSectionOpen } from '../../src/lib/brief';
+import { loadCompetition, seatsFor, seatVerticals, type Player } from '../../src/lib/competition';
+import { loadCurriculum, scenarioFor, seatDealFor } from '../../src/lib/curriculum/load';
+import { CLUSTER_IDS, type ClusterId, type VerticalId } from '../../src/lib/curriculum/schema';
+import { chooseMove, currentBeat, firstPickScore, missedSkillIds, roomDone, setUpRoom } from '../../src/lib/deal-room';
+import { gradeSession } from '../../src/lib/grader';
+import { allPaths, allSessions } from '../../src/lib/paths';
+import { PROBE_STRATEGIES, pathRepetition, playPath } from '../../src/lib/qa';
+import type { Trajectory } from '../../src/lib/store';
+import ratchet from './qa-ratchet.json';
+
+/**
+ * QA themes (docs/qa-method.md). Each block turns a theme that outside reviewers found on 2026-11-30 into a check
+ * that runs on every path, so the same class of bug cannot ship again on another company, industry or pillar.
+ * IDs in brackets are the findings that raised it (A = Grok, B = Gemini). Write content to pass these; never loosen one
+ * to fit content. The ratchet at the end may only go down.
+ */
+const curriculum = loadCurriculum();
+const competition = loadCompetition();
+const read = (file: string) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+
+/** Every string inside a value. */
+function strings(value: unknown, out: string[] = []): string[] {
+  if (typeof value === 'string') out.push(value);
+  else if (Array.isArray(value)) value.forEach((item) => strings(item, out));
+  else if (value && typeof value === 'object') Object.values(value).forEach((item) => strings(item, out));
+  return out;
+}
+
+/** Fields that list the market's players by design: the only shared places a company may be named. */
+const ROSTER_FIELDS = new Set(['archetypal_vendors', 'card_vendors', 'marquee_lineage', 'market_map', 'id', 'display_name']);
+function withoutRoster(value: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(value).filter(([key]) => !ROSTER_FIELDS.has(key)));
+}
+
+/**
+ * Copy every company in a layer plays when its own deal is not written: its deals, arcs and interrupts, and the shared
+ * skills and room. With `market`, also the market briefing, which may list several pricing models side by side.
+ */
+function sharedCopy(clusterId: ClusterId, verticalId?: VerticalId, market = true): string[] {
+  const verticals = verticalId ? [verticalId] : Object.keys(curriculum.verticals);
+  return [
+    ...(market ? strings(withoutRoster(curriculum.clusters[clusterId] as unknown as Record<string, unknown>)) : []),
+    ...verticals.flatMap((vertical) => [
+      ...strings(curriculum.scenarios[`${clusterId}__${vertical}`]),
+      ...strings(curriculum.arcs[`${clusterId}__${vertical}`] ?? {}),
+      ...strings(curriculum.interrupts[`${clusterId}__${vertical}`] ?? {})
+    ]),
+    ...strings(curriculum.skills),
+    ...strings(curriculum.room)
+  ];
+}
+
+const brandTerms = (seat: Player) => [seat.name, ...(seat.products ?? [])];
+const names = (term: string) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+
+describe('QA theme: shared lines never take a company’s side [A-016, A-018, A-019, B-020]', () => {
+  it('never names a company, product or billing term in copy every company in the layer plays', () => {
+    const hits: string[] = [];
+    for (const clusterId of CLUSTER_IDS) {
+      const copy = sharedCopy(clusterId);
+      for (const seat of seatsFor(competition, clusterId)) {
+        for (const term of brandTerms(seat)) {
+          for (const line of copy) if (names(term).test(line)) hits.push(`${clusterId}: "${line}" names ${term} (${seat.name})`);
+        }
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it('never plays a line that contradicts how the learner’s company sells, on any industry it can play [B-001, B-002, B-021, B-023, A-019]', () => {
+    const hits: string[] = [];
+    for (const clusterId of CLUSTER_IDS) {
+      for (const seat of seatsFor(competition, clusterId)) {
+        for (const verticalId of seatVerticals(seat)) {
+          const lines = [...sharedCopy(clusterId, verticalId, false), ...strings(seatDealFor(curriculum, clusterId, verticalId, seat.id) ?? {})];
+          for (const phrase of seat.never ?? []) {
+            for (const line of lines) if (line.toLowerCase().includes(phrase.toLowerCase())) hits.push(`${seat.name} x ${verticalId}: "${line}" says "${phrase}"`);
+          }
+        }
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it('offers a company only the industries it sells into, and shows each industry’s real veto holder [B-022, A-004, A-005]', () => {
+    const harvey = seatsFor(competition, 'vertical_agents').find((seat) => seat.id === 'harvey')!;
+    expect(seatVerticals(harvey)).toEqual(['law_firms']);
+    const start = read('src/app/start/page.tsx');
+    expect(start).toContain('seatVerticals(seat).map');
+    expect(start).toContain('scenarioFor(curriculum, clusterId, id).deal.veto_holder.role');
+    // The role named on the card must be a person the learner meets in that deal.
+    for (const clusterId of CLUSTER_IDS) {
+      for (const verticalId of Object.keys(curriculum.verticals) as VerticalId[]) {
+        const deal = scenarioFor(curriculum, clusterId, verticalId).deal;
+        const speakers = new Set(Object.values(deal.buyer_reveals).map((reveal) => reveal.speaker));
+        expect(speakers.has(deal.veto_holder.role), `${clusterId} x ${verticalId}: ${deal.veto_holder.role} never speaks`).toBe(true);
+      }
+    }
+  });
+});
+
+/** Words with no account fact in them: a default reply may keep these after an override. */
+const NO_FACT = new Set(['read', 'first', 'case', 'after', 'that', 'this', 'what', 'have', 'with', 'they', 'your', 'from', 'about', 'were', 'when', 'will', 'there', 'their', 'which', 'would', 'could', 'should', 'before', 'again', 'does', 'make']);
+const factWords = (text: string) => new Set(text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((word) => word.length > 3 && !NO_FACT.has(word)));
+
+describe('QA theme: the buyer never contradicts what was just said [A-028, B-003, B-014]', () => {
+  it('when a deal rewrites a beat’s buyer line or strong move, no default reply still answers the old one', () => {
+    const hits: string[] = [];
+    const overrides = [
+      ...Object.values(curriculum.scenarios).map((scenario) => ({ where: scenario.id, overrides: scenario.deal.rep_overrides ?? {} })),
+      ...Object.values(curriculum.seatDeals).map((seat) => ({ where: seat.id, overrides: seat.rep_overrides ?? {} }))
+    ];
+    for (const { where, overrides: byskill } of overrides) {
+      for (const [skillId, override] of Object.entries(byskill)) {
+        const skill = curriculum.skills.find((candidate) => candidate.id === skillId)!;
+        const anchors: [string | undefined, string][] = [
+          [override.buyer_line, skill.rep.buyer_line],
+          [override.strong, skill.talk_track.strong]
+        ];
+        for (const [own, original] of anchors) {
+          if (!own) continue;
+          const dropped = [...factWords(original)].filter((word) => !factWords(own).has(word));
+          const stillPlayed = [skill.rep.off_move, ...Object.values(skill.rep.replies), ...Object.values(skill.heard)];
+          for (const line of stillPlayed) {
+            const stale = dropped.filter((word) => factWords(line).has(word));
+            if (stale.length > 0) hits.push(`${where} ${skillId}: "${line}" still answers "${original}" (${stale.join(', ')})`);
+          }
+        }
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+});
+
+describe('QA theme: nothing repeats across a path’s drills [A-033, A-035 to A-039, B-004]', () => {
+  it('raises each objection at most once per path, whatever the learner plays', () => {
+    for (const path of allPaths(curriculum)) {
+      for (const [name, strategy] of Object.entries(PROBE_STRATEGIES)) {
+        const raised = playPath(curriculum, path, strategy).flatMap((drill) => drill.buyer.filter((turn) => turn.objection).map((turn) => turn.content));
+        const repeated = raised.filter((line, index) => raised.indexOf(line) !== index);
+        expect(repeated, `${path.where} (${name})`).toEqual([]);
+      }
+    }
+  });
+
+  it('never lets cross-drill repetition of buyer lines or distractors grow (ratchet: lower qa-ratchet.json as content improves)', () => {
+    const totals = { buyerLines: 0, distractors: 0 };
+    for (const path of allPaths(curriculum)) {
+      const repetition = pathRepetition(curriculum, path);
+      totals.buyerLines += repetition.buyerLines.length;
+      totals.distractors += repetition.distractors.length;
+    }
+    expect(totals.buyerLines, 'buyer lines repeated across drills: run pnpm qa:probe').toBeLessThanOrEqual(ratchet.buyerLines);
+    expect(totals.distractors, 'distractors repeated across drills: run pnpm qa:probe').toBeLessThanOrEqual(ratchet.distractors);
+  });
+});
+
+describe('QA theme: grades and badges mean what they say [A-040, A-041, B-009]', () => {
+  it('never passes a drill with a target signal unverified, on any path or strategy', () => {
+    for (const session of allSessions(curriculum).filter((_, index) => index % 3 === 0)) {
+      for (const strategy of Object.values(PROBE_STRATEGIES)) {
+        const { rc, state } = setUpRoom(curriculum, { ...session, mode: 'drill' });
+        let rs = state;
+        for (let step = 0; step < 120 && !roomDone(rs); step += 1) {
+          const beat = currentBeat(rc, rs)!;
+          const index = beat.moves.findIndex((move) => move.kind === strategy(rs.attempts));
+          rs = chooseMove(rc, rs, index >= 0 ? index : 0).state;
+        }
+        const grade = gradeSession(curriculum.rubrics[session.tier], rs.sim, { firstPick: firstPickScore(rs), walkedOut: rs.walkedOut });
+        if (grade.passed) expect(grade.verifiedCount, session.where).toBe(grade.targetSignals.length);
+        // Every skill missed on its own beat is recorded, so the pass cannot prove it.
+        const missed = missedSkillIds(rs.picks);
+        for (const pick of rs.picks) if (pick.kind !== 'elite' && pick.skillId) expect(missed).toContain(pick.skillId);
+      }
+    }
+  });
+
+  it('records missed skills on every saved session', () => {
+    expect(read('src/components/room-session.tsx')).toContain('missedSkills: missedSkillIds(room.picks)');
+  });
+});
+
+describe('QA theme: the brief is earned, not given away [A-059, B-011]', () => {
+  it('opens Competition’s counters, questions and wins only when the brief section is unlocked', () => {
+    const fresh = { id: 'x', clusterId: 'foundation_models', verticalId: 'insurance', seatId: 'openai', createdAt: '', sessions: [], drills: {}, boss: {} } as Trajectory;
+    expect(briefSectionOpen(fresh, 'pitch')).toBe(true);
+    expect(briefSectionOpen(fresh, 'win')).toBe(false);
+    expect(briefSectionOpen(fresh, 'rivals')).toBe(false);
+    expect(briefSectionOpen(fresh, 'questions')).toBe(false);
+    expect(briefSectionOpen({ ...fresh, boss: { '2': { passed: true, bestScore: 90 } } }, 'rivals')).toBe(true);
+    expect(briefSectionOpen(fresh, 'questions', true)).toBe(true);
+    const page = read('src/app/competition/page.tsx');
+    for (const id of ['win', 'rivals', 'questions']) expect(page).toContain(`open('${id}')`);
+  });
+});

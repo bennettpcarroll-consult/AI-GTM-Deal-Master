@@ -94,7 +94,7 @@
       "paper_process": {
         "speaker": "Head of AI",
         "setup": "Procurement and legal review any model provider that sees broker data, even on a test set.",
-        "partial": "Procurement can start now. Legal wants written terms that broker submissions are not used for training and are deleted after processing.",
+        "partial": "Procurement can start now. Legal wants written terms on where broker submissions are processed, and that they never train a model.",
         "verbatim": "Five weeks for legal on the broker-data terms. Start them with the test set and you can be live for January renewals."
       },
       "identify_pain": {

@@ -12,4 +12,5 @@ run curriculum pnpm curriculum:validate
 run rubric pnpm test:rubric
 run build pnpm build
 pnpm -s seats:audit || true
+pnpm -s qa:probe --top 5 || true
 node scripts/ci-learnings.mjs

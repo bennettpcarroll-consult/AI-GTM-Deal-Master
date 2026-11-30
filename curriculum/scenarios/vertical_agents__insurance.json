@@ -2,7 +2,7 @@
   "id": "vertical_agents__insurance",
   "cluster_id": "vertical_agents",
   "vertical_id": "insurance",
-  "situation": "A personal lines insurer wants a claims agent to process claims documents end to end, from repair estimates to medical bills, and bill per resolved document. The deal turns on adjuster trust, explainable denials and a price per resolution that holds when volume doubles after a storm.",
+  "situation": "A personal lines insurer wants a claims agent to process claims documents end to end, from repair estimates to medical bills. The deal turns on adjuster trust, explainable denials and a cost per claim that holds when volume doubles after a storm.",
   "workload": "claims document processing",
   "consumption_profile": {
     "unit": "resolutions",
@@ -64,7 +64,7 @@
       "reason": "Every automated claim decision needs a reason an adjuster can read to a policyholder."
     },
     "signature_objections": [
-      "Our combined ratio is already under pressure. Why add a per-resolution fee on top of adjuster salaries?",
+      "Our combined ratio is already under pressure. Why add a agent fee on top of adjuster salaries?",
       "When a claim gets denied by your model, what does the adjuster tell the policyholder?",
       "Catastrophe season triples our claim volume for six weeks. Does your pricing spike with it?"
     ],
@@ -197,9 +197,9 @@
           },
           "economic_buyer": {
             "speaker": "Chief Underwriting Officer",
-            "setup": "Claims pays per resolution, but faster claims also move loss ratio, and that lands on underwriting.",
-            "partial": "If loss ratio moves, underwriting has a stake. Per-resolution fees alone stay in the claims budget.",
-            "verbatim": "Claims funds the per-resolution fees. I approve any claim change that touches loss ratio, and the CFO sees both together."
+            "setup": "Claims pays for the agent, but faster claims also move loss ratio, and that lands on underwriting.",
+            "partial": "If loss ratio moves, underwriting has a stake. Agent fees alone stay in the claims budget.",
+            "verbatim": "Claims funds the agent fees. I approve any claim change that touches loss ratio, and the CFO sees both together."
           },
           "decision_criteria": {
             "speaker": "General Counsel",
@@ -225,7 +225,7 @@
           },
           "economic_buyer": {
             "open": "Who would approve it if faster claims move loss ratio?",
-            "pin": "Which budget does this come from if only per-resolution fees move?"
+            "pin": "Which budget does this come from if only agent fees move?"
           },
           "decision_criteria": {
             "open": "How do you compare vendors on explainable denials, speed and reserves?",
@@ -323,7 +323,7 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "Head of Claims",
-            "setup": "You have five minutes before the CFO decides on a three-year per-resolution contract.",
+            "setup": "The CFO decides on the three-year claims contract in five minutes.",
             "partial": "The CFO wants agency adjuster spend cut in the same decision, not added on top.",
             "verbatim": "I bring the contract. The CFO signs it only if the agency adjuster cut is in the same paper."
           },
@@ -349,12 +349,12 @@
             "speaker": "Head of Claims",
             "setup": "The last automation project failed because adjusters re-keyed every document to be safe.",
             "partial": "Nobody stopped the re-keying, so we paid for the tool and kept full headcount.",
-            "verbatim": "If adjusters re-key everything, we pay per resolution and keep the full bench. That is the failure I will not repeat."
+            "verbatim": "If adjusters re-key everything, we pay for the agent and keep the full bench. That is the failure I will not repeat."
           }
         },
         "talk_tracks": {
           "economic_buyer": {
-            "open": "Who will sign the three-year per-resolution contract?",
+            "open": "Who will sign the three-year claims deal?",
             "pin": "If agency adjuster spend is cut, which budget does this come out of?"
           },
           "metrics": {
@@ -379,15 +379,15 @@
         "buyer_reveals": {
           "metrics": {
             "speaker": "Head of Claims",
-            "setup": "A three-year per-resolution deal gets judged on what happens in a bad storm year.",
-            "partial": "Year one is the backlog. By year three it has to be a price per resolution that falls as volume grows, storms included.",
-            "verbatim": "Price per resolution down eight percent a year through volume bands, with storm surges priced inside the bands."
+            "setup": "A three-year agent deal gets judged on what happens in a bad storm year.",
+            "partial": "Year one is the backlog. By year three it has to be a cost per claim that falls as volume grows, storms included.",
+            "verbatim": "Cost per claim down eight percent a year through volume bands, with storm surges priced inside the bands."
           }
         },
         "talk_tracks": {
           "metrics": {
-            "open": "Which number in year three proves the per-resolution deal was worth it?",
-            "pin": "How much do you need to cut price per resolution in a storm year?"
+            "open": "Which number in year three proves the agent deal was worth it?",
+            "pin": "How much do you need to cut cost per claim in a storm year?"
           }
         }
       }

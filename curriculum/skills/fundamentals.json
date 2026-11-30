@@ -54,7 +54,7 @@
       },
       "rep": {
         "buyer_line": "We are open to ideas. Where do you want to start?",
-        "off_move": "Teams like yours usually stall at the handoff. Our agents remove it. Want to see how?",
+        "off_move": "Teams like yours usually stall at the handoff. Our platform removes it. Want to see how?",
         "replies": {
           "elite": "It comes in to a first-line team, they pull information from four systems, and anything unclear goes up a level. That handoff is where it stalls.",
           "weak": "The usual ones. Volume, headcount, too many systems. That is true everywhere.",
@@ -90,10 +90,10 @@
       },
       "rep": {
         "buyer_line": "One thing before we go on. The bigger issue for us is the hours my team burns, not the misses.",
-        "off_move": "That is exactly why customers buy our platform. It gives those hours back on day one.",
+        "off_move": "That is exactly why customers buy our platform. It solves that on day one.",
         "replies": {
           "elite": "Yes, that is it. That is the part I have to defend at budget time.",
-          "weak": "Before you note anything, I am not sure that landed. The hours are the problem.",
+          "weak": "Before you note anything, I am not sure that landed. Say it back to me.",
           "trap": "You went straight to your platform. I have not finished explaining the problem."
         }
       },

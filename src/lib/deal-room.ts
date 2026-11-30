@@ -499,6 +499,14 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
 }
 
 /**
+ * Skills whose own beat was not answered with the elite move first time in this meeting. A passed drill does not
+ * prove these (QA 2026-11-30, B-009: a red-flag trap on Value messaging still showed it Proven, then Certified).
+ */
+export function missedSkillIds(picks: Pick[]): string[] {
+  return [...new Set(picks.filter((pick) => pick.kind !== 'elite' && pick.skillId).map((pick) => pick.skillId!))];
+}
+
+/**
  * First-pick accuracy for a generated room: elite picks over every move the meeting offered.
  * A signal is worth two moves (open, then pin), so a missed open also forfeits its pin, and a
  * meeting cut short by a walkout counts the beats it never reached.
@@ -548,6 +556,16 @@ export interface RoomInput {
   fastTrack?: boolean;
   /** The company the learner sells for. Its seat deal, when written, plays the seller's side of the path. */
   seatId?: string;
+  /**
+   * Objections this path's buyers already raised in earlier meetings. A buyer never raises the same one twice on a
+   * path (QA 2026-11-30, A-033, A-035 to A-037: one objection looped through every drill), so later drills meet the next.
+   */
+  heardObjections?: string[];
+}
+
+/** Every objection a buyer raised in this path's saved meetings. */
+export function objectionsHeard(sessions: { transcript: { objection?: boolean; content: string }[] }[]): string[] {
+  return [...new Set(sessions.flatMap((session) => session.transcript.filter((turn) => turn.objection).map((turn) => turn.content)))];
 }
 
 export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: ScenarioPayload; rc: RoomContext; state: RoomState } {
@@ -573,7 +591,7 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
   const labelFor = (key: string) =>
     signals.find((signal) => signal.id === key)?.label ?? curriculum.skills.find((skill) => skill.id === key)?.label ?? key;
   const arcScene = arcSceneFor(curriculum, input);
-  const rc: RoomContext = { sim, rules: curriculum.room, curriculum, vertical, mode: input.mode, objections: payload.objection_queue, roles, labelFor, arc: arcScene, interrupt: interruptFor(curriculum, input), tier: input.tier, ...(seat ? { seat } : {}) };
+  const rc: RoomContext = { sim, rules: curriculum.room, curriculum, vertical, mode: input.mode, objections: payload.objection_queue.filter((line) => !(input.heardObjections ?? []).includes(line)), roles, labelFor, arc: arcScene, interrupt: interruptFor(curriculum, input), tier: input.tier, ...(seat ? { seat } : {}) };
   if (arcScene) return { payload, rc, state: startArcRoom(rc, arcScene, input.mode) };
   // The first beat's buyer line opens the meeting, so the generic simulator opener is dropped.
   const opened = startSimulation(sim, { mode: input.mode, targetSignals: payload.target_signals });

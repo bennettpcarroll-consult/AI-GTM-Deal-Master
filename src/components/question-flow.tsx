@@ -35,7 +35,8 @@ export function QuestionFlow({
   onBack,
   progressLabel,
   stepLabel,
-  progress
+  progress,
+  skip
 }: {
   questions: FlowQuestion[];
   onDone: (results: Record<string, boolean>, meta: { trustLost: number }) => void;
@@ -46,6 +47,8 @@ export function QuestionFlow({
   stepLabel?: string;
   /** Maps the position in this flow onto a longer journey, so one progress bar spans all of onboarding. */
   progress?: (done: number) => { value: number; max: number };
+  /** A quiet way out of an optional check, such as the market briefing's (QA 2026-11-30, A-070). */
+  skip?: { label: string; onSkip: () => void };
 }) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -144,9 +147,16 @@ export function QuestionFlow({
             </button>
           </div>
         ) : (
-          <button type="button" onClick={check} disabled={picked === null} className="btn-lit">
-            Check
-          </button>
+          <div className="flex flex-col items-center gap-2">
+            <button type="button" onClick={check} disabled={picked === null} className="btn-lit w-full">
+              Check
+            </button>
+            {skip && (
+              <button type="button" onClick={skip.onSkip} className="t-body min-h-tap font-semibold text-slate underline-offset-2 hover:text-ink hover:underline">
+                {skip.label}
+              </button>
+            )}
+          </div>
         )
       }
     >

@@ -94,6 +94,7 @@ export default function BriefingPage() {
           setStep('lesson');
         }}
         onDone={finish}
+        {...(briefingDone ? {} : { skip: { label: 'Skip the briefing', onSkip: skip } })}
       />
     );
   }

@@ -2,7 +2,7 @@
   "id": "vertical_agents__consumer_brands",
   "cluster_id": "vertical_agents",
   "vertical_id": "consumer_brands",
-  "situation": "A consumer brand's contact center triples over the holidays, staffed by a BPO that bills temps by the hour. A customer service agent priced per resolution would answer questions and issue refunds, if refunds stay inside the returns policy.",
+  "situation": "A consumer brand's contact center triples over the holidays, staffed by a BPO that bills temps by the hour. A customer service agent would answer questions and issue refunds, if refunds stay inside the returns policy.",
   "workload": "customer service conversations",
   "consumption_profile": {
     "unit": "resolutions",
@@ -62,7 +62,7 @@
       "reason": "The agent can only issue refunds and credits inside the written returns policy, each one logged against its order, or it answers questions and nothing more."
     },
     "signature_objections": [
-      "Our BPO bills by the hour and staffs up for the holidays. Why switch to paying per resolution?",
+      "Our BPO bills by the hour and staffs up for the holidays. Why switch to paying for an agent?",
       "If a customer comes back two days later with the same problem, do we still pay for the first resolution?",
       "If the agent approves a refund outside policy, who pays for it?"
     ],
@@ -76,12 +76,12 @@
       "economic_buyer": {
         "speaker": "Head of Customer Care",
         "setup": "Contact center spend sits in my budget, and most of it goes to the BPO.",
-        "partial": "I can move BPO hours to per-resolution pricing up to a cap. Above that, the CFO signs.",
+        "partial": "I can move BPO hours to agent pricing up to a cap. Above that, the CFO signs.",
         "verbatim": "Up to one point five million a year, I move from the BPO line. Above that, the CFO signs and the BPO's notice period starts."
       },
       "decision_criteria": {
         "speaker": "CFO",
-        "setup": "Before price, I check that refunds stay inside the returns policy, then repeat contacts, then price per resolution.",
+        "setup": "Before price, I check that refunds stay inside the returns policy, then repeat contacts, then cost per contact.",
         "partial": "Policy is pass or fail. Repeat contacts matter nearly as much, because a resolution that comes back is not one.",
         "verbatim": "One refund outside the written policy in the pilot rules you out. Then repeat contacts, then what each resolution costs."
       },
@@ -113,7 +113,7 @@
         "speaker": "CFO",
         "setup": "Our BPO runs the contact center today, and the commerce platform bundles a basic chatbot.",
         "partial": "Building our own is out. The BPO is the default because it scales for the holidays.",
-        "verbatim": "The BPO at its holiday hourly rate is the benchmark. Beat it on cost per resolution and repeat contacts, without refunds leaking."
+        "verbatim": "The BPO at its holiday hourly rate is the benchmark. Beat it on cost per contact and repeat contacts, without refunds leaking."
       }
     },
     "talk_tracks": {
@@ -122,11 +122,11 @@
         "pin": "How will you measure it when a customer is back tomorrow?"
       },
       "economic_buyer": {
-        "open": "Who signs when BPO spend goes to resolutions, and up to what amount?",
+        "open": "Who signs when BPO spend goes to the agent, and up to what amount?",
         "pin": "When the CFO signs, whose budget does this come from?"
       },
       "decision_criteria": {
-        "open": "How do you compare refunds, repeat contacts and price per resolution?",
+        "open": "How do you compare refunds, repeat contacts and cost per contact?",
         "pin": "What would rule us out on refunds, regardless of price?"
       },
       "decision_process": {
@@ -347,7 +347,7 @@
             "speaker": "Head of Customer Care",
             "setup": "Our last chatbot faded because the BPO kept routing customers to its own agents.",
             "partial": "The BPO is paid by the hour, so nobody there wanted the chatbot to resolve anything.",
-            "verbatim": "If the BPO still routes the calls, we pay per resolution and per hour for the same customer. Routing has to move to us."
+            "verbatim": "If the BPO still routes the calls, we pay for the agent and per hour for the same customer. Routing has to move to us."
           }
         },
         "talk_tracks": {
@@ -378,8 +378,8 @@
           "metrics": {
             "speaker": "Head of Customer Care",
             "setup": "Resolution prices should fall as the agent learns, so finance will ask why we lock three years when voice calls are still on the BPO.",
-            "partial": "Year one is chat. By year three most voice calls resolve with the agent too, at a lower price per resolution.",
-            "verbatim": "Price per resolution down a fifth by year three, with voice at sixty percent resolved by the agent."
+            "partial": "Year one is chat. By year three most voice calls resolve with the agent too, at a lower cost per contact.",
+            "verbatim": "Cost per contact down a fifth by year three, with voice at sixty percent resolved by the agent."
           }
         },
         "talk_tracks": {

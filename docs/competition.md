@@ -9,6 +9,7 @@ Each layer lists players:
 - `usp`, `wins`, `exposed`, `ask` on every player (14, 14, 14 and 16 words at most).
 - Seats (companies a learner could sell for) also carry `tagline` (5 words, the onboarding row), `value` (12 words, the explicit value proposition the journey optimises for), `rival` (the rival the buyer raises most, which needs a counter), `narrative` (24 words) and `counters`, one line per rival the seat really meets (24 words). Leave a pair out when the two rarely meet in a deal.
 - Rival-only players (the status quo) carry no narrative or counters, and at least one seat must counter them.
+- Optional on seats: `verticals` (the industries the company really sells into; onboarding offers only these) and `never` (phrases that contradict how it sells, such as "per resolution" for a seat-priced company; `qa-themes.test.ts` fails any line on its paths that uses one). On a company path, Competition shows counters, questions and where you win only once the company brief unlocks them.
 - `vendor` matches the vendor name in `field_signals.json`, so the player's newest customer proof shows beside it.
 - `facts`: dated, sourced claims (14 words). Every seat has at least one.
 
