@@ -22,6 +22,14 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "frontier_models"
+    ],
+    "pricing": "usage",
+    "deploy": "saas",
+    "anchors": []
+  },
   "deal": {
     "buying_committee": [
       {

@@ -22,6 +22,17 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "customer_agents"
+    ],
+    "pricing": "outcome",
+    "deploy": "saas",
+    "anchors": [
+      "telefonica-wonderful",
+      "mercado-libre-wonderful"
+    ]
+  },
   "deal": {
     "buying_committee": [
       {

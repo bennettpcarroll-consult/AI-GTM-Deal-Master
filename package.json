@@ -18,6 +18,7 @@
     "deals:check": "tsx scripts/check-deals.ts",
     "seats:audit": "tsx scripts/seat-audit.ts",
     "qa:probe": "tsx scripts/qa-probe.ts",
+    "fit:audit": "tsx scripts/fit-audit.ts",
     "test": "vitest run",
     "test:rubric": "vitest run tests/rubric",
     "db:generate": "drizzle-kit generate",

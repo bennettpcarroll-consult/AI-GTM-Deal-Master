@@ -48,6 +48,8 @@ This repo follows the spec in the PRD. Read the PRD section that matches your ch
 
 12. Outside QA (Benney, 2026-11-30: "consistently refine this collaborative QA methodology"). Reviewer reports are triaged with `docs/qa-method.md` into a ledger in `docs/qa/`: verify every finding in code or the built app, filter it against decisions, fix the class on every path, and turn each recurring theme into a deterministic gate (`tests/rubric/qa-themes.test.ts`, theme codes T1 to T10). Debt too big for one PR gets a ratchet (`tests/rubric/qa-ratchet.json`, numbers from `pnpm qa:probe`) that may only go down. A company-specific contradiction is data: add the phrase to the seat's `never` list.
 
+13. Product fit (Benney, 2026-11-30: "any generic or misaligned pitching gets us nowhere"). A company path plays only an account its company really sells to, priced and deployed the way it sells, drawn from cited case studies. `curriculum/plays.json` says what each company sells (plays), how it charges, where it runs and which industries it does not sell into (hidden in onboarding); every scenario's `fit` names the plays that can sell its account, the pricing model, the deployment and the case-study `anchors`. `tests/rubric/product-fit.test.ts` grades every cell (fit, stretch, mismatch; proven, credible, unproven) and ratchets the debt in `tests/rubric/fit-ratchet.json`; `pnpm fit:audit` prints it. Write a new account from the company's cited wins first. See `docs/product-fit.md`.
+
 ## Layout
 
 - `src/lib/` holds pure logic. Keep it free of React and browser APIs so Vitest can run it in Node.
@@ -64,6 +66,7 @@ This repo follows the spec in the PRD. Read the PRD section that matches your ch
   - `pnpm test:rubric`
 - Company specificity numbers: `pnpm seats:audit`
 - Lines that recur across a path's drills: `pnpm qa:probe` (the ratchet in `qa-ratchet.json`)
+- Product fit of every company x industry cell: `pnpm fit:audit`
 - Full build before merge: `pnpm build`
 - All of the above plus the BMAD learnings entry: `pnpm ci:local`
 - Production: Vercel serves the same static export from the root of https://dealmaster.tech (`vercel.json`: `STATIC_EXPORT=1`, output `out`; the www to apex redirect lives in Vercel's Domains settings, never in `vercel.json`, or the two loop). Absolute URLs (canonical, Open Graph, sitemap, robots) come from `SITE_URL` in `src/lib/site.ts`; never hardcode the domain or a base path elsewhere.

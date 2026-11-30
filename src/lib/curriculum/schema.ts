@@ -347,6 +347,64 @@ export const pathDealSchema = z.object({
 });
 export type PathDeal = z.infer<typeof pathDealSchema>;
 
+/**
+ * Product fit (Benney, 2026-11-30: "each deal flow has to be tightly anchored to a genuine combination of a
+ * company's core USP and a real customer problem"). A scenario names the plays (product jobs, curriculum/plays.json)
+ * that can credibly sell its account, how the buyer pays and where it runs, and the cited case studies
+ * (field_signals.json ids) its premise is drawn from. tests/rubric/product-fit.test.ts grades every company x
+ * industry cell against it.
+ */
+export const PRICING_MODELS = ['usage', 'seat', 'outcome', 'subscription', 'licence', 'reserved'] as const;
+export type PricingModel = (typeof PRICING_MODELS)[number];
+export const DEPLOYS = ['saas', 'cloud', 'vpc', 'on_prem'] as const;
+export type Deploy = (typeof DEPLOYS)[number];
+const playIdSchema = z.string().regex(/^[a-z_]+$/);
+export const scenarioFitSchema = z
+  .object({
+    plays: z.array(playIdSchema).min(1),
+    pricing: z.enum(PRICING_MODELS),
+    deploy: z.enum(DEPLOYS),
+    anchors: z.array(z.string().regex(/^[a-z0-9-]+$/))
+  })
+  .strict();
+export type ScenarioFit = z.infer<typeof scenarioFitSchema>;
+
+export const playSchema = z
+  .object({
+    cluster: z.enum(CLUSTER_IDS),
+    job: nonEmpty,
+    buyer: nonEmpty,
+    replaces: z.array(nonEmpty).min(1),
+    /** Use-case nouns this play owns. A deal in the same layer that plays another job may not use them. */
+    lexicon: z.array(nonEmpty)
+  })
+  .strict();
+export type Play = z.infer<typeof playSchema>;
+
+export const seatPlaySchema = z
+  .object({
+    plays: z.array(playIdSchema).min(1),
+    /** How the company really charges, the one it leads with first. */
+    pricing: z.array(z.enum(PRICING_MODELS)).min(1),
+    /** Where its product runs for enterprise buyers, the one it leads with first. */
+    deploys: z.array(z.enum(DEPLOYS)).min(1),
+    /** Industries it does not credibly sell into. Onboarding hides them. Every other industry is playable. */
+    industries: z.record(z.enum(VERTICAL_IDS), z.literal('none')).optional(),
+    /** Fields the outside desk audit must confirm from primary sources. */
+    verify: z.array(z.enum(['plays', 'pricing', 'deploys', 'industries'])).optional()
+  })
+  .strict();
+export type SeatPlay = z.infer<typeof seatPlaySchema>;
+
+export const playsFileSchema = z
+  .object({
+    checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    plays: z.record(playIdSchema, playSchema),
+    seats: z.record(z.string().regex(/^[a-z0-9_]+$/), seatPlaySchema)
+  })
+  .strict();
+export type PlaysFile = z.infer<typeof playsFileSchema>;
+
 export const scenarioSchema = z.object({
   id: z.string().regex(/^[a-z_]+__[a-z_]+$/),
   cluster_id: z.enum(CLUSTER_IDS),
@@ -360,6 +418,7 @@ export const scenarioSchema = z.object({
     seasonality: nonEmpty,
     reveals: z.object({ forecast: revealLineSchema, ramp: revealLineSchema })
   }),
+  fit: scenarioFitSchema,
   deal: pathDealSchema
 });
 export type Scenario = z.infer<typeof scenarioSchema>;
@@ -401,6 +460,8 @@ export const seatDealSchema = z
     talk_tracks: z.object(talkTracksShape).partial(),
     rep_overrides: z.record(skillIdSchema, z.object({ buyer_line: nonEmpty.optional(), strong: nonEmpty.optional() })).optional(),
     traps: z.record(skillIdSchema, seatTrapSchema),
+    /** How this company's deal is bought, when it differs from the path's (Mistral: licensed, on its own servers). */
+    fit: z.object({ pricing: z.enum(PRICING_MODELS), deploy: z.enum(DEPLOYS) }).strict().optional(),
     tier_overrides: z
       .record(
         z.string().regex(/^[234](\.[123])?$/),

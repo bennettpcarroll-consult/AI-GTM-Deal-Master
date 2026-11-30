@@ -22,6 +22,17 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "agent_observability"
+    ],
+    "pricing": "usage",
+    "deploy": "saas",
+    "anchors": [
+      "klarna-langchain",
+      "america-first-credit-uni-arize"
+    ]
+  },
   "deal": {
     "buying_committee": [
       {

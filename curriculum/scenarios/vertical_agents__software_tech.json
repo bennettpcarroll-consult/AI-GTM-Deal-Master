@@ -22,6 +22,17 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "coding_agents"
+    ],
+    "pricing": "usage",
+    "deploy": "saas",
+    "anchors": [
+      "groq-factory",
+      "ahead-cognition"
+    ]
+  },
   "deal": {
     "buying_committee": [
       {

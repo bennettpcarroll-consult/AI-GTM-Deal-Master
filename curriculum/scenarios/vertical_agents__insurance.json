@@ -22,6 +22,14 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "claims_processing"
+    ],
+    "pricing": "outcome",
+    "deploy": "saas",
+    "anchors": []
+  },
   "deal": {
     "buying_committee": [
       {

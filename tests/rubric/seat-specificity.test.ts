@@ -104,7 +104,8 @@ describe('seat deals: structure', () => {
 
 describe('seat deals: never generic', () => {
   it('never shares or lightly rewords a line between two companies, in any cell', () => {
-    const lines = seats.flatMap((seat) => strings(seat).map((text) => ({ at: seat.id, text })));
+    // Copy only: the fit block is data (pricing and deployment codes), never a line anyone reads.
+    const lines = seats.flatMap(({ fit: _fit, ...seat }) => strings(seat).map((text) => ({ at: seat.id, text })));
     const clashes: string[] = [];
     for (let i = 0; i < lines.length; i += 1) {
       for (let j = i + 1; j < lines.length; j += 1) {

@@ -22,6 +22,16 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "frontier_models"
+    ],
+    "pricing": "usage",
+    "deploy": "saas",
+    "anchors": [
+      "aig-claude"
+    ]
+  },
   "deal": {
     "buying_committee": [
       {

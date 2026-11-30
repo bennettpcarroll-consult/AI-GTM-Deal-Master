@@ -22,6 +22,18 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "governed_data_ai",
+      "vector_retrieval",
+      "operational_ontology"
+    ],
+    "pricing": "usage",
+    "deploy": "cloud",
+    "anchors": [
+      "fannie-mae-palantir"
+    ]
+  },
   "deal": {
     "buying_committee": [
       {

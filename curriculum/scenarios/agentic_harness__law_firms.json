@@ -22,6 +22,17 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "agent_observability"
+    ],
+    "pricing": "usage",
+    "deploy": "saas",
+    "anchors": [
+      "wordsmith-langchain",
+      "eve-braintrust"
+    ]
+  },
   "deal": {
     "buying_committee": [
       {

@@ -22,6 +22,14 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "legal_ai"
+    ],
+    "pricing": "outcome",
+    "deploy": "saas",
+    "anchors": []
+  },
   "deal": {
     "buying_committee": [
       {
