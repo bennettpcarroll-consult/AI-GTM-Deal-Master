@@ -364,18 +364,74 @@ export const scenarioSchema = z.object({
 });
 export type Scenario = z.infer<typeof scenarioSchema>;
 
+const moveTriple = z.object({ elite: nonEmpty, weak: nonEmpty, trap: nonEmpty });
+
+/**
+ * A buyer objection aimed at the company the learner sells for, with its own three answers, the buyer's
+ * reply to each and what the buyer heard. It replaces the generic objection moves in room.json, so an
+ * OpenAI rep and a Mistral rep never answer the same objection with the same line.
+ */
+export const seatObjectionSchema = z
+  .object({ line: nonEmpty, moves: moveTriple, replies: moveTriple, heard: moveTriple, why: nonEmpty })
+  .strict();
+export type SeatObjection = z.infer<typeof seatObjectionSchema>;
+
+/** The company's signature mistake on one skill: the trap move, the buyer's reply and what the buyer heard. */
+export const seatTrapSchema = z.object({ off_move: nonEmpty, reply: nonEmpty, heard: nonEmpty }).strict();
+export type SeatTrap = z.infer<typeof seatTrapSchema>;
+
+/**
+ * The seller's side of one path, played as one company (Benney, 2026-11-30: "diverse competitors cannot run
+ * the same generic pitch"). The account (committee, veto holder, pains, numbers) stays the path's. This patch
+ * holds only what changes with the company: the rival the buyer names, the buyer's objections, the company's
+ * pitch lines, its traps and the signals where the company changes the buyer's answer.
+ */
+export const seatDealSchema = z
+  .object({
+    id: z.string().regex(/^[a-z_]+__[a-z_]+__[a-z0-9_]+$/),
+    cluster_id: z.enum(CLUSTER_IDS),
+    vertical_id: z.enum(VERTICAL_IDS),
+    seat_id: z.string().regex(/^[a-z0-9_]+$/),
+    /** The rival this deal is played against: a competition.json player the seat has a counter for. */
+    rival: z.string().regex(/^[a-z0-9_]+$/),
+    /** The path's situation, retold from where this company starts (its install base or gap). */
+    situation: nonEmpty,
+    objections: z.array(seatObjectionSchema).min(2),
+    buyer_reveals: z.object(buyerRevealsShape).partial(),
+    talk_tracks: z.object(talkTracksShape).partial(),
+    rep_overrides: z.record(skillIdSchema, z.object({ buyer_line: nonEmpty.optional(), strong: nonEmpty.optional() })).optional(),
+    traps: z.record(skillIdSchema, seatTrapSchema),
+    tier_overrides: z
+      .record(
+        z.string().regex(/^[234](\.[123])?$/),
+        z.object({ buyer_reveals: z.object(buyerRevealsShape).partial(), talk_tracks: z.object(talkTracksShape).partial() }).strict()
+      )
+      .optional()
+  })
+  .strict();
+export type SeatDeal = z.infer<typeof seatDealSchema>;
+
 /** The industry facts plus the deal this layer plays there, as one pillar plays it. Everything the room needs. */
 export type DealVertical = Omit<Vertical, 'buying_committee' | 'veto_holder'> & PathDeal;
 
-export function dealVertical(vertical: Vertical, scenario: Scenario, tier: number, drillIndex?: number): DealVertical {
+/**
+ * The deal as one pillar plays it. With a company seat, the seat's lines sit over the path's at every level
+ * (base, pillar, drill), so a signal the company forks never falls back to the generic line.
+ */
+export function dealVertical(vertical: Vertical, scenario: Scenario, tier: number, drillIndex?: number, seat?: SeatDeal): DealVertical {
   const { deal } = scenario;
-  const pillar = deal.tier_overrides?.[String(tier)];
-  const drill = drillIndex === undefined ? undefined : deal.tier_overrides?.[`${tier}.${drillIndex + 1}`];
+  const pillarKey = String(tier);
+  const drillKey = drillIndex === undefined ? undefined : `${tier}.${drillIndex + 1}`;
+  const pillar = deal.tier_overrides?.[pillarKey];
+  const drill = drillKey ? deal.tier_overrides?.[drillKey] : undefined;
+  const seatPillar = seat?.tier_overrides?.[pillarKey];
+  const seatDrill = drillKey ? seat?.tier_overrides?.[drillKey] : undefined;
   return {
     ...vertical,
     ...deal,
-    buyer_reveals: { ...deal.buyer_reveals, ...pillar?.buyer_reveals, ...drill?.buyer_reveals },
-    talk_tracks: { ...deal.talk_tracks, ...pillar?.talk_tracks, ...drill?.talk_tracks }
+    rep_overrides: { ...deal.rep_overrides, ...seat?.rep_overrides },
+    buyer_reveals: { ...deal.buyer_reveals, ...seat?.buyer_reveals, ...pillar?.buyer_reveals, ...seatPillar?.buyer_reveals, ...drill?.buyer_reveals, ...seatDrill?.buyer_reveals },
+    talk_tracks: { ...deal.talk_tracks, ...seat?.talk_tracks, ...pillar?.talk_tracks, ...seatPillar?.talk_tracks, ...drill?.talk_tracks, ...seatDrill?.talk_tracks }
   };
 }
 

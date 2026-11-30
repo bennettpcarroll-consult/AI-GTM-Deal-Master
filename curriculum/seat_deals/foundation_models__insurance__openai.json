@@ -1,0 +1,179 @@
+{
+  "id": "foundation_models__insurance__openai",
+  "cluster_id": "foundation_models",
+  "vertical_id": "insurance",
+  "seat_id": "openai",
+  "rival": "anthropic",
+  "situation": "A commercial insurer wants a frontier model to summarize broker submissions before underwriters quote. Underwriters already paste submissions into personal ChatGPT accounts, so the deal turns on governing that habit, extraction accuracy and model retirements.",
+  "objections": [
+    {
+      "line": "Your last model retirement forced us to retest every prompt. If the next one lands before January renewals, who pays for that retest?",
+      "moves": {
+        "elite": "Fair. Is it the cost of the retest that worries you, or not knowing when a retirement will land?",
+        "weak": "Each new model has scored higher on extraction than the one it replaced, so a retest usually pays for itself.",
+        "trap": "We can write in that you stay on today's model for three years. Shall I add that clause?"
+      },
+      "replies": {
+        "elite": "Not knowing when. Give us the date early and we can plan the retest around renewals.",
+        "weak": "Usually is the problem. One bad retest in December costs us the renewal season.",
+        "trap": "Three years on one model while everyone else moves on? That is a different risk."
+      },
+      "heard": {
+        "elite": "They asked whether it is cost or timing before answering.",
+        "weak": "Usually pays for itself. Not in December it does not.",
+        "trap": "A three-year freeze. They traded one risk for another."
+      },
+      "why": "Find which part of a retirement hurts, cost or timing, before you promise anything about versions."
+    },
+    {
+      "line": "Half our underwriters already use ChatGPT for free on their own accounts. Why would we pay for seats they already have?",
+      "moves": {
+        "elite": "That is the right question. Is the bigger worry the spend, or broker data sitting in accounts you cannot see?",
+        "weak": "Business seats add better models and admin features, so the paid version does a lot more for them.",
+        "trap": "Most insurers your size roll out to everyone at once. Should we price every underwriter from day one?"
+      },
+      "replies": {
+        "elite": "The broker data. Legal found submissions in personal accounts last month, and nobody can audit them.",
+        "weak": "Better features is not why I would sign. Tell me what changes for us.",
+        "trap": "Everyone at once is a budget I do not have. Start with who is already using it."
+      },
+      "heard": {
+        "elite": "They asked about the data risk, not just the seat price.",
+        "weak": "More features. That does not answer why we pay.",
+        "trap": "Every underwriter on day one? That is their target."
+      },
+      "why": "Shadow use is the opening. Ask which risk it creates before you price a single seat."
+    },
+    {
+      "line": "Our engineers say Claude reads long documents better. Why should three-hundred-page submissions go to you?",
+      "moves": {
+        "elite": "Then let us test it. Which ten submissions would your engineers pick as the hardest to read?",
+        "weak": "Benchmarks move every month, and on most of them we are at or near the top for long documents.",
+        "trap": "Do your engineers decide this? Underwriting already chose us by using ChatGPT every day."
+      },
+      "replies": {
+        "elite": "They would pick the scanned loss runs. Run those, and we will compare the two side by side.",
+        "weak": "Near the top on someone else's benchmark. Our test set is what counts.",
+        "trap": "Engineers run the test set. Dismissing them is how you lose it."
+      },
+      "heard": {
+        "elite": "They offered our hardest files instead of a benchmark.",
+        "weak": "A benchmark claim. Not our submissions.",
+        "trap": "They went around my engineers. That will not help them."
+      },
+      "why": "Answer a rival claim with the buyer's own hardest test, never with a benchmark or a brand."
+    }
+  ],
+  "buyer_reveals": {
+    "decision_criteria": {
+      "speaker": "Chief Underwriting Officer",
+      "setup": "We will score models on extraction accuracy, how long a version stays supported, and cost per submission.",
+      "partial": "Extraction accuracy is pass or fail. Version support matters next, because every change means our team retests.",
+      "verbatim": "One missed location on our test set rules you out. After that, twelve months of version support beats a lower rate."
+    }
+  },
+  "talk_tracks": {
+    "decision_criteria": {
+      "open": "How will you score models on extraction accuracy, version support and cost per submission?",
+      "pin": "What would rule us out on version support, once extraction passes?"
+    }
+  },
+  "rep_overrides": {
+    "commercial_insight": {
+      "strong": "Your underwriters already paste broker submissions into personal ChatGPT accounts. That is unmanaged risk, and nobody measures the value."
+    },
+    "value_messaging": {
+      "strong": "Today, shadow ChatGPT use nobody can audit. After, one governed workspace with usage per underwriter, live at an insurer your size."
+    },
+    "answer_first": {
+      "strong": "My recommendation: govern the ChatGPT use you already have before adding any new workflow. Three reasons."
+    }
+  },
+  "traps": {
+    "commercial_insight": {
+      "off_move": "Eight hundred million people use ChatGPT every week. Your underwriters clearly want it, so shall we roll it out?",
+      "reply": "Popular is not the same as safe for broker data. That is the part I have to answer for.",
+      "heard": "Everyone uses it. Not a reason to trust it with brokers."
+    },
+    "value_messaging": {
+      "off_move": "Because your people already chose ChatGPT. Brand pull like that makes adoption easy, so the case writes itself.",
+      "reply": "Choosing it at home is not the same as signing off on broker data.",
+      "heard": "They are selling the brand. Not what changes for us."
+    },
+    "answer_first": {
+      "off_move": "Roll ChatGPT out to every underwriter this quarter and let usage show you where the value is.",
+      "reply": "Every underwriter with no controls is what I am trying to stop.",
+      "heard": "Roll out first, measure later. That is backwards for us."
+    },
+    "competition": {
+      "off_move": "Your underwriters already chose ChatGPT. Does anything else really stand a chance?",
+      "reply": "Habit does not settle it. If the test set says otherwise, we follow the test set.",
+      "heard": "They think habit beats our test set. It does not."
+    },
+    "decision_criteria": {
+      "off_move": "Most insurers pick us because their staff already know ChatGPT. Is familiarity part of your scoring?",
+      "reply": "Familiarity is not on the scorecard. Extraction accuracy is, and then support.",
+      "heard": "Familiarity as a criterion. They have not seen our scorecard."
+    }
+  },
+  "tier_overrides": {
+    "2": {
+      "buyer_reveals": {
+        "decision_criteria": {
+          "speaker": "Chief Actuary",
+          "setup": "I care how long a version is supported. Underwriting cares about speed, AI about cost per submission.",
+          "partial": "Version support decides whether pricing can rely on a summary. Speed and cost only count after that.",
+          "verbatim": "Support decides it. A version we can document for a year beats a faster one that changes every quarter."
+        },
+        "competition": {
+          "speaker": "Head of AI",
+          "setup": "My engineers prefer Claude for long documents, and they have run it on a few submissions already.",
+          "partial": "Claude did well on the clean schedules. On scanned loss runs, nobody has compared it with you yet.",
+          "verbatim": "We would compare you against Claude on the scanned loss runs. Whoever extracts more locations without misses wins the test set."
+        }
+      },
+      "talk_tracks": {
+        "decision_criteria": {
+          "open": "How do you compare models on version support, speed and cost per submission?",
+          "pin": "If two models both meet version support, which criterion breaks the tie?"
+        },
+        "competition": {
+          "open": "What happens if you go with Claude, or do nothing?",
+          "pin": "On the scanned loss runs, what are you comparing us against?"
+        }
+      }
+    },
+    "3": {
+      "buyer_reveals": {
+        "competition": {
+          "speaker": "Head of AI",
+          "setup": "Now that it works, Google is quoting Gemini at half your token rate inside our cloud marketplace.",
+          "partial": "Half is tempting on volume. My team would also route short submissions to a cheaper model.",
+          "verbatim": "Gemini at half your rate for short submissions, you on the long ones. Prove long documents justify the gap."
+        }
+      },
+      "talk_tracks": {
+        "competition": {
+          "open": "Would you move the short submissions to Gemini, or do nothing?",
+          "pin": "What are you comparing us against: Gemini, or a cheaper model for short submissions?"
+        }
+      }
+    },
+    "4": {
+      "buyer_reveals": {
+        "decision_criteria": {
+          "speaker": "Chief Actuary",
+          "setup": "Before cost, the board wants to know how you handle model retirements over three years.",
+          "partial": "Retirements must come with notice and a documented retest. Cost must follow the market.",
+          "verbatim": "Ninety days' notice before any retirement, and a documented retest paid by you. Miss that once and we rebid."
+        }
+      },
+      "talk_tracks": {
+        "decision_criteria": {
+          "open": "How will you compare model retirements against cost over the three years?",
+          "pin": "What would rule us out when a model is retired?"
+        }
+      }
+    }
+  }
+}

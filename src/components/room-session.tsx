@@ -5,7 +5,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Building2, Check, ChevronDown, Crown, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND, PILLAR_TINT } from '@/lib/brand';
-import { loadCurriculum, scenarioFor, signalDefinitions } from '@/lib/curriculum/load';
+import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
+import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
 import { chooseMove, currentBeat, firstPickScore, posture, roomDone, roomProgress, setUpRoom, trustLabel, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
 import { forecastFor, type Forecast } from '@/lib/forecast';
@@ -47,6 +48,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const cluster = curriculum.clusters[trajectory.clusterId];
   const vertical = curriculum.verticals[trajectory.verticalId];
   const scenario = scenarioFor(curriculum, cluster.id, vertical.id);
+  // The company the learner sells for: its seat deal retells the account from where that company starts.
+  const seatId = trajectory.seatId;
+  const situation = seatDealFor(curriculum, cluster.id, vertical.id, seatId)?.situation ?? scenario.situation;
   const rubric = curriculum.rubrics[tier];
   const signals = signalDefinitions(curriculum);
   const isBoss = mode === 'boss';
@@ -54,9 +58,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const tint = PILLAR_TINT[tier];
 
   const setup = useMemo(
-    () => setUpRoom(curriculum, { clusterId: cluster.id, verticalId: vertical.id, tier, mode, drillIndex, beatIds, fastTrack }),
+    () => setUpRoom(curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatId, tier, mode, drillIndex, beatIds, fastTrack }),
     // beatIds is a fresh array per retry, so the memo keys on its contents.
-    [curriculum, cluster.id, vertical.id, tier, mode, drillIndex, fastTrack, beatIds?.join(',')]
+    [curriculum, cluster.id, vertical.id, seatId, tier, mode, drillIndex, fastTrack, beatIds?.join(',')]
   );
   const { payload, rc } = setup;
   const scene = rc.arc;
@@ -67,9 +71,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // One cited proof point before a drill, tied to the skills it practices. Never inside the room itself.
   const fieldSignal = useMemo(() => {
     if (isBoss) return undefined;
-    const plan = planForPath(loadFieldSignals().signals, curriculum, { clusterId: cluster.id, verticalId: vertical.id });
+    const plan = planForPath(loadFieldSignals().signals, curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatVendor: seatVendor(cluster.id, seatId) });
     return plan.drills[signalKey(tier, drillIndex)];
-  }, [isBoss, curriculum, cluster.id, vertical.id, tier, drillIndex]);
+  }, [isBoss, curriculum, cluster.id, vertical.id, seatId, tier, drillIndex]);
   const skills = skillIds.map((id) => curriculum.skills.find((skill) => skill.id === id)).filter((skill): skill is Skill => Boolean(skill));
   const signalLabel = (signal: SignalId) => signals.find((definition) => definition.id === signal)?.label ?? signal;
 
@@ -238,14 +242,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             </div>
           )
         ) : firstRoom ? (
-          <AccountBrief situation={scenario.situation} roles={payload.personas.map((persona) => persona.role)} />
+          <AccountBrief situation={situation} roles={payload.personas.map((persona) => persona.role)} />
         ) : (
           <details className="group mt-6 border-t border-rule pt-3">
             <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between t-label [&::-webkit-details-marker]:hidden">
               Account
               <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden="true" />
             </summary>
-            <AccountBrief situation={scenario.situation} roles={payload.personas.map((persona) => persona.role)} />
+            <AccountBrief situation={situation} roles={payload.personas.map((persona) => persona.role)} />
           </details>
         )}
 

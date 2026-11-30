@@ -9,6 +9,7 @@ import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { recordActivity } from '@/lib/engagement';
 import { briefingSignals, loadFieldSignals } from '@/lib/field-signals';
+import { seatVendor } from '@/lib/competition';
 import { beatHref } from '@/lib/path';
 import { lessonQuizQuestions } from '@/lib/questions';
 import { skipBriefing } from '@/lib/store';
@@ -73,7 +74,7 @@ export default function BriefingPage() {
             cluster={cluster}
             index={card}
             eyebrow={`Market briefing · ${card + 1} of ${cards.length}`}
-            proof={briefingSignals(loadFieldSignals().signals, cluster.id, trajectory.verticalId)}
+            proof={briefingSignals(loadFieldSignals().signals, cluster.id, trajectory.verticalId, seatVendor(cluster.id, trajectory.seatId))}
           />
         </div>
       </FocusScreen>

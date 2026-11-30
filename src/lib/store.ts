@@ -56,6 +56,11 @@ export interface Trajectory {
   id: string;
   clusterId: ClusterId;
   verticalId: VerticalId;
+  /**
+   * The company the learner sells for (a competition.json seat in this layer). Paths made before the company
+   * pick have none until the learner picks one; their id stays as it was, so saved progress always reads.
+   */
+  seatId?: string;
   createdAt: string;
   sessions: SessionRecord[];
   drills: Record<string, DrillProgress>;
@@ -125,20 +130,41 @@ export function addOrActivateTrajectory(
   clusterId: ClusterId,
   verticalId: VerticalId,
   eligibleDrillKeys: string[],
-  now: string = new Date().toISOString()
+  now: string = new Date().toISOString(),
+  seatId?: string
 ): AppState {
-  const id = trajectoryId(clusterId, verticalId);
-  if (state.trajectories.some((trajectory) => trajectory.id === id)) {
-    return { ...state, activeTrajectoryId: id };
-  }
+  // One path per layer, industry and company. A path made before the company pick matches once it has that company.
+  const existing = state.trajectories.find((trajectory) => trajectory.clusterId === clusterId && trajectory.verticalId === verticalId && trajectory.seatId === seatId);
+  if (existing) return withSeat({ ...state, activeTrajectoryId: existing.id }, clusterId, seatId);
+  const id = trajectoryId(clusterId, verticalId, seatId);
   const drills: Record<string, DrillProgress> = {};
   if (state.globalCompetencies.meddpicc >= CREDIT_THRESHOLD) {
     for (const key of eligibleDrillKeys) {
       drills[key] = { passed: true, bestScore: CREDIT_THRESHOLD, credited: true };
     }
   }
-  const trajectory: Trajectory = { id, clusterId, verticalId, createdAt: now, sessions: [], drills, boss: {} };
-  return { ...state, activeTrajectoryId: id, trajectories: [...state.trajectories, trajectory] };
+  const trajectory: Trajectory = { id, clusterId, verticalId, ...(seatId ? { seatId } : {}), createdAt: now, sessions: [], drills, boss: {} };
+  return withSeat({ ...state, activeTrajectoryId: id, trajectories: [...state.trajectories, trajectory] }, clusterId, seatId);
+}
+
+function withSeat(state: AppState, clusterId: ClusterId, seatId?: string): AppState {
+  return seatId ? setSeat(state, clusterId, seatId) : state;
+}
+
+/**
+ * Gives a path made before the company pick its company, keeping every bit of progress and its id.
+ * If the learner already has that company's path for the same layer and industry, the older one simply joins it as is.
+ */
+export function assignSeat(state: AppState, trajectoryIdToUpdate: string, seatId: string): AppState {
+  const target = state.trajectories.find((trajectory) => trajectory.id === trajectoryIdToUpdate);
+  if (!target || target.seatId) return state;
+  const clash = state.trajectories.find((trajectory) => trajectory.clusterId === target.clusterId && trajectory.verticalId === target.verticalId && trajectory.seatId === seatId);
+  if (clash) return withSeat({ ...state, activeTrajectoryId: clash.id }, clash.clusterId, seatId);
+  return withSeat(
+    { ...state, trajectories: state.trajectories.map((trajectory) => (trajectory.id === target.id ? { ...trajectory, seatId } : trajectory)) },
+    target.clusterId,
+    seatId
+  );
 }
 
 /** Turns reviewer mode on or off. Progress is untouched either way. */

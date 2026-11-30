@@ -1,0 +1,179 @@
+{
+  "id": "foundation_models__insurance__google",
+  "cluster_id": "foundation_models",
+  "vertical_id": "insurance",
+  "seat_id": "google",
+  "rival": "openai",
+  "situation": "A commercial insurer wants a frontier model to summarize broker submissions before underwriters quote. It already pays for Google Workspace, but Gemini licences sit mostly unused, so the deal turns on adoption, extraction accuracy and cost.",
+  "objections": [
+    {
+      "line": "Gemini came with our Workspace licences and almost nobody uses it. Why would underwriting be any different?",
+      "moves": {
+        "elite": "Fair. Is it that nobody was shown a use for it, or that it was never inside underwriting's own work?",
+        "weak": "Usage usually climbs once teams see what Gemini can do, so a few demos tend to fix it.",
+        "trap": "This time we will turn it on for every underwriter at once. Shall we book that?"
+      },
+      "replies": {
+        "elite": "Never inside the work. It sat in email while underwriters lived in the submission queue.",
+        "weak": "Demos did not fix it last time. We ran three.",
+        "trap": "On by default is how it ended up unused the first time."
+      },
+      "heard": {
+        "elite": "They asked why it went unused before selling more.",
+        "weak": "More demos. We already tried that.",
+        "trap": "On by default again. Same mistake."
+      },
+      "why": "Shelfware is the objection. Ask why the licences went unused before promising adoption."
+    },
+    {
+      "line": "Our core systems run on another cloud. Why move broker data into Google Cloud for one model?",
+      "moves": {
+        "elite": "Understood. Is the concern moving the data, or adding a second cloud security review?",
+        "weak": "Google Cloud is secure and compliant, so moving broker data is lower risk than most teams expect.",
+        "trap": "We can fund the migration of your other workloads too. Should we scope a full move?"
+      },
+      "replies": {
+        "elite": "The second review. Our security team took a year on the first cloud.",
+        "weak": "Secure is not the question. Another review is.",
+        "trap": "A full migration to win one model deal? That is not on the table."
+      },
+      "heard": {
+        "elite": "They asked whether data or review is the blocker.",
+        "weak": "Secure and compliant. That does not shorten our review.",
+        "trap": "A full migration pitch. Way past this deal."
+      },
+      "why": "Name the blocker, data movement or a second security review, before offering any incentive."
+    },
+    {
+      "line": "Underwriters already use ChatGPT. Why would they switch to Gemini?",
+      "moves": {
+        "elite": "Do they need to switch? Where would a summary help most: in their email and documents, or in the queue?",
+        "weak": "Gemini is just as capable now, and it is included in what you already pay for.",
+        "trap": "Because Gemini is free with Workspace and ChatGPT is not. Why pay twice?"
+      },
+      "replies": {
+        "elite": "In the documents. Submissions arrive as attachments, so that is where they would use it.",
+        "weak": "Just as capable is a claim. Our test set will decide that.",
+        "trap": "Free does not mean used. You saw our numbers."
+      },
+      "heard": {
+        "elite": "They asked where the work happens, not who wins.",
+        "weak": "Just as capable. Every vendor says that.",
+        "trap": "Free again. That is why the licences sit idle."
+      },
+      "why": "Do not sell free against a habit. Find where the work happens and show it there."
+    }
+  ],
+  "buyer_reveals": {
+    "decision_criteria": {
+      "speaker": "Chief Underwriting Officer",
+      "setup": "We will score models on extraction accuracy, weekly use by underwriters, and cost per submission.",
+      "partial": "Extraction accuracy is pass or fail. Weekly use matters next, because our last licence went unused.",
+      "verbatim": "One missed location on our test set rules you out. After that, proof of weekly use beats a lower price."
+    }
+  },
+  "talk_tracks": {
+    "decision_criteria": {
+      "open": "How will you score models on extraction accuracy, weekly use and cost per submission?",
+      "pin": "Which criterion decides it after extraction: weekly use or price?"
+    }
+  },
+  "rep_overrides": {
+    "commercial_insight": {
+      "strong": "Insurers already paying for Workspace use a fraction of their Gemini licences. The cost is spent; the value is not."
+    },
+    "value_messaging": {
+      "strong": "Today, Gemini licences you pay for and nobody opens. After, submissions summarised inside the documents underwriters already use."
+    },
+    "answer_first": {
+      "strong": "My recommendation: put Gemini on submission attachments first, inside the Workspace you already pay for. Three reasons."
+    }
+  },
+  "traps": {
+    "commercial_insight": {
+      "off_move": "Gemini handles a million tokens of context. Let me show you a full submission in one prompt.",
+      "reply": "A long context window is a feature. Tell me what it changes for us.",
+      "heard": "A feature demo. They have not asked about our queue."
+    },
+    "value_messaging": {
+      "off_move": "Because it is already paid for. Gemini comes with Workspace, so this costs you nothing extra.",
+      "reply": "We pay for it and nobody uses it. Costing nothing is the problem.",
+      "heard": "Already paid for. That is why it sits unused."
+    },
+    "answer_first": {
+      "off_move": "Turn Gemini on across Workspace for everyone today. It is already included, so there is no risk.",
+      "reply": "We did exactly that last year. Nobody used it.",
+      "heard": "Turn it on for everyone. Same as last time."
+    },
+    "competition": {
+      "off_move": "Gemini is already paid for in Workspace. Is there really a comparison to make?",
+      "reply": "Paid for and unused. That is exactly the comparison we are making.",
+      "heard": "They think paid for means chosen. It does not."
+    },
+    "decision_criteria": {
+      "off_move": "Most insurers on Workspace just extend what they have. Should we treat this as an add-on?",
+      "reply": "An add-on is how the last one went unused. We will score this properly.",
+      "heard": "An add-on. That is how shelfware starts."
+    }
+  },
+  "tier_overrides": {
+    "2": {
+      "buyer_reveals": {
+        "decision_criteria": {
+          "speaker": "Chief Actuary",
+          "setup": "Underwriting wants speed, AI wants cost per submission, and I want weekly use I can prove.",
+          "partial": "If underwriters do not open it weekly, nothing else matters. Turnaround and price come second.",
+          "verbatim": "Weekly use breaks the tie. A model underwriters open every day beats a cheaper one nobody touches."
+        },
+        "competition": {
+          "speaker": "Head of AI",
+          "setup": "Our underwriters already use ChatGPT, and some want an enterprise licence instead of Gemini.",
+          "partial": "ChatGPT has the habit. Nobody has costed a second licence on top of Workspace.",
+          "verbatim": "We would compare you against an enterprise ChatGPT licence on top of Workspace. Habit wins unless Gemini gets used inside the documents."
+        }
+      },
+      "talk_tracks": {
+        "decision_criteria": {
+          "open": "How do you compare models on weekly use, speed and cost per submission?",
+          "pin": "If underwriters open two models weekly, which criterion breaks the tie: turnaround or price?"
+        },
+        "competition": {
+          "open": "What happens if you buy enterprise ChatGPT on top, or do nothing?",
+          "pin": "On top of Workspace, what are you comparing us against?"
+        }
+      }
+    },
+    "3": {
+      "buyer_reveals": {
+        "competition": {
+          "speaker": "Head of AI",
+          "setup": "Now that it works, my team found Claude on Vertex AI, and it reads long submissions well.",
+          "partial": "Claude on Vertex keeps us inside Google Cloud. My team likes it for the scanned loss runs.",
+          "verbatim": "Claude on Vertex for scanned loss runs, Gemini for the rest. Gemini keeps it all if it closes the gap on scans."
+        }
+      },
+      "talk_tracks": {
+        "competition": {
+          "open": "Would you move to Claude on Vertex, or do nothing?",
+          "pin": "What are you comparing us against: Claude on Vertex, or Gemini on the scanned loss runs?"
+        }
+      }
+    },
+    "4": {
+      "buyer_reveals": {
+        "decision_criteria": {
+          "speaker": "Chief Actuary",
+          "setup": "The board will only renew licences people use. Active use comes before cost.",
+          "partial": "Active use means weekly users we can report. Cost means one bill with Workspace.",
+          "verbatim": "Seventy percent of underwriters active weekly, on one bill with Workspace. Miss that for two quarters and we rebid."
+        }
+      },
+      "talk_tracks": {
+        "decision_criteria": {
+          "open": "How will you score active use against cost for the board?",
+          "pin": "What would rule us out if weekly use drops?"
+        }
+      }
+    }
+  }
+}

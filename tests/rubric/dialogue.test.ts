@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { loadCurriculum, scenarioFor } from '../../src/lib/curriculum/load';
+import { loadCurriculum, scenarioFor, seatDealFor } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Tier, type VerticalId } from '../../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, roomDone, setUpRoom, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import type { Turn } from '../../src/lib/simulator';
+import { allPaths, allSessions } from '../../src/lib/paths';
 
 /**
  * The dialogue gate (docs/dialogue-style.md). Every deal room on every path must read as one
@@ -24,8 +25,39 @@ const BANNED = [
   /!/
 ];
 
-/** Every buyer line one path can play: the shared skill replies plus this layer's deal in this industry. */
-function buyerLines(clusterId: ClusterId, verticalId: VerticalId): string[] {
+/** Every buyer line one path can play: the shared skill replies plus this layer's deal in this industry, as the learner's company plays it. */
+function buyerLines(clusterId: ClusterId, verticalId: VerticalId, seatId?: string): string[] {
+  const scenario = scenarioFor(curriculum, clusterId, verticalId);
+  const deal = scenario.deal;
+  const seat = seatDealFor(curriculum, clusterId, verticalId, seatId);
+  if (seat) {
+    // A company path swaps in its own lines where it forks the deal, so the replaced lines are not in play.
+    const seatTiers = Object.values(seat.tier_overrides ?? {}).flatMap((override) => Object.values(override.buyer_reveals));
+    const seatReveals = [...Object.values(seat.buyer_reveals), ...seatTiers].flatMap((reveal) => (reveal ? [reveal.setup, reveal.partial, reveal.verbatim] : []));
+    const seatReplies = [...seat.objections.flatMap((objection) => [objection.line, ...Object.values(objection.replies)]), ...Object.values(seat.traps).map((trap) => trap.reply)];
+    const forked = new Set(strip(clusterId, verticalId, seat));
+    return [...baseLines(clusterId, verticalId).filter((line) => !forked.has(line)), ...seatReveals, ...seatReplies];
+  }
+  return baseLines(clusterId, verticalId);
+}
+
+/** The path lines a company deal replaces: the reveals it forks at each level, the objections, and the skill trap replies it rewrites. */
+function strip(clusterId: ClusterId, verticalId: VerticalId, seat: NonNullable<ReturnType<typeof seatDealFor>>): string[] {
+  const deal = scenarioFor(curriculum, clusterId, verticalId).deal;
+  const out: string[] = [...deal.signature_objections];
+  const reveal = (r?: { setup: string; partial: string; verbatim: string }) => (r ? [r.setup, r.partial, r.verbatim] : []);
+  for (const signal of Object.keys(seat.buyer_reveals) as (keyof typeof deal.buyer_reveals)[]) out.push(...reveal(deal.buyer_reveals[signal]));
+  for (const [key, override] of Object.entries(seat.tier_overrides ?? {})) {
+    for (const signal of Object.keys(override.buyer_reveals) as (keyof typeof deal.buyer_reveals)[]) out.push(...reveal(deal.tier_overrides?.[key]?.buyer_reveals[signal]));
+  }
+  for (const skillId of Object.keys(seat.traps)) {
+    const skill = curriculum.skills.find((candidate) => candidate.id === skillId);
+    if (skill) out.push(skill.rep.replies.trap);
+  }
+  return out;
+}
+
+function baseLines(clusterId: ClusterId, verticalId: VerticalId): string[] {
   const scenario = scenarioFor(curriculum, clusterId, verticalId);
   const deal = scenario.deal;
   const room = curriculum.room;
@@ -40,7 +72,7 @@ function buyerLines(clusterId: ClusterId, verticalId: VerticalId): string[] {
   const consumption = [lines.forecast.partial, lines.forecast.verbatim, lines.ramp.partial, lines.ramp.verbatim];
   return [...skills, ...Object.values(room.objection_replies), room.walkout, ...deal.signature_objections, ...reveals, ...consumption];
 }
-const PATHS = CLUSTER_IDS.flatMap((clusterId) => VERTICAL_IDS.map((verticalId) => ({ clusterId, verticalId, where: `${clusterId} x ${verticalId}` })));
+const PATHS = allPaths(curriculum);
 
 /** Plain words that are not facts about the account, so a seller may use them first. */
 const COMMON = new Set(['without', 'raising', 'keeps', 'keep', 'while', 'beyond', 'hold', 'staffed', 'handled', 'question', 'start', 'finish', 'improve']);
@@ -67,10 +99,13 @@ const sellerWords = new Set(
   ].flatMap((text) => words(text))
 );
 /** Words that only the account's own people would know: from its buyer lines, not the generic seller playbook. */
-function accountTerms(clusterId: ClusterId, verticalId: VerticalId): Set<string> {
+function accountTerms(clusterId: ClusterId, verticalId: VerticalId, seatId?: string): Set<string> {
   const scenario = scenarioFor(curriculum, clusterId, verticalId);
   const { deal } = scenario;
-  const corpus = JSON.stringify([deal.buyer_reveals, deal.signature_objections, deal.rep_overrides ?? {}, deal.talk_tracks, deal.tier_overrides ?? {}, scenario.consumption_profile, scenario.workload]);
+  // A company path's own buyer lines are account facts too: its rival, its objections, its criteria.
+  const seat = seatDealFor(curriculum, clusterId, verticalId, seatId);
+  const seatCorpus = seat ? [seat.buyer_reveals, seat.tier_overrides ?? {}, seat.objections.map((objection) => objection.line)] : [];
+  const corpus = JSON.stringify([deal.buyer_reveals, deal.signature_objections, deal.rep_overrides ?? {}, deal.talk_tracks, deal.tier_overrides ?? {}, scenario.consumption_profile, scenario.workload, ...seatCorpus]);
   return new Set(words(corpus).filter((word) => !sellerWords.has(word) && !COMMON.has(word)));
 }
 const known = (context: Set<string>, word: string) => [...context].some((seen) => seen.startsWith(word.slice(0, Math.min(5, word.length))));
@@ -96,12 +131,8 @@ function play(rc: RoomContext, start: RoomState, strategy: Strategy, onBeat?: (r
   return rs;
 }
 
-function sessions(): { where: string; clusterId: ClusterId; verticalId: VerticalId; tier: Tier; drillIndex: number }[] {
-  return CLUSTER_IDS.flatMap((clusterId) =>
-    VERTICAL_IDS.flatMap((verticalId) =>
-      TIERS.flatMap((tier) => [0, 1, 2].map((drillIndex) => ({ where: `${clusterId} x ${verticalId}, tier ${tier} drill ${drillIndex + 1}`, clusterId, verticalId, tier, drillIndex })))
-    )
-  );
+function sessions() {
+  return allSessions(curriculum);
 }
 
 function sixWordRuns(text: string): string[] {
@@ -111,17 +142,17 @@ function sixWordRuns(text: string): string[] {
 
 describe('dialogue: written lines', () => {
   it('uses no canned or gushing phrasing in any buyer line', () => {
-    for (const { clusterId, verticalId, where } of PATHS) {
-      for (const line of buyerLines(clusterId, verticalId)) {
+    for (const { clusterId, verticalId, seatId, where } of PATHS) {
+      for (const line of buyerLines(clusterId, verticalId, seatId)) {
         for (const pattern of BANNED) expect(pattern.test(line), `${where}: "${line}" matches ${pattern}`).toBe(false);
       }
     }
   });
 
   it('never reuses a buyer reply or line, so no reaction can repeat', () => {
-    for (const { clusterId, verticalId, where } of PATHS) {
+    for (const { clusterId, verticalId, seatId, where } of PATHS) {
       const seen = new Map<string, number>();
-      for (const line of buyerLines(clusterId, verticalId)) seen.set(line, (seen.get(line) ?? 0) + 1);
+      for (const line of buyerLines(clusterId, verticalId, seatId)) seen.set(line, (seen.get(line) ?? 0) + 1);
       const repeated = [...seen.entries()].filter(([, count]) => count > 1).map(([line]) => line);
       expect(repeated, where).toEqual([]);
     }
@@ -140,9 +171,9 @@ describe('dialogue: written lines', () => {
 
 describe('dialogue: every session on every path', () => {
   it('never says a line twice, answers every move, and keeps the reply with the person addressed', () => {
-    for (const { where, clusterId, verticalId, tier, drillIndex } of sessions()) {
+    for (const { where, clusterId, verticalId, seatId, tier, drillIndex } of sessions()) {
       for (const strategy of STRATEGIES) {
-        const { rc, state } = setUpRoom(curriculum, { clusterId, verticalId, tier, mode: 'drill', drillIndex });
+        const { rc, state } = setUpRoom(curriculum, { clusterId, verticalId, seatId, tier, mode: 'drill', drillIndex });
         const end = play(rc, state, strategy);
         const turns = end.sim.turns;
         const label = `${where} (${strategy.name})`;
@@ -172,12 +203,13 @@ describe('dialogue: every session on every path', () => {
   });
 
   it('never offers a move that names an account fact before the buyer or the brief has raised it', () => {
-    for (const { where, clusterId, verticalId, tier, drillIndex } of sessions()) {
-      const { rc, state, payload } = setUpRoom(curriculum, { clusterId, verticalId, tier, mode: 'drill', drillIndex });
+    const problems: string[] = [];
+    for (const { where, clusterId, verticalId, seatId, tier, drillIndex } of sessions()) {
+      const { rc, state, payload } = setUpRoom(curriculum, { clusterId, verticalId, seatId, tier, mode: 'drill', drillIndex });
       if (rc.arc) continue; // Authored arcs pass their own gate in arc-quality.test.ts.
       const drill = curriculum.rubrics[tier].drills[drillIndex]!;
-      const brief = [scenarioFor(curriculum, clusterId, verticalId).situation, drill.title, drill.prompt, ...payload.personas.map((persona) => persona.role)].join(' ');
-      const terms = accountTerms(clusterId, verticalId);
+      const brief = [seatDealFor(curriculum, clusterId, verticalId, seatId)?.situation ?? scenarioFor(curriculum, clusterId, verticalId).situation, drill.title, drill.prompt, ...payload.personas.map((persona) => persona.role)].join(' ');
+      const terms = accountTerms(clusterId, verticalId, seatId);
       for (const strategy of STRATEGIES) {
         play(rc, state, strategy, (rs) => {
           const beat = currentBeat(rc, rs)!;
@@ -185,10 +217,11 @@ describe('dialogue: every session on every path', () => {
           const context = new Set(words(`${brief} ${rs.sim.turns.map((turn) => turn.content).join(' ')}`));
           for (const move of beat.moves) {
             const early = words(move.text).filter((word) => terms.has(word) && !known(context, word));
-            expect(early, `${where} (${strategy.name}): "${move.text}" names ${early.join(', ')} before anyone raised it`).toEqual([]);
+            if (early.length > 0) problems.push(`${where} (${strategy.name}): "${move.text}" names ${early.join(', ')} before anyone raised it`);
           }
         });
       }
     }
+    expect([...new Set(problems)]).toEqual([]);
   });
 });

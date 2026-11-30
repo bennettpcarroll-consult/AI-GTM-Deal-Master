@@ -6,7 +6,8 @@ import {
   type SignalId,
   type Tier,
   type DealVertical,
-  type VerticalId
+  type VerticalId,
+  type SeatDeal
 } from './curriculum/schema';
 
 export type SessionMode = 'drill' | 'boss';
@@ -41,10 +42,13 @@ export interface ComposeInput {
   rubric: Rubric;
   mode: SessionMode;
   drillIndex?: number;
+  /** The learner's company. Its objections replace the layer's generic ones, so the buyer challenges this company. */
+  seat?: SeatDeal;
 }
 
-export function trajectoryId(clusterId: ClusterId, verticalId: VerticalId): string {
-  return `${clusterId}__${verticalId}`;
+/** A path's id: layer and industry, plus the company when the learner picked one. */
+export function trajectoryId(clusterId: ClusterId, verticalId: VerticalId, seatId?: string): string {
+  return seatId ? `${clusterId}__${verticalId}__${seatId}` : `${clusterId}__${verticalId}`;
 }
 
 /** Merges two lists by taking one item from each in turn, dropping duplicates. */
@@ -84,13 +88,15 @@ export function composeScenario(input: ComposeInput): ScenarioPayload {
     primary_fear: member.primary_fear
   }));
 
-  const objectionQueue = interleave(vertical.signature_objections, cluster.cluster_objections);
+  // A company seat brings its own objections: the path's and the layer's generic ones would aim at no one.
+  const objectionQueue = input.seat ? input.seat.objections.map((objection) => objection.line) : interleave(vertical.signature_objections, cluster.cluster_objections);
   const modeLine =
     mode === 'boss'
       ? `Session: Tier ${rubric.tier} boss fight with ${personas.length} buyers. All eight MEDDPICC signals are in scope.`
       : `Session: Tier ${rubric.tier} micro-drill on ${targetSignals.join(', ')}.`;
 
   const systemPrompt = [
+    ...(input.seat ? [`The seller works for ${input.seat.seat_id}. The rival in this deal is ${input.seat.rival}. ${input.seat.situation}`] : []),
     `You play the buying committee for a ${vertical.display_name} account that is evaluating ${cluster.display_name} (${cluster.value_chain_layer}).`,
     `Pricing unit: ${cluster.pricing_unit.model}. Units: ${cluster.pricing_unit.units.join(', ')}. ${cluster.pricing_unit.summary}`,
     `Competitive threats the seller must handle: ${cluster.core_competitive_threats.join('; ')}.`,
@@ -103,7 +109,7 @@ export function composeScenario(input: ComposeInput): ScenarioPayload {
   ].join('\n');
 
   return {
-    trajectory_id: trajectoryId(cluster.id, vertical.id),
+    trajectory_id: trajectoryId(cluster.id, vertical.id, input.seat?.seat_id),
     cluster_id: cluster.id,
     vertical_id: vertical.id,
     tier: rubric.tier,

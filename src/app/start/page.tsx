@@ -6,16 +6,22 @@ import { ArrowRight, Check } from 'lucide-react';
 import { Glyph, IconTile } from '@/components/glyph';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { LAYER_STYLE } from '@/lib/brand';
+import { loadCompetition, playerById, seatsFor } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
 import { addOrActivateTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 import { placementCreditKeys } from '@/lib/views';
 
-type Step = 'cluster' | 'vertical';
+type Step = 'cluster' | 'seat' | 'vertical';
+const STEPS: Step[] = ['cluster', 'seat', 'vertical'];
 
 /**
- * Two-step onboarding: what you sell, then who you sell to. Each card is a name and one muted
+ * Three-step onboarding: the category you sell in, the company you sell for, then who you sell to
+ * (Benney, 2026-11-30: category first, because the company only means something next to its rivals).
+ * Steps 1 and 2 are one tap each. Step 3 opens on the seat card: the company's value line and the rival
+ * it meets most, so the learner sees at once that the path is theirs, not a generic one.
+ * Earlier: what you sell, then who you sell to. Each card is a name and one muted
  * line, nothing more: the market briefing teaches the rest, so it is never said twice.
  * A tap on step 1 moves on by itself. "Start my path" opens the path, so the learner sees the whole
  * journey and where it starts before the first question (Benney, 2026-11-30).
@@ -26,21 +32,32 @@ export default function StartPage() {
   const curriculum = loadCurriculum();
   const [step, setStep] = useState<Step>('cluster');
   const [clusterId, setClusterId] = useState<ClusterId | null>(null);
+  const [seatId, setSeatId] = useState<string | null>(null);
   const [verticalId, setVerticalId] = useState<VerticalId | null>(null);
+  const competition = loadCompetition();
 
   if (!state) return <Loading />;
   const isCluster = step === 'cluster';
+  const index = STEPS.indexOf(step);
+  const seats = clusterId ? seatsFor(competition, clusterId) : [];
+  const seat = seats.find((player) => player.id === seatId);
+  const rival = clusterId && seat?.rival ? playerById(competition, clusterId, seat.rival) : undefined;
   const layer = clusterId ? (LAYER_STYLE[curriculum.clusters[clusterId].stack_order] ?? LAYER_STYLE[1]!) : LAYER_STYLE[1]!;
 
   // One tap on step 1: the pick shows its tick for a beat, then step 2 slides in. No Continue button.
   const pickCluster = (id: ClusterId) => {
+    if (id !== clusterId) setSeatId(null);
     setClusterId(id);
+    window.setTimeout(() => setStep('seat'), 260);
+  };
+  const pickSeat = (id: string) => {
+    setSeatId(id);
     window.setTimeout(() => setStep('vertical'), 260);
   };
 
   const finish = () => {
-    if (!clusterId || !verticalId) return;
-    update((current) => addOrActivateTrajectory(current, clusterId, verticalId, placementCreditKeys(curriculum)));
+    if (!clusterId || !seatId || !verticalId) return;
+    update((current) => addOrActivateTrajectory(current, clusterId, verticalId, placementCreditKeys(curriculum), undefined, seatId));
     router.push('/path');
   };
 
@@ -49,14 +66,14 @@ export default function StartPage() {
       top={
         <StepBar
           exitHref={isCluster ? (state.trajectories.length > 0 ? '/path' : '/') : undefined}
-          onBack={isCluster ? undefined : () => setStep('cluster')}
-          value={isCluster ? 1 : 2}
-          max={2}
+          onBack={isCluster ? undefined : () => setStep(STEPS[index - 1]!)}
+          value={index + 1}
+          max={STEPS.length}
           label="Setup progress"
         />
       }
       footer={
-        isCluster ? undefined : (
+        step !== 'vertical' ? undefined : (
           <button type="button" className="btn-lit" disabled={!verticalId} onClick={finish}>
             Start my path <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -65,8 +82,18 @@ export default function StartPage() {
     >
       {/* The bar already says which step this is, so there is no "Step 1 of 2" line above the title. */}
       <div key={step} className="flex animate-rise flex-col gap-3 pt-8">
-        <h1 className="t-title">{isCluster ? 'What are you selling?' : 'Who are you selling into?'}</h1>
+        <h1 className="t-title">{TITLES[step]}</h1>
       </div>
+
+      {step === 'vertical' && seat && (
+        <div className="card mt-5 flex animate-rise flex-col gap-2 p-4" style={{ background: layer.tint }} aria-label="Your seat">
+          <span className="t-label" style={{ color: layer.ink }}>
+            Your seat · {seat.name}
+          </span>
+          <p className="t-item">{seat.value}</p>
+          {rival && <span className="t-small">Main rival: {rival.name}</span>}
+        </div>
+      )}
 
       {isCluster ? (
         <div className="mt-6 flex flex-col gap-3" role="group" aria-label="AI categories">
@@ -87,6 +114,24 @@ export default function StartPage() {
                   <Tick pressed={pressed} />
                 </button>
               </div>
+            );
+          })}
+        </div>
+      ) : step === 'seat' ? (
+        <div className="mt-6 flex flex-col gap-3" role="group" aria-label="Companies">
+          {seats.map((player) => {
+            const pressed = seatId === player.id;
+            return (
+              <button key={player.id} type="button" className="choice" aria-pressed={pressed} onClick={() => pickSeat(player.id)}>
+                <IconTile tint={layer.tint} color={layer.ink}>
+                  <span className="t-item">{player.name.slice(0, 1)}</span>
+                </IconTile>
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="t-item">{player.name}</span>
+                  <span className="t-small truncate">{player.tagline}</span>
+                </span>
+                <Tick pressed={pressed} />
+              </button>
             );
           })}
         </div>
@@ -116,6 +161,12 @@ export default function StartPage() {
     </FocusScreen>
   );
 }
+
+const TITLES: Record<Step, string> = {
+  cluster: 'What are you selling?',
+  seat: 'Who do you sell for?',
+  vertical: 'Who are you selling into?'
+};
 
 function Tick({ pressed }: { pressed: boolean }) {
   return (

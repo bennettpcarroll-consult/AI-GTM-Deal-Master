@@ -7,6 +7,7 @@ import { AppShell } from '@/components/app-shell';
 import { Glyph } from '@/components/glyph';
 import { play } from '@/components/sound';
 import { PillarIcon } from '@/components/pillar-icon';
+import { SeatStrip } from '@/components/seat-strip';
 import { Loading } from '@/components/ui';
 import { PILLAR_BAND } from '@/lib/brand';
 import { loadCurriculum } from '@/lib/curriculum/load';
@@ -91,6 +92,7 @@ export default function PathPage() {
           </button>
         </p>
       )}
+      <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />
       {allNodes.map(({ tier, pillar, nodes }, pillarIndex) => {
         const rubric = curriculum.rubrics[tier];
         const unlocked = tierUnlocked(trajectory, tier, state.reviewer);

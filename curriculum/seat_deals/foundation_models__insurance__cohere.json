@@ -1,0 +1,179 @@
+{
+  "id": "foundation_models__insurance__cohere",
+  "cluster_id": "foundation_models",
+  "vertical_id": "insurance",
+  "seat_id": "cohere",
+  "rival": "mistral",
+  "situation": "A commercial insurer wants a model to summarize broker submissions before underwriters quote. Its policy is that broker data never leaves its own data centre, so the deal turns on private deployment, retrieval over past loss runs and accuracy.",
+  "objections": [
+    {
+      "line": "Benchmarks put you behind the frontier labs. Why trust you on messy loss runs?",
+      "moves": {
+        "elite": "Fair. On loss runs, what matters more: raw reasoning, or finding the right past loss?",
+        "weak": "Our models are tuned for real company work, so public benchmarks understate how they do here.",
+        "trap": "Frontier models will not run inside your data centre anyway, so benchmarks do not matter here. Agreed?"
+      },
+      "replies": {
+        "elite": "Finding the history. Underwriters need prior losses on the same location, across ten years of files.",
+        "weak": "Understate is what everyone says when they are behind.",
+        "trap": "Benchmarks matter. Your answer cannot be that we have no choice."
+      },
+      "heard": {
+        "elite": "They asked what loss runs actually need.",
+        "weak": "Benchmarks understate us. Sounds like an excuse.",
+        "trap": "No choice, so accept us. That is not an answer."
+      },
+      "why": "Reframe a benchmark gap around what the work needs: retrieval over the buyer's own history."
+    },
+    {
+      "line": "Running a model in our data centre means hardware we buy and run. Who supports it when it fails?",
+      "moves": {
+        "elite": "Understood. Is the worry the hardware cost, or having nobody who knows the stack when it breaks?",
+        "weak": "The hardware footprint is small, just a couple of GPUs, so failures are rare and simple to fix.",
+        "trap": "We can supply the hardware as well. Shall I add servers to the proposal?"
+      },
+      "replies": {
+        "elite": "Nobody who knows the stack. Our infrastructure team has never run a model.",
+        "weak": "Rare and simple is what we heard about our last appliance.",
+        "trap": "More hardware on the proposal does not answer who supports it."
+      },
+      "heard": {
+        "elite": "They asked whether cost or support is the gap.",
+        "weak": "Rare failures. We have heard that before.",
+        "trap": "Servers on the quote. Support is still open."
+      },
+      "why": "Split hardware cost from support risk, then answer the support gap with named terms."
+    },
+    {
+      "line": "Our developers have never built on Cohere. How long until they are productive?",
+      "moves": {
+        "elite": "Fair. Will your developers build their own workflow, or would a ready agent for submissions get you live sooner?",
+        "weak": "Our APIs follow common patterns, so most developers pick them up quickly.",
+        "trap": "Our team can build the whole thing for you, so your developers never need to learn it. Agreed?"
+      },
+      "replies": {
+        "elite": "A ready agent first. Our developers are already stretched before renewals.",
+        "weak": "Quickly is not a date. When are we live?",
+        "trap": "Never learning it means we depend on you forever."
+      },
+      "heard": {
+        "elite": "They offered a faster path than retraining us.",
+        "weak": "Pick it up quickly. No date.",
+        "trap": "Build it all for us. Then we are stuck."
+      },
+      "why": "Turn a skills objection into a time-to-live choice: build or deploy the ready agent."
+    }
+  ],
+  "buyer_reveals": {
+    "decision_criteria": {
+      "speaker": "Chief Underwriting Officer",
+      "setup": "We will score models on extraction accuracy, whether they run inside our data centre, and how well they find prior losses.",
+      "partial": "Extraction accuracy is pass or fail. Running inside our data centre is policy, so that is pass or fail too.",
+      "verbatim": "One missed location rules you out, and so does any broker data leaving our data centre. After that, finding prior losses decides it."
+    }
+  },
+  "talk_tracks": {
+    "decision_criteria": {
+      "open": "How will you score models on extraction accuracy, running inside your data centre and finding prior losses?",
+      "pin": "What would rule us out on prior losses, once extraction passes and data stays inside?"
+    }
+  },
+  "rep_overrides": {
+    "commercial_insight": {
+      "strong": "Insurers that keep broker data on premise rarely use their own loss history in AI. That history is their edge."
+    },
+    "value_messaging": {
+      "strong": "Today, underwriters search ten years of loss runs by hand. After, prior losses surfaced in each summary, inside your data centre."
+    },
+    "answer_first": {
+      "strong": "My recommendation: deploy inside your data centre on property submissions first, with retrieval over prior losses. Three reasons."
+    }
+  },
+  "traps": {
+    "commercial_insight": {
+      "off_move": "Cohere runs on just two GPUs. Let me show you how small our deployment footprint is.",
+      "reply": "A small footprint is a spec. What does it change for underwriters?",
+      "heard": "A hardware spec. Nothing about our losses."
+    },
+    "value_messaging": {
+      "off_move": "Because frontier labs cannot run inside your walls. We are the only model built for it.",
+      "reply": "Only option is not a reason. What changes for my team?",
+      "heard": "Only choice. Still no outcome for us."
+    },
+    "answer_first": {
+      "off_move": "Replace every cloud AI tool you use with Cohere, so everything runs on premise.",
+      "reply": "Replacing every tool is a programme. I asked where to start.",
+      "heard": "Rip and replace. Not a first step."
+    },
+    "competition": {
+      "off_move": "We are built to run inside your data centre. Is anyone else really in the running?",
+      "reply": "That is for us to rule out after the test, not for you.",
+      "heard": "They ruled out our options for us."
+    },
+    "decision_criteria": {
+      "off_move": "Private deployment is all that matters here, so shall we skip the accuracy scoring?",
+      "reply": "Private is the entry ticket. Accuracy is still pass or fail.",
+      "heard": "Skip accuracy? That is our first gate."
+    }
+  },
+  "tier_overrides": {
+    "2": {
+      "buyer_reveals": {
+        "decision_criteria": {
+          "speaker": "Chief Actuary",
+          "setup": "Underwriting wants speed. I want every summary citing prior losses. AI wants a small footprint inside our data centre.",
+          "partial": "A summary without cited losses never reaches pricing. After that, I compare turnaround and hardware needs.",
+          "verbatim": "Citations break the tie. A model that shows the prior loss it used beats a faster one that cannot."
+        },
+        "competition": {
+          "speaker": "Head of AI",
+          "setup": "Mistral also offered to run inside our data centre, and my team liked their latest model.",
+          "partial": "Both of you run inside. Nobody has compared retrieval over our own loss history.",
+          "verbatim": "We would compare you against Mistral on retrieving prior losses across ten years of files. Better citations win."
+        }
+      },
+      "talk_tracks": {
+        "decision_criteria": {
+          "open": "How do you compare models on citing prior losses, speed and footprint?",
+          "pin": "Once losses are cited, which criterion breaks the tie: turnaround or hardware?"
+        },
+        "competition": {
+          "open": "What happens if you go with Mistral, or do nothing?",
+          "pin": "On retrieval over your loss history, what are you comparing us against?"
+        }
+      }
+    },
+    "3": {
+      "buyer_reveals": {
+        "competition": {
+          "speaker": "Head of AI",
+          "setup": "Now that it works, my team wants to send the hardest submissions to a frontier API with names removed.",
+          "partial": "Redacted submissions to an API look tempting. Legal has not said redaction meets policy.",
+          "verbatim": "A frontier API for redacted hard cases, you for the rest. You keep everything if redaction fails our policy."
+        }
+      },
+      "talk_tracks": {
+        "competition": {
+          "open": "Would you send hard cases to a frontier API, or do nothing?",
+          "pin": "What are you comparing us against: a frontier API, or legal's view on redaction?"
+        }
+      }
+    },
+    "4": {
+      "buyer_reveals": {
+        "decision_criteria": {
+          "speaker": "Chief Actuary",
+          "setup": "For a three-year term, the board asks first whether broker data stays inside, then about cost.",
+          "partial": "Inside means no broker data leaves our data centre. Cost means support for the hardware too.",
+          "verbatim": "Every submission stays on our own servers, with hardware support in the price. Miss that once and we rebid."
+        }
+      },
+      "talk_tracks": {
+        "decision_criteria": {
+          "open": "How would you score whether broker data stays inside against cost?",
+          "pin": "What would rule us out if broker data leaves?"
+        }
+      }
+    }
+  }
+}

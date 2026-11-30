@@ -7,7 +7,7 @@ The Competition tab is the central map of competitive dynamics for the learner's
 Each layer lists players:
 
 - `usp`, `wins`, `exposed`, `ask` on every player (14, 14, 14 and 16 words at most).
-- Seats (companies a learner could sell for) also carry `narrative` (24 words) and `counters`, one line per rival the seat really meets (24 words). Leave a pair out when the two rarely meet in a deal.
+- Seats (companies a learner could sell for) also carry `tagline` (5 words, the onboarding row), `value` (12 words, the explicit value proposition the journey optimises for), `rival` (the rival the buyer raises most, which needs a counter), `narrative` (24 words) and `counters`, one line per rival the seat really meets (24 words). Leave a pair out when the two rarely meet in a deal.
 - Rival-only players (the status quo) carry no narrative or counters, and at least one seat must counter them.
 - `vendor` matches the vendor name in `field_signals.json`, so the player's newest customer proof shows beside it.
 - `facts`: dated, sourced claims (14 words). Every seat has at least one.
@@ -16,7 +16,7 @@ Each layer lists players:
 
 1. Coaching lines are positioning; anything checkable goes in a `fact` with its source. Open the source before adding it.
 2. Never generic: the test fails on any two lines in the registry with 60% or more content-word overlap.
-3. No em dashes. Wonderful, not Sierra, in Vertical Agents.
+3. No em dashes. Vertical Agents seats: Cognition, Factory, Wonderful, Sierra and Harvey (Benney, 2026-11-30, reversing the 2026-11-29 Sierra removal).
 4. Run `pnpm test:rubric` and `pnpm curriculum:validate`.
 
 ## Freshness

@@ -6,6 +6,15 @@
       {
         "id": "openai",
         "name": "OpenAI",
+        "tagline": "The model staff already use",
+        "value": "Turn the ChatGPT your staff already use into one governed contract.",
+        "rival": "anthropic",
+        "products": [
+          "ChatGPT",
+          "Codex",
+          "GPT",
+          "gpt-oss"
+        ],
         "vendor": "OpenAI",
         "usp": "The model staff already use: ChatGPT, Codex and agents under one contract.",
         "wins": "Company-wide seat rollouts where adoption and brand pull matter more than any benchmark.",
@@ -43,6 +52,12 @@
       {
         "id": "anthropic",
         "name": "Anthropic",
+        "tagline": "Reliable on real work",
+        "value": "Win the measured workload, bought through the cloud they already pay for.",
+        "rival": "openai",
+        "products": [
+          "Claude"
+        ],
         "vendor": "Anthropic",
         "usp": "The enterprise and coding favourite, sold through AWS, Google Cloud and Azure.",
         "wins": "Coding agents, long agentic workflows and buyers who want Claude inside their existing cloud.",
@@ -80,6 +95,13 @@
       {
         "id": "google",
         "name": "Google",
+        "tagline": "Already on the bill",
+        "value": "Gemini in Workspace and Vertex: one bill, one security review.",
+        "rival": "openai",
+        "products": [
+          "Gemini",
+          "Vertex"
+        ],
         "vendor": "Google",
         "usp": "Gemini bundled into Workspace and Google Cloud, with long context and multimodal input.",
         "wins": "Workspace shops, multimodal work on video and documents, and price-sensitive volume.",
@@ -117,6 +139,13 @@
       {
         "id": "mistral",
         "name": "Mistral",
+        "tagline": "European, and yours to host",
+        "value": "Sovereign models the customer hosts, proven on their own test set.",
+        "rival": "openai",
+        "products": [
+          "Mistral",
+          "Le Chat"
+        ],
         "vendor": "Mistral AI",
         "usp": "European frontier lab: open and commercial models you can run on your own servers.",
         "wins": "EU banks, public sector and industrials that need sovereignty and self-hosted deployment.",
@@ -145,6 +174,14 @@
       {
         "id": "cohere",
         "name": "Cohere",
+        "tagline": "Private AI, inside the walls",
+        "value": "Models and retrieval inside the estate, where the data must stay.",
+        "rival": "mistral",
+        "products": [
+          "Cohere",
+          "North",
+          "Command"
+        ],
         "vendor": "Cohere",
         "usp": "Private-deployment specialist: North agents and Command models inside the customer's walls.",
         "wins": "Regulated firms and governments that need models on their own hardware.",
@@ -203,6 +240,14 @@
       {
         "id": "aws",
         "name": "AWS",
+        "tagline": "Burn the commit you have",
+        "value": "Route AI spend into the AWS commit, with Bedrock choice and Trainium.",
+        "rival": "azure",
+        "products": [
+          "Bedrock",
+          "Trainium",
+          "EDP"
+        ],
         "vendor": "AWS",
         "usp": "Bedrock with model choice, plus Trainium for cheaper training and inference at scale.",
         "wins": "Existing AWS estates with large commits, regulated workloads and multi-model buyers.",
@@ -230,6 +275,14 @@
       {
         "id": "azure",
         "name": "Microsoft Azure",
+        "tagline": "The Microsoft estate",
+        "value": "OpenAI and Claude inside the Microsoft agreement they renew anyway.",
+        "rival": "aws",
+        "products": [
+          "Foundry",
+          "Entra",
+          "Purview"
+        ],
         "vendor": "Microsoft",
         "usp": "OpenAI's API models with Microsoft's enterprise contract, identity and compliance around them.",
         "wins": "Microsoft 365 shops, regulated firms already on Azure, and OpenAI-first buyers.",
@@ -257,6 +310,14 @@
       {
         "id": "google_cloud",
         "name": "Google Cloud",
+        "tagline": "Price-performance on TPUs",
+        "value": "Lower unit cost on TPUs, with data staying in BigQuery.",
+        "rival": "aws",
+        "products": [
+          "TPU",
+          "BigQuery",
+          "Vertex"
+        ],
         "vendor": "Google Cloud",
         "usp": "TPUs and Gemini, plus Claude on Vertex AI: cost and choice in one cloud.",
         "wins": "Cost-sensitive training and inference, data on BigQuery, and Gemini-first buyers.",
@@ -284,6 +345,12 @@
       {
         "id": "coreweave",
         "name": "CoreWeave",
+        "tagline": "The newest GPUs, sooner",
+        "value": "Newest NVIDIA capacity live in weeks, without hyperscaler overhead.",
+        "rival": "aws",
+        "products": [
+          "CoreWeave"
+        ],
         "vendor": "CoreWeave",
         "usp": "AI-native GPU cloud, often first to ship NVIDIA's newest systems at scale.",
         "wins": "AI labs and heavy training or inference buyers who want the newest GPUs fast.",
@@ -311,6 +378,14 @@
       {
         "id": "nvidia",
         "name": "NVIDIA",
+        "tagline": "The standard everywhere",
+        "value": "CUDA and AI Enterprise keep models portable across clouds and on-prem.",
+        "rival": "aws",
+        "products": [
+          "CUDA",
+          "NIM",
+          "DGX"
+        ],
         "vendor": "NVIDIA",
         "usp": "The CUDA standard, plus AI Enterprise software and NIM microservices on any cloud.",
         "wins": "On-prem AI factories, sovereign builds and buyers standardising software across clouds.",
@@ -340,6 +415,13 @@
       {
         "id": "snowflake",
         "name": "Snowflake",
+        "tagline": "AI where governed data lives",
+        "value": "Analysts build AI in SQL on governed data that never moves.",
+        "rival": "databricks",
+        "products": [
+          "Cortex",
+          "Snowflake"
+        ],
         "vendor": "Snowflake",
         "usp": "AI on governed data in place: Cortex runs models where the data already lives.",
         "wins": "SQL-first analytics teams, governed business data and buyers wary of moving data.",
@@ -367,6 +449,14 @@
       {
         "id": "databricks",
         "name": "Databricks",
+        "tagline": "Open lakehouse for AI",
+        "value": "One open platform for data, ML and agents, with an exit door.",
+        "rival": "snowflake",
+        "products": [
+          "Unity Catalog",
+          "Agent Bricks",
+          "Databricks"
+        ],
         "vendor": "Databricks",
         "usp": "The lakehouse for data and AI: open formats, Unity Catalog and Agent Bricks.",
         "wins": "Engineering-heavy teams, ML and unstructured data, and buyers who want open formats.",
@@ -403,6 +493,14 @@
       {
         "id": "palantir",
         "name": "Palantir",
+        "tagline": "Live operations in days",
+        "value": "A live use case on their own data in days, then operations.",
+        "rival": "databricks",
+        "products": [
+          "Foundry",
+          "AIP",
+          "Ontology"
+        ],
         "vendor": "Palantir",
         "usp": "Ontology plus forward deployed engineers: AI that runs live operations, not dashboards.",
         "wins": "Complex operations, government and firms that want a working use case in days.",
@@ -429,6 +527,12 @@
       {
         "id": "pinecone",
         "name": "Pinecone",
+        "tagline": "Retrieval at scale",
+        "value": "Fast, accurate retrieval as data grows, without running infrastructure.",
+        "rival": "native_vector",
+        "products": [
+          "Pinecone"
+        ],
         "vendor": "Pinecone",
         "usp": "Purpose-built serverless vector database: fast retrieval at scale without running infrastructure.",
         "wins": "AI product teams needing low-latency retrieval over large, changing datasets.",
@@ -467,6 +571,14 @@
       {
         "id": "langchain",
         "name": "LangChain",
+        "tagline": "Prototype to production",
+        "value": "Take the framework developers already use into traced, evaluated production.",
+        "rival": "in_house",
+        "products": [
+          "LangSmith",
+          "LangGraph",
+          "LangChain"
+        ],
         "vendor": "LangChain",
         "usp": "The open-source agent framework developers start with, plus LangSmith to trace and evaluate.",
         "wins": "Teams building custom agents who want framework and observability from one vendor.",
@@ -494,6 +606,13 @@
       {
         "id": "arize",
         "name": "Arize",
+        "tagline": "Neutral, production-proven",
+        "value": "Monitor any framework or model on open standards, at production volume.",
+        "rival": "langchain",
+        "products": [
+          "Phoenix",
+          "Arize AX"
+        ],
         "vendor": "Arize",
         "usp": "Open-source Phoenix plus Arize AX, built on OpenTelemetry for any framework.",
         "wins": "Teams with ML monitoring heritage, mixed frameworks and high-volume production agents.",
@@ -521,6 +640,12 @@
       {
         "id": "braintrust",
         "name": "Braintrust",
+        "tagline": "Ship on evals",
+        "value": "Score every prompt and model change before customers see it.",
+        "rival": "arize",
+        "products": [
+          "Braintrust"
+        ],
         "vendor": "Braintrust",
         "usp": "Evals-first platform: test every prompt and model change before it ships.",
         "wins": "AI product teams shipping fast who gate releases on evals.",
@@ -548,6 +673,13 @@
       {
         "id": "mulesoft",
         "name": "MuleSoft Agent Fabric",
+        "tagline": "Control agent sprawl",
+        "value": "One registry and policy layer for every agent, over governed APIs.",
+        "rival": "in_house",
+        "products": [
+          "MuleSoft",
+          "Agentforce"
+        ],
         "vendor": "MuleSoft",
         "usp": "Discover, govern and orchestrate every agent, from any vendor, across the enterprise.",
         "wins": "Large enterprises with agent sprawl, existing MuleSoft APIs and Salesforce estates.",
@@ -586,6 +718,13 @@
       {
         "id": "cognition",
         "name": "Cognition",
+        "tagline": "Delegate the backlog",
+        "value": "Hand Devin the backlog and count tickets closed and months saved.",
+        "rival": "copilot",
+        "products": [
+          "Devin",
+          "Windsurf"
+        ],
         "vendor": "Cognition",
         "usp": "Devin, the autonomous engineer, plus the Windsurf IDE for hands-on coding.",
         "wins": "Large migrations, modernisation backlogs and banks delegating whole tickets to an agent.",
@@ -612,6 +751,12 @@
       {
         "id": "factory",
         "name": "Factory AI",
+        "tagline": "Agents without lock-in",
+        "value": "Droids in the tools, models and cloud security already approved.",
+        "rival": "cognition",
+        "products": [
+          "Droids"
+        ],
         "vendor": "Factory AI",
         "usp": "Droids in any IDE, CLI or CI, on any model, deployed your way.",
         "wins": "Enterprises needing model choice, deployment flexibility and agents across the development lifecycle.",
@@ -638,6 +783,12 @@
       {
         "id": "wonderful",
         "name": "Wonderful",
+        "tagline": "The outcome, run locally",
+        "value": "A live customer agent in weeks, run with a local team.",
+        "rival": "sierra",
+        "products": [
+          "Wonderful"
+        ],
         "vendor": "Wonderful",
         "usp": "Customer-facing agents deployed with embedded local teams, in the customer's language.",
         "wins": "Contact centres outside the US, multilingual service and regulated retail banks.",
@@ -657,7 +808,90 @@
         ],
         "counters": {
           "outsourcers": "BPOs bill per seat-hour. Price against cost per call and show a live agent in weeks, as Banco Caja Social did.",
-          "ccaas": "Suite add-ons ship software and leave delivery to the customer. Wonderful brings the team that gets the agent live and keeps improving it."
+          "ccaas": "Suite add-ons ship software and leave delivery to the customer. Wonderful brings the team that gets the agent live and keeps improving it.",
+          "sierra": "Sierra sells a self-serve brand agent. Win where language and local delivery decide it: a team on the ground, live in weeks."
+        }
+      },
+      {
+        "id": "sierra",
+        "name": "Sierra",
+        "tagline": "Pay for resolutions",
+        "value": "A branded customer agent paid only for completed outcomes.",
+        "rival": "wonderful",
+        "products": [
+          "Sierra"
+        ],
+        "vendor": "Sierra",
+        "usp": "Branded customer agents, paid only when a conversation reaches its outcome.",
+        "wins": "Consumer brands that want their own agent voice and pay-for-results terms.",
+        "exposed": "Outcome pricing needs agreed definitions; disputes start where resolved is vague.",
+        "narrative": "Sell aligned incentives: the customer pays for resolved conversations, saved memberships and completed purchases, never for an agent that fails.",
+        "ask": "When a customer calls back next day, does that count as resolved or billed again?",
+        "facts": [
+          {
+            "text": "Sierra gets paid only when its agent completes a task.",
+            "date": "2024-12-10",
+            "source": {
+              "name": "Sierra",
+              "url": "https://sierra.ai/blog/outcome-based-pricing-for-ai-agents"
+            },
+            "checked": "2026-11-30"
+          },
+          {
+            "text": "Sierra reached $100 million ARR in under two years.",
+            "date": "2025-11-21",
+            "source": {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/?p=3070105"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "wonderful": "Wonderful runs the agent for you. Offer ownership instead: the brand controls its agent, and pays only for outcomes it agreed up front.",
+          "ccaas": "The suite adds agents as a feature. Price against outcomes the queue never delivered, and keep routing where it already runs.",
+          "outsourcers": "The BPO bills by seat or hour. Put the same contacts on a price per resolution and let the invoice show the difference."
+        }
+      },
+      {
+        "id": "harvey",
+        "name": "Harvey",
+        "tagline": "Legal AI built with lawyers",
+        "value": "Partner-grade research, drafting and review on the firm's own matters.",
+        "rival": "legal_incumbents",
+        "products": [
+          "Harvey",
+          "Vault"
+        ],
+        "vendor": "Harvey",
+        "usp": "Legal AI for research, drafting and review, built with elite law firms.",
+        "wins": "Large firms rolling out AI firmwide, and in-house teams handling high-volume contracts.",
+        "exposed": "Premium price per seat; partners paid by the hour question saving hours.",
+        "narrative": "Sell capacity and margin: partner-grade drafts in minutes, so the firm takes more matters at fixed fees without adding associates.",
+        "ask": "Which practice group will prove the quality first, and who signs off its output?",
+        "facts": [
+          {
+            "text": "Harvey reached $100m ARR, with 42% of AmLaw 100 firms as customers.",
+            "date": "2025-08-04",
+            "source": {
+              "name": "Artificial Lawyer",
+              "url": "https://www.artificiallawyer.com/2025/08/04/harvey-reaches-100m-arr-42-of-amlaw-100/"
+            },
+            "checked": "2026-11-30"
+          },
+          {
+            "text": "Latham & Watkins signed a firmwide Harvey licence for 3,600+ attorneys.",
+            "date": "2025-08-11",
+            "source": {
+              "name": "Harvey",
+              "url": "https://www.harvey.ai/blog/harvey-announces-firmwide-ai-deployment-for-latham-and-watkins"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "legal_incumbents": "The research vendor bundles AI into its database. Sell the workflow beyond lookups: drafting and review on the firm's own documents and precedents.",
+          "outsourcers": "Legal process outsourcers bill per document reviewed. Keep the review in house, faster, with the firm's own lawyers signing off."
         }
       },
       {
@@ -695,6 +929,15 @@
         "wins": "Buyers who want one vendor for routing, workforce tools and AI.",
         "exposed": "Agents are one feature in a large suite; language depth and delivery vary.",
         "ask": "Who on your team configures, tests and tunes the suite's agent after launch?",
+        "facts": []
+      },
+      {
+        "id": "legal_incumbents",
+        "name": "Legal research AI",
+        "usp": "Thomson Reuters and LexisNexis add AI assistants to research databases firms already license.",
+        "wins": "Firms that want AI inside the research subscription they already pay for.",
+        "exposed": "Strongest on their own content; weaker on drafting from the firm's documents.",
+        "ask": "Beyond searching your database, what drafting or review has it done on our documents?",
         "facts": []
       }
     ]

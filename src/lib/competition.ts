@@ -31,6 +31,14 @@ export const playerSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9_]+$/),
     name: z.string().min(1),
+    /** Seats only: five words or fewer, shown under the name when the learner picks the company they sell for. */
+    tagline: z.string().optional(),
+    /** Seats only: the explicit value proposition the journey optimises for (12 words), shown once the company is picked. */
+    value: z.string().optional(),
+    /** Seats only: the rival the buyer raises most often, keyed by rival id. Must have a counter. */
+    rival: z.string().optional(),
+    /** Seats only: product names a buyer would say ("ChatGPT", "Bedrock"), so gates can tell which company a line names. */
+    products: z.array(z.string().min(1)).optional(),
     /** The vendor name used in field_signals.json, so the newest customer proof can show beside the player. */
     vendor: z.string().optional(),
     /** Their unique selling proposition, one line. */
@@ -74,6 +82,21 @@ export function seatsFor(competition: Competition, clusterId: ClusterId): Player
   return layerPlayers(competition, clusterId).filter((player) => player.narrative && player.counters);
 }
 
+/** A seat by id in a layer, if it is one. */
+export function seatById(competition: Competition, clusterId: ClusterId, seatId?: string): Player | undefined {
+  return seatId ? seatsFor(competition, clusterId).find((seat) => seat.id === seatId) : undefined;
+}
+
+/** The field-signal vendor name of the learner's company, so its own proof can lead. */
+export function seatVendor(clusterId: ClusterId, seatId?: string, competition: Competition = loadCompetition()): string | undefined {
+  return seatById(competition, clusterId, seatId)?.vendor;
+}
+
+/** A player by id in a layer. */
+export function playerById(competition: Competition, clusterId: ClusterId, id?: string): Player | undefined {
+  return id ? layerPlayers(competition, clusterId).find((player) => player.id === id) : undefined;
+}
+
 /** The seat to show: the learner's pick if it is still a seat, else the first. */
 export function pickSeat(competition: Competition, clusterId: ClusterId, saved?: string): Player | undefined {
   const seats = seatsFor(competition, clusterId);
@@ -94,6 +117,15 @@ export function latestProof(clusterId: ClusterId, player: Player, verticalId?: V
   return signals
     .filter((signal) => signal.cluster === clusterId && signal.vendor === player.vendor)
     .sort((a, b) => Number(b.vertical === verticalId) - Number(a.vertical === verticalId) || newestFirst(a, b))[0];
+}
+
+/** Up to `count` of a player's newest field signals in its layer, the learner's vertical first. */
+export function latestProofs(clusterId: ClusterId, player: Player, verticalId?: VerticalId, count = 3, signals: FieldSignal[] = loadFieldSignals().signals): FieldSignal[] {
+  if (!player.vendor) return [];
+  return signals
+    .filter((signal) => signal.cluster === clusterId && signal.vendor === player.vendor)
+    .sort((a, b) => Number(b.vertical === verticalId) - Number(a.vertical === verticalId) || newestFirst(a, b))
+    .slice(0, count);
 }
 
 export interface StaleFact {
