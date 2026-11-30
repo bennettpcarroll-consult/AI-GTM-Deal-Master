@@ -6,7 +6,9 @@ Learners choose an AI value-chain cluster and a customer vertical, learn the mar
 
 ## Try it in a browser
 
-Every merge to `main` publishes a QA build to GitHub Pages: https://bennettpcarroll-consult.github.io/AI-GTM-Deal-Master/
+Live site: https://dealmaster.tech (Vercel, deployed from `main`; `vercel.json` holds the build and the www redirect).
+
+Every merge to `main` also publishes a QA build to GitHub Pages: https://bennettpcarroll-consult.github.io/AI-GTM-Deal-Master/
 
 Progress is saved in your browser. To start over, use Settings, then Clear data, or open a private window.
 
