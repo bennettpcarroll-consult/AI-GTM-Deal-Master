@@ -43,14 +43,15 @@
     background-size: 26px 26px;
     mask-image: radial-gradient(ellipse 80% 70% at 35% 45%, #000 30%, transparent 85%);
   }
-  .hero { @apply font-display text-[56px] font-extrabold leading-[0.92] tracking-[-0.05em] sm:text-[92px] lg:whitespace-nowrap lg:text-[min(7.4vw,124px)]; }
+  .marque { @apply font-display text-[56px] font-extrabold leading-[0.9] tracking-[-0.055em] sm:text-[104px] lg:whitespace-nowrap lg:text-[min(10vw,152px)]; }
+  .marque-sub { @apply font-display text-[30px] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-[44px] lg:text-[56px]; }
   .mark { @apply pointer-events-none absolute overflow-visible; fill: none; }
   .mark path { stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .mark-circle path { stroke-width: 2.2; }
   .mark .dash { stroke-dasharray: 6 8; stroke-width: 2; opacity: 0.45; }
   .mark .tip { stroke-width: 2; opacity: 0.45; }
-  .mark-circle { @apply left-[-8%] top-[-14%] h-[128%] w-[116%]; }
-  .mark-arrow { @apply hidden lg:block left-[calc(100%+8px)] top-[-100px] h-[120px] w-[120px]; }
+  .mark-circle { @apply left-[-10%] top-[-20%] h-[140%] w-[120%]; }
+  .mark-arrow { @apply hidden lg:block left-[-68px] top-[-76px] h-[130px] w-[72px]; }
   .mark-line { @apply hidden lg:block left-0 top-0 h-6 w-full; }
   .why { @apply grid gap-6 border-t border-rule pt-6 lg:grid-cols-3 lg:gap-12 lg:border-t-0 lg:pt-12; }
   .why li { @apply relative flex flex-col gap-2; }
