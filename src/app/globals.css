@@ -50,7 +50,7 @@
   .mark .dash { stroke-dasharray: 6 8; stroke-width: 2; opacity: 0.45; }
   .mark .tip { stroke-width: 2; opacity: 0.45; }
   .mark-circle { @apply left-[-9%] top-[-10%] h-[124%] w-[118%]; }
-  .mark-arrow { @apply hidden lg:block left-[-132px] top-[-30px] h-[60px] w-[120px]; }
+  .mark-arrow { @apply hidden lg:block left-[calc(100%+8px)] top-[-96px] h-[120px] w-[300px]; }
   .mark-line { @apply hidden lg:block left-0 top-0 h-6 w-full; }
   .why { @apply grid gap-6 border-t border-rule pt-6 lg:grid-cols-3 lg:gap-12 lg:border-t-0 lg:pt-12; }
   .why li { @apply relative flex flex-col gap-2; }

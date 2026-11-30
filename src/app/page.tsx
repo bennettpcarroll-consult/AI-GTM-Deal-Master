@@ -8,8 +8,8 @@ import { useAppState } from '@/lib/use-app-state';
 /** Why train: the stakes for the seller, not the mechanics of the shift. */
 const WHY = [
   ['Stay relevant', 'Before evolution makes your skills redundant.'],
-  ['Level up', 'Master how AI gets bought.'],
-  ['Land the dream seat', 'At companies defining the new future.']
+  ['Level up', 'Master how AI gets bought across the whole stack.'],
+  ['Land your dream seat', 'At companies defining the new future.']
 ] as const;
 
 /** The brand gradient, shared by every hand-drawn mark. */
@@ -39,7 +39,7 @@ export default function FrontDoor() {
     <main className="board relative isolate mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-6 pb-10 pt-8 sm:px-10 lg:px-16">
       <span className="t-brand">Deal Master</span>
 
-      <section className="flex flex-1 flex-col justify-center gap-8 py-14 sm:gap-10 lg:py-20">
+      <section className="flex flex-1 flex-col justify-center gap-8 py-14 sm:gap-10 lg:gap-24 lg:py-20">
         <h1 className="hero">
           Own GTM
           <br />
@@ -59,13 +59,12 @@ export default function FrontDoor() {
           </span>
         </h1>
 
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
-          <p className="t-heading">Enterprise selling has changed.</p>
-          <div className="relative">
-            <svg className="mark mark-arrow" viewBox="0 0 120 60" aria-hidden="true">
+        <div className="flex">
+          <div className="relative w-full sm:w-auto">
+            <svg className="mark mark-arrow" viewBox="0 0 300 120" aria-hidden="true">
               <Ink id="ink-arrow" />
-              <path pathLength={1} stroke="url(#ink-arrow)" d="M6 10 C40 2 84 8 104 40" />
-              <path pathLength={1} stroke="url(#ink-arrow)" className="head" d="M88 34 L105 44 L110 24" />
+              <path pathLength={1} stroke="url(#ink-arrow)" d="M292 4 C286 74 160 102 16 96" />
+              <path pathLength={1} stroke="url(#ink-arrow)" className="head" d="M36 82 L14 96 L36 110" />
             </svg>
             <Link
               href={returning ? '/path' : '/start'}
