@@ -1,0 +1,39 @@
+name: Live site check
+
+# Checks https://dealmaster.tech after each merge: HTTPS, deep links, the www
+# redirect and that the deployed build matches the commit on main.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for the Vercel deploy of this commit
+        run: |
+          for i in $(seq 1 30); do
+            id=$(curl -fsS "https://dealmaster.tech/version.json?t=$(date +%s)" | sed -n 's/.*"id": *"\([^"]*\)".*/\1/p' || true)
+            echo "live build: ${id:-none}"
+            [ "$id" = "$GITHUB_SHA" ] && exit 0
+            sleep 20
+          done
+          echo "::error::dealmaster.tech is not serving $GITHUB_SHA after 10 minutes"; exit 1
+      - name: Deep links, HTTPS and redirects
+        run: |
+          fail=0
+          check() { got=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$1"); echo "$1 -> $got"; case "$got" in $2) ;; *) echo "::error::$1 expected $2"; fail=1;; esac; }
+          check https://dealmaster.tech/ '200*'
+          check https://dealmaster.tech/start/ '200*'
+          check https://dealmaster.tech/path/ '200*'
+          check https://dealmaster.tech/room/1/drill-1/ '200*'
+          check https://dealmaster.tech/robots.txt '200*'
+          check https://dealmaster.tech/sitemap.xml '200*'
+          check https://www.dealmaster.tech/start/ '30[178] https://dealmaster.tech/start/'
+          check http://dealmaster.tech/ '30[178] https://dealmaster.tech/'
+          curl -fsS https://dealmaster.tech/ | grep -q 'rel="canonical" href="https://dealmaster.tech/"' || { echo "::error::canonical missing"; fail=1; }
+          exit $fail
