@@ -94,6 +94,8 @@ export interface AppState {
   engagement?: Engagement;
   /** Clusters whose market lesson the learner has finished. */
   lessonsDone?: ClusterId[];
+  /** Clusters whose market lesson the learner skipped. The path moves on, and the briefing stays open to play later. */
+  lessonsSkipped?: ClusterId[];
   /** Pillar concept cards finished, as "<trajectoryId>:<tier>". */
   conceptsDone?: string[];
   /** Missed moves waiting for spaced retrieval. */
@@ -189,13 +191,34 @@ export function recordSession(state: AppState, trajectoryIdToUpdate: string, rec
   };
 }
 
+/**
+ * Resets one path to a fresh start: sessions, drills, pillars, the final review, its concept cards
+ * and its missed moves. The market briefing is shared by every path in a market, so it resets only
+ * when no other path sells into that market.
+ */
 export function resetTrajectory(state: AppState, trajectoryIdToReset: string): AppState {
+  const target = state.trajectories.find((trajectory) => trajectory.id === trajectoryIdToReset);
+  if (!target) return state;
+  const sharedCluster = state.trajectories.some((trajectory) => trajectory.id !== target.id && trajectory.clusterId === target.clusterId);
+  const dropCluster = (list?: ClusterId[]) => (list && !sharedCluster ? list.filter((id) => id !== target.clusterId) : list);
   return {
     ...state,
-    trajectories: state.trajectories.map((trajectory) =>
-      trajectory.id === trajectoryIdToReset ? { ...trajectory, sessions: [], drills: {}, boss: {} } : trajectory
-    )
+    lessonsDone: dropCluster(state.lessonsDone),
+    lessonsSkipped: dropCluster(state.lessonsSkipped),
+    conceptsDone: state.conceptsDone?.filter((key) => !key.startsWith(`${target.id}:`)),
+    sharpen: state.sharpen?.filter((item) => item.trajectoryId !== target.id),
+    trajectories: state.trajectories.map((trajectory) => {
+      if (trajectory.id !== target.id) return trajectory;
+      const { finalReview: _finalReview, ...rest } = trajectory;
+      return { ...rest, sessions: [], drills: {}, boss: {} };
+    })
   };
+}
+
+/** Skips the market briefing for a market: the path moves on to the next step, and the briefing stays open. */
+export function skipBriefing(state: AppState, clusterId: ClusterId): AppState {
+  if ((state.lessonsDone ?? []).includes(clusterId) || (state.lessonsSkipped ?? []).includes(clusterId)) return state;
+  return { ...state, lessonsSkipped: [...(state.lessonsSkipped ?? []), clusterId] };
 }
 
 export function drillsPassed(trajectory: Trajectory, tier: Tier): number {

@@ -97,14 +97,33 @@ export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Tra
         : [];
     return { tier, pillar, nodes: [...briefing, ...concept, ...drills, recap, ...review] };
   });
-  const current = pillars.flatMap(({ nodes }) => nodes).find((node) => node.state === 'open');
-  if (current) current.state = 'current';
+  // One step is up next: the first open step after the furthest step done, so a skipped briefing or
+  // an earlier step left behind never pulls the learner back. Steps after it stay locked until they
+  // are reached, so the order is taught, not implied. Reviewer mode keeps everything open.
+  const nodes = pillars.flatMap((pillar) => pillar.nodes);
+  const briefingSkipped = !briefingDone && (state.lessonsSkipped ?? []).includes(trajectory.clusterId);
+  const lastDone = nodes.map((node) => node.state).lastIndexOf('done');
+  const candidates = nodes.filter((node, index) => node.state === 'open' && !(briefingSkipped && node.key === 'briefing'));
+  const current = candidates.find((node) => nodes.indexOf(node) > lastDone) ?? candidates[0];
+  if (current) {
+    current.state = 'current';
+    if (!state.reviewer) {
+      for (const node of nodes.slice(nodes.indexOf(current) + 1)) if (node.state === 'open') node.state = 'locked';
+    }
+  }
   return pillars;
 }
 
 /** The step the learner plays next: the one current node, if the course is not finished. */
 export function nextStep(pillars: PillarPath[]): PathNode | undefined {
   return pillars.flatMap(({ nodes }) => nodes).find((node) => node.state === 'current');
+}
+
+/** Where to send the learner next: the current step's screen, or the path when the course is done. */
+export function nextHref(curriculum: Curriculum, state: AppState): string {
+  const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
+  if (!trajectory) return '/start';
+  return nextStep(pathFor(curriculum, state, trajectory))?.href ?? '/path';
 }
 
 /**

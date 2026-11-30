@@ -67,7 +67,8 @@ export function RecapPage() {
   const nextPillar = last ? null : arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, nextTier);
   const nextRubric = last ? null : curriculum.rubrics[nextTier];
   // Start means start: an authored pillar opens on its big idea, so the learner does not land on the path and tap again.
-  const nextHref = last ? '/review' : nextPillar ? `/concept/${nextTier}` : '/path';
+  // A pillar without one opens straight on its first drill.
+  const nextHref = last ? '/review' : nextPillar ? `/concept/${nextTier}` : `/room/${nextTier}/drill-1`;
 
   return (
     <FocusScreen

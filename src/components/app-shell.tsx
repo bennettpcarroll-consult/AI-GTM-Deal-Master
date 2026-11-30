@@ -43,6 +43,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
     };
   }, [open]);
 
+  const showStreak = engagement.streak > 0 || engagement.lastActiveDay !== null;
   const toggle = (panel: Panel) => setOpen((current) => (current === panel ? null : panel));
 
   return (
@@ -67,6 +68,8 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
             <span className="px-1 t-brand">Deal Master</span>
           )}
           <div className="flex shrink-0 items-center gap-1">
+            {/* Empty status reads as failure, so the streak shows once the learner has practised and the forecast from the first verified signal. */}
+            {showStreak && (
             <button
               type="button"
               onClick={() => toggle('streak')}
@@ -79,7 +82,8 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
               <Flame className="h-[18px] w-[18px]" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
               {engagement.streak}
             </button>
-            {forecast && (
+            )}
+            {forecast && forecast.verified > 0 && (
               <button
                 type="button"
                 onClick={() => toggle('forecast')}

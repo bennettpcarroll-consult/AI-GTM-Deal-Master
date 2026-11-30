@@ -48,6 +48,8 @@ export default function PathPage() {
   }
 
   const allNodes = pathFor(curriculum, state, trajectory);
+  // "Start" only before the first step is played. After that the marker says "Up next".
+  const fresh = !allNodes.some(({ nodes }) => nodes.some((node) => node.state === 'done'));
   return (
     <AppShell state={state} trajectory={trajectory}>
       {/* The path opens straight on the pillars: no daily goal, no optional side quests. Reps live in their own tab. */}
@@ -74,14 +76,20 @@ export default function PathPage() {
                 className="flex flex-col items-center gap-2.5"
                 style={{ transform: `translateX(${OFFSETS[index] ?? '0px'})` }}
               >
-                <PathButton node={node} />
-                <span
-                  className={`max-w-[208px] text-balance text-center t-body leading-snug ${
-                    node.state === 'current' ? 'font-bold text-ink' : node.state === 'locked' ? 'font-semibold text-slate' : 'font-semibold text-charcoal'
-                  }`}
-                >
-                  {node.title}
-                </span>
+                <PathButton node={node} fresh={fresh} />
+                {/* The label is part of the target too: a tap on the name opens the step, like a tap on the node. */}
+                {node.state === 'locked' ? (
+                  <span className="max-w-[208px] text-balance text-center t-body font-semibold leading-snug text-slate">{node.title}</span>
+                ) : (
+                  <Link
+                    href={node.href}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className={`max-w-[208px] text-balance text-center t-body leading-snug ${node.state === 'current' ? 'font-bold text-ink' : 'font-semibold text-charcoal'}`}
+                  >
+                    {node.title}
+                  </Link>
+                )}
               </li>
             ))}
           </ol>
@@ -183,10 +191,10 @@ function CourseSegments({ pillars }: { pillars: PillarPath[] }) {
   );
 }
 
-function PathButton({ node }: { node: PathNode }) {
+function PathButton({ node, fresh }: { node: PathNode; fresh: boolean }) {
   const size = 'h-[72px] w-[72px] rounded-full';
   const kindLabel = { lesson: 'Lesson', concept: 'Concept', drill: 'Drill', recap: 'Recap', review: 'Final review' }[node.kind];
-  const label = `${kindLabel}: ${node.title}, ${node.state === 'current' ? 'start here' : node.state === 'open' ? 'upcoming' : node.state}`;
+  const label = `${kindLabel}: ${node.title}, ${node.state === 'current' ? (fresh ? 'start here' : 'up next') : node.state === 'open' ? 'open' : node.state}`;
   // Every node shows its topic. The state reads from the fill, plus a small badge for done and locked.
   const glyph = <Glyph name={node.glyph} className="h-[30px] w-[30px]" strokeWidth={node.state === 'current' ? 2.25 : 2} />;
 
@@ -213,7 +221,7 @@ function PathButton({ node }: { node: PathNode }) {
     );
   }
   if (node.state === 'open') {
-    // Upcoming: open to play, but neutral. Only the next step wears the action gradient.
+    // Open but not next (a skipped briefing, or every step in reviewer mode): playable, but neutral. Only the next step wears the action gradient.
     return (
       <Link href={node.href} aria-label={label} className={`group block ${size}`}>
         <span className={`grid h-full w-full place-items-center border-[3px] border-rule-strong bg-paper text-slate shadow-[0_5px_0_#e5e7eb] transition group-hover:text-ink group-active:translate-y-[3px] ${size}`}>
@@ -226,7 +234,7 @@ function PathButton({ node }: { node: PathNode }) {
   return (
     <span className="relative flex scroll-mb-28 scroll-mt-20 flex-col items-center" data-current="true">
       <span className="t-label relative mb-3 whitespace-nowrap rounded-full border border-rule-strong bg-paper px-2.5 py-1 text-ink shadow-sm after:absolute after:left-1/2 after:top-full after:-ml-[5px] after:border-x-[5px] after:border-t-[5px] after:border-x-transparent after:border-t-rule-strong">
-        Start
+        {fresh ? 'Start' : 'Up next'}
       </span>
       <Link href={node.href} aria-label={label} className={`group block ${size}`}>
         <span

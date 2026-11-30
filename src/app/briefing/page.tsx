@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
@@ -10,10 +9,15 @@ import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { recordActivity } from '@/lib/engagement';
 import { briefingSignals, loadFieldSignals } from '@/lib/field-signals';
+import { nextHref } from '@/lib/path';
 import { lessonQuizQuestions } from '@/lib/questions';
+import { skipBriefing } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
-/** The market briefing for the active path: four visual cards, then a three-question check. First node on Pillar 01. */
+/**
+ * The market briefing for the active path: four visual cards, then a three-question check. First node on Pillar 01.
+ * Finishing or skipping it goes straight to the next step, not back to the map.
+ */
 export default function BriefingPage() {
   const router = useRouter();
   const { state, update } = useAppState();
@@ -32,11 +36,17 @@ export default function BriefingPage() {
   const progressMax = cards.length + cluster.lesson.quiz.length;
 
   const finish = () => {
-    update((current) =>
+    const next = update((current) =>
       recordActivity({ ...current, lessonsDone: [...new Set([...(current.lessonsDone ?? []), cluster.id])] }, { reps: 1, proofs: 0 })
     );
-    router.push('/path');
+    router.push(nextHref(curriculum, next));
   };
+
+  const skip = () => {
+    const next = update((current) => skipBriefing(current, cluster.id));
+    router.push(nextHref(curriculum, next));
+  };
+  const briefingDone = (state.lessonsDone ?? []).includes(cluster.id);
 
   if (step === 'lesson') {
     const last = card === cards.length - 1;
@@ -48,11 +58,11 @@ export default function BriefingPage() {
             <button type="button" className="btn-lit w-full" onClick={() => (last ? setStep('quiz') : setCard(card + 1))}>
               {last ? 'Check what you learned' : 'Next'} <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
-            {/* Experienced sellers can go straight to the buyer. The briefing stays on the path for later. */}
-            {card === 0 && (
-              <Link href="/room/1/drill-1" className="t-small min-h-[44px] content-center font-semibold text-slate underline-offset-2 hover:text-ink hover:underline">
-                Skip to the buyer room
-              </Link>
+            {/* Experienced sellers can skip on any card. The path moves on, and the briefing stays open to play later. */}
+            {!briefingDone && (
+              <button type="button" onClick={skip} className="t-body min-h-[44px] font-semibold text-slate underline-offset-2 hover:text-ink hover:underline">
+                Skip the briefing
+              </button>
             )}
           </div>
         }
