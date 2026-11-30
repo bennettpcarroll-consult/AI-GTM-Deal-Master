@@ -43,7 +43,7 @@ export default function FrontDoor() {
     <main className="board relative isolate mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-6 pb-10 pt-8 sm:px-10 lg:px-16">
       <section className="flex flex-1 flex-col justify-center gap-10 py-14 lg:gap-20 lg:py-20">
         <hgroup className="flex flex-col gap-4 sm:gap-6">
-          <p className="t-label">For AEs, SEs and sales leaders</p>
+          <p className="t-label">For Sellers and Revenue Leaders</p>
           <h1 className="marque">Deal Master</h1>
           <p className="marque-sub">
             <span className="relative mr-[0.1em] inline-block">
