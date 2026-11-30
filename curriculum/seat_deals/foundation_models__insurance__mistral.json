@@ -73,7 +73,7 @@
     },
     "identify_pain": {
       "speaker": "Head of Underwriting Operations",
-      "setup": "Underwriters read every submission themselves, because no tool has cleared our reinsurers on data location.",
+      "setup": "Underwriters are reading every submission themselves, because no tool has cleared our reinsurers on data location.",
       "partial": "Reading time is the visible problem. The hidden one is a year of pilots stuck in data location reviews.",
       "verbatim": "A third of submissions go unquoted for lack of time, and two pilots died in review over where broker data was processed."
     },
@@ -282,7 +282,7 @@
         "metrics": {
           "speaker": "Chief Underwriting Officer",
           "setup": "The committee trusts the underwriting scorecard. Data location alone will not move them.",
-          "partial": "Hit ratio and loss ratio, on both books. Nobody has linked either to the model.",
+          "partial": "Both books report hit ratio and loss ratio, and the model shows up in neither.",
           "verbatim": "Four more points of hit ratio on each book, and loss ratio no worse, every quarter for a year."
         },
         "economic_buyer": {

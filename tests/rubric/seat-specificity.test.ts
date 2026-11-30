@@ -123,10 +123,11 @@ describe('seat deals: never generic', () => {
     }
   });
 
-  it('forks for real: a company line never equals the path line it replaces', () => {
+  it('forks for real: a company line never equals or lightly rewords a path line', () => {
     for (const seat of seats) {
-      const path = new Set(strings(scenarioFor(curriculum, seat.cluster_id, seat.vertical_id).deal));
-      const same = strings(seat).filter((line) => path.has(line));
+      const path = strings(scenarioFor(curriculum, seat.cluster_id, seat.vertical_id).deal);
+      // A reworded path line would count as the company's own in seats:audit while reading like the generic deal.
+      const same = strings(seat).filter((line) => path.some((other) => other === line || overlap(other, line) >= NEAR_DUPLICATE));
       expect(same, seat.id).toEqual([]);
     }
   });

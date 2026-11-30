@@ -73,7 +73,7 @@
     },
     "identify_pain": {
       "speaker": "Head of Underwriting Operations",
-      "setup": "We pay for Gemini in Workspace, yet underwriters still read every submission by hand.",
+      "setup": "We pay for Gemini in Workspace, yet underwriters are still reading every submission by hand.",
       "partial": "The licences are not the problem. Nobody built it into how submissions arrive, so reading still eats the week.",
       "verbatim": "A third of submissions go unquoted for lack of time, while the Gemini licences we already pay for sit unused."
     },
@@ -92,7 +92,7 @@
   },
   "talk_tracks": {
     "decision_criteria": {
-      "open": "How will you score models on extraction accuracy, weekly use and cost per submission?",
+      "open": "How do you compare extraction accuracy, weekly use and cost per submission?",
       "pin": "Which criterion decides it after extraction: weekly use or price?"
     },
     "identify_pain": {
@@ -242,7 +242,7 @@
         "economic_buyer": {
           "speaker": "Head of AI",
           "setup": "Casualty and marine on Vertex means one enterprise agreement on our Google Cloud bill.",
-          "partial": "Property ran on my budget. Casualty and marine would each want their own Vertex allocation.",
+          "partial": "My budget covered property. For the next two lines, each would want a Vertex allocation of its own.",
           "verbatim": "Each line funds its own Vertex allocation on the Google Cloud bill. The CFO signs the agreement, and I set the limits by line."
         }
       },
@@ -283,7 +283,7 @@
           "speaker": "Chief Underwriting Officer",
           "setup": "The committee trusts the underwriting scorecard. Gemini licence counts will not impress them.",
           "partial": "Hit ratio and loss ratio are the scorecard. Nobody ties either to Gemini.",
-          "verbatim": "Hit ratio up four points with loss ratio flat or better, every quarter for a year, from teams using Gemini weekly."
+          "verbatim": "Hit ratio four points higher, loss ratio level, for a full year of quarters, led by weekly Gemini users."
         },
         "economic_buyer": {
           "speaker": "Chief Underwriting Officer",
@@ -317,7 +317,7 @@
           "speaker": "Head of AI",
           "setup": "Gemini comes in the Workspace bundle, so the committee will ask why we renew a separate Vertex deal for three years, and what happens if weekly use drops.",
           "partial": "Year one is turnaround. By year three it has to be falling Vertex rates and models we adopt without retesting.",
-          "verbatim": "A Vertex rate that falls with list price, and each new Gemini version validated on our test set within sixty days."
+          "verbatim": "Vertex pricing that tracks the list down, and each Gemini release passing our test set within two months."
         }
       },
       "talk_tracks": {

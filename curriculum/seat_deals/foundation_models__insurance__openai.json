@@ -177,7 +177,7 @@
           "speaker": "Head of AI",
           "setup": "Underwriting gets the hours back. My budget pays for the API calls, so seats need a split.",
           "partial": "If underwriting keeps the time, it should fund seats. My cap covers the API platform.",
-          "verbatim": "I fund the API platform and the first tranche. Underwriting funds the seats, and the CFO approves the split."
+          "verbatim": "The API platform stays on my budget. Seats move to underwriting, with the CFO signing off on that division."
         }
       },
       "talk_tracks": {
@@ -194,7 +194,7 @@
           "pin": "How much time do incomplete submissions sit for?"
         },
         "metrics": {
-          "open": "Which number on incomplete submissions would brokers notice move?",
+          "open": "Which number would brokers notice move, drafts aside?",
           "pin": "How much do you need to cut it, from days to hours?"
         },
         "economic_buyer": {
@@ -224,13 +224,13 @@
         "competition": {
           "speaker": "Head of AI",
           "setup": "Now that it works, Google is quoting Gemini at half your token rate inside our cloud marketplace.",
-          "partial": "Half is tempting on volume. My team would also route short submissions to a cheaper model.",
+          "partial": "Half the rate matters at our volume, and my engineers would happily send short submissions somewhere cheaper.",
           "verbatim": "Gemini at half your rate for short submissions, you on the long ones. Prove long documents justify the gap."
         },
         "identify_pain": {
           "speaker": "Head of Underwriting Operations",
           "setup": "ChatGPT workspace analytics show usage flattened after property, and finance wants to know why.",
-          "partial": "Underwriters use it for property schedules but still read loss runs page by page.",
+          "partial": "Property schedules, yes. Loss runs still get read page by page, outside the workspace.",
           "verbatim": "Loss runs hold most of the hours. The analytics show seats paid for and the reading time kept."
         },
         "metrics": {
@@ -282,14 +282,14 @@
         "metrics": {
           "speaker": "Chief Underwriting Officer",
           "setup": "The committee trusts the underwriting scorecard. Seat counts and usage charts will not move them.",
-          "partial": "Hit ratio and loss ratio are on it. Nobody has linked either to the workspace.",
-          "verbatim": "Hit ratio up four points with loss ratio flat or better, every quarter for a year, traced to underwriters in the workspace."
+          "partial": "Hit ratio and loss ratio. Neither one is tied to the workspace today.",
+          "verbatim": "A four-point gain in hit ratio with loss ratio held, every quarter for a year, from underwriters we can trace in the workspace."
         },
         "economic_buyer": {
           "speaker": "Chief Underwriting Officer",
-          "setup": "Five minutes before the executive committee reviews renewing the workspace agreement.",
+          "setup": "Renewing the workspace agreement is the next item for the executive committee.",
           "partial": "They want underwriting results tied to the renewal, not seat price.",
-          "verbatim": "I sponsor it. The CFO approves the renewal at the executive committee only if hit ratio is in the business case."
+          "verbatim": "I sponsor it. The CFO signs the renewal only if hit ratio sits in the business case."
         }
       },
       "talk_tracks": {
@@ -307,7 +307,7 @@
         },
         "economic_buyer": {
           "open": "Who will approve renewing the workspace agreement at the executive committee?",
-          "pin": "Whose budget does this come from if underwriting results carry the renewal?"
+          "pin": "Whose budget does this come from, if the renewal is tied to underwriting results?"
         }
       }
     },

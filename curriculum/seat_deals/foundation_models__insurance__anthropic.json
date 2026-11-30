@@ -113,7 +113,7 @@
       "strong": "Insurers like yours lose most extraction errors on the longest submissions, past page one hundred. That is where models differ."
     },
     "value_messaging": {
-      "strong": "Today, six days to quote a long submission. After, two, bought through your AWS commit, proven at an insurer your size."
+      "strong": "Long submissions quoted in two days instead of six, paid from the AWS commit you already hold, as at an insurer your size."
     },
     "answer_first": {
       "strong": "My recommendation: start with your longest submissions, bought through Bedrock under the AWS commit. Three reasons."
@@ -177,13 +177,13 @@
           "speaker": "Head of AI",
           "setup": "Underwriting gets the hours back, while the Bedrock spend draws down my share of the AWS commitment.",
           "partial": "If underwriting keeps the time, it should carry part of the spend. My share covers the platform.",
-          "verbatim": "My share funds the platform and the first tranche. Underwriting funds usage above that from its own line of the AWS commitment, and the CFO approves the split."
+          "verbatim": "My share covers the platform and a first block. Above it, underwriting draws on its own part of the AWS commitment, with the CFO approving."
         }
       },
       "talk_tracks": {
         "decision_criteria": {
           "open": "How do you compare models on long submissions, traceable output and buying through AWS?",
-          "pin": "Between models that pass on traceability, which criterion breaks the tie?"
+          "pin": "If two models both pass on traceability, which criterion decides it?"
         },
         "competition": {
           "open": "What happens if you go with enterprise ChatGPT, or do nothing?",
@@ -207,15 +207,15 @@
       "buyer_reveals": {
         "identify_pain": {
           "speaker": "Head of Underwriting Operations",
-          "setup": "Some here say we can wait, because underwriters still finish the long submissions in the end.",
-          "partial": "In the end is too late. Brokers send their best long risks to carriers that quote faster.",
+          "setup": "A few here would rather wait, since the long submissions do get done eventually.",
+          "partial": "Eventually is too late. The best long risks go to whoever quotes first.",
           "verbatim": "Hit ratio on new business fell from twenty-two to sixteen percent in a year, and the long, complex risks fell fastest."
         }
       },
       "talk_tracks": {
         "identify_pain": {
           "open": "What would it cost you to wait on the long submissions?",
-          "pin": "What happens if you do nothing while the best long risks go to faster carriers?"
+          "pin": "What happens if you do nothing and the best long risks keep going?"
         }
       }
     },
@@ -229,14 +229,14 @@
         },
         "identify_pain": {
           "speaker": "Head of Underwriting Operations",
-          "setup": "Bedrock spend has flattened, and finance is asking why underwriters stopped at property.",
+          "setup": "Finance sees Bedrock spend flat since property and wants to know why underwriters stopped there.",
           "partial": "Property schedules are short. The long loss runs are still read by hand.",
           "verbatim": "Loss runs are the long documents, and they are where the hours are. We pay for Bedrock and keep the reading time."
         },
         "metrics": {
           "speaker": "Chief Underwriting Officer",
           "setup": "I will back more Bedrock spend only if live quotes on long files improve, not the test set.",
-          "partial": "Turnaround came down on property. I want hit ratio on the long, complex risks.",
+          "partial": "Property turnaround fell. The long, complex risks have not moved hit ratio yet.",
           "verbatim": "Twenty percent hit ratio on complex risks again by the end of next half."
         },
         "economic_buyer": {
@@ -252,7 +252,7 @@
           "pin": "What are you comparing us against: an open-weight model, or the cost of hosting it?"
         },
         "identify_pain": {
-          "open": "What does the flattened Bedrock spend cost you?",
+          "open": "What does flat Bedrock spend cost you?",
           "pin": "How much time do long loss runs cost when read by hand?"
         },
         "metrics": {
@@ -260,7 +260,7 @@
           "pin": "How much do you need to improve hit ratio on complex risks?"
         },
         "economic_buyer": {
-          "open": "Who would sign an enterprise agreement through AWS for casualty and marine?",
+          "open": "Who signs for adding casualty and marine through AWS?",
           "pin": "Which budget does this come from if each line has to draw its own share?"
         }
       }
@@ -283,7 +283,7 @@
           "speaker": "Chief Underwriting Officer",
           "setup": "The committee trusts the underwriting scorecard. Model benchmarks will not move them.",
           "partial": "Two lines on it matter, hit ratio and loss ratio, and Claude appears on neither.",
-          "verbatim": "Hit ratio up four points on complex risks with loss ratio flat or better, every quarter for a year."
+          "verbatim": "Four points on hit ratio for complex risks, loss ratio steady, quarter after quarter for a year."
         },
         "economic_buyer": {
           "speaker": "Chief Underwriting Officer",
