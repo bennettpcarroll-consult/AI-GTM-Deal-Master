@@ -7,9 +7,9 @@ import { useAppState } from '@/lib/use-app-state';
 
 /** Why train: the stakes for the seller, not the mechanics of the shift. */
 const WHY = [
-  ['Stay relevant', 'Deals now run on a new AI stack. Don’t be the rep still selling the old one.'],
-  ['Level up', 'Master how AI is really bought: P&L cases, consumption, veto committees.'],
-  ['Land the dream seat', 'Top AI companies hire a handful of sellers. Be the one who stands out.']
+  ['Stay relevant', 'Before AI makes you redundant.'],
+  ['Level up', 'Master how AI gets bought.'],
+  ['Land the dream seat', 'At the AI company you want.']
 ] as const;
 
 /**
@@ -33,7 +33,7 @@ export default function FrontDoor() {
             <span className="text-brand">in the AI era.</span>
           </h1>
           <p className="t-lede max-w-[30ch] font-semibold text-ink">
-            AI is rewriting how every deal is bought. Get fluent, or get left behind.
+            The deal moved to AI. Most sellers didn’t.
           </p>
         </div>
 
