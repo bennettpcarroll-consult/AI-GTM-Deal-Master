@@ -6,7 +6,7 @@ Real, dated, cited customer proof from public announcements. One registry, `curr
 
 - Market briefing, card 1: up to two signals for the learner's layer and vertical, under "Who plays here".
 - Before each drill: one signal. The whole path (briefing plus 12 drills) is planned at once, so no card repeats on a path and vendors rotate.
-- `/signals`: the full list, searchable and filterable by layer and vertical. Linked from the briefing and the Skills page.
+- `/signals`: the full list, searchable and filterable by layer and vertical. Linked from the Competition tab. Competition also shows each player's newest signal.
 
 Never inside the deal room, and never quizzed.
 

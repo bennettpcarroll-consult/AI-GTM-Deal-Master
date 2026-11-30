@@ -1,6 +1,7 @@
 import { buildCurriculum, CurriculumError, pathVertical, type Curriculum } from '../src/lib/curriculum/load';
 import { composeScenario, trajectoryId } from '../src/lib/composer';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../src/lib/curriculum/schema';
+import { loadCompetition, staleFacts } from '../src/lib/competition';
 import { loadFieldSignals, staleSignals } from '../src/lib/field-signals';
 
 function loadOrReport(): Curriculum | null {
@@ -66,6 +67,10 @@ function main(): number {
   const fieldSignals = loadFieldSignals();
   for (const report of staleSignals(fieldSignals, new Date())) problems.push(`field signal ${report.id}: ${report.reason}`);
 
+  // Competition: every cited fact follows the same freshness gate.
+  const competition = loadCompetition();
+  for (const report of staleFacts(competition, new Date())) problems.push(`competition fact ${report.id}: ${report.reason}`);
+
   if (problems.length > 0) {
     console.error(`Curriculum check failed with ${problems.length} problem(s):`);
     for (const problem of problems) console.error(`- ${problem}`);
@@ -76,6 +81,7 @@ function main(): number {
     `Curriculum OK: ${CLUSTER_IDS.length} clusters, ${VERTICAL_IDS.length} verticals, ${Object.keys(curriculum.frameworks).length} frameworks, ${TIERS.length} rubrics.`
   );
   console.log(`Field signals OK: ${fieldSignals.signals.length} cited cards, none stale.`);
+  console.log(`Competition OK: ${Object.values(competition.layers).flat().length} players, none stale.`);
   console.log(`Composed ${scenarios} scenarios across ${trajectories.size} cluster x vertical trajectories.`);
   return 0;
 }

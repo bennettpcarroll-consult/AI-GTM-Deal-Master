@@ -104,6 +104,8 @@ export interface AppState {
   reviewer?: boolean;
   /** Sound and haptic cues in the deal room. On unless the learner turns them off. */
   sound?: boolean;
+  /** The company the learner sells for on the Competition tab, per layer. */
+  seats?: Partial<Record<ClusterId, string>>;
 }
 
 export function drillKey(tier: Tier, drillId: string): string {
@@ -142,6 +144,11 @@ export function addOrActivateTrajectory(
 /** Turns reviewer mode on or off. Progress is untouched either way. */
 export function setReviewer(state: AppState, on: boolean): AppState {
   return Boolean(state.reviewer) === on ? state : { ...state, reviewer: on };
+}
+
+/** Remembers which company the learner sells for in a layer, so Competition opens on that seat. */
+export function setSeat(state: AppState, clusterId: ClusterId, seatId: string): AppState {
+  return state.seats?.[clusterId] === seatId ? state : { ...state, seats: { ...state.seats, [clusterId]: seatId } };
 }
 
 export function setActiveTrajectory(state: AppState, id: string): AppState {

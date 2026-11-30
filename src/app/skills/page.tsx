@@ -1,13 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, ChevronRight, Dumbbell, Lock } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { Glyph } from '@/components/glyph';
 import { LIST_ROW, ListGroup, Loading, MasteryBadge } from '@/components/ui';
 import { FAMILY_COLOR } from '@/lib/brand';
 import { loadCurriculum, scenarioFor } from '@/lib/curriculum/load';
+import { dueSharpen } from '@/lib/sharpen';
 import { masteryMap, whereTaught } from '@/lib/skills';
+import { dayKey } from '@/lib/engagement';
 import { tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
@@ -17,16 +19,14 @@ export default function SkillsPage() {
   if (!state) return <Loading />;
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
   const mastery = masteryMap(curriculum, state, trajectory);
+  // Daily reps sharpen what the room taught, so they open after the first drill. Missed moves due today lead the set.
+  const repsOpen = state.trajectories.some((candidate) => candidate.sessions.length > 0);
+  const due = trajectory ? dueSharpen(state, trajectory.id, dayKey()).length : 0;
   const counts = [4, 3, 2].map((level) => Object.values(mastery).filter((value) => value === level).length);
 
   return (
     <AppShell state={state} trajectory={trajectory}>
-      <div className="flex items-baseline justify-between gap-3">
-        <h1 className="t-title">Skills</h1>
-        <Link href="/signals" className="t-small font-semibold hover:text-ink hover:underline">
-          Field signals
-        </Link>
-      </div>
+      <h1 className="t-title">Skills</h1>
 
       <dl className="mt-5 grid grid-cols-3 gap-2">
         {([4, 3, 2] as const).map((level, index) => (
@@ -38,6 +38,23 @@ export default function SkillsPage() {
           </div>
         ))}
       </dl>
+
+      <div className="mt-5 overflow-hidden rounded-panel border border-hairline bg-paper">
+        {repsOpen ? (
+          <Link href="/reps" className={`${LIST_ROW} hover:bg-deep`}>
+            <Dumbbell className="h-5 w-5 text-value-ink" aria-hidden="true" />
+            <span className="flex-1">Daily reps</span>
+            {due > 0 && <span className="t-small font-semibold tabular-nums text-value-ink">{due} to sharpen</span>}
+            <ChevronRight className="h-4 w-4 text-slate" aria-hidden="true" />
+          </Link>
+        ) : (
+          <div className={`${LIST_ROW} text-slate`} aria-disabled="true">
+            <Dumbbell className="h-5 w-5" aria-hidden="true" />
+            <span className="flex-1">Daily reps</span>
+            <Lock className="h-4 w-4" aria-label="Opens after your first drill" />
+          </div>
+        )}
+      </div>
 
       {curriculum.families.map((family) => {
         const color = FAMILY_COLOR[family.id] ?? '#5e6672';

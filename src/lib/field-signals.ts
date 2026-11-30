@@ -187,7 +187,7 @@ export function wordCount(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
-function monthsBetween(from: string, to: Date): number {
+export function monthsBetween(from: string, to: Date): number {
   const [year, month] = from.split('-').map(Number);
   return (to.getUTCFullYear() - (year ?? 0)) * 12 + (to.getUTCMonth() + 1 - (month ?? 0));
 }

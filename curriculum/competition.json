@@ -1,0 +1,702 @@
+{
+  "recheck_days": 180,
+  "max_age_months": 30,
+  "layers": {
+    "foundation_models": [
+      {
+        "id": "openai",
+        "name": "OpenAI",
+        "vendor": "OpenAI",
+        "usp": "The model staff already use: ChatGPT, Codex and agents under one contract.",
+        "wins": "Company-wide seat rollouts where adoption and brand pull matter more than any benchmark.",
+        "exposed": "Fast release cadence means frequent model retirements and re-validation for regulated teams.",
+        "narrative": "Sell adoption, not tokens: their people already chose ChatGPT. Make it governed, measured and company-wide before shadow accounts set the terms.",
+        "ask": "When OpenAI retires the model you validated, who reruns your evals and pays for it?",
+        "facts": [
+          {
+            "text": "ChatGPT passed 800 million weekly active users in October 2025.",
+            "date": "2025-10-06",
+            "source": {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/"
+            },
+            "checked": "2026-11-30"
+          },
+          {
+            "text": "OpenAI passed one million business customers.",
+            "date": "2025-11",
+            "source": {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/1-million-businesses-putting-ai-to-work/"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "anthropic": "Claude leads on coding agents. Concede that lane, then widen the deal: seats, voice, images and Codex cover every team, not only engineering.",
+          "google": "Gemini rides the Workspace bundle. Ask what adoption looks like when it is free but unused; ChatGPT usage already exists to measure.",
+          "mistral": "Sovereignty is the wedge. Offer data residency and gpt-oss for on-prem workloads, so the frontier model keeps everything else.",
+          "cohere": "Cohere wins private deployment. Split the estate: gpt-oss inside the firewall, frontier models where answer quality decides the outcome.",
+          "open_weights": "OpenAI ships open weights too. Price the serving, evals and upgrades of self-hosting against one contract that covers both."
+        }
+      },
+      {
+        "id": "anthropic",
+        "name": "Anthropic",
+        "vendor": "Anthropic",
+        "usp": "The enterprise and coding favourite, sold through AWS, Google Cloud and Azure.",
+        "wins": "Coding agents, long agentic workflows and buyers who want Claude inside their existing cloud.",
+        "exposed": "Smaller consumer footprint; buyers who want image or video generation look elsewhere.",
+        "narrative": "Sell reliability on real work: the model engineers pick for agents, bought through the cloud commit the customer already has.",
+        "ask": "Beyond engineering, which teams need image, voice or video, and what will they use?",
+        "facts": [
+          {
+            "text": "Menlo Ventures: Anthropic held 32% of enterprise LLM usage, ahead of OpenAI.",
+            "date": "2025-07-31",
+            "source": {
+              "name": "Menlo Ventures",
+              "url": "https://menlovc.com/2025-mid-year-llm-market-update/"
+            },
+            "checked": "2026-11-30"
+          },
+          {
+            "text": "Claude arrives in Microsoft Foundry, alongside Amazon Bedrock and Google Vertex AI.",
+            "date": "2025-11-18",
+            "source": {
+              "name": "Anthropic",
+              "url": "https://www.anthropic.com/news/claude-in-microsoft-foundry"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "openai": "ChatGPT wins the seat count. Win the workload: coding and agent tasks where output quality is measured, then expand from proven return.",
+          "google": "Gemini is cheap inside Google Cloud. Claude runs on Vertex AI too, so the buyer keeps the commit and picks on quality.",
+          "mistral": "Don't fight sovereignty with slides. Route EU data through regional cloud endpoints and compete on task accuracy in a bounded test.",
+          "cohere": "Cohere sells private and cheap to run. Ask which workflow fails today on accuracy; that is where Claude earns its rate.",
+          "open_weights": "Self-hosting looks free until agents fail. Bind the test to a task the buyer measures, with the cost of each error priced in."
+        }
+      },
+      {
+        "id": "google",
+        "name": "Google",
+        "vendor": "Google",
+        "usp": "Gemini bundled into Workspace and Google Cloud, with long context and multimodal input.",
+        "wins": "Workspace shops, multimodal work on video and documents, and price-sensitive volume.",
+        "exposed": "Bundled licences invite shelfware; teams outside Google's stack see less fit.",
+        "narrative": "Sell the platform the buyer already pays for: Gemini in Workspace, agents on Vertex AI, TPUs underneath, one bill and one security review.",
+        "ask": "If Gemini came free with Workspace, what share of those licences are active each week?",
+        "facts": [
+          {
+            "text": "Google launched Gemini Enterprise as one front door for workplace agents.",
+            "date": "2025-10-09",
+            "source": {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2025/10/09/google-ramps-up-its-ai-in-the-workplace-ambitions-with-gemini-enterprise/"
+            },
+            "checked": "2026-11-30"
+          },
+          {
+            "text": "Gemini runs on-premises and air-gapped on Google Distributed Cloud.",
+            "date": "2025-08-27",
+            "source": {
+              "name": "Google Cloud",
+              "url": "https://cloud.google.com/blog/products/ai-machine-learning/run-gemini-and-ai-on-prem-with-google-distributed-cloud"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "openai": "ChatGPT is a second bill and a second security review. Gemini sits inside the Workspace and cloud contracts already signed.",
+          "anthropic": "Claude on Vertex AI still bills through Google Cloud. Keep the commit either way, then show Gemini's price on high-volume work.",
+          "mistral": "Match residency with Google Cloud's EU regions, then win on long video and document workloads at volume.",
+          "cohere": "Cohere's edge is private deployment. Offer Gemini on Google Distributed Cloud for air-gapped sites, then compete on breadth.",
+          "open_weights": "Google ships Gemma open models too. Keep small tasks on Gemma and frontier work on Gemini, with one vendor for both."
+        }
+      },
+      {
+        "id": "mistral",
+        "name": "Mistral",
+        "vendor": "Mistral AI",
+        "usp": "European frontier lab: open and commercial models you can run on your own servers.",
+        "wins": "EU banks, public sector and industrials that need sovereignty and self-hosted deployment.",
+        "exposed": "Smaller ecosystem and fewer US enterprise references than the American labs.",
+        "narrative": "Sell control: European ownership, weights the customer can host, and no dependency on a US provider's terms or region.",
+        "ask": "Which use case fails on today's accuracy bar, and has Mistral been tested on it?",
+        "facts": [
+          {
+            "text": "ASML led Mistral's €1.7B Series C and became its largest shareholder.",
+            "date": "2025-09-09",
+            "source": {
+              "name": "Tom's Hardware",
+              "url": "https://www.tomshardware.com/tech-industry/semiconductors/asml-makes-usd1-5billion-investment-in-mistral-ai-asml-becomes-the-largest-shareholder-for-the-french-ai-start-up"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "openai": "OpenAI's data sits under US jurisdiction by default. Lead with EU ownership and self-hosting, then prove parity on one task.",
+          "anthropic": "Claude reaches Europe through US clouds. Offer weights inside the customer's own data centre, priced per GPU rather than per token.",
+          "google": "Google bundles; Mistral frees. Position against lock-in: portable weights the customer can move between clouds or on-prem.",
+          "cohere": "Both sell private deployment. Win on open weights, European ownership and coding models like Codestral.",
+          "open_weights": "Mistral is open weights with a company behind it: support, fine-tuning and an enterprise contract."
+        }
+      },
+      {
+        "id": "cohere",
+        "name": "Cohere",
+        "vendor": "Cohere",
+        "usp": "Private-deployment specialist: North agents and Command models inside the customer's walls.",
+        "wins": "Regulated firms and governments that need models on their own hardware.",
+        "exposed": "Not a frontier leader on raw benchmarks; smaller developer mindshare.",
+        "narrative": "Sell where the data can't leave: models and agents on two GPUs inside the customer's estate, with retrieval built for their documents.",
+        "ask": "Which workloads truly cannot leave your environment, and which could run on a frontier API?",
+        "facts": [
+          {
+            "text": "Command A runs on as few as two GPUs.",
+            "date": "2025-03-13",
+            "source": {
+              "name": "VentureBeat",
+              "url": "https://venturebeat.com/ai/cohere-targets-global-enterprises-with-new-highly-multilingual-command-a-model-requiring-only-2-gpus"
+            },
+            "checked": "2026-11-30"
+          },
+          {
+            "text": "Cohere launched North, an agent platform deployable in private environments.",
+            "date": "2025-08-06",
+            "source": {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2025/08/06/coheres-new-ai-agent-platform-north-promises-to-keep-enterprise-data-secure/"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "openai": "ChatGPT means data in OpenAI's cloud. Put North behind the firewall and show the security team where every document stays.",
+          "anthropic": "Claude needs a cloud API. Cohere runs on the customer's own GPUs; price the total run cost, not the token rate.",
+          "google": "Google wants the whole stack. Cohere fits any cloud or on-prem, so the buyer avoids a second platform migration.",
+          "mistral": "Mistral sells sovereignty too. Win on retrieval: Embed and Rerank tuned for enterprise search across the customer's documents.",
+          "open_weights": "A raw open model has no agents, connectors or retrieval. North ships all three, ready for the security review."
+        }
+      },
+      {
+        "id": "open_weights",
+        "name": "Open weights",
+        "usp": "Llama, Qwen, DeepSeek and gpt-oss: no licence fee, full control of the weights.",
+        "wins": "High-volume, narrow tasks with in-house ML teams and cheap GPU access.",
+        "exposed": "Hosting, evals, security patching and upgrades all fall on the buyer's team.",
+        "ask": "Who on your team owns serving, evals and upgrades for the self-hosted model next year?",
+        "facts": [
+          {
+            "text": "OpenAI released gpt-oss open-weight models under Apache 2.0.",
+            "date": "2025-08-05",
+            "source": {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/introducing-gpt-oss/"
+            },
+            "checked": "2026-11-30"
+          }
+        ]
+      }
+    ],
+    "compute_infra": [
+      {
+        "id": "aws",
+        "name": "AWS",
+        "vendor": "AWS",
+        "usp": "Bedrock with model choice, plus Trainium for cheaper training and inference at scale.",
+        "wins": "Existing AWS estates with large commits, regulated workloads and multi-model buyers.",
+        "exposed": "OpenAI's API models sit on Azure; Trainium needs porting work.",
+        "narrative": "Sell the commit the buyer already has: burn EDP dollars on Bedrock and Trainium instead of starting a new GPU contract.",
+        "ask": "What did porting to Trainium cost your team, and who owns that work?",
+        "facts": [
+          {
+            "text": "AWS activated Project Rainier, about 500,000 Trainium2 chips, for Anthropic.",
+            "date": "2025-10-29",
+            "source": {
+              "name": "Amazon",
+              "url": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "azure": "Azure's draw is OpenAI. Bedrock carries Claude, Llama, Mistral and OpenAI's open-weight models in the account they already run.",
+          "google_cloud": "TPUs are cheap but Google-only. Show Trainium savings inside the AWS estate, with no data migration or new contract.",
+          "coreweave": "CoreWeave wins raw GPU hours. Win the full workload: data, security, inference and support under one commit.",
+          "nvidia": "NVIDIA wants a direct relationship. Offer the same GPUs on AWS, plus Trainium for cost, inside the existing contract."
+        }
+      },
+      {
+        "id": "azure",
+        "name": "Microsoft Azure",
+        "vendor": "Microsoft",
+        "usp": "OpenAI's API models with Microsoft's enterprise contract, identity and compliance around them.",
+        "wins": "Microsoft 365 shops, regulated firms already on Azure, and OpenAI-first buyers.",
+        "exposed": "Foundry carries Claude too, so model access alone no longer sets Azure apart.",
+        "narrative": "Sell the Microsoft estate: OpenAI and Claude in Foundry, Entra identity and Purview compliance, inside the enterprise agreement they renew anyway.",
+        "ask": "Outside OpenAI models, what in Azure's AI stack would you pick on its own merit?",
+        "facts": [
+          {
+            "text": "Microsoft and OpenAI's new deal keeps OpenAI's API products exclusive to Azure.",
+            "date": "2025-10-28",
+            "source": {
+              "name": "Microsoft",
+              "url": "https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "aws": "AWS lacks OpenAI's API models. If GPT is the standard, it runs on Azure, under the Microsoft agreement already signed.",
+          "google_cloud": "Google sells TPUs and Gemini. Most firms already live in Microsoft 365; Copilot and Foundry share that identity and data.",
+          "coreweave": "CoreWeave sells capacity, not a platform. Azure adds managed models, identity and compliance on the same GPUs.",
+          "nvidia": "Same NVIDIA silicon, delivered as managed services inside the enterprise agreement, without hiring an infrastructure team."
+        }
+      },
+      {
+        "id": "google_cloud",
+        "name": "Google Cloud",
+        "vendor": "Google Cloud",
+        "usp": "TPUs and Gemini, plus Claude on Vertex AI: cost and choice in one cloud.",
+        "wins": "Cost-sensitive training and inference, data on BigQuery, and Gemini-first buyers.",
+        "exposed": "Smaller enterprise footprint than AWS or Azure; TPUs mean Google-specific tooling.",
+        "narrative": "Sell price-performance: TPUs a frontier lab bet on, Gemini and Claude side by side, and BigQuery data with no movement.",
+        "ask": "If you leave TPUs later, what does porting your models back to GPUs cost?",
+        "facts": [
+          {
+            "text": "Anthropic expanded to up to one million Google Cloud TPUs.",
+            "date": "2025-10-23",
+            "source": {
+              "name": "Anthropic",
+              "url": "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "aws": "Rainier proves Trainium for one lab. TPUs serve Anthropic and Gemini at scale, and Vertex AI carries Claude too.",
+          "azure": "Azure's pull is OpenAI. Put Gemini and Claude side by side on Vertex AI and let the buyer's own evals decide.",
+          "coreweave": "CoreWeave rents GPUs. Google brings TPUs, managed models and the data platform, so cost per task falls, not just per hour.",
+          "nvidia": "Offer both: NVIDIA GPUs on Google Cloud for portability, TPUs where the buyer's workload runs cheaper."
+        }
+      },
+      {
+        "id": "coreweave",
+        "name": "CoreWeave",
+        "vendor": "CoreWeave",
+        "usp": "AI-native GPU cloud, often first to ship NVIDIA's newest systems at scale.",
+        "wins": "AI labs and heavy training or inference buyers who want the newest GPUs fast.",
+        "exposed": "Narrow service catalogue and high customer concentration; no broad enterprise platform.",
+        "narrative": "Sell time to capacity: the newest NVIDIA systems, live sooner, tuned for AI, without paying for a hyperscaler's general-purpose overhead.",
+        "ask": "Beyond GPUs, who runs your data, identity and security services next to them?",
+        "facts": [
+          {
+            "text": "CoreWeave became the first cloud to deploy NVIDIA GB300 NVL72.",
+            "date": "2025-07-03",
+            "source": {
+              "name": "CoreWeave",
+              "url": "https://coreweave.com/news/coreweave-becomes-first-cloud-provider-to-deploy-nvidia-gb300-nvl72-platform"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "aws": "AWS is pushing Trainium. If the model is built on CUDA, CoreWeave runs it on the newest NVIDIA systems with no porting.",
+          "azure": "Microsoft itself rents CoreWeave capacity. Sell the same GPUs direct, faster to provision and priced for AI only.",
+          "google_cloud": "TPUs lock the stack to Google. CoreWeave keeps the workload on standard NVIDIA, portable to any cloud later.",
+          "nvidia": "NVIDIA builds the chips; CoreWeave runs them. DGX Cloud Lepton routes developers to partners like CoreWeave anyway."
+        }
+      },
+      {
+        "id": "nvidia",
+        "name": "NVIDIA",
+        "vendor": "NVIDIA",
+        "usp": "The CUDA standard, plus AI Enterprise software and NIM microservices on any cloud.",
+        "wins": "On-prem AI factories, sovereign builds and buyers standardising software across clouds.",
+        "exposed": "Sells through clouds it also competes with; scarce GPUs carry a premium price.",
+        "narrative": "Sell the standard: CUDA runs everywhere, so models, tools and skills stay portable across clouds and the customer's own data centre.",
+        "ask": "If every cloud runs NVIDIA, what does a direct relationship add beyond the hardware?",
+        "facts": [
+          {
+            "text": "NVIDIA launched DGX Cloud Lepton, a marketplace for GPUs across partner clouds.",
+            "date": "2025-05-19",
+            "source": {
+              "name": "NVIDIA",
+              "url": "https://nvidianews.nvidia.com/news/nvidia-announces-dgx-cloud-lepton-to-connect-developers-to-nvidias-global-compute-ecosystem"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "aws": "Trainium means rewriting for Neuron. CUDA keeps every model, library and engineer's skill portable across clouds.",
+          "azure": "Azure resells NVIDIA. AI Enterprise and NIM give one software layer whether the workload runs on Azure, on-prem or both.",
+          "google_cloud": "TPUs are Google-only. Standardise on NVIDIA and the buyer can move between any cloud and its own racks.",
+          "coreweave": "Partner, don't fight: CoreWeave runs NVIDIA. Sell AI Enterprise on top, so software stays the same as capacity moves."
+        }
+      }
+    ],
+    "data_context": [
+      {
+        "id": "snowflake",
+        "name": "Snowflake",
+        "vendor": "Snowflake",
+        "usp": "AI on governed data in place: Cortex runs models where the data already lives.",
+        "wins": "SQL-first analytics teams, governed business data and buyers wary of moving data.",
+        "exposed": "Seen as weaker for ML engineering and unstructured data than Databricks.",
+        "narrative": "Sell governance as speed: models come to the data, security policies carry over, and analysts build AI in the SQL they know.",
+        "ask": "What share of this workload is unstructured data or custom model training?",
+        "facts": [
+          {
+            "text": "Snowflake acquired Crunchy Data to add enterprise Postgres.",
+            "date": "2025-06-02",
+            "source": {
+              "name": "Business Wire",
+              "url": "https://www.businesswire.com/news/home/20250602455530/en/Snowflake-Acquires-Crunchy-Data-to-Bring-Enterprise-Ready-Postgres-Offering-to-the-AI-Data-Cloud"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "databricks": "Databricks needs engineers. Snowflake lets analysts build AI in SQL on governed data, so value lands without a platform team.",
+          "palantir": "Palantir brings an ontology and its own engineers. Snowflake keeps the data model, team and cost in the customer's hands.",
+          "pinecone": "A separate vector database is another copy of the data to secure. Cortex Search runs inside the governed account.",
+          "native_vector": "A database's vector add-on handles search, not AI apps. Cortex adds models, agents and governance on the same data."
+        }
+      },
+      {
+        "id": "databricks",
+        "name": "Databricks",
+        "vendor": "Databricks",
+        "usp": "The lakehouse for data and AI: open formats, Unity Catalog and Agent Bricks.",
+        "wins": "Engineering-heavy teams, ML and unstructured data, and buyers who want open formats.",
+        "exposed": "Complex for analysts; consumption can spike without strong cost controls.",
+        "narrative": "Sell openness and depth: one governed platform for data, ML and agents, on open formats the customer can always take elsewhere.",
+        "ask": "If your analysts own this, how much engineering does the build actually need?",
+        "facts": [
+          {
+            "text": "Databricks launched Agent Bricks at Data + AI Summit 2025.",
+            "date": "2025-06-11",
+            "source": {
+              "name": "SiliconANGLE",
+              "url": "https://siliconangle.com/2025/06/11/building-new-era-databricks-takes-pain-points-complexity-lock-cost-enterprise-ai"
+            },
+            "checked": "2026-11-30"
+          },
+          {
+            "text": "Databricks agreed to acquire Neon, adding serverless Postgres for agents.",
+            "date": "2025-05-14",
+            "source": {
+              "name": "Databricks",
+              "url": "https://databricks.com/company/newsroom/press-releases/databricks-agrees-acquire-neon-help-developers-deliver-ai-systems"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "snowflake": "Snowflake suits SQL. Agents need unstructured data, model training and evals; show all three on one platform with open formats.",
+          "palantir": "Palantir sells a closed ontology with forward deployed engineers. Databricks builds on open formats the customer's team owns.",
+          "pinecone": "Vector Search lives in Unity Catalog with the source data, so permissions follow every chunk; Pinecone governs a copy.",
+          "native_vector": "Postgres vectors work at small scale. Show retrieval, evals and governance across billions of rows, with Lakebase alongside."
+        }
+      },
+      {
+        "id": "palantir",
+        "name": "Palantir",
+        "vendor": "Palantir",
+        "usp": "Ontology plus forward deployed engineers: AI that runs live operations, not dashboards.",
+        "wins": "Complex operations, government and firms that want a working use case in days.",
+        "exposed": "Premium price, proprietary platform, and dependence on Palantir's own engineers.",
+        "narrative": "Sell outcomes, fast: a bootcamp puts a live use case on the customer's own data in days, then the ontology makes it run operations.",
+        "ask": "After the bootcamp, who on your team can change the ontology without Palantir?",
+        "facts": [
+          {
+            "text": "Palantir's US commercial revenue grew 121% year over year in Q3 2025.",
+            "date": "2025-11-03",
+            "source": {
+              "name": "Business Wire",
+              "url": "https://www.businesswire.com/news/home/20251102408871/en/Palantir-Reports-Q3-2025-U.S.-Comm-Revenue-Growth-of-121-YY-and-Revenue-Growth-of-63-YY-Guides-Q4-Revenue-to-61-YY-and-U.S.-Comm-Revenue-to-121-YY-Raises-FY-2025-Revenue-Guidance-to-53-YY-Crushing-Consensus-Expectations"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "snowflake": "Snowflake stores and queries. Palantir's ontology turns that data into decisions frontline teams act on, live.",
+          "databricks": "Databricks gives builders a platform. Palantir delivers the working application, with engineers on site to land it in days.",
+          "pinecone": "Pinecone is one retrieval component. Palantir delivers the operational system around it, with actions, permissions and audit."
+        }
+      },
+      {
+        "id": "pinecone",
+        "name": "Pinecone",
+        "vendor": "Pinecone",
+        "usp": "Purpose-built serverless vector database: fast retrieval at scale without running infrastructure.",
+        "wins": "AI product teams needing low-latency retrieval over large, changing datasets.",
+        "exposed": "A separate data copy to govern, while platforms now bundle vector search.",
+        "narrative": "Sell retrieval quality and cost at scale: the search layer that keeps answers fast and accurate as data grows, priced per use.",
+        "ask": "How will you keep permissions in sync between your source systems and the vector copy?",
+        "facts": [
+          {
+            "text": "Pinecone launched Dedicated Read Nodes for heavy, steady query workloads.",
+            "date": "2025-12-01",
+            "source": {
+              "name": "SiliconANGLE",
+              "url": "https://siliconangle.com/2025/12/01/pinecone-scales-vector-database-support-demanding-workloads/"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "snowflake": "Warehouse search is a feature. Show recall and latency on the buyer's data at their scale in a side-by-side test.",
+          "databricks": "Databricks vector search ties retrieval to its platform. Pinecone works with any stack, so the app team ships without a migration.",
+          "palantir": "Palantir is a platform commitment. Pinecone is one API the product team can adopt this sprint and scale by usage.",
+          "native_vector": "pgvector is fine until the index outgrows memory. Show the latency curve at ten times today's vectors."
+        }
+      },
+      {
+        "id": "native_vector",
+        "name": "Built-in vector search",
+        "usp": "pgvector, Atlas and OpenSearch: vector search in a database the team already runs.",
+        "wins": "Small to mid-size retrieval where adding a vendor isn't worth it.",
+        "exposed": "Tuning, scale and recall fall to the team as data and traffic grow.",
+        "ask": "Who tunes the index and rebuilds it when recall drops at scale?",
+        "facts": []
+      }
+    ],
+    "agentic_harness": [
+      {
+        "id": "langchain",
+        "name": "LangChain",
+        "vendor": "LangChain",
+        "usp": "The open-source agent framework developers start with, plus LangSmith to trace and evaluate.",
+        "wins": "Teams building custom agents who want framework and observability from one vendor.",
+        "exposed": "Framework-neutral buyers resist tying observability to one framework.",
+        "narrative": "Sell the path from prototype to production: the framework developers already use, with tracing, evals and deployment in LangSmith.",
+        "ask": "Will you trace agents built on other frameworks, or only LangChain ones?",
+        "facts": [
+          {
+            "text": "LangChain raised $125M at a $1.25B valuation.",
+            "date": "2025-10-20",
+            "source": {
+              "name": "LangChain",
+              "url": "https://blog.langchain.com/series-b/"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "arize": "Arize starts from monitoring. LangSmith starts where agents are built, so traces, evals and deploys share one developer workflow.",
+          "braintrust": "Braintrust is evals-first. LangSmith covers the whole agent lifecycle, from LangGraph build to deployment and monitoring.",
+          "mulesoft": "Agent Fabric governs agents others build. LangChain is where agents get built and debugged; win the developers first.",
+          "in_house": "Their framework will need tracing, evals and deployment too. LangGraph is open source, so they keep control and drop the upkeep."
+        }
+      },
+      {
+        "id": "arize",
+        "name": "Arize",
+        "vendor": "Arize",
+        "usp": "Open-source Phoenix plus Arize AX, built on OpenTelemetry for any framework.",
+        "wins": "Teams with ML monitoring heritage, mixed frameworks and high-volume production agents.",
+        "exposed": "Less pull with developers at build time than framework-native tools.",
+        "narrative": "Sell neutrality at production scale: open standards, any framework or model, and monitoring proven on high-volume systems.",
+        "ask": "Where do developers write and run evals before code ships, not after?",
+        "facts": [
+          {
+            "text": "Arize raised a $70M Series C for AI evaluation and observability.",
+            "date": "2025-02-20",
+            "source": {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2025/02/20/arize-ai-hopes-it-has-first-mover-advantage-in-ai-observability/"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "langchain": "LangSmith fits LangChain shops. Arize traces every framework on OpenTelemetry, so no team is forced onto one stack.",
+          "braintrust": "Braintrust lives in the dev loop. Arize carries evals into production, at the trace volume real customer traffic creates.",
+          "mulesoft": "Agent Fabric governs access. Arize shows whether the agent's answers are any good, which governance alone can't prove.",
+          "in_house": "Home-built logs miss evals and drift. Phoenix is open source, so the team starts free and scales into AX."
+        }
+      },
+      {
+        "id": "braintrust",
+        "name": "Braintrust",
+        "vendor": "Braintrust",
+        "usp": "Evals-first platform: test every prompt and model change before it ships.",
+        "wins": "AI product teams shipping fast who gate releases on evals.",
+        "exposed": "Lighter on production monitoring history than ML observability incumbents.",
+        "narrative": "Sell release confidence: every change scored against the team's own evals before customers see it, the way Notion and Dropbox ship.",
+        "ask": "Once agents are live, how do you catch failures in real traffic?",
+        "facts": [
+          {
+            "text": "Braintrust raised an $80M Series B to become the observability layer for AI.",
+            "date": "2026-02-17",
+            "source": {
+              "name": "SiliconANGLE",
+              "url": "https://siliconangle.com/2026/02/17/braintrust-breaks-80m-series-b-funding-round-become-observability-layer-ai/"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "langchain": "LangSmith grew from one framework's habits. Braintrust is framework-neutral and treats evals as the release gate, not an add-on.",
+          "arize": "Arize grew from ML monitoring. Braintrust lives where developers change prompts, catching regressions before production, not after.",
+          "mulesoft": "Agent Fabric governs who calls what. Braintrust proves the agent is right before it ships.",
+          "in_house": "Spreadsheet evals don't scale past one team. Braintrust gives every engineer the same scores, datasets and gates."
+        }
+      },
+      {
+        "id": "mulesoft",
+        "name": "MuleSoft Agent Fabric",
+        "vendor": "MuleSoft",
+        "usp": "Discover, govern and orchestrate every agent, from any vendor, across the enterprise.",
+        "wins": "Large enterprises with agent sprawl, existing MuleSoft APIs and Salesforce estates.",
+        "exposed": "Developers see it as integration middleware, not where agents are built or evaluated.",
+        "narrative": "Sell control of sprawl: one registry and policy layer for every agent, connected through the APIs the enterprise already governs.",
+        "ask": "Beyond routing and access, how will you know an agent's answers are correct?",
+        "facts": [
+          {
+            "text": "Salesforce launched MuleSoft Agent Fabric to govern any AI agent.",
+            "date": "2025-09-24",
+            "source": {
+              "name": "Salesforce",
+              "url": "https://www.salesforce.com/news/press-releases/2025/09/24/mulesoft-agent-fabric-announcement/"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "langchain": "LangChain builds one team's agents. Agent Fabric governs every team's, including Salesforce, Microsoft and home-built ones.",
+          "arize": "Arize watches quality. Agent Fabric controls which agents exist, what they reach and who approved them.",
+          "braintrust": "Braintrust tests prompts. The CIO's problem is sprawl: hundreds of agents with no registry or policy.",
+          "in_house": "A home-built gateway covers one platform. Agent Fabric registers agents from every vendor, on APIs already in MuleSoft."
+        }
+      },
+      {
+        "id": "in_house",
+        "name": "Home-built framework",
+        "usp": "The platform team's own framework: full control, no vendor fee.",
+        "wins": "Strong platform teams with a few critical agents and strict security rules.",
+        "exposed": "Tracing, evals and upgrades compete with roadmap work for the same engineers.",
+        "ask": "How many engineers maintain the framework, and what did they not ship because of it?",
+        "facts": []
+      }
+    ],
+    "vertical_agents": [
+      {
+        "id": "cognition",
+        "name": "Cognition",
+        "vendor": "Cognition",
+        "usp": "Devin, the autonomous engineer, plus the Windsurf IDE for hands-on coding.",
+        "wins": "Large migrations, modernisation backlogs and banks delegating whole tickets to an agent.",
+        "exposed": "Autonomy needs strong review gates; teams wary of agent-written code push back.",
+        "narrative": "Sell delegation: hand Devin the migration backlog, measure tickets closed and months saved, and keep engineers on work only they can do.",
+        "ask": "On your last migration, how many agent PRs were merged without rework?",
+        "facts": [
+          {
+            "text": "Cognition acquired Windsurf, adding an IDE to Devin.",
+            "date": "2025-07-14",
+            "source": {
+              "name": "TechCrunch",
+              "url": "https://www.techcrunch.com/2025/07/14/cognition-maker-of-the-ai-coding-agent-devin-acquires-windsurf/"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "factory": "Factory sells flexibility. Devin sells finished work: show merged PRs and migration months saved at banks like Itaú and Nubank.",
+          "copilot": "Copilot assists the engineer typing. Devin takes the whole ticket, so the buyer measures work delegated, not keystrokes saved.",
+          "outsourcers": "Offshore teams bill by the hour. Devin bills for work done; price the migration in months saved against their rate card."
+        }
+      },
+      {
+        "id": "factory",
+        "name": "Factory AI",
+        "vendor": "Factory AI",
+        "usp": "Droids in any IDE, CLI or CI, on any model, deployed your way.",
+        "wins": "Enterprises needing model choice, deployment flexibility and agents across the development lifecycle.",
+        "exposed": "Smaller brand than Cognition or GitHub; buyers ask for more public proof.",
+        "narrative": "Sell choice without lock-in: Droids run in the tools engineers already use, on the models and cloud security already approved.",
+        "ask": "Which tasks did Droids finish end to end, with no engineer rewriting the output?",
+        "facts": [
+          {
+            "text": "Factory raised a $50M Series B from NEA, Sequoia, NVIDIA and J.P. Morgan.",
+            "date": "2025-09-25",
+            "source": {
+              "name": "Business Wire",
+              "url": "https://www.businesswire.com/news/home/20250925993478/en/Factory-Raises-50M-Series-B"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "cognition": "Devin asks the buyer to adopt a new hosted product. Droids run in existing IDEs and CI on approved models, as Blackstone chose.",
+          "copilot": "Copilot ties the buyer to GitHub and Microsoft. Droids work across any repo host, IDE and model.",
+          "outsourcers": "Systems integrators sell headcount. Droids cut delivery cost on the same backlog; EY and Wipro run Factory themselves."
+        }
+      },
+      {
+        "id": "wonderful",
+        "name": "Wonderful",
+        "vendor": "Wonderful",
+        "usp": "Customer-facing agents deployed with embedded local teams, in the customer's language.",
+        "wins": "Contact centres outside the US, multilingual service and regulated retail banks.",
+        "exposed": "Service-heavy model; buyers wanting a pure self-serve builder may balk.",
+        "narrative": "Sell the outcome, not software: a live agent in weeks, run with a local team, measured against the contact centre's cost per call.",
+        "ask": "After go-live, who owns changes to the agent: your team or theirs?",
+        "facts": [
+          {
+            "text": "Wonderful raised a $150M Series B at a $2B valuation.",
+            "date": "2026-03-12",
+            "source": {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/03/12/wonderful-raises-150m-series-b-at-2b-valuation/"
+            },
+            "checked": "2026-11-30"
+          }
+        ],
+        "counters": {
+          "outsourcers": "BPOs bill per seat-hour. Price against cost per call and show a live agent in weeks, as Banco Caja Social did.",
+          "ccaas": "Suite add-ons ship software and leave delivery to the customer. Wonderful brings the team that gets the agent live and keeps improving it."
+        }
+      },
+      {
+        "id": "copilot",
+        "name": "GitHub Copilot",
+        "usp": "Already in the Microsoft and GitHub contract; its coding agent takes assigned issues.",
+        "wins": "GitHub Enterprise shops wanting one vendor and the lowest procurement friction.",
+        "exposed": "Tied to GitHub; deep autonomous work on large migrations is a stretch.",
+        "ask": "Beyond suggestions, how many full tickets did Copilot close unaided last quarter?",
+        "facts": [
+          {
+            "text": "GitHub's Copilot coding agent became generally available.",
+            "date": "2025-09-25",
+            "source": {
+              "name": "GitHub",
+              "url": "https://github.blog/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/"
+            },
+            "checked": "2026-11-30"
+          }
+        ]
+      },
+      {
+        "id": "outsourcers",
+        "name": "Outsourcers",
+        "usp": "The BPO or IT services firm doing the work, billed by seat or hour.",
+        "wins": "Buyers who value continuity and an existing contract with exit costs.",
+        "exposed": "Cost scales with headcount; quality varies with attrition.",
+        "ask": "What does your current contract cost per resolved case or delivered ticket?",
+        "facts": []
+      },
+      {
+        "id": "ccaas",
+        "name": "Contact-centre suites",
+        "usp": "Genesys, NICE and Five9 add AI agents to the platform already running the queue.",
+        "wins": "Buyers who want one vendor for routing, workforce tools and AI.",
+        "exposed": "Agents are one feature in a large suite; language depth and delivery vary.",
+        "ask": "Who on your team configures, tests and tunes the suite's agent after launch?",
+        "facts": []
+      }
+    ]
+  }
+}
