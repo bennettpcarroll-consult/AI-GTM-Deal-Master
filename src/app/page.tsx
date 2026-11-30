@@ -6,6 +6,10 @@ import { Loading } from '@/components/ui';
 import { useAppState } from '@/lib/use-app-state';
 
 /** Why train: the stakes for the seller, not the mechanics of the shift. */
+const LINKEDIN = 'https://www.linkedin.com/in/bennett-carroll-05a0083b/';
+const PNP = 'https://profitnotpilot.com/about';
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 const WHY = [
   ['Stay relevant', 'Evolve your sales process.'],
   ['Level up', 'Master how AI gets bought across the whole stack.'],
@@ -39,6 +43,7 @@ export default function FrontDoor() {
     <main className="board relative isolate mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-6 pb-10 pt-8 sm:px-10 lg:px-16">
       <section className="flex flex-1 flex-col justify-center gap-10 py-14 lg:gap-20 lg:py-20">
         <hgroup className="flex flex-col gap-4 sm:gap-6">
+          <p className="t-label">For AEs, SEs and sales leaders</p>
           <h1 className="marque">Deal Master</h1>
           <p className="marque-sub">
             <span className="relative mr-[0.1em] inline-block">
@@ -71,6 +76,7 @@ export default function FrontDoor() {
             </Link>
           </div>
         </div>
+        <p className="t-small -mt-6 lg:-mt-16">Scripted buyer rooms · Graded on verbatim evidence · Free</p>
       </section>
 
       <section aria-label="Why train" className="relative">
@@ -89,6 +95,24 @@ export default function FrontDoor() {
           ))}
         </ol>
       </section>
+
+      {/* Who's behind it: the same face and links as profitnotpilot.com, so X traffic meets the person it followed */}
+      <footer className="mt-24 flex items-center justify-between gap-6 border-t border-rule pt-8">
+        <div className="flex items-center gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${BASE}/benney.jpg`} alt="Benney" width={48} height={48} className="h-12 w-12 shrink-0 rounded-full bg-[#1c2630] object-cover" />
+          <div>
+            <p className="t-item">Built by Benney</p>
+            <p className="t-small">
+              Ex-Google AI lead ·{' '}
+              <a href={PNP} target="_blank" rel="noreferrer" className="whitespace-nowrap underline decoration-rule-strong underline-offset-2 hover:text-ink">
+                Profit, Not Pilot
+              </a>
+            </p>
+          </div>
+        </div>
+        <a href={LINKEDIN} target="_blank" rel="noreferrer" className="btn-quiet btn-small shrink-0">Connect</a>
+      </footer>
     </main>
   );
 }
