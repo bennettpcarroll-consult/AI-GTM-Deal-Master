@@ -35,15 +35,36 @@
   /* Brand gradient text. */
   .text-brand { @apply bg-gradient-to-r from-[#d9480f] via-[#c2255c] to-[#7048e8] bg-clip-text text-transparent; }
 
-  /* Front door: the hero line, then three reasons to train, each rising in turn. */
-  .hero { @apply font-display text-[54px] font-extrabold leading-[0.94] tracking-[-0.045em] sm:text-[76px] lg:text-[88px]; }
-  .why { @apply flex flex-col; }
-  .why li { @apply flex flex-col items-start gap-2 border-t border-rule py-5 first:border-t-0 first:pt-0 last:pb-0 sm:py-6; }
-  .why strong {
-    @apply bg-gradient-to-r from-[#d9480f] via-[#c2255c] to-[#7048e8] bg-clip-text font-display text-[30px] font-extrabold leading-[1.05] tracking-[-0.035em] text-transparent sm:text-[40px];
+  /* Front door: a strategy wall. Dot grid, oversized promise, three marker strokes in the brand gradient. */
+  .board::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 -z-10;
+    background-image: radial-gradient(rgb(14 17 22 / 0.13) 1px, transparent 1.2px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 80% 70% at 35% 45%, #000 30%, transparent 85%);
   }
-  .why span { @apply max-w-[38ch] text-[15px] leading-[1.45] text-slate sm:text-[16px]; }
+  .hero { @apply font-display text-[56px] font-extrabold leading-[0.92] tracking-[-0.05em] sm:text-[92px] lg:text-[136px]; }
+  .mark { @apply pointer-events-none absolute overflow-visible; fill: none; }
+  .mark path { stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .mark-circle path { stroke-width: 2.2; }
+  .mark .dash { stroke-dasharray: 6 8; stroke-width: 2; opacity: 0.45; }
+  .mark .tip { stroke-width: 2; opacity: 0.45; }
+  .mark-circle { @apply left-[-9%] top-[-10%] h-[124%] w-[118%]; }
+  .mark-arrow { @apply hidden lg:block left-[-132px] top-[-30px] h-[60px] w-[120px]; }
+  .mark-line { @apply hidden lg:block left-0 top-0 h-6 w-full; }
+  .why { @apply grid gap-6 border-t border-rule pt-6 lg:grid-cols-3 lg:gap-12 lg:border-t-0 lg:pt-12; }
+  .why li { @apply relative flex flex-col gap-2; }
+  .why li::before { content: ''; @apply absolute left-0 top-[-41px] hidden h-2.5 w-2.5 rounded-full bg-paper ring-[2.5px] ring-[#c2255c] lg:block; }
+  .why strong {
+    @apply bg-gradient-to-r from-[#d9480f] via-[#c2255c] to-[#7048e8] bg-clip-text font-display text-[28px] font-extrabold leading-[1.05] tracking-[-0.03em] text-transparent sm:text-[32px];
+  }
   @media (prefers-reduced-motion: no-preference) {
+    .mark path:not(.dash):not(.tip) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 900ms cubic-bezier(0.6, 0, 0.2, 1) both; }
+    .mark-circle path { animation-delay: 300ms; }
+    .mark-arrow path { animation-delay: 1000ms; animation-duration: 600ms; }
+    .mark-arrow .head { animation-delay: 1500ms; animation-duration: 250ms; }
+    .mark-line path:not(.dash):not(.tip) { animation-delay: 700ms; animation-duration: 1200ms; }
+    .mark .dash, .mark .tip { animation: morph-in 500ms ease-out 1800ms both; }
     .why li { animation: morph-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both; }
   }
 
@@ -87,6 +108,7 @@
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
 
+@keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes morph-in {
   from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
   to { opacity: 1; transform: translateX(0); filter: blur(0); }
