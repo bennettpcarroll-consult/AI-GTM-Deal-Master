@@ -380,7 +380,19 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   }
 
   for (const seat of Object.values(seatDeals)) {
-    if (!scenarios[`${seat.cluster_id}__${seat.vertical_id}`]) issues.push(`seat deal ${seat.id}: no scenario for its path`);
+    const scenario = scenarios[`${seat.cluster_id}__${seat.vertical_id}`];
+    if (!scenario) issues.push(`seat deal ${seat.id}: no scenario for its path`);
+    if (arcs[`${seat.cluster_id}__${seat.vertical_id}`]) issues.push(`seat deal ${seat.id}: its path plays an authored arc, which never reads a seat deal`);
+    // A path override wins over the seat's line one level up, so a forked signal must be forked again at every override the path plays it in.
+    for (const part of ['buyer_reveals', 'talk_tracks'] as const) {
+      const forked = new Set([...Object.keys(seat[part]), ...Object.values(seat.tier_overrides ?? {}).flatMap((override) => Object.keys(override[part] ?? {}))]);
+      for (const [key, override] of Object.entries(scenario?.deal.tier_overrides ?? {})) {
+        for (const signal of Object.keys(override[part] ?? {})) {
+          const own = seat.tier_overrides?.[key]?.[part] as Record<string, unknown> | undefined;
+          if (forked.has(signal) && !own?.[signal]) issues.push(`seat deal ${seat.id}: forks ${part} ${signal} but not at ${key}, where the path plays it, so it would fall back`);
+        }
+      }
+    }
     for (const skillId of [...Object.keys(seat.traps), ...Object.keys(seat.rep_overrides ?? {})]) requireSkill(skillId, `seat deal ${seat.id}`);
   }
 

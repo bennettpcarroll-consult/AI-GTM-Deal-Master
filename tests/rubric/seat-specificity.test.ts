@@ -29,11 +29,10 @@ function strings(value: unknown, out: string[] = [], key = ''): string[] {
   return out;
 }
 
-/** Every name a buyer could use for a player: its name, and its products for a seat. */
-function namesOf(player: Player): string[] {
-  return [player.name, ...(player.products ?? [])];
-}
-const names = (text: string, player: Player) => namesOf(player).some((name) => new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(text));
+const escape = (name: string) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** Every name a buyer could use for a player: its name (any case), and its products (as written, so "Command" never matches "command"). */
+const names = (text: string, player: Player) =>
+  new RegExp(`\\b${escape(player.name)}\\b`, 'i').test(text) || (player.products ?? []).some((product) => new RegExp(`\\b${escape(product)}\\b`).test(text));
 
 /** The (signal, override key) slots a seat forks, as "signal@base" or "signal@2". */
 function forkedSlots(seat: SeatDeal): Set<string> {
@@ -163,9 +162,35 @@ describe('seat deals: in the room', () => {
           if (beat.signal && forked.has(beat.signal as SignalId)) expect(own.has(elite.text), `${at}: "${elite.text}" is the path's line, not ${seat.seat_id}'s`).toBe(true);
           if (beat.kind === 'objection') expect(own.has(elite.text), `${at}: objection answered with a generic line`).toBe(true);
           if ((beat.kind === 'rep' || beat.kind === 'open') && beat.skillId && seat.traps[beat.skillId] && trap) expect(trap.text, at).toBe(seat.traps[beat.skillId]!.off_move);
+          const pitch = beat.kind === 'rep' && beat.skillId ? seat.rep_overrides?.[beat.skillId]?.strong : undefined;
+          if (pitch) expect(elite.text, `${at}: the company's pitch line is not the elite move`).toBe(pitch);
           const index = beat.moves.findIndex((move) => move.kind === kind);
           rs = chooseMove(rc, rs, index >= 0 ? index : beat.moves.findIndex((move) => move.kind === 'elite')).state;
         }
+      }
+    }
+  });
+
+  it('answers a company objection with that objection\'s own reply, heard line and why', () => {
+    for (const session of sessions.filter((candidate) => candidate.tier === 1 && candidate.drillIndex === 0)) {
+      const seat = curriculum.seatDeals[`${session.clusterId}__${session.verticalId}__${session.seatId}`]!;
+      const { rc, state } = setUpRoom(curriculum, { ...session, mode: 'drill' });
+      let rs = state;
+      for (let step = 0; step < 80 && !roomDone(rs) && currentBeat(rc, rs)!.kind !== 'objection'; step += 1) {
+        const beat = currentBeat(rc, rs)!;
+        const trap = beat.moves.findIndex((move) => move.kind === 'trap');
+        const result = chooseMove(rc, rs, trap >= 0 ? trap : 0);
+        if (trap >= 0 && beat.skillId && seat.traps[beat.skillId]) expect(result.outcome.heard?.thought, session.where).toBe(seat.traps[beat.skillId]!.heard);
+        rs = result.state;
+      }
+      const beat = currentBeat(rc, rs);
+      expect(beat?.kind, `${session.where}: a trap raises an objection`).toBe('objection');
+      const objection = seat.objections.find((candidate) => candidate.line === rs.objection)!;
+      expect(objection, `${session.where}: the objection is the company's`).toBeDefined();
+      for (const kind of ['elite', 'weak', 'trap'] as const) {
+        const { outcome } = chooseMove(rc, rs, beat!.moves.findIndex((move) => move.kind === kind));
+        expect(outcome.heard?.thought, `${session.where} ${kind}`).toBe(objection.heard[kind]);
+        expect(outcome.why, `${session.where} ${kind}`).toBe(objection.why);
       }
     }
   });

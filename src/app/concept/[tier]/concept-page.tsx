@@ -44,7 +44,7 @@ export function ConceptPage() {
   const color = rubric.text_color;
   const tint = PILLAR_TINT[tier];
   const { concept } = pillar;
-  const arc = curriculum.arcs[trajectory.id];
+  const arc = curriculum.arcs[`${trajectory.clusterId}__${trajectory.verticalId}`];
   const finish = () => {
     update((current) =>
       recordActivity({ ...current, conceptsDone: [...new Set([...(current.conceptsDone ?? []), `${trajectory.id}:${tier}`])] }, { reps: 1, proofs: 0 })

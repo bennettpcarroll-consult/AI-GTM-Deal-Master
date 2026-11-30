@@ -14,7 +14,7 @@ export const FINAL_REVIEW_SIZE = 8;
  * so nothing replays a drill.
  */
 export function finalReviewQuestions(curriculum: Curriculum, trajectory: Trajectory): FlowQuestion[] {
-  const arc = curriculum.arcs[trajectory.id];
+  const arc = curriculum.arcs[`${trajectory.clusterId}__${trajectory.verticalId}`];
   const perPillar: FlowQuestion[][] = arc
     ? arc.pillars.map((pillar) =>
         pillar.capstone.beats.slice(0, 2).map((beat) => sharpenQuestion({ beat, pillar, scene: `Pillar 0${pillar.tier}` }, 'final-review'))

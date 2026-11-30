@@ -21,10 +21,6 @@ const STEPS: Step[] = ['cluster', 'seat', 'vertical'];
  * (Benney, 2026-11-30: category first, because the company only means something next to its rivals).
  * Steps 1 and 2 are one tap each. Step 3 opens on the seat card: the company's value line and the rival
  * it meets most, so the learner sees at once that the path is theirs, not a generic one.
- * Earlier: what you sell, then who you sell to. Each card is a name and one muted
- * line, nothing more: the market briefing teaches the rest, so it is never said twice.
- * A tap on step 1 moves on by itself. "Start my path" opens the path, so the learner sees the whole
- * journey and where it starts before the first question (Benney, 2026-11-30).
  */
 export default function StartPage() {
   const router = useRouter();
@@ -41,10 +37,12 @@ export default function StartPage() {
   const index = STEPS.indexOf(step);
   const seats = clusterId ? seatsFor(competition, clusterId) : [];
   const seat = seats.find((player) => player.id === seatId);
-  const rival = clusterId && seat?.rival ? playerById(competition, clusterId, seat.rival) : undefined;
+  // The rival this deal is played against: the company's deal for the picked industry, else its usual rival.
+  const rivalId = (clusterId && verticalId && seatId ? curriculum.seatDeals[`${clusterId}__${verticalId}__${seatId}`]?.rival : undefined) ?? seat?.rival;
+  const rival = clusterId ? playerById(competition, clusterId, rivalId) : undefined;
   const layer = clusterId ? (LAYER_STYLE[curriculum.clusters[clusterId].stack_order] ?? LAYER_STYLE[1]!) : LAYER_STYLE[1]!;
 
-  // One tap on step 1: the pick shows its tick for a beat, then step 2 slides in. No Continue button.
+  // One tap on steps 1 and 2: the pick shows its tick for a beat, then the next step slides in. No Continue button.
   const pickCluster = (id: ClusterId) => {
     if (id !== clusterId) setSeatId(null);
     setClusterId(id);
@@ -148,7 +146,13 @@ export default function StartPage() {
                     <Glyph name={item.glyph} className="h-6 w-6" />
                   </IconTile>
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="t-item">{item.short_name}</span>
+                    <span className="flex items-center gap-2">
+                      <span className="t-item">{item.short_name}</span>
+                      {/* Industries where the company's own deal is written: objections, lines and traps all theirs. */}
+                      {clusterId && seatId && curriculum.seatDeals[`${clusterId}__${id}__${seatId}`] && (
+                        <span className="t-chip rounded-full bg-profit-soft px-2 py-0.5 text-profit-ink">Tailored</span>
+                      )}
+                    </span>
                     <span className="t-small">{item.veto_holder.role} holds the veto</span>
                   </span>
                   <Tick pressed={pressed} />

@@ -7,6 +7,8 @@ import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { briefingSignals, loadFieldSignals, planForPath } from '../../src/lib/field-signals';
 import { addOrActivateTrajectory, assignSeat, emptyAppState, recordSession, type SessionRecord } from '../../src/lib/store';
+import { finalReviewQuestions } from '../../src/lib/review';
+import { findArcBeat } from '../../src/lib/sharpen';
 import { trajectoryLabel } from '../../src/lib/views';
 
 /**
@@ -51,10 +53,33 @@ describe('company path: onboarding and store', () => {
 
   it('joins the existing company path instead of making a twin when the pick clashes', () => {
     let state = addOrActivateTrajectory(emptyAppState(), 'data_context', 'healthcare', [], undefined, 'snowflake');
-    const legacy = { ...state.trajectories[0]!, id: 'data_layer__healthcare', seatId: undefined };
+    const legacy = { ...state.trajectories[0]!, id: 'data_context__healthcare', seatId: undefined };
     state = { ...state, trajectories: [...state.trajectories, legacy], activeTrajectoryId: legacy.id };
     state = assignSeat(state, legacy.id, 'snowflake');
     expect(state.activeTrajectoryId).toBe(trajectoryId('data_context', 'healthcare', 'snowflake'));
+    expect(state.trajectories.find((t) => t.id === legacy.id)).toBeDefined();
+  });
+
+  it('adopts a path played before the company pick when onboarding picks a company for the same account', () => {
+    let state = addOrActivateTrajectory(emptyAppState(), 'compute_infra', 'banking_fsi', []);
+    const id = state.activeTrajectoryId!;
+    state = addOrActivateTrajectory(state, 'compute_infra', 'banking_fsi', [], undefined, 'aws');
+    expect(state.trajectories).toHaveLength(1);
+    expect(state.activeTrajectoryId).toBe(id);
+    expect(state.trajectories[0]!.seatId).toBe('aws');
+  });
+});
+
+describe('company path: authored arc', () => {
+  it('keeps the authored arc for review and reps when the account is played as a company', () => {
+    const state = addOrActivateTrajectory(emptyAppState(), 'agentic_harness', 'banking_fsi', [], undefined, 'langchain');
+    const trajectory = state.trajectories[0]!;
+    expect(trajectory.id).toBe('agentic_harness__banking_fsi__langchain');
+    const arc = curriculum.arcs.agentic_harness__banking_fsi!;
+    const beat = arc.pillars[0]!.drills[0]!.beats[0]!;
+    expect(findArcBeat(curriculum, trajectory.id, beat.id)?.beat.id).toBe(beat.id);
+    const capstone = new Set(arc.pillars.flatMap((pillar) => pillar.capstone.beats.map((candidate) => candidate.id)));
+    expect(finalReviewQuestions(curriculum, trajectory).some((question) => [...capstone].some((id) => question.id.includes(id)))).toBe(true);
   });
 });
 

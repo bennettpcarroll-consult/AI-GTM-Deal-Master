@@ -35,7 +35,8 @@ function play(path: PathKey): Record<Role, Set<string>> {
         const { rc, state } = setUpRoom(curriculum, { ...path, tier, mode: 'drill', drillIndex });
         let rs = state;
         for (let step = 0; step < 120 && !roomDone(rs); step += 1) {
-          const beat = currentBeat(rc, rs)!;
+          const beat = currentBeat(rc, rs);
+          if (!beat) throw new Error(`${path.where} t${tier} d${drillIndex + 1}: no beat before the room ended`);
           for (const move of beat.moves) {
             seen[move.kind === 'elite' ? 'elite' : 'distractor'].add(move.text);
             if (beat.kind === 'objection') seen.objection.add(move.text);
@@ -44,6 +45,7 @@ function play(path: PathKey): Record<Role, Set<string>> {
           const result = chooseMove(rc, rs, index >= 0 ? index : 0);
           rs = result.state;
         }
+        if (!roomDone(rs)) console.warn(`${path.where} t${tier} d${drillIndex + 1}: room did not finish in 120 steps`);
         for (const turn of rs.sim.turns) if (turn.speaker === 'buyer') seen.buyer.add(turn.content);
       }
     }

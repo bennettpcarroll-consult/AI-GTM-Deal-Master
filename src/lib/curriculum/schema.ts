@@ -415,8 +415,9 @@ export type SeatDeal = z.infer<typeof seatDealSchema>;
 export type DealVertical = Omit<Vertical, 'buying_committee' | 'veto_holder'> & PathDeal;
 
 /**
- * The deal as one pillar plays it. With a company seat, the seat's lines sit over the path's at every level
- * (base, pillar, drill), so a signal the company forks never falls back to the generic line.
+ * The deal as one pillar plays it. With a company seat, the seat's lines sit over the path's at each level
+ * (base, pillar, drill). A path override still beats the seat's line one level up, so the loader requires a
+ * seat to fork a signal again at every override where the path plays it: a forked signal never falls back.
  */
 export function dealVertical(vertical: Vertical, scenario: Scenario, tier: number, drillIndex?: number, seat?: SeatDeal): DealVertical {
   const { deal } = scenario;
@@ -429,7 +430,10 @@ export function dealVertical(vertical: Vertical, scenario: Scenario, tier: numbe
   return {
     ...vertical,
     ...deal,
-    rep_overrides: { ...deal.rep_overrides, ...seat?.rep_overrides },
+    // Per skill: a seat's strong line replaces the path's, while the path's account buyer line stays unless the seat writes its own.
+    rep_overrides: Object.fromEntries(
+      [...new Set([...Object.keys(deal.rep_overrides ?? {}), ...Object.keys(seat?.rep_overrides ?? {})])].map((key) => [key, { ...deal.rep_overrides?.[key], ...seat?.rep_overrides?.[key] }])
+    ),
     buyer_reveals: { ...deal.buyer_reveals, ...seat?.buyer_reveals, ...pillar?.buyer_reveals, ...seatPillar?.buyer_reveals, ...drill?.buyer_reveals, ...seatDrill?.buyer_reveals },
     talk_tracks: { ...deal.talk_tracks, ...seat?.talk_tracks, ...pillar?.talk_tracks, ...seatPillar?.talk_tracks, ...drill?.talk_tracks, ...seatDrill?.talk_tracks }
   };

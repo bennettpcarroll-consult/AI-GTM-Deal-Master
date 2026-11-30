@@ -11,4 +11,5 @@ run typecheck pnpm typecheck
 run curriculum pnpm curriculum:validate
 run rubric pnpm test:rubric
 run build pnpm build
+pnpm -s seats:audit || true
 node scripts/ci-learnings.mjs

@@ -42,10 +42,16 @@ export default function BriefPage() {
           {brief.unlocked}/{brief.sections.length}
         </span>
       </div>
-      {brief.complete && (
+      {brief.complete ? (
         <p className="mt-3 flex items-center gap-2 t-item text-profit-ink">
           <Award className="h-5 w-5" aria-hidden="true" /> Interview ready
         </p>
+      ) : (
+        brief.unlocked === brief.sections.length && (
+          <Link href="/review" className="mt-3 flex items-center gap-2 t-item text-ink underline underline-offset-2">
+            <Award className="h-5 w-5" aria-hidden="true" /> Pass the final review to finish
+          </Link>
+        )
       )}
       <div className="mt-5 flex flex-col gap-3">
         {brief.sections.map((section) => (
@@ -128,7 +134,7 @@ function Body({ id, brief }: { id: BriefSection['id']; brief: CompanyBrief }) {
     return (
       <div className="flex flex-col gap-3">
         {brief.facts.map((fact) => (
-          <FactLink key={fact.source.url} fact={fact} />
+          <FactLink key={fact.text} fact={fact} />
         ))}
         {brief.proof.map((signal) => (
           <FieldSignalCard key={signal.id} signal={signal} />

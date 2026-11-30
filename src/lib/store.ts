@@ -133,10 +133,15 @@ export function addOrActivateTrajectory(
   now: string = new Date().toISOString(),
   seatId?: string
 ): AppState {
-  // One path per layer, industry and company. A path made before the company pick matches once it has that company.
+  // One path per layer, industry and company.
   const existing = state.trajectories.find((trajectory) => trajectory.clusterId === clusterId && trajectory.verticalId === verticalId && trajectory.seatId === seatId);
   if (existing) return withSeat({ ...state, activeTrajectoryId: existing.id }, clusterId, seatId);
+  // Picking a company for an account first played before the company pick adopts that path, progress and all.
+  const legacy = seatId ? state.trajectories.find((trajectory) => trajectory.clusterId === clusterId && trajectory.verticalId === verticalId && !trajectory.seatId) : undefined;
+  if (legacy) return assignSeat({ ...state, activeTrajectoryId: legacy.id }, legacy.id, seatId!);
   const id = trajectoryId(clusterId, verticalId, seatId);
+  // Ids stay unique: a path made before the company pick keeps its two-part id after it gets a company.
+  if (state.trajectories.some((trajectory) => trajectory.id === id)) return { ...state, activeTrajectoryId: id };
   const drills: Record<string, DrillProgress> = {};
   if (state.globalCompetencies.meddpicc >= CREDIT_THRESHOLD) {
     for (const key of eligibleDrillKeys) {
@@ -153,7 +158,8 @@ function withSeat(state: AppState, clusterId: ClusterId, seatId?: string): AppSt
 
 /**
  * Gives a path made before the company pick its company, keeping every bit of progress and its id.
- * If the learner already has that company's path for the same layer and industry, the older one simply joins it as is.
+ * If the learner already has that company's path for the same layer and industry, that path opens instead;
+ * the older path stays in the path list as it was.
  */
 export function assignSeat(state: AppState, trajectoryIdToUpdate: string, seatId: string): AppState {
   const target = state.trajectories.find((trajectory) => trajectory.id === trajectoryIdToUpdate);

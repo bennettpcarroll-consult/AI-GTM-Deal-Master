@@ -27,14 +27,12 @@ const BANNED = [
 
 /** Every buyer line one path can play: the shared skill replies plus this layer's deal in this industry, as the learner's company plays it. */
 function buyerLines(clusterId: ClusterId, verticalId: VerticalId, seatId?: string): string[] {
-  const scenario = scenarioFor(curriculum, clusterId, verticalId);
-  const deal = scenario.deal;
   const seat = seatDealFor(curriculum, clusterId, verticalId, seatId);
   if (seat) {
     // A company path swaps in its own lines where it forks the deal, so the replaced lines are not in play.
     const seatTiers = Object.values(seat.tier_overrides ?? {}).flatMap((override) => Object.values(override.buyer_reveals));
     const seatReveals = [...Object.values(seat.buyer_reveals), ...seatTiers].flatMap((reveal) => (reveal ? [reveal.setup, reveal.partial, reveal.verbatim] : []));
-    const seatReplies = [...seat.objections.flatMap((objection) => [objection.line, ...Object.values(objection.replies)]), ...Object.values(seat.traps).map((trap) => trap.reply)];
+    const seatReplies = [...seat.objections.flatMap((objection) => [objection.line, ...Object.values(objection.replies)]), ...Object.values(seat.traps).map((trap) => trap.reply), ...Object.values(seat.rep_overrides ?? {}).flatMap((override) => (override.buyer_line ? [override.buyer_line] : []))];
     const forked = new Set(strip(clusterId, verticalId, seat));
     return [...baseLines(clusterId, verticalId).filter((line) => !forked.has(line)), ...seatReveals, ...seatReplies];
   }
@@ -53,6 +51,10 @@ function strip(clusterId: ClusterId, verticalId: VerticalId, seat: NonNullable<R
   for (const skillId of Object.keys(seat.traps)) {
     const skill = curriculum.skills.find((candidate) => candidate.id === skillId);
     if (skill) out.push(skill.rep.replies.trap);
+  }
+  for (const [skillId, override] of Object.entries(seat.rep_overrides ?? {})) {
+    const line = deal.rep_overrides?.[skillId]?.buyer_line;
+    if (override.buyer_line && line) out.push(line);
   }
   return out;
 }
