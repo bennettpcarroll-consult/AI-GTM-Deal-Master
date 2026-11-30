@@ -41,12 +41,8 @@ export default function FrontDoor() {
 
       <section className="flex flex-1 flex-col justify-center gap-8 py-14 sm:gap-10 lg:gap-24 lg:py-20">
         <h1 className="hero">
-          Own GTM
-          <br />
-          <span className="text-brand">
-            in the{' '}
-            <span className="relative inline-block">
-              AI era.
+          <span className="relative mr-[0.12em] inline-block">
+            Own GTM
             <svg className="mark mark-circle" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
               <Ink id="ink-circle" />
               <path
@@ -54,16 +50,16 @@ export default function FrontDoor() {
                 stroke="url(#ink-circle)"
                 d="M58 34 C150 6 330 8 378 52 C410 84 360 128 250 138 C140 148 30 132 18 92 C8 58 60 30 140 22"
               />
-              </svg>
-            </span>
+            </svg>
           </span>
+          <br className="lg:hidden" /> <span className="text-brand">in the AI era.</span>
         </h1>
 
         <div className="flex">
           <div className="relative w-full sm:w-auto">
-            <svg className="mark mark-arrow" viewBox="0 0 300 120" aria-hidden="true">
+            <svg className="mark mark-arrow" viewBox="0 0 120 120" aria-hidden="true">
               <Ink id="ink-arrow" />
-              <path pathLength={1} stroke="url(#ink-arrow)" d="M292 4 C286 74 160 102 16 96" />
+              <path pathLength={1} stroke="url(#ink-arrow)" d="M70 4 C84 56 66 88 16 96" />
               <path pathLength={1} stroke="url(#ink-arrow)" className="head" d="M36 82 L14 96 L36 110" />
             </svg>
             <Link
