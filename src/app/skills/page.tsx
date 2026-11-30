@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronDown, ChevronRight, Dumbbell, Lock } from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronRight, Dumbbell, Lock } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { Glyph } from '@/components/glyph';
 import { LIST_ROW, ListGroup, Loading, MasteryBadge } from '@/components/ui';
 import { FAMILY_COLOR } from '@/lib/brand';
-import { loadCurriculum, scenarioFor } from '@/lib/curriculum/load';
+import { briefFor } from '@/lib/brief';
+import { loadCurriculum, scenarioFor, seatDealFor } from '@/lib/curriculum/load';
 import { dueSharpen } from '@/lib/sharpen';
 import { masteryMap, whereTaught } from '@/lib/skills';
 import { dayKey } from '@/lib/engagement';
@@ -23,6 +24,11 @@ export default function SkillsPage() {
   // Daily reps sharpen what the room taught, so they open after the first drill. Missed moves due today lead the set.
   const repsOpen = state.trajectories.some((candidate) => candidate.sessions.length > 0);
   const due = trajectory ? dueSharpen(state, trajectory.id, dayKey()).length : 0;
+  const brief = trajectory ? briefFor(curriculum, trajectory, undefined, state.reviewer) : null;
+  // On a company path the strong move is the company's own line where its deal forks the skill.
+  const seatDeal = trajectory ? seatDealFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId) : undefined;
+  const pathDeal = trajectory ? scenarioFor(curriculum, trajectory.clusterId, trajectory.verticalId).deal : undefined;
+  const strongFor = (skillId: string) => seatDeal?.rep_overrides?.[skillId]?.strong ?? pathDeal?.rep_overrides?.[skillId]?.strong;
   const counts = [4, 3, 2].map((level) => Object.values(mastery).filter((value) => value === level).length);
 
   return (
@@ -54,6 +60,16 @@ export default function SkillsPage() {
             <span className="flex-1">Daily reps</span>
             <Lock className="h-4 w-4" aria-label="Opens after your first drill" />
           </div>
+        )}
+        {brief && (
+          <Link href="/brief" className={`${LIST_ROW} border-t border-hairline hover:bg-deep`}>
+            <BookOpen className="h-5 w-5 text-profit-ink" aria-hidden="true" />
+            <span className="flex-1">{brief.seat.name} brief</span>
+            <span className="t-small font-semibold tabular-nums">
+              {brief.unlocked}/{brief.sections.length}
+            </span>
+            <ChevronRight className="h-4 w-4 text-slate" aria-hidden="true" />
+          </Link>
         )}
       </div>
 
@@ -88,7 +104,7 @@ export default function SkillsPage() {
                         <div className="grid gap-2">
                           <div className="rounded-tile bg-profit-soft p-3">
                             <p className="t-label text-profit-ink">Strong move</p>
-                            <p className="t-body mt-1">“{(trajectory && scenarioFor(curriculum, trajectory.clusterId, trajectory.verticalId).deal.rep_overrides?.[skill.id]?.strong) ?? skill.talk_track.strong}”</p>
+                            <p className="t-body mt-1">“{strongFor(skill.id) ?? skill.talk_track.strong}”</p>
                           </div>
                           <div className="rounded-tile bg-deep p-3">
                             <p className="t-label">Instead of</p>

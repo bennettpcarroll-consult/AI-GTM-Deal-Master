@@ -5,6 +5,7 @@ import { trajectoryId } from '../../src/lib/composer';
 import { chooseMove, currentBeat, firstPickScore, INTERRUPT_DRILL, roomDone, roomProgress, setUpRoom, splitSentences, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import { nextStep, pathFor } from '../../src/lib/path';
 import { addOrActivateTrajectory, drillKey, emptyAppState } from '../../src/lib/store';
+import { allPaths, allSessions } from '../../src/lib/paths';
 
 /**
  * The game-design gate (docs/game-design-rubric.md). The ten lenses from the 2026-11-29 rubric
@@ -13,12 +14,9 @@ import { addOrActivateTrajectory, drillKey, emptyAppState } from '../../src/lib/
  */
 const curriculum = loadCurriculum();
 
-type Session = { where: string; clusterId: ClusterId; verticalId: VerticalId; tier: Tier; drillIndex: number };
-const SESSIONS: Session[] = CLUSTER_IDS.flatMap((clusterId) =>
-  VERTICAL_IDS.flatMap((verticalId) =>
-    TIERS.flatMap((tier) => [0, 1, 2].map((drillIndex) => ({ where: `${clusterId} x ${verticalId}, tier ${tier} drill ${drillIndex + 1}`, clusterId, verticalId, tier, drillIndex })))
-  )
-);
+type Session = { where: string; clusterId: ClusterId; verticalId: VerticalId; seatId?: string; tier: Tier; drillIndex: number };
+/** Every session on every path, company paths included, so each company is held to every lens. */
+const SESSIONS: Session[] = allSessions(curriculum);
 
 function pickIndex(rc: RoomContext, rs: RoomState, kind: MoveKind): number {
   const moves = currentBeat(rc, rs)!.moves;
@@ -69,13 +67,13 @@ describe('interesting decisions (Meier, hard gate): no form tell', () => {
   });
 
   it('lets no length rule (longest, shortest or in between) find the elite move in more than half the beats of any path', () => {
-    for (const clusterId of CLUSTER_IDS) {
-      for (const verticalId of VERTICAL_IDS) {
+    for (const { clusterId, verticalId, seatId, where } of allPaths(curriculum)) {
+      {
         const counts = new Map<string, number>();
         let beats = 0;
         for (const tier of TIERS) {
           for (const drillIndex of [0, 1, 2]) {
-            const { rc, state } = setUpRoom(curriculum, { clusterId, verticalId, tier, mode: 'drill', drillIndex });
+            const { rc, state } = setUpRoom(curriculum, { clusterId, verticalId, seatId, tier, mode: 'drill', drillIndex });
             let rs = state;
             while (!roomDone(rs)) {
               const { rank, size } = rankOf(currentBeat(rc, rs)!.moves);
@@ -87,7 +85,7 @@ describe('interesting decisions (Meier, hard gate): no form tell', () => {
           }
         }
         for (const [rule, count] of counts) {
-          expect(Math.round((100 * count) / beats), `${clusterId} x ${verticalId}: "pick the ${rule}" finds the elite move`).toBeLessThanOrEqual(50);
+          expect(Math.round((100 * count) / beats), `${where}: "pick the ${rule}" finds the elite move`).toBeLessThanOrEqual(50);
         }
       }
     }
@@ -96,17 +94,17 @@ describe('interesting decisions (Meier, hard gate): no form tell', () => {
 
 describe('heuristic invalidation (Koster)', () => {
   it('never offers the same winning line in two pillars of a path, so an early habit cannot carry a later pillar', () => {
-    for (const clusterId of CLUSTER_IDS) {
-      for (const verticalId of VERTICAL_IDS) {
+    for (const { clusterId, verticalId, seatId, where } of allPaths(curriculum)) {
+      {
         const pillarOf = new Map<string, Tier>();
         for (const tier of TIERS) {
           for (const drillIndex of [0, 1, 2]) {
-            const { rc, state } = setUpRoom(curriculum, { clusterId, verticalId, tier, mode: 'drill', drillIndex });
+            const { rc, state } = setUpRoom(curriculum, { clusterId, verticalId, seatId, tier, mode: 'drill', drillIndex });
             let rs = state;
             while (!roomDone(rs)) {
               const elite = currentBeat(rc, rs)!.moves.find((move) => move.kind === 'elite')!.text;
               const earlier = pillarOf.get(elite);
-              if (earlier !== undefined) expect(earlier, `${clusterId} x ${verticalId}: "${elite}" wins in Pillar 0${earlier} and again in Pillar 0${tier}`).toBe(tier);
+              if (earlier !== undefined) expect(earlier, `${where}: "${elite}" wins in Pillar 0${earlier} and again in Pillar 0${tier}`).toBe(tier);
               pillarOf.set(elite, tier);
               rs = chooseMove(rc, rs, pickIndex(rc, rs, 'elite')).state;
             }

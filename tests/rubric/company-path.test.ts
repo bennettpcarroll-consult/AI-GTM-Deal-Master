@@ -1,0 +1,144 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { BRIEF_SECTIONS, briefFor, sectionUnlockedBy } from '../../src/lib/brief';
+import { loadCompetition, seatsFor, seatVendor } from '../../src/lib/competition';
+import { trajectoryId } from '../../src/lib/composer';
+import { loadCurriculum } from '../../src/lib/curriculum/load';
+import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
+import { briefingSignals, loadFieldSignals, planForPath } from '../../src/lib/field-signals';
+import { addOrActivateTrajectory, assignSeat, emptyAppState, recordSession, type SessionRecord } from '../../src/lib/store';
+import { finalReviewQuestions } from '../../src/lib/review';
+import { findArcBeat } from '../../src/lib/sharpen';
+import { trajectoryLabel } from '../../src/lib/views';
+
+/**
+ * The company path end to end (Benney, 2026-11-30): category, then company, then industry; the company
+ * shapes the path, the brief it earns, the field signals it sees and the Competition tab it opens on.
+ */
+const curriculum = loadCurriculum();
+const competition = loadCompetition();
+const signals = loadFieldSignals().signals;
+const read = (file: string) => readFileSync(new URL(`../../src/${file}`, import.meta.url), 'utf8');
+
+describe('company path: onboarding and store', () => {
+  it('asks category, then company, then industry, and starts the path as that company', () => {
+    const start = read('app/start/page.tsx');
+    expect(start).toMatch(/STEPS: Step\[\] = \['cluster', 'seat', 'vertical'\]/);
+    expect(start).toContain('placementCreditKeys(curriculum), undefined, seatId)');
+    expect(start).toContain('Main rival');
+  });
+
+  it('keeps a company path apart from the same account sold by another company', () => {
+    let state = addOrActivateTrajectory(emptyAppState(), 'foundation_models', 'insurance', [], undefined, 'openai');
+    state = addOrActivateTrajectory(state, 'foundation_models', 'insurance', [], undefined, 'mistral');
+    expect(state.trajectories.map((t) => t.id)).toEqual([trajectoryId('foundation_models', 'insurance', 'openai'), trajectoryId('foundation_models', 'insurance', 'mistral')]);
+    expect(state.seats?.foundation_models).toBe('mistral');
+    expect(trajectoryLabel(state.trajectories[1]!)).toContain('Mistral');
+    state = addOrActivateTrajectory(state, 'foundation_models', 'insurance', [], undefined, 'openai');
+    expect(state.trajectories).toHaveLength(2);
+    expect(state.activeTrajectoryId).toBe(trajectoryId('foundation_models', 'insurance', 'openai'));
+  });
+
+  it('gives a path made before the company pick its company in one tap, keeping its id and progress', () => {
+    let state = addOrActivateTrajectory(emptyAppState(), 'data_context', 'healthcare', []);
+    const id = state.activeTrajectoryId!;
+    const session: SessionRecord = { id: 's1', tier: 1, mode: 'drill', drillId: 'd1', score: 90, passed: true, autoFailIds: [], bindings: {} as SessionRecord['bindings'], transcript: [], createdAt: '2026-01-01T00:00:00.000Z' };
+    state = recordSession(state, id, session);
+    state = assignSeat(state, id, 'snowflake');
+    const moved = state.trajectories.find((t) => t.id === id)!;
+    expect(moved.seatId).toBe('snowflake');
+    expect(moved.sessions).toHaveLength(1);
+    expect(assignSeat(state, id, 'databricks')).toBe(state);
+  });
+
+  it('joins the existing company path instead of making a twin when the pick clashes', () => {
+    let state = addOrActivateTrajectory(emptyAppState(), 'data_context', 'healthcare', [], undefined, 'snowflake');
+    const legacy = { ...state.trajectories[0]!, id: 'data_context__healthcare', seatId: undefined };
+    state = { ...state, trajectories: [...state.trajectories, legacy], activeTrajectoryId: legacy.id };
+    state = assignSeat(state, legacy.id, 'snowflake');
+    expect(state.activeTrajectoryId).toBe(trajectoryId('data_context', 'healthcare', 'snowflake'));
+    expect(state.trajectories.find((t) => t.id === legacy.id)).toBeDefined();
+  });
+
+  it('adopts a path played before the company pick when onboarding picks a company for the same account', () => {
+    let state = addOrActivateTrajectory(emptyAppState(), 'compute_infra', 'banking_fsi', []);
+    const id = state.activeTrajectoryId!;
+    state = addOrActivateTrajectory(state, 'compute_infra', 'banking_fsi', [], undefined, 'aws');
+    expect(state.trajectories).toHaveLength(1);
+    expect(state.activeTrajectoryId).toBe(id);
+    expect(state.trajectories[0]!.seatId).toBe('aws');
+  });
+});
+
+describe('company path: authored arc', () => {
+  it('keeps the authored arc for review and reps when the account is played as a company', () => {
+    const state = addOrActivateTrajectory(emptyAppState(), 'agentic_harness', 'banking_fsi', [], undefined, 'langchain');
+    const trajectory = state.trajectories[0]!;
+    expect(trajectory.id).toBe('agentic_harness__banking_fsi__langchain');
+    const arc = curriculum.arcs.agentic_harness__banking_fsi!;
+    const beat = arc.pillars[0]!.drills[0]!.beats[0]!;
+    expect(findArcBeat(curriculum, trajectory.id, beat.id)?.beat.id).toBe(beat.id);
+    const capstone = new Set(arc.pillars.flatMap((pillar) => pillar.capstone.beats.map((candidate) => candidate.id)));
+    expect(finalReviewQuestions(curriculum, trajectory).some((question) => [...capstone].some((id) => question.id.includes(id)))).toBe(true);
+  });
+});
+
+describe('company path: brief', () => {
+  it('opens the pitch from day one, unlocks one section per finished pillar and completes on the final review', () => {
+    let state = addOrActivateTrajectory(emptyAppState(), 'vertical_agents', 'law_firms', [], undefined, 'harvey');
+    const trajectory = state.trajectories[0]!;
+    const fresh = briefFor(curriculum, trajectory, competition)!;
+    expect(fresh.unlocked).toBe(1);
+    expect(fresh.sections[0]!.id).toBe('pitch');
+    expect(fresh.complete).toBe(false);
+    const passed = { ...trajectory, boss: { '1': { passed: true, bestScore: 90 }, '2': { passed: true, bestScore: 90 } } };
+    expect(briefFor(curriculum, passed, competition)!.unlocked).toBe(3);
+    expect(briefFor(curriculum, { ...passed, finalReview: { passed: true, bestScore: 90 } } as typeof passed, competition)!.complete).toBe(true);
+    expect(briefFor(curriculum, trajectory, competition, true)!.unlocked).toBe(BRIEF_SECTIONS.length);
+    state = addOrActivateTrajectory(state, 'vertical_agents', 'law_firms', []);
+    expect(briefFor(curriculum, state.trajectories[1]!, competition)).toBeNull();
+  });
+
+  it('names the section each pillar recap earns, one per pillar', () => {
+    expect(TIERS.map((tier) => sectionUnlockedBy(tier)?.id)).toEqual(['win', 'rivals', 'proof', 'questions']);
+  });
+
+  it('builds a brief for every company in every layer, its main rival first among the counters', () => {
+    for (const clusterId of CLUSTER_IDS) {
+      for (const seat of seatsFor(competition, clusterId)) {
+        const state = addOrActivateTrajectory(emptyAppState(), clusterId, VERTICAL_IDS[0], [], undefined, seat.id);
+        const brief = briefFor(curriculum, state.trajectories[0]!, competition)!;
+        expect(brief.seat.value, seat.id).toBeTruthy();
+        expect(brief.rivals[0]?.rival.id, seat.id).toBe(brief.rival?.id);
+      }
+    }
+  });
+});
+
+describe('company path: field signals and Competition follow the company', () => {
+  it('leads the briefing with the company’s own customer proof where it has any', () => {
+    for (const clusterId of CLUSTER_IDS) {
+      for (const seat of seatsFor(competition, clusterId)) {
+        const vendor = seatVendor(clusterId, seat.id, competition);
+        if (!vendor || !signals.some((signal) => signal.cluster === clusterId && signal.vendor === vendor)) continue;
+        expect(briefingSignals(signals, clusterId, 'insurance', vendor)[0]?.vendor, seat.id).toBe(vendor);
+      }
+    }
+  });
+
+  it('shows the company’s own proof on drills without breaking the no-repeat plan', () => {
+    const vendor = seatVendor('foundation_models', 'anthropic', competition)!;
+    const plan = planForPath(signals, curriculum, { clusterId: 'foundation_models', verticalId: 'insurance', seatVendor: vendor });
+    const cards = Object.values(plan.drills).filter(Boolean);
+    const ids = [...plan.briefing, ...cards].map((signal) => signal!.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(cards.some((signal) => signal!.vendor === vendor)).toBe(true);
+    expect(cards.filter((signal) => signal!.vendor === vendor).length).toBeLessThanOrEqual(4);
+  });
+
+  it('locks Competition to the path’s company and puts the deal’s rival first', () => {
+    const page = read('app/competition/page.tsx');
+    expect(page).toContain('trajectory?.seatId');
+    expect(page).toContain('In this deal');
+  });
+});

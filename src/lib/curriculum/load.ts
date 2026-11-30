@@ -57,6 +57,11 @@ import scnAgenticharnessHealthcare from '../../../curriculum/scenarios/agentic_h
 import scnAgenticharnessSoftwaretech from '../../../curriculum/scenarios/agentic_harness__software_tech.json';
 import scnVerticalagentsHealthcare from '../../../curriculum/scenarios/vertical_agents__healthcare.json';
 import scnVerticalagentsSoftwaretech from '../../../curriculum/scenarios/vertical_agents__software_tech.json';
+import seatFoundationmodelsInsuranceOpenai from '../../../curriculum/seat_deals/foundation_models__insurance__openai.json';
+import seatFoundationmodelsInsuranceAnthropic from '../../../curriculum/seat_deals/foundation_models__insurance__anthropic.json';
+import seatFoundationmodelsInsuranceGoogle from '../../../curriculum/seat_deals/foundation_models__insurance__google.json';
+import seatFoundationmodelsInsuranceMistral from '../../../curriculum/seat_deals/foundation_models__insurance__mistral.json';
+import seatFoundationmodelsInsuranceCohere from '../../../curriculum/seat_deals/foundation_models__insurance__cohere.json';
 import { z } from 'zod';
 import {
   CLUSTER_IDS,
@@ -72,6 +77,8 @@ import {
   roomSchema,
   frameworkSchema,
   scenarioSchema,
+  seatDealSchema,
+  type SeatDeal,
   skillFamilySchema,
   rubricSchema,
   verticalSchema,
@@ -111,6 +118,8 @@ export interface Curriculum {
   arcs: Record<string, Arc>;
   /** Mid-room interrupts by trajectory id, then pillar. */
   interrupts: Record<string, Record<'1' | '2' | '3' | '4', Interrupt>>;
+  /** The seller's side of a path as one company plays it, by <cluster>__<vertical>__<seat>. */
+  seatDeals: Record<string, SeatDeal>;
 }
 
 export interface CurriculumSource {
@@ -177,7 +186,12 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/agentic_harness__healthcare.json', data: scnAgenticharnessHealthcare },
   { file: 'scenarios/agentic_harness__software_tech.json', data: scnAgenticharnessSoftwaretech },
   { file: 'scenarios/vertical_agents__healthcare.json', data: scnVerticalagentsHealthcare },
-  { file: 'scenarios/vertical_agents__software_tech.json', data: scnVerticalagentsSoftwaretech }
+  { file: 'scenarios/vertical_agents__software_tech.json', data: scnVerticalagentsSoftwaretech },
+  { file: 'seat_deals/foundation_models__insurance__openai.json', data: seatFoundationmodelsInsuranceOpenai },
+  { file: 'seat_deals/foundation_models__insurance__anthropic.json', data: seatFoundationmodelsInsuranceAnthropic },
+  { file: 'seat_deals/foundation_models__insurance__google.json', data: seatFoundationmodelsInsuranceGoogle },
+  { file: 'seat_deals/foundation_models__insurance__mistral.json', data: seatFoundationmodelsInsuranceMistral },
+  { file: 'seat_deals/foundation_models__insurance__cohere.json', data: seatFoundationmodelsInsuranceCohere }
 ];
 
 export class CurriculumError extends Error {
@@ -217,6 +231,7 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   let failurePack: FailureMode[] | null = null;
   const arcs: Record<string, Arc> = {};
   let interruptPack: Curriculum['interrupts'] | null = null;
+  const seatDeals: Record<string, SeatDeal> = {};
 
   for (const source of sources) {
     const folder = source.file.split('/')[0];
@@ -268,6 +283,11 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
       failurePack = parseSource(source, failureModesSchema, issues)?.modes ?? null;
     } else if (source.file === 'interrupts.json') {
       interruptPack = parseSource(source, interruptsSchema, issues)?.paths ?? null;
+    } else if (folder === 'seat_deals') {
+      const seat = parseSource(source, seatDealSchema, issues);
+      if (!seat) continue;
+      if (seat.id !== stem || seat.id !== `${seat.cluster_id}__${seat.vertical_id}__${seat.seat_id}`) issues.push(`${source.file}: id must be <cluster>__<vertical>__<seat> and match the file name`);
+      seatDeals[seat.id] = seat;
     } else if (folder === 'arcs') {
       const arc = parseSource(source, arcSchema, issues);
       if (!arc) continue;
@@ -359,6 +379,23 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
     for (const skillId of Object.keys(scenario.deal.rep_overrides ?? {})) requireSkill(skillId, `scenario ${scenario.id} rep_overrides`);
   }
 
+  for (const seat of Object.values(seatDeals)) {
+    const scenario = scenarios[`${seat.cluster_id}__${seat.vertical_id}`];
+    if (!scenario) issues.push(`seat deal ${seat.id}: no scenario for its path`);
+    if (arcs[`${seat.cluster_id}__${seat.vertical_id}`]) issues.push(`seat deal ${seat.id}: its path plays an authored arc, which never reads a seat deal`);
+    // A path override wins over the seat's line one level up, so a forked signal must be forked again at every override the path plays it in.
+    for (const part of ['buyer_reveals', 'talk_tracks'] as const) {
+      const forked = new Set([...Object.keys(seat[part]), ...Object.values(seat.tier_overrides ?? {}).flatMap((override) => Object.keys(override[part] ?? {}))]);
+      for (const [key, override] of Object.entries(scenario?.deal.tier_overrides ?? {})) {
+        for (const signal of Object.keys(override[part] ?? {})) {
+          const own = seat.tier_overrides?.[key]?.[part] as Record<string, unknown> | undefined;
+          if (forked.has(signal) && !own?.[signal]) issues.push(`seat deal ${seat.id}: forks ${part} ${signal} but not at ${key}, where the path plays it, so it would fall back`);
+        }
+      }
+    }
+    for (const skillId of [...Object.keys(seat.traps), ...Object.keys(seat.rep_overrides ?? {})]) requireSkill(skillId, `seat deal ${seat.id}`);
+  }
+
   const failureIds = new Set((failurePack ?? []).map((mode) => mode.id));
   if (!failurePack) issues.push('missing failure_modes.json');
   for (const arc of Object.values(arcs)) arcIssues(arc, { skillIds, failureIds, rubrics }).forEach((issue) => issues.push(`arc ${arc.id}: ${issue}`));
@@ -387,7 +424,8 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
     room: roomPack,
     failureModes: Object.fromEntries(failurePack.map((mode) => [mode.id, mode])),
     arcs,
-    interrupts: interruptPack
+    interrupts: interruptPack,
+    seatDeals
   };
 }
 
@@ -448,9 +486,14 @@ export function signalDefinitions(curriculum: Curriculum): SignalDefinition[] {
   return signals;
 }
 
-/** The industry plus the deal this layer plays in it, as one pillar plays it. */
-export function pathVertical(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, tier: number, drillIndex?: number): DealVertical {
-  return dealVertical(curriculum.verticals[verticalId], scenarioFor(curriculum, clusterId, verticalId), tier, drillIndex);
+/** The industry plus the deal this layer plays in it, as one pillar plays it, and as the learner's company plays it when it has a seat deal. */
+export function pathVertical(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, tier: number, drillIndex?: number, seatId?: string): DealVertical {
+  return dealVertical(curriculum.verticals[verticalId], scenarioFor(curriculum, clusterId, verticalId), tier, drillIndex, seatDealFor(curriculum, clusterId, verticalId, seatId));
+}
+
+/** The company's side of this path, if it has been written. Paths without one play the path's own lines. */
+export function seatDealFor(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, seatId?: string): SeatDeal | undefined {
+  return seatId ? curriculum.seatDeals[`${clusterId}__${verticalId}__${seatId}`] : undefined;
 }
 
 export function scenarioFor(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId): Scenario {

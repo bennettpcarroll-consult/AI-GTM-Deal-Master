@@ -2,16 +2,16 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
+import { FactLink } from '@/components/fact-link';
 import { FieldSignalCard } from '@/components/field-signal';
 import { Glyph, IconTile } from '@/components/glyph';
 import { LIST_ROW, ListGroup, Loading } from '@/components/ui';
 import { LAYER_STYLE } from '@/lib/brand';
-import { latestProof, loadCompetition, pickSeat, rivalsFor, seatsFor, type CompetitionFact, type Player } from '@/lib/competition';
+import { latestProof, loadCompetition, pickSeat, rivalsFor, seatById, seatsFor, type Player } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
-import { signalMonth } from '@/lib/field-signals';
 import { setSeat } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
@@ -19,6 +19,8 @@ import { useAppState } from '@/lib/use-app-state';
  * Competition: the competitive map for the learner's layer. Pick the company you sell for, see the
  * narrative to own, then each rival as one row (name and USP). Detail sits behind a tap: your counter,
  * the question that exposes them, where they win and where they are exposed, and cited proof.
+ * On a company path the seat is locked to the path's company, and the rival its deal is played against
+ * comes first, marked "In this deal" (Benney, 2026-11-30).
  */
 export default function CompetitionPage() {
   const { state, update } = useAppState();
@@ -32,8 +34,10 @@ export default function CompetitionPage() {
   const cluster = curriculum.clusters[clusterId];
   const style = LAYER_STYLE[cluster.stack_order] ?? LAYER_STYLE[1]!;
   const seats = seatsFor(competition, clusterId);
-  const seat = pickSeat(competition, clusterId, state.seats?.[clusterId]);
-  const rivals = seat ? rivalsFor(competition, clusterId, seat) : [];
+  const locked = !browse && trajectory?.seatId ? seatById(competition, trajectory.clusterId, trajectory.seatId) : undefined;
+  const seat = locked ?? pickSeat(competition, clusterId, state.seats?.[clusterId]);
+  const dealRival = locked && trajectory ? (curriculum.seatDeals[`${trajectory.clusterId}__${trajectory.verticalId}__${locked.id}`]?.rival ?? locked.rival) : undefined;
+  const rivals = (seat ? rivalsFor(competition, clusterId, seat) : []).sort((a, b) => Number(b.rival.id === dealRival) - Number(a.rival.id === dealRival));
 
   return (
     <AppShell state={state} trajectory={trajectory}>
@@ -61,12 +65,16 @@ export default function CompetitionPage() {
         />
       )}
 
-      <ChipRow
-        label="You sell for"
-        value={seat?.id ?? ''}
-        options={seats.map((candidate) => ({ id: candidate.id, label: candidate.name }))}
-        onPick={(id) => update((current) => setSeat(current, clusterId, id))}
-      />
+      {locked ? (
+        <p className="mt-5 t-label">You sell for {locked.name}</p>
+      ) : (
+        <ChipRow
+          label="You sell for"
+          value={seat?.id ?? ''}
+          options={seats.map((candidate) => ({ id: candidate.id, label: candidate.name }))}
+          onPick={(id) => update((current) => setSeat(current, clusterId, id))}
+        />
+      )}
 
       {seat && (
         <section className="mt-4 flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-4" aria-label={`Selling for ${seat.name}`}>
@@ -87,7 +95,10 @@ export default function CompetitionPage() {
             <details key={rival.id} className="group">
               <summary className={`${LIST_ROW} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span>{rival.name}</span>
+                  <span className="flex items-center gap-2">
+                    {rival.name}
+                    {rival.id === dealRival && <span className="t-chip rounded-full bg-leak-soft px-2 py-0.5 text-leak-ink">In this deal</span>}
+                  </span>
                   <span className="t-small font-normal">{rival.usp}</span>
                 </span>
                 <ChevronDown className="h-4 w-4 shrink-0 text-slate transition group-open:rotate-180" aria-hidden="true" />
@@ -138,19 +149,6 @@ function Detail({ player, winsLabel, exposedLabel, clusterId, verticalId }: { pl
       )}
       {proof && <FieldSignalCard signal={proof} />}
     </div>
-  );
-}
-
-function FactLink({ fact }: { fact: CompetitionFact }) {
-  return (
-    <a href={fact.source.url} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-0.5 t-small hover:text-ink">
-      <span className="font-semibold text-ink">{fact.text}</span>
-      <span className="inline-flex items-center gap-1">
-        {fact.source.name} · {signalMonth(fact.date)}
-        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-        <span className="sr-only">(opens in a new tab)</span>
-      </span>
-    </a>
   );
 }
 

@@ -1,0 +1,179 @@
+{
+  "id": "foundation_models__insurance__mistral",
+  "cluster_id": "foundation_models",
+  "vertical_id": "insurance",
+  "seat_id": "mistral",
+  "rival": "openai",
+  "situation": "A commercial insurer with a London and Paris book wants a model to summarize broker submissions before underwriters quote. Its reinsurers ask where broker data is processed, so the deal turns on data residency, self-hosting and extraction accuracy.",
+  "objections": [
+    {
+      "line": "Can a European lab match the American models on three-hundred-page submissions? My team doubts it.",
+      "moves": {
+        "elite": "Fair doubt. Would your team accept a side-by-side on twenty of your hardest submissions, on your own hardware?",
+        "weak": "Our latest models score close to the American labs on most public benchmarks now.",
+        "trap": "Accuracy matters less once data stays in Europe. Can we focus on residency first?"
+      },
+      "replies": {
+        "elite": "Twenty hard ones, side by side, in our environment. That would settle it for my team.",
+        "weak": "Close on public benchmarks is not close on our submissions.",
+        "trap": "Accuracy is the gate. Residency only matters once you pass it."
+      },
+      "heard": {
+        "elite": "They offered a test on our hardest files.",
+        "weak": "Close on benchmarks. That is not our test set.",
+        "trap": "They would bury accuracy under sovereignty."
+      },
+      "why": "Meet the accuracy doubt with the buyer's own hardest files. Never trade sovereignty for proof."
+    },
+    {
+      "line": "Self-hosting means my team runs the model. Who patches it, upgrades it and answers at two in the morning?",
+      "moves": {
+        "elite": "Understood. Is it the upgrades that worry you, or being on call for an outage during renewals?",
+        "weak": "Self-hosting is straightforward with our deployment tools, and most teams manage it with a small crew.",
+        "trap": "We can host it all for you in our own cloud. Would that remove the concern?"
+      },
+      "replies": {
+        "elite": "Being on call during renewals. We have no one who knows model serving.",
+        "weak": "Straightforward is what every vendor says before the first outage.",
+        "trap": "Your cloud is not our servers. Residency was the point."
+      },
+      "heard": {
+        "elite": "They asked which part of hosting scares us.",
+        "weak": "Straightforward. Until it breaks at renewals.",
+        "trap": "Their cloud. That drops the residency case."
+      },
+      "why": "Separate upgrade work from on-call risk, then answer with support terms, not reassurance."
+    },
+    {
+      "line": "Our reinsurer has never heard of you. How many insurers run you in production?",
+      "moves": {
+        "elite": "A fair test. Would a reference at a European insurer or bank, on a similar document workload, answer it?",
+        "weak": "We work with many large European enterprises, and our customer list grows every quarter.",
+        "trap": "Our models are open, so your reinsurer can inspect them. Does that settle it?"
+      },
+      "replies": {
+        "elite": "A European insurer on documents, yes. Our reinsurer would take that call.",
+        "weak": "Many large enterprises is not one insurer I can name.",
+        "trap": "Inspecting weights is not what a reinsurer means by proof."
+      },
+      "heard": {
+        "elite": "They offered a reference close to our case.",
+        "weak": "Many enterprises. No name I can use.",
+        "trap": "Open weights as proof. Not what was asked."
+      },
+      "why": "Answer a references gap with one named, comparable customer, not a growth claim."
+    }
+  ],
+  "buyer_reveals": {
+    "decision_criteria": {
+      "speaker": "Chief Underwriting Officer",
+      "setup": "We will score models on extraction accuracy, data location, and cost per submission.",
+      "partial": "Extraction accuracy is pass or fail. Data location comes next, because our reinsurers ask about it.",
+      "verbatim": "One missed location on our test set rules you out. After that, processing in our own environment beats a lower rate."
+    }
+  },
+  "talk_tracks": {
+    "decision_criteria": {
+      "open": "How will you score models on extraction accuracy, data location and cost per submission?",
+      "pin": "What would rule us out on data location, even with perfect extraction?"
+    }
+  },
+  "rep_overrides": {
+    "commercial_insight": {
+      "strong": "Insurers writing a European book are being asked where broker data is processed. Most cannot answer for their AI."
+    },
+    "value_messaging": {
+      "strong": "Today, broker data sent to a US API your reinsurers question. After, the same summaries in your own environment."
+    },
+    "answer_first": {
+      "strong": "My recommendation: run a self-hosted test on your hardest submissions before anything else. Three reasons."
+    }
+  },
+  "traps": {
+    "commercial_insight": {
+      "off_move": "Our models are open weights and European. Let me walk you through our model family first.",
+      "reply": "A model family tour is not why we are meeting. What do you know about our problem?",
+      "heard": "A product tour. Nothing about our submissions."
+    },
+    "value_messaging": {
+      "off_move": "Because you get full sovereignty. No US company can ever touch your data again.",
+      "reply": "Sovereignty is the headline. My question was what changes for underwriters.",
+      "heard": "A sovereignty slogan. Still no outcome."
+    },
+    "answer_first": {
+      "off_move": "Move everything on-premise now and cut every US provider out of your stack.",
+      "reply": "Cutting every US provider is a strategy, not a first step.",
+      "heard": "Everything at once. They skipped the test."
+    },
+    "competition": {
+      "off_move": "Only we let you host the model yourselves. Is anyone else really in the running?",
+      "reply": "Others offer hosting too. You will have to win on the test set.",
+      "heard": "They think hosting alone puts them alone. It does not."
+    },
+    "decision_criteria": {
+      "off_move": "Sovereignty should be your first criterion, ahead of accuracy. Shall I explain why?",
+      "reply": "Accuracy comes first. Sovereignty only counts for models that pass.",
+      "heard": "They want to reorder our scorecard."
+    }
+  },
+  "tier_overrides": {
+    "2": {
+      "buyer_reveals": {
+        "decision_criteria": {
+          "speaker": "Chief Actuary",
+          "setup": "Underwriting wants speed. I care about data location. AI wants cost per submission.",
+          "partial": "Processing outside our jurisdiction fails the reinsurer test outright. Then I look at turnaround and price.",
+          "verbatim": "Location breaks the tie. A model we host ourselves beats a faster API in another jurisdiction."
+        },
+        "competition": {
+          "speaker": "Head of AI",
+          "setup": "My team still thinks the OpenAI models read our submissions best, whatever the reinsurers say.",
+          "partial": "On clean schedules they may be right. Nobody has tested a self-hosted model on our scans.",
+          "verbatim": "We would compare you against the OpenAI API on our scanned submissions. Match it in our environment and residency decides."
+        }
+      },
+      "talk_tracks": {
+        "decision_criteria": {
+          "open": "How do you compare models on data location, speed and cost per submission?",
+          "pin": "After the reinsurer test, which criterion breaks the tie: turnaround or price?"
+        },
+        "competition": {
+          "open": "What happens if you go with the OpenAI models, or do nothing?",
+          "pin": "On your scans, what are you comparing us against?"
+        }
+      }
+    },
+    "3": {
+      "buyer_reveals": {
+        "competition": {
+          "speaker": "Head of AI",
+          "setup": "Now that it works, my team wants to swap in a free open-weight model like Llama on the same servers.",
+          "partial": "Free weights look cheap. Nobody here has fine-tuned or supported one in production.",
+          "verbatim": "Llama on our servers for free, or you with support. You win if support costs less than an outage at renewals."
+        }
+      },
+      "talk_tracks": {
+        "competition": {
+          "open": "Would you swap in Llama on those servers, or do nothing?",
+          "pin": "What are you comparing us against: Llama, or the cost of supporting it?"
+        }
+      }
+    },
+    "4": {
+      "buyer_reveals": {
+        "decision_criteria": {
+          "speaker": "Chief Actuary",
+          "setup": "Our board reviews data location first on any three-year AI agreement, then cost.",
+          "partial": "Processing must stay in our environment. Cost must cover support, not just the licence.",
+          "verbatim": "Every submission processed in our environment, with renewal-season support included. Miss that once and we rebid."
+        }
+      },
+      "talk_tracks": {
+        "decision_criteria": {
+          "open": "How do you compare data location with cost across the agreement?",
+          "pin": "What would rule us out on processing location in the agreement?"
+        }
+      }
+    }
+  }
+}

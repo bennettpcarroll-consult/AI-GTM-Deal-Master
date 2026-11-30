@@ -3,6 +3,7 @@ import { loadCurriculum, scenarioFor } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Tier, type VerticalId } from '../../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, firstPickScore, posture, roomDone, roomProgress, setUpRoom, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import { gradeSession } from '../../src/lib/grader';
+import { allPaths } from '../../src/lib/paths';
 
 const curriculum = loadCurriculum();
 const MODES = [
@@ -28,20 +29,22 @@ function play(rc: RoomContext, start: RoomState, choose: (rs: RoomState) => Move
   return rs;
 }
 
-function setUp(clusterId: ClusterId, verticalId: VerticalId, tier: Tier, mode: 'drill' | 'boss', drillIndex: number) {
-  return setUpRoom(curriculum, { clusterId, verticalId, tier, mode, drillIndex });
+function setUp(clusterId: ClusterId, verticalId: VerticalId, tier: Tier, mode: 'drill' | 'boss', drillIndex: number, seatId?: string) {
+  return setUpRoom(curriculum, { clusterId, verticalId, tier, mode, drillIndex, ...(seatId ? { seatId } : {}) });
 }
+/** Every path, company paths included, so seat lines face the same grader gates as base paths. */
+const PATHS = allPaths(curriculum);
 
 describe('zero-typing deal room', () => {
-  it('passes every drill and boss fight in all 30 trajectories when the learner always picks the elite move', () => {
-    for (const clusterId of CLUSTER_IDS) {
-      for (const verticalId of VERTICAL_IDS) {
+  it('passes every drill and boss fight on every path, company paths included, when the learner always picks the elite move', () => {
+    for (const { clusterId, verticalId, seatId, where: path } of PATHS) {
+      {
         for (const tier of TIERS) {
           for (const { mode, drillIndex } of MODES) {
-            const { rc, state } = setUp(clusterId, verticalId, tier, mode, drillIndex);
+            const { rc, state } = setUp(clusterId, verticalId, tier, mode, drillIndex, seatId);
             const end = play(rc, state, () => 'elite');
             const grade = gradeSession(curriculum.rubrics[tier], end.sim);
-            const where = `${clusterId} x ${verticalId}, tier ${tier} ${mode} ${drillIndex + 1}`;
+            const where = `${path}, tier ${tier} ${mode} ${drillIndex + 1}`;
             expect(end.walkedOut, where).toBe(false);
             expect(grade.autoFails.map((flag) => flag.id), where).toEqual([]);
             expect(grade.score, where).toBe(100);
@@ -54,16 +57,17 @@ describe('zero-typing deal room', () => {
   });
 
   it('never lets a weak or trap line move the beat forward with buyer evidence', () => {
-    for (const verticalId of VERTICAL_IDS) {
+    // Foundation models on every industry, plus every company path, whose seat traps and objection moves are their own.
+    for (const { clusterId, verticalId, seatId, where } of PATHS.filter((path) => path.clusterId === 'foundation_models' || path.seatId)) {
       for (const tier of TIERS) {
         for (const { mode, drillIndex } of MODES) {
-          const { rc, state } = setUp('foundation_models', verticalId, tier, mode, drillIndex);
+          const { rc, state } = setUp(clusterId, verticalId, tier, mode, drillIndex, seatId);
           let rs = state;
           while (!roomDone(rs)) {
             const beat = currentBeat(rc, rs)!;
             for (const kind of ['weak', 'trap'] as const) {
               const { outcome } = chooseMove(rc, rs, pickIndex(rc, rs, kind));
-              expect(outcome.evidence, `${verticalId} tier ${tier} ${beat.id} ${kind}`).toBeNull();
+              expect(outcome.evidence, `${where} tier ${tier} ${beat.id} ${kind}`).toBeNull();
             }
             rs = chooseMove(rc, rs, pickIndex(rc, rs, 'elite')).state;
           }
@@ -97,11 +101,11 @@ describe('zero-typing deal room', () => {
   });
 
   it('never asks the same beat twice on any path, whatever the learner picks', () => {
-    for (const clusterId of CLUSTER_IDS) {
-      for (const verticalId of VERTICAL_IDS) {
+    for (const { clusterId, verticalId, seatId } of PATHS) {
+      {
         for (const tier of TIERS) {
           for (const kind of ['weak', 'trap'] as const) {
-            const { rc, state } = setUp(clusterId, verticalId, tier, 'drill', 0);
+            const { rc, state } = setUp(clusterId, verticalId, tier, 'drill', 0, seatId);
             const seen = new Set<string>();
             play(rc, state, (rs) => {
               const id = currentBeat(rc, rs)!.id;
@@ -127,9 +131,9 @@ describe('zero-typing deal room', () => {
   });
 
   it('grades drills on first picks: elite passes at 100, all traps end in a walkout and fail', () => {
-    for (const clusterId of CLUSTER_IDS) {
-      for (const verticalId of VERTICAL_IDS) {
-        const { rc, state } = setUp(clusterId, verticalId, 1, 'drill', 1);
+    for (const { clusterId, verticalId, seatId } of PATHS) {
+      {
+        const { rc, state } = setUp(clusterId, verticalId, 1, 'drill', 1, seatId);
         const clean = play(rc, state, () => 'elite');
         const best = gradeSession(curriculum.rubrics[1], clean.sim, { firstPick: firstPickScore(clean), walkedOut: clean.walkedOut });
         expect(best.score, `${clusterId} x ${verticalId}`).toBe(100);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { allPaths } from '../../src/lib/paths';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, firstPickScore, posture, roomDone, setUpRoom, type MoveKind } from '../../src/lib/deal-room';
@@ -58,11 +59,11 @@ describe('live deal: what the buyer heard', () => {
 
 describe('live deal: 35 words before a tap', () => {
   it('keeps every move and every buyer line on every path under 35 words', () => {
-    for (const clusterId of CLUSTER_IDS) {
-      for (const verticalId of VERTICAL_IDS) {
+    for (const { clusterId, verticalId, seatId } of allPaths(curriculum)) {
+      {
         for (const tier of TIERS) {
           for (const drillIndex of [0, 1, 2]) {
-            const { rc, state } = setUpRoom(curriculum, { clusterId, verticalId, tier, mode: 'drill', drillIndex });
+            const { rc, state } = setUpRoom(curriculum, { clusterId, verticalId, seatId, tier, mode: 'drill', drillIndex });
             let rs = state;
             for (let step = 0; step < 40 && !roomDone(rs); step += 1) {
               const beat = currentBeat(rc, rs)!;

@@ -16,7 +16,7 @@ const competition = loadCompetition();
 const root = join(__dirname, '..', '..');
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
 
-const CAPS = { usp: 14, wins: 14, exposed: 14, narrative: 24, ask: 16, counter: 24, fact: 14 } as const;
+const CAPS = { usp: 14, wins: 14, exposed: 14, narrative: 24, ask: 16, counter: 24, fact: 14, tagline: 5, value: 12 } as const;
 
 describe('competition registry', () => {
   it('covers all five layers, each with at least three seats and named rivals', () => {
@@ -27,11 +27,26 @@ describe('competition registry', () => {
     }
   });
 
-  it('names the players Benney asked for, keeps Wonderful and never lists Sierra', () => {
+  it('names the players Benney asked for, with Wonderful, Sierra and Harvey in Vertical Agents (2026-11-30)', () => {
     const names = (clusterId: (typeof CLUSTER_IDS)[number]) => layerPlayers(competition, clusterId).map((player) => player.name);
     for (const name of ['OpenAI', 'Anthropic', 'Mistral', 'Cohere', 'Open weights']) expect(names('foundation_models')).toContain(name);
-    expect(names('vertical_agents')).toContain('Wonderful');
-    expect(read('curriculum/competition.json')).not.toMatch(/sierra/i);
+    for (const name of ['Wonderful', 'Sierra', 'Harvey']) expect(seatsFor(competition, 'vertical_agents').map((seat) => seat.name)).toContain(name);
+  });
+
+  it('gives every seat a tagline, an explicit value proposition and a main rival it has a counter for', () => {
+    for (const clusterId of CLUSTER_IDS) {
+      for (const seat of seatsFor(competition, clusterId)) {
+        const at = `${clusterId}/${seat.id}`;
+        expect(seat.tagline, `${at} tagline`).toBeTruthy();
+        expect(seat.value, `${at} value`).toBeTruthy();
+        expect(wordCount(seat.tagline ?? ''), `${at} tagline`).toBeLessThanOrEqual(CAPS.tagline);
+        expect(wordCount(seat.value ?? ''), `${at} value`).toBeLessThanOrEqual(CAPS.value);
+        expect(seat.counters?.[seat.rival ?? ''], `${at} rival ${seat.rival} has no counter`).toBeTruthy();
+      }
+      for (const player of layerPlayers(competition, clusterId).filter((candidate) => !candidate.counters)) {
+        expect(player.tagline ?? player.value ?? player.rival, `${player.id} is a rival, not a seat`).toBeUndefined();
+      }
+    }
   });
 
   it('wires every counter to a real rival in the same layer, and every rival-only entry is met by a seat', () => {
@@ -72,7 +87,7 @@ describe('competition registry', () => {
   it('is never generic: no line is repeated or lightly reworded anywhere in the registry', () => {
     const lines = Object.entries(competition.layers).flatMap(([clusterId, players]) =>
       (players ?? []).flatMap((player) => [
-        ...[player.usp, player.wins, player.exposed, player.ask, player.narrative ?? ''].filter(Boolean).map((text) => ({ at: `${clusterId}/${player.id}`, text })),
+        ...[player.usp, player.wins, player.exposed, player.ask, player.narrative ?? '', player.value ?? ''].filter(Boolean).map((text) => ({ at: `${clusterId}/${player.id}`, text })),
         ...Object.entries(player.counters ?? {}).map(([rival, text]) => ({ at: `${clusterId}/${player.id} vs ${rival}`, text }))
       ])
     );

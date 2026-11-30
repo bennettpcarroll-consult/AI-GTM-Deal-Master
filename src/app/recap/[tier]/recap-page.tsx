@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect } from 'react';
-import { ArrowRight, Check, Flag, Repeat } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Flag, Repeat } from 'lucide-react';
 import { IconTile } from '@/components/glyph';
 import { FocusScreen, Loading } from '@/components/ui';
 import { BRAND, PILLAR_TINT } from '@/lib/brand';
+import { briefFor, sectionUnlockedBy } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, TIERS, type Tier } from '@/lib/curriculum/schema';
 import { arcPillar } from '@/lib/deal-room';
@@ -69,6 +70,9 @@ export function RecapPage() {
   const nextRubric = last ? null : curriculum.rubrics[nextTier];
   // Start means start: an authored pillar opens on its big idea, so the learner does not land on the path and tap again.
   // The next pillar opens on the path with a progress beat: this pillar closes and its first step lights up.
+  // On a company path the recap names the brief section this pillar just earned.
+  const brief = briefFor(curriculum, trajectory, undefined, state.reviewer);
+  const earned = brief ? sectionUnlockedBy(tier) : undefined;
   const nextHref = last ? '/review' : beatHref(`/recap/${tier}`);
 
   return (
@@ -113,6 +117,17 @@ export function RecapPage() {
           </div>
         ))}
       </dl>
+
+      {brief && earned && (
+        <Link href="/brief" className="card mt-6 flex items-center gap-3 p-4 transition hover:border-rule-strong">
+          <span className="t-chip shrink-0 rounded-full bg-profit px-3 py-1 text-white">Brief +1</span>
+          <span className="flex min-w-0 flex-1 flex-col leading-tight">
+            <span className="t-label">{brief.seat.name}</span>
+            <span className="t-body font-bold">{earned.title}</span>
+          </span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
+        </Link>
+      )}
 
       <section className="mt-6 flex flex-col gap-2" aria-label="Skills gained">
         <p className="t-label">Skills gained</p>

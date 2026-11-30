@@ -1,0 +1,179 @@
+{
+  "id": "foundation_models__insurance__anthropic",
+  "cluster_id": "foundation_models",
+  "vertical_id": "insurance",
+  "seat_id": "anthropic",
+  "rival": "openai",
+  "situation": "A commercial insurer wants a frontier model to summarize broker submissions before underwriters quote. It runs on AWS with a large committed spend, so the deal turns on extraction accuracy on long documents and buying Claude through Bedrock.",
+  "objections": [
+    {
+      "line": "We buy everything through our AWS commitment. Is Claude on Bedrock really the same model and the same terms as buying from you directly?",
+      "moves": {
+        "elite": "Good to settle early. Is your concern the model you get on Bedrock, or the terms that apply there?",
+        "weak": "Bedrock is one of several ways customers buy Claude, and most find it the simplest option for procurement.",
+        "trap": "Buying direct gets you a better rate than Bedrock. Shall I send a direct quote alongside?"
+      },
+      "replies": {
+        "elite": "The data terms. Legal approved AWS once and does not want a second vendor review.",
+        "weak": "Simplest for procurement is not the question. Legal wants to know which terms apply.",
+        "trap": "A second contract outside AWS is the one thing legal asked us to avoid."
+      },
+      "heard": {
+        "elite": "They found the legal worry before pitching.",
+        "weak": "Simple procurement. My question was about terms.",
+        "trap": "A direct quote. That is a second vendor review."
+      },
+      "why": "Ask whether the worry is versions or terms. Through the cloud commit, the buyer already trusts the paper."
+    },
+    {
+      "line": "Your rate on long submissions is higher than the others. Why pay a premium for every page we send?",
+      "moves": {
+        "elite": "Fair. Is the issue the price per page, or not knowing yet which pages actually need the stronger model?",
+        "weak": "Higher accuracy pays for itself, because one missed location costs more than a year of tokens.",
+        "trap": "We can match the cheapest rate if you commit to a larger volume this year. Shall we look at that?"
+      },
+      "replies": {
+        "elite": "Which pages. If short submissions went elsewhere, the premium on long ones might be fine.",
+        "weak": "Pays for itself is a slide. Show me on our submissions.",
+        "trap": "A bigger commit to get a lower rate? We have not proven usage yet."
+      },
+      "heard": {
+        "elite": "They asked which pages need the strong model.",
+        "weak": "Pays for itself. Every vendor says so.",
+        "trap": "More volume for a discount. Before any proof."
+      },
+      "why": "Split the price question by workload before defending the rate. Win the long submissions first."
+    },
+    {
+      "line": "Our underwriters already use ChatGPT. Why should they learn another tool for summaries?",
+      "moves": {
+        "elite": "Understood. Do the summaries need to sit in a chat tool, or inside the underwriting system they already work in?",
+        "weak": "Claude is easy to pick up. Most teams find it familiar within a day or two of using it.",
+        "trap": "Claude is the better model. Once underwriters see that, the switch will not be a problem."
+      },
+      "replies": {
+        "elite": "Inside the underwriting system. Nobody wants another tab open while quoting.",
+        "weak": "Familiar within a day is not my worry. Another tool is.",
+        "trap": "Better model or not, a forced switch is how adoption dies."
+      },
+      "heard": {
+        "elite": "They asked where the summary should live.",
+        "weak": "Easy to learn. That misses the point.",
+        "trap": "They assume underwriters will just switch. They will not."
+      },
+      "why": "Do not fight the chat habit. Ask where the work happens and put the model there."
+    }
+  ],
+  "buyer_reveals": {
+    "decision_criteria": {
+      "speaker": "Chief Underwriting Officer",
+      "setup": "We will score models on accuracy over long submissions, whether we can buy through AWS, and cost per page.",
+      "partial": "Accuracy over long submissions is pass or fail. Buying through AWS matters next, because legal already approved it.",
+      "verbatim": "Miss one location on a long submission in our test set and you are out. After that, buying through AWS beats a lower rate."
+    }
+  },
+  "talk_tracks": {
+    "decision_criteria": {
+      "open": "How will you score models on long submissions, buying through AWS and cost per page?",
+      "pin": "Which criterion breaks a tie once long submissions pass: the AWS route or price?"
+    }
+  },
+  "rep_overrides": {
+    "commercial_insight": {
+      "strong": "Insurers like yours lose most extraction errors on the longest submissions, past page one hundred. That is where models differ."
+    },
+    "value_messaging": {
+      "strong": "Today, six days to quote a long submission. After, two, bought through your AWS commit, proven at an insurer your size."
+    },
+    "answer_first": {
+      "strong": "My recommendation: start with your longest submissions, bought through Bedrock under the AWS commit. Three reasons."
+    }
+  },
+  "traps": {
+    "commercial_insight": {
+      "off_move": "Claude leads the coding and agent benchmarks right now. Let me show you the latest results.",
+      "reply": "Coding benchmarks? We are reading broker submissions, not writing software.",
+      "heard": "Coding benchmarks. Nothing to do with our submissions."
+    },
+    "value_messaging": {
+      "off_move": "Because engineers rank Claude the best model for serious work. That is why the top labs build on it.",
+      "reply": "Engineers ranking it does not tell me what changes for underwriters.",
+      "heard": "A ranking. Still no outcome for us."
+    },
+    "answer_first": {
+      "off_move": "Move every underwriting workflow to Claude now, so you standardise on one model from day one.",
+      "reply": "Every workflow on day one is not a recommendation. It is a migration.",
+      "heard": "Everything at once. They skipped proving one workload."
+    },
+    "competition": {
+      "off_move": "Engineers pick Claude for serious work. Is anything else really serious for underwriting?",
+      "reply": "Underwriting decides what is serious, on the test set. Not your engineers.",
+      "heard": "They waved off every alternative. That is our call."
+    },
+    "decision_criteria": {
+      "off_move": "Most insurers choose Claude for long documents. Shall I show how they scored it first?",
+      "reply": "Other insurers' results are not our scorecard. Tell us how you score on ours.",
+      "heard": "Results first, before asking how we decide."
+    }
+  },
+  "tier_overrides": {
+    "2": {
+      "buyer_reveals": {
+        "decision_criteria": {
+          "speaker": "Chief Actuary",
+          "setup": "Underwriting wants long submissions read accurately. I want the output traceable for pricing. AI wants it bought through AWS.",
+          "partial": "Traceable output is pass or fail for pricing. Between models that pass, accuracy and buying route pull apart.",
+          "verbatim": "Traceability breaks the tie. If pricing can cite the page each figure came from, that model wins even at a higher rate."
+        },
+        "competition": {
+          "speaker": "Head of AI",
+          "setup": "Half our underwriters already use ChatGPT, so the easy choice is an enterprise ChatGPT deal.",
+          "partial": "ChatGPT is familiar. Nobody has checked how it handles our longest submissions.",
+          "verbatim": "We would compare you against enterprise ChatGPT on submissions over a hundred pages. Familiar loses if it misses locations."
+        }
+      },
+      "talk_tracks": {
+        "decision_criteria": {
+          "open": "How do you compare models on long submissions, traceable output and buying through AWS?",
+          "pin": "Between models that pass on traceability, which criterion breaks the tie?"
+        },
+        "competition": {
+          "open": "What happens if you go with enterprise ChatGPT, or do nothing?",
+          "pin": "On your longest submissions, what are you comparing us against?"
+        }
+      }
+    },
+    "3": {
+      "buyer_reveals": {
+        "competition": {
+          "speaker": "Head of AI",
+          "setup": "Now that it works, my team wants an open-weight model on our own AWS account for the short submissions.",
+          "partial": "Open weights look cheap per token. Hosting and patching them would fall on my team.",
+          "verbatim": "An open-weight model for short submissions, you on the long ones. You keep the long work if hosting costs us more than the savings."
+        }
+      },
+      "talk_tracks": {
+        "competition": {
+          "open": "Would you move short submissions to an open-weight model, or do nothing?",
+          "pin": "What are you comparing us against: an open-weight model, or the cost of hosting it?"
+        }
+      }
+    },
+    "4": {
+      "buyer_reveals": {
+        "decision_criteria": {
+          "speaker": "Chief Actuary",
+          "setup": "The board reads every model agreement for traceability of each figure, then for cost.",
+          "partial": "Traceability means each summary figure cites its page. Cost means the rate stays inside the AWS commit.",
+          "verbatim": "Every figure cites its page, and spend stays inside our AWS commit. Miss either and we rebid."
+        }
+      },
+      "talk_tracks": {
+        "decision_criteria": {
+          "open": "How would you compare traceability of every figure against cost?",
+          "pin": "What would rule us out on traceability in the agreement?"
+        }
+      }
+    }
+  }
+}

@@ -42,6 +42,11 @@ jobs:
         id: build
         if: ${{ !cancelled() }}
         run: pnpm build 2>&1 | tee ci-logs/build.log
+      # How company-specific each company path is (own vs sibling-shared lines), written to the job summary.
+      - name: Seat audit
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: pnpm seats:audit
 
       # BMAD learnings: turn this run into a structured entry that the BMAD
       # agents (bmad-retrospective, bmad-code-review, bmad-agent-dev) read

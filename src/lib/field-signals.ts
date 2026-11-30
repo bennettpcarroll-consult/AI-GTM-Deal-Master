@@ -98,11 +98,19 @@ export function matchSignals(signals: FieldSignal[], query: SignalQuery): FieldS
     .map(({ signal }) => signal);
 }
 
-/** Proof for the market briefing: up to two from this layer and vertical, else the layer's newest. */
-export function briefingSignals(signals: FieldSignal[], clusterId: ClusterId, verticalId: VerticalId): FieldSignal[] {
+/**
+ * Proof for the market briefing: up to two from this layer and vertical, else the layer's newest. With a company
+ * seat, that company's own customer proof leads (this vertical first, then its newest anywhere in the layer).
+ */
+export function briefingSignals(signals: FieldSignal[], clusterId: ClusterId, verticalId: VerticalId, seatVendor?: string): FieldSignal[] {
   const here = signals.filter((signal) => signal.cluster === clusterId && signal.vertical === verticalId).sort(newestFirst);
-  if (here.length > 0) return here.slice(0, 2);
-  return signals.filter((signal) => signal.cluster === clusterId).sort(newestFirst).slice(0, 1);
+  const base = here.length > 0 ? here.slice(0, 2) : signals.filter((signal) => signal.cluster === clusterId).sort(newestFirst).slice(0, 1);
+  if (!seatVendor) return base;
+  const own = signals
+    .filter((signal) => signal.cluster === clusterId && signal.vendor === seatVendor)
+    .sort((a, b) => Number(b.vertical === verticalId) - Number(a.vertical === verticalId) || newestFirst(a, b))[0];
+  if (!own) return base;
+  return [own, ...base.filter((signal) => signal.id !== own.id)].slice(0, 2);
 }
 
 export interface PathDrill {
@@ -117,7 +125,7 @@ export function signalKey(tier: Tier, drillIndex: number): string {
 }
 
 /** The plan for one learner path: every drill in course order with the skills it practices there. */
-export function planForPath(signals: FieldSignal[], curriculum: Curriculum, path: { clusterId: ClusterId; verticalId: VerticalId }): PathSignalPlan {
+export function planForPath(signals: FieldSignal[], curriculum: Curriculum, path: { clusterId: ClusterId; verticalId: VerticalId; seatVendor?: string }): PathSignalPlan {
   const drills = TIERS.flatMap((tier) =>
     curriculum.rubrics[tier].drills.map((_, index) => ({ key: signalKey(tier, index), skills: pathDrillSkillIds(curriculum, path, tier, index) }))
   );
@@ -138,8 +146,8 @@ export interface PathSignalPlan {
 /** Most drill cards one vendor gets on a path before other vendors' cards win priority. */
 const VENDOR_CAP = 4;
 
-export function pathSignals(signals: FieldSignal[], query: { clusterId: ClusterId; verticalId: VerticalId; drills: PathDrill[] }): PathSignalPlan {
-  const briefing = briefingSignals(signals, query.clusterId, query.verticalId);
+export function pathSignals(signals: FieldSignal[], query: { clusterId: ClusterId; verticalId: VerticalId; drills: PathDrill[]; seatVendor?: string }): PathSignalPlan {
+  const briefing = briefingSignals(signals, query.clusterId, query.verticalId, query.seatVendor);
   const used = new Set(briefing.map((signal) => signal.id));
   const vendorsSeen = new Map<string, number>();
   const customersSeen = new Set<string>();
@@ -159,11 +167,14 @@ export function pathSignals(signals: FieldSignal[], query: { clusterId: ClusterI
     const sameVertical = (signal: FieldSignal) =>
       Number(signal.vertical === query.verticalId && (vendorsSeen.get(signal.vendor) ?? 0) < VENDOR_CAP);
     const sharesSkill = (signal: FieldSignal) => Number(signal.skills.some((skill) => skills.has(skill)));
+    // The learner's own company leads, up to the same cap, so its proof shows first and rivals' wins still rotate in.
+    const own = (signal: FieldSignal) => Number(Boolean(query.seatVendor) && signal.vendor === query.seatVendor && (vendorsSeen.get(signal.vendor) ?? 0) < VENDOR_CAP);
     // Stay in the learner's vertical, rotate vendors, then prefer proof on this drill's skills.
     const pick = layer
       .filter((signal) => !used.has(signal.id))
       .sort(
         (a, b) =>
+          own(b) - own(a) ||
           sameVertical(b) - sameVertical(a) ||
           (vendorsSeen.get(a.vendor) ?? 0) - (vendorsSeen.get(b.vendor) ?? 0) ||
           sharesSkill(b) - sharesSkill(a) ||
