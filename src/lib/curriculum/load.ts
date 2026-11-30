@@ -58,6 +58,8 @@ import scnAgenticharnessHealthcare from '../../../curriculum/scenarios/agentic_h
 import scnAgenticharnessSoftwaretech from '../../../curriculum/scenarios/agentic_harness__software_tech.json';
 import scnVerticalagentsHealthcare from '../../../curriculum/scenarios/vertical_agents__healthcare.json';
 import scnVerticalagentsSoftwaretech from '../../../curriculum/scenarios/vertical_agents__software_tech.json';
+// Play scenarios: the account a company that sells the play really works in the industry (product fit, 2026-11-30).
+import playVaBankingCoding from '../../../curriculum/scenarios/vertical_agents__banking_fsi__coding_agents.json';
 import seatFoundationmodelsInsuranceOpenai from '../../../curriculum/seat_deals/foundation_models__insurance__openai.json';
 import seatFoundationmodelsInsuranceAnthropic from '../../../curriculum/seat_deals/foundation_models__insurance__anthropic.json';
 import seatFoundationmodelsInsuranceGoogle from '../../../curriculum/seat_deals/foundation_models__insurance__google.json';
@@ -193,6 +195,7 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/agentic_harness__software_tech.json', data: scnAgenticharnessSoftwaretech },
   { file: 'scenarios/vertical_agents__healthcare.json', data: scnVerticalagentsHealthcare },
   { file: 'scenarios/vertical_agents__software_tech.json', data: scnVerticalagentsSoftwaretech },
+  { file: 'scenarios/vertical_agents__banking_fsi__coding_agents.json', data: playVaBankingCoding },
   { file: 'seat_deals/foundation_models__insurance__openai.json', data: seatFoundationmodelsInsuranceOpenai },
   { file: 'seat_deals/foundation_models__insurance__anthropic.json', data: seatFoundationmodelsInsuranceAnthropic },
   { file: 'seat_deals/foundation_models__insurance__google.json', data: seatFoundationmodelsInsuranceGoogle },
@@ -278,9 +281,10 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
       const scenario = parseSource(source, scenarioSchema, issues);
       if (!scenario) continue;
       if (scenario.id !== stem) issues.push(`${source.file}: id "${scenario.id}" must match the file name`);
-      if (scenario.id !== `${scenario.cluster_id}__${scenario.vertical_id}`) {
-        issues.push(`${source.file}: id must be <cluster_id>__<vertical_id>`);
-      }
+      const base = `${scenario.cluster_id}__${scenario.vertical_id}`;
+      const play = scenario.id.startsWith(`${base}__`) ? scenario.id.slice(base.length + 2) : undefined;
+      if (scenario.id !== base && !play) issues.push(`${source.file}: id must be <cluster_id>__<vertical_id>, or that plus __<play>`);
+      if (play && scenario.fit.plays.join() !== play) issues.push(`${source.file}: a play scenario sells exactly its own play ("${play}")`);
       scenarios[scenario.id] = scenario;
     } else if (source.file === 'diagnostic.json') {
       diagnosticPack = parseSource(source, diagnosticSchema, issues);
@@ -389,7 +393,7 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   }
 
   for (const seat of Object.values(seatDeals)) {
-    const scenario = scenarios[`${seat.cluster_id}__${seat.vertical_id}`];
+    const scenario = scenarios[`${seat.cluster_id}__${seat.vertical_id}`] ? pickScenario(scenarios, playsPack, seat.cluster_id, seat.vertical_id, seat.seat_id) : undefined;
     if (!scenario) issues.push(`seat deal ${seat.id}: no scenario for its path`);
     if (arcs[`${seat.cluster_id}__${seat.vertical_id}`]) issues.push(`seat deal ${seat.id}: its path plays an authored arc, which never reads a seat deal`);
     // A path override wins over the seat's line one level up, so a forked signal must be forked again at every override the path plays it in.
@@ -509,7 +513,7 @@ export function signalDefinitions(curriculum: Curriculum): SignalDefinition[] {
 
 /** The industry plus the deal this layer plays in it, as one pillar plays it, and as the learner's company plays it when it has a seat deal. */
 export function pathVertical(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, tier: number, drillIndex?: number, seatId?: string): DealVertical {
-  return dealVertical(curriculum.verticals[verticalId], scenarioFor(curriculum, clusterId, verticalId), tier, drillIndex, seatDealFor(curriculum, clusterId, verticalId, seatId));
+  return dealVertical(curriculum.verticals[verticalId], scenarioFor(curriculum, clusterId, verticalId, seatId), tier, drillIndex, seatDealFor(curriculum, clusterId, verticalId, seatId));
 }
 
 /** The company's side of this path, if it has been written. Paths without one play the path's own lines. */
@@ -517,10 +521,35 @@ export function seatDealFor(curriculum: Curriculum, clusterId: ClusterId, vertic
   return seatId ? curriculum.seatDeals[`${clusterId}__${verticalId}__${seatId}`] : undefined;
 }
 
-export function scenarioFor(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId): Scenario {
-  const scenario = curriculum.scenarios[`${clusterId}__${verticalId}`];
-  if (!scenario) throw new Error(`No scenario for ${clusterId} x ${verticalId}`);
-  return scenario;
+/**
+ * The account a path plays. With the learner's company, it is the layer's account when the company sells what that
+ * account buys; otherwise the play scenario for the first of the company's plays that has one in this industry
+ * (product fit, 2026-11-30). Without a company, the layer's account.
+ */
+export function scenarioFor(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, seatId?: string): Scenario {
+  return pickScenario(curriculum.scenarios, curriculum.plays, clusterId, verticalId, seatId);
+}
+
+/**
+ * What a company shares when its deal for the industry is not written: the layer's account ("Shared Vertical Agents"),
+ * or its play's account, which every company selling that play meets ("Shared coding agent").
+ */
+export function sharedDealName(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, seatId?: string): string {
+  const scenario = scenarioFor(curriculum, clusterId, verticalId, seatId);
+  const play = scenario.id === `${clusterId}__${verticalId}` ? undefined : curriculum.plays.plays[scenario.fit.plays[0]!];
+  return play?.label ?? curriculum.clusters[clusterId].display_name;
+}
+
+export function pickScenario(scenarios: Record<string, Scenario>, plays: PlaysFile | null, clusterId: ClusterId, verticalId: VerticalId, seatId?: string): Scenario {
+  const base = scenarios[`${clusterId}__${verticalId}`];
+  if (!base) throw new Error(`No scenario for ${clusterId} x ${verticalId}`);
+  const sells = seatId ? plays?.seats[seatId]?.plays : undefined;
+  if (!sells || sells.some((play) => base.fit.plays.includes(play))) return base;
+  for (const play of sells) {
+    const own = scenarios[`${clusterId}__${verticalId}__${play}`];
+    if (own) return own;
+  }
+  return base;
 }
 
 export function skillById(curriculum: Curriculum, id: string): Skill {

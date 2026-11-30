@@ -570,7 +570,7 @@ export function objectionsHeard(sessions: { transcript: { objection?: boolean; c
 
 export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: ScenarioPayload; rc: RoomContext; state: RoomState } {
   const cluster = curriculum.clusters[input.clusterId];
-  const scenario = scenarioFor(curriculum, input.clusterId, input.verticalId);
+  const scenario = scenarioFor(curriculum, input.clusterId, input.verticalId, input.seatId);
   const seat = seatDealFor(curriculum, input.clusterId, input.verticalId, input.seatId);
   const vertical = dealVertical(curriculum.verticals[input.verticalId], scenario, input.tier, input.mode === 'drill' ? input.drillIndex : undefined, seat);
   const rubric = curriculum.rubrics[input.tier];
@@ -830,7 +830,9 @@ function chooseArcMove(rc: RoomContext, scene: ArcScene, rs: RoomState, beat: Be
 /** The interrupt for a session, if this is the pillar's interrupt drill and the path has one written. */
 export function interruptFor(curriculum: Curriculum, input: Omit<RoomInput, 'beatIds' | 'fastTrack'>): Interrupt | null {
   if (input.mode !== 'drill' || input.drillIndex !== INTERRUPT_DRILL) return null;
-  return curriculum.interrupts[`${input.clusterId}__${input.verticalId}`]?.[String(input.tier) as '1' | '2' | '3' | '4'] ?? null;
+  // The interrupt belongs to the account the path plays, so a company on a play scenario meets that account's people.
+  const id = scenarioFor(curriculum, input.clusterId, input.verticalId, input.seatId).id;
+  return curriculum.interrupts[id]?.[String(input.tier) as '1' | '2' | '3' | '4'] ?? null;
 }
 
 /** Cuts in once the meeting is past its midpoint, never on the opening beat and never after the last one. */

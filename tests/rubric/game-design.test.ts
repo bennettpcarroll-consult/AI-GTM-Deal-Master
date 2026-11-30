@@ -119,9 +119,9 @@ describe('the twist beat on every path (Schell, Miyamoto)', () => {
   const wordCount = (text: string) => text.trim().split(/\s+/).length;
 
   it('gives every path a written interrupt for every pillar, each line its own, short and plain', () => {
-    for (const clusterId of CLUSTER_IDS) {
-      for (const verticalId of VERTICAL_IDS) {
-        const id = trajectoryId(clusterId, verticalId);
+    // Every account, play scenarios included: a company on its own play's account meets that account's people.
+    for (const id of Object.keys(curriculum.scenarios)) {
+      {
         const pillars = curriculum.interrupts[id];
         expect(pillars, `${id} has no interrupts`).toBeDefined();
         const seen = new Set<string>();
@@ -278,7 +278,8 @@ function withFixtureInterrupts(base: Curriculum): Curriculum {
     failures: { weak: 'over_promise', trap: 'dodge_governance' }
   });
   const interrupts = Object.fromEntries(
-    CLUSTER_IDS.flatMap((clusterId) => VERTICAL_IDS.map((verticalId) => trajectoryId(clusterId, verticalId))).map((path) => [path, { '1': make(path, 1), '2': make(path, 2), '3': make(path, 3), '4': make(path, 4) }])
+    // Every account, play scenarios included.
+    Object.keys(base.scenarios).map((path) => [path, { '1': make(path, 1), '2': make(path, 2), '3': make(path, 3), '4': make(path, 4) }])
   );
   return { ...base, interrupts };
 }

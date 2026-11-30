@@ -28,11 +28,15 @@ const flag = (where: string, msg: string) => {
   problems += 1;
   console.log(`${where}: ${msg}`);
 };
-for (const clusterId of CLUSTER_IDS) {
-  for (const verticalId of VERTICAL_IDS) {
-    const id = `${clusterId}__${verticalId}`;
+// Every account: layer x industry deals, and play scenarios played as the first company that sells the play.
+const accounts = Object.values(curriculum.scenarios).map((scenario) => {
+  const seatId = Object.keys(curriculum.plays.seats).find((seat) => scenarioFor(curriculum, scenario.cluster_id, scenario.vertical_id, seat).id === scenario.id && scenario.id.split('__').length === 3);
+  return { clusterId: scenario.cluster_id, verticalId: scenario.vertical_id, id: scenario.id, seatId };
+});
+for (const { clusterId, verticalId, id, seatId } of accounts) {
+  {
     if (only.length && !only.includes(id)) continue;
-    const scenario = scenarioFor(curriculum, clusterId, verticalId);
+    const scenario = scenarioFor(curriculum, clusterId, verticalId, seatId);
     const roles = new Set(scenario.deal.buying_committee.map((m) => m.role));
     const brief = words([scenario.situation, ...roles].join(' '));
     const seen = new Map<string, string>();
@@ -41,7 +45,7 @@ for (const clusterId of CLUSTER_IDS) {
     for (const tier of TIERS) {
      const drills = curriculum.rubrics[tier].drills;
      for (const [drillIndex, drillDef] of drills.entries()) {
-      const v = pathVertical(curriculum, clusterId, verticalId, tier, drillIndex);
+      const v = pathVertical(curriculum, clusterId, verticalId, tier, drillIndex, seatId);
       for (const signal of SIGNAL_IDS) {
         if (!drillDef.target_signals.includes(signal)) continue;
         const where = `${id} t${tier}.${drillIndex + 1} ${signal}`;
@@ -99,7 +103,8 @@ for (const id of ids) {
   if (only.length && !only.includes(id)) continue;
   const layer = id.split('__')[0];
   for (const other of ids) {
-    if (other.split('__')[0] === layer) continue;
+    // Play scenarios are checked against every other account, their own layer included.
+    if (other === id || (other.split('__')[0] === layer && id.split('__').length === 2 && other.split('__').length === 2)) continue;
     for (const a of new Set(dealLines(id))) for (const b of new Set(dealLines(other))) {
       if (overlap(a, b) >= NEAR_DUPLICATE) {
         cross += 1;

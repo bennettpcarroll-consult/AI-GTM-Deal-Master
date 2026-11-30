@@ -146,7 +146,8 @@ describe('seat deals: never generic', () => {
 });
 
 describe('seat deals: in the room', () => {
-  const sessions = allSessions(curriculum, seatPaths(curriculum));
+  // Paths with a written company deal (play-scenario paths without one have nothing to fork).
+  const sessions = allSessions(curriculum, seatPaths(curriculum).filter((path) => curriculum.seatDeals[`${path.clusterId}__${path.verticalId}__${path.seatId}`]));
 
   it('plays the company lines wherever it forks the deal: signals, objections and traps never fall back', () => {
     for (const session of sessions) {

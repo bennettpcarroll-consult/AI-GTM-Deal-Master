@@ -39,14 +39,18 @@ function withoutRoster(value: Record<string, unknown>): Record<string, unknown> 
  * Copy every company in a layer plays when its own deal is not written: its deals, arcs and interrupts, and the shared
  * skills and room. With `market`, also the market briefing, which may list several pricing models side by side.
  */
-function sharedCopy(clusterId: ClusterId, verticalId?: VerticalId, market = true): string[] {
-  const verticals = verticalId ? [verticalId] : Object.keys(curriculum.verticals);
+function sharedCopy(clusterId: ClusterId, verticalId?: VerticalId, market = true, seatId?: string): string[] {
+  // With a company and an industry: the account that company plays there (its play scenario when it has one).
+  // Otherwise every account in the layer, play scenarios included, since sibling companies share those too.
+  const accounts = verticalId
+    ? [scenarioFor(curriculum, clusterId, verticalId, seatId)]
+    : Object.values(curriculum.scenarios).filter((scenario) => scenario.cluster_id === clusterId);
   return [
     ...(market ? strings(withoutRoster(curriculum.clusters[clusterId] as unknown as Record<string, unknown>)) : []),
-    ...verticals.flatMap((vertical) => [
-      ...strings(curriculum.scenarios[`${clusterId}__${vertical}`]),
-      ...strings(curriculum.arcs[`${clusterId}__${vertical}`] ?? {}),
-      ...strings(curriculum.interrupts[`${clusterId}__${vertical}`] ?? {})
+    ...accounts.flatMap((scenario) => [
+      ...strings(scenario),
+      ...strings(scenario.id === `${scenario.cluster_id}__${scenario.vertical_id}` ? (curriculum.arcs[scenario.id] ?? {}) : {}),
+      ...strings(curriculum.interrupts[scenario.id] ?? {})
     ]),
     ...strings(curriculum.skills),
     ...strings(curriculum.room)
@@ -75,7 +79,7 @@ describe('QA theme: shared lines never take a company’s side [A-016, A-018, A-
     for (const clusterId of CLUSTER_IDS) {
       for (const seat of seatsFor(competition, clusterId)) {
         for (const verticalId of seatVerticals(seat)) {
-          const lines = [...sharedCopy(clusterId, verticalId, false), ...strings(seatDealFor(curriculum, clusterId, verticalId, seat.id) ?? {})];
+          const lines = [...sharedCopy(clusterId, verticalId, false, seat.id), ...strings(seatDealFor(curriculum, clusterId, verticalId, seat.id) ?? {})];
           for (const phrase of seat.never ?? []) {
             for (const line of lines) if (line.toLowerCase().includes(phrase.toLowerCase())) hits.push(`${seat.name} x ${verticalId}: "${line}" says "${phrase}"`);
           }
@@ -90,13 +94,13 @@ describe('QA theme: shared lines never take a company’s side [A-016, A-018, A-
     expect(seatVerticals(harvey)).toEqual(['law_firms']);
     const start = read('src/app/start/page.tsx');
     expect(start).toContain('seatVerticals(seat).map');
-    expect(start).toContain('scenarioFor(curriculum, clusterId, id).deal.veto_holder.role');
+    expect(start).toContain('scenarioFor(curriculum, clusterId, id, seatId ?? undefined).deal.veto_holder.role');
     // The role named on the card must be a person the learner meets in that deal.
-    for (const clusterId of CLUSTER_IDS) {
-      for (const verticalId of Object.keys(curriculum.verticals) as VerticalId[]) {
-        const deal = scenarioFor(curriculum, clusterId, verticalId).deal;
+    for (const scenario of Object.values(curriculum.scenarios)) {
+      {
+        const deal = scenario.deal;
         const speakers = new Set(Object.values(deal.buyer_reveals).map((reveal) => reveal.speaker));
-        expect(speakers.has(deal.veto_holder.role), `${clusterId} x ${verticalId}: ${deal.veto_holder.role} never speaks`).toBe(true);
+        expect(speakers.has(deal.veto_holder.role), `${scenario.id}: ${deal.veto_holder.role} never speaks`).toBe(true);
       }
     }
   });
@@ -147,9 +151,15 @@ describe('QA theme: nothing repeats across a path’s drills [A-033, A-035 to A-
   });
 
   it('never lets cross-drill repetition of buyer lines or distractors grow (ratchet: lower qa-ratchet.json as content improves)', () => {
+    // Summed over the layer x industry paths and the written company deals, so a new play-scenario path (which inherits
+    // the same shared skill lines as every path) cannot hide a regression; and no single path may exceed today's worst.
     const totals = { buyerLines: 0, distractors: 0 };
     for (const path of allPaths(curriculum)) {
       const repetition = pathRepetition(curriculum, path);
+      expect(repetition.buyerLines.length, `${path.where}: buyer lines repeated across drills`).toBeLessThanOrEqual(ratchet.perPath.buyerLines);
+      expect(repetition.distractors.length, `${path.where}: distractors repeated across drills`).toBeLessThanOrEqual(ratchet.perPath.distractors);
+      const counted = !path.seatId || curriculum.seatDeals[`${path.clusterId}__${path.verticalId}__${path.seatId}`];
+      if (!counted) continue;
       totals.buyerLines += repetition.buyerLines.length;
       totals.distractors += repetition.distractors.length;
     }

@@ -372,6 +372,8 @@ export type ScenarioFit = z.infer<typeof scenarioFitSchema>;
 export const playSchema = z
   .object({
     cluster: z.enum(CLUSTER_IDS),
+    /** Short name for the job, as onboarding says "Shared <label> deal". */
+    label: nonEmpty,
     job: nonEmpty,
     buyer: nonEmpty,
     replaces: z.array(nonEmpty).min(1),
@@ -405,8 +407,13 @@ export const playsFileSchema = z
   .strict();
 export type PlaysFile = z.infer<typeof playsFileSchema>;
 
+/**
+ * A scenario is one account. `<cluster>__<vertical>` is the layer's account in the industry; `<cluster>__<vertical>__<play>`
+ * is a play scenario: the account a company that sells that play really works in the industry, when the layer's account
+ * is not one it sells to (Factory x Banking plays a bank's engineering org, not its fraud queue).
+ */
 export const scenarioSchema = z.object({
-  id: z.string().regex(/^[a-z_]+__[a-z_]+$/),
+  id: z.string().regex(/^[a-z_]+__[a-z_]+(__[a-z_]+)?$/),
   cluster_id: z.enum(CLUSTER_IDS),
   vertical_id: z.enum(VERTICAL_IDS),
   situation: nonEmpty,
@@ -571,10 +578,10 @@ export const interruptSchema = z.object({
 });
 export type Interrupt = z.infer<typeof interruptSchema>;
 
-/** Interrupts by trajectory id (<cluster>__<vertical>), one per pillar. */
+/** Interrupts by scenario id (<cluster>__<vertical>, or <cluster>__<vertical>__<play> for a play scenario), one per pillar. */
 export const interruptsSchema = z.object({
   id: z.literal('interrupts'),
-  paths: z.record(z.string().regex(/^[a-z_]+__[a-z_]+$/), z.object({ '1': interruptSchema, '2': interruptSchema, '3': interruptSchema, '4': interruptSchema }))
+  paths: z.record(z.string().regex(/^[a-z_]+__[a-z_]+(__[a-z_]+)?$/), z.object({ '1': interruptSchema, '2': interruptSchema, '3': interruptSchema, '4': interruptSchema }))
 });
 
 /** Named ways a seller loses a buyer. Every wrong option in an authored arc points at one. */

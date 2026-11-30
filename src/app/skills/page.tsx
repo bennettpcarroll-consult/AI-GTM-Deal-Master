@@ -27,7 +27,7 @@ export default function SkillsPage() {
   const brief = trajectory ? briefFor(curriculum, trajectory, undefined, state.reviewer) : null;
   // On a company path the strong move is the company's own line where its deal forks the skill.
   const seatDeal = trajectory ? seatDealFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId) : undefined;
-  const pathDeal = trajectory ? scenarioFor(curriculum, trajectory.clusterId, trajectory.verticalId).deal : undefined;
+  const pathDeal = trajectory ? scenarioFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId).deal : undefined;
   const strongFor = (skillId: string) => seatDeal?.rep_overrides?.[skillId]?.strong ?? pathDeal?.rep_overrides?.[skillId]?.strong;
   const counts = [4, 3, 2].map((level) => Object.values(mastery).filter((value) => value === level).length);
 

@@ -33,15 +33,15 @@ function buyerLines(clusterId: ClusterId, verticalId: VerticalId, seatId?: strin
     const seatTiers = Object.values(seat.tier_overrides ?? {}).flatMap((override) => Object.values(override.buyer_reveals));
     const seatReveals = [...Object.values(seat.buyer_reveals), ...seatTiers].flatMap((reveal) => (reveal ? [reveal.setup, reveal.partial, reveal.verbatim] : []));
     const seatReplies = [...seat.objections.flatMap((objection) => [objection.line, ...Object.values(objection.replies)]), ...Object.values(seat.traps).map((trap) => trap.reply), ...Object.values(seat.rep_overrides ?? {}).flatMap((override) => (override.buyer_line ? [override.buyer_line] : []))];
-    const forked = new Set(strip(clusterId, verticalId, seat));
-    return [...baseLines(clusterId, verticalId).filter((line) => !forked.has(line)), ...seatReveals, ...seatReplies];
+    const forked = new Set(strip(clusterId, verticalId, seat, seatId));
+    return [...baseLines(clusterId, verticalId, seatId).filter((line) => !forked.has(line)), ...seatReveals, ...seatReplies];
   }
-  return baseLines(clusterId, verticalId);
+  return baseLines(clusterId, verticalId, seatId);
 }
 
 /** The path lines a company deal replaces: the reveals it forks at each level, the objections, and the skill trap replies it rewrites. */
-function strip(clusterId: ClusterId, verticalId: VerticalId, seat: NonNullable<ReturnType<typeof seatDealFor>>): string[] {
-  const deal = scenarioFor(curriculum, clusterId, verticalId).deal;
+function strip(clusterId: ClusterId, verticalId: VerticalId, seat: NonNullable<ReturnType<typeof seatDealFor>>, seatId?: string): string[] {
+  const deal = scenarioFor(curriculum, clusterId, verticalId, seatId).deal;
   const out: string[] = [...deal.signature_objections];
   const reveal = (r?: { setup: string; partial: string; verbatim: string }) => (r ? [r.setup, r.partial, r.verbatim] : []);
   for (const signal of Object.keys(seat.buyer_reveals) as (keyof typeof deal.buyer_reveals)[]) out.push(...reveal(deal.buyer_reveals[signal]));
@@ -59,8 +59,8 @@ function strip(clusterId: ClusterId, verticalId: VerticalId, seat: NonNullable<R
   return out;
 }
 
-function baseLines(clusterId: ClusterId, verticalId: VerticalId): string[] {
-  const scenario = scenarioFor(curriculum, clusterId, verticalId);
+function baseLines(clusterId: ClusterId, verticalId: VerticalId, seatId?: string): string[] {
+  const scenario = scenarioFor(curriculum, clusterId, verticalId, seatId);
   const deal = scenario.deal;
   const room = curriculum.room;
   const skills = curriculum.skills.flatMap((skill) => {
@@ -102,7 +102,7 @@ const sellerWords = new Set(
 );
 /** Words that only the account's own people would know: from its buyer lines, not the generic seller playbook. */
 function accountTerms(clusterId: ClusterId, verticalId: VerticalId, seatId?: string): Set<string> {
-  const scenario = scenarioFor(curriculum, clusterId, verticalId);
+  const scenario = scenarioFor(curriculum, clusterId, verticalId, seatId);
   const { deal } = scenario;
   // A company path's own buyer lines are account facts too: its rival, its objections, its criteria.
   const seat = seatDealFor(curriculum, clusterId, verticalId, seatId);
@@ -210,7 +210,7 @@ describe('dialogue: every session on every path', () => {
       const { rc, state, payload } = setUpRoom(curriculum, { clusterId, verticalId, seatId, tier, mode: 'drill', drillIndex });
       if (rc.arc) continue; // Authored arcs pass their own gate in arc-quality.test.ts.
       const drill = curriculum.rubrics[tier].drills[drillIndex]!;
-      const brief = [seatDealFor(curriculum, clusterId, verticalId, seatId)?.situation ?? scenarioFor(curriculum, clusterId, verticalId).situation, drill.title, drill.prompt, ...payload.personas.map((persona) => persona.role)].join(' ');
+      const brief = [seatDealFor(curriculum, clusterId, verticalId, seatId)?.situation ?? scenarioFor(curriculum, clusterId, verticalId, seatId).situation, drill.title, drill.prompt, ...payload.personas.map((persona) => persona.role)].join(' ');
       const terms = accountTerms(clusterId, verticalId, seatId);
       for (const strategy of STRATEGIES) {
         play(rc, state, strategy, (rs) => {

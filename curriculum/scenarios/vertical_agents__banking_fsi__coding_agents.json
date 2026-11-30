@@ -1,0 +1,407 @@
+{
+  "id": "vertical_agents__banking_fsi__coding_agents",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "banking_fsi",
+  "situation": "A Tier-1 bank pays a systems integrator to move its card platform off a legacy .NET monolith onto Java, and the rewrite is a year behind. Coding agents running inside the bank's own cloud would take the migration ticket by ticket, if every change clears the bank's tests, code-owner review and technology risk sign-off.",
+  "workload": "core banking code migration by coding agents",
+  "consumption_profile": {
+    "unit": "agent credits",
+    "current_volume": "9,000 migration tickets in the card platform backlog",
+    "growth": "about 30 percent a year as payments and lending queue behind it",
+    "seasonality": "a change freeze from mid-November to January stops all releases",
+    "reveals": {
+      "forecast": {
+        "speaker": "Chief Technology Officer",
+        "partial": "The card backlog alone is thousands of tickets, and payments wants to queue behind it. I would need the exact count from the platform team.",
+        "verbatim": "Nine thousand tickets in the card backlog, growing about thirty percent a year as payments and lending join. Nothing ships between mid-November and January."
+      },
+      "ramp": {
+        "speaker": "Chief Technology Officer",
+        "partial": "I will not prepay agent credits for the whole backlog before our own engineers trust what merges.",
+        "verbatim": "Commit a third of the backlog in year one, the card platform only, and buy the rest on demand once agent changes merge without rewrites."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "coding_agents"
+    ],
+    "pricing": "usage",
+    "deploy": "vpc",
+    "anchors": [
+      "itau-devin",
+      "nubank-devin",
+      "fiserv-cognition",
+      "blackstone-factory-ai"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Technology Officer",
+        "kpis": [
+          "Share of technology spend that runs the bank",
+          "Modernisation milestones met"
+        ],
+        "primary_fear": "We fund agents and the integrator together, and the monolith is still there in two years."
+      },
+      {
+        "role": "Head of Card Platforms",
+        "kpis": [
+          "Release frequency",
+          "Severity-one incidents"
+        ],
+        "primary_fear": "An agent's change slips through review and takes card authorisations down on a Friday."
+      },
+      {
+        "role": "Chief Information Security Officer",
+        "kpis": [
+          "Source code and credentials kept inside the bank",
+          "Third-party access findings"
+        ],
+        "primary_fear": "Card platform source code or a production credential leaves the bank through a vendor's model."
+      },
+      {
+        "role": "Head of Vendor Management",
+        "kpis": [
+          "Integrator spend against plan",
+          "Exit terms on critical suppliers"
+        ],
+        "primary_fear": "We sign a second critical supplier on the card platform without a tested exit."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Information Security Officer",
+      "reason": "No tool reads card platform code unless the code, prompts and credentials stay inside the bank's own cloud, on models the bank has approved."
+    },
+    "signature_objections": [
+      "Our integrator already knows the monolith. Why would a machine read twenty years of card logic better than their architects?",
+      "If an agent's change takes authorisations down, the regulator asks us, not you. Who answers?",
+      "Every engineer already has a code assistant licence. What is left to buy?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Technology Officer",
+        "setup": "The card rewrite was due this year. The board now asks for a date I can defend.",
+        "partial": "A date matters, but a date that slips again matters more. And seniors cannot spend the year redoing agent work.",
+        "verbatim": "Card platform off the monolith in nine months, not the integrator's thirty, with seventy percent of agent changes merged without rework."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Technology Officer",
+        "setup": "The integrator contract sits in my change-the-bank budget for the card programme.",
+        "partial": "I can move integrator spend to agents inside the programme budget. New money needs the investment committee.",
+        "verbatim": "Inside the card programme's eight million, I sign. Anything that adds to it goes to the investment committee, and the CFO chairs it."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Information Security Officer",
+        "setup": "Before anyone talks productivity, I check where the code, the prompts and the credentials end up.",
+        "partial": "Residency is pass or fail. After that, the bank picks the models, not the vendor, and every agent action is logged.",
+        "verbatim": "Code leaving our cloud rules you out. After that, models we approve, a full log of every agent action, then cost per merged change."
+      },
+      "decision_process": {
+        "speaker": "Head of Card Platforms",
+        "setup": "If agents clear a quarter of the backlog in a pilot, I want the full migration approved before the freeze.",
+        "partial": "Architecture review signs the target design first. Then technology risk on the agent's access, then vendor management on the integrator.",
+        "verbatim": "Architecture review, then technology risk, then vendor management serves notice on the integrator's next phase. Six weeks, done before mid-November."
+      },
+      "paper_process": {
+        "speaker": "Head of Vendor Management",
+        "setup": "Any supplier touching card platform code is a critical third party under our outsourcing policy, pilot included.",
+        "partial": "Security can start now. Critical suppliers also need an exit plan and audit rights before production.",
+        "verbatim": "Ten weeks for the critical supplier review and the exit plan. If you want production before the freeze, legal starts alongside the pilot."
+      },
+      "identify_pain": {
+        "speaker": "Head of Card Platforms",
+        "setup": "The integrator is a year behind on the rewrite, and the old stack still needs a team just to keep it running.",
+        "partial": "Every month on the monolith is a month of two teams: one keeping it alive, one rewriting it.",
+        "verbatim": "Forty engineers keep the monolith alive while the integrator bills two point one million a quarter to replace it, a year late."
+      },
+      "champion": {
+        "speaker": "Head of Card Platforms",
+        "setup": "The CTO will approve this. My principal engineers will ask whether an agent understands card logic.",
+        "partial": "I want it, and I will push it. I am less sure how to show principals that agent changes meet our bar.",
+        "verbatim": "Five hundred merged agent changes on the card platform with their review notes and zero incidents. With that, I take it to the CTO myself."
+      },
+      "competition": {
+        "speaker": "Chief Technology Officer",
+        "setup": "The integrator is offering its own AI-accelerated delivery to keep the next phase.",
+        "partial": "Building our own agent on the code assistant we already license is also on the table. The integrator is the default.",
+        "verbatim": "The integrator's accelerated rate is the benchmark. You beat it on the date and on how much review time my principals spend."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on the card rewrite does the board need, and by when?",
+        "pin": "How will you measure it, if seniors redo agent work?"
+      },
+      "economic_buyer": {
+        "open": "Who signs to move integrator spend in the card programme to agents?",
+        "pin": "If it needs new money, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you compare where the code, the prompts and the credentials end up?",
+        "pin": "What would rule us out on residency?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot, what are the steps to approving the full migration?",
+        "pin": "Once architecture review signs, who else signs off before the freeze?"
+      },
+      "paper_process": {
+        "open": "Can security start on the critical supplier review in parallel with the pilot?",
+        "pin": "How long will legal take on the exit plan and audit rights?"
+      },
+      "identify_pain": {
+        "open": "What does a rewrite a year behind cost you?",
+        "pin": "What happens if you do nothing and keep two teams on the monolith?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to your principal engineers?",
+        "pin": "What would you need to take this to the CTO with your principals behind it?"
+      },
+      "competition": {
+        "open": "What happens if you take the integrator's accelerated delivery, or do nothing?",
+        "pin": "What are you comparing us against: the integrator, or an agent built on your own licence?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about the card programme?",
+        "strong": "I read the card rewrite moved from the integrator's phase two into your budget review. What prompted that?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through the card platform migration today, step by step."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue for us is the forty engineers keeping the monolith alive, not the integrator's rate.",
+        "strong": "So the real cost is the forty engineers on the monolith, not the integrator's rate. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Banks your size spend more keeping legacy card code alive than rewriting it. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, one card service takes the integrator a quarter. After, weeks, every change through your own review and inside your cloud."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with the card services that have the best test coverage. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does keeping the monolith alive cost you each quarter the rewrite slips?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the CTO with your principal engineers on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Technology Officer",
+            "setup": "My team thinks the integrator is the problem. I think the problem is that sixty percent of our technology spend only keeps the lights on.",
+            "partial": "It is. Every legacy platform needs its own keep-alive team, and the card monolith is the largest.",
+            "verbatim": "Sixty percent of a one point two billion budget runs the bank. Every point we move to change is twelve million for new products."
+          },
+          "metrics": {
+            "speaker": "Chief Technology Officer",
+            "setup": "If run-the-bank spend is the real cost, I need a number the board will hold me to.",
+            "partial": "We report change versus run once a year. Nobody ties it to a single programme.",
+            "verbatim": "Run-the-bank share down from sixty to fifty percent within two years, with the card platform as the first proof."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Vendor Management",
+            "setup": "Agents replace integrator spend in change, and the keep-alive team sits in run. Two budgets move at once.",
+            "partial": "Change funds the agents. Run only falls if the monolith is actually switched off.",
+            "verbatim": "The card programme funds the agents. The CFO approves taking the keep-alive team off the run budget, once the monolith is switched off."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Each of us scores this differently: me on residency, card platforms on incidents, vendor management on exit.",
+            "partial": "Residency is the bar. Past it, incidents and exit pull in different directions.",
+            "verbatim": "Incidents break the tie. Between two vendors that keep code in our cloud, the one with fewer reverted changes in the pilot wins."
+          },
+          "competition": {
+            "speaker": "Head of Card Platforms",
+            "setup": "The alternative some of my principals want is to translate the monolith with in-house conversion scripts.",
+            "partial": "Scripts handle the syntax. Twenty years of card rules still need a person to read every edge case.",
+            "verbatim": "We would compare you against conversion scripts plus our own engineers for the edge cases. Nobody has counted the edge cases."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does sixty percent of spend that only keeps the lights on cost you?",
+            "pin": "How much time does the keep-alive team on the card monolith take?"
+          },
+          "metrics": {
+            "open": "What target on run-the-bank spend would the board need to see?",
+            "pin": "How will you measure it, if change versus run is only reported once a year?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve moving the keep-alive team off the run budget?",
+            "pin": "If change funds the agents, which budget does this come from when the monolith is switched off?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on incidents and exit?",
+            "pin": "How do you compare incidents against exit, once residency is met?"
+          },
+          "competition": {
+            "open": "What is the alternative, conversion scripts in-house?",
+            "pin": "What are you comparing us against, if every edge case still needs a person?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Vendor Management",
+            "setup": "Some here say we can let the integrator finish phase two and decide on agents next year.",
+            "partial": "Waiting means the monolith runs another year on a framework that loses vendor support in fourteen months.",
+            "verbatim": "Fourteen months to end of support. After that, our resilience review lists the card platform as running unsupported software, and the regulator sees that list."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to let the integrator finish phase two first?",
+            "pin": "What happens if you do nothing before end of support?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Head of Vendor Management",
+            "setup": "The pilot only read card code. Payments code sits in a stricter zone, so the critical supplier review reopens.",
+            "partial": "We can open it early. Payments also needs the agent's actions in our own logging, not the vendor's.",
+            "verbatim": "Eight weeks for the payments zone review, logging in our own tools first. Start now and payments migrates before the freeze."
+          },
+          "decision_process": {
+            "speaker": "Head of Card Platforms",
+            "setup": "Card services are moving. Now payments and lending want agents on their own legacy code.",
+            "partial": "Each platform goes back through architecture review, then technology risk. Nobody has mapped the order.",
+            "verbatim": "Architecture review, then technology risk, then the platform head signs. About five weeks each, payments first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Three platforms on agent credits is a bank-wide agreement, not the card pilot.",
+            "partial": "Cards came out of my programme budget. Payments and lending each run their own change budgets.",
+            "verbatim": "Each platform funds its own credits. The CFO signs the bank-wide agreement, and I set which platforms go first."
+          },
+          "competition": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Now that it works, the integrator has cut its rate in half to keep payments.",
+            "partial": "Half rate is real. Our code assistant vendor also launched an agent mode inside the licence we already pay for.",
+            "verbatim": "The integrator at half rate, and the agent mode in our existing licence. You win only on merged changes and review time."
+          },
+          "metrics": {
+            "speaker": "Head of Card Platforms",
+            "setup": "I will back payments only if reverted changes and card incidents stayed flat as agent merges grew.",
+            "partial": "Card changes got faster. Payments cares about reverted changes more than speed.",
+            "verbatim": "Reverted changes under two percent on every platform while agent merges triple, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Card migrations sped up, yet the integrator invoice barely moved, and the board has noticed.",
+            "partial": "The integrator kept writing tests and doing cutovers, so we pay them for the parts agents do not touch.",
+            "verbatim": "We pay for agent credits and still pay the integrator one point two million a quarter for tests and cutovers. Two lines for one migration."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start on the payments zone in parallel with the card work?",
+            "pin": "How long will security take on the payments logging?"
+          },
+          "decision_process": {
+            "open": "What are the steps from card services to payments and lending?",
+            "pin": "Once architecture review signs, who else signs off for each platform?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign a bank-wide agreement for three platforms?",
+            "pin": "If payments and lending have their own change budgets, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the integrator at half rate, or do nothing?",
+            "pin": "What are you comparing us against: the integrator, or the agent mode in your licence?"
+          },
+          "metrics": {
+            "open": "Which number on reverted changes must hold before you back payments?",
+            "pin": "How much do you need to cut reverted changes, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the integrator invoice barely moved?",
+            "pin": "What happens if you do nothing and the integrator is writing tests and doing cutovers?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Technology Officer",
+            "setup": "The investment committee sees three years of agent credits next month, next to the integrator renewal.",
+            "partial": "The committee wants the integrator's next phase cancelled in the same paper, not kept as a fallback.",
+            "verbatim": "I take it to the committee. Three years gets the CFO's signature only if the integrator's phase three ends the day ours starts."
+          },
+          "metrics": {
+            "speaker": "Chief Technology Officer",
+            "setup": "The board tracks how much of technology spend runs the bank, and whether modernisation dates hold.",
+            "partial": "Dates come from programme reviews. The run share comes once a year from finance.",
+            "verbatim": "Every legacy platform off its old stack on the agreed date, and run-the-bank spend under half of technology spend within three years."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "The committee will score a three-year agreement on control before price.",
+            "partial": "Control means code inside our cloud, models we approve and a log of every agent action, every year.",
+            "verbatim": "A clean residency audit each quarter. One agent action we cannot trace, and we terminate."
+          },
+          "champion": {
+            "speaker": "Head of Card Platforms",
+            "setup": "Principal engineers across three platforms decide whether agent changes are trusted.",
+            "partial": "I will sponsor it and present it. Principals need proof their review hours actually fell.",
+            "verbatim": "Principals from all three platforms reviewing agent changes for a month, review hours per change on one page. I take that to the committee myself."
+          },
+          "identify_pain": {
+            "speaker": "Head of Vendor Management",
+            "setup": "Our last modernisation tool stalled because the integrator stayed on as a backup.",
+            "partial": "Nobody cancelled the integrator's phases, so every hard service went back to them.",
+            "verbatim": "If the integrator stays, agents get the easy services and we pay twice for the hard ones. Its phases end with this rollout."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would sign at the investment committee next month?",
+            "pin": "With the integrator's next phase cancelled, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number on run-the-bank spend does the board need to see move?",
+            "pin": "How will you measure it, if the run share only comes once a year?"
+          },
+          "decision_criteria": {
+            "open": "How will you score three years of agents on control before price?",
+            "pin": "What would rule us out on the log of every agent action?"
+          },
+          "champion": {
+            "open": "How would you make the case to principals across three platforms without me there?",
+            "pin": "How would you present it, so principals have proof their review hours fell?"
+          },
+          "identify_pain": {
+            "open": "What does a modernisation tool that stalled cost you?",
+            "pin": "What happens if you do nothing and nobody cancels the integrator's phases?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Models improve every quarter, so the committee will ask why we lock three years to today's.",
+            "partial": "Year one runs on the models we approved this year. By year three the bank will want newer ones without a new contract.",
+            "verbatim": "Swap to any newly approved model inside thirty days, and cost per merged change down a third by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number would you need on models, to lock three years?",
+            "pin": "How will you measure it on newer models without a new contract?"
+          }
+        }
+      }
+    }
+  }
+}

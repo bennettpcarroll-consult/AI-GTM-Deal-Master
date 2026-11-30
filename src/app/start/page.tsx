@@ -7,7 +7,7 @@ import { Glyph, IconTile } from '@/components/glyph';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { LAYER_STYLE } from '@/lib/brand';
 import { companiesLine, loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
-import { loadCurriculum, scenarioFor } from '@/lib/curriculum/load';
+import { loadCurriculum, scenarioFor, sharedDealName } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
 import { addOrActivateTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -97,7 +97,7 @@ export default function StartPage() {
           <p className="t-item">{seat.value}</p>
           {rival && <span className="t-small">Main rival: {rival.name}</span>}
           {/* QA 2026-11-30 (A-003, B-021): an industry not yet written for this company plays the layer's shared deal, and says so. */}
-          {verticalId && clusterId && !tailored(verticalId) && <span className="t-small">Shared {curriculum.clusters[clusterId].display_name} deal</span>}
+          {verticalId && clusterId && !tailored(verticalId) && <span className="t-small">Shared {sharedDealName(curriculum, clusterId, verticalId, seat.id)} deal</span>}
         </div>
       )}
 
@@ -161,7 +161,7 @@ export default function StartPage() {
                       )}
                     </span>
                     {/* The veto holder of this layer's deal in the industry, who really sits in the room (QA 2026-11-30, A-004, A-005). */}
-                    <span className="t-small">{clusterId ? scenarioFor(curriculum, clusterId, id).deal.veto_holder.role : item.veto_holder.role} holds the veto</span>
+                    <span className="t-small">{clusterId ? scenarioFor(curriculum, clusterId, id, seatId ?? undefined).deal.veto_holder.role : item.veto_holder.role} holds the veto</span>
                   </span>
                   <Tick pressed={pressed} />
                 </button>

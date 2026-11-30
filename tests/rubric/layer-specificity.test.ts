@@ -20,13 +20,11 @@ function strings(value: unknown, out: string[] = [], key = ''): string[] {
   return out;
 }
 
-const paths = CLUSTER_IDS.flatMap((clusterId) =>
-  VERTICAL_IDS.map((verticalId) => {
-    const scenario = curriculum.scenarios[`${clusterId}__${verticalId}`]!;
-    const lines = strings({ situation: scenario.situation, deal: scenario.deal });
-    return { clusterId, verticalId, lines, words: lines.map(contentWords) };
-  })
-);
+// Every account: the 30 layer x industry deals and each play scenario (product fit, 2026-11-30).
+const paths = Object.values(curriculum.scenarios).map((scenario) => {
+  const lines = strings({ situation: scenario.situation, deal: scenario.deal });
+  return { clusterId: scenario.cluster_id, verticalId: scenario.vertical_id, lines, words: lines.map(contentWords) };
+});
 
 export const THEMES: Record<string, RegExp> = {
   'zero retention': /zero (data )?retention|\bzdr\b/i,
@@ -44,9 +42,9 @@ function quick(x: Set<string>, y: Set<string>): boolean {
 }
 
 describe('layer specificity', () => {
-  it('has 30 path deals, each with its own situation', () => {
-    expect(paths).toHaveLength(30);
-    expect(new Set(paths.map((p) => p.lines[0])).size).toBe(30);
+  it('has a deal for every account, each with its own situation', () => {
+    expect(paths.length).toBeGreaterThanOrEqual(30);
+    expect(new Set(paths.map((p) => p.lines[0])).size).toBe(paths.length);
   });
 
   it('never copies or lightly rewords a deal line into another layer', () => {

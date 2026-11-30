@@ -3060,6 +3060,108 @@
         },
         "catch": "When your agent gets a case wrong, how do we find out, and how fast?"
       }
+    },
+    "vertical_agents__banking_fsi__coding_agents": {
+      "1": {
+        "speaker": "Principal Engineer, Card Authorisations",
+        "line": "I wrote half of the authorisation logic in that monolith. Some of those rules exist because of incidents nobody documented. An agent will not know why they are there.",
+        "catch": "Some of those rules exist because of incidents nobody documented.",
+        "moves": {
+          "elite": "That is the risk that matters. Which rules carry undocumented incident history, and could we fence those off for your review first?",
+          "weak": "The agent reads the whole codebase, so it usually picks up that kind of context on its own.",
+          "trap": "Our agent has migrated core banking code before. Shall I send you the case study on that?"
+        },
+        "replies": {
+          "elite": "About forty rules. Fence those, and I will review every change that touches them.",
+          "weak": "Usually is how card outages start.",
+          "trap": "A case study from another bank does not know our incidents."
+        },
+        "heard": {
+          "elite": "They asked which rules carry our history.",
+          "weak": "It usually picks it up. That is a guess.",
+          "trap": "Another bank's story, not our rules."
+        },
+        "why": "Let the engineer who owns the history name the risky code before the agent touches it.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Technology Risk",
+        "line": "Your pilot ran on a sandbox copy. Production means the agent holds credentials to our repositories. I have not seen how those credentials are scoped or revoked.",
+        "catch": "I have not seen how those credentials are scoped or revoked.",
+        "moves": {
+          "elite": "Fair. What scope would you accept per repository, and who on your side should be able to revoke it?",
+          "weak": "Credentials are handled securely on our side, so it should not be a concern for production.",
+          "trap": "Could we run production on the pilot's settings for now and tighten the scoping after go-live?"
+        },
+        "replies": {
+          "elite": "Read and branch only, per repository. My team revokes. Write that down.",
+          "weak": "Should not be is not a control I can sign.",
+          "trap": "Tighten after go-live. That is a finding, not a plan."
+        },
+        "heard": {
+          "elite": "They let us set scope and revocation.",
+          "weak": "Handled securely. No detail.",
+          "trap": "Fix the access after launch. No."
+        },
+        "why": "Let the risk owner set the credential scope and who can revoke it before production.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance, Technology",
+        "line": "Agent credits on the card platform came in forty percent over plan last quarter. Delivery was fine. Nobody told me the migration would bill in spikes.",
+        "catch": "Nobody told me the migration would bill in spikes.",
+        "moves": {
+          "elite": "Let's find what drove it. Were the spikes on tickets you planned for the agent, or on retries after failed tests?",
+          "weak": "Spikes are normal in a migration, and the total should even out over the whole programme.",
+          "trap": "We can credit the overage this once. Shall we raise next quarter's budget to cover the peaks?"
+        },
+        "replies": {
+          "elite": "Retries. Failed test runs were billed every time.",
+          "weak": "Should even out is not a forecast I can file.",
+          "trap": "Raising the budget is how this repeats."
+        },
+        "heard": {
+          "elite": "They looked for the cause first.",
+          "weak": "It evens out. Trust me.",
+          "trap": "Credit it, then spend more. No."
+        },
+        "why": "Find what drove the bill before you defend it or ask for more budget.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Risk Officer",
+        "line": "The board likes the dates. My concern is concentration. If your agents write most of our card code and you fail, can we still maintain it?",
+        "catch": "If your agents write most of our card code and you fail, can we still maintain it?",
+        "moves": {
+          "elite": "The right test. What would your exit plan need to show: that your own engineers can change agent-written code unaided, or more?",
+          "weak": "Agent-written code is standard Java, so your engineers will be able to maintain it without trouble.",
+          "trap": "We are well funded, so failure is not a realistic risk. Could we leave exit terms out of this round?"
+        },
+        "replies": {
+          "elite": "That our engineers can, proven once a quarter. That is the plan I need.",
+          "weak": "Will be able to is not evidence for the board.",
+          "trap": "Leaving exit out is how concentration risk starts."
+        },
+        "heard": {
+          "elite": "They let us define the exit test.",
+          "weak": "Standard Java. Not proof.",
+          "trap": "Trust our funding, skip exit."
+        },
+        "why": "Let the risk owner define the exit test before the board signs on concentration.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }
