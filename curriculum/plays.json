@@ -1,0 +1,183 @@
+{
+  "checked": "2026-11-30",
+  "plays": {
+    "frontier_models": {
+      "cluster": "foundation_models",
+      "job": "Draft, summarise and reason over the firm's own content with a hosted frontier model.",
+      "buyer": "CIO, Chief Data Officer or the business owner of the workflow",
+      "replaces": ["manual drafting and review", "another model provider"],
+      "lexicon": []
+    },
+    "private_models": {
+      "cluster": "foundation_models",
+      "job": "Run models and agents inside the customer's own estate, where the data must stay.",
+      "buyer": "CIO or CISO with a data-sovereignty mandate",
+      "replaces": ["a frontier API the data cannot reach", "self-hosted open weights"],
+      "lexicon": []
+    },
+    "cloud_capacity": {
+      "cluster": "compute_infra",
+      "job": "Supply GPU capacity for training and inference, priced by the hour or reserved.",
+      "buyer": "Head of infrastructure or platform engineering, with finance on the commit",
+      "replaces": ["on-prem clusters", "another cloud commit"],
+      "lexicon": []
+    },
+    "ai_platform": {
+      "cluster": "compute_infra",
+      "job": "Standardise the AI software and systems that run on any cloud or on-prem, licensed per GPU.",
+      "buyer": "CTO or head of AI infrastructure",
+      "replaces": ["home-built serving stacks", "one cloud's proprietary tooling"],
+      "lexicon": []
+    },
+    "governed_data_ai": {
+      "cluster": "data_context",
+      "job": "Run search, analytics and AI where the governed business data already lives.",
+      "buyer": "Chief Data Officer or head of data platform",
+      "replaces": ["copies of data in new tools", "manual analysis"],
+      "lexicon": []
+    },
+    "operational_ontology": {
+      "cluster": "data_context",
+      "job": "Model live operations as an ontology and put AI on the decisions, with forward deployed engineers.",
+      "buyer": "COO or the executive who owns the operation",
+      "replaces": ["dashboards nobody acts on", "consultancy programmes"],
+      "lexicon": []
+    },
+    "vector_retrieval": {
+      "cluster": "data_context",
+      "job": "Serve fast semantic retrieval over large, changing content for AI products.",
+      "buyer": "Head of AI product or the platform team building it",
+      "replaces": ["built-in vector search", "self-run open-source indexes"],
+      "lexicon": []
+    },
+    "agent_observability": {
+      "cluster": "agentic_harness",
+      "job": "Trace, replay and monitor every decision a production agent makes.",
+      "buyer": "VP Platform Engineering or head of AI engineering",
+      "replaces": ["home-built logging", "the cloud's bundled tracing"],
+      "lexicon": []
+    },
+    "agent_evals": {
+      "cluster": "agentic_harness",
+      "job": "Test every prompt, model and agent change against real cases before it ships.",
+      "buyer": "Head of AI product or AI engineering",
+      "replaces": ["spreadsheet evals", "manual spot checks"],
+      "lexicon": []
+    },
+    "agent_integration": {
+      "cluster": "agentic_harness",
+      "job": "Connect, govern and orchestrate agents from any vendor across the enterprise's systems and APIs.",
+      "buyer": "CIO or head of enterprise architecture",
+      "replaces": ["point-to-point integrations", "agent sprawl with no registry"],
+      "lexicon": []
+    },
+    "coding_agents": {
+      "cluster": "vertical_agents",
+      "job": "Ship engineering work (migrations, features, fixes, tests) with autonomous coding agents.",
+      "buyer": "CTO or VP Engineering",
+      "replaces": ["contractor backlogs", "copilot-only seats", "tickets that never ship"],
+      "lexicon": ["pull request", "code-owner", "repositor", "codebase", "engineers"]
+    },
+    "customer_agents": {
+      "cluster": "vertical_agents",
+      "job": "Answer and resolve customer conversations end to end, in the brand's voice and policy.",
+      "buyer": "COO, Chief Customer Officer or head of the contact centre",
+      "replaces": ["BPO agents billed by the hour", "contact-centre suites", "IVR menus"],
+      "lexicon": ["contact cent", "callers", "customer conversations"]
+    },
+    "legal_ai": {
+      "cluster": "vertical_agents",
+      "job": "Research, draft and review legal work with AI built for lawyers.",
+      "buyer": "Managing partner, CIO of the firm or the General Counsel",
+      "replaces": ["review providers", "associate hours on first drafts", "legal research tools"],
+      "lexicon": ["diligence", "contract review"]
+    },
+    "fraud_operations": {
+      "cluster": "vertical_agents",
+      "job": "Clear fraud alerts end to end in place of an offshore review team.",
+      "buyer": "Head of Fraud Operations",
+      "replaces": ["fraud-alert BPO"],
+      "lexicon": ["fraud alert"]
+    },
+    "clinical_documentation": {
+      "cluster": "vertical_agents",
+      "job": "Draft the clinical note from the visit recording.",
+      "buyer": "CMIO",
+      "replaces": ["scribe services"],
+      "lexicon": ["scribe", "documented encounter", "ambient"]
+    },
+    "claims_processing": {
+      "cluster": "vertical_agents",
+      "job": "Process claims documents end to end, from estimates to medical bills.",
+      "buyer": "Chief Claims Officer",
+      "replaces": ["manual claims handling"],
+      "lexicon": ["repair estimate", "claims document"]
+    }
+  },
+  "seats": {
+    "openai": { "plays": ["frontier_models"], "pricing": ["usage", "seat"], "deploys": ["saas"], "verify": ["pricing"] },
+    "anthropic": { "plays": ["frontier_models"], "pricing": ["usage", "seat"], "deploys": ["saas"], "verify": ["pricing"] },
+    "google": { "plays": ["frontier_models"], "pricing": ["usage", "seat"], "deploys": ["saas"], "verify": ["pricing"] },
+    "mistral": { "plays": ["private_models", "frontier_models"], "pricing": ["licence"], "deploys": ["on_prem", "vpc"], "verify": ["pricing", "deploys"] },
+    "cohere": { "plays": ["private_models", "frontier_models"], "pricing": ["licence"], "deploys": ["on_prem", "vpc"], "verify": ["pricing", "deploys"] },
+    "aws": { "plays": ["cloud_capacity"], "pricing": ["usage", "reserved"], "deploys": ["cloud"] },
+    "azure": { "plays": ["cloud_capacity"], "pricing": ["usage", "reserved"], "deploys": ["cloud"] },
+    "google_cloud": { "plays": ["cloud_capacity"], "pricing": ["usage", "reserved"], "deploys": ["cloud"] },
+    "coreweave": {
+      "plays": ["cloud_capacity"],
+      "pricing": ["reserved"],
+      "deploys": ["cloud"],
+      "industries": { "healthcare": "none", "law_firms": "none" },
+      "verify": ["pricing", "industries"]
+    },
+    "nvidia": {
+      "plays": ["ai_platform"],
+      "pricing": ["licence"],
+      "deploys": ["on_prem", "cloud"],
+      "industries": { "law_firms": "none" },
+      "verify": ["pricing", "industries"]
+    },
+    "snowflake": { "plays": ["governed_data_ai"], "pricing": ["usage"], "deploys": ["cloud"] },
+    "databricks": { "plays": ["governed_data_ai"], "pricing": ["usage"], "deploys": ["cloud"] },
+    "palantir": {
+      "plays": ["operational_ontology"],
+      "pricing": ["subscription"],
+      "deploys": ["cloud", "on_prem"],
+      "industries": { "law_firms": "none", "software_tech": "none" },
+      "verify": ["pricing", "industries"]
+    },
+    "pinecone": { "plays": ["vector_retrieval"], "pricing": ["usage"], "deploys": ["cloud", "vpc"] },
+    "langchain": { "plays": ["agent_observability", "agent_evals"], "pricing": ["usage", "seat"], "deploys": ["saas", "vpc"] },
+    "arize": { "plays": ["agent_observability", "agent_evals"], "pricing": ["usage"], "deploys": ["saas", "vpc"] },
+    "braintrust": { "plays": ["agent_evals", "agent_observability"], "pricing": ["usage"], "deploys": ["saas", "vpc"], "verify": ["plays"] },
+    "mulesoft": {
+      "plays": ["agent_integration"],
+      "pricing": ["subscription"],
+      "deploys": ["cloud", "vpc"],
+      "industries": { "law_firms": "none" },
+      "verify": ["pricing", "industries"]
+    },
+    "cognition": { "plays": ["coding_agents"], "pricing": ["usage"], "deploys": ["saas", "vpc"] },
+    "factory": { "plays": ["coding_agents"], "pricing": ["seat", "usage"], "deploys": ["saas", "vpc", "on_prem"], "verify": ["pricing"] },
+    "wonderful": {
+      "plays": ["customer_agents"],
+      "pricing": ["subscription"],
+      "deploys": ["saas"],
+      "industries": { "law_firms": "none" },
+      "verify": ["pricing"]
+    },
+    "sierra": {
+      "plays": ["customer_agents"],
+      "pricing": ["outcome"],
+      "deploys": ["saas"],
+      "industries": { "law_firms": "none" }
+    },
+    "harvey": {
+      "plays": ["legal_ai"],
+      "pricing": ["seat"],
+      "deploys": ["saas"],
+      "industries": { "banking_fsi": "none", "consumer_brands": "none", "healthcare": "none", "insurance": "none", "software_tech": "none" },
+      "verify": ["pricing"]
+    }
+  }
+}

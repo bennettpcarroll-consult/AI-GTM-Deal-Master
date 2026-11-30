@@ -22,6 +22,18 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "agent_observability",
+      "agent_evals"
+    ],
+    "pricing": "usage",
+    "deploy": "saas",
+    "anchors": [
+      "uber-arize",
+      "notion-braintrust"
+    ]
+  },
   "deal": {
     "buying_committee": [
       {

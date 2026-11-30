@@ -22,6 +22,17 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "vector_retrieval",
+      "governed_data_ai"
+    ],
+    "pricing": "usage",
+    "deploy": "cloud",
+    "anchors": [
+      "disco-pinecone"
+    ]
+  },
   "deal": {
     "buying_committee": [
       {

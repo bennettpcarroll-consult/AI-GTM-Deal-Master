@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import registry from '../../curriculum/competition.json';
+import plays from '../../curriculum/plays.json';
 import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from './curriculum/schema';
 import { loadFieldSignals, monthsBetween, newestFirst, type FieldSignal } from './field-signals';
 
@@ -41,7 +42,6 @@ export const playerSchema = z
      * Seats only: the industries this company really sells into, when it is not all of them (Harvey sells to law
      * firms). Onboarding offers only these, so no learner plays an impossible path (QA 2026-11-30, B-022).
      */
-    verticals: z.array(z.enum(VERTICAL_IDS)).min(1).optional(),
     /** Seats only: product names a buyer would say ("ChatGPT", "Bedrock"), so gates can tell which company a line names. */
     products: z.array(z.string().min(1)).optional(),
     /**
@@ -103,9 +103,13 @@ export function seatVendor(clusterId: ClusterId, seatId?: string, competition: C
   return seatById(competition, clusterId, seatId)?.vendor;
 }
 
-/** The industries a learner can pick for this company: its own list, else every industry. */
+/**
+ * The industries a learner can pick for this company: every industry it credibly sells into. curriculum/plays.json
+ * marks the rest "none" (Harvey sells to law firms only), and onboarding hides them (product fit, 2026-11-30).
+ */
 export function seatVerticals(seat: Player | undefined): VerticalId[] {
-  return seat?.verticals ?? [...VERTICAL_IDS];
+  const industries = seat ? (plays.seats as Record<string, { industries?: Partial<Record<VerticalId, string>> }>)[seat.id]?.industries : undefined;
+  return VERTICAL_IDS.filter((id) => industries?.[id] !== 'none');
 }
 
 /** "OpenAI · Anthropic · Google +2": every company in the category is counted, so none looks missing (QA 2026-11-30, B-013). */

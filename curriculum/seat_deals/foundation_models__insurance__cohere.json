@@ -146,6 +146,10 @@
       "heard": "Skip accuracy? That is our first gate."
     }
   },
+  "fit": {
+    "pricing": "licence",
+    "deploy": "on_prem"
+  },
   "tier_overrides": {
     "2": {
       "buyer_reveals": {

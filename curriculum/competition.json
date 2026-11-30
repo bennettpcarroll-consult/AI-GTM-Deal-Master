@@ -883,9 +883,6 @@
         "tagline": "Legal AI built with lawyers",
         "value": "Partner-grade research, drafting and review on the firm's own matters.",
         "rival": "legal_incumbents",
-        "verticals": [
-          "law_firms"
-        ],
         "products": [
           "Harvey",
           "Vault"

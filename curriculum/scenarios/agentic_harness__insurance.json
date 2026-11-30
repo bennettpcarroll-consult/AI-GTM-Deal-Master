@@ -22,6 +22,16 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "agent_observability"
+    ],
+    "pricing": "usage",
+    "deploy": "saas",
+    "anchors": [
+      "five-sigma-langchain"
+    ]
+  },
   "deal": {
     "buying_committee": [
       {

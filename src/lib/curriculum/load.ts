@@ -26,6 +26,7 @@ import diagnostic from '../../../curriculum/diagnostic.json';
 import room from '../../../curriculum/room.json';
 import failureModes from '../../../curriculum/failure_modes.json';
 import interrupts from '../../../curriculum/interrupts.json';
+import plays from '../../../curriculum/plays.json';
 import arcAgenticharnessBankingfsi from '../../../curriculum/arcs/agentic_harness__banking_fsi.json';
 import scnComputeinfraBankingfsi from '../../../curriculum/scenarios/compute_infra__banking_fsi.json';
 import scnComputeinfraInsurance from '../../../curriculum/scenarios/compute_infra__insurance.json';
@@ -78,6 +79,8 @@ import {
   frameworkSchema,
   scenarioSchema,
   seatDealSchema,
+  playsFileSchema,
+  type PlaysFile,
   type SeatDeal,
   skillFamilySchema,
   rubricSchema,
@@ -120,6 +123,8 @@ export interface Curriculum {
   interrupts: Record<string, Record<'1' | '2' | '3' | '4', Interrupt>>;
   /** The seller's side of a path as one company plays it, by <cluster>__<vertical>__<seat>. */
   seatDeals: Record<string, SeatDeal>;
+  /** What each company really sells (plays), how it charges and where it runs (curriculum/plays.json). */
+  plays: PlaysFile;
 }
 
 export interface CurriculumSource {
@@ -156,6 +161,7 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'room.json', data: room },
   { file: 'failure_modes.json', data: failureModes },
   { file: 'interrupts.json', data: interrupts },
+  { file: 'plays.json', data: plays },
   { file: 'arcs/agentic_harness__banking_fsi.json', data: arcAgenticharnessBankingfsi },
   { file: 'scenarios/compute_infra__banking_fsi.json', data: scnComputeinfraBankingfsi },
   { file: 'scenarios/compute_infra__insurance.json', data: scnComputeinfraInsurance },
@@ -232,6 +238,7 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   const arcs: Record<string, Arc> = {};
   let interruptPack: Curriculum['interrupts'] | null = null;
   const seatDeals: Record<string, SeatDeal> = {};
+  let playsPack: PlaysFile | null = null;
 
   for (const source of sources) {
     const folder = source.file.split('/')[0];
@@ -281,6 +288,8 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
       roomPack = parseSource(source, roomSchema, issues);
     } else if (source.file === 'failure_modes.json') {
       failurePack = parseSource(source, failureModesSchema, issues)?.modes ?? null;
+    } else if (source.file === 'plays.json') {
+      playsPack = parseSource(source, playsFileSchema, issues);
     } else if (source.file === 'interrupts.json') {
       interruptPack = parseSource(source, interruptsSchema, issues)?.paths ?? null;
     } else if (folder === 'seat_deals') {
@@ -400,6 +409,17 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   if (!failurePack) issues.push('missing failure_modes.json');
   for (const arc of Object.values(arcs)) arcIssues(arc, { skillIds, failureIds, rubrics }).forEach((issue) => issues.push(`arc ${arc.id}: ${issue}`));
 
+  if (!playsPack) issues.push('missing plays.json');
+  for (const scenario of Object.values(scenarios)) {
+    for (const playId of scenario.fit.plays) {
+      const play = playsPack?.plays[playId];
+      if (!play) issues.push(`scenario ${scenario.id}: unknown play "${playId}"`);
+      else if (play.cluster !== scenario.cluster_id) issues.push(`scenario ${scenario.id}: play "${playId}" belongs to ${play.cluster}`);
+    }
+  }
+  for (const [seatId, seat] of Object.entries(playsPack?.seats ?? {})) {
+    for (const playId of seat.plays) if (!playsPack?.plays[playId]) issues.push(`plays.json: seat ${seatId} sells unknown play "${playId}"`);
+  }
   if (!interruptPack) issues.push('missing interrupts.json');
   for (const [id, pillars] of Object.entries(interruptPack ?? {})) {
     if (!scenarios[id]) issues.push(`interrupts.json: unknown trajectory "${id}"`);
@@ -410,7 +430,7 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
     }
   }
 
-  if (issues.length > 0 || !diagnosticPack || !roomPack || !failurePack || !interruptPack) throw new CurriculumError(issues);
+  if (issues.length > 0 || !diagnosticPack || !roomPack || !failurePack || !interruptPack || !playsPack) throw new CurriculumError(issues);
 
   return {
     clusters: clusters as Record<ClusterId, Cluster>,
@@ -425,7 +445,8 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
     failureModes: Object.fromEntries(failurePack.map((mode) => [mode.id, mode])),
     arcs,
     interrupts: interruptPack,
-    seatDeals
+    seatDeals,
+    plays: playsPack
   };
 }
 

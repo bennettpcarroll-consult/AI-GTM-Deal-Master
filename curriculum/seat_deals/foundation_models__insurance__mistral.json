@@ -146,6 +146,10 @@
       "heard": "They want to reorder our scorecard."
     }
   },
+  "fit": {
+    "pricing": "licence",
+    "deploy": "on_prem"
+  },
   "tier_overrides": {
     "2": {
       "buyer_reveals": {

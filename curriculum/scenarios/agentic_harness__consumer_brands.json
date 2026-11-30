@@ -22,6 +22,17 @@
       }
     }
   },
+  "fit": {
+    "plays": [
+      "agent_observability",
+      "agent_evals"
+    ],
+    "pricing": "usage",
+    "deploy": "saas",
+    "anchors": [
+      "thefork-arize"
+    ]
+  },
   "deal": {
     "buying_committee": [
       {

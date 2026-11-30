@@ -49,6 +49,7 @@ Every theme that recurs, or that both reviewers found, becomes a deterministic c
 | `T7 earned reward` | Competition giving away brief sections before they unlock | `qa-themes.test.ts` (brief is earned) |
 | `T8 onboarding truth` | Onboarding promising a person, company or industry the deal does not deliver (veto holder, Harvey x Healthcare) | `qa-themes.test.ts` (industries and veto holder) |
 | `T9 dialogue` | Replies that do not answer the exact last line | `dialogue.test.ts` (existing) |
+| `T11 product fit` | A company playing an account it does not sell to, or sold with a pricing model or deployment it does not offer (Factory on a fraud-alert BPO deal) | `product-fit.test.ts` (plays, anchors, lexicon, ratchet in `fit-ratchet.json`); see `docs/product-fit.md` |
 | `T10 state` | Progress bleeding across paths, refresh losing a turn | `company-path.test.ts`, `store.test.ts` |
 
 A new theme gets a new code, a row here, a block in `qa-themes.test.ts` (or its own file if large) and a line in the briefs' theme list.
@@ -60,6 +61,10 @@ A new theme gets a new code, a row here, a block in `qa-themes.test.ts` (or its 
 ## 4. Scoring the reviewers
 
 Each ledger ends with a short table per reviewer: rows filed, accepted (fixed, gated or queued), rejected by reason, duplicates of the other reviewer, and unique valid finds. Use it to tune the next brief: move a reviewer's slice toward where it found real defects, add the rejected patterns to "By design", and write a step for any class of bug both reviewers missed.
+
+## 4A. Desk audits (product fit)
+
+Some rounds are research, not play. Round 2 (2026-11-30, product fit) has reviewers check what each company really sells, how it charges, where it runs and which named customer wins prove it, per industry, from primary sources. Briefs live in the project files under `qa/round-2-fit/` with the matrix from `pnpm fit:audit --md`; the slices split by layer (A: Vertical Agents, Harness, Data; B: Foundation Models, Compute and pricing for every company) with six companies both review blind. Triage is the same loop: open every cited page, then fold verified facts into `curriculum/plays.json`, verified wins into `curriculum/field_signals.json`, and real accounts into play scenarios, and lower `fit-ratchet.json`. After the rebuild, a play round asks five yes-or-no questions per path: would this company's seller run this deal, is the signer the product's real buyer, is the price unit how it bills, does the field signal prove the account above it, is the rival one it really meets.
 
 ## 5. Next round
 
