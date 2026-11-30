@@ -60,6 +60,10 @@ import scnVerticalagentsHealthcare from '../../../curriculum/scenarios/vertical_
 import scnVerticalagentsSoftwaretech from '../../../curriculum/scenarios/vertical_agents__software_tech.json';
 // Play scenarios: the account a company that sells the play really works in the industry (product fit, 2026-11-30).
 import playVaBankingCoding from '../../../curriculum/scenarios/vertical_agents__banking_fsi__coding_agents.json';
+import playVaConsumerCoding from '../../../curriculum/scenarios/vertical_agents__consumer_brands__coding_agents.json';
+import playVaHealthcareCoding from '../../../curriculum/scenarios/vertical_agents__healthcare__coding_agents.json';
+import playVaInsuranceCoding from '../../../curriculum/scenarios/vertical_agents__insurance__coding_agents.json';
+import playVaLawCoding from '../../../curriculum/scenarios/vertical_agents__law_firms__coding_agents.json';
 import seatFoundationmodelsInsuranceOpenai from '../../../curriculum/seat_deals/foundation_models__insurance__openai.json';
 import seatFoundationmodelsInsuranceAnthropic from '../../../curriculum/seat_deals/foundation_models__insurance__anthropic.json';
 import seatFoundationmodelsInsuranceGoogle from '../../../curriculum/seat_deals/foundation_models__insurance__google.json';
@@ -196,6 +200,10 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/vertical_agents__healthcare.json', data: scnVerticalagentsHealthcare },
   { file: 'scenarios/vertical_agents__software_tech.json', data: scnVerticalagentsSoftwaretech },
   { file: 'scenarios/vertical_agents__banking_fsi__coding_agents.json', data: playVaBankingCoding },
+  { file: 'scenarios/vertical_agents__consumer_brands__coding_agents.json', data: playVaConsumerCoding },
+  { file: 'scenarios/vertical_agents__healthcare__coding_agents.json', data: playVaHealthcareCoding },
+  { file: 'scenarios/vertical_agents__insurance__coding_agents.json', data: playVaInsuranceCoding },
+  { file: 'scenarios/vertical_agents__law_firms__coding_agents.json', data: playVaLawCoding },
   { file: 'seat_deals/foundation_models__insurance__openai.json', data: seatFoundationmodelsInsuranceOpenai },
   { file: 'seat_deals/foundation_models__insurance__anthropic.json', data: seatFoundationmodelsInsuranceAnthropic },
   { file: 'seat_deals/foundation_models__insurance__google.json', data: seatFoundationmodelsInsuranceGoogle },

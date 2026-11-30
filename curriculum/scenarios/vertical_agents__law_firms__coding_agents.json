@@ -1,0 +1,406 @@
+{
+  "id": "vertical_agents__law_firms__coding_agents",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "law_firms",
+  "situation": "A fast-growing law firm runs on its own software: intake, drafting tools and the client portal. Its legal staff grew fivefold in two years while its engineering team stayed at eight, and lawyers wait months for the tools they ask for. Coding agents would build and maintain that software, if no client document ever reaches an agent and the firm's engineers review every change.",
+  "workload": "law firm software built and maintained by coding agents",
+  "consumption_profile": {
+    "unit": "agent credits",
+    "current_volume": "1,900 open lawyer requests across 6 firm tools",
+    "growth": "about 60 percent a year as the firm adds practice groups",
+    "seasonality": "client deals close at quarter end, so releases pause for the last two weeks of each quarter",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Engineering",
+        "partial": "Six firm tools, and every new practice group adds requests. Our tracker has the exact count.",
+        "verbatim": "Nineteen hundred open requests across six tools, growing about sixty percent a year. Releases stop for the last two weeks of every quarter."
+      },
+      "ramp": {
+        "speaker": "Chief Operating Officer",
+        "partial": "I will not prepay credits for every tool before our engineers trust what the agent ships.",
+        "verbatim": "Commit the two internal tools with no client files in year one, and buy the rest on demand once agent changes merge without rework."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "coding_agents"
+    ],
+    "pricing": "usage",
+    "deploy": "saas",
+    "anchors": [
+      "crosby-cognition",
+      "finch-legal-cognition",
+      "tavrn-cognition"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Managing Partner",
+        "kpis": [
+          "Revenue per lawyer",
+          "Matters handled per lawyer"
+        ],
+        "primary_fear": "We fund agents and lawyers still do by hand what our tools should do."
+      },
+      {
+        "role": "Head of Engineering",
+        "kpis": [
+          "On-call pages per week",
+          "Lawyer requests shipped"
+        ],
+        "primary_fear": "Agents ship faster than eight engineers can review, and the portal breaks during a client signing."
+      },
+      {
+        "role": "Firm General Counsel",
+        "kpis": [
+          "Client confidentiality incidents",
+          "Client security audit findings"
+        ],
+        "primary_fear": "A client document lands in an agent's context and we breach privilege."
+      },
+      {
+        "role": "Chief Operating Officer",
+        "kpis": [
+          "Cost per matter",
+          "Lawyer hiring plan"
+        ],
+        "primary_fear": "We keep hiring lawyers to do steps our software should handle."
+      }
+    ],
+    "veto_holder": {
+      "role": "Firm General Counsel",
+      "reason": "No agent works on firm software unless client documents never enter its context, it reads only code and test data, and a firm engineer approves each change."
+    },
+    "signature_objections": [
+      "We are a law firm with eight engineers. How would we even review what an agent writes at that pace?",
+      "If an agent's change shows one client's file to another, the bar asks us, not you.",
+      "We could hire four more engineers. Why is an agent better than people who know how our lawyers work?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Managing Partner",
+        "setup": "Our legal staff grew fivefold, and every lawyer we add still waits on software to scale their work.",
+        "partial": "More engineers is not the answer at our size. Lawyers need the tools they asked for this year.",
+        "verbatim": "The top fifty lawyer requests shipped within six months, with on-call still one engineer as headcount doubles again."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Engineering and contractor spend sit in the operations budget my office owns, not the partners' draw.",
+        "partial": "Moving contractor spend to agents is my decision. Anything above it goes to the partners' meeting.",
+        "verbatim": "Inside the one point five million software line in operations, I sign. Above that, the management committee votes."
+      },
+      "decision_criteria": {
+        "speaker": "Firm General Counsel",
+        "setup": "Before anyone talks speed, I check whether a client document could ever reach the agent.",
+        "partial": "Confidentiality is pass or fail. After that, I want the agent reading code and test data only, with a log I can show a client.",
+        "verbatim": "One client document in an agent's context rules you out. Then code-only access, then a log clients can audit, then cost."
+      },
+      "decision_process": {
+        "speaker": "Head of Engineering",
+        "setup": "If agents ship twenty lawyer requests in a pilot without breaking the portal, I want a firm-wide rollout approved.",
+        "partial": "The General Counsel signs on confidentiality first. Then the COO on cost, then the management committee.",
+        "verbatim": "General Counsel, then the COO, then the management committee at its monthly meeting. Five weeks if we start now."
+      },
+      "paper_process": {
+        "speaker": "Firm General Counsel",
+        "setup": "Clients audit our vendors. Any tool that touches our systems goes through our client security questionnaire, pilot included.",
+        "partial": "Security can start now. Several clients also need notice before a new vendor touches systems holding their matters.",
+        "verbatim": "Four weeks for the questionnaire and client notices together. Start them with the pilot and the rollout is clear by quarter end."
+      },
+      "identify_pain": {
+        "speaker": "Head of Engineering",
+        "setup": "Lawyers send more requests every week than eight engineers can build in a month.",
+        "partial": "We ship the urgent ones. Everything else waits, and lawyers build workarounds in spreadsheets.",
+        "verbatim": "Nineteen hundred open requests. Lawyers spend about six hours a week each on manual steps our tools should do."
+      },
+      "champion": {
+        "speaker": "Head of Engineering",
+        "setup": "The managing partner will approve this. My engineers will ask whether they become full-time reviewers.",
+        "partial": "I want it. I cannot yet show my team that reviewing agent work is less effort than writing it.",
+        "verbatim": "Two hundred merged agent pull requests with on-call still one engineer and no portal incident. Then I take it to the managing partner."
+      },
+      "competition": {
+        "speaker": "Managing Partner",
+        "setup": "The obvious option is to hire four more engineers this year.",
+        "partial": "Hiring is slow in this market, and each engineer takes months to learn how lawyers work. A legal software vendor is the other route.",
+        "verbatim": "Four engineer hires are the benchmark. You beat them on requests shipped this year and on cost per request."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on software for lawyers does the firm need, and by when?",
+        "pin": "How will you measure it, if more engineers is not the answer?"
+      },
+      "economic_buyer": {
+        "open": "Who owns the budget for engineering and contractor spend?",
+        "pin": "If it goes above that, who would approve it at the partners' meeting?"
+      },
+      "decision_criteria": {
+        "open": "How would you score whether a client document could reach the agent?",
+        "pin": "What would rule us out on confidentiality?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot, what are the steps to a firm-wide rollout?",
+        "pin": "Once the General Counsel signs, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Can security start the client questionnaire in parallel with the pilot?",
+        "pin": "How long will security take, with the client notices?"
+      },
+      "identify_pain": {
+        "open": "What does it cost you that eight engineers cannot keep up?",
+        "pin": "What happens if you do nothing and lawyers keep building workarounds in spreadsheets?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to your engineers?",
+        "pin": "What would you need to take this to the managing partner with your team behind it?"
+      },
+      "competition": {
+        "open": "What is your alternative, hiring four more engineers, or do nothing?",
+        "pin": "What are you comparing us against: hiring, or a legal software vendor?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about the firm's software?",
+        "strong": "I read your legal staff grew fivefold in two years while engineering stayed at eight. How is that holding up?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how lawyers get a new tool today, step by step."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue is lawyers doing by hand what our tools should do, not engineering cost.",
+        "strong": "So the real cost is lawyers doing by hand what your tools should do, not engineering cost. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Firms that build their own software usually lose more lawyer hours to missing tools than they spend on engineers. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, a lawyer waits months for a tool. After, weeks, with your engineers reviewing and no client file in reach."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with internal tools that hold no client documents. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does each month of lawyers working around missing tools cost the firm?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the managing partner with your engineers on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Engineering sees a backlog. I see us hiring lawyers to do steps our software should already handle.",
+            "partial": "We do. Every practice group we add hires for manual work first.",
+            "verbatim": "We hired thirty lawyers last year. About a third of their time goes on steps a tool could do, roughly three million a year."
+          },
+          "metrics": {
+            "speaker": "Chief Operating Officer",
+            "setup": "If hiring is the real cost, the management committee will want a number on cost per matter.",
+            "partial": "We report cost per matter by practice group. Nobody links it to software.",
+            "verbatim": "Cost per matter down fifteen percent next year, with lawyer hiring held flat while matters grow."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Agents come out of the operations budget, but the saving lands in the partners' hiring plan. Two budgets move at once.",
+            "partial": "Operations pays for agents. The hiring plan only shrinks if the tools actually ship.",
+            "verbatim": "Operations funds the agents. The management committee approves cutting next year's hiring plan once the tools are live."
+          },
+          "decision_criteria": {
+            "speaker": "Firm General Counsel",
+            "setup": "Each of us scores this differently: me on confidentiality, engineering on incidents, operations on cost per matter.",
+            "partial": "Confidentiality is the line I will not cross. Past it, fewer incidents and lower cost per matter compete.",
+            "verbatim": "Portal incidents break the tie. Between two vendors that keep client files out, the one with fewer incidents in the pilot wins."
+          },
+          "competition": {
+            "speaker": "Head of Engineering",
+            "setup": "Some of my engineers want to buy a legal software vendor's platform and stop building our own tools.",
+            "partial": "A vendor platform covers the common work. Our own workflows would still need engineers to bend it.",
+            "verbatim": "We would compare you against a vendor platform plus our engineers on the custom workflows. Nobody has priced the custom workflows."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to keep hiring lawyers for steps software should handle?",
+            "pin": "How much time does each new practice group spend on manual work?"
+          },
+          "metrics": {
+            "open": "Which number on cost per matter would the management committee need to see move?",
+            "pin": "How will you measure it, if nobody links cost per matter to software?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when the saving lands in the hiring plan?",
+            "pin": "If operations pays for agents, which budget does this come from when the tools ship?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on incidents and cost per matter?",
+            "pin": "How do you compare fewer incidents against lower cost, once confidentiality is met?"
+          },
+          "competition": {
+            "open": "Would you buy a vendor platform, or do nothing?",
+            "pin": "What are you comparing us against, if your own workflows still need engineers?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Firm General Counsel",
+            "setup": "Some partners say we can wait a year on agents and keep hiring.",
+            "partial": "Waiting means another year of manual steps, and two clients have asked why our turnaround lags firms that automate.",
+            "verbatim": "Two of our ten largest clients asked why we are slower than firms using automation. Losing one is eight percent of revenue."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait a year on agents?",
+            "pin": "What happens if you do nothing and more clients ask about turnaround?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Firm General Counsel",
+            "setup": "The pilot only touched internal tools. The client portal holds client files, so the security review reopens.",
+            "partial": "We can reopen it now. Security also wants the agent's actions in our own logs, which clients can audit.",
+            "verbatim": "Five weeks on the portal, and our own logging must be live before an agent sees it. Then the client audit in March is clean."
+          },
+          "decision_process": {
+            "speaker": "Head of Engineering",
+            "setup": "Internal tools are moving. Now the client portal and billing want agents on their code.",
+            "partial": "Each system goes back to the General Counsel, then the COO. Nobody has set the order.",
+            "verbatim": "General Counsel, then the COO, then the system owner signs. About three weeks each, billing first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Portal and billing on agent credits becomes a firm-wide agreement, beyond the internal tools pilot.",
+            "partial": "Internal tools came from my budget. The portal is funded by client service, billing by finance.",
+            "verbatim": "Each function funds its own credits. The management committee signs the firm-wide agreement, and I set the order."
+          },
+          "competition": {
+            "speaker": "Managing Partner",
+            "setup": "Now that it works, a recruiter has offered us four senior engineers at a discounted fee.",
+            "partial": "Hiring is cheaper than it was. Our practice management vendor has also added its own AI features.",
+            "verbatim": "Four discounted hires, and the AI features in our practice management licence. You win only on requests shipped and incidents."
+          },
+          "metrics": {
+            "speaker": "Head of Engineering",
+            "setup": "I will back the portal only if on-call stayed at one engineer as agent merges grew.",
+            "partial": "Internal tools got faster. The portal cares about client-facing incidents more than speed.",
+            "verbatim": "On-call at one engineer and zero client-facing incidents while agent merges triple, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Tools shipped faster, yet our software contractors still bill every month, and the partners have noticed.",
+            "partial": "The contractors kept maintaining the old billing integrations, the part agents have not touched.",
+            "verbatim": "Agent credits plus sixty thousand a month to contractors for billing integrations. The partners want one of those gone."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start the portal review in parallel?",
+            "pin": "How long will security take to put the agent's actions in your logs?"
+          },
+          "decision_process": {
+            "open": "What are the steps from internal tools to the client portal and billing?",
+            "pin": "Once the General Counsel signs, who else signs off for each system?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign a firm-wide agreement for portal and billing?",
+            "pin": "If client service and finance fund their own, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the four senior engineers, or do nothing?",
+            "pin": "What are you comparing us against: hiring, or your practice management vendor's AI?"
+          },
+          "metrics": {
+            "open": "Which number on on-call must hold before you back the portal?",
+            "pin": "How much do you need to cut client-facing incidents, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the contractors still bill every month?",
+            "pin": "What happens if you do nothing and the contractors keep maintaining billing integrations?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Managing Partner",
+            "setup": "The management committee votes next month on three years of agent credits, against next year's engineering hires.",
+            "partial": "Partners want the hires cut in the same vote, not kept as a fallback.",
+            "verbatim": "I put it to the vote. Three years passes only if next year's engineering hires come out of the plan the same day."
+          },
+          "metrics": {
+            "speaker": "Managing Partner",
+            "setup": "Partners track revenue per lawyer, client turnaround and how fast new practice groups get tools.",
+            "partial": "Revenue per lawyer comes from finance each quarter. Turnaround comes from client reviews.",
+            "verbatim": "Revenue per lawyer up a fifth, and every new practice group on working tools in its first month, within three years."
+          },
+          "decision_criteria": {
+            "speaker": "Firm General Counsel",
+            "setup": "Three years of agents on firm software will be scored on client trust before price.",
+            "partial": "Trust means no client file in an agent's reach and a log any client can inspect, every year.",
+            "verbatim": "Every client audit clean. One agent action we cannot explain to a client, and the contract ends."
+          },
+          "champion": {
+            "speaker": "Head of Engineering",
+            "setup": "Engineers on internal tools, the portal and billing each decide whether agent work is trusted.",
+            "partial": "I will present it and stand behind it. They want proof that agent changes cut their on-call, not add to it.",
+            "verbatim": "A month of agent changes across all three teams, on-call pages before and after on one page. I take that to the partners."
+          },
+          "identify_pain": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Last year we moved document assembly in-house, and the contractor still runs every integration it built.",
+            "partial": "Nobody ended the contractor's scope, so every integration fix still goes to them.",
+            "verbatim": "Keep the contractor and every integration fix stays on its invoice. Its scope ends the day agents take over."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would sign once the management committee votes?",
+            "pin": "With the engineering hires cut, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on revenue per lawyer, and by when?",
+            "pin": "How will you measure it, if turnaround only comes from client reviews?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of agents on client trust?",
+            "pin": "What would rule us out on a log any client can inspect?"
+          },
+          "champion": {
+            "open": "How would you make the case to engineers on internal tools, the portal and billing without me there?",
+            "pin": "How would you present it, with proof that agent changes cut on-call?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if the contractor runs every integration again?",
+            "pin": "What happens if you do nothing and the contractor's scope is never ended?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Firm General Counsel",
+            "setup": "Clients ask which models touch their matters, so three years on today's model needs an answer.",
+            "partial": "A new model means telling clients again. We cannot do that every quarter.",
+            "verbatim": "New models twice a year with one client notice each time, and cost per shipped request down a third by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on models would clients need before a three-year deal?",
+            "pin": "How will you measure it, if each new model means telling clients again?"
+          }
+        }
+      }
+    }
+  }
+}
