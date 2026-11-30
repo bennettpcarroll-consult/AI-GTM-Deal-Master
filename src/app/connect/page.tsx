@@ -57,10 +57,10 @@ export default function ConnectPage() {
       />
 
       <div className="grid flex-1 items-center gap-10 py-12 lg:grid-cols-12 lg:gap-16 lg:py-16">
-        {/* The person */}
+        {/* The person, and the one ask */}
         <section className="flex flex-col gap-6 lg:col-span-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${BASE}/benney.jpg`} alt="Benney" width={112} height={112} className="h-24 w-24 rounded-full bg-[#1c2630] object-cover lg:h-28 lg:w-28" />
+          <img src={`${BASE}/benney-portrait.jpg`} alt="Benney" width={112} height={112} className="h-24 w-24 rounded-full bg-[#1c2630] object-cover lg:h-28 lg:w-28" />
           <div className="flex flex-col gap-3">
             <h1 className="t-display">Hi, I&rsquo;m Benney.</h1>
             <p className="t-small">
@@ -70,13 +70,23 @@ export default function ConnectPage() {
               </a>
             </p>
           </div>
-          <p className="t-lede max-w-[40ch]">
-            15 years selling into enterprise. AI has rewired what we sell, so how we sell has to evolve.{' '}
-            <span className="text-ink">I&rsquo;m working out the new GTM playbook in public.</span>
+          <p className="t-lede max-w-[42ch] [text-wrap:pretty]">
+            15 years selling into enterprise. AI has rewired what we sell, so how we sell has to evolve. Let&rsquo;s define the future of GTM together.
           </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/start" className="btn-lit sm:w-auto sm:px-8">
+              Enter the deal room <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </Link>
+            <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="Benney on LinkedIn" className="btn-icon">
+              <LinkedInLogo />
+            </a>
+            <a href={X_URL} target="_blank" rel="noreferrer" aria-label="Benney on X" className="btn-icon">
+              <XLogo />
+            </a>
+          </div>
         </section>
 
-        {/* The proof */}
+        {/* The proof: three sections, one pattern each (t-label, then t-item over t-small) */}
         <article className="card flex flex-col gap-8 p-6 sm:p-10 lg:col-span-7">
           <section className="flex flex-col gap-4">
             <p className="t-label">Built from the field</p>
@@ -100,31 +110,17 @@ export default function ConnectPage() {
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </span>
-                  <span className="t-chip">{name}</span>
+                  <span className="t-small">{name}</span>
                 </li>
               ))}
             </ol>
-            <p className="t-body">
-              From compute to agents, and everything between. Interactive, role-based rooms.{' '}
-              <strong>MEDDPICC rigour meets consumption and ROI.</strong>
-            </p>
           </section>
 
-          <section className="flex flex-col gap-5 border-t border-rule pt-8">
+          <section className="flex flex-col gap-4 border-t border-rule pt-8">
+            <p className="t-label">How you train</p>
             <div className="flex flex-col gap-1">
-              <h2 className="t-heading">Let&rsquo;s define the future of GTM together.</h2>
-              <p className="t-small">Start a conversation, share what works, and help it evolve with the tech.</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link href="/start" className="btn-lit sm:w-auto sm:px-8">
-                Enter the deal room <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </Link>
-              <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="Benney on LinkedIn" className="btn-icon">
-                <LinkedInLogo />
-              </a>
-              <a href={X_URL} target="_blank" rel="noreferrer" aria-label="Benney on X" className="btn-icon">
-                <XLogo />
-              </a>
+              <strong className="t-item">MEDDPICC rigour meets consumption and ROI.</strong>
+              <span className="t-small">Interactive, role-based buyer rooms, from compute to agents.</span>
             </div>
           </section>
         </article>
