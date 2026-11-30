@@ -5,10 +5,19 @@ import '@fontsource-variable/geist';
 import './globals.css';
 import { FreshBuild } from '@/components/fresh-build';
 import { ReviewerMode } from '@/components/reviewer-mode';
+import { SITE_URL } from '@/lib/site';
+
+const DESCRIPTION =
+  'Enterprise AI sales practice, graded on verbatim buyer evidence. Build MEDDPICC, consumption and executive selling skills a few minutes at a time.';
+const SHARE_TITLE = 'Deal Master: Own GTM in the AI era';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Deal Master',
-  description: 'Enterprise AI sales practice, graded on verbatim buyer evidence. Build MEDDPICC, consumption and executive selling skills a few minutes at a time.'
+  description: DESCRIPTION,
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', url: '/', siteName: 'Deal Master', title: SHARE_TITLE, description: DESCRIPTION },
+  twitter: { card: 'summary', title: SHARE_TITLE, description: DESCRIPTION }
 };
 
 export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };
