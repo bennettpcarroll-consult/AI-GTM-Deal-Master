@@ -70,12 +70,42 @@
       "setup": "We will score models on extraction accuracy, how long a version stays supported, and cost per submission.",
       "partial": "Extraction accuracy is pass or fail. Version support matters next, because every change means our team retests.",
       "verbatim": "One missed location on our test set rules you out. After that, twelve months of version support beats a lower rate."
+    },
+    "identify_pain": {
+      "speaker": "Head of Underwriting Operations",
+      "setup": "Underwriters keep pasting submissions into personal ChatGPT accounts, because reading them takes all week.",
+      "partial": "The pasting is a symptom. The damage is the submissions nobody reads, and broker data in accounts legal cannot audit.",
+      "verbatim": "A third of submissions go unquoted for lack of time, and the ones we do read sit where nobody can audit them."
+    },
+    "metrics": {
+      "speaker": "Chief Underwriting Officer",
+      "setup": "Quote turnaround is how I am judged, and I cannot see which underwriters use ChatGPT to speed it up.",
+      "partial": "Usage alone proves nothing. I need usage per underwriter next to quote turnaround.",
+      "verbatim": "Quotes out in two days instead of six, from underwriters working in one governed workspace we can audit."
+    },
+    "economic_buyer": {
+      "speaker": "Head of AI",
+      "setup": "ChatGPT seats would come from the operations budget. API tokens come from the AI budget I hold.",
+      "partial": "Two budgets is the problem. I can sign the API side up to a cap, but seats are not mine.",
+      "verbatim": "I sign API spend up to eight hundred thousand. Seats need the operations budget, and the CFO signs anything that spans both."
     }
   },
   "talk_tracks": {
     "decision_criteria": {
       "open": "How will you score models on extraction accuracy, version support and cost per submission?",
       "pin": "What would rule us out on version support, once extraction passes?"
+    },
+    "identify_pain": {
+      "open": "What does the pasting into personal accounts cost your underwriters?",
+      "pin": "What happens if you do nothing and broker data stays where legal cannot audit it?"
+    },
+    "metrics": {
+      "open": "What target on quote turnaround do you need underwriters to hit?",
+      "pin": "How will you measure it across underwriters, not just on speed?"
+    },
+    "economic_buyer": {
+      "open": "Who signs for the seats, if API tokens come from your AI budget?",
+      "pin": "Which budget does this come from for the seats, above your cap?"
     }
   },
   "rep_overrides": {
@@ -130,6 +160,24 @@
           "setup": "My engineers prefer Claude for long documents, and they have run it on a few submissions already.",
           "partial": "Claude did well on the clean schedules. On scanned loss runs, nobody has compared it with you yet.",
           "verbatim": "We would compare you against Claude on the scanned loss runs. Whoever extracts more locations without misses wins the test set."
+        },
+        "identify_pain": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "Underwriters already use ChatGPT to draft emails chasing brokers for missing information. Nobody tracks it.",
+          "partial": "The drafting is fast. The wait is not. Half of submissions arrive incomplete and sit for days.",
+          "verbatim": "Half need a second round. Three days each, and a ChatGPT draft does nothing to speed the broker up."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "If incomplete submissions are the cost, I want a number brokers notice, not a count of ChatGPT drafts.",
+          "partial": "How fast we tell a broker what is missing. Today that takes days, not hours.",
+          "verbatim": "Brokers told what is missing inside four hours, with every request sent from the governed workspace."
+        },
+        "economic_buyer": {
+          "speaker": "Head of AI",
+          "setup": "Underwriting gets the hours back. My budget pays for the API calls, so seats need a split.",
+          "partial": "If underwriting keeps the time, it should fund seats. My cap covers the API platform.",
+          "verbatim": "I fund the API platform and the first tranche. Underwriting funds the seats, and the CFO approves the split."
         }
       },
       "talk_tracks": {
@@ -140,6 +188,34 @@
         "competition": {
           "open": "What happens if you go with Claude, or do nothing?",
           "pin": "On the scanned loss runs, what are you comparing us against?"
+        },
+        "identify_pain": {
+          "open": "What does chasing brokers by email cost you, even with ChatGPT drafting?",
+          "pin": "How much time do incomplete submissions sit for?"
+        },
+        "metrics": {
+          "open": "Which number on incomplete submissions would brokers notice move?",
+          "pin": "How much do you need to cut it, from days to hours?"
+        },
+        "economic_buyer": {
+          "open": "Who would approve a split of seats and API calls?",
+          "pin": "Which budget does this come from for seats, if your cap covers the platform?"
+        }
+      }
+    },
+    "2.3": {
+      "buyer_reveals": {
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Some here say we can wait, since underwriters already use ChatGPT on their own.",
+          "partial": "On their own is the issue. It stays unaudited, and the important submissions still go out late.",
+          "verbatim": "Hit ratio on new business fell from twenty-two to sixteen percent in a year, while the shadow use kept growing."
+        }
+      },
+      "talk_tracks": {
+        "identify_pain": {
+          "open": "What would it cost you to wait while underwriters use it on their own?",
+          "pin": "What happens if you do nothing while it stays unaudited and late?"
         }
       }
     },
@@ -150,12 +226,42 @@
           "setup": "Now that it works, Google is quoting Gemini at half your token rate inside our cloud marketplace.",
           "partial": "Half is tempting on volume. My team would also route short submissions to a cheaper model.",
           "verbatim": "Gemini at half your rate for short submissions, you on the long ones. Prove long documents justify the gap."
+        },
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Workspace analytics show usage flattened after property, and finance wants to know why.",
+          "partial": "Underwriters use it for property schedules but still read loss runs page by page.",
+          "verbatim": "Loss runs hold most of the hours. The analytics show seats paid for and the reading time kept."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "Usage per underwriter is up, but I back more seats only when live quotes improve.",
+          "partial": "Turnaround fell on property. Now I want it in the hit ratio, line by line.",
+          "verbatim": "Hit ratio back above twenty percent within two quarters, measured line by line in the same analytics we use for seats."
+        },
+        "economic_buyer": {
+          "speaker": "Head of AI",
+          "setup": "Rolling the workspace out to casualty and marine means an enterprise agreement, not more seats on a card.",
+          "partial": "Property seats came from my budget. Casualty and marine would each fund their own.",
+          "verbatim": "Each line pays for its own seats. The CFO signs the enterprise agreement, and I approve which teams get access."
         }
       },
       "talk_tracks": {
         "competition": {
           "open": "Would you move the short submissions to Gemini, or do nothing?",
           "pin": "What are you comparing us against: Gemini, or a cheaper model for short submissions?"
+        },
+        "identify_pain": {
+          "open": "What is the problem behind the flattened usage?",
+          "pin": "How much time do page by page loss runs cost underwriters?"
+        },
+        "metrics": {
+          "open": "What number on live quotes must improve before you back more seats?",
+          "pin": "How much do you need to improve the hit ratio, line by line?"
+        },
+        "economic_buyer": {
+          "open": "Who would sign that enterprise agreement for rolling the workspace out?",
+          "pin": "Which budget does this come from if each line has to fund its own seats?"
         }
       }
     },
@@ -166,12 +272,58 @@
           "setup": "Before cost, the board wants to know how you handle model retirements over three years.",
           "partial": "Retirements must come with notice and a documented retest. Cost must follow the market.",
           "verbatim": "Ninety days' notice before any retirement, and a documented retest paid by you. Miss that once and we rebid."
+        },
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Our last rollout failed because underwriters drifted back to their personal ChatGPT accounts.",
+          "partial": "We never switched the personal accounts off, so the old habit stayed.",
+          "verbatim": "If underwriters drift back to personal accounts, we pay for seats and still cannot audit broker data. That is the failure I cannot repeat."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "The committee trusts the underwriting scorecard. Seat counts and usage charts will not move them.",
+          "partial": "Hit ratio and loss ratio are on it. Nobody has linked either to the workspace.",
+          "verbatim": "Hit ratio up four points with loss ratio flat or better, every quarter for a year, traced to underwriters in the workspace."
+        },
+        "economic_buyer": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "Five minutes before the executive committee reviews renewing the workspace agreement.",
+          "partial": "They want underwriting results tied to the renewal, not seat price.",
+          "verbatim": "I sponsor it. The CFO approves the renewal at the executive committee only if hit ratio is in the business case."
         }
       },
       "talk_tracks": {
         "decision_criteria": {
           "open": "How will you compare model retirements against cost over the three years?",
           "pin": "What would rule us out when a model is retired?"
+        },
+        "identify_pain": {
+          "open": "What was the problem with the drift back to personal accounts?",
+          "pin": "What happens if you do nothing and the personal accounts stay switched on?"
+        },
+        "metrics": {
+          "open": "Which number on the scorecard has to move, if seat counts will not?",
+          "pin": "How will you measure it across hit ratio and loss ratio?"
+        },
+        "economic_buyer": {
+          "open": "Who will approve renewing the workspace agreement at the executive committee?",
+          "pin": "Whose budget does this come from if underwriting results carry the renewal?"
+        }
+      }
+    },
+    "4.2": {
+      "buyer_reveals": {
+        "metrics": {
+          "speaker": "Head of AI",
+          "setup": "Model retirements come every year, so the committee will ask why we sign for three.",
+          "partial": "Year one is turnaround. By year three it is how many retirements we absorb without retesting everything.",
+          "verbatim": "Notice a full quarter ahead of any retirement, and each replacement validated on our test set within sixty days."
+        }
+      },
+      "talk_tracks": {
+        "metrics": {
+          "open": "Which number in year three makes it worth it to sign for three?",
+          "pin": "How will you measure it as retirements come through?"
         }
       }
     }

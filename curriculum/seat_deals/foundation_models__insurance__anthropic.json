@@ -70,12 +70,42 @@
       "setup": "We will score models on accuracy over long submissions, whether we can buy through AWS, and cost per page.",
       "partial": "Accuracy over long submissions is pass or fail. Buying through AWS matters next, because legal already approved it.",
       "verbatim": "Miss one location on a long submission in our test set and you are out. After that, buying through AWS beats a lower rate."
+    },
+    "identify_pain": {
+      "speaker": "Head of Underwriting Operations",
+      "setup": "Underwriters end up skimming the long submissions, because a three-hundred-page file takes a full day to read.",
+      "partial": "Skimming is the problem. Details buried deep in long files get missed, or the file never gets read.",
+      "verbatim": "The long files are the ones we turn away. Roughly one in three gets no quote at all."
+    },
+    "metrics": {
+      "speaker": "Chief Underwriting Officer",
+      "setup": "Quote turnaround is how I am judged, and the long submissions are what slow it down.",
+      "partial": "Speed on the short files is fine. The long ones take days, and that is where brokers walk.",
+      "verbatim": "Long submissions quoted in two days instead of six, with nothing missed on page two hundred of our test set."
+    },
+    "economic_buyer": {
+      "speaker": "Head of AI",
+      "setup": "Model spend draws down our AWS commitment, and I hold the AI share of it.",
+      "partial": "Spend through Bedrock counts against the commitment. I approve up to a cap, then the cloud owner steps in.",
+      "verbatim": "I approve Bedrock spend up to eight hundred thousand a year. Above that, the owner of the AWS commitment co-signs, and the CFO has the final say."
     }
   },
   "talk_tracks": {
     "decision_criteria": {
       "open": "How will you score models on long submissions, buying through AWS and cost per page?",
       "pin": "Which criterion breaks a tie once long submissions pass: the AWS route or price?"
+    },
+    "identify_pain": {
+      "open": "What does skimming the long submissions cost you?",
+      "pin": "What happens if you do nothing and details buried deep are missed?"
+    },
+    "metrics": {
+      "open": "What target on quote turnaround do the long submissions need to hit?",
+      "pin": "How will you measure it on the long files, not just the short ones?"
+    },
+    "economic_buyer": {
+      "open": "Who signs Bedrock spend that draws down the AWS commitment?",
+      "pin": "Whose budget does this come from when the cloud owner steps in?"
     }
   },
   "rep_overrides": {
@@ -130,6 +160,24 @@
           "setup": "Half our underwriters already use ChatGPT, so the easy choice is an enterprise ChatGPT deal.",
           "partial": "ChatGPT is familiar. Nobody has checked how it handles our longest submissions.",
           "verbatim": "We would compare you against enterprise ChatGPT on submissions over a hundred pages. Familiar loses if it misses locations."
+        },
+        "identify_pain": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "On long submissions, we only find out what is missing after someone has read most of the file.",
+          "partial": "That is the slow part. Half arrive incomplete, and we discover it on page one hundred.",
+          "verbatim": "Half come back incomplete, and on long files we spot the gap a day later than we should."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "If incomplete files are the cost, I want a target brokers notice, measured on the long ones.",
+          "partial": "How early we tell a broker what is missing. On long files the delay runs to days.",
+          "verbatim": "On long files, the missing items named to the broker the same morning the file lands."
+        },
+        "economic_buyer": {
+          "speaker": "Head of AI",
+          "setup": "Underwriting gets the hours back, while the Bedrock spend draws down my share of the AWS commitment.",
+          "partial": "If underwriting keeps the time, it should carry part of the spend. My share covers the platform.",
+          "verbatim": "My share funds the platform and the first tranche. Underwriting funds usage above that from its own line of the AWS commitment, and the CFO approves the split."
         }
       },
       "talk_tracks": {
@@ -140,6 +188,34 @@
         "competition": {
           "open": "What happens if you go with enterprise ChatGPT, or do nothing?",
           "pin": "On your longest submissions, what are you comparing us against?"
+        },
+        "identify_pain": {
+          "open": "What does finding out after most of the file is read cost you?",
+          "pin": "How much time goes by before you discover it on page one hundred?"
+        },
+        "metrics": {
+          "open": "What target on incomplete long files would brokers need to see?",
+          "pin": "How much do you need to cut that delay on long files?"
+        },
+        "economic_buyer": {
+          "open": "Who would approve a share of the Bedrock spend for underwriting?",
+          "pin": "Which budget does this come from above your share of the platform?"
+        }
+      }
+    },
+    "2.3": {
+      "buyer_reveals": {
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Some here say we can wait, because underwriters still finish the long submissions in the end.",
+          "partial": "In the end is too late. Brokers send their best long risks to carriers that quote faster.",
+          "verbatim": "Hit ratio on new business fell from twenty-two to sixteen percent in a year, and the long, complex risks fell fastest."
+        }
+      },
+      "talk_tracks": {
+        "identify_pain": {
+          "open": "What would it cost you to wait on the long submissions?",
+          "pin": "What happens if you do nothing while the best long risks go to faster carriers?"
         }
       }
     },
@@ -150,12 +226,42 @@
           "setup": "Now that it works, my team wants an open-weight model on our own AWS account for the short submissions.",
           "partial": "Open weights look cheap per token. Hosting and patching them would fall on my team.",
           "verbatim": "An open-weight model for short submissions, you on the long ones. You keep the long work if hosting costs us more than the savings."
+        },
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Bedrock spend has flattened, and finance is asking why underwriters stopped at property.",
+          "partial": "Property schedules are short. The long loss runs are still read by hand.",
+          "verbatim": "Loss runs are the long documents, and they are where the hours are. We pay for Bedrock and keep the reading time."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "I will back more Bedrock spend only if live quotes on long files improve, not the test set.",
+          "partial": "Turnaround came down on property. I want hit ratio on the long, complex risks.",
+          "verbatim": "Twenty percent hit ratio on complex risks again by the end of next half."
+        },
+        "economic_buyer": {
+          "speaker": "Head of AI",
+          "setup": "Adding casualty and marine on Bedrock means an enterprise agreement through AWS, not a property pilot.",
+          "partial": "Property drew down my share. Casualty and marine would each draw their own.",
+          "verbatim": "Each line draws its own share of the AWS commitment. The CFO signs the enterprise agreement, and I approve the allocation by line."
         }
       },
       "talk_tracks": {
         "competition": {
           "open": "Would you move short submissions to an open-weight model, or do nothing?",
           "pin": "What are you comparing us against: an open-weight model, or the cost of hosting it?"
+        },
+        "identify_pain": {
+          "open": "What challenge is finance seeing in the flattened Bedrock spend?",
+          "pin": "How much time does it cost to do them by hand?"
+        },
+        "metrics": {
+          "open": "What number on live quotes must hold for long files before you back more spend?",
+          "pin": "How much do you need to improve hit ratio on complex risks?"
+        },
+        "economic_buyer": {
+          "open": "Who would sign an enterprise agreement through AWS for casualty and marine?",
+          "pin": "Which budget does this come from if each line has to draw its own share?"
         }
       }
     },
@@ -166,12 +272,58 @@
           "setup": "The board reads every model agreement for traceability of each figure, then for cost.",
           "partial": "Traceability means each summary figure cites its page. Cost means the rate stays inside the AWS commit.",
           "verbatim": "Every figure cites its page, and spend stays inside our AWS commit. Miss either and we rebid."
+        },
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Our last document tool failed because underwriters stopped trusting its answers on long files.",
+          "partial": "One bad miss on page two hundred, and they went back to reading everything.",
+          "verbatim": "If underwriters stop trusting it on long files, we pay for Bedrock and save nothing. That is the failure I cannot repeat."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "The committee trusts the underwriting scorecard. Model benchmarks will not move them.",
+          "partial": "Two lines on it matter, hit ratio and loss ratio, and Claude appears on neither.",
+          "verbatim": "Hit ratio up four points on complex risks with loss ratio flat or better, every quarter for a year."
+        },
+        "economic_buyer": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "The Bedrock renewal goes to the executive committee in five minutes.",
+          "partial": "The committee wants underwriting results in the renewal, not the AWS drawdown.",
+          "verbatim": "I sponsor it. The CFO signs at the committee if hit ratio carries the case and the spend stays inside the AWS commitment."
         }
       },
       "talk_tracks": {
         "decision_criteria": {
           "open": "How would you compare traceability of every figure against cost?",
           "pin": "What would rule us out on traceability in the agreement?"
+        },
+        "identify_pain": {
+          "open": "What was the problem when underwriters stopped trusting it?",
+          "pin": "What happens if you do nothing and they go back to reading everything?"
+        },
+        "metrics": {
+          "open": "What number on the scorecard has to move for the committee?",
+          "pin": "How will you measure it, with Claude on loss ratio?"
+        },
+        "economic_buyer": {
+          "open": "Who signs the Claude renewal at the executive committee?",
+          "pin": "Whose budget does this come from, underwriting or the AWS drawdown?"
+        }
+      }
+    },
+    "4.2": {
+      "buyer_reveals": {
+        "metrics": {
+          "speaker": "Head of AI",
+          "setup": "Claude versions turn over fast, so the committee will ask why the Bedrock agreement runs three years.",
+          "partial": "Year one is turnaround. By year three it is versions we adopt inside the AWS commitment without retesting from scratch.",
+          "verbatim": "Each new Claude version on Bedrock validated on our test set within sixty days, at a rate that drops inside the AWS commitment."
+        }
+      },
+      "talk_tracks": {
+        "metrics": {
+          "open": "Which number in year three makes a three-year Bedrock agreement worth it?",
+          "pin": "How will you measure it as Claude versions turn over?"
         }
       }
     }

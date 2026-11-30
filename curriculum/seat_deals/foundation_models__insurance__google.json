@@ -70,12 +70,42 @@
       "setup": "We will score models on extraction accuracy, weekly use by underwriters, and cost per submission.",
       "partial": "Extraction accuracy is pass or fail. Weekly use matters next, because our last licence went unused.",
       "verbatim": "One missed location on our test set rules you out. After that, proof of weekly use beats a lower price."
+    },
+    "identify_pain": {
+      "speaker": "Head of Underwriting Operations",
+      "setup": "We pay for Gemini in Workspace, yet underwriters still read every submission by hand.",
+      "partial": "The licences are not the problem. Nobody built it into how submissions arrive, so reading still eats the week.",
+      "verbatim": "A third of submissions go unquoted for lack of time, while the Gemini licences we already pay for sit unused."
+    },
+    "metrics": {
+      "speaker": "Chief Underwriting Officer",
+      "setup": "Quote turnaround is how I am judged. Licences that sit unused do nothing for it.",
+      "partial": "Weekly use matters, but only if turnaround moves with it.",
+      "verbatim": "Quotes out in two days instead of six, with most underwriters using Gemini weekly on submissions."
+    },
+    "economic_buyer": {
+      "speaker": "Head of AI",
+      "setup": "Workspace licences sit with IT. Gemini calls on Vertex would come from the AI budget I hold.",
+      "partial": "Two budgets again. I approve Vertex spend up to a cap. Workspace renewals are for IT.",
+      "verbatim": "Vertex up to eight hundred thousand is mine to approve. Workspace stays with IT, and the CFO decides anything spanning both."
     }
   },
   "talk_tracks": {
     "decision_criteria": {
       "open": "How will you score models on extraction accuracy, weekly use and cost per submission?",
       "pin": "Which criterion decides it after extraction: weekly use or price?"
+    },
+    "identify_pain": {
+      "open": "What does reading every submission by hand cost you, with licences unused?",
+      "pin": "What happens if you do nothing and reading still eats the week?"
+    },
+    "metrics": {
+      "open": "What target on quote turnaround do you need, beyond licence use?",
+      "pin": "How will you measure it, weekly use or turnaround?"
+    },
+    "economic_buyer": {
+      "open": "Who signs for those calls, with Workspace licences at IT?",
+      "pin": "Which budget does this come from beyond your cap?"
     }
   },
   "rep_overrides": {
@@ -130,6 +160,24 @@
           "setup": "Our underwriters already use ChatGPT, and some want an enterprise licence instead of Gemini.",
           "partial": "ChatGPT has the habit. Nobody has costed a second licence on top of Workspace.",
           "verbatim": "We would compare you against an enterprise ChatGPT licence on top of Workspace. Habit wins unless Gemini gets used inside the documents."
+        },
+        "identify_pain": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "Underwriters chase brokers from Gmail for missing information, one thread at a time.",
+          "partial": "The threads are the slow part. Half of submissions arrive incomplete and sit for days.",
+          "verbatim": "One submission in two goes back to the broker, three days a time, with the threads stuck in personal inboxes."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "If incomplete submissions are the cost, I want a number brokers see in hours, not usage charts.",
+          "partial": "How fast a broker hears what is missing. Today it can be two days.",
+          "verbatim": "A Gemini draft in the broker's thread within four hours, where today the wait runs two days."
+        },
+        "economic_buyer": {
+          "speaker": "Head of AI",
+          "setup": "Underwriting gets the hours back. Vertex spend comes out of my budget, so we need a split.",
+          "partial": "If underwriting keeps the hours, it funds usage above a base. I cover the platform.",
+          "verbatim": "I cover the platform and the base. Underwriting funds Vertex usage above it, and the CFO approves the split."
         }
       },
       "talk_tracks": {
@@ -140,6 +188,34 @@
         "competition": {
           "open": "What happens if you buy enterprise ChatGPT on top, or do nothing?",
           "pin": "On top of Workspace, what are you comparing us against?"
+        },
+        "identify_pain": {
+          "open": "What does it cost you to chase brokers one Gmail thread at a time?",
+          "pin": "How much time does a Gmail thread sit for?"
+        },
+        "metrics": {
+          "open": "What target in hours do brokers need to see?",
+          "pin": "How much do you need to cut those two days?"
+        },
+        "economic_buyer": {
+          "open": "Who would approve a split on that spend?",
+          "pin": "Which budget does this come from above the base you cover?"
+        }
+      }
+    },
+    "2.3": {
+      "buyer_reveals": {
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Some here say we can wait, since the Gemini licences cost the same either way.",
+          "partial": "Same cost, no use. Meanwhile the important submissions still go out late.",
+          "verbatim": "Hit ratio on new business fell from twenty-two to sixteen percent in a year, with licences idle the whole time."
+        }
+      },
+      "talk_tracks": {
+        "identify_pain": {
+          "open": "What would it cost you to wait, licences or not?",
+          "pin": "What happens if you do nothing and the licences stay unused?"
         }
       }
     },
@@ -150,12 +226,42 @@
           "setup": "Now that it works, my team found Claude on Vertex AI, and it reads long submissions well.",
           "partial": "Claude on Vertex keeps us inside Google Cloud. My team likes it for the scanned loss runs.",
           "verbatim": "Claude on Vertex for scanned loss runs, Gemini for the rest. Gemini keeps it all if it closes the gap on scans."
+        },
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Weekly Gemini use has flattened, and finance wants to know why after property.",
+          "partial": "Clean property files work. Scanned loss runs arrive as images, so people read them.",
+          "verbatim": "Scanned loss runs hold most of the hours. We pay for Gemini and still read the scans ourselves."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "I back wider Gemini use only if live quotes improve, not weekly usage charts.",
+          "partial": "Turnaround fell on property. Now it has to show in hit ratio, scans included.",
+          "verbatim": "Two quarters to get hit ratio over twenty, scanned files counted, in every line."
+        },
+        "economic_buyer": {
+          "speaker": "Head of AI",
+          "setup": "Casualty and marine on Vertex means one enterprise agreement on our Google Cloud bill.",
+          "partial": "Property ran on my budget. Casualty and marine would each want their own Vertex allocation.",
+          "verbatim": "Each line funds its own Vertex allocation on the Google Cloud bill. The CFO signs the agreement, and I set the limits by line."
         }
       },
       "talk_tracks": {
         "competition": {
           "open": "Would you move to Claude on Vertex, or do nothing?",
           "pin": "What are you comparing us against: Claude on Vertex, or Gemini on the scanned loss runs?"
+        },
+        "identify_pain": {
+          "open": "What issue is behind weekly use flattening?",
+          "pin": "How much time do the images cost underwriters?"
+        },
+        "metrics": {
+          "open": "What target on live quotes do you need before wider use?",
+          "pin": "How much do you need to improve hit ratio, scans included, and by when?"
+        },
+        "economic_buyer": {
+          "open": "Who would sign one enterprise agreement on the Google Cloud bill?",
+          "pin": "Which budget does this come from if each line has its own allocation?"
         }
       }
     },
@@ -166,12 +272,58 @@
           "setup": "The board will only renew licences people use. Active use comes before cost.",
           "partial": "Active use means weekly users we can report. Cost means one bill with Workspace.",
           "verbatim": "Seventy percent of underwriters active weekly, on one bill with Workspace. Miss that for two quarters and we rebid."
+        },
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Our last Workspace add-on failed because underwriters kept downloading submissions to read offline.",
+          "partial": "We let them, so the habit outlived the tool.",
+          "verbatim": "If underwriters keep downloading files to read, we pay for Gemini twice over and save nothing. That is the failure I cannot repeat."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "The committee trusts the underwriting scorecard. Gemini licence counts will not impress them.",
+          "partial": "Hit ratio and loss ratio are the scorecard. Nobody ties either to Gemini.",
+          "verbatim": "Hit ratio up four points with loss ratio flat or better, every quarter for a year, from teams using Gemini weekly."
+        },
+        "economic_buyer": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "Gemini is on the executive committee agenda next, as part of the Workspace renewal.",
+          "partial": "They want underwriting results in the renewal, not the bundle price.",
+          "verbatim": "I sponsor it. The CFO keeps Gemini at renewal only if hit ratio moved, otherwise it comes off the bundle."
         }
       },
       "talk_tracks": {
         "decision_criteria": {
           "open": "How will you score active use against cost for the board?",
           "pin": "What would rule us out if weekly use drops?"
+        },
+        "identify_pain": {
+          "open": "What was the problem with the add-on that failed?",
+          "pin": "What happens if you do nothing and they keep downloading submissions?"
+        },
+        "metrics": {
+          "open": "Which number on the scorecard must move for licences to stay?",
+          "pin": "How will you measure it against both ratios?"
+        },
+        "economic_buyer": {
+          "open": "Who will approve it at the Workspace renewal?",
+          "pin": "Whose budget does this come from if the bundle price is not the case?"
+        }
+      }
+    },
+    "4.2": {
+      "buyer_reveals": {
+        "metrics": {
+          "speaker": "Head of AI",
+          "setup": "Gemini comes in the Workspace bundle, so if weekly use drops, the committee will ask why we sign a separate Vertex deal for three years.",
+          "partial": "Year one is turnaround. By year three it has to be falling Vertex rates and models we adopt without retesting.",
+          "verbatim": "A Vertex rate that falls with list price, and each new Gemini version validated on our test set within sixty days."
+        }
+      },
+      "talk_tracks": {
+        "metrics": {
+          "open": "Which number by year three makes a separate three-year deal worth it?",
+          "pin": "How will you measure it as rates fall?"
         }
       }
     }

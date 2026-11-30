@@ -70,12 +70,42 @@
       "setup": "We will score models on extraction accuracy, whether they run inside our data centre, and how well they find prior losses.",
       "partial": "Extraction accuracy is pass or fail. Running inside our data centre is policy, so that is pass or fail too.",
       "verbatim": "One missed location rules you out, and so does any broker data leaving our data centre. After that, finding prior losses decides it."
+    },
+    "identify_pain": {
+      "speaker": "Head of Underwriting Operations",
+      "setup": "Underwriters search old loss files by hand, because broker data cannot leave our data centre for any tool.",
+      "partial": "Searching is the problem. Prior losses are buried in twenty years of files nobody can query.",
+      "verbatim": "A third of submissions go unquoted for lack of time, and the ones we quote rarely check prior losses properly."
+    },
+    "metrics": {
+      "speaker": "Chief Underwriting Officer",
+      "setup": "Quote turnaround is how I am judged, and checking prior losses is what slows each quote.",
+      "partial": "Speed matters, but a fast quote that missed a prior loss is how we lose money.",
+      "verbatim": "Quotes out in two days instead of six, with every prior loss on our files cited in the summary."
+    },
+    "economic_buyer": {
+      "speaker": "Head of AI",
+      "setup": "A private deployment needs servers in our data centre, and IT funds those. Licences come from my AI budget.",
+      "partial": "IT carries the servers. I approve licences up to a cap, and the deployment work is the open question.",
+      "verbatim": "I sign licences up to eight hundred thousand. IT funds the servers, and the CFO signs off on the deployment work."
     }
   },
   "talk_tracks": {
     "decision_criteria": {
       "open": "How will you score models on extraction accuracy, running inside your data centre and finding prior losses?",
       "pin": "What would rule us out on prior losses, once extraction passes and data stays inside?"
+    },
+    "identify_pain": {
+      "open": "What does searching old loss files by hand cost your underwriters?",
+      "pin": "What happens if you do nothing and prior losses stay buried?"
+    },
+    "metrics": {
+      "open": "What target on quote turnaround do you need, with prior losses checked?",
+      "pin": "How will you measure it, if a missed prior loss costs money?"
+    },
+    "economic_buyer": {
+      "open": "Who signs for the servers in your data centre, if IT funds them?",
+      "pin": "Which budget does this come from for the deployment work?"
     }
   },
   "rep_overrides": {
@@ -130,6 +160,24 @@
           "setup": "Mistral also offered to run inside our data centre, and my team liked their latest model.",
           "partial": "Both of you run inside. Nobody has compared retrieval over our own loss history.",
           "verbatim": "We would compare you against Mistral on retrieving prior losses across ten years of files. Better citations win."
+        },
+        "identify_pain": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "When a broker sends an incomplete file, underwriters first search our archive to see if we hold the rest.",
+          "partial": "Sometimes we do, but nobody can find it fast. So half of submissions still go back to brokers.",
+          "verbatim": "Half go back to the broker for three more days, and some of what we ask for is already in our archive."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "If incomplete files are the cost, I want a number brokers notice, and fewer requests for what we already hold.",
+          "partial": "Two numbers. How fast we flag what is missing, and how often we ask for data we already have.",
+          "verbatim": "Every incomplete submission flagged within four hours, and no request for anything already in our archive."
+        },
+        "economic_buyer": {
+          "speaker": "Head of AI",
+          "setup": "Underwriting gets the hours back. IT runs the servers. Someone has to settle that split.",
+          "partial": "Then underwriting should pay for extra capacity, since it keeps the hours. IT covers the base servers.",
+          "verbatim": "IT funds the base servers, underwriting funds extra capacity, and the CFO approves the split."
         }
       },
       "talk_tracks": {
@@ -140,6 +188,34 @@
         "competition": {
           "open": "What happens if you go with Mistral, or do nothing?",
           "pin": "On retrieval over your loss history, what are you comparing us against?"
+        },
+        "identify_pain": {
+          "open": "What does searching the archive for the rest cost you?",
+          "pin": "How much time does a file cost when nobody can find the rest fast?"
+        },
+        "metrics": {
+          "open": "Which number would brokers notice move, beyond fewer requests?",
+          "pin": "How much do you need to cut requests for data you already have?"
+        },
+        "economic_buyer": {
+          "open": "Who would approve that split while IT runs the servers?",
+          "pin": "Which budget does this come from for the extra capacity?"
+        }
+      }
+    },
+    "2.3": {
+      "buyer_reveals": {
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Some here say we can wait, because underwriters still check prior losses on the big risks.",
+          "partial": "On the big ones, yes, but late, and the broker has often placed it by then.",
+          "verbatim": "Hit ratio on new business fell from twenty-two to sixteen percent in a year, and slow loss checks were part of it."
+        }
+      },
+      "talk_tracks": {
+        "identify_pain": {
+          "open": "What would it cost you to wait on the big risks?",
+          "pin": "What happens if you do nothing and the broker places it first?"
         }
       }
     },
@@ -150,12 +226,42 @@
           "setup": "Now that it works, my team wants to send the hardest submissions to a frontier API with names removed.",
           "partial": "Redacted submissions to an API look tempting. Legal has not said redaction meets policy.",
           "verbatim": "A frontier API for redacted hard cases, you for the rest. You keep everything if redaction fails our policy."
+        },
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Underwriters use the private deployment on property, but usage flattened, and finance wants to know why.",
+          "partial": "Property data is tidy. Casualty loss runs are scanned archives nobody has indexed yet.",
+          "verbatim": "Casualty loss runs hold the hours, and the archive is not indexed. We run the servers and keep the reading time."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "I back casualty only if live quotes on property improve, not because retrieval looked good in testing.",
+          "partial": "Turnaround fell on property. Now I want it in hit ratio, with prior losses still cited.",
+          "verbatim": "Hit ratio past twenty percent in two quarters, with every quote citing the prior losses it checked."
+        },
+        "economic_buyer": {
+          "speaker": "Head of AI",
+          "setup": "Casualty and marine on the private deployment means an enterprise agreement and more servers in our data centre.",
+          "partial": "Property ran on my licences. Casualty and marine would each fund their own capacity.",
+          "verbatim": "Casualty and marine each pay for capacity. IT approves the servers, and the CFO signs the enterprise agreement."
         }
       },
       "talk_tracks": {
         "competition": {
           "open": "Would you send hard cases to a frontier API, or do nothing?",
           "pin": "What are you comparing us against: a frontier API, or legal's view on redaction?"
+        },
+        "identify_pain": {
+          "open": "What challenge is behind usage flattening after property?",
+          "pin": "How much time do casualty archives that nobody has indexed cost each week?"
+        },
+        "metrics": {
+          "open": "Which number on live property quotes has to improve first?",
+          "pin": "How much do you need to improve hit ratio with losses still cited?"
+        },
+        "economic_buyer": {
+          "open": "Who would sign the enterprise agreement for more of the data centre?",
+          "pin": "Which budget does this come from when casualty and marine each pay for capacity?"
         }
       }
     },
@@ -166,12 +272,58 @@
           "setup": "For a three-year term, the board asks first whether broker data stays inside, then about cost.",
           "partial": "Inside means no broker data leaves our data centre. Cost means support for the hardware too.",
           "verbatim": "Every submission stays on our own servers, with hardware support in the price. Miss that once and we rebid."
+        },
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Our last search tool failed because underwriters could not trust what it found in the archive.",
+          "partial": "It returned files without saying why, so people checked everything again by hand.",
+          "verbatim": "If underwriters recheck every answer by hand, we pay for servers and save nothing. That is the failure I cannot repeat."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "The committee trusts the underwriting scorecard. Retrieval scores and cited sources will not move them.",
+          "partial": "Hit ratio and loss ratio. Cited prior losses should help the loss ratio, but nobody has shown it.",
+          "verbatim": "Loss ratio down two points with hit ratio up three, every quarter for a year, on quotes with prior losses cited."
+        },
+        "economic_buyer": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "The committee reviews the private deployment renewal straight after this call.",
+          "partial": "They want underwriting results in the renewal, not just that data stayed in our data centre.",
+          "verbatim": "I sponsor it. The CFO renews only if loss ratio moved, and IT confirms the servers are worth keeping."
         }
       },
       "talk_tracks": {
         "decision_criteria": {
           "open": "How would you score whether broker data stays inside against cost?",
           "pin": "What would rule us out if broker data leaves?"
+        },
+        "identify_pain": {
+          "open": "What was the problem with the last search tool?",
+          "pin": "What happens if you do nothing and people check everything again by hand?"
+        },
+        "metrics": {
+          "open": "Which number on the scorecard should cited sources move?",
+          "pin": "How will you measure it on loss ratio?"
+        },
+        "economic_buyer": {
+          "open": "Who will approve renewing the private deployment at the committee?",
+          "pin": "Whose budget does this come from, if data in our data centre is not enough?"
+        }
+      }
+    },
+    "4.2": {
+      "buyer_reveals": {
+        "metrics": {
+          "speaker": "Head of AI",
+          "setup": "Retrieval models improve every year, so the committee will ask why we sign for three.",
+          "partial": "Year one is turnaround. By year three it has to be better retrieval inside our walls, without retesting everything.",
+          "verbatim": "Every new Cohere model deployed in our data centre and validated on our test set within sixty days, with retrieval no worse."
+        }
+      },
+      "talk_tracks": {
+        "metrics": {
+          "open": "Which number in year three makes three years of retrieval worth it?",
+          "pin": "How will you measure it as retrieval models improve?"
         }
       }
     }
