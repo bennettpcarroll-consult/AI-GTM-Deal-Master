@@ -81,7 +81,7 @@
       "speaker": "Chief Underwriting Officer",
       "setup": "Quote turnaround is how I am judged. Licences that sit unused do nothing for it.",
       "partial": "Weekly use matters, but only if turnaround moves with it.",
-      "verbatim": "Quotes out in two days instead of six, with most underwriters using Gemini weekly on submissions."
+      "verbatim": "Quotes out in two days instead of six, figures tied to the schedule, with most underwriters on Gemini weekly."
     },
     "economic_buyer": {
       "speaker": "Head of AI",
@@ -104,7 +104,7 @@
       "pin": "How will you measure it, weekly use or turnaround?"
     },
     "economic_buyer": {
-      "open": "Who signs for those calls, with Workspace licences at IT?",
+      "open": "Who signs for model calls, with Workspace licences at IT?",
       "pin": "Which budget does this come from beyond your cap?"
     }
   },
@@ -198,7 +198,7 @@
           "pin": "How much do you need to cut those two days?"
         },
         "economic_buyer": {
-          "open": "Who would approve a split on that spend?",
+          "open": "Who would approve a split on model spend?",
           "pin": "Which budget does this come from above the base you cover?"
         }
       }
@@ -252,8 +252,8 @@
           "pin": "What are you comparing us against: Claude on Vertex, or Gemini on the scanned loss runs?"
         },
         "identify_pain": {
-          "open": "What issue is behind weekly use flattening?",
-          "pin": "How much time do the images cost underwriters?"
+          "open": "What does weekly use flattening cost you?",
+          "pin": "How much time do scanned images cost underwriters?"
         },
         "metrics": {
           "open": "What target on live quotes do you need before wider use?",
@@ -275,9 +275,9 @@
         },
         "identify_pain": {
           "speaker": "Head of Underwriting Operations",
-          "setup": "Our last Workspace add-on failed because underwriters kept downloading submissions to read offline.",
+          "setup": "Before Gemini, a document add-on failed because underwriters kept downloading submissions to read offline.",
           "partial": "We let them, so the habit outlived the tool.",
-          "verbatim": "If underwriters keep downloading files to read, we pay for Gemini twice over and save nothing. That is the failure I cannot repeat."
+          "verbatim": "If underwriters keep downloading files to read, we pay for Gemini and for the reading time. That is the failure I cannot repeat."
         },
         "metrics": {
           "speaker": "Chief Underwriting Officer",
@@ -298,7 +298,7 @@
           "pin": "What would rule us out if weekly use drops?"
         },
         "identify_pain": {
-          "open": "What was the problem with the add-on that failed?",
+          "open": "What does a failed add-on cost you?",
           "pin": "What happens if you do nothing and they keep downloading submissions?"
         },
         "metrics": {
@@ -315,7 +315,7 @@
       "buyer_reveals": {
         "metrics": {
           "speaker": "Head of AI",
-          "setup": "Gemini comes in the Workspace bundle, so if weekly use drops, the committee will ask why we sign a separate Vertex deal for three years.",
+          "setup": "Gemini comes in the Workspace bundle, so the committee will ask why we renew a separate Vertex deal for three years, and what happens if weekly use drops.",
           "partial": "Year one is turnaround. By year three it has to be falling Vertex rates and models we adopt without retesting.",
           "verbatim": "A Vertex rate that falls with list price, and each new Gemini version validated on our test set within sixty days."
         }

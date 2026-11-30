@@ -74,7 +74,7 @@
     "identify_pain": {
       "speaker": "Head of Underwriting Operations",
       "setup": "Underwriters search old loss files by hand, because broker data cannot leave our data centre for any tool.",
-      "partial": "Searching is the problem. Prior losses are buried in twenty years of files nobody can query.",
+      "partial": "Searching is the problem. Prior losses are buried in ten years of files nobody can query.",
       "verbatim": "A third of submissions go unquoted for lack of time, and the ones we quote rarely check prior losses properly."
     },
     "metrics": {
@@ -252,7 +252,7 @@
           "pin": "What are you comparing us against: a frontier API, or legal's view on redaction?"
         },
         "identify_pain": {
-          "open": "What challenge is behind usage flattening after property?",
+          "open": "What does usage flattening after property cost you?",
           "pin": "How much time do casualty archives that nobody has indexed cost each week?"
         },
         "metrics": {
@@ -260,7 +260,7 @@
           "pin": "How much do you need to improve hit ratio with losses still cited?"
         },
         "economic_buyer": {
-          "open": "Who would sign the enterprise agreement for more of the data centre?",
+          "open": "Who would sign the enterprise agreement for more servers in your data centre?",
           "pin": "Which budget does this come from when casualty and marine each pay for capacity?"
         }
       }
@@ -298,7 +298,7 @@
           "pin": "What would rule us out if broker data leaves?"
         },
         "identify_pain": {
-          "open": "What was the problem with the last search tool?",
+          "open": "What does an archive search nobody trusts cost you?",
           "pin": "What happens if you do nothing and people check everything again by hand?"
         },
         "metrics": {
@@ -307,7 +307,7 @@
         },
         "economic_buyer": {
           "open": "Who will approve renewing the private deployment at the committee?",
-          "pin": "Whose budget does this come from, if data in our data centre is not enough?"
+          "pin": "Whose budget does this come from, if data that stayed in your data centre is not enough?"
         }
       }
     },
@@ -315,7 +315,7 @@
       "buyer_reveals": {
         "metrics": {
           "speaker": "Head of AI",
-          "setup": "Retrieval models improve every year, so the committee will ask why we sign for three.",
+          "setup": "Retrieval models improve every year, so the committee will ask why we renew for three.",
           "partial": "Year one is turnaround. By year three it has to be better retrieval inside our walls, without retesting everything.",
           "verbatim": "Every new Cohere model deployed in our data centre and validated on our test set within sixty days, with retrieval no worse."
         }

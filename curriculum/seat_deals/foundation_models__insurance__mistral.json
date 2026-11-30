@@ -80,8 +80,8 @@
     "metrics": {
       "speaker": "Chief Underwriting Officer",
       "setup": "Quote turnaround is how I am judged, on both the London and Paris books.",
-      "partial": "Speed counts on both books, but a quote built on data processed in the wrong place is void for us.",
-      "verbatim": "Quotes out in two days instead of six on both books, with every submission processed inside our own region."
+      "partial": "Speed counts on both books, but a quote built on data processed in the wrong place breaks our reinsurance terms.",
+      "verbatim": "Quotes out in two days instead of six on both books, every figure matching the schedule and processed in region."
     },
     "economic_buyer": {
       "speaker": "Head of AI",
@@ -101,7 +101,7 @@
     },
     "metrics": {
       "open": "What target on quote turnaround do both books need to hit?",
-      "pin": "How will you measure it, if a quote processed in the wrong place is void?"
+      "pin": "How will you measure it, if a quote processed in the wrong place breaks the terms?"
     },
     "economic_buyer": {
       "open": "Who signs for hosting your own model on the infrastructure budget?",
@@ -252,7 +252,7 @@
           "pin": "What are you comparing us against: Llama, or the cost of supporting it?"
         },
         "identify_pain": {
-          "open": "What is the problem with servers half idle?",
+          "open": "What does a half idle server cost you?",
           "pin": "How much time do the loss runs nobody moved onto the servers cost?"
         },
         "metrics": {
@@ -275,7 +275,7 @@
         },
         "identify_pain": {
           "speaker": "Head of Underwriting Operations",
-          "setup": "Our last self-hosted tool failed because nobody owned the upgrades, and underwriters lost faith.",
+          "setup": "Before this model, an older self-hosted tool failed because nobody owned the upgrades, and underwriters lost faith.",
           "partial": "It drifted out of date, answers got worse, and people went back to reading.",
           "verbatim": "If our own deployment drifts out of date, we pay for servers and save nothing. That is the failure I cannot repeat."
         },
@@ -298,7 +298,7 @@
           "pin": "What would rule us out on processing location in the agreement?"
         },
         "identify_pain": {
-          "open": "What was the problem when nobody owned the upgrades?",
+          "open": "What does a tool nobody upgrades cost you?",
           "pin": "What happens if you do nothing and it drifts out of date again?"
         },
         "metrics": {
@@ -315,7 +315,7 @@
       "buyer_reveals": {
         "metrics": {
           "speaker": "Head of AI",
-          "setup": "New open models arrive every few months, so the committee will ask why we sign for three years.",
+          "setup": "New open models arrive every few months, so the committee will ask why we renew for three years.",
           "partial": "Year one is turnaround. By year three it has to be newer models on our own servers without retesting everything.",
           "verbatim": "Each new Mistral model running on our servers and validated on our test set within sixty days, with no rise in licence cost."
         }

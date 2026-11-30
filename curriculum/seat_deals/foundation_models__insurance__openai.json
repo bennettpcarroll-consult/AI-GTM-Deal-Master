@@ -81,13 +81,13 @@
       "speaker": "Chief Underwriting Officer",
       "setup": "Quote turnaround is how I am judged, and I cannot see which underwriters use ChatGPT to speed it up.",
       "partial": "Usage alone proves nothing. I need usage per underwriter next to quote turnaround.",
-      "verbatim": "Quotes out in two days instead of six, from underwriters working in one governed workspace we can audit."
+      "verbatim": "Quotes out in two days instead of six, every figure matching the broker schedule, from underwriters in one governed workspace."
     },
     "economic_buyer": {
       "speaker": "Head of AI",
-      "setup": "ChatGPT seats would come from the operations budget. API tokens come from the AI budget I hold.",
+      "setup": "ChatGPT seats would come from the underwriting budget. API tokens come from the AI budget I hold.",
       "partial": "Two budgets is the problem. I can sign the API side up to a cap, but seats are not mine.",
-      "verbatim": "I sign API spend up to eight hundred thousand. Seats need the operations budget, and the CFO signs anything that spans both."
+      "verbatim": "I sign API spend up to eight hundred thousand. Seats need the underwriting budget, and the CFO signs anything that spans both."
     }
   },
   "talk_tracks": {
@@ -229,7 +229,7 @@
         },
         "identify_pain": {
           "speaker": "Head of Underwriting Operations",
-          "setup": "Workspace analytics show usage flattened after property, and finance wants to know why.",
+          "setup": "ChatGPT workspace analytics show usage flattened after property, and finance wants to know why.",
           "partial": "Underwriters use it for property schedules but still read loss runs page by page.",
           "verbatim": "Loss runs hold most of the hours. The analytics show seats paid for and the reading time kept."
         },
@@ -242,7 +242,7 @@
         "economic_buyer": {
           "speaker": "Head of AI",
           "setup": "Rolling the workspace out to casualty and marine means an enterprise agreement, not more seats on a card.",
-          "partial": "Property seats came from my budget. Casualty and marine would each fund their own.",
+          "partial": "Property seats came from underwriting. Casualty and marine would each fund their own.",
           "verbatim": "Each line pays for its own seats. The CFO signs the enterprise agreement, and I approve which teams get access."
         }
       },
@@ -252,7 +252,7 @@
           "pin": "What are you comparing us against: Gemini, or a cheaper model for short submissions?"
         },
         "identify_pain": {
-          "open": "What is the problem behind the flattened usage?",
+          "open": "What does the flattened usage cost you?",
           "pin": "How much time do page by page loss runs cost underwriters?"
         },
         "metrics": {
@@ -275,7 +275,7 @@
         },
         "identify_pain": {
           "speaker": "Head of Underwriting Operations",
-          "setup": "Our last rollout failed because underwriters drifted back to their personal ChatGPT accounts.",
+          "setup": "Before the workspace, our first ChatGPT pilot failed because underwriters drifted back to personal accounts.",
           "partial": "We never switched the personal accounts off, so the old habit stayed.",
           "verbatim": "If underwriters drift back to personal accounts, we pay for seats and still cannot audit broker data. That is the failure I cannot repeat."
         },
@@ -298,7 +298,7 @@
           "pin": "What would rule us out when a model is retired?"
         },
         "identify_pain": {
-          "open": "What was the problem with the drift back to personal accounts?",
+          "open": "What does drifting back to personal accounts cost you?",
           "pin": "What happens if you do nothing and the personal accounts stay switched on?"
         },
         "metrics": {
@@ -315,14 +315,14 @@
       "buyer_reveals": {
         "metrics": {
           "speaker": "Head of AI",
-          "setup": "Model retirements come every year, so the committee will ask why we sign for three.",
+          "setup": "Model retirements come every year, so the committee will ask why we renew for three.",
           "partial": "Year one is turnaround. By year three it is how many retirements we absorb without retesting everything.",
-          "verbatim": "Notice a full quarter ahead of any retirement, and each replacement validated on our test set within sixty days."
+          "verbatim": "By year three, a rate down a third from today, and each replacement model passing our test set inside two months."
         }
       },
       "talk_tracks": {
         "metrics": {
-          "open": "Which number in year three makes it worth it to sign for three?",
+          "open": "Which number in year three makes a three-year renewal worth it?",
           "pin": "How will you measure it as retirements come through?"
         }
       }

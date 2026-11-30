@@ -252,8 +252,8 @@
           "pin": "What are you comparing us against: an open-weight model, or the cost of hosting it?"
         },
         "identify_pain": {
-          "open": "What challenge is finance seeing in the flattened Bedrock spend?",
-          "pin": "How much time does it cost to do them by hand?"
+          "open": "What does the flattened Bedrock spend cost you?",
+          "pin": "How much time do long loss runs cost when read by hand?"
         },
         "metrics": {
           "open": "What number on live quotes must hold for long files before you back more spend?",
@@ -298,12 +298,12 @@
           "pin": "What would rule us out on traceability in the agreement?"
         },
         "identify_pain": {
-          "open": "What was the problem when underwriters stopped trusting it?",
+          "open": "What does a tool nobody trusts on long files cost you?",
           "pin": "What happens if you do nothing and they go back to reading everything?"
         },
         "metrics": {
           "open": "What number on the scorecard has to move for the committee?",
-          "pin": "How will you measure it, with Claude on loss ratio?"
+          "pin": "How will you measure it, so Claude appears in loss ratio?"
         },
         "economic_buyer": {
           "open": "Who signs the Claude renewal at the executive committee?",
@@ -315,14 +315,14 @@
       "buyer_reveals": {
         "metrics": {
           "speaker": "Head of AI",
-          "setup": "Claude versions turn over fast, so the committee will ask why the Bedrock agreement runs three years.",
+          "setup": "Claude versions turn over fast, so the committee will ask why we renew Bedrock for three years.",
           "partial": "Year one is turnaround. By year three it is versions we adopt inside the AWS commitment without retesting from scratch.",
           "verbatim": "Each new Claude version on Bedrock validated on our test set within sixty days, at a rate that drops inside the AWS commitment."
         }
       },
       "talk_tracks": {
         "metrics": {
-          "open": "Which number in year three makes a three-year Bedrock agreement worth it?",
+          "open": "Which number by year three makes renewing Bedrock for three years worth it?",
           "pin": "How will you measure it as Claude versions turn over?"
         }
       }
