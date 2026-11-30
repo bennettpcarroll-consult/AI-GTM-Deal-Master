@@ -80,7 +80,6 @@ export default function FrontDoor() {
           <path className="dash" stroke="#5e6672" d="M800 12 L980 12" />
           <path className="tip" stroke="#5e6672" d="M970 5 L986 12 L970 19" />
         </svg>
-        <span className="t-label absolute right-0 top-8 hidden lg:block">Next chapter</span>
         <ol className="why">
           {WHY.map(([title, line], i) => (
             <li key={title} style={{ '--d': `${900 + i * 160}ms` } as React.CSSProperties}>
