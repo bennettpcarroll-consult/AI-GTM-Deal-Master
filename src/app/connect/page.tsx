@@ -12,7 +12,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 /** What the rooms are built from: Benney's three field sources. */
 const BAKED_IN = [
-  ['Hiring signals', 'Who’s being hired, and who’s been put in charge.'],
+  ['Hiring signals', 'Leaders being hired & what it means for seller playbooks.'],
   ['Buying behaviour', 'How each target customer actually buys.'],
   ['Compliance nuance', 'What every industry’s standards demand.']
 ] as const;
