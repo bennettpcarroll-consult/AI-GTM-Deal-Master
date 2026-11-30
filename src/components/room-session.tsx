@@ -188,7 +188,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       <FocusScreen
         top={
           <div className="flex h-11 items-center">
-            <Link href="/path" aria-label="Close" className="-ml-2.5 grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
+            <Link href="/path" aria-label="Close" className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
               <X className="h-6 w-6" aria-hidden="true" />
             </Link>
           </div>
@@ -216,13 +216,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         {scene && <ArcBrief scene={scene} color={color} tint={tint} onFullCapstone={onFullCapstone} />}
 
         {sim.targetSignals.length > 0 && (
-          <section className="mt-6 flex flex-col gap-2.5" aria-label="Win these signals">
+          <section className="mt-6 flex flex-col gap-3" aria-label="Win these signals">
             <p className="t-label">Win</p>
             <ul className="flex flex-wrap gap-2">
               {sim.targetSignals.map((signal) => (
-                <li key={signal} className="flex items-center gap-2 rounded-full py-1.5 pl-2 pr-3.5 t-body font-semibold text-ink" style={{ background: tint }}>
+                <li key={signal} className="flex items-center gap-2 rounded-full py-1.5 pl-2 pr-4 t-body font-semibold text-ink" style={{ background: tint }}>
                   <span style={{ color }}>
-                    <SignalIcon signal={signal} className="h-[18px] w-[18px]" />
+                    <SignalIcon signal={signal} className="h-5 w-5" />
                   </span>
                   {signalLabel(signal)}
                 </li>
@@ -241,7 +241,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           <AccountBrief situation={scenario.situation} roles={payload.personas.map((persona) => persona.role)} />
         ) : (
           <details className="group mt-6 border-t border-rule pt-3">
-            <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between t-label [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between t-label [&::-webkit-details-marker]:hidden">
               Account
               <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden="true" />
             </summary>
@@ -315,13 +315,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     <FocusScreen
       top={
         // Pinned, so meeting progress and the signals pill stay in view as the conversation grows.
-        <div className="sticky top-0 z-30 -mx-5 -mt-4 flex h-[60px] items-center gap-3 bg-paper px-5 pt-4">
+        <div className="sticky top-0 z-30 -mx-5 -mt-4 box-content flex h-tap items-center gap-3 bg-paper px-5 pt-4">
           {room.picks.length === 0 ? (
-            <Link href="/path" aria-label="Leave the room" className="-ml-2.5 grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
+            <Link href="/path" aria-label="Leave the room" className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
               <X className="h-6 w-6" aria-hidden="true" />
             </Link>
           ) : (
-            <button type="button" onClick={() => setLeaving(true)} aria-label="Leave the room" className="-ml-2.5 grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
+            <button type="button" onClick={() => setLeaving(true)} aria-label="Leave the room" className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
               <X className="h-6 w-6" aria-hidden="true" />
             </button>
           )}
@@ -335,10 +335,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         <Conversation turns={sim.turns} freshFrom={lastLearnerIndex} />
 
         {beat?.catchLine && catching && !feedback && (
-          <div key={`catch-${beat.id}`} className="mt-6 flex animate-rise flex-col gap-2.5 border-t border-rule pt-5" role="group" aria-label="Catch the line">
+          <div key={`catch-${beat.id}`} className="mt-6 flex animate-rise flex-col gap-3 border-t border-rule pt-5" role="group" aria-label="Catch the line">
             <div className="mb-1 flex flex-col gap-0.5">
               <p className="flex items-center gap-2 t-body font-bold" style={{ color }}>
-                <span className="grid h-6 w-6 place-items-center rounded-md" style={{ background: tint, color }} aria-hidden="true">
+                <span className="grid h-6 w-6 place-items-center rounded-sm" style={{ background: tint, color }} aria-hidden="true">
                   <Zap className="h-3.5 w-3.5" />
                 </span>
                 Catch the line
@@ -357,11 +357,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         )}
 
         {beat && !feedback && !catching && (
-          <div ref={movesRef} key={`${beat.id}-${room.attempts}`} className="mt-6 flex animate-rise flex-col gap-2.5 border-t border-rule pt-5" role="group" aria-label="Your move">
+          <div ref={movesRef} key={`${beat.id}-${room.attempts}`} className="mt-6 flex animate-rise flex-col gap-3 border-t border-rule pt-5" role="group" aria-label="Your move">
             <MoveHeading beat={beat} isBoss={isBoss} color={color} tint={tint} signalLabel={signalLabel} skillLabel={(id) => curriculum.skills.find((skill) => skill.id === id)?.label ?? ''} posture={posture(room.mood, room.walkedOut)} buyer={lastBuyerRole(sim.turns)} />
             {beat.moves.map((move, index) => (
               <button key={move.text} type="button" className="choice" aria-pressed={picked === index} onClick={() => setPicked(index)}>
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
                   {index + 1}
                 </span>
                 <span className="t-body">{move.text}</span>
@@ -413,7 +413,7 @@ function MoveHeading({
       </div>
       {goal && (
         <p className="flex items-center gap-2 t-body font-bold" style={{ color }}>
-          <span className="grid h-6 w-6 place-items-center rounded-md" style={{ background: tint, color }} aria-hidden="true">
+          <span className="grid h-6 w-6 place-items-center rounded-sm" style={{ background: tint, color }} aria-hidden="true">
             {beat.kind === 'objection' ? (
               <MessageSquareWarning className="h-3.5 w-3.5" />
             ) : beat.kind === 'interrupt' ? (
@@ -462,7 +462,7 @@ function FeedbackDrawer({ outcome, onContinue }: { outcome: Outcome; onContinue:
   const heard = !authoredMiss ? outcome.heard : undefined;
   const line = heard ? null : good ? outcome.why : (outcome.failure?.lesson ?? outcome.why);
   return (
-    <div className={`-mx-5 max-h-[70dvh] animate-rise overflow-y-auto rounded-t-card px-5 pb-2 pt-5 ${good ? 'bg-profit-soft' : 'bg-leak-soft'}`} role="status">
+    <div className={`-mx-5 max-h-sheet animate-rise overflow-y-auto rounded-t-card px-5 pb-2 pt-5 ${good ? 'bg-profit-soft' : 'bg-leak-soft'}`} role="status">
       <div className="mb-2 flex items-center gap-3">
         <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-white ${good ? 'bg-profit-ink' : 'bg-leak-ink'}`}>
           {good ? <Check className="h-5 w-5" aria-hidden="true" /> : <X className="h-5 w-5" aria-hidden="true" />}
@@ -496,7 +496,7 @@ function FeedbackDrawer({ outcome, onContinue }: { outcome: Outcome; onContinue:
 function Disclosure({ label, children }: { label: string; children: ReactNode }) {
   return (
     <details className="group px-4">
-      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 t-body font-semibold [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-2 t-body font-semibold [&::-webkit-details-marker]:hidden">
         {label}
         <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
       </summary>
@@ -543,7 +543,7 @@ function SignalTracker({
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        className="flex min-h-[44px] items-center gap-1.5 rounded-full border border-rule-strong px-3 t-small font-bold tabular-nums text-ink hover:bg-deep"
+        className="flex min-h-tap items-center gap-1.5 rounded-full border border-rule-strong px-3 t-small font-bold tabular-nums text-ink hover:bg-deep"
       >
         <span className={verified === signals.length ? 'text-profit-ink' : ''}>
           {label} {verified}/{signals.length}
@@ -551,13 +551,13 @@ function SignalTracker({
         <ChevronDown className={`h-4 w-4 text-slate transition ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       {open && (
-        <div className="absolute right-0 top-12 z-30 w-[min(340px,calc(100vw-40px))] animate-rise rounded-panel border border-hairline bg-paper p-2 shadow-float">
+        <div className="absolute right-0 top-12 z-30 w-popover-lg animate-rise rounded-panel border border-hairline bg-paper p-2 shadow-float">
           <ul className="flex flex-col">
             {signals.map((signal) => {
               const binding = bindings[signal];
               const quote = binding.bars >= 3 ? turns.find((turn) => turn.signal === signal && turn.reveal === (binding.bars === 4 ? 'verbatim' : 'partial'))?.content : undefined;
               return (
-                <li key={signal} className="flex flex-col gap-1 rounded-xl px-3 py-2.5">
+                <li key={signal} className="flex flex-col gap-1 rounded-tile px-3 py-3">
                   <span className="flex items-center gap-2">
                     <SignalIcon signal={signal} className="h-4 w-4 text-slate" />
                     <SignalState bars={binding.bars} label={signalLabel(signal)} />
@@ -629,16 +629,16 @@ function ChatTurn({ turn, showName, spaced, fresh }: { turn: Turn; showName: boo
   const isLearner = turn.speaker === 'learner';
   const tag = turn.objection ? 'Objection' : turn.interrupt ? loadCurriculum().room.interrupt.tag : turn.reveal === 'verbatim' ? 'Verified' : turn.reveal === 'partial' ? 'Partial answer' : null;
   const bubble = isLearner
-    ? 'rounded-[20px_20px_4px_20px] bg-work-soft'
+    ? 'rounded-bubble rounded-br-xs bg-work-soft'
     : turn.reveal === 'verbatim'
-      ? 'rounded-[4px_20px_20px_20px] bg-profit-soft'
+      ? 'rounded-bubble rounded-tl-xs bg-profit-soft'
       : turn.objection
-        ? 'rounded-[4px_20px_20px_20px] bg-leak-soft'
-        : 'rounded-[4px_20px_20px_20px] bg-deep';
+        ? 'rounded-bubble rounded-tl-xs bg-leak-soft'
+        : 'rounded-bubble rounded-tl-xs bg-deep';
   return (
     <li className={`flex flex-col gap-1 ${isLearner ? 'items-end' : 'items-start'} ${spaced ? 'mt-5' : 'mt-1.5'} ${fresh ? 'animate-rise' : ''}`}>
       {showName && <span className="t-small font-semibold text-ink">{isLearner ? 'You' : turn.speakerRole}</span>}
-      <p className={`max-w-[85%] px-4 py-2.5 t-body leading-[1.45] ${bubble}`}>{turn.content}</p>
+      <p className={`max-w-bubble px-4 py-3 t-body ${bubble}`}>{turn.content}</p>
       {tag && (
         <span className={`flex items-center gap-1 t-chip font-semibold ${turn.objection ? 'text-leak-ink' : turn.reveal === 'verbatim' ? 'text-profit-ink' : 'text-slate'}`}>
           {turn.reveal === 'verbatim' && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -753,7 +753,7 @@ function Debrief({
             <div key={label} className={`panel flex flex-col items-center gap-0.5 p-3 ${moved ? 'animate-pop' : ''}`}>
               <dt className={`t-small order-2 ${moved || added > 0 ? 'font-semibold text-profit-ink' : ''}`}>{note}</dt>
               {/* A stage name is a word, not a number, so it sits a step down the ramp to fit the tile. */}
-              <dd className={`order-1 ${label === 'Forecast' ? 't-heading flex min-h-[40px] items-center text-center font-bold' : 't-figure'} ${moved ? 'text-profit-ink' : ''}`}>{value}</dd>
+              <dd className={`order-1 ${label === 'Forecast' ? 't-heading flex min-h-10 items-center text-center font-bold' : 't-figure'} ${moved ? 'text-profit-ink' : ''}`}>{value}</dd>
             </div>
           );
         })}
@@ -782,7 +782,7 @@ function Debrief({
         </section>
       )}
 
-      <section className="mt-6 flex flex-col gap-2.5" aria-label="Evidence">
+      <section className="mt-6 flex flex-col gap-3" aria-label="Evidence">
         <p className="t-label">Buyer proof</p>
         <ul className="card divide-y divide-rule px-4">
           {[
@@ -819,7 +819,7 @@ function Debrief({
                 {!row.done && <span className="t-small">{row.next}</span>}
                 {/* The buyer's words sit under the signal they prove, so the debrief quotes each line once. */}
                 {row.done && row.proof && (
-                  <span className="mt-0.5 flex flex-col gap-0.5 border-l-[3px] pl-3" style={{ borderColor: BRAND.profit }}>
+                  <span className="mt-0.5 flex flex-col gap-0.5 border-l-3 pl-3" style={{ borderColor: BRAND.profit }}>
                     <span className="t-quote">“{row.proof.content}”</span>
                     <span className="t-small">{row.proof.speakerRole}</span>
                   </span>
@@ -844,7 +844,7 @@ function Debrief({
 function MovesToSharpen({ misses }: { misses: Pick[] }) {
   return (
     <details className="group mt-6 rounded-panel border border-hairline">
-      <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-2 px-4 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 [&::-webkit-details-marker]:hidden">
         <span className="t-item">Moves to sharpen ({misses.length})</span>
         <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
       </summary>
@@ -909,11 +909,11 @@ function AccountBrief({ situation, roles }: { situation: string; roles: string[]
   return (
     <section className="mt-6 flex flex-col gap-3 pb-2">
       <p className="flex items-start gap-3 t-body text-charcoal">
-        <Building2 className="mt-0.5 h-[18px] w-[18px] shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
+        <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
         {situation}
       </p>
       <p className="flex items-start gap-3 t-body text-charcoal">
-        <Users className="mt-0.5 h-[18px] w-[18px] shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
+        <Users className="mt-0.5 h-5 w-5 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
         {meetLine(roles)}
       </p>
     </section>

@@ -13,7 +13,7 @@ export function FieldSignalCard({ signal }: { signal: FieldSignal }) {
       href={signal.source.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col gap-1.5 rounded-panel border border-hairline bg-paper p-3.5 transition hover:border-rule-strong"
+      className="group flex flex-col gap-1.5 rounded-panel border border-hairline bg-paper p-4 transition hover:border-rule-strong"
     >
       <span className="t-label text-profit-ink">{signalStamp(signal)}</span>
       <span className="t-body font-semibold leading-snug text-ink">{signal.headline}</span>

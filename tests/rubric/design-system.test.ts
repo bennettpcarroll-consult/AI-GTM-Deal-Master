@@ -1,31 +1,152 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { COLOR, HERO, RADIUS, RAMP, SPACE_NAMED, SPACE_STEPS, TYPE, WIDTH, fluid } from '@/lib/tokens';
 
 /**
- * Benney (2026-11-29): one clear descending hierarchy with no jarring mix of sizes or colours.
- * Components use the type roles in globals.css, never ad hoc font sizes, and violet is a pillar
- * identity colour, never a UI accent for selection, navigation or progress.
+ * The design system gate (docs/design-system.md). Benney, 2026-11-29: one clear descending hierarchy.
+ * Benney, 2026-11-30: no shifting sizes; text scales in proportion from phone to large desktop.
+ *
+ * Every size, space, radius and colour comes from src/lib/tokens.ts. Components never invent a value:
+ * if a screen needs one the scale lacks, add a named token with a one-line reason, never an arbitrary class.
  */
-function files(dir: string): string[] {
+const ROOT = join(__dirname, '../..');
+function files(dir: string, ext: RegExp): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
-    return statSync(path).isDirectory() ? files(path) : path.endsWith('.tsx') ? [path] : [];
+    return statSync(path).isDirectory() ? files(path, ext) : ext.test(path) ? [path] : [];
   });
 }
+const read = (path: string) => ({ path: relative(ROOT, path), text: readFileSync(path, 'utf8') });
 
-const sources = files(join(__dirname, '../../src')).map((path) => ({ path, text: readFileSync(path, 'utf8') }));
+/** The brand mark's source is the one file allowed its own hexes: scripts/brand-assets.cjs parses them from it. */
+const MARK_SOURCE = 'src/components/logo.tsx';
+const components = files(join(ROOT, 'src'), /\.tsx$/).map(read);
+const css = read(join(ROOT, 'src/app/globals.css'));
+const styled = [...components, css];
 
-describe('design system', () => {
-  it('sets every font size through a type role, never an ad hoc text-[Npx]', () => {
-    const offenders = sources.flatMap(({ path, text }) => (text.match(/\btext-\[\d+px\]/g) ?? []).map((hit) => `${path}: ${hit}`));
-    expect(offenders).toEqual([]);
+/** Pull Tailwind-looking class tokens out of className strings and @apply lines. */
+function classTokens(text: string): string[] {
+  const chunks = [
+    ...text.matchAll(/className=\{?[`'"]([^`'"]*)[`'"]/g),
+    ...text.matchAll(/@apply ([^;]+);/g),
+    ...text.matchAll(/(?:const|let) [A-Z_]+ = [`'"]([^`'"]*)[`'"]/g),
+    ...text.matchAll(/\? '([^']*)'\s*:\s*'([^']*)'/g),
+    ...text.matchAll(/\? `([^`]*)`\s*:\s*`([^`]*)`/g)
+  ].flatMap((match) => match.slice(1).filter(Boolean));
+  return chunks.flatMap((chunk) => chunk.replace(/\$\{[^}]*\}/g, ' ').split(/\s+/)).filter(Boolean);
+}
+const bare = (token: string) => token.split(':').pop()!.replace(/^!/, '');
+const componentOffenders = (test: (token: string) => boolean) =>
+  components.flatMap(({ path, text }) => classTokens(text).filter((token) => test(bare(token))).map((token) => `${path}: ${token}`));
+const offenders = (test: (token: string) => boolean) =>
+  styled.flatMap(({ path, text }) => classTokens(text).filter((token) => test(bare(token))).map((token) => `${path}: ${token}`));
+
+describe('design system: type', () => {
+  it('sets every font size through a type role or token, never text-[...] or a Tailwind default size', () => {
+    const named = new Set([...Object.keys(TYPE), ...Object.keys(HERO)]);
+    const bad = offenders((token) => {
+      if (/^text-\[/.test(token) && !/^text-\[length:var/.test(token)) return true;
+      const size = token.match(/^text-(xs|sm|base|lg|[2-9]?xl)$/);
+      return Boolean(size) && !named.has(size![1]);
+    });
+    expect(bad).toEqual([]);
+  });
+
+  it('keeps one strictly descending ramp at phone and at laptop width', () => {
+    for (const end of ['min', 'max'] as const) {
+      const sizes = RAMP.map((role) => TYPE[role][end]);
+      for (let i = 1; i < sizes.length; i += 1) expect(sizes[i], `${RAMP[i]} < ${RAMP[i - 1]} at ${end}`).toBeLessThan(sizes[i - 1]);
+    }
+  });
+
+  it('scales in proportion: no role grows more than 40% from phone to desktop, and none shrinks', () => {
+    for (const [name, role] of Object.entries(TYPE)) {
+      expect(role.max, name).toBeGreaterThanOrEqual(role.min);
+      expect(role.max / role.min, name).toBeLessThanOrEqual(1.4);
+    }
+  });
+
+  it('caps every fluid size, so a large desktop never inflates text past the laptop size', () => {
+    expect(fluid(28, 32)).toMatch(/^clamp\(1\.75rem, .+vw, 2rem\)$/);
+    for (const role of Object.values(HERO)) expect(role.size).toMatch(/^clamp\(.+min\(.+vw, .+vh\), .+rem\)$/);
+  });
+
+  it('never sets a font size or raw line height inside globals.css outside the tokens', () => {
+    expect(css.text).not.toMatch(/font-size\s*:/);
+    expect(css.text).not.toMatch(/\btext-\[\d/);
+  });
+});
+
+describe('design system: spacing, size and radius', () => {
+  const steps = new Set<string>([...SPACE_STEPS, ...Object.keys(SPACE_NAMED)]);
+  const SPACING = /^-?(gap-x|gap-y|gap|space-x|space-y|scroll-m[tblrxy]?|scroll-p[tblrxy]?|inset-x|inset-y|inset|top|bottom|left|right|p[xytblrse]?|m[xytblrse]?)-(.+)$/;
+
+  it('spaces on the 4px grid: only the allowed steps or a named token', () => {
+    // globals.css may hold named geometry (the front door's hand-drawn marks); components may not.
+    const bad = componentOffenders((token) => {
+      const match = token.match(SPACING);
+      if (!match) return false;
+      const value = match[2];
+      if (/^(auto|full|1\/2|0)$/.test(value)) return false;
+      return !steps.has(value);
+    });
+    expect(bad).toEqual([]);
+  });
+
+  it('uses no arbitrary values in components: every one-off becomes a named token', () => {
+    // An arbitrary value (w-[72px], shadow-[...]) is a one-off. Arbitrary properties and variants that carry no
+    // size or colour ([text-wrap:balance], [&::-webkit-details-marker]:hidden) are fine.
+    const allowed = new Set(['transition-[width]']);
+    const bad = components
+      .filter(({ path }) => path !== MARK_SOURCE)
+      .flatMap(({ path, text }) => classTokens(text).filter((token) => /-\[/.test(bare(token)) && !allowed.has(bare(token))).map((token) => `${path}: ${token}`));
+    expect(bad).toEqual([]);
+  });
+
+  it('rounds corners only with the radius scale', () => {
+    const names = new Set(Object.keys(RADIUS));
+    const bad = offenders((token) => {
+      const match = token.match(/^rounded(?:-(?:t|b|l|r|tl|tr|bl|br|s|e|ss|se|es|ee))?(?:-(.+))?$/);
+      if (!match) return false;
+      return match[1] !== undefined && !names.has(match[1]);
+    });
+    expect(bad).toEqual([]);
+  });
+
+  it('puts every screen on one of two rails: the page or the app column', () => {
+    expect(WIDTH.page).toBe('1440px');
+    expect(WIDTH.column).toBe('560px');
+    const rails = components.flatMap(({ path, text }) => (text.match(/\bmax-w-(\w[\w-]*)/g) ?? []).map((hit) => `${path}: ${hit}`));
+    for (const hit of rails) expect(Object.keys(WIDTH), hit).toContain(hit.split('max-w-')[1]);
+  });
+});
+
+describe('design system: colour', () => {
+  it('keeps every hex in src/lib/tokens.ts (the brand mark source excepted)', () => {
+    const bad = styled
+      .filter(({ path }) => path !== MARK_SOURCE)
+      .flatMap(({ path, text }) => (text.match(/#[0-9a-f]{3,8}\b(?![\w-])/gi) ?? []).map((hit) => `${path}: ${hit}`));
+    const ts = files(join(ROOT, 'src'), /\.ts$/)
+      .map(read)
+      .filter(({ path }) => path !== 'src/lib/tokens.ts')
+      .flatMap(({ path, text }) => (text.match(/['"`]#[0-9a-f]{3,8}['"`]/gi) ?? []).map((hit) => `${path}: ${hit}`));
+    expect([...bad, ...ts]).toEqual([]);
+  });
+
+  it('uses no Tailwind palette colour outside the tokens', () => {
+    const tokenNames = new Set(['white', 'transparent', 'current', 'inherit', ...Object.keys(COLOR)]);
+    const bad = offenders((token) => {
+      const match = token.match(/^(?:bg|text|border(?:-[tblrxy])?|ring|ring-offset|from|via|to|fill|stroke|divide|outline|decoration|accent|caret|placeholder|shadow)-([a-z]+(?:-[a-z]+)?)-(\d{2,3})(?:\/\d+)?$/);
+      return Boolean(match) && !tokenNames.has(match![1]);
+    });
+    expect(bad).toEqual([]);
   });
 
   it('keeps people violet out of navigation, selection and progress', () => {
-    const shell = sources.find(({ path }) => path.endsWith('app-shell.tsx'))!.text;
+    const shell = components.find(({ path }) => path.endsWith('app-shell.tsx'))!.text;
     expect(shell).not.toMatch(/text-people-ink/);
-    const ui = sources.find(({ path }) => path.endsWith('components/ui.tsx'))!.text;
+    const ui = components.find(({ path }) => path.endsWith('components/ui.tsx'))!.text;
     expect(ui).not.toMatch(/#c77dff|people-soft|people-ink/i);
   });
 });

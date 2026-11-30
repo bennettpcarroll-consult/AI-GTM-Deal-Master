@@ -130,7 +130,7 @@ export function QuestionFlow({
               </span>
               <p className={`t-heading ${correct ? 'text-profit-ink' : 'text-leak-ink'}`}>{correct ? (isMove ? 'Strong move.' : 'Correct.') : 'Not quite.'}</p>
               {!correct && picked !== null && (question.trustCost?.[picked] ?? 0) > 0 && (
-                <span className="ml-auto rounded-full bg-paper px-2.5 py-1 t-small font-bold tabular-nums text-leak-ink">Trust −{question.trustCost![picked]}</span>
+                <span className="ml-auto rounded-full bg-paper px-3 py-1 t-small font-bold tabular-nums text-leak-ink">Trust −{question.trustCost![picked]}</span>
               )}
             </div>
             {!correct && (
@@ -150,7 +150,7 @@ export function QuestionFlow({
         )
       }
     >
-      <div key={question.id} className="flex animate-rise flex-col gap-5 pt-7">
+      <div key={question.id} className="flex animate-rise flex-col gap-5 pt-8">
         <div className="flex flex-col gap-1">
           {stepLabel && (
             <p className="t-label">
@@ -162,7 +162,7 @@ export function QuestionFlow({
         {question.speaker ? (
           <div className="flex flex-col gap-3">
             <p className="t-small font-semibold text-charcoal">{question.speaker}</p>
-            <blockquote className="t-quote rounded-[4px_24px_24px_24px] bg-deep px-5 py-4">{question.prompt}</blockquote>
+            <blockquote className="t-quote rounded-bubble rounded-tl-xs bg-deep px-5 py-4">{question.prompt}</blockquote>
             {/* The choices make the ask obvious, so a generic "what is your reply" line never repeats on every card. */}
             {question.ask && <p className="t-item">{question.ask}</p>}
           </div>
@@ -172,7 +172,7 @@ export function QuestionFlow({
             {question.ask && <p className="t-item">{question.ask}</p>}
           </div>
         )}
-        <div className="flex flex-col gap-2.5" role="group" aria-label="Replies">
+        <div className="flex flex-col gap-3" role="group" aria-label="Replies">
           {question.options.map((option, optionIndex) => {
             let stateAttr: string | undefined;
             if (checked && optionIndex === question.answer) stateAttr = 'right';
@@ -187,7 +187,7 @@ export function QuestionFlow({
                 disabled={checked}
                 onClick={() => setPicked(optionIndex)}
               >
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
                   {optionIndex + 1}
                 </span>
                 <span className="t-body">{option}</span>

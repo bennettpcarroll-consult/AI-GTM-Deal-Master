@@ -46,7 +46,7 @@ export default function CompetitionPage() {
 
       {/* Scoped to the learner's path. Without a path, the layer is a choice. */}
       {trajectory ? (
-        <p className="mt-3 flex items-center gap-2.5 t-item">
+        <p className="mt-3 flex items-center gap-3 t-item">
           <IconTile tint={style.tint} color={style.ink} size="sm">
             <Glyph name={cluster.glyph} className="h-4 w-4" />
           </IconTile>
@@ -71,7 +71,7 @@ export default function CompetitionPage() {
       {seat && (
         <section className="mt-4 flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-4" aria-label={`Selling for ${seat.name}`}>
           <p className="t-item">{seat.usp}</p>
-          <div className="rounded-xl bg-profit-soft p-3">
+          <div className="rounded-tile bg-profit-soft p-3">
             <p className="t-label text-profit-ink">Own the narrative</p>
             <p className="t-body mt-1">{seat.narrative}</p>
           </div>
@@ -93,11 +93,11 @@ export default function CompetitionPage() {
                 <ChevronDown className="h-4 w-4 shrink-0 text-slate transition group-open:rotate-180" aria-hidden="true" />
               </summary>
               <div className="flex flex-col gap-3 px-4 pb-4">
-                <div className="rounded-xl bg-profit-soft p-3">
+                <div className="rounded-tile bg-profit-soft p-3">
                   <p className="t-label text-profit-ink">Your counter</p>
                   <p className="t-body mt-1">{counter}</p>
                 </div>
-                <div className="rounded-xl bg-deep p-3">
+                <div className="rounded-tile bg-deep p-3">
                   <p className="t-label">Ask</p>
                   <p className="t-body mt-1">“{rival.ask}”</p>
                 </div>
@@ -157,7 +157,7 @@ function FactLink({ fact }: { fact: CompetitionFact }) {
 function Disclosure({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <details className="group">
-      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 t-small font-semibold text-ink [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-2 t-small font-semibold text-ink [&::-webkit-details-marker]:hidden">
         {label}
         <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
       </summary>
@@ -179,7 +179,7 @@ function ChipRow({ label, value, options, onPick }: { label: string; value: stri
               type="button"
               aria-pressed={pressed}
               onClick={() => onPick(option.id)}
-              className={`t-chip min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 transition ${pressed ? 'border-ink bg-ink text-white' : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'}`}
+              className={`t-chip min-h-10 shrink-0 whitespace-nowrap rounded-full border px-4 transition ${pressed ? 'border-ink bg-ink text-white' : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'}`}
             >
               {option.label}
             </button>

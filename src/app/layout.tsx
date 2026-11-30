@@ -6,6 +6,7 @@ import './globals.css';
 import { FreshBuild } from '@/components/fresh-build';
 import { ReviewerMode } from '@/components/reviewer-mode';
 import { SITE_URL } from '@/lib/site';
+import { COLOR } from '@/lib/tokens';
 
 const DESCRIPTION =
   'Enterprise AI sales practice, graded on verbatim buyer evidence. Build MEDDPICC, consumption and executive selling skills a few minutes at a time.';
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: SHARE_TITLE, description: DESCRIPTION }
 };
 
-export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: COLOR.paper, width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

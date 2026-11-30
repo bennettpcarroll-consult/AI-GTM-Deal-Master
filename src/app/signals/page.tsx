@@ -32,7 +32,7 @@ export default function SignalsPage() {
         <h1 className="t-title">Proof from the market.</h1>
       </div>
 
-      <label className="mt-5 flex min-h-[48px] items-center gap-2 rounded-panel border border-hairline bg-paper px-3 focus-within:border-ink">
+      <label className="mt-5 flex min-h-12 items-center gap-2 rounded-panel border border-hairline bg-paper px-3 focus-within:border-ink">
         <Search className="h-4 w-4 text-slate" aria-hidden="true" />
         <span className="sr-only">Search signals</span>
         <input
@@ -84,7 +84,7 @@ function Chips({ label, value, options, onPick }: { label: string; value: string
               type="button"
               aria-pressed={pressed}
               onClick={() => onPick(option.id)}
-              className={`t-chip min-h-[36px] shrink-0 whitespace-nowrap rounded-full border px-3 transition ${pressed ? 'border-ink bg-ink text-white' : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'}`}
+              className={`t-chip min-h-9 shrink-0 whitespace-nowrap rounded-full border px-3 transition ${pressed ? 'border-ink bg-ink text-white' : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'}`}
             >
               {option.label}
             </button>

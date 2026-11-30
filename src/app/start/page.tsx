@@ -64,12 +64,12 @@ export default function StartPage() {
       }
     >
       {/* The bar already says which step this is, so there is no "Step 1 of 2" line above the title. */}
-      <div key={step} className="flex animate-rise flex-col gap-3 pt-7">
+      <div key={step} className="flex animate-rise flex-col gap-3 pt-8">
         <h1 className="t-title">{isCluster ? 'What are you selling?' : 'Who are you selling into?'}</h1>
       </div>
 
       {isCluster ? (
-        <div className="mt-6 flex flex-col gap-2.5" role="group" aria-label="AI categories">
+        <div className="mt-6 flex flex-col gap-3" role="group" aria-label="AI categories">
           {CLUSTER_IDS.map((id) => {
             const item = curriculum.clusters[id];
             const style = LAYER_STYLE[item.stack_order] ?? LAYER_STYLE[1]!;
@@ -91,7 +91,7 @@ export default function StartPage() {
           })}
         </div>
       ) : (
-        <div className="mt-6 flex flex-col gap-2.5" role="group" aria-label="Industries">
+        <div className="mt-6 flex flex-col gap-3" role="group" aria-label="Industries">
           {VERTICAL_IDS.map((id) => {
             const item = curriculum.verticals[id];
             const pressed = verticalId === id;

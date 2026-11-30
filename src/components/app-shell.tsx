@@ -11,6 +11,7 @@ import { setActiveTrajectory, type AppState, type Trajectory } from '@/lib/store
 import { useAppState } from '@/lib/use-app-state';
 import { Mark } from '@/components/logo';
 import { trajectoryLabel } from '@/lib/views';
+import { COLOR } from '@/lib/tokens';
 
 const NAV = [
   { href: '/path', label: 'Path', icon: Home, also: [] },
@@ -49,7 +50,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
   const toggle = (panel: Panel) => setOpen((current) => (current === panel ? null : panel));
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col">
+    <div className="mx-auto flex min-h-dvh w-full max-w-column flex-col">
       <header ref={headerRef} className="sticky top-0 z-40 border-b border-hairline bg-paper">
         <div className="flex h-14 items-center justify-between gap-2 px-5">
           <div className="flex min-w-0 items-center gap-1">
@@ -65,7 +66,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                 className="group flex h-11 min-w-0 items-center"
               >
                 {/* A compact chip: the path you are on, quiet until tapped. The button keeps a 44px touch target. */}
-                <span className="flex h-9 min-w-0 items-center gap-1 rounded-full bg-deep pl-3.5 pr-2.5 t-small font-bold text-ink group-hover:bg-[#eaecef]">
+                <span className="flex h-9 min-w-0 items-center gap-1 rounded-full bg-deep pl-4 pr-3 t-small font-bold text-ink group-hover:bg-deep-hover">
                   <span className="truncate">{trajectoryLabel(trajectory)}</span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition ${open === 'trajectory' ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </span>
@@ -83,10 +84,10 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
               aria-expanded={open === 'streak'}
               aria-label={`${engagement.streak} day streak`}
               title="Day streak"
-              className="flex min-h-[44px] items-center gap-1.5 rounded-full px-2.5 t-body font-bold tabular-nums hover:bg-deep"
-              style={{ color: engagement.streak > 0 ? '#b85a24' : '#5e6672' }}
+              className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-bold tabular-nums hover:bg-deep"
+              style={{ color: engagement.streak > 0 ? COLOR.value.ink : COLOR.slate }}
             >
-              <Flame className="h-[18px] w-[18px]" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
+              <Flame className="h-5 w-5" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
               {engagement.streak}
             </button>
             )}
@@ -97,9 +98,9 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                 aria-expanded={open === 'forecast'}
                 aria-label={`Deal forecast: ${forecast.label}`}
                 title="Deal forecast"
-                className="flex min-h-[44px] items-center gap-1.5 rounded-full px-2.5 t-body font-bold text-profit-ink hover:bg-deep"
+                className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-bold text-profit-ink hover:bg-deep"
               >
-                <TrendingUp className="h-[18px] w-[18px]" aria-hidden="true" />
+                <TrendingUp className="h-5 w-5" aria-hidden="true" />
                 {forecast.label}
               </button>
             )}
@@ -121,7 +122,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                     if (!active) update((current) => setActiveTrajectory(current, candidate.id));
                     setOpen(null);
                   }}
-                  className={`flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 text-left t-body hover:bg-deep ${active ? 'font-bold' : 'font-semibold'}`}
+                  className={`flex min-h-12 w-full items-center gap-3 rounded-tile px-3 text-left t-body hover:bg-deep ${active ? 'font-bold' : 'font-semibold'}`}
                 >
                   <span className="flex-1">{trajectoryLabel(candidate)}</span>
                   <span className="t-small font-semibold text-slate">{forecastFor(curriculum, candidate).label}</span>
@@ -129,13 +130,13 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                 </button>
               );
             })}
-            <Link href="/start" role="menuitem" className="mt-1 flex min-h-[48px] items-center gap-3 rounded-xl border-t border-rule px-3 t-body font-semibold text-ink hover:bg-deep">
+            <Link href="/start" role="menuitem" className="mt-1 flex min-h-12 items-center gap-3 rounded-tile border-t border-rule px-3 t-body font-semibold text-ink hover:bg-deep">
               <Plus className="h-4 w-4" aria-hidden="true" /> Add a path
             </Link>
           </div>
         )}
         {(open === 'streak' || (open === 'forecast' && forecast)) && (
-          <div className="absolute right-4 top-full z-50 mt-2 w-[min(300px,calc(100%-2rem))] animate-drop rounded-panel border border-rule-strong bg-paper p-4 opacity-100 shadow-float" role="status">
+          <div className="absolute right-4 top-full z-50 mt-2 w-popover animate-drop rounded-panel border border-rule-strong bg-paper p-4 opacity-100 shadow-float" role="status">
             {open === 'streak' ? (
               <>
                 <p className="t-item flex items-center gap-2 text-value-ink">
@@ -167,13 +168,13 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
         )}
       </header>
 
-      <main className="flex-1 px-5 pb-28 pt-5">{children}</main>
+      <main className="flex-1 px-5 pb-nav pt-5">{children}</main>
 
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[560px] border-t border-hairline bg-paper/95 backdrop-blur sm:rounded-t-2xl sm:border-x"
+        className="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-column border-t border-hairline bg-paper/95 backdrop-blur sm:rounded-t-panel sm:border-x"
       >
-        <div className="grid grid-cols-4 px-2 pb-[max(env(safe-area-inset-bottom),10px)] pt-1.5">
+        <div className="grid grid-cols-4 px-2 pb-safe pt-1.5">
           {NAV.map(({ href, label, icon: Icon, also }) => {
             const active = [href, ...also].some((prefix) => pathname?.startsWith(prefix));
             return (
@@ -181,11 +182,11 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                 key={href}
                 href={href}
                 aria-current={active ? 'page' : undefined}
-                className={`flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-panel t-chip ${
+                className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-panel t-chip ${
                   active ? 'font-bold text-ink' : 'font-semibold text-slate hover:text-ink'
                 }`}
               >
-                <Icon className="h-[22px] w-[22px]" aria-hidden="true" />
+                <Icon className="h-6 w-6" aria-hidden="true" />
                 {label}
               </Link>
             );

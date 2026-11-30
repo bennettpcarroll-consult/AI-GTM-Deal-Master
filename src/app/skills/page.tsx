@@ -12,6 +12,7 @@ import { masteryMap, whereTaught } from '@/lib/skills';
 import { dayKey } from '@/lib/engagement';
 import { tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
+import { COLOR } from '@/lib/tokens';
 
 export default function SkillsPage() {
   const { state } = useAppState();
@@ -57,7 +58,7 @@ export default function SkillsPage() {
       </div>
 
       {curriculum.families.map((family) => {
-        const color = FAMILY_COLOR[family.id] ?? '#5e6672';
+        const color = FAMILY_COLOR[family.id] ?? COLOR.slate;
         return (
           <ListGroup
             key={family.id}
@@ -85,11 +86,11 @@ export default function SkillsPage() {
                       <div className="flex flex-col gap-3 px-4 pb-4">
                         <p className="t-small">{skill.definition}</p>
                         <div className="grid gap-2">
-                          <div className="rounded-xl bg-profit-soft p-3">
+                          <div className="rounded-tile bg-profit-soft p-3">
                             <p className="t-label text-profit-ink">Strong move</p>
                             <p className="t-body mt-1">“{(trajectory && scenarioFor(curriculum, trajectory.clusterId, trajectory.verticalId).deal.rep_overrides?.[skill.id]?.strong) ?? skill.talk_track.strong}”</p>
                           </div>
-                          <div className="rounded-xl bg-deep p-3">
+                          <div className="rounded-tile bg-deep p-3">
                             <p className="t-label">Instead of</p>
                             <p className="t-body mt-1 text-charcoal">“{skill.talk_track.weak}”</p>
                           </div>
@@ -101,11 +102,11 @@ export default function SkillsPage() {
                               const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
                               const label = rubric.drills[drillIndex]?.title ?? '';
                               return unlocked ? (
-                                <Link key={label} href={`/room/${tier}/drill-${drillIndex + 1}`} className="btn-quiet min-h-[40px] px-3 t-small">
+                                <Link key={label} href={`/room/${tier}/drill-${drillIndex + 1}`} className="btn-quiet min-h-10 px-3 t-small">
                                   {label}
                                 </Link>
                               ) : (
-                                <span key={label} className="inline-flex min-h-[40px] items-center rounded-full border border-dashed border-rule-strong px-3 t-small font-semibold text-slate">
+                                <span key={label} className="inline-flex min-h-10 items-center rounded-full border border-dashed border-rule-strong px-3 t-small font-semibold text-slate">
                                   {label}
                                 </span>
                               );

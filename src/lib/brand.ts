@@ -1,55 +1,59 @@
-/** Non-pillar brand tokens from the Profit, Not Pilots design system. Pillar accents come from the rubric JSON. */
+import { COLOR } from './tokens';
+
+/** Named colour roles for inline styles (data-driven colours). Values come from src/lib/tokens.ts; never add a hex here. */
 export const BRAND = {
-  ink: '#0e1116',
-  slate: '#5e6672',
-  deep: '#f4f5f7',
-  hairline: 'rgb(14 20 34 / 0.09)',
-  profit: '#0b9f6e',
-  profitInk: '#08734f',
-  profitSoft: '#ddf5ec',
-  leak: '#f03e3e',
-  leakInk: '#c92a2a',
-  leakSoft: '#ffe6e6',
-  people: '#c77dff',
-  peopleInk: '#8a3cc7'
+  ink: COLOR.ink,
+  slate: COLOR.slate,
+  deep: COLOR.deep,
+  paper: COLOR.paper,
+  hairline: COLOR.hairline,
+  valueInk: COLOR.value.ink,
+  profit: COLOR.profit.DEFAULT,
+  profitInk: COLOR.profit.ink,
+  profitSoft: COLOR.profit.soft,
+  leak: COLOR.leak.DEFAULT,
+  leakInk: COLOR.leak.ink,
+  leakSoft: COLOR.leak.soft,
+  people: COLOR.people.DEFAULT,
+  peopleInk: COLOR.people.ink
 } as const;
 
 /** Each pillar's solid unit-header colour: vivid, never brown, and dark enough for white text. Identity only, never an action. */
 export const PILLAR_BAND: Record<1 | 2 | 3 | 4, string> = {
-  1: '#d9480f',
-  2: '#1f6fd1',
-  3: '#8a3cc7',
-  4: '#12806b'
+  1: COLOR['brand-ink'].orange,
+  2: COLOR.work.ink,
+  3: COLOR.people.ink,
+  4: COLOR.scale.ink
 };
 
 /** Soft washes behind each pillar. */
 export const PILLAR_TINT: Record<1 | 2 | 3 | 4, string> = {
-  1: '#fff0e8',
-  2: '#e8f2ff',
-  3: '#f6ebff',
-  4: '#e2f8f3'
+  1: COLOR.value.soft,
+  2: COLOR.work.soft,
+  3: COLOR.people.soft,
+  4: COLOR.scale.soft
 };
 
 /** Accent per skill family, using the pillar ink shades. */
 export const FAMILY_COLOR: Record<string, string> = {
-  fundamentals: '#1f6fd1',
-  meddpicc: '#b85a24',
-  consumption: '#8a3cc7',
-  executive: '#12806b'
+  fundamentals: COLOR.work.ink,
+  meddpicc: COLOR.value.ink,
+  consumption: COLOR.people.ink,
+  executive: COLOR.scale.ink
 };
 
 export const FAMILY_TINT: Record<string, string> = {
-  fundamentals: '#e8f2ff',
-  meddpicc: '#fff0e8',
-  consumption: '#f6ebff',
-  executive: '#e2f8f3'
+  fundamentals: COLOR.work.soft,
+  meddpicc: COLOR.value.soft,
+  consumption: COLOR.people.soft,
+  executive: COLOR.scale.soft
 };
 
 /** One colour pair per value-chain layer, by stack_order, so each market has its own symbol colour. */
 export const LAYER_STYLE: Record<number, { tint: string; ink: string }> = {
-  1: { tint: '#e8f2ff', ink: '#1f6fd1' },
-  2: { tint: '#f6ebff', ink: '#8a3cc7' },
-  3: { tint: '#e2f8f3', ink: '#12806b' },
-  4: { tint: '#fff0e8', ink: '#b85a24' },
-  5: { tint: '#ddf5ec', ink: '#08734f' }
+  1: { tint: COLOR.work.soft, ink: COLOR.work.ink },
+  2: { tint: COLOR.people.soft, ink: COLOR.people.ink },
+  3: { tint: COLOR.scale.soft, ink: COLOR.scale.ink },
+  4: { tint: COLOR.value.soft, ink: COLOR.value.ink },
+  5: { tint: COLOR.profit.soft, ink: COLOR.profit.ink }
 };
