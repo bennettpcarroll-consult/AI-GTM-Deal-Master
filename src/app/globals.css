@@ -47,6 +47,14 @@
   .masthead { @apply flex h-14 items-center justify-between gap-4 whitespace-nowrap border-b border-rule; }
   .masthead-link { @apply t-label inline-flex items-center gap-1.5 text-ink transition-colors hover:text-[#c2255c]; }
   /* -0.06em: the D's side bearing, so its stem (not its box) sits on the rail. */
+  /* The AI stack as one connected rail, bottom layer first: icon nodes joined by a gradient line, label under
+     each node. The first node sits on the card's left edge; the line fills whatever width is left. */
+  .stack { @apply flex; }
+  .stack li { @apply flex flex-1 flex-col items-start gap-2; }
+  .stack li:last-child { @apply flex-none; }
+  .stack-node { @apply flex w-full items-center; }
+  .stack li:not(:last-child) .stack-node::after { content: ''; @apply mx-2 h-px flex-1 bg-gradient-to-r from-[#d9480f] via-[#c2255c] to-[#7048e8] opacity-60; }
+  .stack-icon { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-rule-strong bg-paper text-[#c2255c] sm:h-10 sm:w-10; }
   .marque { margin-left: -0.06em; @apply font-display text-[56px] font-extrabold leading-[0.9] tracking-[-0.055em] sm:text-[104px] lg:whitespace-nowrap lg:text-[min(10vw,152px)]; }
   .marque-sub { margin-left: -0.02em; @apply font-display text-[30px] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-[44px] lg:text-[56px]; }
   .mark { @apply pointer-events-none absolute overflow-visible; fill: none; }
@@ -92,6 +100,8 @@
     @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-rule-strong bg-paper px-5 text-[15px] font-bold text-ink transition hover:bg-deep disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-small { @apply min-h-[40px] px-4 text-[13px]; }
+  /* A brand-logo link (LinkedIn, X): quiet ring, same 56px height as the lit CTA it sits beside. */
+  .btn-icon { @apply inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-rule-strong bg-paper transition hover:bg-deep; }
   .btn-profit {
     @apply inline-flex min-h-[56px] w-full items-center justify-center rounded-full px-6 text-[17px] font-bold text-white transition hover:brightness-110;
   }
