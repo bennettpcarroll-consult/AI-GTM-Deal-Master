@@ -1,14 +1,15 @@
 'use client';
 
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Loading } from '@/components/ui';
 import { useAppState } from '@/lib/use-app-state';
+import { Masthead } from '@/components/masthead';
 
 /** Why train: the stakes for the seller, not the mechanics of the shift. */
-const LINKEDIN = 'https://www.linkedin.com/in/bennett-carroll-05a0083b/';
-const PNP = 'https://profitnotpilot.com/about';
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
+const FACTS = ['Scripted buyer rooms', 'Graded on verbatim evidence', 'Free'] as const;
 
 const WHY = [
   ['Stay relevant', 'Evolve your sales process.'],
@@ -40,10 +41,11 @@ export default function FrontDoor() {
   const returning = state.trajectories.length > 0;
 
   return (
-    <main className="board relative isolate mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-6 pb-10 pt-8 sm:px-10 lg:px-16">
-      <section className="flex flex-1 flex-col justify-center gap-10 py-14 lg:gap-20 lg:py-20">
+    <main className="board relative isolate mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-6 pb-16 pt-4 sm:px-10 lg:px-16">
+      {/* Who it's for on the left, who's behind it on the right (Benney's card lives on /connect) */}
+      <Masthead start={<p className="t-label">For Sellers and Revenue Leaders</p>} end={{ href: '/connect', label: 'Connect' }} />
+      <section className="flex flex-1 flex-col justify-center gap-10 py-16 lg:gap-16 lg:py-24">
         <hgroup className="flex flex-col gap-4 sm:gap-6">
-          <p className="t-label">For Sellers and Revenue Leaders</p>
           <h1 className="marque">Deal Master</h1>
           <p className="marque-sub">
             <span className="relative mr-[0.1em] inline-block">
@@ -61,7 +63,7 @@ export default function FrontDoor() {
           </p>
         </hgroup>
 
-        <div className="flex">
+        <div className="flex flex-col items-start gap-4">
           <div className="relative w-full sm:w-auto">
             <svg className="mark mark-arrow" viewBox="0 0 72 130" aria-hidden="true">
               <Ink id="ink-arrow" />
@@ -75,16 +77,24 @@ export default function FrontDoor() {
               {returning ? 'Continue my path' : 'Enter the deal room'} <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
           </div>
+          {/* Breaks only between the three facts, balanced, so no word is left alone on a phone */}
+          <p className="t-small [text-wrap:balance]">
+            {FACTS.map((fact, i) => (
+              <Fragment key={fact}>
+                {i > 0 && ' · '}
+                <span className="whitespace-nowrap">{fact}</span>
+              </Fragment>
+            ))}
+          </p>
         </div>
-        <p className="t-small -mt-6 lg:-mt-16">Scripted buyer rooms · Graded on verbatim evidence · Free</p>
       </section>
 
       <section aria-label="Why train" className="relative">
         <svg className="mark mark-line" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
           <Ink id="ink-line" />
           <path pathLength={1} stroke="url(#ink-line)" d="M2 12 C200 8 420 16 640 11 C700 10 740 12 790 12" />
-          <path className="dash" stroke="#5e6672" d="M800 12 L980 12" />
-          <path className="tip" stroke="#5e6672" d="M970 5 L986 12 L970 19" />
+          <path className="dash" stroke="#5e6672" d="M800 12 L996 12" />
+          <path className="tip" stroke="#5e6672" d="M985 5 L999 12 L985 19" />
         </svg>
         <ol className="why">
           {WHY.map(([title, line], i) => (
@@ -96,23 +106,6 @@ export default function FrontDoor() {
         </ol>
       </section>
 
-      {/* Who's behind it: the same face and links as profitnotpilot.com, so X traffic meets the person it followed */}
-      <footer className="mt-24 flex items-center justify-between gap-6 border-t border-rule pt-8">
-        <div className="flex items-center gap-4">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${BASE}/benney.jpg`} alt="Benney" width={48} height={48} className="h-12 w-12 shrink-0 rounded-full bg-[#1c2630] object-cover" />
-          <div>
-            <p className="t-item">Built by Benney</p>
-            <p className="t-small">
-              Ex-Google AI lead ·{' '}
-              <a href={PNP} target="_blank" rel="noreferrer" className="whitespace-nowrap underline decoration-rule-strong underline-offset-2 hover:text-ink">
-                Profit, Not Pilot
-              </a>
-            </p>
-          </div>
-        </div>
-        <a href={LINKEDIN} target="_blank" rel="noreferrer" className="btn-quiet btn-small shrink-0">Connect</a>
-      </footer>
     </main>
   );
 }
