@@ -73,7 +73,7 @@ export default function ConnectPage() {
             </p>
           </div>
           <p className="t-lede max-w-measure [text-wrap:pretty]">
-            15 years selling into enterprise. AI has rewired what we sell, so how we sell has to evolve. Let&rsquo;s define the future of GTM together.
+            15 years selling into enterprise. AI changed how enterprises buy. Sellers have to catch up. Let&rsquo;s define the future of GTM together.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/start" className="btn-lit sm:w-auto sm:px-8">
