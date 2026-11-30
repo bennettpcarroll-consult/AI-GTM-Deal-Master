@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Bot, Cpu, Database, Sparkles, Workflow } from 'lucide-react';
+import { ArrowRight, Bot, Cpu, Database, Sparkles, Workflow } from 'lucide-react';
 import { LINKEDIN, PNP, X_URL } from '@/lib/benney';
 import { Masthead } from '@/components/masthead';
+import { Mark } from '@/components/logo';
 
-export const metadata: Metadata = { title: 'Connect · Deal Master' };
+export const metadata: Metadata = { title: 'Connect' };
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -50,8 +51,8 @@ export default function ConnectPage() {
     <main className="board relative isolate mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-6 pb-16 pt-4 sm:px-10 lg:px-16">
       <Masthead
         start={
-          <Link href="/" className="masthead-link">
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Deal Master
+          <Link href="/" className="masthead-link gap-2.5">
+            <Mark className="h-8 w-8" /> Deal Master
           </Link>
         }
       />

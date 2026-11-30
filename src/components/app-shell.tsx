@@ -9,6 +9,7 @@ import { forecastFor } from '@/lib/forecast';
 import { currentEngagement } from '@/lib/engagement';
 import { setActiveTrajectory, type AppState, type Trajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
+import { Mark } from '@/components/logo';
 import { trajectoryLabel } from '@/lib/views';
 
 const NAV = [
@@ -51,23 +52,28 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
     <div className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col">
       <header ref={headerRef} className="sticky top-0 z-40 border-b border-hairline bg-paper">
         <div className="flex h-14 items-center justify-between gap-2 px-5">
-          {trajectory ? (
-            <button
-              type="button"
-              onClick={() => toggle('trajectory')}
-              aria-expanded={open === 'trajectory'}
-              aria-haspopup="true"
-              className="group -ml-1 flex h-11 min-w-0 items-center"
-            >
-              {/* A compact chip: the path you are on, quiet until tapped. The button keeps a 44px touch target. */}
-              <span className="flex h-9 min-w-0 items-center gap-1 rounded-full bg-deep pl-3.5 pr-2.5 t-small font-bold text-ink group-hover:bg-[#eaecef]">
-                <span className="truncate">{trajectoryLabel(trajectory)}</span>
-                <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition ${open === 'trajectory' ? 'rotate-180' : ''}`} aria-hidden="true" />
-              </span>
-            </button>
-          ) : (
-            <span className="px-1 t-brand">Deal Master</span>
-          )}
+          <div className="flex min-w-0 items-center gap-1">
+            <Link href="/" aria-label="Deal Master home" className="-ml-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-deep">
+              <Mark className="h-8 w-8" />
+            </Link>
+            {trajectory ? (
+              <button
+                type="button"
+                onClick={() => toggle('trajectory')}
+                aria-expanded={open === 'trajectory'}
+                aria-haspopup="true"
+                className="group flex h-11 min-w-0 items-center"
+              >
+                {/* A compact chip: the path you are on, quiet until tapped. The button keeps a 44px touch target. */}
+                <span className="flex h-9 min-w-0 items-center gap-1 rounded-full bg-deep pl-3.5 pr-2.5 t-small font-bold text-ink group-hover:bg-[#eaecef]">
+                  <span className="truncate">{trajectoryLabel(trajectory)}</span>
+                  <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition ${open === 'trajectory' ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </span>
+              </button>
+            ) : (
+              <span className="t-brand">Deal Master</span>
+            )}
+          </div>
           <div className="flex shrink-0 items-center gap-1">
             {/* Empty status reads as failure, so the streak shows once the learner has practised and the forecast from the first verified signal. */}
             {showStreak && (

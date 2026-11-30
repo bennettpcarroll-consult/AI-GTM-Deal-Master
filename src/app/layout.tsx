@@ -13,11 +13,11 @@ const SHARE_TITLE = 'Deal Master: Own GTM in the AI era';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Deal Master',
+  title: { default: 'Deal Master: Own GTM in the AI era', template: '%s · Deal Master' },
   description: DESCRIPTION,
   alternates: { canonical: '/' },
   openGraph: { type: 'website', url: '/', siteName: 'Deal Master', title: SHARE_TITLE, description: DESCRIPTION },
-  twitter: { card: 'summary', title: SHARE_TITLE, description: DESCRIPTION }
+  twitter: { card: 'summary_large_image', title: SHARE_TITLE, description: DESCRIPTION }
 };
 
 export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };
