@@ -8,8 +8,6 @@ import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { LAYER_STYLE } from '@/lib/brand';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
-import { nextHref } from '@/lib/path';
-import { trajectoryId } from '@/lib/composer';
 import { addOrActivateTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 import { placementCreditKeys } from '@/lib/views';
@@ -19,8 +17,8 @@ type Step = 'cluster' | 'vertical';
 /**
  * Two-step onboarding: what you sell, then who you sell to. Each card is a name and one muted
  * line, nothing more: the market briefing teaches the rest, so it is never said twice.
- * A tap on step 1 moves on by itself. "Start my path" opens the first step itself (the briefing,
- * or drill 1 when this market's briefing is done), never the map: the path shows after a step is played.
+ * A tap on step 1 moves on by itself. "Start my path" opens the path, so the learner sees the whole
+ * journey and where it starts before the first question (Benney, 2026-11-30).
  */
 export default function StartPage() {
   const router = useRouter();
@@ -42,9 +40,8 @@ export default function StartPage() {
 
   const finish = () => {
     if (!clusterId || !verticalId) return;
-    const returning = state.trajectories.some((trajectory) => trajectory.id === trajectoryId(clusterId, verticalId));
-    const next = update((current) => addOrActivateTrajectory(current, clusterId, verticalId, placementCreditKeys(curriculum)));
-    router.push(returning ? '/path' : nextHref(curriculum, next));
+    update((current) => addOrActivateTrajectory(current, clusterId, verticalId, placementCreditKeys(curriculum)));
+    router.push('/path');
   };
 
   return (

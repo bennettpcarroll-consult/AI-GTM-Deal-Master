@@ -10,6 +10,7 @@ import { BRAND, PILLAR_TINT } from '@/lib/brand';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, TIERS, type Tier } from '@/lib/curriculum/schema';
 import { arcPillar } from '@/lib/deal-room';
+import { beatHref } from '@/lib/path';
 import { queuedSharpen } from '@/lib/sharpen';
 import { pathTierSkillIds } from '@/lib/skills';
 import { completePillar, drillsPassed, type SessionRecord } from '@/lib/store';
@@ -67,8 +68,8 @@ export function RecapPage() {
   const nextPillar = last ? null : arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, nextTier);
   const nextRubric = last ? null : curriculum.rubrics[nextTier];
   // Start means start: an authored pillar opens on its big idea, so the learner does not land on the path and tap again.
-  // A pillar without one opens straight on its first drill.
-  const nextHref = last ? '/review' : nextPillar ? `/concept/${nextTier}` : `/room/${nextTier}/drill-1`;
+  // The next pillar opens on the path with a progress beat: this pillar closes and its first step lights up.
+  const nextHref = last ? '/review' : beatHref(`/recap/${tier}`);
 
   return (
     <FocusScreen

@@ -15,10 +15,10 @@ import { queueMisses } from '@/lib/sharpen';
 import { loadFieldSignals, planForPath, signalKey } from '@/lib/field-signals';
 import { gradeSession, type GradeResult } from '@/lib/grader';
 import { FieldSignalCard } from './field-signal';
-import { drillGlyph, nextStep, pathFor } from '@/lib/path';
+import { beatHref, drillGlyph, nextStep, pathFor } from '@/lib/path';
 import type { Turn } from '@/lib/simulator';
 import { pathDrillSkillIds, pathTierSkillIds, proofCount, skillMastery } from '@/lib/skills';
-import { recordSession, type SessionMiss, type SessionRecord, type Trajectory } from '@/lib/store';
+import { drillKey, recordSession, type SessionMiss, type SessionRecord, type Trajectory } from '@/lib/store';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
 import { FocusScreen, MasteryBadge, PeopleGrid, ProgressBar, SignalState } from './ui';
 
@@ -80,7 +80,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // "Catch the line": on an interrupt, the learner taps the risky sentence first. Not scored, so it never changes a grade.
   const [leaving, setLeaving] = useState(false);
   const [caught, setCaught] = useState<{ beatId: string; pick: number; seen: boolean } | null>(null);
-  const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; room: RoomState; before: Forecast; after: Forecast } | null>(null);
+  const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; room: RoomState; before: Forecast; after: Forecast; firstPass: boolean } | null>(null);
   const { state: appState } = useAppState();
   const soundOn = appState?.sound !== false;
   const movesRef = useRef<HTMLDivElement>(null);
@@ -148,7 +148,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     const before = forecastFor(curriculum, trajectory);
     const after = forecastFor(curriculum, { ...trajectory, sessions: [...trajectory.sessions, record] });
     if (after.stage > before.stage) play('bell', soundOn);
-    setDebrief({ grade: result, record, room, before, after });
+    const firstPass = record.passed && !isBoss && Boolean(drill) && !trajectory.drills[drillKey(tier, drill!.id)]?.passed;
+    setDebrief({ grade: result, record, room, before, after, firstPass });
     setPhase('debrief');
     window.scrollTo({ top: 0 });
   };
@@ -265,6 +266,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         record={debrief.record}
         before={debrief.before}
         after={debrief.after}
+        firstPass={debrief.firstPass}
+        drillIndex={drillIndex}
         room={debrief.room}
         title={title}
         kicker={kicker}
@@ -652,6 +655,8 @@ function Debrief({
   record,
   before,
   after,
+  firstPass,
+  drillIndex,
   room,
   title,
   kicker,
@@ -669,6 +674,8 @@ function Debrief({
   record: SessionRecord;
   before: Forecast;
   after: Forecast;
+  firstPass: boolean;
+  drillIndex: number;
   room: RoomState;
   title: string;
   kicker: string;
@@ -709,7 +716,8 @@ function Debrief({
           ) : (
             <>
               {upNext && <p className="t-small mb-1 text-center">Up next · {upNext.title}</p>}
-              <Link href={upNext?.href ?? '/path'} className="btn-lit">
+              {/* A first pass goes to the path for the progress beat; a replay goes straight on. */}
+              <Link href={firstPass ? beatHref(`/room/${tier}/drill-${drillIndex + 1}`) : (upNext?.href ?? '/path')} className="btn-lit">
                 {grade.passed ? 'Continue' : 'Back to my path'}
               </Link>
             </>
