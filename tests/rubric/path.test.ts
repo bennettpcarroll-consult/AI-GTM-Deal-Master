@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { trajectoryId } from '../../src/lib/composer';
-import { courseProgress, drillGlyph, pathFor, roomRoute } from '../../src/lib/path';
+import { courseProgress, drillGlyph, nextHref, pathFor, roomRoute } from '../../src/lib/path';
 import { finalReviewQuestions, FINAL_REVIEW_SIZE } from '../../src/lib/review';
-import { addOrActivateTrajectory, completePillar, drillKey, emptyAppState, tierUnlocked, type AppState } from '../../src/lib/store';
+import { addOrActivateTrajectory, completePillar, drillKey, emptyAppState, resetTrajectory, skipBriefing, tierUnlocked, type AppState } from '../../src/lib/store';
 
 /**
  * Benney's rule: no end-of-pillar session that replays the drills. A pillar is three drills and a
@@ -107,5 +107,74 @@ describe('topic icons and progression anchoring on the path', () => {
     const pillars = pathFor(curriculum, state, state.trajectories[0]!);
     expect(pillars.flatMap((pillar) => pillar.nodes).filter((node) => node.state === 'current')).toHaveLength(1);
     expect(courseProgress(pillars)).toMatchObject({ done: 0, pillar: 1 });
+  });
+});
+
+/**
+ * Benney (2026-11-30, onboarding audit): one clean flow from setup into the course. "Start my path"
+ * opens the first step itself, finishing or skipping the briefing goes straight on, the path names
+ * one next step and locks the steps after it, and a reset clears what the learner thinks it clears.
+ */
+describe('one clean flow into the first drill', () => {
+  const every = CLUSTER_IDS.flatMap((clusterId) => VERTICAL_IDS.map((verticalId) => ({ clusterId, verticalId, id: trajectoryId(clusterId, verticalId) })));
+
+  it('opens the briefing first on every new path, then the next step after it is done or skipped', () => {
+    for (const { clusterId, verticalId, id } of every) {
+      const fresh = addOrActivateTrajectory(emptyAppState(), clusterId, verticalId, []);
+      expect(nextHref(curriculum, fresh), id).toBe('/briefing');
+      const afterBriefing = curriculum.arcs[id] ? '/concept/1' : '/room/1/drill-1';
+      expect(nextHref(curriculum, { ...fresh, lessonsDone: [clusterId] }), id).toBe(afterBriefing);
+      const skipped = skipBriefing(fresh, clusterId);
+      expect(nextHref(curriculum, skipped), id).toBe(afterBriefing);
+      // A skipped briefing stays open to play later, but is never the step up next.
+      const briefing = pathFor(curriculum, skipped, skipped.trajectories[0]!)[0]!.nodes[0]!;
+      expect(briefing).toMatchObject({ key: 'briefing', state: 'open' });
+    }
+  });
+
+  it('marks one step up next and locks every step after it, on every path', () => {
+    for (const { clusterId, verticalId, id } of every) {
+      const state = addOrActivateTrajectory(emptyAppState(), clusterId, verticalId, []);
+      const nodes = pathFor(curriculum, state, state.trajectories[0]!).flatMap((pillar) => pillar.nodes);
+      const current = nodes.findIndex((node) => node.state === 'current');
+      expect(current, id).toBe(0);
+      expect(nodes.slice(1).every((node) => node.state === 'locked'), id).toBe(true);
+      // Reviewer mode keeps every step open (a recap still waits for its drills).
+      const reviewer = pathFor(curriculum, { ...state, reviewer: true }, state.trajectories[0]!).flatMap((pillar) => pillar.nodes);
+      expect(reviewer.filter((node) => node.state === 'locked' && node.kind !== 'recap'), id).toHaveLength(0);
+    }
+  });
+
+  it('never pulls the learner back to an earlier step left open: up next follows the furthest step done', () => {
+    const id = 'foundation_models__banking_fsi';
+    const start = addOrActivateTrajectory(emptyAppState(), 'foundation_models', 'banking_fsi', []);
+    const state: AppState = {
+      ...start,
+      trajectories: start.trajectories.map((trajectory) => ({ ...trajectory, drills: { [drillKey(1, 'd1')]: { passed: true, bestScore: 100, credited: false } } }))
+    };
+    expect(nextHref(curriculum, state), id).toBe('/room/1/drill-2');
+  });
+
+  it('resets a path fully: drills, final review, concept cards, missed moves and an unshared briefing', () => {
+    const id = 'agentic_harness__banking_fsi';
+    let state = addOrActivateTrajectory(emptyAppState(), 'agentic_harness', 'banking_fsi', []);
+    state = withAllDrillsPassed(state, id);
+    state = {
+      ...state,
+      lessonsDone: ['agentic_harness'],
+      conceptsDone: [`${id}:1`],
+      sharpen: [{ trajectoryId: id, beatId: 'b', skillId: 's', due: '2026-11-30', reviews: 0 }],
+      trajectories: state.trajectories.map((trajectory) => ({ ...trajectory, finalReview: { passed: true, bestScore: 90 } }))
+    };
+    const reset = resetTrajectory(state, id);
+    expect(reset.trajectories[0]!.finalReview).toBeUndefined();
+    expect(reset.trajectories[0]!.drills).toEqual({});
+    expect(reset.conceptsDone).toEqual([]);
+    expect(reset.sharpen).toEqual([]);
+    expect(reset.lessonsDone).toEqual([]);
+    expect(nextHref(curriculum, reset)).toBe('/briefing');
+    // A briefing shared with another path in the same market stays done.
+    const shared = addOrActivateTrajectory({ ...state, activeTrajectoryId: id }, 'agentic_harness', 'insurance', []);
+    expect(resetTrajectory(shared, id).lessonsDone).toEqual(['agentic_harness']);
   });
 });

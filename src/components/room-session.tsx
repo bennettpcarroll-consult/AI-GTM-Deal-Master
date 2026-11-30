@@ -78,6 +78,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [picked, setPicked] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<Outcome | null>(null);
   // "Catch the line": on an interrupt, the learner taps the risky sentence first. Not scored, so it never changes a grade.
+  const [leaving, setLeaving] = useState(false);
   const [caught, setCaught] = useState<{ beatId: string; pick: number; seen: boolean } | null>(null);
   const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; room: RoomState; before: Forecast; after: Forecast } | null>(null);
   const { state: appState } = useAppState();
@@ -154,7 +155,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   // 1, 2, 3 pick a move. Enter checks, continues, or opens the debrief.
   useEffect(() => {
-    if (phase !== 'room') return;
+    if (phase !== 'room' || leaving) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
@@ -280,7 +281,20 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     );
   }
 
-  const footer = feedback ? (
+  // Leaving mid-meeting drops the moves made so far, so the close button asks once before it discards them.
+  const footer = leaving ? (
+    <div className="-mx-5 animate-rise rounded-t-card bg-deep px-5 pb-2 pt-5" role="alertdialog" aria-label="Leave the meeting">
+      <p className="t-heading mb-4">Leave the meeting?</p>
+      <div className="flex flex-col gap-2">
+        <button type="button" onClick={() => setLeaving(false)} className="btn-lit" autoFocus>
+          Stay in the room
+        </button>
+        <Link href="/path" className="btn-quiet w-full">
+          Leave without saving
+        </Link>
+      </div>
+    </div>
+  ) : feedback ? (
     <FeedbackDrawer outcome={feedback} onContinue={() => setFeedback(null)} />
   ) : catchResult && beat?.catchLine ? (
     <CatchDrawer good={catchResult.pick === beat.catchLine.risk} risk={beat.catchLine.sentences[beat.catchLine.risk] ?? ''} onContinue={() => setCaught({ ...catchResult, seen: true })} />
@@ -297,10 +311,17 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   return (
     <FocusScreen
       top={
-        <div className="flex h-11 items-center gap-3">
-          <Link href="/path" aria-label="Leave the room" className="-ml-2.5 grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
-            <X className="h-6 w-6" aria-hidden="true" />
-          </Link>
+        // Pinned, so meeting progress and the signals pill stay in view as the conversation grows.
+        <div className="sticky top-0 z-30 -mx-5 -mt-4 flex h-[60px] items-center gap-3 bg-paper px-5 pt-4">
+          {room.picks.length === 0 ? (
+            <Link href="/path" aria-label="Leave the room" className="-ml-2.5 grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
+              <X className="h-6 w-6" aria-hidden="true" />
+            </Link>
+          ) : (
+            <button type="button" onClick={() => setLeaving(true)} aria-label="Leave the room" className="-ml-2.5 grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
+              <X className="h-6 w-6" aria-hidden="true" />
+            </button>
+          )}
           <ProgressBar value={progress.value} max={progress.max} label="Meeting progress" />
           <SignalTracker turns={sim.turns} bindings={sim.bindings} signals={isBoss ? [...SIGNAL_IDS] : sim.targetSignals} label={isBoss ? 'MEDDPICC' : 'Signals'} signalLabel={signalLabel} />
         </div>
@@ -715,11 +736,14 @@ function Debrief({
           ['Trust', trustLabel(room.mood, room.walkedOut)],
           ['Signals', `${grade.verifiedCount}/${grade.targetSignals.length}`]
         ].map(([label, value]) => {
-          // The forecast tile lights up when this session moved the deal up a category.
+          // The forecast tile lights up when this session moved the deal up a category. Proof that did not
+          // move the category yet still shows as signals added to the forecast, so a first win is never silent.
           const moved = label === 'Forecast' && after.stage > before.stage;
+          const added = label === 'Forecast' ? after.verified - before.verified : 0;
+          const note = moved ? `Up from ${before.label}` : added > 0 ? `Forecast +${added}` : label;
           return (
             <div key={label} className={`panel flex flex-col items-center gap-0.5 p-3 ${moved ? 'animate-pop' : ''}`}>
-              <dt className={`t-small order-2 ${moved ? 'font-semibold text-profit-ink' : ''}`}>{moved ? `Up from ${before.label}` : label}</dt>
+              <dt className={`t-small order-2 ${moved || added > 0 ? 'font-semibold text-profit-ink' : ''}`}>{note}</dt>
               {/* A stage name is a word, not a number, so it sits a step down the ramp to fit the tile. */}
               <dd className={`order-1 ${label === 'Forecast' ? 't-heading flex min-h-[40px] items-center text-center font-bold' : 't-figure'} ${moved ? 'text-profit-ink' : ''}`}>{value}</dd>
             </div>

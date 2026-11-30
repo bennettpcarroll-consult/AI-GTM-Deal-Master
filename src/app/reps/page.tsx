@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { Flame } from 'lucide-react';
+import { Dumbbell, Flame } from 'lucide-react';
 import { QuestionFlow } from '@/components/question-flow';
 import { FocusScreen, Loading } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { currentEngagement, dayKey, recordActivity } from '@/lib/engagement';
+import { nextHref } from '@/lib/path';
 import { repToQuestion, sharpenQuestion } from '@/lib/questions';
 import { dueSharpen, findArcBeat, reviewSharpen } from '@/lib/sharpen';
 import { dailyReps, familyOf, masteryMap } from '@/lib/skills';
@@ -43,6 +44,27 @@ export default function RepsPage() {
   }, [Boolean(state), round]);
 
   if (!state) return <Loading />;
+
+  // Reps sharpen what the room taught, so they open after the first drill. Before that the tab points back to the path.
+  if (state.trajectories.every((candidate) => candidate.sessions.length === 0)) {
+    return (
+      <FocusScreen
+        top={<span />}
+        footer={
+          <Link href={nextHref(curriculum, state)} className="btn-lit">
+            Continue my path
+          </Link>
+        }
+      >
+        <div className="flex flex-1 animate-rise flex-col items-center justify-center gap-4 text-center">
+          <span className="grid h-20 w-20 place-items-center rounded-full bg-deep text-slate" aria-hidden="true">
+            <Dumbbell className="h-9 w-9" />
+          </span>
+          <h1 className="t-title">Reps open after your first drill</h1>
+        </div>
+      </FocusScreen>
+    );
+  }
 
   if (result) {
     const engagement = currentEngagement(state);
