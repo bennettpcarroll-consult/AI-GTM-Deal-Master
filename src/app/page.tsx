@@ -9,7 +9,7 @@ import { useAppState } from '@/lib/use-app-state';
 const WHY = [
   ['Stay relevant', 'Before evolution makes your skills redundant.'],
   ['Level up', 'Master how AI gets bought.'],
-  ['Land the dream seat', 'At the AI company you want.']
+  ['Land the dream seat', 'At companies defining the new future.']
 ] as const;
 
 /**
