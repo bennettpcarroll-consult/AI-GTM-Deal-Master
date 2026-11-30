@@ -1,0 +1,404 @@
+{
+  "id": "vertical_agents__insurance__coding_agents",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "insurance",
+  "situation": "A homeowners insurer must put new rates live in fourteen states after reinsurance costs jumped, and each state's filing means changing the rating engine and testing it against the filed rate tables. Its engineers take six weeks per state. Coding agents would build each state's rate change and its tests, if every change reproduces the filed rates exactly and the Chief Actuary signs off.",
+  "workload": "rating engine changes for state rate filings by coding agents",
+  "consumption_profile": {
+    "unit": "agent credits",
+    "current_volume": "2,800 rating and policy changes a year across 38 state programmes",
+    "growth": "about 20 percent a year as filings and new products grow",
+    "seasonality": "rate changes go live on filing effective dates, bunched at the start of each quarter",
+    "reveals": {
+      "forecast": {
+        "speaker": "Chief Technology Officer",
+        "partial": "Thirty-eight state programmes, and every filing adds rating changes. Pricing engineering keeps the exact count.",
+        "verbatim": "Twenty-eight hundred rating and policy changes a year, up a fifth each year. Most land in the weeks before each quarter's effective dates."
+      },
+      "ramp": {
+        "speaker": "Chief Technology Officer",
+        "partial": "I will not commit credits for every state before the actuaries see agent changes reproduce filed rates.",
+        "verbatim": "Commit the fourteen states in this filing round in year one, and buy the rest on demand once agent changes match filed tables first time."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "coding_agents"
+    ],
+    "pricing": "usage",
+    "deploy": "saas",
+    "anchors": [
+      "hippo-cognition"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Technology Officer",
+        "kpis": [
+          "Rate changes live on the effective date",
+          "Engineering cost per filing"
+        ],
+        "primary_fear": "We buy agents and rate changes still miss their effective dates."
+      },
+      {
+        "role": "Head of Pricing Engineering",
+        "kpis": [
+          "Rating defects found after release",
+          "Weeks per state rate change"
+        ],
+        "primary_fear": "An agent's change misprices a state for a month before anyone notices."
+      },
+      {
+        "role": "Chief Actuary",
+        "kpis": [
+          "Premium charged matches filed rates",
+          "Regulator findings on rating"
+        ],
+        "primary_fear": "We charge a rate that was never filed and the regulator orders refunds across a state."
+      },
+      {
+        "role": "Head of Product, Homeowners",
+        "kpis": [
+          "Written premium growth",
+          "New products launched on time"
+        ],
+        "primary_fear": "Our new products wait another year because engineers are stuck on rate filings."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Actuary",
+      "reason": "No agent change reaches the rating engine unless it reproduces the filed rate tables exactly, every test is traceable to the filing, and an actuary signs off before it goes live."
+    },
+    "signature_objections": [
+      "Rating logic is the heart of what we sell. Why would we let software change it when one wrong factor costs us a state?",
+      "If an agent misprices a state, the regulator orders refunds from us, not you. Who answers for that?",
+      "Our engineers already have an assistant in the editor. What changes if an agent writes the rating code?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Technology Officer",
+        "setup": "Reinsurance costs rose in January, and every month the new rates are not live we write business below cost.",
+        "partial": "Speed helps only if the rates are right. A rate that misses the filing is worse than a late one.",
+        "verbatim": "All fourteen states live on their effective dates this quarter, not over the next nine months, with zero rating defects after release."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Technology Officer",
+        "setup": "Rate filing work is paid from my engineering budget, plus a rating vendor's change fees.",
+        "partial": "Moving the vendor's change fees to agents is mine to decide. Anything new goes to the CFO.",
+        "verbatim": "Inside the three million engineering line for filings, I sign. Above it, the CFO decides alongside the reinsurance budget."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Actuary",
+        "setup": "Before I hear about speed, I check whether an agent's change can be traced line by line to the filed rate tables.",
+        "partial": "Matching the filing is pass or fail. After that, I want every test tied to a filed exhibit and an actuary's sign-off.",
+        "verbatim": "A single rate that differs from the filing rules you out. Then tests tied to exhibits, then cost per state."
+      },
+      "decision_process": {
+        "speaker": "Head of Pricing Engineering",
+        "setup": "If agents deliver three states in a pilot that match the filings, I want the other eleven approved this quarter.",
+        "partial": "Actuarial signs off on the test method first. Then IT risk on the agent's access, then procurement.",
+        "verbatim": "Actuarial, then IT risk, then procurement. Four weeks, so the other eleven states make next quarter's effective dates."
+      },
+      "paper_process": {
+        "speaker": "Chief Actuary",
+        "setup": "Any vendor that touches rating code falls under our model risk policy, pilot included.",
+        "partial": "Model risk can start now. Production also needs security's review of where the code is held.",
+        "verbatim": "Five weeks for model risk and security together. Start both with the pilot and production is ready for the next round."
+      },
+      "identify_pain": {
+        "speaker": "Head of Pricing Engineering",
+        "setup": "Every state's filing waits in a queue for my engineers, and the queue is fourteen states long.",
+        "partial": "Each state takes six weeks of code and testing. We can do two at a time.",
+        "verbatim": "Fourteen states at six weeks, two at a time, is nine months. Every month late writes about two million of premium below cost."
+      },
+      "champion": {
+        "speaker": "Head of Pricing Engineering",
+        "setup": "The CTO will approve this. The actuaries will ask whether an agent can be trusted with rating factors.",
+        "partial": "I want it. What I cannot show yet is an agent's rating change an actuary would sign without rechecking every factor.",
+        "verbatim": "Three states where the agent's rates match the filed tables to the cent, signed by actuarial first time. Then I take it to the CTO."
+      },
+      "competition": {
+        "speaker": "Chief Technology Officer",
+        "setup": "The rating vendor has offered to take the fourteen states at its usual change fees.",
+        "partial": "The vendor knows the engine, but it is slower than we are. Hiring contract engineers is the other option.",
+        "verbatim": "The vendor's change fees are the benchmark. You beat them on states live by the effective date and on actuarial review time."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on new rates going live does the business need, and by when?",
+        "pin": "How will you measure it, if a rate that misses the filing is worse than a late one?"
+      },
+      "economic_buyer": {
+        "open": "Who signs to move the rating vendor's change fees to agents?",
+        "pin": "If it is anything new, who would approve it with the CFO?"
+      },
+      "decision_criteria": {
+        "open": "How do you score whether an agent's change can be traced to the filed rate tables?",
+        "pin": "What would rule us out on matching the filing?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot on three states, what are the steps for the other eleven?",
+        "pin": "Once actuarial signs off, who else needs to approve it?"
+      },
+      "paper_process": {
+        "open": "Can model risk and security start in parallel with the pilot?",
+        "pin": "How long will security take on where the code is held?"
+      },
+      "identify_pain": {
+        "open": "What does a queue fourteen states long cost you?",
+        "pin": "What happens if you do nothing and engineers keep doing two states at a time?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the actuaries?",
+        "pin": "What would you need to take this to the CTO with an actuary's sign-off behind it?"
+      },
+      "competition": {
+        "open": "What is your alternative, the rating vendor at its usual change fees, or do nothing?",
+        "pin": "What are you comparing us against: the vendor, or contract engineers?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about our rate filings?",
+        "strong": "I read reinsurance costs pushed you to refile in fourteen states this year. How is that landing on engineering?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through one state's rate change today, step by step."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue is premium written below cost while we wait, not the vendor's fees.",
+        "strong": "So the real cost is premium written below cost while you wait, not the vendor's fees. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Insurers refiling in many states usually lose more to late effective dates than to engineering cost. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, one state takes six weeks. After, about one, with every rate matched to the filing before actuarial signs."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with the states whose filings changed only base rates, not factors. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does each month of new rates not being live cost you in premium below cost?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the CTO with the actuaries on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Product, Homeowners",
+            "setup": "Engineering talks about filings. I talk about the two new products that slipped a year because engineers were on rates.",
+            "partial": "They did. Every filing round pulls the same engineers off product work.",
+            "verbatim": "Our water-damage cover and the landlord product slipped a year. Together they were planned at forty million of new premium."
+          },
+          "metrics": {
+            "speaker": "Head of Product, Homeowners",
+            "setup": "If slipped products are the real cost, the board will want a launch number it can hold us to.",
+            "partial": "We report launches each quarter. Nobody links them to filing work.",
+            "verbatim": "Both products live next year, and no product launch delayed by a filing round again."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Product, Homeowners",
+            "setup": "Agents come out of the engineering budget, but the new premium lands in my numbers. Two budgets move at once.",
+            "partial": "Engineering pays for agents. My budget only gains if the products launch.",
+            "verbatim": "Engineering funds the agents. The CFO approves moving pricing engineers onto my products once filings stop eating their time."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Actuary",
+            "setup": "Each of us scores this differently: me on matching filings, pricing engineering on defects, product on launches.",
+            "partial": "Matching filings is the floor. Above it, fewer defects and faster launches want different things.",
+            "verbatim": "Defects after release break the tie. Between two vendors that match filings, the one with fewer post-release fixes in the pilot wins."
+          },
+          "competition": {
+            "speaker": "Head of Pricing Engineering",
+            "setup": "Some of my engineers want to script rate table loads and keep factor changes by hand.",
+            "partial": "Scripts load the tables. Factor changes and their tests still need an engineer every time.",
+            "verbatim": "We would compare you against scripts plus our engineers on factor changes. Nobody has counted the hours on factor changes."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when products slip a year?",
+            "pin": "How much time does each filing round pull from product work?"
+          },
+          "metrics": {
+            "open": "Which number on launches would the board need to see move?",
+            "pin": "How will you measure it, if nobody links launches to filing work?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when the new premium lands in your numbers?",
+            "pin": "If engineering pays for agents, which budget does this come from as products launch?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on defects and launches?",
+            "pin": "How do you compare fewer defects against faster launches, once filings are matched?"
+          },
+          "competition": {
+            "open": "Would you do it in-house with scripts for the rate tables?",
+            "pin": "What are you comparing us against, if factor changes still need an engineer?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Actuary",
+            "setup": "Some here say we can let this filing round run late and buy agents next year.",
+            "partial": "Late means another round of rates below cost, and two states have already asked why our filings lag.",
+            "verbatim": "Two regulators have asked why we file late. A third question becomes a market conduct exam, and those take a year."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to let this filing round run late?",
+            "pin": "What happens if you do nothing and more states ask why your filings lag?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Actuary",
+            "setup": "The pilot only changed rating. Policy admin and billing hold customer data, so the review reopens.",
+            "partial": "We can reopen it now. Security also wants customer data masked before an agent reads those systems.",
+            "verbatim": "Six weeks for the policy admin and billing review, masking first. Start now and both move before renewals peak."
+          },
+          "decision_process": {
+            "speaker": "Head of Pricing Engineering",
+            "setup": "Rating changes are moving. Now policy admin and billing want agents on their own code.",
+            "partial": "Each system goes back through IT risk, then its owner. Nobody has agreed the order.",
+            "verbatim": "IT risk, then the system owner signs. About five weeks each, policy admin first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Policy admin and billing on agent credits makes this an enterprise agreement, beyond the rating pilot.",
+            "partial": "Rating came out of my filing budget. Policy admin and billing are funded by operations.",
+            "verbatim": "Operations funds its own credits. The CFO signs the enterprise agreement, and I set which system goes first."
+          },
+          "competition": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Now that it works, the rating vendor has offered fixed fees for policy admin and billing.",
+            "partial": "Fixed fees are real. Our policy admin vendor also offers to make the changes itself.",
+            "verbatim": "The rating vendor's fixed fees, and the policy admin vendor doing it. You win only on changes live on time and defects."
+          },
+          "metrics": {
+            "speaker": "Head of Pricing Engineering",
+            "setup": "I will back policy admin only if post-release fixes stayed flat as agent changes grew.",
+            "partial": "Rating got faster. Policy admin cares about billing errors more than speed.",
+            "verbatim": "Post-release fixes under two percent and billing errors flat while agent changes double, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Filings got faster, yet the rating vendor still bills us for every test cycle.",
+            "partial": "The vendor still runs regression tests on each release, the part agents do not do.",
+            "verbatim": "Agent credits, plus four hundred thousand a quarter to the vendor for regression cycles. Finance asks why we pay for testing twice."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start on policy admin and billing in parallel?",
+            "pin": "How long will security take before customer data is masked?"
+          },
+          "decision_process": {
+            "open": "What are the steps from rating to policy admin and billing?",
+            "pin": "Once IT risk signs, who else signs off for each system?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign an enterprise agreement for policy admin and billing?",
+            "pin": "If operations funds policy admin and billing, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the rating vendor's fixed fees, or do nothing?",
+            "pin": "What are you comparing us against: the rating vendor, or the policy admin vendor?"
+          },
+          "metrics": {
+            "open": "Which number on post-release fixes must hold before you back policy admin?",
+            "pin": "How much do you need to cut billing errors, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the vendor still bills every test cycle?",
+            "pin": "What happens if you do nothing and the vendor keeps running regression tests?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Technology Officer",
+            "setup": "The CFO sees three years of agent credits at the next budget review, beside the rating vendor's contract.",
+            "partial": "Finance wants the vendor's change fees gone from the same budget, not kept in reserve.",
+            "verbatim": "The CFO signs three years only if the rating vendor's change work ends when ours begins, with actuarial agreeing in writing."
+          },
+          "metrics": {
+            "speaker": "Head of Product, Homeowners",
+            "setup": "The board tracks combined ratio, rate adequacy by state and new product premium.",
+            "partial": "Rate adequacy comes from each filing round. Product premium comes from launches.",
+            "verbatim": "Every state at adequate rates within a quarter of each filing, and new products adding sixty million of premium within three years."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Actuary",
+            "setup": "Three years of agent rating changes will be scored on regulatory safety before price.",
+            "partial": "Safety means every rate matched to its filing and every test tied to an exhibit, every year.",
+            "verbatim": "No regulator finding on rating caused by an agent change. One, and we end the contract."
+          },
+          "champion": {
+            "speaker": "Head of Pricing Engineering",
+            "setup": "Actuaries in pricing, reserving and product each decide whether they trust agent work.",
+            "partial": "I will present it and back it. They want proof that checking an agent's change takes less time than building it.",
+            "verbatim": "A month of agent changes across all three teams, actuarial check time against build time on one page. I take it to the CTO."
+          },
+          "identify_pain": {
+            "speaker": "Head of Product, Homeowners",
+            "setup": "Our last pricing tool rollout ended with the vendor still doing every complex filing.",
+            "partial": "Nobody moved the complex filings off the vendor, so they never left.",
+            "verbatim": "If the vendor keeps complex filings, agents get the easy states and we pay twice. The vendor's filing scope ends with this rollout."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would sign at the next budget review?",
+            "pin": "With the vendor's change fees gone, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on rate adequacy by state, and by when?",
+            "pin": "How will you measure it, if adequacy only comes from each filing round?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of agent rating changes on regulatory safety?",
+            "pin": "What would rule us out on tests tied to an exhibit?"
+          },
+          "champion": {
+            "open": "How would you make the case to actuaries in pricing, reserving and product without me there?",
+            "pin": "How would you present it, with proof that checking takes less time than building?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if the vendor keeps every complex filing again?",
+            "pin": "What happens if you do nothing and the complex filings are never moved?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Actuary",
+            "setup": "Model risk reviews any change to the agent's model, so three years on one model is a question for me.",
+            "partial": "Each new model means a fresh model risk review. We cannot run one every quarter.",
+            "verbatim": "New models on a schedule model risk sets, reviewed in under three weeks, and cost per state filing down a third by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on model reviews do you need for a three-year deal?",
+            "pin": "How will you measure it, if each new model needs a fresh review?"
+          }
+        }
+      }
+    }
+  }
+}

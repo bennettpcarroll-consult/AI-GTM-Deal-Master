@@ -40,7 +40,7 @@ export function scenarioPlays(scenario: Scenario): string[] {
 }
 
 export function gradeCell(curriculum: Curriculum, competition: Competition, signals: FieldSignal[], clusterId: ClusterId, verticalId: VerticalId, seat: Player): FitCell {
-  const scenario = scenarioFor(curriculum, clusterId, verticalId);
+  const scenario = scenarioFor(curriculum, clusterId, verticalId, seat.id);
   const spec = seatPlay(curriculum, seat.id);
   const seatDeal = seatDealFor(curriculum, clusterId, verticalId, seat.id);
   const reasons: string[] = [];

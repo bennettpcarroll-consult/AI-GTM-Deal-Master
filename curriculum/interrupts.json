@@ -3060,6 +3060,516 @@
         },
         "catch": "When your agent gets a case wrong, how do we find out, and how fast?"
       }
+    },
+    "vertical_agents__banking_fsi__coding_agents": {
+      "1": {
+        "speaker": "Principal Engineer, Card Authorisations",
+        "line": "I wrote half of the authorisation logic in that monolith. Some of those rules exist because of incidents nobody documented. An agent will not know why they are there.",
+        "catch": "Some of those rules exist because of incidents nobody documented.",
+        "moves": {
+          "elite": "That is the risk that matters. Which rules carry undocumented incident history, and could we fence those off for your review first?",
+          "weak": "The agent reads the whole codebase, so it usually picks up that kind of context on its own.",
+          "trap": "Our agent has migrated core banking code before. Shall I send you the case study on that?"
+        },
+        "replies": {
+          "elite": "About forty rules. Fence those, and I will review every change that touches them.",
+          "weak": "Usually is how card outages start.",
+          "trap": "A case study from another bank does not know our incidents."
+        },
+        "heard": {
+          "elite": "They asked which rules carry our history.",
+          "weak": "It usually picks it up. That is a guess.",
+          "trap": "Another bank's story, not our rules."
+        },
+        "why": "Let the engineer who owns the history name the risky code before the agent touches it.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Technology Risk",
+        "line": "Your pilot ran on a sandbox copy. Production means the agent holds credentials to our repositories. I have not seen how those credentials are scoped or revoked.",
+        "catch": "I have not seen how those credentials are scoped or revoked.",
+        "moves": {
+          "elite": "Fair. What scope would you accept per repository, and who on your side should be able to revoke it?",
+          "weak": "Credentials are handled securely on our side, so it should not be a concern for production.",
+          "trap": "Could we run production on the pilot's settings for now and tighten the scoping after go-live?"
+        },
+        "replies": {
+          "elite": "Read and branch only, per repository. My team revokes. Write that down.",
+          "weak": "Should not be is not a control I can sign.",
+          "trap": "Tighten after go-live. That is a finding, not a plan."
+        },
+        "heard": {
+          "elite": "They let us set scope and revocation.",
+          "weak": "Handled securely. No detail.",
+          "trap": "Fix the access after launch. No."
+        },
+        "why": "Let the risk owner set the credential scope and who can revoke it before production.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Head of Finance, Technology",
+        "line": "Agent credits on the card platform came in forty percent over plan last quarter. Delivery was fine. Nobody told me the migration would bill in spikes.",
+        "catch": "Nobody told me the migration would bill in spikes.",
+        "moves": {
+          "elite": "Let's find what drove it. Were the spikes on tickets you planned for the agent, or on retries after failed tests?",
+          "weak": "Spikes are normal in a migration, and the total should even out over the whole programme.",
+          "trap": "We can credit the overage this once. Shall we raise next quarter's budget to cover the peaks?"
+        },
+        "replies": {
+          "elite": "Retries. Failed test runs were billed every time.",
+          "weak": "Should even out is not a forecast I can file.",
+          "trap": "Raising the budget is how this repeats."
+        },
+        "heard": {
+          "elite": "They looked for the cause first.",
+          "weak": "It evens out. Trust me.",
+          "trap": "Credit it, then spend more. No."
+        },
+        "why": "Find what drove the bill before you defend it or ask for more budget.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Risk Officer",
+        "line": "The board likes the dates. My concern is concentration. If your agents write most of our card code and you fail, can we still maintain it?",
+        "catch": "If your agents write most of our card code and you fail, can we still maintain it?",
+        "moves": {
+          "elite": "The right test. What would your exit plan need to show: that your own engineers can change agent-written code unaided, or more?",
+          "weak": "Agent-written code is standard Java, so your engineers will be able to maintain it without trouble.",
+          "trap": "We are well funded, so failure is not a realistic risk. Could we leave exit terms out of this round?"
+        },
+        "replies": {
+          "elite": "That our engineers can, proven once a quarter. That is the plan I need.",
+          "weak": "Will be able to is not evidence for the board.",
+          "trap": "Leaving exit out is how concentration risk starts."
+        },
+        "heard": {
+          "elite": "They let us define the exit test.",
+          "weak": "Standard Java. Not proof.",
+          "trap": "Trust our funding, skip exit."
+        },
+        "why": "Let the risk owner define the exit test before the board signs on concentration.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__consumer_brands__coding_agents": {
+      "1": {
+        "speaker": "Staff Engineer, Product Pages",
+        "line": "Our product pages carry years of A/B test leftovers. Half of those branches still drive revenue for some brand. An agent will see dead code and delete it.",
+        "catch": "Half of those branches still drive revenue for some brand.",
+        "moves": {
+          "elite": "That is the real risk. Which experiment branches still earn revenue, and could we mark those for your review before the agent touches them?",
+          "weak": "The agent checks usage before it removes anything, so live branches should be safe.",
+          "trap": "Our agent has upgraded big storefronts before. Shall I send you the Halfords story?"
+        },
+        "replies": {
+          "elite": "About sixty branches. Mark them, and I review every change near them.",
+          "weak": "Should be safe is how a brand loses a week of sales.",
+          "trap": "Another retailer's story does not know our experiments."
+        },
+        "heard": {
+          "elite": "They asked which branches still earn.",
+          "weak": "Should be safe. A guess.",
+          "trap": "Someone else's site, not ours."
+        },
+        "why": "Let the engineer who knows the revenue paths mark them before the agent changes anything.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Payments Security",
+        "line": "Your pilot never went near checkout. Upgrading checkout means the agent reads code inside card-data scope. I have not seen how you keep it out of the payment vault.",
+        "catch": "I have not seen how you keep it out of the payment vault.",
+        "moves": {
+          "elite": "Fair. Which repositories would you let it read, and who on your side approves each checkout change?",
+          "weak": "The agent never sees card numbers, so checkout should not change your PCI scope.",
+          "trap": "Could we upgrade checkout on the pilot's access now and have the assessor review it after peak?"
+        },
+        "replies": {
+          "elite": "Checkout front end only, never the vault. My team approves. Put that in writing.",
+          "weak": "Should not change is not something an assessor signs.",
+          "trap": "Review after peak. That is a finding, not a plan."
+        },
+        "heard": {
+          "elite": "They let us draw the boundary.",
+          "weak": "Never sees card numbers. No detail.",
+          "trap": "Ask the assessor later. No."
+        },
+        "why": "Let the payments security owner set the boundary and the approver before checkout is touched.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Finance Director, Technology",
+        "line": "Agent credits came in thirty-five percent over plan in September. The upgrades landed. Nobody said the bill would jump right before the freeze.",
+        "catch": "Nobody said the bill would jump right before the freeze.",
+        "moves": {
+          "elite": "Let's find the cause. Was the jump from teams rushing services before the freeze, or from agents rerunning failed builds?",
+          "weak": "Usage always peaks before a freeze, and it drops back to normal over the winter.",
+          "trap": "We can credit September this once. Shall we lift the October budget so it does not happen again?"
+        },
+        "replies": {
+          "elite": "Rushed services. Twelve teams queued work the same fortnight.",
+          "weak": "Drops back is not a forecast I can send the CFO.",
+          "trap": "Lifting the budget is how it happens again."
+        },
+        "heard": {
+          "elite": "They went after the cause first.",
+          "weak": "It drops back. Trust me.",
+          "trap": "Credit it, then raise the budget. No."
+        },
+        "why": "Find what drove the jump before you defend the bill or ask for more budget.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Digital Officer",
+        "line": "The board likes the dates, and this peak carries the largest traffic forecast we have ever planned for. If an agent change breaks search on Black Friday, how fast is it rolled back?",
+        "catch": "If an agent change breaks search on Black Friday, how fast is it rolled back?",
+        "moves": {
+          "elite": "The right question for peak. What rollback time would you need, and should agent merges stop for the last two weeks before the freeze?",
+          "weak": "Agent changes go through the same tests as yours, so a break on Black Friday is very unlikely.",
+          "trap": "Breaks are rare with our agents. Could we leave a rollback plan out until after the holidays?"
+        },
+        "replies": {
+          "elite": "Five minutes, and yes, no agent merges the last two weeks. That is the plan.",
+          "weak": "Very unlikely is not a peak plan.",
+          "trap": "After the holidays is too late for a rollback plan."
+        },
+        "heard": {
+          "elite": "They let us set rollback and the stop date.",
+          "weak": "Very unlikely. Not a plan.",
+          "trap": "Trust the agent, skip rollback."
+        },
+        "why": "Let the peak owner set the rollback time and the merge stop before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__healthcare__coding_agents": {
+      "1": {
+        "speaker": "Principal Engineer, eConsent",
+        "line": "Our consent flows carry rules from a dozen ethics committees. Some differ by country for reasons nobody wrote down. An agent will make them all the same.",
+        "catch": "Some differ by country for reasons nobody wrote down.",
+        "moves": {
+          "elite": "That is the risk that matters. Which country rules came from an ethics committee ruling, and could we flag those for your review first?",
+          "weak": "The agent reads the existing flows closely, so it should keep the country differences intact.",
+          "trap": "Our agent has worked on GxP systems before. Shall I send you the Evinova story?"
+        },
+        "replies": {
+          "elite": "Nine countries. Flag them, and I review every change near them.",
+          "weak": "Should keep them is how a consent form gets withdrawn.",
+          "trap": "Another company's story does not know our ethics committees."
+        },
+        "heard": {
+          "elite": "They asked which rules carry a ruling.",
+          "weak": "Should keep them. A guess.",
+          "trap": "Someone else's trial, not ours."
+        },
+        "why": "Let the engineer who knows why the rules differ flag them before the agent changes anything.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Computer System Validation",
+        "line": "Your pilot ran on a test environment. In production the agent writes into validated systems. I have not seen how each change is tied to an approved change request.",
+        "catch": "I have not seen how each change is tied to an approved change request.",
+        "moves": {
+          "elite": "Fair. What link to the change request would you accept per change, and who on your side approves it before the agent starts?",
+          "weak": "Every change is logged on our side, so the link to change requests should be easy to show.",
+          "trap": "Could we run production on the pilot's setup now and add the change request link after the study wave?"
+        },
+        "replies": {
+          "elite": "Change request number in every commit. My team approves first. Write that down.",
+          "weak": "Should be easy to show is not a validation record.",
+          "trap": "Add it after. That is an inspection finding, not a plan."
+        },
+        "heard": {
+          "elite": "They let us set the link and the approver.",
+          "weak": "Logged on their side. No detail.",
+          "trap": "Fix the records later. No."
+        },
+        "why": "Let the validation owner set how each change ties to an approved request before production.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Finance Director, Digital Health",
+        "line": "Agent credits ran thirty percent over plan last quarter. The releases were fine. Nobody told me reruns of validation tests would bill every time.",
+        "catch": "Nobody told me reruns of validation tests would bill every time.",
+        "moves": {
+          "elite": "Let's find the cause. Were the reruns from requirements changing mid-change, or from flaky test environments?",
+          "weak": "Reruns are part of validation, and the cost should level off as the agent learns your systems.",
+          "trap": "We can credit last quarter once. Shall we raise next quarter's budget to cover the reruns?"
+        },
+        "replies": {
+          "elite": "Flaky environments. Half the reruns were the same three systems.",
+          "weak": "Level off is not a forecast I can file.",
+          "trap": "Raising the budget is how this repeats."
+        },
+        "heard": {
+          "elite": "They went after the cause first.",
+          "weak": "It levels off. Trust me.",
+          "trap": "Credit it, then spend more. No."
+        },
+        "why": "Find what drove the reruns before you defend the bill or ask for more budget.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Medical Officer",
+        "line": "The committee likes the dates, and three studies opened early this year for the first time ever. If an agent change sends a dose reminder at the wrong time, how fast do we know?",
+        "catch": "If an agent change sends a dose reminder at the wrong time, how fast do we know?",
+        "moves": {
+          "elite": "The right question. What detection time would you need, and should anything that touches dosing stay with your own engineers?",
+          "weak": "Every agent change passes your validation tests, so a wrong reminder is very unlikely to reach a patient.",
+          "trap": "Errors like that are rare with our agents. Could we agree the monitoring plan after go-live?"
+        },
+        "replies": {
+          "elite": "Within the hour, and yes, dosing stays with us. That is the plan.",
+          "weak": "Very unlikely is not a patient safety plan.",
+          "trap": "After go-live is too late for patients."
+        },
+        "heard": {
+          "elite": "They let us set detection and keep dosing.",
+          "weak": "Very unlikely. Not a plan.",
+          "trap": "Trust the agent, monitor later."
+        },
+        "why": "Let the patient safety owner set detection time and what stays human before the committee signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__insurance__coding_agents": {
+      "1": {
+        "speaker": "Senior Pricing Engineer",
+        "line": "Our rating engine has factor overrides for coastal counties. Some came from regulator settlements nobody documented in the code. An agent will tidy them away.",
+        "catch": "Some came from regulator settlements nobody documented in the code.",
+        "moves": {
+          "elite": "That is the risk that matters. Which overrides came from a settlement, and could we lock those for your review before the agent touches them?",
+          "weak": "The agent compares every change against the filed tables, so it should keep the overrides.",
+          "trap": "Our agent already works on insurance code at Hippo. Shall I send you that story?"
+        },
+        "replies": {
+          "elite": "Twenty-three overrides. Lock them, and I review every change near them.",
+          "weak": "Should keep them is how we refund a county.",
+          "trap": "Another insurer's code does not know our settlements."
+        },
+        "heard": {
+          "elite": "They asked which overrides carry a settlement.",
+          "weak": "Should keep them. A guess.",
+          "trap": "Someone else's engine, not ours."
+        },
+        "why": "Let the engineer who knows the settlements lock that code before the agent touches it.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Model Risk",
+        "line": "Your pilot ran on copies of three states. In production the agent changes live rating code. I have not seen how a change is blocked if it differs from the filing.",
+        "catch": "I have not seen how a change is blocked if it differs from the filing.",
+        "moves": {
+          "elite": "Fair. What check against the filed tables would you require before merge, and who on your side can block a release?",
+          "weak": "Our agent tests against the tables already, so a change that differs from the filing is unlikely.",
+          "trap": "Could we go live on the pilot's checks this quarter and add a blocking gate next quarter?"
+        },
+        "replies": {
+          "elite": "Every rate compared to the filed exhibit before merge. Actuarial can block. Write that down.",
+          "weak": "Unlikely is not a control I can show a regulator.",
+          "trap": "A gate next quarter. That is a finding, not a plan."
+        },
+        "heard": {
+          "elite": "They let us own the block.",
+          "weak": "Unlikely. No control.",
+          "trap": "Go live, add the gate later. No."
+        },
+        "why": "Let the model risk owner set the pre-merge check and who can block before production.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Finance Director, Technology",
+        "line": "Agent credits ran forty percent over plan in March. The states went live. Nobody warned me the bill would spike before effective dates.",
+        "catch": "Nobody warned me the bill would spike before effective dates.",
+        "moves": {
+          "elite": "Let's find the cause. Was it more states than planned before the dates, or agents rebuilding changes after failed rate checks?",
+          "weak": "Filing work always peaks before effective dates, and it evens out across the year.",
+          "trap": "We can credit March once. Shall we raise the budget for every quarter's peak?"
+        },
+        "replies": {
+          "elite": "Failed rate checks. One state's tables were loaded wrong twice.",
+          "weak": "Evens out is not a forecast I can give the CFO.",
+          "trap": "Raising the budget is how it happens again."
+        },
+        "heard": {
+          "elite": "They went after the cause first.",
+          "weak": "It evens out. Trust me.",
+          "trap": "Credit it, then spend more. No."
+        },
+        "why": "Find what drove the spike before you defend the bill or ask for more budget.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Risk Officer",
+        "line": "The board likes the dates, and it likes that actuaries signed every state this quarter without rework. My concern is reliance. If the vendor goes away, can our people still change agent-written rating code?",
+        "catch": "If the vendor goes away, can our people still change agent-written rating code?",
+        "moves": {
+          "elite": "The right test. What would your exit plan need to prove: that your engineers can file a state unaided each year, or more?",
+          "weak": "Agent changes are ordinary code in your repository, so your people can always maintain them.",
+          "trap": "We are growing fast, so going away is not a real risk. Could we leave exit terms for the renewal?"
+        },
+        "replies": {
+          "elite": "One state a year filed without agents. That is the proof I need.",
+          "weak": "Can always maintain is not evidence for the board.",
+          "trap": "Leaving exit to renewal is how reliance builds."
+        },
+        "heard": {
+          "elite": "They let us define the exit proof.",
+          "weak": "Ordinary code. Not proof.",
+          "trap": "Trust our growth, skip exit."
+        },
+        "why": "Let the risk owner define the exit proof before the board signs on reliance.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__law_firms__coding_agents": {
+      "1": {
+        "speaker": "Senior Associate, Funds",
+        "line": "Our drafting tool carries clause rules partners added after deals went wrong. Some exist for one client only. An agent will fold them into the default.",
+        "catch": "Some exist for one client only.",
+        "moves": {
+          "elite": "That is the risk that matters. Which rules are client-specific, and could we flag those for your review before the agent touches them?",
+          "weak": "The agent reads the existing rules carefully, so it should keep the client-specific ones apart.",
+          "trap": "Our agent already builds software for law firms like Crosby. Shall I send you that story?"
+        },
+        "replies": {
+          "elite": "Fourteen rules. Flag them, and I review every change near them.",
+          "weak": "Should keep them apart is how a client gets the wrong clause.",
+          "trap": "Another firm's story does not know our clients."
+        },
+        "heard": {
+          "elite": "They asked which rules belong to one client.",
+          "weak": "Should keep them. A guess.",
+          "trap": "Someone else's firm, not ours."
+        },
+        "why": "Let the lawyer who knows the client-specific rules flag them before the agent changes anything.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Information Security",
+        "line": "Your pilot ran on internal tools with test data. The portal holds live client files. I have not seen how the agent is kept out of the document store.",
+        "catch": "I have not seen how the agent is kept out of the document store.",
+        "moves": {
+          "elite": "Fair. Which parts of the portal code would you let it read, and who on your side approves access to anything near the store?",
+          "weak": "The agent only works on code, so the document store should never come into it.",
+          "trap": "Could we start on the portal with the pilot's access and wall off the document store next quarter?"
+        },
+        "replies": {
+          "elite": "Front end only, never the store. My team approves. Write that down.",
+          "weak": "Should never is not something I can show a client.",
+          "trap": "Wall it off later. That is a breach waiting, not a plan."
+        },
+        "heard": {
+          "elite": "They let us draw the line.",
+          "weak": "Only code. No detail.",
+          "trap": "Fix access later. No."
+        },
+        "why": "Let the security owner set what the agent can read and who approves before the portal is touched.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Finance Partner",
+        "line": "Agent credits ran fifty percent over plan in May. The tools shipped. Nobody said a busy month of lawyer requests would double the bill.",
+        "catch": "Nobody said a busy month of lawyer requests would double the bill.",
+        "moves": {
+          "elite": "Let's find the cause. Was it more requests than planned, or the agent redoing changes your engineers sent back?",
+          "weak": "Busy months cost more, and it balances out over the year as requests settle.",
+          "trap": "We can credit May once. Shall we raise the monthly budget so busy months are covered?"
+        },
+        "replies": {
+          "elite": "Sent back. One tool's tests were failing before the agent started.",
+          "weak": "Balances out is not a number I can give the partners.",
+          "trap": "Raising the budget is how it doubles again."
+        },
+        "heard": {
+          "elite": "They went after the cause first.",
+          "weak": "It balances out. Trust me.",
+          "trap": "Credit it, then spend more. No."
+        },
+        "why": "Find what drove the bill before you defend it or ask for more budget.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Senior Partner, Litigation",
+        "line": "Partners like the speed, and two practice groups now run entirely on tools the agents built this year. If an agent bug shows one client's matter to another client, how fast do we know?",
+        "catch": "If an agent bug shows one client's matter to another client, how fast do we know?",
+        "moves": {
+          "elite": "The right question for a firm. What detection time would you need, and who on your side tells the client?",
+          "weak": "Every change goes through your engineers' review, so a cross-client leak is very unlikely.",
+          "trap": "Leaks like that are rare with our agents. Could we write the incident plan after go-live?"
+        },
+        "replies": {
+          "elite": "Within the hour, and the General Counsel calls the client. That is the plan.",
+          "weak": "Very unlikely is not an ethics answer.",
+          "trap": "After go-live is too late for a client."
+        },
+        "heard": {
+          "elite": "They let us set detection and who calls.",
+          "weak": "Very unlikely. Not a plan.",
+          "trap": "Trust the agent, plan later."
+        },
+        "why": "Let the partner who owns client trust set detection time and who tells the client before the firm signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }

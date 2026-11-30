@@ -1,4 +1,4 @@
-import type { Curriculum } from './curriculum/load';
+import { scenarioFor, type Curriculum } from './curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Tier, type VerticalId } from './curriculum/schema';
 
 /**
@@ -21,7 +21,16 @@ export function allPaths(curriculum: Curriculum): PathKey[] {
     seatId: seat.seat_id,
     where: `${seat.cluster_id} x ${seat.vertical_id} as ${seat.seat_id}`
   }));
-  return [...base, ...seats];
+  // Each company that plays a play scenario (the account its company really sells to) is a path of its own too.
+  const written = new Set(seats.map((path) => `${path.clusterId}__${path.verticalId}__${path.seatId}`));
+  const plays: PathKey[] = Object.values(curriculum.scenarios).flatMap((scenario) => {
+    if (scenario.id === `${scenario.cluster_id}__${scenario.vertical_id}`) return [];
+    return Object.entries(curriculum.plays.seats)
+      .filter(([seatId, spec]) => spec.industries?.[scenario.vertical_id] !== 'none' && !written.has(`${scenario.cluster_id}__${scenario.vertical_id}__${seatId}`))
+      .filter(([seatId]) => scenarioFor(curriculum, scenario.cluster_id, scenario.vertical_id, seatId).id === scenario.id)
+      .map(([seatId]) => ({ clusterId: scenario.cluster_id, verticalId: scenario.vertical_id, seatId, where: `${scenario.cluster_id} x ${scenario.vertical_id} as ${seatId}` }));
+  });
+  return [...base, ...seats, ...plays];
 }
 
 /** Only the company paths. */

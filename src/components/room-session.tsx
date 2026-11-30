@@ -48,9 +48,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const curriculum = loadCurriculum();
   const cluster = curriculum.clusters[trajectory.clusterId];
   const vertical = curriculum.verticals[trajectory.verticalId];
-  const scenario = scenarioFor(curriculum, cluster.id, vertical.id);
-  // The company the learner sells for: its seat deal retells the account from where that company starts.
+  // The company the learner sells for: it plays the account its company really sells to, and its seat deal retells it.
   const seatId = trajectory.seatId;
+  const scenario = scenarioFor(curriculum, cluster.id, vertical.id, seatId);
   const situation = seatDealFor(curriculum, cluster.id, vertical.id, seatId)?.situation ?? scenario.situation;
   const rubric = curriculum.rubrics[tier];
   const signals = signalDefinitions(curriculum);

@@ -1,0 +1,405 @@
+{
+  "id": "vertical_agents__consumer_brands__coding_agents",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "consumer_brands",
+  "situation": "An online home-goods retailer runs its storefront on a frontend framework that loses support next year, and its 1,400 engineers spend a third of every sprint on upgrades instead of features. Coding agents would take the upgrade service by service, if every change clears the retailer's tests, code review and checkout's card-data rules before the holiday code freeze.",
+  "workload": "storefront framework upgrade by coding agents",
+  "consumption_profile": {
+    "unit": "agent credits",
+    "current_volume": "6,500 upgrade tickets across 300 storefront services",
+    "growth": "about 25 percent a year as new brands launch on the platform",
+    "seasonality": "a holiday code freeze from October to early January stops all storefront releases",
+    "reveals": {
+      "forecast": {
+        "speaker": "Chief Technology Officer",
+        "partial": "Three hundred storefront services need the upgrade, and every new brand adds more. Platform engineering has the exact ticket count.",
+        "verbatim": "Sixty-five hundred upgrade tickets across three hundred services, growing a quarter a year as brands launch. Nothing ships from October to January."
+      },
+      "ramp": {
+        "speaker": "Chief Technology Officer",
+        "partial": "I will not commit credits for every service before my engineers see agent changes pass review without help.",
+        "verbatim": "Commit the hundred services with the best test coverage in year one, and buy the rest on demand once agent changes merge clean."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "coding_agents"
+    ],
+    "pricing": "usage",
+    "deploy": "saas",
+    "anchors": [
+      "wayfair-cognition",
+      "wpp-enterprise-solutions-cognition"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Technology Officer",
+        "kpis": [
+          "Engineering time spent on new features",
+          "Site availability in peak season"
+        ],
+        "primary_fear": "We pay for agents and engineers still lose half their sprints to framework upgrades."
+      },
+      {
+        "role": "Director of Storefront Engineering",
+        "kpis": [
+          "Page load time",
+          "Storefront release frequency"
+        ],
+        "primary_fear": "An agent's change breaks product pages the week before Black Friday."
+      },
+      {
+        "role": "Chief Information Security Officer",
+        "kpis": [
+          "PCI audit findings",
+          "Outside access to source code"
+        ],
+        "primary_fear": "An agent edits checkout inside our card-data scope and we fail the next PCI audit."
+      },
+      {
+        "role": "Chief Product Officer",
+        "kpis": [
+          "Roadmap items shipped",
+          "Site conversion rate"
+        ],
+        "primary_fear": "My roadmap waits another year behind an upgrade shoppers never see."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Information Security Officer",
+      "reason": "No agent works on checkout unless it stays outside the card-data environment, every change passes PCI review, and no shopper data reaches a prompt."
+    },
+    "signature_objections": [
+      "Our engineers know the storefront. Why would an agent get a product page right when our own team needs two sprints?",
+      "If an agent's change takes checkout down in peak week, the board asks me, not you.",
+      "Half the team already writes with an assistant in the editor. Why pay again for software that writes code?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Technology Officer",
+        "setup": "The framework loses support next year. The board wants the storefront upgraded and the roadmap moving again.",
+        "partial": "Finishing the upgrade matters, but not if feature work stops while we do it. Engineers need their sprints back.",
+        "verbatim": "Every storefront service on the new framework before next year's freeze, with engineers back to eighty percent feature time."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Technology Officer",
+        "setup": "The upgrade sits in my platform budget, next to the contractors we hired to help with it.",
+        "partial": "I can move contractor spend to agents inside the platform budget. New money goes to the CFO.",
+        "verbatim": "Inside the platform budget of six million, I sign. Anything above it goes to the CFO alongside the holiday plan."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Information Security Officer",
+        "setup": "Before anyone shows me speed, I check whether the agent can ever reach checkout's card-data environment.",
+        "partial": "PCI scope is pass or fail. After that, I want every agent change tied to a ticket and a human approver.",
+        "verbatim": "Any path into card-data scope rules you out. Then a named approver on every change, then cost per merged change."
+      },
+      "decision_process": {
+        "speaker": "Director of Storefront Engineering",
+        "setup": "If agents upgrade the first fifty services cleanly, I want the rest approved before the freeze.",
+        "partial": "Our architecture guild signs the target framework first. Then security on agent access, then procurement on the contract.",
+        "verbatim": "Architecture guild, then security, then procurement. Five weeks in all, finished by the end of September."
+      },
+      "paper_process": {
+        "speaker": "Chief Information Security Officer",
+        "setup": "Any tool that reads our repositories goes through vendor security review, even for a pilot.",
+        "partial": "Security can start now. Production also needs a PCI scoping memo signed by our assessor.",
+        "verbatim": "Six weeks for vendor security, plus the assessor's scoping memo. Start both with the pilot and production lands in September."
+      },
+      "identify_pain": {
+        "speaker": "Director of Storefront Engineering",
+        "setup": "Engineers spend a third of every sprint on framework upgrades, and the backlog of features keeps growing.",
+        "partial": "Each upgrade is small, but there are thousands, and nobody wants to do them.",
+        "verbatim": "A third of fourteen hundred engineers on upgrades is about forty million a year of salary that ships no feature."
+      },
+      "champion": {
+        "speaker": "Director of Storefront Engineering",
+        "setup": "The CTO will approve this. My staff engineers will ask whether an agent writes code they would merge.",
+        "partial": "I will push for it. What I cannot do yet is prove to staff engineers that an agent pull request is one they would approve.",
+        "verbatim": "Three hundred merged agent changes with page speed flat and zero rollbacks. With that, I take it to the CTO myself."
+      },
+      "competition": {
+        "speaker": "Chief Technology Officer",
+        "setup": "The contractors have offered to finish the upgrade at a fixed price before peak.",
+        "partial": "A fixed price looks safe, but it is the same firm that is already behind. Hiring more engineers is the other option.",
+        "verbatim": "The contractors' fixed price is the benchmark. You beat it on finish date and on hours my engineers spend reviewing."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on the storefront upgrade does the board need, and by when?",
+        "pin": "How will you measure it, if feature work stops while engineers upgrade?"
+      },
+      "economic_buyer": {
+        "open": "Who signs to move contractor spend in the platform budget to agents?",
+        "pin": "If it needs new money from the CFO, which budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you score an agent's reach into checkout's card-data environment?",
+        "pin": "What would rule us out on PCI scope?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot on the first fifty services, what are the steps to approving the rest?",
+        "pin": "Once the architecture guild approves the framework, who else signs off on the rest?"
+      },
+      "paper_process": {
+        "open": "Can security start the vendor review in parallel with the pilot?",
+        "pin": "How long will security take on the PCI scoping memo?"
+      },
+      "identify_pain": {
+        "open": "What does a third of every sprint on upgrades cost you?",
+        "pin": "What happens if you do nothing and engineers keep doing thousands of upgrades?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to your staff engineers?",
+        "pin": "What would you need to take this to the CTO with staff engineers behind it?"
+      },
+      "competition": {
+        "open": "What is your alternative, the contractors' fixed price, or do nothing?",
+        "pin": "What are you comparing us against: the contractors, or hiring more engineers?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about our storefront?",
+        "strong": "I read the framework upgrade moved from the contractors into your own platform budget. What prompted that?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how one storefront service gets upgraded today, step by step."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue is the roadmap stuck behind the upgrade, not the contractors' rate.",
+        "strong": "So the real cost is the roadmap stuck behind the upgrade, not the contractors' rate. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Retailers your size lose more feature time to framework upgrades than to new builds. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, one service takes two sprints to upgrade. After, days, through your review and outside card-data scope."
+      },
+      "answer_first": {
+        "strong": "My recommendation: upgrade browse and search pages first, and leave checkout until security signs. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does losing a third of every sprint to upgrades cost your roadmap each quarter?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the CTO with your staff engineers on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Product Officer",
+            "setup": "Engineering calls it an upgrade. I call it a year in which the roadmap shipped half of what we promised.",
+            "partial": "It is. Every brand launch, search change and checkout test waits behind the framework work.",
+            "verbatim": "We shipped eleven of twenty-four roadmap items this year. The delayed checkout redesign alone was worth one point five points of conversion."
+          },
+          "metrics": {
+            "speaker": "Chief Product Officer",
+            "setup": "If the roadmap is the real cost, I need a number the board will hold us to.",
+            "partial": "We report roadmap items shipped each quarter. Nobody ties it to the upgrade.",
+            "verbatim": "Twenty of twenty-four roadmap items shipped next year, with the checkout redesign live before the holiday freeze."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Product Officer",
+            "setup": "Agents come out of the platform budget, but the conversion gain lands in my numbers. Two budgets move at once.",
+            "partial": "Platform funds the agents. My budget only gains if the roadmap actually ships.",
+            "verbatim": "The platform budget funds the agents. The CFO approves moving feature headcount to my roadmap once upgrades stop eating sprints."
+          },
+          "decision_criteria": {
+            "speaker": "Director of Storefront Engineering",
+            "setup": "Each of us scores this differently: security on PCI scope, me on page speed, product on roadmap.",
+            "partial": "PCI scope is the bar. Past it, page speed and roadmap pull in different directions.",
+            "verbatim": "Page speed breaks the tie. Between two vendors outside card-data scope, the one whose upgraded pages load faster in the pilot wins."
+          },
+          "competition": {
+            "speaker": "Director of Storefront Engineering",
+            "setup": "Some of my staff engineers want to run the framework's own codemods and fix the rest by hand.",
+            "partial": "Codemods handle the easy syntax. The custom components still need a person on every page.",
+            "verbatim": "We would compare you against codemods plus our own engineers on custom components. Nobody has counted the custom components."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does a roadmap that shipped half of what you promised cost you?",
+            "pin": "How much time does the framework work take from each brand launch?"
+          },
+          "metrics": {
+            "open": "Which number on the roadmap would the board need to see move?",
+            "pin": "How will you measure it, if nobody ties roadmap items to the upgrade?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for the budget the conversion gain lands in?",
+            "pin": "If platform funds the agents, which budget does this come from when the roadmap ships?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on page speed and roadmap?",
+            "pin": "How do you compare page speed against roadmap, once PCI scope is met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house with the framework's codemods?",
+            "pin": "What are you comparing us against, if custom components still need a person?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Product Officer",
+            "setup": "Some here say we can delay the upgrade a year and keep shipping features on the old framework.",
+            "partial": "Delaying means a year on a framework that stops getting security patches in eleven months.",
+            "verbatim": "Eleven months to end of patches. After that, every unpatched storefront library is a finding in our PCI report, and checkout runs next to it."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to delay the upgrade a year?",
+            "pin": "What happens if you do nothing before the security patches stop?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "The pilot stayed outside checkout. Checkout code sits in card-data scope, so the vendor review reopens.",
+            "partial": "We can open it early. Checkout also needs agent actions in our own audit logs, not the vendor's.",
+            "verbatim": "Seven weeks for the checkout scope review, logging in our own tools first. Start now and checkout upgrades before the freeze."
+          },
+          "decision_process": {
+            "speaker": "Director of Storefront Engineering",
+            "setup": "Storefront services are moving. Now the mobile app and marketplace teams want agents on their code too.",
+            "partial": "Each team goes back through the architecture guild, then security. Nobody has mapped the order.",
+            "verbatim": "Architecture guild, then security, then the team's director signs. About four weeks each, mobile app first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Three teams on agent credits is a company-wide agreement, not the storefront pilot.",
+            "partial": "Storefront came out of my platform budget. Mobile and marketplace each run their own budgets.",
+            "verbatim": "Each team funds its own credits. The CFO signs the company-wide agreement, and I set which teams go first."
+          },
+          "competition": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Now that it works, the contractors have cut their fixed price by forty percent to keep mobile.",
+            "partial": "The lower price is real. Our editor assistant vendor has also launched an agent mode in the seats we already pay for.",
+            "verbatim": "The contractors at forty percent off, and the agent mode in our existing seats. You win only on merged changes and review hours."
+          },
+          "metrics": {
+            "speaker": "Director of Storefront Engineering",
+            "setup": "I will back mobile only if rollbacks and page speed held as agent merges grew.",
+            "partial": "Storefront upgrades got faster. Mobile cares about crash rate more than speed.",
+            "verbatim": "Rollbacks under two percent and crash rate flat on every team while agent merges triple, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Storefront upgrades sped up, yet contractor invoices barely moved, and finance has noticed.",
+            "partial": "The contractors kept writing tests and running releases, so we pay them for the parts agents do not touch.",
+            "verbatim": "We pay for agent credits and still pay contractors nine hundred thousand a quarter for tests and releases. Two bills for one upgrade."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start on checkout in parallel with the storefront work?",
+            "pin": "How long will security take on the audit logs?"
+          },
+          "decision_process": {
+            "open": "What are the steps from storefront services to the mobile app and marketplace?",
+            "pin": "Once the architecture guild signs, who else signs off for each team?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign a company-wide agreement for three teams?",
+            "pin": "If mobile and marketplace run their own budgets, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the contractors at forty percent off, or do nothing?",
+            "pin": "What are you comparing us against: the contractors, or the agent mode in your seats?"
+          },
+          "metrics": {
+            "open": "Which number on rollbacks must hold before you back mobile?",
+            "pin": "How much do you need to cut rollbacks and crash rate, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that contractor invoices barely moved?",
+            "pin": "What happens if you do nothing and contractors keep writing tests and running releases?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Technology Officer",
+            "setup": "The CFO reviews three years of agent credits next month, next to the contractor renewal.",
+            "partial": "Finance wants the contractor renewal dropped in the same paper, not kept as a fallback.",
+            "verbatim": "I bring it to the CFO. Three years gets signed only if the contractor renewal ends the day ours starts."
+          },
+          "metrics": {
+            "speaker": "Chief Technology Officer",
+            "setup": "The board tracks feature time, site availability in peak and whether upgrades finish on schedule.",
+            "partial": "Availability comes from every peak season. Feature time comes from sprint data each quarter.",
+            "verbatim": "Every team on supported frameworks all year, and feature time above eighty percent within three years, with no peak outage."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Three years means three peak seasons, and finance will weigh control before price.",
+            "partial": "Before price: nothing in card-data scope, a named approver on each change, and audit logs we own.",
+            "verbatim": "One clean PCI assessment a year. A single agent change we cannot trace ends the contract."
+          },
+          "champion": {
+            "speaker": "Director of Storefront Engineering",
+            "setup": "Staff engineers on storefront, mobile and marketplace each decide whether they trust agent work.",
+            "partial": "I will present it to them myself. They want evidence that agent pull requests cost them less review, not more.",
+            "verbatim": "A month of agent pull requests across all three teams, review minutes per change on one page. I walk the CTO through it myself."
+          },
+          "identify_pain": {
+            "speaker": "Chief Product Officer",
+            "setup": "Last year a page-builder tool we bought to speed upgrades stalled, because the contractors kept every hard page.",
+            "partial": "Nobody ended the contractor agreement, so anything awkward went straight back to them.",
+            "verbatim": "Keep the contractors and agents get the simple pages while we pay twice for checkout and search. Their agreement ends when this goes live."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would sign when the CFO reviews it next month?",
+            "pin": "With the contractor renewal dropped, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number on feature time does the board need to see move?",
+            "pin": "How will you measure it, if feature time only comes from sprint data?"
+          },
+          "decision_criteria": {
+            "open": "How will you weigh three peak seasons of agents on control before price?",
+            "pin": "What would rule us out on audit logs?"
+          },
+          "champion": {
+            "open": "How would you make the case to staff engineers on storefront, mobile and marketplace without me there?",
+            "pin": "How would you present it, with evidence of less review?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if agents stall the way the page-builder did?",
+            "pin": "What happens if you do nothing and the contractors keep every awkward page?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Shopping features change fast, and the CFO will ask why we tie three years to this year's models.",
+            "partial": "Security reviewed this year's models. Engineering will want later ones well before year three, on the same paper.",
+            "verbatim": "Any model security has reviewed live on our account in a month, and cost per upgraded service halved by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which target on shopping features and models would make three years worth it to the CFO?",
+            "pin": "How will you measure it on later models, on the same paper?"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "id": "vertical_agents__healthcare__coding_agents",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "healthcare",
+  "situation": "A drug maker's digital health unit builds the software that runs its clinical trials: patient apps, eConsent and trial data capture. Every change to a validated system needs GxP validation documents, and writing them now takes longer than the code. Coding agents in the company's own cloud would write the change, its tests and the validation evidence, if Quality Assurance approves every release.",
+  "workload": "validated clinical trial software changes by coding agents",
+  "consumption_profile": {
+    "unit": "agent credits",
+    "current_volume": "4,200 change requests a year across 40 validated trial systems",
+    "growth": "about 35 percent a year as new studies launch on the platform",
+    "seasonality": "releases pause for two weeks around each quarterly validation audit",
+    "reveals": {
+      "forecast": {
+        "speaker": "Chief Technology Officer",
+        "partial": "Forty validated systems, and every new study adds change requests. Quality keeps the exact count.",
+        "verbatim": "Forty-two hundred change requests a year, growing about a third as studies launch. Releases pause two weeks around each quarterly audit."
+      },
+      "ramp": {
+        "speaker": "Chief Technology Officer",
+        "partial": "I will not prepay credits for all forty systems before Quality has accepted agent-written validation evidence.",
+        "verbatim": "Commit the eight systems with the cleanest validation history in year one, and buy the rest on demand once Quality accepts the evidence."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "coding_agents"
+    ],
+    "pricing": "usage",
+    "deploy": "vpc",
+    "anchors": [
+      "evinova-cognition",
+      "latent-health-cognition"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Technology Officer",
+        "kpis": [
+          "Time from change request to validated release",
+          "Cost per validated release"
+        ],
+        "primary_fear": "We buy agents to write code faster and every release still waits weeks for validation paperwork."
+      },
+      {
+        "role": "Head of Trial Platforms",
+        "kpis": [
+          "Study start-up time",
+          "Defects found in validation"
+        ],
+        "primary_fear": "An agent's change to eConsent fails validation mid-study and we stop enrolling patients."
+      },
+      {
+        "role": "Head of Quality Assurance",
+        "kpis": [
+          "Inspection findings",
+          "Validation packs accepted first time"
+        ],
+        "primary_fear": "An inspector finds validation evidence that no qualified person wrote or checked."
+      },
+      {
+        "role": "VP Clinical Operations",
+        "kpis": [
+          "Studies opened on schedule",
+          "Patient enrolment rate"
+        ],
+        "primary_fear": "Studies keep opening late because the software change they need sits in a validation queue."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Quality Assurance",
+      "reason": "No agent change reaches a validated trial system unless a qualified person reviews its validation evidence, the record is ready for an inspector, and patient data never enters a prompt."
+    },
+    "signature_objections": [
+      "Validation evidence needs someone accountable behind it. How can software sign a test script an inspector will read?",
+      "If an agent's change corrupts trial data, the study can be thrown out. Who carries that?",
+      "Our validation consultancy already has templates for all of this. What does an agent add?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Technology Officer",
+        "setup": "A study's software change takes eleven weeks from request to validated release. The business wants it in weeks, not months.",
+        "partial": "Faster code alone does nothing. Most of those eleven weeks are validation documents and Quality's review.",
+        "verbatim": "Change request to validated release in three weeks, not eleven, with nine in ten validation packs accepted by Quality first time."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Technology Officer",
+        "setup": "Validation work is paid to a consultancy out of my digital health budget.",
+        "partial": "Moving consultancy spend to agents is my call. Anything new goes to the unit's finance committee.",
+        "verbatim": "Inside the four million validation line, I sign. Above it, the finance committee decides, and the unit's CFO chairs it."
+      },
+      "decision_criteria": {
+        "speaker": "Head of Quality Assurance",
+        "setup": "Before speed, I check who is accountable for every validation document an agent drafts.",
+        "partial": "A qualified person must review and sign each pack. After that, every agent step must sit in the audit trail.",
+        "verbatim": "Evidence nobody qualified reviewed rules you out. Then a complete audit trail per change, then cost per validated release."
+      },
+      "decision_process": {
+        "speaker": "Head of Trial Platforms",
+        "setup": "If agents clear the change backlog on two systems in a pilot, I want the rest approved before the next study wave.",
+        "partial": "Quality approves the agent as a qualified tool first. Then IT security, then procurement.",
+        "verbatim": "Quality qualifies the tool, then IT security, then procurement. Seven weeks, before the autumn study wave."
+      },
+      "paper_process": {
+        "speaker": "Head of Quality Assurance",
+        "setup": "Any tool that writes validated code is a GxP supplier, so procurement and Quality audit it, pilot included.",
+        "partial": "We can begin the audit now. Production also needs the tool's own validation file.",
+        "verbatim": "Eight weeks for the supplier audit and the tool's validation file. Start both with the pilot and production lands before the study wave."
+      },
+      "identify_pain": {
+        "speaker": "Head of Trial Platforms",
+        "setup": "Every study needs software changes, and each one waits in the validation queue.",
+        "partial": "The code takes days. The documents take weeks, and the study start waits for both.",
+        "verbatim": "Eleven weeks per change, and nine studies opened late last year. Each late month costs a study about one point two million."
+      },
+      "champion": {
+        "speaker": "Head of Trial Platforms",
+        "setup": "The CTO will approve this. Quality's validation leads will ask whether an agent can write evidence they accept.",
+        "partial": "I want it. What I cannot show yet is validation evidence from an agent that Quality's leads would sign.",
+        "verbatim": "Fifty agent-written validation packs accepted first time, with zero inspection findings. With that, I take it to the CTO myself."
+      },
+      "competition": {
+        "speaker": "Chief Technology Officer",
+        "setup": "The validation consultancy is offering its own AI templates to keep the work.",
+        "partial": "Templates are cheaper. Hiring more validation engineers is the other option on the table.",
+        "verbatim": "The consultancy's AI templates are the benchmark. You beat them on release time and on Quality's review hours."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on validated release time does the business need, and by when?",
+        "pin": "How will you measure it, if Quality's review takes most of the weeks?"
+      },
+      "economic_buyer": {
+        "open": "Who signs to move consultancy spend on validation to agents?",
+        "pin": "If it is anything new, who would approve it at the finance committee?"
+      },
+      "decision_criteria": {
+        "open": "How would you score who is accountable for each validation document?",
+        "pin": "What would rule us out on the audit trail?"
+      },
+      "decision_process": {
+        "open": "After the pilot, what are the steps before the next study wave?",
+        "pin": "Once Quality approves the tool, who else needs to approve it?"
+      },
+      "paper_process": {
+        "open": "Could procurement start the supplier audit in parallel with the pilot?",
+        "pin": "How long will review of the tool's validation file take?"
+      },
+      "identify_pain": {
+        "open": "What does the validation queue cost you?",
+        "pin": "What happens if you do nothing and studies keep opening late?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to Quality's validation leads?",
+        "pin": "What would you need to take this to the CTO with Quality's leads behind it?"
+      },
+      "competition": {
+        "open": "What is your alternative, the consultancy's AI templates, or do nothing?",
+        "pin": "What are you comparing us against: the consultancy, or hiring more validation engineers?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about our trial platforms?",
+        "strong": "I read your unit moved validation work into its own budget this year. What prompted that?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through one change to a validated trial system today, from request to release."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue is studies opening late, not the consultancy's rate.",
+        "strong": "So the real cost is studies opening late, not the consultancy's rate. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "In validated software, the documents usually take longer than the code. Here is the split we see across trial platforms."
+      },
+      "value_messaging": {
+        "strong": "Today, a change takes eleven weeks to release. After, the agent drafts it with its evidence, and Quality reviews in days."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with the systems that have the cleanest validation history and no patient-facing screens. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does each late study cost you while changes wait in the validation queue?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the CTO with Quality's validation leads on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Clinical Operations",
+            "setup": "Technology talks about release time. I talk about studies that open late because the software was not ready.",
+            "partial": "It is. Each late study pushes patient enrolment, and the filing date moves with it.",
+            "verbatim": "Nine of twenty-two studies opened late last year. A month's delay on a late-stage study costs about eight million in lost sales."
+          },
+          "metrics": {
+            "speaker": "VP Clinical Operations",
+            "setup": "If late studies are the real cost, the executive committee will want a start-up number to track.",
+            "partial": "We track study start-up time, but nobody links it to software releases.",
+            "verbatim": "Twenty of twenty-two studies open on schedule next year, with software never the cause of a delay."
+          },
+          "economic_buyer": {
+            "speaker": "VP Clinical Operations",
+            "setup": "Agents come out of the digital health budget, but the gain lands in clinical operations. Two budgets move at once.",
+            "partial": "Digital health pays for agents. Clinical operations only gains if studies actually start on time.",
+            "verbatim": "Digital health funds the agents. The unit's CFO approves shifting study contingency into new studies once late starts stop."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Quality Assurance",
+            "setup": "Each of us scores this differently: me on validation, platforms on defects, clinical operations on start-up time.",
+            "partial": "Validation comes first for me. Beyond it, fewer defects and faster starts argue against each other.",
+            "verbatim": "Defects found in validation break the tie. Between two vendors Quality accepts, the one with fewer validation failures in the pilot wins."
+          },
+          "competition": {
+            "speaker": "Head of Trial Platforms",
+            "setup": "Some of my engineers want to generate validation documents from templates with our existing code assistant.",
+            "partial": "Templates cover the format. Each change still needs someone to write test cases that match the requirement.",
+            "verbatim": "We would compare you against templates plus our own engineers on test cases. Nobody has counted the hours on test cases."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when studies open late?",
+            "pin": "How much time does each late study take off the filing date?"
+          },
+          "metrics": {
+            "open": "Which number on start-up time would the executive committee need to see move?",
+            "pin": "How will you measure it, if nobody links start-up time to software releases?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when the gain lands in clinical operations?",
+            "pin": "If digital health pays for agents, which budget does this come from as studies start on time?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on defects and start-up time?",
+            "pin": "How do you compare fewer defects against faster starts, once validation is met?"
+          },
+          "competition": {
+            "open": "Would you build it in-house with templates and your code assistant?",
+            "pin": "What are you comparing us against, if test cases still need someone?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Quality Assurance",
+            "setup": "Some here say we can leave validation manual for another year and buy agents later.",
+            "partial": "Waiting means another year of inspection risk, and the regulator now expects risk-based testing for computer systems.",
+            "verbatim": "Our last inspection logged three findings on validation records. A fourth on the same theme becomes a warning letter."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to leave validation manual another year?",
+            "pin": "What happens if you do nothing before the next inspection?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Head of Quality Assurance",
+            "setup": "The pilot covered patient apps. Safety reporting systems carry more risk, so the supplier review reopens.",
+            "partial": "We can reopen it now. Security also needs the agent's actions in our own validated audit trail.",
+            "verbatim": "Six weeks for the safety systems review, audit trail in our own tools first. Start now and safety reporting moves before the year-end inspection."
+          },
+          "decision_process": {
+            "speaker": "Head of Trial Platforms",
+            "setup": "Patient apps are moving. Now safety reporting and lab systems want agents on their own validated code.",
+            "partial": "Each system goes back through Quality qualification, then IT security. Nobody has set the order.",
+            "verbatim": "Quality qualification, then IT security, then the system owner signs. About six weeks each, safety reporting first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Three system families on agent credits is a unit-wide agreement, not the patient apps pilot.",
+            "partial": "Patient apps came from my budget. Safety and lab systems are funded by their own functions.",
+            "verbatim": "Each function funds its own credits. The unit's CFO signs the overall agreement, and I decide the order."
+          },
+          "competition": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Now that it works, the consultancy has cut its validation rate by a third to keep safety reporting.",
+            "partial": "The cut is real. Our validation software vendor has also added an AI test writer to the licence we hold.",
+            "verbatim": "The consultancy at a third off, and the test writer in our existing licence. You win only on accepted validation packs and release time."
+          },
+          "metrics": {
+            "speaker": "Head of Trial Platforms",
+            "setup": "I will back safety reporting only if validation failures stayed flat as agent changes grew.",
+            "partial": "Patient apps got faster. Safety reporting cares about missed cases more than speed.",
+            "verbatim": "Validation failures under three percent and zero missed safety cases on every system while agent changes double, within two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Releases are faster, but finance sees the validation line in the budget has not fallen.",
+            "partial": "The consultancy still executes test scripts and prepares inspections, the parts the agents do not do.",
+            "verbatim": "Agent credits plus seven hundred thousand a quarter to the consultancy for test execution and inspection prep. Finance wants one of those lines gone."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "How long will the supplier review take for safety systems?",
+            "pin": "What does security need for the audit trail?"
+          },
+          "decision_process": {
+            "open": "What are the steps from patient apps to safety reporting and lab systems?",
+            "pin": "Once Quality qualifies it, who else signs off for each system?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign a unit-wide agreement for three system families?",
+            "pin": "If safety and lab are funded by their own functions, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the consultancy at a third off, or do nothing?",
+            "pin": "What are you comparing us against: the consultancy, or the test writer in your licence?"
+          },
+          "metrics": {
+            "open": "Which number on validation failures must hold before you back safety reporting?",
+            "pin": "How much do you need to cut validation failures, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the validation line has not fallen?",
+            "pin": "What happens if you do nothing and the consultancy keeps executing test scripts?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Technology Officer",
+            "setup": "The finance committee sees three years of agent credits next month, beside the consultancy's renewal.",
+            "partial": "The committee wants the consultancy's validation work ended in the same paper.",
+            "verbatim": "The committee approves three years if the consultancy's validation scope moves to us on day one, with Quality's agreement in the paper."
+          },
+          "metrics": {
+            "speaker": "VP Clinical Operations",
+            "setup": "The executive committee tracks study start-up, inspection findings and the cost of each validated release.",
+            "partial": "Start-up comes from each study. Findings come from every inspection.",
+            "verbatim": "Every study opening on schedule, no repeat inspection finding, and cost per validated release down by half within three years."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Quality Assurance",
+            "setup": "Three years of agent-written validation evidence will be scored on inspection readiness before price.",
+            "partial": "Readiness means a qualified reviewer on every pack and an audit trail an inspector can follow.",
+            "verbatim": "No inspection finding traced to agent evidence, ever. One, and the contract ends."
+          },
+          "champion": {
+            "speaker": "Head of Trial Platforms",
+            "setup": "Validation leads in patient apps, safety and lab decide whether agent evidence is trusted.",
+            "partial": "I will present it and stand behind it. They want proof that reviewing an agent's pack takes less of their time than writing one.",
+            "verbatim": "A month of agent validation packs across all three functions, review time per pack against writing time on one page. I take it to the CTO."
+          },
+          "identify_pain": {
+            "speaker": "VP Clinical Operations",
+            "setup": "Two years ago a test automation project ended with the consultancy still writing every complex script.",
+            "partial": "Nobody moved the scope away from them, so every complex script went back.",
+            "verbatim": "If the consultancy keeps the complex scripts, agents get the easy ones and we pay twice. Their scope ends with this rollout."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would sign when the finance committee sees three years?",
+            "pin": "With the consultancy's validation work ended, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on inspection findings, and by when?",
+            "pin": "How will you measure it, if findings only come from inspections?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of agents on inspection readiness?",
+            "pin": "What would rule us out on an audit trail an inspector follows?"
+          },
+          "champion": {
+            "open": "How would you make the case to validation leads in patient apps, safety and lab without me there?",
+            "pin": "How would you present it, with proof that reviewing takes less time than writing?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if the consultancy keeps every complex script again?",
+            "pin": "What happens if you do nothing and the scope is never moved?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Quality Assurance",
+            "setup": "Regulators expect us to revalidate the tool when its model changes, so three years on one model worries me.",
+            "partial": "A new model means requalifying the tool. We cannot do that every quarter.",
+            "verbatim": "Model updates on a schedule Quality sets, requalified in under two weeks, and cost per validated release down a third by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on revalidating the tool do you need for a three-year deal?",
+            "pin": "How will you measure it, if requalifying the tool takes weeks?"
+          }
+        }
+      }
+    }
+  }
+}

@@ -17,7 +17,7 @@
     "Wonderful"
   ],
   "pricing_unit": {
-    "model": "Pricing tied to the work done: per resolution, per conversation or per agent compute unit",
+    "model": "Pricing follows the work: per conversation or outcome, per agent compute unit, or seats with a usage allowance",
     "units": [
       "Resolutions or conversations",
       "Agent compute units",
@@ -26,11 +26,11 @@
     "summary": "The buyer pays for completed work, so variable spend follows volume and the seller must cap it with a commitment."
   },
   "core_competitive_threats": [
-    "BPO incumbents who already run the work",
+    "Incumbents who already do the work: contractors, BPOs and review providers",
     "Pilot fatigue after repeated automation failures"
   ],
   "cluster_objections": [
-    "What happens to our bill during peak traffic, and how do you guarantee the agent won't hallucinate a discount?",
+    "What happens to our bill when volume spikes, and who pays when the agent gets it wrong?",
     "We have been burned by three automation pilots. Why is this one different?"
   ],
   "marquee_lineage": [
@@ -50,25 +50,25 @@
     "value_messaging"
   ],
   "market_map": {
-    "competition": "Factory AI ships agents into your own VPC with bring-your-own keys, while Cognition runs Devin as a hosted service, and Wonderful embeds teams to run customer-facing agents end to end."
+    "competition": "Cognition and Factory AI sell coding agents to engineering teams, Wonderful and Sierra run customer-facing agents, and Harvey sells legal AI to law firms."
   },
   "lesson": {
     "cards": [
       {
         "title": "Where it sits",
-        "body": "Vertical and autonomous agents do a specific job end to end, such as claims or support."
+        "body": "Vertical and autonomous agents do a whole job end to end: shipping code, resolving customer conversations, or legal research and review."
       },
       {
         "title": "What the customer pays for",
-        "body": "Pricing tied to the work done: per resolution, per conversation or per agent compute unit."
+        "body": "Pricing follows the work: per conversation or outcome, per agent compute unit, or seats with a usage allowance."
       },
       {
         "title": "How the money works",
-        "body": "When the price follows outcomes, the vendor carries the accuracy risk, so the metric must be agreed up front."
+        "body": "When price follows the work, the agreed measure of done decides the bill, so agree it before the pilot."
       },
       {
         "title": "What threatens the deal",
-        "body": "BPO incumbents who already run the work, and pilot fatigue after failed automation."
+        "body": "The incumbent already doing the work (contractors, BPOs, review providers), and pilot fatigue after failed automation."
       }
     ],
     "quiz": [
@@ -77,10 +77,10 @@
         "options": [
           "The work the agent completes",
           "Reserved capacity",
-          "Developer seats only"
+          "Storage by the terabyte"
         ],
         "answer": 0,
-        "why": "Price follows the work done: resolutions, conversations or compute units."
+        "why": "Price follows the work: conversations, outcomes, agent compute or seats with usage."
       },
       {
         "prompt": "Who carries accuracy risk in outcome pricing?",
