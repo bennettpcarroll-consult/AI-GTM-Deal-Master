@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { LINKEDIN, PNP } from '@/lib/benney';
+import { Masthead } from '@/components/masthead';
 
 export const metadata: Metadata = { title: 'Connect · Deal Master' };
 
@@ -10,14 +11,16 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 /** Benney's card, modelled on the Profit, Not Pilot about card: face, two lines of story, one way to reach him. */
 export default function ConnectPage() {
   return (
-    <main className="board relative isolate mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-6 pb-10 pt-8 sm:px-10 lg:px-16">
-      <nav>
-        <Link href="/" className="btn-quiet btn-small">
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Deal Master
-        </Link>
-      </nav>
+    <main className="board relative isolate mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-6 pb-16 pt-4 sm:px-10 lg:px-16">
+      <Masthead
+        start={
+          <Link href="/" className="masthead-link">
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Deal Master
+          </Link>
+        }
+      />
 
-      <section className="flex flex-1 items-center justify-center py-14">
+      <section className="flex flex-1 items-center justify-center py-16">
         <article className="card w-full max-w-[560px] p-6 sm:p-10">
           <div className="flex items-center gap-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
