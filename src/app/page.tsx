@@ -37,10 +37,7 @@ export default function FrontDoor() {
 
   return (
     <main className="board relative isolate mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-6 pb-10 pt-8 sm:px-10 lg:px-16">
-      <header className="flex items-center justify-between">
-        <span className="t-brand">Deal Master</span>
-        <span className="t-label">Chapter 01</span>
-      </header>
+      <span className="t-brand">Deal Master</span>
 
       <section className="flex flex-1 flex-col justify-center gap-8 py-14 sm:gap-10 lg:py-20">
         <h1 className="hero">
