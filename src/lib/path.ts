@@ -138,3 +138,36 @@ export function roomRoute(tier: number, mode: string): { kind: 'drill'; drillInd
   if (mode === 'boss') return { kind: 'redirect', href: `/recap/${tier}` };
   return null;
 }
+
+/**
+ * The progress beat (Benney, 2026-11-30: "an instant dopamine hit" between the work and the sense
+ * of progression). Every finished step returns to the path with the step it finished, and the path
+ * plays it: that node fills green, the course bar moves, and the next step lights up as up next.
+ */
+export function beatHref(finishedHref: string): string {
+  return `/path?done=${encodeURIComponent(finishedHref)}`;
+}
+
+export interface ProgressBeat {
+  /** The step just finished, now done. */
+  node: PathNode;
+  tier: Tier;
+  /** Steps done in that pillar before and after the beat, for the course bar. */
+  before: number;
+  after: number;
+  /** The step that lights up next, if the course is not finished. */
+  next?: PathNode;
+}
+
+/** Reads a beat for the path, or null when the step is unknown or not actually done (a stale or hand-typed link). */
+export function progressBeat(pillars: PillarPath[], finishedHref: string | null): ProgressBeat | null {
+  if (!finishedHref) return null;
+  for (const { tier, nodes } of pillars) {
+    const node = nodes.find((candidate) => candidate.href === finishedHref);
+    if (!node) continue;
+    if (node.state !== 'done') return null;
+    const after = nodes.filter((candidate) => candidate.state === 'done').length;
+    return { node, tier, before: after - 1, after, next: nextStep(pillars) };
+  }
+  return null;
+}
