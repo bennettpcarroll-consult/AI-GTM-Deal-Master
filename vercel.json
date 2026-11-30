@@ -4,13 +4,5 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "STATIC_EXPORT=1 pnpm build",
   "outputDirectory": "out",
-  "trailingSlash": true,
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.dealmaster.tech" }],
-      "destination": "https://dealmaster.tech/:path*",
-      "permanent": true
-    }
-  ]
+  "trailingSlash": true
 }
