@@ -6,7 +6,7 @@ Learners choose an AI value-chain cluster and a customer vertical, learn the mar
 
 ## Try it in a browser
 
-Live site: https://dealmaster.tech (Vercel, deployed from `main`; `vercel.json` holds the build and the www redirect).
+Live site: https://dealmaster.tech (Vercel, deployed from `main`; `vercel.json` holds the build; the www redirect is set in Vercel's Domains settings).
 
 Every merge to `main` also publishes a QA build to GitHub Pages: https://bennettpcarroll-consult.github.io/AI-GTM-Deal-Master/
 
