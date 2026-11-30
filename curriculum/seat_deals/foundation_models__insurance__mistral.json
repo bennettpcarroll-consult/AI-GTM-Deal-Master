@@ -70,12 +70,42 @@
       "setup": "We will score models on extraction accuracy, data location, and cost per submission.",
       "partial": "Extraction accuracy is pass or fail. Data location comes next, because our reinsurers ask about it.",
       "verbatim": "One missed location on our test set rules you out. After that, processing in our own environment beats a lower rate."
+    },
+    "identify_pain": {
+      "speaker": "Head of Underwriting Operations",
+      "setup": "Underwriters are reading every submission themselves, because no tool has cleared our reinsurers on data location.",
+      "partial": "Reading time is the visible problem. The hidden one is a year of pilots stuck in data location reviews.",
+      "verbatim": "A third of submissions go unquoted for lack of time, and two pilots died in review over where broker data was processed."
+    },
+    "metrics": {
+      "speaker": "Chief Underwriting Officer",
+      "setup": "Quote turnaround is how I am judged, on both the London and Paris books.",
+      "partial": "Speed counts on both books, but a quote built on data processed in the wrong place breaks our reinsurance terms.",
+      "verbatim": "Quotes out in two days instead of six on both books, every figure matching the schedule and processed in region."
+    },
+    "economic_buyer": {
+      "speaker": "Head of AI",
+      "setup": "Hosting our own model would sit on the infrastructure budget. Model licences sit in the AI budget I hold.",
+      "partial": "If we host it, infrastructure pays for the servers. I approve licences up to a cap.",
+      "verbatim": "I sign licences up to eight hundred thousand. The infrastructure budget carries hosting, and the CFO signs if both together pass a million."
     }
   },
   "talk_tracks": {
     "decision_criteria": {
       "open": "How will you score models on extraction accuracy, data location and cost per submission?",
       "pin": "What would rule us out on data location, even with perfect extraction?"
+    },
+    "identify_pain": {
+      "open": "What does reading every submission themselves cost your underwriters?",
+      "pin": "What happens if you do nothing and the next pilot is stuck too?"
+    },
+    "metrics": {
+      "open": "What target on quote turnaround do both books need to hit?",
+      "pin": "How will you measure it, if a quote processed in the wrong place breaks the terms?"
+    },
+    "economic_buyer": {
+      "open": "Who signs for hosting your own model on the infrastructure budget?",
+      "pin": "Which budget does this come from for the servers, if you approve only licences?"
     }
   },
   "rep_overrides": {
@@ -130,6 +160,24 @@
           "setup": "My team still thinks the OpenAI models read our submissions best, whatever the reinsurers say.",
           "partial": "On clean schedules they may be right. Nobody has tested a self-hosted model on our scans.",
           "verbatim": "We would compare you against the OpenAI API on our scanned submissions. Match it in our environment and residency decides."
+        },
+        "identify_pain": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "Chasing brokers for missing information runs through two offices, London and Paris, in two languages.",
+          "partial": "That is the slow part. Half the submissions arrive incomplete, and the French ones wait longest.",
+          "verbatim": "Every second submission needs another round, three days in London and four in Paris after translation."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "Missing details cost us, and a target only counts if brokers in both languages feel it.",
+          "partial": "How fast a broker hears what is missing, in French or English. Nobody measures either.",
+          "verbatim": "A reply in the broker's own language inside four hours, in London and Paris alike."
+        },
+        "economic_buyer": {
+          "speaker": "Head of AI",
+          "setup": "Underwriting gets the hours back, and hosting costs land on infrastructure. That split needs agreeing.",
+          "partial": "If underwriting keeps the hours, it should fund the extra servers. I cover the licences.",
+          "verbatim": "I cover licences. Underwriting funds any servers beyond the first, and the CFO approves the split."
         }
       },
       "talk_tracks": {
@@ -140,6 +188,34 @@
         "competition": {
           "open": "What happens if you go with the OpenAI models, or do nothing?",
           "pin": "On your scans, what are you comparing us against?"
+        },
+        "identify_pain": {
+          "open": "What does chasing brokers across two offices and languages cost you?",
+          "pin": "How much time do the French submissions wait?"
+        },
+        "metrics": {
+          "open": "What target do brokers in both languages need to feel?",
+          "pin": "How much do you need to cut it in French and in English?"
+        },
+        "economic_buyer": {
+          "open": "Who would approve that split of hosting costs and hours?",
+          "pin": "Which budget does this come from for the extra servers?"
+        }
+      }
+    },
+    "2.3": {
+      "buyer_reveals": {
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Some here say we can wait until the reinsurers settle their data location rules.",
+          "partial": "They may never settle. Brokers are not waiting for them, and our best risks go to faster rivals.",
+          "verbatim": "Hit ratio on new business fell from twenty-two to sixteen percent in a year. Waiting for the reinsurers costs us another year of that."
+        }
+      },
+      "talk_tracks": {
+        "identify_pain": {
+          "open": "What would it cost you to wait for the reinsurers to settle?",
+          "pin": "What happens if you do nothing and the rules never settle?"
         }
       }
     },
@@ -150,12 +226,42 @@
           "setup": "Now that it works, my team wants to swap in a free open-weight model like Llama on the same servers.",
           "partial": "Free weights look cheap. Nobody here has fine-tuned or supported one in production.",
           "verbatim": "Llama on our servers for free, or you with support. You win if support costs less than an outage at renewals."
+        },
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Since we started hosting, usage has flattened, and finance asks why the servers sit half idle.",
+          "partial": "Property is on it. Loss runs are long, and nobody moved them onto the servers.",
+          "verbatim": "Loss runs are where the hours are. We run servers for property alone and keep the reading time."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "I back a second server only if live quotes improve, not because the test set did.",
+          "partial": "Turnaround fell on property. Now I want hit ratio, on both books.",
+          "verbatim": "Above twenty percent again on both books, London and Paris, before two quarters are out."
+        },
+        "economic_buyer": {
+          "speaker": "Head of AI",
+          "setup": "Casualty and marine on our own servers means an enterprise agreement and a bigger rack, not a pilot.",
+          "partial": "My licence budget paid for property. For casualty and marine, each line buys its own servers.",
+          "verbatim": "Each line funds its own servers. The CFO signs the enterprise agreement, and I approve licences by line."
         }
       },
       "talk_tracks": {
         "competition": {
           "open": "Would you swap in Llama on those servers, or do nothing?",
           "pin": "What are you comparing us against: Llama, or the cost of supporting it?"
+        },
+        "identify_pain": {
+          "open": "What does a half idle server cost you?",
+          "pin": "How much time do the loss runs nobody moved onto the servers cost?"
+        },
+        "metrics": {
+          "open": "What target must live quotes hit before a second server?",
+          "pin": "How much do you need to improve hit ratio across both books?"
+        },
+        "economic_buyer": {
+          "open": "Who would sign an enterprise agreement that needs more servers?",
+          "pin": "Which budget does this come from when every line buys servers?"
         }
       }
     },
@@ -166,12 +272,58 @@
           "setup": "Our board reviews data location first on any three-year AI agreement, then cost.",
           "partial": "Processing must stay in our environment. Cost must cover support, not just the licence.",
           "verbatim": "Every submission processed in our environment, with renewal-season support included. Miss that once and we rebid."
+        },
+        "identify_pain": {
+          "speaker": "Head of Underwriting Operations",
+          "setup": "Before this model, an older self-hosted tool failed because nobody owned the upgrades, and underwriters lost faith.",
+          "partial": "It drifted out of date, answers got worse, and people went back to reading.",
+          "verbatim": "If our own deployment drifts out of date, we pay for servers and save nothing. That is the failure I cannot repeat."
+        },
+        "metrics": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "The committee trusts the underwriting scorecard. Data location alone will not move them.",
+          "partial": "Both books report hit ratio and loss ratio, and the model shows up in neither.",
+          "verbatim": "Four more points of hit ratio on each book, and loss ratio no worse, every quarter for a year."
+        },
+        "economic_buyer": {
+          "speaker": "Chief Underwriting Officer",
+          "setup": "Our self-hosted model comes up for renewal at the executive committee shortly.",
+          "partial": "They want underwriting results in the renewal, not just data location.",
+          "verbatim": "I sponsor it. The CFO renews at the committee only if hit ratio is in the case and the reinsurers stay satisfied."
         }
       },
       "talk_tracks": {
         "decision_criteria": {
           "open": "How do you compare data location with cost across the agreement?",
           "pin": "What would rule us out on processing location in the agreement?"
+        },
+        "identify_pain": {
+          "open": "What does a tool nobody upgrades cost you?",
+          "pin": "What happens if you do nothing and it drifts out of date again?"
+        },
+        "metrics": {
+          "open": "Which number on the scorecard must the committee see, beyond data location?",
+          "pin": "How will you measure it on both books?"
+        },
+        "economic_buyer": {
+          "open": "Who will approve renewing the self-hosted model at the committee?",
+          "pin": "Whose budget does this come from if data location is not enough?"
+        }
+      }
+    },
+    "4.2": {
+      "buyer_reveals": {
+        "metrics": {
+          "speaker": "Head of AI",
+          "setup": "New open models arrive every few months, so the committee will ask why we renew for three years.",
+          "partial": "Year one is turnaround. By year three it has to be newer models on our own servers without retesting everything.",
+          "verbatim": "Each new Mistral model running on our servers and validated on our test set within sixty days, with no rise in licence cost."
+        }
+      },
+      "talk_tracks": {
+        "metrics": {
+          "open": "Which number in year three makes three years on open models worth it?",
+          "pin": "How will you measure it as newer models arrive?"
         }
       }
     }
