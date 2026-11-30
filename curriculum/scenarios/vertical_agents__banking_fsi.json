@@ -64,7 +64,7 @@
     "signature_objections": [
       "If your agent clears an alert that turns out to be fraud, who refunds the customer, you or us?",
       "Our BPO contract has a minimum volume until next June. Why would we pay for alerts twice?",
-      "Per-resolution pricing sounds fine until November volume doubles. What stops the bill doubling too?"
+      "Paying for each closed alert sounds fine until November volume doubles. What stops the bill doubling too?"
     ],
     "buyer_reveals": {
       "metrics": {
@@ -81,9 +81,9 @@
       },
       "decision_criteria": {
         "speaker": "Head of Model Risk (MRM)",
-        "setup": "We will score vendors on three things: closure accuracy, a replayable disposition for every alert, and price per resolution.",
-        "partial": "Accuracy and the replay are pass or fail. Price per resolution only matters once both pass.",
-        "verbatim": "Any closure we cannot replay step by step. That rules you out on day one. After that, accuracy on missed fraud, then price per resolution."
+        "setup": "We will score vendors on three things: closure accuracy, a replayable disposition for every alert, and cost per alert.",
+        "partial": "Accuracy and the replay are pass or fail. Cost per alert only matters once both pass.",
+        "verbatim": "Any closure we cannot replay step by step. That rules you out on day one. After that, accuracy on missed fraud, then cost per alert."
       },
       "decision_process": {
         "speaker": "Head of Vendor Management",
@@ -126,8 +126,8 @@
         "pin": "If it raises total spend, whose budget does this come from?"
       },
       "decision_criteria": {
-        "open": "How will you score vendors on closure accuracy, the replay and price per resolution?",
-        "pin": "What would rule us out on day one, regardless of price per resolution?"
+        "open": "How will you score vendors on closure accuracy, the replay and cost per alert?",
+        "pin": "What would rule us out on day one, regardless of cost per alert?"
       },
       "decision_process": {
         "open": "After a successful shadow test, what happens on day one with the BPO?",
@@ -187,7 +187,7 @@
             "speaker": "Chief Risk Officer",
             "setup": "Fraud operations owns the BPO. I own fraud losses. Your agent moves both numbers.",
             "partial": "If losses move, my budget is involved. If only operations cost moves, it stays with fraud operations.",
-            "verbatim": "Operations funds the per-resolution fees. I approve any change that could move fraud losses, and the CFO sees both in one paper."
+            "verbatim": "Operations funds the agent fees. I approve any change that could move fraud losses, and the CFO sees both in one paper."
           },
           "decision_criteria": {
             "speaker": "Head of Model Risk (MRM)",
@@ -257,7 +257,7 @@
           },
           "economic_buyer": {
             "speaker": "Head of Fraud Operations",
-            "setup": "Three queues at per-resolution prices is a different budget conversation from card alerts alone.",
+            "setup": "Three queues at agent prices is a different budget conversation from card alerts alone.",
             "partial": "Card alerts came out of my BPO budget. Wire fraud and account takeover are funded by other lines.",
             "verbatim": "Each queue owner funds its own resolutions. The Chief Risk Officer signs anything that spans more than one queue. I approve the card queue."
           },
@@ -265,7 +265,7 @@
             "speaker": "Head of Vendor Management",
             "setup": "Now that it works, the BPO has cut its price to keep the wire fraud queue.",
             "partial": "Their cut is real. My team also thinks we could run the agent's playbooks on our own rules engine.",
-            "verbatim": "The BPO at its new rate, and an internal copy of your playbooks. You win only on missed fraud and cost per resolution at full volume."
+            "verbatim": "The BPO at its new rate, and an internal copy of your playbooks. You win only on missed fraud and cost per alert at full volume."
           },
           "metrics": {
             "speaker": "Head of Model Risk (MRM)",
@@ -277,7 +277,7 @@
             "speaker": "Head of Fraud Operations",
             "setup": "Resolutions on the card queue have gone flat, and I have to explain why to the committee.",
             "partial": "The agent clears simple alerts, but complex ones still go to the BPO. So the savings stalled.",
-            "verbatim": "We pay per resolution and still pay the BPO minimum for the complex queue. That is two cost bases, and the committee sees both."
+            "verbatim": "We pay for the agent and still pay the BPO minimum for the complex queue. That is two cost bases, and the committee sees both."
           }
         },
         "talk_tracks": {
@@ -337,7 +337,7 @@
             "speaker": "Head of Fraud Operations",
             "setup": "Our last automation project failed because investigators re-checked every closure by hand.",
             "partial": "Nobody trusted it, so we paid for the tool and kept full headcount.",
-            "verbatim": "If investigators re-check every closure, we pay per resolution and keep the BPO cost. That is the failure I will not repeat."
+            "verbatim": "If investigators re-check every closure, we pay for the agent and keep the BPO cost. That is the failure I will not repeat."
           }
         },
         "talk_tracks": {
@@ -367,15 +367,15 @@
         "buyer_reveals": {
           "metrics": {
             "speaker": "Head of Fraud Operations",
-            "setup": "A three-year per-resolution deal gets judged on what happens when alert volume grows.",
-            "partial": "Year one is replacing the BPO. By year three it has to be a falling price per resolution as volume climbs.",
-            "verbatim": "Price per resolution down ten percent a year through tiered volume bands, with accuracy guarantees renewed each year."
+            "setup": "A three-year agent deal gets judged on what happens when alert volume grows.",
+            "partial": "Year one is replacing the BPO. By year three it has to be a falling cost per alert as volume climbs.",
+            "verbatim": "Cost per alert down ten percent a year through tiered volume bands, with accuracy guarantees renewed each year."
           }
         },
         "talk_tracks": {
           "metrics": {
             "open": "Which number in year three proves the deal was worth it?",
-            "pin": "How much do you need to cut price per resolution as volume climbs?"
+            "pin": "How much do you need to cut cost per alert as volume climbs?"
           }
         }
       }

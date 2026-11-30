@@ -8,7 +8,7 @@ import { BRAND, PILLAR_TINT } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
-import { chooseMove, currentBeat, firstPickScore, posture, roomDone, roomProgress, setUpRoom, trustLabel, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
+import { chooseMove, currentBeat, firstPickScore, missedSkillIds, objectionsHeard, posture, roomDone, roomProgress, setUpRoom, trustLabel, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
 import { forecastFor, type Forecast } from '@/lib/forecast';
 import { play } from './sound';
 import { dayKey, recordActivity } from '@/lib/engagement';
@@ -20,6 +20,7 @@ import { beatHref, drillGlyph, nextStep, pathFor } from '@/lib/path';
 import type { Turn } from '@/lib/simulator';
 import { pathDrillSkillIds, pathTierSkillIds, proofCount, skillMastery } from '@/lib/skills';
 import { drillKey, recordSession, type SessionMiss, type SessionRecord, type Trajectory } from '@/lib/store';
+import { loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
 import { FocusScreen, MasteryBadge, PeopleGrid, ProgressBar, SignalState } from './ui';
 
@@ -57,10 +58,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const color = rubric.text_color;
   const tint = PILLAR_TINT[tier];
 
+  // Objections the path's buyers already raised, read once as the room opens, so saving this meeting never reshapes it.
+  const [heardObjections] = useState(() => objectionsHeard(trajectory.sessions));
   const setup = useMemo(
-    () => setUpRoom(curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatId, tier, mode, drillIndex, beatIds, fastTrack }),
+    () => setUpRoom(curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatId, tier, mode, drillIndex, beatIds, fastTrack, heardObjections }),
     // beatIds is a fresh array per retry, so the memo keys on its contents.
-    [curriculum, cluster.id, vertical.id, seatId, tier, mode, drillIndex, fastTrack, beatIds?.join(',')]
+    [curriculum, cluster.id, vertical.id, seatId, tier, mode, drillIndex, fastTrack, beatIds?.join(','), heardObjections]
   );
   const { payload, rc } = setup;
   const scene = rc.arc;
@@ -79,6 +82,28 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   const [phase, setPhase] = useState<Phase>('brief');
   const [room, setRoom] = useState<RoomState>(setup.state);
+  // A refresh mid-meeting resumes at the same turn: every move stands, so replaying the picks rebuilds the room exactly.
+  const meetingKey = `${trajectory.id}:${tier}:${mode}:${drillIndex}:${fastTrack ? 'fast' : ''}:${beatIds?.join(',') ?? ''}`;
+  const played = useRef<number[]>([]);
+  useEffect(() => {
+    const saved = loadMeeting();
+    if (!saved || saved.key !== meetingKey || saved.moves.length === 0) return;
+    let rs = setup.state;
+    try {
+      for (const index of saved.moves) {
+        if (roomDone(rs)) break;
+        rs = chooseMove(rc, rs, index).state;
+      }
+    } catch {
+      saveMeeting(null);
+      return;
+    }
+    played.current = [...saved.moves];
+    setRoom(rs);
+    setPhase('room');
+    // Runs once, as the room opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [picked, setPicked] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<Outcome | null>(null);
   // "Catch the line": on an interrupt, the learner taps the risky sentence first. Not scored, so it never changes a grade.
@@ -119,6 +144,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       return;
     }
     const { state, outcome } = chooseMove(rc, room, picked);
+    played.current = [...played.current, picked];
+    saveMeeting({ key: meetingKey, moves: played.current });
     setRoom(state);
     setPicked(null);
     play(outcome.kind === 'elite' ? 'tick' : 'miss', soundOn);
@@ -127,6 +154,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   };
 
   const finish = () => {
+    saveMeeting(null);
     const result = gradeSession(rubric, room.sim, isBoss ? undefined : { firstPick: firstPickScore(room), walkedOut: room.walkedOut });
     const record: SessionRecord = {
       id: `s-${Date.now().toString(36)}`,
@@ -141,6 +169,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       createdAt: new Date().toISOString(),
       skillEvidence: room.sim.skillEvidence,
       hintsUsed: 0,
+      missedSkills: missedSkillIds(room.picks),
       ...(scene ? { misses: sessionMisses(room.picks), variant: scene.variant } : {})
     };
     const points = proofCount(record);
@@ -186,7 +215,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     // The brief carries only what is new for this drill: its objective, the signals to win and any new faces.
     // Static rules and the account story show once, on the learner's first room in this path, then fold away.
     const firstRoom = trajectory.sessions.length === 0;
-    const rules = isBoss ? 'No coaching. Zero red flags.' : `Every move stands. Pass at ${rubric.core_gate_pass_min}%.`;
+    const rules = isBoss ? 'No coaching. Zero red flags.' : `Every move stands. Win every signal, score ${rubric.core_gate_pass_min}%.`;
     const newPeople = scene ? newFaces(scene, tier, drillIndex) : [];
     return (
       <FocusScreen
@@ -296,7 +325,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         <button type="button" onClick={() => setLeaving(false)} className="btn-lit" autoFocus>
           Stay in the room
         </button>
-        <Link href="/path" className="btn-quiet w-full">
+        <Link href="/path" onClick={() => saveMeeting(null)} className="btn-quiet w-full">
           Leave without saving
         </Link>
       </div>
@@ -717,18 +746,29 @@ function Debrief({
             <button type="button" onClick={() => onRetry?.(missedBeats)} className="btn-lit">
               <Repeat className="h-5 w-5" aria-hidden="true" /> Retry the {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
             </button>
-          ) : (
+          ) : grade.passed ? (
             <>
               {upNext && <p className="t-small mb-1 text-center">Up next · {upNext.title}</p>}
               {/* A first pass goes to the path for the progress beat; a replay goes straight on. */}
               <Link href={firstPass ? beatHref(`/room/${tier}/drill-${drillIndex + 1}`) : (upNext?.href ?? '/path')} className="btn-lit">
-                {grade.passed ? 'Continue' : 'Back to my path'}
+                Continue
               </Link>
             </>
+          ) : (
+            // A miss is where a new seller quits, so the way back into the room is the one action (QA 2026-11-30, A-071).
+            <button type="button" onClick={onRetake} className="btn-lit">
+              <Repeat className="h-5 w-5" aria-hidden="true" /> Try again
+            </button>
           )}
-          <button type="button" onClick={onRetake} className="btn-quiet w-full">
-            {grade.passed ? 'Practice again' : canRetry ? 'Replay the whole capstone' : 'Try again'}
-          </button>
+          {grade.passed || canRetry ? (
+            <button type="button" onClick={onRetake} className="btn-quiet w-full">
+              {grade.passed ? 'Practice again' : 'Replay the whole capstone'}
+            </button>
+          ) : (
+            <Link href="/path" className="btn-quiet w-full">
+              Back to my path
+            </Link>
+          )}
         </div>
       }
     >

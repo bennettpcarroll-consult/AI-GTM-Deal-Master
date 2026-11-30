@@ -58,17 +58,23 @@ export function whereTaught(curriculum: Curriculum, skillId: string, path?: Skil
 
 /**
  * Mastery for one skill in one trajectory.
- * Certified: the boss fight of a pillar that teaches it was passed (zero red flags).
- * Proven: a drill that builds it was passed.
+ * Certified: proven, and a pillar that teaches it is complete.
+ * Proven: a drill that builds it was passed with the skill's own beat answered right first time (QA 2026-11-30, B-009).
+ *   A pass with that beat missed proves the other skills, not this one.
  * Practiced: attempted in a drill or boss fight, answered correctly in the diagnostic, or done as a rep.
  */
 export function skillMastery(curriculum: Curriculum, state: AppState, trajectory: Trajectory | undefined, skillId: string): Mastery {
   const places = whereTaught(curriculum, skillId, trajectory);
   if (trajectory) {
-    if (places.some(({ tier }) => trajectory.boss[String(tier)]?.passed)) return 4;
-    if (places.some(({ tier, drillIndex }) => trajectory.drills[drillKey(tier, curriculum.rubrics[tier].drills[drillIndex]?.id ?? '')]?.passed)) {
-      return 3;
-    }
+    const proven = places.some(({ tier, drillIndex }) => {
+      const drillId = curriculum.rubrics[tier].drills[drillIndex]?.id ?? '';
+      if (!trajectory.drills[drillKey(tier, drillId)]?.passed) return false;
+      const passes = trajectory.sessions.filter((session) => session.mode === 'drill' && session.tier === tier && session.drillId === drillId && session.passed);
+      // A pass recorded without its session (an old save) keeps the credit it had.
+      return passes.length === 0 || passes.some((session) => !(session.missedSkills ?? []).includes(skillId));
+    });
+    if (proven && places.some(({ tier }) => trajectory.boss[String(tier)]?.passed)) return 4;
+    if (proven) return 3;
     const attempted = trajectory.sessions.some((session) => {
       if (session.mode === 'boss') return pathTierSkillIds(curriculum, trajectory, session.tier).includes(skillId);
       const index = curriculum.rubrics[session.tier].drills.findIndex((drill) => drill.id === session.drillId);

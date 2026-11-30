@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Lock } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { FactLink } from '@/components/fact-link';
 import { FieldSignalCard } from '@/components/field-signal';
 import { Glyph, IconTile } from '@/components/glyph';
 import { LIST_ROW, ListGroup, Loading } from '@/components/ui';
 import { LAYER_STYLE } from '@/lib/brand';
+import { briefSectionOpen, unlockTierOf, type BriefSectionId } from '@/lib/brief';
 import { latestProof, loadCompetition, pickSeat, rivalsFor, seatById, seatsFor, type Player } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
@@ -37,6 +38,8 @@ export default function CompetitionPage() {
   const locked = !browse && trajectory?.seatId ? seatById(competition, trajectory.clusterId, trajectory.seatId) : undefined;
   const seat = locked ?? pickSeat(competition, clusterId, state.seats?.[clusterId]);
   const dealRival = locked && trajectory ? (curriculum.seatDeals[`${trajectory.clusterId}__${trajectory.verticalId}__${locked.id}`]?.rival ?? locked.rival) : undefined;
+  // On a company path the brief is the reward: counters, questions and where you win show here only once earned there.
+  const open = (id: BriefSectionId) => !locked || briefSectionOpen(trajectory, id, state.reviewer);
   const rivals = (seat ? rivalsFor(competition, clusterId, seat) : []).sort((a, b) => Number(b.rival.id === dealRival) - Number(a.rival.id === dealRival));
 
   return (
@@ -83,9 +86,13 @@ export default function CompetitionPage() {
             <p className="t-label text-profit-ink">Own the narrative</p>
             <p className="t-body mt-1">{seat.narrative}</p>
           </div>
-          <Disclosure label="Where you win and where they’ll hit you">
-            <Detail player={seat} winsLabel="You win" exposedLabel="They’ll hit you on" clusterId={clusterId} verticalId={trajectory?.verticalId} />
-          </Disclosure>
+          {open('win') ? (
+            <Disclosure label="Where you win and where they’ll hit you">
+              <Detail player={seat} winsLabel="You win" exposedLabel="They’ll hit you on" clusterId={clusterId} verticalId={trajectory?.verticalId} />
+            </Disclosure>
+          ) : (
+            <Locked label="Where you win" id="win" />
+          )}
         </section>
       )}
 
@@ -104,14 +111,22 @@ export default function CompetitionPage() {
                 <ChevronDown className="h-4 w-4 shrink-0 text-slate transition group-open:rotate-180" aria-hidden="true" />
               </summary>
               <div className="flex flex-col gap-3 px-4 pb-4">
-                <div className="rounded-tile bg-profit-soft p-3">
-                  <p className="t-label text-profit-ink">Your counter</p>
-                  <p className="t-body mt-1">{counter}</p>
-                </div>
-                <div className="rounded-tile bg-deep p-3">
-                  <p className="t-label">Ask</p>
-                  <p className="t-body mt-1">“{rival.ask}”</p>
-                </div>
+                {open('rivals') ? (
+                  <div className="rounded-tile bg-profit-soft p-3">
+                    <p className="t-label text-profit-ink">Your counter</p>
+                    <p className="t-body mt-1">{counter}</p>
+                  </div>
+                ) : (
+                  <Locked label="Your counter" id="rivals" />
+                )}
+                {open('questions') ? (
+                  <div className="rounded-tile bg-deep p-3">
+                    <p className="t-label">Ask</p>
+                    <p className="t-body mt-1">“{rival.ask}”</p>
+                  </div>
+                ) : (
+                  <Locked label="Ask" id="questions" />
+                )}
                 <Detail player={rival} winsLabel="They win" exposedLabel="They’re exposed" clusterId={clusterId} verticalId={trajectory?.verticalId} />
               </div>
             </details>
@@ -120,6 +135,17 @@ export default function CompetitionPage() {
       )}
 
     </AppShell>
+  );
+}
+
+/** A brief reward not yet earned: dashed, with the pillar that unlocks it. */
+function Locked({ label, id }: { label: string; id: BriefSectionId }) {
+  return (
+    <p className="flex items-center gap-2 rounded-tile border border-dashed border-rule-strong p-3 text-slate">
+      <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span className="t-label">{label}</span>
+      <span className="t-small ml-auto">Unlocks after Pillar 0{unlockTierOf(id)}</span>
+    </p>
   );
 }
 

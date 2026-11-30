@@ -18,9 +18,9 @@
   "pricing_unit": {
     "model": "Pure consumption",
     "units": [
-      "Credits",
-      "DBUs",
-      "Storage and query volume"
+      "Compute credits",
+      "Storage",
+      "Query and read volume"
     ],
     "summary": "Revenue scales with the data the customer touches, so usage forecasts decide whether the deal looks healthy."
   },

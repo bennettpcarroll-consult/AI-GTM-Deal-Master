@@ -19,6 +19,8 @@ export interface SessionRecord {
   hintsUsed?: number;
   /** Authored scenes only: beats not answered with the elite move first time. */
   misses?: SessionMiss[];
+  /** Skills missed on their own beat in this meeting. A pass proves only the rest. Missing on sessions saved before 2026-11-30. */
+  missedSkills?: string[];
   /** Authored capstones only: the full capstone, the fast track or a targeted retry. */
   variant?: 'full' | 'fast' | 'retry';
 }

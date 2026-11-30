@@ -20,6 +20,37 @@ export function loadAppState(): AppState {
   }
 }
 
+/**
+ * The meeting in progress: which room, and the move picked at each step. It lives in sessionStorage, so a refresh
+ * resumes the same turn in the same tab (QA 2026-11-30, A-048), and closing the tab forgets it.
+ */
+const MEETING_KEY = 'deal-master:meeting';
+export interface SavedMeeting {
+  key: string;
+  moves: number[];
+}
+
+export function loadMeeting(): SavedMeeting | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const parsed: unknown = JSON.parse(window.sessionStorage.getItem(MEETING_KEY) ?? 'null');
+    const meeting = parsed as SavedMeeting | null;
+    return meeting && typeof meeting.key === 'string' && Array.isArray(meeting.moves) && meeting.moves.every((move) => Number.isInteger(move)) ? meeting : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveMeeting(meeting: SavedMeeting | null): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (meeting) window.sessionStorage.setItem(MEETING_KEY, JSON.stringify(meeting));
+    else window.sessionStorage.removeItem(MEETING_KEY);
+  } catch {
+    // Private mode or storage blocked: a refresh starts the meeting again, as before.
+  }
+}
+
 export function saveAppState(state: AppState): void {
   if (typeof window === 'undefined') return;
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));

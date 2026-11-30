@@ -48,6 +48,13 @@ jobs:
         continue-on-error: true
         run: pnpm seats:audit
 
+      # QA probe: lines that recur across a path's drills (docs/qa-method.md). The ratchet in
+      # tests/rubric/qa-ratchet.json fails the rubric step if these numbers grow.
+      - name: QA probe
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: pnpm -s qa:probe --top 10 | tee -a "$GITHUB_STEP_SUMMARY"
+
       # BMAD learnings: turn this run into a structured entry that the BMAD
       # agents (bmad-retrospective, bmad-code-review, bmad-agent-dev) read
       # before the next change. See AGENTS.md, "BMAD and CI learnings".

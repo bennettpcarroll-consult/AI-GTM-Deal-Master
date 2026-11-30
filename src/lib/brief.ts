@@ -47,10 +47,7 @@ export function briefFor(curriculum: Curriculum, trajectory: Trajectory, competi
   const rivalId = curriculum.seatDeals[`${trajectory.clusterId}__${trajectory.verticalId}__${seat.id}`]?.rival ?? seat.rival;
   const rival = playerById(competition, trajectory.clusterId, rivalId);
   const rivals = rivalsFor(competition, trajectory.clusterId, seat).sort((a, b) => Number(b.rival.id === rivalId) - Number(a.rival.id === rivalId));
-  const sections = BRIEF_SECTIONS.map((section) => ({
-    ...section,
-    unlocked: reviewer || section.unlockTier === 0 || trajectory.boss[String(section.unlockTier)]?.passed === true
-  }));
+  const sections = BRIEF_SECTIONS.map((section) => ({ ...section, unlocked: briefSectionOpen(trajectory, section.id, reviewer) }));
   return {
     seat,
     sections,
@@ -61,6 +58,21 @@ export function briefFor(curriculum: Curriculum, trajectory: Trajectory, competi
     facts: seat.facts,
     proof: latestProofs(trajectory.clusterId, seat, trajectory.verticalId, 3)
   };
+}
+
+/**
+ * Whether a brief section is earned on this path. Competition reads the same rule, so it never shows a counter or a
+ * question before the brief unlocks it (QA 2026-11-30, A-059, B-011). A path without a company has no brief to earn.
+ */
+export function briefSectionOpen(trajectory: Trajectory | undefined, id: BriefSectionId, reviewer = false): boolean {
+  if (!trajectory?.seatId || reviewer) return true;
+  const section = BRIEF_SECTIONS.find((candidate) => candidate.id === id)!;
+  return section.unlockTier === 0 || trajectory.boss[String(section.unlockTier)]?.passed === true;
+}
+
+/** The pillar that unlocks a section, for a locked row's label. */
+export function unlockTierOf(id: BriefSectionId): number {
+  return BRIEF_SECTIONS.find((section) => section.id === id)!.unlockTier;
 }
 
 /** The section a finished pillar just unlocked, for the recap's "Brief +1" line. */

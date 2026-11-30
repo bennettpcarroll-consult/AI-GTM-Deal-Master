@@ -10,6 +10,8 @@ Real, dated, cited customer proof from public announcements. One registry, `curr
 
 Never inside the deal room, and never quizzed.
 
+On a company path (the learner sells for a company), every card is that company's own proof: the briefing shows its two best, the drills take the rest in order, and a drill with none left shows no card. A rival's win on the seller's own card reads as theirs to quote (QA round 1, 2026-11-30); rivals' proof shows on their Competition rows instead. Thin seats need more cards before their paths feel complete: Azure, Sierra and Harvey have none; NVIDIA 2; Cohere, CoreWeave and Palantir 3; Mistral and Braintrust 4.
+
 ## Matching
 
 `planForPath` walks the path in order. Each drill takes the best unused card for its layer: same vertical first (unless that card's vendor already has 4 drill cards on the path), then the vendor shown least so far, then proof on the drill's skills, then a new customer, then the newest.

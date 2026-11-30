@@ -7,7 +7,9 @@
   "archetypal_vendors": [
     "Factory AI",
     "Cognition (Devin)",
-    "Wonderful"
+    "Wonderful",
+    "Sierra",
+    "Harvey"
   ],
   "card_vendors": [
     "Cognition",
@@ -15,11 +17,11 @@
     "Wonderful"
   ],
   "pricing_unit": {
-    "model": "Outcome-based pricing per resolution, with action credits or flex credits",
+    "model": "Pricing tied to the work done: per resolution, per conversation or per agent compute unit",
     "units": [
-      "Resolutions",
-      "Agent credit units",
-      "Flex credits"
+      "Resolutions or conversations",
+      "Agent compute units",
+      "Seats"
     ],
     "summary": "The buyer pays for completed work, so variable spend follows volume and the seller must cap it with a commitment."
   },
@@ -28,7 +30,7 @@
     "Pilot fatigue after repeated automation failures"
   ],
   "cluster_objections": [
-    "What happens to our per-resolution bill during peak traffic, and how do you guarantee the agent won't hallucinate a discount?",
+    "What happens to our bill during peak traffic, and how do you guarantee the agent won't hallucinate a discount?",
     "We have been burned by three automation pilots. Why is this one different?"
   ],
   "marquee_lineage": [
@@ -58,11 +60,11 @@
       },
       {
         "title": "What the customer pays for",
-        "body": "Outcome-based pricing per resolution, with action credits or flex credits."
+        "body": "Pricing tied to the work done: per resolution, per conversation or per agent compute unit."
       },
       {
         "title": "How the money works",
-        "body": "Pricing per outcome means the vendor carries the accuracy risk, so the metric must be agreed up front."
+        "body": "When the price follows outcomes, the vendor carries the accuracy risk, so the metric must be agreed up front."
       },
       {
         "title": "What threatens the deal",
@@ -73,12 +75,12 @@
       {
         "prompt": "What does a vertical agent buyer pay for?",
         "options": [
-          "Outcomes per resolution",
+          "The work the agent completes",
           "Reserved capacity",
-          "Developer seats"
+          "Developer seats only"
         ],
         "answer": 0,
-        "why": "The price follows each resolved outcome."
+        "why": "Price follows the work done: resolutions, conversations or compute units."
       },
       {
         "prompt": "Who carries accuracy risk in outcome pricing?",

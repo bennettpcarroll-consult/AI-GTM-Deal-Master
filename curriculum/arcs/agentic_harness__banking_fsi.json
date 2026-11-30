@@ -66,7 +66,7 @@
         {
          "kind": "trap",
          "failure": "early_pitch",
-         "text": "I know you're on LangChain, so the quickest win is swapping in our SDK. It takes about an afternoon.",
+         "text": "I know you're on an open-source framework, so the quickest win is swapping in our SDK. It takes about an afternoon.",
          "reply": "We're not here to swap SDKs."
         }
        ],

@@ -21,13 +21,13 @@
         "buyer_line": "We think our process is pretty good already.",
         "off_move": "Our platform covers that end to end. Let me show you the three features our customers use most every day.",
         "replies": {
-          "elite": "That is not how we have looked at it. Show me the number.",
+          "elite": "That is not how we have looked at it. What is that based on?",
           "weak": "We read the same analyst reports. Tell me something about us I do not already know.",
           "trap": "Three features is still a pitch. I do not know why we should change anything."
         }
       },
       "heard": {
-        "elite": "That is a number about us I did not have.",
+        "elite": "Something about us I did not have.",
         "weak": "Industry trends. I have read those already.",
         "trap": "A feature tour. They have not learned our problem."
       },

@@ -20,7 +20,7 @@
     "units": [
       "Seats",
       "Trace units",
-      "Compute units (LCUs and LSUs)"
+      "Deployment compute"
     ],
     "summary": "Land with developer seats, then expand into hybrid deployments as trace volume and governance needs grow."
   },

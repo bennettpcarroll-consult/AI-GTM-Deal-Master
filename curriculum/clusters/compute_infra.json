@@ -6,6 +6,7 @@
   "stack_order": 1,
   "archetypal_vendors": [
     "AWS Bedrock and Trainium",
+    "Microsoft Azure",
     "Google Vertex AI",
     "CoreWeave",
     "NVIDIA"
@@ -18,7 +19,7 @@
   "pricing_unit": {
     "model": "Multi-year capacity commitments",
     "units": [
-      "EDP and committed-use dollars",
+      "Committed spend",
       "GPU hours",
       "Tokens served"
     ],

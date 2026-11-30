@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BRIEF_SECTIONS, briefFor, sectionUnlockedBy } from '../../src/lib/brief';
-import { loadCompetition, seatsFor, seatVendor } from '../../src/lib/competition';
+import { loadCompetition, seatsFor, seatVendor, seatVerticals } from '../../src/lib/competition';
 import { trajectoryId } from '../../src/lib/composer';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
@@ -24,7 +24,9 @@ describe('company path: onboarding and store', () => {
   it('asks category, then company, then industry, and starts the path as that company', () => {
     const start = read('app/start/page.tsx');
     expect(start).toMatch(/STEPS: Step\[\] = \['cluster', 'seat', 'vertical'\]/);
-    expect(start).toContain('placementCreditKeys(curriculum), undefined, seatId)');
+    // QA 2026-11-30 (B-010): a new path starts clean. Placement credit made a new company path open with Drill 1 ticked.
+    expect(start).toContain('addOrActivateTrajectory(current, clusterId, verticalId, [], undefined, seatId)');
+    expect(start).not.toContain('placementCreditKeys');
     expect(start).toContain('Main rival');
   });
 
@@ -126,14 +128,22 @@ describe('company path: field signals and Competition follow the company', () =>
     }
   });
 
-  it('shows the company’s own proof on drills without breaking the no-repeat plan', () => {
-    const vendor = seatVendor('foundation_models', 'anthropic', competition)!;
-    const plan = planForPath(signals, curriculum, { clusterId: 'foundation_models', verticalId: 'insurance', seatVendor: vendor });
-    const cards = Object.values(plan.drills).filter(Boolean);
-    const ids = [...plan.briefing, ...cards].map((signal) => signal!.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(cards.some((signal) => signal!.vendor === vendor)).toBe(true);
-    expect(cards.filter((signal) => signal!.vendor === vendor).length).toBeLessThanOrEqual(4);
+  it('shows only the company’s own proof on every company path, never a rival’s, and never repeats a card', () => {
+    // QA 2026-11-30 (A-010 to A-015, B-008): rival wins on a seller's own field-signal and briefing cards read as theirs
+    // to quote. Every seat in every industry it can play: the briefing and all twelve drill cards are its own, or hidden.
+    for (const clusterId of CLUSTER_IDS) {
+      for (const seat of seatsFor(competition, clusterId)) {
+        const vendor = seatVendor(clusterId, seat.id, competition);
+        for (const verticalId of seatVerticals(seat)) {
+          const plan = planForPath(signals, curriculum, { clusterId, verticalId, seatVendor: vendor });
+          const cards = [...plan.briefing, ...Object.values(plan.drills).filter(Boolean)];
+          const where = `${seat.name} x ${verticalId}`;
+          for (const card of cards) expect(card!.vendor, `${where}: "${card!.headline}"`).toBe(vendor);
+          const ids = cards.map((card) => card!.id);
+          expect(new Set(ids).size, `${where}: a card repeats`).toBe(ids.length);
+        }
+      }
+    }
   });
 
   it('locks Competition to the path’s company and puts the deal’s rival first', () => {

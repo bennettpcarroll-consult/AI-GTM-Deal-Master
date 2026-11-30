@@ -113,8 +113,8 @@ describe('mastery, reps and engagement', () => {
     expect(skillMastery(curriculum, withDiagnostic, trajectory, 'metrics')).toBe(2);
   });
 
-  it('marks a skill proven after a passed drill and certified after a passed boss fight', () => {
-    const record = (mode: 'drill' | 'boss', drillId: string | null): SessionRecord => ({
+  it('marks a skill proven after a passed drill, and certified once proven in a completed pillar', () => {
+    const record = (mode: 'drill' | 'boss', drillId: string | null, missedSkills?: string[]): SessionRecord => ({
       id: `s-${mode}`,
       tier: 1,
       mode,
@@ -124,12 +124,26 @@ describe('mastery, reps and engagement', () => {
       autoFailIds: [],
       bindings: {} as SessionRecord['bindings'],
       transcript: [],
-      createdAt: '2026-11-25T00:00:00Z'
+      createdAt: '2026-11-25T00:00:00Z',
+      ...(missedSkills ? { missedSkills } : {})
     });
     const afterDrill = recordSession(base, trajectory.id, record('drill', 'd1'));
     expect(skillMastery(curriculum, afterDrill, afterDrill.trajectories[0], 'metrics')).toBe(3);
     const afterBoss = recordSession(afterDrill, trajectory.id, record('boss', null));
-    expect(skillMastery(curriculum, afterBoss, afterBoss.trajectories[0], 'champion')).toBe(4);
+    expect(skillMastery(curriculum, afterBoss, afterBoss.trajectories[0], 'metrics')).toBe(4);
+    // Certified needs proof first: a completed pillar alone never certifies a skill the learner has not proven.
+    expect(skillMastery(curriculum, afterBoss, afterBoss.trajectories[0], 'champion')).toBeLessThan(4);
+  });
+
+  it('never proves a skill whose own beat was missed, even when the drill passed (QA 2026-11-30, B-009)', () => {
+    const missed: SessionRecord = {
+      id: 's-missed', tier: 1, mode: 'drill', drillId: 'd1', score: 88, passed: true, autoFailIds: [],
+      bindings: {} as SessionRecord['bindings'], transcript: [], createdAt: '2026-11-30T00:00:00Z', missedSkills: ['metrics']
+    };
+    const state = recordSession(base, trajectory.id, missed);
+    expect(skillMastery(curriculum, state, state.trajectories[0], 'metrics')).toBe(2);
+    const completed = { ...state, trajectories: state.trajectories.map((t) => ({ ...t, boss: { '1': { passed: true, bestScore: 90 } } })) };
+    expect(skillMastery(curriculum, completed, completed.trajectories[0], 'metrics')).toBe(2);
   });
 
   it('builds reps with exactly one strong reply, in a stable order', () => {

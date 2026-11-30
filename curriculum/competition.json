@@ -146,6 +146,10 @@
           "Mistral",
           "Le Chat"
         ],
+        "never": [
+          "your token price",
+          "deleted after processing"
+        ],
         "vendor": "Mistral AI",
         "usp": "European frontier lab: open and commercial models you can run on your own servers.",
         "wins": "EU banks, public sector and industrials that need sovereignty and self-hosted deployment.",
@@ -181,6 +185,10 @@
           "Cohere",
           "North",
           "Command"
+        ],
+        "never": [
+          "your token price",
+          "deleted after processing"
         ],
         "vendor": "Cohere",
         "usp": "Private-deployment specialist: North agents and Command models inside the customer's walls.",
@@ -386,6 +394,9 @@
           "NIM",
           "DGX"
         ],
+        "never": [
+          "second provider"
+        ],
         "vendor": "NVIDIA",
         "usp": "The CUDA standard, plus AI Enterprise software and NIM microservices on any cloud.",
         "wins": "On-prem AI factories, sovereign builds and buyers standardising software across clouds.",
@@ -455,7 +466,8 @@
         "products": [
           "Unity Catalog",
           "Agent Bricks",
-          "Databricks"
+          "Databricks",
+          "DBU"
         ],
         "vendor": "Databricks",
         "usp": "The lakehouse for data and AI: open formats, Unity Catalog and Agent Bricks.",
@@ -725,6 +737,10 @@
           "Devin",
           "Windsurf"
         ],
+        "never": [
+          "per resolution",
+          "per-resolution"
+        ],
         "vendor": "Cognition",
         "usp": "Devin, the autonomous engineer, plus the Windsurf IDE for hands-on coding.",
         "wins": "Large migrations, modernisation backlogs and banks delegating whole tickets to an agent.",
@@ -757,6 +773,10 @@
         "products": [
           "Droids"
         ],
+        "never": [
+          "per resolution",
+          "per-resolution"
+        ],
         "vendor": "Factory AI",
         "usp": "Droids in any IDE, CLI or CI, on any model, deployed your way.",
         "wins": "Enterprises needing model choice, deployment flexibility and agents across the development lifecycle.",
@@ -788,6 +808,10 @@
         "rival": "sierra",
         "products": [
           "Wonderful"
+        ],
+        "never": [
+          "per resolution",
+          "per-resolution"
         ],
         "vendor": "Wonderful",
         "usp": "Customer-facing agents deployed with embedded local teams, in the customer's language.",
@@ -859,9 +883,16 @@
         "tagline": "Legal AI built with lawyers",
         "value": "Partner-grade research, drafting and review on the firm's own matters.",
         "rival": "legal_incumbents",
+        "verticals": [
+          "law_firms"
+        ],
         "products": [
           "Harvey",
           "Vault"
+        ],
+        "never": [
+          "per resolution",
+          "per-resolution"
         ],
         "vendor": "Harvey",
         "usp": "Legal AI for research, drafting and review, built with elite law firms.",

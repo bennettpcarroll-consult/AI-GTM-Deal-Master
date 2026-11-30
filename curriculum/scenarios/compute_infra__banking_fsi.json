@@ -62,7 +62,7 @@
       "reason": "No critical risk workload moves to a provider without an exit plan tested end to end."
     },
     "signature_objections": [
-      "Our primary cloud already gives us GPUs inside the commit. Why pay a second provider?",
+      "Our primary cloud already gives us GPUs inside the commit. Why sign a separate GPU deal?",
       "If your region runs out of capacity in March, what happens to our stress-test submission?",
       "Regulators expect an exit plan for critical workloads. How would we leave you in ninety days?"
     ],

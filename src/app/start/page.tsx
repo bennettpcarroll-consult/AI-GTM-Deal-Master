@@ -6,12 +6,11 @@ import { ArrowRight, Check } from 'lucide-react';
 import { Glyph, IconTile } from '@/components/glyph';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { LAYER_STYLE } from '@/lib/brand';
-import { loadCompetition, playerById, seatsFor } from '@/lib/competition';
-import { loadCurriculum } from '@/lib/curriculum/load';
-import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
+import { companiesLine, loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
+import { loadCurriculum, scenarioFor } from '@/lib/curriculum/load';
+import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
 import { addOrActivateTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
-import { placementCreditKeys } from '@/lib/views';
 
 type Step = 'cluster' | 'seat' | 'vertical';
 const STEPS: Step[] = ['cluster', 'seat', 'vertical'];
@@ -40,6 +39,8 @@ export default function StartPage() {
   // The rival this deal is played against: the company's deal for the picked industry, else its usual rival.
   const rivalId = (clusterId && verticalId && seatId ? curriculum.seatDeals[`${clusterId}__${verticalId}__${seatId}`]?.rival : undefined) ?? seat?.rival;
   const rival = clusterId ? playerById(competition, clusterId, rivalId) : undefined;
+  // Industries where the company's own deal is written: objections, lines and traps all theirs.
+  const tailored = (id: VerticalId) => Boolean(clusterId && seatId && curriculum.seatDeals[`${clusterId}__${id}__${seatId}`]);
   const layer = clusterId ? (LAYER_STYLE[curriculum.clusters[clusterId].stack_order] ?? LAYER_STYLE[1]!) : LAYER_STYLE[1]!;
 
   // One tap on steps 1 and 2: the pick shows its tick for a beat, then the next step slides in. No Continue button.
@@ -50,12 +51,15 @@ export default function StartPage() {
   };
   const pickSeat = (id: string) => {
     setSeatId(id);
+    // A company that sells into one industry only (Harvey: law firms) arrives with it picked.
+    const only = seatVerticals(seats.find((player) => player.id === id));
+    setVerticalId(only.length === 1 ? only[0]! : null);
     window.setTimeout(() => setStep('vertical'), 260);
   };
 
   const finish = () => {
     if (!clusterId || !seatId || !verticalId) return;
-    update((current) => addOrActivateTrajectory(current, clusterId, verticalId, placementCreditKeys(curriculum), undefined, seatId));
+    update((current) => addOrActivateTrajectory(current, clusterId, verticalId, [], undefined, seatId));
     router.push('/path');
   };
 
@@ -81,6 +85,8 @@ export default function StartPage() {
       {/* The bar already says which step this is, so there is no "Step 1 of 2" line above the title. */}
       <div key={step} className="flex animate-rise flex-col gap-3 pt-8">
         <h1 className="t-title">{TITLES[step]}</h1>
+        {/* QA 2026-11-30 (A-001, B-016): the value of the pick lands before the pick, in one line. */}
+        {step === 'seat' && <p className="t-lede">Sets your rival, your pitch and your interview brief.</p>}
       </div>
 
       {step === 'vertical' && seat && (
@@ -90,6 +96,8 @@ export default function StartPage() {
           </span>
           <p className="t-item">{seat.value}</p>
           {rival && <span className="t-small">Main rival: {rival.name}</span>}
+          {/* QA 2026-11-30 (A-003, B-021): an industry not yet written for this company plays the layer's shared deal, and says so. */}
+          {verticalId && clusterId && !tailored(verticalId) && <span className="t-small">Shared {curriculum.clusters[clusterId].display_name} deal</span>}
         </div>
       )}
 
@@ -107,7 +115,7 @@ export default function StartPage() {
                   </IconTile>
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="t-item">{item.display_name}</span>
-                    <span className="t-small truncate">{item.card_vendors.join(' · ')}</span>
+                    <span className="t-small truncate">{companiesLine(seatsFor(competition, id).map((player) => player.name))}</span>
                   </span>
                   <Tick pressed={pressed} />
                 </button>
@@ -135,7 +143,7 @@ export default function StartPage() {
         </div>
       ) : (
         <div className="mt-6 flex flex-col gap-3" role="group" aria-label="Industries">
-          {VERTICAL_IDS.map((id) => {
+          {seatVerticals(seat).map((id) => {
             const item = curriculum.verticals[id];
             const pressed = verticalId === id;
             return (
@@ -148,12 +156,12 @@ export default function StartPage() {
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex items-center gap-2">
                       <span className="t-item">{item.short_name}</span>
-                      {/* Industries where the company's own deal is written: objections, lines and traps all theirs. */}
-                      {clusterId && seatId && curriculum.seatDeals[`${clusterId}__${id}__${seatId}`] && (
+                      {tailored(id) && (
                         <span className="t-chip rounded-full bg-profit-soft px-2 py-0.5 text-profit-ink">Tailored</span>
                       )}
                     </span>
-                    <span className="t-small">{item.veto_holder.role} holds the veto</span>
+                    {/* The veto holder of this layer's deal in the industry, who really sits in the room (QA 2026-11-30, A-004, A-005). */}
+                    <span className="t-small">{clusterId ? scenarioFor(curriculum, clusterId, id).deal.veto_holder.role : item.veto_holder.role} holds the veto</span>
                   </span>
                   <Tick pressed={pressed} />
                 </button>

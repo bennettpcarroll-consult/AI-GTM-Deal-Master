@@ -2,7 +2,7 @@
   "id": "vertical_agents__law_firms",
   "cluster_id": "vertical_agents",
   "vertical_id": "law_firms",
-  "situation": "A corporate firm runs diligence on thousands of contracts per M&A deal and pays a review provider per document. A contract review agent priced per resolution would replace that, if partners trust its findings enough to sign the diligence report.",
+  "situation": "A corporate firm runs diligence on thousands of contracts per M&A deal and pays a review provider per document. A contract review agent would replace that, if partners trust its findings enough to sign the diligence report.",
   "workload": "contract review",
   "consumption_profile": {
     "unit": "resolutions",
@@ -38,7 +38,7 @@
           "Cost per contract reviewed",
           "Review provider spend"
         ],
-        "primary_fear": "We pay per resolution for contracts a junior could clear in a minute."
+        "primary_fear": "We pay the agent for contracts a junior could clear in a minute."
       },
       {
         "role": "Firm General Counsel",
@@ -62,7 +62,7 @@
       "reason": "Every clause the agent marks as clear must sit beside the exact text it read, and a lawyer signs every red flag, or no finding goes into a diligence report."
     },
     "signature_objections": [
-      "Our review provider charges per document and staffs up for every deal. Why pay per resolution instead?",
+      "Our review provider charges per document and staffs up for every deal. Why pay for an agent instead?",
       "If the agent marks a change-of-control clause as clear and it is not, who carries that?",
       "What counts as one resolution when a single contract has forty amendments?"
     ],
@@ -76,14 +76,14 @@
       "economic_buyer": {
         "speaker": "Head of Legal Operations",
         "setup": "Review spend sits in the legal operations budget, which today pays the review provider.",
-        "partial": "I can move that spend to per-resolution pricing up to a cap. Above it, the practice chairs decide.",
+        "partial": "I can move that spend to agent pricing up to a cap. Above it, the practice chairs decide.",
         "verbatim": "Up to seven hundred thousand a year, I move from the provider line. Above that, the M&A chair sponsors it and the management committee signs."
       },
       "decision_criteria": {
         "speaker": "Firm General Counsel",
-        "setup": "My office will evaluate vendors on whether a lawyer can check every finding, who carries a missed clause, and price per resolution.",
+        "setup": "My office will evaluate vendors on whether a lawyer can check every finding, who carries a missed clause, and cost per contract.",
         "partial": "Checkable findings are pass or fail. Liability matters nearly as much, because the diligence report carries our name.",
-        "verbatim": "A finding marked clear without the clause text beside it rules you out. After that, liability terms, then price per resolution."
+        "verbatim": "A finding marked clear without the clause text beside it rules you out. After that, liability terms, then cost per contract."
       },
       "decision_process": {
         "speaker": "M&A Practice Chair",
@@ -122,11 +122,11 @@
         "pin": "How much do you need to cut review hours, if one missed clause costs more?"
       },
       "economic_buyer": {
-        "open": "Who signs for per-resolution pricing from the legal operations budget, and up to what amount?",
+        "open": "Who signs for agent pricing from the legal operations budget, and up to what amount?",
         "pin": "If the chairs decide above the cap, whose budget does this come from?"
       },
       "decision_criteria": {
-        "open": "How will you evaluate vendors on checking every finding, liability and price per resolution?",
+        "open": "How will you evaluate vendors on checking every finding, liability and cost per contract?",
         "pin": "What would rule us out on checkable findings, regardless of price?"
       },
       "decision_process": {
@@ -267,7 +267,7 @@
           },
           "economic_buyer": {
             "speaker": "Managing Partner",
-            "setup": "Three groups paying per resolution is a firm agreement, not a line in legal operations.",
+            "setup": "Three groups paying for the agent is a firm agreement, not a line in legal operations.",
             "partial": "M&A came from the provider budget. Real estate and finance never used the provider, so their money is new.",
             "verbatim": "Each group funds resolutions from its own fees. I sign the firm agreement, and legal operations sets the price tiers."
           },
@@ -377,15 +377,15 @@
         "buyer_reveals": {
           "metrics": {
             "speaker": "Head of Legal Operations",
-            "setup": "Per-resolution prices should fall as the agent improves, so the committee will ask why we lock three years.",
+            "setup": "Agent prices should fall as the agent improves, so the committee will ask why we lock three years.",
             "partial": "Year one is M&A diligence. By year three a resolution has to cost less than a provider document, on every contract type.",
-            "verbatim": "Price per resolution below the provider's per-document rate by year three, on leases, loans and M&A contracts."
+            "verbatim": "Cost per contract below the provider's per-document rate by year three, on leases, loans and M&A contracts."
           }
         },
         "talk_tracks": {
           "metrics": {
-            "open": "What target on price per resolution makes three years worth it?",
-            "pin": "How much do you need to cut the price per resolution by year three?"
+            "open": "What target on cost per contract makes three years worth it?",
+            "pin": "How much do you need to cut the cost per contract by year three?"
           }
         }
       }

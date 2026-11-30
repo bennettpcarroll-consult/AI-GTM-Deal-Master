@@ -62,7 +62,7 @@
       "reason": "Every EU customer's requests run only in EU regions, provably, or those customers lose the AI features."
     },
     "signature_objections": [
-      "Our cloud commit already includes GPUs. Why add a second provider?",
+      "Our cloud commit already includes GPUs. Why add a separate GPU contract?",
       "Usage peaks on US weekday mornings. Why pay for capacity at night?",
       "Our EU customers contracted for EU processing. Can you prove where each request ran?"
     ],

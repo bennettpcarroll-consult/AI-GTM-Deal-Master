@@ -99,18 +99,23 @@ export function matchSignals(signals: FieldSignal[], query: SignalQuery): FieldS
 }
 
 /**
- * Proof for the market briefing: up to two from this layer and vertical, else the layer's newest. With a company
- * seat, that company's own customer proof leads (this vertical first, then its newest anywhere in the layer).
+ * The proof a path may show. On a company path that is the company's own customer proof only: a rival's win on the
+ * seller's own card reads as theirs to quote (QA 2026-11-30, A-010 to A-015, B-008). Rivals' proof stays on their
+ * Competition rows, where it is labelled as theirs. With no own proof, the card is hidden rather than filled by a rival.
+ */
+export function pathPool(signals: FieldSignal[], clusterId: ClusterId, seatVendor?: string): FieldSignal[] {
+  return signals.filter((signal) => signal.cluster === clusterId && (!seatVendor || signal.vendor === seatVendor));
+}
+
+/**
+ * Proof for the market briefing: up to two from this layer and vertical, else the layer's newest. On a company path,
+ * only that company's own proof: this vertical first, then its newest anywhere in the layer.
  */
 export function briefingSignals(signals: FieldSignal[], clusterId: ClusterId, verticalId: VerticalId, seatVendor?: string): FieldSignal[] {
-  const here = signals.filter((signal) => signal.cluster === clusterId && signal.vertical === verticalId).sort(newestFirst);
-  const base = here.length > 0 ? here.slice(0, 2) : signals.filter((signal) => signal.cluster === clusterId).sort(newestFirst).slice(0, 1);
-  if (!seatVendor) return base;
-  const own = signals
-    .filter((signal) => signal.cluster === clusterId && signal.vendor === seatVendor)
-    .sort((a, b) => Number(b.vertical === verticalId) - Number(a.vertical === verticalId) || newestFirst(a, b))[0];
-  if (!own) return base;
-  return [own, ...base.filter((signal) => signal.id !== own.id)].slice(0, 2);
+  const pool = pathPool(signals, clusterId, seatVendor);
+  if (seatVendor) return [...pool].sort((a, b) => Number(b.vertical === verticalId) - Number(a.vertical === verticalId) || newestFirst(a, b)).slice(0, 2);
+  const here = pool.filter((signal) => signal.vertical === verticalId).sort(newestFirst);
+  return here.length > 0 ? here.slice(0, 2) : [...pool].sort(newestFirst).slice(0, 1);
 }
 
 export interface PathDrill {
@@ -158,23 +163,22 @@ export function pathSignals(signals: FieldSignal[], query: { clusterId: ClusterI
   };
   briefing.forEach(see);
 
-  const layer = signals.filter((signal) => signal.cluster === query.clusterId);
+  const layer = pathPool(signals, query.clusterId, query.seatVendor);
+  // One company's own proof has no rivals to rotate with, so the vendor cap only applies on a path without a company.
+  const cap = query.seatVendor ? Number.POSITIVE_INFINITY : VENDOR_CAP;
   const drills: Record<string, FieldSignal | undefined> = {};
   for (const drill of query.drills) {
     const skills = new Set(drill.skills);
     // A vendor that already fills a third of the drills loses its same-vertical priority, so one
     // or two vendors cannot crowd out the layer's other partners.
     const sameVertical = (signal: FieldSignal) =>
-      Number(signal.vertical === query.verticalId && (vendorsSeen.get(signal.vendor) ?? 0) < VENDOR_CAP);
+      Number(signal.vertical === query.verticalId && (vendorsSeen.get(signal.vendor) ?? 0) < cap);
     const sharesSkill = (signal: FieldSignal) => Number(signal.skills.some((skill) => skills.has(skill)));
-    // The learner's own company leads, up to the same cap, so its proof shows first and rivals' wins still rotate in.
-    const own = (signal: FieldSignal) => Number(Boolean(query.seatVendor) && signal.vendor === query.seatVendor && (vendorsSeen.get(signal.vendor) ?? 0) < VENDOR_CAP);
     // Stay in the learner's vertical, rotate vendors, then prefer proof on this drill's skills.
     const pick = layer
       .filter((signal) => !used.has(signal.id))
       .sort(
         (a, b) =>
-          own(b) - own(a) ||
           sameVertical(b) - sameVertical(a) ||
           (vendorsSeen.get(a.vendor) ?? 0) - (vendorsSeen.get(b.vendor) ?? 0) ||
           sharesSkill(b) - sharesSkill(a) ||
