@@ -33,7 +33,7 @@ export default function FrontDoor() {
             <span className="text-brand">in the AI era.</span>
           </h1>
           <p className="t-lede max-w-[30ch] font-semibold text-ink">
-            The deal moved to AI. Most sellers didn’t.
+            Enterprise selling has changed.
           </p>
         </div>
 
