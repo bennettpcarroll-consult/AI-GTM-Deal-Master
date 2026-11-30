@@ -115,7 +115,7 @@ export function IconTile({
   color: string;
   size?: 'sm' | 'md' | 'lg';
 }) {
-  const box = size === 'lg' ? 'h-16 w-16 rounded-[20px]' : size === 'sm' ? 'h-9 w-9 rounded-xl' : 'h-12 w-12 rounded-2xl';
+  const box = size === 'lg' ? 'h-16 w-16 rounded-bubble' : size === 'sm' ? 'h-9 w-9 rounded-tile' : 'h-12 w-12 rounded-panel';
   const style: CSSProperties = { background: tint, color };
   return (
     <span className={`grid shrink-0 place-items-center ${box}`} style={style} aria-hidden="true">

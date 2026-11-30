@@ -1,0 +1,160 @@
+/**
+ * Design tokens: the single source of truth for colour, type, spacing, radius and layout.
+ * tailwind.config.ts builds the theme from this file, so a class can only use a value defined here,
+ * and tests/rubric/design-system.test.ts fails CI on anything off-scale. See docs/design-system.md.
+ *
+ * Pure data, no React: Node (Vitest, Tailwind) and the browser both import it.
+ */
+
+/* ---------- Colour: every hex in the product lives here (the brand mark's own source is the one exception). ---------- */
+
+export const COLOR = {
+  paper: '#ffffff',
+  deep: '#f4f5f7',
+  'deep-hover': '#eaecef',
+  muted: '#e5e7eb',
+  ink: '#0e1116',
+  charcoal: '#1e2229',
+  slate: '#5e6672',
+  rule: 'rgb(14 17 22 / 0.08)',
+  'rule-strong': 'rgb(14 17 22 / 0.18)',
+  hairline: 'rgb(14 20 34 / 0.09)',
+  value: { DEFAULT: '#ff9e6b', soft: '#fff0e8', ink: '#b85a24' },
+  work: { DEFAULT: '#4c9dff', soft: '#e8f2ff', ink: '#1f6fd1' },
+  people: { DEFAULT: '#c77dff', soft: '#f6ebff', ink: '#8a3cc7' },
+  scale: { DEFAULT: '#2ec4a6', soft: '#e2f8f3', ink: '#12806b' },
+  profit: { DEFAULT: '#0b9f6e', soft: '#ddf5ec', ink: '#08734f' },
+  leak: { DEFAULT: '#f03e3e', soft: '#ffe6e6', ink: '#c92a2a' },
+  /** The action gradient (.btn-lit, the current node, the mark's arrow), left to right. */
+  brand: { orange: '#e8590c', pink: '#d6336c', violet: '#7950f2', teal: '#1098ad' },
+  /** The deeper gradient for text and hand-drawn marks on white, where the action stops would be too light. */
+  'brand-ink': { orange: '#d9480f', pink: '#c2255c', violet: '#7048e8' },
+  /** Third-party marks keep their own colour. */
+  linkedin: '#0a66c2'
+} as const;
+
+/* ---------- Type: one ramp. Each role is fluid between a phone (375px) and a laptop (1440px) and capped beyond. ---------- */
+
+const MIN_VW = 375;
+const MAX_VW = 1440;
+const rem = (px: number) => `${+(px / 16).toFixed(4)}rem`;
+
+/** A size that grows linearly from `min` at 375px to `max` at 1440px, never below or above. */
+export function fluid(min: number, max: number): string {
+  if (min === max) return rem(min);
+  const slope = (max - min) / (MAX_VW - MIN_VW);
+  const intercept = min - slope * MIN_VW;
+  return `clamp(${rem(min)}, ${rem(intercept)} + ${+(slope * 100).toFixed(4)}vw, ${rem(max)})`;
+}
+
+/**
+ * Hero sizes also cap on viewport height, so a short, wide desktop keeps the hero and the three reasons
+ * above the fold. `vw` and `vh` are percentages of the viewport; `max` is the absolute ceiling in px.
+ */
+export function heroFluid(min: number, vw: number, vh: number, max: number): string {
+  return `clamp(${rem(min)}, min(${vw}vw, ${vh}vh), ${rem(max)})`;
+}
+
+type Role = { min: number; max: number; leading: string; tracking?: string };
+
+/** Body roles first, then display roles. [min px at 375, max px at 1440]. */
+export const TYPE = {
+  label: { min: 12, max: 12, leading: '1.2', tracking: '0.08em' },
+  chip: { min: 12, max: 12, leading: '1.2' },
+  small: { min: 13, max: 14, leading: '1.4' },
+  body: { min: 15, max: 16, leading: '1.5' },
+  item: { min: 16, max: 17, leading: '1.3' },
+  lede: { min: 16, max: 18, leading: '1.5' },
+  button: { min: 17, max: 17, leading: '1.2' },
+  quote: { min: 17, max: 18, leading: '1.35', tracking: '-0.01em' },
+  wordmark: { min: 17, max: 17, leading: '1.2', tracking: '-0.02em' },
+  heading: { min: 20, max: 22, leading: '1.2', tracking: '-0.02em' },
+  figure: { min: 24, max: 24, leading: '1', tracking: '-0.02em' },
+  title: { min: 28, max: 32, leading: '1.08', tracking: '-0.03em' },
+  display: { min: 40, max: 56, leading: '0.98', tracking: '-0.04em' },
+  stat: { min: 56, max: 64, leading: '1', tracking: '-0.035em' }
+} as const satisfies Record<string, Role>;
+
+/** The descending ramp the hierarchy test checks at both ends of the range. */
+export const RAMP = ['display', 'title', 'heading', 'item', 'small', 'label'] as const;
+
+/** The front door's marque and subhead: width- and height-aware, the subhead exactly half the marque. */
+export const HERO = {
+  hero: { size: heroFluid(56, 8.5, 12.5, 128), leading: '0.9', tracking: '-0.055em' },
+  'hero-sub': { size: heroFluid(30, 4.25, 6.25, 64), leading: '1.05', tracking: '-0.035em' }
+} as const;
+
+export function fontSizes(): Record<string, [string, { lineHeight: string; letterSpacing?: string }]> {
+  const out: Record<string, [string, { lineHeight: string; letterSpacing?: string }]> = {};
+  for (const [name, role] of Object.entries(TYPE) as [string, Role][]) {
+    out[name] = [fluid(role.min, role.max), { lineHeight: role.leading, ...(role.tracking ? { letterSpacing: role.tracking } : {}) }];
+  }
+  for (const [name, role] of Object.entries(HERO)) out[name] = [role.size, { lineHeight: role.leading, letterSpacing: role.tracking }];
+  return out;
+}
+
+/* ---------- Spacing: a 4px grid. These Tailwind steps are the only ones a layout may use. ---------- */
+
+/** Allowed Tailwind spacing steps (step x 4px): 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96. */
+export const SPACE_STEPS = ['0', 'px', '0.5', '1', '1.5', '2', '3', '4', '5', '6', '8', '10', '12', '16', '20', '24'] as const;
+
+/** Named spacing for jobs the grid can't express. Each one is a rule, not a nudge. */
+export const SPACE_NAMED = {
+  /** A 44px touch target. */
+  tap: '2.75rem',
+  /** Pulls a 44px icon button out by (44 - 24) / 2 so its glyph, not its hit box, sits on the rail. */
+  'icon-inset': '0.625rem',
+  /** Clearance above the fixed tab bar. */
+  nav: '7rem',
+  /** A 72px path node. */
+  node: '4.5rem',
+  /** Bottom padding that clears the phone's home indicator. */
+  safe: 'max(env(safe-area-inset-bottom), 0.75rem)',
+  /** Vertical rhythm of a marketing section: grows with viewport height so the fold holds. */
+  section: 'clamp(2.5rem, 8vh, 6rem)',
+  /** The gap between the front door's hero blocks. */
+  stack: 'clamp(1.5rem, 5vh, 4rem)'
+} as const;
+
+/* ---------- Radius, layout and depth. ---------- */
+
+export const RADIUS = {
+  none: '0',
+  xs: '4px',
+  sm: '8px',
+  tile: '12px',
+  panel: '16px',
+  bubble: '20px',
+  card: '28px',
+  full: '9999px'
+} as const;
+
+/** Two rails: the marketing page and the app column. Every screen sits on one of them. */
+export const WIDTH = {
+  page: '1440px',
+  column: '560px',
+  measure: '42ch',
+  label: '13rem',
+  bubble: '85%',
+  popover: 'min(300px, calc(100% - 2rem))',
+  'popover-lg': 'min(340px, calc(100vw - 40px))',
+  none: 'none',
+  full: '100%'
+} as const;
+
+export const SHADOW = {
+  lift: '0 1px 1px rgb(14 20 34 / 0.04), 0 8px 20px -12px rgb(14 20 34 / 0.3)',
+  card: '0 1px 2px rgb(14 20 34 / 0.05), 0 8px 24px -14px rgb(14 20 34 / 0.1), 0 32px 64px -32px rgb(14 20 34 / 0.18)',
+  float: '0 2px 4px rgb(14 20 34 / 0.04), 0 12px 32px -16px rgb(14 20 34 / 0.16), 0 32px 72px -32px rgb(14 20 34 / 0.34)',
+  sm: '0 1px 2px rgb(14 20 34 / 0.06)',
+  /** A sticky footer fades the content scrolling under it. */
+  fade: `0 -20px 20px -4px ${COLOR.paper}`,
+  /** Path nodes sit on a 5px key; pressed, the key drops to 1px. */
+  'key-profit': `0 5px 0 ${COLOR.profit.ink}`,
+  'key-profit-pressed': `0 1px 0 ${COLOR.profit.ink}`,
+  'key-muted': `0 5px 0 ${COLOR.muted}`,
+  /** The current node: a key plus a violet halo. */
+  'key-action': '0 5px 0 rgb(14 17 22 / 0.22), 0 0 0 8px rgb(121 80 242 / 0.14)',
+  'key-muted-pressed': `0 1px 0 ${COLOR.muted}`,
+  none: 'none'
+} as const;

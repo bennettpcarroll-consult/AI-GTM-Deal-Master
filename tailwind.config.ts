@@ -1,35 +1,27 @@
 import type { Config } from 'tailwindcss';
+import { COLOR, RADIUS, SHADOW, SPACE_NAMED, WIDTH, fontSizes } from './src/lib/tokens';
 
-/** Colours and type follow the Profit, Not Pilots design system. Pillar accents come from the rubric JSON. */
+/**
+ * The theme is built from src/lib/tokens.ts. Colours, font sizes, radii, shadows and max widths replace
+ * Tailwind's defaults (not extend them), so an off-system class such as text-sm or rounded-lg simply does
+ * not exist. See docs/design-system.md.
+ */
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
+    colors: { transparent: 'transparent', current: 'currentColor', inherit: 'inherit', white: COLOR.paper, ...COLOR },
+    fontSize: fontSizes(),
+    borderRadius: { ...RADIUS, DEFAULT: RADIUS.sm },
+    boxShadow: { ...SHADOW, DEFAULT: SHADOW.sm },
+    maxWidth: WIDTH,
     extend: {
-      colors: {
-        paper: '#ffffff',
-        deep: '#f4f5f7',
-        ink: '#0e1116',
-        charcoal: '#1e2229',
-        slate: '#5e6672',
-        rule: 'rgb(14 17 22 / 0.08)',
-        'rule-strong': 'rgb(14 17 22 / 0.18)',
-        hairline: 'rgb(14 20 34 / 0.09)',
-        value: { DEFAULT: '#ff9e6b', soft: '#fff0e8', ink: '#b85a24' },
-        work: { DEFAULT: '#4c9dff', soft: '#e8f2ff', ink: '#1f6fd1' },
-        people: { DEFAULT: '#c77dff', soft: '#f6ebff', ink: '#8a3cc7' },
-        scale: { DEFAULT: '#2ec4a6', soft: '#e2f8f3', ink: '#12806b' },
-        profit: { DEFAULT: '#0b9f6e', soft: '#ddf5ec', ink: '#08734f' },
-        leak: { DEFAULT: '#f03e3e', soft: '#ffe6e6', ink: '#c92a2a' }
-      },
+      spacing: SPACE_NAMED,
+      width: { popover: WIDTH.popover, 'popover-lg': WIDTH['popover-lg'] },
+      maxHeight: { sheet: '70dvh' },
+      borderWidth: { 3: '3px' },
       fontFamily: {
         display: ['"Bricolage Grotesque Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['"Geist Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif']
-      },
-      borderRadius: { card: '28px', panel: '16px' },
-      boxShadow: {
-        lift: '0 1px 1px rgb(14 20 34 / 0.04), 0 8px 20px -12px rgb(14 20 34 / 0.3)',
-        card: '0 1px 2px rgb(14 20 34 / 0.05), 0 8px 24px -14px rgb(14 20 34 / 0.1), 0 32px 64px -32px rgb(14 20 34 / 0.18)',
-        float: '0 2px 4px rgb(14 20 34 / 0.04), 0 12px 32px -16px rgb(14 20 34 / 0.16), 0 32px 72px -32px rgb(14 20 34 / 0.34)'
       },
       keyframes: {
         rise: { from: { opacity: '0', transform: 'translateY(12px)' }, to: { opacity: '1', transform: 'translateY(0)' } },

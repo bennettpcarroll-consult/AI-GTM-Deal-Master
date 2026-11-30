@@ -6,6 +6,7 @@ import { familyOf } from '@/lib/skills';
 import type { FieldSignal } from '@/lib/field-signals';
 import { FieldSignalCard } from './field-signal';
 import { Glyph, IconTile } from './glyph';
+import { COLOR } from '@/lib/tokens';
 
 const CARD_ICONS = [Layers, Receipt, Coins, Swords];
 
@@ -42,10 +43,10 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = 
         <>
           <p className="t-lede text-ink">{card.body}</p>
           <div>
-            <p className="t-label mb-2.5">What shows up on the invoice</p>
+            <p className="t-label mb-3">What shows up on the invoice</p>
             <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               {cluster.pricing_unit.units.map((unit) => (
-                <li key={unit} className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-3.5 sm:flex-col sm:items-start">
+                <li key={unit} className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-4 sm:flex-col sm:items-start">
                   <IconTile tint={style.tint} color={style.ink} size="sm">
                     <Receipt className="h-4 w-4" strokeWidth={2} />
                   </IconTile>
@@ -70,10 +71,10 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = 
 
       {index === 3 && (
         <>
-          <ul className="flex flex-col gap-2.5">
+          <ul className="flex flex-col gap-3">
             {cluster.core_competitive_threats.map((threat) => (
               <li key={threat} className="flex items-center gap-3 rounded-panel bg-leak-soft p-4">
-                <IconTile tint="#ffffff" color="#c92a2a" size="sm">
+                <IconTile tint={COLOR.paper} color={COLOR.leak.ink} size="sm">
                   <Swords className="h-4 w-4" strokeWidth={2} />
                 </IconTile>
                 <span className="t-body font-semibold leading-snug">{threat}</span>
@@ -90,7 +91,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = 
                 if (!skill || !family) return null;
                 return (
                   <li key={id} className="flex items-center gap-3">
-                    <IconTile tint={FAMILY_TINT[familyId] ?? '#f4f5f7'} color={FAMILY_COLOR[familyId] ?? '#5e6672'} size="sm">
+                    <IconTile tint={FAMILY_TINT[familyId] ?? COLOR.deep} color={FAMILY_COLOR[familyId] ?? COLOR.slate} size="sm">
                       <Glyph name={family.glyph} className="h-4 w-4" />
                     </IconTile>
                     <span className="t-item">{skill.label}</span>
@@ -121,16 +122,16 @@ function ValueChain({ curriculum, cluster, body }: { curriculum: Curriculum; clu
             return (
               <li
                 key={layer.id}
-                className={`flex items-center gap-3 rounded-panel border-2 px-3 py-2.5 transition ${here ? 'bg-paper shadow-card' : 'border-transparent bg-deep opacity-70'}`}
+                className={`flex items-center gap-3 rounded-panel border-2 px-3 py-3 transition ${here ? 'bg-paper shadow-card' : 'border-transparent bg-deep opacity-70'}`}
                 style={here ? { borderColor: style.ink } : undefined}
                 aria-current={here ? 'true' : undefined}
               >
-                <IconTile tint={here ? style.tint : '#ffffff'} color={here ? style.ink : '#5e6672'} size="sm">
+                <IconTile tint={here ? style.tint : COLOR.paper} color={here ? style.ink : COLOR.slate} size="sm">
                   <Glyph name={layer.glyph} className="h-4 w-4" />
                 </IconTile>
                 <span className={`flex-1 t-body ${here ? 'font-bold' : 'font-semibold text-slate'}`}>{layer.display_name}</span>
                 {here && (
-                  <span className="rounded-full px-2.5 py-1 t-chip font-bold text-white" style={{ background: style.ink }}>
+                  <span className="rounded-full px-3 py-1 t-chip font-bold text-white" style={{ background: style.ink }}>
                     You sell here
                   </span>
                 )}

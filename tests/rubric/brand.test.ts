@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { COLOR } from '@/lib/tokens';
 import { describe, expect, it } from 'vitest';
 import { MARK_ARROW, MARK_BARS, MARK_STOPS } from '@/components/logo';
 
@@ -38,9 +39,11 @@ describe('brand mark', () => {
   });
 
   it('uses the exact .btn-lit gradient and the ink token', () => {
-    const lit = read('src/app/globals.css').match(/\.btn-lit, [^{]+\{\s*background-image: linear-gradient\(90deg, ([^)]+)\)/)![1];
-    expect(MARK_STOPS.map(([, color]) => color).join(', ')).toBe(lit);
-    expect(read('src/components/logo.tsx')).toContain('#0e1116');
+    // .btn-lit reads its four stops from the brand tokens; the mark must carry the same four, in order.
+    const lit = read('src/app/globals.css').match(/\.btn-lit, [^{]+\{\s*background-image: linear-gradient\(90deg, ([^;]+)\);/)![1];
+    expect(lit).toBe(['orange', 'pink', 'violet', 'teal'].map((stop) => `theme('colors.brand.${stop}')`).join(', '));
+    expect(MARK_STOPS.map(([, color]) => color)).toEqual([COLOR.brand.orange, COLOR.brand.pink, COLOR.brand.violet, COLOR.brand.teal]);
+    expect(read('src/components/logo.tsx')).toContain(COLOR.ink);
   });
 
   it('ships icon files generated from the same geometry', () => {

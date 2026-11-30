@@ -103,19 +103,19 @@ export default function PathPage() {
             {nodes.map((node, index) => (
               <li
                 key={node.key}
-                className="flex flex-col items-center gap-2.5"
+                className="flex flex-col items-center gap-3"
                 style={{ transform: `translateX(${OFFSETS[index] ?? '0px'})` }}
               >
                 <PathButton node={staged(node)} fresh={fresh} beat={beat?.node.key === node.key && beat.tier === tier ? 'done' : node.state === 'current' && beat ? 'next' : undefined} />
                 {/* The label is part of the target too: a tap on the name opens the step, like a tap on the node. */}
                 {staged(node).state === 'locked' ? (
-                  <span className="max-w-[208px] text-balance text-center t-body font-semibold leading-snug text-slate">{node.title}</span>
+                  <span className="max-w-label text-balance text-center t-body font-semibold leading-snug text-slate">{node.title}</span>
                 ) : (
                   <Link
                     href={node.href}
                     tabIndex={-1}
                     aria-hidden="true"
-                    className={`max-w-[208px] text-balance text-center t-body leading-snug ${staged(node).state === 'current' ? 'font-bold text-ink' : 'font-semibold text-charcoal'}`}
+                    className={`max-w-label text-balance text-center t-body leading-snug ${staged(node).state === 'current' ? 'font-bold text-ink' : 'font-semibold text-charcoal'}`}
                   >
                     {node.title}
                   </Link>
@@ -130,17 +130,17 @@ export default function PathPage() {
           return (
             <details key={tier} className={`group ${pillarIndex === 0 ? '' : 'mt-3'}`}>
               <summary
-                className="flex cursor-pointer list-none items-center gap-3.5 rounded-panel bg-deep p-3.5 [&::-webkit-details-marker]:hidden"
+                className="flex cursor-pointer list-none items-center gap-4 rounded-panel bg-deep p-4 [&::-webkit-details-marker]:hidden"
                 aria-label={`Pillar ${rubric.pillar}, ${rubric.role_title}, ${complete ? 'complete' : 'locked'}`}
               >
                 <span
-                  className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-xl ${complete ? 'bg-profit text-white' : 'bg-paper'}`}
+                  className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-tile ${complete ? 'bg-profit text-white' : 'bg-paper'}`}
                   style={complete ? undefined : { color: rubric.text_color }}
                   aria-hidden="true"
                 >
                   {complete ? <Check className="h-5 w-5" strokeWidth={3} /> : <PillarIcon name={rubric.icon} className="h-5 w-5" />}
                   {!complete && (
-                    <span className="absolute -bottom-1 -right-1 grid h-[18px] w-[18px] place-items-center rounded-full bg-paper text-slate ring-2 ring-deep">
+                    <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-paper text-slate ring-2 ring-deep">
                       <Lock className="h-2.5 w-2.5" strokeWidth={2.75} />
                     </span>
                   )}
@@ -161,7 +161,7 @@ export default function PathPage() {
             {/* The unit header: the one element at the top. Where you are (pillar and title) and how far through the course,
                 on a solid band in the pillar's own colour. The next step is the gradient node below it, not a second button. */}
             <header className="rounded-panel p-5 text-white" style={{ background: PILLAR_BAND[tier as Tier] }}>
-              <div className="flex items-start gap-3.5">
+              <div className="flex items-start gap-4">
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                   {/* Steps done in this pillar, so progress reads as a number as well as a bar. It counts up with the beat. */}
                   <p className="t-label text-white/80">
@@ -174,7 +174,7 @@ export default function PathPage() {
                     {stage}
                   </h2>
                 </div>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/15 text-white" aria-hidden="true">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-tile bg-white/15 text-white" aria-hidden="true">
                   <PillarIcon name={rubric.icon} className="h-5 w-5" />
                 </span>
               </div>
@@ -186,10 +186,10 @@ export default function PathPage() {
       })}
 
       <section
-        className="mt-3 flex items-center gap-3.5 rounded-panel border-2 border-dashed border-rule-strong p-3"
+        className="mt-3 flex items-center gap-4 rounded-panel border-2 border-dashed border-rule-strong p-3"
         aria-label={trajectory.finalReview?.passed ? 'Certificate earned' : 'Certificate, earned after the final review'}
       >
-        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${trajectory.finalReview?.passed ? 'bg-profit text-white' : 'bg-deep text-slate'}`} aria-hidden="true">
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-tile ${trajectory.finalReview?.passed ? 'bg-profit text-white' : 'bg-deep text-slate'}`} aria-hidden="true">
           <Award className="h-5 w-5" />
         </span>
         <span className="flex flex-1 flex-col leading-tight">
@@ -227,11 +227,11 @@ function CourseSegments({ pillars, held }: { pillars: PillarPath[]; held?: { tie
 }
 
 function PathButton({ node, fresh, beat }: { node: PathNode; fresh: boolean; beat?: 'done' | 'next' }) {
-  const size = 'h-[72px] w-[72px] rounded-full';
+  const size = 'h-node w-node rounded-full';
   const kindLabel = { lesson: 'Lesson', concept: 'Concept', drill: 'Drill', recap: 'Recap', review: 'Final review' }[node.kind];
   const label = `${kindLabel}: ${node.title}, ${node.state === 'current' ? (fresh ? 'start here' : 'up next') : node.state === 'open' ? 'open' : node.state}`;
   // Every node shows its topic. The state reads from the fill, plus a small badge for done and locked.
-  const glyph = <Glyph name={node.glyph} className="h-[30px] w-[30px]" strokeWidth={node.state === 'current' ? 2.25 : 2} />;
+  const glyph = <Glyph name={node.glyph} className="h-8 w-8" strokeWidth={node.state === 'current' ? 2.25 : 2} />;
 
   if (node.state === 'locked') {
     return (
@@ -246,7 +246,7 @@ function PathButton({ node, fresh, beat }: { node: PathNode; fresh: boolean; bea
   if (node.state === 'done') {
     return (
       <Link href={node.href} aria-label={`${label}, practice again`} className={`group block ${size} ${beat === 'done' ? 'animate-pop' : ''}`}>
-        <span className={`relative grid h-full w-full place-items-center bg-profit text-white shadow-[0_5px_0_#08734f] transition group-active:translate-y-[3px] group-active:shadow-[0_2px_0_#08734f] ${size}`}>
+        <span className={`relative grid h-full w-full place-items-center bg-profit text-white shadow-key-profit transition group-active:translate-y-1 group-active:shadow-key-profit-pressed ${size}`}>
           {glyph}
           <Badge className="bg-paper text-profit-ink ring-profit">
             <Check className="h-3.5 w-3.5" strokeWidth={3.5} />
@@ -259,7 +259,7 @@ function PathButton({ node, fresh, beat }: { node: PathNode; fresh: boolean; bea
     // Open but not next (a skipped briefing, or every step in reviewer mode): playable, but neutral. Only the next step wears the action gradient.
     return (
       <Link href={node.href} aria-label={label} className={`group block ${size}`}>
-        <span className={`grid h-full w-full place-items-center border-[3px] border-rule-strong bg-paper text-slate shadow-[0_5px_0_#e5e7eb] transition group-hover:text-ink group-active:translate-y-[3px] ${size}`}>
+        <span className={`grid h-full w-full place-items-center border-3 border-rule-strong bg-paper text-slate shadow-key-muted transition group-hover:text-ink group-active:translate-y-1 group-active:shadow-key-muted-pressed ${size}`}>
           {glyph}
         </span>
       </Link>
@@ -267,14 +267,13 @@ function PathButton({ node, fresh, beat }: { node: PathNode; fresh: boolean; bea
   }
   // You are here: the one gradient node, a halo, and a small marker above it.
   return (
-    <span className={`relative flex scroll-mb-28 scroll-mt-20 flex-col items-center ${beat === 'next' ? 'animate-rise' : ''}`} data-current="true">
-      <span className="t-label relative mb-3 whitespace-nowrap rounded-full border border-rule-strong bg-paper px-2.5 py-1 text-ink shadow-sm after:absolute after:left-1/2 after:top-full after:-ml-[5px] after:border-x-[5px] after:border-t-[5px] after:border-x-transparent after:border-t-rule-strong">
+    <span className={`relative flex scroll-mb-nav scroll-mt-20 flex-col items-center ${beat === 'next' ? 'animate-rise' : ''}`} data-current="true">
+      <span className="t-label relative mb-3 whitespace-nowrap rounded-full border border-rule-strong bg-paper px-3 py-1 text-ink shadow-sm marker-caret">
         {fresh ? 'Start' : 'Up next'}
       </span>
       <Link href={node.href} aria-label={label} className={`group block ${size}`}>
         <span
-          className={`action-lit grid h-full w-full place-items-center text-white transition group-active:translate-y-[3px] ${size}`}
-          style={{ boxShadow: '0 5px 0 rgb(14 17 22 / 0.22), 0 0 0 8px rgb(121 80 242 / 0.14)' }}
+          className={`action-lit grid h-full w-full place-items-center text-white transition shadow-key-action group-active:translate-y-1 ${size}`}
         >
           {glyph}
         </span>

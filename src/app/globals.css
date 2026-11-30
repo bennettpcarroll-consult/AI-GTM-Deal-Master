@@ -10,30 +10,35 @@
     @apply bg-paper font-sans text-ink antialiased;
   }
   :focus-visible {
-    outline: 2.5px solid #1f6fd1;
+    outline: 2.5px solid theme('colors.work.ink');
     outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Type roles: one strict ramp, each step clearly smaller than the last. Every line of copy uses one of
-     these; no ad hoc sizes in components. display 40 > title 28 > heading 20 > item 16 > body 15 > small 13 > label 12. */
-  .t-display { @apply font-display text-[40px] font-extrabold leading-[0.98] tracking-[-0.04em] sm:text-[56px]; }
-  .t-stat { @apply font-display text-[56px] font-extrabold leading-none tracking-[-0.035em] tabular-nums sm:text-[64px]; }
-  .t-title { @apply font-display text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[32px]; }
-  .t-heading { @apply font-display text-[20px] font-bold leading-[1.2] tracking-[-0.02em]; }
-  .t-figure { @apply font-display text-[24px] font-extrabold leading-none tracking-[-0.02em] tabular-nums; }
-  .t-quote { @apply font-display text-[17px] font-bold leading-[1.35] tracking-[-0.01em]; }
-  .t-lede { @apply text-[16px] leading-[1.5] text-slate sm:text-[17px]; }
-  .t-item { @apply text-[16px] font-bold leading-[1.3]; }
-  .t-body { @apply text-[15px] leading-[1.5]; }
-  .t-small { @apply text-[13px] leading-[1.4] text-slate; }
-  .t-label { @apply text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.08em] text-slate; }
-  .t-chip { @apply text-[12px] font-semibold leading-[1.2]; }
-  .t-brand { @apply font-display text-[17px] font-extrabold tracking-[-0.02em]; }
+  /* Type roles: one strict ramp from src/lib/tokens.ts (TYPE). Each size is fluid from a 375px phone to a 1440px
+     laptop and capped beyond, so nothing jumps at a breakpoint or balloons on a large screen. Line height and
+     tracking travel with the size. Every line of copy uses one of these roles; components never set a size. */
+  .t-display { @apply font-display text-display font-extrabold; }
+  .t-stat { @apply font-display text-stat font-extrabold tabular-nums; }
+  .t-title { @apply font-display text-title font-extrabold; }
+  .t-heading { @apply font-display text-heading font-bold; }
+  .t-figure { @apply font-display text-figure font-extrabold tabular-nums; }
+  .t-quote { @apply font-display text-quote font-bold; }
+  .t-lede { @apply text-lede text-slate; }
+  .t-item { @apply text-item font-bold; }
+  .t-body { @apply text-body; }
+  .t-small { @apply text-small text-slate; }
+  .t-label { @apply text-label font-semibold uppercase text-slate; }
+  .t-chip { @apply text-chip font-semibold; }
+  .t-brand { @apply font-display text-wordmark font-extrabold; }
+
+  /* Rails. Marketing pages sit on the page rail (1440 max, fluid gutters); the app sits on one 560 column. */
+  .page { @apply relative isolate mx-auto flex min-h-dvh w-full max-w-page flex-col px-6 pb-16 pt-4 sm:px-10 lg:px-16; }
+  .column { @apply mx-auto w-full max-w-column; }
 
   /* Brand gradient text. */
-  .text-brand { @apply bg-gradient-to-r from-[#d9480f] via-[#c2255c] to-[#7048e8] bg-clip-text text-transparent; }
+  .text-gradient { @apply bg-gradient-to-r from-brand-ink-orange via-brand-ink-pink to-brand-ink-violet bg-clip-text text-transparent; }
 
   /* Front door: a strategy wall. Dot grid, oversized promise, three marker strokes in the brand gradient. */
   .board::before {
@@ -41,11 +46,12 @@
     @apply pointer-events-none absolute inset-0 -z-10;
     background-image: radial-gradient(rgb(14 17 22 / 0.13) 1px, transparent 1.2px);
     background-size: 26px 26px;
-    mask-image: radial-gradient(ellipse 80% 70% at 35% 45%, #000 30%, transparent 85%);
+    mask-image: radial-gradient(ellipse 80% 70% at 35% 45%, black 30%, transparent 85%);
   }
   /* Front door rail: masthead, hero and timeline share one left and one right edge (the page padding). */
-  .masthead { @apply flex h-14 items-center justify-between gap-4 whitespace-nowrap border-b border-rule; }
-  .masthead-link { @apply t-label inline-flex items-center gap-1.5 text-ink transition-colors hover:text-[#c2255c]; }
+  /* The signpost may wrap to two lines on a phone; the link never wraps and never leaves the rail. */
+  .masthead { @apply flex min-h-14 items-center justify-between gap-4 border-b border-rule py-2; }
+  .masthead-link { @apply t-label inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-ink transition-colors hover:text-brand-ink-pink; }
   /* -0.06em: the D's side bearing, so its stem (not its box) sits on the rail. */
   /* The AI stack as one connected rail, bottom layer first: icon nodes joined by a gradient line, label under
      each node. The first node sits on the card's left edge; the line fills whatever width is left. */
@@ -53,10 +59,11 @@
   .stack li { @apply flex flex-1 flex-col items-start gap-2; }
   .stack li:last-child { @apply flex-none; }
   .stack-node { @apply flex w-full items-center; }
-  .stack li:not(:last-child) .stack-node::after { content: ''; @apply mx-2 h-px flex-1 bg-gradient-to-r from-[#d9480f] via-[#c2255c] to-[#7048e8] opacity-60; }
-  .stack-icon { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-rule-strong bg-paper text-[#c2255c] sm:h-10 sm:w-10; }
-  .marque { margin-left: -0.06em; @apply font-display text-[56px] font-extrabold leading-[0.9] tracking-[-0.055em] sm:text-[104px] lg:whitespace-nowrap lg:text-[min(10vw,152px)]; }
-  .marque-sub { margin-left: -0.02em; @apply font-display text-[30px] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-[44px] lg:text-[56px]; }
+  .stack li:not(:last-child) .stack-node::after { content: ''; @apply mx-2 h-px flex-1 bg-gradient-to-r from-brand-ink-orange via-brand-ink-pink to-brand-ink-violet opacity-60; }
+  .stack-icon { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-rule-strong bg-paper text-brand-ink-pink sm:h-10 sm:w-10; }
+  .marque { margin-left: -0.06em; @apply font-display text-hero font-extrabold lg:whitespace-nowrap; }
+  .marque-sub { margin-left: -0.02em; @apply font-display text-hero-sub font-extrabold; }
+  .circled { margin-right: 0.1em; }
   .mark { @apply pointer-events-none absolute overflow-visible; fill: none; }
   .mark path { stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .mark-circle path { stroke-width: 2.2; }
@@ -67,8 +74,8 @@
   .mark-line { @apply hidden lg:block left-0 top-0 h-6 w-full; }
   .why { @apply grid gap-6 border-t border-rule pt-6 lg:grid-cols-3 lg:gap-12 lg:border-t-0 lg:pt-12; }
   .why li { @apply relative flex flex-col gap-2; }
-  .why li::before { content: ''; @apply absolute left-[2.5px] top-[-41px] hidden h-2.5 w-2.5 rounded-full bg-paper ring-[2.5px] ring-[#c2255c] lg:block; }
-  .why strong { @apply t-title text-brand; }
+  .why li::before { content: ''; @apply absolute left-[2.5px] top-[-41px] hidden h-2.5 w-2.5 rounded-full bg-paper ring-[2.5px] ring-brand-ink-pink lg:block; }
+  .why strong { @apply t-title text-gradient; }
   @media (prefers-reduced-motion: no-preference) {
     .mark path:not(.dash):not(.tip) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 900ms cubic-bezier(0.6, 0, 0.2, 1) both; }
     .mark-circle path { animation-delay: 300ms; }
@@ -79,6 +86,9 @@
     .why li { animation: morph-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both; }
   }
 
+  /* The path's "Up next" marker: a 5px caret under the pill, pointing at the node. */
+  .marker-caret::after { content: ''; @apply absolute left-1/2 top-full -ml-[5px] border-x-[5px] border-t-[5px] border-x-transparent border-t-rule-strong; }
+
   /* Surfaces */
   .card { @apply rounded-card border border-hairline bg-paper shadow-card; }
   .panel { @apply rounded-panel bg-deep; }
@@ -86,32 +96,32 @@
   /* Actions. One lit CTA per view; everything else is quiet. Every primary action, from a CTA to the next
      node on the path, wears the same brand gradient. Pillar colours are identity only, never an action. */
   .btn-lit, .btn-profit, .btn-leak, .action-lit {
-    background-image: linear-gradient(90deg, #e8590c, #d6336c, #7950f2, #1098ad);
+    background-image: linear-gradient(90deg, theme('colors.brand.orange'), theme('colors.brand.pink'), theme('colors.brand.violet'), theme('colors.brand.teal'));
   }
-  .action-lit { background-image: linear-gradient(135deg, #e8590c, #d6336c 45%, #7950f2); }
+  .action-lit { background-image: linear-gradient(135deg, theme('colors.brand.orange'), theme('colors.brand.pink') 45%, theme('colors.brand.violet')); }
   .btn-lit {
-    @apply inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full px-6 text-[17px] font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full px-6 text-button font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-40;
     box-shadow: 0 10px 28px -10px rgb(214 51 108 / 0.55);
   }
-  .btn-lit:disabled { background-image: none; background-color: #e5e7eb; color: #64748b; box-shadow: none; opacity: 1; }
+  .btn-lit:disabled { background-image: none; background-color: theme('colors.muted'); color: theme('colors.slate'); box-shadow: none; opacity: 1; }
   .btn-lit:hover:not(:disabled) { filter: brightness(1.06); }
   .btn-lit:active:not(:disabled) { box-shadow: inset 0 2px 0 rgb(14 17 22 / 0.18); }
   .btn-quiet {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-rule-strong bg-paper px-5 text-[15px] font-bold text-ink transition hover:bg-deep disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-rule-strong bg-paper px-5 text-body font-bold text-ink transition hover:bg-deep disabled:cursor-not-allowed disabled:opacity-40;
   }
-  .btn-small { @apply min-h-[40px] px-4 text-[13px]; }
+  .btn-small { @apply min-h-10 px-4 text-small; }
   /* A brand-logo link (LinkedIn, X): quiet ring, same 56px height as the lit CTA it sits beside. */
   .btn-icon { @apply inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-rule-strong bg-paper transition hover:bg-deep; }
   .btn-profit {
-    @apply inline-flex min-h-[56px] w-full items-center justify-center rounded-full px-6 text-[17px] font-bold text-white transition hover:brightness-110;
+    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full px-6 text-button font-bold text-white transition hover:brightness-110;
   }
   .btn-leak {
-    @apply inline-flex min-h-[56px] w-full items-center justify-center rounded-full px-6 text-[17px] font-bold text-white transition hover:brightness-110;
+    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full px-6 text-button font-bold text-white transition hover:brightness-110;
   }
 
   /* Choice rows used for one-question-per-screen steps. */
   .choice {
-    @apply flex min-h-[64px] w-full items-center gap-4 rounded-panel border-2 border-rule-strong bg-paper px-4 py-3 text-left transition hover:border-slate/60;
+    @apply flex min-h-16 w-full items-center gap-4 rounded-panel border-2 border-rule-strong bg-paper px-4 py-3 text-left transition hover:border-slate/60;
   }
   .choice[aria-pressed='true'] { @apply border-ink bg-deep; }
   .choice[data-state='right'] { @apply border-profit bg-profit-soft; }

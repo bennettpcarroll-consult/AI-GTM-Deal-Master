@@ -1,0 +1,83 @@
+# Design system
+
+Benney, 2026-11-30: "a rigorous structure on sizes, spacing, font formats and colour schemes throughout." Text must scale in proportion from a phone to a full-screen desktop, and nothing shifts size from screen to screen.
+
+**One source of truth:** `src/lib/tokens.ts`. `tailwind.config.ts` builds the theme from it and *replaces* Tailwind's default colours, font sizes, radii, shadows and max widths, so an off-system class (`text-sm`, `rounded-lg`, `bg-red-500`) does not exist. `tests/rubric/design-system.test.ts` fails CI on anything off-scale. When a screen needs a value the scale lacks, add a named token with a one-line reason. Never write an arbitrary class, and never loosen the gate.
+
+## 1. Two rails
+
+Every screen sits on one of two rails.
+
+| Rail | Token | Used by |
+| --- | --- | --- |
+| Page | `.page` (`max-w-page` 1440, gutters 24 / 40 / 64) | Landing, Connect |
+| Column | `max-w-column` 560, gutter 20 | Every app screen: AppShell hubs, FocusScreen flows, the room |
+
+The app column stays 560 at every width. It is a focus column, so its type does not grow with the window. Marketing pages use the full rail.
+
+## 2. Type: one fluid ramp
+
+Each role is fluid: it grows linearly from a 375px phone to a 1440px laptop and is **capped** above that, so a large desktop never inflates text. Line height and tracking travel with the size. Components use the `t-*` roles in `globals.css` and never set a size.
+
+| Role | Phone → laptop (px) | Use |
+| --- | --- | --- |
+| `t-stat` | 56 → 64 | Big numbers on a debrief |
+| `t-display` | 40 → 56 | One per page at most (Connect h1, recap) |
+| `t-title` | 28 → 32 | Screen title |
+| `t-heading` | 20 → 22 | Section or card head |
+| `t-figure` | 24 | Stat numbers in tiles |
+| `t-quote` | 17 → 18 | A buyer's line |
+| `t-lede` | 16 → 18 | The one line under a title |
+| `t-item` | 16 → 17 | Row and option titles |
+| `t-body` | 15 → 16 | Body copy |
+| `t-small` | 13 → 14 | Secondary lines, captions |
+| `t-label` / `t-chip` | 12 | Caps kickers / chips and tab labels |
+
+**Hero (front door only).** `text-hero` (marque) and `text-hero-sub` cap on viewport *height* as well as width: `clamp(56px, min(8.5vw, 12.5vh), 128px)`, with the subhead exactly half. A short, wide laptop keeps the marque, the CTA and the three reasons above the fold. Ratio marque : subhead : reason = 4 : 2 : 1.
+
+Rules the test enforces: the ramp display > title > heading > item > small > label descends at both ends; no role grows more than 40% from phone to laptop; every fluid size is capped; no `text-[…]` or Tailwind default size anywhere.
+
+## 3. Spacing: a 4px grid
+
+Allowed steps: `0.5 1 1.5 2 3 4 5 6 8 10 12 16 20 24` (2 to 96px). Half steps such as `2.5` and `3.5` are off the grid. Named tokens cover jobs the grid can't express, each with one reason:
+
+| Token | Value | Job |
+| --- | --- | --- |
+| `tap` | 44px | Touch target (`min-h-tap`, the room's top bar) |
+| `icon-inset` | 10px | `-ml-icon-inset` puts a 44px icon button's glyph on the rail |
+| `nav` | 112px | Clearance above the fixed tab bar |
+| `node` | 72px | A path node |
+| `safe` | max(safe area, 12px) | The tab bar's bottom padding |
+| `section` | clamp(40px, 8vh, 96px) | Vertical rhythm of a marketing section |
+| `stack` | clamp(24px, 5vh, 64px) | The gap between the front door's hero blocks |
+
+Rhythm: 4 to 8 inside a component, 12 to 16 between related items, 24 to 32 between groups, and `section` between page sections.
+
+## 4. Radius
+
+`xs` 4 (a bubble's tail corner) · `sm` 8 (small keys and tiles) · `tile` 12 (40px icon tiles, menu rows) · `panel` 16 (rows, headers, panels, sheets) · `bubble` 20 (chat bubbles, large tiles) · `card` 28 (the one floating card) · `full` (nodes, pills, buttons).
+
+## 5. Colour: one job each
+
+Every hex lives in `src/lib/tokens.ts` (`COLOR`). The brand mark's source (`src/components/logo.tsx`) is the only exception, because `scripts/brand-assets.cjs` parses it, and `tests/rubric/brand.test.ts` checks it matches the tokens. Data-driven inline colours go through `src/lib/brand.ts`, which reads the tokens.
+
+| Token | Job |
+| --- | --- |
+| `paper`, `deep`, `deep-hover`, `muted` | Surfaces, panel, hover, disabled |
+| `ink`, `charcoal`, `slate` | Text, strong secondary, secondary |
+| `rule`, `rule-strong`, `hairline` | Dividers and borders |
+| `brand.*` | The action gradient: one per view (`.btn-lit`, the current node, the mark's arrow) |
+| `brand-ink.*` | The deeper gradient for text and hand-drawn marks on white (`.text-gradient`) |
+| `profit` | Done, progress, verified proof |
+| `leak` | Misses and red flags |
+| `value`, `work`, `people`, `scale` | Pillar identity only, never an action. People violet is never a UI accent |
+
+## 6. Depth
+
+`shadow-card` (the one floating card), `shadow-float` (menus, popovers), `shadow-lift`, `shadow-fade` (a sticky footer), and the path's key shadows (`key-profit`, `key-muted`, `key-action`, each with a `-pressed` state).
+
+## How to change it
+
+1. Need a new value? Add it to `src/lib/tokens.ts` with a one-line reason, then use the class.
+2. Run `pnpm test:rubric`. The design-system gate names each file and class that is off-scale.
+3. Check the screen at 390, 1440 x 900 and 1920 x 1080 before merging.

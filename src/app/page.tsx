@@ -7,6 +7,7 @@ import { Loading } from '@/components/ui';
 import { useAppState } from '@/lib/use-app-state';
 import { Masthead } from '@/components/masthead';
 import { Mark } from '@/components/logo';
+import { COLOR } from '@/lib/tokens';
 
 /** Why train: the stakes for the seller, not the mechanics of the shift. */
 
@@ -23,9 +24,9 @@ function Ink({ id }: { id: string }) {
   return (
     <defs>
       <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#d9480f" />
-        <stop offset="0.5" stopColor="#c2255c" />
-        <stop offset="1" stopColor="#7048e8" />
+        <stop offset="0" stopColor={COLOR['brand-ink'].orange} />
+        <stop offset="0.5" stopColor={COLOR['brand-ink'].pink} />
+        <stop offset="1" stopColor={COLOR['brand-ink'].violet} />
       </linearGradient>
     </defs>
   );
@@ -42,20 +43,20 @@ export default function FrontDoor() {
   const returning = state.trajectories.length > 0;
 
   return (
-    <main className="board relative isolate mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-6 pb-16 pt-4 sm:px-10 lg:px-16">
+    <main className="board page">
       {/* Who it's for on the left, who's behind it on the right (Benney's card lives on /connect) */}
       <Masthead
         start={
-          <p className="t-label inline-flex items-center gap-2.5">
+          <p className="t-label inline-flex min-w-0 items-center gap-3">
             <Mark className="h-8 w-8" /> For Sellers and Revenue Leaders
           </p>
         }
         end={{ href: '/connect', label: 'Connect' }} />
-      <section className="flex flex-1 flex-col justify-center gap-10 py-16 lg:gap-16 lg:py-24">
+      <section className="flex flex-1 flex-col justify-center gap-stack py-section">
         <hgroup className="flex flex-col gap-4 sm:gap-6">
           <h1 className="marque">Deal Master</h1>
           <p className="marque-sub">
-            <span className="relative mr-[0.1em] inline-block">
+            <span className="circled relative inline-block">
               Own GTM
               <svg className="mark mark-circle" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
                 <Ink id="ink-circle" />
@@ -66,7 +67,7 @@ export default function FrontDoor() {
                 />
               </svg>
             </span>{' '}
-            <span className="text-brand">in the AI era.</span>
+            <span className="text-gradient">in the AI era.</span>
           </p>
         </hgroup>
 
@@ -100,8 +101,8 @@ export default function FrontDoor() {
         <svg className="mark mark-line" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
           <Ink id="ink-line" />
           <path pathLength={1} stroke="url(#ink-line)" d="M2 12 C200 8 420 16 640 11 C700 10 740 12 790 12" />
-          <path className="dash" stroke="#5e6672" d="M800 12 L996 12" />
-          <path className="tip" stroke="#5e6672" d="M985 5 L999 12 L985 19" />
+          <path className="dash" stroke={COLOR.slate} d="M800 12 L996 12" />
+          <path className="tip" stroke={COLOR.slate} d="M985 5 L999 12 L985 19" />
         </svg>
         <ol className="why">
           {WHY.map(([title, line], i) => (

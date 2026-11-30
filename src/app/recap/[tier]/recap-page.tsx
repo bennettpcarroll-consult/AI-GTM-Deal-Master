@@ -127,11 +127,11 @@ export function RecapPage() {
       </section>
 
       {quotes.length > 0 && (
-        <section className="mt-6 flex flex-col gap-2.5" aria-label="Proof you won">
+        <section className="mt-6 flex flex-col gap-3" aria-label="Proof you won">
           <p className="t-label">Proof you won</p>
           <ul className="flex flex-col gap-3">
             {quotes.map((turn) => (
-              <li key={`${turn.id}-${turn.content}`} className="flex flex-col gap-0.5 border-l-[3px] pl-3" style={{ borderColor: BRAND.profit }}>
+              <li key={`${turn.id}-${turn.content}`} className="flex flex-col gap-0.5 border-l-3 pl-3" style={{ borderColor: BRAND.profit }}>
                 <span className="t-quote">“{turn.content}”</span>
                 <span className="t-small">{turn.speakerRole}</span>
               </li>
@@ -141,7 +141,7 @@ export function RecapPage() {
       )}
 
       {queued > 0 && (
-        <p className="mb-2 mt-6 flex items-center gap-2 rounded-panel bg-value-soft px-3 py-2.5 t-body font-semibold text-value-ink">
+        <p className="mb-2 mt-6 flex items-center gap-2 rounded-panel bg-value-soft px-3 py-3 t-body font-semibold text-value-ink">
           <Repeat className="h-4 w-4 shrink-0" aria-hidden="true" />
           {queued === 1 ? '1 move you missed comes back' : `${queued} moves you missed come back`} in your daily reps.
         </p>
