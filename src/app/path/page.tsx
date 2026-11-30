@@ -1,16 +1,17 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Award, Check, ChevronDown, Lock } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { Glyph } from '@/components/glyph';
+import { play } from '@/components/sound';
 import { PillarIcon } from '@/components/pillar-icon';
 import { Loading } from '@/components/ui';
 import { PILLAR_BAND } from '@/lib/brand';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
-import { pathFor, type PathNode, type PillarPath } from '@/lib/path';
+import { pathFor, progressBeat, type PathNode, type PillarPath, type ProgressBeat } from '@/lib/path';
 import { setReviewer, tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
@@ -22,6 +23,31 @@ export default function PathPage() {
   const { state, update } = useAppState();
   const curriculum = loadCurriculum();
   const ready = Boolean(state);
+  // The progress beat: a finished step arrives here as ?done=<its href>. The link is read once and
+  // cleared, so a refresh or a back tap never replays it.
+  const [doneHref, setDoneHref] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState(true);
+  useEffect(() => {
+    const done = new URLSearchParams(window.location.search).get('done');
+    if (!done) return;
+    window.history.replaceState(null, '', window.location.pathname);
+    setDoneHref(done);
+    setRevealed(false);
+  }, []);
+  const activeTrajectory = state?.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
+  const beat: ProgressBeat | null = state && activeTrajectory ? progressBeat(pathFor(curriculum, state, activeTrajectory), doneHref) : null;
+  const playing = Boolean(beat);
+  useEffect(() => {
+    if (!playing) return;
+    // A beat to see where you were, then the step fills, the bar moves and the next step unlocks.
+    const timer = window.setTimeout(() => {
+      setRevealed(true);
+      play('tick', state?.sound !== false);
+    }, 450);
+    return () => window.clearTimeout(timer);
+    // Runs once per beat.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing]);
   useEffect(() => {
     // Land on the step that is up next, so returning to the path always answers "where am I".
     if (!ready) return;
@@ -48,6 +74,10 @@ export default function PathPage() {
   }
 
   const allNodes = pathFor(curriculum, state, trajectory);
+  // Before the beat plays, the finished step still looks open and the next step still looks locked.
+  const held = Boolean(beat) && !revealed;
+  const staged = (node: PathNode): PathNode =>
+    !held || !beat ? node : node.key === beat.node.key && node.href === beat.node.href ? { ...node, state: 'open' } : node.state === 'current' ? { ...node, state: 'locked' } : node;
   // "Start" only before the first step is played. After that the marker says "Up next".
   const fresh = !allNodes.some(({ nodes }) => nodes.some((node) => node.state === 'done'));
   return (
@@ -76,16 +106,16 @@ export default function PathPage() {
                 className="flex flex-col items-center gap-2.5"
                 style={{ transform: `translateX(${OFFSETS[index] ?? '0px'})` }}
               >
-                <PathButton node={node} fresh={fresh} />
+                <PathButton node={staged(node)} fresh={fresh} beat={beat?.node.key === node.key && beat.tier === tier ? 'done' : node.state === 'current' && beat ? 'next' : undefined} />
                 {/* The label is part of the target too: a tap on the name opens the step, like a tap on the node. */}
-                {node.state === 'locked' ? (
+                {staged(node).state === 'locked' ? (
                   <span className="max-w-[208px] text-balance text-center t-body font-semibold leading-snug text-slate">{node.title}</span>
                 ) : (
                   <Link
                     href={node.href}
                     tabIndex={-1}
                     aria-hidden="true"
-                    className={`max-w-[208px] text-balance text-center t-body leading-snug ${node.state === 'current' ? 'font-bold text-ink' : 'font-semibold text-charcoal'}`}
+                    className={`max-w-[208px] text-balance text-center t-body leading-snug ${staged(node).state === 'current' ? 'font-bold text-ink' : 'font-semibold text-charcoal'}`}
                   >
                     {node.title}
                   </Link>
@@ -133,8 +163,12 @@ export default function PathPage() {
             <header className="rounded-panel p-5 text-white" style={{ background: PILLAR_BAND[tier as Tier] }}>
               <div className="flex items-start gap-3.5">
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                  {/* Steps done in this pillar, so progress reads as a number as well as a bar. It counts up with the beat. */}
                   <p className="t-label text-white/80">
-                    Pillar {rubric.pillar} · {rubric.role_title}
+                    Pillar {rubric.pillar} · {rubric.role_title} ·{' '}
+                    <span className="tabular-nums text-white">
+                      {held && beat?.tier === tier ? beat.before : passedSteps}/{nodes.length}
+                    </span>
                   </p>
                   <h2 id={`pillar-${tier}`} className="t-heading text-white">
                     {stage}
@@ -144,7 +178,7 @@ export default function PathPage() {
                   <PillarIcon name={rubric.icon} className="h-5 w-5" />
                 </span>
               </div>
-              <CourseSegments pillars={allNodes} />
+              <CourseSegments pillars={allNodes} held={held && beat ? { tier: beat.tier, value: beat.before } : undefined} />
             </header>
             {trail}
           </section>
@@ -168,11 +202,12 @@ export default function PathPage() {
 }
 
 /** Course progress inside the unit header: one segment per pillar, filled by the steps done. */
-function CourseSegments({ pillars }: { pillars: PillarPath[] }) {
+function CourseSegments({ pillars, held }: { pillars: PillarPath[]; held?: { tier: Tier; value: number } }) {
   return (
     <div className="mt-4 flex gap-1.5">
       {pillars.map(({ tier, nodes }) => {
-        const done = nodes.filter((node) => node.state === 'done').length;
+        // During a beat the finished pillar's segment starts one step back, then slides forward.
+        const done = held?.tier === tier ? held.value : nodes.filter((node) => node.state === 'done').length;
         return (
           <span
             key={tier}
@@ -191,7 +226,7 @@ function CourseSegments({ pillars }: { pillars: PillarPath[] }) {
   );
 }
 
-function PathButton({ node, fresh }: { node: PathNode; fresh: boolean }) {
+function PathButton({ node, fresh, beat }: { node: PathNode; fresh: boolean; beat?: 'done' | 'next' }) {
   const size = 'h-[72px] w-[72px] rounded-full';
   const kindLabel = { lesson: 'Lesson', concept: 'Concept', drill: 'Drill', recap: 'Recap', review: 'Final review' }[node.kind];
   const label = `${kindLabel}: ${node.title}, ${node.state === 'current' ? (fresh ? 'start here' : 'up next') : node.state === 'open' ? 'open' : node.state}`;
@@ -210,7 +245,7 @@ function PathButton({ node, fresh }: { node: PathNode; fresh: boolean }) {
   }
   if (node.state === 'done') {
     return (
-      <Link href={node.href} aria-label={`${label}, practice again`} className={`group block ${size}`}>
+      <Link href={node.href} aria-label={`${label}, practice again`} className={`group block ${size} ${beat === 'done' ? 'animate-pop' : ''}`}>
         <span className={`relative grid h-full w-full place-items-center bg-profit text-white shadow-[0_5px_0_#08734f] transition group-active:translate-y-[3px] group-active:shadow-[0_2px_0_#08734f] ${size}`}>
           {glyph}
           <Badge className="bg-paper text-profit-ink ring-profit">
@@ -232,7 +267,7 @@ function PathButton({ node, fresh }: { node: PathNode; fresh: boolean }) {
   }
   // You are here: the one gradient node, a halo, and a small marker above it.
   return (
-    <span className="relative flex scroll-mb-28 scroll-mt-20 flex-col items-center" data-current="true">
+    <span className={`relative flex scroll-mb-28 scroll-mt-20 flex-col items-center ${beat === 'next' ? 'animate-rise' : ''}`} data-current="true">
       <span className="t-label relative mb-3 whitespace-nowrap rounded-full border border-rule-strong bg-paper px-2.5 py-1 text-ink shadow-sm after:absolute after:left-1/2 after:top-full after:-ml-[5px] after:border-x-[5px] after:border-t-[5px] after:border-x-transparent after:border-t-rule-strong">
         {fresh ? 'Start' : 'Up next'}
       </span>

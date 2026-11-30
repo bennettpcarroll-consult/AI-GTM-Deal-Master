@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { trajectoryId } from '../../src/lib/composer';
-import { courseProgress, drillGlyph, nextHref, pathFor, roomRoute } from '../../src/lib/path';
+import { readFileSync } from 'node:fs';
+import { beatHref, courseProgress, drillGlyph, nextHref, pathFor, progressBeat, roomRoute } from '../../src/lib/path';
 import { finalReviewQuestions, FINAL_REVIEW_SIZE } from '../../src/lib/review';
 import { addOrActivateTrajectory, completePillar, drillKey, emptyAppState, resetTrajectory, skipBriefing, tierUnlocked, type AppState } from '../../src/lib/store';
 
@@ -176,5 +177,45 @@ describe('one clean flow into the first drill', () => {
     // A briefing shared with another path in the same market stays done.
     const shared = addOrActivateTrajectory({ ...state, activeTrajectoryId: id }, 'agentic_harness', 'insurance', []);
     expect(resetTrajectory(shared, id).lessonsDone).toEqual(['agentic_harness']);
+  });
+});
+
+/**
+ * Benney (2026-11-30): progress must be visible from the start, with "an instant dopamine hit"
+ * between the work and the sense of progression. Setup opens the path, and every finished step
+ * returns to it with a beat: the step fills, the course bar moves, the next step lights up.
+ */
+describe('progress beat after every step', () => {
+  it('plays a beat for the briefing, then for drill 1, on every path', () => {
+    for (const clusterId of CLUSTER_IDS) {
+      for (const verticalId of VERTICAL_IDS) {
+        const id = trajectoryId(clusterId, verticalId);
+        const fresh = addOrActivateTrajectory(emptyAppState(), clusterId, verticalId, []);
+        const briefed = { ...fresh, lessonsDone: [clusterId] };
+        const beat = progressBeat(pathFor(curriculum, briefed, briefed.trajectories[0]!), '/briefing');
+        expect(beat, id).toMatchObject({ tier: 1, before: 0, after: 1, node: { key: 'briefing', state: 'done' } });
+        expect(beat!.next?.href, id).toBe(curriculum.arcs[id] ? '/concept/1' : '/room/1/drill-1');
+        // A link for a step that is not done (stale or hand-typed) plays nothing.
+        expect(progressBeat(pathFor(curriculum, fresh, fresh.trajectories[0]!), '/briefing'), id).toBeNull();
+        const drilled: AppState = {
+          ...briefed,
+          conceptsDone: [`${id}:1`],
+          trajectories: briefed.trajectories.map((trajectory) => ({ ...trajectory, drills: { [drillKey(1, 'd1')]: { passed: true, bestScore: 100, credited: false } } }))
+        };
+        const drillBeat = progressBeat(pathFor(curriculum, drilled, drilled.trajectories[0]!), '/room/1/drill-1');
+        expect(drillBeat?.next?.href, id).toBe('/room/1/drill-2');
+        expect(drillBeat!.after - drillBeat!.before, id).toBe(1);
+      }
+    }
+  });
+
+  it('routes setup to the path and every finished step through the beat', () => {
+    expect(beatHref('/room/1/drill-1')).toBe('/path?done=%2Froom%2F1%2Fdrill-1');
+    const read = (file: string) => readFileSync(new URL(`../../src/${file}`, import.meta.url), 'utf8');
+    expect(read('app/start/page.tsx')).toContain("router.push('/path')");
+    expect(read('app/briefing/page.tsx')).toContain("beatHref('/briefing')");
+    expect(read('app/concept/[tier]/concept-page.tsx')).toContain('beatHref(`/concept/${tier}`)');
+    expect(read('app/recap/[tier]/recap-page.tsx')).toContain('beatHref(`/recap/${tier}`)');
+    expect(read('components/room-session.tsx')).toContain('beatHref(`/room/${tier}/drill-${drillIndex + 1}`)');
   });
 });

@@ -9,14 +9,14 @@ import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { recordActivity } from '@/lib/engagement';
 import { briefingSignals, loadFieldSignals } from '@/lib/field-signals';
-import { nextHref } from '@/lib/path';
+import { beatHref } from '@/lib/path';
 import { lessonQuizQuestions } from '@/lib/questions';
 import { skipBriefing } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
 /**
  * The market briefing for the active path: four visual cards, then a three-question check. First node on Pillar 01.
- * Finishing or skipping it goes straight to the next step, not back to the map.
+ * Finishing it plays the progress beat on the path; skipping returns to the path with drill 1 up next.
  */
 export default function BriefingPage() {
   const router = useRouter();
@@ -36,15 +36,15 @@ export default function BriefingPage() {
   const progressMax = cards.length + cluster.lesson.quiz.length;
 
   const finish = () => {
-    const next = update((current) =>
+    update((current) =>
       recordActivity({ ...current, lessonsDone: [...new Set([...(current.lessonsDone ?? []), cluster.id])] }, { reps: 1, proofs: 0 })
     );
-    router.push(nextHref(curriculum, next));
+    router.push(beatHref('/briefing'));
   };
 
   const skip = () => {
-    const next = update((current) => skipBriefing(current, cluster.id));
-    router.push(nextHref(curriculum, next));
+    update((current) => skipBriefing(current, cluster.id));
+    router.push('/path');
   };
   const briefingDone = (state.lessonsDone ?? []).includes(cluster.id);
 

@@ -12,7 +12,7 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import { TIERS, type Tier } from '@/lib/curriculum/schema';
 import { arcPillar } from '@/lib/deal-room';
 import { recordActivity } from '@/lib/engagement';
-import { nextHref } from '@/lib/path';
+import { beatHref } from '@/lib/path';
 import { useAppState } from '@/lib/use-app-state';
 
 /**
@@ -46,11 +46,11 @@ export function ConceptPage() {
   const { concept } = pillar;
   const arc = curriculum.arcs[trajectory.id];
   const finish = () => {
-    const next = update((current) =>
+    update((current) =>
       recordActivity({ ...current, conceptsDone: [...new Set([...(current.conceptsDone ?? []), `${trajectory.id}:${tier}`])] }, { reps: 1, proofs: 0 })
     );
-    // Straight on to the next step (drill 1), not back to the map.
-    router.push(nextHref(curriculum, next));
+    // Back to the path for the progress beat: the card fills, and drill 1 lights up.
+    router.push(beatHref(`/concept/${tier}`));
   };
 
   if (step === 'check') {
