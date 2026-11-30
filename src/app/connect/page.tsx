@@ -12,7 +12,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 /** What the rooms are built from: Benney's three field sources. */
 const BAKED_IN = [
-  ['Hiring signals', 'Who’s being hired, and who’s been put in charge.'],
+  ['Hiring signals', 'Leaders being hired & what it means for seller playbooks.'],
   ['Buying behaviour', 'How each target customer actually buys.'],
   ['Compliance nuance', 'What every industry’s standards demand.']
 ] as const;
@@ -73,7 +73,7 @@ export default function ConnectPage() {
             </p>
           </div>
           <p className="t-lede max-w-measure [text-wrap:pretty]">
-            15 years selling into enterprise. AI has rewired what we sell, so how we sell has to evolve. Let&rsquo;s define the future of GTM together.
+            15 years selling into enterprise. AI changed how enterprises buy. Sellers have to catch up. Let&rsquo;s define the future of GTM together.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/start" className="btn-lit sm:w-auto sm:px-8">
