@@ -7,9 +7,9 @@ import { useAppState } from '@/lib/use-app-state';
 
 /** Why train: the stakes for the seller, not the mechanics of the shift. */
 const WHY = [
-  ['Stay relevant', 'Before AI makes you redundant.'],
+  ['Stay relevant', 'Before evolution makes your skills redundant.'],
   ['Level up', 'Master how AI gets bought.'],
-  ['Land the dream seat', 'At the AI company you want.']
+  ['Land the dream seat', 'At companies defining the new future.']
 ] as const;
 
 /**
