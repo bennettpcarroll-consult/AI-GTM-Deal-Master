@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import { Loading } from '@/components/ui';
 import { useAppState } from '@/lib/use-app-state';
 import { Masthead } from '@/components/masthead';
+import { Mark } from '@/components/logo';
 
 /** Why train: the stakes for the seller, not the mechanics of the shift. */
 
@@ -43,7 +44,13 @@ export default function FrontDoor() {
   return (
     <main className="board relative isolate mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-6 pb-16 pt-4 sm:px-10 lg:px-16">
       {/* Who it's for on the left, who's behind it on the right (Benney's card lives on /connect) */}
-      <Masthead start={<p className="t-label">For Sellers and Revenue Leaders</p>} end={{ href: '/connect', label: 'Connect' }} />
+      <Masthead
+        start={
+          <p className="t-label inline-flex items-center gap-2.5">
+            <Mark className="h-8 w-8" /> For Sellers and Revenue Leaders
+          </p>
+        }
+        end={{ href: '/connect', label: 'Connect' }} />
       <section className="flex flex-1 flex-col justify-center gap-10 py-16 lg:gap-16 lg:py-24">
         <hgroup className="flex flex-col gap-4 sm:gap-6">
           <h1 className="marque">Deal Master</h1>
