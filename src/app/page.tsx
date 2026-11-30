@@ -9,7 +9,7 @@ import { Masthead } from '@/components/masthead';
 
 /** Why train: the stakes for the seller, not the mechanics of the shift. */
 
-const FACTS = ['Scripted buyer rooms', 'Graded on verbatim evidence', 'Free'] as const;
+const FACTS = ['Simulated sales training.', 'Learn what makes & breaks enterprise AI deals.', 'Free'] as const;
 
 const WHY = [
   ['Stay relevant', 'Evolve your sales process.'],
@@ -81,7 +81,7 @@ export default function FrontDoor() {
           <p className="t-small [text-wrap:balance]">
             {FACTS.map((fact, i) => (
               <Fragment key={fact}>
-                {i > 0 && ' · '}
+                {i > 0 && ' '}
                 <span className="whitespace-nowrap">{fact}</span>
               </Fragment>
             ))}
