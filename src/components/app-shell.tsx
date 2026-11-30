@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { BarChart3, Check, ChevronDown, Dumbbell, Flame, Home, Plus, Settings, TrendingUp } from 'lucide-react';
+import { BarChart3, Check, ChevronDown, Flame, Home, Plus, Settings, Swords, TrendingUp } from 'lucide-react';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { forecastFor } from '@/lib/forecast';
 import { currentEngagement } from '@/lib/engagement';
@@ -12,10 +12,11 @@ import { useAppState } from '@/lib/use-app-state';
 import { trajectoryLabel } from '@/lib/views';
 
 const NAV = [
-  { href: '/path', label: 'Path', icon: Home },
-  { href: '/skills', label: 'Skills', icon: BarChart3 },
-  { href: '/reps', label: 'Reps', icon: Dumbbell },
-  { href: '/settings', label: 'Settings', icon: Settings }
+  { href: '/path', label: 'Path', icon: Home, also: [] },
+  // Daily reps sit under Skills, field signals under Competition, so their tab stays lit.
+  { href: '/skills', label: 'Skills', icon: BarChart3, also: ['/reps'] },
+  { href: '/competition', label: 'Competition', icon: Swords, also: ['/signals'] },
+  { href: '/settings', label: 'Settings', icon: Settings, also: [] }
 ] as const;
 
 type Panel = 'trajectory' | 'streak' | 'forecast' | null;
@@ -167,8 +168,8 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
         className="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[560px] border-t border-hairline bg-paper/95 backdrop-blur sm:rounded-t-2xl sm:border-x"
       >
         <div className="grid grid-cols-4 px-2 pb-[max(env(safe-area-inset-bottom),10px)] pt-1.5">
-          {NAV.map(({ href, label, icon: Icon }) => {
-            const active = pathname?.startsWith(href);
+          {NAV.map(({ href, label, icon: Icon, also }) => {
+            const active = [href, ...also].some((prefix) => pathname?.startsWith(prefix));
             return (
               <Link
                 key={href}

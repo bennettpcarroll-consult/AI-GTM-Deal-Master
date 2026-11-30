@@ -52,7 +52,7 @@ export default function PathPage() {
   const fresh = !allNodes.some(({ nodes }) => nodes.some((node) => node.state === 'done'));
   return (
     <AppShell state={state} trajectory={trajectory}>
-      {/* The path opens straight on the pillars: no daily goal, no optional side quests. Reps live in their own tab. */}
+      {/* The path opens straight on the pillars: no daily goal, no optional side quests. Daily reps live on Skills. */}
       {state.reviewer && (
         <p className="t-small -mt-1 mb-4 flex items-center justify-between gap-3 rounded-full bg-deep px-4 py-2 font-semibold text-ink">
           Reviewer mode · all pillars open

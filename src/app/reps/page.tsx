@@ -109,7 +109,7 @@ export default function RepsPage() {
     <QuestionFlow
       key={round}
       questions={questions}
-      exitHref="/path"
+      exitHref="/skills"
       progressLabel="Reps progress"
       onDone={(answers, { trustLost }) => {
         const beats = Object.fromEntries(
