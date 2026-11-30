@@ -7,7 +7,7 @@ import { useAppState } from '@/lib/use-app-state';
 
 /** Why train: the stakes for the seller, not the mechanics of the shift. */
 const WHY = [
-  ['Stay relevant', 'Before evolution makes your skills redundant.'],
+  ['Stay relevant', 'Evolve your sales process.'],
   ['Level up', 'Master how AI gets bought across the whole stack.'],
   ['Land your dream seat', 'At companies defining the new future.']
 ] as const;
@@ -84,7 +84,6 @@ export default function FrontDoor() {
         <ol className="why">
           {WHY.map(([title, line], i) => (
             <li key={title} style={{ '--d': `${900 + i * 160}ms` } as React.CSSProperties}>
-              <span className="t-label">0{i + 1}</span>
               <strong>{title}</strong>
               <span className="t-small">{line}</span>
             </li>
