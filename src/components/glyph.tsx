@@ -108,17 +108,20 @@ export function IconTile({
   children,
   tint,
   color,
-  size = 'md'
+  size = 'md',
+  decorative = true
 }: {
   children: React.ReactNode;
   tint: string;
   color: string;
   size?: 'sm' | 'md' | 'lg';
+  /** False when the tile holds an image with its own alt text. Glyphs stay hidden. */
+  decorative?: boolean;
 }) {
   const box = size === 'lg' ? 'h-16 w-16 rounded-bubble' : size === 'sm' ? 'h-9 w-9 rounded-tile' : 'h-12 w-12 rounded-panel';
   const style: CSSProperties = { background: tint, color };
   return (
-    <span className={`grid shrink-0 place-items-center ${box}`} style={style} aria-hidden="true">
+    <span className={`grid shrink-0 place-items-center overflow-hidden ${box}`} style={style} {...(decorative ? { 'aria-hidden': true as const } : {})}>
       {children}
     </span>
   );
