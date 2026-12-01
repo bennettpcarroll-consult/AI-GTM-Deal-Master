@@ -72,6 +72,8 @@ Every hex lives in `src/lib/tokens.ts` (`COLOR`). The brand mark's source (`src/
 | `leak` | Misses and red flags |
 | `value`, `work`, `people`, `scale` | Pillar identity only, never an action. People violet is never a UI accent |
 
+Onboarding is neutral: company marks sit on paper, and glyph tiles and the seat card use deep and ink. `LAYER_STYLE` stays on Competition and the market briefing. Concept and Recap keep their pillar colours.
+
 ## 6. Depth
 
 `shadow-card` (the one floating card), `shadow-float` (menus, popovers), `shadow-lift`, `shadow-fade` (a sticky footer), and the path's key shadows (`key-profit`, `key-muted`, `key-action`, each with a `-pressed` state).
