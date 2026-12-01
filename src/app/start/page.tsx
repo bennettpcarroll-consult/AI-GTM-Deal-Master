@@ -43,6 +43,13 @@ export default function StartPage() {
   // Industries where the company's own deal is written: objections, lines and traps all theirs.
   const tailored = (id: VerticalId) => Boolean(clusterId && seatId && curriculum.seatDeals[`${clusterId}__${id}__${seatId}`]);
   const layer = clusterId ? (LAYER_STYLE[curriculum.clusters[clusterId].stack_order] ?? LAYER_STYLE[1]!) : LAYER_STYLE[1]!;
+  const cluster = clusterId ? curriculum.clusters[clusterId] : null;
+  const crumb =
+    step === 'seat' && cluster
+      ? cluster.display_name
+      : step === 'vertical' && cluster && seat
+        ? `${cluster.display_name} › ${seat.name}`
+        : null;
 
   // One tap on steps 1 and 2: the pick shows its tick for a beat, then the next step slides in. No Continue button.
   const pickCluster = (id: ClusterId) => {
@@ -66,6 +73,7 @@ export default function StartPage() {
 
   return (
     <FocusScreen
+      layout="board"
       top={
         <StepBar
           exitHref={isCluster ? (state.trajectories.length > 0 ? '/path' : '/') : undefined}
@@ -73,25 +81,30 @@ export default function StartPage() {
           value={index + 1}
           max={STEPS.length}
           label="Setup progress"
+          right={crumb ? <span className="t-small text-right text-ink">{crumb}</span> : undefined}
         />
       }
       footer={
         step !== 'vertical' ? undefined : (
-          <button type="button" className="btn-lit" disabled={!verticalId} onClick={finish}>
-            Start my path <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+          <div className="sm:flex sm:justify-end">
+            <button type="button" className="btn-lit sm:w-auto sm:px-10" disabled={!verticalId} onClick={finish}>
+              Start my path <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
         )
       }
     >
+      <div className="flex flex-1 flex-col">
+      <div className="flex flex-col lg:my-auto">
       {/* The bar already says which step this is, so there is no "Step 1 of 2" line above the title. */}
-      <div key={step} className="flex animate-rise flex-col gap-3 pt-8">
-        <h1 className="t-title">{TITLES[step]}</h1>
+      <div key={step} data-measure="" className="flex animate-rise flex-col gap-3 pt-8 lg:pt-0">
+        <h1 className="t-title max-w-column">{TITLES[step]}</h1>
         {/* QA 2026-11-30 (A-001, B-016): the value of the pick lands before the pick, in one line. */}
-        {step === 'seat' && <p className="t-lede">Sets your rival, your pitch and your interview brief.</p>}
+        {step === 'seat' && <p className="t-lede max-w-column">Sets your rival, your pitch and your interview brief.</p>}
       </div>
 
       {step === 'vertical' && seat && (
-        <div className="card mt-5 flex animate-rise flex-col gap-2 p-4" style={{ background: layer.tint }} aria-label="Your seat">
+        <div className="card mt-5 flex animate-rise flex-col gap-2 p-4 xl:flex-row xl:flex-wrap xl:items-baseline xl:gap-x-8" style={{ background: layer.tint }} aria-label="Your seat">
           <span className="t-label" style={{ color: layer.ink }}>
             Your seat · {seat.name}
           </span>
@@ -103,7 +116,7 @@ export default function StartPage() {
       )}
 
       {isCluster ? (
-        <div className="mt-6 flex flex-col gap-3" role="group" aria-label="AI categories">
+        <div className="choice-board mt-6" role="group" aria-label="AI categories" data-count={CLUSTER_IDS.length}>
           {CLUSTER_IDS.map((id) => {
             const item = curriculum.clusters[id];
             const style = LAYER_STYLE[item.stack_order] ?? LAYER_STYLE[1]!;
@@ -116,7 +129,7 @@ export default function StartPage() {
                   </IconTile>
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="t-item">{item.display_name}</span>
-                    <span className="t-small truncate">{companiesLine(seatsFor(competition, id).map((player) => player.name))}</span>
+                    <span className="t-small">{companiesLine(seatsFor(competition, id).map((player) => player.name))}</span>
                   </span>
                   <Tick pressed={pressed} />
                 </button>
@@ -125,7 +138,7 @@ export default function StartPage() {
           })}
         </div>
       ) : step === 'seat' ? (
-        <div className="mt-6 flex flex-col gap-3" role="group" aria-label="Companies">
+        <div className="choice-board mt-6" role="group" aria-label="Companies" data-count={seats.length}>
           {seats.map((player) => {
             const pressed = seatId === player.id;
             return (
@@ -133,7 +146,7 @@ export default function StartPage() {
                 <CompanyLogo id={player.id} name={player.name} tint={layer.tint} color={layer.ink} />
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="t-item">{player.name}</span>
-                  <span className="t-small truncate">{player.tagline}</span>
+                  <span className="t-small">{player.tagline}</span>
                 </span>
                 <Tick pressed={pressed} />
               </button>
@@ -141,7 +154,7 @@ export default function StartPage() {
           })}
         </div>
       ) : (
-        <div className="mt-6 flex flex-col gap-3" role="group" aria-label="Industries">
+        <div className="choice-board mt-6" role="group" aria-label="Industries" data-count={seatVerticals(seat).length}>
           {seatVerticals(seat).map((id) => {
             const item = curriculum.verticals[id];
             const pressed = verticalId === id;
@@ -169,6 +182,8 @@ export default function StartPage() {
           })}
         </div>
       )}
+      </div>
+      </div>
     </FocusScreen>
   );
 }
@@ -181,7 +196,7 @@ const TITLES: Record<Step, string> = {
 
 function Tick({ pressed }: { pressed: boolean }) {
   return (
-    <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${pressed ? 'bg-ink text-white' : 'border-2 border-rule-strong'}`} aria-hidden="true">
+    <span className={`choice-tick grid h-6 w-6 shrink-0 place-items-center rounded-full ${pressed ? 'bg-ink text-white' : 'border-2 border-rule-strong'}`} aria-hidden="true">
       {pressed && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
     </span>
   );
