@@ -1,0 +1,397 @@
+{
+  "id": "compute_infra__healthcare__managed_ai",
+  "cluster_id": "compute_infra",
+  "vertical_id": "healthcare",
+  "situation": "A mid-size drug maker runs 60 clinical trials, and its study teams spend days searching protocols, study reports and past regulator letters to answer a single regulator question. It signed a cloud commit for its data platform, and a third is still undrawn. A managed AI platform on the same cloud would run an assistant over the trial documents, drawn against the commit, if GxP quality can validate it and patient-level trial data never leaves the validated environment.",
+  "workload": "a trial document assistant drawn against the cloud commit",
+  "consumption_profile": {
+    "unit": "tokens drawn against the cloud commit",
+    "current_volume": "60 trials, 300 study team members in oncology first",
+    "growth": "usage quadruples when regulatory affairs and medical writing join",
+    "seasonality": "questions spike before regulator submissions and at each trial readout",
+    "reveals": {
+      "forecast": {
+        "speaker": "Director of Clinical Operations",
+        "partial": "Hundreds of questions a week in oncology, more before a submission. I would need the study team counts.",
+        "verbatim": "About eight thousand questions a month from oncology, four times that across all teams, and double in the month before a submission."
+      },
+      "ramp": {
+        "speaker": "IT Finance Director",
+        "partial": "I will not plan more of the commit on this before oncology shows real use.",
+        "verbatim": "Plan oncology's usage on the commit now, add regulatory affairs after the next submission, then medical writing."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "managed_ai"
+    ],
+    "pricing": "usage",
+    "deploy": "cloud",
+    "anchors": [
+      "astrazeneca-aws",
+      "huron-aws",
+      "klinikum-landsberg-azure",
+      "elanco-google-cloud"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "SVP R&D Operations",
+        "kpis": [
+          "Days from readout to submission",
+          "Study team hours per regulator question"
+        ],
+        "primary_fear": "A slow answer to a regulator question delays an approval."
+      },
+      {
+        "role": "IT Finance Director",
+        "kpis": [
+          "Commit drawdown on plan",
+          "Cost per answered question"
+        ],
+        "primary_fear": "AI spend lands outside the commit as a surprise."
+      },
+      {
+        "role": "Head of GxP Quality",
+        "kpis": [
+          "Validated systems in use",
+          "Inspection findings"
+        ],
+        "primary_fear": "An unvalidated tool shapes a regulatory document and an inspector finds it."
+      },
+      {
+        "role": "Director of Clinical Operations",
+        "kpis": [
+          "Hours to answer a study question",
+          "Answers traced to source documents"
+        ],
+        "primary_fear": "My teams copy an answer that cites the wrong protocol version."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of GxP Quality",
+      "reason": "The assistant is validated for its intended use, every answer traces to a controlled document version, and patient-level data stays in the validated environment."
+    },
+    "signature_objections": [
+      "Our document management vendor has an AI add-on. Why build on the cloud?",
+      "If an answer cites an old protocol version, the inspector holds us responsible, not the cloud.",
+      "Validation takes months. How does a model that changes every quarter stay validated?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Director of Clinical Operations",
+        "setup": "Study teams spend days answering one question from a regulator.",
+        "partial": "Each answer means searching protocols, study reports and past letters across four systems.",
+        "verbatim": "Regulator questions answered in two days instead of eight, and study team hours per question halved, in oncology by the next submission."
+      },
+      "economic_buyer": {
+        "speaker": "SVP R&D Operations",
+        "setup": "R&D technology comes from my budget, and the cloud commit sits with IT finance.",
+        "partial": "Usage on the commit IT finance and I approve. A new vendor goes through the R&D investment board.",
+        "verbatim": "Usage on the commit I approve with IT finance. A new vendor over half a million goes to the investment board, twice a year."
+      },
+      "decision_criteria": {
+        "speaker": "Head of GxP Quality",
+        "setup": "Before answer quality, I check whether we can validate the assistant for its intended use.",
+        "partial": "We validate for a defined use and lock the model version. After that, every answer traces to a controlled document.",
+        "verbatim": "Validation for intended use is pass or fail. Then controlled document traces, then data in the validated environment, then cost."
+      },
+      "decision_process": {
+        "speaker": "SVP R&D Operations",
+        "setup": "If oncology uses it through one submission, I want every therapy area on it.",
+        "partial": "Quality validates the use, the investment board approves the plan, then I sign.",
+        "verbatim": "Quality, then the investment board, then me. Ten weeks, done before the oncology submission."
+      },
+      "paper_process": {
+        "speaker": "Head of GxP Quality",
+        "setup": "Trial documents come under agreements with study sites and partners, and legal must check them.",
+        "partial": "Legal can start now. Some partner agreements limit who processes trial documents.",
+        "verbatim": "Six weeks to check partner agreements. Start them with validation and nothing slips."
+      },
+      "identify_pain": {
+        "speaker": "Director of Clinical Operations",
+        "setup": "Last year a regulator question took three weeks, and the approval date moved.",
+        "partial": "The answer needed data from a study report nobody could find in the right version.",
+        "verbatim": "The approval slipped a month, and the launch team estimated about forty million in delayed sales."
+      },
+      "champion": {
+        "speaker": "Director of Clinical Operations",
+        "setup": "The SVP will sign. Study leads will ask whether answers cite the current protocol version or an old one.",
+        "partial": "I want it. I cannot yet show every answer cites the controlled version.",
+        "verbatim": "One hundred past regulator questions answered from controlled documents, checked by study leads, with hours saved. Then I take it to the SVP."
+      },
+      "competition": {
+        "speaker": "IT Finance Director",
+        "setup": "Our document management vendor offers an AI add-on, priced per user.",
+        "partial": "It searches inside its own system. It sits outside the commit and misses the other three systems.",
+        "verbatim": "The add-on is the benchmark. Win by searching all four systems inside our cloud, on the commit we already pay for."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on days per regulator question do you need to see move?",
+        "pin": "How will you measure it, if each answer means searching four systems?"
+      },
+      "economic_buyer": {
+        "open": "Who signs off on R&D technology from your budget?",
+        "pin": "If it goes through the R&D investment board, which budget would this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you score a vendor on whether you can validate it for its intended use?",
+        "pin": "What would rule us out, if you could not lock the model version?"
+      },
+      "decision_process": {
+        "open": "What are the steps after oncology uses it through one submission?",
+        "pin": "Who else signs off after quality validates the use?"
+      },
+      "paper_process": {
+        "open": "Could legal start now on the partner agreements?",
+        "pin": "How long will legal need, if some partner agreements limit who processes trial documents?"
+      },
+      "identify_pain": {
+        "open": "What does a regulator question that takes three weeks cost you?",
+        "pin": "What happens if you do nothing and nobody can find the right version again?"
+      },
+      "champion": {
+        "open": "What would you need to take this to the SVP, once study leads ask about the protocol version?",
+        "pin": "Who would make the case to study leads that answers cite the controlled version?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, an add-on priced per user?",
+        "pin": "Would an add-on that misses three systems do it, or do nothing?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you know about how our study teams answer regulators?",
+        "strong": "I read that your study teams search four systems to answer a regulator question. Which therapy area waits longest?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through the last regulator question your study team answered."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. Citing the wrong document version worries me more than speed.",
+        "strong": "So the real risk is the wrong document version, more than speed. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Drug makers often lose more time finding the right document version than writing the answer. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, eight days and four systems per regulator question. After, a traced answer in two days, drawn on the commit."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with oncology before its submission, then the other therapy areas. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does an eight-day answer to a regulator cost you?"
+      },
+      "champion": {
+        "strong": "What would study leads need to see before you take this to the SVP?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "SVP R&D Operations",
+            "setup": "Everyone talks about speed. I worry more about inspection findings on answers we cannot trace.",
+            "partial": "Last inspection, we could not show which document version backed two answers we gave the regulator.",
+            "verbatim": "We got a major finding, and fixing it took a remediation program costing about two million."
+          },
+          "metrics": {
+            "speaker": "Head of GxP Quality",
+            "setup": "If untraceable answers are the real cost, the quality council will want a number.",
+            "partial": "We count questions answered. Nobody counts answers without a traced source.",
+            "verbatim": "Every regulator answer traced to a controlled version, checked each quarter, with zero repeat findings."
+          },
+          "economic_buyer": {
+            "speaker": "SVP R&D Operations",
+            "setup": "R&D pays for the usage. Inspection findings land on quality.",
+            "partial": "R&D funds it. Quality gains only if findings fall.",
+            "verbatim": "The CFO adds budget if repeat findings stop by the next inspection."
+          },
+          "decision_criteria": {
+            "speaker": "Head of GxP Quality",
+            "setup": "I weigh validation, study teams weigh speed, and finance weighs cost per question.",
+            "partial": "Validation is pass or fail. Speed and cost are where we split.",
+            "verbatim": "Traceability breaks the tie. A fast answer we cannot trace costs a finding."
+          },
+          "competition": {
+            "speaker": "Director of Clinical Operations",
+            "setup": "Some study leads want to hire more contract medical writers instead.",
+            "partial": "Writers help before a submission. They do not fix how we find documents.",
+            "verbatim": "Contract writers are the real alternative, and they bill by the hour to search the same four systems."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does an inspection finding on an answer you cannot trace cost you?",
+            "pin": "What happens if you do nothing and you cannot show which document version backed an answer?"
+          },
+          "metrics": {
+            "open": "Which number on untraceable answers will the quality council need?",
+            "pin": "How will you measure it, if nobody counts answers without a traced source?"
+          },
+          "economic_buyer": {
+            "open": "Who signs, when inspection findings land on quality?",
+            "pin": "Which budget would this come out of, if quality gains only when findings fall?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie for study teams and finance?",
+            "pin": "How do you weigh study team speed against finance's cost per question?"
+          },
+          "competition": {
+            "open": "Would study leads do it in-house and hire more contract medical writers?",
+            "pin": "What are you comparing us against, if writers do not fix how you find documents?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "IT Finance Director",
+            "setup": "Some here say wait until the data platform migration finishes.",
+            "partial": "The migration finishes next year. This year's undrawn commit does not wait.",
+            "verbatim": "Close to five million of this year's commit would go undrawn, and the migration date has already moved once."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "How much does it cost to wait for the migration to finish?",
+            "pin": "What would it cost you if the commit does not wait for the migration?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "decision_process": {
+            "speaker": "SVP R&D Operations",
+            "setup": "Oncology study teams use it daily. Regulatory affairs and medical writing now want it.",
+            "partial": "Each group needs its own intended use validated before it starts.",
+            "verbatim": "Quality validates each new use, the group head approves sources, then IT finance adds budget. One group a quarter, regulatory affairs first."
+          },
+          "economic_buyer": {
+            "speaker": "SVP R&D Operations",
+            "setup": "Every therapy area on the platform makes this how R&D answers questions.",
+            "partial": "Oncology drew from IT's share of the commit. Medical writing has its own outsourcing budget.",
+            "verbatim": "Medical writing moves part of its outsourcing budget onto the commit. I sign one R&D drawdown plan."
+          },
+          "metrics": {
+            "speaker": "IT Finance Director",
+            "setup": "Usage will climb as groups join, and I need cost per question to stay flat while it does.",
+            "partial": "Medical writing sends whole study reports with every request. Study teams ask short questions.",
+            "verbatim": "Cost per request flat within fifteen percent as usage quadruples, and the commit drawn on plan."
+          },
+          "paper_process": {
+            "speaker": "Head of GxP Quality",
+            "setup": "Medical writing would draft sections of regulatory documents, and legal must check our submission rules.",
+            "partial": "Drafting for submissions is a new intended use with its own validation and review terms.",
+            "verbatim": "Eight weeks to validate drafting use. Start now and medical writing joins after the next submission."
+          },
+          "competition": {
+            "speaker": "Director of Clinical Operations",
+            "setup": "Now that it works, a regulatory writing vendor offers its own AI drafting service.",
+            "partial": "It drafts fast. It does not know our controlled versions or past regulator letters.",
+            "verbatim": "The writing vendor is the new benchmark. You win on our controlled versions, not on drafting speed."
+          }
+        },
+        "talk_tracks": {
+          "decision_process": {
+            "open": "What are the steps from oncology to regulatory affairs and medical writing?",
+            "pin": "Once each group has its intended use validated, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who signs off, with every therapy area on the platform?",
+            "pin": "If medical writing has its own outsourcing budget, whose budget would this come from?"
+          },
+          "metrics": {
+            "open": "Which number on cost per question must stay flat as usage climbs?",
+            "pin": "How will you measure it, if medical writing sends whole study reports with every request?"
+          },
+          "paper_process": {
+            "open": "Could legal start now on the submission rules?",
+            "pin": "How long does legal need for drafting validation and review terms?"
+          },
+          "competition": {
+            "open": "Would the regulatory writing vendor do it, or do nothing?",
+            "pin": "What are you comparing us against: drafting fast, or your controlled versions?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "SVP R&D Operations",
+            "setup": "The CFO reviews our next cloud commit with R&D AI as a growing share of it.",
+            "partial": "The CFO will size the commit on proven R&D usage, group by group.",
+            "verbatim": "The commit grows if R&D usage holds and regulator answers stay under two days."
+          },
+          "metrics": {
+            "speaker": "SVP R&D Operations",
+            "setup": "The executive committee will watch three numbers: answer time, submission dates and inspection findings.",
+            "partial": "Answer time shows weekly. Findings show at the next inspection.",
+            "verbatim": "Regulator answers in two days, no submission delayed by a question, and no repeat finding, over the commit."
+          },
+          "decision_criteria": {
+            "speaker": "Head of GxP Quality",
+            "setup": "Years of R&D work on one cloud will be judged on validation first.",
+            "partial": "Validation means every model change revalidated and every answer traced, reviewed yearly.",
+            "verbatim": "If a model changes without revalidation, that use is switched off. The yearly quality review decides the rest."
+          },
+          "champion": {
+            "speaker": "Director of Clinical Operations",
+            "setup": "The heads of oncology, regulatory affairs and medical writing decide whether their teams keep using it.",
+            "partial": "I will take it forward. Each head will ask what it did for their own group.",
+            "verbatim": "Each quarter, every head sees hours saved and answers traced. I take the totals to the SVP."
+          },
+          "identify_pain": {
+            "speaker": "IT Finance Director",
+            "setup": "Our last R&D search tool faded when its validation lapsed.",
+            "partial": "Nobody owned revalidation after the first year, so teams went back to the old systems.",
+            "verbatim": "If nobody owns revalidation, the tool gets switched off, usage stops, and the commit sits idle."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who signs for R&D's share when the CFO reviews the commit?",
+            "pin": "Which budget would this come from, if the CFO will size the commit group by group?"
+          },
+          "metrics": {
+            "open": "Which number on answer time or findings must move?",
+            "pin": "How will you measure it, if findings show at the next inspection?"
+          },
+          "decision_criteria": {
+            "open": "How do you score years of R&D work on one cloud on validation?",
+            "pin": "What would get us out on a model change nobody revalidated?"
+          },
+          "champion": {
+            "open": "What would you need to take this to the heads of oncology, regulatory affairs and medical writing?",
+            "pin": "If I am not in the room, how would you show each head what it did for their group?"
+          },
+          "identify_pain": {
+            "open": "What does a search tool whose validation lapsed cost you?",
+            "pin": "What happens if you do nothing and teams go back to the old systems?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "IT Finance Director",
+            "setup": "Model prices fall each year, so R&D usage has to widen to draw the commit.",
+            "partial": "Last year oncology usage grew, but per-question prices dropped by more.",
+            "verbatim": "New groups and uses adding enough to outrun price cuts, so the commit is drawn by its last year."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What number do you need to hit as R&D usage widens?",
+            "pin": "How will you measure it, if per-question prices dropped by more than usage grew?"
+          }
+        }
+      }
+    }
+  }
+}

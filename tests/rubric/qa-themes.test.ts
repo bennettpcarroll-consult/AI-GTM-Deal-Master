@@ -5,6 +5,7 @@ import { loadCompetition, seatsFor, seatVerticals, type Player } from '../../src
 import { clusterForSeat, loadCurriculum, pathVertical, scenarioFor, seatDealFor } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '../../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, firstPickScore, missedSkillIds, roomDone, sameObjection, setUpRoom } from '../../src/lib/deal-room';
+import { loadFieldSignals } from '../../src/lib/field-signals';
 import { gradeSession } from '../../src/lib/grader';
 import { allPaths, allSessions } from '../../src/lib/paths';
 import { PROBE_STRATEGIES, pathRepetition, playPath } from '../../src/lib/qa';
@@ -248,5 +249,33 @@ describe('QA theme: the brief is earned, not given away [A-059, B-011]', () => {
     expect(briefSectionOpen(fresh, 'questions', true)).toBe(true);
     const page = read('src/app/competition/page.tsx');
     for (const id of ['win', 'rivals', 'questions']) expect(page).toContain(`open('${id}')`);
+  });
+});
+
+describe('QA theme: a hyperscaler sells the managed platform on the commit, with its own proof [R3/A-204]', () => {
+  const HYPERSCALERS = ['aws', 'azure', 'google_cloud'];
+  const signals = loadFieldSignals().signals;
+
+  it('plays every hyperscaler path as a managed AI platform drawn against the cloud commit, never raw GPU capacity', () => {
+    for (const seatId of HYPERSCALERS) {
+      const seat = seatsFor(competition, 'compute_infra').find((candidate) => candidate.id === seatId)!;
+      expect(curriculum.plays.seats[seatId]?.briefing?.model, seatId).toBe('Cloud commit drawdown');
+      for (const verticalId of seatVerticals(seat)) {
+        const scenario = scenarioFor(curriculum, 'compute_infra', verticalId, seatId);
+        expect(scenario.fit.plays, `${seatId} x ${verticalId}`).toContain('managed_ai');
+        expect(scenario.consumption_profile.unit, `${seatId} x ${verticalId}`).toContain('commit');
+      }
+    }
+  });
+
+  it('cites, in each managed account, a win for every hyperscaler that has an enterprise win in that industry', () => {
+    for (const scenario of Object.values(curriculum.scenarios).filter((candidate) => candidate.fit.plays.includes('managed_ai'))) {
+      for (const seatId of HYPERSCALERS) {
+        const vendor = seatsFor(competition, 'compute_infra').find((candidate) => candidate.id === seatId)!.vendor ?? '';
+        const own = signals.filter((signal) => signal.cluster === 'compute_infra' && signal.vertical === scenario.vertical_id && !signal.vendor_customer && signal.vendor === vendor);
+        if (own.length === 0) continue;
+        expect(own.some((signal) => scenario.fit.anchors.includes(signal.id)), `${scenario.id} cites no ${vendor} win`).toBe(true);
+      }
+    }
   });
 });

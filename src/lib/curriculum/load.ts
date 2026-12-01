@@ -79,6 +79,12 @@ import playDataBankingOntology from '../../../curriculum/scenarios/data_context_
 import playDataInsuranceOntology from '../../../curriculum/scenarios/data_context__insurance__operational_ontology.json';
 import playDataConsumerOntology from '../../../curriculum/scenarios/data_context__consumer_brands__operational_ontology.json';
 import playDataHealthcareOntology from '../../../curriculum/scenarios/data_context__healthcare__operational_ontology.json';
+import playComputeBankingManaged from '../../../curriculum/scenarios/compute_infra__banking_fsi__managed_ai.json';
+import playComputeInsuranceManaged from '../../../curriculum/scenarios/compute_infra__insurance__managed_ai.json';
+import playComputeLawManaged from '../../../curriculum/scenarios/compute_infra__law_firms__managed_ai.json';
+import playComputeConsumerManaged from '../../../curriculum/scenarios/compute_infra__consumer_brands__managed_ai.json';
+import playComputeHealthcareManaged from '../../../curriculum/scenarios/compute_infra__healthcare__managed_ai.json';
+import playComputeSoftwareManaged from '../../../curriculum/scenarios/compute_infra__software_tech__managed_ai.json';
 import playVaBankingLegal from '../../../curriculum/scenarios/vertical_agents__banking_fsi__legal_ai.json';
 import playVaInsuranceLegal from '../../../curriculum/scenarios/vertical_agents__insurance__legal_ai.json';
 import playVaConsumerLegal from '../../../curriculum/scenarios/vertical_agents__consumer_brands__legal_ai.json';
@@ -237,6 +243,12 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/data_context__insurance__operational_ontology.json', data: playDataInsuranceOntology },
   { file: 'scenarios/data_context__consumer_brands__operational_ontology.json', data: playDataConsumerOntology },
   { file: 'scenarios/data_context__healthcare__operational_ontology.json', data: playDataHealthcareOntology },
+  { file: 'scenarios/compute_infra__banking_fsi__managed_ai.json', data: playComputeBankingManaged },
+  { file: 'scenarios/compute_infra__insurance__managed_ai.json', data: playComputeInsuranceManaged },
+  { file: 'scenarios/compute_infra__law_firms__managed_ai.json', data: playComputeLawManaged },
+  { file: 'scenarios/compute_infra__consumer_brands__managed_ai.json', data: playComputeConsumerManaged },
+  { file: 'scenarios/compute_infra__healthcare__managed_ai.json', data: playComputeHealthcareManaged },
+  { file: 'scenarios/compute_infra__software_tech__managed_ai.json', data: playComputeSoftwareManaged },
   { file: 'scenarios/vertical_agents__banking_fsi__legal_ai.json', data: playVaBankingLegal },
   { file: 'scenarios/vertical_agents__insurance__legal_ai.json', data: playVaInsuranceLegal },
   { file: 'scenarios/vertical_agents__consumer_brands__legal_ai.json', data: playVaConsumerLegal },

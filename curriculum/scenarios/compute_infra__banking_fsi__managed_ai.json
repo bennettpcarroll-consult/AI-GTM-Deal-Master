@@ -1,0 +1,396 @@
+{
+  "id": "compute_infra__banking_fsi__managed_ai",
+  "cluster_id": "compute_infra",
+  "vertical_id": "banking_fsi",
+  "situation": "A European retail bank signed a five-year cloud commit two years ago and has drawn less than half of it. Its branch and service staff answer 40,000 product and policy questions a month by searching a dozen intranets. A managed AI platform on the same cloud would run an assistant for staff, drawn against the commit, if model risk validates every model version and no data leaves the EU region.",
+  "workload": "a staff assistant drawn against the cloud commit",
+  "consumption_profile": {
+    "unit": "tokens drawn against the cloud commit",
+    "current_volume": "40,000 staff questions a month, 3,000 staff in a first region",
+    "growth": "questions triple once all 9,000 branch and service staff join",
+    "seasonality": "questions spike at every rate or product change and at year end",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Service Operations",
+        "partial": "Thousands of questions a day, more at every product change. I would need the intranet search logs.",
+        "verbatim": "Forty thousand questions a month in the first region, about a hundred and twenty thousand once all regions join, with spikes at every rate change."
+      },
+      "ramp": {
+        "speaker": "Head of Cloud FinOps",
+        "partial": "I will not move more of the commit onto AI before the first region shows real use.",
+        "verbatim": "Draw a tenth of this year's undrawn commit for the first region, then add regions each quarter as usage holds."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "managed_ai"
+    ],
+    "pricing": "usage",
+    "deploy": "cloud",
+    "anchors": [
+      "commerzbank-azure",
+      "commbank-aws",
+      "deutsche-bank-google-cloud"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "CIO, Retail Banking",
+        "kpis": [
+          "Undrawn commit used on priority work",
+          "Time to launch new services"
+        ],
+        "primary_fear": "We pay for a commit we never use, and the next negotiation goes badly."
+      },
+      {
+        "role": "Head of Cloud FinOps",
+        "kpis": [
+          "Commit drawdown on plan",
+          "Cost per answered question"
+        ],
+        "primary_fear": "AI usage runs past the commit and lands as unplanned spend."
+      },
+      {
+        "role": "Head of Model Risk",
+        "kpis": [
+          "Models validated before use",
+          "Findings closed on time"
+        ],
+        "primary_fear": "A model version changes underneath us and nobody revalidated it."
+      },
+      {
+        "role": "Head of Service Operations",
+        "kpis": [
+          "Time to answer a staff question",
+          "Answers right the first time"
+        ],
+        "primary_fear": "Staff give a customer a wrong answer because the intranet was out of date."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Model Risk",
+      "reason": "Every model version is validated before staff use it, changes are pinned and re-tested, and nothing leaves the EU region."
+    },
+    "signature_objections": [
+      "We could sign a model provider directly. Why run it through the cloud?",
+      "If the provider updates a model, who tells model risk before staff see different answers?",
+      "Our commit is meant for the core banking migration. Why spend it on an assistant?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Service Operations",
+        "setup": "Branch staff spend more time searching for answers than serving the customer in front of them.",
+        "partial": "A product question takes about eight minutes across a dozen intranets.",
+        "verbatim": "Under a minute per staff question, and nine in ten answered right the first time, in the first region by the summer."
+      },
+      "economic_buyer": {
+        "speaker": "CIO, Retail Banking",
+        "setup": "AI work here is paid from the cloud commit we already signed.",
+        "partial": "Drawing on the undrawn commit is mine. Anything outside it goes to the CFO.",
+        "verbatim": "Anything that runs inside the commit I approve. A separate model contract needs the CFO and procurement, which takes two quarters."
+      },
+      "decision_criteria": {
+        "speaker": "Head of Model Risk",
+        "setup": "Before answer quality, I check whether we can pin and validate a model version.",
+        "partial": "Each version needs our validation before staff see it. After that, answers must cite the source page.",
+        "verbatim": "Pinned, validated model versions are pass or fail. Then the EU region, then cited sources, then cost per question."
+      },
+      "decision_process": {
+        "speaker": "CIO, Retail Banking",
+        "setup": "If the first region uses it for a quarter, I want every branch on it next year.",
+        "partial": "Model risk validates, the cloud council approves the spend, then I sign.",
+        "verbatim": "Model risk, then the cloud council, then me. Eight weeks, finished before the summer product launch."
+      },
+      "paper_process": {
+        "speaker": "Head of Model Risk",
+        "setup": "Using a model provider through the cloud still counts as outsourcing, and legal treats it that way.",
+        "partial": "Third-party risk can start now. Legal wants the model provider listed as a subcontractor.",
+        "verbatim": "Six weeks to update the outsourcing register and the cloud addendum. Start them with validation and we lose nothing."
+      },
+      "identify_pain": {
+        "speaker": "Head of Service Operations",
+        "setup": "Last spring a rate change went live, and branch staff quoted the old rate for a week.",
+        "partial": "The new rate was on one intranet. Staff searched another.",
+        "verbatim": "We refunded about nine hundred thousand to customers, and the regulator asked how staff information is kept current."
+      },
+      "champion": {
+        "speaker": "Head of Service Operations",
+        "setup": "The CIO will sign. My branch managers will ask whether answers match the current policy or an old copy.",
+        "partial": "I want it. I cannot yet show that every answer cites the live policy page.",
+        "verbatim": "Two hundred real staff questions answered from the live policy pages, checked by my team, with minutes saved. Then I take it to the CIO."
+      },
+      "competition": {
+        "speaker": "Head of Cloud FinOps",
+        "setup": "Procurement suggests signing the model provider directly, outside the cloud.",
+        "partial": "Direct pricing looks cheaper per token. It would sit outside our commit and need a new contract.",
+        "verbatim": "The direct contract is the benchmark. Win by drawing on the commit we already pay for, with no new vendor to onboard."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on time per staff question do you need to see move?",
+        "pin": "How will you measure it, if a question takes eight minutes across a dozen intranets?"
+      },
+      "economic_buyer": {
+        "open": "Who signs off on AI work paid from the cloud commit?",
+        "pin": "If it goes outside the commit, whose budget would this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you score a vendor on whether you can pin and validate a model version?",
+        "pin": "What would rule us out on validation before staff see a version?"
+      },
+      "decision_process": {
+        "open": "What are the steps after the first region uses it for a quarter?",
+        "pin": "Once the cloud council approves the spend, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Could legal start now on outsourcing for the model provider?",
+        "pin": "How long will legal need to list the model provider as a subcontractor?"
+      },
+      "identify_pain": {
+        "open": "What does a week on the old rate cost you?",
+        "pin": "What happens if you do nothing and staff search another intranet again?"
+      },
+      "champion": {
+        "open": "What would you need to take this to the CIO, once branch managers ask about the current policy?",
+        "pin": "If I am not in the room, how would you show that every answer cites the live policy page?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, the model provider signed directly?",
+        "pin": "Is a new contract outside the commit worth it, or do nothing?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you know about how our branches find answers today?",
+        "strong": "I read that your branch and service staff search a dozen intranets for product and policy answers. Which questions take longest?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how branch staff find the answer to a product question today."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. I care less about speed than about staff quoting the current policy.",
+        "strong": "So the real issue is staff quoting the current policy, more than speed. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Banks often find the undrawn commit is the cheapest AI budget they have. Here is how others have used it."
+      },
+      "value_messaging": {
+        "strong": "Today, eight minutes across a dozen intranets. After, an answer in under a minute that cites the live policy."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with one region's branch staff on the commit, then add regions each quarter. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does an eight-minute search cost at every branch counter?"
+      },
+      "champion": {
+        "strong": "What proof would branch managers need before you take this to the CIO?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "CIO, Retail Banking",
+            "setup": "The board sees branch speed. I worry more about the commit we are not drawing.",
+            "partial": "At this pace we leave about a third of the commit unused, and the cloud provider knows it.",
+            "verbatim": "About twelve million would go unused, and the next commit would be negotiated from weakness."
+          },
+          "metrics": {
+            "speaker": "Head of Cloud FinOps",
+            "setup": "If the undrawn commit is the real cost, the CFO will want a number.",
+            "partial": "We report total cloud spend. Nobody reports drawdown by workload.",
+            "verbatim": "Drawdown on plan every quarter, with AI usage shown by workload, starting next quarter."
+          },
+          "economic_buyer": {
+            "speaker": "CIO, Retail Banking",
+            "setup": "The commit sits with IT. The savings land in the branches.",
+            "partial": "IT pays for the usage. Branches gain only if staff time falls.",
+            "verbatim": "IT draws the commit. The CFO backs more if staff hours in branches fall."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Model Risk",
+            "setup": "Model risk weighs validation, finance weighs cost per question, and operations weighs answer quality.",
+            "partial": "Validation is pass or fail. Cost and quality are where we disagree.",
+            "verbatim": "Answer quality breaks the tie. A cheap wrong answer costs a refund."
+          },
+          "competition": {
+            "speaker": "Head of Service Operations",
+            "setup": "Some branch managers want to keep the intranets and just clean them up.",
+            "partial": "It costs nothing new. Nobody has a plan to keep them clean.",
+            "verbatim": "Cleaning the intranets is the real alternative, and it has failed twice before."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does the commit you are not drawing cost you?",
+            "pin": "What happens if you do nothing and leave a third of the commit unused?"
+          },
+          "metrics": {
+            "open": "Which number on the undrawn commit will the CFO need?",
+            "pin": "How will you measure it, if nobody reports drawdown by workload?"
+          },
+          "economic_buyer": {
+            "open": "Who signs, when the savings land in the branches?",
+            "pin": "Whose budget does this come from, if branches gain only when staff time falls?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie, cost or quality?",
+            "pin": "How do you weigh cost against quality, once a model is validated?"
+          },
+          "competition": {
+            "open": "Would branch managers do it in-house by cleaning up the intranets?",
+            "pin": "What are you comparing us against, if nobody has a plan to keep them clean?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Cloud FinOps",
+            "setup": "Some here say wait until the commit renewal to start.",
+            "partial": "The renewal is in eighteen months. Undrawn spend this year is gone, not carried over.",
+            "verbatim": "About four million of this year's commit expires unused in December if nothing new runs on it."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "How much does it cost to wait for the commit renewal?",
+            "pin": "What happens if you do nothing and this year's undrawn spend is gone?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "decision_process": {
+            "speaker": "CIO, Retail Banking",
+            "setup": "Branch staff use it daily. Wealth advisers and the complaints team now want their own assistants.",
+            "partial": "Each new assistant needs its sources approved and model risk sign-off for its use.",
+            "verbatim": "Each team owner approves sources, model risk validates the use, then the cloud council adds budget. One team a month, complaints first."
+          },
+          "economic_buyer": {
+            "speaker": "CIO, Retail Banking",
+            "setup": "More teams on the platform makes it the bank's standard way to build AI.",
+            "partial": "The first region drew from IT's share of the commit. Wealth has its own cloud budget.",
+            "verbatim": "Wealth draws from its own share of the commit. I approve a bank-wide drawdown plan for AI."
+          },
+          "metrics": {
+            "speaker": "Head of Cloud FinOps",
+            "setup": "Before more teams, I want proof cost per question stays flat as usage grows.",
+            "partial": "Some teams send long documents with every question. Others ask short ones.",
+            "verbatim": "Cost per question flat within ten percent as usage triples, and the commit drawn on plan."
+          },
+          "paper_process": {
+            "speaker": "Head of Model Risk",
+            "setup": "Complaints data includes customer health and hardship details, and security wants it reviewed.",
+            "partial": "Sensitive data needs its own validation and stricter retention terms.",
+            "verbatim": "Four weeks for sensitive data checks. Start now and complaints goes live before the autumn."
+          },
+          "competition": {
+            "speaker": "Head of Service Operations",
+            "setup": "Now that it works, our office software vendor offers an assistant in the licence we already pay for.",
+            "partial": "It searches our documents. It does not know which policy page is current or keep model versions pinned.",
+            "verbatim": "The office assistant is the new benchmark. You win on current policy and pinned versions, not on search."
+          }
+        },
+        "talk_tracks": {
+          "decision_process": {
+            "open": "What are the steps from branch staff to wealth advisers and the complaints team?",
+            "pin": "Once each new assistant has its sources approved, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who signs off, with more teams on the platform?",
+            "pin": "Whose budget would this come from, if wealth has its own cloud budget?"
+          },
+          "metrics": {
+            "open": "What has to move on cost per question, and by when, before more teams?",
+            "pin": "How will you measure it, if some teams send long documents with every question?"
+          },
+          "paper_process": {
+            "open": "Could security start now on complaints data?",
+            "pin": "How long does security need for sensitive data and retention terms?"
+          },
+          "competition": {
+            "open": "Would the office assistant do it, or do nothing?",
+            "pin": "What are you comparing us against: search, or current policy with pinned versions?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "CIO, Retail Banking",
+            "setup": "The CFO reviews the next five-year commit this year, with AI as its fastest-growing line.",
+            "partial": "The CFO wants a bigger discount and proof AI usage will keep drawing it down.",
+            "verbatim": "The new commit is approved if AI drawdown stays on plan and staff time per question stays under a minute."
+          },
+          "metrics": {
+            "speaker": "CIO, Retail Banking",
+            "setup": "The board will track three numbers: drawdown, cost per question and refunds from wrong answers.",
+            "partial": "Drawdown shows monthly. Refunds show up a quarter later.",
+            "verbatim": "Drawdown on plan every quarter, cost per question flat, and no refund from a wrong staff answer, through the commit."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Model Risk",
+            "setup": "Five years of AI on one cloud will be judged on model governance first.",
+            "partial": "Governance means pinned versions, revalidation on every change, and the EU region, every year.",
+            "verbatim": "One unvalidated model change in production ends our use of it. A clean annual validation keeps it."
+          },
+          "champion": {
+            "speaker": "Head of Service Operations",
+            "setup": "The heads of branches, wealth and complaints decide whether their teams keep using it.",
+            "partial": "I can carry it. The heads will each ask how their own staff did.",
+            "verbatim": "Each quarter, every head gets minutes saved and wrong answers avoided. I take the totals to the CIO."
+          },
+          "identify_pain": {
+            "speaker": "Head of Cloud FinOps",
+            "setup": "Our last commit had a migration that stalled, and we paid for capacity we never used.",
+            "partial": "Nobody owned the drawdown plan after the program team moved on.",
+            "verbatim": "If nobody owns drawdown, usage stalls, the commit goes unused again, and the discount shrinks at renewal."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who signs the next five-year commit this year?",
+            "pin": "Which budget would this come from, if the CFO wants a bigger discount?"
+          },
+          "metrics": {
+            "open": "Which number on drawdown or refunds must move?",
+            "pin": "How will you measure it, if refunds show up a quarter later?"
+          },
+          "decision_criteria": {
+            "open": "How do you score five years of AI on one cloud on model governance?",
+            "pin": "What would get us out on revalidation of every change?"
+          },
+          "champion": {
+            "open": "What would you need to take this to the heads of branches, wealth and complaints?",
+            "pin": "Who would make the case to each head, with how their own staff did?"
+          },
+          "identify_pain": {
+            "open": "What does capacity you paid for and never used cost you?",
+            "pin": "What happens if you do nothing and the drawdown plan is owned by nobody again?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Cloud FinOps",
+            "setup": "Token prices drop each year, so our usage has to grow for the commit to be drawn.",
+            "partial": "Last year prices fell by half and our drawdown fell with them.",
+            "verbatim": "Usage growing faster than prices fall, so the commit is fully drawn by year five."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What number do you need to hit as token prices drop?",
+            "pin": "How will you measure it, if prices fell by half last year?"
+          }
+        }
+      }
+    }
+  }
+}

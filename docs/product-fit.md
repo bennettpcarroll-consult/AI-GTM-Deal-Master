@@ -9,6 +9,8 @@ Every company path plays an account that company really sells to, priced and dep
 - **Scenario fit** (`fit` in every `curriculum/scenarios/*.json`): the plays that can sell the account, how the buyer pays, where it runs, and `anchors`: the field-signal ids of the real case studies the premise is drawn from.
 - **Seat deal fit** (optional `fit` in a seat deal): how this company's version of the deal is bought when it differs (Mistral: licensed, on its own servers).
 
+Hyperscalers (AWS, Azure, Google Cloud) sell the `managed_ai` play: models and agents run as a managed service inside the customer's own cloud and drawn down against the commit it already signed. Their accounts (`compute_infra__<industry>__managed_ai.json`) are built on their own cited wins; GPU capacity (`cloud_capacity`) and the per-GPU software licence (`ai_platform`) stay with CoreWeave and NVIDIA (round 3, T14).
+
 ## Grades (`src/lib/plays.ts`)
 
 | Grade | Meaning |
