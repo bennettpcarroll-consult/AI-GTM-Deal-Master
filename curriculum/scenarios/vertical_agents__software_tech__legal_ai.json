@@ -1,0 +1,394 @@
+{
+  "id": "vertical_agents__software_tech__legal_ai",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "software_tech",
+  "situation": "An enterprise open source software company's legal team, 60 lawyers, runs acquisitions, customer contracts and open source licence questions, and sends most acquisition diligence to outside firms. Legal is trialling two legal AI tools head to head for six weeks. A legal AI platform would bring first-pass diligence in-house, if deal documents stay in the company's own cloud region with access for its own staff only and every answer cites the source document.",
+  "workload": "in-house acquisition diligence and licence questions",
+  "consumption_profile": {
+    "unit": "lawyer seats",
+    "current_volume": "60 lawyers, 15 on acquisition and licence work in the trial",
+    "growth": "seats quadruple once commercial and the open source office join",
+    "seasonality": "deal work peaks when acquisitions cluster before the fiscal year end",
+    "reveals": {
+      "forecast": {
+        "speaker": "Director of Legal Operations",
+        "partial": "Fifteen in the trial, more when a deal is live. I would need to count who works on deals.",
+        "verbatim": "Fifteen in the trial now, all sixty within a year, and every live acquisition is when it matters most."
+      },
+      "ramp": {
+        "speaker": "General Counsel",
+        "partial": "I will not license all of legal before the winner proves itself on our work.",
+        "verbatim": "Fifteen seats for the winner now, all sixty priced up front, switched on as each group goes live."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "legal_ai"
+    ],
+    "pricing": "seat",
+    "deploy": "saas",
+    "anchors": [
+      "suse-harvey"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "General Counsel",
+        "kpis": [
+          "Outside counsel spend",
+          "Deals closed on schedule"
+        ],
+        "primary_fear": "An acquisition closes with a licence problem nobody flagged."
+      },
+      {
+        "role": "Director of Legal Operations",
+        "kpis": [
+          "Hours saved per lawyer",
+          "Tools actually used"
+        ],
+        "primary_fear": "We pick the tool that demos well and lawyers stop using it."
+      },
+      {
+        "role": "Chief Information Security Officer",
+        "kpis": [
+          "Deal documents kept in our region",
+          "Vendor security reviews passed"
+        ],
+        "primary_fear": "Deal documents or customer contracts end up outside our region."
+      },
+      {
+        "role": "VP Corporate Development",
+        "kpis": [
+          "Weeks from data room to signing",
+          "Price held at signing"
+        ],
+        "primary_fear": "Slow diligence gives a seller room to reopen the price."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Information Security Officer",
+      "reason": "Deal documents and customer contracts stay in the company's own cloud region with access for its own staff only, with a full audit log of who asked what."
+    },
+    "signature_objections": [
+      "The other tool in our trial is cheaper per seat. Why pay more?",
+      "If the tool misses a licence issue, we own the problem after closing, not the vendor.",
+      "Our deal documents are the most sensitive files we have. Who can see them?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "General Counsel",
+        "setup": "Outside counsel is our biggest legal cost, and most of it goes on acquisition diligence and licence questions.",
+        "partial": "Firms bill weeks of junior hours to read data rooms we could read ourselves.",
+        "verbatim": "Outside counsel down by half within a year, and first-pass diligence on a data room done in-house in a week."
+      },
+      "economic_buyer": {
+        "speaker": "General Counsel",
+        "setup": "Legal tools come from my budget, which the CFO sets each year beside outside counsel.",
+        "partial": "Shifting outside counsel money into seats I can do. A bigger number goes to the CFO.",
+        "verbatim": "Four hundred thousand a year moved out of outside counsel is my call. Anything above that, the CFO signs in the annual plan."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Information Security Officer",
+        "setup": "Our customer contracts and deal documents sit with security, not only legal.",
+        "partial": "Everything stays in our cloud region, seen only by our own staff. After that, I want an audit log of who asked what.",
+        "verbatim": "Our own region and staff-only access are pass or fail. Then a full audit log, then how answers cite the source document, then price."
+      },
+      "decision_process": {
+        "speaker": "Director of Legal Operations",
+        "setup": "We trial two legal AI tools side by side for six weeks on our real work.",
+        "partial": "Same tasks, scored by the lawyers who use them. Security reviews both in parallel.",
+        "verbatim": "Six weeks head to head, lawyers score each task, security clears the winner, then the General Counsel signs. Done before the next acquisition closes."
+      },
+      "paper_process": {
+        "speaker": "Chief Information Security Officer",
+        "setup": "Any vendor holding deal documents goes through our vendor security review and a data processing agreement.",
+        "partial": "Security can begin now. Legal also wants breach terms written for deal documents.",
+        "verbatim": "Four weeks for the security review and the processing agreement. Run them during the trial so the winner can start at once."
+      },
+      "identify_pain": {
+        "speaker": "VP Corporate Development",
+        "setup": "On our last acquisition, the firm's diligence report arrived two weeks late.",
+        "partial": "They staffed it with juniors reading the data room line by line.",
+        "verbatim": "The signing slipped three weeks, and the seller used the delay to reopen the price. It cost us about four million."
+      },
+      "champion": {
+        "speaker": "Director of Legal Operations",
+        "setup": "The General Counsel will sign. The lawyers will ask whether it beats the other tool on their own work.",
+        "partial": "I want it. I cannot yet show it wins on our contracts and licence questions.",
+        "verbatim": "A trial scorecard with each task scored by the lawyer who did it, hours saved, and outside counsel avoided. Then I take it to the General Counsel."
+      },
+      "competition": {
+        "speaker": "Director of Legal Operations",
+        "setup": "The other tool in the trial is cheaper per seat.",
+        "partial": "It is fast on simple questions. It struggles with long data rooms.",
+        "verbatim": "The trial is the benchmark. Win on long data rooms and licence questions, and a higher seat price is easy to defend."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on outside counsel cost do you need to hit?",
+        "pin": "How will you measure it, if firms bill weeks of junior hours?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for legal tools, once the CFO sets the budget?",
+        "pin": "Whose budget would this come from, if the bigger number goes to the CFO?"
+      },
+      "decision_criteria": {
+        "open": "How do you score a vendor holding customer contracts and deal documents?",
+        "pin": "What would rule us out on your own cloud region and staff access?"
+      },
+      "decision_process": {
+        "open": "What are the steps after six weeks side by side?",
+        "pin": "Who else signs off after the lawyers score the same tasks?"
+      },
+      "paper_process": {
+        "open": "Could security start now on deal documents?",
+        "pin": "How long does legal need for breach terms on deal documents?"
+      },
+      "identify_pain": {
+        "open": "What does a late diligence report cost you?",
+        "pin": "What happens if you do nothing and juniors read the next data room line by line?"
+      },
+      "champion": {
+        "open": "What would you need to take this to the General Counsel, once the lawyers ask if it beats the other tool?",
+        "pin": "If I am not in the room, how would you show it wins on your contracts and licence questions?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, the other tool in the trial?",
+        "pin": "Would you do it in-house on long data rooms, if the other tool struggles?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "Tell me what you know about how we handle legal work here.",
+        "strong": "I read that your legal team handles acquisitions and open source licence questions in-house. Which waits longest on outside counsel?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through your last acquisition, from the data room to the diligence report."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. I care more about winning the trial on hard work than on easy questions.",
+        "strong": "So the real test is the hard work, not the easy questions. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Software legal teams usually spend more on first-pass diligence than on the negotiation itself. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, weeks of firm hours on each data room. After, first-pass diligence in-house in a week that your lawyers check."
+      },
+      "answer_first": {
+        "strong": "My recommendation: put acquisition diligence and licence questions at the center of the trial. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does a two-week slip on a diligence report cost the deal?"
+      },
+      "champion": {
+        "strong": "What proof would win your lawyers over before you take this to the General Counsel?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "General Counsel",
+            "setup": "Everyone talks about speed. I worry more about licence obligations we missed in what we acquired.",
+            "partial": "Last year we found code under a copyleft licence in an acquired product, after closing.",
+            "verbatim": "Fixing it took two releases and a customer credit of about one million, and diligence had flagged nothing."
+          },
+          "metrics": {
+            "speaker": "Director of Legal Operations",
+            "setup": "If missed licences are the real cost, the board will want a number.",
+            "partial": "We count deals closed. Nobody counts licence issues found after closing.",
+            "verbatim": "No acquired product with an unflagged licence issue, checked against a clean scan, reported to the board after every deal."
+          },
+          "economic_buyer": {
+            "speaker": "General Counsel",
+            "setup": "Legal buys the seats, but the product team inherits any licence problem.",
+            "partial": "Legal funds the tool. Product gains only if fewer issues reach them after closing.",
+            "verbatim": "The CFO will back seats from legal if fixes after closing stop showing up."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Security scores region and audit logs, the lawyers score answers, and corporate development scores speed.",
+            "partial": "Region and logs are pass or fail. Answers and speed are where we split.",
+            "verbatim": "Answer quality on licences breaks the tie. A fast miss costs more than a slow catch."
+          },
+          "competition": {
+            "speaker": "VP Corporate Development",
+            "setup": "Corporate development would rather keep the firm for diligence and pay for speed.",
+            "partial": "The firm is slower, but it carries the liability if it misses something.",
+            "verbatim": "Keeping the firm is the real alternative. Its liability cap is lower than the cost of the last miss."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does a missed licence obligation cost you?",
+            "pin": "What happens if you do nothing and the next acquired product has copyleft code?"
+          },
+          "metrics": {
+            "open": "Which number on missed licences will the board need?",
+            "pin": "How will you measure it, if nobody counts licence issues found after closing?"
+          },
+          "economic_buyer": {
+            "open": "Who signs, when the product team inherits a licence problem?",
+            "pin": "Whose budget does this come from, if product gains only after closing?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie, answers or speed?",
+            "pin": "How do you score answers against speed, once region and logs pass?"
+          },
+          "competition": {
+            "open": "What are you comparing us against, if you keep the firm and pay for speed?",
+            "pin": "Would you keep the firm or do nothing, if it carries the liability for a miss?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Corporate Development",
+            "setup": "Some here say wait until after the next acquisition to change how we do diligence.",
+            "partial": "The next acquisition has a data room of forty thousand documents, and the firm needs six weeks.",
+            "verbatim": "The exclusivity window is five weeks. If diligence runs six, the seller can talk to other buyers."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "How much does it cost to wait for the next acquisition?",
+            "pin": "What happens if you do nothing and the firm needs six weeks?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "decision_process": {
+            "speaker": "Director of Legal Operations",
+            "setup": "Acquisition and licence lawyers use it daily. Commercial contracts and the open source office now want seats.",
+            "partial": "Commercial needs its contract playbook loaded first. The open source office needs its licence policy loaded.",
+            "verbatim": "Each lead loads their playbook or policy, security checks the new data, then I add seats. Two groups a month, commercial first."
+          },
+          "economic_buyer": {
+            "speaker": "General Counsel",
+            "setup": "Commercial and the open source office on it makes this our standard legal platform.",
+            "partial": "The first seats came from outside counsel. Commercial pays for its own contract tools today.",
+            "verbatim": "Commercial retires its old contract tool and moves that budget into seats. I sign one agreement for all of legal."
+          },
+          "metrics": {
+            "speaker": "Director of Legal Operations",
+            "setup": "Before more seats, I want proof the trial results hold on everyday work, not just the test tasks.",
+            "partial": "Some lawyers use it every day. Others went back to old habits after the trial.",
+            "verbatim": "Eight in ten lawyers using it weekly, and outside counsel still trending to half, by the end of the quarter."
+          },
+          "paper_process": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Customer contracts hold customer security details, not only deal terms.",
+            "partial": "Customer security details need their own access controls and a shorter retention period.",
+            "verbatim": "Three weeks to set access controls for customer contracts. Start now and commercial joins next month."
+          },
+          "competition": {
+            "speaker": "VP Corporate Development",
+            "setup": "Now that it works, our code scanning vendor offers AI licence answers in its product.",
+            "partial": "It finds licences in code. It does not read the contracts that grant or restrict them.",
+            "verbatim": "The code scanner is the new benchmark. You win on reading the contracts behind the licences, not on scanning."
+          }
+        },
+        "talk_tracks": {
+          "decision_process": {
+            "open": "What are the steps from acquisition and licence lawyers to commercial and the open source office?",
+            "pin": "Once the playbook and policy are loaded, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who signs for the standard legal platform?",
+            "pin": "Whose budget would this come from, if commercial pays for its own contract tools?"
+          },
+          "metrics": {
+            "open": "What has to move on everyday work, and by when, before more seats?",
+            "pin": "How will you measure it, if some went back to old habits?"
+          },
+          "paper_process": {
+            "open": "Could security start now on customer contracts?",
+            "pin": "How long does legal need for access controls on customer contracts?"
+          },
+          "competition": {
+            "open": "Would the code scanning vendor do it, or do nothing?",
+            "pin": "What are you comparing us against: a tool that finds licences in code, or one that can read the contracts?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "General Counsel",
+            "setup": "The CFO reviews a three-year agreement in the annual plan, beside outside counsel.",
+            "partial": "The CFO wants outside counsel halved and fewer post-closing surprises in the same plan.",
+            "verbatim": "Three years are approved if outside counsel stays at half and no acquired product brings an unflagged licence issue."
+          },
+          "metrics": {
+            "speaker": "General Counsel",
+            "setup": "The board will track three numbers: outside counsel, diligence weeks and post-closing issues.",
+            "partial": "Outside counsel shows monthly. Post-closing issues show up a year after a deal.",
+            "verbatim": "Outside counsel at half all three years, first-pass diligence in a week, and no unflagged licence issue in any acquired product."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Three years of deal documents and customer contracts on one platform will be judged on security first.",
+            "partial": "Security means our region, staff-only access and a complete audit log, checked every year.",
+            "verbatim": "If a deal document ever leaves our region, we walk away. Each year's security review decides the renewal."
+          },
+          "champion": {
+            "speaker": "Director of Legal Operations",
+            "setup": "The leads for acquisitions, commercial and the open source office decide whether their lawyers keep using it.",
+            "partial": "I will make the case. Each lead wants proof from their own team's work.",
+            "verbatim": "Every quarter, each lead gets hours saved and outside counsel avoided for their team. I bring the totals to the General Counsel."
+          },
+          "identify_pain": {
+            "speaker": "VP Corporate Development",
+            "setup": "We bought a contract tool four years ago. It stopped being used once its champion left.",
+            "partial": "Nobody owned the setup after that, so lawyers went back to email and outside firms.",
+            "verbatim": "If nobody owns it, the firms get the work back and outside counsel climbs again within a year."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who signs the three-year agreement in the annual plan?",
+            "pin": "When the CFO wants outside counsel halved, which budget would this sit in?"
+          },
+          "metrics": {
+            "open": "Which number on diligence weeks must move?",
+            "pin": "How will you measure it, if post-closing issues show up a year after a deal?"
+          },
+          "decision_criteria": {
+            "open": "How do you score three years of deal documents on security?",
+            "pin": "What would get us out on region, access or the audit log?"
+          },
+          "champion": {
+            "open": "What would you need to take this to the leads for acquisitions, commercial and the open source office?",
+            "pin": "Who would make the case to each lead, with proof from their own team's work?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if its champion left again?",
+            "pin": "What happens if you do nothing and lawyers go back to email and outside firms?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Director of Legal Operations",
+            "setup": "We close four or five acquisitions a year, and each data room is bigger than the last.",
+            "partial": "The last data room took the firm six weeks.",
+            "verbatim": "Every data room through first pass in a week, at any size, and outside counsel on diligence down by half by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What number do you need to hit as each data room gets bigger?",
+            "pin": "How will you measure it, if the last data room took six weeks?"
+          }
+        }
+      }
+    }
+  }
+}

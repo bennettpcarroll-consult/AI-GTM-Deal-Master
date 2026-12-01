@@ -1,0 +1,394 @@
+{
+  "id": "vertical_agents__consumer_brands__legal_ai",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "consumer_brands",
+  "situation": "A national consumer retailer's legal team, 45 lawyers and contract managers, drafts every supplier, marketing and influencer agreement by hand from old templates, and business teams wait two weeks for a first draft. A legal AI platform would draft from the team's own playbooks in minutes, if every clause traces back to an approved position and shopper data in any agreement stays in the company's tenant.",
+  "workload": "in-house contract drafting from playbooks",
+  "consumption_profile": {
+    "unit": "lawyer seats",
+    "current_volume": "45 lawyers and contract managers, 20 in a first group",
+    "growth": "seats double once procurement and marketing lawyers join",
+    "seasonality": "drafting peaks before the holiday season, when supplier and promotion agreements pile up",
+    "reveals": {
+      "forecast": {
+        "speaker": "Director of Commercial Contracts",
+        "partial": "Twenty people would use it every day, more before the holidays. I would have to count who drafts what.",
+        "verbatim": "Twenty in the first group, all forty-five within a year, and the holiday run from August to October is when it matters most."
+      },
+      "ramp": {
+        "speaker": "General Counsel",
+        "partial": "I will not license the whole team before the first twenty draft faster with it.",
+        "verbatim": "Twenty seats now, the rest once first drafts come back in a day, and the full price agreed up front."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "legal_ai"
+    ],
+    "pricing": "seat",
+    "deploy": "saas",
+    "anchors": [
+      "carvana-harvey"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "General Counsel",
+        "kpis": [
+          "Outside counsel spend",
+          "Time to a signed agreement"
+        ],
+        "primary_fear": "A drafted clause gives away a position the business never agreed."
+      },
+      {
+        "role": "Director of Commercial Contracts",
+        "kpis": [
+          "Days to first draft",
+          "Agreements per contract manager"
+        ],
+        "primary_fear": "My team spends more time fixing drafts than writing them."
+      },
+      {
+        "role": "Chief Privacy Officer",
+        "kpis": [
+          "Shopper data kept in approved systems",
+          "Privacy terms in every data-sharing agreement"
+        ],
+        "primary_fear": "A marketing agreement with shopper data ends up in someone else's system."
+      },
+      {
+        "role": "VP Marketing Partnerships",
+        "kpis": [
+          "Partner campaigns launched on time",
+          "Promotions signed before the season"
+        ],
+        "primary_fear": "A holiday campaign misses its window waiting for legal."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Privacy Officer",
+      "reason": "Any agreement holding shopper data stays in the company's own tenant, no model learns from it, and every drafted clause traces back to an approved playbook position."
+    },
+    "signature_objections": [
+      "Our contract system already has templates. Why would a new tool draft better?",
+      "If a drafted clause gives away a position, the business holds us to it, not the vendor.",
+      "We are a small legal team. Who keeps the playbooks current?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "General Counsel",
+        "setup": "Business teams waiting on legal is the complaint I hear at every leadership meeting.",
+        "partial": "First drafts take two weeks, and half of that is a contract manager hunting for the right template.",
+        "verbatim": "First drafts back to the business in one day, and outside counsel on routine agreements cut by half this year."
+      },
+      "economic_buyer": {
+        "speaker": "General Counsel",
+        "setup": "Legal technology comes from my budget, next to outside counsel.",
+        "partial": "Moving outside counsel money into seats is mine to decide. Anything new goes to the CFO.",
+        "verbatim": "Up to three hundred thousand a year from the outside counsel line, I sign. Above that, the CFO decides."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Privacy Officer",
+        "setup": "Before drafting quality, I check where agreements with shopper data are kept.",
+        "partial": "Our own tenant is pass or fail. After that, no model learning from our agreements, then clauses traced to the playbook.",
+        "verbatim": "Agreements outside our tenant rule you out. Then no model learning from them, then traced clauses, then price."
+      },
+      "decision_process": {
+        "speaker": "Director of Commercial Contracts",
+        "setup": "If the first twenty draft faster for a month, I want the rest of the team approved before the holiday run.",
+        "partial": "Security reviews the vendor, privacy signs, then the General Counsel approves the budget.",
+        "verbatim": "Security, then privacy, then the General Counsel. Five weeks, done before August."
+      },
+      "paper_process": {
+        "speaker": "Chief Privacy Officer",
+        "setup": "A vendor holding agreements with shopper data needs a data processing agreement before anything moves.",
+        "partial": "Privacy can begin today. Security also wants a breach notice period written in.",
+        "verbatim": "Four weeks for the processing agreement and the breach terms. Run them with the first group's month."
+      },
+      "identify_pain": {
+        "speaker": "VP Marketing Partnerships",
+        "setup": "Last holiday season, three partner campaigns launched late because the agreements were not ready.",
+        "partial": "Each one waited on a first draft, then on rounds of changes.",
+        "verbatim": "Three campaigns started eleven days late, and the partners estimate we lost about two million in promotion sales."
+      },
+      "champion": {
+        "speaker": "Director of Commercial Contracts",
+        "setup": "The General Counsel will approve it. My contract managers will ask whether the drafts follow our playbook or a generic one.",
+        "partial": "I want it. I cannot yet show that a draft holds our positions on liability and data.",
+        "verbatim": "Thirty supplier and marketing agreements drafted from our playbook and checked by us, with the hours saved. Then I take it to the General Counsel."
+      },
+      "competition": {
+        "speaker": "Director of Commercial Contracts",
+        "setup": "Our contract system vendor has an AI drafting add-on we could switch on.",
+        "partial": "It drafts from its own templates. It does not know our playbook or our past agreements.",
+        "verbatim": "The contract system's add-on is the benchmark. Beat it on drafting from our playbook and past agreements, at a seat price we can justify."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on waiting does the leadership team want to see move?",
+        "pin": "How will you measure it, if half the time is hunting for the right template?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for legal technology, next to outside counsel?",
+        "pin": "If it needs new money, which budget would this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you score a vendor on where agreements with shopper data are kept?",
+        "pin": "What would rule us out on your own tenant, regardless of drafting quality?"
+      },
+      "decision_process": {
+        "open": "What are the steps after the first twenty draft faster for a month?",
+        "pin": "Once security reviews the vendor, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Could legal start now on the data processing agreement?",
+        "pin": "How long will legal take on the breach notice terms?"
+      },
+      "identify_pain": {
+        "open": "What does a late partner campaign cost you in the holiday season?",
+        "pin": "What happens if you do nothing and partner campaigns launch late again?"
+      },
+      "champion": {
+        "open": "What would you need to take this to the General Counsel, once contract managers ask about the playbook?",
+        "pin": "Who would make the case to your contract managers, if a draft must hold your positions?"
+      },
+      "competition": {
+        "open": "What is your alternative, the contract system's add-on, or do nothing?",
+        "pin": "What are you comparing us against: the add-on, or your old templates?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you know about how our legal team works?",
+        "strong": "I read your team drafts supplier, marketing and influencer agreements in-house. Which type waits longest?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how a supplier agreement goes from a business request to a first draft today."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. Speed matters less to me than whether a draft keeps our liability and data positions.",
+        "strong": "So what matters most is whether a draft keeps your liability and data positions, more than speed. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Retail legal teams usually lose more time finding the right template than drafting. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, two weeks to a first draft. After, a playbook draft in a day that your contract manager checks."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with supplier agreements before the holiday run, then marketing. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does a two-week wait for a first draft cost the business?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the General Counsel with your contract managers on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "General Counsel",
+            "setup": "The business blames slow drafts. I worry more about positions we gave away under deadline pressure.",
+            "partial": "We do. Rushed agreements went out last season with liability caps we would never approve.",
+            "verbatim": "Two supplier agreements signed last season with uncapped liability, and one is now in a dispute worth four hundred thousand."
+          },
+          "metrics": {
+            "speaker": "Director of Commercial Contracts",
+            "setup": "If rushed positions are the real cost, the audit committee will want something it can count.",
+            "partial": "We count agreements signed. Nobody counts the ones that left the playbook.",
+            "verbatim": "No agreement signed outside the playbook without a named approval, reported every month, starting this season."
+          },
+          "economic_buyer": {
+            "speaker": "General Counsel",
+            "setup": "Seats come from legal. A dispute lands on the business unit that signed.",
+            "partial": "Legal funds the tool. The business units gain only if fewer disputes reach them.",
+            "verbatim": "Legal pays for the seats. The CFO backs it if disputes on rushed agreements fall."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "Each of us scores this differently: me on privacy, contracts on playbook positions, marketing on speed.",
+            "partial": "Privacy comes first. Above that, playbook positions and speed pull apart.",
+            "verbatim": "Playbook positions break the tie. A fast draft that gives away a cap costs more than a slow one."
+          },
+          "competition": {
+            "speaker": "VP Marketing Partnerships",
+            "setup": "Some business leaders want to sign standard paper themselves without legal.",
+            "partial": "It would be faster. Nobody would check what they agreed.",
+            "verbatim": "We would compare you against business teams signing alone. Nobody has priced the positions they would give away."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "How much do you lose on positions you gave away under deadline pressure?",
+            "pin": "What happens if you do nothing and rushed agreements go out with caps you would never approve?"
+          },
+          "metrics": {
+            "open": "Which number on positions would the audit committee need?",
+            "pin": "How will you measure it, if nobody counts the ones that left the playbook?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when a dispute lands on the business unit?",
+            "pin": "If legal funds the tool, whose budget does this come from when fewer disputes reach the business units?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on privacy, playbook positions and speed?",
+            "pin": "How do you compare playbook positions against speed, once privacy is met?"
+          },
+          "competition": {
+            "open": "Would business leaders do it in-house on standard paper themselves, without legal?",
+            "pin": "What are you comparing us against, if nobody would check what they agreed?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "Some here say wait until after the holidays to change how we draft.",
+            "partial": "After the holidays, new state privacy laws take effect and every data-sharing agreement needs new terms.",
+            "verbatim": "Two state privacy laws take effect in January, and about four hundred data-sharing agreements need new terms by then."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait until after the holidays?",
+            "pin": "What happens if you do nothing before the new state privacy laws take effect?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "decision_process": {
+            "speaker": "Director of Commercial Contracts",
+            "setup": "The first twenty draft with it daily. Procurement and marketing lawyers now want seats.",
+            "partial": "Each group needs its playbook loaded and approved by its lead before anyone drafts.",
+            "verbatim": "Each lead approves the playbook, privacy checks any new data, then I add the seats. Two weeks a group, procurement first."
+          },
+          "economic_buyer": {
+            "speaker": "General Counsel",
+            "setup": "The whole team on it makes this our standard way of drafting.",
+            "partial": "The first seats came from the outside counsel line. Procurement and marketing have their own budgets for outside help.",
+            "verbatim": "Procurement and marketing each shift their outside help money into seats. I approve the whole-team order and set the sequence."
+          },
+          "metrics": {
+            "speaker": "Director of Commercial Contracts",
+            "setup": "Before more seats, I want proof contract managers keep the drafts instead of rewriting them.",
+            "partial": "Some keep most of the draft. Others start again from a template.",
+            "verbatim": "Eight in ten drafts kept with light edits, and first drafts still back in a day during the holiday run."
+          },
+          "paper_process": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "Influencer agreements carry personal data about creators, not only shoppers.",
+            "partial": "Creator data needs its own privacy notice and retention terms.",
+            "verbatim": "Three weeks for creator data terms. Start now and the marketing lawyers join before August."
+          },
+          "competition": {
+            "speaker": "VP Marketing Partnerships",
+            "setup": "Now that it works, our e-signature vendor offers a drafting assistant in our plan.",
+            "partial": "It drafts and sends for signature. It does not check a clause against our playbook.",
+            "verbatim": "The e-signature assistant is the new benchmark. You win on playbook checks, not on sending."
+          }
+        },
+        "talk_tracks": {
+          "decision_process": {
+            "open": "What are the steps from the first twenty to procurement and marketing?",
+            "pin": "Once each lead approves the playbook, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for the whole team at once?",
+            "pin": "With procurement and marketing on their own outside help, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number on drafts contract managers keep do you need to hit before more seats?",
+            "pin": "How will you measure it, if some start again from a template?"
+          },
+          "paper_process": {
+            "open": "Could legal start now on the influencer agreements?",
+            "pin": "How long will legal need for creator data terms?"
+          },
+          "competition": {
+            "open": "Would the e-signature vendor's assistant cover this, or do nothing?",
+            "pin": "What are you comparing us against: the e-signature assistant, or a playbook check?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "General Counsel",
+            "setup": "The CFO reviews three years of seats next month, beside outside counsel and disputes.",
+            "partial": "The CFO wants the outside counsel cut and fewer disputes in the same paper.",
+            "verbatim": "Three years are approved if outside counsel on routine agreements halves and rushed-agreement disputes stop."
+          },
+          "metrics": {
+            "speaker": "General Counsel",
+            "setup": "The leadership team will track three numbers: days to first draft, outside counsel and disputes.",
+            "partial": "Draft days come weekly. Disputes surface months after signing.",
+            "verbatim": "First drafts in a day all year, outside counsel on routine agreements down two thirds, and no dispute from an off-playbook clause, within three years."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "Three years of every agreement with shopper data on one platform will be judged on privacy first.",
+            "partial": "Privacy means our tenant, no model learning from agreements, and traced clauses, every year.",
+            "verbatim": "One agreement found outside our tenant ends the contract. Clean yearly privacy reviews keep it."
+          },
+          "champion": {
+            "speaker": "Director of Commercial Contracts",
+            "setup": "The leads for procurement, marketing and commercial decide whether their people keep using it.",
+            "partial": "I will present it. Each lead wants their own group's results.",
+            "verbatim": "One page per group with drafts done and outside help avoided. I take that to the General Counsel."
+          },
+          "identify_pain": {
+            "speaker": "VP Marketing Partnerships",
+            "setup": "Our last legal tool died because playbooks went stale once the project team left.",
+            "partial": "Nobody owned updating them, so drafts drifted from what we agreed.",
+            "verbatim": "If playbooks go stale, drafts drift, contract managers rewrite them, and the seats go unused."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who signs off when the CFO reviews three years next month?",
+            "pin": "If the CFO wants the outside counsel cut and fewer disputes, whose budget does this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on first drafts and disputes, and by when?",
+            "pin": "How will you measure it, if disputes surface months after signing?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of agreements with shopper data on privacy?",
+            "pin": "What would rule us out on your tenant, every year?"
+          },
+          "champion": {
+            "open": "How would you make the case to the leads for procurement, marketing and commercial?",
+            "pin": "How would you present it, with each group's own results?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if the playbooks went stale again?",
+            "pin": "What happens if you do nothing and drafts drift from what you agreed?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Director of Commercial Contracts",
+            "setup": "Our positions change every season as suppliers and partners push back.",
+            "partial": "A new liability position took months to reach every template last year.",
+            "verbatim": "Playbook changes live in every draft within a week, and outside counsel on routine agreements down two thirds by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on playbook changes would you need to move for three years?",
+            "pin": "How will you measure it, if a new position took months to reach every template?"
+          }
+        }
+      }
+    }
+  }
+}

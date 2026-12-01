@@ -1,0 +1,394 @@
+{
+  "id": "vertical_agents__banking_fsi__legal_ai",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "banking_fsi",
+  "situation": "A global bank's legal function, 1,400 lawyers in forty markets, drafts and negotiates thousands of ISDAs, supplier contracts and regulatory responses a year, and sends the overflow to outside counsel. A legal AI platform on every lawyer's desk would bring routine drafting and research back in-house, if every answer cites its source and no client data leaves the bank's controls.",
+  "workload": "in-house legal drafting and research",
+  "consumption_profile": {
+    "unit": "lawyer seats",
+    "current_volume": "1,400 lawyers, 250 of them in a first group",
+    "growth": "about 40 percent more seats a year as each market joins",
+    "seasonality": "use peaks at quarter end and when a regulator sets a response deadline",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Legal Operations",
+        "partial": "Hundreds of lawyers would use it, more in markets with big regulatory loads. I would have to pull the headcount by market.",
+        "verbatim": "Two hundred and fifty lawyers in the first group, all 1,400 within three years, and quarter end is when they would lean on it hardest."
+      },
+      "ramp": {
+        "speaker": "Group General Counsel",
+        "partial": "I will not license every lawyer before the first group shows it changes their week.",
+        "verbatim": "License the two hundred and fifty first, add each market once its lawyers use it weekly, and price the rest of the seats now."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "legal_ai"
+    ],
+    "pricing": "seat",
+    "deploy": "saas",
+    "anchors": [
+      "hsbc-harvey"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Group General Counsel",
+        "kpis": [
+          "Outside counsel spend",
+          "Turnaround on regulatory responses"
+        ],
+        "primary_fear": "A lawyer files an answer the tool invented and the regulator sees it first."
+      },
+      {
+        "role": "Head of Legal Operations",
+        "kpis": [
+          "Matters handled in-house",
+          "Lawyer hours on routine drafting"
+        ],
+        "primary_fear": "We buy seats and lawyers go back to their old templates within a month."
+      },
+      {
+        "role": "Chief Information Security Officer",
+        "kpis": [
+          "Client data kept inside approved controls",
+          "Third-party risk findings"
+        ],
+        "primary_fear": "Privileged client data ends up training somebody else's model."
+      },
+      {
+        "role": "Deputy General Counsel, Markets",
+        "kpis": [
+          "Time to agree an ISDA",
+          "Negotiation positions held"
+        ],
+        "primary_fear": "The tool drafts off the market standard instead of our approved playbook."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Information Security Officer",
+      "reason": "No client or privileged data trains any model, it stays in approved regions, and every answer shows the source it came from before a lawyer can use it."
+    },
+    "signature_objections": [
+      "Our legal research provider already added an AI assistant. Why a second tool?",
+      "If the tool misstates a regulation in a response, the regulator holds the bank to it, not you.",
+      "Lawyers here bill nobody. How do you show savings when nothing is invoiced internally?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Group General Counsel",
+        "setup": "Outside counsel spend on routine work is the number the group finance director asks me about.",
+        "partial": "Routine drafting and first-pass research is most of what we send out. Nobody has measured it by matter type.",
+        "verbatim": "Thirty percent less outside counsel spend on routine matters within a year, with regulatory responses out in days, not weeks."
+      },
+      "economic_buyer": {
+        "speaker": "Group General Counsel",
+        "setup": "Legal technology sits in my budget, beside outside counsel.",
+        "partial": "Moving outside counsel money into seats is my call. New money needs the group finance director.",
+        "verbatim": "Up to two million a year from the outside counsel line, I sign. Above that, the group finance director approves."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Information Security Officer",
+        "setup": "Before price, I check where client data goes and whether any of it trains a model.",
+        "partial": "Keeping privileged data out of any model is pass or fail. After that, regional hosting and answers that show their source.",
+        "verbatim": "Any client data feeding a vendor's model rules you out. Then regional hosting, then cited answers, then price per seat."
+      },
+      "decision_process": {
+        "speaker": "Head of Legal Operations",
+        "setup": "If the first group uses it weekly for a quarter, I want the next markets approved before year end.",
+        "partial": "Third-party risk reviews the vendor first. Then the CISO on data, then procurement on the seat price.",
+        "verbatim": "Third-party risk, then the CISO, then procurement. About eight weeks, finished before the next budget round."
+      },
+      "paper_process": {
+        "speaker": "Chief Information Security Officer",
+        "setup": "Any vendor holding privileged material is a material outsourcing under our rules, even for two hundred and fifty lawyers.",
+        "partial": "Security can begin today. Two markets also want a regulator told, and every outsourcing needs a written exit plan.",
+        "verbatim": "Eight weeks for security, the exit plan and two notifications. Start them with the first group and nothing waits."
+      },
+      "identify_pain": {
+        "speaker": "Deputy General Counsel, Markets",
+        "setup": "Every quarter end, my team drowns in ISDA amendments and sends half to outside counsel.",
+        "partial": "We pay partner rates for first drafts our own lawyers could check in an hour.",
+        "verbatim": "Last quarter we sent out six hundred ISDA amendments at about four thousand each, and most were routine changes to a standard clause."
+      },
+      "champion": {
+        "speaker": "Head of Legal Operations",
+        "setup": "The General Counsel will back this. The markets teams will ask whether it drafts to our playbook or the market's.",
+        "partial": "I want it. I cannot yet show that a draft follows our positions, not a generic standard.",
+        "verbatim": "Fifty amendments drafted to our playbook in the first group, checked by our lawyers, with the hours saved. I take that to the General Counsel myself."
+      },
+      "competition": {
+        "speaker": "Head of Legal Operations",
+        "setup": "Our legal research provider has added an AI assistant to the subscription we already pay for.",
+        "partial": "It searches its own library well. It does not draft to our playbook or work across our own documents.",
+        "verbatim": "The research provider's assistant is the benchmark. Beat it on drafting to our playbook over our own documents, at a seat price we can defend."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on outside counsel does the group finance director want to see move?",
+        "pin": "How will you measure it, if nobody has measured routine work by matter type?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for legal technology, and up to what amount?",
+        "pin": "If it is new money, which budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you score a vendor on where client data goes?",
+        "pin": "What would rule us out on privileged data, regardless of price?"
+      },
+      "decision_process": {
+        "open": "What are the steps after a quarter of weekly use in the first group?",
+        "pin": "Once third-party risk reviews the vendor, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Could security start reviewing the privileged material now, in parallel with the first group?",
+        "pin": "How long will legal need for the written exit plan and the two regulators?"
+      },
+      "identify_pain": {
+        "open": "What does it cost you to send ISDA amendments to outside counsel?",
+        "pin": "What happens if you do nothing and routine drafts keep going out at partner rates?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the General Counsel?",
+        "pin": "What would you need to take this to the markets teams, if it must draft to your playbook?"
+      },
+      "competition": {
+        "open": "What is your alternative, the research provider's assistant, or do nothing?",
+        "pin": "What are you comparing us against: the research provider, or your own templates?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you know about how our legal function works?",
+        "strong": "I read your legal team handles regulatory responses in forty markets. Which ones carry the heaviest load?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how an ISDA moves from request to signature today."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue is drafting to our own positions, not speed.",
+        "strong": "So the real issue is drafting to your own positions, not speed. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Bank legal teams usually send more routine drafting outside than complex work. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, routine amendments go out at partner rates. After, your lawyers check a cited first draft in an hour."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with ISDA amendments in one market, then add regulatory responses. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does each routine amendment cost you when it goes outside?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the General Counsel with the markets teams on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Group General Counsel",
+            "setup": "Finance thinks this is about outside counsel. I think the real cost is regulatory responses that miss their window.",
+            "partial": "It is. A late answer to a regulator costs more than any invoice.",
+            "verbatim": "Two responses went in late this year, and one became a formal finding that took six months of remediation."
+          },
+          "metrics": {
+            "speaker": "Head of Legal Operations",
+            "setup": "If late responses are the real cost, the risk committee will want a number it can follow.",
+            "partial": "We track responses by deadline. Nobody tracks how long the first draft takes.",
+            "verbatim": "Every regulatory response drafted within three days of the request and none filed late, within two quarters."
+          },
+          "economic_buyer": {
+            "speaker": "Group General Counsel",
+            "setup": "Seats come from legal, but a finding lands on the risk committee's books.",
+            "partial": "Legal pays for the seats. Risk gains only if responses go in on time.",
+            "verbatim": "Legal funds the seats. The Chief Risk Officer backs it at the committee if late responses fall."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Each of us scores this differently: me on data, legal on cited answers, risk on deadlines met.",
+            "partial": "Data is the floor. Above it, cited answers and speed pull apart.",
+            "verbatim": "Cited answers break the tie. A fast draft that cannot show its source never goes to a regulator."
+          },
+          "competition": {
+            "speaker": "Deputy General Counsel, Markets",
+            "setup": "Some partners want to hire four more junior lawyers instead of buying a tool.",
+            "partial": "Juniors help with volume. They take a year to learn our positions and then they move on.",
+            "verbatim": "We would compare you against four junior lawyers. Nobody has priced the turnover or the partner time spent checking them."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does a regulatory response that misses its window cost you?",
+            "pin": "How much time do you lose when a regulator gets its answer late?"
+          },
+          "metrics": {
+            "open": "Which number on responses would the risk committee need to see?",
+            "pin": "How will you measure it, if nobody tracks how long the first draft takes?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when a finding lands on the risk committee's books?",
+            "pin": "If legal pays for the seats, whose budget does this come from when responses improve?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on data, cited answers and deadlines met?",
+            "pin": "How do you compare cited answers against speed, once data is met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house with four more junior lawyers?",
+            "pin": "What are you comparing us against, if juniors take a year to learn your positions?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Some here say wait a year until the research provider's assistant matures.",
+            "partial": "Waiting means another year of lawyers pasting client clauses into public chat tools, which we keep finding.",
+            "verbatim": "Our data loss review found client clauses pasted into public chat tools forty times last quarter. Waiting does not stop that."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait a year for the research provider?",
+            "pin": "What happens if you do nothing while lawyers keep pasting client clauses into public chat tools?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "decision_process": {
+            "speaker": "Head of Legal Operations",
+            "setup": "The first group uses it weekly. Now three more markets want seats, each with its own local law.",
+            "partial": "Each market's legal head approves its own rollout, and the CISO checks local data rules first.",
+            "verbatim": "The CISO checks each market's data rules, then its legal head signs. About four weeks a market, Hong Kong first."
+          },
+          "economic_buyer": {
+            "speaker": "Group General Counsel",
+            "setup": "Four markets at once makes this a group platform, not a pilot.",
+            "partial": "The first group came from my budget. Each market now funds its own seats from its outside counsel line.",
+            "verbatim": "Each market pays for its seats from its own outside counsel savings. I sign the group agreement and set the order."
+          },
+          "metrics": {
+            "speaker": "Head of Legal Operations",
+            "setup": "Before more markets, I need to know the seats are used, not just bought.",
+            "partial": "Some lawyers use it every day. Others opened it twice.",
+            "verbatim": "Eighty percent of licensed lawyers using it every week, and no market below sixty percent before the next one starts."
+          },
+          "paper_process": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Two of the new markets need client data hosted inside the country.",
+            "partial": "Hosting in country means a new region and a new notification to each regulator.",
+            "verbatim": "Six weeks for in-country hosting and the two notifications. Start now and those markets join next quarter."
+          },
+          "competition": {
+            "speaker": "Deputy General Counsel, Markets",
+            "setup": "Now that it works, our document management vendor offers an AI add-on inside our licence.",
+            "partial": "It finds documents well. It does not draft or check a clause against our playbook.",
+            "verbatim": "The document vendor's add-on is the new benchmark. You win on drafting and playbook checks, not on search."
+          }
+        },
+        "talk_tracks": {
+          "decision_process": {
+            "open": "What are the steps to bring each market on, with its own local law?",
+            "pin": "Once the CISO checks local data rules, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for four markets at once?",
+            "pin": "If each market funds its own seats, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number on seats used do you need to hit before more markets?",
+            "pin": "How will you measure it, if some lawyers opened it twice?"
+          },
+          "paper_process": {
+            "open": "Could security start now on client data hosted inside the country?",
+            "pin": "How long will legal take on the new region and each regulator notification?"
+          },
+          "competition": {
+            "open": "Would the document vendor's add-on cover this, or do nothing?",
+            "pin": "What are you comparing us against: the document vendor, or the research provider?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Group General Counsel",
+            "setup": "The group finance director sees three years of seats next month, beside the outside counsel forecast.",
+            "partial": "Finance wants the outside counsel cut written into the same paper.",
+            "verbatim": "Finance approves three years if outside counsel on routine matters falls a quarter in year one and stays down."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Three years of privileged data on one platform will be scored on control before price.",
+            "partial": "Control means privileged data kept out of models, regional hosting and cited answers, every year.",
+            "verbatim": "One privileged document found in a vendor's model ends the contract. Clean annual reviews keep it."
+          },
+          "champion": {
+            "speaker": "Head of Legal Operations",
+            "setup": "The legal heads in each market decide whether lawyers trust it.",
+            "partial": "I will present it. They want proof that their own lawyers saved time, not the group average.",
+            "verbatim": "A page per market with hours saved and outside counsel avoided. I take that to the General Counsel."
+          },
+          "identify_pain": {
+            "speaker": "Deputy General Counsel, Markets",
+            "setup": "Our last legal tool became shelfware because nobody trained the second wave of lawyers.",
+            "partial": "The first wave loved it. New joiners never got shown.",
+            "verbatim": "If training stops after year one, seats go unused and finance cuts them at renewal."
+          },
+          "metrics": {
+            "speaker": "Group General Counsel",
+            "setup": "The board will see three years of legal spend: outside counsel, seats and regulatory findings.",
+            "partial": "Outside counsel comes quarterly. Findings come from each regulator review.",
+            "verbatim": "Outside counsel on routine matters down a third, every lawyer licensed, and no regulatory finding on legal drafting, within three years."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would approve three years of seats next month?",
+            "pin": "With the outside counsel cut in the same paper, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of privileged data on one platform?",
+            "pin": "What would rule us out on privileged data, every year?"
+          },
+          "champion": {
+            "open": "How would you make the case to each market's legal head without me there?",
+            "pin": "How would you present it, with each market's own hours saved?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if the tool became shelfware again?",
+            "pin": "What happens if you do nothing and new joiners never get shown?"
+          },
+          "metrics": {
+            "open": "What has to move on outside counsel and findings, and by when?",
+            "pin": "Outside counsel comes quarterly, so how will you measure it across each regulator review?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Group General Counsel",
+            "setup": "Regulators keep changing the rules, and every change rewrites our playbooks.",
+            "partial": "A new rule means every affected template changes. That took months last time.",
+            "verbatim": "Playbooks updated within two weeks of a rule change, and outside counsel on routine matters down a third by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on playbooks would you need to move for three years?",
+            "pin": "How will you measure it, if every rule change rewrites your playbooks?"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "id": "vertical_agents__insurance__legal_ai",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "insurance",
+  "situation": "A European insurance group's legal department, 300 lawyers, must check every ICT supplier contract against DORA and pays external consultants to clear the backlog. A legal AI platform for the in-house team would review each contract against the group's DORA checklist in minutes, if every flagged gap links to the clause and no policyholder data leaves the EU.",
+  "workload": "in-house contract review against regulation",
+  "consumption_profile": {
+    "unit": "lawyer seats",
+    "current_volume": "300 lawyers, 60 of them on ICT contracts",
+    "growth": "about 30 percent more seats a year as other regulations move onto it",
+    "seasonality": "use spikes before each supervisory deadline and at contract renewal season",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Legal Transformation",
+        "partial": "The ICT contract team would use it daily, and others once new rules land. I would need the team sizes from each country.",
+        "verbatim": "Sixty lawyers on ICT contracts from day one, the whole department of three hundred within two years, heaviest before each supervisory deadline."
+      },
+      "ramp": {
+        "speaker": "Chief Legal Counsel",
+        "partial": "I will not license three hundred lawyers before the ICT team proves the review time falls.",
+        "verbatim": "Start with the sixty on ICT contracts, add the claims and distribution lawyers once reviews hold at minutes, and agree the full price today."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "legal_ai"
+    ],
+    "pricing": "seat",
+    "deploy": "saas",
+    "anchors": [
+      "talanx-harvey"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Legal Counsel",
+        "kpis": [
+          "External consultant spend",
+          "Regulatory deadlines met"
+        ],
+        "primary_fear": "The supervisor finds an ICT contract we marked compliant that is not."
+      },
+      {
+        "role": "Head of Legal Transformation",
+        "kpis": [
+          "Contracts reviewed per lawyer",
+          "Backlog of open ICT contracts"
+        ],
+        "primary_fear": "Lawyers keep a parallel spreadsheet because they do not trust the flags."
+      },
+      {
+        "role": "Group Data Protection Officer",
+        "kpis": [
+          "Personal data kept inside the EU",
+          "Processor agreements in place"
+        ],
+        "primary_fear": "Policyholder data in a contract annex ends up outside the EU."
+      },
+      {
+        "role": "Head of IT Procurement",
+        "kpis": [
+          "ICT suppliers with compliant contracts",
+          "Renegotiation cycle time"
+        ],
+        "primary_fear": "We renegotiate hundreds of supplier contracts twice because the first review missed clauses."
+      }
+    ],
+    "veto_holder": {
+      "role": "Group Data Protection Officer",
+      "reason": "Contracts and their annexes stay in EU data centres, no model learns from them, and every flagged gap links to the clause it came from."
+    },
+    "signature_objections": [
+      "Our consultants already have a DORA checklist. Why would software read contracts better than they do?",
+      "If a flagged contract passes review and the supervisor disagrees, we answer for it, not the vendor.",
+      "Lawyers here are measured on advice, not volume. Who changes how they work?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Legal Counsel",
+        "setup": "External consultants on the ICT backlog are the line our CFO keeps circling.",
+        "partial": "Most of what consultants do is first-pass review against the checklist. We have never split it from advice.",
+        "verbatim": "Each ICT contract reviewed against the checklist in under half an hour, and consultant hours on the backlog halved this year."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Legal Counsel",
+        "setup": "Legal tools and the consultant budget both sit with me.",
+        "partial": "Shifting consultant money to seats is my decision. Anything beyond that line goes to the CFO.",
+        "verbatim": "Inside the consultant line, up to eight hundred thousand a year, I approve. Past that, the CFO decides with the group budget."
+      },
+      "decision_criteria": {
+        "speaker": "Group Data Protection Officer",
+        "setup": "Before features, I look at where contracts and annexes are stored and who can learn from them.",
+        "partial": "EU hosting is pass or fail. Then no model learning from our contracts, then gaps linked to clauses.",
+        "verbatim": "Hosting outside the EU rules you out. After that, contracts kept out of any model, then linked clauses, then seat price."
+      },
+      "decision_process": {
+        "speaker": "Head of Legal Transformation",
+        "setup": "If the ICT team clears a month of backlog with it, I want the other legal teams approved this half.",
+        "partial": "Procurement runs the supplier assessment, the data protection office signs, then the CFO on budget.",
+        "verbatim": "Supplier assessment, data protection sign-off, then the CFO. Seven weeks, inside this budget year."
+      },
+      "paper_process": {
+        "speaker": "Group Data Protection Officer",
+        "setup": "A vendor reading our contracts is itself an ICT third party under DORA, so it goes on the register.",
+        "partial": "Data protection can begin today. The register needs exit terms and audit rights written into the contract.",
+        "verbatim": "Six weeks for the processor agreement, audit rights and the register entry. Start alongside the ICT team's month."
+      },
+      "identify_pain": {
+        "speaker": "Head of IT Procurement",
+        "setup": "The DORA register lists eleven hundred ICT suppliers, and most contracts predate the rules.",
+        "partial": "Every contract needs a clause-by-clause check, and consultants charge by the hour for each one.",
+        "verbatim": "Each review takes about two hours, and consultants still have seven hundred contracts to go before the supervisor's next request."
+      },
+      "champion": {
+        "speaker": "Head of Legal Transformation",
+        "setup": "The Chief Legal Counsel will sign. The ICT lawyers will ask whether the flags are right often enough to stop double-checking.",
+        "partial": "I want it. I cannot yet show how often a flag is wrong.",
+        "verbatim": "A hundred contracts reviewed by the tool and by our lawyers side by side, with the misses counted. Then I put it to the Chief Legal Counsel."
+      },
+      "competition": {
+        "speaker": "Head of Legal Transformation",
+        "setup": "Our consultants offer to automate the checklist themselves with their own tool.",
+        "partial": "They know DORA well. Their tool stays with them, and so does the knowledge.",
+        "verbatim": "The consultants' own tool is the benchmark. Win on keeping the review in-house at a seat price below their hourly bill."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on the ICT backlog does the CFO want to see move?",
+        "pin": "How will you measure it, if first-pass review was never split from advice?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for legal tools and the consultant budget?",
+        "pin": "If it goes beyond the consultant line, whose budget would this come from?"
+      },
+      "decision_criteria": {
+        "open": "How would you score where contracts and annexes are stored?",
+        "pin": "What would rule us out on EU hosting, regardless of features?"
+      },
+      "decision_process": {
+        "open": "What are the steps after the ICT team clears a month of backlog?",
+        "pin": "Once procurement runs the supplier assessment, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Could legal and security start now on the register?",
+        "pin": "How long will legal take on exit terms and audit rights written into the contract?"
+      },
+      "identify_pain": {
+        "open": "What does each ICT contract cost you when consultants review it?",
+        "pin": "What happens if you do nothing and consultants keep charging by the hour for each one?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the Chief Legal Counsel?",
+        "pin": "What would you need to take this to the ICT lawyers, if you cannot yet show how often a flag is wrong?"
+      },
+      "competition": {
+        "open": "What is the alternative, the consultants' own tool, or do nothing?",
+        "pin": "What are you comparing us against: the consultants' tool, or more consultant hours?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you know about where we stand on DORA?",
+        "strong": "I read DORA has every insurer checking ICT supplier contracts. How far through yours are you?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how one ICT supplier contract gets checked against DORA today."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue is lawyers trusting the flags, not review time.",
+        "strong": "So the real issue is lawyers trusting the flags, not review time. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Insurers clearing DORA backlogs usually spend most consultant hours on first-pass checks, not advice. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, two hours of consultant time per contract. After, a linked review in minutes that your lawyer signs."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with the ICT contracts still on the backlog, then the renewals. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does each consultant review cost before the supervisor asks?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the Chief Legal Counsel with the ICT lawyers behind it?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Legal Counsel",
+            "setup": "The CFO sees consultant invoices. I see a supervisor who can order us to exit a critical supplier.",
+            "partial": "That is the real exposure. A contract with no exit clause makes a critical supplier impossible to replace.",
+            "verbatim": "Forty critical ICT contracts have no workable exit clause, and one finding could force a replacement we cannot plan."
+          },
+          "metrics": {
+            "speaker": "Head of IT Procurement",
+            "setup": "If exit clauses are the real exposure, the risk committee will want a count it can track.",
+            "partial": "We count contracts reviewed. Nobody counts critical ones with a working exit.",
+            "verbatim": "Every critical ICT contract with a tested exit clause before the next supervisory review, and the list reported monthly."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Legal Counsel",
+            "setup": "Seats come out of legal, while a forced exit lands on the operations budget.",
+            "partial": "Legal funds the tool. Operations only benefits if exits are fixed before the supervisor asks.",
+            "verbatim": "Legal pays for the seats. The COO backs the business case at the risk committee if critical exits are covered."
+          },
+          "decision_criteria": {
+            "speaker": "Group Data Protection Officer",
+            "setup": "Each of us ranks this on something else: me on data, procurement on renegotiation speed, legal on flags it trusts.",
+            "partial": "Data comes first. After that, trusted flags and speed of renegotiation pull apart.",
+            "verbatim": "Trusted flags break the tie. A fast review that lawyers re-check by hand saves nothing."
+          },
+          "competition": {
+            "speaker": "Head of IT Procurement",
+            "setup": "Some here want to template every new contract and leave the old ones until renewal.",
+            "partial": "Templates fix new contracts. The old ones renew over five years.",
+            "verbatim": "We would compare you against templating new contracts only. Nobody has counted the critical suppliers that renew after the supervisor's deadline."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you if the supervisor ordered an exit from a critical supplier?",
+            "pin": "How much time would it take to replace one with no exit clause?"
+          },
+          "metrics": {
+            "open": "Which number on exit clauses would the risk committee need?",
+            "pin": "How will you measure it, if nobody counts critical ones with a working exit?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when a forced exit lands on operations?",
+            "pin": "If legal funds the tool, whose budget would this come from once exits are fixed?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on data, renegotiation speed and flags you trust?",
+            "pin": "How do you compare trusted flags against speed, once data is met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house by templating new contracts only?",
+            "pin": "What are you comparing us against, if the old contracts renew over five years?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Group Data Protection Officer",
+            "setup": "Some here say let the consultants finish and look at tools next year.",
+            "partial": "Next year the rules extend to subcontractors, and the consultants quote another full pass.",
+            "verbatim": "Subcontractor rules arrive next year, and the consultants have quoted a second pass of the whole register at the same hourly rate."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to let the consultants finish first?",
+            "pin": "What happens if you do nothing before the rules extend to subcontractors?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "decision_process": {
+            "speaker": "Head of Legal Transformation",
+            "setup": "The ICT team runs every review through it. Claims and distribution now want seats for their own regulations.",
+            "partial": "Each team needs its own checklist built and approved by its head before lawyers use it.",
+            "verbatim": "Each head approves the checklist, data protection checks any new data, then I add the seats. Three weeks per team, claims first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Legal Counsel",
+            "setup": "Three teams on it makes this the department's platform.",
+            "partial": "The ICT seats came from the consultant line. Claims and distribution have their own outside advice budgets.",
+            "verbatim": "Each team moves its own outside advice budget into seats. I sign the department agreement and set the order."
+          },
+          "metrics": {
+            "speaker": "Head of Legal Transformation",
+            "setup": "Before more teams, I want proof lawyers rely on the flags instead of re-reading everything.",
+            "partial": "Some lawyers accept the flags. Others still read every page.",
+            "verbatim": "Nine in ten flags accepted without a full re-read, and review time per contract held under thirty minutes as volume grows."
+          },
+          "paper_process": {
+            "speaker": "Group Data Protection Officer",
+            "setup": "Claims contracts carry health data in their annexes.",
+            "partial": "Health data needs a separate impact assessment before any lawyer uploads it.",
+            "verbatim": "Five weeks for the impact assessment on health annexes. Start now and claims joins next quarter."
+          },
+          "competition": {
+            "speaker": "Head of IT Procurement",
+            "setup": "Our contract management vendor now offers a clause checker inside the licence we already pay.",
+            "partial": "It finds clauses in its own store. It does not check them against our regulatory checklists.",
+            "verbatim": "The contract vendor's checker is the new benchmark. You win on regulatory checklists across teams, not on storage."
+          }
+        },
+        "talk_tracks": {
+          "decision_process": {
+            "open": "What are the steps from the ICT team to claims and distribution?",
+            "pin": "Once each head approves the checklist, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for three teams at once?",
+            "pin": "With claims and distribution on their own outside advice, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number on flags do you need to hit before more teams?",
+            "pin": "How will you measure it, if some lawyers still read every page?"
+          },
+          "paper_process": {
+            "open": "Could legal start now on the claims contracts?",
+            "pin": "How long will legal need for the impact assessment on health data?"
+          },
+          "competition": {
+            "open": "Would the contract vendor's checker cover this, or do nothing?",
+            "pin": "What are you comparing us against: the contract vendor, or the consultants?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Legal Counsel",
+            "setup": "The CFO sees three years of seats next month, beside the consultant forecast.",
+            "partial": "The CFO wants the consultant cut written into the same paper.",
+            "verbatim": "Three years are approved if consultant spend on reviews halves in year one and stays there."
+          },
+          "metrics": {
+            "speaker": "Chief Legal Counsel",
+            "setup": "The board will follow three numbers: consultant spend, open ICT contracts and supervisory findings.",
+            "partial": "Consultant spend is monthly. Findings arrive with each supervisory review.",
+            "verbatim": "Consultant spend on reviews down two thirds, no open critical ICT contract, and no supervisory finding on contracts, within three years."
+          },
+          "decision_criteria": {
+            "speaker": "Group Data Protection Officer",
+            "setup": "Three years of every regulated contract on one platform will be scored on data before price.",
+            "partial": "Data means EU hosting, no model learning from our contracts, and linked clauses, every year.",
+            "verbatim": "One contract found outside the EU ends the agreement. Clean annual audits keep it."
+          },
+          "champion": {
+            "speaker": "Head of Legal Transformation",
+            "setup": "The heads of ICT, claims and distribution decide whether their lawyers keep using it.",
+            "partial": "I will present it. Each head wants their own team's numbers.",
+            "verbatim": "One page per team with reviews done and consultant hours avoided. I take that to the Chief Legal Counsel."
+          },
+          "identify_pain": {
+            "speaker": "Head of IT Procurement",
+            "setup": "Our last compliance tool went unused because nobody updated the checklists when rules changed.",
+            "partial": "The tool kept flagging against old rules, so lawyers stopped trusting it.",
+            "verbatim": "If checklists lag the rules, lawyers stop trusting the flags and we pay consultants again."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who signs for the seats beside the consultant forecast next month?",
+            "pin": "With the consultant cut in the same paper, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on consultant spend and open contracts, and by when?",
+            "pin": "How will you measure it, if findings arrive with each supervisory review?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of regulated contracts on data?",
+            "pin": "What would rule us out on EU hosting, every year?"
+          },
+          "champion": {
+            "open": "How would you make the case to the heads of ICT, claims and distribution without me?",
+            "pin": "How would you present it, with each team's own numbers?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if this compliance tool went unused too?",
+            "pin": "What happens if you do nothing and checklists lag the rules again?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Legal Transformation",
+            "setup": "DORA guidance keeps changing, and each change means updating every checklist.",
+            "partial": "A new guideline last year took consultants two months to reflect in the checklist.",
+            "verbatim": "Checklists updated within ten days of new guidance, and consultant spend on reviews down two thirds by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on checklists would you need to move for three years?",
+            "pin": "How will you measure it, if each new guideline changes every checklist?"
+          }
+        }
+      }
+    }
+  }
+}

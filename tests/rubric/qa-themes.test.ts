@@ -105,7 +105,10 @@ describe('QA theme: shared lines never take a company’s side [A-016, A-018, A-
 
   it('offers a company only the industries it sells into, and shows each industry’s real veto holder [B-022, A-004, A-005]', () => {
     const harvey = seatsFor(competition, 'vertical_agents').find((seat) => seat.id === 'harvey')!;
-    expect(seatVerticals(harvey)).toEqual(['law_firms']);
+    // Harvey plays only where it has its own cited enterprise win; Factory has none outside finance and software.
+    expect(seatVerticals(harvey)).toEqual(['banking_fsi', 'insurance', 'law_firms', 'consumer_brands', 'healthcare', 'software_tech']);
+    const factory = seatsFor(competition, 'vertical_agents').find((seat) => seat.id === 'factory')!;
+    expect(seatVerticals(factory)).not.toContain('insurance');
     const start = read('src/app/start/page.tsx');
     expect(start).toContain('seatVerticals(seat).map');
     expect(start).toContain('scenarioFor(curriculum, clusterId, id, seatId ?? undefined).deal.veto_holder.role');
