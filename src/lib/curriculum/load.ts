@@ -79,6 +79,11 @@ import playDataBankingOntology from '../../../curriculum/scenarios/data_context_
 import playDataInsuranceOntology from '../../../curriculum/scenarios/data_context__insurance__operational_ontology.json';
 import playDataConsumerOntology from '../../../curriculum/scenarios/data_context__consumer_brands__operational_ontology.json';
 import playDataHealthcareOntology from '../../../curriculum/scenarios/data_context__healthcare__operational_ontology.json';
+import playVaBankingLegal from '../../../curriculum/scenarios/vertical_agents__banking_fsi__legal_ai.json';
+import playVaInsuranceLegal from '../../../curriculum/scenarios/vertical_agents__insurance__legal_ai.json';
+import playVaConsumerLegal from '../../../curriculum/scenarios/vertical_agents__consumer_brands__legal_ai.json';
+import playVaHealthcareLegal from '../../../curriculum/scenarios/vertical_agents__healthcare__legal_ai.json';
+import playVaSoftwareLegal from '../../../curriculum/scenarios/vertical_agents__software_tech__legal_ai.json';
 import seatFoundationmodelsInsuranceOpenai from '../../../curriculum/seat_deals/foundation_models__insurance__openai.json';
 import seatFoundationmodelsInsuranceAnthropic from '../../../curriculum/seat_deals/foundation_models__insurance__anthropic.json';
 import seatFoundationmodelsInsuranceGoogle from '../../../curriculum/seat_deals/foundation_models__insurance__google.json';
@@ -232,6 +237,11 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/data_context__insurance__operational_ontology.json', data: playDataInsuranceOntology },
   { file: 'scenarios/data_context__consumer_brands__operational_ontology.json', data: playDataConsumerOntology },
   { file: 'scenarios/data_context__healthcare__operational_ontology.json', data: playDataHealthcareOntology },
+  { file: 'scenarios/vertical_agents__banking_fsi__legal_ai.json', data: playVaBankingLegal },
+  { file: 'scenarios/vertical_agents__insurance__legal_ai.json', data: playVaInsuranceLegal },
+  { file: 'scenarios/vertical_agents__consumer_brands__legal_ai.json', data: playVaConsumerLegal },
+  { file: 'scenarios/vertical_agents__healthcare__legal_ai.json', data: playVaHealthcareLegal },
+  { file: 'scenarios/vertical_agents__software_tech__legal_ai.json', data: playVaSoftwareLegal },
   { file: 'seat_deals/foundation_models__insurance__openai.json', data: seatFoundationmodelsInsuranceOpenai },
   { file: 'seat_deals/foundation_models__insurance__anthropic.json', data: seatFoundationmodelsInsuranceAnthropic },
   { file: 'seat_deals/foundation_models__insurance__google.json', data: seatFoundationmodelsInsuranceGoogle },

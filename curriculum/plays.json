@@ -609,14 +609,7 @@
       ],
       "deploys": [
         "saas"
-      ],
-      "industries": {
-        "banking_fsi": "none",
-        "consumer_brands": "none",
-        "healthcare": "none",
-        "insurance": "none",
-        "software_tech": "none"
-      }
+      ]
     }
   }
 }

@@ -1,0 +1,394 @@
+{
+  "id": "vertical_agents__healthcare__legal_ai",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "healthcare",
+  "situation": "A national health services company's legal team, 120 lawyers and policy staff, answers rule questions for its pharmacies, clinics and corporate affairs. Each new state rule means a fifty-state survey that outside firms take three weeks to run. A legal AI platform would draft cited surveys in hours, if patient information in legal files stays in the company's tenant and every answer cites the rule text.",
+  "workload": "state and federal rule surveys for legal and corporate affairs",
+  "consumption_profile": {
+    "unit": "lawyer seats",
+    "current_volume": "120 lawyers and policy staff, 30 regulatory lawyers in a first group",
+    "growth": "seats quadruple once corporate affairs and litigation join",
+    "seasonality": "rule questions peak in spring, when state legislative sessions end and new rules take effect",
+    "reveals": {
+      "forecast": {
+        "speaker": "Associate General Counsel, Regulatory",
+        "partial": "Thirty would use it daily, more in spring. I would need to count who runs surveys.",
+        "verbatim": "Thirty in the regulatory group now, all one hundred twenty within a year, and spring is when it matters most."
+      },
+      "ramp": {
+        "speaker": "Chief Legal Officer",
+        "partial": "I will not license everyone before the regulatory group gets surveys back faster.",
+        "verbatim": "License the thirty now and price the full hundred and twenty up front. The rest switch on when surveys come back in three days."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "legal_ai"
+    ],
+    "pricing": "seat",
+    "deploy": "saas",
+    "anchors": [
+      "cvs-health-harvey"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Legal Officer",
+        "kpis": [
+          "Outside counsel spend",
+          "Time to answer a rule question"
+        ],
+        "primary_fear": "An answer cites a rule that has already changed."
+      },
+      {
+        "role": "SVP Corporate Affairs",
+        "kpis": [
+          "Statements issued on time",
+          "Launches cleared by legal"
+        ],
+        "primary_fear": "A public statement goes out citing the wrong rule."
+      },
+      {
+        "role": "HIPAA Privacy Officer",
+        "kpis": [
+          "Patient information kept in approved systems",
+          "Business associate agreements in place"
+        ],
+        "primary_fear": "Patient information in a legal file ends up in a vendor's system."
+      },
+      {
+        "role": "Associate General Counsel, Regulatory",
+        "kpis": [
+          "Days to a state survey",
+          "Surveys per lawyer"
+        ],
+        "primary_fear": "My lawyers spend more time checking answers than doing the research."
+      }
+    ],
+    "veto_holder": {
+      "role": "HIPAA Privacy Officer",
+      "reason": "Any legal file with patient information stays in the company's own tenant under a signed business associate agreement, and every answer cites the rule text it relies on."
+    },
+    "signature_objections": [
+      "Our research provider already has AI in our subscription. Why pay for another tool?",
+      "If an answer cites the wrong rule, regulators hold us responsible, not the vendor.",
+      "Patient information sits in our legal files. How do we know it stays ours?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Legal Officer",
+        "setup": "Every new state rule means a fifty-state survey, and business leaders wait weeks for the answer.",
+        "partial": "Outside firms run most surveys, and each takes about three weeks.",
+        "verbatim": "Surveys back in three days, and outside counsel on state surveys cut by half this year."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Legal Officer",
+        "setup": "Seats for legal tools come out of my budget, the same line that pays outside counsel.",
+        "partial": "Moving survey money from outside firms into seats is mine. New money goes to the CFO.",
+        "verbatim": "I can move half a million a year out of outside counsel myself. Beyond that, it goes to the CFO with the budget plan."
+      },
+      "decision_criteria": {
+        "speaker": "HIPAA Privacy Officer",
+        "setup": "Legal files here hold patient health information, from complaints, audits and litigation.",
+        "partial": "Patient information stays in our tenant under a business associate agreement. After that, every answer must show its sources.",
+        "verbatim": "No business associate agreement rules you out. Then patient information kept in our tenant, then cited sources, then price."
+      },
+      "decision_process": {
+        "speaker": "Associate General Counsel, Regulatory",
+        "setup": "If my thirty regulatory lawyers get surveys back faster for a month, I want corporate affairs next.",
+        "partial": "Security reviews the vendor, privacy signs, then the Chief Legal Officer approves.",
+        "verbatim": "Security, then privacy, then the Chief Legal Officer. Six weeks, done before the spring rule season."
+      },
+      "paper_process": {
+        "speaker": "HIPAA Privacy Officer",
+        "setup": "Any vendor touching patient information signs a business associate agreement first.",
+        "partial": "Privacy can start today. Security also wants breach notice timing in it.",
+        "verbatim": "Five weeks for the business associate agreement and breach terms. Run them alongside the first month."
+      },
+      "identify_pain": {
+        "speaker": "SVP Corporate Affairs",
+        "setup": "Last year a state changed its pharmacy rules, and our public statement went out citing the old rule.",
+        "partial": "Corporate affairs drafts from what legal sends, and the survey arrived late.",
+        "verbatim": "We corrected the statement within a day, but the state board opened an inquiry, and answering it cost about six hundred thousand in outside counsel."
+      },
+      "champion": {
+        "speaker": "Associate General Counsel, Regulatory",
+        "setup": "The Chief Legal Officer will approve it. My lawyers will ask whether answers cite the actual rule or a summary.",
+        "partial": "I want it. I cannot yet show that every answer traces to the rule text.",
+        "verbatim": "Twenty state surveys run with it and checked by my team, each citing the rule text, with hours saved. Then I take it to the Chief Legal Officer."
+      },
+      "competition": {
+        "speaker": "Associate General Counsel, Regulatory",
+        "setup": "Two of our outside firms now offer AI-assisted state surveys at a lower fixed fee.",
+        "partial": "Cheaper, but the work and the answers stay with them.",
+        "verbatim": "The firms' fixed fee is the benchmark. Beat it on surveys our own lawyers run and keep, at a seat price below their fee."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on survey weeks do business leaders need to see move?",
+        "pin": "How will you measure it, if outside firms run most surveys?"
+      },
+      "economic_buyer": {
+        "open": "Who signs off on legal tools in your budget?",
+        "pin": "If you are moving survey money into seats, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you score a vendor on patient health information in legal files?",
+        "pin": "What would rule us out on patient information in your tenant?"
+      },
+      "decision_process": {
+        "open": "What are the steps after your thirty regulatory lawyers get surveys back faster?",
+        "pin": "Once privacy signs, who else signs off before the Chief Legal Officer approves?"
+      },
+      "paper_process": {
+        "open": "Could legal start now on the agreement a vendor signs first?",
+        "pin": "How long does legal need, if security also wants breach notice timing in it?"
+      },
+      "identify_pain": {
+        "open": "What does a public statement citing an old rule cost you?",
+        "pin": "What happens if you do nothing and a survey arrives late again?"
+      },
+      "champion": {
+        "open": "What would you need to take this to the Chief Legal Officer, once your lawyers ask about the rule?",
+        "pin": "If I am not in the room, how would you show your lawyers that answers cite the rule text?"
+      },
+      "competition": {
+        "open": "What's the alternative if the outside firms run surveys with their own AI?",
+        "pin": "What are you comparing us against: a lower fixed fee, or work your lawyers keep?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you know about how our legal and corporate affairs teams work?",
+        "strong": "I read that your regulatory lawyers run state surveys for corporate affairs. Which kind waits longest?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through a new state rule today, from the rule to an answer for the business."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. Getting the rule right matters more to me than getting it fast.",
+        "strong": "So the real issue is getting the rule right before getting it fast. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Health legal teams usually spend more on outside state surveys than on any single matter. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, three weeks for a state survey. After, a cited draft in three days that your lawyers check."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with state surveys for the regulatory group, then corporate affairs. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does a three-week wait for a state survey cost the business?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the Chief Legal Officer with your lawyers on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Legal Officer",
+            "setup": "The business blames slow surveys. I worry more about answers that were never checked against the rule text.",
+            "partial": "Under deadline, summaries went out last year without a lawyer reading the rule itself.",
+            "verbatim": "Two summaries went out last year with the wrong effective date, and one led a pharmacy program to launch early in a state where it was not yet allowed."
+          },
+          "metrics": {
+            "speaker": "Associate General Counsel, Regulatory",
+            "setup": "If unchecked answers are the real cost, the audit committee will want a number.",
+            "partial": "We count surveys finished. Nobody counts answers sent without a rule check.",
+            "verbatim": "No answer leaves legal without a cited rule and a named reviewer, reported every quarter, starting this spring."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Legal Officer",
+            "setup": "Seats come from legal. A launch in the wrong state lands on the business unit.",
+            "partial": "Legal funds the tool. The business units gain only if fewer launches stall on rule questions.",
+            "verbatim": "Legal pays for the seats. The CFO backs it if launch delays from rule questions fall."
+          },
+          "decision_criteria": {
+            "speaker": "HIPAA Privacy Officer",
+            "setup": "Privacy weighs patient information, regulatory weighs citations, and corporate affairs weighs speed.",
+            "partial": "Patient information is pass or fail. Citations and speed are where we disagree.",
+            "verbatim": "Citations decide it. A quick answer on the wrong rule costs more than a late one."
+          },
+          "competition": {
+            "speaker": "SVP Corporate Affairs",
+            "setup": "Some in corporate affairs want to read rule changes themselves without waiting on legal.",
+            "partial": "It would be faster. Nobody would check the effective dates.",
+            "verbatim": "Corporate affairs reading rules on its own is the real alternative, and nobody has counted the effective dates it would get wrong."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does an answer never checked against the rule text cost you?",
+            "pin": "What happens if you do nothing and summaries go out again without a lawyer reading the rule?"
+          },
+          "metrics": {
+            "open": "Which number on unchecked answers must the audit committee see?",
+            "pin": "Which number on answers sent without a rule check needs to move, and by when?"
+          },
+          "economic_buyer": {
+            "open": "When a launch in the wrong state lands on the business unit, who signs?",
+            "pin": "Whose budget would this come from, if the business units gain from fewer stalled launches?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie, citations or speed, once privacy weighs patient information?",
+            "pin": "How do you weigh citations against speed?"
+          },
+          "competition": {
+            "open": "Would corporate affairs do it in-house and read rule changes themselves?",
+            "pin": "What are you comparing us against: faster answers nobody would check for effective dates?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "HIPAA Privacy Officer",
+            "setup": "Some here say wait until next year to change how we answer rule questions.",
+            "partial": "Next year, a federal privacy rule change alters how patient records can be shared, and our policies need review.",
+            "verbatim": "The change takes effect in the spring, and about two hundred policies and notices need review by then."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "How much does it cost if we wait until next year to change how you answer rule questions?",
+            "pin": "What would it cost you if the policies still need review next year?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "decision_process": {
+            "speaker": "Associate General Counsel, Regulatory",
+            "setup": "Thirty regulatory lawyers use it daily. Corporate affairs and the litigation group now want seats.",
+            "partial": "Each group needs its sources and templates approved by its lead before anyone uses it.",
+            "verbatim": "Each lead approves sources, privacy checks any patient data, then I add the seats. Three weeks a group, corporate affairs first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Legal Officer",
+            "setup": "Corporate affairs on it makes this how the company answers rule questions.",
+            "partial": "The first seats came from the outside counsel line. Corporate affairs has its own agency and consultant budget.",
+            "verbatim": "Corporate affairs moves part of its consultant budget into seats. I sign one enterprise agreement for both."
+          },
+          "metrics": {
+            "speaker": "Associate General Counsel, Regulatory",
+            "setup": "Before more seats, I want proof lawyers trust the cited answers instead of redoing the research.",
+            "partial": "Some accept most answers. Others rerun every search themselves.",
+            "verbatim": "Nine in ten answers accepted after a citation check, and surveys still back in three days during the spring rule season."
+          },
+          "paper_process": {
+            "speaker": "HIPAA Privacy Officer",
+            "setup": "Litigation files hold full patient records, not only complaint summaries.",
+            "partial": "Full records need a separate access review and stricter retention terms.",
+            "verbatim": "Four weeks for the litigation access review. Start now and litigation joins before the summer."
+          },
+          "competition": {
+            "speaker": "SVP Corporate Affairs",
+            "setup": "Now that it works, our communications platform vendor offers an AI writing assistant.",
+            "partial": "It drafts statements fast. It does not check a statement against the rule it cites.",
+            "verbatim": "The writing assistant is the new benchmark. You win on statements checked against the rule, not on drafting speed."
+          }
+        },
+        "talk_tracks": {
+          "decision_process": {
+            "open": "What are the steps from the regulatory lawyers to corporate affairs and litigation?",
+            "pin": "With sources approved by each lead, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who signs off with corporate affairs on it?",
+            "pin": "Whose budget would this come from, with corporate affairs on its own consultant budget?"
+          },
+          "metrics": {
+            "open": "Before more seats, which number on answers lawyers trust must you hit?",
+            "pin": "How will you measure it, if some rerun every search themselves?"
+          },
+          "paper_process": {
+            "open": "Could legal start now on litigation files with full patient records?",
+            "pin": "How long does legal need for the litigation access review?"
+          },
+          "competition": {
+            "open": "Would the writing assistant your communications platform vendor offers do it, or do nothing?",
+            "pin": "What are you comparing us against: fast statements, or one checked against the rule it cites?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Legal Officer",
+            "setup": "The CFO reviews a three-year enterprise agreement next quarter, beside outside counsel and consultant spend.",
+            "partial": "The CFO wants outside counsel and consultant spend down in the same plan.",
+            "verbatim": "Three years are approved if state survey spend with outside firms halves and no launch stalls on a rule question."
+          },
+          "metrics": {
+            "speaker": "Chief Legal Officer",
+            "setup": "The executive team will track three numbers: survey days, outside spend and launch delays.",
+            "partial": "Survey days come weekly. Launch delays show up a quarter later.",
+            "verbatim": "Surveys in three days all year, outside spend on surveys down by half, and no launch delayed by a missed rule, within three years."
+          },
+          "decision_criteria": {
+            "speaker": "HIPAA Privacy Officer",
+            "setup": "Three years of legal files with patient information on one platform will be judged on privacy first.",
+            "partial": "Privacy means our tenant, a signed business associate agreement, and an audit trail of who saw what, every year.",
+            "verbatim": "A single patient record outside our tenant ends the agreement. A clean audit each year renews it."
+          },
+          "champion": {
+            "speaker": "Associate General Counsel, Regulatory",
+            "setup": "The leads for regulatory, litigation and corporate affairs decide whether their people keep using it.",
+            "partial": "I will carry it. Each lead first asks how their own people did.",
+            "verbatim": "A quarterly scorecard for each group: answers delivered, outside spend avoided, launches on time. That goes to the Chief Legal Officer."
+          },
+          "identify_pain": {
+            "speaker": "SVP Corporate Affairs",
+            "setup": "We tried a research tool three years ago. Its source lists aged, and nobody kept them current after launch.",
+            "partial": "Nobody owned the source lists, so answers drifted from current rules.",
+            "verbatim": "If sources go stale, answers cite old rules, lawyers redo the research, and the seats go unused."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who signs the three-year enterprise agreement next quarter?",
+            "pin": "Which budget will this come from, once the CFO wants consultant spend down too?"
+          },
+          "metrics": {
+            "open": "Which number on survey days or launch delays must move?",
+            "pin": "How will you measure it, if launch delays show up a quarter later?"
+          },
+          "decision_criteria": {
+            "open": "How do you score patient information in legal files on privacy over three years?",
+            "pin": "What would get us out on the business associate agreement or the audit trail?"
+          },
+          "champion": {
+            "open": "What would you need to take this to the regulatory, litigation and corporate affairs leads?",
+            "pin": "If I am not in the room, how do the leads see their own team's numbers?"
+          },
+          "identify_pain": {
+            "open": "How much time did the research tool cost once its source lists aged?",
+            "pin": "What would it cost you if answers drifted from current rules?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Associate General Counsel, Regulatory",
+            "setup": "Rules change every month across fifty states and federal agencies.",
+            "partial": "A new state rule took weeks to reach every survey template last year.",
+            "verbatim": "Rule changes reflected in every survey within a week, and outside spend on surveys down by half by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What number do you need to hit as rules change every month?",
+            "pin": "How will you measure it, as rule changes reach every survey template?"
+          }
+        }
+      }
+    }
+  }
+}

@@ -4998,6 +4998,516 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "vertical_agents__banking_fsi__legal_ai": {
+      "1": {
+        "speaker": "Head of Privilege and Conflicts",
+        "line": "Half our matters sit behind ethical walls between the markets desk and the advisory team. If one lawyer's search can surface the other side's drafts, we lose privilege on both.",
+        "catch": "If one lawyer's search can surface the other side's drafts, we lose privilege on both.",
+        "moves": {
+          "elite": "That decides the rollout. Which matters sit behind walls today, and could the first group start only on matters with no wall?",
+          "weak": "Access is permission-based, so the walls should carry over without any extra work.",
+          "trap": "Big banks already use us across legal. Shall I send over a reference call?"
+        },
+        "replies": {
+          "elite": "About forty walled matters. Start outside them, and I map the walls with you.",
+          "weak": "Should carry over is what a privilege challenge cross-examines.",
+          "trap": "Their walls are not our walls."
+        },
+        "heard": {
+          "elite": "They asked which matters sit behind walls.",
+          "weak": "Should carry over. A guess.",
+          "trap": "Another bank's walls, not ours."
+        },
+        "why": "Let the owner of ethical walls fence walled matters out of the first group before privilege is at stake.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Chief Compliance Officer",
+        "line": "Your pilot drafted regulatory responses for one market. Each regulator reads our answers as the bank's formal position, so a drafted line nobody checked becomes our policy.",
+        "catch": "Each regulator reads our answers as the bank's formal position, so a drafted line nobody checked becomes our policy.",
+        "moves": {
+          "elite": "Then a named lawyer signs every regulatory draft. Who signs today, and should the tool block filing until they do?",
+          "weak": "Every answer shows its source, so the lawyers can trust what it drafts for regulators.",
+          "trap": "Could we leave regulatory responses out and keep the first group on contracts only?"
+        },
+        "replies": {
+          "elite": "Each market's head of regulatory affairs. Block filing until they sign.",
+          "weak": "A source is not a signature on our position.",
+          "trap": "Contracts only drops the reason finance funded this."
+        },
+        "heard": {
+          "elite": "A named signer before any filing.",
+          "weak": "Trust the sources. Not a control.",
+          "trap": "Leaving out what we bought it for."
+        },
+        "why": "Put a named signer and a filing block on regulatory drafts, rather than relying on citations or shrinking the scope.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "lower_the_bar"
+        }
+      },
+      "3": {
+        "speaker": "Legal Finance Lead",
+        "line": "We bought two hundred and fifty seats in March. Ninety lawyers have not logged in since April, and finance asks why we pay for them while outside counsel spend has not moved.",
+        "catch": "Ninety lawyers have not logged in since April, and finance asks why we pay for them while outside counsel spend has not moved.",
+        "moves": {
+          "elite": "Those ninety tell us more than the averages. Which teams are they in, and which matters still go to outside counsel there?",
+          "weak": "Most seats are busy every week, so overall adoption is healthy and the savings will follow.",
+          "trap": "Shall we move those ninety seats to another market at no charge this year?"
+        },
+        "replies": {
+          "elite": "Mostly disputes, where outside counsel runs the matters. Let us check those.",
+          "weak": "Healthy overall still pays for ninety idle seats.",
+          "trap": "Moving idle seats hides why nobody uses them."
+        },
+        "heard": {
+          "elite": "They asked which teams and matters.",
+          "weak": "Averages, not the ninety.",
+          "trap": "Shuffling seats instead of finding out why."
+        },
+        "why": "Find out where idle seats sit and what still goes outside, before defending averages or giving seats away.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Risk Officer",
+        "line": "The committee likes the outside counsel numbers, and no regulator has flagged a late response this year. Three years of privileged drafts on one vendor is a concentration risk I have to explain.",
+        "catch": "Three years of privileged drafts on one vendor is a concentration risk I have to explain.",
+        "moves": {
+          "elite": "Then the exit should be in the contract. What would you need: a full export of drafts and playbooks, and a tested handover?",
+          "weak": "We are well funded and growing fast, so concentration on us is not a real risk.",
+          "trap": "Could we sign one year at a time so the committee never faces a long commitment?"
+        },
+        "replies": {
+          "elite": "A yearly export test and playbooks in our format. Write it in.",
+          "weak": "Every vendor said that before it was sold.",
+          "trap": "One year at a time loses the price that funded this."
+        },
+        "heard": {
+          "elite": "A tested exit, written in.",
+          "weak": "Trust our funding. No plan.",
+          "trap": "Avoiding the term instead of the risk."
+        },
+        "why": "Answer concentration risk with a tested exit written into the contract, not reassurance or a shorter term.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "negotiate_against_self"
+        }
+      }
+    },
+    "vertical_agents__insurance__legal_ai": {
+      "1": {
+        "speaker": "Head of Outsourcing Governance",
+        "line": "A third of our ICT contracts sit with brokers and managing agents, not with us. Your review will mark those compliant when we cannot even change them.",
+        "catch": "Your review will mark those compliant when we cannot even change them.",
+        "moves": {
+          "elite": "Then those need their own label. Which suppliers sit behind brokers, and should the first month leave them out of the backlog?",
+          "weak": "The checklist reads any contract, so broker contracts will be reviewed like the rest.",
+          "trap": "Shall I show you how quickly the review runs on a sample contract?"
+        },
+        "replies": {
+          "elite": "About three hundred. Leave them out, and I build the label with you.",
+          "weak": "Reviewed like the rest is the problem.",
+          "trap": "Speed on a contract we cannot change helps nobody."
+        },
+        "heard": {
+          "elite": "They asked which suppliers sit behind brokers.",
+          "weak": "Like the rest. Missed it.",
+          "trap": "A demo, not my point."
+        },
+        "why": "Let the outsourcing owner separate contracts the insurer cannot change before the backlog is counted.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Operational Resilience",
+        "line": "The pilot flagged gaps, and lawyers fixed the wording. A clause on paper is not an exit plan, and the supervisor tests whether we could actually leave.",
+        "catch": "A clause on paper is not an exit plan, and the supervisor tests whether we could actually leave.",
+        "moves": {
+          "elite": "Then each flag should point to a plan, not just a clause. Who owns exit plans today, and could critical suppliers be linked first?",
+          "weak": "Once the clause is fixed, the supervisor will see the contract is compliant.",
+          "trap": "Could we leave exit plans to your resilience team and keep the review to wording?"
+        },
+        "replies": {
+          "elite": "My team owns them. Link the forty critical ones first.",
+          "weak": "Compliant wording is not a tested exit.",
+          "trap": "Then the review proves nothing to the supervisor."
+        },
+        "heard": {
+          "elite": "Flags tied to real exit plans.",
+          "weak": "Wording equals compliance. Wrong.",
+          "trap": "Handing the hard part back to me."
+        },
+        "why": "Tie each contract flag to the exit plan the supervisor will test, starting with critical suppliers.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "3": {
+        "speaker": "Legal Controller",
+        "line": "We licensed sixty seats and consultant hours fell, but only by a fifth. Lawyers still send the hard contracts out because the flags miss non-standard annexes.",
+        "catch": "Lawyers still send the hard contracts out because the flags miss non-standard annexes.",
+        "moves": {
+          "elite": "Then annexes decide the saving. Which annex types get missed, and how many hard contracts went out last month because of them?",
+          "weak": "A fifth in the first months is a good start, and it grows as lawyers get used to it.",
+          "trap": "Would a lower seat price this year help while the annex checks improve?"
+        },
+        "replies": {
+          "elite": "Mostly data processing and subcontractor annexes. Thirty went out.",
+          "weak": "It grows only if the annexes get caught.",
+          "trap": "A discount does not catch an annex."
+        },
+        "heard": {
+          "elite": "They asked which annexes get missed.",
+          "weak": "Wait and see. Not a plan.",
+          "trap": "Price, when the problem is annexes."
+        },
+        "why": "Find the annex types that push work back to consultants before defending progress or cutting the price.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Group Chief Risk Officer",
+        "line": "The board likes the consultant savings, and the supervisor closed our ICT finding. If your service goes down during a supervisory request, we miss a legal deadline.",
+        "catch": "If your service goes down during a supervisory request, we miss a legal deadline.",
+        "moves": {
+          "elite": "Then that deadline belongs in the contract. Which requests have the shortest deadlines, and what fallback would satisfy you?",
+          "weak": "Our uptime has been excellent all year, so an outage during a request is unlikely.",
+          "trap": "Should we add a service credit so you are paid back if it ever happens?"
+        },
+        "replies": {
+          "elite": "Seventy-two hours on incident reports. An export and offline checklist would do.",
+          "weak": "Unlikely is not a plan for a legal deadline.",
+          "trap": "A credit does not meet the supervisor's deadline."
+        },
+        "heard": {
+          "elite": "A fallback sized to the deadline.",
+          "weak": "Trust our uptime. No fallback.",
+          "trap": "Money back, deadline still missed."
+        },
+        "why": "Size a written fallback to the shortest supervisory deadline instead of leaning on uptime or credits.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__consumer_brands__legal_ai": {
+      "1": {
+        "speaker": "General Counsel",
+        "line": "Our supplier playbook says one thing, but our biggest suppliers sign on their own paper. Your drafts start from ours, and half the time we never get to use it.",
+        "catch": "Your drafts start from ours, and half the time we never get to use it.",
+        "moves": {
+          "elite": "Then the first month should cover their paper too. Which suppliers insist on their own terms?",
+          "weak": "Drafting from your own paper is where the time goes, so that is still the bigger win.",
+          "trap": "Shall I show you how fast a first draft comes back from your template?"
+        },
+        "replies": {
+          "elite": "The top twenty. Mark up their paper against our playbook and I will judge it on those.",
+          "weak": "Half our volume says otherwise.",
+          "trap": "Fast on paper we cannot use helps nobody."
+        },
+        "heard": {
+          "elite": "They asked which suppliers bring their own terms.",
+          "weak": "Our paper anyway. Missed it.",
+          "trap": "A demo, not my point."
+        },
+        "why": "Cover the supplier paper the team actually receives, not only the template it rarely gets to send.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Chief Privacy Officer",
+        "line": "The pilot drafts look good. Influencer agreements let creators reuse shopper photos, and nothing flagged that the photos carry personal data.",
+        "catch": "Influencer agreements let creators reuse shopper photos, and nothing flagged that the photos carry personal data.",
+        "moves": {
+          "elite": "Then image rights need a privacy check in the playbook. Which agreements reuse shopper content, and who should approve that clause?",
+          "weak": "The playbook covers data terms, so the photo clause should be caught next time.",
+          "trap": "Could the marketing lawyers check photo clauses by hand while we focus on drafting?"
+        },
+        "replies": {
+          "elite": "Every creator agreement. My team approves that clause.",
+          "weak": "Should be caught is what failed here.",
+          "trap": "Then the risk stays exactly where it was."
+        },
+        "heard": {
+          "elite": "A privacy check on shopper content.",
+          "weak": "Next time. No change.",
+          "trap": "Handing the hard part back to us."
+        },
+        "why": "Put the shopper-content privacy check into the playbook with the privacy team as its owner.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "3": {
+        "speaker": "VP Marketing Partnerships",
+        "line": "Drafts come back in a day now, so my team asks legal for more. The queue moved from drafting to sign-off, and campaigns still wait.",
+        "catch": "The queue moved from drafting to sign-off, and campaigns still wait.",
+        "moves": {
+          "elite": "Then sign-off is the new bottleneck. Which agreements could contract managers approve without a lawyer?",
+          "weak": "A day to first draft is already a big gain, and sign-off will speed up as people adjust.",
+          "trap": "Would adding a few more seats for sign-off clear the queue?"
+        },
+        "replies": {
+          "elite": "Standard partner agreements under fifty thousand. That is most of them.",
+          "weak": "Campaigns still launch late while people adjust.",
+          "trap": "More seats just make more drafts to sign."
+        },
+        "heard": {
+          "elite": "Who can approve inside the playbook.",
+          "weak": "Wait and see. Missed it.",
+          "trap": "Selling seats into my queue."
+        },
+        "why": "Follow the bottleneck to sign-off and agree which agreements the playbook lets contract managers approve.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "feature_dump"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "The CFO likes the outside counsel savings. If a drafted clause ever contradicts a law that changed last month, the business will blame legal, not you.",
+        "catch": "If a drafted clause ever contradicts a law that changed last month, the business will blame legal, not you.",
+        "moves": {
+          "elite": "Then playbook updates need an owner and a date. Who tracks law changes today, and how fast should a change reach every draft?",
+          "weak": "Our models are updated often, so recent law changes are already reflected.",
+          "trap": "Should we add a contract term that makes us liable if a clause is out of date?"
+        },
+        "replies": {
+          "elite": "My legal operations lead. Within a week, logged.",
+          "weak": "Often is not our playbook.",
+          "trap": "A term after the fact does not protect the business."
+        },
+        "heard": {
+          "elite": "An owner and a deadline for updates.",
+          "weak": "Trust the model. No owner.",
+          "trap": "Liability talk, not a fix."
+        },
+        "why": "Give playbook updates a named owner and a deadline instead of leaning on model updates or liability terms.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__healthcare__legal_ai": {
+      "1": {
+        "speaker": "Chief Legal Officer",
+        "line": "Corporate affairs speaks to the public, not to lawyers. A cited survey written for lawyers still gets rewritten by their team before anything goes out.",
+        "catch": "A cited survey written for lawyers still gets rewritten by their team before anything goes out.",
+        "moves": {
+          "elite": "Then the survey needs a public version too. Which statements go out most, and who signs off on the plain wording?",
+          "weak": "The citations are what make it accurate, so the lawyer version is the right one to keep.",
+          "trap": "Shall I show you how the survey looks with every citation linked?"
+        },
+        "replies": {
+          "elite": "Pharmacy rule changes, mostly. Their director signs, with my team checking the facts.",
+          "weak": "Accurate and unusable is still late.",
+          "trap": "More citations is the opposite of my point."
+        },
+        "heard": {
+          "elite": "They asked who signs the plain version.",
+          "weak": "Lawyers only. Missed it.",
+          "trap": "A demo, not my point."
+        },
+        "why": "Give corporate affairs a plain version with a named sign-off, built from the same cited survey.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Associate General Counsel, Regulatory",
+        "line": "The pilot surveys read well. Half our questions turn on state board guidance and past decisions, not statutes, and none of those get cited.",
+        "catch": "Half our questions turn on state board guidance and past decisions, not statutes, and none of those get cited.",
+        "moves": {
+          "elite": "Then guidance belongs in the sources. Which boards matter most, and can your team load their decisions first?",
+          "weak": "Statutes are the binding law, so the survey still answers the core question.",
+          "trap": "Could your lawyers add the guidance by hand while we cover statutes?"
+        },
+        "replies": {
+          "elite": "Pharmacy boards in twelve states. We can load those in a week.",
+          "weak": "The board decides what binding means for us.",
+          "trap": "Then half the work stays with us."
+        },
+        "heard": {
+          "elite": "Board guidance loaded as a source.",
+          "weak": "Statutes are enough. Wrong.",
+          "trap": "Handing half back to us."
+        },
+        "why": "Load the state board guidance the answers really turn on, starting with the boards that matter most.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "3": {
+        "speaker": "HIPAA Privacy Officer",
+        "line": "Corporate affairs wants to paste draft statements in. Some drafts quote patient complaint letters with names still in them.",
+        "catch": "Some drafts quote patient complaint letters with names still in them.",
+        "moves": {
+          "elite": "Then those drafts need a privacy step first. Who removes names today, and should statements wait for that check?",
+          "weak": "Everything stays in your tenant, so names in a draft are already protected.",
+          "trap": "Would a reminder banner asking people not to paste names be enough?"
+        },
+        "replies": {
+          "elite": "My team removes them. Yes, statements wait for us.",
+          "weak": "In our tenant does not mean the right people see it.",
+          "trap": "A banner is not a control."
+        },
+        "heard": {
+          "elite": "A privacy step before drafts go in.",
+          "weak": "Tenant equals safe. Wrong.",
+          "trap": "A banner instead of a control."
+        },
+        "why": "Put the privacy team's name-removal step ahead of any statement draft that quotes a patient.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "4": {
+        "speaker": "Associate General Counsel, Regulatory",
+        "line": "The CFO likes the survey savings. If an emergency rule lands overnight and the tool misses it, my lawyers stop trusting it within a week.",
+        "catch": "If an emergency rule lands overnight and the tool misses it, my lawyers stop trusting it within a week.",
+        "moves": {
+          "elite": "Then emergency rules need their own watch. Who tracks them today, and how fast must a new one reach every answer?",
+          "weak": "Sources refresh regularly, so an emergency rule would show up soon enough.",
+          "trap": "Should we add a disclaimer that answers may miss very recent rules?"
+        },
+        "replies": {
+          "elite": "One paralegal, by email alerts. Same day, flagged on every open survey.",
+          "weak": "Soon enough is how trust breaks.",
+          "trap": "A disclaimer tells my lawyers to check everything again."
+        },
+        "heard": {
+          "elite": "A same-day watch on emergency rules.",
+          "weak": "Regular refresh. No owner.",
+          "trap": "A disclaimer, not a fix."
+        },
+        "why": "Give emergency rules a named watcher and a same-day path into every open survey.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__software_tech__legal_ai": {
+      "1": {
+        "speaker": "VP Corporate Development",
+        "line": "Our next target is in Germany and Japan, and half its data room is not in English. If the trial only uses English documents, the result means nothing to us.",
+        "catch": "If the trial only uses English documents, the result means nothing to us.",
+        "moves": {
+          "elite": "Then the trial should include those documents. Which languages matter most, and can we add a sample from the target?",
+          "weak": "Most of the legal work is in English, so the trial still tells you what you need.",
+          "trap": "Shall I show you the list of languages the platform supports?"
+        },
+        "replies": {
+          "elite": "German and Japanese. I can share two hundred redacted files.",
+          "weak": "Most is not the half that worries me.",
+          "trap": "A list is not proof on our documents."
+        },
+        "heard": {
+          "elite": "They asked to test our real languages.",
+          "weak": "English is enough. Missed it.",
+          "trap": "A feature list, not my point."
+        },
+        "why": "Put the target's real non-English documents into the trial so the result counts for the next deal.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "VP Corporate Development",
+        "line": "The trial scores look good. The lawyers say the tool answers confidently even when the licence text is ambiguous, and that is what scares them.",
+        "catch": "The lawyers say the tool answers confidently even when the licence text is ambiguous, and that is what scares them.",
+        "moves": {
+          "elite": "Then ambiguity should be flagged, not answered. Which licence questions are truly open, and who decides them today?",
+          "weak": "The answers have been right in the trial, so the confidence is earned.",
+          "trap": "Could lawyers just double-check every licence answer for now?"
+        },
+        "replies": {
+          "elite": "About a tenth. Our open source counsel decides those.",
+          "weak": "Right so far is not right on the hard ones.",
+          "trap": "Then the hours saved disappear."
+        },
+        "heard": {
+          "elite": "Flag the open ones for our counsel.",
+          "weak": "Trust the scores. Wrong.",
+          "trap": "Handing the checking back to us."
+        },
+        "why": "Have the tool flag ambiguous licence questions and route them to the counsel who decides them.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "3": {
+        "speaker": "Chief Information Security Officer",
+        "line": "Commercial wants to upload customer contracts in bulk. Some customers forbid us from sending their contracts to any new subprocessor without notice.",
+        "catch": "Some customers forbid us from sending their contracts to any new subprocessor without notice.",
+        "moves": {
+          "elite": "Then those contracts need a notice step first. Which customers have that clause, and who sends the notice?",
+          "weak": "Everything stays in your region, so customers are protected anyway.",
+          "trap": "Would leaving those customers out of the upload for now be easier?"
+        },
+        "replies": {
+          "elite": "About forty customers. Commercial sends it, I approve the wording.",
+          "weak": "Protected is not the same as notified.",
+          "trap": "Then commercial works from two systems."
+        },
+        "heard": {
+          "elite": "A notice step before upload.",
+          "weak": "Region equals consent. Wrong.",
+          "trap": "Leaving out the hard part."
+        },
+        "why": "Find the contracts with subprocessor notice clauses and send the notice before bulk upload.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "4": {
+        "speaker": "VP Corporate Development",
+        "line": "The CFO likes the outside counsel savings. If the firm is off the deal and we miss something, nobody else carries the liability.",
+        "catch": "If the firm is off the deal and we miss something, nobody else carries the liability.",
+        "moves": {
+          "elite": "Then decide where the firm still belongs. Which findings should go to the firm for sign-off, and at what deal size?",
+          "weak": "First-pass review has been reliable, so the risk of missing something is low.",
+          "trap": "Should we add a clause where we share liability for misses?"
+        },
+        "replies": {
+          "elite": "Anything over fifty million, and every licence red flag.",
+          "weak": "Low is not zero on a deal this size.",
+          "trap": "No vendor cap covers a missed licence."
+        },
+        "heard": {
+          "elite": "The firm kept where it matters.",
+          "weak": "Low risk. No plan.",
+          "trap": "Liability talk, not a fix."
+        },
+        "why": "Keep the firm on the findings and deal sizes where its sign-off and liability still matter.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }
