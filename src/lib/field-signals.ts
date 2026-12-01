@@ -103,17 +103,19 @@ export function matchSignals(signals: FieldSignal[], query: SignalQuery): FieldS
  * seller's own card reads as theirs to quote (QA 2026-11-30, A-010 to A-015, B-008). Rivals' proof stays on their
  * Competition rows, where it is labelled as theirs. With no own proof, the card is hidden rather than filled by a rival.
  */
-export function pathPool(signals: FieldSignal[], clusterId: ClusterId, seatVendor?: string): FieldSignal[] {
-  return signals.filter((signal) => signal.cluster === clusterId && (!seatVendor || signal.vendor === seatVendor));
+export function pathPool(signals: FieldSignal[], clusterId: ClusterId, seatVendor?: string, verticalId?: VerticalId): FieldSignal[] {
+  return signals.filter(
+    (signal) => signal.cluster === clusterId && (!seatVendor || (signal.vendor === seatVendor && (!verticalId || signal.vertical === verticalId)))
+  );
 }
 
 /**
  * Proof for the market briefing: up to two from this layer and vertical, else the layer's newest. On a company path,
- * only that company's own proof: this vertical first, then its newest anywhere in the layer.
+ * only that company's own proof from this vertical, or none.
  */
 export function briefingSignals(signals: FieldSignal[], clusterId: ClusterId, verticalId: VerticalId, seatVendor?: string): FieldSignal[] {
-  const pool = pathPool(signals, clusterId, seatVendor);
-  if (seatVendor) return [...pool].sort((a, b) => Number(b.vertical === verticalId) - Number(a.vertical === verticalId) || newestFirst(a, b)).slice(0, 2);
+  const pool = pathPool(signals, clusterId, seatVendor, verticalId);
+  if (seatVendor) return [...pool].sort(newestFirst).slice(0, 2);
   const here = pool.filter((signal) => signal.vertical === verticalId).sort(newestFirst);
   return here.length > 0 ? here.slice(0, 2) : [...pool].sort(newestFirst).slice(0, 1);
 }
@@ -163,7 +165,7 @@ export function pathSignals(signals: FieldSignal[], query: { clusterId: ClusterI
   };
   briefing.forEach(see);
 
-  const layer = pathPool(signals, query.clusterId, query.seatVendor);
+  const layer = pathPool(signals, query.clusterId, query.seatVendor, query.verticalId);
   // One company's own proof has no rivals to rotate with, so the vendor cap only applies on a path without a company.
   const cap = query.seatVendor ? Number.POSITIVE_INFINITY : VENDOR_CAP;
   const drills: Record<string, FieldSignal | undefined> = {};

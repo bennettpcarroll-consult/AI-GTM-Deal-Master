@@ -35,7 +35,8 @@
         "weak": "A win? I will give them a vague one.",
         "trap": "Their benchmark, not our target.",
         "settle": "They let me off without a number.",
-        "assume": "Forty percent? They just invented our target."
+        "assume": "Forty percent? They just invented our target.",
+        "pinned": "That number I can defend upstairs."
       },
       "signal": "metrics",
       "curveball": {
@@ -77,7 +78,8 @@
         "weak": "Everyone involved is not the same as who decides.",
         "trap": "They think I sign. I do not.",
         "settle": "They are betting the whole deal on me.",
-        "assume": "They have the wrong signer in their forecast."
+        "assume": "They have the wrong signer in their forecast.",
+        "pinned": "Now they know whose signature it needs."
       },
       "signal": "economic_buyer",
       "curveball": {
@@ -119,7 +121,8 @@
         "weak": "Features. That is not how we will decide.",
         "trap": "Comparing themselves before learning our criteria.",
         "settle": "A feature map will not win our scoring.",
-        "assume": "Front runner already? They have not seen our scorecard."
+        "assume": "Front runner already? They have not seen our scorecard.",
+        "pinned": "They made me name what decides it."
       },
       "signal": "decision_criteria",
       "curveball": {
@@ -161,7 +164,8 @@
         "weak": "A date with no path behind it.",
         "trap": "Month end? They do not know our approvals.",
         "settle": "A quarter, pencilled in. They will be surprised.",
-        "assume": "Next month? Our approvals alone take longer."
+        "assume": "Next month? Our approvals alone take longer.",
+        "pinned": "They want every step after the pilot, in order."
       },
       "signal": "decision_process",
       "curveball": {
@@ -199,11 +203,12 @@
         }
       },
       "heard": {
-        "elite": "Security in parallel saves us weeks.",
+        "elite": "Legal and security in parallel saves us weeks.",
         "weak": "Standard terms later. Legal will start from zero.",
-        "trap": "Quick? They have not met our legal team.",
+        "trap": "Later? They have not met our legal team.",
         "settle": "Ignore the paperwork now, pay for it later.",
-        "assume": "The contract at the end is where deals stall."
+        "assume": "The contract at the end is where deals stall.",
+        "pinned": "A date for legal. Nobody pins that down."
       },
       "signal": "paper_process",
       "curveball": {
@@ -245,7 +250,8 @@
         "weak": "Sympathy, but no cost on it.",
         "trap": "A pitch before they know what this costs us.",
         "settle": "Straight to the pitch. The cost never came up.",
-        "assume": "A non-issue? They never asked what it costs us."
+        "assume": "A non-issue? They never asked what it costs us.",
+        "pinned": "Now the cost has a number on it."
       },
       "signal": "identify_pain",
       "curveball": {
@@ -287,7 +293,8 @@
         "weak": "Who else agrees is not the question.",
         "trap": "Champion? They just asked me to do their job.",
         "settle": "They are putting it all on me, with no help.",
-        "assume": "They want me selling for them, alone."
+        "assume": "They want me selling for them, alone.",
+        "pinned": "They are arming me to sell this inside."
       },
       "signal": "champion",
       "curveball": {
@@ -329,7 +336,8 @@
         "weak": "A comparison sheet. They do not know our shortlist.",
         "trap": "Do not worry about them? That is my call.",
         "settle": "Features will not decide this.",
-        "assume": "Just them? They do not know who else we see."
+        "assume": "Just them? They do not know who else we see.",
+        "pinned": "They want the alternative named, not guessed."
       },
       "signal": "competition",
       "curveball": {

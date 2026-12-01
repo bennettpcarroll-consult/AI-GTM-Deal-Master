@@ -13,7 +13,7 @@
       "evidence": "The buyer restates the cost in their own workload terms.",
       "talk_track": {
         "move": "Translate the unit into cost per piece of the buyer’s work.",
-        "strong": "At your volume, that is about this much per case and this much per month.",
+        "strong": "At your volume, here is the cost per case and per month, on one page.",
         "weak": "Pricing is per million tokens. I can share the full rate card with you after this call.",
         "proof": "Buyer restates the cost in workload terms"
       },
@@ -53,7 +53,7 @@
         "proof": "Buyer agrees scope, exit criteria and an end date"
       },
       "rep": {
-        "buyer_line": "Can we just pilot it for a while and see how it goes?",
+        "buyer_line": "Can we just roll it out slowly and see how it goes?",
         "off_move": "Shall we pilot it across all three teams at once, so you see the full value quickly?",
         "replies": {
           "elite": "Agreed. A fixed end date makes it easier to get the team's time.",

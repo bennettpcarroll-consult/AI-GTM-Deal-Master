@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { briefSectionOpen } from '../../src/lib/brief';
 import { loadCompetition, seatsFor, seatVerticals, type Player } from '../../src/lib/competition';
-import { loadCurriculum, scenarioFor, seatDealFor } from '../../src/lib/curriculum/load';
+import { clusterForSeat, loadCurriculum, scenarioFor, seatDealFor } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '../../src/lib/curriculum/schema';
-import { chooseMove, currentBeat, firstPickScore, missedSkillIds, roomDone, setUpRoom } from '../../src/lib/deal-room';
+import { chooseMove, currentBeat, firstPickScore, missedSkillIds, roomDone, sameObjection, setUpRoom } from '../../src/lib/deal-room';
 import { gradeSession } from '../../src/lib/grader';
 import { allPaths, allSessions } from '../../src/lib/paths';
 import { PROBE_STRATEGIES, pathRepetition, playPath } from '../../src/lib/qa';
@@ -89,6 +89,20 @@ describe('QA theme: shared lines never take a company’s side [A-016, A-018, A-
     expect(hits).toEqual([]);
   });
 
+  it('never teaches a company a pricing model it does not charge in its market briefing [R2/A-202]', () => {
+    const hits: string[] = [];
+    for (const clusterId of CLUSTER_IDS) {
+      for (const seat of seatsFor(competition, clusterId)) {
+        const briefing = clusterForSeat(curriculum, clusterId, seat.id);
+        const lines = strings({ pricing: briefing.pricing_unit, lesson: briefing.lesson });
+        for (const phrase of seat.never ?? []) {
+          for (const line of lines) if (line.toLowerCase().includes(phrase.toLowerCase())) hits.push(`${seat.name} briefing: "${line}" says "${phrase}"`);
+        }
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+
   it('offers a company only the industries it sells into, and shows each industry’s real veto holder [B-022, A-004, A-005]', () => {
     const harvey = seatsFor(competition, 'vertical_agents').find((seat) => seat.id === 'harvey')!;
     expect(seatVerticals(harvey)).toEqual(['law_firms']);
@@ -144,7 +158,8 @@ describe('QA theme: nothing repeats across a path’s drills [A-033, A-035 to A-
     for (const path of allPaths(curriculum)) {
       for (const [name, strategy] of Object.entries(PROBE_STRATEGIES)) {
         const raised = playPath(curriculum, path, strategy).flatMap((drill) => drill.buyer.filter((turn) => turn.objection).map((turn) => turn.content));
-        const repeated = raised.filter((line, index) => raised.indexOf(line) !== index);
+        // Same concern in other words counts as a repeat too (R2/A-033: the warehouse vector-search objection came back reworded).
+        const repeated = raised.filter((line, index) => raised.slice(0, index).some((earlier) => sameObjection(line, earlier)));
         expect(repeated, `${path.where} (${name})`).toEqual([]);
       }
     }

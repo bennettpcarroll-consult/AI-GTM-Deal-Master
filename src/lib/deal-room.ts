@@ -235,6 +235,7 @@ function heardFor(skill: Skill, beatKind: BeatKind, kind: MoveKind): string {
   const heard = skill.heard;
   if (beatKind === 'pin' && kind === 'weak') return heard.settle ?? heard.weak;
   if (beatKind === 'pin' && kind === 'trap') return heard.assume ?? heard.trap;
+  if (beatKind === 'pin' && kind === 'elite') return heard.pinned ?? heard.elite;
   return heard[kind];
 }
 
@@ -502,6 +503,11 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
  * Skills whose own beat was not answered with the elite move first time in this meeting. A passed drill does not
  * prove these (QA 2026-11-30, B-009: a red-flag trap on Value messaging still showed it Proven, then Certified).
  */
+/** Skills whose beat the learner actually played in this meeting. */
+export function playedSkillIds(picks: Pick[]): string[] {
+  return [...new Set(picks.filter((pick) => pick.skillId).map((pick) => pick.skillId!))];
+}
+
 export function missedSkillIds(picks: Pick[]): string[] {
   return [...new Set(picks.filter((pick) => pick.kind !== 'elite' && pick.skillId).map((pick) => pick.skillId!))];
 }
@@ -563,6 +569,28 @@ export interface RoomInput {
   heardObjections?: string[];
 }
 
+const OBJECTION_STOP = new Set(['about', 'already', 'another', 'there', 'these', 'their', 'which', 'would', 'where', 'while', 'every', 'could', 'should']);
+const objectionWords = (line: string) =>
+  new Set(line.toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter((word) => word.length > 3 && !OBJECTION_STOP.has(word)));
+
+/**
+ * True when two objections raise the same concern in other words ("Our warehouse already has vector search" and "Our
+ * warehouse already runs vector search on this data"), so a path never raises one concern twice (R2: A-033 still
+ * broken after round 1, because only identical lines were skipped).
+ */
+export function sameObjection(a: string, b: string): boolean {
+  if (a === b) return true;
+  const x = objectionWords(a);
+  const y = objectionWords(b);
+  const shared = [...x].filter((word) => y.has(word)).length;
+  return shared >= 3 && shared / Math.min(x.size, y.size) >= 0.5;
+}
+
+/** The queue with every objection already heard on the path, or already earlier in the queue, left out. */
+export function freshObjections(queue: string[], heard: string[]): string[] {
+  return queue.reduce<string[]>((kept, line) => ([...heard, ...kept].some((other) => sameObjection(line, other)) ? kept : [...kept, line]), []);
+}
+
 /** Every objection a buyer raised in this path's saved meetings. */
 export function objectionsHeard(sessions: { transcript: { objection?: boolean; content: string }[] }[]): string[] {
   return [...new Set(sessions.flatMap((session) => session.transcript.filter((turn) => turn.objection).map((turn) => turn.content)))];
@@ -591,7 +619,7 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
   const labelFor = (key: string) =>
     signals.find((signal) => signal.id === key)?.label ?? curriculum.skills.find((skill) => skill.id === key)?.label ?? key;
   const arcScene = arcSceneFor(curriculum, input);
-  const rc: RoomContext = { sim, rules: curriculum.room, curriculum, vertical, mode: input.mode, objections: payload.objection_queue.filter((line) => !(input.heardObjections ?? []).includes(line)), roles, labelFor, arc: arcScene, interrupt: interruptFor(curriculum, input), tier: input.tier, ...(seat ? { seat } : {}) };
+  const rc: RoomContext = { sim, rules: curriculum.room, curriculum, vertical, mode: input.mode, objections: freshObjections(payload.objection_queue, input.heardObjections ?? []), roles, labelFor, arc: arcScene, interrupt: interruptFor(curriculum, input), tier: input.tier, ...(seat ? { seat } : {}) };
   if (arcScene) return { payload, rc, state: startArcRoom(rc, arcScene, input.mode) };
   // The first beat's buyer line opens the meeting, so the generic simulator opener is dropped.
   const opened = startSimulation(sim, { mode: input.mode, targetSignals: payload.target_signals });

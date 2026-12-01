@@ -55,10 +55,16 @@ export function RecapPage() {
   const latestPassed = rubric.drills
     .map((drill) => [...sessions].reverse().find((session) => session.drillId === drill.id && session.passed))
     .filter((session): session is SessionRecord => Boolean(session));
-  const quotes = latestPassed
-    .map((session) => [...session.transcript].reverse().find((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim'))
-    .filter((turn): turn is NonNullable<typeof turn> => Boolean(turn));
-  const proven = SIGNAL_IDS.filter((signal) => sessions.some((session) => session.bindings[signal]?.bars === 4)).length;
+  // One quote per signal verified in the passing runs, so the tile and the list count the same thing (R2/A-207).
+  const quotes = latestPassed.flatMap((session) => {
+    const verified = session.transcript.filter((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim');
+    return SIGNAL_IDS.flatMap((signal) => {
+      if (session.bindings[signal]?.bars !== 4) return [];
+      const turn = [...verified].reverse().find((candidate) => candidate.signal === signal);
+      return turn ? [turn] : [];
+    });
+  });
+  const proven = quotes.length;
   const scores = rubric.drills.map((drill) => trajectory.drills[`${tier}:${drill.id}`]?.bestScore ?? 0);
   const average = Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length);
   const skillIds = pathTierSkillIds(curriculum, trajectory, tier);

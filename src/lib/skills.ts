@@ -77,6 +77,8 @@ export function skillMastery(curriculum: Curriculum, state: AppState, trajectory
     if (proven) return 3;
     const attempted = trajectory.sessions.some((session) => {
       if (session.mode === 'boss') return pathTierSkillIds(curriculum, trajectory, session.tier).includes(skillId);
+      // A meeting that ended before this skill's beat did not practise it (R2/A-208). Older saves keep their credit.
+      if (session.playedSkills) return session.playedSkills.includes(skillId);
       const index = curriculum.rubrics[session.tier].drills.findIndex((drill) => drill.id === session.drillId);
       return pathDrillSkillIds(curriculum, trajectory, session.tier, index).includes(skillId);
     });

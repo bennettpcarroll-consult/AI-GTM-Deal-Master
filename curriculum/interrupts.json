@@ -1915,7 +1915,7 @@
       },
       "4": {
         "speaker": "General Counsel",
-        "line": "Your data terms look fine to me. Who is liable if credit memo drafting for commercial lending gets something wrong and it reaches a customer?",
+        "line": "Your data terms look fine to me. Who is liable if the AI gets credit memo drafting for commercial lending wrong and it reaches a customer?",
         "moves": {
           "elite": "Fair question. Which outputs carry that risk today, and would human review on those before release meet your standard?",
           "weak": "Our terms include standard liability language, and the model is very accurate here. Is that enough to go on?",
@@ -1936,7 +1936,7 @@
           "weak": "dodge_governance",
           "trap": "over_promise"
         },
-        "catch": "Who is liable if credit memo drafting for commercial lending gets something wrong and it reaches a customer?"
+        "catch": "Who is liable if the AI gets credit memo drafting for commercial lending wrong and it reaches a customer?"
       }
     },
     "foundation_models__consumer_brands": {
@@ -2017,7 +2017,7 @@
       },
       "4": {
         "speaker": "General Counsel",
-        "line": "Your data terms look fine to me. Who is liable if product copy and campaign content gets something wrong and it reaches a customer?",
+        "line": "Your data terms look fine to me. Who is liable if the AI gets product copy and campaign content wrong and it reaches a customer?",
         "moves": {
           "elite": "Fair question. Which outputs carry that risk today, and would human review on those before release meet your standard?",
           "weak": "Our terms include standard liability language, and the model is very accurate here. Is that enough to go on?",
@@ -2038,7 +2038,7 @@
           "weak": "dodge_governance",
           "trap": "over_promise"
         },
-        "catch": "Who is liable if product copy and campaign content gets something wrong and it reaches a customer?"
+        "catch": "Who is liable if the AI gets product copy and campaign content wrong and it reaches a customer?"
       }
     },
     "foundation_models__healthcare": {
@@ -2119,7 +2119,7 @@
       },
       "4": {
         "speaker": "General Counsel",
-        "line": "Your data terms look fine to me. Who is liable if patient portal message drafting gets something wrong and it reaches a customer?",
+        "line": "Your data terms look fine to me. Who is liable if the AI gets patient portal message drafting wrong and it reaches a customer?",
         "moves": {
           "elite": "Fair question. Which outputs carry that risk today, and would human review on those before release meet your standard?",
           "weak": "Our terms include standard liability language, and the model is very accurate here. Is that enough to go on?",
@@ -2140,7 +2140,7 @@
           "weak": "dodge_governance",
           "trap": "over_promise"
         },
-        "catch": "Who is liable if patient portal message drafting gets something wrong and it reaches a customer?"
+        "catch": "Who is liable if the AI gets patient portal message drafting wrong and it reaches a customer?"
       }
     },
     "foundation_models__insurance": {
@@ -2221,7 +2221,7 @@
       },
       "4": {
         "speaker": "General Counsel",
-        "line": "Your data terms look fine to me. Who is liable if underwriting submission summaries gets something wrong and it reaches a customer?",
+        "line": "Your data terms look fine to me. Who is liable if the AI gets underwriting submission summaries wrong and it reaches a customer?",
         "moves": {
           "elite": "Fair question. Which outputs carry that risk today, and would human review on those before release meet your standard?",
           "weak": "Our terms include standard liability language, and the model is very accurate here. Is that enough to go on?",
@@ -2242,7 +2242,7 @@
           "weak": "dodge_governance",
           "trap": "over_promise"
         },
-        "catch": "Who is liable if underwriting submission summaries gets something wrong and it reaches a customer?"
+        "catch": "Who is liable if the AI gets underwriting submission summaries wrong and it reaches a customer?"
       }
     },
     "foundation_models__law_firms": {
@@ -2323,7 +2323,7 @@
       },
       "4": {
         "speaker": "General Counsel",
-        "line": "Your data terms look fine to me. Who is liable if first drafts of transactional agreements gets something wrong and it reaches a customer?",
+        "line": "Your data terms look fine to me. Who is liable if the AI gets first drafts of transactional agreements wrong and it reaches a customer?",
         "moves": {
           "elite": "Fair question. Which outputs carry that risk today, and would human review on those before release meet your standard?",
           "weak": "Our terms include standard liability language, and the model is very accurate here. Is that enough to go on?",
@@ -2344,7 +2344,7 @@
           "weak": "dodge_governance",
           "trap": "over_promise"
         },
-        "catch": "Who is liable if first drafts of transactional agreements gets something wrong and it reaches a customer?"
+        "catch": "Who is liable if the AI gets first drafts of transactional agreements wrong and it reaches a customer?"
       }
     },
     "foundation_models__software_tech": {
@@ -2425,7 +2425,7 @@
       },
       "4": {
         "speaker": "General Counsel",
-        "line": "Your data terms look fine to me. Who is liable if AI support answers inside the product gets something wrong and it reaches a customer?",
+        "line": "Your data terms look fine to me. Who is liable if the AI gets AI support answers inside the product wrong and it reaches a customer?",
         "moves": {
           "elite": "Fair question. Which outputs carry that risk today, and would human review on those before release meet your standard?",
           "weak": "Our terms include standard liability language, and the model is very accurate here. Is that enough to go on?",
@@ -2446,7 +2446,7 @@
           "weak": "dodge_governance",
           "trap": "over_promise"
         },
-        "catch": "Who is liable if AI support answers inside the product gets something wrong and it reaches a customer?"
+        "catch": "Who is liable if the AI gets AI support answers inside the product wrong and it reaches a customer?"
       }
     },
     "vertical_agents__banking_fsi": {

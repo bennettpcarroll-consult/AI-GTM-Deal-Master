@@ -118,12 +118,14 @@ describe('company path: brief', () => {
 });
 
 describe('company path: field signals and Competition follow the company', () => {
-  it('leads the briefing with the company’s own customer proof where it has any', () => {
+  it('leads the briefing with the company’s own customer proof from this industry where it has any', () => {
     for (const clusterId of CLUSTER_IDS) {
       for (const seat of seatsFor(competition, clusterId)) {
         const vendor = seatVendor(clusterId, seat.id, competition);
-        if (!vendor || !signals.some((signal) => signal.cluster === clusterId && signal.vendor === vendor)) continue;
-        expect(briefingSignals(signals, clusterId, 'insurance', vendor)[0]?.vendor, seat.id).toBe(vendor);
+        for (const verticalId of seatVerticals(seat)) {
+          const own = signals.some((signal) => signal.cluster === clusterId && signal.vendor === vendor && signal.vertical === verticalId);
+          expect(briefingSignals(signals, clusterId, verticalId, vendor)[0]?.vendor, `${seat.id} x ${verticalId}`).toBe(own ? vendor : undefined);
+        }
       }
     }
   });
@@ -139,6 +141,8 @@ describe('company path: field signals and Competition follow the company', () =>
           const cards = [...plan.briefing, ...Object.values(plan.drills).filter(Boolean)];
           const where = `${seat.name} x ${verticalId}`;
           for (const card of cards) expect(card!.vendor, `${where}: "${card!.headline}"`).toBe(vendor);
+          // QA 2026-12-01 (R2/A-205): a company's proof from another industry is not proof this buyer accepts.
+          for (const card of cards) expect(card!.vertical, `${where}: "${card!.headline}" is from another industry`).toBe(verticalId);
           const ids = cards.map((card) => card!.id);
           expect(new Set(ids).size, `${where}: a card repeats`).toBe(ids.length);
         }
