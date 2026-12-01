@@ -7,10 +7,11 @@ import { presencePosture } from '@/lib/presence';
 import type { RoomState } from '@/lib/deal-room';
 
 function initials(label: string): string {
-  const parts = label.split(/[\s,]+/).filter((word) => word && !/^(of|the|and)$/i.test(word));
+  const parts = label.split(/[\s,]+/).filter((word) => word && !/^(of|the|and)$/i.test(word) && /[A-Za-z]/.test(word));
+  const letter = (word: string) => word.match(/[A-Za-z]/)?.[0] ?? '';
   if (parts.length === 0) return '';
-  if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();
-  return `${parts[0]![0] ?? ''}${parts[parts.length - 1]![0] ?? ''}`.toUpperCase();
+  if (parts.length === 1) return parts[0]!.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase();
+  return `${letter(parts[0]!)}${letter(parts[parts.length - 1]!)}`.toUpperCase();
 }
 
 const RING: Record<Posture, string> = {
