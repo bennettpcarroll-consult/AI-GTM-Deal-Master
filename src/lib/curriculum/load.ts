@@ -64,6 +64,9 @@ import playVaConsumerCoding from '../../../curriculum/scenarios/vertical_agents_
 import playVaHealthcareCoding from '../../../curriculum/scenarios/vertical_agents__healthcare__coding_agents.json';
 import playVaInsuranceCoding from '../../../curriculum/scenarios/vertical_agents__insurance__coding_agents.json';
 import playVaLawCoding from '../../../curriculum/scenarios/vertical_agents__law_firms__coding_agents.json';
+import playVaBankingCustomer from '../../../curriculum/scenarios/vertical_agents__banking_fsi__customer_agents.json';
+import playVaHealthcareCustomer from '../../../curriculum/scenarios/vertical_agents__healthcare__customer_agents.json';
+import playVaInsuranceCustomer from '../../../curriculum/scenarios/vertical_agents__insurance__customer_agents.json';
 import seatFoundationmodelsInsuranceOpenai from '../../../curriculum/seat_deals/foundation_models__insurance__openai.json';
 import seatFoundationmodelsInsuranceAnthropic from '../../../curriculum/seat_deals/foundation_models__insurance__anthropic.json';
 import seatFoundationmodelsInsuranceGoogle from '../../../curriculum/seat_deals/foundation_models__insurance__google.json';
@@ -204,6 +207,9 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/vertical_agents__healthcare__coding_agents.json', data: playVaHealthcareCoding },
   { file: 'scenarios/vertical_agents__insurance__coding_agents.json', data: playVaInsuranceCoding },
   { file: 'scenarios/vertical_agents__law_firms__coding_agents.json', data: playVaLawCoding },
+  { file: 'scenarios/vertical_agents__banking_fsi__customer_agents.json', data: playVaBankingCustomer },
+  { file: 'scenarios/vertical_agents__healthcare__customer_agents.json', data: playVaHealthcareCustomer },
+  { file: 'scenarios/vertical_agents__insurance__customer_agents.json', data: playVaInsuranceCustomer },
   { file: 'seat_deals/foundation_models__insurance__openai.json', data: seatFoundationmodelsInsuranceOpenai },
   { file: 'seat_deals/foundation_models__insurance__anthropic.json', data: seatFoundationmodelsInsuranceAnthropic },
   { file: 'seat_deals/foundation_models__insurance__google.json', data: seatFoundationmodelsInsuranceGoogle },

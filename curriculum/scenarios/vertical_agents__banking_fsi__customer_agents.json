@@ -1,0 +1,406 @@
+{
+  "id": "vertical_agents__banking_fsi__customer_agents",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "banking_fsi",
+  "situation": "A retail bank's contact centre takes 1.4 million calls a month on card blocks, balances and early missed payments, handled by an outsourced partner billed by the minute. A customer agent would resolve those calls in the bank's voice, if every collections call follows the conduct rules for vulnerable customers and nothing moves money without strong authentication.",
+  "workload": "retail banking service and collections calls resolved by a customer agent",
+  "consumption_profile": {
+    "unit": "resolutions",
+    "current_volume": "1.4 million calls a month",
+    "growth": "about 15 percent a year as branches close",
+    "seasonality": "collections calls double every January after holiday spending",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Contact Centre",
+        "partial": "Over a million calls a month, and more every time a branch closes. Workforce planning has the exact split.",
+        "verbatim": "One point four million calls a month, up fifteen percent a year as branches close. Collections calls double every January."
+      },
+      "ramp": {
+        "speaker": "Chief Operating Officer",
+        "partial": "I will not commit to resolutions on collections before compliance has heard the agent handle a vulnerable customer.",
+        "verbatim": "Commit card and balance calls in year one, about forty percent of volume, and add collections on demand once compliance signs the call reviews."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "customer_agents"
+    ],
+    "pricing": "outcome",
+    "deploy": "saas",
+    "anchors": [
+      "bank-hapoalim-wonderful",
+      "bank-leumi-wonderful",
+      "banco-caja-social-wonderful"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Operating Officer",
+        "kpis": [
+          "Cost to serve per customer",
+          "Complaints to the ombudsman"
+        ],
+        "primary_fear": "We pay for the agent and the outsourced partner's bill does not fall."
+      },
+      {
+        "role": "Head of Contact Centre",
+        "kpis": [
+          "Calls answered in twenty seconds",
+          "First-contact resolution"
+        ],
+        "primary_fear": "Callers loop with the agent, give up and land in my queue angrier."
+      },
+      {
+        "role": "Chief Compliance Officer",
+        "kpis": [
+          "Conduct breaches",
+          "Vulnerable customer outcomes"
+        ],
+        "primary_fear": "The agent pressures a vulnerable customer on a missed payment and the regulator calls it unfair treatment."
+      },
+      {
+        "role": "Head of Collections",
+        "kpis": [
+          "Promises to pay kept",
+          "Accounts rolling into arrears"
+        ],
+        "primary_fear": "The agent agrees payment plans we cannot honour and arrears grow."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Compliance Officer",
+      "reason": "No agent takes a collections call unless it spots vulnerability and hands over to a person, follows the conduct script word for word, and moves no money without strong authentication."
+    },
+    "signature_objections": [
+      "Our callers want a person when money is tight. Why would they talk to a machine about a missed payment?",
+      "If the agent mishandles a vulnerable customer, the regulator fines us, not you.",
+      "Our outsourced partner already runs a voice bot. What does yours do that theirs cannot?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Operating Officer",
+        "setup": "The board wants cost to serve down as branches close, without complaints rising.",
+        "partial": "Cost alone is easy. Doing it while complaints fall is the hard part.",
+        "verbatim": "Half of card and balance calls resolved without a person within a year, with complaints flat or lower."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Operating Officer",
+        "setup": "The outsourced partner is paid from my operations budget, by the minute.",
+        "partial": "Moving per-minute spend to resolutions is my call. Anything new goes to the CFO.",
+        "verbatim": "Inside the eighteen million partner contract, I sign. New money goes to the CFO with the branch closure plan."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Compliance Officer",
+        "setup": "Before cost, I check how the agent recognises a vulnerable customer on a collections call.",
+        "partial": "Spotting vulnerability is pass or fail. Then the conduct script, then a recording of every call.",
+        "verbatim": "Missing a vulnerable customer rules you out. Then script compliance on every call, then cost per call."
+      },
+      "decision_process": {
+        "speaker": "Head of Contact Centre",
+        "setup": "If the agent resolves card calls cleanly in a pilot, I want collections approved before January.",
+        "partial": "Compliance signs off call reviews first. Then IT security on authentication, then procurement.",
+        "verbatim": "Compliance call reviews, then IT security, then procurement. Six weeks, live before the January spike."
+      },
+      "paper_process": {
+        "speaker": "Chief Compliance Officer",
+        "setup": "Any vendor that speaks to our customers is a material outsourcing under our policy, pilot included.",
+        "partial": "Security can start now. Material outsourcing also needs board notification and an exit plan.",
+        "verbatim": "Eight weeks for the outsourcing review and board notice. Start with the pilot and collections goes live before January."
+      },
+      "identify_pain": {
+        "speaker": "Head of Contact Centre",
+        "setup": "Callers wait eleven minutes in January, and the partner bills every one of those minutes.",
+        "partial": "Most calls are simple, card blocks and balances, but they queue behind collections.",
+        "verbatim": "Eleven-minute waits, one in five callers hanging up, and twenty-two cents a minute to the partner on calls a machine could close."
+      },
+      "champion": {
+        "speaker": "Head of Contact Centre",
+        "setup": "The COO will approve this. My team leaders will ask whether callers accept a machine.",
+        "partial": "I want it. What I cannot show yet is callers choosing the agent over waiting for a person.",
+        "verbatim": "Ten thousand card calls resolved with satisfaction at or above our people's. Then I take it to the COO myself."
+      },
+      "competition": {
+        "speaker": "Chief Operating Officer",
+        "setup": "The outsourced partner has offered its own voice bot inside the contract renewal.",
+        "partial": "Their bot is cheap because it is bundled. Building on our cloud provider's tools is the other option.",
+        "verbatim": "The partner's bundled bot is the benchmark. You beat it on calls resolved, not calls deflected, and on complaints."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on cost to serve does the board need, and by when?",
+        "pin": "How will you measure it, if complaints must fall too?"
+      },
+      "economic_buyer": {
+        "open": "Who signs to move per-minute spend to resolutions?",
+        "pin": "If it is new spend, which budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How would you score how the agent recognises a vulnerable customer?",
+        "pin": "What would rule us out on the conduct script?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot on card calls, what are the steps to collections?",
+        "pin": "When compliance has signed off call reviews, who else needs to approve it?"
+      },
+      "paper_process": {
+        "open": "Could security start now on the material outsourcing?",
+        "pin": "How long will the review take with board notification?"
+      },
+      "identify_pain": {
+        "open": "What does an eleven-minute wait cost you?",
+        "pin": "What happens if you do nothing and card blocks queue behind collections?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to your team leaders?",
+        "pin": "What would you need to take this to the COO with callers choosing the agent?"
+      },
+      "competition": {
+        "open": "What is your alternative, the partner's voice bot, or do nothing?",
+        "pin": "What are you comparing us against: the partner's bot, or your cloud provider's tools?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about our contact centre?",
+        "strong": "I read you closed forty branches this year and calls rose. How is the contact centre absorbing that?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through a card block call today, step by step."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue is collections in January, not the partner's rate.",
+        "strong": "So the real cost is collections in January, not the partner's rate. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Banks closing branches usually see calls rise faster than they plan for. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, a card block waits eleven minutes. After, under one, and collections calls follow your conduct script every time."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with card blocks and balances, and leave collections until compliance signs. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does each January of eleven-minute waits cost you in complaints?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the COO with your team leaders on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Collections",
+            "setup": "The contact centre talks about waits. I talk about missed payments that roll into arrears because nobody called in time.",
+            "partial": "They do. My team reaches about half of first missed payments within a week.",
+            "verbatim": "Only one in two gets a call inside seven days. The other half drive most of our forty million in annual write-offs."
+          },
+          "metrics": {
+            "speaker": "Head of Collections",
+            "setup": "If arrears are the real cost, the CFO will want a recovery number to track.",
+            "partial": "We report roll rates monthly. Nobody links them to contact speed.",
+            "verbatim": "Every first missed payment contacted within two days, and roll rate into arrears down a fifth next year."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Collections",
+            "setup": "The agent comes out of operations, but recoveries land in my credit budget. Two budgets move at once.",
+            "partial": "Operations pays for resolutions. Credit only gains if promises to pay are kept.",
+            "verbatim": "Operations funds the agent. The CFO approves releasing provisions once roll rates fall."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Compliance Officer",
+            "setup": "Each of us scores this differently: me on conduct, collections on recoveries, the contact centre on waits.",
+            "partial": "Conduct is my floor. Above it, recoveries and waits pull different ways.",
+            "verbatim": "Complaints break the tie. Between two vendors that pass conduct, the one with fewer complaints per thousand calls wins."
+          },
+          "competition": {
+            "speaker": "Head of Contact Centre",
+            "setup": "Some of my team leaders want to send collections reminders by text and keep people on the calls.",
+            "partial": "Texts get read. They do not agree a payment plan with anyone.",
+            "verbatim": "We would compare you against texts plus our own people on the calls. Nobody has counted how many texts turn into plans."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when missed payments roll into arrears?",
+            "pin": "How much money do you lose on the half your team never reaches?"
+          },
+          "metrics": {
+            "open": "Which number on recovery would the CFO need to see move?",
+            "pin": "How will you measure it, if nobody links roll rates to contact speed?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when recoveries land in your credit budget?",
+            "pin": "If operations pays for resolutions, which budget does this come from as promises are kept?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on recoveries and waits?",
+            "pin": "How do you compare recoveries against waits, once conduct is met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house with reminders by text?",
+            "pin": "What are you comparing us against, if texts do not agree a payment plan?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Compliance Officer",
+            "setup": "Some here say we can keep the partner another year and look at agents later.",
+            "partial": "Waiting means another January of long waits, and the regulator's consumer duty review lands in spring.",
+            "verbatim": "The regulator reviews our consumer duty outcomes in April. Eleven-minute waits for customers in arrears is the first thing it will read."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to keep the partner another year?",
+            "pin": "What happens if you do nothing before the consumer duty review?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Compliance Officer",
+            "setup": "The pilot handled cards. Mortgage arrears calls carry stricter rules, so the outsourcing review reopens.",
+            "partial": "We can reopen it now. Security also wants every mortgage call recorded in our own systems.",
+            "verbatim": "Six weeks on mortgages, recordings in our systems first. Begin now and mortgage arrears calls move before rates reset in March."
+          },
+          "decision_process": {
+            "speaker": "Head of Contact Centre",
+            "setup": "Card calls are moving. Now mortgages and small business banking want the agent too.",
+            "partial": "Each line goes back through compliance call reviews, then IT security. Nobody has set the order.",
+            "verbatim": "Compliance, then IT security, then the line's head signs. About four weeks each, mortgages first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Three lines of business on resolutions is a bank-wide agreement, not the card pilot.",
+            "partial": "Cards came from my budget. Mortgages and small business fund their own service.",
+            "verbatim": "Each line funds its own resolutions. The CFO signs the bank-wide agreement, and I set the order."
+          },
+          "competition": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Now that it works, the partner has cut its per-minute rate by a quarter to keep mortgages.",
+            "partial": "The cut is real. Our core banking vendor has also launched an assistant in its app.",
+            "verbatim": "The partner at a quarter off, and the core vendor's assistant. You win only on resolutions and complaints."
+          },
+          "metrics": {
+            "speaker": "Head of Contact Centre",
+            "setup": "I will back mortgages only if complaints stayed flat as the agent's share of card calls grew.",
+            "partial": "Card calls got faster. Mortgages care about handovers to a person more than speed.",
+            "verbatim": "Complaints flat, and every vulnerable caller handed to a person within a minute, while the agent's share doubles in two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The agent closes most card calls, but finance says the partner invoice is down only eight percent.",
+            "partial": "The partner still staffs for peaks we no longer have, because the contract sets minimum seats.",
+            "verbatim": "Minimum seats cost us two million a quarter for calls that no longer come. Finance wants the floor gone at renewal."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start the mortgage review in parallel?",
+            "pin": "How long will security take on recording every mortgage call?"
+          },
+          "decision_process": {
+            "open": "What are the steps from card calls to mortgages and small business?",
+            "pin": "Once compliance reviews calls, who else signs off for each line?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for three lines of business on resolutions?",
+            "pin": "If mortgages and small business fund their own, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the partner at a quarter off, or do nothing?",
+            "pin": "What are you comparing us against: the partner, or your core vendor's assistant?"
+          },
+          "metrics": {
+            "open": "Which number on complaints must hold before you back mortgages?",
+            "pin": "How much do you need to improve handovers, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the partner invoice is down only eight percent?",
+            "pin": "What happens if you do nothing and the contract keeps minimum seats?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The board sees three years of resolutions next month, set against the partner's renewal.",
+            "partial": "The board wants the partner's minimum seats removed in the same paper.",
+            "verbatim": "Three years passes the board only if the partner's minimum seats end the day our volume commitment starts."
+          },
+          "metrics": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The board tracks cost to serve, complaints and the regulator's consumer duty outcomes.",
+            "partial": "Cost to serve is monthly. Consumer duty outcomes come once a year.",
+            "verbatim": "Cost to serve down a third and consumer duty outcomes rated good on every line, within three years."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Compliance Officer",
+            "setup": "Three years of an agent speaking for the bank will be scored on fair treatment before price.",
+            "partial": "Fair treatment means every vulnerable customer handed over and every call recorded, every year.",
+            "verbatim": "A conduct finding traced to the agent ends the contract. Clean annual reviews keep it."
+          },
+          "champion": {
+            "speaker": "Head of Contact Centre",
+            "setup": "Team leaders in cards, mortgages and small business each decide whether the agent is trusted.",
+            "partial": "I will present it and back it. They want proof their people take fewer angry handovers.",
+            "verbatim": "A month of handovers across all three lines, anger scores before and after on one page. I put that in the board pack."
+          },
+          "identify_pain": {
+            "speaker": "Head of Collections",
+            "setup": "The chatbot we launched in the app three years ago still sends nine in ten chats to the partner.",
+            "partial": "Nobody gave the chatbot authority to act, so it only explained things.",
+            "verbatim": "If the agent cannot agree a plan or block a card itself, it becomes that chatbot again and we pay twice."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would sign when the board sees three years?",
+            "pin": "With the partner's minimum seats removed, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on cost to serve, and by when?",
+            "pin": "How will you measure it, if consumer duty outcomes come once a year?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of the agent on fair treatment?",
+            "pin": "What would rule us out on vulnerable customers?"
+          },
+          "champion": {
+            "open": "How would you make the case to team leaders in cards, mortgages and small business without me there?",
+            "pin": "How would you present it, with proof of fewer angry handovers?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if the agent still sends chats to the partner?",
+            "pin": "What happens if you do nothing and the agent has no authority to act?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Compliance Officer",
+            "setup": "Voice models change often, and the board will ask whether three years locks us into today's voice.",
+            "partial": "Any change to the agent's voice or model means compliance reviews calls again.",
+            "verbatim": "New models twice a year with a two-week compliance review, and cost per call down a quarter by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which target on voice model changes would the board need?",
+            "pin": "How will you measure it, if every change means compliance reviews calls again?"
+          }
+        }
+      }
+    }
+  }
+}
