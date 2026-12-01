@@ -59,7 +59,8 @@ const lessonSchema = z.object({
           why: nonEmpty
         })
     )
-    .length(3)
+    // One question that takes judgement, not three that repeat the card just read (QA round 4, A-417).
+    .length(1)
 });
 export type Lesson = z.infer<typeof lessonSchema>;
 
@@ -127,6 +128,8 @@ export type Vertical = z.infer<typeof verticalSchema>;
 export const signalDefinitionSchema = z.object({
   id: signalIdSchema,
   label: nonEmpty,
+  /** One word for the room header, where two signals share a phone's width (QA round 4, A-407). */
+  short: nonEmpty,
   definition: nonEmpty,
   coach_hint: nonEmpty,
   probes: z.object({

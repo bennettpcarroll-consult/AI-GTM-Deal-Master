@@ -70,34 +70,14 @@
     ],
     "quiz": [
       {
-        "prompt": "What does a compute buyer mainly pay for?",
+        "prompt": "A buyer needs GPUs for a launch next quarter. What do they usually sign?",
         "options": [
-          "Multi-year capacity commitments",
-          "Seats per user",
-          "Outcomes per resolution"
+          "A multi-year capacity commitment, with on-demand use above it",
+          "On-demand hours only, to keep full flexibility",
+          "A licence per model they train"
         ],
         "answer": 0,
-        "why": "Compute is sold as reserved capacity, committed ahead of use."
-      },
-      {
-        "prompt": "Why is an oversized commit risky for the seller?",
-        "options": [
-          "It lowers the list price",
-          "Unused capacity becomes a churn risk at renewal",
-          "It needs more legal review"
-        ],
-        "answer": 1,
-        "why": "A customer paying for idle capacity is unlikely to renew at the same size."
-      },
-      {
-        "prompt": "Which threat turns the deal into a price fight?",
-        "options": [
-          "Shadow AI",
-          "Raw price-per-FLOP comparisons",
-          "Model retirement"
-        ],
-        "answer": 1,
-        "why": "Comparing raw price per FLOP ignores the value you deliver on top."
+        "why": "Committed capacity secures supply and price at peak; on-demand covers the spikes."
       }
     ]
   }

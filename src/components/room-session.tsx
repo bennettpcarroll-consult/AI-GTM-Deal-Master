@@ -8,7 +8,7 @@ import { BRAND, PILLAR_TINT } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
-import { chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, posture, roomDone, roomProgress, setUpRoom, trustLabel, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
+import { chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
 import { forecastFor, type Forecast } from '@/lib/forecast';
 import { play } from './sound';
 import { dayKey, recordActivity } from '@/lib/engagement';
@@ -60,10 +60,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   // Objections the path's buyers already raised, read once as the room opens, so saving this meeting never reshapes it.
   const [heardObjections] = useState(() => objectionsHeard(trajectory.sessions));
+  // Earlier tries at this meeting. A retry turns each beat's option order, so it tests the skill, not memory (QA round 4, A-410).
+  const [attempt] = useState(() => trajectory.sessions.filter((session) => session.tier === tier && session.mode === mode && (mode === 'boss' || session.drillId === (rubric.drills[drillIndex]?.id ?? null))).length);
   const setup = useMemo(
-    () => setUpRoom(curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatId, tier, mode, drillIndex, beatIds, fastTrack, heardObjections }),
+    () => setUpRoom(curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatId, tier, mode, drillIndex, beatIds, fastTrack, heardObjections, attempt }),
     // beatIds is a fresh array per retry, so the memo keys on its contents.
-    [curriculum, cluster.id, vertical.id, seatId, tier, mode, drillIndex, fastTrack, beatIds?.join(','), heardObjections]
+    [curriculum, cluster.id, vertical.id, seatId, tier, mode, drillIndex, fastTrack, beatIds?.join(','), heardObjections, attempt]
   );
   const { payload, rc } = setup;
   const scene = rc.arc;
@@ -83,7 +85,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [phase, setPhase] = useState<Phase>('brief');
   const [room, setRoom] = useState<RoomState>(setup.state);
   // A refresh mid-meeting resumes at the same turn: every move stands, so replaying the picks rebuilds the room exactly.
-  const meetingKey = `${trajectory.id}:${tier}:${mode}:${drillIndex}:${fastTrack ? 'fast' : ''}:${beatIds?.join(',') ?? ''}`;
+  const meetingKey = `${trajectory.id}:${tier}:${mode}:${drillIndex}:${fastTrack ? 'fast' : ''}:${beatIds?.join(',') ?? ''}:${attempt}`;
   const played = useRef<number[]>([]);
   useEffect(() => {
     const saved = loadMeeting();
@@ -104,8 +106,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     // Runs once, as the room opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const [picked, setPicked] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<Outcome | null>(null);
+  // Commit on tap (QA round 4, A-411 and B-405): a strong move posts at once, and its verdict sits inline above the next move.
+  const [landed, setLanded] = useState<Outcome | null>(null);
   // "Catch the line": on an interrupt, the learner taps the risky sentence first. Not scored, so it never changes a grade.
   const [leaving, setLeaving] = useState(false);
   const [caught, setCaught] = useState<{ beatId: string; pick: number; seen: boolean } | null>(null);
@@ -118,7 +121,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const beat = currentBeat(rc, room);
   const done = roomDone(room);
   const catching = Boolean(beat?.catchLine && beat.catchLine.risk >= 0 && !(caught?.beatId === beat.id && caught.seen));
-  const catchResult = beat?.catchLine && caught?.beatId === beat.id && !caught.seen ? caught : null;
+  // The catch verdict shows inline above the moves it leads to, with no extra tap (QA round 4, A-415).
+  const catchShown = beat?.catchLine && caught?.beatId === beat.id && caught.seen ? caught : null;
   const progress = roomProgress(room);
   const drill = rubric.drills[drillIndex];
   const title = scene ? scene.title : isBoss ? rubric.boss_fight.title.replace(/^Boss fight · /, '') : (drill?.title ?? '');
@@ -134,23 +138,21 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
   }, [phase, sim.turns.length, feedback]);
 
-  const check = () => {
-    if (picked === null || !beat || feedback) return;
+  const commit = (index: number) => {
+    if (!beat || feedback) return;
     if (catching) {
-      if (catchResult) return;
-      setCaught({ beatId: beat.id, pick: picked, seen: false });
-      setPicked(null);
-      play(picked === beat.catchLine?.risk ? 'tick' : 'miss', soundOn);
+      setCaught({ beatId: beat.id, pick: index, seen: true });
+      play(index === beat.catchLine?.risk ? 'tick' : 'miss', soundOn);
       return;
     }
-    const { state, outcome } = chooseMove(rc, room, picked);
-    played.current = [...played.current, picked];
+    const { state, outcome } = chooseMove(rc, room, index);
+    played.current = [...played.current, index];
     saveMeeting({ key: meetingKey, moves: played.current });
     setRoom(state);
-    setPicked(null);
     play(outcome.kind === 'elite' ? 'tick' : 'miss', soundOn);
-    // Boss fights run without coaching. Drills show the verdict and why before the next beat.
-    if (!isBoss) setFeedback(outcome);
+    // Boss fights run without coaching. In a drill a strong move lands inline; a miss opens the sheet, where the learning is.
+    setLanded(!isBoss && outcome.kind === 'elite' ? outcome : null);
+    if (!isBoss && outcome.kind !== 'elite') setFeedback(outcome);
   };
 
   const finish = () => {
@@ -188,7 +190,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     window.scrollTo({ top: 0 });
   };
 
-  // 1, 2, 3 pick a move. Enter checks, continues, or opens the debrief.
+  // 1, 2, 3 play a move. Enter continues or opens the debrief.
   useEffect(() => {
     if (phase !== 'room' || leaving) return;
     const onKey = (event: KeyboardEvent) => {
@@ -197,15 +199,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
       const number = Number(event.key);
       const options = catching ? (beat?.catchLine?.sentences.length ?? 0) : (beat?.moves.length ?? 0);
-      if (!feedback && !catchResult && beat && Number.isInteger(number) && number >= 1 && number <= options) {
+      if (!feedback && beat && Number.isInteger(number) && number >= 1 && number <= options) {
         event.preventDefault();
-        setPicked(number - 1);
+        commit(number - 1);
       } else if (event.key === 'Enter' && !(target instanceof HTMLButtonElement) && !(target instanceof HTMLAnchorElement)) {
         event.preventDefault();
         if (feedback) setFeedback(null);
-        else if (catchResult) setCaught({ ...catchResult, seen: true });
         else if (done) finish();
-        else check();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -274,13 +274,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             </div>
           )
         ) : firstRoom ? (
-          <AccountBrief situation={situation} roles={payload.personas.map((persona) => persona.role)} />
+          <AccountBrief situation={situation} roles={openerFirst(payload.personas.map((persona) => persona.role), setup.state.sim.turns[0]?.speakerRole)} />
         ) : (
           <>
             {/* Who is in the room stays visible; only the account story folds away after the first room (R2/A-210). */}
             <p className="mt-6 flex items-start gap-3 t-body text-charcoal">
               <Users className="mt-0.5 h-5 w-5 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
-              {meetLine(payload.personas.map((persona) => persona.role))}
+              {meetLine(openerFirst(payload.personas.map((persona) => persona.role), setup.state.sim.turns[0]?.speakerRole))}
             </p>
             <details className="group mt-4 border-t border-rule pt-3">
               <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between t-label [&::-webkit-details-marker]:hidden">
@@ -342,17 +342,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     </div>
   ) : feedback ? (
     <FeedbackDrawer outcome={feedback} onContinue={() => setFeedback(null)} />
-  ) : catchResult && beat?.catchLine ? (
-    <CatchDrawer good={catchResult.pick === beat.catchLine.risk} risk={beat.catchLine.sentences[beat.catchLine.risk] ?? ''} onContinue={() => setCaught({ ...catchResult, seen: true })} />
   ) : done ? (
     <button type="button" onClick={finish} className="btn-lit">
       {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
     </button>
-  ) : (
-    <button type="button" onClick={check} disabled={picked === null} className="btn-lit">
-      Check
-    </button>
-  );
+  ) : null;
 
   return (
     <FocusScreen
@@ -368,8 +362,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               <X className="h-6 w-6" aria-hidden="true" />
             </button>
           )}
-          <ProgressBar value={progress.value} max={progress.max} label="Meeting progress" />
-          <SignalTracker turns={sim.turns} bindings={sim.bindings} signals={isBoss ? [...SIGNAL_IDS] : sim.targetSignals} label={isBoss ? 'MEDDPICC' : 'Signals'} signalLabel={signalLabel} />
+          <div className="min-w-16 flex-1">
+            <ProgressBar value={progress.value} max={progress.max} label="Meeting progress" />
+          </div>
+          <SignalTracker turns={sim.turns} bindings={sim.bindings} signals={isBoss ? [...SIGNAL_IDS] : sim.targetSignals} label={isBoss ? 'MEDDPICC' : 'Signals'} signalLabel={signalLabel} signalShort={(signal) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal)} named={!isBoss} />
         </div>
       }
       footer={footer}
@@ -388,22 +384,21 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               </p>
               <p className="t-small">Tap the sentence that puts the deal at risk.</p>
             </div>
-            {beat.catchLine.sentences.map((sentence, index) => {
-              const shown = catchResult !== null;
-              return (
-                <button key={sentence} type="button" className="choice" aria-pressed={shown ? index === catchResult?.pick : picked === index} disabled={shown} onClick={() => setPicked(index)}>
-                  <span className="t-body italic">“{sentence}”</span>
-                </button>
-              );
-            })}
+            {beat.catchLine.sentences.map((sentence, index) => (
+              <button key={sentence} type="button" className="choice" onClick={() => commit(index)}>
+                <span className="t-body italic">“{sentence}”</span>
+              </button>
+            ))}
           </div>
         )}
 
         {beat && !feedback && !catching && (
           <div ref={movesRef} key={`${beat.id}-${room.attempts}`} className="mt-6 flex animate-rise flex-col gap-3 border-t border-rule pt-5" role="group" aria-label="Your move">
-            <MoveHeading beat={beat} isBoss={isBoss} color={color} tint={tint} signalLabel={signalLabel} skillLabel={(id) => curriculum.skills.find((skill) => skill.id === id)?.label ?? ''} posture={posture(room.mood, room.walkedOut)} buyer={lastBuyerRole(sim.turns)} />
+            {catchShown && beat.catchLine && <CatchVerdict good={catchShown.pick === beat.catchLine.risk} risk={beat.catchLine.sentences[beat.catchLine.risk] ?? ''} />}
+            {landed && !catchShown && <Landed outcome={landed} />}
+            <MoveHeading beat={beat} isBoss={isBoss} color={color} tint={tint} signalLabel={signalLabel} skillLabel={(id) => curriculum.skills.find((skill) => skill.id === id)?.label ?? ''} posture={postureFor(room, lastBuyerRole(sim.turns))} buyer={lastBuyerRole(sim.turns)} />
             {beat.moves.map((move, index) => (
-              <button key={move.text} type="button" className="choice" aria-pressed={picked === index} onClick={() => setPicked(index)}>
+              <button key={move.text} type="button" className="choice" onClick={() => commit(index)}>
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
                   {index + 1}
                 </span>
@@ -474,21 +469,34 @@ function MoveHeading({
   );
 }
 
-/** The verdict on "Catch the line": one line, then the moves. */
-function CatchDrawer({ good, risk, onContinue }: { good: boolean; risk: string; onContinue: () => void }) {
+/** The verdict on "Catch the line", inline above the moves it leads to. No extra tap. */
+function CatchVerdict({ good, risk }: { good: boolean; risk: string }) {
   return (
-    <div className={`-mx-5 animate-rise rounded-t-card px-5 pb-2 pt-5 ${good ? 'bg-profit-soft' : 'bg-leak-soft'}`} role="status">
-      <div className="mb-2 flex items-center gap-3">
-        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-white ${good ? 'bg-profit-ink' : 'bg-leak-ink'}`}>
-          {good ? <Check className="h-5 w-5" aria-hidden="true" /> : <X className="h-5 w-5" aria-hidden="true" />}
-        </span>
-        <p className={`t-item ${good ? 'text-profit-ink' : 'text-leak-ink'}`}>{good ? 'Caught it.' : 'Missed the risk.'}</p>
-      </div>
-      {!good && <p className="t-small mb-4 text-charcoal">The risk was “{risk}”</p>}
-      <button type="button" onClick={onContinue} className={good ? 'btn-profit mt-2' : 'btn-leak'} autoFocus>
-        Answer it
-      </button>
-    </div>
+    <p className={`flex animate-pop items-start gap-2 rounded-panel px-3 py-2 t-small ${good ? 'bg-profit-soft text-profit-ink' : 'bg-leak-soft text-leak-ink'}`} role="status">
+      {good ? <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> : <X className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
+      <span>
+        <span className="font-bold">{good ? 'Caught it.' : 'Missed the risk.'}</span>
+        {!good && <span className="text-charcoal"> It was “{risk}”</span>}
+      </span>
+    </p>
+  );
+}
+
+/** A strong move lands inline: the verdict and what the buyer heard, above the next move. */
+function Landed({ outcome }: { outcome: Outcome }) {
+  return (
+    <p key={outcome.verdict + (outcome.heard?.thought ?? '')} className="flex animate-pop items-start gap-2 rounded-panel bg-profit-soft px-3 py-2 t-small text-profit-ink" role="status">
+      <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>
+        <span className="font-bold">{outcome.verdict}</span>
+        {outcome.heard && (
+          <span className="text-charcoal">
+            {' '}
+            {outcome.heard.by.split(',')[0]} hears “{outcome.heard.thought}”
+          </span>
+        )}
+      </span>
+    </p>
   );
 }
 
@@ -500,10 +508,10 @@ function CatchDrawer({ good, risk, onContinue }: { good: boolean; risk: string; 
 function FeedbackDrawer({ outcome, onContinue }: { outcome: Outcome; onContinue: () => void }) {
   const good = outcome.kind === 'elite';
   const headline = !good && outcome.failure ? outcome.failure.label : outcome.verdict;
-  // What the buyer heard replaces the verdict's "why": the lesson in the buyer's own head. An authored miss keeps its named lesson.
-  const authoredMiss = !good && outcome.failure;
-  const heard = !authoredMiss ? outcome.heard : undefined;
-  const line = heard ? null : good ? outcome.why : (outcome.failure?.lesson ?? outcome.why);
+  // What the buyer heard is the lesson in the buyer's own head. A named failure keeps its lesson beside it (QA round 4, A-405).
+  const heard = outcome.heard;
+  // A miss says what was missing, not only that it missed (QA round 4, A-414): the named lesson, or the move's own rule.
+  const line = good ? (heard ? null : outcome.why) : (outcome.failure?.lesson ?? outcome.why);
   return (
     <div className={`-mx-5 max-h-sheet animate-rise overflow-y-auto rounded-t-card px-5 pb-2 pt-5 ${good ? 'bg-profit-soft' : 'bg-leak-soft'}`} role="status">
       <div className="mb-2 flex items-center gap-3">
@@ -522,10 +530,7 @@ function FeedbackDrawer({ outcome, onContinue }: { outcome: Outcome; onContinue:
       {!good && (
         <div className="mb-4 rounded-panel bg-paper/70">
           <Disclosure label="See the elite move">
-            <span className="flex flex-col gap-1.5">
-              <span>“{outcome.elite}”</span>
-              {(outcome.failure || heard) && outcome.why && <span className="t-small">{outcome.why}</span>}
-            </span>
+            <span>“{outcome.elite}”</span>
           </Disclosure>
         </div>
       )}
@@ -554,13 +559,18 @@ function SignalTracker({
   bindings,
   signals,
   label,
-  signalLabel
+  signalLabel,
+  signalShort,
+  named = false
 }: {
   turns: Turn[];
   bindings: RoomState['sim']['bindings'];
   signals: SignalId[];
   label: string;
   signalLabel: (signal: SignalId) => string;
+  signalShort: (signal: SignalId) => string;
+  /** A drill names its signals in the pill, each ticking as it is won, instead of a bare count (QA round 4, A-407). */
+  named?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -581,16 +591,31 @@ function SignalTracker({
   }, [open]);
 
   return (
-    <div ref={ref} className="relative shrink-0">
+    <div ref={ref} className={`relative ${named ? 'min-w-0' : 'shrink-0'}`}>
       <button
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        className="flex min-h-tap items-center gap-1.5 rounded-full border border-rule-strong px-3 t-small font-bold tabular-nums text-ink hover:bg-deep"
+        className="flex min-h-tap max-w-full items-center gap-1.5 rounded-full border border-rule-strong px-3 t-small font-bold tabular-nums text-ink hover:bg-deep"
       >
-        <span className={verified === signals.length ? 'text-profit-ink' : ''}>
-          {label} {verified}/{signals.length}
-        </span>
+        {named ? (
+          <span className="flex min-w-0 items-center gap-2">
+            {signals.map((signal) => {
+              const won = bindings[signal].bars === 4;
+              return (
+                <span key={`${signal}-${won}`} className={`flex min-w-0 items-center gap-1 ${won ? 'animate-pop text-profit-ink' : 'text-slate'}`}>
+                  {won ? <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> : <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-dashed border-slate" aria-hidden="true" />}
+                  <span className="truncate">{signalShort(signal)}</span>
+                  <span className="sr-only">{won ? 'verified' : 'open'}</span>
+                </span>
+              );
+            })}
+          </span>
+        ) : (
+          <span className={verified === signals.length ? 'text-profit-ink' : ''}>
+            {label} {verified}/{signals.length}
+          </span>
+        )}
         <ChevronDown className={`h-4 w-4 text-slate transition ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       {open && (
@@ -642,6 +667,11 @@ function PostureChip({ posture: mood, buyer }: { posture: Posture; buyer: string
   );
 }
 
+/** The person who speaks first is named first (QA round 4, A-426: the intro named the COO, then the Medical Director opened). */
+function openerFirst(roles: string[], opener: string | undefined): string[] {
+  return opener && roles.includes(opener) ? [opener, ...roles.filter((role) => role !== opener)] : roles;
+}
+
 /** "You'll meet the CMO, the CFO and 2 others." Names at most two roles so the line stays short. */
 function meetLine(roles: string[]): string {
   if (roles.length === 0) return 'You will meet the buying committee.';
@@ -662,15 +692,27 @@ function Conversation({ turns, freshFrom }: { turns: Turn[]; freshFrom: number }
       {turns.map((turn, index) => {
         const previous = turns[index - 1];
         const newSpeaker = !previous || previous.speaker !== turn.speaker || previous.speakerRole !== turn.speakerRole;
-        return <ChatTurn key={turn.id} turn={turn} showName={newSpeaker} spaced={index > 0 && newSpeaker} fresh={index > freshFrom} />;
+        // Lines from before the learner's last move fold to one quiet line each, so the moves stay above the fold on a
+        // phone (QA round 4, A-412). A tap opens a folded line again.
+        return <ChatTurn key={turn.id} turn={turn} showName={newSpeaker} spaced={index > 0 && newSpeaker} fresh={index > freshFrom} folded={index < freshFrom} />;
       })}
     </ol>
   );
 }
 
-function ChatTurn({ turn, showName, spaced, fresh }: { turn: Turn; showName: boolean; spaced: boolean; fresh: boolean }) {
+function ChatTurn({ turn, showName, spaced, fresh, folded }: { turn: Turn; showName: boolean; spaced: boolean; fresh: boolean; folded: boolean }) {
   const isLearner = turn.speaker === 'learner';
-  const tag = turn.objection ? 'Objection' : turn.interrupt ? loadCurriculum().room.interrupt.tag : turn.reveal === 'verbatim' ? 'Verified' : turn.reveal === 'partial' ? 'Partial answer' : null;
+  const [open, setOpen] = useState(false);
+  if (folded && !open) {
+    return (
+      <li className={`flex ${isLearner ? 'justify-end' : 'justify-start'} ${spaced ? 'mt-3' : 'mt-1'}`}>
+        <button type="button" onClick={() => setOpen(true)} className="max-w-bubble truncate text-left t-small text-slate hover:text-ink" aria-label={`${isLearner ? 'You' : turn.speakerRole}: ${turn.content}`}>
+          <span className="font-semibold">{isLearner ? 'You' : turn.speakerRole.split(',')[0]}</span> · {turn.content}
+        </button>
+      </li>
+    );
+  }
+  const tag = turn.objection ? 'Objection' : turn.interrupt ? loadCurriculum().room.interrupt.tag : turn.reveal === 'verbatim' ? 'Verified' : turn.reveal === 'partial' ? 'Opened' : null;
   const bubble = isLearner
     ? 'rounded-bubble rounded-br-xs bg-work-soft'
     : turn.reveal === 'verbatim'
@@ -800,14 +842,13 @@ function Debrief({
           ['Trust', trustLabel(room.mood, room.walkedOut)],
           ['Signals', `${grade.verifiedCount}/${grade.targetSignals.length}`]
         ].map(([label, value]) => {
-          // The forecast tile lights up when this session moved the deal up a category. Proof that did not
-          // move the category yet still shows as signals added to the forecast, so a first win is never silent.
+          // The forecast tile lights up only when this session moved the deal up a stage. A "+N" beside an unchanged
+          // stage read as noise (QA round 4, A-408), so the stage word stands alone until it really moves.
           const moved = label === 'Forecast' && after.stage > before.stage;
-          const added = label === 'Forecast' ? after.verified - before.verified : 0;
-          const note = moved ? `Up from ${before.label}` : added > 0 ? `Forecast +${added}` : label;
+          const note = moved ? `Up from ${before.label}` : label;
           return (
             <div key={label} className={`panel flex flex-col items-center gap-0.5 p-3 ${moved ? 'animate-pop' : ''}`}>
-              <dt className={`t-small order-2 ${moved || added > 0 ? 'font-semibold text-profit-ink' : ''}`}>{note}</dt>
+              <dt className={`t-small order-2 ${moved ? 'font-semibold text-profit-ink' : ''}`}>{note}</dt>
               {/* A stage name is a word, not a number, so it sits a step down the ramp to fit the tile. */}
               <dd className={`order-1 ${label === 'Forecast' ? 't-heading flex min-h-10 items-center text-center font-bold' : 't-figure'} ${moved ? 'text-profit-ink' : ''}`}>{value}</dd>
             </div>

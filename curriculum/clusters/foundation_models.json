@@ -73,34 +73,14 @@
     ],
     "quiz": [
       {
-        "prompt": "What makes up a foundation model deal?",
+        "prompt": "A team moves a model pilot to production. What usually makes up the deal?",
         "options": [
-          "Token commitments plus workspace seats",
-          "Reserved GPU hours only",
-          "A fee per resolved ticket"
+          "Token commitments, plus seats for staff who use the assistant",
+          "Reserved GPU hours the team runs the model on",
+          "A one-off licence for the model weights"
         ],
         "answer": 0,
-        "why": "Revenue combines a committed token budget with seats for daily users."
-      },
-      {
-        "prompt": "Why do margins run lower than classic SaaS?",
-        "options": [
-          "Sales cycles are longer",
-          "Every token carries a compute cost",
-          "Seats are discounted"
-        ],
-        "answer": 1,
-        "why": "Inference is a variable cost, so each extra token has a price."
-      },
-      {
-        "prompt": "Which threat makes switching cheap?",
-        "options": [
-          "Paper process lag",
-          "Multi-model routing",
-          "Hyperscaler lock-in"
-        ],
-        "answer": 1,
-        "why": "Routing layers let buyers move workloads between models easily."
+        "why": "Model vendors sell metered tokens to builders and seats to the people using the assistant."
       }
     ]
   }

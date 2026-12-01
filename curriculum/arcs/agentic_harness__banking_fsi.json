@@ -30,7 +30,7 @@
     },
     {
      "id": "elena",
-     "name": "Elena Varga",
+     "name": "Ingrid Varga",
      "role": "CISO"
     },
     {
@@ -399,7 +399,7 @@
      "id": "d3",
      "title": "Map the path to signature",
      "glyph": "signature",
-     "setting": "Priya has the CIO's interest. Elena, the CISO, joins to talk about what happens after a pilot.",
+     "setting": "Priya has the CIO's interest. Ingrid, the CISO, joins to talk about what happens after a pilot.",
      "beats": [
       {
        "speaker": "priya",
@@ -538,7 +538,7 @@
        "options": [
         {
          "kind": "elite",
-         "text": "Can we book 45 minutes with Daniel and Elena next Tuesday to agree pilot scope and start vendor risk in parallel?",
+         "text": "Can we book 45 minutes with Daniel and Ingrid next Tuesday to agree pilot scope and start vendor risk in parallel?",
          "reply": "Tuesday works. I'll send the invite."
         },
         {
@@ -1400,7 +1400,7 @@
     },
     {
      "id": "elena",
-     "name": "Elena Varga",
+     "name": "Ingrid Varga",
      "role": "CISO"
     },
     {
@@ -1844,7 +1844,7 @@
      "id": "d3",
      "title": "Ramp and residency",
      "glyph": "trending-up",
-     "setting": "The pilot cleared the day 14 gate. Now the ramp has to be committed, and the data has to stay where Elena wants it.",
+     "setting": "The pilot cleared the day 14 gate. Now the ramp has to be committed, and the data has to stay where Ingrid wants it.",
      "beats": [
       {
        "speaker": "priya",
@@ -2128,7 +2128,7 @@
       "options": [
        {
         "kind": "elite",
-        "text": "You're right to ask. Traces stay in your VPC under Elena's review. What would a DPIA need from us, and how long does it take?",
+        "text": "You're right to ask. Traces stay in your VPC under Ingrid's review. What would a DPIA need from us, and how long does it take?",
         "reply": "Data flows, retention and the sub-processor list. If I have them by Friday, I can finish in three weeks.",
         "evidence": {
          "key": "paper_process",
@@ -2138,8 +2138,8 @@
        {
         "kind": "weak",
         "failure": "defensive",
-        "text": "Elena already approved the deployment. Doesn't that cover the data protection side as well?",
-        "reply": "Elena doesn't sign DPIAs."
+        "text": "Ingrid already approved the deployment. Doesn't that cover the data protection side as well?",
+        "reply": "Ingrid doesn't sign DPIAs."
        },
        {
         "kind": "weak",

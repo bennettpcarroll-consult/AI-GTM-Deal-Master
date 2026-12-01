@@ -8,6 +8,7 @@ import { FieldSignalCard } from '@/components/field-signal';
 import { Loading } from '@/components/ui';
 import { briefFor, type BriefSection, type CompanyBrief } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
+import type { Trajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
 /**
@@ -55,7 +56,7 @@ export default function BriefPage() {
       )}
       <div className="mt-5 flex flex-col gap-3">
         {brief.sections.map((section) => (
-          <Section key={section.id} section={section}>
+          <Section key={section.id} section={section} won={section.unlockTier > 0 ? pillarQuote(trajectory, section.unlockTier) : undefined}>
             <Body id={section.id} brief={brief} />
           </Section>
         ))}
@@ -64,7 +65,18 @@ export default function BriefPage() {
   );
 }
 
-function Section({ section, children }: { section: BriefSection; children: React.ReactNode }) {
+/**
+ * The buyer line this pillar won that a seller would quote in an interview: verified proof from the pillar's passing
+ * drills, a figure first (QA round 4, A-420: the unlocked section was a static card with none of the proof won).
+ */
+function pillarQuote(trajectory: Trajectory, tier: number): { content: string; speakerRole: string } | undefined {
+  const turns = trajectory.sessions
+    .filter((session) => session.tier === tier && session.mode === 'drill' && session.passed)
+    .flatMap((session) => session.transcript.filter((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim'));
+  return turns.find((turn) => /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand|million|percent)\b/i.test(turn.content)) ?? turns[0];
+}
+
+function Section({ section, won, children }: { section: BriefSection; won?: { content: string; speakerRole: string }; children: React.ReactNode }) {
   if (!section.unlocked) {
     return (
       <section className="flex items-center gap-4 rounded-panel border-2 border-dashed border-rule-strong p-4" aria-label={`${section.title}, unlocks after Pillar 0${section.unlockTier}`}>
@@ -83,6 +95,12 @@ function Section({ section, children }: { section: BriefSection; children: React
       <h2 id={`brief-${section.id}`} className="t-label">
         {section.title}
       </h2>
+      {won && (
+        <p className="flex flex-col gap-0.5 border-l-3 border-profit pl-3">
+          <span className="t-quote">“{won.content}”</span>
+          <span className="t-small">{won.speakerRole}</span>
+        </p>
+      )}
       {children}
     </section>
   );
