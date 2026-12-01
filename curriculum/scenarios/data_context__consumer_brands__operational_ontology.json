@@ -1,0 +1,404 @@
+{
+  "id": "data_context__consumer_brands__operational_ontology",
+  "cluster_id": "data_context",
+  "vertical_id": "consumer_brands",
+  "situation": "A quick-service restaurant chain with six thousand locations plans supply from weekly spreadsheets: sales, distributor stock, supplier lead times and promotions sit in separate systems. When a supplier misses a delivery, planners phone distributors one by one, and restaurants run out of menu items. The chain wants a live supply operation on its own data, where AI proposes reallocations and planners decide, proven in a five-day bootcamp before an enterprise agreement.",
+  "workload": "a live restaurant supply operation built on the chain's own data",
+  "consumption_profile": {
+    "unit": "operational use cases live on the platform",
+    "current_volume": "one use case in the bootcamp: shortage reallocation across 6,000 restaurants and 9 distributors",
+    "growth": "three more use cases planned: promotion planning, waste reduction and supplier risk",
+    "seasonality": "shortages cluster around national promotions and summer menus",
+    "reveals": {
+      "forecast": {
+        "speaker": "VP Supply Chain",
+        "partial": "Shortage reallocation first. Promotions and waste are lined up behind it.",
+        "verbatim": "One use case now, six thousand restaurants and nine distributors. Three more within two years if planners actually work in it."
+      },
+      "ramp": {
+        "speaker": "Chief Operating Officer",
+        "partial": "One year first. I have signed five-year deals for tools nobody opened.",
+        "verbatim": "A one-year agreement through summer menus, then an enterprise agreement once reallocation and promotions both run live."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "operational_ontology"
+    ],
+    "pricing": "subscription",
+    "deploy": "cloud",
+    "anchors": [
+      "wendy-s-palantir"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Operating Officer",
+        "kpis": [
+          "Restaurants out of a menu item",
+          "Food cost as a share of sales"
+        ],
+        "primary_fear": "We pay for a platform and planners still phone distributors from a spreadsheet."
+      },
+      {
+        "role": "VP Supply Chain",
+        "kpis": [
+          "Shortages resolved within a day",
+          "Distributor fill rate"
+        ],
+        "primary_fear": "A supplier misses and my planners spend two days on the phone while restaurants run out."
+      },
+      {
+        "role": "VP Food Safety and Quality",
+        "kpis": [
+          "Substitutions approved before shipping",
+          "Temperature and shelf-life breaches"
+        ],
+        "primary_fear": "AI reallocates product that is near its shelf life or swaps in an ingredient we never approved."
+      },
+      {
+        "role": "Chief Franchise Officer",
+        "kpis": [
+          "Franchisee satisfaction",
+          "Sales lost to out-of-stocks"
+        ],
+        "primary_fear": "Franchisees lose sales to shortages and blame corporate."
+      }
+    ],
+    "veto_holder": {
+      "role": "VP Food Safety and Quality",
+      "reason": "No AI proposal moves product near the end of its shelf life or substitutes an ingredient unless food safety has approved it, and every proposal shows the data behind it."
+    },
+    "signature_objections": [
+      "We already have a planning tool. Why would planners use another one?",
+      "Distributor data arrives late and messy. Five days will not fix that.",
+      "If our supply operation runs on your platform, what happens when the contract ends?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Restaurants run out of menu items every week, and franchisees track every lost sale.",
+        "partial": "Fewer out-of-stocks only count if nothing unsafe moves.",
+        "verbatim": "Out-of-stocks down by half and food cost down half a point within a year, with no product moved past food safety rules."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Supply chain and the planning tool both sit in my operating budget.",
+        "partial": "Swapping planning spend onto a platform is mine. Multi-year commitments go to the CFO.",
+        "verbatim": "The first year, up to two and a half million, is mine. Multi-year, the CFO takes it to the board's finance committee."
+      },
+      "decision_criteria": {
+        "speaker": "VP Food Safety and Quality",
+        "setup": "Before results, I check whether any proposal could move product near the end of its shelf life.",
+        "partial": "Shelf life and approved substitutions are pass or fail. After that, every proposal shows its data.",
+        "verbatim": "One unsafe move rules you out. Then approved substitutions only, then proposals planners can check, then cost."
+      },
+      "decision_process": {
+        "speaker": "VP Supply Chain",
+        "setup": "If the bootcamp reallocates last summer's shortages on our data, I want it live before the next national promotion.",
+        "partial": "Food safety approves the rules first. Then the operations committee, then purchasing.",
+        "verbatim": "The whole sequence takes about seven weeks if food safety starts during the bootcamp. That beats the promotion."
+      },
+      "paper_process": {
+        "speaker": "VP Food Safety and Quality",
+        "setup": "Supplier and distributor data in a vendor platform needs a data sharing review, bootcamp included.",
+        "partial": "Security can start now. Our distributors also have to consent to their stock data being shared.",
+        "verbatim": "Five weeks for security and distributor consent, if both start inside the bootcamp week."
+      },
+      "identify_pain": {
+        "speaker": "VP Supply Chain",
+        "setup": "When a supplier misses, planners phone nine distributors one by one from a weekly spreadsheet.",
+        "partial": "Six thousand restaurants, twelve planners, and every missed delivery means two days of calls.",
+        "verbatim": "About forty shortages a month, each taking two days of calls, and around nine million in sales lost to out-of-stocks last year."
+      },
+      "champion": {
+        "speaker": "VP Supply Chain",
+        "setup": "The COO will approve. The operations committee will ask why planners would leave the spreadsheet.",
+        "partial": "I want it. I need planners deciding in the platform within the bootcamp.",
+        "verbatim": "Last summer's shortages resolved in the bootcamp in hours, not days, by my own planners. Then I take it to the COO."
+      },
+      "competition": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Our planning tool vendor says its next version adds AI forecasting.",
+        "partial": "Forecasting helps the plan. It does not reallocate when a supplier misses.",
+        "verbatim": "The planning vendor's next version is the benchmark. You win on reallocating live across distributors before the next promotion."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on out-of-stocks do you need to hit, and by when?",
+        "pin": "How will you measure it, if nothing unsafe can move?"
+      },
+      "economic_buyer": {
+        "open": "Who owns the budget for supply chain and the planning tool?",
+        "pin": "If it is multi-year, who would approve it with the CFO?"
+      },
+      "decision_criteria": {
+        "open": "How would you score whether a proposal could move product near the end of its shelf life?",
+        "pin": "What would rule us out on approved substitutions?"
+      },
+      "decision_process": {
+        "open": "After a successful bootcamp on last summer's shortages, what are the steps to going live?",
+        "pin": "Once food safety approves the rules, who else needs to approve it?"
+      },
+      "paper_process": {
+        "open": "Could security start now on the data sharing review?",
+        "pin": "What does security need from distributors for consent?"
+      },
+      "identify_pain": {
+        "open": "What does phoning nine distributors one by one cost you?",
+        "pin": "How much money do you lose to out-of-stocks?"
+      },
+      "champion": {
+        "open": "How would you make the case to the operations committee, when planners live in the spreadsheet?",
+        "pin": "What would you need to take this to the COO, with planners deciding in the platform?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, the planning vendor's next version?",
+        "pin": "What is your alternative, if forecasting does not reallocate when a supplier misses?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you know about how we handle a supplier miss?",
+        "strong": "I read your planners work from weekly spreadsheets. What happens on the day a supplier misses?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through the last supplier miss, from the call to the restaurants that ran out."
+      },
+      "listening_summarizing": {
+        "buyer_line": "Hang on. Speed is not it. Planners do not trust any number that is not theirs.",
+        "strong": "So it is planners trusting the numbers, more than speed. Have I got that right?"
+      },
+      "commercial_insight": {
+        "strong": "Chains that reallocate on one live picture usually find the stock already exists, just at the wrong distributor. Here is the pattern."
+      },
+      "value_messaging": {
+        "strong": "Today, planners phone distributors one by one. After, they see every distributor at once and approve a move in minutes."
+      },
+      "answer_first": {
+        "strong": "My recommendation: run the bootcamp on last summer's shortages, and let food safety set the rules first. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What did out-of-stocks cost your franchisees last year?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the COO with food safety on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Franchise Officer",
+            "setup": "Supply talks about fill rate. Franchisees talk about customers turned away at the counter.",
+            "partial": "Every out-of-stock during a national promotion is a franchisee calling me.",
+            "verbatim": "During the spring promotion, nine hundred restaurants ran out of the featured item, and franchisee satisfaction fell eleven points."
+          },
+          "metrics": {
+            "speaker": "Chief Franchise Officer",
+            "setup": "If franchisees are the cost, the franchise council wants a measure it already reports.",
+            "partial": "We report franchisee satisfaction and sales lost to out-of-stocks. Nobody ties them to supply planning.",
+            "verbatim": "No restaurant out of a promoted item for more than a day, and satisfaction back up eleven points, by next spring."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Franchise Officer",
+            "setup": "Corporate pays for the platform, but franchisee sales and fees land on my side. Two budgets move.",
+            "partial": "Corporate funds it. Franchise wins only if promotions stop running out.",
+            "verbatim": "Corporate funds the platform. The CFO approves moving the franchise support fund into it once promotions stop running out."
+          },
+          "decision_criteria": {
+            "speaker": "VP Food Safety and Quality",
+            "setup": "Each of us scores this differently: me on food safety, supply on fill rate, franchise on satisfaction.",
+            "partial": "Food safety is the floor. Above it, fill rate and satisfaction pull different ways.",
+            "verbatim": "Satisfaction breaks the tie. Between two options that stay safe, the one that keeps promoted items in stock in the bootcamp wins."
+          },
+          "competition": {
+            "speaker": "VP Supply Chain",
+            "setup": "Some planners want to add a shared dashboard of distributor stock and keep the spreadsheet.",
+            "partial": "A dashboard shows the stock. Planners still make the calls by hand.",
+            "verbatim": "We would compare you against a dashboard plus phone calls. Nobody has priced another promotion run by hand."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when customers are turned away at the counter?",
+            "pin": "How much does it cost you per national promotion?"
+          },
+          "metrics": {
+            "open": "Which number would the franchise council need to see move?",
+            "pin": "How will you measure it, if nobody ties satisfaction to supply planning?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when franchisee sales land on your side?",
+            "pin": "If corporate funds it, whose budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on fill rate and satisfaction?",
+            "pin": "How do you compare fill rate against satisfaction, once food safety is met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house with a shared dashboard?",
+            "pin": "What are you comparing us against, if planners still make the calls by hand?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Food Safety and Quality",
+            "setup": "Some say we can wait for the new ERP and plan supply in it in two years.",
+            "partial": "Waiting means two more summers where a planner can move short-dated product without anyone seeing it.",
+            "verbatim": "Our food safety audit asked how we stop short-dated product being moved between restaurants. Today it is a planner's memory."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait for the new ERP?",
+            "pin": "What happens if you do nothing for two more summers?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "VP Food Safety and Quality",
+            "setup": "Reallocation is live. Promotion planning changes what suppliers make, so supplier contracts come into scope.",
+            "partial": "We can start now. Legal wants suppliers to agree before promotion forecasts are shared with them.",
+            "verbatim": "Six weeks on supplier agreements, starting now, and promotion planning is ready for the holiday menu."
+          },
+          "decision_process": {
+            "speaker": "VP Supply Chain",
+            "setup": "Reallocation works. Promotions, waste and supplier risk teams all want to be next.",
+            "partial": "Food safety wants one at a time. The franchise council wants promotions first.",
+            "verbatim": "Food safety, then the operations committee, then the team lead signs. Promotions first, three weeks each."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Promotions, waste and supplier risk on top of reallocation make this the chain's supply backbone.",
+            "partial": "Reallocation came from my budget. Marketing pays for promotions, finance for waste.",
+            "verbatim": "Marketing and finance fund their use cases. The CFO and the board's finance committee approve anything multi-year; I pick the order."
+          },
+          "competition": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Our ERP vendor heard about reallocation and offered its own planning module at no cost for a year.",
+            "partial": "No cost for a year is hard to turn down. Our analytics team also wants waste for itself.",
+            "verbatim": "The ERP module for free and our analytics team. You win only if promotions land as fast as reallocation did."
+          },
+          "metrics": {
+            "speaker": "VP Supply Chain",
+            "setup": "I back promotions only if reallocation never moved anything food safety would block.",
+            "partial": "Shortages resolve in hours now. Promotions care about forecasts suppliers trust.",
+            "verbatim": "Not one blocked move through a full summer, and supplier forecasts within five percent for the holiday menu."
+          },
+          "identify_pain": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Planners work in the platform, but the old planning tool licence renews in March.",
+            "partial": "Nobody retired the planning tool, so we pay twice.",
+            "verbatim": "The planning tool still costs one point four million a year. Finance wants it ended at the March renewal."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Could legal start now on supplier agreements?",
+            "pin": "How long will legal take before forecasts are shared with suppliers?"
+          },
+          "decision_process": {
+            "open": "What are the steps from reallocation to promotions, waste and supplier risk?",
+            "pin": "Once food safety signs, who else needs to approve promotions?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it as the chain's supply backbone?",
+            "pin": "If marketing pays for promotions, which budget would this come from?"
+          },
+          "competition": {
+            "open": "Would the free ERP module do, or do nothing?",
+            "pin": "What are you comparing us against: the module, or your analytics team?"
+          },
+          "metrics": {
+            "open": "Which number on reallocation must hold before you back promotions?",
+            "pin": "How much do you need to improve supplier forecasts, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the planning tool licence renews in March?",
+            "pin": "What happens if you do nothing and you pay twice?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The board's finance committee reviews five years of the platform in the spring, along with the planning tool.",
+            "partial": "They will only approve it if the planning tool goes in the same decision.",
+            "verbatim": "Five years pass if the planning tool ends and our own planners can change the model without you by year two."
+          },
+          "metrics": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The board looks at out-of-stocks, food cost and food safety incidents.",
+            "partial": "Out-of-stocks are weekly. Food safety incidents are reported as they happen.",
+            "verbatim": "Out-of-stocks under one percent, food cost down a point, and no food safety incident from a proposed move, across five years."
+          },
+          "decision_criteria": {
+            "speaker": "VP Food Safety and Quality",
+            "setup": "Five years of supply proposals on one platform get judged on food safety before price.",
+            "partial": "That means no short-dated moves and approved substitutions only, every menu cycle.",
+            "verbatim": "One unsafe move found in an audit ends the agreement. Clean quarterly audits renew it."
+          },
+          "champion": {
+            "speaker": "VP Supply Chain",
+            "setup": "Regional supply leads decide whether planners keep using it.",
+            "partial": "I will back it. They want proof their planners make fewer calls.",
+            "verbatim": "Calls per shortage, before and after, for every region on one sheet. That goes to the COO."
+          },
+          "identify_pain": {
+            "speaker": "Chief Franchise Officer",
+            "setup": "A forecasting tool we bought four years ago was abandoned by franchisees within a year.",
+            "partial": "Only the vendor could adjust it for local menus, so franchisees ignored it.",
+            "verbatim": "If local teams cannot adjust it for their menus, franchisees ignore it and we are back to calls."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would sign five years of the platform in the spring?",
+            "pin": "If the planning tool goes in the same decision, whose budget would this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on food cost, and by when?",
+            "pin": "How will you measure it weekly, with out-of-stocks and incidents together?"
+          },
+          "decision_criteria": {
+            "open": "How would you score five years of supply proposals on food safety?",
+            "pin": "What would rule us out on approved substitutions every menu cycle?"
+          },
+          "champion": {
+            "open": "How would you position this with regional supply leads?",
+            "pin": "If I am not in the room, what would they need to see from planners?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if franchisees abandoned it within a year?",
+            "pin": "What happens if you do nothing and only the vendor can adjust it?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "VP Food Safety and Quality",
+            "setup": "Every new menu brings new ingredients and new shelf lives, and each one needs food safety rules.",
+            "partial": "Writing the rules for a new menu takes my team three weeks. Menus change every quarter.",
+            "verbatim": "Rules for a new menu written in three days, new items live in a week, and food cost down another half point by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on menu rules do you need over five years?",
+            "pin": "How will you measure it, if menus change every quarter?"
+          }
+        }
+      }
+    }
+  }
+}

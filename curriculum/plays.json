@@ -210,7 +210,8 @@
         "seat"
       ],
       "deploys": [
-        "saas"
+        "saas",
+        "cloud"
       ],
       "verify": [
         "pricing"
@@ -225,7 +226,8 @@
         "seat"
       ],
       "deploys": [
-        "saas"
+        "saas",
+        "cloud"
       ],
       "verify": [
         "pricing"
@@ -240,7 +242,8 @@
         "seat"
       ],
       "deploys": [
-        "saas"
+        "saas",
+        "cloud"
       ],
       "verify": [
         "pricing"
@@ -252,11 +255,13 @@
         "frontier_models"
       ],
       "pricing": [
-        "licence"
+        "licence",
+        "usage"
       ],
       "deploys": [
         "on_prem",
-        "vpc"
+        "vpc",
+        "saas"
       ],
       "verify": [
         "pricing",
@@ -269,11 +274,13 @@
         "frontier_models"
       ],
       "pricing": [
-        "licence"
+        "licence",
+        "usage"
       ],
       "deploys": [
         "on_prem",
-        "vpc"
+        "vpc",
+        "saas"
       ],
       "verify": [
         "pricing",
@@ -328,7 +335,9 @@
       ],
       "industries": {
         "healthcare": "none",
-        "law_firms": "none"
+        "law_firms": "none",
+        "insurance": "none",
+        "consumer_brands": "none"
       },
       "verify": [
         "pricing",

@@ -4590,6 +4590,414 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "data_context__banking_fsi__operational_ontology": {
+      "1": {
+        "speaker": "Lead Fraud Investigator",
+        "line": "Half our confirmed fraud last year came from brokers we already suspected, and that suspicion lives in investigators' notes, not any system. The bootcamp will model the systems and miss the notes.",
+        "catch": "The bootcamp will model the systems and miss the notes.",
+        "moves": {
+          "elite": "That changes what we model. Where do those notes live, and could the bootcamp bring broker suspicion in as its own object?",
+          "weak": "The platform connects to any source, so the notes will come in with the rest.",
+          "trap": "Fannie Mae built a crime detection unit on our platform. Shall I send you their story?"
+        },
+        "replies": {
+          "elite": "A shared spreadsheet and case comments. Model brokers first, and I will help.",
+          "weak": "Will come in is how notes get lost again.",
+          "trap": "Their brokers are not our brokers."
+        },
+        "heard": {
+          "elite": "They asked where the notes live.",
+          "weak": "Any source. A guess.",
+          "trap": "Another lender's unit."
+        },
+        "why": "Let the investigator who holds the unwritten knowledge shape what the bootcamp models.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Model Validation Lead",
+        "line": "Your bootcamp model scored alerts on test data, and production means it decides which loans get held. I have not seen how a validator can rerun a flag a year from now.",
+        "catch": "I have not seen how a validator can rerun a flag a year from now.",
+        "moves": {
+          "elite": "Fair. What would a validator need to rerun a flag, and who on your side signs off a model change?",
+          "weak": "Every decision is logged in the platform, so rerunning it should be easy.",
+          "trap": "Could we go live on the bootcamp model and document it for validation next quarter?"
+        },
+        "replies": {
+          "elite": "Data snapshot, model version, reason. My team signs changes. Write it down.",
+          "weak": "Should be easy is not a validation standard.",
+          "trap": "Document later is the exam finding."
+        },
+        "heard": {
+          "elite": "They let us set what a rerun needs.",
+          "weak": "Logged somewhere. No detail.",
+          "trap": "Live now, validate later. No."
+        },
+        "why": "Let the validator define what a rerun needs before the model holds a real loan.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Finance Business Partner, Operations",
+        "line": "Year one was priced for one use case, and appraisal fraud quietly started using the platform in month nine. Nobody told us a second use case changes the agreement.",
+        "catch": "Nobody told us a second use case changes the agreement.",
+        "moves": {
+          "elite": "That should have been raised in month nine. Could appraisal stay at the year-one rate, with a rule for adding use cases?",
+          "weak": "More use cases mean more value, so the agreement was always going to grow.",
+          "trap": "We can waive appraisal this year. Shall we move you to the enterprise agreement now so it never comes up?"
+        },
+        "replies": {
+          "elite": "Year-one rate, and a written rule for adding use cases. I can take that to the CFO.",
+          "weak": "Always going to grow is not a forecast.",
+          "trap": "Waive it, then lock us in bigger. No."
+        },
+        "heard": {
+          "elite": "They fixed the rule, not just the bill.",
+          "weak": "More value, pay more. Unplanned.",
+          "trap": "Waive, then upsell."
+        },
+        "why": "Agree how new use cases get priced before you defend the bill or sell the bigger agreement.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Compliance Officer",
+        "line": "The board likes the fraud numbers, and the examiner's last letter was the cleanest in years. If a flag holds a loan because of a borrower's neighbourhood, that is fair lending, not fraud.",
+        "catch": "If a flag holds a loan because of a borrower's neighbourhood, that is fair lending, not fraud.",
+        "moves": {
+          "elite": "That is the test that matters. Which data should never drive a flag, and how often would compliance want to check outcomes by group?",
+          "weak": "The model only uses fraud signals, so fair lending should not be affected.",
+          "trap": "Bias is unlikely with fraud data. Could we run a fair lending review at renewal?"
+        },
+        "replies": {
+          "elite": "No location below county. A monthly outcome check by group. That I can sign.",
+          "weak": "Should not be affected is what every fair lending case starts with.",
+          "trap": "Renewal is after the exam."
+        },
+        "heard": {
+          "elite": "They let compliance set the rule.",
+          "weak": "Fraud only, so fine. No.",
+          "trap": "Unlikely, so wait."
+        },
+        "why": "Let compliance decide which data can never drive a flag before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "data_context__insurance__operational_ontology": {
+      "1": {
+        "speaker": "Catastrophe Response Manager",
+        "line": "After a big storm we bring in independent adjusters from three firms, and none of them are in our systems until they invoice. The bootcamp will route only the staff adjusters.",
+        "catch": "The bootcamp will route only the staff adjusters.",
+        "moves": {
+          "elite": "Then routing misses half the field. How do the three firms tell you who is available, and could the bootcamp take that in?",
+          "weak": "Any adjuster can be added to the platform, so independents will be covered.",
+          "trap": "GNP Seguros scaled across its operation with us. Shall I send you their story?"
+        },
+        "replies": {
+          "elite": "Daily rosters by email. Bring those in and I will get the firms on board.",
+          "weak": "Can be added is not the same as added by Monday.",
+          "trap": "Their adjusters are not our adjusters."
+        },
+        "heard": {
+          "elite": "They asked how the firms report.",
+          "weak": "Any adjuster. A guess.",
+          "trap": "Another insurer's story."
+        },
+        "why": "Let the person who runs storm response bring the independents into the model.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Claims Compliance",
+        "line": "Your bootcamp routed last season's closed claims, and live claims include vulnerable customers our rules say go first. I have not seen how routing knows who is vulnerable.",
+        "catch": "I have not seen how routing knows who is vulnerable.",
+        "moves": {
+          "elite": "Fair. How do you flag vulnerable customers today, and who on your side approves a change to that rule?",
+          "weak": "Routing can prioritise any field, so vulnerability is easy to add.",
+          "trap": "Could we go live on damage severity first, and add vulnerability next season?"
+        },
+        "replies": {
+          "elite": "A flag at first notice of loss. My team owns the rule. Build it in.",
+          "weak": "Easy to add is not added.",
+          "trap": "Next season is after the regulator asks."
+        },
+        "heard": {
+          "elite": "They let us own the rule.",
+          "weak": "Any field. No detail.",
+          "trap": "Severity now, people later. No."
+        },
+        "why": "Let compliance set how vulnerable customers are prioritised before live claims are routed.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Claims Finance Lead",
+        "line": "Year one covered routing, and in September subrogation started pulling recovery cases from the platform. Nobody told us that counts as a second use case.",
+        "catch": "Nobody told us that counts as a second use case.",
+        "moves": {
+          "elite": "That should have been raised in September. Could subrogation run at the year-one rate, with a rule for adding use cases?",
+          "weak": "Subrogation recovers money, so a second use case pays for itself.",
+          "trap": "We can waive this year. Shall we sign the enterprise agreement now so it never comes up?"
+        },
+        "replies": {
+          "elite": "Year-one rate and a written rule. That I can defend.",
+          "weak": "Pays for itself is not in my budget yet.",
+          "trap": "Waive, then lock us in. No."
+        },
+        "heard": {
+          "elite": "They fixed the rule.",
+          "weak": "It pays for itself. Trust me.",
+          "trap": "Waive, then upsell."
+        },
+        "why": "Agree how new use cases get priced before you defend the bill or sell the bigger agreement.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Actuary",
+        "line": "The board likes settlement times, and reserves after the last storm landed within two percent. If routing sends easy claims first, early reserves will look better than reality.",
+        "catch": "If routing sends easy claims first, early reserves will look better than reality.",
+        "moves": {
+          "elite": "That is the right worry. Which claims must be seen early for reserving, and how would you want routing to show the mix each week?",
+          "weak": "Routing follows severity, so the claim mix should not skew reserves.",
+          "trap": "Skew is unlikely with severity routing. Could we add a reserving check together at renewal?"
+        },
+        "replies": {
+          "elite": "Total losses and commercial claims first. A weekly mix report. That works.",
+          "weak": "Should not skew is not a reserve.",
+          "trap": "Renewal is after year-end reserves."
+        },
+        "heard": {
+          "elite": "They let reserving set the order.",
+          "weak": "Severity fixes it. No.",
+          "trap": "Unlikely, so wait."
+        },
+        "why": "Let the actuary decide which claims reserving needs early before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "data_context__consumer_brands__operational_ontology": {
+      "1": {
+        "speaker": "Distributor Relations Manager",
+        "line": "Two of our nine distributors send stock levels once a week by email, and those two cover the whole Southeast. The bootcamp will reallocate around stock it cannot see.",
+        "catch": "The bootcamp will reallocate around stock it cannot see.",
+        "moves": {
+          "elite": "Then the Southeast is blind. Could those two send daily, and until they do, should proposals there wait for a planner's check?",
+          "weak": "The platform connects to email feeds too, so weekly data is still usable for proposals.",
+          "trap": "Wendy's works with us on supply chain already. Shall I send you their story to share around?"
+        },
+        "replies": {
+          "elite": "I can get daily from one. The other waits for a planner. Agreed.",
+          "weak": "Weekly data in a daily shortage is not usable.",
+          "trap": "Their distributors are not ours."
+        },
+        "heard": {
+          "elite": "They asked about the two blind spots.",
+          "weak": "Email works. It does not.",
+          "trap": "Another chain's story."
+        },
+        "why": "Let the person who knows the distributors decide where proposals need a human check.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Food Safety Manager",
+        "line": "Your bootcamp moved dry goods, and live reallocation will move chilled product between restaurants. I have not seen how a proposal knows a case's remaining shelf life.",
+        "catch": "I have not seen how a proposal knows a case's remaining shelf life.",
+        "moves": {
+          "elite": "Fair. Where is shelf life recorded per case today, and who on your side sets the minimum days for a move?",
+          "weak": "Shelf life can be added as a field, so chilled product will be handled the same way.",
+          "trap": "Could we go live on dry goods and frozen, and bring chilled in after the summer menu?"
+        },
+        "replies": {
+          "elite": "Distributor lot codes. My team sets the minimum. Build that in first.",
+          "weak": "Can be added is not the same as added.",
+          "trap": "Summer is when chilled product spoils."
+        },
+        "heard": {
+          "elite": "They let us set the minimum.",
+          "weak": "A field. No detail.",
+          "trap": "Skip chilled for now. No."
+        },
+        "why": "Let food safety set shelf-life rules before chilled product moves.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Supply Chain Finance Manager",
+        "line": "The first year covered reallocation, and in October marketing started building promotion plans in the platform. Nobody told us that triggers a second use case fee.",
+        "catch": "Nobody told us that triggers a second use case fee.",
+        "moves": {
+          "elite": "That should have been flagged in October. Could promotions stay at the year-one rate, with a written rule for new use cases?",
+          "weak": "Promotions save more than they cost, so the fee pays for itself.",
+          "trap": "We can waive October to December. Shall we sign the enterprise agreement now so it never comes up?"
+        },
+        "replies": {
+          "elite": "Year-one rate, written rule. I can take that to the CFO.",
+          "weak": "Pays for itself is not in this year's budget.",
+          "trap": "Waive it, then lock us in. No."
+        },
+        "heard": {
+          "elite": "They fixed the rule.",
+          "weak": "It pays back. Trust us.",
+          "trap": "Waive, then upsell."
+        },
+        "why": "Agree how new use cases get priced before you defend the fee or sell the bigger agreement.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Franchise Advisory Council Chair",
+        "line": "The board likes the out-of-stock numbers, and food cost came down for the first time in years. Franchisees own their stock, so moving it between restaurants is moving their money.",
+        "catch": "Franchisees own their stock, so moving it between restaurants is moving their money.",
+        "moves": {
+          "elite": "That is the question to settle. Which moves need the franchisee's consent, and how should they be paid back for stock they give up?",
+          "weak": "Moves only happen when they help the network, so franchisees benefit overall.",
+          "trap": "Most franchisees will welcome it. Could we agree the payback rules with the council at renewal?"
+        },
+        "replies": {
+          "elite": "Consent above a hundred cases, paid at cost next day. The council will sign that.",
+          "weak": "Overall is not how a franchisee reads their own P&L.",
+          "trap": "Renewal is after the first lawsuit."
+        },
+        "heard": {
+          "elite": "They let franchisees decide.",
+          "weak": "Good for the network. Not for me.",
+          "trap": "Welcome it, settle later."
+        },
+        "why": "Let franchisees agree consent and payback before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "data_context__healthcare__operational_ontology": {
+      "1": {
+        "speaker": "Director of Bed Management",
+        "line": "Half our blocked beds are blocked for reasons nobody types in, like a room waiting on a deep clean after an infection. The bootcamp will show those beds as free.",
+        "catch": "The bootcamp will show those beds as free.",
+        "moves": {
+          "elite": "Then the picture is wrong from day one. Where do housekeeping and infection control record those holds, and could the bootcamp take them in?",
+          "weak": "The platform reads every bed status, so blocked rooms will show up correctly.",
+          "trap": "Health systems like yours get value from us in days. Shall I send a few stories over?"
+        },
+        "replies": {
+          "elite": "Housekeeping's app and an infection control list. Bring both in, and I will help.",
+          "weak": "Every status nobody types is not a status.",
+          "trap": "Stories are not our beds."
+        },
+        "heard": {
+          "elite": "They asked where the holds live.",
+          "weak": "Reads everything. A guess.",
+          "trap": "Other hospitals' stories."
+        },
+        "why": "Let the person who knows why beds sit empty shape what the bootcamp models.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Director of Clinical Informatics",
+        "line": "Your bootcamp placed last winter's patients, and live placement will suggest moves for patients on isolation. I have not seen how a proposal respects an isolation order.",
+        "catch": "I have not seen how a proposal respects an isolation order.",
+        "moves": {
+          "elite": "Fair. Where are isolation orders recorded, and who on your side approves the rules for placing those patients?",
+          "weak": "Isolation can be added as a rule, so those patients will be placed correctly.",
+          "trap": "Could we go live for general medical beds and bring isolation in after flu season?"
+        },
+        "replies": {
+          "elite": "In the EHR orders. Infection control approves the rules. Build that first.",
+          "weak": "Can be added is not added.",
+          "trap": "Flu season is when isolation matters most."
+        },
+        "heard": {
+          "elite": "They let infection control set it.",
+          "weak": "A rule. No detail.",
+          "trap": "Skip isolation now. No."
+        },
+        "why": "Let clinical informatics set isolation rules before live placement.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Director of Operations Finance",
+        "line": "Year one covered bed placement, and in November nursing started using the platform for staffing. Nobody told us staffing counts as a second use case.",
+        "catch": "Nobody told us staffing counts as a second use case.",
+        "moves": {
+          "elite": "That should have been raised in November. Could staffing run at the year-one rate, with a written rule for adding use cases?",
+          "weak": "Staffing cuts overtime, so the second use case pays for itself quickly.",
+          "trap": "We can waive November to March. Shall we sign the enterprise agreement now so it never comes up?"
+        },
+        "replies": {
+          "elite": "Year-one rate, written rule. That I can take to the CFO.",
+          "weak": "Pays for itself is not this year's budget.",
+          "trap": "Waive it, then lock us in. No."
+        },
+        "heard": {
+          "elite": "They fixed the rule.",
+          "weak": "It pays back. Trust us.",
+          "trap": "Waive, then upsell."
+        },
+        "why": "Agree how new use cases get priced before you defend the bill or sell the bigger agreement.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Medical Officer",
+        "line": "The board likes the boarding numbers, and diversion days fell by two thirds this winter. If transfers favour the hospitals with beds, sicker patients may land far from their own doctors.",
+        "catch": "If transfers favour the hospitals with beds, sicker patients may land far from their own doctors.",
+        "moves": {
+          "elite": "That is the question to settle. Which patients should stay near their own doctors, and who decides an exception?",
+          "weak": "Clinicians approve every transfer, so continuity of care is protected already.",
+          "trap": "Most families prefer a faster bed. Could we look at continuity together at renewal?"
+        },
+        "replies": {
+          "elite": "Cancer and transplant patients stay put. The attending decides exceptions.",
+          "weak": "Approving under pressure is not protection.",
+          "trap": "Renewal is a winter too late."
+        },
+        "heard": {
+          "elite": "They let doctors decide.",
+          "weak": "Approved, so fine. No.",
+          "trap": "Faster wins, check later."
+        },
+        "why": "Let the medical staff decide which patients stay near their doctors before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }
