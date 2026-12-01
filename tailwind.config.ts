@@ -1,5 +1,5 @@
 import type { Config } from 'tailwindcss';
-import { COLOR, RADIUS, SHADOW, SPACE_NAMED, WIDTH, fontSizes } from './src/lib/tokens';
+import { COLOR, MOTION, RADIUS, SHADOW, SPACE_NAMED, WIDTH, fontSizes } from './src/lib/tokens';
 
 /**
  * The theme is built from src/lib/tokens.ts. Colours, font sizes, radii, shadows and max widths replace
@@ -23,12 +23,30 @@ const config: Config = {
         display: ['"Bricolage Grotesque Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['"Geist Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif']
       },
+      transitionDuration: {
+        instant: `${MOTION.dur.instant}ms`,
+        quick: `${MOTION.dur.quick}ms`,
+        morph: `${MOTION.dur.morph}ms`,
+        rise: `${MOTION.dur.rise}ms`,
+        pop: `${MOTION.dur.pop}ms`,
+        dock: `${MOTION.dur.dock}ms`,
+        bar: `${MOTION.dur.bar}ms`
+      },
+      transitionTimingFunction: {
+        settle: MOTION.ease.settle
+      },
       keyframes: {
         rise: { from: { opacity: '0', transform: 'translateY(12px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
         drop: { from: { transform: 'translateY(-6px)' }, to: { transform: 'translateY(0)' } },
-        pop: { '0%': { transform: 'scale(0.9)' }, '60%': { transform: 'scale(1.04)' }, '100%': { transform: 'scale(1)' } }
+        pop: { '0%': { transform: 'scale(0.9)' }, '60%': { transform: 'scale(1.04)' }, '100%': { transform: 'scale(1)' } },
+        'settle-out': { from: { opacity: '1' }, to: { opacity: '0' } }
       },
-      animation: { rise: 'rise 240ms ease-out both', drop: 'drop 160ms ease-out both', pop: 'pop 320ms ease-out both' }
+      animation: {
+        rise: `rise ${MOTION.dur.rise}ms ${MOTION.ease.settle} both`,
+        drop: `drop ${MOTION.dur.quick}ms ${MOTION.ease.out} both`,
+        pop: `pop ${MOTION.dur.pop}ms ${MOTION.ease.out} both`,
+        'settle-out': `settle-out ${MOTION.dur.quick}ms ${MOTION.ease.out} both`
+      }
     }
   },
   plugins: []

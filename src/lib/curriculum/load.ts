@@ -260,6 +260,23 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'seat_deals/foundation_models__insurance__mistral.json', data: seatFoundationmodelsInsuranceMistral },
 ];
 
+/** A line that is only a speaker label, such as "Daniel:". Spoken lines must be the words, not the name. */
+export const NAME_ONLY_LINE = /(^|\s)[A-Z][a-z]+:\s*$/;
+
+function lintNameOnlyLines(value: unknown, path: string, issues: string[]): void {
+  if (typeof value === 'string') {
+    if (NAME_ONLY_LINE.test(value.trim())) issues.push(`${path} is only a speaker label`);
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => lintNameOnlyLines(item, `${path}[${index}]`, issues));
+    return;
+  }
+  if (value && typeof value === 'object') {
+    for (const [key, item] of Object.entries(value)) lintNameOnlyLines(item, `${path}.${key}`, issues);
+  }
+}
+
 export class CurriculumError extends Error {
   readonly issues: string[];
 
@@ -490,6 +507,12 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
       if (sentences.length < 2 || sentences.filter((sentence) => sentence === interrupt.catch).length !== 1) issues.push(`interrupts.json: ${id} tier ${tier} catch must be exactly one sentence of a line with two or more`);
     }
   }
+
+  lintNameOnlyLines(
+    { clusters, verticals, frameworks, rubrics, skills, scenarios, diagnostic: diagnosticPack, room: roomPack, failures: failurePack, arcs, interrupts: interruptPack, seats: seatDeals, plays: playsPack },
+    'curriculum',
+    issues
+  );
 
   if (issues.length > 0 || !diagnosticPack || !roomPack || !failurePack || !interruptPack || !playsPack) throw new CurriculumError(issues);
 

@@ -1,5 +1,5 @@
 /**
- * Design tokens: the single source of truth for colour, type, spacing, radius and layout.
+ * Design tokens: the single source of truth for colour, type, spacing, radius, layout and motion.
  * tailwind.config.ts builds the theme from this file, so a class can only use a value defined here,
  * and tests/rubric/design-system.test.ts fails CI on anything off-scale. See docs/design-system.md.
  *
@@ -157,4 +157,59 @@ export const SHADOW = {
   'key-action': '0 5px 0 rgb(14 17 22 / 0.22), 0 0 0 8px rgb(121 80 242 / 0.14)',
   'key-muted-pressed': `0 1px 0 ${COLOR.muted}`,
   none: 'none'
+} as const;
+
+/**
+ * Motion: one easing and one duration scale. Tailwind's transition and animation
+ * utilities are built from this, and the deal room's reveal paces itself from `beat`.
+ * Durations are milliseconds. See docs/design-system.md.
+ */
+export const MOTION = {
+  ease: {
+    /** Rise, morph and unfold. The curve already used on the front door's reasons. */
+    settle: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+    /** Fades. */
+    out: 'ease-out'
+  },
+  dur: {
+    /** Press feedback. */
+    instant: 100,
+    /** Option fade-out, the drop animation. */
+    quick: 160,
+    /** A tapped option becomes the learner's bubble. */
+    morph: 220,
+    /** A bubble, a read or an option arriving. */
+    rise: 240,
+    /** Posture and the signal pill ticking. */
+    pop: 320,
+    /** The quote flying to its pill. */
+    dock: 300,
+    /** Meeting and course bars. Longer than a pop so the fill reads as the deal moving. */
+    bar: 500
+  },
+  beat: {
+    /** The buyer is thinking, before the reply. */
+    thinking: 500,
+    /** Reading dwell: base + per word, never above the cap. A heuristic, not a measured reading speed. */
+    readBase: 400,
+    readPerWord: 30,
+    readCap: 1200,
+    /** The read stays put so it can be taken in. */
+    reflect: 700,
+    /** The header ticks settle before the next beat. */
+    hold: 200,
+    /** Each option arrives this far after the one before it. */
+    stagger: 60,
+    /** Options ignore input briefly after they arrive, so a late tap cannot select one. */
+    guard: 150,
+    /** After a skip, options ignore the tap that skipped. */
+    skipGuard: 250,
+    /** Natural pace, tap to live options. The planner scales dwells to stay under this. */
+    cap: 3500
+  },
+  pace: {
+    /** Applied after three skips in a row, and to dwells when the learner prefers reduced motion. */
+    brisk: 0.5,
+    briskAfter: 3
+  }
 } as const;

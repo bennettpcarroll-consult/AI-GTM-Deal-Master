@@ -15,7 +15,7 @@ export function ProgressBar({ value, max, label }: { value: number; max: number;
       aria-valuemin={0}
       aria-valuemax={max}
     >
-      <div className="h-full rounded-full bg-profit transition-[width] duration-500 ease-out" style={{ width: `${percent}%` }} />
+      <div className="h-full rounded-full bg-profit transition-[width] duration-bar ease-out" style={{ width: `${percent}%` }} />
     </div>
   );
 }

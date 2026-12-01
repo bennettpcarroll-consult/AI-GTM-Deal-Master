@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Building2, Check, ChevronDown, Crown, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND, PILLAR_TINT } from '@/lib/brand';
@@ -9,6 +9,12 @@ import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/l
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
 import { carryFrom, chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
+import { coachingGoal } from '@/lib/reveal';
+import { MOTION } from '@/lib/tokens';
+import { track } from '@/lib/telemetry';
+import { ReadLine, RevealAnnouncer, ThinkingBubble } from './reveal/thinking-bubble';
+import { useReducedMotion, useReveal, type ReadNote } from './reveal/use-reveal';
+import { useBeatScroll } from './reveal/use-beat-scroll';
 import { forecastFor, type Forecast } from '@/lib/forecast';
 import { play } from './sound';
 import { dayKey, recordActivity } from '@/lib/engagement';
@@ -109,57 +115,62 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     // Runs once, as the room opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const [feedback, setFeedback] = useState<Outcome | null>(null);
-  // Commit on tap (QA round 4, A-411 and B-405): a strong move posts at once, and its verdict sits inline above the next move.
-  const [landed, setLanded] = useState<Outcome | null>(null);
   // "Catch the line": on an interrupt, the learner taps the risky sentence first. Not scored, so it never changes a grade.
   const [leaving, setLeaving] = useState(false);
   const [caught, setCaught] = useState<{ beatId: string; pick: number; seen: boolean } | null>(null);
   const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; room: RoomState; before: Forecast; after: Forecast; firstPass: boolean } | null>(null);
   const { state: appState } = useAppState();
   const soundOn = appState?.sound !== false;
+  const reduced = useReducedMotion();
+  const reveal = useReveal({ coached: !isBoss, soundOn, reduced });
+  const finger = useRef<DOMRect | null>(null);
+  const ghost = useRef<string[] | null>(null);
   const movesRef = useRef<HTMLDivElement>(null);
+  const scroll = useBeatScroll(reveal.beat, phase === 'room', reduced, finger);
 
+  const view = reveal.metaHeld && reveal.prev ? reveal.prev : room;
   const sim = room.sim;
+  const transcript = reveal.filterTurns(sim.turns);
   const beat = currentBeat(rc, room);
   const done = roomDone(room);
   const catching = Boolean(beat?.catchLine && beat.catchLine.risk >= 0 && !(caught?.beatId === beat.id && caught.seen));
-  // The catch verdict shows inline above the moves it leads to, with no extra tap (QA round 4, A-415).
-  const catchShown = beat?.catchLine && caught?.beatId === beat.id && caught.seen ? caught : null;
-  const progress = roomProgress(room);
+  const progress = roomProgress(view);
   const drill = rubric.drills[drillIndex];
   const title = scene ? scene.title : isBoss ? rubric.boss_fight.title.replace(/^Boss fight · /, '') : (drill?.title ?? '');
   const bossLabel = scene ? (scene.variant === 'retry' ? 'Capstone retry' : scene.variant === 'fast' ? 'Capstone fast track' : 'Capstone') : 'Boss fight';
   const kicker = `Pillar ${rubric.pillar} · ${isBoss ? bossLabel : `Drill ${drillIndex + 1} of 3`}`;
 
   // Turns before this index were on screen before the learner's last move; later ones arrive with a rise.
-  const lastLearnerIndex = sim.turns.map((turn) => turn.speaker).lastIndexOf('learner');
+  const lastLearnerIndex = transcript.map((turn) => turn.speaker).lastIndexOf('learner');
   // The ledger behind the signals pill: everyone met so far, each with their posture, and where the deal stands.
-  const seats = [...new Set(sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))].map((role) => ({ role, posture: postureFor(room, role) }));
+  // Meta (posture, signals, progress) stays on the previous room until the reply has been read.
+  const seats = [...new Set(view.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))].map((role) => ({ role, posture: postureFor(view, role) }));
   const stage = isBoss ? undefined : forecastFor(curriculum, trajectory).label;
+  const skillLabel = (id: string) => curriculum.skills.find((skill) => skill.id === id)?.label ?? '';
+  const goalFor = (candidate: Beat | null) => coachingGoal(candidate, signalLabel, skillLabel, !isBoss);
 
-  useEffect(() => {
-    if (phase !== 'room') return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
-  }, [phase, sim.turns.length, feedback]);
-
-  const commit = (index: number) => {
-    if (!beat || feedback) return;
-    if (catching) {
+  const commit = (index: number, source?: HTMLElement) => {
+    if (!beat || reveal.busy || !reveal.live || reveal.sheet) return;
+    if (source) finger.current = source.getBoundingClientRect();
+    if (catching && beat.catchLine) {
       setCaught({ beatId: beat.id, pick: index, seen: true });
-      play(index === beat.catchLine?.risk ? 'tick' : 'miss', soundOn);
+      reveal.startCatch({ prev: room, goal: goalFor(beat), note: { good: index === beat.catchLine.risk, risk: beat.catchLine.sentences[beat.catchLine.risk] ?? '', why: beat.catchLine.why }, moves: beat.moves.length });
       return;
     }
+    ghost.current = beat.moves.map((move) => move.text);
     const { state, outcome } = chooseMove(rc, room, index);
     played.current = [...played.current, index];
     saveMeeting({ key: meetingKey, moves: played.current });
+    const nextBeat = currentBeat(rc, state);
     setRoom(state);
-    play(outcome.kind === 'elite' ? 'tick' : 'miss', soundOn);
-    // Boss fights run without coaching. In a drill a strong move lands inline; a miss opens the sheet, where the learning is.
-    setLanded(!isBoss && outcome.kind === 'elite' ? outcome : null);
-    if (!isBoss && outcome.kind !== 'elite') setFeedback(outcome);
+    // The tick waits until the buyer has spoken. A miss sound waits until the posture drops.
+    reveal.start({ prev: room, next: state, outcome, goal: goalFor(nextBeat), moves: nextBeat?.moves.length ?? beat.moves.length });
   };
+
+  useEffect(() => {
+    if (!reveal.live || !reveal.plan || reveal.beat !== 'ready' || reveal.sheet) return;
+    document.querySelector<HTMLButtonElement>('[data-reveal="ready"] [role="group"] button')?.focus({ preventScroll: true });
+  }, [reveal.live, reveal.beat, reveal.plan, reveal.sheet]);
 
   const finish = () => {
     saveMeeting(null);
@@ -197,22 +208,31 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     window.scrollTo({ top: 0 });
   };
 
-  // 1, 2, 3 play a move. Enter continues or opens the debrief.
+  // 1, 2, 3 play a move once the options are live. Space, Enter or Escape skip a reveal. Enter on a miss continues.
   useEffect(() => {
     if (phase !== 'room' || leaving) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+      if (reveal.busy) {
+        event.preventDefault();
+        reveal.skip();
+        return;
+      }
+      if (event.key === 'Enter' && reveal.sheet) {
+        event.preventDefault();
+        reveal.continueSheet();
+        return;
+      }
       const number = Number(event.key);
       const options = catching ? (beat?.catchLine?.sentences.length ?? 0) : (beat?.moves.length ?? 0);
-      if (!feedback && beat && Number.isInteger(number) && number >= 1 && number <= options) {
+      if (reveal.live && !reveal.sheet && beat && Number.isInteger(number) && number >= 1 && number <= options) {
         event.preventDefault();
         commit(number - 1);
-      } else if (event.key === 'Enter' && !(target instanceof HTMLButtonElement) && !(target instanceof HTMLAnchorElement)) {
+      } else if (event.key === 'Enter' && done && reveal.live && !(target instanceof HTMLButtonElement) && !(target instanceof HTMLAnchorElement)) {
         event.preventDefault();
-        if (feedback) setFeedback(null);
-        else if (done) finish();
+        finish();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -354,77 +374,132 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         </Link>
       </div>
     </div>
-  ) : feedback ? (
-    <FeedbackDrawer outcome={feedback} onContinue={() => setFeedback(null)} />
-  ) : done ? (
-    <button type="button" onClick={finish} className="btn-lit">
-      {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
-    </button>
+  ) : reveal.sheet && reveal.outcome ? (
+    <div data-room-footer>
+      <FeedbackDrawer outcome={reveal.outcome} onContinue={() => reveal.continueSheet()} />
+    </div>
+  ) : done && (reveal.beat === 'state' || reveal.beat === 'ready') ? (
+    <div data-room-footer>
+      <button type="button" onClick={finish} className="btn-lit" autoFocus>
+        {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
+      </button>
+    </div>
   ) : null;
 
+  const priorBuyer = lastBuyerRole((reveal.prev ?? room).sim.turns);
+  const postureBuyer = reveal.metaHeld ? lastBuyerRole(view.sim.turns) : (reveal.outcome?.heard?.by ?? priorBuyer);
+  const learnerId = reveal.plan?.added.learner?.id;
+  const replyId = reveal.plan?.added.replies.at(-1)?.id;
+  const onRoomPointer = (event: ReactPointerEvent) => {
+    if (!reveal.busy) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('[data-no-skip]')) return;
+    reveal.skip();
+  };
+
   return (
-    <FocusScreen
-      top={
-        // Pinned, so meeting progress and the signals pill stay in view as the conversation grows.
-        <div className="sticky top-0 z-30 -mx-5 -mt-4 box-content flex h-tap items-center gap-3 bg-paper px-5 pt-4">
-          {room.picks.length === 0 ? (
-            <Link href="/path" aria-label="Leave the room" className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
-              <X className="h-6 w-6" aria-hidden="true" />
-            </Link>
-          ) : (
-            <button type="button" onClick={() => setLeaving(true)} aria-label="Leave the room" className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
-              <X className="h-6 w-6" aria-hidden="true" />
-            </button>
-          )}
-          <div className="min-w-16 flex-1">
-            <ProgressBar value={progress.value} max={progress.max} label="Meeting progress" />
-          </div>
-          <SignalTracker seats={seats} stage={stage} turns={sim.turns} bindings={sim.bindings} signals={isBoss ? [...SIGNAL_IDS] : sim.targetSignals} label={isBoss ? 'MEDDPICC' : 'Signals'} signalLabel={signalLabel} signalShort={(signal) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal)} named={!isBoss} />
-        </div>
-      }
-      footer={footer}
-    >
-      <div className="flex flex-1 flex-col py-6">
-        {!isBoss && <QuoteDock turns={sim.turns} />}
-        {carry?.quote && <LastMeeting quote={carry.quote} />}
-        <Conversation turns={sim.turns} freshFrom={lastLearnerIndex} />
-
-        {beat?.catchLine && catching && !feedback && (
-          <div key={`catch-${beat.id}`} className="mt-6 flex animate-rise flex-col gap-3 border-t border-rule pt-5" role="group" aria-label="Catch the line">
-            <div className="mb-1 flex flex-col gap-0.5">
-              <p className="flex items-center gap-2 t-body font-bold" style={{ color }}>
-                <span className="grid h-6 w-6 place-items-center rounded-sm" style={{ background: tint, color }} aria-hidden="true">
-                  <Zap className="h-3.5 w-3.5" />
-                </span>
-                Catch the line
-              </p>
-              <p className="t-small">Tap the sentence that puts the deal at risk.</p>
+    <div data-reveal={reveal.beat} data-input={reveal.live ? 'live' : 'locked'} aria-busy={reveal.busy || undefined} onPointerDown={onRoomPointer}>
+      <RevealAnnouncer text={reveal.announcement} />
+      <FocusScreen
+        top={
+          // Pinned, so meeting progress and the signals pill stay in view as the conversation grows.
+          <div data-room-header className="sticky top-0 z-30 -mx-5 -mt-4 box-content flex h-tap items-center gap-3 bg-paper px-5 pt-4">
+            {room.picks.length === 0 ? (
+              <Link href="/path" aria-label="Leave the room" data-no-skip className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
+                <X className="h-6 w-6" aria-hidden="true" />
+              </Link>
+            ) : (
+              <button type="button" data-no-skip onClick={() => setLeaving(true)} aria-label="Leave the room" className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
+                <X className="h-6 w-6" aria-hidden="true" />
+              </button>
+            )}
+            <div className="min-w-16 flex-1">
+              <ProgressBar value={progress.value} max={progress.max} label="Meeting progress" />
             </div>
-            {beat.catchLine.sentences.map((sentence, index) => (
-              <button key={sentence} type="button" className="choice" onClick={() => commit(index)}>
-                <span className="t-body italic">“{sentence}”</span>
-              </button>
-            ))}
+            <PostureChip posture={postureFor(view, postureBuyer)} buyer={postureBuyer} />
+            <SignalTracker seats={seats} stage={stage} turns={view.sim.turns} bindings={view.sim.bindings} signals={isBoss ? [...SIGNAL_IDS] : view.sim.targetSignals} label={isBoss ? 'MEDDPICC' : 'Signals'} signalLabel={signalLabel} signalShort={(signal) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal)} named={!isBoss} />
           </div>
-        )}
+        }
+        footer={footer}
+      >
+        <div className="flex flex-1 flex-col py-6">
+          {!isBoss && <QuoteDock turns={view.sim.turns} />}
+          {carry?.quote && <LastMeeting quote={carry.quote} />}
+          <Conversation
+            turns={transcript}
+            freshFrom={lastLearnerIndex}
+            reads={reveal.reads}
+            learnerId={learnerId}
+            replyId={replyId}
+            anchorCommit={reveal.beat === 'commit'}
+            reduced={reduced}
+            onFold={(turnId) => track('fold_opened', { turnId })}
+          />
+          {reveal.thinkingRole && <ThinkingBubble role={reveal.thinkingRole} reduced={reduced} />}
 
-        {beat && !feedback && !catching && (
-          <div ref={movesRef} key={`${beat.id}-${room.attempts}`} className="mt-6 flex animate-rise flex-col gap-3 border-t border-rule pt-5" role="group" aria-label="Your move">
-            {catchShown && beat.catchLine && <CatchVerdict good={catchShown.pick === beat.catchLine.risk} risk={beat.catchLine.sentences[beat.catchLine.risk] ?? ''} why={beat.catchLine.why} />}
-            {landed && !catchShown && <Landed outcome={landed} />}
-            <MoveHeading beat={beat} isBoss={isBoss} color={color} tint={tint} signalLabel={signalLabel} skillLabel={(id) => curriculum.skills.find((skill) => skill.id === id)?.label ?? ''} posture={postureFor(room, lastBuyerRole(sim.turns))} buyer={lastBuyerRole(sim.turns)} />
-            {beat.moves.map((move, index) => (
-              <button key={move.text} type="button" className="choice" onClick={() => commit(index)}>
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <span className="t-body">{move.text}</span>
+          {reveal.beat === 'commit' && ghost.current && (
+            <div aria-hidden="true" className={`pointer-events-none mt-6 flex flex-col gap-3 ${reduced ? '' : 'animate-settle-out'}`}>
+              {ghost.current.map((text) => (
+                <div key={text} className="choice">
+                  <span className="t-body">{text}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {beat?.catchLine && catching && reveal.live && (
+            <div key={`catch-${beat.id}`} className="mt-6 flex animate-rise flex-col gap-3 border-t border-rule pt-5" role="group" aria-label="Catch the line">
+              <div className="mb-1 flex flex-col gap-0.5">
+                <p className="flex items-center gap-2 t-body font-bold" style={{ color }}>
+                  <span className="grid h-6 w-6 place-items-center rounded-sm" style={{ background: tint, color }} aria-hidden="true">
+                    <Zap className="h-3.5 w-3.5" />
+                  </span>
+                  Catch the line
+                </p>
+                <p className="t-small">Tap the sentence that puts the deal at risk.</p>
+              </div>
+              {beat.catchLine.sentences.map((sentence, index) => (
+                <button key={sentence} type="button" className="choice" onClick={(event) => commit(index, event.currentTarget)}>
+                  <span className="t-body italic">“{sentence}”</span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {beat && reveal.showOptions && !catching && !reveal.sheet && (
+            <div ref={movesRef} key={`${beat.id}-${room.attempts}`} data-anchor="options" className="mt-6 flex animate-rise flex-col gap-3 border-t border-rule pt-5" role="group" aria-label="Your move" aria-describedby="move-goal">
+              {reveal.showCatch && reveal.catchNote && <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />}
+              <MoveHeading beat={beat} isBoss={isBoss} color={color} tint={tint} signalLabel={signalLabel} skillLabel={skillLabel} />
+              {beat.moves.map((move, index) => (
+                <button
+                  key={move.text}
+                  type="button"
+                  className={`choice ${reveal.live ? '' : 'pointer-events-none'}`}
+                  style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
+                  aria-disabled={!reveal.live}
+                  onClick={(event) => {
+                    if (!reveal.live) return;
+                    commit(index, event.currentTarget);
+                  }}
+                >
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <span className="t-body">{move.text}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          {scroll.userScrolledUp && reveal.busy && (
+            <div className="sticky bottom-0 z-20 flex justify-center pt-3">
+              <button type="button" className="btn-quiet btn-small" onClick={scroll.jumpLatest}>
+                Latest ↓
               </button>
-            ))}
-          </div>
-        )}
-      </div>
-    </FocusScreen>
+            </div>
+          )}
+        </div>
+      </FocusScreen>
+    </div>
   );
 }
 
@@ -435,9 +510,7 @@ function MoveHeading({
   color,
   tint,
   signalLabel,
-  skillLabel,
-  posture: mood,
-  buyer
+  skillLabel
 }: {
   beat: Beat;
   isBoss: boolean;
@@ -445,28 +518,13 @@ function MoveHeading({
   tint: string;
   signalLabel: (signal: SignalId) => string;
   skillLabel: (id: string) => string;
-  posture: Posture;
-  buyer: string | undefined;
 }) {
-  const scaffold = !isBoss && !(beat.speaker && !beat.goal);
-  const goal = !scaffold
-    ? null
-    : (beat.goal ??
-      (beat.kind === 'objection'
-        ? 'Handle the objection'
-        : beat.signal
-          ? `${beat.kind === 'pin' ? 'Pin down' : 'Open'}: ${signalLabel(beat.signal)}`
-          : beat.kind === 'pin'
-            ? `Pin down: ${skillLabel(beat.skillId ?? '')}`
-            : skillLabel(beat.skillId ?? '')));
+  const goal = coachingGoal(beat, signalLabel, skillLabel, !isBoss);
   return (
     <div className="mb-1 flex flex-col gap-1.5">
-      <div className="flex items-center justify-between gap-3">
-        <p className="t-label">Your move</p>
-        <PostureChip posture={mood} buyer={buyer} />
-      </div>
+      <p className="t-label">Your move</p>
       {goal && (
-        <p className="flex items-center gap-2 t-body font-bold" style={{ color }}>
+        <p id="move-goal" className="flex items-center gap-2 t-body font-bold" style={{ color }}>
           <span className="grid h-6 w-6 place-items-center rounded-sm" style={{ background: tint, color }} aria-hidden="true">
             {beat.kind === 'objection' ? (
               <MessageSquareWarning className="h-3.5 w-3.5" />
@@ -488,31 +546,13 @@ function MoveHeading({
 /** The verdict on "Catch the line", inline above the moves it leads to. No extra tap. */
 function CatchVerdict({ good, risk, why }: { good: boolean; risk: string; why?: string }) {
   return (
-    <p className={`flex animate-pop items-start gap-2 rounded-panel px-3 py-2 t-small ${good ? 'bg-profit-soft text-profit-ink' : 'bg-leak-soft text-leak-ink'}`} role="status">
+    <p className={`flex animate-pop items-start gap-2 rounded-panel px-3 py-2 t-small ${good ? 'bg-profit-soft text-profit-ink' : 'bg-leak-soft text-leak-ink'}`}>
       {good ? <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> : <X className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
       <span>
         <span className="font-bold">{good ? 'Caught it.' : 'Missed the risk.'}</span>
         {!good && <span className="text-charcoal"> It was “{risk}”</span>}
         {/* The reason, in one clause, caught or not (QA round 4, A-416: a bare "Missed the risk." taught nothing). */}
         {why && <span className="text-charcoal"> {why}</span>}
-      </span>
-    </p>
-  );
-}
-
-/** A strong move lands inline: the verdict and what the buyer heard, above the next move. */
-function Landed({ outcome }: { outcome: Outcome }) {
-  return (
-    <p key={outcome.verdict + (outcome.heard?.thought ?? '')} className="flex animate-pop items-start gap-2 rounded-panel bg-profit-soft px-3 py-2 t-small text-profit-ink" role="status">
-      <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-      <span>
-        <span className="font-bold">{outcome.verdict}</span>
-        {outcome.heard && (
-          <span className="text-charcoal">
-            {' '}
-            {outcome.heard.by.split(',')[0]} hears “{outcome.heard.thought}”
-          </span>
-        )}
       </span>
     </p>
   );
@@ -531,7 +571,7 @@ function FeedbackDrawer({ outcome, onContinue }: { outcome: Outcome; onContinue:
   // A miss says what was missing, not only that it missed (QA round 4, A-414): the named lesson, or the move's own rule.
   const line = good ? (heard ? null : outcome.why) : (outcome.failure?.lesson ?? outcome.why);
   return (
-    <div className={`-mx-5 max-h-sheet animate-rise overflow-y-auto rounded-t-card px-5 pb-2 pt-5 ${good ? 'bg-profit-soft' : 'bg-leak-soft'}`} role="status">
+    <div data-anchor="sheet" data-no-skip className={`-mx-5 max-h-sheet animate-rise overflow-y-auto rounded-t-card px-5 pb-2 pt-5 ${good ? 'bg-profit-soft' : 'bg-leak-soft'}`} role="status">
       <div className="mb-2 flex items-center gap-3">
         <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-white ${good ? 'bg-profit-ink' : 'bg-leak-ink'}`}>
           {good ? <Check className="h-5 w-5" aria-hidden="true" /> : <X className="h-5 w-5" aria-hidden="true" />}
@@ -618,6 +658,7 @@ function SignalTracker({
       <button
         type="button"
         onClick={() => setOpen(!open)}
+        data-no-skip
         aria-expanded={open}
         className="flex min-h-tap max-w-full items-center gap-1.5 rounded-full border border-rule-strong px-3 t-small font-bold tabular-nums text-ink hover:bg-deep"
       >
@@ -694,7 +735,7 @@ const POSTURE_DOT: Record<Posture, string> = {
 function PostureChip({ posture: mood, buyer }: { posture: Posture; buyer: string | undefined }) {
   const label = loadCurriculum().room.posture[mood];
   return (
-    <span key={mood} className="flex min-w-0 animate-pop items-center gap-1.5 t-small font-semibold text-ink" aria-live="polite">
+    <span key={mood} className="flex min-w-0 shrink animate-pop items-center gap-1.5 t-small font-semibold text-ink">
       <span className={`h-2 w-2 shrink-0 rounded-full ${POSTURE_DOT[mood]}`} aria-hidden="true" />
       <span className="truncate">
         {buyer ? <span className="text-slate">{buyer.split(',')[0]} · </span> : null}
@@ -725,7 +766,7 @@ function QuoteDock({ turns }: { turns: Turn[] }) {
       const text = proof.content.split(/\s+/).slice(0, 5).join(' ');
       setFlight({ key: proof.id, text: `“${text}…”`, from, to, landed: false });
       window.requestAnimationFrame(() => setFlight((current) => (current ? { ...current, landed: true } : current)));
-      window.setTimeout(() => setFlight(null), 520);
+      window.setTimeout(() => setFlight(null), MOTION.dur.dock + MOTION.dur.morph);
     });
     return () => window.cancelAnimationFrame(frame);
   }, [turns]);
@@ -735,7 +776,7 @@ function QuoteDock({ turns }: { turns: Turn[] }) {
     <span
       key={flight.key}
       aria-hidden="true"
-      className="pointer-events-none fixed z-40 max-w-bubble truncate rounded-full bg-profit-soft px-3 py-1 t-small font-semibold text-profit-ink shadow-float transition-all duration-300 ease-out"
+      className="pointer-events-none fixed z-40 max-w-bubble truncate rounded-full bg-profit-soft px-3 py-1 t-small font-semibold text-profit-ink shadow-float transition-all duration-dock ease-out"
       style={{
         left: landed ? to.left : from.left + 16,
         top: landed ? to.top : from.top + 8,
@@ -786,28 +827,92 @@ function meetLine(roles: string[]): string {
  * speaker named once per run of consecutive lines. Evidence and objections carry a small tag
  * instead of a different layout, so nothing on screen competes with the conversation.
  */
-function Conversation({ turns, freshFrom }: { turns: Turn[]; freshFrom: number }) {
+function Conversation({
+  turns,
+  freshFrom,
+  reads,
+  learnerId,
+  replyId,
+  anchorCommit,
+  reduced,
+  onFold
+}: {
+  turns: Turn[];
+  freshFrom: number;
+  reads: Record<string, ReadNote>;
+  learnerId?: string;
+  replyId?: string;
+  anchorCommit: boolean;
+  reduced: boolean;
+  onFold: (turnId: string) => void;
+}) {
   return (
-    <ol className="flex flex-col" aria-label="Conversation" aria-live="polite">
+    <ol className="flex flex-col" aria-label="Conversation">
       {turns.map((turn, index) => {
         const previous = turns[index - 1];
         const newSpeaker = !previous || previous.speaker !== turn.speaker || previous.speakerRole !== turn.speakerRole;
         // Lines from before the learner's last move fold to one quiet line each, so the moves stay above the fold on a
         // phone (QA round 4, A-412). A tap opens a folded line again.
-        return <ChatTurn key={turn.id} turn={turn} showName={newSpeaker} spaced={index > 0 && newSpeaker} fresh={index > freshFrom} folded={index < freshFrom} />;
+        const anchor = turn.id === learnerId && anchorCommit ? 'commit' : turn.id === replyId ? 'reply' : undefined;
+        const keep = turn.id === learnerId ? 'you' : turn.id === replyId ? 'reply' : undefined;
+        return (
+          <ChatTurn
+            key={turn.id}
+            turn={turn}
+            showName={newSpeaker}
+            spaced={index > 0 && newSpeaker}
+            fresh={index > freshFrom && turn.id !== learnerId && !reduced}
+            folded={index < freshFrom}
+            read={reads[turn.id] ?? null}
+            anchor={anchor}
+            keep={keep}
+            onFold={() => onFold(turn.id)}
+          />
+        );
       })}
     </ol>
   );
 }
 
-function ChatTurn({ turn, showName, spaced, fresh, folded }: { turn: Turn; showName: boolean; spaced: boolean; fresh: boolean; folded: boolean }) {
+function ChatTurn({
+  turn,
+  showName,
+  spaced,
+  fresh,
+  folded,
+  read,
+  anchor,
+  keep,
+  onFold
+}: {
+  turn: Turn;
+  showName: boolean;
+  spaced: boolean;
+  fresh: boolean;
+  folded: boolean;
+  read: ReadNote | null;
+  anchor?: string;
+  keep?: string;
+  onFold: () => void;
+}) {
   const isLearner = turn.speaker === 'learner';
   const [open, setOpen] = useState(false);
+  // A name never renders without the bubble it belongs to. An empty line was the suspect behind a stray "Daniel:" label.
+  if (!turn.content.trim()) return null;
   if (folded && !open) {
+    const name = isLearner ? 'You' : turn.speakerRole.split(',')[0];
     return (
       <li className={`flex ${isLearner ? 'justify-end' : 'justify-start'} ${spaced ? 'mt-3' : 'mt-1'}`}>
-        <button type="button" onClick={() => setOpen(true)} className="max-w-bubble truncate text-left t-small text-slate hover:text-ink" aria-label={`${isLearner ? 'You' : turn.speakerRole}: ${turn.content}`}>
-          <span className="font-semibold">{isLearner ? 'You' : turn.speakerRole.split(',')[0]}</span> · {turn.content}
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(true);
+            onFold();
+          }}
+          className="max-w-bubble truncate text-left t-small text-slate hover:text-ink"
+          aria-label={`${name}, ${turn.content}`}
+        >
+          <span className="font-semibold">{name}</span> · {turn.content}
         </button>
       </li>
     );
@@ -821,9 +926,12 @@ function ChatTurn({ turn, showName, spaced, fresh, folded }: { turn: Turn; showN
         ? 'rounded-bubble rounded-tl-xs bg-leak-soft'
         : 'rounded-bubble rounded-tl-xs bg-deep';
   return (
-    <li className={`flex flex-col gap-1 ${isLearner ? 'items-end' : 'items-start'} ${spaced ? 'mt-5' : 'mt-1.5'} ${fresh ? 'animate-rise' : ''}`}>
+    <li className={`flex flex-col gap-1 ${isLearner ? 'items-end' : 'items-start'} ${spaced ? 'mt-5' : 'mt-1.5'} ${fresh && !reducedMotionSafe(anchor) ? 'animate-rise' : ''}`}>
       {showName && <span className="t-small font-semibold text-ink">{isLearner ? 'You' : turn.speakerRole}</span>}
-      <p data-turn-id={turn.id} className={`max-w-bubble px-4 py-3 t-body ${bubble}`}>{turn.content}</p>
+      <p data-turn-id={turn.id} data-anchor={anchor} data-keep={keep} className={`max-w-bubble px-4 py-3 t-body ${bubble}`}>
+        {turn.content}
+      </p>
+      {read && <ReadLine turnId={read.turnId} by={read.by} thought={read.thought} verdict={read.verdict} good={read.good} />}
       {tag && (
         <span className={`flex items-center gap-1 t-chip font-semibold ${turn.objection ? 'text-leak-ink' : turn.reveal === 'verbatim' ? 'text-profit-ink' : 'text-slate'}`}>
           {turn.reveal === 'verbatim' && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -833,6 +941,11 @@ function ChatTurn({ turn, showName, spaced, fresh, folded }: { turn: Turn; showN
       )}
     </li>
   );
+}
+
+/** The commit bubble morphs instead of rising. Every other fresh line still rises. */
+function reducedMotionSafe(anchor: string | undefined): boolean {
+  return anchor === 'commit';
 }
 
 function Debrief({

@@ -682,7 +682,7 @@ function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: M
         : beat.kind === 'objection'
           ? rules.verdicts.objection
           : evidence?.level === 'verbatim'
-            ? `${evidence.label} ${rules.verdicts.proven}`
+            ? rules.verdicts.proven
             : evidence
               ? rules.verdicts.partial
               : rules.verdicts.rep;
@@ -1112,7 +1112,7 @@ function chooseArcMove(rc: RoomContext, scene: ArcScene, rs: RoomState, beat: Be
       : option.kind === 'trap'
         ? rules.verdicts.trap
         : evidence?.level === 'verbatim'
-          ? `${evidence.label} ${rules.verdicts.proven}`
+          ? rules.verdicts.proven
           : evidence
             ? rules.verdicts.partial
             : rules.verdicts.rep;

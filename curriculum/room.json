@@ -57,13 +57,13 @@
     "commit_at": 0.6
   },
   "verdicts": {
-    "proven": "verified",
-    "partial": "Opened. Now pin it down.",
-    "rep": "Strong move.",
-    "objection": "Objection handled.",
-    "weak": "Too soft. Nothing to cite.",
-    "trap": "Red flag. That cost trust.",
-    "interrupt": "Frame held."
+    "proven": "Verified.",
+    "partial": "Opened.",
+    "rep": "Strong.",
+    "objection": "Handled.",
+    "weak": "Soft.",
+    "trap": "Flagged.",
+    "interrupt": "Held."
   },
   "objection_replies": {
     "elite": "That is the main one. If we can get comfortable there, the rest is workable.",
