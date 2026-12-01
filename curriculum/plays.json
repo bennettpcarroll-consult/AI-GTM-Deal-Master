@@ -212,9 +212,6 @@
       "deploys": [
         "saas",
         "cloud"
-      ],
-      "verify": [
-        "pricing"
       ]
     },
     "anthropic": {
@@ -228,9 +225,6 @@
       "deploys": [
         "saas",
         "cloud"
-      ],
-      "verify": [
-        "pricing"
       ]
     },
     "google": {
@@ -244,9 +238,6 @@
       "deploys": [
         "saas",
         "cloud"
-      ],
-      "verify": [
-        "pricing"
       ]
     },
     "mistral": {
@@ -263,10 +254,9 @@
         "vpc",
         "saas"
       ],
-      "verify": [
-        "pricing",
-        "deploys"
-      ]
+      "industries": {
+        "law_firms": "none"
+      }
     },
     "cohere": {
       "plays": [
@@ -282,10 +272,11 @@
         "vpc",
         "saas"
       ],
-      "verify": [
-        "pricing",
-        "deploys"
-      ]
+      "industries": {
+        "insurance": "none",
+        "law_firms": "none",
+        "consumer_brands": "none"
+      }
     },
     "aws": {
       "plays": [
@@ -338,11 +329,7 @@
         "law_firms": "none",
         "insurance": "none",
         "consumer_brands": "none"
-      },
-      "verify": [
-        "pricing",
-        "industries"
-      ]
+      }
     },
     "nvidia": {
       "plays": [
@@ -358,10 +345,6 @@
       "industries": {
         "law_firms": "none"
       },
-      "verify": [
-        "pricing",
-        "industries"
-      ],
       "briefing": {
         "model": "Per-GPU software licence",
         "units": [
@@ -403,7 +386,10 @@
       ],
       "deploys": [
         "cloud"
-      ]
+      ],
+      "industries": {
+        "law_firms": "none"
+      }
     },
     "palantir": {
       "plays": [
@@ -420,10 +406,6 @@
         "law_firms": "none",
         "software_tech": "none"
       },
-      "verify": [
-        "pricing",
-        "industries"
-      ],
       "briefing": {
         "model": "Enterprise platform agreement",
         "units": [
@@ -455,7 +437,11 @@
       "deploys": [
         "cloud",
         "vpc"
-      ]
+      ],
+      "industries": {
+        "insurance": "none",
+        "healthcare": "none"
+      }
     },
     "langchain": {
       "plays": [
@@ -463,12 +449,13 @@
         "agent_evals"
       ],
       "pricing": [
-        "usage",
-        "seat"
+        "seat",
+        "usage"
       ],
       "deploys": [
         "saas",
-        "vpc"
+        "vpc",
+        "on_prem"
       ]
     },
     "arize": {
@@ -477,12 +464,17 @@
         "agent_evals"
       ],
       "pricing": [
+        "subscription",
         "usage"
       ],
       "deploys": [
         "saas",
-        "vpc"
-      ]
+        "vpc",
+        "on_prem"
+      ],
+      "industries": {
+        "law_firms": "none"
+      }
     },
     "braintrust": {
       "plays": [
@@ -490,52 +482,55 @@
         "agent_observability"
       ],
       "pricing": [
+        "subscription",
         "usage"
       ],
       "deploys": [
         "saas",
         "vpc"
       ],
-      "verify": [
-        "plays"
-      ]
+      "industries": {
+        "insurance": "none",
+        "consumer_brands": "none",
+        "healthcare": "none"
+      }
     },
     "mulesoft": {
       "plays": [
         "agent_integration"
       ],
       "pricing": [
-        "subscription"
+        "reserved",
+        "usage"
       ],
       "deploys": [
         "cloud",
-        "vpc"
+        "vpc",
+        "on_prem"
       ],
       "industries": {
-        "law_firms": "none"
+        "law_firms": "none",
+        "banking_fsi": "none",
+        "insurance": "none"
       },
-      "verify": [
-        "pricing",
-        "industries"
-      ],
       "briefing": {
-        "model": "Platform subscription",
+        "model": "Annual credit commitment",
         "units": [
-          "Platform subscription",
-          "Agents and APIs governed",
-          "Capacity tier"
+          "Mule Credits committed a year",
+          "Credits drawn by agents and APIs",
+          "Top-up above the commit"
         ],
-        "pays": "A platform subscription for the integration layer, sized by the agents, APIs and capacity it governs.",
-        "money": "The subscription lands at signature. It grows as more business lines connect their agents through the layer.",
+        "pays": "An annual commitment of Mule Credits, drawn down as agents, APIs and automations run through the layer.",
+        "money": "The commit lands at signature. It grows when more lines route their agents through the layer and burn the credits early.",
         "check": {
           "prompt": "What grows an agent integration deal?",
           "options": [
-            "More agents and lines connected",
+            "More agents and lines drawing credits",
             "More developer seats",
             "More traces stored"
           ],
           "answer": 0,
-          "why": "Each line that connects its agents through the layer raises the subscription tier."
+          "why": "Each line that runs its agents through the layer draws credits faster, so the next commit is larger."
         }
       }
     },
@@ -544,6 +539,7 @@
         "coding_agents"
       ],
       "pricing": [
+        "seat",
         "usage"
       ],
       "deploys": [
@@ -564,28 +560,30 @@
         "vpc",
         "on_prem"
       ],
-      "verify": [
-        "pricing"
-      ]
+      "industries": {
+        "insurance": "none",
+        "law_firms": "none",
+        "consumer_brands": "none",
+        "healthcare": "none"
+      }
     },
     "wonderful": {
       "plays": [
         "customer_agents"
       ],
       "pricing": [
-        "subscription"
+        "subscription",
+        "usage"
       ],
       "deploys": [
-        "saas"
+        "saas",
+        "vpc",
+        "on_prem"
       ],
       "industries": {
         "law_firms": "none",
         "software_tech": "none"
-      },
-      "verify": [
-        "pricing",
-        "industries"
-      ]
+      }
     },
     "sierra": {
       "plays": [
@@ -600,10 +598,7 @@
       "industries": {
         "law_firms": "none",
         "software_tech": "none"
-      },
-      "verify": [
-        "industries"
-      ]
+      }
     },
     "harvey": {
       "plays": [
@@ -621,10 +616,7 @@
         "healthcare": "none",
         "insurance": "none",
         "software_tech": "none"
-      },
-      "verify": [
-        "pricing"
-      ]
+      }
     }
   }
 }

@@ -17,7 +17,7 @@ Every company path plays an account that company really sells to, priced and dep
 | stretch | Right job, wrong motion: a pricing model or deployment it does not offer. Fix with a seat deal |
 | mismatch | No play of the company can sell this account. Fix with a play scenario, or hide the cell |
 
-Proof is graded apart: `proven` (its own cited win in this industry), `credible` (own wins elsewhere), `unproven` (none).
+Proof is graded apart: `proven` (its own cited win from a buyer in this industry), `adjacent` (only from software vendors selling into it, `vendor_customer` in `field_signals.json`; in Software & Tech a software company is the buyer), `credible` (own wins elsewhere), `unproven` (none). Only `proven` and `adjacent` cells are playable: a company with no cited win of its own in an industry has that industry hidden (round 3, T12). `adjacent` cells are on the ratchet until they get an enterprise win or a vendor-buyer account.
 
 ## Gate
 

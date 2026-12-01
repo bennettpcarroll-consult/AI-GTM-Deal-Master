@@ -39,6 +39,11 @@ export const playerSchema = z
     /** Seats only: the rival the buyer raises most often, keyed by rival id. Must have a counter. */
     rival: z.string().optional(),
     /**
+     * Seats only: the buyer's sentence that puts the rival in the room, said at the top of the Competition beat on every
+     * path this company plays, so the rival tagged "In this deal" is the one the buyer weighs (QA round 2, A-206).
+     */
+    room_line: z.string().optional(),
+    /**
      * Seats only: the industries this company really sells into, when it is not all of them (Harvey sells to law
      * firms). Onboarding offers only these, so no learner plays an impossible path (QA 2026-11-30, B-022).
      */

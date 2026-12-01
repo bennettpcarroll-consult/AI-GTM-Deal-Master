@@ -82,13 +82,27 @@ describe('T11 product fit', () => {
     expect(problems).toEqual([]);
   });
 
-  it('never lets mismatched, stretched, unproven or unanchored paths grow (ratchet: pnpm fit:audit)', () => {
+  it('never lets mismatched, stretched, unproven, vendor-only or unanchored paths grow (ratchet: pnpm fit:audit)', () => {
     const summary = fitSummary(curriculum, competition, signals);
     expect(summary.mismatch, 'paths selling a job the company does not do').toBeLessThanOrEqual(ratchet.mismatch);
     expect(summary.stretch, 'paths sold with a pricing or deployment the company does not lead with').toBeLessThanOrEqual(ratchet.stretch);
     expect(summary.unproven, 'paths with no cited win from the company at all').toBeLessThanOrEqual(ratchet.unproven);
+    expect(summary.adjacent, 'paths whose only industry proof is a vendor selling into it').toBeLessThanOrEqual(ratchet.adjacent);
     expect(summary.unanchored, 'scenarios not drawn from a cited case study').toBeLessThanOrEqual(ratchet.unanchored);
     expect(summary.orphans.length, 'scenarios no company on the roster sells').toBeLessThanOrEqual(ratchet.orphans);
+  });
+
+  it('plays a company only in an industry where it has its own cited win, else hides the industry [fit audit round 3]', () => {
+    const unbacked = fitMatrix(curriculum, competition, signals)
+      .filter((cell) => cell.proof === 'credible' || cell.proof === 'unproven')
+      .map((cell) => `${cell.clusterId} x ${cell.verticalId} as ${cell.seatName}: no cited win of its own in this industry`);
+    expect(unbacked).toEqual([]);
+    expect(ratchet.unbacked).toBe(0);
+  });
+
+  it('confirms every seat spec against the company’s own pricing and deployment pages (no field left to verify)', () => {
+    const open = Object.entries(curriculum.plays.seats).filter(([, spec]) => (spec.verify ?? []).length > 0).map(([id, spec]) => `${id}: ${spec.verify?.join(', ')}`);
+    expect(open).toEqual([]);
   });
 
   it('grades every playable cell', () => {

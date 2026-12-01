@@ -12,10 +12,11 @@ import type { FieldSignal } from './field-signals';
  * - mismatch: none of the company's plays can sell this account (Factory on a fraud-alert BPO deal).
  * - stretch: the right job, sold the wrong way (pricing model or deployment the company does not lead with).
  * - fit: the company sells this job, priced and deployed as the deal assumes.
- * Proof is graded apart: proven (its own cited win in this industry), credible (its own wins elsewhere), unproven.
+ * Proof is graded apart: proven (its own cited win from a buyer in this industry), adjacent (only from software
+ * vendors selling into it), credible (its own wins elsewhere), unproven. Only proven and adjacent cells are playable.
  */
 export type FitGrade = 'fit' | 'stretch' | 'mismatch';
-export type ProofGrade = 'proven' | 'credible' | 'unproven';
+export type ProofGrade = 'proven' | 'adjacent' | 'credible' | 'unproven';
 
 export interface FitCell {
   clusterId: ClusterId;
@@ -62,8 +63,11 @@ export function gradeCell(curriculum: Curriculum, competition: Competition, sign
     }
   }
   const own = signals.filter((signal) => signal.vendor === seat.vendor);
-  const ownProof = own.filter((signal) => signal.vertical === verticalId).map((signal) => signal.id);
-  const proof: ProofGrade = ownProof.length > 0 ? 'proven' : own.length > 0 ? 'credible' : 'unproven';
+  const here = own.filter((signal) => signal.vertical === verticalId);
+  const ownProof = here.map((signal) => signal.id);
+  // In software, a software company is the buyer; elsewhere a vendor selling into the industry is not.
+  const buyerProof = here.filter((signal) => verticalId === 'software_tech' || !signal.vendor_customer);
+  const proof: ProofGrade = buyerProof.length > 0 ? 'proven' : here.length > 0 ? 'adjacent' : own.length > 0 ? 'credible' : 'unproven';
   return { clusterId, verticalId, seatId: seat.id, seatName: seat.name, scenarioId: scenario.id, grade, proof, reasons, ownProof };
 }
 
@@ -90,6 +94,10 @@ export interface FitSummary {
   stretch: number;
   mismatch: number;
   unproven: number;
+  /** Playable cells whose only industry proof is a vendor selling into it. */
+  adjacent: number;
+  /** Playable cells with no cited win of the company's in this industry (credible or unproven). Must stay 0. */
+  unbacked: number;
   unanchored: number;
   orphans: string[];
 }
@@ -105,6 +113,8 @@ export function fitSummary(curriculum: Curriculum, competition: Competition, sig
     stretch: cells.filter((cell) => cell.grade === 'stretch').length,
     mismatch: cells.filter((cell) => cell.grade === 'mismatch').length,
     unproven: cells.filter((cell) => cell.proof === 'unproven').length,
+    adjacent: cells.filter((cell) => cell.proof === 'adjacent').length,
+    unbacked: cells.filter((cell) => cell.proof === 'credible' || cell.proof === 'unproven').length,
     unanchored: scenarios.filter((scenario) => scenario.fit.anchors.length === 0).length,
     orphans: scenarios.filter((scenario) => !scenario.fit.plays.some((play) => sold.has(play))).map((scenario) => scenario.id)
   };

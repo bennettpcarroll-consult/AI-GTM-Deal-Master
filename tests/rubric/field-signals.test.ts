@@ -27,8 +27,9 @@ const skillIds = new Set(curriculum.skills.map((skill) => skill.id));
 describe('field signal registry', () => {
   it('keeps every card short, sourced and unique', () => {
     expect(new Set(signals.map((signal) => signal.id)).size).toBe(signals.length);
-    // One page can name several customers (a vendor's roundup), but never the same customer twice.
-    expect(new Set(signals.map((signal) => `${signal.source.url} ${signal.customer}`)).size).toBe(signals.length);
+    // One page can name several customers (a vendor's roundup), but never the same customer twice in a layer. A page may
+    // prove two layers at once (Avantia runs Gemini, the model, on Google Cloud, the platform).
+    expect(new Set(signals.map((signal) => `${signal.source.url} ${signal.customer} ${signal.cluster}`)).size).toBe(signals.length);
     for (const signal of signals) {
       expect(wordCount(signal.headline), signal.id).toBeLessThanOrEqual(12);
       expect(signal.headline, signal.id).not.toMatch(/[—–]/);

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { briefSectionOpen } from '../../src/lib/brief';
 import { loadCompetition, seatsFor, seatVerticals, type Player } from '../../src/lib/competition';
-import { clusterForSeat, loadCurriculum, scenarioFor, seatDealFor } from '../../src/lib/curriculum/load';
+import { clusterForSeat, loadCurriculum, pathVertical, scenarioFor, seatDealFor } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '../../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, firstPickScore, missedSkillIds, roomDone, sameObjection, setUpRoom } from '../../src/lib/deal-room';
 import { gradeSession } from '../../src/lib/grader';
@@ -117,6 +117,32 @@ describe('QA theme: shared lines never take a company’s side [A-016, A-018, A-
         expect(speakers.has(deal.veto_holder.role), `${scenario.id}: ${deal.veto_holder.role} never speaks`).toBe(true);
       }
     }
+  });
+});
+
+describe('QA theme: the room plays the deal the Competition tab shows [R2/A-206]', () => {
+  it('opens the Competition beat on every company path, every pillar, with the rival tagged "In this deal"', () => {
+    const problems: string[] = [];
+    for (const clusterId of CLUSTER_IDS) {
+      for (const seat of seatsFor(competition, clusterId)) {
+        const rival = (competition.layers[clusterId] ?? []).find((player) => player.id === seat.rival);
+        if (!seat.room_line || !rival) {
+          problems.push(`${seat.name}: no rival or no room_line`);
+          continue;
+        }
+        if (rival.vendor && rival.vendor !== 'None' && !seat.room_line.includes(rival.name)) problems.push(`${seat.name}: room_line does not name ${rival.name}`);
+        for (const phrase of seat.never ?? []) if (seat.room_line.toLowerCase().includes(phrase.toLowerCase())) problems.push(`${seat.name}: room_line says "${phrase}"`);
+        for (const verticalId of seatVerticals(seat)) {
+          const deal = seatDealFor(curriculum, clusterId, verticalId, seat.id);
+          if (deal && deal.rival !== seat.rival) problems.push(`${deal.id}: plays against ${deal.rival}, but its room line names ${rival.name}`);
+          for (const tier of [1, 2, 3, 4]) {
+            const competitionBeat = pathVertical(curriculum, clusterId, verticalId, tier, undefined, seat.id).buyer_reveals.competition;
+            if (competitionBeat && !competitionBeat.setup.startsWith(seat.room_line)) problems.push(`${clusterId} x ${verticalId} as ${seat.name}, pillar ${tier}: the buyer never names the rival`);
+          }
+        }
+      }
+    }
+    expect(problems).toEqual([]);
   });
 });
 

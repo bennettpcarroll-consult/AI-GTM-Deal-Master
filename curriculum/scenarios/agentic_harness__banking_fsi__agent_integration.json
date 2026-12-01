@@ -26,11 +26,9 @@
     "plays": [
       "agent_integration"
     ],
-    "pricing": "subscription",
+    "pricing": "reserved",
     "deploy": "vpc",
-    "anchors": [
-      "moody-s-mulesoft"
-    ]
+    "anchors": []
   },
   "deal": {
     "buying_committee": [
@@ -206,7 +204,7 @@
           "economic_buyer": {
             "speaker": "Head of Retail Digital",
             "setup": "The layer comes out of technology, but applications land in my retail numbers. Two budgets move at once.",
-            "partial": "Technology pays the subscription. Retail only gains if agents launch on time.",
+            "partial": "Technology pays the credit commitment. Retail only gains if agents launch on time.",
             "verbatim": "Technology funds the layer. The CFO approves moving integration contractors into retail digital once launches speed up."
           },
           "decision_criteria": {
@@ -233,7 +231,7 @@
           },
           "economic_buyer": {
             "open": "Who would approve it, when applications land in your retail numbers?",
-            "pin": "If technology pays the subscription, which budget does this come from as agents launch?"
+            "pin": "If technology pays the credit commitment, which budget does this come from as agents launch?"
           },
           "decision_criteria": {
             "open": "Which criterion breaks the tie on connections retired and launch speed?",

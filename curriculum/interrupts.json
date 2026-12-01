@@ -4134,7 +4134,7 @@
       },
       "3": {
         "speaker": "Finance Director, Technology",
-        "line": "We moved up a subscription tier in October. The agents ran fine. Nobody said retries from one misbehaving agent would count toward our call volume.",
+        "line": "We moved up a credit tier in October. The agents ran fine. Nobody said retries from one misbehaving agent would count toward our call volume.",
         "catch": "Nobody said retries from one misbehaving agent would count toward our call volume.",
         "moves": {
           "elite": "Let's find the cause. Which agent retried, and could the layer cap retries per agent before they count?",
@@ -4236,7 +4236,7 @@
       },
       "3": {
         "speaker": "Head of IT Finance",
-        "line": "The storm in October pushed us up a subscription tier, and claims volume fell back in November. Nobody mentioned the tier stays.",
+        "line": "The storm in October pushed us up a credit tier, and claims volume fell back in November. Nobody mentioned the tier stays.",
         "catch": "Nobody mentioned the tier stays.",
         "moves": {
           "elite": "That should have been said up front. Could we set the tier on a normal month, with storm weeks priced as a separate burst?",
@@ -4440,7 +4440,7 @@
       },
       "3": {
         "speaker": "Director of IT Finance",
-        "line": "January pushed us up a subscription tier, and February dropped back to normal. Nobody told us the January peak sets the price all year.",
+        "line": "January pushed us up a credit tier, and February dropped back to normal. Nobody told us the January peak sets the price all year.",
         "catch": "Nobody told us the January peak sets the price all year.",
         "moves": {
           "elite": "That should have been explained. Could we set the tier on a normal month and price January and flu season as bursts?",
@@ -4542,7 +4542,7 @@
       },
       "3": {
         "speaker": "FP&A Director",
-        "line": "Quarter close pushed us up a subscription tier, and the next month fell back by a third. Nobody said one close week sets our tier for the year.",
+        "line": "Quarter close pushed us up a credit tier, and the next month fell back by a third. Nobody said one close week sets our tier for the year.",
         "catch": "Nobody said one close week sets our tier for the year.",
         "moves": {
           "elite": "That should have been clear. Could we set the tier on an ordinary month and price the four close weeks on their own?",

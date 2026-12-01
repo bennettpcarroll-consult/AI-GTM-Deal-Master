@@ -1,4 +1,4 @@
-import { arcFor, scenarioFor, seatDealFor, signalDefinitions, type Curriculum } from './curriculum/load';
+import { arcFor, scenarioFor, seatDealFor, seatRoomLine, signalDefinitions, type Curriculum } from './curriculum/load';
 import { SIGNAL_IDS, type Arc, type ArcBeat, type ArcPillar, type ClusterId, type Interrupt, type RoomRules, type Rubric, type SignalId, type Skill, type Tier, type DealVertical, type VerticalId, type SeatDeal, type SeatObjection, dealVertical } from './curriculum/schema';
 import { composeScenario, type ScenarioPayload, type SessionMode } from './composer';
 import { sendLearnerMessage, startSimulation, type SimContext, type SimState, type Turn } from './simulator';
@@ -600,7 +600,7 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
   const cluster = curriculum.clusters[input.clusterId];
   const scenario = scenarioFor(curriculum, input.clusterId, input.verticalId, input.seatId);
   const seat = seatDealFor(curriculum, input.clusterId, input.verticalId, input.seatId);
-  const vertical = dealVertical(curriculum.verticals[input.verticalId], scenario, input.tier, input.mode === 'drill' ? input.drillIndex : undefined, seat);
+  const vertical = dealVertical(curriculum.verticals[input.verticalId], scenario, input.tier, input.mode === 'drill' ? input.drillIndex : undefined, seat, seatRoomLine(input.clusterId, input.seatId));
   const rubric = curriculum.rubrics[input.tier];
   const payload = composeScenario({ cluster, vertical, rubric, mode: input.mode, drillIndex: input.drillIndex, ...(seat ? { seat } : {}) });
   const signals = signalDefinitions(curriculum);

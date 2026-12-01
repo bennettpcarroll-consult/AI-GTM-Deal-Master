@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { loadCompetition, playerById, seatById, seatsFor, type Player } from '../../src/lib/competition';
+import { loadCompetition, playerById, seatById, seatsFor, seatVerticals, type Player } from '../../src/lib/competition';
 import { loadCurriculum, scenarioFor } from '../../src/lib/curriculum/load';
 import { NEAR_DUPLICATE, overlap } from '../../src/lib/curriculum/similarity';
 import { SIGNAL_IDS, TIERS, VERTICAL_IDS, type SeatDeal, type SignalId } from '../../src/lib/curriculum/schema';
@@ -62,8 +62,8 @@ describe('seat deals: structure', () => {
   it('writes every company in a layer once one company is live in a cell, so no seat in a live cell falls back', () => {
     const cells = new Set(seats.map((seat) => `${seat.cluster_id}__${seat.vertical_id}`));
     for (const cell of cells) {
-      const [clusterId] = cell.split('__') as [SeatDeal['cluster_id']];
-      for (const player of seatsFor(competition, clusterId)) {
+      const [clusterId, verticalId] = cell.split('__') as [SeatDeal['cluster_id'], SeatDeal['vertical_id']];
+      for (const player of seatsFor(competition, clusterId).filter((seat) => seatVerticals(seat).includes(verticalId))) {
         expect(curriculum.seatDeals[`${cell}__${player.id}`], `${cell}: ${player.name} is live in this cell but has no seat deal`).toBeDefined();
       }
     }

@@ -27,6 +27,7 @@ import room from '../../../curriculum/room.json';
 import failureModes from '../../../curriculum/failure_modes.json';
 import interrupts from '../../../curriculum/interrupts.json';
 import plays from '../../../curriculum/plays.json';
+import competitionRegistry from '../../../curriculum/competition.json';
 import arcAgenticharnessBankingfsi from '../../../curriculum/arcs/agentic_harness__banking_fsi.json';
 import scnComputeinfraBankingfsi from '../../../curriculum/scenarios/compute_infra__banking_fsi.json';
 import scnComputeinfraInsurance from '../../../curriculum/scenarios/compute_infra__insurance.json';
@@ -82,7 +83,6 @@ import seatFoundationmodelsInsuranceOpenai from '../../../curriculum/seat_deals/
 import seatFoundationmodelsInsuranceAnthropic from '../../../curriculum/seat_deals/foundation_models__insurance__anthropic.json';
 import seatFoundationmodelsInsuranceGoogle from '../../../curriculum/seat_deals/foundation_models__insurance__google.json';
 import seatFoundationmodelsInsuranceMistral from '../../../curriculum/seat_deals/foundation_models__insurance__mistral.json';
-import seatFoundationmodelsInsuranceCohere from '../../../curriculum/seat_deals/foundation_models__insurance__cohere.json';
 import { z } from 'zod';
 import {
   CLUSTER_IDS,
@@ -236,7 +236,6 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'seat_deals/foundation_models__insurance__anthropic.json', data: seatFoundationmodelsInsuranceAnthropic },
   { file: 'seat_deals/foundation_models__insurance__google.json', data: seatFoundationmodelsInsuranceGoogle },
   { file: 'seat_deals/foundation_models__insurance__mistral.json', data: seatFoundationmodelsInsuranceMistral },
-  { file: 'seat_deals/foundation_models__insurance__cohere.json', data: seatFoundationmodelsInsuranceCohere }
 ];
 
 export class CurriculumError extends Error {
@@ -549,7 +548,14 @@ export function signalDefinitions(curriculum: Curriculum): SignalDefinition[] {
 
 /** The industry plus the deal this layer plays in it, as one pillar plays it, and as the learner's company plays it when it has a seat deal. */
 export function pathVertical(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, tier: number, drillIndex?: number, seatId?: string): DealVertical {
-  return dealVertical(curriculum.verticals[verticalId], scenarioFor(curriculum, clusterId, verticalId, seatId), tier, drillIndex, seatDealFor(curriculum, clusterId, verticalId, seatId));
+  return dealVertical(curriculum.verticals[verticalId], scenarioFor(curriculum, clusterId, verticalId, seatId), tier, drillIndex, seatDealFor(curriculum, clusterId, verticalId, seatId), seatRoomLine(clusterId, seatId));
+}
+
+/** The buyer's line that names the company's rival at the top of the Competition beat (competition.json `room_line`). */
+export function seatRoomLine(clusterId: ClusterId, seatId?: string): string | undefined {
+  if (!seatId) return undefined;
+  const layers = competitionRegistry.layers as Record<string, { id: string; room_line?: string }[]>;
+  return layers[clusterId]?.find((player) => player.id === seatId)?.room_line;
 }
 
 /** The company's side of this path, if it has been written. Paths without one play the path's own lines. */

@@ -26,9 +26,12 @@
     "plays": [
       "agent_integration"
     ],
-    "pricing": "subscription",
+    "pricing": "reserved",
     "deploy": "cloud",
-    "anchors": []
+    "anchors": [
+      "capita-mulesoft",
+      "diabsolut-mulesoft"
+    ]
   },
   "deal": {
     "buying_committee": [
@@ -204,7 +207,7 @@
           "economic_buyer": {
             "speaker": "Chief Revenue Officer",
             "setup": "IT pays for the layer, but seller time and renewals land in my numbers. Two budgets move.",
-            "partial": "IT buys the subscription. Revenue only wins if the sales agent can see renewals.",
+            "partial": "IT buys the credit commitment. Revenue only wins if the sales agent can see renewals.",
             "verbatim": "IT funds the layer. The CFO approves moving sales operations headcount once lookups drop."
           },
           "decision_criteria": {
@@ -231,7 +234,7 @@
           },
           "economic_buyer": {
             "open": "Who would approve it, when seller time and renewals land in your numbers?",
-            "pin": "If IT buys the subscription, whose budget does this come from?"
+            "pin": "If the sales agent can see renewals, whose budget would this take in revenue?"
           },
           "decision_criteria": {
             "open": "Which criterion breaks the tie on retired accounts and seller time?",
