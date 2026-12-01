@@ -1,0 +1,406 @@
+{
+  "id": "data_context__consumer_brands__vector_retrieval",
+  "cluster_id": "data_context",
+  "vertical_id": "consumer_brands",
+  "situation": "A grocery delivery app with 12 million shoppers wants search that understands requests like a quick vegetarian dinner for four, across 400,000 recipes and products whose prices and stock change every night. Results must come back in under 100 milliseconds at the dinner-time peak, and shopper queries must never be stored outside the region.",
+  "workload": "semantic search over recipes and grocery products",
+  "consumption_profile": {
+    "unit": "queries",
+    "current_volume": "90 million searches a month",
+    "growth": "about 35 percent a year as the app adds categories",
+    "seasonality": "searches triple in the weeks before Thanksgiving and Christmas",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Search",
+        "partial": "Tens of millions of searches a month, and the holidays are wild. Our analytics have the exact count.",
+        "verbatim": "Ninety million searches a month, up thirty-five percent a year. The weeks before Thanksgiving and Christmas triple it."
+      },
+      "ramp": {
+        "speaker": "Chief Digital Officer",
+        "partial": "I will not commit to a year of query volume before search revenue moves in a real test.",
+        "verbatim": "Commit recipes and grocery search in year one, about two thirds of volume, and add household goods on demand once basket size moves."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "vector_retrieval"
+    ],
+    "pricing": "usage",
+    "deploy": "cloud",
+    "anchors": [
+      "allspice-pinecone",
+      "stravito-pinecone",
+      "jenova-pinecone"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Digital Officer",
+        "kpis": [
+          "Revenue per search",
+          "App conversion rate"
+        ],
+        "primary_fear": "We pay for a new index and shoppers still type chicken and scroll."
+      },
+      {
+        "role": "Head of Search",
+        "kpis": [
+          "Search latency at peak",
+          "Searches that find nothing useful"
+        ],
+        "primary_fear": "The index falls behind the nightly price and stock changes and shows items we cannot deliver."
+      },
+      {
+        "role": "Chief Privacy Officer",
+        "kpis": [
+          "Deletion requests met on time",
+          "Shopper data leaving the region"
+        ],
+        "primary_fear": "Shopper search history ends up in a vendor index we cannot delete from."
+      },
+      {
+        "role": "VP Merchandising",
+        "kpis": [
+          "Basket size",
+          "Supplier-funded promotion revenue"
+        ],
+        "primary_fear": "Semantic search buries the promoted products suppliers pay us to show."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Privacy Officer",
+      "reason": "No vendor indexes shopper data unless queries stay in the region, nothing in the index identifies a shopper, and any shopper's history can be deleted from it within thirty days."
+    },
+    "signature_objections": [
+      "Our keyword search works for most people. Why rebuild it around meaning?",
+      "If the index shows an item we cannot deliver tonight, the shopper blames us, not you.",
+      "Our cloud database already has vector search built in. Why pay for a separate one?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Digital Officer",
+        "setup": "One search in six returns nothing useful, and the board wants revenue per search up this year.",
+        "partial": "Better results only count if they turn into baskets.",
+        "verbatim": "Searches that find nothing useful under two percent, and revenue per search up twelve percent within a year."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Digital Officer",
+        "setup": "Search infrastructure sits in my digital budget, alongside the keyword search licence.",
+        "partial": "Moving the keyword licence to a new index is my call. Anything bigger goes to the CFO.",
+        "verbatim": "Inside the two point four million digital budget, I sign. Beyond that, the CFO decides with the holiday plan."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Privacy Officer",
+        "setup": "Before speed, I check what shopper data ends up in the index and where it lives.",
+        "partial": "Keeping queries in the region is pass or fail. After that, nothing in the index can identify a shopper.",
+        "verbatim": "Shopper data outside the region rules you out. Then nothing identifying in the index, then thirty-day deletion, then cost."
+      },
+      "decision_process": {
+        "speaker": "Head of Search",
+        "setup": "If semantic search lifts revenue per search in an A/B test, I want the full rollout approved before the holidays.",
+        "partial": "Privacy signs off the data design first. Then security, then procurement.",
+        "verbatim": "Privacy, then security, then procurement. Five weeks, live before the Thanksgiving peak."
+      },
+      "paper_process": {
+        "speaker": "Chief Privacy Officer",
+        "setup": "Any vendor holding shopper data needs a data processing agreement and a security review, A/B test included.",
+        "partial": "Security can start now. Legal also needs the deletion terms written into the agreement.",
+        "verbatim": "Four weeks for security and the processing agreement together. Start now and the test runs in October."
+      },
+      "identify_pain": {
+        "speaker": "Head of Search",
+        "setup": "One search in six returns nothing useful, and most of those shoppers leave the app.",
+        "partial": "Shoppers type what they want to cook, not product names, and keyword search cannot follow.",
+        "verbatim": "Sixteen percent of searches find nothing useful. Those shoppers leave without a basket seven times in ten, roughly forty million a year in lost orders."
+      },
+      "champion": {
+        "speaker": "Head of Search",
+        "setup": "The CDO will approve this. Merchandising will ask whether promoted products still show.",
+        "partial": "I want it. What I cannot show yet is semantic results that keep supplier promotions visible.",
+        "verbatim": "An A/B test where revenue per search rises and promoted products keep their share of clicks. Then I take it to the CDO."
+      },
+      "competition": {
+        "speaker": "Chief Digital Officer",
+        "setup": "Our cloud database already ships vector search, and the team could use it at no extra licence.",
+        "partial": "It is free to start, but nobody has run it at our holiday peak. Keeping keyword search and tuning synonyms is the other option.",
+        "verbatim": "The built-in vector search is the benchmark. You beat it on latency at peak and on how fresh the index stays each night."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on revenue per search does the board need, and by when?",
+        "pin": "How will you measure it, if better results must turn into baskets?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for the keyword search licence and search infrastructure?",
+        "pin": "If it is bigger than that, whose budget does this come from?"
+      },
+      "decision_criteria": {
+        "open": "How would you score what shopper data ends up in the index?",
+        "pin": "What would rule us out on keeping queries in the region?"
+      },
+      "decision_process": {
+        "open": "After a successful A/B test, what are the steps to the full rollout?",
+        "pin": "Once privacy signs off the data design, who else signs off?"
+      },
+      "paper_process": {
+        "open": "What does security need for a vendor holding shopper data?",
+        "pin": "How long will legal take on the deletion terms?"
+      },
+      "identify_pain": {
+        "open": "What does one search in six returning nothing cost you?",
+        "pin": "What happens if you do nothing and keyword search cannot follow what shoppers type?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to merchandising?",
+        "pin": "What would you need to take this to the CDO with merchandising behind it?"
+      },
+      "competition": {
+        "open": "What is your alternative, the built-in vector search, or do nothing?",
+        "pin": "What are you comparing us against: the cloud database, or tuning synonyms?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about our search?",
+        "strong": "I read you passed twelve million shoppers and added household goods this year. How is search keeping up?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through a dinner search today, step by step."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue is shoppers leaving after empty searches, not search costs.",
+        "strong": "So the real cost is shoppers leaving after empty searches, not search costs. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Grocery apps usually lose more orders to empty searches than to price. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, one search in six finds nothing. After, shoppers find a dinner they can order tonight, in under 100 milliseconds."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with recipe searches, where keyword search fails most, and add groceries next. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does each empty search cost you in lost baskets?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the CDO with merchandising on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Merchandising",
+            "setup": "Search talks about empty results. I talk about supplier promotions that never get seen because search buries them.",
+            "partial": "Suppliers pay for placement. Half of it shows on searches nobody runs.",
+            "verbatim": "Suppliers paid us eighteen million for search placement last year. Three renewals are at risk because their products barely showed."
+          },
+          "metrics": {
+            "speaker": "VP Merchandising",
+            "setup": "If promotions are the real cost, suppliers will want a visibility number we can stand behind.",
+            "partial": "We report impressions to suppliers monthly. Nobody ties them to relevance.",
+            "verbatim": "Promoted products in the top five results on every relevant search, and supplier renewals at ninety-five percent next year."
+          },
+          "economic_buyer": {
+            "speaker": "VP Merchandising",
+            "setup": "The index comes out of the digital budget, but supplier revenue lands in mine. Two budgets move at once.",
+            "partial": "Digital pays for queries. Merchandising only gains if suppliers renew.",
+            "verbatim": "Digital funds the index. The CFO approves sharing supplier revenue gains once renewals hold."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "Each of us scores this differently: me on privacy, search on latency, merchandising on promotions.",
+            "partial": "Privacy is my floor. Above it, latency and promotions pull different ways.",
+            "verbatim": "Latency at peak breaks the tie. Between two vendors that keep data in the region, the faster one under holiday load wins."
+          },
+          "competition": {
+            "speaker": "Head of Search",
+            "setup": "Some of my search team want to keep keyword search and add a synonym list for recipes.",
+            "partial": "Synonyms help with names. They do not understand a request like dinner for four in twenty minutes.",
+            "verbatim": "We would compare you against keyword search plus synonyms. Nobody has counted how many searches are requests, not product names."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when supplier promotions never get seen?",
+            "pin": "How much does it cost when placement shows on searches nobody runs?"
+          },
+          "metrics": {
+            "open": "Which number on visibility would suppliers need to see move?",
+            "pin": "How will you measure it, if nobody ties impressions to relevance?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when supplier revenue lands in your budget?",
+            "pin": "If digital pays for queries, which budget does this come from as suppliers renew?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on latency and promotions?",
+            "pin": "How do you compare latency against promotions, once privacy is met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house with a synonym list?",
+            "pin": "What are you comparing us against, if synonyms do not understand a request?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "Some here say we can wait a year and let the cloud database's vector search mature.",
+            "partial": "Waiting means another holiday of empty searches, and the new state privacy law starts in January.",
+            "verbatim": "From January the new state privacy law needs deletion within thirty days across every system. Our keyword logs take ninety today."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait a year for the cloud database to mature?",
+            "pin": "What happens if you do nothing before the new state privacy law starts?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "The test only searched recipes. Personalised results use purchase history, so the privacy review reopens.",
+            "partial": "We can reopen it now. Security also wants purchase history kept out of the index, only anonymous signals.",
+            "verbatim": "Five weeks on personalisation, anonymous signals only. Start now and it is live for the January health season."
+          },
+          "decision_process": {
+            "speaker": "Head of Search",
+            "setup": "Recipe search is live. Now household goods and the recommendations team want the index too.",
+            "partial": "Household goods and recommendations each need privacy and security sign-off again. Nobody has agreed who goes first.",
+            "verbatim": "Privacy, then security, then the team's director signs. About three weeks each, recommendations first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Digital Officer",
+            "setup": "With household goods and recommendations joining, the index serves the whole app, well past the recipe test.",
+            "partial": "Recipes came from my budget. Household goods and recommendations fund their own.",
+            "verbatim": "Household goods and recommendations pay for their own queries. The CFO signs one agreement for the app, and I pick who goes first."
+          },
+          "competition": {
+            "speaker": "Chief Digital Officer",
+            "setup": "Now that it works, our cloud provider has offered a year of its vector search free to win it back.",
+            "partial": "Free is real. Our commerce platform has also launched its own AI search.",
+            "verbatim": "The cloud provider's free year, and the commerce platform's search. You win only on latency at peak and on fresh results."
+          },
+          "metrics": {
+            "speaker": "Head of Search",
+            "setup": "I will back recommendations only if latency held under the holiday peak as search volume grew.",
+            "partial": "Recipe search stayed fast. Recommendations care about freshness more than speed.",
+            "verbatim": "Latency under one hundred milliseconds at peak and stock updates in the index within fifteen minutes, while volume doubles in two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Chief Digital Officer",
+            "setup": "Semantic search drives the revenue now, yet we still pay the keyword search licence in full.",
+            "partial": "Nobody turned off keyword search, because some pages still call it.",
+            "verbatim": "One point one million a year on a keyword licence that serves five percent of searches. Finance wants it gone at renewal."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "What does security need before personalised results use purchase history?",
+            "pin": "How long will security take to keep purchase history out of the index?"
+          },
+          "decision_process": {
+            "open": "What are the steps from recipe search to household goods and recommendations?",
+            "pin": "After privacy, who else signs off for recommendations?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign once recipes, household goods and recommendations share the index?",
+            "pin": "If household goods and recommendations fund their own, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the cloud provider's free year, or do nothing?",
+            "pin": "What are you comparing us against: the cloud provider, or your commerce platform's search?"
+          },
+          "metrics": {
+            "open": "Which number on latency must hold before you back recommendations?",
+            "pin": "How much do you need to improve freshness, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you to still pay the keyword search licence in full?",
+            "pin": "What happens if you do nothing and some pages still call keyword search?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Digital Officer",
+            "setup": "The CFO sees three years of query volume next month, next to the keyword licence renewal.",
+            "partial": "Finance wants the keyword licence ended in the same decision.",
+            "verbatim": "The CFO signs three years if the keyword licence ends at renewal and peak volume pricing is fixed in writing."
+          },
+          "metrics": {
+            "speaker": "Chief Digital Officer",
+            "setup": "The board tracks revenue per search, conversion and supplier revenue.",
+            "partial": "Revenue per search comes weekly. Supplier revenue comes at each renewal.",
+            "verbatim": "Revenue per search up a quarter, conversion up two points and supplier renewals above ninety-five percent, within three years."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "Three years of shopper searches in a vendor index will be scored on privacy before price.",
+            "partial": "Privacy means data in the region, nothing identifying in the index and deletion on time, every year.",
+            "verbatim": "One deletion request missed ends the contract. Clean annual privacy audits keep it."
+          },
+          "champion": {
+            "speaker": "Head of Search",
+            "setup": "Teams for recipes, household goods and recommendations each decide whether the index is trusted.",
+            "partial": "I will present it and back it. They want proof results stayed fresh as stock changed.",
+            "verbatim": "A month of out-of-stock clicks for all three teams, before and after, on one page. I take that to the CDO."
+          },
+          "identify_pain": {
+            "speaker": "VP Merchandising",
+            "setup": "Our last search upgrade improved relevance and quietly dropped promoted products from the top results.",
+            "partial": "Nobody checked promotions during the test, so suppliers found out first.",
+            "verbatim": "Three suppliers cut their spend after the last upgrade. If this one repeats that, the search gain pays for the lost placement and nothing more."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would sign when the CFO sees three years of query volume?",
+            "pin": "With the keyword licence ended, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on revenue per search, and by when?",
+            "pin": "How will you measure it, if supplier revenue only comes at each renewal?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of a vendor index on privacy?",
+            "pin": "What would rule us out on deletion?"
+          },
+          "champion": {
+            "open": "How would you make the case to teams for recipes, household goods and recommendations without me there?",
+            "pin": "How would you present it, with proof results stayed fresh?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if promoted products quietly dropped from the top results again?",
+            "pin": "What happens if you do nothing and suppliers find out first?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "Embedding models change, and every change means reindexing shopper signals under a new privacy review.",
+            "partial": "A new embedding model means a full reindex and a fresh review. We cannot do that every quarter.",
+            "verbatim": "Model changes twice a year with a reindex in under a day, and cost per thousand queries down a third by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on reindexing would you need for three years?",
+            "pin": "How will you measure it, if a new embedding model means a fresh review?"
+          }
+        }
+      }
+    }
+  }
+}

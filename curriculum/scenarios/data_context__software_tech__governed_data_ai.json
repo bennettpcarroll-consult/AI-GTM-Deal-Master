@@ -1,0 +1,407 @@
+{
+  "id": "data_context__software_tech__governed_data_ai",
+  "cluster_id": "data_context",
+  "vertical_id": "software_tech",
+  "situation": "A B2B software company's customer success, finance and product teams wait on a twelve-person data team for every question on usage, renewals and churn, and each answer takes days. AI that answers in plain English on the governed warehouse would clear that queue, if every answer respects tenant-level access and matches finance's definition of revenue.",
+  "workload": "self-service analytics and AI answers on the governed warehouse",
+  "consumption_profile": {
+    "unit": "credits",
+    "current_volume": "30,000 analytics questions a month across 900 staff",
+    "growth": "about 40 percent a year as more teams self-serve",
+    "seasonality": "questions double in the last two weeks of each quarter as renewals and board reporting land",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Data Platform",
+        "partial": "Tens of thousands of questions a month, and quarter end is brutal. Our request tracker has the exact count.",
+        "verbatim": "Thirty thousand questions a month from nine hundred staff, growing forty percent a year. The last two weeks of each quarter double it."
+      },
+      "ramp": {
+        "speaker": "Chief Data Officer",
+        "partial": "I will not commit credits for the whole company before customer success trusts the answers.",
+        "verbatim": "Commit customer success and finance in year one, about half the questions, and add product on demand once answers match finance's numbers."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "governed_data_ai"
+    ],
+    "pricing": "usage",
+    "deploy": "cloud",
+    "anchors": [
+      "webmotors-databricks",
+      "drata-snowflake",
+      "cleverbridge-snowflake",
+      "zeb-databricks"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Data Officer",
+        "kpis": [
+          "Questions answered without the data team",
+          "Warehouse spend per user"
+        ],
+        "primary_fear": "We pay for AI credits on top of the warehouse and people still file tickets to the data team."
+      },
+      {
+        "role": "Head of Data Platform",
+        "kpis": [
+          "Request backlog",
+          "Metric definitions in one semantic layer"
+        ],
+        "primary_fear": "The AI invents its own revenue number and finance stops trusting the warehouse."
+      },
+      {
+        "role": "Chief Information Security Officer",
+        "kpis": [
+          "Customer data access findings",
+          "SOC 2 exceptions"
+        ],
+        "primary_fear": "An answer shows one customer's usage to someone who should not see that tenant."
+      },
+      {
+        "role": "Chief Customer Officer",
+        "kpis": [
+          "Net revenue retention",
+          "Accounts reviewed before renewal"
+        ],
+        "primary_fear": "My managers walk into renewals without the usage story because the data team is buried."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Information Security Officer",
+      "reason": "No AI answers a question unless it runs inside the warehouse the company already governs, respects each user's tenant and row access, and never sends customer data to an outside model."
+    },
+    "signature_objections": [
+      "Our numbers already live in dashboards. Why would people ask an AI instead of opening one?",
+      "If the AI gives finance a different revenue figure than the board deck, who fixes the trust?",
+      "We could plug a chatbot into the warehouse ourselves. What do we gain buying it from you?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Data Officer",
+        "setup": "The data team answers questions in four days on average, and the board wants self-service this year.",
+        "partial": "Speed matters, but only if answers match the numbers finance reports.",
+        "verbatim": "Seven in ten questions answered without the data team within a year, with every revenue answer matching finance to the dollar."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Data Officer",
+        "setup": "Warehouse credits and the BI tool licences both sit in my data budget.",
+        "partial": "Shifting BI licence spend to AI credits is my call. Anything beyond that goes to the CFO.",
+        "verbatim": "Inside the three point two million data budget, I sign. More than that needs the CFO, who already watches warehouse spend."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Information Security Officer",
+        "setup": "Before anything else, I check whether a question can reach a customer's data the asker should not see.",
+        "partial": "Tenant-level access is pass or fail. After that, no customer data leaves the warehouse for an outside model.",
+        "verbatim": "One answer that crosses tenants rules you out. Then no data leaving the warehouse, then a record of every answer, then cost."
+      },
+      "decision_process": {
+        "speaker": "Head of Data Platform",
+        "setup": "If customer success gets trusted answers in a pilot, I want finance and product approved before quarter end.",
+        "partial": "Finance signs off the metric definitions first. Then security on access, then procurement.",
+        "verbatim": "Finance definitions, then security, then procurement. Four weeks, done before quarter-end close."
+      },
+      "paper_process": {
+        "speaker": "Chief Information Security Officer",
+        "setup": "Anything that touches customer data goes through our vendor security review and our customers' contract terms, pilot included.",
+        "partial": "Security can start now. Some enterprise customers also require notice before a new subprocessor sees their data.",
+        "verbatim": "Five weeks for security, plus subprocessor notices to forty enterprise customers. If the AI runs inside our warehouse, the notices drop away."
+      },
+      "identify_pain": {
+        "speaker": "Head of Data Platform",
+        "setup": "Every team files tickets to my twelve analysts, and the queue never shrinks.",
+        "partial": "Most tickets are the same few questions on usage and renewals, asked slightly differently.",
+        "verbatim": "Four hundred open tickets, four days per answer, and two thirds are repeat questions a governed AI could answer in seconds."
+      },
+      "champion": {
+        "speaker": "Head of Data Platform",
+        "setup": "The CDO will approve this. My analysts will ask whether the AI uses our definitions or makes up its own.",
+        "partial": "I want it. What I cannot show yet is the AI answering from our semantic layer every time.",
+        "verbatim": "Five hundred answers checked against our semantic layer, every one matching. Then I take it to the CDO myself."
+      },
+      "competition": {
+        "speaker": "Chief Data Officer",
+        "setup": "Our BI vendor has added an AI assistant to the licence we already pay for.",
+        "partial": "It is included, but it only sees the dashboards, not the warehouse. Building our own on an open model is the other option.",
+        "verbatim": "The BI vendor's assistant is the benchmark. You beat it on questions answered from the warehouse and on matching finance."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on self-service does the board need, and by when?",
+        "pin": "How will you measure it, if answers must match finance?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for the BI tool licences and warehouse credits?",
+        "pin": "Beyond the data budget, who would approve it?"
+      },
+      "decision_criteria": {
+        "open": "How would you score whether a question can reach data the asker should not see?",
+        "pin": "What would rule us out on tenant-level access?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot with customer success, what are the steps before quarter end?",
+        "pin": "Once finance signs off the definitions, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Could security start now, with customers' contract terms in scope?",
+        "pin": "How long will security take on the subprocessor notices?"
+      },
+      "identify_pain": {
+        "open": "What does a queue that never shrinks cost you?",
+        "pin": "What happens if you do nothing and the same questions are asked slightly differently?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to your analysts?",
+        "pin": "What would you need to take this to the CDO with your analysts behind it?"
+      },
+      "competition": {
+        "open": "What is your alternative, the BI vendor's assistant, or do nothing?",
+        "pin": "What are you comparing us against: the BI assistant, or an open model you build on?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about our data team?",
+        "strong": "I read you doubled headcount last year while the data team stayed at twelve. How is the queue holding?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how a question on churn gets answered today, step by step."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue is renewals going in without usage data, not the ticket queue.",
+        "strong": "So the real cost is renewals going in without usage data, not the ticket queue. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Software companies past a thousand staff usually find most data requests are repeats. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, a churn question takes four days. After, seconds, from your own warehouse and finance's definitions."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with customer success on usage and renewals, and add finance next. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does each four-day answer cost a renewal?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the CDO with your analysts on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Customer Officer",
+            "setup": "The data team talks about tickets. I talk about renewals my managers walk into without the usage story.",
+            "partial": "They do. Usage reports arrive after the renewal call, so managers guess.",
+            "verbatim": "Last year we lost eleven accounts that showed falling usage for months. Together they were four million in annual revenue."
+          },
+          "metrics": {
+            "speaker": "Chief Customer Officer",
+            "setup": "If lost renewals are the real cost, the board will want a retention number tied to this.",
+            "partial": "We report net revenue retention each quarter. Nobody ties it to data access.",
+            "verbatim": "Every renewal reviewed with usage two months ahead, and net revenue retention from one hundred and four to one hundred and ten percent."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Customer Officer",
+            "setup": "Credits come out of the data budget, but retention lands in my numbers. Two budgets move at once.",
+            "partial": "Data pays for credits. My side only gains if renewals improve.",
+            "verbatim": "The data budget funds the credits. The CFO approves moving an analyst role into customer success once self-service holds."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Each of us scores this differently: me on access, the data team on definitions, customer success on speed.",
+            "partial": "Access is my floor. Above it, matching definitions and speed pull different ways.",
+            "verbatim": "Matching definitions breaks the tie. Between two vendors that keep access tight, the one whose answers match finance more often in the pilot wins."
+          },
+          "competition": {
+            "speaker": "Head of Data Platform",
+            "setup": "Some of my analysts want to build a library of saved queries and keep answering by hand.",
+            "partial": "Saved queries cover the common questions. Anything new still lands on an analyst.",
+            "verbatim": "We would compare you against saved queries plus analysts for new questions. Nobody has counted how many questions are new."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when renewals go in without the usage story?",
+            "pin": "How much does it cost when usage reports arrive after the call?"
+          },
+          "metrics": {
+            "open": "Which number on retention would the board need to see move?",
+            "pin": "How will you measure it, if nobody ties retention to data access?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when retention lands in your numbers?",
+            "pin": "If data pays for credits, which budget does this come from as renewals improve?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on definitions and speed?",
+            "pin": "How do you compare definitions against speed, once access is met?"
+          },
+          "competition": {
+            "open": "Would you build it in-house with saved queries?",
+            "pin": "What are you comparing us against, if anything new still lands on an analyst?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Some here say we can wait a year and let teams keep exporting data to spreadsheets.",
+            "partial": "Waiting means another year of customer data in spreadsheets on laptops, and the SOC 2 auditor flagged it last time.",
+            "verbatim": "Our last SOC 2 audit flagged customer data in exported spreadsheets. A repeat finding goes in the report our enterprise customers read."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait a year while teams export to spreadsheets?",
+            "pin": "What happens if you do nothing before the next SOC 2 audit?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "The pilot served our own staff. Product wants the AI inside our app for customers, so the security review reopens.",
+            "partial": "We can reopen it now. Security also wants every customer-facing answer logged in our own systems.",
+            "verbatim": "Six weeks for the customer-facing review, logging in our systems first. Start now and it ships with the spring release."
+          },
+          "decision_process": {
+            "speaker": "Head of Data Platform",
+            "setup": "Staff answers are working. Now product and finance planning want the AI in their own workflows.",
+            "partial": "Each team goes back to finance for definitions, then security. Nobody has set the order.",
+            "verbatim": "Finance definitions, then security, then the team's head signs. About three weeks each, product first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Data Officer",
+            "setup": "Three teams on credits plus a customer-facing feature is a company-wide agreement, not the pilot.",
+            "partial": "Staff use came from my budget. Product funds the in-app feature from its own.",
+            "verbatim": "Product funds the in-app credits. The CFO signs the company-wide agreement, and I own the order of rollout."
+          },
+          "competition": {
+            "speaker": "Chief Data Officer",
+            "setup": "Now that it works, our BI vendor has offered its assistant free for a year to keep us.",
+            "partial": "Free is real. Our cloud provider has also launched its own assistant.",
+            "verbatim": "The BI assistant free for a year, and the cloud provider's assistant. You win only on answers matching finance and on credits per answer."
+          },
+          "metrics": {
+            "speaker": "Head of Data Platform",
+            "setup": "I will back the in-app feature only if wrong answers stayed near zero as staff use grew.",
+            "partial": "Staff answers got faster. Customers care about a wrong number more than speed.",
+            "verbatim": "Wrong answers under one in a thousand and no cross-tenant answer, while question volume doubles in two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Chief Data Officer",
+            "setup": "Questions get answered by the AI, yet the BI licence bill has not moved.",
+            "partial": "Every team kept its BI seats in case the AI was wrong.",
+            "verbatim": "Nine hundred BI seats at six hundred dollars a year while most questions go to the AI. Finance wants half of those seats gone at renewal."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security start now on the customer-facing review?",
+            "pin": "How long will security take before every customer-facing answer is logged?"
+          },
+          "decision_process": {
+            "open": "What are the steps from staff answers to product and finance planning?",
+            "pin": "After finance signs a team's definitions, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign a company-wide agreement with the in-app feature?",
+            "pin": "If product funds the in-app feature, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the BI assistant free for a year, or do nothing?",
+            "pin": "What are you comparing us against: the BI vendor, or your cloud provider's assistant?"
+          },
+          "metrics": {
+            "open": "Which number on wrong answers must hold before you back the in-app feature?",
+            "pin": "How much do you need to cut wrong answers, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the BI licence bill has not moved?",
+            "pin": "What happens if you do nothing and every team keeps its BI seats?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Data Officer",
+            "setup": "Next month the CFO weighs a three-year credit commitment against renewing nine hundred BI seats.",
+            "partial": "Finance wants the BI seats reduced in the same decision.",
+            "verbatim": "The CFO signs three years if BI seats drop by half at renewal and credits stay inside the data budget."
+          },
+          "metrics": {
+            "speaker": "Chief Data Officer",
+            "setup": "The board tracks net revenue retention, data spend per employee and audit findings.",
+            "partial": "Retention comes each quarter. Audit findings come once a year.",
+            "verbatim": "Retention above one hundred and ten percent, data spend per employee flat as headcount grows, and a clean SOC 2, within three years."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Three years of AI answering on customer data will be scored on access control before price.",
+            "partial": "Control means no answer crossing tenants and no data leaving the warehouse, every year.",
+            "verbatim": "One cross-tenant answer ends the contract. Clean quarterly access reviews keep it."
+          },
+          "champion": {
+            "speaker": "Head of Data Platform",
+            "setup": "Analysts in finance, customer success and product each decide whether the AI is trusted.",
+            "partial": "I will present it and back it. They want proof their queues shrank, not just moved.",
+            "verbatim": "A month of ticket counts for all three teams, before and after, on one page. I take that to the CDO."
+          },
+          "identify_pain": {
+            "speaker": "Chief Customer Officer",
+            "setup": "Our last self-service push gave everyone dashboards, and the tickets kept coming.",
+            "partial": "Nobody could ask a dashboard a new question, so they asked an analyst.",
+            "verbatim": "If the AI cannot answer new questions from the warehouse, it becomes another dashboard and we pay twice."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would sign the three-year credit commitment?",
+            "pin": "With BI seats reduced, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on data spend per employee, and by when?",
+            "pin": "How will you measure it, if audit findings come once a year?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of AI answers on access control?",
+            "pin": "What would rule us out on data leaving the warehouse?"
+          },
+          "champion": {
+            "open": "How would you make the case to analysts in finance, customer success and product without me there?",
+            "pin": "How would you present it, with proof their queues shrank?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if the tickets kept coming after this push too?",
+            "pin": "What happens if you do nothing and nobody can ask a new question?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Models change fast, and every change to the model behind answers needs a fresh access review.",
+            "partial": "A new model means retesting tenant access. We cannot do that every month.",
+            "verbatim": "Model changes on a quarterly schedule with a one-week access retest, and credits per answer down a third by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on access reviews would you need for three years?",
+            "pin": "How will you measure it, if a new model means retesting tenant access?"
+          }
+        }
+      }
+    }
+  }
+}

@@ -67,6 +67,8 @@ import playVaLawCoding from '../../../curriculum/scenarios/vertical_agents__law_
 import playVaBankingCustomer from '../../../curriculum/scenarios/vertical_agents__banking_fsi__customer_agents.json';
 import playVaHealthcareCustomer from '../../../curriculum/scenarios/vertical_agents__healthcare__customer_agents.json';
 import playVaInsuranceCustomer from '../../../curriculum/scenarios/vertical_agents__insurance__customer_agents.json';
+import playDataSoftwareGoverned from '../../../curriculum/scenarios/data_context__software_tech__governed_data_ai.json';
+import playDataConsumerRetrieval from '../../../curriculum/scenarios/data_context__consumer_brands__vector_retrieval.json';
 import seatFoundationmodelsInsuranceOpenai from '../../../curriculum/seat_deals/foundation_models__insurance__openai.json';
 import seatFoundationmodelsInsuranceAnthropic from '../../../curriculum/seat_deals/foundation_models__insurance__anthropic.json';
 import seatFoundationmodelsInsuranceGoogle from '../../../curriculum/seat_deals/foundation_models__insurance__google.json';
@@ -210,6 +212,8 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/vertical_agents__banking_fsi__customer_agents.json', data: playVaBankingCustomer },
   { file: 'scenarios/vertical_agents__healthcare__customer_agents.json', data: playVaHealthcareCustomer },
   { file: 'scenarios/vertical_agents__insurance__customer_agents.json', data: playVaInsuranceCustomer },
+  { file: 'scenarios/data_context__software_tech__governed_data_ai.json', data: playDataSoftwareGoverned },
+  { file: 'scenarios/data_context__consumer_brands__vector_retrieval.json', data: playDataConsumerRetrieval },
   { file: 'seat_deals/foundation_models__insurance__openai.json', data: seatFoundationmodelsInsuranceOpenai },
   { file: 'seat_deals/foundation_models__insurance__anthropic.json', data: seatFoundationmodelsInsuranceAnthropic },
   { file: 'seat_deals/foundation_models__insurance__google.json', data: seatFoundationmodelsInsuranceGoogle },

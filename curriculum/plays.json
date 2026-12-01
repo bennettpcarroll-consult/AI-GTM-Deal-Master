@@ -510,10 +510,12 @@
         "saas"
       ],
       "industries": {
-        "law_firms": "none"
+        "law_firms": "none",
+        "software_tech": "none"
       },
       "verify": [
-        "pricing"
+        "pricing",
+        "industries"
       ]
     },
     "sierra": {
@@ -527,8 +529,12 @@
         "saas"
       ],
       "industries": {
-        "law_firms": "none"
-      }
+        "law_firms": "none",
+        "software_tech": "none"
+      },
+      "verify": [
+        "industries"
+      ]
     },
     "harvey": {
       "plays": [
