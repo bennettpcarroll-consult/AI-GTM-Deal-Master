@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { allPaths } from '../../src/lib/paths';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS } from '../../src/lib/curriculum/schema';
-import { chooseMove, currentBeat, postureFor, roomDone, setUpRoom, type MoveKind } from '../../src/lib/deal-room';
+import { carryFrom, chooseMove, currentBeat, postureFor, roomDone, setUpRoom, whoIsNext, type MoveKind } from '../../src/lib/deal-room';
 
 /**
  * Engagement gates from QA round 4 (2026-12-01, docs/qa/2026-12-01-round-4.md). Themes T15 to T21: text load,
@@ -90,5 +90,101 @@ describe('teaches the right lesson', () => {
       const answer = lesson.quiz[0]!.options[lesson.quiz[0]!.answer]!.toLowerCase();
       for (const card of lesson.cards) expect(card.body.toLowerCase().includes(answer), `${id}: "${answer}"`).toBe(false);
     }
+  });
+});
+
+describe('T18 no more tells: the strong move is not the one that repeats the buyer', () => {
+  // One sweep over every drill on every path and pillar, playing the strong move each time.
+  const stop = new Set('the a an and or of to in on for with is are be we you your our i it that this what how will would can do does which who when if at by from as so not'.split(' '));
+  const words = (text: string) => new Set(text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((word) => word.length > 2 && !stop.has(word)));
+  let beats = 0;
+  let echoWins = 0;
+  let drills = 0;
+  let repeatedStems = 0;
+  const echoes: { text: string; evidence: boolean }[] = [];
+  for (const path of paths) for (const tier of TIERS) for (const drillIndex of [0, 1, 2]) {
+    const { rc, state } = setUpRoom(curriculum, { ...path, tier, mode: 'drill', drillIndex });
+    let rs = state;
+    const stems = new Map<string, number>();
+    for (let step = 0; step < 60 && !roomDone(rs); step += 1) {
+      const beat = currentBeat(rc, rs)!;
+      const last = [...rs.sim.turns].reverse().find((turn) => turn.speaker === 'buyer');
+      const elite = beat.moves.findIndex((move) => move.kind === 'elite');
+      if (last && beat.moves.length >= 3) {
+        const heard = words(last.content);
+        const scores = beat.moves.map((move) => [...words(move.text)].filter((word) => heard.has(word)).length);
+        const top = Math.max(...scores);
+        if (scores[elite] === top && scores.filter((score) => score === top).length === 1) echoWins += 1;
+        beats += 1;
+      }
+      beat.moves.forEach((move, index) => {
+        if (move.kind === 'elite') return;
+        const stem = move.text.toLowerCase().split(/\s+/).slice(0, 3).join(' ');
+        stems.set(stem, (stems.get(stem) ?? 0) + 1);
+        if (move.base && move.base !== move.text && index !== elite) {
+          echoes.push({ text: move.text, evidence: Boolean(chooseMove(rc, rs, index).outcome.evidence) });
+        }
+      });
+      rs = chooseMove(rc, rs, Math.max(0, elite)).state;
+    }
+    drills += 1;
+    if ([...stems.values()].some((count) => count > 1)) repeatedStems += 1;
+  }
+
+  it('lets word overlap with the buyer pick the strong move on at most half the beats (was 67% in round 4)', () => {
+    expect(echoWins / beats).toBeLessThanOrEqual(0.5);
+  });
+  it('never opens two wrong moves in one drill the same way (ratchet: 4 of 948 drills)', () => {
+    expect(drills).toBeGreaterThan(900);
+    expect(repeatedStems).toBeLessThanOrEqual(4);
+  });
+  it('plays the buyer back on wrong moves, and a wrong move that echoes never earns proof', () => {
+    expect(echoes.length).toBeGreaterThan(500);
+    expect(echoes.filter((echo) => echo.evidence)).toEqual([]);
+  });
+  it('says the buyer back in plain grammar: no capital mid-line opener, no half of a colon', () => {
+    const bad = echoes.filter(({ text }) => /^(So|Right,|Understood,|Got it:) (The|This|That|Neither|Nobody|None|Every|Each|Some|Our|We|My|With|If|When)\b/.test(text) || /^(So|Right,|Understood,|Got it:) [^.?]*:/.test(text));
+    expect(bad).toEqual([]);
+  });
+});
+
+describe('selection 4: the next meeting remembers', () => {
+  it('opens drills 2 and 3 on the last drill\'s verified proof, with anyone it left cold Guarded, on every path and pillar', () => {
+    let carriedCold = 0;
+    for (const path of paths) for (const tier of TIERS) {
+      const drillIds = curriculum.rubrics[tier].drills.map((drill) => drill.id);
+      for (const drillIndex of [1, 2]) {
+        // The previous drill, played with one early miss so someone leaves it cold.
+        const last = play({ ...path, tier, mode: 'drill', drillIndex: drillIndex - 1 }, (step) => (step === 1 ? 'weak' : 'elite'));
+        const session = { tier, mode: 'drill', drillId: drillIds[drillIndex - 1]!, transcript: last.sim.turns, ...(last.cold?.length ? { cold: last.cold } : {}) };
+        const carry = carryFrom([session], tier, drillIds, drillIndex);
+        const at = `${path.clusterId}/${path.verticalId}/${path.seatId ?? '-'} pillar ${tier} drill ${drillIndex + 1}`;
+        expect(carry?.quote, at).toBeDefined();
+        expect(last.sim.turns.some((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim' && turn.content.startsWith(carry!.quote!.content)), at).toBe(true);
+        expect(carry!.quote!.content.split(/\s+/).length, at).toBeLessThanOrEqual(35);
+        const { state } = setUpRoom(curriculum, { ...path, tier, mode: 'drill', drillIndex, carry: carry! });
+        for (const role of state.cold ?? []) {
+          carriedCold += 1;
+          expect(['guarded', 'checking_out', 'gone'], `${at} ${role}`).toContain(postureFor(state, role));
+        }
+      }
+    }
+    expect(carriedCold).toBeGreaterThan(100);
+  });
+  it('carries nothing into the first drill or a boss room', () => {
+    const drillIds = curriculum.rubrics[1].drills.map((drill) => drill.id);
+    expect(carryFrom([], 1, drillIds, 0)).toBeUndefined();
+    const { state } = setUpRoom(curriculum, { ...paths[0]!, tier: 1, mode: 'boss', drillIndex: 0, carry: { cold: ['CFO'] } });
+    expect(state.cold ?? []).toEqual([]);
+  });
+  it('ends drills 1 and 2 on who is waiting next, someone who really speaks in that meeting', () => {
+    for (const path of paths) for (const tier of TIERS) for (const drillIndex of [0, 1]) {
+      const next = whoIsNext(curriculum, { ...path, tier, mode: 'drill', drillIndex });
+      const at = `${path.clusterId}/${path.verticalId}/${path.seatId ?? '-'} pillar ${tier} drill ${drillIndex + 1}`;
+      expect(next, at).not.toBeNull();
+      const room = play({ ...path, tier, mode: 'drill', drillIndex: drillIndex + 1 }, () => 'elite');
+      expect(room.sim.turns.some((turn) => turn.speaker === 'buyer' && turn.speakerRole === next!.role), `${at} ${next!.role}`).toBe(true);
+    }
+    expect(whoIsNext(curriculum, { ...paths[0]!, tier: 1, mode: 'drill', drillIndex: 2 })).toBeNull();
   });
 });

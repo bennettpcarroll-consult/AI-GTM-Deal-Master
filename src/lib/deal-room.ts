@@ -21,6 +21,8 @@ export const INTERRUPT_DRILL = 1;
 export interface Move {
   kind: MoveKind;
   text: string;
+  /** A wrong move that plays the buyer's fact back first (echo swap): its line as written. It keeps the skill's reply and lesson. */
+  base?: string;
 }
 
 export interface CastMember {
@@ -378,10 +380,127 @@ function beatInPlay(rc: RoomContext, rs: RoomState): Beat | null {
         ];
   }
   const id = `${rs.cursor}-${kind}-${item.skillId}`;
+  if (kind === 'open' || kind === 'pin') moves = echoSwap(rc, moves, lastBuyerLine(rs.sim), id);
   return { id, kind, skillId: item.skillId, signal: item.kind === 'signal' ? item.signal : null, moves: shuffle(moves, `${id}:${rs.attempts}`, rc.attempt) };
 }
 
 const clamp = (value: number) => Math.max(0, Math.min(100, value));
+
+// ---------------------------------------------------------------------------
+// Echo swap (QA round 4, selection 1). The strong move on an open or pin beat picks up the buyer's own words, so the
+// option that repeated the buyer most was the best move 67% of the time and a drill could pass unread. One wrong move
+// now plays the buyer's fact back first, then makes its own mistake. Its words, reply and lesson stay the skill's own.
+// ---------------------------------------------------------------------------
+
+const ECHO_LEADS = ['So {f}.', 'Got it: {f}.', 'Understood, {f}.', 'Right, {f}.'];
+const PRONOUNS: [RegExp, string][] = [
+  [/\bI am\b/g, 'you are'],
+  [/\bI was\b/g, 'you were'],
+  [/\bI'm\b/g, "you're"],
+  [/\bI've\b/g, "you've"],
+  [/\bwe're\b/gi, "you're"],
+  [/\bwe've\b/gi, "you've"],
+  [/\bI\b/g, 'you'],
+  [/\bwe\b/gi, 'you'],
+  [/\bours\b/gi, 'yours'],
+  [/\bour\b/gi, 'your'],
+  [/\bmy\b/gi, 'your'],
+  [/\bus\b/gi, 'you'],
+  [/\bme\b/gi, 'you']
+];
+const wordCount = (text: string) => text.trim().split(/\s+/).length;
+
+/** Plain statements in a buyer line that can be said back: whole sentences, and the first clause of a long one. */
+function statements(line: string): string[] {
+  const out: string[] = [];
+  // A clause that opens on "if", "now that" or "because" is not a statement, so it cannot be said back alone.
+  const whole = (text: string) => !/^(if|when|whenever|once|now that|because|although|though|as|while|unless|before|after|since|until|whether|so that|with|without|for|in|on|at|by|during|despite|given|from|over|under)\b/i.test(text);
+  for (const sentence of splitSentences(line)) {
+    // A colon, semicolon or dash splits a thought in two, so half of it said back misleads.
+    if (!sentence.endsWith('.') || /\byou\b|\byour\b|["“”:;—–]/i.test(sentence)) continue;
+    const body = sentence.slice(0, -1);
+    if (!whole(body)) continue;
+    if (wordCount(body) >= 3 && wordCount(body) <= 16) out.push(body);
+    // The first clause of a long statement, so a short strong move still has a short wrong move beside it.
+    for (const clause of [body.split(/, /)[0]!, body.split(/ (?:and|but|so|because|which) /)[0]!]) {
+      const trimmed = clause.replace(/,$/, '');
+      if (trimmed !== body && whole(trimmed) && wordCount(trimmed) >= 3 && wordCount(trimmed) <= 12 && !out.includes(trimmed)) out.push(trimmed);
+    }
+  }
+  return out;
+}
+
+/** A buyer statement said back from the seller's side ("We score on cost" becomes "you score on cost"). `plain` holds words that lower. */
+export function restate(statement: string, plain: Set<string> = new Set()): string {
+  let said = statement;
+  for (const [pattern, swap] of PRONOUNS) said = said.replace(pattern, swap);
+  // Lower the first word only when the deal writes it in lower case ("Legal" lowers; "AWS" and "Anthropic" stay).
+  const [first = '', ...rest] = said.split(' ');
+  const lower = /^[A-Z][a-z]+$/.test(first) && plain.has(first.toLowerCase());
+  return [lower ? first.toLowerCase() : first, ...rest].join(' ');
+}
+
+// Openers that are never names, whatever the deal happens to write.
+const COMMON = 'a an the it its this that these those there here neither nobody none nothing no not every everyone each most all both some half one two three four five last next today our we my legal finance security procurement'.split(' ');
+const PLAIN = new WeakMap<object, Set<string>>();
+/** Words the deal writes in lower case. Only these lower when they open a statement said back; names and products keep their capital. */
+function plainWords(rc: RoomContext): Set<string> {
+  const cached = PLAIN.get(rc.vertical);
+  if (cached) return cached;
+  const text = JSON.stringify(rc.vertical) + JSON.stringify(rc.seat ?? {}) + JSON.stringify(rc.curriculum.skills);
+  const words = new Set([...COMMON, ...[...text.matchAll(/\b([a-z][a-z-]+)\b/g)].map((match) => match[1]!)]);
+  PLAIN.set(rc.vertical, words);
+  return words;
+}
+
+const STOP = new Set('the and for with are you your our we that this what how will would can does which who when from not have has was were they them their its'.split(' '));
+const contentWords = (text: string) => new Set(text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((word) => word.length > 2 && !STOP.has(word)));
+
+/** How many options are shorter than this one: 0 is the shortest. */
+const lengthRank = (moves: Move[], text: string) => moves.filter((move) => move.text !== text && move.text.length < text.length).length;
+
+function echoSwap(rc: RoomContext, moves: Move[], buyerLine: string, id: string): Move[] {
+  if (rc.arc || rc.mode !== 'drill') return moves;
+  const elite = moves.find((move) => move.kind === 'elite');
+  if (!elite) return moves;
+  // Say back just enough of the buyer: the shortest statement that repeats as many of the buyer's words as the strong
+  // move does, so repeating the buyer stops pointing at the answer without making the wrong move long.
+  const buyerWords = contentWords(buyerLine);
+  const echoOf = (text: string) => [...contentWords(text)].filter((word) => buyerWords.has(word)).length;
+  const need = echoOf(elite.text);
+  const plain = plainWords(rc);
+  const facts = statements(buyerLine)
+    .map((statement) => ({ statement, echo: echoOf(statement) }))
+    .sort((a, b) => Number(b.echo >= need) - Number(a.echo >= need) || (a.echo >= need ? a.statement.length - b.statement.length : b.echo - a.echo))
+    .map(({ statement }) => restate(statement, plain));
+  if (facts.length === 0) return moves;
+  const seed = hash(`${id}:${buyerLine}`);
+  const said = (move: Move, fact: string, lead: string): Move | null => {
+    // A distractor that already opens on "So" or "Okay, so" takes a lead that does not stutter into it.
+    const opener = /^(so|okay, so|great, so|right|got it|understood)\b/i.test(move.text) ? 'Got it: {f}.' : lead;
+    const text = `${opener.replace('{f}', fact)} ${move.text}`;
+    return wordCount(text) > 35 ? null : { ...move, text, base: move.text };
+  };
+  // Every way to echo: one wrong move, the other, or both (each with its own statement and lead).
+  const [first, second] = seed % 2 === 0 ? (['weak', 'trap'] as const) : (['trap', 'weak'] as const);
+  const leadA = ECHO_LEADS[seed % ECHO_LEADS.length]!;
+  const leadB = ECHO_LEADS[(seed + 1) % ECHO_LEADS.length]!;
+  const options: Move[][] = [];
+  for (const fact of facts) {
+    const one = moves.map((move) => (move.kind === first ? (said(move, fact, leadA) ?? move) : move));
+    const other = moves.map((move) => (move.kind === second ? (said(move, fact, leadA) ?? move) : move));
+    options.push(one, other);
+    const fact2 = facts.find((candidate) => candidate !== fact);
+    if (fact2) options.push(moves.map((move) => (move.kind === first ? (said(move, fact, leadA) ?? move) : move.kind === second ? (said(move, fact2, leadB) ?? move) : move)));
+  }
+  // Form never gives the answer away: every option stays within 2x of the others, and an echo that would push the strong
+  // move down the length ranks is kept on half the beats, so no length rule (shortest, middle, longest) becomes the new tell.
+  const before = lengthRank(moves, elite.text);
+  const fits = options.filter((set) => set.some((move) => move.base) && withinTwice(set) && (lengthRank(set, elite.text) >= before || seed % 2 === 0));
+  return fits[0] ?? moves;
+}
+
+const withinTwice = (moves: Move[]) => Math.max(...moves.map((move) => move.text.length)) <= 2 * Math.min(...moves.map((move) => move.text.length));
 
 /** Progress in beats: a rep is one beat, a signal or a consumption number is two (open, then pin). */
 export function roomProgress(rs: RoomState): { value: number; max: number } {
@@ -437,7 +556,15 @@ function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: M
   const reactionRole = [...before.turns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole;
   const planned = rs.plan[rs.cursor];
   // Only the beat's own target can be revealed, so a question never draws an answer to a different one.
-  const focus = beat.kind === 'objection' || beat.kind === 'rep' || !planned ? {} : planned.kind === 'signal' ? { signal: planned.signal } : { skill: planned.skillId };
+  // A wrong move never draws buyer proof, even when it plays the buyer's own words back (echo swap).
+  const focus =
+    move.kind !== 'elite' && beat.kind !== 'objection' && beat.kind !== 'rep'
+      ? { skill: '' }
+      : beat.kind === 'objection' || beat.kind === 'rep' || !planned
+        ? {}
+        : planned.kind === 'signal'
+          ? { signal: planned.signal }
+          : { skill: planned.skillId };
   const sim = sendLearnerMessage(rc.sim, before, move.text, { reaction, focus, ...(reactionRole ? { reactionRole } : {}) });
 
   const effect = rules.effects[move.kind];
@@ -603,6 +730,68 @@ export interface RoomInput {
   heardObjections?: string[];
   /** Earlier attempts at this meeting. A retry turns every beat's option order, so it tests the skill, not memory. */
   attempt?: number;
+  /** What the last drill on this pillar left behind (QA round 4, selection 4: the next meeting remembers). */
+  carry?: Carry;
+}
+
+/** The last meeting's proof and the people it left cold. Drills 2 and 3 open on it. */
+export interface Carry {
+  /** A verified buyer line from the previous drill, said by `speakerRole`. Shown, never graded again. */
+  quote?: { content: string; speakerRole: string };
+  /** People who ended the previous drill cooled. They open this one Guarded until a strong move wins them back. */
+  cold?: string[];
+}
+
+const NUMBERISH = /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand|million|percent)\b/i;
+
+/**
+ * What the previous drill of this pillar left behind: its newest session's verified buyer line (one with a number
+ * first, cut to its first sentence when long) and the people it left cold. None before drill 2.
+ */
+export function carryFrom(
+  sessions: { tier: number; mode: string; drillId: string | null; transcript: { speaker: string; speakerRole: string; reveal?: string; content: string }[]; cold?: string[] }[],
+  tier: number,
+  drillIds: string[],
+  drillIndex: number
+): Carry | undefined {
+  const previous = drillIds[drillIndex - 1];
+  if (!previous) return undefined;
+  const last = [...sessions].reverse().find((session) => session.tier === tier && session.mode === 'drill' && session.drillId === previous);
+  if (!last) return undefined;
+  const proof = last.transcript.filter((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim');
+  const turn = proof.find((candidate) => NUMBERISH.test(candidate.content)) ?? proof[0];
+  const content = turn && wordCount(turn.content) > 24 ? (splitSentences(turn.content)[0] ?? turn.content) : turn?.content;
+  return {
+    ...(turn && content ? { quote: { content, speakerRole: turn.speakerRole } } : {}),
+    ...(last.cold?.length ? { cold: last.cold } : {})
+  };
+}
+
+/** Who speaks in a room played well: the people a learner meets in it, in order. */
+function speakers(rc: RoomContext, state: RoomState): string[] {
+  let rs = state;
+  for (let step = 0; step < 60 && !roomDone(rs); step += 1) {
+    const beat = currentBeat(rc, rs);
+    if (!beat) break;
+    rs = chooseMove(rc, rs, Math.max(0, beat.moves.findIndex((move) => move.kind === 'elite'))).state;
+  }
+  return [...new Set(rs.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))];
+}
+
+/**
+ * The one line a drill's debrief ends on: who is waiting in the next meeting. A new face "joins"; otherwise the person
+ * who opens it "is waiting". Nothing after the third drill, where the pillar recap comes next.
+ */
+export function whoIsNext(curriculum: Curriculum, input: RoomInput): { role: string; joins: boolean } | null {
+  if (input.mode !== 'drill' || input.drillIndex >= 2) return null;
+  const current = setUpRoom(curriculum, { ...input, attempt: 0, carry: undefined });
+  const next = setUpRoom(curriculum, { ...input, drillIndex: input.drillIndex + 1, attempt: 0, carry: undefined });
+  const here = speakers(current.rc, current.state);
+  const there = speakers(next.rc, next.state);
+  const fresh = there.find((role) => !here.includes(role));
+  if (fresh) return { role: fresh, joins: true };
+  const opener = there[0];
+  return opener ? { role: opener, joins: false } : null;
 }
 
 const OBJECTION_STOP = new Set(['about', 'already', 'another', 'there', 'these', 'their', 'which', 'would', 'where', 'while', 'every', 'could', 'should']);
@@ -670,10 +859,15 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
     ...(seat ? { seat } : {}),
     ...(input.attempt ? { attempt: input.attempt } : {})
   };
-  if (arcScene) return { payload, rc, state: startArcRoom(rc, arcScene, input.mode) };
+  // A person the last drill left cold opens this one Guarded (QA round 4, selection 4).
+  const carried = (state: RoomState): RoomState => {
+    const cold = input.mode === 'drill' ? (input.carry?.cold ?? []).filter((role) => rc.roles.includes(role) || Object.values(rc.arc?.cast ?? {}).some((member) => member.role === role)) : [];
+    return cold.length ? { ...state, cold } : state;
+  };
+  if (arcScene) return { payload, rc, state: carried(startArcRoom(rc, arcScene, input.mode)) };
   // The first beat's buyer line opens the meeting, so the generic simulator opener is dropped.
   const opened = startSimulation(sim, { mode: input.mode, targetSignals: payload.target_signals });
-  const state = startRoom(rc, { ...opened, turns: [] }, plan);
+  const state = carried(startRoom(rc, { ...opened, turns: [] }, plan));
   return { payload, rc, state };
 }
 
