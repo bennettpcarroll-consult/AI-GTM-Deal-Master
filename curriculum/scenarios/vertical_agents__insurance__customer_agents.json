@@ -1,0 +1,404 @@
+{
+  "id": "vertical_agents__insurance__customer_agents",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "insurance",
+  "situation": "A health insurer's authorisation line takes 9,000 calls a day from members and clinics asking whether a test or procedure is covered, and members wait two days for routine answers. A customer agent would answer and approve routine authorisations against the plan's written rules, if it never denies a request and sends anything outside the rules to a nurse reviewer.",
+  "workload": "health insurance authorisation calls resolved by a customer agent",
+  "consumption_profile": {
+    "unit": "resolutions",
+    "current_volume": "9,000 authorisation calls a day",
+    "growth": "about 12 percent a year as the insurer adds employer groups",
+    "seasonality": "calls jump a third in January when plan years reset",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Medical Authorisations",
+        "partial": "Thousands of calls a day, and January is always the worst. The call reports have the exact count.",
+        "verbatim": "Nine thousand authorisation calls a day, up twelve percent a year. January adds a third when plan years reset."
+      },
+      "ramp": {
+        "speaker": "Chief Operating Officer",
+        "partial": "I will not commit resolutions for clinic calls before the medical director has reviewed how the agent applies the rules.",
+        "verbatim": "Commit member calls in year one, about a third of volume, and add clinic calls on demand once the medical director signs off."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "customer_agents"
+    ],
+    "pricing": "outcome",
+    "deploy": "saas",
+    "anchors": [
+      "a-colombian-insurer-wonderful"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Operating Officer",
+        "kpis": [
+          "Cost per authorisation",
+          "Regulatory turnaround times met"
+        ],
+        "primary_fear": "We pay for the agent and nurse reviewers are still buried in routine calls."
+      },
+      {
+        "role": "Head of Medical Authorisations",
+        "kpis": [
+          "Authorisations answered same day",
+          "Nurse hours on routine requests"
+        ],
+        "primary_fear": "The agent approves something outside the rules and my nurses spend weeks unwinding it."
+      },
+      {
+        "role": "Medical Director",
+        "kpis": [
+          "Inappropriate approvals",
+          "Appeals overturned"
+        ],
+        "primary_fear": "The agent tells a member no and we face a complaint about a denial no clinician made."
+      },
+      {
+        "role": "Head of Provider Relations",
+        "kpis": [
+          "Clinic satisfaction scores",
+          "Clinic calls per authorisation"
+        ],
+        "primary_fear": "Clinics get conflicting answers from the agent and the nurses and stop trusting us."
+      }
+    ],
+    "veto_holder": {
+      "role": "Medical Director",
+      "reason": "No agent answers an authorisation unless it approves only what the written coverage rules allow, never denies or delays a request itself, and passes everything else to a nurse reviewer the same day."
+    },
+    "signature_objections": [
+      "Coverage rules have exceptions everywhere. How can a machine know when a routine request is not routine?",
+      "If the agent approves something the plan does not cover, we pay for it, not you.",
+      "Our clinics already submit requests online. Why would they call an agent?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Members wait two days for routine answers, and the regulator measures us on turnaround.",
+        "partial": "Faster matters only if approvals stay inside the rules. A wrong approval costs more than a slow one.",
+        "verbatim": "Routine authorisations answered on the call, nine in ten same-day overall, and inappropriate approvals no higher than today."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Nurse reviewers and the call vendor that triages for them sit in my operations budget.",
+        "partial": "The vendor line is mine to redirect. If the agent needs more than that line, the CFO decides.",
+        "verbatim": "Inside the seven million call vendor contract, I sign. More than that goes to the CFO with next year's medical cost plan."
+      },
+      "decision_criteria": {
+        "speaker": "Medical Director",
+        "setup": "Before speed, I check how the agent decides a request is routine.",
+        "partial": "Applying only the written rules is pass or fail. After that, no denials from the agent, ever, and a clear trail.",
+        "verbatim": "One approval the written rules do not allow rules you out. Then no agent denials, then a trail per call, then cost."
+      },
+      "decision_process": {
+        "speaker": "Head of Medical Authorisations",
+        "setup": "If the agent clears member calls cleanly in a pilot, I want clinic calls approved before January.",
+        "partial": "The medical director signs off the rules first. Then compliance, then procurement.",
+        "verbatim": "Medical director, then compliance, then procurement. Five weeks, live before plan years reset."
+      },
+      "paper_process": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Any vendor that speaks for the insurer on coverage needs a delegated services review, pilot included.",
+        "partial": "Security can begin now. Delegation also needs the regulator notified before production.",
+        "verbatim": "Seven weeks for the delegation review and the regulator notice. Start both with the pilot and clinic calls go live in January."
+      },
+      "identify_pain": {
+        "speaker": "Head of Medical Authorisations",
+        "setup": "Nurse reviewers spend most of their day on routine requests the rules already answer.",
+        "partial": "Seven in ten requests are routine. The hard ones wait behind them.",
+        "verbatim": "Seventy percent routine, two days to answer, and hard cases waiting five. Each nurse hour on routine work costs us sixty dollars."
+      },
+      "champion": {
+        "speaker": "Head of Medical Authorisations",
+        "setup": "The COO will approve this. My nurse leads will ask whether the agent knows where the rules stop.",
+        "partial": "I want it. What I cannot show yet is the agent handing over every request outside the rules.",
+        "verbatim": "Twenty thousand calls where every out-of-rule request reached a nurse and no approval was wrong. Then I take it to the COO."
+      },
+      "competition": {
+        "speaker": "Chief Operating Officer",
+        "setup": "The call vendor has offered to add more triage staff for January at a lower rate.",
+        "partial": "More staff is the default. A rules engine on our own portal is the other option.",
+        "verbatim": "The vendor's January staffing is the benchmark. You beat it on same-day answers and on wrong approvals."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on turnaround does the regulator need, and by when?",
+        "pin": "How will you measure it, if approvals must stay inside the rules?"
+      },
+      "economic_buyer": {
+        "open": "Who has the budget for nurse reviewers and the call vendor?",
+        "pin": "Beyond the vendor line, which budget would this come from?"
+      },
+      "decision_criteria": {
+        "open": "How would you score how the agent decides a request is routine?",
+        "pin": "What would rule us out on the written rules?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot on member calls, what are the steps before January?",
+        "pin": "Once the medical director signs off the rules, who else needs to approve it?"
+      },
+      "paper_process": {
+        "open": "Can security start the delegated services review in parallel?",
+        "pin": "How long will the review take with the regulator notified?"
+      },
+      "identify_pain": {
+        "open": "What does nurse time on routine requests cost you?",
+        "pin": "What happens if you do nothing and hard requests wait behind routine ones?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to your nurse leads?",
+        "pin": "What would you need to take this to the COO with your nurse leads behind it?"
+      },
+      "competition": {
+        "open": "What is your alternative, more triage staff, or do nothing?",
+        "pin": "What are you comparing us against: the vendor, or a rules engine on your portal?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about our authorisation line?",
+        "strong": "I read you added three large employer groups this year. How is the authorisation line handling the extra members?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through a routine authorisation call today, step by step."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue is nurses buried in routine requests, not the vendor's rate.",
+        "strong": "So the real cost is nurses buried in routine requests, not the vendor's rate. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Insurers usually find most authorisation calls are routine, yet nurses answer them. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, a routine answer takes two days. After, it is given on the call, and anything outside the rules goes to a nurse."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with member calls on the most common tests, and add clinics later. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does each nurse hour on routine requests cost you?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the COO with your nurse leads on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Provider Relations",
+            "setup": "Authorisations talk about nurse hours. I talk about clinics that postpone procedures because our answer is late.",
+            "partial": "They do. A late answer means the clinic reschedules, and the member blames us.",
+            "verbatim": "Clinics postponed four thousand procedures last year waiting for us. Two of our largest hospital groups raised it in contract talks."
+          },
+          "metrics": {
+            "speaker": "Head of Provider Relations",
+            "setup": "If postponed procedures are the real cost, the network committee will want a number to track.",
+            "partial": "We report clinic satisfaction twice a year. Nobody links it to authorisation speed.",
+            "verbatim": "Postponed procedures caused by us down three quarters next year, and clinic satisfaction above eighty."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Provider Relations",
+            "setup": "The agent comes out of operations, but the gain lands in my network contracts. Two budgets move at once.",
+            "partial": "Operations pays for resolutions. The network only gains if hospital groups renew on better terms.",
+            "verbatim": "Operations funds the agent. The CFO approves using the network savings in rate talks once postponements fall."
+          },
+          "decision_criteria": {
+            "speaker": "Medical Director",
+            "setup": "Each of us scores this differently: me on correct approvals, authorisations on nurse hours, provider relations on clinics.",
+            "partial": "Correct approvals are my floor. Above them, nurse hours and clinic speed pull different ways.",
+            "verbatim": "Appeals break the tie. Between two vendors that stay inside the rules, the one whose answers draw fewer appeals in the pilot wins."
+          },
+          "competition": {
+            "speaker": "Head of Medical Authorisations",
+            "setup": "Some of my nurse leads want to publish the coverage rules online and keep nurses on the phones.",
+            "partial": "Published rules help clinics. Members still call to be sure.",
+            "verbatim": "We would compare you against published rules plus our nurses on the phones. Nobody has counted how many calls a published rule prevents."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when clinics postpone procedures?",
+            "pin": "How much time does each late answer cost the member?"
+          },
+          "metrics": {
+            "open": "Which number on postponed procedures would the network committee need to see move?",
+            "pin": "How will you measure it, if nobody links clinic satisfaction to authorisation speed?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when the gain lands in network contracts?",
+            "pin": "If operations pays for resolutions, which budget does this come from as hospital groups renew?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on nurse hours and clinics?",
+            "pin": "How do you compare nurse hours against clinic speed, once approvals are correct?"
+          },
+          "competition": {
+            "open": "Would you do it in-house by publishing the rules?",
+            "pin": "What are you comparing us against, if members still call to be sure?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Medical Director",
+            "setup": "Some here say we can add nurses for January and look at agents next year.",
+            "partial": "Waiting means another January of two-day answers, and the regulator's new turnaround rule starts in March.",
+            "verbatim": "From March the regulator wants routine authorisations answered within one business day. We miss that today on four in ten."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to add nurses and wait a year?",
+            "pin": "What happens if you do nothing before the turnaround rule starts?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The pilot answered medical authorisations. Pharmacy authorisations involve another regulator, so the delegation review reopens.",
+            "partial": "We can reopen it now. Security also wants each pharmacy answer stored in our own case system.",
+            "verbatim": "Six weeks on pharmacy, case storage in our system first. Start now and pharmacy calls move before the spring formulary change."
+          },
+          "decision_process": {
+            "speaker": "Head of Medical Authorisations",
+            "setup": "Medical authorisations are moving. Now pharmacy and out-of-network referrals want the agent too.",
+            "partial": "Pharmacy needs its own rule sign-off from the medical director and compliance, and referrals need theirs. Nobody has agreed which goes first.",
+            "verbatim": "Medical director, then compliance, then the service head signs. About four weeks each, pharmacy first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Pharmacy and referrals on resolutions turns this into a company-wide agreement, beyond the pilot.",
+            "partial": "Medical came from my budget. Pharmacy benefits and the network team fund their own.",
+            "verbatim": "Each team funds its own resolutions. The CFO signs the company-wide agreement, and I set the order."
+          },
+          "competition": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Now that it works, our pharmacy benefit manager has offered to take pharmacy calls into its own service.",
+            "partial": "That is free in the contract, but it answers for the manager, not for us. The call vendor also wants it.",
+            "verbatim": "The benefit manager's free service, and the call vendor. You win only on correct answers and on member complaints."
+          },
+          "metrics": {
+            "speaker": "Medical Director",
+            "setup": "I will back pharmacy only if appeals stayed flat as the agent's share of medical calls grew.",
+            "partial": "Medical answers got faster. Pharmacy cares about drug interactions more than speed.",
+            "verbatim": "Appeals flat, and every interaction question passed to a pharmacist, while the agent's share doubles in two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The agent answers most routine calls, yet the call vendor bill is down only twelve percent.",
+            "partial": "The vendor contract pays for triage seats, not calls handled.",
+            "verbatim": "We fund forty triage seats while the agent answers what twenty-five of them used to. Finance wants that gap gone."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Can security reopen the delegation review in parallel?",
+            "pin": "How long will security take before each pharmacy answer is stored?"
+          },
+          "decision_process": {
+            "open": "What are the steps from medical authorisations to pharmacy and referrals?",
+            "pin": "After the medical director, who else signs off for pharmacy and referrals?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for pharmacy and referrals on resolutions?",
+            "pin": "If pharmacy benefits and the network team fund their own, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you give pharmacy calls to the benefit manager, or do nothing?",
+            "pin": "What are you comparing us against: the benefit manager, or the call vendor?"
+          },
+          "metrics": {
+            "open": "Which number on appeals must hold before you back pharmacy?",
+            "pin": "How much do you need to improve on interaction questions, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the vendor bill is down only twelve percent?",
+            "pin": "What happens if you do nothing and the vendor contract still pays for triage seats?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The CFO sees three years of resolutions at the planning review, next to the vendor's renewal.",
+            "partial": "Finance wants the triage seats cut in the same plan.",
+            "verbatim": "The CFO signs three years if triage seats fall to January cover, agreed in the same plan."
+          },
+          "metrics": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The board tracks medical cost, turnaround compliance and member complaints.",
+            "partial": "Turnaround is reported monthly. Medical cost comes from the actuaries each quarter.",
+            "verbatim": "Turnaround met on every authorisation type, member complaints down a third, and no rise in medical cost, within three years."
+          },
+          "decision_criteria": {
+            "speaker": "Medical Director",
+            "setup": "Three years of an agent speaking on coverage will be scored on correct answers before price.",
+            "partial": "Correct means only approvals the rules allow, no denials from the agent, and every call traceable, every year.",
+            "verbatim": "An approval outside the rules found in audit ends the contract. Clean quarterly audits keep it."
+          },
+          "champion": {
+            "speaker": "Head of Medical Authorisations",
+            "setup": "Nurse leads for medical, pharmacy and referrals each decide whether the agent is trusted.",
+            "partial": "I will present it and back it. They want proof their nurses spend more time on hard cases.",
+            "verbatim": "A month of nurse hours across all three services, routine against hard cases before and after. I take that to the COO."
+          },
+          "identify_pain": {
+            "speaker": "Head of Provider Relations",
+            "setup": "The clinic portal we launched still sends half its requests to phone follow-up.",
+            "partial": "Nobody gave the portal authority to approve, so clinics call anyway.",
+            "verbatim": "If the agent cannot approve routine requests itself, clinics keep calling and we pay twice."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would sign at the planning review?",
+            "pin": "With triage seats cut, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on turnaround, and by when?",
+            "pin": "How will you measure it, if medical cost comes from the actuaries each quarter?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of the agent on correct answers?",
+            "pin": "What would rule us out on traceable calls?"
+          },
+          "champion": {
+            "open": "How would you make the case to nurse leads for medical, pharmacy and referrals without me there?",
+            "pin": "How would you present it, with proof of more time on hard cases?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if half of requests still go to phone follow-up?",
+            "pin": "What happens if you do nothing and clinics call anyway?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Medical Director",
+            "setup": "Coverage rules change every plan year, and the agent's model will change too.",
+            "partial": "Each change means retesting the agent against the rules. We cannot do that every quarter.",
+            "verbatim": "Rule changes loaded and retested within a week of each plan year, and cost per authorisation down a fifth by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What has to improve on coverage rule changes, and by when?",
+            "pin": "How will you measure it, if each change means retesting the agent?"
+          }
+        }
+      }
+    }
+  }
+}

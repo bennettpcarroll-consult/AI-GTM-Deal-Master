@@ -1,0 +1,406 @@
+{
+  "id": "vertical_agents__healthcare__customer_agents",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "healthcare",
+  "situation": "A health plan that runs its own clinics answers 40,000 member calls a day for appointments, prescription renewals and test results, and a third of callers hang up before reaching anyone. A customer agent would book, move and confirm appointments by phone and chat, if it never gives medical advice and sends anyone reporting urgent symptoms straight to a nurse.",
+  "workload": "member appointment and service calls resolved by a customer agent",
+  "consumption_profile": {
+    "unit": "resolutions",
+    "current_volume": "40,000 calls a day",
+    "growth": "about 10 percent a year as membership ages",
+    "seasonality": "calls rise by half every winter with flu season",
+    "reveals": {
+      "forecast": {
+        "speaker": "Director of Member Services",
+        "partial": "Tens of thousands of calls a day, and every winter is worse. Our telephony reports have the exact count.",
+        "verbatim": "Forty thousand calls a day, up ten percent a year as members age. Winter adds half again."
+      },
+      "ramp": {
+        "speaker": "Chief Operating Officer",
+        "partial": "I will not commit resolutions for prescriptions before the medical team has listened to the agent's calls.",
+        "verbatim": "Commit appointment calls in year one, about half the volume, and add prescriptions on demand once the medical team signs off."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "customer_agents"
+    ],
+    "pricing": "outcome",
+    "deploy": "saas",
+    "anchors": [
+      "maccabi-wonderful",
+      "emergencias-wonderful",
+      "a-european-dental-group-wonderful"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Operating Officer",
+        "kpis": [
+          "Cost per member served",
+          "Clinic slots left empty"
+        ],
+        "primary_fear": "We pay for the agent and clinics still run with empty slots."
+      },
+      {
+        "role": "Director of Member Services",
+        "kpis": [
+          "Calls abandoned before answer",
+          "Member satisfaction"
+        ],
+        "primary_fear": "Older members get stuck with the agent and complain to the regulator about access."
+      },
+      {
+        "role": "Chief Medical Officer",
+        "kpis": [
+          "Patient safety incidents",
+          "Urgent cases seen on time"
+        ],
+        "primary_fear": "The agent books a routine slot for someone reporting chest pain."
+      },
+      {
+        "role": "Chief Information Officer",
+        "kpis": [
+          "Systems integrated without new risk",
+          "Health record access audits"
+        ],
+        "primary_fear": "The agent gets broad access to health records just to book appointments."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Medical Officer",
+      "reason": "No agent speaks to members unless it gives no medical advice, routes anyone reporting urgent symptoms to a nurse within a minute, and reads only the scheduling and prescription records it needs."
+    },
+    "signature_objections": [
+      "Our members are older. Will they really book with a machine instead of waiting for a person?",
+      "If the agent books a routine slot for someone with urgent symptoms, the harm is ours, not yours.",
+      "Our patient app already books appointments. Why add a voice agent?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Operating Officer",
+        "setup": "A third of callers hang up, and our clinics still have empty slots every morning.",
+        "partial": "Answering faster helps only if those slots fill. Empty slots are the real waste.",
+        "verbatim": "Abandoned calls under five percent and empty morning slots halved within a year."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Member services staff and the overflow call centre sit in my operations budget.",
+        "partial": "Moving overflow spend to resolutions is mine to decide. New money goes to the board's finance committee.",
+        "verbatim": "Inside the nine million overflow contract, I sign. Anything above goes to the finance committee next quarter."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Medical Officer",
+        "setup": "Before cost, I check what the agent does when a member mentions a symptom.",
+        "partial": "Routing urgent symptoms to a nurse is pass or fail. After that, the agent never gives advice, and every call is reviewable.",
+        "verbatim": "One urgent case booked as routine rules you out. Then no advice, then reviewable calls, then cost per call."
+      },
+      "decision_process": {
+        "speaker": "Director of Member Services",
+        "setup": "If the agent books appointments well in a pilot, I want prescriptions approved before winter.",
+        "partial": "The medical team reviews call recordings first. Then the CIO on record access, then procurement.",
+        "verbatim": "Medical review, then the CIO, then procurement. Five weeks, live before flu season."
+      },
+      "paper_process": {
+        "speaker": "Chief Information Officer",
+        "setup": "Any vendor reading health records goes through our privacy impact assessment, pilot included.",
+        "partial": "Security can start now. Production also needs the privacy officer's sign-off on which records the agent reads.",
+        "verbatim": "Six weeks for the privacy assessment and security review. Start both with the pilot and prescriptions go live before flu season."
+      },
+      "identify_pain": {
+        "speaker": "Director of Member Services",
+        "setup": "A third of callers hang up before anyone answers, and many call back three times.",
+        "partial": "Each callback ties up a line. Older members just give up and walk into the clinic.",
+        "verbatim": "Thirty-four percent abandoned, three calls per booking on average, and walk-ins that cost the clinics twice a booked visit."
+      },
+      "champion": {
+        "speaker": "Director of Member Services",
+        "setup": "The COO will approve this. My supervisors will ask whether older members can use it.",
+        "partial": "I want it. What I cannot show yet is members over seventy booking with the agent without help.",
+        "verbatim": "Five thousand bookings by members over seventy, with satisfaction at our people's level. Then I take it to the COO."
+      },
+      "competition": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Our telephony vendor has offered an IVR upgrade with speech recognition.",
+        "partial": "It is cheaper, but it routes calls rather than resolving them. Hiring more call handlers for winter is the other option.",
+        "verbatim": "The IVR upgrade is the benchmark. You beat it on bookings completed, not calls routed, and on abandoned calls."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on empty slots does the plan need, and by when?",
+        "pin": "How will you measure it, if answering faster only helps when slots fill?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for the overflow call centre's budget?",
+        "pin": "With new money, which budget would this come from at the board?"
+      },
+      "decision_criteria": {
+        "open": "How would you score what the agent does when a member mentions a symptom?",
+        "pin": "What would rule us out on routing urgent symptoms?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot on appointments, what are the steps before winter?",
+        "pin": "Once the medical team reviews recordings, who else signs off?"
+      },
+      "paper_process": {
+        "open": "What does security need for the privacy impact assessment?",
+        "pin": "How long will security review take on the records the agent reads?"
+      },
+      "identify_pain": {
+        "open": "What does a third of callers hanging up cost you?",
+        "pin": "What happens if you do nothing and older members walk into the clinic?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to your supervisors?",
+        "pin": "What would you need to take this to the COO with members over seventy behind it?"
+      },
+      "competition": {
+        "open": "What is your alternative, the IVR upgrade, or do nothing?",
+        "pin": "What are you comparing us against: the IVR, or hiring more call handlers?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about our member services?",
+        "strong": "I read your membership passed two million and the average age is rising. How are the phones coping?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through an appointment call today, step by step."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue is empty clinic slots, not call costs.",
+        "strong": "So the real cost is empty clinic slots, not call costs. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Health plans with ageing members usually lose more to empty slots than to call costs. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, a third of callers give up. After, every call answered, the slot booked, and urgent symptoms sent to a nurse."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with moving and confirming appointments, and leave prescriptions until your medical team signs. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does each empty morning slot cost the clinics?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the COO with your supervisors on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Member services talks about waits. I talk about clinic slots that sit empty while members cannot get through.",
+            "partial": "They do. Cancellations never reach the booking line in time to refill the slot.",
+            "verbatim": "Eight percent of slots go empty each day. Across our clinics that is about twelve million a year in doctor time unused."
+          },
+          "metrics": {
+            "speaker": "Chief Operating Officer",
+            "setup": "If empty slots are the real cost, the board will want a utilisation number to track.",
+            "partial": "We report clinic utilisation monthly. Nobody ties it to the phones.",
+            "verbatim": "Clinic utilisation from ninety-two to ninety-seven percent next year, with every cancellation offered to a waiting member within an hour."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The agent comes out of member services, but the gain lands in the clinics' budget. Two budgets move at once.",
+            "partial": "Member services pays for resolutions. The clinics only gain if slots fill.",
+            "verbatim": "Member services funds the agent. The finance committee approves moving clinic overtime money once utilisation rises."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Medical Officer",
+            "setup": "Each of us scores this differently: me on safety, member services on waits, the clinics on utilisation.",
+            "partial": "Safety is my floor. Above it, shorter waits and fuller clinics want different things.",
+            "verbatim": "Complaints about access break the tie. Between two vendors that route symptoms safely, the one with fewer access complaints wins."
+          },
+          "competition": {
+            "speaker": "Director of Member Services",
+            "setup": "Some of my supervisors want to text members a booking link and keep people on the phones.",
+            "partial": "Links work for younger members. Older members still call.",
+            "verbatim": "We would compare you against links plus our people for older members. Nobody has counted how many older members click a link."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when slots sit empty?",
+            "pin": "How much does it cost when cancellations never reach the booking line?"
+          },
+          "metrics": {
+            "open": "Which number on utilisation would the board need to see move?",
+            "pin": "How will you measure it, if nobody ties utilisation to the phones?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when the gain lands in the clinics' budget?",
+            "pin": "If member services pays, which budget does this come from as slots fill?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on waits and utilisation?",
+            "pin": "How do you compare shorter waits against fuller clinics, once safety is met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house with a booking link?",
+            "pin": "What are you comparing us against, if older members still call?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Medical Officer",
+            "setup": "Some here say we can wait a year and see how the patient app grows.",
+            "partial": "Waiting means another winter where members with symptoms wait on hold, and the regulator's access standard tightens in July.",
+            "verbatim": "From July the regulator requires urgent requests answered within thirty minutes. Today a member with symptoms can wait two hours for a callback."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait a year for the patient app?",
+            "pin": "What happens if you do nothing before the access standard tightens?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Information Officer",
+            "setup": "The pilot booked appointments. Prescription renewals read medication records, so the privacy assessment reopens.",
+            "partial": "We can reopen it now. Security also wants each record the agent reads logged in our own audit system.",
+            "verbatim": "Five weeks on prescriptions, audit logging in our system first. Start now and renewals move before winter."
+          },
+          "decision_process": {
+            "speaker": "Director of Member Services",
+            "setup": "Appointments are moving. Now prescriptions and test results want the agent too.",
+            "partial": "Each service goes back to the medical team, then the CIO. Nobody has set the order.",
+            "verbatim": "Medical review, then the CIO, then the service's clinical lead signs. About four weeks each, prescriptions first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Three member services on resolutions is a plan-wide agreement, not the booking pilot.",
+            "partial": "Bookings came from my budget. Pharmacy funds prescriptions, and the labs fund results.",
+            "verbatim": "Each service funds its own resolutions. The finance committee signs the plan-wide agreement, and I set the order."
+          },
+          "competition": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Now that it works, the overflow centre has cut its rate by a fifth to keep prescriptions.",
+            "partial": "The cut is real. Our health record vendor has also launched a patient chatbot.",
+            "verbatim": "The overflow centre at a fifth off, and the record vendor's chatbot. You win only on resolutions and safety."
+          },
+          "metrics": {
+            "speaker": "Chief Medical Officer",
+            "setup": "I will back prescriptions only if every urgent symptom kept reaching a nurse as bookings grew.",
+            "partial": "Bookings got faster. Prescriptions care about medication questions more than speed.",
+            "verbatim": "Every urgent symptom with a nurse within a minute, and every medication question passed to a pharmacist, while volume doubles in two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The agent books most appointments, but the overflow centre invoice is down only a tenth.",
+            "partial": "The overflow contract pays for staffed hours, not calls handled.",
+            "verbatim": "Staffed hours cost one point four million a quarter for calls that no longer come. Finance wants hours tied to volume at renewal."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "What does security need to reopen the privacy assessment?",
+            "pin": "How long will security take before each record read is logged?"
+          },
+          "decision_process": {
+            "open": "What are the steps from appointments to prescriptions and test results?",
+            "pin": "Once the medical team reviews, who else signs off for each service?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign a plan-wide agreement for three services?",
+            "pin": "If pharmacy and the labs fund their own, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would you take the overflow centre at a fifth off, or do nothing?",
+            "pin": "What are you comparing us against: the overflow centre, or your record vendor's chatbot?"
+          },
+          "metrics": {
+            "open": "Which number on urgent symptoms must hold before you back prescriptions?",
+            "pin": "How much do you need to improve on medication questions, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the overflow invoice is down only a tenth?",
+            "pin": "What happens if you do nothing and the overflow contract keeps staffed hours?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The finance committee reviews three years of resolutions next month, beside the overflow renewal.",
+            "partial": "The committee wants the overflow contract ended in the same paper.",
+            "verbatim": "The committee approves three years if overflow staffing drops to winter cover only, written into the same paper."
+          },
+          "metrics": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The board tracks utilisation, access complaints and the regulator's access standard.",
+            "partial": "Utilisation comes monthly. The access standard is audited once a year.",
+            "verbatim": "Utilisation above ninety-seven percent in every clinic and a clean access audit each year, within three years."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Medical Officer",
+            "setup": "Three years of an agent speaking to members will be scored on safety before price.",
+            "partial": "Safety means every urgent symptom routed to a nurse and every call reviewable, every year.",
+            "verbatim": "One urgent case missed by the agent ends the contract. Quarterly call audits keep it."
+          },
+          "champion": {
+            "speaker": "Director of Member Services",
+            "setup": "Supervisors for appointments, prescriptions and results each decide whether the agent is trusted.",
+            "partial": "I will present it and back it. They want proof their teams get fewer repeat callers.",
+            "verbatim": "A month of repeat-call rates across all three services, before and after on one page. I take that to the COO."
+          },
+          "identify_pain": {
+            "speaker": "Director of Member Services",
+            "setup": "Our online booking launched two years ago and older members still phone for everything.",
+            "partial": "Nobody made the phones easier, so older members never moved.",
+            "verbatim": "If the agent cannot serve members over seventy by voice, we pay for it and still staff the phones."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would sign for three years of resolutions next month?",
+            "pin": "With the overflow contract ended, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on utilisation, and by when?",
+            "pin": "How will you measure it, if the access standard is audited once a year?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of the agent on safety?",
+            "pin": "What would rule us out on reviewable calls?"
+          },
+          "champion": {
+            "open": "How would you make the case to supervisors for appointments, prescriptions and results without me there?",
+            "pin": "How would you present it, with proof of fewer repeat callers?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if older members still phone for everything?",
+            "pin": "What happens if you do nothing and the phones never get easier?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Medical Officer",
+            "setup": "Models change, and the medical team must re-review every change to how the agent handles symptoms.",
+            "partial": "A new model means re-reviewing the symptom routing. We cannot do that every quarter.",
+            "verbatim": "Symptom routing retested on every model change in under ten days, and cost per booking down a fifth by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on symptom handling would you need for a three-year deal?",
+            "pin": "How will you measure it, if every new model means re-reviewing routing?"
+          }
+        }
+      }
+    }
+  }
+}

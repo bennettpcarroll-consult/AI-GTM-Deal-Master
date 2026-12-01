@@ -3570,6 +3570,312 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "vertical_agents__banking_fsi__customer_agents": {
+      "1": {
+        "speaker": "Team Leader, Collections",
+        "line": "Some customers in arrears have hardship agreements that only show on the old account screen. The agent reads the new screen. It will call them anyway.",
+        "catch": "It will call them anyway.",
+        "moves": {
+          "elite": "That is the risk that matters. Where do hardship agreements live today, and could we block calls to those customers until the agent can read them?",
+          "weak": "The agent checks the account before every call, so it should see the hardship status.",
+          "trap": "Our agent already runs collections at Banco Caja Social. Shall I send you that story?"
+        },
+        "replies": {
+          "elite": "About six thousand accounts. Block them, and I clear them in batches.",
+          "weak": "Should see it is how a customer in hardship gets chased.",
+          "trap": "Another bank's story does not know our hardship cases."
+        },
+        "heard": {
+          "elite": "They asked where hardship lives.",
+          "weak": "Should see it. A guess.",
+          "trap": "Someone else's bank, not ours."
+        },
+        "why": "Let the team leader who knows the hardship cases fence them off before the agent calls anyone.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Information Security",
+        "line": "Your pilot only answered questions. Blocking a card means the agent acts on accounts. I have not seen how it authenticates the caller first.",
+        "catch": "I have not seen how it authenticates the caller first.",
+        "moves": {
+          "elite": "Fair. Which authentication steps would you require before the agent acts, and who on your side can switch actions off?",
+          "weak": "The agent uses the same checks as your people, so authentication should not be an issue.",
+          "trap": "Could we let it block cards on the pilot's checks now and add stronger authentication after January?"
+        },
+        "replies": {
+          "elite": "One-time passcode before any action. My team holds the switch. Write that down.",
+          "weak": "Should not be an issue is not a control.",
+          "trap": "Stronger checks after January. That is a finding, not a plan."
+        },
+        "heard": {
+          "elite": "They let us set the checks and the switch.",
+          "weak": "Same checks. No detail.",
+          "trap": "Act now, secure later. No."
+        },
+        "why": "Let the security owner set authentication and who can switch actions off before the agent touches accounts.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Finance Director, Operations",
+        "line": "Resolutions came in thirty percent over plan in January. Collections went well. Nobody said every partial payment plan would count as a resolution.",
+        "catch": "Nobody said every partial payment plan would count as a resolution.",
+        "moves": {
+          "elite": "Let's find the cause. Were the extra resolutions plans customers later kept, or plans that broke within a month?",
+          "weak": "January is always heavy, and resolutions settle back to plan by spring.",
+          "trap": "We can credit January once. Shall we raise the February budget to cover the extra plans?"
+        },
+        "replies": {
+          "elite": "A third broke within a month. Those should not have billed.",
+          "weak": "Settle back is not a number I can file.",
+          "trap": "Raising the budget is how this repeats."
+        },
+        "heard": {
+          "elite": "They went after the cause first.",
+          "weak": "It settles. Trust me.",
+          "trap": "Credit it, then spend more. No."
+        },
+        "why": "Find what drove the overrun before you defend the bill or ask for more budget.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Risk Officer",
+        "line": "The board likes the savings, and complaints fell this year for the first time in three years. If the agent agrees payment plans customers cannot afford, who sees it first?",
+        "catch": "If the agent agrees payment plans customers cannot afford, who sees it first?",
+        "moves": {
+          "elite": "The right test. What affordability check would you need before any plan, and which of your teams should review the plans weekly?",
+          "weak": "The agent follows your affordability rules, so unaffordable plans are very unlikely.",
+          "trap": "Plans like that are rare with our agent. Could we agree the review process after go-live?"
+        },
+        "replies": {
+          "elite": "Income and spending check first, and collections reviews weekly. That is the plan.",
+          "weak": "Very unlikely is not something I report to the board.",
+          "trap": "After go-live is too late for the customer."
+        },
+        "heard": {
+          "elite": "They let us set the check and the review.",
+          "weak": "Very unlikely. Not a plan.",
+          "trap": "Trust the agent, review later."
+        },
+        "why": "Let the risk owner set the affordability check and the review before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__healthcare__customer_agents": {
+      "1": {
+        "speaker": "Clinic Manager, Cardiology",
+        "line": "Some cardiology follow-ups must happen within a week of a hospital discharge. They look like routine bookings on our system. The agent will book them a month out.",
+        "catch": "The agent will book them a month out.",
+        "moves": {
+          "elite": "That is the risk that matters. How do we tell a post-discharge follow-up from a routine one, and could those go to your team first?",
+          "weak": "The agent always offers the earliest slot, so follow-ups should land in time.",
+          "trap": "Our agent books 1,400 appointments a day at Maccabi. Shall I send you that story?"
+        },
+        "replies": {
+          "elite": "A discharge flag on the referral. Route those to us until it reads it.",
+          "weak": "Should land in time is how a patient is readmitted.",
+          "trap": "Another plan's story does not know our discharges."
+        },
+        "heard": {
+          "elite": "They asked how to spot a follow-up.",
+          "weak": "Earliest slot. A guess.",
+          "trap": "Someone else's clinics, not ours."
+        },
+        "why": "Let the clinic that knows the urgent follow-ups route them before the agent books anything.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Chief Privacy Officer",
+        "line": "Your pilot only booked appointments. Prescription renewals mean the agent reads medication lists. I have not seen what else in the record it can open.",
+        "catch": "I have not seen what else in the record it can open.",
+        "moves": {
+          "elite": "Fair. Which fields would you let it read for a renewal, and who on your side approves any change to that list?",
+          "weak": "The agent only looks at what it needs, so the rest of the record should stay untouched.",
+          "trap": "Could we start renewals on the pilot's access now and narrow the fields after winter?"
+        },
+        "replies": {
+          "elite": "Medication name, dose and last renewal date. My office approves changes. Write that down.",
+          "weak": "Should stay untouched is not a privacy control.",
+          "trap": "Narrow it after winter. That is a breach report, not a plan."
+        },
+        "heard": {
+          "elite": "They let us set the fields.",
+          "weak": "Only what it needs. No detail.",
+          "trap": "Open now, narrow later. No."
+        },
+        "why": "Let the privacy owner set which fields the agent reads before it touches medication records.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Finance Director, Member Services",
+        "line": "Resolutions ran a quarter over plan in December. Winter went smoothly. Nobody said a moved appointment would bill as a new resolution.",
+        "catch": "Nobody said a moved appointment would bill as a new resolution.",
+        "moves": {
+          "elite": "Let's find the cause. Were the extra resolutions members moving appointments, or the agent rebooking after cancellations?",
+          "weak": "Winter is always heavy, and resolutions come back to plan by spring.",
+          "trap": "We can credit December once. Shall we raise the January budget for winter?"
+        },
+        "replies": {
+          "elite": "Clinic cancellations. Those should not bill us twice.",
+          "weak": "Back to plan is not a forecast I can file.",
+          "trap": "Raising the budget is how this repeats."
+        },
+        "heard": {
+          "elite": "They went after the cause first.",
+          "weak": "It comes back. Trust me.",
+          "trap": "Credit it, then spend more. No."
+        },
+        "why": "Find what drove the overrun before you defend the bill or ask for more budget.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Nursing Officer",
+        "line": "The board likes the numbers, and the clinics have never been fuller during a winter season. If a member calls back confused about a medication, who notices the pattern?",
+        "catch": "If a member calls back confused about a medication, who notices the pattern?",
+        "moves": {
+          "elite": "The right question. What pattern should trigger a nurse call, and who on your side should see those flags each day?",
+          "weak": "The agent passes medication questions to a pharmacist, so confusion is very unlikely to go unnoticed.",
+          "trap": "Patterns like that are rare with our agent. Could we design the alerts after go-live?"
+        },
+        "replies": {
+          "elite": "Two calls on one medication in a week. My nurses see the list daily. That is the plan.",
+          "weak": "Very unlikely is not a nursing standard.",
+          "trap": "After go-live is too late for that member."
+        },
+        "heard": {
+          "elite": "They let us set the trigger and who sees it.",
+          "weak": "Very unlikely. Not a plan.",
+          "trap": "Trust the agent, alert later."
+        },
+        "why": "Let the nursing lead set the pattern that triggers a call before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "vertical_agents__insurance__customer_agents": {
+      "1": {
+        "speaker": "Senior Nurse Reviewer",
+        "line": "Some requests look routine, but the member already hit an annual limit last month. Our limits sit in a separate system. The agent will approve them anyway.",
+        "catch": "The agent will approve them anyway.",
+        "moves": {
+          "elite": "That is the risk that matters. Where do annual limits live today, and could we send any member near a limit to your nurses first?",
+          "weak": "The agent checks the coverage rules on each request, so limits should be caught.",
+          "trap": "Our agent already handles authorisation calls for an insurer in Colombia. Shall I send you that story?"
+        },
+        "replies": {
+          "elite": "Limits are in the benefits system. Route anyone within ten percent of a limit to us.",
+          "weak": "Should be caught is how we pay for something twice.",
+          "trap": "Another insurer's story does not know our limits."
+        },
+        "heard": {
+          "elite": "They asked where limits live.",
+          "weak": "Should be caught. A guess.",
+          "trap": "Someone else's plan, not ours."
+        },
+        "why": "Let the nurse who knows where limits hide route those members before the agent approves anything.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Compliance",
+        "line": "Your pilot only answered members. Clinic calls mean the agent speaks for us on coverage to providers. I have not seen how it records why each request was approved.",
+        "catch": "I have not seen how it records why each request was approved.",
+        "moves": {
+          "elite": "Fair. What would you need recorded for each approval, and who on your side checks a sample each week?",
+          "weak": "Every call is logged on our side, so the reasons should be easy to pull later.",
+          "trap": "Could we open clinic calls on the pilot's logging now and add approval reasons after January?"
+        },
+        "replies": {
+          "elite": "The rule it applied and the request details. My team samples weekly. Write that down.",
+          "weak": "Easy to pull later is not an audit trail.",
+          "trap": "Reasons after January. That is a finding, not a plan."
+        },
+        "heard": {
+          "elite": "They let us set the record and the check.",
+          "weak": "Logged on their side. No detail.",
+          "trap": "Go live, record later. No."
+        },
+        "why": "Let the compliance owner set what each approval records before the agent speaks to clinics.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Finance Director, Health Operations",
+        "line": "Resolutions came in a third over plan in January. Members were happy. Nobody said a call about two procedures would bill as two resolutions.",
+        "catch": "Nobody said a call about two procedures would bill as two resolutions.",
+        "moves": {
+          "elite": "Let's find the cause. How many calls carried two requests, and were those clinics batching requests or members asking twice?",
+          "weak": "January is always heavy, and resolutions settle back to plan by spring.",
+          "trap": "We can credit January once. Shall we raise February's budget to cover the peak?"
+        },
+        "replies": {
+          "elite": "Clinics batching. A quarter of their calls carried two or more.",
+          "weak": "Settle back is not a number I can file.",
+          "trap": "Raising the budget is how this repeats."
+        },
+        "heard": {
+          "elite": "They went after the cause first.",
+          "weak": "It settles. Trust me.",
+          "trap": "Credit it, then spend more. No."
+        },
+        "why": "Find what drove the overrun before you defend the bill or ask for more budget.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Actuary",
+        "line": "The board likes the turnaround, and appeals are the lowest we have recorded in five years. If approvals creep up a little each month, who sees it before medical cost does?",
+        "catch": "If approvals creep up a little each month, who sees it before medical cost does?",
+        "moves": {
+          "elite": "The right test. What approval rate by request type should trigger a review, and who on your side should get that report monthly?",
+          "weak": "The agent only approves what the rules allow, so a creep in approvals is very unlikely.",
+          "trap": "Drift like that is rare with our agent. Could we set up the reporting after the first year?"
+        },
+        "replies": {
+          "elite": "Two points above last year's rate by type. My team gets it monthly. That is the plan.",
+          "weak": "Very unlikely is not something I can price.",
+          "trap": "After a year, medical cost has already told us."
+        },
+        "heard": {
+          "elite": "They let us set the trigger and the report.",
+          "weak": "Very unlikely. Not a plan.",
+          "trap": "Trust the agent, report later."
+        },
+        "why": "Let the actuary set the drift trigger and the report before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }
