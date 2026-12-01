@@ -26,10 +26,11 @@
     "plays": [
       "agent_integration"
     ],
-    "pricing": "subscription",
+    "pricing": "reserved",
     "deploy": "cloud",
     "anchors": [
-      "rush-mulesoft"
+      "rush-agent-fabric",
+      "alcon-mulesoft"
     ]
   },
   "deal": {
@@ -206,7 +207,7 @@
           "economic_buyer": {
             "speaker": "VP Patient Access",
             "setup": "Digital pays for the layer, but staffing and visit revenue land in my numbers. Two budgets move.",
-            "partial": "Digital buys the subscription. Patient access only wins if agents can reach the schedule.",
+            "partial": "Digital buys the credit commitment. Patient access only wins if agents can reach the schedule.",
             "verbatim": "Digital funds the layer. The CFO approves moving temporary January staffing into digital once abandonment falls."
           },
           "decision_criteria": {
@@ -233,7 +234,7 @@
           },
           "economic_buyer": {
             "open": "Who would approve it, when staffing and visit revenue land in your numbers?",
-            "pin": "If digital buys the subscription, which budget does this come from?"
+            "pin": "When agents reach the schedule, which budget will this come from in patient access?"
           },
           "decision_criteria": {
             "open": "Which criterion breaks the tie on reuse and wait time?",

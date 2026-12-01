@@ -38,6 +38,11 @@ export const fieldSignalSchema = z
     /** Skills whose drills this proof sharpens. Drives the tier 1 and tier 3 matches. */
     skills: z.array(z.string()).default([]),
     customer: z.string().min(1),
+    /**
+     * The customer is a software company selling into this industry (a legal-tech vendor on a law-firm card), not a
+     * buyer in it. Such a card shows the job is real but is not proof that the industry itself buys (fit audit round 3).
+     */
+    vendor_customer: z.boolean().optional(),
     vendor: z.string().min(1),
     /** The concrete outcome, 12 words at most. */
     headline: z.string().min(1),

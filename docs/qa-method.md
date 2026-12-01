@@ -50,6 +50,8 @@ Every theme that recurs, or that both reviewers found, becomes a deterministic c
 | `T8 onboarding truth` | Onboarding promising a person, company or industry the deal does not deliver (veto holder, Harvey x Healthcare) | `qa-themes.test.ts` (industries and veto holder) |
 | `T9 dialogue` | Replies that do not answer the exact last line | `dialogue.test.ts` (existing) |
 | `T11 product fit` | A company playing an account it does not sell to, or sold with a pricing model or deployment it does not offer (Factory on a fraud-alert BPO deal) | `product-fit.test.ts` (plays, anchors, lexicon, ratchet in `fit-ratchet.json`); see `docs/product-fit.md` |
+| `T12 proof per cell` | A company offered in an industry where it has no cited win of its own (Factory in insurance), or where the only proof is a software vendor selling into the industry (a legal-tech vendor counted as a law firm) | `product-fit.test.ts`: unbacked cells must be 0 (hide the industry in `plays.json`), vendor-only (`vendor_customer`) cells on the `adjacent` ratchet |
+| `T13 room matches the tab` | The rival tagged "In this deal" on Competition never named in the room | `qa-themes.test.ts`: every company path, every pillar, opens the Competition beat with the seat's `room_line`, which names its rival |
 | `T10 state` | Progress bleeding across paths, refresh losing a turn | `company-path.test.ts`, `store.test.ts` |
 
 A new theme gets a new code, a row here, a block in `qa-themes.test.ts` (or its own file if large) and a line in the briefs' theme list.
@@ -65,6 +67,14 @@ Each ledger ends with a short table per reviewer: rows filed, accepted (fixed, g
 ## 4A. Desk audits (product fit)
 
 Some rounds are research, not play. Round 2 (2026-11-30, product fit) has reviewers check what each company really sells, how it charges, where it runs and which named customer wins prove it, per industry, from primary sources. Briefs live in the project files under `qa/round-2-fit/` with the matrix from `pnpm fit:audit --md`; the slices split by layer (A: Vertical Agents, Harness, Data; B: Foundation Models, Compute and pricing for every company) with six companies both review blind. Triage is the same loop: open every cited page, then fold verified facts into `curriculum/plays.json`, verified wins into `curriculum/field_signals.json`, and real accounts into play scenarios, and lower `fit-ratchet.json`. After the rebuild, a play round asks five yes-or-no questions per path: would this company's seller run this deal, is the signer the product's real buyer, is the price unit how it bills, does the field signal prove the account above it, is the rival one it really meets.
+
+**Desk audit rules learned in round 3 (2026-12-01, fit matrix):**
+
+- Send each reviewer the current account premise per cell, not only the grade. Both reviewers graded a pre-rebuild appendix, so a third of their mismatches were already fixed.
+- A proof row counts only if the page names the customer and the company's product. A launch quote ("will use Agent Fabric") is proof of intent, marked as such in the headline; a story credited to a sibling product (Agentforce for MuleSoft, Vibes for Agent Fabric) is not proof.
+- Tag a customer that is a software vendor selling into the industry `vendor_customer`. It proves the job, not that the industry buys.
+- Pages that render client-side (Palantir's investor site) and partner PDFs often cannot be opened. Find the customer's own release instead, or leave the claim out.
+- Every spec field a reviewer corrects is confirmed on the company's own pricing or deployment page before `plays.json` changes, and `verify` stays empty.
 
 ## 5. Next round
 

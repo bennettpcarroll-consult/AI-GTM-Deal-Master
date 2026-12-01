@@ -26,12 +26,9 @@
     "plays": [
       "agent_integration"
     ],
-    "pricing": "subscription",
+    "pricing": "reserved",
     "deploy": "cloud",
-    "anchors": [
-      "liberty-mulesoft",
-      "axa-luxembourg-mulesoft"
-    ]
+    "anchors": []
   },
   "deal": {
     "buying_committee": [
@@ -207,7 +204,7 @@
           "economic_buyer": {
             "speaker": "Claims Director",
             "setup": "The platform comes from operations, but the savings land in my claims budget. Two budgets move.",
-            "partial": "Operations pays the subscription. Claims gains only if handlers stop rekeying.",
+            "partial": "Operations pays the credit commitment. Claims gains only if handlers stop rekeying.",
             "verbatim": "Operations funds the layer. The CFO approves moving temporary storm staff out of claims once rekeying falls."
           },
           "decision_criteria": {
@@ -234,7 +231,7 @@
           },
           "economic_buyer": {
             "open": "Who would approve it, when the savings land in your claims budget?",
-            "pin": "If operations pays the subscription, which budget does this come from?"
+            "pin": "If operations pays the credit commitment, which budget does this come from?"
           },
           "decision_criteria": {
             "open": "Which criterion breaks the tie on reuse and settlement time?",

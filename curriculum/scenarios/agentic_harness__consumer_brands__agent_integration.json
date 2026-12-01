@@ -26,7 +26,7 @@
     "plays": [
       "agent_integration"
     ],
-    "pricing": "subscription",
+    "pricing": "reserved",
     "deploy": "vpc",
     "anchors": [
       "wynn-las-vegas-mulesoft"
@@ -206,7 +206,7 @@
           "economic_buyer": {
             "speaker": "Chief Guest Experience Officer",
             "setup": "Technology pays for the layer, but satisfaction and staffing land in my numbers. Two budgets are involved.",
-            "partial": "Technology buys the subscription. My side only wins if agents see loyalty.",
+            "partial": "Technology buys the credit commitment. My side only wins if agents see loyalty.",
             "verbatim": "Technology funds the layer. The CFO approves moving concierge staffing budget to guest experience once requests resolve without staff."
           },
           "decision_criteria": {
@@ -233,7 +233,7 @@
           },
           "economic_buyer": {
             "open": "Who would approve it, when satisfaction and staffing land in your numbers?",
-            "pin": "If technology buys the subscription, whose budget does this come from?"
+            "pin": "Once agents see loyalty, which budget would this come from on your side?"
           },
           "decision_criteria": {
             "open": "Which criterion breaks the tie on control and satisfaction?",

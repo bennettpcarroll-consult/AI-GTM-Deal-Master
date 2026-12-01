@@ -9,6 +9,7 @@
         "tagline": "The model staff already use",
         "value": "Turn the ChatGPT your staff already use into one governed contract.",
         "rival": "anthropic",
+        "room_line": "Anthropic is pitching the same work, and our engineers already like Claude.",
         "products": [
           "ChatGPT",
           "Codex",
@@ -55,6 +56,7 @@
         "tagline": "Reliable on real work",
         "value": "Win the measured workload, bought through the cloud they already pay for.",
         "rival": "openai",
+        "room_line": "OpenAI is in this too, and half our staff already use ChatGPT at home.",
         "products": [
           "Claude"
         ],
@@ -98,6 +100,7 @@
         "tagline": "Already on the bill",
         "value": "Gemini in Workspace and Vertex: one bill, one security review.",
         "rival": "openai",
+        "room_line": "OpenAI is bidding as well, because our people already ask ChatGPT for drafts.",
         "products": [
           "Gemini",
           "Vertex"
@@ -142,6 +145,7 @@
         "tagline": "European, and yours to host",
         "value": "Sovereign models the customer hosts, proven on their own test set.",
         "rival": "openai",
+        "room_line": "OpenAI is bidding too, with its hosted models and a lower price per token.",
         "products": [
           "Mistral",
           "Le Chat"
@@ -181,6 +185,7 @@
         "tagline": "Private AI, inside the walls",
         "value": "Models and retrieval inside the estate, where the data must stay.",
         "rival": "mistral",
+        "room_line": "Mistral is bidding too, and it also offers to run inside our own walls.",
         "products": [
           "Cohere",
           "North",
@@ -251,6 +256,7 @@
         "tagline": "Burn the commit you have",
         "value": "Route AI spend into the AWS commit, with Bedrock choice and Trainium.",
         "rival": "azure",
+        "room_line": "Microsoft Azure is bidding too, because our enterprise agreement is with Microsoft.",
         "products": [
           "Bedrock",
           "Trainium",
@@ -286,6 +292,7 @@
         "tagline": "The Microsoft estate",
         "value": "OpenAI and Claude inside the Microsoft agreement they renew anyway.",
         "rival": "aws",
+        "room_line": "AWS is bidding too, and most of our engineers know it better than Azure.",
         "products": [
           "Foundry",
           "Entra",
@@ -321,6 +328,7 @@
         "tagline": "Price-performance on TPUs",
         "value": "Lower unit cost on TPUs, with data staying in BigQuery.",
         "rival": "aws",
+        "room_line": "AWS is bidding as well, since our main estate already sits there.",
         "products": [
           "TPU",
           "BigQuery",
@@ -356,6 +364,7 @@
         "tagline": "The newest GPUs, sooner",
         "value": "Newest NVIDIA capacity live in weeks, without hyperscaler overhead.",
         "rival": "aws",
+        "room_line": "AWS is bidding too, and our existing cloud commitment already sits with them.",
         "products": [
           "CoreWeave"
         ],
@@ -389,6 +398,7 @@
         "tagline": "The standard everywhere",
         "value": "CUDA and AI Enterprise keep models portable across clouds and on-prem.",
         "rival": "aws",
+        "room_line": "AWS is bidding too, with GPUs by the hour and no hardware to own.",
         "products": [
           "CUDA",
           "NIM",
@@ -430,6 +440,7 @@
         "tagline": "AI where governed data lives",
         "value": "Analysts build AI in SQL on governed data that never moves.",
         "rival": "databricks",
+        "room_line": "Databricks is bidding too, and our data scientists prefer working there.",
         "products": [
           "Cortex",
           "Snowflake"
@@ -464,6 +475,7 @@
         "tagline": "Open lakehouse for AI",
         "value": "One open platform for data, ML and agents, with an exit door.",
         "rival": "snowflake",
+        "room_line": "Snowflake is bidding too, and our analysts already live inside it.",
         "products": [
           "Unity Catalog",
           "Agent Bricks",
@@ -509,6 +521,7 @@
         "tagline": "Live operations in days",
         "value": "A live use case on their own data in days, then operations.",
         "rival": "databricks",
+        "room_line": "Databricks is bidding too, saying our own engineers could build this on it.",
         "products": [
           "Foundry",
           "AIP",
@@ -547,6 +560,7 @@
         "tagline": "Retrieval at scale",
         "value": "Fast, accurate retrieval as data grows, without running infrastructure.",
         "rival": "native_vector",
+        "room_line": "Our database vendor says its built-in vector search does this at no extra cost.",
         "products": [
           "Pinecone"
         ],
@@ -591,6 +605,7 @@
         "tagline": "Prototype to production",
         "value": "Take the framework developers already use into traced, evaluated production.",
         "rival": "in_house",
+        "room_line": "Our platform team wants to build the tracing themselves on open source.",
         "products": [
           "LangSmith",
           "LangGraph",
@@ -626,6 +641,7 @@
         "tagline": "Neutral, production-proven",
         "value": "Monitor any framework or model on open standards, at production volume.",
         "rival": "langchain",
+        "room_line": "LangChain is bidding too, since our engineers already build agents with it.",
         "products": [
           "Phoenix",
           "Arize AX"
@@ -660,6 +676,7 @@
         "tagline": "Ship on evals",
         "value": "Score every prompt and model change before customers see it.",
         "rival": "arize",
+        "room_line": "Arize is bidding too, and our machine learning team already monitors models there.",
         "products": [
           "Braintrust"
         ],
@@ -693,6 +710,7 @@
         "tagline": "Control agent sprawl",
         "value": "One registry and policy layer for every agent, over governed APIs.",
         "rival": "in_house",
+        "room_line": "Our architects say they can wire these agents together themselves, point to point.",
         "products": [
           "MuleSoft",
           "Agentforce"
@@ -741,6 +759,7 @@
         "tagline": "Delegate the backlog",
         "value": "Hand Devin the backlog and count tickets closed and months saved.",
         "rival": "copilot",
+        "room_line": "Our engineers already have GitHub Copilot, so finance asks why we need another tool.",
         "products": [
           "Devin",
           "Windsurf"
@@ -778,6 +797,7 @@
         "tagline": "Agents without lock-in",
         "value": "Droids in the tools, models and cloud security already approved.",
         "rival": "cognition",
+        "room_line": "Cognition is bidding too, and Devin already ran a trial with one of our teams.",
         "products": [
           "Droids"
         ],
@@ -814,6 +834,7 @@
         "tagline": "The outcome, run locally",
         "value": "A live customer agent in weeks, run with a local team.",
         "rival": "sierra",
+        "room_line": "Sierra is bidding too, and it only charges when the agent resolves a conversation.",
         "products": [
           "Wonderful"
         ],
@@ -850,6 +871,7 @@
         "tagline": "Pay for resolutions",
         "value": "A branded customer agent paid only for completed outcomes.",
         "rival": "wonderful",
+        "room_line": "Wonderful is bidding too, with engineers on site to build the agents for us.",
         "products": [
           "Sierra"
         ],
@@ -891,6 +913,7 @@
         "tagline": "Legal AI built with lawyers",
         "value": "Partner-grade research, drafting and review on the firm's own matters.",
         "rival": "legal_incumbents",
+        "room_line": "Our legal research provider says its own AI assistant already does this.",
         "products": [
           "Harvey",
           "Vault"

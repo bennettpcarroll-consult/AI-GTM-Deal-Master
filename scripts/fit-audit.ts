@@ -19,7 +19,7 @@ const args = process.argv.slice(2);
 
 console.log(`Playable cells ${summary.cells} (hidden ${summary.hidden})`);
 console.log(`fit ${summary.fit} · stretch ${summary.stretch} · mismatch ${summary.mismatch}`);
-console.log(`unproven ${summary.unproven} · scenarios with no case-study anchor ${summary.unanchored} · orphan scenarios ${summary.orphans.length}`);
+console.log(`unbacked ${summary.unbacked} · adjacent (vendor-only proof) ${summary.adjacent} · unproven ${summary.unproven} · scenarios with no case-study anchor ${summary.unanchored} · orphan scenarios ${summary.orphans.length}`);
 if (summary.orphans.length) console.log(`orphans: ${summary.orphans.join(', ')}`);
 console.log('');
 for (const cell of cells) {
