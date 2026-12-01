@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
+import { CompanyLogo } from '@/components/company-logo';
 import { Glyph, IconTile } from '@/components/glyph';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { LAYER_STYLE } from '@/lib/brand';
@@ -129,9 +130,7 @@ export default function StartPage() {
             const pressed = seatId === player.id;
             return (
               <button key={player.id} type="button" className="choice" aria-pressed={pressed} onClick={() => pickSeat(player.id)}>
-                <IconTile tint={layer.tint} color={layer.ink}>
-                  <span className="t-item">{player.name.slice(0, 1)}</span>
-                </IconTile>
+                <CompanyLogo id={player.id} name={player.name} tint={layer.tint} color={layer.ink} />
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="t-item">{player.name}</span>
                   <span className="t-small truncate">{player.tagline}</span>

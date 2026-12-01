@@ -1,0 +1,727 @@
+{
+  "title": "Deal Master company logo pack",
+  "icon_slot": {
+    "width": 48,
+    "height": 48,
+    "radius_px": 16,
+    "css": "h-12 w-12 rounded-panel"
+  },
+  "padding": "10%",
+  "companies": [
+    {
+      "company": "AWS",
+      "slug": "aws",
+      "app_id": "aws",
+      "category": "Compute & Cloud Infra",
+      "category_id": "compute_infra",
+      "icon_svg": "svg/aws.svg",
+      "png": {
+        "64": "png/aws-64.png",
+        "128": "png/aws-128.png",
+        "256": "png/aws-256.png"
+      },
+      "wordmark": "svg/aws-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/aws-wordmark-64.png",
+        "128": "png/aws-wordmark-128.png",
+        "256": "png/aws-wordmark-256.png"
+      },
+      "on_dark": "svg/aws-on-dark.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Amazon_Web_Services_Logo.svg",
+      "wordmark_source_url": null,
+      "source_note": "Wikimedia Commons SVG of the AWS logo in use since 2017 (Amazon Web Services). Still the current smile mark on aws.amazon.com. A 2025 file on Commons is sourced from Fandom and was not used.",
+      "notes": "The official mark is the 'aws' wordmark with the smile; there is no separate official symbol. The square icon is this lockup, padded. A white-fill version of the same official 2017 artwork is included for dark backgrounds (navy #252F3E \u2192 white; the orange smile is unchanged).",
+      "flags": [],
+      "png_on_dark": {
+        "64": "png/aws-on-dark-64.png",
+        "128": "png/aws-on-dark-128.png",
+        "256": "png/aws-on-dark-256.png"
+      },
+      "wordmark_on_dark": "svg/aws-wordmark-on-dark.svg",
+      "wordmark_png_on_dark": {
+        "64": "png/aws-wordmark-on-dark-64.png",
+        "128": "png/aws-wordmark-on-dark-128.png",
+        "256": "png/aws-wordmark-on-dark-256.png"
+      }
+    },
+    {
+      "company": "Microsoft Azure",
+      "slug": "azure",
+      "app_id": "azure",
+      "category": "Compute & Cloud Infra",
+      "category_id": "compute_infra",
+      "icon_svg": "svg/azure.svg",
+      "png": {
+        "64": "png/azure-64.png",
+        "128": "png/azure-128.png",
+        "256": "png/azure-256.png"
+      },
+      "wordmark": "svg/azure-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/azure-wordmark-64.png",
+        "128": "png/azure-wordmark-128.png",
+        "256": "png/azure-wordmark-256.png"
+      },
+      "on_dark": null,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Microsoft_Azure.svg",
+      "wordmark_source_url": "https://commons.wikimedia.org/wiki/File:Microsoft_Azure_Logo.svg",
+      "source_note": "Wikimedia Commons SVGs of the current Azure 'A' icon and wordmark.",
+      "notes": "Use the four-pointed 'A' icon in the 48px tile, not the Microsoft four-square corporate mark.",
+      "flags": []
+    },
+    {
+      "company": "Google Cloud",
+      "slug": "google-cloud",
+      "app_id": "google_cloud",
+      "category": "Compute & Cloud Infra",
+      "category_id": "compute_infra",
+      "icon_svg": "svg/google-cloud.svg",
+      "png": {
+        "64": "png/google-cloud-64.png",
+        "128": "png/google-cloud-128.png",
+        "256": "png/google-cloud-256.png"
+      },
+      "wordmark": "svg/google-cloud-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/google-cloud-wordmark-64.png",
+        "128": "png/google-cloud-wordmark-128.png",
+        "256": "png/google-cloud-wordmark-256.png"
+      },
+      "on_dark": null,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Google_Cloud_logo.svg",
+      "wordmark_source_url": null,
+      "source_note": "Wikimedia Commons SVG of the current Google Cloud lockup (multicolour cloud + wordmark).",
+      "notes": "The square icon is the official cloud symbol cropped from the lockup.",
+      "flags": []
+    },
+    {
+      "company": "CoreWeave",
+      "slug": "coreweave",
+      "app_id": "coreweave",
+      "category": "Compute & Cloud Infra",
+      "category_id": "compute_infra",
+      "icon_svg": "svg/coreweave.svg",
+      "png": {
+        "64": "png/coreweave-64.png",
+        "128": "png/coreweave-128.png",
+        "256": "png/coreweave-256.png"
+      },
+      "wordmark": "svg/coreweave-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/coreweave-wordmark-64.png",
+        "128": "png/coreweave-wordmark-128.png",
+        "256": "png/coreweave-wordmark-256.png"
+      },
+      "on_dark": "svg/coreweave-on-dark.svg",
+      "source_url": "https://www.coreweave.com/style-guide",
+      "wordmark_source_url": null,
+      "source_note": "Official CoreWeave style guide (CDN logo.svg and light/dark lockups), captured 2026-12-01. This is the current post-rebrand CW mark.",
+      "notes": "Primary colour lockup is black wordmark + blue CW. A light lockup is included for dark backgrounds.",
+      "flags": [],
+      "png_on_dark": {
+        "64": "png/coreweave-on-dark-64.png",
+        "128": "png/coreweave-on-dark-128.png",
+        "256": "png/coreweave-on-dark-256.png"
+      },
+      "wordmark_png_on_dark": {
+        "64": "png/coreweave-wordmark-on-dark-64.png",
+        "128": "png/coreweave-wordmark-on-dark-128.png",
+        "256": "png/coreweave-wordmark-on-dark-256.png"
+      },
+      "wordmark_on_dark": "svg/coreweave-wordmark-on-dark.svg"
+    },
+    {
+      "company": "NVIDIA",
+      "slug": "nvidia",
+      "app_id": "nvidia",
+      "category": "Compute & Cloud Infra",
+      "category_id": "compute_infra",
+      "icon_svg": "svg/nvidia.svg",
+      "png": {
+        "64": "png/nvidia-64.png",
+        "128": "png/nvidia-128.png",
+        "256": "png/nvidia-256.png"
+      },
+      "wordmark": "svg/nvidia-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/nvidia-wordmark-64.png",
+        "128": "png/nvidia-wordmark-128.png",
+        "256": "png/nvidia-wordmark-256.png"
+      },
+      "on_dark": null,
+      "source_url": "https://www.nvidia.com/content/dam/en-zz/Solutions/about-nvidia/logo-and-brand/nvidia-logo-horz.svg",
+      "wordmark_source_url": null,
+      "source_note": "Official NVIDIA brand-guidelines DAM: nvidia-logo-horz.svg and nvidia-logo-color.svg (https://www.nvidia.com/en-us/about-nvidia/legal-info/logo-brand-usage/).",
+      "notes": "The square icon is the official green eye mark cropped from the horizontal lockup. Dark-background sheets in nvidia-logo-color.svg show a white wordmark; use that colour sheet when placing the lockup on dark or green.",
+      "flags": []
+    },
+    {
+      "company": "OpenAI",
+      "slug": "openai",
+      "app_id": "openai",
+      "category": "Foundation Models",
+      "category_id": "foundation_models",
+      "icon_svg": "svg/openai.svg",
+      "png": {
+        "64": "png/openai-64.png",
+        "128": "png/openai-128.png",
+        "256": "png/openai-256.png"
+      },
+      "wordmark": "svg/openai-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/openai-wordmark-64.png",
+        "128": "png/openai-wordmark-128.png",
+        "256": "png/openai-wordmark-256.png"
+      },
+      "on_dark": "svg/openai-on-dark.svg",
+      "source_url": "https://cdn.openai.com/brand/openai-logos.zip",
+      "wordmark_source_url": null,
+      "source_note": "Official OpenAI brand pack (openai.com/brand), logo zip dated July 2026. Current 2025 Blossom symbol and wordmark. Official guidelines say the wordmark should not be combined with the Blossom.",
+      "notes": "Primary mark is black and will disappear on dark UI; use the White variants on dark backgrounds. Do not lock up Blossom + wordmark together.",
+      "flags": [],
+      "png_on_dark": {
+        "64": "png/openai-on-dark-64.png",
+        "128": "png/openai-on-dark-128.png",
+        "256": "png/openai-on-dark-256.png"
+      },
+      "wordmark_png_on_dark": {
+        "64": "png/openai-wordmark-on-dark-64.png",
+        "128": "png/openai-wordmark-on-dark-128.png",
+        "256": "png/openai-wordmark-on-dark-256.png"
+      },
+      "wordmark_on_dark": "svg/openai-wordmark-on-dark.svg"
+    },
+    {
+      "company": "Anthropic",
+      "slug": "anthropic",
+      "app_id": "anthropic",
+      "category": "Foundation Models",
+      "category_id": "foundation_models",
+      "icon_svg": null,
+      "png": {
+        "64": "png/anthropic-64.png",
+        "128": "png/anthropic-128.png",
+        "256": "png/anthropic-256.png"
+      },
+      "wordmark": "svg/anthropic-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/anthropic-wordmark-64.png",
+        "128": "png/anthropic-wordmark-128.png",
+        "256": "png/anthropic-wordmark-256.png"
+      },
+      "on_dark": null,
+      "source_url": "https://www.anthropic.com/",
+      "wordmark_source_url": "https://commons.wikimedia.org/wiki/File:Anthropic_logo.svg",
+      "source_note": "Icon is the official apple-touch-icon from anthropic.com (the 'AI' monogram, 180px raster). Wordmark is the current ANTHROPIC logotype from Wikimedia Commons.",
+      "notes": "No official SVG was published on a public brand page (Brandfolder newsroom requires browsing). The icon is a 180px PNG; it is sharp at 64/128 and only slightly soft at 256. Flag: raster icon, no SVG symbol. The cream badge background on the apple-touch icon was keyed to transparent so the AI monogram can sit on the app tile. A white fill of the same official monogram is included for dark backgrounds.",
+      "flags": [
+        "raster-icon",
+        "no-icon-svg",
+        "icon-source-180px",
+        "on-dark-is-white-fill"
+      ],
+      "png_on_dark": {
+        "64": "png/anthropic-on-dark-64.png",
+        "128": "png/anthropic-on-dark-128.png",
+        "256": "png/anthropic-on-dark-256.png"
+      }
+    },
+    {
+      "company": "Google",
+      "slug": "google",
+      "app_id": "google",
+      "category": "Foundation Models",
+      "category_id": "foundation_models",
+      "icon_svg": "svg/google.svg",
+      "png": {
+        "64": "png/google-64.png",
+        "128": "png/google-128.png",
+        "256": "png/google-256.png"
+      },
+      "wordmark": "svg/google-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/google-wordmark-64.png",
+        "128": "png/google-wordmark-128.png",
+        "256": "png/google-wordmark-256.png"
+      },
+      "on_dark": null,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Google_%22G%22_logo.svg",
+      "wordmark_source_url": "https://commons.wikimedia.org/wiki/File:Google_2015_logo.svg",
+      "source_note": "Wikimedia Commons SVGs of the current four-colour Google 'G' and the 2015 wordmark, which remain current.",
+      "notes": "The journey lists this seat as 'Google' (foundation models), not Google Cloud. Use the four-colour G, not the Gemini or DeepMind marks.",
+      "flags": []
+    },
+    {
+      "company": "Mistral",
+      "slug": "mistral",
+      "app_id": "mistral",
+      "category": "Foundation Models",
+      "category_id": "foundation_models",
+      "icon_svg": "svg/mistral.svg",
+      "png": {
+        "64": "png/mistral-64.png",
+        "128": "png/mistral-128.png",
+        "256": "png/mistral-256.png"
+      },
+      "wordmark": null,
+      "wordmark_png": null,
+      "on_dark": null,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mistral_AI_logo_(2025%E2%80%93).svg",
+      "wordmark_source_url": null,
+      "source_note": "Wikimedia Commons SVG of the current (2025\u2013) Mistral pixel-M mark. Matches the brandmark shown on https://mistral.ai/brand/ (the official logo zip on that page returned 403 without a session, so the Commons vector of the same mark was used).",
+      "notes": "This is the current pixelated, orange-gradient M (2025 rebrand), not the earlier ribbon M. No separate official wordmark SVG was obtained; the brand is this symbol.",
+      "flags": [
+        "no-wordmark",
+        "official-zip-blocked-403"
+      ]
+    },
+    {
+      "company": "Cohere",
+      "slug": "cohere",
+      "app_id": "cohere",
+      "category": "Foundation Models",
+      "category_id": "foundation_models",
+      "icon_svg": "svg/cohere.svg",
+      "png": {
+        "64": "png/cohere-64.png",
+        "128": "png/cohere-128.png",
+        "256": "png/cohere-256.png"
+      },
+      "wordmark": "svg/cohere-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/cohere-wordmark-64.png",
+        "128": "png/cohere-wordmark-128.png",
+        "256": "png/cohere-wordmark-256.png"
+      },
+      "on_dark": "svg/cohere-on-dark.svg",
+      "source_url": "https://cohere.com/logo.svg",
+      "wordmark_source_url": null,
+      "source_note": "Official logo.svg and logo_mobile_dark.svg from cohere.com (the site's own assets), 2026-12-01.",
+      "notes": "The square icon is the official three-blob symbol cropped from the lockup. logo_mobile_dark.svg is a light/white mark for dark backgrounds.",
+      "flags": [],
+      "png_on_dark": {
+        "64": "png/cohere-on-dark-64.png",
+        "128": "png/cohere-on-dark-128.png",
+        "256": "png/cohere-on-dark-256.png"
+      }
+    },
+    {
+      "company": "Snowflake",
+      "slug": "snowflake",
+      "app_id": "snowflake",
+      "category": "Data & Context",
+      "category_id": "data_context",
+      "icon_svg": "svg/snowflake.svg",
+      "png": {
+        "64": "png/snowflake-64.png",
+        "128": "png/snowflake-128.png",
+        "256": "png/snowflake-256.png"
+      },
+      "wordmark": "svg/snowflake-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/snowflake-wordmark-64.png",
+        "128": "png/snowflake-wordmark-128.png",
+        "256": "png/snowflake-wordmark-256.png"
+      },
+      "on_dark": "svg/snowflake-on-dark.svg",
+      "source_url": "https://www.snowflake.com/wp-content/uploads/2021/04/Snowflake-Logo-Package.zip",
+      "wordmark_source_url": null,
+      "source_note": "Official logo package still linked as 'LOGOS' on Snowflake's 2026 brand guidelines (https://www.snowflake.com/brand-guidelines/). The light-blue bug and wordmark remain the current official marks; confirmed against the guidelines page artwork.",
+      "notes": "The official bug SVG includes a registered-trademark pip; it is part of the provided file. Prefer the bug (not the full wordmark) in the 48px tile. Use reverse (white) marks on dark backgrounds. The 48px icon omits the registered-trademark pip from the official bug SVG so the mark sits cleanly in the tile; the pip remains on the wordmark files.",
+      "flags": [],
+      "png_on_dark": {
+        "64": "png/snowflake-on-dark-64.png",
+        "128": "png/snowflake-on-dark-128.png",
+        "256": "png/snowflake-on-dark-256.png"
+      },
+      "wordmark_png_on_dark": {
+        "64": "png/snowflake-wordmark-on-dark-64.png",
+        "128": "png/snowflake-wordmark-on-dark-128.png",
+        "256": "png/snowflake-wordmark-on-dark-256.png"
+      },
+      "wordmark_on_dark": "svg/snowflake-wordmark-on-dark.svg"
+    },
+    {
+      "company": "Databricks",
+      "slug": "databricks",
+      "app_id": "databricks",
+      "category": "Data & Context",
+      "category_id": "data_context",
+      "icon_svg": "svg/databricks.svg",
+      "png": {
+        "64": "png/databricks-64.png",
+        "128": "png/databricks-128.png",
+        "256": "png/databricks-256.png"
+      },
+      "wordmark": null,
+      "wordmark_png": {
+        "64": "png/databricks-wordmark-64.png",
+        "128": "png/databricks-wordmark-128.png",
+        "256": "png/databricks-wordmark-256.png"
+      },
+      "on_dark": null,
+      "source_url": "https://www.databricks.com/sites/default/files/2024-10/Databricks-Logo-Icon.svg",
+      "wordmark_source_url": "https://www.databricks.com/sites/default/files/2025-11/logos-card-databricks.png",
+      "source_note": "Official icon SVG from the Databricks press kit page (2024-10). The current lava/outline stacked-chevron mark is confirmed by the Nov 2025 official logos card on the same press kit (https://www.databricks.com/company/newsroom/press-kit) and by brand.databricks.com (full-colour primary mark, Lava 600 #FF3621).",
+      "notes": "This is the current (2024\u2013) outline lakehouse mark, not the older filled-terrace logo. A standalone official wordmark SVG was not in the public press-kit files; the wordmark PNG is cropped from the official Nov 2025 logos card. Flag: no official wordmark SVG.",
+      "flags": [
+        "no-wordmark-svg",
+        "current-rebrand-confirmed"
+      ]
+    },
+    {
+      "company": "Palantir",
+      "slug": "palantir",
+      "app_id": "palantir",
+      "category": "Data & Context",
+      "category_id": "data_context",
+      "icon_svg": "svg/palantir.svg",
+      "png": {
+        "64": "png/palantir-64.png",
+        "128": "png/palantir-128.png",
+        "256": "png/palantir-256.png"
+      },
+      "wordmark": "svg/palantir-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/palantir-wordmark-64.png",
+        "128": "png/palantir-wordmark-128.png",
+        "256": "png/palantir-wordmark-256.png"
+      },
+      "on_dark": "svg/palantir-on-dark.svg",
+      "source_url": "https://www.palantir.com/",
+      "wordmark_source_url": "https://commons.wikimedia.org/wiki/File:Palantir_Technologies_logo.svg",
+      "source_note": "Symbol paths taken from the Palantir homepage SVG (the site uses this mark as its loading glyph; it matches the official favicon). White and black fills supplied for background contrast. Wordmark from Wikimedia Commons.",
+      "notes": "The symbol is the ring-and-chevron monogram (not the wordmark). Use the white symbol on dark backgrounds. Flag: symbol was taken from the homepage loading SVG rather than a published brand-kit file.",
+      "flags": [
+        "symbol-from-site-svg"
+      ],
+      "png_on_dark": {
+        "64": "png/palantir-on-dark-64.png",
+        "128": "png/palantir-on-dark-128.png",
+        "256": "png/palantir-on-dark-256.png"
+      }
+    },
+    {
+      "company": "Pinecone",
+      "slug": "pinecone",
+      "app_id": "pinecone",
+      "category": "Data & Context",
+      "category_id": "data_context",
+      "icon_svg": "svg/pinecone.svg",
+      "png": {
+        "64": "png/pinecone-64.png",
+        "128": "png/pinecone-128.png",
+        "256": "png/pinecone-256.png"
+      },
+      "wordmark": "svg/pinecone-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/pinecone-wordmark-64.png",
+        "128": "png/pinecone-wordmark-128.png",
+        "256": "png/pinecone-wordmark-256.png"
+      },
+      "on_dark": "svg/pinecone-on-dark.svg",
+      "source_url": "https://www.pinecone.io/brand/",
+      "wordmark_source_url": null,
+      "source_note": "Official Pinecone brand page and pinecone-brand-assets.zip (assets dated Oct 2026).",
+      "notes": "Official marks are black or white only; there is no colour version. Use white marks on dark backgrounds.",
+      "flags": [],
+      "png_on_dark": {
+        "64": "png/pinecone-on-dark-64.png",
+        "128": "png/pinecone-on-dark-128.png",
+        "256": "png/pinecone-on-dark-256.png"
+      },
+      "wordmark_png_on_dark": {
+        "64": "png/pinecone-wordmark-on-dark-64.png",
+        "128": "png/pinecone-wordmark-on-dark-128.png",
+        "256": "png/pinecone-wordmark-on-dark-256.png"
+      },
+      "wordmark_on_dark": "svg/pinecone-wordmark-on-dark.svg"
+    },
+    {
+      "company": "LangChain",
+      "slug": "langchain",
+      "app_id": "langchain",
+      "category": "Agentic Harness",
+      "category_id": "agentic_harness",
+      "icon_svg": "svg/langchain.svg",
+      "png": {
+        "64": "png/langchain-64.png",
+        "128": "png/langchain-128.png",
+        "256": "png/langchain-256.png"
+      },
+      "wordmark": "svg/langchain-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/langchain-wordmark-64.png",
+        "128": "png/langchain-wordmark-128.png",
+        "256": "png/langchain-wordmark-256.png"
+      },
+      "on_dark": "svg/langchain-on-dark.svg",
+      "source_url": "https://www.langchain.com/brand-assets",
+      "wordmark_source_url": null,
+      "source_note": "Official LangChain brand-assets zip (langchain.com/brand-assets), lockup and symbol dated Jan 2026, pack dated Sep 2026.",
+      "notes": "Primary colour is official Light Blue. Black and white variants are in the same pack if a monochrome treatment is needed.",
+      "flags": [],
+      "png_on_dark": {
+        "64": "png/langchain-on-dark-64.png",
+        "128": "png/langchain-on-dark-128.png",
+        "256": "png/langchain-on-dark-256.png"
+      },
+      "wordmark_png_on_dark": {
+        "64": "png/langchain-wordmark-on-dark-64.png",
+        "128": "png/langchain-wordmark-on-dark-128.png",
+        "256": "png/langchain-wordmark-on-dark-256.png"
+      },
+      "wordmark_on_dark": "svg/langchain-wordmark-on-dark.svg"
+    },
+    {
+      "company": "Arize",
+      "slug": "arize",
+      "app_id": "arize",
+      "category": "Agentic Harness",
+      "category_id": "agentic_harness",
+      "icon_svg": "svg/arize.svg",
+      "png": {
+        "64": "png/arize-64.png",
+        "128": "png/arize-128.png",
+        "256": "png/arize-256.png"
+      },
+      "wordmark": "svg/arize-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/arize-wordmark-64.png",
+        "128": "png/arize-wordmark-128.png",
+        "256": "png/arize-wordmark-256.png"
+      },
+      "on_dark": null,
+      "source_url": "https://arize.com/brand/",
+      "wordmark_source_url": null,
+      "source_note": "Official Arize Brand Hub (arize.com/brand) and arize-logos.zip (Sep 2026).",
+      "notes": "The square icon is the official magenta peak-A symbol cropped from the lockup. Do not use the Phoenix or AX product marks for this company seat.",
+      "flags": [],
+      "wordmark_png_on_dark": {
+        "64": "png/arize-wordmark-on-dark-64.png",
+        "128": "png/arize-wordmark-on-dark-128.png",
+        "256": "png/arize-wordmark-on-dark-256.png"
+      },
+      "wordmark_on_dark": "svg/arize-wordmark-on-dark.svg"
+    },
+    {
+      "company": "Braintrust",
+      "slug": "braintrust",
+      "app_id": "braintrust",
+      "category": "Agentic Harness",
+      "category_id": "agentic_harness",
+      "icon_svg": null,
+      "png": {
+        "64": "png/braintrust-64.png",
+        "128": "png/braintrust-128.png",
+        "256": "png/braintrust-256.png"
+      },
+      "wordmark": null,
+      "wordmark_png": {
+        "64": "png/braintrust-wordmark-64.png",
+        "128": "png/braintrust-wordmark-128.png",
+        "256": "png/braintrust-wordmark-256.png"
+      },
+      "on_dark": null,
+      "source_url": "https://www.braintrust.dev/icon512.png",
+      "wordmark_source_url": "https://braintrust.dev/braintrust-logo.png",
+      "source_note": "Official site assets from braintrust.dev (the eval/observability company, not usebraintrust.com). Icon and wordmark, 2026-12-01.",
+      "notes": "Site PNGs ship on a black canvas; black was keyed to transparent so the blue mark can sit on the app tile. No official SVG was published. Flag: raster-only, and confirm this is braintrust.dev (not the talent marketplace).",
+      "flags": [
+        "raster-only",
+        "black-keyed-to-transparent",
+        "not-usebraintrust"
+      ]
+    },
+    {
+      "company": "MuleSoft Agent Fabric",
+      "slug": "mulesoft",
+      "app_id": "mulesoft",
+      "category": "Agentic Harness",
+      "category_id": "agentic_harness",
+      "icon_svg": "svg/mulesoft.svg",
+      "png": {
+        "64": "png/mulesoft-64.png",
+        "128": "png/mulesoft-128.png",
+        "256": "png/mulesoft-256.png"
+      },
+      "wordmark": "svg/mulesoft-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/mulesoft-wordmark-64.png",
+        "128": "png/mulesoft-wordmark-128.png",
+        "256": "png/mulesoft-wordmark-256.png"
+      },
+      "on_dark": null,
+      "source_url": "https://en.wikipedia.org/wiki/File:MuleSoft_logo.svg",
+      "wordmark_source_url": null,
+      "source_note": "Full-colour official MuleSoft lockup as hosted on English Wikipedia (File:MuleSoft_logo.svg). A public MuleSoft/Salesforce logo zip was not found; the live mulesoft.com header is scripted and did not expose a direct SVG. The mark matches the well-known blue M-in-circle lockup still used on mulesoft.com (2026).",
+      "notes": "The journey seat is 'MuleSoft Agent Fabric'; Agent Fabric has no separate logo, so the current MuleSoft corporate mark is used. Flag: sourced from Wikipedia's copy of the official mark, not a first-party brand zip.",
+      "flags": [
+        "wikipedia-en-host",
+        "no-first-party-zip"
+      ]
+    },
+    {
+      "company": "Cognition",
+      "slug": "cognition",
+      "app_id": "cognition",
+      "category": "Vertical Agents",
+      "category_id": "vertical_agents",
+      "icon_svg": "svg/cognition.svg",
+      "png": {
+        "64": "png/cognition-64.png",
+        "128": "png/cognition-128.png",
+        "256": "png/cognition-256.png"
+      },
+      "wordmark": "svg/cognition-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/cognition-wordmark-64.png",
+        "128": "png/cognition-wordmark-128.png",
+        "256": "png/cognition-wordmark-256.png"
+      },
+      "on_dark": "svg/cognition-on-dark.svg",
+      "source_url": "https://devin.ai/brand",
+      "wordmark_source_url": null,
+      "source_note": "Official Cognition brand kit (devin.ai/brand and brand-kit.zip), SVG assets dated 17 Nov 2026. Use the Cognition mark (not the Devin product mark) because the journey lists the company as Cognition.",
+      "notes": "Primary symbol and lockup are black; use the official Light variants on dark backgrounds.",
+      "flags": [],
+      "png_on_dark": {
+        "64": "png/cognition-on-dark-64.png",
+        "128": "png/cognition-on-dark-128.png",
+        "256": "png/cognition-on-dark-256.png"
+      },
+      "wordmark_png_on_dark": {
+        "64": "png/cognition-wordmark-on-dark-64.png",
+        "128": "png/cognition-wordmark-on-dark-128.png",
+        "256": "png/cognition-wordmark-on-dark-256.png"
+      },
+      "wordmark_on_dark": "svg/cognition-wordmark-on-dark.svg"
+    },
+    {
+      "company": "Factory AI",
+      "slug": "factory",
+      "app_id": "factory",
+      "category": "Vertical Agents",
+      "category_id": "vertical_agents",
+      "icon_svg": "svg/factory.svg",
+      "png": {
+        "64": "png/factory-64.png",
+        "128": "png/factory-128.png",
+        "256": "png/factory-256.png"
+      },
+      "wordmark": null,
+      "wordmark_png": null,
+      "on_dark": "svg/factory-on-dark.svg",
+      "source_url": "https://factory.com/icon.svg",
+      "wordmark_source_url": null,
+      "source_note": "Official site icon.svg from factory.com (factory.ai redirects here). This is Factory, the agent-native software company. The SVG is a white flower mark on a #020202 square.",
+      "notes": "The official favicon includes a black square canvas. The pack also provides the flower alone (official #020202 / #FAFAFA fills) so it can sit on the app's tinted 48px tile. No official wordmark SVG was found. Flag: no wordmark.",
+      "flags": [
+        "no-wordmark",
+        "official-icon-has-black-canvas"
+      ],
+      "png_on_dark": {
+        "64": "png/factory-on-dark-64.png",
+        "128": "png/factory-on-dark-128.png",
+        "256": "png/factory-on-dark-256.png"
+      }
+    },
+    {
+      "company": "Wonderful",
+      "slug": "wonderful",
+      "app_id": "wonderful",
+      "category": "Vertical Agents",
+      "category_id": "vertical_agents",
+      "icon_svg": null,
+      "png": {
+        "64": "png/wonderful-64.png",
+        "128": "png/wonderful-128.png",
+        "256": "png/wonderful-256.png"
+      },
+      "wordmark": null,
+      "wordmark_png": null,
+      "on_dark": null,
+      "source_url": "https://framerusercontent.com/images/RlVX2Ppi8NAkXgqwDa2IDocBnlI.png",
+      "wordmark_source_url": null,
+      "source_note": "Official apple-touch-icon (180px) and favicon from wonderful.ai (the Enterprise AI OS). The iridescent orb is the company's current icon; the official OG image uses a lowercase 'wonderful' wordmark, but no standalone wordmark SVG/PNG was published.",
+      "notes": "Icon is a 180px raster; sharp at 64/128 and only slightly soft at 256. No SVG. The wordmark exists only as type on a marketing OG image and was not isolated (to avoid inventing a logo). Flag: raster-only, no wordmark asset, icon source 180px.",
+      "flags": [
+        "raster-only",
+        "no-wordmark",
+        "icon-source-180px"
+      ]
+    },
+    {
+      "company": "Sierra",
+      "slug": "sierra",
+      "app_id": "sierra",
+      "category": "Vertical Agents",
+      "category_id": "vertical_agents",
+      "icon_svg": "svg/sierra.svg",
+      "png": {
+        "64": "png/sierra-64.png",
+        "128": "png/sierra-128.png",
+        "256": "png/sierra-256.png"
+      },
+      "wordmark": "svg/sierra-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/sierra-wordmark-64.png",
+        "128": "png/sierra-wordmark-128.png",
+        "256": "png/sierra-wordmark-256.png"
+      },
+      "on_dark": "svg/sierra-on-dark.svg",
+      "source_url": "https://sierra.ai/using-our-brand",
+      "wordmark_source_url": null,
+      "source_note": "Official Sierra brand guide (sierra.ai/using-our-brand). Primary logo assets zip (green and white), dated 1 Aug 2026.",
+      "notes": "The square icon is the official green pinecone/rosette symbol cropped from the primary lockup. Use the white lockup on dark backgrounds. (Sierra also publishes a monochrome 'Pinecone' symbol pack; the green primary mark is the one to use.)",
+      "flags": [],
+      "png_on_dark": {
+        "64": "png/sierra-on-dark-64.png",
+        "128": "png/sierra-on-dark-128.png",
+        "256": "png/sierra-on-dark-256.png"
+      },
+      "wordmark_png_on_dark": {
+        "64": "png/sierra-wordmark-on-dark-64.png",
+        "128": "png/sierra-wordmark-on-dark-128.png",
+        "256": "png/sierra-wordmark-on-dark-256.png"
+      },
+      "wordmark_on_dark": "svg/sierra-wordmark-on-dark.svg"
+    },
+    {
+      "company": "Harvey",
+      "slug": "harvey",
+      "app_id": "harvey",
+      "category": "Vertical Agents",
+      "category_id": "vertical_agents",
+      "icon_svg": "svg/harvey.svg",
+      "png": {
+        "64": "png/harvey-64.png",
+        "128": "png/harvey-128.png",
+        "256": "png/harvey-256.png"
+      },
+      "wordmark": "svg/harvey-wordmark.svg",
+      "wordmark_png": {
+        "64": "png/harvey-wordmark-64.png",
+        "128": "png/harvey-wordmark-128.png",
+        "256": "png/harvey-wordmark-256.png"
+      },
+      "on_dark": "svg/harvey-on-dark.svg",
+      "source_url": "https://www.harvey.ai/press",
+      "wordmark_source_url": null,
+      "source_note": "Official Harvey press assets: https://www.harvey.ai/downloadable/press/harvey_brand_assets.zip (and the logo / logomark zips on the same page).",
+      "notes": "The official glyph ships on a #0F0E0D square with an ivory H. The pack uses that square as a self-contained app icon, and also provides the H alone (ink on transparent, ivory on transparent) for the tinted 48px tile. Use the Ivory wordmark on dark backgrounds.",
+      "flags": [],
+      "png_on_dark": {
+        "64": "png/harvey-on-dark-64.png",
+        "128": "png/harvey-on-dark-128.png",
+        "256": "png/harvey-on-dark-256.png"
+      },
+      "wordmark_png_on_dark": {
+        "64": "png/harvey-wordmark-on-dark-64.png",
+        "128": "png/harvey-wordmark-on-dark-128.png",
+        "256": "png/harvey-wordmark-on-dark-256.png"
+      },
+      "wordmark_on_dark": "svg/harvey-wordmark-on-dark.svg"
+    }
+  ]
+}
