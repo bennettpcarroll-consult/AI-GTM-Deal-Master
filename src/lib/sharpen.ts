@@ -1,5 +1,5 @@
-import type { Curriculum } from './curriculum/load';
-import type { ArcBeat, ArcPillar } from './curriculum/schema';
+import { arcFor, type Curriculum } from './curriculum/load';
+import type { ArcBeat, ArcPillar, ClusterId, VerticalId } from './curriculum/schema';
 import type { AppState, SessionMiss, SharpenItem } from './store';
 
 /**
@@ -55,7 +55,8 @@ export function reviewSharpen(state: AppState, trajectoryId: string, results: Re
 /** Finds an authored beat by id across a trajectory's arc. */
 export function findArcBeat(curriculum: Curriculum, trajectoryId: string, beatId: string): { beat: ArcBeat; pillar: ArcPillar; scene: string } | null {
   // Arcs are keyed by account (cluster__vertical); a company path adds its seat after that.
-  const arc = curriculum.arcs[trajectoryId.split('__').slice(0, 2).join('__')];
+  const [clusterId, verticalId, seatId] = trajectoryId.split('__') as [ClusterId, VerticalId, string | undefined];
+  const arc = clusterId && verticalId ? arcFor(curriculum, clusterId, verticalId, seatId) : null;
   if (!arc) return null;
   for (const pillar of arc.pillars) {
     for (const scene of [...pillar.drills, pillar.capstone]) {

@@ -4080,6 +4080,108 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "agentic_harness__banking_fsi__agent_integration": {
+      "1": {
+        "speaker": "Lead Architect, Core Banking",
+        "line": "Some core APIs still take a teller ID because they were built for branches, and the agents pass a fake one today. The layer will register the agent and keep the fake ID.",
+        "catch": "The layer will register the agent and keep the fake ID.",
+        "moves": {
+          "elite": "That is the risk that matters. Which core APIs still expect a teller ID, and could agents be blocked from those until the identity is fixed?",
+          "weak": "The layer maps identities automatically, so the teller ID problem should go away.",
+          "trap": "Moody's already runs agents through our platform. Shall I send you that story?"
+        },
+        "replies": {
+          "elite": "Fourteen APIs. Block them, and I fix the identity mapping with you.",
+          "weak": "Should go away is how an audit finds a fake teller.",
+          "trap": "Another firm's story does not know our core."
+        },
+        "heard": {
+          "elite": "They asked which APIs expect a teller.",
+          "weak": "Maps automatically. A guess.",
+          "trap": "Someone else's core, not ours."
+        },
+        "why": "Let the architect who knows the legacy identity rules fence those APIs before agents run through the layer.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Identity and Access",
+        "line": "Your pilot used test credentials. In production each agent needs its own identity in our directory. I have not seen how you rotate an agent's credential without taking it down.",
+        "catch": "I have not seen how you rotate an agent's credential without taking it down.",
+        "moves": {
+          "elite": "Fair. How often would you rotate agent credentials, and who on your side approves a new agent's identity?",
+          "weak": "Credentials are managed inside the platform, so rotation should not be something you worry about.",
+          "trap": "Could we go live on shared credentials and move each agent to its own identity next quarter?"
+        },
+        "replies": {
+          "elite": "Every thirty days, zero downtime. My team approves new identities. Write that down.",
+          "weak": "Should not worry about is not an access control.",
+          "trap": "Shared credentials is the finding we are fixing."
+        },
+        "heard": {
+          "elite": "They let us set rotation and approval.",
+          "weak": "Managed inside. No detail.",
+          "trap": "Share now, fix later. No."
+        },
+        "why": "Let the identity owner set rotation and who approves agent identities before production.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Finance Director, Technology",
+        "line": "We moved up a subscription tier in October. The agents ran fine. Nobody said retries from one misbehaving agent would count toward our call volume.",
+        "catch": "Nobody said retries from one misbehaving agent would count toward our call volume.",
+        "moves": {
+          "elite": "Let's find the cause. Which agent retried, and could the layer cap retries per agent before they count?",
+          "weak": "Volume always climbs as agents grow, so the higher tier was coming anyway.",
+          "trap": "We can waive the tier change once. Shall we move you to the top tier so it never happens again?"
+        },
+        "replies": {
+          "elite": "The collections agent. Cap it, and we drop back a tier.",
+          "weak": "Coming anyway is not a forecast I can file.",
+          "trap": "The top tier is how this repeats at a higher price."
+        },
+        "heard": {
+          "elite": "They went after the cause first.",
+          "weak": "It was coming. Trust me.",
+          "trap": "Waive it, then upsell. No."
+        },
+        "why": "Find what drove the tier jump before you defend it or sell a bigger tier.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Risk Officer",
+        "line": "The board likes the launch dates, and resilience findings fell for the first time in three years. If the layer itself goes down at month end, which agents stop?",
+        "catch": "If the layer itself goes down at month end, which agents stop?",
+        "moves": {
+          "elite": "The right test. Which agents must keep working if the layer fails, and what fallback would your resilience plan accept for them?",
+          "weak": "The platform is highly available, so a month-end outage is very unlikely.",
+          "trap": "Outages are rare on our platform. Could we leave the fallback plan for the renewal?"
+        },
+        "replies": {
+          "elite": "Payments and fraud keep running on a direct path. That is the plan I need.",
+          "weak": "Very unlikely is not a resilience plan.",
+          "trap": "Leaving it to renewal is how concentration risk starts."
+        },
+        "heard": {
+          "elite": "They let us decide what must keep running.",
+          "weak": "Highly available. Not a plan.",
+          "trap": "Trust uptime, skip fallback."
+        },
+        "why": "Let the risk owner decide which agents need a fallback before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }

@@ -69,6 +69,7 @@ import playVaHealthcareCustomer from '../../../curriculum/scenarios/vertical_age
 import playVaInsuranceCustomer from '../../../curriculum/scenarios/vertical_agents__insurance__customer_agents.json';
 import playDataSoftwareGoverned from '../../../curriculum/scenarios/data_context__software_tech__governed_data_ai.json';
 import playDataConsumerRetrieval from '../../../curriculum/scenarios/data_context__consumer_brands__vector_retrieval.json';
+import playHarnessBankingIntegration from '../../../curriculum/scenarios/agentic_harness__banking_fsi__agent_integration.json';
 import seatFoundationmodelsInsuranceOpenai from '../../../curriculum/seat_deals/foundation_models__insurance__openai.json';
 import seatFoundationmodelsInsuranceAnthropic from '../../../curriculum/seat_deals/foundation_models__insurance__anthropic.json';
 import seatFoundationmodelsInsuranceGoogle from '../../../curriculum/seat_deals/foundation_models__insurance__google.json';
@@ -214,6 +215,7 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/vertical_agents__insurance__customer_agents.json', data: playVaInsuranceCustomer },
   { file: 'scenarios/data_context__software_tech__governed_data_ai.json', data: playDataSoftwareGoverned },
   { file: 'scenarios/data_context__consumer_brands__vector_retrieval.json', data: playDataConsumerRetrieval },
+  { file: 'scenarios/agentic_harness__banking_fsi__agent_integration.json', data: playHarnessBankingIntegration },
   { file: 'seat_deals/foundation_models__insurance__openai.json', data: seatFoundationmodelsInsuranceOpenai },
   { file: 'seat_deals/foundation_models__insurance__anthropic.json', data: seatFoundationmodelsInsuranceAnthropic },
   { file: 'seat_deals/foundation_models__insurance__google.json', data: seatFoundationmodelsInsuranceGoogle },
@@ -552,6 +554,14 @@ export function scenarioFor(curriculum: Curriculum, clusterId: ClusterId, vertic
  * What a company shares when its deal for the industry is not written: the layer's account ("Shared Vertical Agents"),
  * or its play's account, which every company selling that play meets ("Shared coding agent").
  */
+/** The authored arc a path plays. A company that sells a different play on this account plays its own account, not the arc. */
+export function arcFor(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, seatId?: string): Arc | null {
+  const id = `${clusterId}__${verticalId}`;
+  const arc = curriculum.arcs[id];
+  if (!arc) return null;
+  return scenarioFor(curriculum, clusterId, verticalId, seatId).id === id ? arc : null;
+}
+
 export function sharedDealName(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, seatId?: string): string {
   const scenario = scenarioFor(curriculum, clusterId, verticalId, seatId);
   const play = scenario.id === `${clusterId}__${verticalId}` ? undefined : curriculum.plays.plays[scenario.fit.plays[0]!];

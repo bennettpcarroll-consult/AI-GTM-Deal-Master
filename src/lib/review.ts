@@ -1,5 +1,5 @@
 import type { FlowQuestion } from '@/components/question-flow';
-import type { Curriculum } from './curriculum/load';
+import { arcFor, type Curriculum } from './curriculum/load';
 import { TIERS } from './curriculum/schema';
 import { repToQuestion, sharpenQuestion } from './questions';
 import { buildCurveball, familyOf, tierSkillIds } from './skills';
@@ -14,7 +14,7 @@ export const FINAL_REVIEW_SIZE = 8;
  * so nothing replays a drill.
  */
 export function finalReviewQuestions(curriculum: Curriculum, trajectory: Trajectory): FlowQuestion[] {
-  const arc = curriculum.arcs[`${trajectory.clusterId}__${trajectory.verticalId}`];
+  const arc = arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId);
   const perPillar: FlowQuestion[][] = arc
     ? arc.pillars.map((pillar) =>
         pillar.capstone.beats.slice(0, 2).map((beat) => sharpenQuestion({ beat, pillar, scene: `Pillar 0${pillar.tier}` }, 'final-review'))

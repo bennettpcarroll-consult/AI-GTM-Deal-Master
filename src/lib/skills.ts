@@ -1,4 +1,4 @@
-import type { Curriculum } from './curriculum/load';
+import { arcFor, type Curriculum } from './curriculum/load';
 import { TIERS, type Rubric, type Scenario, type Skill, type Tier } from './curriculum/schema';
 import type { SkillProbe } from './simulator';
 import { drillKey, type AppState, type Trajectory } from './store';
@@ -28,14 +28,14 @@ export function tierSkillIds(curriculum: Curriculum, rubric: Rubric): string[] {
 }
 
 /** The cluster and vertical a learner sells into. Enough to find an authored arc. */
-export type SkillPath = Pick<Trajectory, 'clusterId' | 'verticalId'>;
+export type SkillPath = Pick<Trajectory, 'clusterId' | 'verticalId' | 'seatId'>;
 
 /**
  * Skills a drill builds on this path. An authored arc teaches the skills its scenes play, so a
  * debrief or recap never credits a skill the learner did not practise. Generated rooms follow the rubric.
  */
 export function pathDrillSkillIds(curriculum: Curriculum, path: SkillPath | undefined, tier: Tier, drillIndex: number): string[] {
-  const arcDrill = path ? curriculum.arcs[`${path.clusterId}__${path.verticalId}`]?.pillars.find((pillar) => pillar.tier === tier)?.drills[drillIndex] : undefined;
+  const arcDrill = path ? arcFor(curriculum, path.clusterId, path.verticalId, path.seatId)?.pillars.find((pillar) => pillar.tier === tier)?.drills[drillIndex] : undefined;
   if (arcDrill) return [...new Set(arcDrill.beats.map((beat) => beat.skill))];
   return drillSkillIds(curriculum, curriculum.rubrics[tier], drillIndex);
 }
