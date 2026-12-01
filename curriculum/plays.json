@@ -34,6 +34,17 @@
       ],
       "lexicon": []
     },
+    "managed_ai": {
+      "cluster": "compute_infra",
+      "label": "managed AI platform",
+      "job": "Run models and agents as a managed service inside the customer's own cloud, drawn down against the commit it already signed.",
+      "buyer": "CIO or head of cloud, with FinOps on the commit drawdown",
+      "replaces": [
+        "a model provider signed directly",
+        "another cloud's AI service"
+      ],
+      "lexicon": []
+    },
     "ai_platform": {
       "cluster": "compute_infra",
       "label": "AI platform",
@@ -280,7 +291,7 @@
     },
     "aws": {
       "plays": [
-        "cloud_capacity"
+        "managed_ai"
       ],
       "pricing": [
         "usage",
@@ -288,11 +299,31 @@
       ],
       "deploys": [
         "cloud"
-      ]
+      ],
+      "briefing": {
+        "model": "Cloud commit drawdown",
+        "units": [
+          "Committed cloud spend per year",
+          "Tokens and agent runs drawn against it",
+          "Usage above the commit"
+        ],
+        "pays": "Tokens, agent runs and AI services on Amazon Bedrock, billed by use and drawn down against the cloud commit the customer already signed.",
+        "money": "Revenue follows AI usage drawn against the commit. Each new workload on Amazon Bedrock draws the commit faster and sizes the next, larger one.",
+        "check": {
+          "prompt": "How does a bank usually pay for Amazon Bedrock?",
+          "options": [
+            "Usage drawn against its cloud commit",
+            "A licence per GPU",
+            "Seats per employee"
+          ],
+          "answer": 0,
+          "why": "AWS bills AI usage by consumption, and enterprises draw it down against the cloud commit they already signed."
+        }
+      }
     },
     "azure": {
       "plays": [
-        "cloud_capacity"
+        "managed_ai"
       ],
       "pricing": [
         "usage",
@@ -300,11 +331,31 @@
       ],
       "deploys": [
         "cloud"
-      ]
+      ],
+      "briefing": {
+        "model": "Cloud commit drawdown",
+        "units": [
+          "Committed cloud spend per year",
+          "Tokens and agent runs drawn against it",
+          "Usage above the commit"
+        ],
+        "pays": "Tokens, agent runs and AI services on Microsoft Foundry, billed by use and drawn down against the cloud commit the customer already signed.",
+        "money": "Revenue follows AI usage drawn against the commit. Each new workload on Microsoft Foundry draws the commit faster and sizes the next, larger one.",
+        "check": {
+          "prompt": "How does a bank usually pay for Microsoft Foundry?",
+          "options": [
+            "Usage drawn against its cloud commit",
+            "A licence per GPU",
+            "Seats per employee"
+          ],
+          "answer": 0,
+          "why": "Azure bills AI usage by consumption, and enterprises draw it down against the cloud commit they already signed."
+        }
+      }
     },
     "google_cloud": {
       "plays": [
-        "cloud_capacity"
+        "managed_ai"
       ],
       "pricing": [
         "usage",
@@ -312,7 +363,27 @@
       ],
       "deploys": [
         "cloud"
-      ]
+      ],
+      "briefing": {
+        "model": "Cloud commit drawdown",
+        "units": [
+          "Committed cloud spend per year",
+          "Tokens and agent runs drawn against it",
+          "Usage above the commit"
+        ],
+        "pays": "Tokens, agent runs and AI services on Vertex AI, billed by use and drawn down against the cloud commit the customer already signed.",
+        "money": "Revenue follows AI usage drawn against the commit. Each new workload on Vertex AI draws the commit faster and sizes the next, larger one.",
+        "check": {
+          "prompt": "How does a bank usually pay for Vertex AI?",
+          "options": [
+            "Usage drawn against its cloud commit",
+            "A licence per GPU",
+            "Seats per employee"
+          ],
+          "answer": 0,
+          "why": "Google Cloud bills AI usage by consumption, and enterprises draw it down against the cloud commit they already signed."
+        }
+      }
     },
     "coreweave": {
       "plays": [

@@ -1,0 +1,396 @@
+{
+  "id": "compute_infra__insurance__managed_ai",
+  "cluster_id": "compute_infra",
+  "vertical_id": "insurance",
+  "situation": "A specialty insurer's commercial underwriters receive 6,000 broker submissions a month as emails and PDFs, and re-key each for half a day before they can quote. It has three years left on a cloud commit, a fifth of it undrawn. A managed AI platform on the same cloud would read and summarise submissions, drawn against the commit, if AI governance can show which model touched each quote and brokers' client data stays in the region.",
+  "workload": "broker submission summaries drawn against the cloud commit",
+  "consumption_profile": {
+    "unit": "tokens drawn against the cloud commit",
+    "current_volume": "6,000 submissions a month, casualty lines first",
+    "growth": "volume doubles once energy and aviation lines join",
+    "seasonality": "submissions peak before the January and July renewal seasons",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Underwriting Operations",
+        "partial": "Thousands of submissions a month, far more before renewals. I would need the inbox counts.",
+        "verbatim": "Six thousand a month in casualty, twelve thousand once energy and aviation join, and double that in December and June."
+      },
+      "ramp": {
+        "speaker": "Head of Cloud Platform",
+        "partial": "I will not plan more of the commit on this before casualty proves the volume.",
+        "verbatim": "Plan casualty's usage on the commit now, add energy after the July renewals, and aviation once both hold."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "managed_ai"
+    ],
+    "pricing": "usage",
+    "deploy": "cloud",
+    "anchors": [
+      "domcura-azure",
+      "generali-aws",
+      "hiscox-google-cloud"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Underwriting Officer",
+        "kpis": [
+          "Hit rate on quoted risks",
+          "Loss ratio"
+        ],
+        "primary_fear": "We bind a risk with an exposure nobody read."
+      },
+      {
+        "role": "Head of Cloud Platform",
+        "kpis": [
+          "Commit drawdown on plan",
+          "Cost per submission"
+        ],
+        "primary_fear": "A new AI vendor sits outside the commit and the bill surprises finance."
+      },
+      {
+        "role": "Head of AI Governance",
+        "kpis": [
+          "Models with a usage record",
+          "Policy exceptions closed"
+        ],
+        "primary_fear": "We cannot show how a model influenced an underwriting decision."
+      },
+      {
+        "role": "Head of Underwriting Operations",
+        "kpis": [
+          "Hours from submission to quote",
+          "Submissions handled per assistant"
+        ],
+        "primary_fear": "Renewal season buries the team again and brokers go elsewhere."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of AI Governance",
+      "reason": "Every quote carries a record of which model and version touched it, and broker client data stays in the insurer's region."
+    },
+    "signature_objections": [
+      "An intake vendor already offers AI per submission. Why build on the cloud?",
+      "If a summary misses an exclusion, the loss is ours, not the platform's.",
+      "Brokers send client data. How do we prove it stays where we promised?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Underwriting Officer",
+        "setup": "Brokers go to whoever quotes first, and we are rarely first.",
+        "partial": "Each submission sits half a day while someone retypes it.",
+        "verbatim": "Quotes out within four hours of a submission, and the hit rate on quoted risks up five points by renewal season."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Underwriting Officer",
+        "setup": "Underwriting technology is funded from my budget, though the cloud bill sits with IT.",
+        "partial": "If it runs on the commit, IT absorbs it. If not, it needs a new line in my plan.",
+        "verbatim": "Usage on the commit needs only the cloud steering group. A new vendor would need the board's tech committee, which meets in March."
+      },
+      "decision_criteria": {
+        "speaker": "Head of AI Governance",
+        "setup": "Our AI policy, written for the EU AI Act, says we must show how a model touched any underwriting decision.",
+        "partial": "We need a record of which model and version touched each quote. After that, data stays in the region.",
+        "verbatim": "A traceable record per quote is pass or fail. Then data in the region, then extraction accuracy, then cost per submission."
+      },
+      "decision_process": {
+        "speaker": "Head of Cloud Platform",
+        "setup": "If one line of business runs on it through a renewal season, the others follow.",
+        "partial": "AI governance signs off the use, the cloud steering group approves the spend, then the CUO agrees.",
+        "verbatim": "Governance, then the steering group, then the CUO. Seven weeks, live before the July renewals."
+      },
+      "paper_process": {
+        "speaker": "Head of AI Governance",
+        "setup": "Broker submissions hold client data, and legal must update our broker agreements before a model reads them.",
+        "partial": "Legal can start now. Brokers need notice that a model provider processes their submissions.",
+        "verbatim": "Five weeks for the broker notice and the data terms. Start them with the governance review."
+      },
+      "identify_pain": {
+        "speaker": "Head of Underwriting Operations",
+        "setup": "During the January renewals, we declined risks we wanted because nobody got to them in time.",
+        "partial": "Submissions sat in shared inboxes for days in late December.",
+        "verbatim": "Brokers told us we lost about thirty million in premium to faster markets that season."
+      },
+      "champion": {
+        "speaker": "Head of Underwriting Operations",
+        "setup": "The CUO will sign. Senior underwriters will ask whether the summaries miss the exclusions that matter.",
+        "partial": "I want it. I cannot yet show the summaries catch every material exclusion.",
+        "verbatim": "Three hundred real submissions summarised and checked by senior underwriters, with exclusions caught and hours saved. Then I take it to the CUO."
+      },
+      "competition": {
+        "speaker": "Head of Cloud Platform",
+        "setup": "A submission intake vendor offers its own AI, priced per submission.",
+        "partial": "It is built for intake. It would mean a new vendor and spend outside our commit.",
+        "verbatim": "The intake vendor is the benchmark. Win by running inside our cloud on the commit, with our own models and records."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on quotes do you need to see move?",
+        "pin": "How will you measure it, if each submission sits half a day while someone retypes it?"
+      },
+      "economic_buyer": {
+        "open": "Who signs off on underwriting technology from your budget?",
+        "pin": "If it needs a new line in your plan, whose budget would this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you score a vendor on how a model touched an underwriting decision?",
+        "pin": "What would rule us out on a record of which model touched each quote?"
+      },
+      "decision_process": {
+        "open": "What are the steps after one line of business runs it through a renewal season?",
+        "pin": "Who else signs off after AI governance and the steering group?"
+      },
+      "paper_process": {
+        "open": "Could legal start now, before a model reads broker submissions?",
+        "pin": "How long will legal need for the notice to brokers?"
+      },
+      "identify_pain": {
+        "open": "What does a risk you wanted but declined cost you?",
+        "pin": "What happens if you do nothing and submissions sit in shared inboxes again?"
+      },
+      "champion": {
+        "open": "What would you need to take this to the CUO, once senior underwriters ask about exclusions?",
+        "pin": "If I am not in the room, how would you show the summaries catch every material exclusion?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, the intake vendor priced per submission?",
+        "pin": "Would a new vendor outside the commit do it, or do nothing?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you know about how submissions reach our underwriters?",
+        "strong": "I read that your commercial underwriters re-key broker submissions before they can quote. Which lines wait longest?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how a broker submission reaches a quote today."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. Missing an exclusion worries me more than being slow.",
+        "strong": "So the real risk is a missed exclusion, more than being slow. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Specialty insurers usually lose more premium to slow quotes than to price. Here is the pattern we see."
+      },
+      "value_messaging": {
+        "strong": "Today, half a day of re-keying per submission. After, a checked summary in minutes, drawn on the commit you already have."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with one line of business before the July renewals, then the rest. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does half a day per submission cost you in renewal season?"
+      },
+      "champion": {
+        "strong": "What would senior underwriters need to see before you take this to the CUO?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "Everyone talks about quote speed. I worry more about risks we wrote outside our appetite because nobody read the full submission.",
+            "partial": "Last year two large accounts were bound with exposures buried in appendices.",
+            "verbatim": "One of them produced a loss of about eight million, from an exposure on page forty that nobody summarised."
+          },
+          "metrics": {
+            "speaker": "Head of Underwriting Operations",
+            "setup": "If missed exposures are the real cost, the reinsurers will want a number.",
+            "partial": "We count quotes issued. Nobody counts submissions bound without a full read.",
+            "verbatim": "Every bound risk with a full summary on file, checked against appetite, reported to reinsurers every renewal."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "Underwriting pays for the tool. The loss ratio belongs to the whole company.",
+            "partial": "Underwriting funds it. Finance gains only if large losses from missed exposures fall.",
+            "verbatim": "The CFO will add budget if losses from missed exposures fall at the next reinsurance renewal."
+          },
+          "decision_criteria": {
+            "speaker": "Head of AI Governance",
+            "setup": "Governance cares about traceability, underwriting about catching exposures, the platform team about cost per submission.",
+            "partial": "Traceability is pass or fail. Catching exposures and cost are where we pull apart.",
+            "verbatim": "Catching exposures decides it. A cheap summary that misses page forty costs millions."
+          },
+          "competition": {
+            "speaker": "Head of Cloud Platform",
+            "setup": "Some underwriters want to hire more assistants to read submissions in full.",
+            "partial": "It works for a season. Nobody can hire enough before January.",
+            "verbatim": "Hiring more assistants is the real alternative, and the market for them is empty before January."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does a risk outside your appetite cost you?",
+            "pin": "What happens if you do nothing and exposures stay buried in appendices?"
+          },
+          "metrics": {
+            "open": "Which number on missed exposures will the reinsurers need?",
+            "pin": "How will you measure it, if nobody counts submissions bound without a full read?"
+          },
+          "economic_buyer": {
+            "open": "Who signs, when the loss ratio belongs to the whole company?",
+            "pin": "Whose budget does this come from, if finance gains only when large losses fall?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie, catching exposures or cost?",
+            "pin": "How do you score catching exposures against cost, once traceability is met?"
+          },
+          "competition": {
+            "open": "Would underwriting do it in-house and hire more assistants?",
+            "pin": "What are you comparing us against, if nobody can hire enough before January?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Underwriting Operations",
+            "setup": "Some here say wait until after the January renewals to change anything.",
+            "partial": "January brings about forty percent of our annual submissions in six weeks.",
+            "verbatim": "If we wait, we face the busiest six weeks with the same inboxes, and last year that cost thirty million in premium."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "How much does it cost to change nothing before the renewals?",
+            "pin": "What happens if you do nothing and January brings forty percent of submissions in six weeks?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "decision_process": {
+            "speaker": "Head of Cloud Platform",
+            "setup": "Casualty underwriters use it every day. Energy and aviation now want it for their submissions.",
+            "partial": "Each line has its own submission formats and appetite rules to load before use.",
+            "verbatim": "Each line head approves appetite rules, governance checks the new data, then I add usage to the plan. One line a month, energy first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "Every line on the platform makes this how we underwrite.",
+            "partial": "Casualty drew from IT's share of the commit. Energy has its own technology budget.",
+            "verbatim": "Energy moves its intake budget onto the commit. I sign one drawdown plan for underwriting."
+          },
+          "metrics": {
+            "speaker": "Head of Cloud Platform",
+            "setup": "Before more lines, I want proof cost per submission holds as volume grows.",
+            "partial": "Energy submissions carry huge schedules of sites. Casualty ones are short.",
+            "verbatim": "Cost per submission under two dollars across lines, and drawdown on plan through the July renewals."
+          },
+          "paper_process": {
+            "speaker": "Head of AI Governance",
+            "setup": "Aviation submissions include sanctions screening data on aircraft and owners, and legal wants it reviewed.",
+            "partial": "Sanctions data needs its own access rules and a longer retention period.",
+            "verbatim": "Three weeks for sanctions data rules. Start now and aviation joins before the autumn."
+          },
+          "competition": {
+            "speaker": "Head of Underwriting Operations",
+            "setup": "Now that it works, our policy administration vendor offers an AI intake module.",
+            "partial": "It fills policy fields. It does not summarise exposures against our appetite.",
+            "verbatim": "The policy system's module is the new benchmark. You win on appetite checks, not on filling fields."
+          }
+        },
+        "talk_tracks": {
+          "decision_process": {
+            "open": "What are the steps from casualty to energy and aviation?",
+            "pin": "Once each line can load its appetite rules, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who signs off, with every line on the platform?",
+            "pin": "If energy keeps its own technology budget, whose budget will this come from?"
+          },
+          "metrics": {
+            "open": "Which number on cost per submission must hold before more lines?",
+            "pin": "How will you measure it, if energy submissions carry huge schedules of sites?"
+          },
+          "paper_process": {
+            "open": "Could legal start reviewing aviation sanctions data now?",
+            "pin": "How long does legal need for sanctions access rules?"
+          },
+          "competition": {
+            "open": "Would the policy administration vendor's module do it, or do nothing?",
+            "pin": "What are you comparing us against: policy fields, or exposures against your appetite?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "The board approves our next cloud commit this year, and AI is now a third of the plan.",
+            "partial": "The CFO wants the commit sized on real usage, not hopes.",
+            "verbatim": "The commit is approved if underwriting usage stays on plan and quote times hold under four hours."
+          },
+          "metrics": {
+            "speaker": "Chief Underwriting Officer",
+            "setup": "The board will watch three numbers: quote time, hit rate and losses from missed exposures.",
+            "partial": "Quote time moves weekly. Losses show up years later.",
+            "verbatim": "Quotes in four hours all year, hit rate up five points, and no large loss from an unsummarised exposure, over the commit."
+          },
+          "decision_criteria": {
+            "speaker": "Head of AI Governance",
+            "setup": "Years of underwriting on one cloud will be judged on traceability first.",
+            "partial": "Traceability means a model record per quote, kept for the life of the policy, every year.",
+            "verbatim": "One quote without a model record ends our use for that line. A clean yearly governance audit keeps it."
+          },
+          "champion": {
+            "speaker": "Head of Underwriting Operations",
+            "setup": "The heads of casualty, energy and aviation decide whether their underwriters keep using it.",
+            "partial": "I can carry it. Each head will ask about their own line.",
+            "verbatim": "Every quarter, each line gets hours saved and exposures caught. I take the totals to the CUO."
+          },
+          "identify_pain": {
+            "speaker": "Head of Cloud Platform",
+            "setup": "Our last intake project worked for a year, then broker formats changed and nobody updated it.",
+            "partial": "Nobody owned the formats, so underwriters went back to re-keying.",
+            "verbatim": "If nobody owns the formats, re-keying returns, usage drops, and the commit is oversized again."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who signs off on the next cloud commit this year?",
+            "pin": "If the CFO wants the commit sized on real usage, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "Which number on quote time or hit rate must move?",
+            "pin": "How will you measure it, if losses show up years later?"
+          },
+          "decision_criteria": {
+            "open": "How do you score years of underwriting on one cloud on traceability?",
+            "pin": "What would get us out on a model record per quote?"
+          },
+          "champion": {
+            "open": "What would you need to take this to the heads of casualty, energy and aviation?",
+            "pin": "Who would make the case to each head about their own line?"
+          },
+          "identify_pain": {
+            "open": "What does an intake project nobody updated cost you?",
+            "pin": "What happens if you do nothing and underwriters go back to re-keying?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Head of Cloud Platform",
+            "setup": "Model prices fall every year, and our submission volume grows about ten percent.",
+            "partial": "Last year cost per submission fell faster than volume grew.",
+            "verbatim": "Usage growing with new lines, so the commit is drawn in full even as prices fall."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What number do you need to hit as model prices fall?",
+            "pin": "How will you measure it, if cost per submission fell faster than volume grew?"
+          }
+        }
+      }
+    }
+  }
+}

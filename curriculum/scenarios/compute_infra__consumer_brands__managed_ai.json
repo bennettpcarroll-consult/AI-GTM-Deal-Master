@@ -1,0 +1,396 @@
+{
+  "id": "compute_infra__consumer_brands__managed_ai",
+  "cluster_id": "compute_infra",
+  "vertical_id": "consumer_brands",
+  "situation": "A home goods retailer sells 400,000 products online, and a third of its product pages miss key attributes, so shoppers' filters and search skip them. Its cloud commit runs three more years and AI barely draws on it. A managed AI platform on the same cloud would fill attributes and write descriptions from supplier sheets, drawn against the commit, if every safety or materials claim matches the supplier's own certified data.",
+  "workload": "catalog attributes and descriptions drawn against the cloud commit",
+  "consumption_profile": {
+    "unit": "tokens drawn against the cloud commit",
+    "current_volume": "400,000 products, 60,000 in furniture first",
+    "growth": "8,000 new products arrive each month, and a shopping assistant would multiply usage",
+    "seasonality": "new ranges land in spring and before the holiday season",
+    "reveals": {
+      "forecast": {
+        "speaker": "VP Merchandising",
+        "partial": "Tens of thousands of products in furniture alone, and thousands more each month. I would need the supplier feed counts.",
+        "verbatim": "Sixty thousand furniture products now, all four hundred thousand within a year, plus eight thousand new ones a month."
+      },
+      "ramp": {
+        "speaker": "Director of Cloud Economics",
+        "partial": "I will not plan more of the commit on this before furniture shows the lift.",
+        "verbatim": "Plan furniture on the commit now, add a category each month once conversion holds, and the full catalog by autumn."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "managed_ai"
+    ],
+    "pricing": "usage",
+    "deploy": "cloud",
+    "anchors": [
+      "wayfair-google-cloud",
+      "grandiose-azure",
+      "doordash-aws"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Digital Officer",
+        "kpis": [
+          "Online conversion",
+          "Searches ending with no result"
+        ],
+        "primary_fear": "Shoppers filter for a product we sell and never see it."
+      },
+      {
+        "role": "Director of Cloud Economics",
+        "kpis": [
+          "Commit drawdown on plan",
+          "Cost per product enriched"
+        ],
+        "primary_fear": "We pay an agency outside the commit while the commit sits idle."
+      },
+      {
+        "role": "Head of Product Compliance",
+        "kpis": [
+          "Product claims verified",
+          "Complaints on wrong claims"
+        ],
+        "primary_fear": "A page claims a material or safety rating the supplier never certified."
+      },
+      {
+        "role": "VP Merchandising",
+        "kpis": [
+          "Products live on time",
+          "Attribute completeness"
+        ],
+        "primary_fear": "New ranges launch with empty pages because the team cannot keep up."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Product Compliance",
+      "reason": "Every safety or materials claim on a product page matches the supplier's certified data, and a person approves any claim the model adds."
+    },
+    "signature_objections": [
+      "A content agency already writes our descriptions. Why move it onto the cloud?",
+      "If a page claims a fire rating the supplier never certified, the retailer is liable, not the model.",
+      "Supplier data is messy. Who checks what the model fills in?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Digital Officer",
+        "setup": "Shoppers filter by size, material and colour, and a third of our products never show up.",
+        "partial": "A third of product pages are missing key attributes, so filters drop them.",
+        "verbatim": "Attribute completeness from two thirds to ninety-five percent, and conversion on furniture up a point by the holiday season."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Digital Officer",
+        "setup": "Digital spend comes from my budget, and the cloud commit sits with IT.",
+        "partial": "Usage on the commit IT absorbs. An agency or new vendor is a line in my budget.",
+        "verbatim": "Anything on the commit needs only the cloud review board. A new vendor contract over a million goes to the CFO."
+      },
+      "decision_criteria": {
+        "speaker": "Head of Product Compliance",
+        "setup": "Before content quality, I check whether every safety and materials claim can be traced to the supplier.",
+        "partial": "Each claim needs the supplier's certificate behind it. After that, brand tone.",
+        "verbatim": "Claims traced to supplier data are pass or fail. Then a person approving new claims, then brand tone, then cost per product."
+      },
+      "decision_process": {
+        "speaker": "VP Merchandising",
+        "setup": "If furniture runs on it for a season, I want every category next.",
+        "partial": "Compliance approves the claim rules, the cloud review board approves the spend, then the CDO signs.",
+        "verbatim": "Compliance, then the review board, then the CDO. Six weeks, live before the spring ranges."
+      },
+      "paper_process": {
+        "speaker": "Head of Product Compliance",
+        "setup": "Supplier sheets come under supplier contracts, and legal must confirm we can feed them to a model.",
+        "partial": "Legal can start now. Some supplier contracts limit how their data is used.",
+        "verbatim": "Five weeks to check supplier contracts. Start now and furniture goes live on time."
+      },
+      "identify_pain": {
+        "speaker": "VP Merchandising",
+        "setup": "Last spring our new outdoor range launched with half its pages empty.",
+        "partial": "The team could not write four thousand pages in time.",
+        "verbatim": "Those pages sat unfindable for six weeks, and we estimate about three million in lost sales."
+      },
+      "champion": {
+        "speaker": "VP Merchandising",
+        "setup": "The CDO will sign. Category managers will ask whether filled attributes are right or just plausible.",
+        "partial": "I want it. I cannot yet show the filled attributes match the supplier sheets.",
+        "verbatim": "Two thousand furniture products enriched and checked by category managers, with errors counted and hours saved. Then I take it to the CDO."
+      },
+      "competition": {
+        "speaker": "Director of Cloud Economics",
+        "setup": "Our content agency offers its own AI writing at a lower rate per product.",
+        "partial": "It is cheaper per page than before. It sits outside the commit and outside our cloud.",
+        "verbatim": "The agency's rate is the benchmark. Win by running inside our cloud on the commit we already pay for."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on products shoppers never see do you need to move?",
+        "pin": "How will you measure it, if a third of product pages are missing key attributes?"
+      },
+      "economic_buyer": {
+        "open": "Who signs off on digital spend from your budget?",
+        "pin": "If it needs an agency or new vendor, whose budget would this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you score a vendor on whether every safety and materials claim can be traced to the supplier?",
+        "pin": "What would rule us out on the supplier's certificate behind each claim?"
+      },
+      "decision_process": {
+        "open": "What are the steps after furniture runs on it for a season?",
+        "pin": "Who else signs off after compliance and the cloud review board?"
+      },
+      "paper_process": {
+        "open": "Could legal start now on the supplier contracts?",
+        "pin": "How long will legal need, if some supplier contracts limit how their data is used?"
+      },
+      "identify_pain": {
+        "open": "What does a range launching with empty pages cost you?",
+        "pin": "What happens if you do nothing and the team has four thousand pages to write in time again?"
+      },
+      "champion": {
+        "open": "What would you need to take this to the CDO, once category managers ask about filled attributes?",
+        "pin": "If I am not in the room, how would you show the filled attributes match the supplier sheets?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, the agency's AI writing?",
+        "pin": "Is a cheaper page from the agency worth spend outside the commit, or do nothing?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you know about how our product pages get written?",
+        "strong": "I read that your catalog has four hundred thousand products and a third miss key attributes. Which category hurts most?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how a new product goes from a supplier sheet to a live page today."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. A wrong claim on a page worries me more than an empty one.",
+        "strong": "So the real risk is a wrong claim, more than an empty page. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Retailers often lose more sales to products shoppers cannot filter to than to price. Here is the pattern we see."
+      },
+      "value_messaging": {
+        "strong": "Today, a third of pages missing attributes. After, complete pages from supplier sheets, checked, drawn on the commit."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with furniture before the spring ranges, then one category a month. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does a product shoppers cannot filter to cost you each season?"
+      },
+      "champion": {
+        "strong": "What would category managers need to see before you take this to the CDO?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Digital Officer",
+            "setup": "Everyone talks about empty pages. I worry more about returns from pages that describe the product wrong.",
+            "partial": "Shoppers return sofas when the dimensions or fabric on the page are wrong.",
+            "verbatim": "Returns on furniture with page errors cost us about seven million last year, freight both ways."
+          },
+          "metrics": {
+            "speaker": "Head of Product Compliance",
+            "setup": "If wrong pages are the real cost, the audit committee will want a number.",
+            "partial": "We count pages published. Nobody counts returns traced to page errors.",
+            "verbatim": "Returns traced to page errors cut by half, reported every quarter, starting with furniture."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Digital Officer",
+            "setup": "Digital pays for the usage. Returns land on the stores and logistics.",
+            "partial": "Digital funds it. Logistics gains only if returns fall.",
+            "verbatim": "The CFO adds budget if furniture returns from page errors fall by the holiday season."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Product Compliance",
+            "setup": "I weigh claims, merchandising weighs speed to live, and finance weighs cost per product.",
+            "partial": "Claims are pass or fail. Speed and cost are where we disagree.",
+            "verbatim": "Accuracy breaks the tie. A cheap wrong page costs a return both ways."
+          },
+          "competition": {
+            "speaker": "VP Merchandising",
+            "setup": "Some category managers want to hire seasonal writers instead.",
+            "partial": "Seasonal writers cover a launch. They leave before the next range arrives.",
+            "verbatim": "Seasonal writers are the real alternative, and they never fix the pages already live."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does a page that describes the product wrong cost you?",
+            "pin": "What happens if you do nothing and shoppers keep returning sofas over wrong fabric?"
+          },
+          "metrics": {
+            "open": "Which number on wrong pages will the audit committee need?",
+            "pin": "How will you measure it, if nobody counts returns traced to page errors?"
+          },
+          "economic_buyer": {
+            "open": "Who signs, when returns land on the stores and logistics?",
+            "pin": "Which budget would this come out of, if the gains land in logistics?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on speed to live or cost?",
+            "pin": "How do you weigh speed against cost, once claims are met?"
+          },
+          "competition": {
+            "open": "Would category managers do it in-house and hire seasonal writers?",
+            "pin": "What are you comparing us against, if seasonal writers leave before the next range?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Director of Cloud Economics",
+            "setup": "Some here say wait until the new commerce platform launches next year.",
+            "partial": "The commerce platform launch slipped twice. This year's commit lapses either way.",
+            "verbatim": "We would forfeit around three million of commit this year, and the platform may slip again."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "How much does it cost to wait for the new commerce platform?",
+            "pin": "What happens if you do nothing and this year's commit lapses either way?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "decision_process": {
+            "speaker": "Chief Digital Officer",
+            "setup": "Furniture runs on it daily. The app team now wants a shopping assistant built on the same catalog.",
+            "partial": "A shopping assistant talks to shoppers, so it needs its own testing and brand review.",
+            "verbatim": "Compliance reviews the assistant's claims, brand approves its tone, then the review board adds budget. Four weeks, live before the holiday season."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Digital Officer",
+            "setup": "A shopping assistant on the platform makes this how we sell online.",
+            "partial": "Furniture drew from IT's share of the commit. The app team has its own marketing budget.",
+            "verbatim": "The app team moves part of its marketing budget onto the commit. I sign one digital drawdown plan."
+          },
+          "metrics": {
+            "speaker": "Director of Cloud Economics",
+            "setup": "Before the assistant goes wide, I want proof cost per shopper session stays low as traffic grows.",
+            "partial": "Holiday traffic is five times a normal week.",
+            "verbatim": "Cost per session under two cents at holiday peak, and the commit drawn on plan."
+          },
+          "paper_process": {
+            "speaker": "Head of Product Compliance",
+            "setup": "The assistant would see shopper accounts and order history, and legal must check consent.",
+            "partial": "Shopper data for recommendations needs its own consent and retention terms.",
+            "verbatim": "Four weeks to update consent and retention. Start now and the assistant launches before the holidays."
+          },
+          "competition": {
+            "speaker": "VP Merchandising",
+            "setup": "Now that it works, our e-commerce platform vendor offers its own shopping assistant.",
+            "partial": "It plugs in fast. It does not know our enriched attributes or our claim rules.",
+            "verbatim": "The platform's assistant is the new benchmark. You win on our catalog and claim rules, not on plugging in."
+          }
+        },
+        "talk_tracks": {
+          "decision_process": {
+            "open": "What are the steps from furniture to a shopping assistant in the app?",
+            "pin": "Once the assistant has its own testing and brand review, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who signs off, with a shopping assistant on the platform?",
+            "pin": "If the app team has its own marketing budget, which budget will this come from?"
+          },
+          "metrics": {
+            "open": "Which number on cost per session must you hit before the assistant goes wide?",
+            "pin": "How will you measure it, if holiday traffic is five times a normal week?"
+          },
+          "paper_process": {
+            "open": "Could legal start now on shopper consent?",
+            "pin": "How long does legal need for consent and retention terms?"
+          },
+          "competition": {
+            "open": "Would the e-commerce platform vendor's assistant do it, or do nothing?",
+            "pin": "What are you comparing us against: it plugs in fast, but does it know your enriched attributes and claim rules?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Digital Officer",
+            "setup": "Our cloud commit is up for renewal next spring, and the CFO wants AI usage to justify a bigger one.",
+            "partial": "The CFO will only grow the commit on usage we can show by category.",
+            "verbatim": "A bigger commit is approved if catalog and assistant usage stay on plan and returns from page errors stay down."
+          },
+          "metrics": {
+            "speaker": "Chief Digital Officer",
+            "setup": "The board will track three numbers: conversion, returns from page errors and claims complaints.",
+            "partial": "Conversion moves weekly. Complaints arrive months later.",
+            "verbatim": "Conversion up two points, page-error returns halved, and no claims complaint upheld, over the commit."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Product Compliance",
+            "setup": "Years of product pages on one cloud will be judged on claims first.",
+            "partial": "Claims means every certified fact traced and every new claim approved, audited yearly.",
+            "verbatim": "One uncertified safety claim live on a page ends our use for that category. A clean yearly audit keeps it."
+          },
+          "champion": {
+            "speaker": "VP Merchandising",
+            "setup": "The heads of furniture, outdoor and the app decide whether their teams keep using it.",
+            "partial": "Count me in. Every head asks first how their own category did.",
+            "verbatim": "Every quarter, each head sees pages completed and returns avoided. I take the totals to the CDO."
+          },
+          "identify_pain": {
+            "speaker": "Director of Cloud Economics",
+            "setup": "Our last catalog tool worked until supplier feeds changed format.",
+            "partial": "Nobody owned the feeds after launch, so pages went back to being written by hand.",
+            "verbatim": "Without an owner for the feeds, writers take the work back within a season and the AI line in the commit sits unused."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who signs off on the commit renewal next spring?",
+            "pin": "Which budget would this come from, if the CFO will only grow the commit on usage by category?"
+          },
+          "metrics": {
+            "open": "Which number on conversion or returns must move?",
+            "pin": "How will you measure it, if complaints arrive months later?"
+          },
+          "decision_criteria": {
+            "open": "How do you score years of product pages on one cloud on claims?",
+            "pin": "What would get us out on a new claim nobody approved?"
+          },
+          "champion": {
+            "open": "What would you need to take this to the heads of furniture, outdoor and the app?",
+            "pin": "If I am not in the room, how would you show every head how their own category did?"
+          },
+          "identify_pain": {
+            "open": "What does a catalog tool that worked until feeds changed cost you?",
+            "pin": "What happens if you do nothing and pages go back to being written by hand?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Director of Cloud Economics",
+            "setup": "Model prices fall every year, so the catalog alone will not draw the commit.",
+            "partial": "Last year catalog usage stayed flat while prices halved.",
+            "verbatim": "The shopping assistant and new categories adding enough usage to outrun price cuts, with nothing left undrawn."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number do you need to hit when the catalog alone will not draw the commit?",
+            "pin": "How will you measure it, if catalog usage stayed flat while prices halved?"
+          }
+        }
+      }
+    }
+  }
+}

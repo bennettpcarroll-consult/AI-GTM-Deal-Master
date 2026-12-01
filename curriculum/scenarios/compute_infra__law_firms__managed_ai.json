@@ -1,0 +1,395 @@
+{
+  "id": "compute_infra__law_firms__managed_ai",
+  "cluster_id": "compute_infra",
+  "vertical_id": "law_firms",
+  "situation": "A 2,500-lawyer international firm signed a cloud commit for its document system move, and a quarter of it is still undrawn. Partners want an AI assistant for firm knowledge and first drafts, and the firm wants to build its own rather than buy seats. A managed AI platform on the same cloud would run the models inside the firm's tenant, drawn against the commit, if ethical walls carry into every answer and client data never leaves the tenant.",
+  "workload": "a firm knowledge assistant drawn against the cloud commit",
+  "consumption_profile": {
+    "unit": "tokens drawn against the cloud commit",
+    "current_volume": "2,500 lawyers, 400 in a first practice group",
+    "growth": "usage grows fivefold once every practice joins",
+    "seasonality": "drafting peaks at quarter ends and before deal closings",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Knowledge Management",
+        "partial": "Hundreds of questions a day from the first group. I would need the search logs.",
+        "verbatim": "About thirty thousand questions a month from the first four hundred, and five times that firmwide, heaviest at quarter end."
+      },
+      "ramp": {
+        "speaker": "Director of IT Finance",
+        "partial": "I will not commit more of the cloud budget before the first group uses it.",
+        "verbatim": "Draw a slice of the undrawn commit for the first group, then add practices each quarter if usage holds."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "managed_ai"
+    ],
+    "pricing": "usage",
+    "deploy": "cloud",
+    "anchors": [
+      "fidal-azure",
+      "freshfields-google-cloud"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Innovation Officer",
+        "kpis": [
+          "Lawyers using AI weekly",
+          "Matters drawing on firm knowledge"
+        ],
+        "primary_fear": "We build our own assistant and lawyers prefer a vendor's."
+      },
+      {
+        "role": "Director of IT Finance",
+        "kpis": [
+          "Commit drawdown on plan",
+          "Cost per lawyer per month"
+        ],
+        "primary_fear": "AI usage lands outside the commit and partners see a surprise bill."
+      },
+      {
+        "role": "Firm General Counsel",
+        "kpis": [
+          "Ethical wall breaches",
+          "Client consent on file"
+        ],
+        "primary_fear": "An answer pulls from a matter the lawyer is walled off from."
+      },
+      {
+        "role": "Head of Knowledge Management",
+        "kpis": [
+          "Precedents reused",
+          "Time to find a precedent"
+        ],
+        "primary_fear": "Lawyers trust an answer that cites a precedent we retired."
+      }
+    ],
+    "veto_holder": {
+      "role": "Firm General Counsel",
+      "reason": "Ethical walls carry into every answer, client data stays in the firm's tenant, and client consent covers any outside processing."
+    },
+    "signature_objections": [
+      "Legal AI vendors already sell this per seat. Why build our own?",
+      "If an answer crosses an ethical wall, the firm faces the client, not the cloud.",
+      "Our clients restrict where their data goes. Who checks every engagement letter?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Knowledge Management",
+        "setup": "Associates spend hours hunting for the firm's own precedents before they draft.",
+        "partial": "Finding the right precedent takes about two hours a matter, across three systems.",
+        "verbatim": "A precedent found in ten minutes, and associate hours on first drafts down a quarter, in the first group by year end."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Innovation Officer",
+        "setup": "Innovation spend comes from my budget, but the cloud commit sits with IT finance.",
+        "partial": "Anything drawn on the commit needs IT finance and me. New vendors need the management committee.",
+        "verbatim": "Usage on the commit I can approve with IT finance. A new vendor contract goes to the management committee, which meets quarterly."
+      },
+      "decision_criteria": {
+        "speaker": "Firm General Counsel",
+        "setup": "Before any answer quality, I check whether ethical walls follow the lawyer into the assistant.",
+        "partial": "A walled lawyer must never see that matter's documents in an answer. After that, client data stays in our tenant.",
+        "verbatim": "Walls enforced in every answer are pass or fail. Then client data in our tenant, then cited precedents, then cost."
+      },
+      "decision_process": {
+        "speaker": "Chief Innovation Officer",
+        "setup": "If the first practice group uses it for a quarter, I want every practice on it.",
+        "partial": "The General Counsel approves the walls, the management committee approves the plan, then I roll it out.",
+        "verbatim": "General Counsel, then the management committee, then me. Ten weeks, done before the partner retreat."
+      },
+      "paper_process": {
+        "speaker": "Firm General Counsel",
+        "setup": "Some client engagement letters restrict outside processing, and legal must check them first.",
+        "partial": "Legal can start now. Some clients need notice before a model provider touches their documents.",
+        "verbatim": "Six weeks to check engagement letters and send notices. Start now and the first group goes live on time."
+      },
+      "identify_pain": {
+        "speaker": "Head of Knowledge Management",
+        "setup": "Last year an associate reused a precedent the firm had retired after a court ruling.",
+        "partial": "The retired version sat in the old system. Nobody marked it.",
+        "verbatim": "The client caught it before signing, but we wrote off about three hundred thousand in fees to keep the relationship."
+      },
+      "champion": {
+        "speaker": "Head of Knowledge Management",
+        "setup": "The Chief Innovation Officer will sign. Partners will ask whether answers cite current precedents or retired ones.",
+        "partial": "I want it. I cannot yet show every answer cites a current precedent.",
+        "verbatim": "Two hundred real associate questions answered from current precedents, checked by knowledge lawyers, with hours saved. Then I take it to the Chief Innovation Officer."
+      },
+      "competition": {
+        "speaker": "Director of IT Finance",
+        "setup": "A legal AI vendor offers seats for every lawyer at a fixed price.",
+        "partial": "Seats are simple to budget. They sit outside the commit and outside our tenant.",
+        "verbatim": "The vendor's seat price is the benchmark. Win by running in our tenant on the commit we already pay for."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on hours hunting for precedents do you need to see move?",
+        "pin": "How will you measure it, if finding a precedent takes two hours across three systems?"
+      },
+      "economic_buyer": {
+        "open": "Who signs off on innovation spend from your budget?",
+        "pin": "If it needs new vendors, whose budget would this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you score a vendor on whether ethical walls follow the lawyer?",
+        "pin": "What would rule us out on walls in an answer?"
+      },
+      "decision_process": {
+        "open": "What are the steps after the first practice group uses it for a quarter?",
+        "pin": "Who else signs off after the General Counsel approves the walls?"
+      },
+      "paper_process": {
+        "open": "Could legal start now on the engagement letters?",
+        "pin": "How long will legal need to send notices to clients?"
+      },
+      "identify_pain": {
+        "open": "What does a reused retired precedent cost you?",
+        "pin": "What happens if you do nothing and retired versions sit in the old system?"
+      },
+      "champion": {
+        "open": "What would you need to take this to the Chief Innovation Officer, once partners ask about current precedents?",
+        "pin": "If I am not in the room, how would you show every answer cites a current precedent?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, seats from a legal AI vendor?",
+        "pin": "Would seats outside the commit and your tenant do it, or do nothing?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you know about how our lawyers find precedents?",
+        "strong": "I read that your associates search three systems for firm precedents before they draft. Which practice waits longest?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how an associate uses firm knowledge in a first draft today."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. A retired precedent worries me more than a slow search.",
+        "strong": "So the real risk is a retired precedent, more than a slow search. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Firms that build on their own cloud often spend less per lawyer than on seats, once usage is real. Here is the math we see."
+      },
+      "value_messaging": {
+        "strong": "Today, two hours across three systems. After, a current precedent in minutes, inside your tenant, on the commit."
+      },
+      "answer_first": {
+        "strong": "My recommendation: start with one practice group on the commit, then add practices each quarter. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What do two hours per precedent cost across a practice group?"
+      },
+      "champion": {
+        "strong": "What would partners need to see before you take this to the Chief Innovation Officer?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Innovation Officer",
+            "setup": "Partners talk about speed. I worry more about hours clients now refuse to pay for.",
+            "partial": "Clients' outside counsel guidelines cap research hours, and we write off the rest.",
+            "verbatim": "We wrote off about four million in research hours last year, mostly on precedent hunting."
+          },
+          "metrics": {
+            "speaker": "Director of IT Finance",
+            "setup": "If write-offs are the real cost, the management committee will want a number.",
+            "partial": "We report hours billed. Nobody reports research hours written off by practice.",
+            "verbatim": "Research write-offs down by half, shown by practice, reported to the management committee every quarter."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Innovation Officer",
+            "setup": "IT pays for the usage. Write-offs land on each practice's profits.",
+            "partial": "IT funds it. Practices gain only if write-offs fall.",
+            "verbatim": "The management committee adds budget if practice write-offs fall by the next partner retreat."
+          },
+          "decision_criteria": {
+            "speaker": "Firm General Counsel",
+            "setup": "I weigh walls, knowledge weighs current precedents, and finance weighs cost per lawyer.",
+            "partial": "Walls are pass or fail. Current precedents and cost are where we split.",
+            "verbatim": "Current precedents decide it. A cheap answer from a retired precedent costs a client."
+          },
+          "competition": {
+            "speaker": "Head of Knowledge Management",
+            "setup": "Some partners want to hire more knowledge lawyers instead.",
+            "partial": "It helps the practices that get them. Nobody can hire enough for every practice.",
+            "verbatim": "Hiring knowledge lawyers is the real alternative, and it covers two practices out of twelve."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does an hour clients refuse to pay for cost you?",
+            "pin": "What happens if you do nothing and you write off the rest again?"
+          },
+          "metrics": {
+            "open": "Which number on write-offs will the management committee need?",
+            "pin": "How will you measure it, if nobody reports research hours written off by practice?"
+          },
+          "economic_buyer": {
+            "open": "Who signs, when write-offs land on each practice's profits?",
+            "pin": "Whose budget does this come from, if practices gain only when write-offs fall?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie, current precedents or cost?",
+            "pin": "How do you weigh current precedents against cost, once walls are met?"
+          },
+          "competition": {
+            "open": "Would partners do it in-house and hire more knowledge lawyers?",
+            "pin": "Would you hire for a few practices, or do nothing for every practice?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Director of IT Finance",
+            "setup": "Some here say wait until the new document system settles before adding AI.",
+            "partial": "The document system finished moving last quarter. Every idle month is commit we paid for and did not draw.",
+            "verbatim": "We would leave roughly two million of this year's commit undrawn, and it does not roll over."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "How much does it cost to wait until things settle before adding AI?",
+            "pin": "What happens if you do nothing and every idle month is commit you paid for?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "decision_process": {
+            "speaker": "Chief Innovation Officer",
+            "setup": "Litigation uses it every day. Corporate and the business development team now want it.",
+            "partial": "Each group needs its own precedent sets and wall rules checked before use.",
+            "verbatim": "Each practice head approves precedents, the General Counsel checks walls, then IT finance adds budget. One group a month, corporate first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Innovation Officer",
+            "setup": "Every practice on the platform makes this how the firm drafts.",
+            "partial": "Litigation drew from IT's share of the commit. Business development has its own technology budget.",
+            "verbatim": "Business development moves its proposal software budget onto the commit. I sign one firmwide plan."
+          },
+          "metrics": {
+            "speaker": "Director of IT Finance",
+            "setup": "Before more groups, I want proof cost per lawyer holds as usage grows.",
+            "partial": "Some lawyers paste whole deal files into every question. Others ask short ones.",
+            "verbatim": "Cost per lawyer under forty a month across groups, and drawdown on plan through the year."
+          },
+          "paper_process": {
+            "speaker": "Firm General Counsel",
+            "setup": "Business development wants client names and past matters in marketing proposals, and legal must check consent.",
+            "partial": "Client consent for marketing use is separate from consent for the work itself.",
+            "verbatim": "Four weeks to check marketing consent. Start now and business development joins next quarter."
+          },
+          "competition": {
+            "speaker": "Head of Knowledge Management",
+            "setup": "Now that it works, our document management vendor offers an AI assistant in its next release.",
+            "partial": "It searches inside that system. It does not enforce our walls across the other two.",
+            "verbatim": "The document system's assistant is the new benchmark. You win on walls across every system, not on search inside one."
+          }
+        },
+        "talk_tracks": {
+          "decision_process": {
+            "open": "What are the steps from litigation to corporate and business development?",
+            "pin": "Once each group has its precedent sets checked, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who signs off, with every practice on the platform?",
+            "pin": "If business development has its own budget, which budget would this come from?"
+          },
+          "metrics": {
+            "open": "What needs to move on cost per lawyer, and by when?",
+            "pin": "How will you measure it, if some lawyers paste whole deal files into every question?"
+          },
+          "paper_process": {
+            "open": "Could legal start now on marketing consent?",
+            "pin": "How long does legal need to check consent for proposals?"
+          },
+          "competition": {
+            "open": "Would the document management vendor's assistant do it, or do nothing?",
+            "pin": "What are you comparing us against: search inside one system, or walls across all three?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Innovation Officer",
+            "setup": "The management committee renews the cloud commit next year, with AI as the line growing fastest.",
+            "partial": "The committee will size the next commit from each practice's actual usage.",
+            "verbatim": "The renewal is approved if usage holds across practices and write-offs stay down."
+          },
+          "metrics": {
+            "speaker": "Chief Innovation Officer",
+            "setup": "Partners will watch three numbers: lawyers using it, write-offs and wall breaches.",
+            "partial": "Usage shows weekly. Write-offs show only at year end.",
+            "verbatim": "Eight in ten lawyers using it weekly, write-offs down by half, and no wall breach, over the commit."
+          },
+          "decision_criteria": {
+            "speaker": "Firm General Counsel",
+            "setup": "Years of client work on one cloud will be judged on walls first.",
+            "partial": "Walls mean every answer checked against matter access, logged, every year.",
+            "verbatim": "One answer across a wall ends our use for that practice. A clean annual wall audit keeps it."
+          },
+          "champion": {
+            "speaker": "Head of Knowledge Management",
+            "setup": "The heads of litigation, corporate and business development decide whether their people keep using it.",
+            "partial": "I can carry it. Each head will want their own group's numbers.",
+            "verbatim": "Each quarter, every head sees hours saved and write-offs avoided. I take the totals to the Chief Innovation Officer."
+          },
+          "identify_pain": {
+            "speaker": "Director of IT Finance",
+            "setup": "Our last knowledge tool faded once its sponsor partner retired.",
+            "partial": "Nobody kept the precedent sets current, so lawyers went back to asking colleagues.",
+            "verbatim": "If nobody owns precedents, answers go stale, usage drops, and the commit is oversized at renewal."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who signs off when the management committee renews the cloud commit?",
+            "pin": "Which budget would this come from, if the committee will size it from each practice's usage?"
+          },
+          "metrics": {
+            "open": "Which number on write-offs or wall breaches must move?",
+            "pin": "How will you measure it, if write-offs show only at year end?"
+          },
+          "decision_criteria": {
+            "open": "How do you score years of client work on one cloud on walls?",
+            "pin": "What would get us out on an answer checked against matter access?"
+          },
+          "champion": {
+            "open": "What would you need to take this to the heads of litigation, corporate and business development?",
+            "pin": "Who would make the case to each head with their own group's numbers?"
+          },
+          "identify_pain": {
+            "open": "What does a knowledge tool that faded cost you?",
+            "pin": "What happens if you do nothing and lawyers go back to asking colleagues?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Director of IT Finance",
+            "setup": "Model prices drop every year, and the firm's usage has to grow to draw the commit.",
+            "partial": "Last year prices fell, but usage grew only in litigation.",
+            "verbatim": "Usage growing in every practice, so the commit is drawn in full by its final year."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on usage do you need to hit as model prices drop?",
+            "pin": "How will you measure it, if usage grew only in litigation?"
+          }
+        }
+      }
+    }
+  }
+}

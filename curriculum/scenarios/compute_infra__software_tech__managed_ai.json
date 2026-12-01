@@ -1,0 +1,397 @@
+{
+  "id": "compute_infra__software_tech__managed_ai",
+  "cluster_id": "compute_infra",
+  "vertical_id": "software_tech",
+  "situation": "A B2B software company with 9,000 business customers wants AI summaries and answers inside its product, and its gross margin target leaves little room for AI costs. It has a cloud commit with a quarter still undrawn. A managed AI platform on the same cloud would serve the features, drawn against the commit, if customer data stays in each customer's contracted region and cost per active account keeps gross margin on target.",
+  "workload": "in-product AI features served against the cloud commit",
+  "consumption_profile": {
+    "unit": "tokens drawn against the cloud commit",
+    "current_volume": "9,000 customers, 600 in an early access group",
+    "growth": "usage grows tenfold at general release",
+    "seasonality": "usage follows customers' quarter ends, when reports pile up",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of AI Product",
+        "partial": "Early access sends thousands of requests a day. I would need usage per account.",
+        "verbatim": "About two million requests a month in early access, twenty million at general release, peaking at customers' quarter ends."
+      },
+      "ramp": {
+        "speaker": "Director of Cloud Cost",
+        "partial": "I will not plan more of the commit on AI before early access shows real usage per account.",
+        "verbatim": "Plan early access on the commit now, size general release from its usage per account, and add the rest next fiscal year."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "managed_ai"
+    ],
+    "pricing": "usage",
+    "deploy": "cloud",
+    "anchors": [
+      "docusign-azure",
+      "adobe-aws",
+      "q2-azure",
+      "gelato-google-cloud"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Product Officer",
+        "kpis": [
+          "Net revenue retention",
+          "Feature adoption"
+        ],
+        "primary_fear": "Competitors ship AI first and our renewals slip."
+      },
+      {
+        "role": "Director of Cloud Cost",
+        "kpis": [
+          "Gross margin",
+          "Cost per active account"
+        ],
+        "primary_fear": "AI costs grow faster than the price uplift and margin falls."
+      },
+      {
+        "role": "Head of Trust",
+        "kpis": [
+          "Customer security reviews passed",
+          "Data residency commitments met"
+        ],
+        "primary_fear": "A customer's data is processed outside the region we promised."
+      },
+      {
+        "role": "Head of AI Product",
+        "kpis": [
+          "Weekly active use of AI features",
+          "Answer quality ratings"
+        ],
+        "primary_fear": "We launch an AI feature customers try once and ignore."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Trust",
+      "reason": "Each customer's data is processed in its contracted region, and every new subprocessor is disclosed to customers before launch."
+    },
+    "signature_objections": [
+      "We could call a model provider's API directly at a lower list price. Why the cloud?",
+      "If a customer's data leaves its region, we breach our contract, not the cloud's.",
+      "AI costs could eat our gross margin. How do we keep cost per account down?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of AI Product",
+        "setup": "Customers spend hours turning our reports into summaries for their own executives.",
+        "partial": "A typical account exports reports and writes summaries by hand every week.",
+        "verbatim": "Half of active accounts using AI summaries weekly, and net revenue retention up three points within a year of release."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Product Officer",
+        "setup": "New product features come from my budget, and the cloud commit sits with finance.",
+        "partial": "Usage on the commit finance tracks as cost of revenue. A new vendor contract needs the CFO.",
+        "verbatim": "Features running on the commit I approve with finance. A direct model contract over a million needs the CFO and a security review."
+      },
+      "decision_criteria": {
+        "speaker": "Head of Trust",
+        "setup": "Before quality, I check whether we can keep each customer's data in the region we promised.",
+        "partial": "Regions are in our customer contracts. After that, every subprocessor must be disclosed.",
+        "verbatim": "Regional processing is pass or fail. Then disclosed subprocessors, then answer quality, then cost per account."
+      },
+      "decision_process": {
+        "speaker": "Head of AI Product",
+        "setup": "If early access customers use it for a quarter, I want general release next.",
+        "partial": "Trust approves the data flows, finance approves the margin plan, then the CPO signs.",
+        "verbatim": "Trust, then finance, then the CPO. Eight weeks, released before the annual customer conference."
+      },
+      "paper_process": {
+        "speaker": "Head of Trust",
+        "setup": "Adding a model provider changes our subprocessor list, and legal must notify customers first.",
+        "partial": "Legal can start now. Customers get thirty days' notice before a new subprocessor.",
+        "verbatim": "Thirty days of notice plus two weeks for objections. Start now and release is not delayed."
+      },
+      "identify_pain": {
+        "speaker": "Chief Product Officer",
+        "setup": "Last year two large customers left for a competitor that shipped AI summaries first.",
+        "partial": "Both said our reports were fine, but their teams wanted summaries without the busywork.",
+        "verbatim": "Together they paid about one point eight million a year, and three more raised it at renewal."
+      },
+      "champion": {
+        "speaker": "Head of AI Product",
+        "setup": "The CPO will sign. Customer success will ask whether customers actually keep using it.",
+        "partial": "I want it. I cannot yet show early access accounts use it every week.",
+        "verbatim": "Six hundred early access accounts with weekly use and quality ratings, checked by customer success. Then I take it to the CPO."
+      },
+      "competition": {
+        "speaker": "Director of Cloud Cost",
+        "setup": "Some here want to sign a model provider directly at a lower list price.",
+        "partial": "List price is lower. It sits outside our commit and adds a new subprocessor in every region.",
+        "verbatim": "The direct price is the benchmark. Win on total cost inside the commit, with one subprocessor we already disclose."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which number on hours customers spend on summaries do you need to see move?",
+        "pin": "How will you measure it, if accounts write summaries by hand every week?"
+      },
+      "economic_buyer": {
+        "open": "Who signs off on new product features from your budget?",
+        "pin": "If finance tracks it as cost of revenue, whose budget would this come from?"
+      },
+      "decision_criteria": {
+        "open": "How do you score a vendor on whether you can keep each customer's data in its promised region?",
+        "pin": "What would rule us out on regions in your customer contracts?"
+      },
+      "decision_process": {
+        "open": "What are the steps after early access customers use it for a quarter?",
+        "pin": "Who else signs off after trust approves the data flows?"
+      },
+      "paper_process": {
+        "open": "Could legal start now on the subprocessor list?",
+        "pin": "How long will legal need, if customers get thirty days' notice?"
+      },
+      "identify_pain": {
+        "open": "What does a large customer who left for a competitor cost you?",
+        "pin": "What happens if you do nothing and their teams still do the busywork?"
+      },
+      "champion": {
+        "open": "What would you need to take this to the CPO, once customer success wants to know if customers keep using it?",
+        "pin": "If I am not in the room, how would you show early access accounts use it every week?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, the lower list price?",
+        "pin": "Would a lower list price outside the commit do it, or do nothing?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you know about what our customers do with our reports?",
+        "strong": "I read that your customers export reports and write summaries for their executives by hand. Which customer segment does it most?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how your customers get from a report to a summary today."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. Margin worries me more than launch speed.",
+        "strong": "So the real issue is margin, more than launch speed. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Software companies often find AI features pay off only when cost per account is planned before launch. Here is the math we see."
+      },
+      "value_messaging": {
+        "strong": "Today, hours of manual summaries each week. After, summaries in the product, on the commit, at a planned cost per account."
+      },
+      "answer_first": {
+        "strong": "My recommendation: launch to early access on the commit, set cost per account from its usage, then release. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does a customer who leaves for an AI-first competitor cost you?"
+      },
+      "champion": {
+        "strong": "What would customer success need to see before you take this to the CPO?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Product Officer",
+            "setup": "Everyone talks about shipping first. I worry more about AI eating our gross margin.",
+            "partial": "A competitor launched AI free and their margin fell four points.",
+            "verbatim": "At our scale, four points of margin is about twelve million a year, and the board watches margin more than features."
+          },
+          "metrics": {
+            "speaker": "Director of Cloud Cost",
+            "setup": "If margin is the real cost, the board will want a number.",
+            "partial": "We report cloud cost in total. Nobody reports AI cost per active account.",
+            "verbatim": "AI cost per active account under a dollar a month, reported to the board every quarter, starting at release."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Product Officer",
+            "setup": "Product decides the features. Margin lands on finance.",
+            "partial": "Product funds the build. Finance gains only if cost per account stays under plan.",
+            "verbatim": "Hold it below a dollar a month and the CFO funds a paid AI tier."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Trust",
+            "setup": "I weigh regions, product weighs answer quality, and finance weighs cost per account.",
+            "partial": "Regions are pass or fail. Quality and cost are where we split.",
+            "verbatim": "Cost per account breaks the tie. A great feature that sinks margin will not ship."
+          },
+          "competition": {
+            "speaker": "Head of AI Product",
+            "setup": "Some on the team want to run open models on our own GPUs instead.",
+            "partial": "It looks cheaper on paper. Nobody has priced the people to run it.",
+            "verbatim": "Self-hosting is the real alternative, and it needs a team we do not have."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What does AI eating your gross margin cost you?",
+            "pin": "What happens if you do nothing and your margin fell four points like the competitor's?"
+          },
+          "metrics": {
+            "open": "If margin is the cost, which number will the board need?",
+            "pin": "How will you measure it, if nobody reports AI cost per active account?"
+          },
+          "economic_buyer": {
+            "open": "Who signs, when margin lands on finance?",
+            "pin": "Whose budget would this come from, if finance gains only when cost per account stays under plan?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on quality or cost per account?",
+            "pin": "How do you weigh quality against cost per account, once regions are met?"
+          },
+          "competition": {
+            "open": "Would the team do it in-house on open models and your own GPUs?",
+            "pin": "What are you comparing us against, if nobody has priced the people to run it?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Director of Cloud Cost",
+            "setup": "Some here say hold AI until the fiscal year turns.",
+            "partial": "This year's commit has a quarter undrawn, and it does not roll over.",
+            "verbatim": "Waiting would strand roughly two and a half million of commit, and a competitor ships in the spring."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "How much does it cost to hold AI until the fiscal year turns?",
+            "pin": "What happens if you do nothing and a quarter of this year's commit stays undrawn?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "decision_process": {
+            "speaker": "Head of AI Product",
+            "setup": "Summaries are live for every customer. Product now wants an AI agent that takes actions inside the product.",
+            "partial": "An agent that changes customer data needs its own trust review and customer opt-in.",
+            "verbatim": "Trust reviews actions, customers opt in per workspace, then finance approves the margin plan. Six weeks, beta before the conference."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Product Officer",
+            "setup": "Agents on the platform make AI how customers use the product.",
+            "partial": "Summaries drew from product's share of the commit. Support has its own tooling budget and wants AI too.",
+            "verbatim": "Support moves its tooling budget onto the commit. I sign one AI drawdown plan for product and support."
+          },
+          "metrics": {
+            "speaker": "Director of Cloud Cost",
+            "setup": "Before agents go wide, I want proof cost per account holds when agents run many steps.",
+            "partial": "One agent task can call the model twenty times. A summary calls it once.",
+            "verbatim": "Cost per account under two dollars with agents, and the commit drawn on plan through next year."
+          },
+          "paper_process": {
+            "speaker": "Head of Trust",
+            "setup": "Agents would act on customer data, and legal must update our terms of service.",
+            "partial": "Actions on customer data need new terms and a record customers can see.",
+            "verbatim": "Six weeks for new terms and the customer action record. Start now and the beta is not delayed."
+          },
+          "competition": {
+            "speaker": "Head of AI Product",
+            "setup": "Now that it works, a customer platform vendor offers an agent builder our customers could use instead.",
+            "partial": "It builds agents fast. It does not know our data model or our customers' permissions.",
+            "verbatim": "The agent builder is the new benchmark. You win on our data model and permissions, not on building fast."
+          }
+        },
+        "talk_tracks": {
+          "decision_process": {
+            "open": "What are the steps from summaries to an AI agent inside the product?",
+            "pin": "With a trust review and customer opt-in, who else signs off?"
+          },
+          "economic_buyer": {
+            "open": "Who signs off, with agents on the platform?",
+            "pin": "If support has its own tooling budget, which budget would this come from?"
+          },
+          "metrics": {
+            "open": "Which number on cost per account must hold before agents go wide?",
+            "pin": "How will you measure it, if one agent task can call the model twenty times?"
+          },
+          "paper_process": {
+            "open": "Could legal start now on the terms of service?",
+            "pin": "How long does legal need for new terms and a record customers can see?"
+          },
+          "competition": {
+            "open": "Would the agent builder do it, or do nothing?",
+            "pin": "What are you comparing us against: building agents fast, or your data model and permissions?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Product Officer",
+            "setup": "Finance negotiates our next cloud commit next year, and AI will be the biggest new line.",
+            "partial": "Finance wants AI usage forecast by tier before signing a bigger commit.",
+            "verbatim": "A bigger commit is signed if AI cost per account stays under plan and the paid tier keeps growing."
+          },
+          "metrics": {
+            "speaker": "Chief Product Officer",
+            "setup": "The board will watch three numbers: AI tier revenue, gross margin and churn.",
+            "partial": "Revenue shows monthly. Churn shows at renewal.",
+            "verbatim": "AI tier revenue growing every quarter, gross margin on target, and churn down a point, over the commit."
+          },
+          "decision_criteria": {
+            "speaker": "Head of Trust",
+            "setup": "Years of customer data on one cloud will be judged on residency first.",
+            "partial": "Residency means every request processed in the customer's region, logged, every year.",
+            "verbatim": "One request processed outside its region breaches our contracts. A clean yearly trust review keeps us on it."
+          },
+          "champion": {
+            "speaker": "Head of AI Product",
+            "setup": "The heads of product, support and customer success decide whether their teams keep building on it.",
+            "partial": "I can present it. Each head will want their own results.",
+            "verbatim": "Every quarter, each head sees usage, cost per account and churn for their area. I take the totals to the CPO."
+          },
+          "identify_pain": {
+            "speaker": "Director of Cloud Cost",
+            "setup": "Our last analytics feature was priced before we knew its cloud cost.",
+            "partial": "Nobody owned cost per account after launch, so margin fell for a year.",
+            "verbatim": "If nobody owns cost per account, AI margin slips, finance caps usage, and the commit goes undrawn."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who signs when finance negotiates the commit?",
+            "pin": "Which budget would this come from, if finance wants AI usage forecast by tier?"
+          },
+          "metrics": {
+            "open": "Which number on AI tier revenue or churn must move?",
+            "pin": "How will you measure it, if churn shows at renewal?"
+          },
+          "decision_criteria": {
+            "open": "How do you score years of customer data on one cloud on residency?",
+            "pin": "What would get us out on a request not processed in the customer's region?"
+          },
+          "champion": {
+            "open": "What would you need to take this to the heads of product, support and customer success?",
+            "pin": "How would you present it to each head with their own results?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if a feature was priced before you knew its cloud cost again?",
+            "pin": "What happens if you do nothing and margin fell for a year again?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Director of Cloud Cost",
+            "setup": "Model prices fall each year, so features must grow usage to keep the commit drawn.",
+            "partial": "Last year summaries grew, but cost per request fell further.",
+            "verbatim": "Agent usage climbing faster than unit prices drop, keeping drawdown on plan every year."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "What number do you need to hit as features grow usage?",
+            "pin": "How will you measure it, if cost per request fell further than summaries grew?"
+          }
+        }
+      }
+    }
+  }
+}

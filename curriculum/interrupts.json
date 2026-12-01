@@ -5508,6 +5508,618 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "compute_infra__banking_fsi__managed_ai": {
+      "1": {
+        "speaker": "CIO, Retail Banking",
+        "line": "Tokens are billed by use, but our commit is planned by quarter. If one busy month burns the quarter's AI budget, the forecast is wrong in front of the CFO.",
+        "catch": "If one busy month burns the quarter's AI budget, the forecast is wrong in front of the CFO.",
+        "moves": {
+          "elite": "Then usage needs a ceiling per quarter. What monthly limit would you set, and who gets alerted near it?",
+          "weak": "Usage this size is small next to your commit, so a busy month will not matter.",
+          "trap": "Shall I show you the dashboard where you can watch token usage live?"
+        },
+        "replies": {
+          "elite": "A third of the quarter per month. Alert FinOps at eighty percent.",
+          "weak": "Small is not the same as planned.",
+          "trap": "Watching it overrun does not help the forecast."
+        },
+        "heard": {
+          "elite": "They asked for a limit and an alert.",
+          "weak": "Too small to matter. Missed it.",
+          "trap": "A dashboard, not my point."
+        },
+        "why": "Put a quarterly ceiling and an alert on AI usage so drawdown stays on the forecast finance signed.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Service Operations",
+        "line": "The pilot answers are good. When the assistant does not know, it still gives an answer, and staff repeat it to customers.",
+        "catch": "When the assistant does not know, it still gives an answer, and staff repeat it to customers.",
+        "moves": {
+          "elite": "Then it should say when it does not know. Which topics must always go to a supervisor?",
+          "weak": "Accuracy in the pilot was high, so those cases are rare.",
+          "trap": "Could staff check every answer against the intranet for now?"
+        },
+        "replies": {
+          "elite": "Complaints, hardship and anything about fees. Send those to a supervisor.",
+          "weak": "Rare is still a customer told the wrong thing.",
+          "trap": "Then we are back to eight minutes."
+        },
+        "heard": {
+          "elite": "Topics that always go to a supervisor.",
+          "weak": "Rare enough. Wrong.",
+          "trap": "Handing the checking back to staff."
+        },
+        "why": "Make the assistant say when it does not know and route named topics to a supervisor.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "3": {
+        "speaker": "Head of Model Risk",
+        "line": "Wealth wants the newer model the provider released last month. Every new version means a full validation, and my team can do four a year.",
+        "catch": "Every new version means a full validation, and my team can do four a year.",
+        "moves": {
+          "elite": "Then versions need a schedule. Which uses truly need the newer model, and can the rest stay pinned?",
+          "weak": "The newer model scores better everywhere, so validation should be quick.",
+          "trap": "Could wealth try the new model in a pilot before validation?"
+        },
+        "replies": {
+          "elite": "Only portfolio summaries. Everything else stays pinned until autumn.",
+          "weak": "Better scores do not shorten my process.",
+          "trap": "An unvalidated model with clients is a finding."
+        },
+        "heard": {
+          "elite": "A version schedule my team can keep.",
+          "weak": "Quick validation. Wrong.",
+          "trap": "Skipping validation for a pilot."
+        },
+        "why": "Schedule model upgrades around model risk's capacity and keep every other use pinned.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "4": {
+        "speaker": "Head of Service Operations",
+        "line": "The CFO likes the drawdown. If the region goes down during a rate change, branches lose the assistant on the busiest day of the year.",
+        "catch": "If the region goes down during a rate change, branches lose the assistant on the busiest day of the year.",
+        "moves": {
+          "elite": "Then the busiest days need a fallback. Which days carry the most questions, and would a second EU region cover them?",
+          "weak": "The cloud's uptime is very high, so an outage that day is unlikely.",
+          "trap": "Should we add service credits so you are paid back if it happens?"
+        },
+        "replies": {
+          "elite": "Rate change days and year end. A second EU region would do.",
+          "weak": "Unlikely is not a plan for rate day.",
+          "trap": "Credits do not answer a customer."
+        },
+        "heard": {
+          "elite": "A fallback for the busiest days.",
+          "weak": "Trust the uptime. No plan.",
+          "trap": "Money back, branches still stuck."
+        },
+        "why": "Cover the busiest days with a second EU region instead of leaning on uptime or credits.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "compute_infra__insurance__managed_ai": {
+      "1": {
+        "speaker": "Head of Underwriting Operations",
+        "line": "Many brokers send loss runs as scanned images. If the summary reads text only, the loss history never reaches the underwriter.",
+        "catch": "If the summary reads text only, the loss history never reaches the underwriter.",
+        "moves": {
+          "elite": "Then scanned loss runs need their own test. How many submissions carry scans, and can we run fifty first?",
+          "weak": "The model handles most document types, so scans should come through fine.",
+          "trap": "Shall I show you a summary built from a clean text submission?"
+        },
+        "replies": {
+          "elite": "About a third. I can send fifty from last December.",
+          "weak": "Should is not a loss history.",
+          "trap": "Clean text is not what brokers send."
+        },
+        "heard": {
+          "elite": "They asked to test our real scans.",
+          "weak": "Scans are fine. Missed it.",
+          "trap": "A clean demo, not my point."
+        },
+        "why": "Test the scanned loss runs brokers actually send before the pilot counts.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Underwriting Operations",
+        "line": "The pilot summaries are good. Underwriters paste the same submission three times to ask follow-ups, and the platform team says cost per submission tripled.",
+        "catch": "Underwriters paste the same submission three times to ask follow-ups, and the platform team says cost per submission tripled.",
+        "moves": {
+          "elite": "Then follow-ups should reuse the first read. How many questions does an underwriter ask per submission?",
+          "weak": "Model prices keep falling, so the extra cost will shrink on its own.",
+          "trap": "Could we limit underwriters to one question per submission?"
+        },
+        "replies": {
+          "elite": "Three or four. Read it once and keep it for those.",
+          "weak": "Falling prices do not fix tripled usage.",
+          "trap": "Then they go back to reading it themselves."
+        },
+        "heard": {
+          "elite": "Read once, reuse for follow-ups.",
+          "weak": "Prices will fix it. Wrong.",
+          "trap": "Rationing the questions."
+        },
+        "why": "Reuse the first read for follow-up questions so cost per submission stays on the drawdown plan.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "3": {
+        "speaker": "Head of AI Governance",
+        "line": "Energy underwriters want the model to suggest a price, not just summarise. Our policy says pricing models need their own approval and a yearly review.",
+        "catch": "Our policy says pricing models need their own approval and a yearly review.",
+        "moves": {
+          "elite": "Then pricing stays out until it is approved. Who owns that approval, and can summaries go live meanwhile?",
+          "weak": "Suggesting a price is a small step from summarising, so the same approval should cover it.",
+          "trap": "Could the price show only as a hint so it skips the pricing review?"
+        },
+        "replies": {
+          "elite": "The pricing committee. Summaries can go live now.",
+          "weak": "A small step is exactly what the policy covers.",
+          "trap": "A hint that moves a price is a pricing model."
+        },
+        "heard": {
+          "elite": "Pricing waits for its own approval.",
+          "weak": "Same approval. Wrong.",
+          "trap": "Dodging the pricing review."
+        },
+        "why": "Keep price suggestions out until the pricing committee approves them, and ship summaries now.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "4": {
+        "speaker": "Head of Underwriting Operations",
+        "line": "The CFO likes the drawdown. Two of our largest brokers say they will ask hard questions at renewal if their submissions go to a model provider.",
+        "catch": "Two of our largest brokers say they will ask hard questions at renewal if their submissions go to a model provider.",
+        "moves": {
+          "elite": "Then they should hear it from you first. What would those brokers need to see about where their data goes?",
+          "weak": "Brokers use AI themselves now, so they are unlikely to object.",
+          "trap": "Should we leave the model provider out of the broker notice?"
+        },
+        "replies": {
+          "elite": "Where it runs and that nothing trains on it. A one-page note would do.",
+          "weak": "Unlikely is not what they told me.",
+          "trap": "Hiding it is how we lose them."
+        },
+        "heard": {
+          "elite": "Brokers hear it from us first.",
+          "weak": "They will not mind. Wrong.",
+          "trap": "Hiding the provider."
+        },
+        "why": "Brief the largest brokers on where their data runs before renewal, in writing.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "compute_infra__law_firms__managed_ai": {
+      "1": {
+        "speaker": "Head of Knowledge Management",
+        "line": "Half our best precedents sit in partners' own folders, not the document system. If the assistant only reads the system, it misses the work partners trust most.",
+        "catch": "If the assistant only reads the system, it misses the work partners trust most.",
+        "moves": {
+          "elite": "Then those folders decide the pilot. Which partners hold the most-used precedents, and would they share them?",
+          "weak": "The document system holds most of the firm's work, so coverage is already good.",
+          "trap": "Shall I show you how fast it searches the document system?"
+        },
+        "replies": {
+          "elite": "Six partners in litigation. They will share if we credit them.",
+          "weak": "Most is not the work partners trust.",
+          "trap": "Fast on the wrong folders helps nobody."
+        },
+        "heard": {
+          "elite": "They asked whose folders matter.",
+          "weak": "Coverage is fine. Missed it.",
+          "trap": "A search demo, not my point."
+        },
+        "why": "Bring the partner folders that hold trusted precedents into the pilot before it is judged.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Chief Innovation Officer",
+        "line": "The pilot is popular. Lawyers now ask it to read whole data rooms, and IT finance says one matter used a month of the group's budget in a day.",
+        "catch": "Lawyers now ask it to read whole data rooms, and IT finance says one matter used a month of the group's budget in a day.",
+        "moves": {
+          "elite": "Then large matters need their own budget line. Which matters justify one?",
+          "weak": "That matter will bill the client, so the cost evens out.",
+          "trap": "Could we block questions over a certain length?"
+        },
+        "replies": {
+          "elite": "Deals over fifty million. The practice head approves going over.",
+          "weak": "Most clients cap what we can pass on.",
+          "trap": "Then the big matters go back to associates."
+        },
+        "heard": {
+          "elite": "A budget line for large matters.",
+          "weak": "The client pays. Wrong.",
+          "trap": "Blocking the useful questions."
+        },
+        "why": "Give large matters their own approved budget line so drawdown stays on plan.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "3": {
+        "speaker": "Firm General Counsel",
+        "line": "Corporate wants to use the assistant on a client's own documents during a live deal. That client's engagement letter bars any new subprocessor.",
+        "catch": "That client's engagement letter bars any new subprocessor.",
+        "moves": {
+          "elite": "Then that client stays out until consent is in. Which clients have that clause, and who asks them?",
+          "weak": "Everything stays in your tenant, so the clause should not apply.",
+          "trap": "Could corporate use it on that deal and tell the client afterwards?"
+        },
+        "replies": {
+          "elite": "About forty clients. The relationship partner asks, I approve the wording.",
+          "weak": "The clause names the provider, not the tenant.",
+          "trap": "That is a breach of the letter."
+        },
+        "heard": {
+          "elite": "Consent first, client by client.",
+          "weak": "Tenant equals consent. Wrong.",
+          "trap": "Asking forgiveness on a live deal."
+        },
+        "why": "Keep restricted clients out until their relationship partner gets written consent.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "4": {
+        "speaker": "Head of Knowledge Management",
+        "line": "The committee likes the drawdown. If a new model version phrases precedents differently, partners will think the firm's language changed and stop trusting it.",
+        "catch": "If a new model version phrases precedents differently, partners will think the firm's language changed and stop trusting it.",
+        "moves": {
+          "elite": "Then model changes need your team's review first. How many test questions would you rerun before a switch?",
+          "weak": "Newer models write better, so partners will welcome the change.",
+          "trap": "Should we switch models quietly and watch for complaints?"
+        },
+        "replies": {
+          "elite": "Two hundred, from our precedent bank. My team signs off.",
+          "weak": "Better is not the firm's language.",
+          "trap": "Complaints from partners are the expensive kind."
+        },
+        "heard": {
+          "elite": "A review before any model switch.",
+          "weak": "Newer is better. Wrong.",
+          "trap": "Switching quietly."
+        },
+        "why": "Rerun a fixed set of precedent questions and get knowledge sign-off before any model switch.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "compute_infra__consumer_brands__managed_ai": {
+      "1": {
+        "speaker": "Head of Product Compliance",
+        "line": "Many supplier sheets list materials in the supplier's own language. If the model translates them, fire-retardant foam can turn into fireproof foam on our page.",
+        "catch": "If the model translates them, fire-retardant foam can turn into fireproof foam on our page.",
+        "moves": {
+          "elite": "Then safety terms need a fixed list. Which terms must match the certificate word for word?",
+          "weak": "The model translates well, so the meaning should come through.",
+          "trap": "Shall I show you how natural the translated descriptions read?"
+        },
+        "replies": {
+          "elite": "Fire, child safety and food contact. My team owns that list.",
+          "weak": "Should is how a fireproof claim gets printed.",
+          "trap": "Natural is not what a regulator checks."
+        },
+        "heard": {
+          "elite": "A fixed list for safety terms.",
+          "weak": "Translation is fine. Missed it.",
+          "trap": "Smooth copy, not my point."
+        },
+        "why": "Lock safety terms to the certificate wording so translation never upgrades a claim.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "VP Merchandising",
+        "line": "The pilot pages look good. Category managers now approve every page by hand, and the queue is longer than when we wrote them.",
+        "catch": "Category managers now approve every page by hand, and the queue is longer than when we wrote them.",
+        "moves": {
+          "elite": "Then approval should follow risk. Which pages carry safety claims?",
+          "weak": "Approvals will speed up as managers trust the output.",
+          "trap": "Could we let pages go live and fix complaints afterwards?"
+        },
+        "replies": {
+          "elite": "About one in ten. Spot check the rest weekly.",
+          "weak": "The spring range will not wait for trust.",
+          "trap": "Compliance will stop the whole thing."
+        },
+        "heard": {
+          "elite": "Approvals sized to risk.",
+          "weak": "Wait for trust. No plan.",
+          "trap": "Ship now, fix later."
+        },
+        "why": "Send only pages with safety claims to full approval and spot check the rest.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "3": {
+        "speaker": "Head of Product Compliance",
+        "line": "In testing, the assistant told a shopper a cot mattress suits newborns. That claim is not on the supplier's certificate.",
+        "catch": "That claim is not on the supplier's certificate.",
+        "moves": {
+          "elite": "Then baby and safety products need a hard rule. Which categories must never get a claim beyond the certificate?",
+          "weak": "It was one test answer, and the model will improve with more data.",
+          "trap": "Could we add a disclaimer under the assistant's answers?"
+        },
+        "replies": {
+          "elite": "Baby, electrical and anything with a fire rating.",
+          "weak": "One answer like that is a recall notice.",
+          "trap": "A disclaimer does not undo a claim."
+        },
+        "heard": {
+          "elite": "A hard rule for safety categories.",
+          "weak": "It will improve. Wrong.",
+          "trap": "A disclaimer instead of a rule."
+        },
+        "why": "Block the assistant from any claim beyond the certificate in baby and safety categories.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "4": {
+        "speaker": "Chief Digital Officer",
+        "line": "The CFO likes the drawdown. If holiday traffic hits a regional quota limit, the assistant stops on the busiest weekend of the year.",
+        "catch": "If holiday traffic hits a regional quota limit, the assistant stops on the busiest weekend of the year.",
+        "moves": {
+          "elite": "Then holiday peak needs reserved quota. What traffic do you expect at peak, and should we reserve it now?",
+          "weak": "The cloud scales automatically, so quotas will not be an issue.",
+          "trap": "Should we turn the assistant off for the peak weekend to be safe?"
+        },
+        "replies": {
+          "elite": "Five times a normal week. Reserve it by October.",
+          "weak": "Quotas are exactly what stopped us last year.",
+          "trap": "Off on the busiest weekend defeats the point."
+        },
+        "heard": {
+          "elite": "Reserved quota for the peak.",
+          "weak": "It scales. Wrong.",
+          "trap": "Switching it off."
+        },
+        "why": "Reserve quota for holiday peak traffic before October instead of trusting autoscale.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      }
+    },
+    "compute_infra__healthcare__managed_ai": {
+      "1": {
+        "speaker": "Director of Clinical Operations",
+        "line": "Half the regulator letters we need are scans from years ago. If the assistant cannot read those, it misses the questions regulators repeat most.",
+        "catch": "If the assistant cannot read those, it misses the questions regulators repeat most.",
+        "moves": {
+          "elite": "Then old scans decide the pilot. How many letters are scans, and can we run a hundred first?",
+          "weak": "Recent documents matter most, so the scans can wait.",
+          "trap": "Shall I show you an answer built from a clean recent report?"
+        },
+        "replies": {
+          "elite": "About four thousand. I can pull a hundred from oncology.",
+          "weak": "Regulators ask the old questions again.",
+          "trap": "Clean reports are not what we search."
+        },
+        "heard": {
+          "elite": "They asked to test the old scans.",
+          "weak": "Scans can wait. Missed it.",
+          "trap": "A clean demo, not my point."
+        },
+        "why": "Test the scanned regulator letters the teams really search before the pilot counts.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Director of Clinical Operations",
+        "line": "The pilot answers are good. Study leads paste them straight into regulator responses, and nobody marks which text the assistant wrote.",
+        "catch": "Study leads paste them straight into regulator responses, and nobody marks which text the assistant wrote.",
+        "moves": {
+          "elite": "Then drafted text needs a mark. Where should that be recorded, and who signs it off?",
+          "weak": "The answers are traced, so it does not matter who wrote the sentence.",
+          "trap": "Could we keep it informal until the pilot ends?"
+        },
+        "replies": {
+          "elite": "In the response tracker. The study lead signs each one.",
+          "weak": "Quality will ask exactly that.",
+          "trap": "Informal is how we got the last finding."
+        },
+        "heard": {
+          "elite": "A mark and a sign-off for drafted text.",
+          "weak": "Authorship does not matter. Wrong.",
+          "trap": "Leaving it informal."
+        },
+        "why": "Mark assistant-drafted text in regulator responses and have the study lead sign it off.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "3": {
+        "speaker": "Head of GxP Quality",
+        "line": "Medical writing wants the newest model because it writes better. Moving models means revalidating the drafting use, and that takes eight weeks.",
+        "catch": "Moving models means revalidating the drafting use, and that takes eight weeks.",
+        "moves": {
+          "elite": "Then the switch needs a plan. Which documents justify the newer model, and can drafting stay on the validated one?",
+          "weak": "The newer model is clearly better, so revalidation should be a formality.",
+          "trap": "Could medical writing try it on a few documents before revalidation?"
+        },
+        "replies": {
+          "elite": "Only the summaries. The rest stays on the validated model until spring.",
+          "weak": "Better writing does not shorten validation.",
+          "trap": "A few documents in a submission is a finding."
+        },
+        "heard": {
+          "elite": "A planned switch, validated first.",
+          "weak": "A formality. Wrong.",
+          "trap": "Skipping validation for a trial."
+        },
+        "why": "Plan model switches around revalidation and keep drafting on the validated model meanwhile.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "4": {
+        "speaker": "Director of Clinical Operations",
+        "line": "The CFO likes the drawdown. If an inspector asks how a past answer was produced, we need the exact question and model version from months ago.",
+        "catch": "If an inspector asks how a past answer was produced, we need the exact question and model version from months ago.",
+        "moves": {
+          "elite": "Then every answer needs a kept record. How long must records stay, and who retrieves them for an inspector?",
+          "weak": "The answers cite their sources, so that should satisfy an inspector.",
+          "trap": "Should we keep records only for answers that reached a regulator?"
+        },
+        "replies": {
+          "elite": "For the life of the product. Quality retrieves them.",
+          "weak": "Sources are half of what an inspector asks.",
+          "trap": "Inspectors ask about the drafts too."
+        },
+        "heard": {
+          "elite": "A kept record for every answer.",
+          "weak": "Sources are enough. Wrong.",
+          "trap": "Keeping only some records."
+        },
+        "why": "Keep the question, model version and answer for every use, retrievable by quality for inspectors.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "compute_infra__software_tech__managed_ai": {
+      "1": {
+        "speaker": "Head of AI Product",
+        "line": "Our largest customers write in five languages. If summaries are good only in English, the accounts that pay most get the worst feature.",
+        "catch": "If summaries are good only in English, the accounts that pay most get the worst feature.",
+        "moves": {
+          "elite": "Then early access should include those languages. Which ones matter most?",
+          "weak": "Most of your users read English, so the feature still works for the majority.",
+          "trap": "Shall I show you how good the English summaries read?"
+        },
+        "replies": {
+          "elite": "German, Japanese and French. Twelve large accounts would test them.",
+          "weak": "The majority is not where the revenue is.",
+          "trap": "English is not my worry."
+        },
+        "heard": {
+          "elite": "They asked which languages matter.",
+          "weak": "English is enough. Missed it.",
+          "trap": "A demo, not my point."
+        },
+        "why": "Put the largest customers' languages into early access before the feature is judged.",
+        "failures": {
+          "weak": "not_listening",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of AI Product",
+        "line": "Early access loves it. Ten accounts generate half the usage, and on a flat price they cost more than they pay.",
+        "catch": "Ten accounts generate half the usage, and on a flat price they cost more than they pay.",
+        "moves": {
+          "elite": "Then heavy use needs a price. What usage should the paid tier include?",
+          "weak": "Heavy users become advocates, so the cost pays back in renewals.",
+          "trap": "Could we throttle those ten accounts quietly?"
+        },
+        "replies": {
+          "elite": "A monthly allowance per seat, then usage pricing above it.",
+          "weak": "Margin does not wait for renewals.",
+          "trap": "They would notice in a week."
+        },
+        "heard": {
+          "elite": "A price for heavy use.",
+          "weak": "Pays back later. Wrong.",
+          "trap": "Throttling in secret."
+        },
+        "why": "Price heavy use with an allowance and overage so cost per account stays under plan.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "3": {
+        "speaker": "Head of Trust",
+        "line": "The agent can delete records when a customer asks it to. One mistaken delete in a customer's workspace becomes our incident, not theirs.",
+        "catch": "One mistaken delete in a customer's workspace becomes our incident, not theirs.",
+        "moves": {
+          "elite": "Then deletes need a confirm step and an undo window. Which actions must always ask a person first?",
+          "weak": "The agent follows instructions well, so mistaken deletes should be rare.",
+          "trap": "Could the terms say customers own any agent mistakes?"
+        },
+        "replies": {
+          "elite": "Deletes, permission changes and anything billed. Thirty days to undo.",
+          "weak": "Rare is still an incident report.",
+          "trap": "Terms do not restore a customer's data."
+        },
+        "heard": {
+          "elite": "Confirm and undo for risky actions.",
+          "weak": "Rare enough. Wrong.",
+          "trap": "Pushing it onto customers."
+        },
+        "why": "Make risky agent actions ask a person and keep an undo window.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "4": {
+        "speaker": "Head of AI Product",
+        "line": "Finance likes the drawdown. If the provider retires the model we built on, every prompt and quality rating we tuned has to be redone.",
+        "catch": "If the provider retires the model we built on, every prompt and quality rating we tuned has to be redone.",
+        "moves": {
+          "elite": "Then model changes need a tested path. How much notice would you need, and who reruns the quality ratings?",
+          "weak": "Newer models are better, so a retirement is really an upgrade.",
+          "trap": "Should we sign a long contract so the model never changes?"
+        },
+        "replies": {
+          "elite": "Six months. My team reruns them on a fixed test set.",
+          "weak": "Better is not the same as tuned.",
+          "trap": "No contract stops a retirement."
+        },
+        "heard": {
+          "elite": "A tested path for model changes.",
+          "weak": "Retirement is an upgrade. Wrong.",
+          "trap": "Freezing the model on paper."
+        },
+        "why": "Agree notice and a fixed test set so a model retirement is a planned switch.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }
