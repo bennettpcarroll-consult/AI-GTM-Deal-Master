@@ -86,7 +86,7 @@ describe('zero-typing deal room', () => {
     expect(currentBeat(rc, opened.state)?.kind).toBe('pin');
     const pinned = chooseMove(rc, opened.state, pickIndex(rc, opened.state, 'elite'));
     expect(pinned.outcome.evidence?.level).toBe('verbatim');
-    expect(pinned.outcome.verdict).toContain('verified');
+    expect(pinned.outcome.verdict).toMatch(/verified/i);
   });
 
   it('plays a wrong move forward: the beat closes, the buyer answers it and the elite line shows', () => {

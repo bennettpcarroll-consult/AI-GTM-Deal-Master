@@ -76,6 +76,25 @@ Every hex lives in `src/lib/tokens.ts` (`COLOR`). The brand mark's source (`src/
 
 `shadow-card` (the one floating card), `shadow-float` (menus, popovers), `shadow-lift`, `shadow-fade` (a sticky footer), and the path's key shadows (`key-profit`, `key-muted`, `key-action`, each with a `-pressed` state).
 
+## 7. Motion
+
+One easing, one duration scale, in `MOTION` inside `src/lib/tokens.ts`. Tailwind's `transitionDuration`, `transitionTimingFunction` and the rise, drop and pop animations are built from it. A component uses `duration-rise` or `ease-settle`, or a style whose millisecond value is read from `MOTION`. Never `duration-[220ms]` and never a handwritten millisecond.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `ease.settle` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Rise, morph, unfold |
+| `ease.out` | `ease-out` | Fades |
+| `dur.instant` | 100ms | Press feedback |
+| `dur.quick` | 160ms | Drop, option fade-out |
+| `dur.morph` | 220ms | A tapped option becomes the bubble |
+| `dur.rise` | 240ms | Bubble, read, option entry |
+| `dur.pop` | 320ms | Posture, signal pill |
+| `dur.dock` | 300ms | The quote flying to its pill |
+| `dur.bar` | 500ms | Meeting and course bars |
+| `beat.*` | See `tokens.ts` | The deal room's reveal. Dwells scale so a turn stays under 3,500ms |
+
+`prefers-reduced-motion: reduce` already collapses every animation and transition to 1ms. The reveal keeps the same order and halves the dwells. Nothing in the product uses a timer, a gauge or confetti as a game mechanic.
+
 ## How to change it
 
 1. Need a new value? Add it to `src/lib/tokens.ts` with a one-line reason, then use the class.

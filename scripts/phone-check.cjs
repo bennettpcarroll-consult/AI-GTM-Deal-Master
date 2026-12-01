@@ -6,14 +6,26 @@
 const { chromium } = require('playwright');
 
 const base = (process.argv[2] ?? 'https://dealmaster.tech').replace(/\/$/, '');
+const width = Number(process.argv[3] ?? 375);
+const height = Number(process.argv[4] ?? 667);
 const LAYERS = ['Agentic Harness', 'Compute & Cloud Infra', 'Data & Context', 'Foundation Models', 'Vertical Agents'];
+
+/** The room holds the next options until the reveal finishes. Wait for that, or for a miss sheet. */
+async function settle(page) {
+  await page.waitForFunction(() => {
+    const value = document.querySelector('[data-reveal]')?.getAttribute('data-reveal');
+    const sheet = [...document.querySelectorAll('button')].some((button) => button.textContent.trim() === 'Continue');
+    if (value === 'ready') return true;
+    return value === 'sheet' && sheet;
+  }, null, { timeout: 8000 });
+}
 
 (async () => {
   const browser = await chromium.launch();
   const problems = [];
   let checked = 0;
   for (const layer of LAYERS) {
-    const page = await browser.newPage({ viewport: { width: 375, height: 667 } });
+    const page = await browser.newPage({ viewport: { width, height } });
     await page.goto(`${base}/start/`);
     await page.waitForTimeout(600);
     await page.getByText(layer, { exact: true }).first().click();
@@ -32,16 +44,15 @@ const LAYERS = ['Agentic Harness', 'Compute & Cloud Infra', 'Data & Context', 'F
     await page.goto(`${base}/room/1/drill-1/`);
     await page.getByRole('button', { name: 'Enter the room' }).click();
     for (let move = 0; move < 14; move += 1) {
+      await settle(page);
       const sheet = page.getByRole('button', { name: 'Continue', exact: true });
       if (await sheet.count()) {
         await sheet.click();
-        await page.waitForTimeout(300);
         continue;
       }
       const choices = page.locator('[role=group] button');
       const count = await choices.count();
       if (count === 0) break;
-      await page.waitForTimeout(500);
       const header = await page.locator('.sticky').first().boundingBox();
       for (let index = 0; index < count; index += 1) {
         const option = choices.nth(index);
@@ -50,11 +61,10 @@ const LAYERS = ['Agentic Harness', 'Compute & Cloud Infra', 'Data & Context', 'F
         if (!box) continue;
         checked += 1;
         const under = header && box.y < header.y + header.height - 1;
-        const below = box.y + box.height > 667 + 1;
+        const below = box.y + box.height > height + 1;
         if (under || below) problems.push(`${layer}, move ${move + 1}, option ${index + 1}: ${under ? 'under the header' : 'below the screen'}`);
       }
       await choices.first().click();
-      await page.waitForTimeout(400);
     }
     await page.close();
   }
@@ -67,5 +77,5 @@ const LAYERS = ['Agentic Harness', 'Compute & Cloud Infra', 'Data & Context', 'F
     console.error(`Phone check reached only ${checked} options; the flow may have changed.`);
     process.exit(1);
   }
-  console.log(`Phone check passed: ${checked} options across ${LAYERS.length} layers at 375x667.`);
+  console.log(`Phone check passed: ${checked} options across ${LAYERS.length} layers at ${width}x${height}.`);
 })();

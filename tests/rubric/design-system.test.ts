@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { COLOR, HERO, RADIUS, RAMP, SPACE_NAMED, SPACE_STEPS, TYPE, WIDTH, fluid } from '@/lib/tokens';
+import { COLOR, HERO, MOTION, RADIUS, RAMP, SPACE_NAMED, SPACE_STEPS, TYPE, WIDTH, fluid } from '@/lib/tokens';
 
 /**
  * The design system gate (docs/design-system.md). Benney, 2026-11-29: one clear descending hierarchy.
@@ -141,6 +141,21 @@ describe('design system: colour', () => {
       return Boolean(match) && !tokenNames.has(match![1]);
     });
     expect(bad).toEqual([]);
+  });
+
+  it('uses motion tokens for durations, never an arbitrary or default duration', () => {
+    const names = new Set(Object.keys(MOTION.dur));
+    const bad = componentOffenders((token) => {
+      if (/^duration-\[/.test(token)) return true;
+      const named = token.match(/^duration-(.+)$/);
+      return Boolean(named) && !names.has(named![1]);
+    });
+    expect(bad).toEqual([]);
+    const allowed = new Set(Object.values(MOTION.dur).map(String));
+    const inline = components.flatMap(({ path, text }) =>
+      [...text.matchAll(/transition(?:Duration)?\s*[:=]\s*['"`](\d+)ms/g)].filter((hit) => !allowed.has(hit[1]!)).map((hit) => `${path}: ${hit[1]}ms`)
+    );
+    expect(inline).toEqual([]);
   });
 
   it('keeps people violet out of navigation, selection and progress', () => {

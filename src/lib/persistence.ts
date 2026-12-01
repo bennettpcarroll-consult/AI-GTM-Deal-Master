@@ -51,6 +51,28 @@ export function saveMeeting(meeting: SavedMeeting | null): void {
   }
 }
 
+/** Reveal analytics. A capped log, local only, so the room can be studied without a vendor. */
+const TRACK_KEY = 'dm-track';
+
+export function loadTrackLog(): unknown {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(TRACK_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveTrackLog(value: unknown): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(TRACK_KEY, JSON.stringify(value));
+  } catch {
+    // A blocked store still lets the page hear the event.
+  }
+}
+
 export function saveAppState(state: AppState): void {
   if (typeof window === 'undefined') return;
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));

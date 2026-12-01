@@ -220,7 +220,7 @@ function CourseSegments({ pillars, held }: { pillars: PillarPath[]; held?: { tie
             aria-valuemin={0}
             aria-valuemax={nodes.length}
           >
-            <span className="block h-full rounded-full bg-white transition-[width] duration-500 ease-out" style={{ width: `${Math.round((done / nodes.length) * 100)}%` }} />
+            <span className="block h-full rounded-full bg-white transition-[width] duration-bar ease-out" style={{ width: `${Math.round((done / nodes.length) * 100)}%` }} />
           </span>
         );
       })}

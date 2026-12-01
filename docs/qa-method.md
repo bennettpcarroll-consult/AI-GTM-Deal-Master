@@ -55,6 +55,7 @@ Every theme that recurs, or that both reviewers found, becomes a deterministic c
 | `T14 the job the company sells` | A company plays an account built for another seller's job (AWS, Azure and Google Cloud cast as GPU renters when their cited enterprise wins are managed AI platforms on the cloud commit) | `qa-themes.test.ts`: every hyperscaler path plays a `managed_ai` account drawn against the commit, and each managed account cites every hyperscaler's own win in that industry where one exists |
 | `T10 state` | Progress bleeding across paths, refresh losing a turn | `company-path.test.ts`, `store.test.ts` |
 | `T15 text load` to `T21 empty reward` | Engagement (round 4): more reading than the decision needs, the same act again, a tap that decides nothing, a best move found without reading, a deal change nobody can see, no pull to the next step, a reward that does not match the play | `engagement.test.ts` (posture bites, retry reshuffles, "hears" once, right lesson, briefing check) |
+| `T22 reveal order` | The reply, the read and the deal state arriving in one frame, or a speaker label with no bubble | `reveal.test.ts` (beat order, skip, reduced motion, scroll anchor, 3,500ms cap, words before the next tap) |
 
 A new theme gets a new code, a row here, a block in `qa-themes.test.ts` (or its own file if large) and a line in the briefs' theme list.
 
