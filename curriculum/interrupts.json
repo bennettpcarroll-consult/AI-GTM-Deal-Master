@@ -3876,6 +3876,210 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "data_context__software_tech__governed_data_ai": {
+      "1": {
+        "speaker": "Senior Analyst, Finance",
+        "line": "Our revenue numbers exclude a set of legacy contracts that finance adjusts by hand every month. The warehouse does not know about the adjustment. The AI will report the raw number.",
+        "catch": "The warehouse does not know about the adjustment.",
+        "moves": {
+          "elite": "That is the risk that matters. Which contracts are adjusted by hand, and could revenue questions come to you until that is modelled?",
+          "weak": "The AI uses the governed tables, so the adjusted figure should come through.",
+          "trap": "Our AI already answers revenue questions at Drata. Shall I send you that story?"
+        },
+        "replies": {
+          "elite": "Sixty contracts. Route revenue to me until the adjustment is modelled.",
+          "weak": "Should come through is how the board deck and the AI disagree.",
+          "trap": "Another company's story does not know our contracts."
+        },
+        "heard": {
+          "elite": "They asked which contracts are adjusted.",
+          "weak": "Should come through. A guess.",
+          "trap": "Someone else's books, not ours."
+        },
+        "why": "Let the analyst who knows the manual adjustment route those questions before the AI answers them.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of Trust",
+        "line": "Your pilot answered staff on internal data. Customer success can see every tenant. I have not seen how the AI applies our row-level policies to each person who asks.",
+        "catch": "I have not seen how the AI applies our row-level policies to each person who asks.",
+        "moves": {
+          "elite": "Fair. Which policies must apply to each answer, and who on your side reviews a sample of answers each week?",
+          "weak": "The AI runs as the user in the warehouse, so row-level policies should apply on their own.",
+          "trap": "Could we open it to customer success on the pilot's access now and apply row-level policies next quarter?"
+        },
+        "replies": {
+          "elite": "Account owner and region on every query. My team samples weekly. Write that down.",
+          "weak": "Should apply is not something I show an auditor.",
+          "trap": "Next quarter. That is an audit finding, not a plan."
+        },
+        "heard": {
+          "elite": "They let us set the policies and the check.",
+          "weak": "Runs as the user. No proof.",
+          "trap": "Open now, restrict later. No."
+        },
+        "why": "Let the trust owner set which access policies apply before the AI answers across tenants.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Finance Director, Technology",
+        "line": "Credits came in forty percent over plan in the last month of the quarter. The answers were good. Nobody said every follow-up question would rerun the full query.",
+        "catch": "Nobody said every follow-up question would rerun the full query.",
+        "moves": {
+          "elite": "Let's find the cause. Were the extra credits from new questions, or from follow-ups rerunning large queries from scratch?",
+          "weak": "Quarter end always runs hot, and credits settle once reporting is done.",
+          "trap": "We can credit the overage once. Shall we raise the quarter-end budget to cover it?"
+        },
+        "replies": {
+          "elite": "Follow-ups. Half the spend was the same three tables scanned again.",
+          "weak": "Settle down is not a forecast I can file.",
+          "trap": "Raising the budget is how this repeats."
+        },
+        "heard": {
+          "elite": "They went after the cause first.",
+          "weak": "It settles. Trust me.",
+          "trap": "Credit it, then spend more. No."
+        },
+        "why": "Find what drove the credit overrun before you defend the bill or ask for more budget.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Financial Officer",
+        "line": "The board likes the speed, and net retention rose this quarter for the first time in two years. If the AI and the board deck disagree on revenue, which one do we believe?",
+        "catch": "If the AI and the board deck disagree on revenue, which one do we believe?",
+        "moves": {
+          "elite": "The right question. Which figures should the AI refuse to answer unless they come from finance's certified tables, and who certifies them?",
+          "weak": "The AI reads the same warehouse as the board deck, so the figures will almost always agree.",
+          "trap": "Disagreements are rare with our AI. Could we agree certified figures after the first quarter?"
+        },
+        "replies": {
+          "elite": "Revenue, retention and bookings, certified by my controller. That is the rule.",
+          "weak": "Almost always is not a board standard.",
+          "trap": "After a quarter, the board has already seen two numbers."
+        },
+        "heard": {
+          "elite": "They let us certify what counts.",
+          "weak": "Almost always. Not a rule.",
+          "trap": "Trust the AI, certify later."
+        },
+        "why": "Let the CFO set which figures must come from certified tables before the board relies on the AI.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "data_context__consumer_brands__vector_retrieval": {
+      "1": {
+        "speaker": "Category Manager, Fresh",
+        "line": "Our fresh produce listings change names by supplier and season, and the stock feed is the slowest one we have. The index will show strawberries we sold out of at six.",
+        "catch": "The index will show strawberries we sold out of at six.",
+        "moves": {
+          "elite": "That is the risk that matters. When does fresh stock data land, and could fresh items drop from results until the feed is in?",
+          "weak": "The index updates continuously, so stock changes should show up quickly.",
+          "trap": "Allspice already runs culinary search with us. Shall I send you that story?"
+        },
+        "replies": {
+          "elite": "Around one in the morning. Drop fresh until then, and I sign off.",
+          "weak": "Should show up is how a shopper gets a refund email.",
+          "trap": "Another app's story does not know our suppliers."
+        },
+        "heard": {
+          "elite": "They asked when the feed lands.",
+          "weak": "Updates quickly. A guess.",
+          "trap": "Someone else's catalogue, not ours."
+        },
+        "why": "Let the category manager who knows the slow feed set the rule before fresh items show in results.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Data Protection Lead",
+        "line": "Your test used anonymous recipe searches. Personalised results mean signals tied to shopper accounts. I have not seen how a deleted shopper disappears from the index.",
+        "catch": "I have not seen how a deleted shopper disappears from the index.",
+        "moves": {
+          "elite": "Fair. What proof of deletion would you need per request, and who on your side should check it each month?",
+          "weak": "Records can be deleted by ID at any time, so deletion should be simple.",
+          "trap": "Could we launch personalisation now and build the deletion workflow after the holidays?"
+        },
+        "replies": {
+          "elite": "A deletion receipt per request. My team checks monthly. Write that down.",
+          "weak": "Should be simple is not a receipt.",
+          "trap": "After the holidays is a breach of the new law."
+        },
+        "heard": {
+          "elite": "They let us set the proof.",
+          "weak": "Delete by ID. No proof.",
+          "trap": "Launch now, delete later. No."
+        },
+        "why": "Let the data protection owner set the deletion proof before personalised signals enter the index.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Finance Director, Digital",
+        "line": "Query costs came in fifty percent over plan in November. Revenue per search was great. Nobody said every keystroke in the search box would count as a query.",
+        "catch": "Nobody said every keystroke in the search box would count as a query.",
+        "moves": {
+          "elite": "Let's find the cause. How many queries came from search-as-you-type, and could the app wait for a pause before it asks?",
+          "weak": "November is always heavy, and query costs settle after the holidays.",
+          "trap": "We can credit November once. Shall we raise December's budget for the peak?"
+        },
+        "replies": {
+          "elite": "Two thirds were keystrokes. Wait for a pause and we are back on plan.",
+          "weak": "Settle after the holidays is not a forecast.",
+          "trap": "Raising the budget is how this repeats."
+        },
+        "heard": {
+          "elite": "They went after the cause first.",
+          "weak": "It settles. Trust me.",
+          "trap": "Credit it, then spend more. No."
+        },
+        "why": "Find what drove the query bill before you defend it or ask for more budget.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Commercial Officer",
+        "line": "The board likes the revenue, and conversion is at its highest point since we launched the app. If a recalled product keeps showing in search, how fast is it pulled everywhere?",
+        "catch": "If a recalled product keeps showing in search, how fast is it pulled everywhere?",
+        "moves": {
+          "elite": "The right question. What pull time would you need for a recall, and who on your side can remove an item from the index directly?",
+          "weak": "The index refreshes from your catalogue, so a recall would come through on the next update.",
+          "trap": "Recalls are rare for a grocery app. Could we agree the recall process after the holidays?"
+        },
+        "replies": {
+          "elite": "Five minutes, and food safety holds the button. That is the plan.",
+          "weak": "The next update is too slow for a recall.",
+          "trap": "After the holidays is too late for a recall."
+        },
+        "heard": {
+          "elite": "They let us set the pull time and who acts.",
+          "weak": "Next update. Not fast enough.",
+          "trap": "Recalls are rare, plan later."
+        },
+        "why": "Let the commercial owner set the recall pull time and who acts before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }
