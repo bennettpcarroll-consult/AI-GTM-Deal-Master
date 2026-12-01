@@ -42,7 +42,8 @@ export interface Beat {
   speaker?: CastMember;
   goal?: string;
   /** Interrupt beats only: tap the sentence that puts the deal at risk before you answer. Not scored. */
-  catchLine?: { sentences: string[]; risk: number };
+  /** `why` says what the risky sentence opens up, so a miss is never a bare verdict (QA round 4, A-416). */
+  catchLine?: { sentences: string[]; risk: number; why?: string };
 }
 
 /** Splits a buyer line into sentences, the units "Catch the line" offers. */
@@ -1170,7 +1171,7 @@ function interruptBeat(rc: RoomContext, interrupt: Interrupt, rs: RoomState): Be
     signal: null,
     moves: shuffle(moves, `${id}:${interrupt.line}`, rc.attempt),
     goal: rc.rules.interrupt.goal,
-    catchLine: { sentences, risk: sentences.indexOf(interrupt.catch) }
+    catchLine: { sentences, risk: sentences.indexOf(interrupt.catch), why: interrupt.why }
   };
 }
 

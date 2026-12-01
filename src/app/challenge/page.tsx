@@ -1,0 +1,55 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { Swords } from 'lucide-react';
+import { FocusScreen, Loading } from '@/components/ui';
+import { loadCompetition, playerById } from '@/lib/competition';
+import { loadCurriculum } from '@/lib/curriculum/load';
+import { readChallenge, type Challenge } from '@/lib/challenge';
+import { addOrActivateTrajectory } from '@/lib/store';
+import { useAppState } from '@/lib/use-app-state';
+
+/**
+ * A colleague's challenge (QA round 5, LU-20): one link opens the same deal on its first drill of that pillar, with no
+ * setup. Static: the link carries the path and the sender's first-time count, nothing else.
+ */
+export default function ChallengePage() {
+  const router = useRouter();
+  const { state, update } = useAppState();
+  const [challenge, setChallenge] = useState<Challenge | null | undefined>(undefined);
+  useEffect(() => setChallenge(readChallenge(loadCurriculum(), window.location.search)), []);
+  // A broken or edited link starts setup instead.
+  useEffect(() => {
+    if (challenge === null) router.replace('/start');
+  }, [challenge, router]);
+  if (!state || !challenge) return <Loading />;
+  const curriculum = loadCurriculum();
+  const seat = playerById(loadCompetition(), challenge.clusterId, challenge.seatId);
+  const deal = [seat?.name, curriculum.verticals[challenge.verticalId].display_name].filter(Boolean).join(' · ');
+  const accept = () => {
+    update((current) => addOrActivateTrajectory(current, challenge.clusterId, challenge.verticalId, [], undefined, challenge.seatId));
+    router.push(`/room/${challenge.tier}/drill-1`);
+  };
+  return (
+    <FocusScreen
+      top={<span />}
+      footer={
+        <button type="button" className="btn-lit" onClick={accept}>
+          Take the challenge
+        </button>
+      }
+    >
+      <div className="flex flex-1 animate-rise flex-col items-center justify-center gap-4 text-center">
+        <span className="grid h-20 w-20 place-items-center rounded-full bg-deep text-ink" aria-hidden="true">
+          <Swords className="h-9 w-9" />
+        </span>
+        <p className="t-label">A colleague sent you a deal</p>
+        <h1 className="t-title">{deal}</h1>
+        <p className="t-body text-charcoal">
+          Pillar 0{challenge.tier}, drill 1. {challenge.firstTime !== undefined ? `They passed ${challenge.firstTime} of 3 drills first time.` : 'Pass it first time.'}
+        </p>
+      </div>
+    </FocusScreen>
+  );
+}

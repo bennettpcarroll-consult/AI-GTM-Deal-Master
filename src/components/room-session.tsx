@@ -410,7 +410,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
         {beat && !feedback && !catching && (
           <div ref={movesRef} key={`${beat.id}-${room.attempts}`} className="mt-6 flex animate-rise flex-col gap-3 border-t border-rule pt-5" role="group" aria-label="Your move">
-            {catchShown && beat.catchLine && <CatchVerdict good={catchShown.pick === beat.catchLine.risk} risk={beat.catchLine.sentences[beat.catchLine.risk] ?? ''} />}
+            {catchShown && beat.catchLine && <CatchVerdict good={catchShown.pick === beat.catchLine.risk} risk={beat.catchLine.sentences[beat.catchLine.risk] ?? ''} why={beat.catchLine.why} />}
             {landed && !catchShown && <Landed outcome={landed} />}
             <MoveHeading beat={beat} isBoss={isBoss} color={color} tint={tint} signalLabel={signalLabel} skillLabel={(id) => curriculum.skills.find((skill) => skill.id === id)?.label ?? ''} posture={postureFor(room, lastBuyerRole(sim.turns))} buyer={lastBuyerRole(sim.turns)} />
             {beat.moves.map((move, index) => (
@@ -486,13 +486,15 @@ function MoveHeading({
 }
 
 /** The verdict on "Catch the line", inline above the moves it leads to. No extra tap. */
-function CatchVerdict({ good, risk }: { good: boolean; risk: string }) {
+function CatchVerdict({ good, risk, why }: { good: boolean; risk: string; why?: string }) {
   return (
     <p className={`flex animate-pop items-start gap-2 rounded-panel px-3 py-2 t-small ${good ? 'bg-profit-soft text-profit-ink' : 'bg-leak-soft text-leak-ink'}`} role="status">
       {good ? <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> : <X className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
       <span>
         <span className="font-bold">{good ? 'Caught it.' : 'Missed the risk.'}</span>
         {!good && <span className="text-charcoal"> It was “{risk}”</span>}
+        {/* The reason, in one clause, caught or not (QA round 4, A-416: a bare "Missed the risk." taught nothing). */}
+        {why && <span className="text-charcoal"> {why}</span>}
       </span>
     </p>
   );

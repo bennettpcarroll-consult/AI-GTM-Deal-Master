@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { useEffect } from 'react';
-import { ArrowRight, ChevronRight, Flag, Repeat } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, ChevronRight, Download, Flag, Repeat, Swords } from 'lucide-react';
+import { challengeHref } from '@/lib/challenge';
 import { IconTile } from '@/components/glyph';
 import { FocusScreen, Loading } from '@/components/ui';
 import { BRAND, PILLAR_TINT } from '@/lib/brand';
@@ -29,6 +30,7 @@ export function RecapPage() {
   const validTier = (TIERS as readonly number[]).includes(tier);
   const ready = Boolean(trajectory && validTier && drillsPassed(trajectory, tier) === 3);
   const complete = Boolean(trajectory?.boss[String(tier)]?.passed);
+  const [shared, setShared] = useState(false);
 
   useEffect(() => {
     if (ready && !complete && trajectory) update((current) => completePillar(current, trajectory.id, tier));
@@ -66,7 +68,7 @@ export function RecapPage() {
   const proven = quotes.length;
   // Honest progress (QA round 4, A-421): the recap counts drills passed on the first attempt, not the best retry.
   const firstTime = rubric.drills.filter((drill) => sessions.find((session) => session.drillId === drill.id)?.passed).length;
-  const queued = queuedSharpen(state, trajectory.id).filter((item) => item.beatId.startsWith(`t${tier}-`)).length;
+  const queued = queuedSharpen(state, trajectory.id).filter((item) => item.beatId.startsWith(`t${tier}-`) || item.beatId.startsWith(`${tier}:`)).length;
   const last = tier === 4;
   const nextTier = (tier + 1) as Tier;
   const nextPillar = last ? null : arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, nextTier, trajectory.seatId);
@@ -77,6 +79,18 @@ export function RecapPage() {
   const brief = briefFor(curriculum, trajectory, undefined, state.reviewer);
   const earned = brief ? sectionUnlockedBy(tier) : undefined;
   const nextHref = last ? '/review' : beatHref(`/recap/${tier}`);
+  // A colleague gets the same deal on this pillar's first drill, with your first-time count and nothing else (LU-20).
+  const challenge = async () => {
+    const href = challengeHref({ clusterId: trajectory.clusterId, verticalId: trajectory.verticalId, ...(trajectory.seatId ? { seatId: trajectory.seatId } : {}), tier, firstTime });
+    const url = `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${href}`;
+    try {
+      if (navigator.share) await navigator.share({ title: 'Deal Master challenge', url });
+      else await navigator.clipboard.writeText(url);
+      setShared(true);
+    } catch {
+      // The share sheet was closed: nothing to do.
+    }
+  };
 
   return (
     <FocusScreen
@@ -134,8 +148,22 @@ export function RecapPage() {
 
       {quotes.length > 0 && (
         // The recap is a deal memo (QA round 4, A-420, A-423, B-409): the buyer's own words this pillar won, on one card.
-        <section className="card mt-6 flex flex-col gap-3 p-4" aria-label="Deal memo">
-          <p className="t-label">Deal memo</p>
+        // It saves as a one-page PDF from the browser's print dialog, so proof can leave the app (QA round 5, LU-10).
+        <section className="print-memo card mt-6 flex flex-col gap-3 p-4" aria-label="Deal memo">
+          <div className="flex items-center justify-between gap-3">
+            <p className="t-label">Deal memo</p>
+            <span className="flex items-center gap-4 print:hidden">
+              <button type="button" onClick={challenge} className="flex min-h-tap items-center gap-1.5 t-small font-semibold text-ink hover:text-charcoal" aria-live="polite">
+                <Swords className="h-4 w-4" aria-hidden="true" /> {shared ? 'Link copied' : 'Challenge a colleague'}
+              </button>
+              <button type="button" onClick={() => window.print()} className="flex min-h-tap items-center gap-1.5 t-small font-semibold text-ink hover:text-charcoal">
+                <Download className="h-4 w-4" aria-hidden="true" /> PDF
+              </button>
+            </span>
+          </div>
+          <p className="hidden t-small print:block">
+            {curriculum.clusters[trajectory.clusterId].display_name} · {curriculum.verticals[trajectory.verticalId].display_name} · Pillar 0{tier} · Deal Master
+          </p>
           <ul className="flex flex-col gap-3">
             {quotes.map((turn) => (
               <li key={`${turn.id}-${turn.content}`} className="flex flex-col gap-0.5 border-l-3 pl-3" style={{ borderColor: BRAND.profit }}>
