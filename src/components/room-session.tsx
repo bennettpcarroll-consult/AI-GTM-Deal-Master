@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react';
 import { Building2, Check, ChevronDown, Crown, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND, PILLAR_TINT } from '@/lib/brand';
@@ -9,11 +9,10 @@ import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/l
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
 import { carryFrom, chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
-import { coachingGoal } from '@/lib/reveal';
+import { coachingGoal, splitSpeaker, type RevealBeat } from '@/lib/reveal';
 import { MOTION } from '@/lib/tokens';
-import { track } from '@/lib/telemetry';
-import { ReadLine, RevealAnnouncer, ThinkingBubble } from './reveal/thinking-bubble';
-import { useReducedMotion, useReveal, type ReadNote } from './reveal/use-reveal';
+import { Minutes, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
+import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { useBeatScroll } from './reveal/use-beat-scroll';
 import { forecastFor, type Forecast } from '@/lib/forecast';
 import { play } from './sound';
@@ -124,7 +123,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const reduced = useReducedMotion();
   const reveal = useReveal({ coached: !isBoss, soundOn, reduced });
   const finger = useRef<DOMRect | null>(null);
-  const ghost = useRef<string[] | null>(null);
   const movesRef = useRef<HTMLDivElement>(null);
   const scroll = useBeatScroll(reveal.beat, phase === 'room', reduced, finger);
 
@@ -140,8 +138,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const bossLabel = scene ? (scene.variant === 'retry' ? 'Capstone retry' : scene.variant === 'fast' ? 'Capstone fast track' : 'Capstone') : 'Boss fight';
   const kicker = `Pillar ${rubric.pillar} · ${isBoss ? bossLabel : `Drill ${drillIndex + 1} of 3`}`;
 
-  // Turns before this index were on screen before the learner's last move; later ones arrive with a rise.
-  const lastLearnerIndex = transcript.map((turn) => turn.speaker).lastIndexOf('learner');
   // The ledger behind the signals pill: everyone met so far, each with their posture, and where the deal stands.
   // Meta (posture, signals, progress) stays on the previous room until the reply has been read.
   const seats = [...new Set(view.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))].map((role) => ({ role, posture: postureFor(view, role) }));
@@ -157,7 +153,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       reveal.startCatch({ prev: room, goal: goalFor(beat), note: { good: index === beat.catchLine.risk, risk: beat.catchLine.sentences[beat.catchLine.risk] ?? '', why: beat.catchLine.why }, moves: beat.moves.length });
       return;
     }
-    ghost.current = beat.moves.map((move) => move.text);
     const { state, outcome } = chooseMove(rc, room, index);
     played.current = [...played.current, index];
     saveMeeting({ key: meetingKey, moves: played.current });
@@ -216,6 +211,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
       if (reveal.busy) {
+        const keyTarget = event.target as HTMLElement | null;
+        if (keyTarget?.closest('[data-no-skip]')) return;
         event.preventDefault();
         reveal.skip();
         return;
@@ -386,11 +383,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     </div>
   ) : null;
 
-  const priorBuyer = lastBuyerRole((reveal.prev ?? room).sim.turns);
-  const postureBuyer = reveal.metaHeld ? lastBuyerRole(view.sim.turns) : (reveal.outcome?.heard?.by ?? priorBuyer);
-  const learnerId = reveal.plan?.added.learner?.id;
-  const replyId = reveal.plan?.added.replies.at(-1)?.id;
-  const onRoomPointer = (event: ReactPointerEvent) => {
+  const stageTurn = (reveal.spotlightId ? transcript.find((turn) => turn.id === reveal.spotlightId) : undefined) ?? transcript.at(-1) ?? null;
+  const seatedTurns = reveal.metaHeld && reveal.prev ? reveal.prev.sim.turns : room.sim.turns;
+  const spoken = [...seatedTurns, ...(stageTurn && stageTurn.speaker === 'buyer' ? [stageTurn] : [])].filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole);
+  const table = committeeSeats(scene, payload.personas, spoken);
+  const stageAt = stageTurn ? transcript.findIndex((turn) => turn.id === stageTurn.id) : -1;
+  const minutes = stageAt > 0 ? transcript.slice(0, stageAt) : [];
+  const stageRead = stageTurn ? reveal.reads[stageTurn.id] : undefined;
+  const onRoomPointer = (event: ReactMouseEvent) => {
     if (!reveal.busy) return;
     const target = event.target as HTMLElement | null;
     if (target?.closest('[data-no-skip]')) return;
@@ -398,12 +398,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   };
 
   return (
-    <div data-reveal={reveal.beat} data-input={reveal.live ? 'live' : 'locked'} aria-busy={reveal.busy || undefined} onPointerDown={onRoomPointer}>
+    <div data-reveal={reveal.beat} data-input={reveal.live ? 'live' : 'locked'} aria-busy={reveal.busy || undefined} onClick={onRoomPointer}>
       <RevealAnnouncer text={reveal.announcement} />
       <FocusScreen
         top={
           // Pinned, so meeting progress and the signals pill stay in view as the conversation grows.
-          <div data-room-header className="sticky top-0 z-30 -mx-5 -mt-4 box-content flex h-tap items-center gap-3 bg-paper px-5 pt-4">
+          <div data-room-header className="sticky top-0 z-30 -mx-5 -mt-4 bg-paper px-5 pt-4">
+          <div className="flex h-tap items-center gap-3">
             {room.picks.length === 0 ? (
               <Link href="/path" aria-label="Leave the room" data-no-skip className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
                 <X className="h-6 w-6" aria-hidden="true" />
@@ -416,8 +417,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             <div className="min-w-16 flex-1">
               <ProgressBar value={progress.value} max={progress.max} label="Meeting progress" />
             </div>
-            <PostureChip posture={postureFor(view, postureBuyer)} buyer={postureBuyer} />
             <SignalTracker seats={seats} stage={stage} turns={view.sim.turns} bindings={view.sim.bindings} signals={isBoss ? [...SIGNAL_IDS] : view.sim.targetSignals} label={isBoss ? 'MEDDPICC' : 'Signals'} signalLabel={signalLabel} signalShort={(signal) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal)} named={!isBoss} />
+          </div>
+          <SeatRow seats={table} active={stageTurn?.speaker === 'buyer' ? stageTurn.speakerRole : undefined} postureFor={(role) => postureFor(view, role)} />
           </div>
         }
         footer={footer}
@@ -425,30 +427,23 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         <div className="flex flex-1 flex-col py-6">
           {!isBoss && <QuoteDock turns={view.sim.turns} />}
           {carry?.quote && <LastMeeting quote={carry.quote} />}
-          <Conversation
-            turns={transcript}
-            freshFrom={lastLearnerIndex}
-            reads={reveal.reads}
-            learnerId={learnerId}
-            replyId={replyId}
-            anchorCommit={reveal.beat === 'commit'}
-            reduced={reduced}
-            onFold={(turnId) => track('fold_opened', { turnId })}
-          />
-          {reveal.thinkingRole && <ThinkingBubble role={reveal.thinkingRole} reduced={reduced} />}
-
-          {reveal.beat === 'commit' && ghost.current && (
-            <div aria-hidden="true" className={`pointer-events-none mt-6 flex flex-col gap-3 ${reduced ? '' : 'animate-settle-out'}`}>
-              {ghost.current.map((text) => (
-                <div key={text} className="choice">
-                  <span className="t-body">{text}</span>
-                </div>
-              ))}
-            </div>
+          <Minutes turns={minutes} reads={reveal.reads} />
+          {stageTurn && (
+            <StageLine
+              turn={stageTurn}
+              reduced={reduced}
+              anchor={stageAnchor(reveal.beat)}
+              keep={stageTurn.speaker === 'learner' ? 'you' : 'reply'}
+              read={
+                stageRead ? (
+                  <ReadLine turnId={stageRead.turnId} by={stageRead.by} thought={stageRead.thought} verdict={stageRead.verdict} good={stageRead.good} />
+                ) : null
+              }
+            />
           )}
 
           {beat?.catchLine && catching && reveal.live && (
-            <div key={`catch-${beat.id}`} className="mt-6 flex animate-rise flex-col gap-3 border-t border-rule pt-5" role="group" aria-label="Catch the line">
+            <div key={`catch-${beat.id}`} className={`mt-6 flex flex-col gap-3 border-t border-rule pt-5 ${reduced ? '' : 'animate-rise'}`} role="group" aria-label="Catch the line">
               <div className="mb-1 flex flex-col gap-0.5">
                 <p className="flex items-center gap-2 t-body font-bold" style={{ color }}>
                   <span className="grid h-6 w-6 place-items-center rounded-sm" style={{ background: tint, color }} aria-hidden="true">
@@ -466,9 +461,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             </div>
           )}
 
+          {reveal.showCatch && reveal.catchNote && (
+            <div className="mt-6">
+              <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />
+            </div>
+          )}
+
           {beat && reveal.showOptions && !catching && !reveal.sheet && (
-            <div ref={movesRef} key={`${beat.id}-${room.attempts}`} data-anchor="options" className="mt-6 flex animate-rise flex-col gap-3 border-t border-rule pt-5" role="group" aria-label="Your move" aria-describedby="move-goal">
-              {reveal.showCatch && reveal.catchNote && <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />}
+            <div ref={movesRef} key={`${beat.id}-${room.attempts}`} data-anchor="options" className={`mt-6 flex flex-col gap-3 border-t border-rule pt-5 ${reduced ? '' : 'animate-rise'}`} role="group" aria-label="Your move" aria-describedby={coachingGoal(beat, signalLabel, skillLabel, !isBoss) ? 'move-goal' : undefined}>
               <MoveHeading beat={beat} isBoss={isBoss} color={color} tint={tint} signalLabel={signalLabel} skillLabel={skillLabel} />
               {beat.moves.map((move, index) => (
                 <button
@@ -492,7 +492,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           )}
           {scroll.userScrolledUp && reveal.busy && (
             <div className="sticky bottom-0 z-20 flex justify-center pt-3">
-              <button type="button" className="btn-quiet btn-small" onClick={scroll.jumpLatest}>
+              <button type="button" data-no-skip className="btn-quiet btn-small" onClick={scroll.jumpLatest}>
                 Latest ↓
               </button>
             </div>
@@ -732,13 +732,13 @@ const POSTURE_DOT: Record<Posture, string> = {
 };
 
 /** The buyer's posture in one word. It re-animates whenever it changes, so every move visibly lands. */
-function PostureChip({ posture: mood, buyer }: { posture: Posture; buyer: string | undefined }) {
+function PostureChip({ posture: mood, buyer, compact = false }: { posture: Posture; buyer?: string; compact?: boolean }) {
   const label = loadCurriculum().room.posture[mood];
   return (
-    <span key={mood} className="flex min-w-0 shrink animate-pop items-center gap-1.5 t-small font-semibold text-ink">
+    <span key={mood} className={`flex min-w-0 shrink animate-pop items-center gap-1 font-semibold text-ink ${compact ? 't-chip' : 't-small'}`}>
       <span className={`h-2 w-2 shrink-0 rounded-full ${POSTURE_DOT[mood]}`} aria-hidden="true" />
       <span className="truncate">
-        {buyer ? <span className="text-slate">{buyer.split(',')[0]} · </span> : null}
+        {!compact && buyer ? <span className="text-slate">{buyer.split(',')[0]} · </span> : null}
         {label}
       </span>
     </span>
@@ -822,130 +822,68 @@ function meetLine(roles: string[]): string {
   return `You will meet the ${roles[0]}, the ${roles[1]} and ${rest} other${rest === 1 ? '' : 's'} from the buying committee.`;
 }
 
-/**
- * The meeting as one chat thread. Every line appears once, in the same bubble style, with the
- * speaker named once per run of consecutive lines. Evidence and objections carry a small tag
- * instead of a different layout, so nothing on screen competes with the conversation.
- */
-function Conversation({
-  turns,
-  freshFrom,
-  reads,
-  learnerId,
-  replyId,
-  anchorCommit,
-  reduced,
-  onFold
+function stageAnchor(beat: RevealBeat): string | undefined {
+  if (beat === 'thinking') return 'thinking';
+  if (beat === 'commit') return 'commit';
+  if (beat === 'reply' || beat === 'state' || beat === 'sheet') return 'reply';
+  return undefined;
+}
+
+function initials(label: string): string {
+  const parts = label.split(/[\s,]+/).filter((word) => word && !/^(of|the|and)$/i.test(word));
+  if (parts.length === 0) return '';
+  if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();
+  return `${parts[0]![0] ?? ''}${parts[parts.length - 1]![0] ?? ''}`.toUpperCase();
+}
+
+function seatSpeaks(seat: { key: string; role: string }, speaker?: string): boolean {
+  if (!speaker) return false;
+  if (seat.key === speaker) return true;
+  return Boolean(seat.role) && (speaker === seat.role || speaker.endsWith(`, ${seat.role}`));
+}
+
+function committeeSeats(scene: ArcScene | null, personas: { role: string }[], spoken: string[]) {
+  const cast = scene ? Object.values(scene.cast).map((member) => ({ key: `${member.name}, ${member.role}`, name: member.name, role: member.role })) : [];
+  const base = cast.length > 0 ? cast : personas.map((persona) => ({ key: persona.role, name: persona.role, role: '' }));
+  const extra = [...new Set(spoken)].filter((role) => role && !base.some((seat) => seatSpeaks(seat, role))).map((role) => {
+    const split = splitSpeaker(role);
+    return { key: role, name: split.name, role: split.role };
+  });
+  return [...base, ...extra];
+}
+
+/** The committee, pinned with the header. The person speaking takes a quiet underline. */
+function SeatRow({
+  seats,
+  active,
+  postureFor: moodFor
 }: {
-  turns: Turn[];
-  freshFrom: number;
-  reads: Record<string, ReadNote>;
-  learnerId?: string;
-  replyId?: string;
-  anchorCommit: boolean;
-  reduced: boolean;
-  onFold: (turnId: string) => void;
+  seats: { key: string; name: string; role: string }[];
+  active?: string;
+  postureFor: (role: string) => Posture;
 }) {
+  if (seats.length === 0) return null;
   return (
-    <ol className="flex flex-col" aria-label="Conversation">
-      {turns.map((turn, index) => {
-        const previous = turns[index - 1];
-        const newSpeaker = !previous || previous.speaker !== turn.speaker || previous.speakerRole !== turn.speakerRole;
-        // Lines from before the learner's last move fold to one quiet line each, so the moves stay above the fold on a
-        // phone (QA round 4, A-412). A tap opens a folded line again.
-        const anchor = turn.id === learnerId && anchorCommit ? 'commit' : turn.id === replyId ? 'reply' : undefined;
-        const keep = turn.id === learnerId ? 'you' : turn.id === replyId ? 'reply' : undefined;
+    <ul className="mt-2 flex gap-2 overflow-x-auto pb-3" aria-label="At the table">
+      {seats.map((seat) => {
+        const speaking = seatSpeaks(seat, active);
         return (
-          <ChatTurn
-            key={turn.id}
-            turn={turn}
-            showName={newSpeaker}
-            spaced={index > 0 && newSpeaker}
-            fresh={index > freshFrom && turn.id !== learnerId && !reduced}
-            folded={index < freshFrom}
-            read={reads[turn.id] ?? null}
-            anchor={anchor}
-            keep={keep}
-            onFold={() => onFold(turn.id)}
-          />
+          <li key={seat.key} className={`flex min-w-16 flex-1 flex-col gap-1 border-b-2 pb-2 ${speaking ? 'border-ink' : 'border-transparent'}`}>
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-deep t-chip font-bold text-ink" aria-hidden="true">
+                {initials(seat.name)}
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate t-small font-semibold text-ink">{seat.name}</span>
+                {seat.role ? <span className="block truncate t-chip text-slate">{seat.role}</span> : null}
+              </span>
+            </span>
+            <PostureChip posture={moodFor(seat.key)} compact />
+          </li>
         );
       })}
-    </ol>
+    </ul>
   );
-}
-
-function ChatTurn({
-  turn,
-  showName,
-  spaced,
-  fresh,
-  folded,
-  read,
-  anchor,
-  keep,
-  onFold
-}: {
-  turn: Turn;
-  showName: boolean;
-  spaced: boolean;
-  fresh: boolean;
-  folded: boolean;
-  read: ReadNote | null;
-  anchor?: string;
-  keep?: string;
-  onFold: () => void;
-}) {
-  const isLearner = turn.speaker === 'learner';
-  const [open, setOpen] = useState(false);
-  // A name never renders without the bubble it belongs to. An empty line was the suspect behind a stray "Daniel:" label.
-  if (!turn.content.trim()) return null;
-  if (folded && !open) {
-    const name = isLearner ? 'You' : turn.speakerRole.split(',')[0];
-    return (
-      <li className={`flex ${isLearner ? 'justify-end' : 'justify-start'} ${spaced ? 'mt-3' : 'mt-1'}`}>
-        <button
-          type="button"
-          onClick={() => {
-            setOpen(true);
-            onFold();
-          }}
-          className="max-w-bubble truncate text-left t-small text-slate hover:text-ink"
-          aria-label={`${name}, ${turn.content}`}
-        >
-          <span className="font-semibold">{name}</span> · {turn.content}
-        </button>
-      </li>
-    );
-  }
-  const tag = turn.objection ? 'Objection' : turn.interrupt ? loadCurriculum().room.interrupt.tag : turn.reveal === 'verbatim' ? 'Verified' : turn.reveal === 'partial' ? 'Opened' : null;
-  const bubble = isLearner
-    ? 'rounded-bubble rounded-br-xs bg-work-soft'
-    : turn.reveal === 'verbatim'
-      ? 'rounded-bubble rounded-tl-xs bg-profit-soft'
-      : turn.objection
-        ? 'rounded-bubble rounded-tl-xs bg-leak-soft'
-        : 'rounded-bubble rounded-tl-xs bg-deep';
-  return (
-    <li className={`flex flex-col gap-1 ${isLearner ? 'items-end' : 'items-start'} ${spaced ? 'mt-5' : 'mt-1.5'} ${fresh && !reducedMotionSafe(anchor) ? 'animate-rise' : ''}`}>
-      {showName && <span className="t-small font-semibold text-ink">{isLearner ? 'You' : turn.speakerRole}</span>}
-      <p data-turn-id={turn.id} data-anchor={anchor} data-keep={keep} className={`max-w-bubble px-4 py-3 t-body ${bubble}`}>
-        {turn.content}
-      </p>
-      {read && <ReadLine turnId={read.turnId} by={read.by} thought={read.thought} verdict={read.verdict} good={read.good} />}
-      {tag && (
-        <span className={`flex items-center gap-1 t-chip font-semibold ${turn.objection ? 'text-leak-ink' : turn.reveal === 'verbatim' ? 'text-profit-ink' : 'text-slate'}`}>
-          {turn.reveal === 'verbatim' && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
-          {turn.interrupt && <Zap className="h-3.5 w-3.5" aria-hidden="true" />}
-          {tag}
-        </span>
-      )}
-    </li>
-  );
-}
-
-/** The commit bubble morphs instead of rising. Every other fresh line still rises. */
-function reducedMotionSafe(anchor: string | undefined): boolean {
-  return anchor === 'commit';
 }
 
 function Debrief({

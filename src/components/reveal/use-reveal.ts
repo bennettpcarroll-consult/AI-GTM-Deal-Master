@@ -5,8 +5,10 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Outcome, RoomState } from '@/lib/deal-room';
 import {
   beatForElapsed,
+  lineOnStage,
   noteReveal,
   planReveal,
+  skipLandsOn,
   revealAnnouncement,
   visibleTurnIds,
   type RevealBeat,
@@ -70,6 +72,7 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
   const [live, setLive] = useState(true);
   const [showSetup, setShowSetup] = useState(false);
   const [showOptions, setShowOptions] = useState(true);
+  const [spotlightId, setSpotlightId] = useState<string | null>(null);
   const [reads, setReads] = useState<Record<string, ReadNote>>({});
   const [announcement, setAnnouncement] = useState('');
   const pace = useRef({ streak: 0, brisk: false });
@@ -86,6 +89,8 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
       const next = beatForElapsed(run.plan, elapsed, { skipped: run.skipped, resumed: run.resumed });
       const unlockAt = run.skipped ? run.skipAt + MOTION.beat.skipGuard : run.startedAt + run.plan.plannedMs;
       setBeat((current) => (current === next ? current : next));
+      const spoken = lineOnStage(run.plan.spots, elapsed);
+      setSpotlightId((current) => (current === spoken ? current : spoken));
       setShowSetup((current) => {
         const on = run.plan.setupAt !== null && elapsed >= run.plan.setupAt;
         return current === on ? current : on;
@@ -137,7 +142,9 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
       });
     };
     // A skip lands on the last beat, so the reader hears the beats it jumped, in order, as one note.
-    const names = run.skipped ? run.plan.order.filter((name) => line(name)) : [beat];
+    const landing = run.skipped ? skipLandsOn(run.plan.order, run.resumed) : beat;
+    const through = run.plan.order.indexOf(landing);
+    const names = run.skipped ? run.plan.order.slice(0, through < 0 ? run.plan.order.length : through + 1) : [beat];
     const text = names.map((name) => line(name)).filter((part): part is string => Boolean(part)).join(' ');
     if (text) setAnnouncement(text);
   }, [beat, run]);
@@ -197,6 +204,7 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
     setShowSetup(false);
     setShowOptions(false);
     setBeat('commit');
+    setSpotlightId(plan.spots[0]?.id ?? null);
     setRun({ id, plan, prev, outcome, goal, catch: catchNote, moves, startedAt, skipAt: 0, skipped: false, hadSkip: false, resumed: false });
   }, []);
 
@@ -237,13 +245,6 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
   }, []);
 
   const metaHeld = Boolean(run && (beat === 'commit' || beat === 'thinking' || beat === 'reply' || beat === 'read'));
-  const thinkingRole = !run
-    ? null
-    : beat === 'thinking'
-      ? (run.plan.added.replies[0]?.speakerRole ?? null)
-      : beat === 'next' && run.plan.added.setup.length > 0 && !showSetup
-        ? (run.plan.added.setup[0]?.speakerRole ?? null)
-        : null;
 
   return {
     beat,
@@ -254,7 +255,7 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
     outcome: run?.outcome ?? null,
     prev: run?.prev ?? null,
     metaHeld,
-    thinkingRole,
+    spotlightId,
     showOptions: run ? showOptions || beat === 'ready' : true,
     showCatch: Boolean(run?.catch && run.plan.order.indexOf(beat) >= run.plan.order.indexOf('read')),
     catchNote: run?.catch ?? null,

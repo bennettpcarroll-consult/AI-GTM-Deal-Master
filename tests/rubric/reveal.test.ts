@@ -7,6 +7,7 @@ import {
   beatForElapsed,
   countWords,
   hasBubble,
+  lineOnStage,
   noteReveal,
   coachingGoal,
   planReveal,
@@ -132,6 +133,28 @@ describe('reveal: skip, dwell and verdict', () => {
     expect(beatForElapsed(plan, 0, { skipped: true })).toBe('ready');
     expect(MOTION.beat.skipGuard).toBeLessThanOrEqual(250);
     expect(beatForElapsed(plan, plan.at.thinking ?? 0).valueOf()).toBe('thinking');
+  });
+
+  it('passes the spotlight along the lines the turn actually added, in time order', () => {
+    const session = allSessions(curriculum).find((item) => item.clusterId === 'agentic_harness' && item.verticalId === 'banking_fsi' && !item.seatId && item.tier === 1 && item.drillIndex === 0);
+    expect(session).toBeTruthy();
+    const { rc, state } = setUpRoom(curriculum, { ...session!, mode: 'drill' });
+    let rs = state;
+    let chained = false;
+    for (let step = 0; step < 12 && !roomDone(rs); step += 1) {
+      const { plan, next } = planMove(rc, rs, 'elite');
+      const times = plan.spots.map((spot) => spot.at);
+      expect(times).toEqual([...times].sort((a, b) => a - b));
+      expect(new Set(plan.spots.map((spot) => spot.id)).size).toBe(plan.spots.length);
+      if (plan.added.replies.length + plan.added.setup.length > 1) {
+        chained = true;
+        const later = plan.spots.at(-1)!;
+        expect(lineOnStage(plan.spots, later.at)).toBe(later.id);
+        expect(lineOnStage(plan.spots, 0)).toBe(plan.spots[0]?.id ?? null);
+      }
+      rs = next.state;
+    }
+    expect(chained, 'the Northbridge account has a turn where more than one buyer speaks').toBe(true);
   });
 
   it('latches brisk after three skips and keeps it after a full reveal', () => {

@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react';
 import { anchorDelta, foldCompensation, scrollCameFromUser } from './reveal-scroll';
 import type { RevealBeat } from '@/lib/reveal';
-import { MOTION, RADIUS } from '@/lib/tokens';
+import { MOTION } from '@/lib/tokens';
 import { track } from '@/lib/telemetry';
 
 const ANCHOR: Partial<Record<RevealBeat, string>> = {
@@ -80,7 +80,6 @@ export function useBeatScroll(beat: RevealBeat, active: boolean, reduced: boolea
     if (beat === 'commit' && finger.current && bubble) {
       const shift = foldCompensation(finger.current.top, bubble.getBoundingClientRect().top);
       if (Math.abs(shift) >= 1) window.scrollBy({ top: shift, behavior: 'auto' });
-      if (!reduced) morph(bubble, finger.current);
       finger.current = null;
     }
     const name = ANCHOR[beat] ?? 'reply';
@@ -123,15 +122,4 @@ export function useBeatScroll(beat: RevealBeat, active: boolean, reduced: boolea
       setUserScrolledUp(false);
     }
   };
-}
-
-function morph(el: HTMLElement, from: DOMRect) {
-  el.style.transition = 'none';
-  el.style.width = `${from.width}px`;
-  el.style.borderRadius = RADIUS.panel;
-  window.requestAnimationFrame(() => {
-    el.style.transition = `width ${MOTION.dur.morph}ms ${MOTION.ease.settle}, border-radius ${MOTION.dur.morph}ms ${MOTION.ease.settle}`;
-    el.style.width = '';
-    el.style.borderRadius = '';
-  });
 }

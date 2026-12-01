@@ -24,13 +24,13 @@ context:
 
 **Problem:** A tap commits the buyer's reply, the grade, the deal state and the next three moves in one frame, and the page scrolls to the bottom. The learner reads the next decision before the consequence of the last one.
 
-**Approach:** Keep one tap per decision. Play the turn as a beat sequence (you speak, they think, they answer, you read the room, the deal moves, your move). Any tap or key skips. After three skips in a row the pace halves for the rest of the drill. The tick, the verdict and the header move only after the reply.
+**Approach:** Keep one tap per decision and the same beat order. The room is a table, not a chat: the committee sits in a row, the person speaking takes a quiet underline, and their line lands as a pull-quote. A pause before a line is silence. If more than one buyer speaks, the spotlight passes and the previous line settles into the minutes. Any tap or key skips. After three skips in a row the pace halves for the rest of the drill. The tick, the verdict and the deal state wait until the reply.
 
 ## Boundaries & Constraints
 
 **Always:** Curriculum stays data. The engine (`chooseMove`, grading, persistence) is unchanged. Motion comes from `MOTION` in `src/lib/tokens.ts`. One primary action. No timers, gauges or confetti. Australian spelling in new copy and docs. `prefers-reduced-motion` keeps the order and drops the movement. Analytics stay in a local buffer.
 
-**Never:** Do not build the "Earlier in the meeting" transcript collapse. Do not ship LU-01 echo-proof moves. Do not touch the homepage. Do not add a telemetry vendor. Do not put the grade on screen before the reply.
+**Never:** Do not build the "Earlier in the meeting" transcript collapse. Do not ship LU-01 echo-proof moves. Do not touch the homepage. Do not add a telemetry vendor. Do not put the grade on screen before the reply. Do not use typing dots, chat bubbles, or left and right message alignment.
 
 ## I/O & Edge-Case Matrix
 
@@ -46,6 +46,7 @@ context:
 | Catch the line | Sentence tap | Commit, then the catch verdict, then the options. | Unscored |
 | Empty speaker | A turn with no words | No name and no bubble. | Curriculum rejects a line that is only "Name:" |
 | Refresh | Mid-sequence reload | Saved moves rebuild the room already at ready. | No half-played animation |
+| Chain | A turn adds a reply and a later buyer line | Each existing line takes the stage in turn. The previous line recedes into the minutes. No line is invented. | Skip lands on the last line |
 
 </frozen-after-approval>
 
@@ -104,6 +105,7 @@ No played turn on any path renders a speaker with an empty bubble, and no line i
 ## Plan Change Log
 
 - The invoking task pre-approved the four product decisions and asked for this PR in the same run (Approve and continue). No open questions remained. The full PR 1 scope was kept, including motion tokens, the local buffer, skip, brisk pacing, reduced motion and the label guard. Transcript collapse and LU-01 stay follow-ups.
+- 2026-12-01 owner review: the typing treatment felt like a messenger. Renegotiated presentation to a spotlight on the speaker. The beat machine, skip, grade timing, scroll, reduced motion, aria, brisk mode and phone-check stay. Typing dots, bubbles and left/right alignment go. Lines that leave the stage become minutes. Latest must not skip.
 
 ## Review Triage Log
 
@@ -121,6 +123,16 @@ Quick lens, 2026-12-01. Twelve findings.
 - false. `wordsBeforeTap` counts reply, read, verdict and goal, which is the list in the acceptance criteria. Setup lines are the next buyer speaking, not those four.
 - false. The name-only pattern is the regex the spec names. Nothing in the curriculum matches it.
 - low, patch. Only Space, Enter and Escape skipped. Any key during the sequence now skips. Number keys still commit once the options are live.
+
+Spotlight review, 2026-12-01, four lenses (blind hunter, edge case, verification gap, intent alignment). No lens skipped.
+
+- patch. A pointer down skipped the reveal, so scrolling the minutes finished the turn. Skip is now a click, and Latest, Leave and the sheet are `data-no-skip` for both click and key.
+- patch. The catch verdict was inside the options block, so it appeared with the next moves. It now shows on its own beat.
+- patch. An interrupt named by role did not match the cast seat `Name, Role`, so the underline missed and a second seat appeared. A seat matches its role as well as its full label.
+- patch. A blank line could still take the stage. The stage now renders nothing without words.
+- patch. A skip announced the next options while the leak sheet was up. The announcer stops at the beat the skip lands on.
+- false as a defect. The whole pillar cast sits at the table from the start. That is the committee, not a spoiler of a line.
+- noted. The rubric tests the planner, not the rendered table. Phone check and the recorded play cover the screen.
 
 
 ## Design Notes

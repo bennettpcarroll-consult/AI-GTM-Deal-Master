@@ -42,6 +42,8 @@ export interface RevealPlan {
   reduced: boolean;
   verdict: string | null;
   miss: boolean;
+  /** Spoken lines in the order they take the stage, and when, in milliseconds from the tap. */
+  spots: { id: string; at: number }[];
 }
 
 export interface RevealInput {
@@ -96,9 +98,23 @@ export function verdictWord(verdict: string): string {
   return `${one.charAt(0).toUpperCase()}${one.slice(1).toLowerCase()}.`;
 }
 
-/** A speaker label is only rendered with a non-empty bubble. */
+/** A speaker is only named when their line has words. */
 export function hasBubble(content: string): boolean {
   return content.trim().length > 0;
+}
+
+/** "Priya Shah, Head of AI Platform" splits into a name and a role. A role alone stays the name. */
+export function splitSpeaker(speakerRole: string): { name: string; role: string } {
+  const comma = speakerRole.indexOf(', ');
+  if (comma > 0) return { name: speakerRole.slice(0, comma), role: speakerRole.slice(comma + 2) };
+  return { name: speakerRole, role: '' };
+}
+
+/** The line on stage at this moment. Earlier spots have already receded. */
+export function lineOnStage(spots: { id: string; at: number }[], elapsedMs: number): string | null {
+  let id: string | null = null;
+  for (const spot of spots) if (elapsedMs >= spot.at) id = spot.id;
+  return id;
 }
 
 /** Reading dwell before any pace scale. Capped, and never below the base. */
@@ -264,6 +280,17 @@ export function planReveal(input: RevealInput): RevealPlan {
   if (order.includes('ready')) at.ready = Math.min(MOTION.beat.cap, end + Math.round(guard * motion));
   const plannedMs = at.ready ?? end;
   const soundAt: RevealBeat = input.catch || (order.includes('read') && !miss) ? 'read' : 'state';
+  const spots: { id: string; at: number }[] = [];
+  if (added.learner && at.commit !== undefined) spots.push({ id: added.learner.id, at: at.commit });
+  if (added.replies.length && at.reply !== undefined) {
+    const replyEnd = at.read ?? at.state ?? at.sheet ?? at.next ?? plannedMs;
+    const span = Math.max(0, replyEnd - at.reply);
+    added.replies.forEach((turn, index) => spots.push({ id: turn.id, at: Math.round(at.reply! + (span * index) / added.replies.length) }));
+  }
+  if (added.setup.length && setupAt !== null) {
+    const span = Math.max(0, optionsAt - setupAt);
+    added.setup.forEach((turn, index) => spots.push({ id: turn.id, at: Math.round(setupAt + (span * index) / added.setup.length) }));
+  }
 
   return {
     order,
@@ -285,6 +312,7 @@ export function planReveal(input: RevealInput): RevealPlan {
     brisk: input.brisk,
     reduced: input.reduced,
     verdict,
-    miss
+    miss,
+    spots
   };
 }
