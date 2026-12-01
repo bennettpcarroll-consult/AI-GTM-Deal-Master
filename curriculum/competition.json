@@ -227,7 +227,7 @@
       {
         "id": "open_weights",
         "name": "Open weights",
-        "usp": "Llama, Qwen, DeepSeek and gpt-oss: no licence fee, full control of the weights.",
+        "usp": "Llama, Qwen and DeepSeek: no licence fee, full control of the weights.",
         "wins": "High-volume, narrow tasks with in-house ML teams and cheap GPU access.",
         "exposed": "Hosting, evals, security patching and upgrades all fall on the buyer's team.",
         "ask": "Who on your team owns serving, evals and upgrades for the self-hosted model next year?",
@@ -395,7 +395,8 @@
           "DGX"
         ],
         "never": [
-          "second provider"
+          "second provider",
+          "multi-year capacity commitments"
         ],
         "vendor": "NVIDIA",
         "usp": "The CUDA standard, plus AI Enterprise software and NIM microservices on any cloud.",
@@ -534,7 +535,11 @@
           "snowflake": "Snowflake stores and queries. Palantir's ontology turns that data into decisions frontline teams act on, live.",
           "databricks": "Databricks gives builders a platform. Palantir delivers the working application, with engineers on site to land it in days.",
           "pinecone": "Pinecone is one retrieval component. Palantir delivers the operational system around it, with actions, permissions and audit."
-        }
+        },
+        "never": [
+          "pure consumption",
+          "only for what they use"
+        ]
       },
       {
         "id": "pinecone",
@@ -714,7 +719,10 @@
           "arize": "Arize watches quality. Agent Fabric controls which agents exist, what they reach and who approved them.",
           "braintrust": "Braintrust tests prompts. The CIO's problem is sprawl: hundreds of agents with no registry or policy.",
           "in_house": "A home-built gateway covers one platform. Agent Fabric registers agents from every vendor, on APIs already in MuleSoft."
-        }
+        },
+        "never": [
+          "product-led seats"
+        ]
       },
       {
         "id": "in_house",

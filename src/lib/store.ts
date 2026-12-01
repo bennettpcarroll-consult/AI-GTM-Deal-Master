@@ -21,6 +21,8 @@ export interface SessionRecord {
   misses?: SessionMiss[];
   /** Skills missed on their own beat in this meeting. A pass proves only the rest. Missing on sessions saved before 2026-11-30. */
   missedSkills?: string[];
+  /** Skills whose beat the meeting reached. A walkout before a beat does not count it as practiced (R2/A-208). */
+  playedSkills?: string[];
   /** Authored capstones only: the full capstone, the fast track or a targeted retry. */
   variant?: 'full' | 'fast' | 'retry';
 }

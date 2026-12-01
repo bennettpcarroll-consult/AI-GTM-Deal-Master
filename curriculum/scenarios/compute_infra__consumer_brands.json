@@ -12,7 +12,7 @@
     "reveals": {
       "forecast": {
         "speaker": "Head of Personalization Engineering",
-        "partial": "Product recommendation inference keeps growing, but I would need to pull the exact numbers.",
+        "partial": "Volume on product recommendation inference keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 600 million recommendation calls a month today, growing about 30 percent a year, and it triples over Black Friday week."
       },
       "ramp": {

@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import { MarketLessonCard } from '@/components/market-lesson';
 import { QuestionFlow } from '@/components/question-flow';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
-import { loadCurriculum } from '@/lib/curriculum/load';
+import { clusterForSeat, loadCurriculum } from '@/lib/curriculum/load';
 import { recordActivity } from '@/lib/engagement';
 import { briefingSignals, loadFieldSignals } from '@/lib/field-signals';
 import { seatVendor } from '@/lib/competition';
@@ -32,7 +32,7 @@ export default function BriefingPage() {
   }, [state, trajectory, router]);
 
   if (!state || !trajectory) return <Loading />;
-  const cluster = curriculum.clusters[trajectory.clusterId];
+  const cluster = clusterForSeat(curriculum, trajectory.clusterId, trajectory.seatId);
   const cards = cluster.lesson.cards;
   const progressMax = cards.length + cluster.lesson.quiz.length;
 

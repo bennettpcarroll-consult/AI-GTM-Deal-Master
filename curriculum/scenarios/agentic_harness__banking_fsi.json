@@ -12,7 +12,7 @@
     "reveals": {
       "forecast": {
         "speaker": "VP Platform Engineering",
-        "partial": "Audit trails for customer service agents keeps growing, but I would need to pull the exact numbers.",
+        "partial": "Volume on audit trails for customer service agents keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 8 million agent runs a month today, growing about 40 percent a year, and it peaks around month-end statement cycles."
       },
       "ramp": {

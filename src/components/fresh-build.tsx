@@ -32,7 +32,45 @@ export function FreshBuild() {
     void check();
     const onVisible = () => document.visibilityState === 'visible' && void check();
     document.addEventListener('visibilitychange', onVisible);
-    return () => document.removeEventListener('visibilitychange', onVisible);
+    // A page whose code chunk 404s (the HTML or cache is from an older build) recovers instead of crashing (R2/A-201).
+    const onError = (event: ErrorEvent | PromiseRejectionEvent) => {
+      if (isChunkFailure(event)) recoverFromStaleChunk();
+    };
+    window.addEventListener('error', onError, true);
+    window.addEventListener('unhandledrejection', onError);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('error', onError, true);
+      window.removeEventListener('unhandledrejection', onError);
+    };
   }, []);
   return null;
+}
+
+/** True when an error is a code chunk that failed to load: a script tag 404 or a failed dynamic import. */
+export function isChunkFailure(event: ErrorEvent | PromiseRejectionEvent | Error | unknown): boolean {
+  if (typeof window === 'undefined') return false;
+  if (event instanceof Event && 'target' in event && event.target instanceof HTMLScriptElement) return event.target.src.includes('/_next/static/');
+  const error = event instanceof PromiseRejectionEvent ? event.reason : event instanceof ErrorEvent ? event.error : event;
+  const text = error instanceof Error ? `${error.name} ${error.message}` : String(error ?? '');
+  return /ChunkLoadError|Loading chunk|Loading CSS chunk|dynamically imported module|_next\/static\/chunks/i.test(text);
+}
+
+/**
+ * Loads the page again from the network, once per page per session, so the HTML and its chunks come from one build.
+ * The query string skips a CDN copy of the old HTML. Returns false when it already tried, so the caller can show a
+ * plain message instead of looping.
+ */
+export function recoverFromStaleChunk(): boolean {
+  try {
+    const key = `deal-master:chunk-retry:${window.location.pathname}`;
+    if (window.sessionStorage.getItem(key)) return false;
+    window.sessionStorage.setItem(key, String(Date.now()));
+    const url = new URL(window.location.href);
+    url.searchParams.set('v', String(Date.now()));
+    window.location.replace(url.toString());
+    return true;
+  } catch {
+    return false;
+  }
 }

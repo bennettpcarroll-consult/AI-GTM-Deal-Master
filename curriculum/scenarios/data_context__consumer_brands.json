@@ -12,7 +12,7 @@
     "reveals": {
       "forecast": {
         "speaker": "VP Demand Planning",
-        "partial": "Demand forecasting across sales and inventory data keeps growing, but I would need to pull the exact numbers.",
+        "partial": "Volume on demand forecasting across sales and inventory data keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 40 million item-by-store forecasts a month today, growing about 10 percent a year, and it peaks ahead of the big inventory buys in summer."
       },
       "ramp": {

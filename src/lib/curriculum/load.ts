@@ -601,3 +601,16 @@ export function skillById(curriculum: Curriculum, id: string): Skill {
   if (!skill) throw new Error(`Unknown skill "${id}"`);
   return skill;
 }
+
+/**
+ * The layer as a company sees it: a company that charges unlike its layer gets its own money cards and first check
+ * question in the briefing, so a Palantir seller is not taught pure consumption (R2/A-202).
+ */
+export function clusterForSeat(curriculum: Curriculum, clusterId: ClusterId, seatId?: string): Cluster {
+  const cluster = curriculum.clusters[clusterId];
+  const own = seatId ? curriculum.plays.seats[seatId]?.briefing : undefined;
+  if (!own) return cluster;
+  const cards = cluster.lesson.cards.map((card, index) => (index === 1 ? { ...card, body: own.pays } : index === 2 ? { ...card, body: own.money } : card));
+  const quiz = cluster.lesson.quiz.map((question, index) => (index === 0 ? { ...question, ...own.check } : question));
+  return { ...cluster, pricing_unit: { ...cluster.pricing_unit, model: own.model, units: own.units }, lesson: { ...cluster.lesson, cards, quiz } };
+}

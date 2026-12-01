@@ -265,7 +265,9 @@ export const skillSchema = z.object({
     weak: nonEmpty,
     trap: nonEmpty,
     settle: nonEmpty.optional(),
-    assume: nonEmpty.optional()
+    assume: nonEmpty.optional(),
+    /** The elite pin-down, which the buyer hears differently from the open (R2/A-216: one line on both turns). */
+    pinned: nonEmpty.optional()
   }),
   /**
    * A rapid-fire executive curveball for daily reps: a situation no drill plays, so reps never
@@ -393,7 +395,21 @@ export const seatPlaySchema = z
     /** Industries it does not credibly sell into. Onboarding hides them. Every other industry is playable. */
     industries: z.record(z.enum(VERTICAL_IDS), z.literal('none')).optional(),
     /** Fields the outside desk audit must confirm from primary sources. */
-    verify: z.array(z.enum(['plays', 'pricing', 'deploys', 'industries'])).optional()
+    verify: z.array(z.enum(['plays', 'pricing', 'deploys', 'industries'])).optional(),
+    /**
+     * The briefing's money cards for a company that charges unlike its layer (R2/A-202: Palantir taught as pure
+     * consumption). Replaces the layer's "what the customer pays for", "how the money works" and first check question.
+     */
+    briefing: z
+      .object({
+        model: nonEmpty,
+        units: z.array(nonEmpty).min(1).max(3),
+        pays: nonEmpty,
+        money: nonEmpty,
+        check: z.object({ prompt: nonEmpty, options: z.array(nonEmpty).length(3), answer: z.number().int().min(0).max(2), why: nonEmpty }).strict()
+      })
+      .strict()
+      .optional()
   })
   .strict();
 export type SeatPlay = z.infer<typeof seatPlaySchema>;

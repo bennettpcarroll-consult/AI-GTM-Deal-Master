@@ -12,7 +12,7 @@
     "reveals": {
       "forecast": {
         "speaker": "Head of Legal Engineering",
-        "partial": "Tracing AI research assistants keeps growing, but I would need to pull the exact numbers.",
+        "partial": "Volume on tracing AI research assistants keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 400,000 agent runs a month today, growing about 35 percent a year, and it climbs during trial preparation."
       },
       "ramp": {

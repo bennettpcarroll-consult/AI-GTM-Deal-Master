@@ -361,7 +361,27 @@
       "verify": [
         "pricing",
         "industries"
-      ]
+      ],
+      "briefing": {
+        "model": "Per-GPU software licence",
+        "units": [
+          "Licence per GPU per year",
+          "Enterprise support",
+          "GPUs covered"
+        ],
+        "pays": "A software licence per GPU per year, on GPUs the customer already owns or rents.",
+        "money": "Revenue follows the GPUs covered. Standardising every cluster on the licence is how the deal grows.",
+        "check": {
+          "prompt": "What does an NVIDIA AI Enterprise buyer pay for?",
+          "options": [
+            "A licence per GPU",
+            "GPU hours on demand",
+            "A fee per token"
+          ],
+          "answer": 0,
+          "why": "The software is licensed per GPU per year, wherever the GPU runs."
+        }
+      }
     },
     "snowflake": {
       "plays": [
@@ -403,7 +423,27 @@
       "verify": [
         "pricing",
         "industries"
-      ]
+      ],
+      "briefing": {
+        "model": "Enterprise platform agreement",
+        "units": [
+          "Platform subscription",
+          "Use cases in production",
+          "Forward deployed engineers"
+        ],
+        "pays": "An enterprise platform agreement. A short bootcamp proves a use case on the customer's own data, then a subscription covers the platform.",
+        "money": "Revenue is the agreement, not usage. Each new use case in production is what grows the next, larger agreement.",
+        "check": {
+          "prompt": "What grows a Palantir account?",
+          "options": [
+            "More use cases in production",
+            "More queries run",
+            "More seats sold"
+          ],
+          "answer": 0,
+          "why": "The agreement grows as each new use case goes live on the platform."
+        }
+      }
     },
     "pinecone": {
       "plays": [
@@ -477,7 +517,27 @@
       "verify": [
         "pricing",
         "industries"
-      ]
+      ],
+      "briefing": {
+        "model": "Platform subscription",
+        "units": [
+          "Platform subscription",
+          "Agents and APIs governed",
+          "Capacity tier"
+        ],
+        "pays": "A platform subscription for the integration layer, sized by the agents, APIs and capacity it governs.",
+        "money": "The subscription lands at signature. It grows as more business lines connect their agents through the layer.",
+        "check": {
+          "prompt": "What grows an agent integration deal?",
+          "options": [
+            "More agents and lines connected",
+            "More developer seats",
+            "More traces stored"
+          ],
+          "answer": 0,
+          "why": "Each line that connects its agents through the layer raises the subscription tier."
+        }
+      }
     },
     "cognition": {
       "plays": [

@@ -99,7 +99,7 @@
     },
     {
       "id": "d2",
-      "title": "Defend the workload against the hyperscaler",
+      "title": "Defend the workload against open weights",
       "glyph": "swords",
       "target_signals": [
         "economic_buyer",

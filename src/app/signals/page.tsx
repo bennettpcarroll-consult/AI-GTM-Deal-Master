@@ -7,6 +7,7 @@ import { FieldSignalCard } from '@/components/field-signal';
 import { Loading } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
+import { seatVendor } from '@/lib/competition';
 import { filterSignals, loadFieldSignals } from '@/lib/field-signals';
 import { useAppState } from '@/lib/use-app-state';
 
@@ -22,8 +23,10 @@ export default function SignalsPage() {
 
   // Until the learner picks, the filters follow their path.
   const clusterId = cluster ?? trajectory?.clusterId ?? 'all';
-  const verticalId = vertical ?? 'all';
-  const shown = filterSignals(loadFieldSignals().signals, { clusterId, verticalId, query });
+  const verticalId = vertical ?? trajectory?.verticalId ?? 'all';
+  // On a company path the company's own proof leads, so a rival's wins never open the page (R2/A-226).
+  const own = trajectory ? seatVendor(trajectory.clusterId, trajectory.seatId) : undefined;
+  const shown = filterSignals(loadFieldSignals().signals, { clusterId, verticalId, query }).sort((a, b) => Number(b.vendor === own) - Number(a.vendor === own));
 
   return (
     <AppShell state={state} trajectory={trajectory}>

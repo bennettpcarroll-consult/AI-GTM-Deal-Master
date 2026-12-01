@@ -12,7 +12,7 @@
     "reveals": {
       "forecast": {
         "speaker": "Head of AI Platform Engineering",
-        "partial": "Tracing for shopping assistant agents keeps growing, but I would need to pull the exact numbers.",
+        "partial": "Volume on tracing for shopping assistant agents keeps growing, but I would need to pull the exact numbers.",
         "verbatim": "We run 10 million agent runs a month today, growing about 50 percent a year, and it spikes on every promotion day."
       },
       "ramp": {

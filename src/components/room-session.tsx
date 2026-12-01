@@ -8,7 +8,7 @@ import { BRAND, PILLAR_TINT } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
-import { chooseMove, currentBeat, firstPickScore, missedSkillIds, objectionsHeard, posture, roomDone, roomProgress, setUpRoom, trustLabel, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
+import { chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, posture, roomDone, roomProgress, setUpRoom, trustLabel, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
 import { forecastFor, type Forecast } from '@/lib/forecast';
 import { play } from './sound';
 import { dayKey, recordActivity } from '@/lib/engagement';
@@ -170,6 +170,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       skillEvidence: room.sim.skillEvidence,
       hintsUsed: 0,
       missedSkills: missedSkillIds(room.picks),
+      playedSkills: playedSkillIds(room.picks),
       ...(scene ? { misses: sessionMisses(room.picks), variant: scene.variant } : {})
     };
     const points = proofCount(record);
@@ -215,6 +216,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     // The brief carries only what is new for this drill: its objective, the signals to win and any new faces.
     // Static rules and the account story show once, on the learner's first room in this path, then fold away.
     const firstRoom = trajectory.sessions.length === 0;
+    // After a miss the pass rule shows again, since it is what the learner needs on the retry (R2/A-210).
+    const retry = !isBoss && trajectory.sessions.some((session) => session.tier === tier && session.drillId === (drill?.id ?? null) && !session.passed);
     const rules = isBoss ? 'No coaching. Zero red flags.' : `Every move stands. Win every signal, score ${rubric.core_gate_pass_min}%.`;
     const newPeople = scene ? newFaces(scene, tier, drillIndex) : [];
     return (
@@ -228,7 +231,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         }
         footer={
           <>
-            {(firstRoom || isBoss) && <p className="t-small mb-3 text-center">{rules}</p>}
+            {(firstRoom || isBoss || retry) && <p className="t-small mb-3 text-center">{rules}</p>}
             <button type="button" className="btn-lit" onClick={() => setPhase('room')}>
               Enter the room
             </button>
@@ -273,13 +276,20 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         ) : firstRoom ? (
           <AccountBrief situation={situation} roles={payload.personas.map((persona) => persona.role)} />
         ) : (
-          <details className="group mt-6 border-t border-rule pt-3">
-            <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between t-label [&::-webkit-details-marker]:hidden">
-              Account
-              <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden="true" />
-            </summary>
-            <AccountBrief situation={situation} roles={payload.personas.map((persona) => persona.role)} />
-          </details>
+          <>
+            {/* Who is in the room stays visible; only the account story folds away after the first room (R2/A-210). */}
+            <p className="mt-6 flex items-start gap-3 t-body text-charcoal">
+              <Users className="mt-0.5 h-5 w-5 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
+              {meetLine(payload.personas.map((persona) => persona.role))}
+            </p>
+            <details className="group mt-4 border-t border-rule pt-3">
+              <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between t-label [&::-webkit-details-marker]:hidden">
+                Account
+                <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <AccountBrief situation={situation} roles={[]} />
+            </details>
+          </>
         )}
 
         {fieldSignal && (
@@ -779,6 +789,8 @@ function Debrief({
           {grade.score}%
         </p>
         {isBoss && grade.passed && tier < 4 && <p className="t-item text-profit-ink">Pillar 0{tier + 1} unlocked</p>}
+        {/* A miss always says why, so 80% "Not yet." never reads as arbitrary (R2/A-209). */}
+        {!grade.passed && !room.walkedOut && <p className="t-small text-charcoal">{failReason(grade)}</p>}
       </div>
 
       <dl className="mt-6 grid grid-cols-3 gap-2">
@@ -837,10 +849,11 @@ function Debrief({
                 label: signalLabel(signal),
                 done: bars === 4,
                 proof: proofTurn(grade.bindings[signal].transcript_turn_id),
-                next: bars === 3 ? 'No number, name or date yet.' : (curriculum.skills.find((skill) => skill.signal === signal)?.talk_track.move ?? 'Not probed.')
+                next: bars === 3 ? 'Not verified. Blocks a pass.' : (curriculum.skills.find((skill) => skill.signal === signal)?.talk_track.move ?? 'Not probed.')
               };
             }),
-            ...consumption.map((item) => ({
+            // Only the drill's own signals are graded here; consumption proof shows once won, never as an extra miss (R2/A-227).
+            ...consumption.filter((item) => item.level === 'verbatim').map((item) => ({
               key: item.skill,
               label: curriculum.skills.find((candidate) => candidate.id === item.skill)?.label ?? item.skill,
               done: item.level === 'verbatim',
@@ -956,10 +969,12 @@ function AccountBrief({ situation, roles }: { situation: string; roles: string[]
         <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
         {situation}
       </p>
-      <p className="flex items-start gap-3 t-body text-charcoal">
-        <Users className="mt-0.5 h-5 w-5 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
-        {meetLine(roles)}
-      </p>
+      {roles.length > 0 && (
+        <p className="flex items-start gap-3 t-body text-charcoal">
+          <Users className="mt-0.5 h-5 w-5 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
+          {meetLine(roles)}
+        </p>
+      )}
     </section>
   );
 }
@@ -1046,4 +1061,11 @@ function Recap({ room, record }: { room: RoomState; record: SessionRecord }) {
       )}
     </section>
   );
+}
+
+/** One line on why a drill did not pass: the open signals first, since they block a pass at any score. */
+export function failReason(grade: { score: number; verifiedCount: number; targetSignals: readonly unknown[] }): string {
+  const open = grade.targetSignals.length - grade.verifiedCount;
+  if (open > 0) return open === 1 ? '1 signal not verified. Every signal must be won to pass.' : `${open} signals not verified. Every signal must be won to pass.`;
+  return grade.score < 75 ? 'Score 75% to pass.' : 'Score higher to pass.';
 }
