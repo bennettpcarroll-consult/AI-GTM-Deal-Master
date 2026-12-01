@@ -48,3 +48,4 @@ jobs:
           npm i --no-save --no-package-lock playwright@1.49.1
           npx playwright install --with-deps chromium
           node scripts/phone-check.cjs https://dealmaster.tech
+          node scripts/viewport-check.cjs https://dealmaster.tech

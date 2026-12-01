@@ -1,0 +1,65 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { RAMP, SCREENS, TYPE, WIDTH } from '@/lib/tokens';
+
+/**
+ * The desktop frame (docs/design-system.md §1). The 560 column stays the reading measure.
+ * A screen that still uses it at laptop width and above marks that choice with data-measure.
+ */
+const ROOT = join(__dirname, '../..');
+const read = (path: string) => readFileSync(join(ROOT, path), 'utf8');
+
+describe('layout: frame and measures', () => {
+  it('pins the breakpoints the viewport check reads', () => {
+    expect(SCREENS).toEqual({ sm: '640px', lg: '1024px', xl: '1280px', wide: '1440px' });
+    expect(read('tailwind.config.ts')).toContain('wide: SCREENS.wide');
+  });
+
+  it('keeps 560 as the reading measure and adds the stage, the options, the rail and the nav', () => {
+    expect(WIDTH.page).toBe('1440px');
+    expect(WIDTH.column).toBe('560px');
+    expect(WIDTH.stage).toBe('46rem');
+    expect(WIDTH.options).toBe('56rem');
+    expect(WIDTH.rail).toBe('18rem');
+    expect(WIDTH.nav).toBe('15rem');
+    expect(WIDTH.progress).toBe('20rem');
+  });
+
+  it('adds t-stage for the spotlight line only, capped, and under the 40% growth rule', () => {
+    expect(TYPE.stage).toEqual({ min: 19, max: 26, leading: '1.25', tracking: '-0.02em' });
+    expect(TYPE.stage.max / TYPE.stage.min).toBeLessThanOrEqual(1.4);
+    expect(RAMP).not.toContain('stage');
+    expect(read('src/app/globals.css')).toContain('.t-stage');
+  });
+
+  it('names the room, seat and choice compositions in globals.css', () => {
+    const css = read('src/app/globals.css');
+    expect(css).toContain('.room-grid');
+    expect(css).toContain('.seat-row');
+    expect(css).toContain('.choice-board');
+    expect(css).not.toMatch(/font-size\s*:/);
+  });
+
+  it('does not lock a screen to the viewport height', () => {
+    const ui = read('src/components/ui.tsx');
+    const shell = read('src/components/app-shell.tsx');
+    expect(`${ui}\n${shell}`).not.toMatch(/(?<!min-)h-dvh/);
+    expect(ui).toContain("data-layout={layout}");
+    expect(ui).toContain('data-measure');
+  });
+
+  it('marks a 560 column that is applied at laptop width or above', () => {
+    const files = ['src/components/ui.tsx', 'src/components/app-shell.tsx', 'src/app/globals.css'];
+    const bad: string[] = [];
+    for (const path of files) {
+      const text = read(path);
+      const tags = text.match(/<[^>]*>/gs) ?? [];
+      for (const tag of tags) {
+        if (!/(?:lg|xl|wide):max-w-column/.test(tag)) continue;
+        if (!tag.includes('data-measure')) bad.push(`${path}: ${tag.slice(0, 180)}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});

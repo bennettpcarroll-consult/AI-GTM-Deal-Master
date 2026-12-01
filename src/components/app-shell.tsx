@@ -50,7 +50,8 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
   const toggle = (panel: Panel) => setOpen((current) => (current === panel ? null : panel));
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-column flex-col">
+    <div data-frame="" data-layout="column" className="mx-auto flex min-h-dvh w-full max-w-column flex-col lg:max-w-page">
+      <div data-measure="" className="mx-auto flex min-h-dvh w-full max-w-column flex-col">
       <header ref={headerRef} className="sticky top-0 z-40 border-b border-hairline bg-paper">
         <div className="flex h-14 items-center justify-between gap-2 px-5">
           <div className="flex min-w-0 items-center gap-1">
@@ -193,6 +194,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
           })}
         </div>
       </nav>
+      </div>
     </div>
   );
 }

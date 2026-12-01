@@ -21,6 +21,7 @@
     "fit:audit": "tsx scripts/fit-audit.ts",
     "test": "vitest run",
     "test:rubric": "vitest run tests/rubric",
+    "viewport:check": "node scripts/viewport-check.cjs",
     "db:generate": "drizzle-kit generate",
     "ci:local": "bash scripts/ci-local.sh"
   },
