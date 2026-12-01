@@ -2,7 +2,7 @@
 title: Desktop frame, tokens and the viewport gate
 type: story
 id: L2
-status: in-progress
+status: built
 baseline: cursor/progressive-reveal-a5f9
 ---
 
