@@ -4182,6 +4182,312 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "agentic_harness__insurance__agent_integration": {
+      "1": {
+        "speaker": "Policy Admin Platform Lead",
+        "line": "Our policy admin system batches overnight, so half of what an agent reads at noon is yesterday's data. Agents will quote on stale cover.",
+        "catch": "Agents will quote on stale cover.",
+        "moves": {
+          "elite": "That changes the design. Which fields go stale overnight, and should agents be told the data's age before they quote?",
+          "weak": "The layer caches data smartly, so freshness should not be a problem.",
+          "trap": "Liberty saved fourteen thousand claims hours with us. Shall I send you that story?"
+        },
+        "replies": {
+          "elite": "Cover limits and endorsements. Flag their age, and quoting waits on those.",
+          "weak": "Should not be a problem is how a wrong quote gets issued.",
+          "trap": "Their claims system is not our policy admin."
+        },
+        "heard": {
+          "elite": "They asked which fields go stale.",
+          "weak": "Caches smartly. A guess.",
+          "trap": "Another insurer's hours."
+        },
+        "why": "Let the platform lead who knows the batch cycle decide which fields agents can trust before they quote.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Data Protection Officer",
+        "line": "Your pilot ran on masked claims, and in production a claims agent will see injury details. I have not seen how you stop the broker agent seeing the same.",
+        "catch": "I have not seen how you stop the broker agent seeing the same.",
+        "moves": {
+          "elite": "Fair. Which fields should only the claims agent see, and who on your side approves a change to that list?",
+          "weak": "Access policies are configured in the platform, so the broker agent will not see them.",
+          "trap": "Could we go live with claims and broker on one policy, and split them next quarter?"
+        },
+        "replies": {
+          "elite": "Injury and medical fields, claims only. My office approves changes.",
+          "weak": "Will not see them is a promise, not a control I can show.",
+          "trap": "One shared policy is the breach I am here to prevent."
+        },
+        "heard": {
+          "elite": "They let us own the field list.",
+          "weak": "Configured somewhere. No detail.",
+          "trap": "Share now, split later. No."
+        },
+        "why": "Let the data protection owner set which agent sees injury data before production.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Head of IT Finance",
+        "line": "The storm in October pushed us up a subscription tier, and claims volume fell back in November. Nobody mentioned the tier stays.",
+        "catch": "Nobody mentioned the tier stays.",
+        "moves": {
+          "elite": "That should have been said up front. Could we set the tier on a normal month, with storm weeks priced as a separate burst?",
+          "weak": "Storms are part of insurance, so a higher tier is the safe place to sit.",
+          "trap": "We can credit one month. Shall we lock you on the top tier so storms never move it?"
+        },
+        "replies": {
+          "elite": "A normal-month tier with a storm burst I can budget. Write it up.",
+          "weak": "The safe place for you is not the safe place for my budget.",
+          "trap": "Locking the top tier is paying for storms every month."
+        },
+        "heard": {
+          "elite": "They priced the storm separately.",
+          "weak": "Sit high, stay safe. For whom?",
+          "trap": "Credit, then upsell."
+        },
+        "why": "Fix how storm weeks are priced before you defend the tier or sell a bigger one.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Actuary",
+        "line": "The board likes the settlement numbers, and reserves look cleaner than they have in years. Settling faster on wrong data hits our loss ratio later.",
+        "catch": "Settling faster on wrong data hits our loss ratio later.",
+        "moves": {
+          "elite": "The right worry. Which claim types should agents never settle alone, and what check would your reserving team want on the rest?",
+          "weak": "Agents only act on governed APIs, so the data they settle on is correct.",
+          "trap": "Faster settlement usually improves loss ratio. Could we review that at the renewal?"
+        },
+        "replies": {
+          "elite": "Bodily injury stays with handlers. A weekly sample on the rest.",
+          "weak": "Governed access is not the same as correct data.",
+          "trap": "Usually is not a reserve I can sign."
+        },
+        "heard": {
+          "elite": "They let us decide what agents settle.",
+          "weak": "Governed means correct. It does not.",
+          "trap": "Settle fast, check later."
+        },
+        "why": "Let the actuary decide which claims agents can settle before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "agentic_harness__consumer_brands__agent_integration": {
+      "1": {
+        "speaker": "Director of Property Systems",
+        "line": "Two older hotels run a property system that locks a room record while anyone edits it, so agents will collide with the front desk at check-in. Agents will lock out my front desk.",
+        "catch": "Agents will lock out my front desk.",
+        "moves": {
+          "elite": "That matters at check-in. Which hotels run the older system, and should agents there only read until it is replaced?",
+          "weak": "The layer queues requests, so record locking should sort itself out.",
+          "trap": "Wynn keeps its infrastructure under control with our platform. Want their story?"
+        },
+        "replies": {
+          "elite": "Two hotels. Read only there until the upgrade, and I sign off.",
+          "weak": "Sort itself out is how a guest waits at the desk.",
+          "trap": "Their property system is not ours."
+        },
+        "heard": {
+          "elite": "They asked which hotels.",
+          "weak": "Queues fix it. A guess.",
+          "trap": "Another resort's story."
+        },
+        "why": "Let the person who knows the older property systems decide where agents may only read.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Payments Security Lead",
+        "line": "Your pilot used test cards, and production means real stored cards sit one call away from the concierge agent. Show me what stops that call.",
+        "catch": "Show me what stops that call.",
+        "moves": {
+          "elite": "Fair. Which card calls should no agent make at all, and who on your side approves an exception?",
+          "weak": "Card data is tokenised upstream, so agents never really see it.",
+          "trap": "Could the concierge launch with card calls open, and we lock them before the compliance assessment?"
+        },
+        "replies": {
+          "elite": "All stored card calls, no exceptions. I approve any change. Write that down.",
+          "weak": "Never really see it is not what an assessor accepts.",
+          "trap": "Open now, lock later is the finding."
+        },
+        "heard": {
+          "elite": "They let us block the calls.",
+          "weak": "Tokenised somewhere. No proof.",
+          "trap": "Launch open, fix later. No."
+        },
+        "why": "Let the payments owner block card calls outright before the concierge agent goes live.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Director of Technology Finance",
+        "line": "The New Year weekend pushed us into a higher subscription tier, and January was quiet after that. Nobody told us one weekend sets the tier for a year.",
+        "catch": "Nobody told us one weekend sets the tier for a year.",
+        "moves": {
+          "elite": "That should have been clear at signing. Could we set the tier on a typical month and price event weekends on their own?",
+          "weak": "Event weekends are your busiest, so the higher tier reflects real use.",
+          "trap": "We can credit January. Shall we move you to the top tier so events never move it again?"
+        },
+        "replies": {
+          "elite": "Typical month, with events priced apart. That I can forecast.",
+          "weak": "One weekend is not a year of real use.",
+          "trap": "The top tier is paying for New Year every month."
+        },
+        "heard": {
+          "elite": "They split the events out.",
+          "weak": "Busy weekend, pay all year.",
+          "trap": "Credit, then upsell."
+        },
+        "why": "Fix how event weekends are priced before you defend the tier or sell a bigger one.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "General Counsel",
+        "line": "The board likes the guest scores, and loyalty complaints are down a third since spring. When an agent moves points wrongly, who tells the guest?",
+        "catch": "When an agent moves points wrongly, who tells the guest?",
+        "moves": {
+          "elite": "Good question for the board. Which point moves should a person confirm, and who owns telling the guest when one goes wrong?",
+          "weak": "Approved actions block wrong moves, so that should not come up.",
+          "trap": "Wrong moves are rare. Could we draft the guest process at renewal?"
+        },
+        "replies": {
+          "elite": "Transfers over a thousand points get a person. Guest relations owns the call.",
+          "weak": "Should not come up is not a process.",
+          "trap": "Rare is when it reaches the press."
+        },
+        "heard": {
+          "elite": "They let us own the guest call.",
+          "weak": "Blocked, so ignore it.",
+          "trap": "Rare, so wait."
+        },
+        "why": "Let legal decide who confirms large point moves and who tells the guest before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
+    },
+    "agentic_harness__healthcare__agent_integration": {
+      "1": {
+        "speaker": "EHR Application Manager",
+        "line": "Our EHR vendor caps how many API calls each organisation can make per minute, and the scheduling agent already hits it on Monday mornings. More agents means more throttling.",
+        "catch": "More agents means more throttling.",
+        "moves": {
+          "elite": "That changes the plan. What is the cap, and should the layer queue lower-priority agents on Monday mornings so scheduling never waits?",
+          "weak": "The layer handles vendor rate limits for you, so the Monday throttling should stop.",
+          "trap": "Rush expects agents to handle fifteen percent of inquiries with us. Shall I send you that?"
+        },
+        "replies": {
+          "elite": "Six hundred a minute. Scheduling first, the rest queue. That works.",
+          "weak": "Should stop is not how a vendor cap works.",
+          "trap": "Their EHR contract is not ours."
+        },
+        "heard": {
+          "elite": "They asked what the cap is.",
+          "weak": "Handled for us. A guess.",
+          "trap": "Another hospital's number."
+        },
+        "why": "Let the person who knows the EHR cap set which agents wait before more go live.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Chief Privacy Officer",
+        "line": "Your pilot used synthetic patients, and production means real charts behind every call. I have not seen how you stop the messaging agent pulling a full chart.",
+        "catch": "I have not seen how you stop the messaging agent pulling a full chart.",
+        "moves": {
+          "elite": "Fair. Which fields does the messaging agent truly need, and who on your side approves adding one?",
+          "weak": "Agents only request what they need, so full charts should not come through.",
+          "trap": "Could the messaging agent go live with full access, and we trim the fields next quarter?"
+        },
+        "replies": {
+          "elite": "Name, appointments and portal messages. My office approves any addition.",
+          "weak": "Should not come through is not minimum necessary.",
+          "trap": "Trim later is the breach report I would sign."
+        },
+        "heard": {
+          "elite": "They let us set the fields.",
+          "weak": "They only ask for what they need. Trust me.",
+          "trap": "Full access now. No."
+        },
+        "why": "Let the privacy owner set the fields each agent sees before production.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "Director of IT Finance",
+        "line": "January pushed us up a subscription tier, and February dropped back to normal. Nobody told us the January peak sets the price all year.",
+        "catch": "Nobody told us the January peak sets the price all year.",
+        "moves": {
+          "elite": "That should have been explained. Could we set the tier on a normal month and price January and flu season as bursts?",
+          "weak": "January is your busiest month, so the tier just reflects demand.",
+          "trap": "We can credit February. Shall we lock the top tier so January never moves you again?"
+        },
+        "replies": {
+          "elite": "Normal-month tier, with January and flu priced as bursts. I can budget that.",
+          "weak": "One month is not a year of demand.",
+          "trap": "The top tier is paying for January all year."
+        },
+        "heard": {
+          "elite": "They priced the peaks apart.",
+          "weak": "Busy month, pay all year.",
+          "trap": "Credit, then upsell."
+        },
+        "why": "Fix how seasonal peaks are priced before you defend the tier or sell a bigger one.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Nursing Officer",
+        "line": "The board likes the shorter hold times, and nurses get fewer callbacks to return. When an agent books the wrong visit type, a nurse finds out at the bedside.",
+        "catch": "When an agent books the wrong visit type, a nurse finds out at the bedside.",
+        "moves": {
+          "elite": "That is the risk to manage. Which visit types should an agent never book alone, and who checks the rest each week?",
+          "weak": "Agents only book through approved APIs, so the visit type will be right.",
+          "trap": "Wrong bookings are rare. Could we set up a clinical check at renewal?"
+        },
+        "replies": {
+          "elite": "Procedures and new-patient visits go to a nurse. My leads sample the rest.",
+          "weak": "Approved APIs do not know the patient.",
+          "trap": "Rare is still a patient in the wrong room."
+        },
+        "heard": {
+          "elite": "They let nursing decide what agents book.",
+          "weak": "Approved means right. No.",
+          "trap": "Rare, so wait."
+        },
+        "why": "Let nursing decide which visits an agent can book before the board signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }

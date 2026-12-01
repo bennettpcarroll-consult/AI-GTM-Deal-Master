@@ -1,0 +1,404 @@
+{
+  "id": "agentic_harness__consumer_brands__agent_integration",
+  "cluster_id": "agentic_harness",
+  "vertical_id": "consumer_brands",
+  "situation": "A resort and entertainment group runs eighteen agents across hotels, dining and its loyalty club: a concierge agent from its guest messaging vendor, a booking agent from its reservations vendor, and its own loyalty agent. Each one connects separately into reservations, loyalty and the property systems, and the group wants its infrastructure kept under its own control. An agent integration layer would connect every agent through one governed set of APIs, if no agent touches guest payment cards or loyalty balances outside what it was approved for.",
+  "workload": "governed agent access to reservations, loyalty and property systems",
+  "consumption_profile": {
+    "unit": "agent API calls",
+    "current_volume": "9 million agent API calls a month across 140 guest-facing APIs",
+    "growth": "about 80 percent a year as each property adds agents",
+    "seasonality": "calls double on holiday weekends and the week of a major event",
+    "reveals": {
+      "forecast": {
+        "speaker": "Director of Integration Architecture",
+        "partial": "Millions of calls a month, and event weekends are the peak. The gateway dashboards have the exact count.",
+        "verbatim": "Nine million agent API calls a month across a hundred and forty guest-facing APIs, up eighty percent a year. Event weekends double it."
+      },
+      "ramp": {
+        "speaker": "Chief Technology Officer",
+        "partial": "Hotels first. Dining and the loyalty club wait until we see a full holiday weekend through it.",
+        "verbatim": "Subscribe for the hotel agents in year one, roughly half the calls, then add dining and loyalty after a holiday season runs clean."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "agent_integration"
+    ],
+    "pricing": "subscription",
+    "deploy": "vpc",
+    "anchors": [
+      "wynn-las-vegas-mulesoft"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Technology Officer",
+        "kpis": [
+          "Weeks to launch a guest agent",
+          "Integration spend per property"
+        ],
+        "primary_fear": "We add a layer and every property still connects its agents its own way."
+      },
+      {
+        "role": "Director of Integration Architecture",
+        "kpis": [
+          "Direct connections retired",
+          "APIs reused across properties"
+        ],
+        "primary_fear": "Each vendor connects its agent its own way and we lose control of our own infrastructure."
+      },
+      {
+        "role": "Chief Privacy Officer",
+        "kpis": [
+          "Agents scoped away from card data",
+          "Guest data incidents"
+        ],
+        "primary_fear": "A concierge agent sees a guest's stored card or moves loyalty points it was never approved to touch."
+      },
+      {
+        "role": "Chief Guest Experience Officer",
+        "kpis": [
+          "Guest requests resolved without staff",
+          "Guest satisfaction score"
+        ],
+        "primary_fear": "Guests get a booking agent that cannot see their loyalty tier, and we look like three companies."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Privacy Officer",
+      "reason": "No agent touches stored payment cards or moves loyalty balances unless it is registered, scoped to approved actions, and runs inside the group's own infrastructure."
+    },
+    "signature_objections": [
+      "Our reservations vendor already connects its booking agent. Why route it through anything else?",
+      "We keep guest data on our own infrastructure. A layer that runs in someone else's cloud is a non-starter.",
+      "If an agent moves loyalty points it should not, guests blame us, not the vendor."
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Technology Officer",
+        "setup": "Every new guest agent takes about ten weeks to connect, and the properties want one per venue.",
+        "partial": "Speed counts only if no agent ever touches a stored card.",
+        "verbatim": "A new guest agent live in two weeks, not ten, and every agent registered and scoped away from card data."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Technology Officer",
+        "setup": "Agent connection work and the gateway licence both come out of group technology.",
+        "partial": "Shifting that spend to one platform is my decision. A larger figure goes to the CFO.",
+        "verbatim": "Up to two million a year on integration, I sign. Past that, the CFO approves at the capital review."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Privacy Officer",
+        "setup": "Before anything else, I look at whether an agent can ever see a stored card or move points outside its approved actions.",
+        "partial": "Card scope is pass or fail. Next, does everything run on our own infrastructure.",
+        "verbatim": "Any agent near card data rules you out. Then our own infrastructure, then approved actions on loyalty, then price."
+      },
+      "decision_process": {
+        "speaker": "Director of Integration Architecture",
+        "setup": "If hotel agents connect through the layer cleanly in a pilot, I want dining on it before the summer season.",
+        "partial": "Our architecture review approves the pattern. The privacy office reviews next, then purchasing.",
+        "verbatim": "Architecture review, then the privacy office, then purchasing. Five weeks, signed ahead of summer."
+      },
+      "paper_process": {
+        "speaker": "Chief Privacy Officer",
+        "setup": "Anything near guest data needs a card compliance review and a privacy review, even for a pilot.",
+        "partial": "Both reviews can begin now. Card compliance also wants proof that agents never store a card number.",
+        "verbatim": "Five weeks for card compliance and privacy. Run them beside the pilot and dining launches on time."
+      },
+      "identify_pain": {
+        "speaker": "Director of Integration Architecture",
+        "setup": "Every vendor connects its agent its own way into reservations and loyalty, and my team babysits all of them.",
+        "partial": "Eighteen agents, fourteen direct connections, and a reservations upgrade in spring broke three of them on a holiday weekend.",
+        "verbatim": "Fourteen direct connections, five engineers on call for them, and a spring outage that left the booking agent down for a holiday Saturday."
+      },
+      "champion": {
+        "speaker": "Director of Integration Architecture",
+        "setup": "The CTO will back this. The architecture review will ask if it is one more system to keep up on event weekends.",
+        "partial": "I want it. I still need to show fewer connections, not one more.",
+        "verbatim": "Six direct connections retired in the pilot and every hotel agent on the layer. Then I take it to the CTO."
+      },
+      "competition": {
+        "speaker": "Chief Technology Officer",
+        "setup": "Our reservations vendor offers to host every agent connection on its own platform.",
+        "partial": "That hosts their agent well. It runs in their cloud, not ours.",
+        "verbatim": "The reservations vendor's hosting is the benchmark. You win on running inside our infrastructure and serving every vendor's agents."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on weeks to connect a new guest agent do the properties need, and by when?",
+        "pin": "How will you measure this, if no agent may touch a stored card?"
+      },
+      "economic_buyer": {
+        "open": "Who owns the budget for agent connection work and the gateway licence?",
+        "pin": "If it is a larger figure, who would approve it with the CFO?"
+      },
+      "decision_criteria": {
+        "open": "How would you score whether an agent can see a stored card or move points?",
+        "pin": "What would rule us out on running in your own infrastructure?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot with hotel agents, what are the steps to dining?",
+        "pin": "Once the architecture review approves, who else needs to approve it?"
+      },
+      "paper_process": {
+        "open": "Could security start now on card compliance and privacy?",
+        "pin": "How long will the card compliance review take?"
+      },
+      "identify_pain": {
+        "open": "What does babysitting every vendor's connection cost you?",
+        "pin": "What happens if you do nothing before the next holiday weekend?"
+      },
+      "champion": {
+        "open": "How would you make the case to the architecture review if I'm not there?",
+        "pin": "What would you need to take this to the CTO with fewer connections to show?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, the reservations vendor hosting every connection?",
+        "pin": "Or do nothing and keep each vendor's own connection?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "So, what do you already know about how our properties run agents?",
+        "strong": "I saw your hotels, dining and loyalty club each launched a guest agent with a different vendor. Who decides how they connect?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through what happens when a guest asks the concierge agent to change a booking."
+      },
+      "listening_summarizing": {
+        "buyer_line": "Hold on. Connection cost is not the issue. The issue is losing control of our own infrastructure.",
+        "strong": "So the issue is control of your own infrastructure, more than connection cost. Have I got that right?"
+      },
+      "commercial_insight": {
+        "strong": "Hospitality groups with agents from several vendors usually lose more to outages on event weekends than to the build. Here is the pattern."
+      },
+      "value_messaging": {
+        "strong": "Today, each vendor connects its own way. After, every agent goes through your own governed APIs, inside your own walls."
+      },
+      "answer_first": {
+        "strong": "My recommendation: connect the hotel agents before summer, and hold loyalty until privacy signs off. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What did the booking agent being down on a holiday Saturday cost you?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the CTO with architecture review on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Guest Experience Officer",
+            "setup": "Technology sees connections. I see a guest who asks the booking agent for a suite upgrade and it cannot see their loyalty tier.",
+            "partial": "It happens all the time. The booking agent cannot reach loyalty, so it treats our best guests like strangers.",
+            "verbatim": "Our top loyalty tier gets wrong answers on about one request in five, and their satisfaction score fell eight points this year."
+          },
+          "metrics": {
+            "speaker": "Chief Guest Experience Officer",
+            "setup": "If our best guests are the cost, the guest experience board wants a measure it already tracks.",
+            "partial": "We track requests resolved without staff and satisfaction by tier. Nobody ties them to connections.",
+            "verbatim": "Top-tier satisfaction back up eight points, and seven in ten guest requests resolved without staff, by next summer."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Guest Experience Officer",
+            "setup": "Technology pays for the layer, but satisfaction and staffing land in my numbers. Two budgets are involved.",
+            "partial": "Technology buys the subscription. My side only wins if agents see loyalty.",
+            "verbatim": "Technology funds the layer. The CFO approves moving concierge staffing budget to guest experience once requests resolve without staff."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "Each of us weighs this differently: me on card scope, architecture on control, guest experience on satisfaction.",
+            "partial": "Card scope is the floor. Above it, control and satisfaction pull different ways.",
+            "verbatim": "Satisfaction breaks the tie. Between two vendors that keep card scope tight, the one that lifts top-tier scores in the pilot wins."
+          },
+          "competition": {
+            "speaker": "Director of Integration Architecture",
+            "setup": "Some of my team want to keep connecting by hand and write an internal style guide for vendors.",
+            "partial": "A guide helps consistency. It does not register agents or block one from touching a card.",
+            "verbatim": "We would weigh you against a guide plus our team. Nobody has priced what blocking card access by hand takes."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when the booking agent cannot see a guest's loyalty tier?",
+            "pin": "How much does it cost you when your best guests are treated like strangers?"
+          },
+          "metrics": {
+            "open": "Which number would the guest experience board need to see move?",
+            "pin": "How will you measure it, if nobody ties requests resolved to connections?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when satisfaction and staffing land in your numbers?",
+            "pin": "If technology buys the subscription, whose budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on control and satisfaction?",
+            "pin": "How do you weigh control against satisfaction, once card scope is met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house with a style guide for vendors?",
+            "pin": "What are you comparing us against, if a guide does not block a card?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "Some here say we can leave the vendors' own connections alone until the reservations contract renews.",
+            "partial": "Leaving them means two more seasons where nobody can show which agent saw which guest's card.",
+            "verbatim": "Our card compliance assessment is in March, and it asks which systems can reach card data. Today we cannot list the agents that can."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to leave vendor connections alone until the contract renews?",
+            "pin": "What happens if you do nothing and nobody can show which agent saw a card?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "The pilot was hotels. The loyalty agent moves points worth real money, so card compliance and privacy reopen.",
+            "partial": "We can reopen them now. Finance also wants every points transfer above a limit approved by a person.",
+            "verbatim": "Four weeks on loyalty, with the transfer limit set first. Start now and loyalty launches before the winter season."
+          },
+          "decision_process": {
+            "speaker": "Director of Integration Architecture",
+            "setup": "Hotel agents run through the layer. Now dining, the loyalty club and events each want theirs on it.",
+            "partial": "Each one goes back through architecture review and privacy. Nobody has agreed the order.",
+            "verbatim": "Architecture review, then privacy, then the venue's general manager signs. Three weeks each, loyalty first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Four venues on the layer makes it a group platform, far beyond the hotel pilot.",
+            "partial": "Hotels came from my budget. Dining, loyalty and events each fund their own agents.",
+            "verbatim": "Each venue pays for its own tier. The CFO signs the group contract, and I decide the sequence."
+          },
+          "competition": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Now that it works, our guest messaging vendor offers its own connectors to every venue for free.",
+            "partial": "Free is hard to argue with. The reservations vendor also wants its agent left on its own hosting.",
+            "verbatim": "Free connectors from one vendor, hosting from the other. You win only on one controlled path inside our walls."
+          },
+          "metrics": {
+            "speaker": "Director of Integration Architecture",
+            "setup": "I back loyalty only if no agent moved points outside approved actions as event traffic grew.",
+            "partial": "Hotel agents resolved more requests. Loyalty cares about points moved wrongly, not speed.",
+            "verbatim": "Zero points moved outside approved actions, and every blocked transfer checked within an hour, across two event weekends."
+          },
+          "identify_pain": {
+            "speaker": "Chief Technology Officer",
+            "setup": "Agents connect through the layer now, yet the vendors' old direct connections are still switched on.",
+            "partial": "Nobody turned the old connections off, so we pay for both.",
+            "verbatim": "Fourteen old connections still maintained at six hundred thousand a year. Finance wants them off before the next budget cycle."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Could security start now on loyalty, with privacy?",
+            "pin": "How long will the review take with the transfer limit set first?"
+          },
+          "decision_process": {
+            "open": "What are the steps from hotels to dining, loyalty and events?",
+            "pin": "Once architecture review signs, who else needs to approve dining, loyalty and events?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign the group contract for four venues?",
+            "pin": "If dining, loyalty and events fund their own agents, which budget would this come from?"
+          },
+          "competition": {
+            "open": "Would the free connectors do, or do nothing?",
+            "pin": "What are you comparing us against: the free connectors, or the reservations vendor's hosting?"
+          },
+          "metrics": {
+            "open": "Which number on points moved must hold before you back loyalty?",
+            "pin": "How much do you need to cut points moved wrongly, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the old connections are still switched on?",
+            "pin": "What happens if you do nothing and nobody can turn them off?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Technology Officer",
+            "setup": "The capital review looks at a three-year term for the layer next month, next to the vendors' connection fees.",
+            "partial": "They want the vendors' connection fees dropped in the same decision.",
+            "verbatim": "Three years get approved if every vendor connection fee ends within nine months."
+          },
+          "metrics": {
+            "speaker": "Chief Technology Officer",
+            "setup": "The board follows guest agents launched, integration spend per property and guest data incidents.",
+            "partial": "Agents launched are quarterly. Guest data incidents get reported as they happen.",
+            "verbatim": "Every property on the layer, integration spend per property down half, and no guest data incident from an agent, over three years."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "Three years of every guest agent going through one layer get judged on card scope before cost.",
+            "partial": "Scope means no agent near card data, points moved only within approved actions, all inside our infrastructure.",
+            "verbatim": "One agent found near card data ends the term. Clean quarterly scope checks renew it."
+          },
+          "champion": {
+            "speaker": "Director of Integration Architecture",
+            "setup": "Technology leads at each property decide whether the layer can be trusted.",
+            "partial": "I will back it. They want proof their on-call load fell.",
+            "verbatim": "Pages to their on-call engineers before and after, for every property, on one sheet. That is what I take to the CTO."
+          },
+          "identify_pain": {
+            "speaker": "Chief Guest Experience Officer",
+            "setup": "Our last integration project gave us one booking API, and vendors kept going around it.",
+            "partial": "Nobody shut the side doors, so the API was optional.",
+            "verbatim": "If vendors can still connect around the layer, we pay twice and guests still get three different answers."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would approve the three-year term at the capital review next month?",
+            "pin": "With the connection fees dropped, whose budget would this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on integration spend per property, and by when?",
+            "pin": "How will you measure it, if incidents get reported as they happen?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of guest agents on card scope?",
+            "pin": "What would rule us out on points moved within approved actions?"
+          },
+          "champion": {
+            "open": "How would you position this with technology leads at each property?",
+            "pin": "If I am not in the room, what proof of on-call load would they need?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if vendors kept going around the layer?",
+            "pin": "What happens if you do nothing about the side doors?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Privacy Officer",
+            "setup": "Each new guest agent wants more guest data, and each request means another privacy review.",
+            "partial": "A privacy review takes my office three weeks. Properties launch faster than that.",
+            "verbatim": "Privacy reviews done in three days, new venues connected in a week, and spend per agent down a third by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on privacy reviews do you need over three years?",
+            "pin": "How will you measure it, if each review takes your office three weeks?"
+          }
+        }
+      }
+    }
+  }
+}

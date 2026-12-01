@@ -70,6 +70,9 @@ import playVaInsuranceCustomer from '../../../curriculum/scenarios/vertical_agen
 import playDataSoftwareGoverned from '../../../curriculum/scenarios/data_context__software_tech__governed_data_ai.json';
 import playDataConsumerRetrieval from '../../../curriculum/scenarios/data_context__consumer_brands__vector_retrieval.json';
 import playHarnessBankingIntegration from '../../../curriculum/scenarios/agentic_harness__banking_fsi__agent_integration.json';
+import playHarnessInsuranceIntegration from '../../../curriculum/scenarios/agentic_harness__insurance__agent_integration.json';
+import playHarnessConsumerIntegration from '../../../curriculum/scenarios/agentic_harness__consumer_brands__agent_integration.json';
+import playHarnessHealthcareIntegration from '../../../curriculum/scenarios/agentic_harness__healthcare__agent_integration.json';
 import seatFoundationmodelsInsuranceOpenai from '../../../curriculum/seat_deals/foundation_models__insurance__openai.json';
 import seatFoundationmodelsInsuranceAnthropic from '../../../curriculum/seat_deals/foundation_models__insurance__anthropic.json';
 import seatFoundationmodelsInsuranceGoogle from '../../../curriculum/seat_deals/foundation_models__insurance__google.json';
@@ -216,6 +219,9 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/data_context__software_tech__governed_data_ai.json', data: playDataSoftwareGoverned },
   { file: 'scenarios/data_context__consumer_brands__vector_retrieval.json', data: playDataConsumerRetrieval },
   { file: 'scenarios/agentic_harness__banking_fsi__agent_integration.json', data: playHarnessBankingIntegration },
+  { file: 'scenarios/agentic_harness__insurance__agent_integration.json', data: playHarnessInsuranceIntegration },
+  { file: 'scenarios/agentic_harness__consumer_brands__agent_integration.json', data: playHarnessConsumerIntegration },
+  { file: 'scenarios/agentic_harness__healthcare__agent_integration.json', data: playHarnessHealthcareIntegration },
   { file: 'seat_deals/foundation_models__insurance__openai.json', data: seatFoundationmodelsInsuranceOpenai },
   { file: 'seat_deals/foundation_models__insurance__anthropic.json', data: seatFoundationmodelsInsuranceAnthropic },
   { file: 'seat_deals/foundation_models__insurance__google.json', data: seatFoundationmodelsInsuranceGoogle },

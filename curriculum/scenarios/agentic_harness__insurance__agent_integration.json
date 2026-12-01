@@ -1,0 +1,405 @@
+{
+  "id": "agentic_harness__insurance__agent_integration",
+  "cluster_id": "agentic_harness",
+  "vertical_id": "insurance",
+  "situation": "A multi-line insurer runs twenty-six agents: a first notice of loss agent from its claims platform vendor, a broker quoting agent from a startup, and its own underwriting assistant. Each reaches the policy admin and claims systems through its own custom integration, and a claims handler still rekeys what agents cannot reach. An agent integration layer would expose those systems once as governed APIs for every agent, if no agent reads policyholder data it was not approved for.",
+  "workload": "governed agent access to policy admin and claims systems",
+  "consumption_profile": {
+    "unit": "agent API calls",
+    "current_volume": "6 million agent API calls a month across 90 policy and claims APIs",
+    "growth": "about 50 percent a year as claims and broker channels add agents",
+    "seasonality": "calls triple in the week after a storm when claims surge",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Integration",
+        "partial": "A few million calls in a normal month. After a storm it is a different business.",
+        "verbatim": "Six million agent API calls a month across ninety policy and claims APIs, growing half again each year. A storm week triples it."
+      },
+      "ramp": {
+        "speaker": "Chief Operating Officer",
+        "partial": "Start with claims. Underwriting can wait until the claims agents prove it.",
+        "verbatim": "Subscribe for the claims agents in year one, then bring broker quoting and underwriting on once storm season runs through it cleanly."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "agent_integration"
+    ],
+    "pricing": "subscription",
+    "deploy": "cloud",
+    "anchors": [
+      "liberty-mulesoft",
+      "axa-luxembourg-mulesoft"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Operating Officer",
+        "kpis": [
+          "Claims handling hours",
+          "Cost to deliver a new integration"
+        ],
+        "primary_fear": "We pay for a platform and handlers still rekey claims by hand."
+      },
+      {
+        "role": "Head of Integration",
+        "kpis": [
+          "Integrations reused across agents",
+          "Weeks to deliver an integration"
+        ],
+        "primary_fear": "Every agent vendor builds its own path into policy admin and my team supports all of them."
+      },
+      {
+        "role": "Group Chief Information Security Officer",
+        "kpis": [
+          "Agents with scoped access to policyholder data",
+          "Data access findings from the regulator"
+        ],
+        "primary_fear": "A broker agent reads medical details on a life policy it was never approved to see."
+      },
+      {
+        "role": "Claims Director",
+        "kpis": [
+          "Days to settle a claim",
+          "Claims handled per handler"
+        ],
+        "primary_fear": "After the next storm my handlers drown in rekeying while the agents wait on integrations."
+      }
+    ],
+    "veto_holder": {
+      "role": "Group Chief Information Security Officer",
+      "reason": "No agent touches policyholder data unless it is registered, scoped to the fields its line of business needs, and every read is logged against the agent that made it."
+    },
+    "signature_objections": [
+      "Our claims platform vendor already integrates its own agent. Why add a layer in between?",
+      "An integration layer is one more system to fail in a storm week, exactly when we need claims flowing.",
+      "If a broker agent reads data it should not, the regulator holds the insurer to account, not the vendor."
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Claims handlers spend part of every claim rekeying what agents cannot reach, and the board wants that time back.",
+        "partial": "Hours matter, but only if no agent sees a field it was not approved for.",
+        "verbatim": "Ten thousand claims handling hours back this year, integrations delivered a third faster, and every agent scoped to its line of business."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Integration and claims operations both sit under me, so the spend comes from the operations budget.",
+        "partial": "Moving custom integration spend onto one platform is mine to approve. A bigger number goes to the executive committee.",
+        "verbatim": "Up to three million on integration, I sign. Above that, the executive committee approves with the CFO."
+      },
+      "decision_criteria": {
+        "speaker": "Group Chief Information Security Officer",
+        "setup": "First I check whether any agent can read a policyholder field outside its line of business.",
+        "partial": "Scoped access is pass or fail. After that, every read is logged against the agent that made it.",
+        "verbatim": "One agent reading outside its scope rules you out. Then per-agent logging, then storm-week resilience, then cost."
+      },
+      "decision_process": {
+        "speaker": "Head of Integration",
+        "setup": "If the claims agents run through the layer cleanly in a pilot, I want broker quoting approved by spring.",
+        "partial": "The design authority approves the pattern. Then the CISO on data access, then procurement.",
+        "verbatim": "Design authority, then the CISO, then procurement. Five weeks, signed before storm season."
+      },
+      "paper_process": {
+        "speaker": "Group Chief Information Security Officer",
+        "setup": "Anything that touches policyholder data needs a data protection impact assessment, pilot included.",
+        "partial": "The assessment can start now. Outsourcing rules also want an exit plan before production.",
+        "verbatim": "Six weeks for the assessment and the exit plan. Start them with the pilot and production lands before storm season."
+      },
+      "identify_pain": {
+        "speaker": "Head of Integration",
+        "setup": "Each agent vendor wrote its own integration into policy admin, and my team supports every one.",
+        "partial": "Twenty-six agents, nine custom integrations, and a claims system upgrade broke four of them last spring.",
+        "verbatim": "Nine custom integrations, six engineers keeping them alive, and handlers rekeying about eighteen thousand hours of claims data a year."
+      },
+      "champion": {
+        "speaker": "Head of Integration",
+        "setup": "The COO will approve this. The design authority will ask whether it is one more thing to keep running in a storm.",
+        "partial": "I want it. I need to show the design authority reuse, not another integration.",
+        "verbatim": "Three agents sharing one claims API in the pilot, and handler rekeying down by half. Then I take it to the COO myself."
+      },
+      "competition": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Our claims platform vendor offers to connect every agent through its own module.",
+        "partial": "That module works for its own agent. The broker agent and our underwriting assistant are another story.",
+        "verbatim": "The claims vendor's module is the benchmark. You win on serving every vendor's agents and our own, not just theirs."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on claims handling hours does the board need, and by when?",
+        "pin": "How will you measure it, if no agent may see a field it was not approved for?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for integration spend under operations?",
+        "pin": "Who would approve it if it goes above your number?"
+      },
+      "decision_criteria": {
+        "open": "How would you score whether an agent can read a policyholder field outside its line of business?",
+        "pin": "What would rule us out on reads logged against each agent?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot with the claims agents, what are the steps to broker quoting?",
+        "pin": "Once the design authority approves the pattern, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Could security start reviewing what touches policyholder data with the pilot?",
+        "pin": "How long will security need for the exit plan?"
+      },
+      "identify_pain": {
+        "open": "What does supporting every vendor's integration into policy admin cost you?",
+        "pin": "How much time do handlers lose rekeying claims data?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the design authority?",
+        "pin": "What would you need to take this to the COO, with reuse to show?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, the claims platform vendor's module?",
+        "pin": "What is your alternative for the broker agent and your underwriting assistant?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "Before we start, what do you know about how our claims agents work?",
+        "strong": "I read your claims, broker and underwriting teams each picked a different agent this year. Who connects them?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through a claim after a storm, from first notice to settlement, and where a handler steps in."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. Rekeying is the symptom. The real problem is nobody owning the policy data each agent sees.",
+        "strong": "So the real problem is nobody owning what each agent sees, and rekeying is the symptom. Is that right?"
+      },
+      "commercial_insight": {
+        "strong": "Insurers with agents from several vendors usually rebuild the same claims integration three times. Here is what reuse saves."
+      },
+      "value_messaging": {
+        "strong": "Today, each agent needs its own integration. After, one governed claims API that every agent reuses."
+      },
+      "answer_first": {
+        "strong": "My recommendation: put the claims agents on first, before storm season, and add broker quoting after. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does each hour of rekeying cost you in a storm week?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the COO with the design authority on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Claims Director",
+            "setup": "Integration is a technology word. For me it is handlers rekeying claims while customers wait for a payout.",
+            "partial": "After the October storm, settlement times doubled because the agents could not reach the claims system.",
+            "verbatim": "Settlement went from nine days to twenty after October, and complaints to the ombudsman tripled."
+          },
+          "metrics": {
+            "speaker": "Claims Director",
+            "setup": "If rekeying is the cost, the claims committee will want a number it already reports.",
+            "partial": "We report days to settle and claims per handler. Nobody links them to integrations.",
+            "verbatim": "Settlement back under ten days in a storm month, and each handler closing a quarter more claims."
+          },
+          "economic_buyer": {
+            "speaker": "Claims Director",
+            "setup": "The platform comes from operations, but the savings land in my claims budget. Two budgets move.",
+            "partial": "Operations pays the subscription. Claims gains only if handlers stop rekeying.",
+            "verbatim": "Operations funds the layer. The CFO approves moving temporary storm staff out of claims once rekeying falls."
+          },
+          "decision_criteria": {
+            "speaker": "Group Chief Information Security Officer",
+            "setup": "Each of us scores this differently: me on data scope, integration on reuse, claims on settlement time.",
+            "partial": "Scope is the floor. Above it, reuse and settlement speed pull different ways.",
+            "verbatim": "Settlement time breaks the tie. Between two vendors that keep scope tight, the one that settles faster in the pilot wins."
+          },
+          "competition": {
+            "speaker": "Head of Integration",
+            "setup": "Some engineers want to keep writing integrations by hand and add a shared template.",
+            "partial": "A template speeds up the build. It does not scope data or log which agent read what.",
+            "verbatim": "We would compare you against templates plus our team. Nobody has priced the logging we would still have to build."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when handlers rekey claims while customers wait for a payout?",
+            "pin": "What happens if you do nothing before the next storm?"
+          },
+          "metrics": {
+            "open": "Which number would the claims committee need to see move?",
+            "pin": "How will you measure it, if nobody links days to settle with integrations?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when the savings land in your claims budget?",
+            "pin": "If operations pays the subscription, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on reuse and settlement time?",
+            "pin": "How do you compare reuse against settling faster, once scope is met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house, with a shared template?",
+            "pin": "What are you comparing us against, if a template does not log which agent read what?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Group Chief Information Security Officer",
+            "setup": "Some here say we can live with custom integrations until the claims platform contract renews.",
+            "partial": "Waiting means two more years where nobody can show which agent read which policy.",
+            "verbatim": "The regulator's thematic review on AI in claims asks us to show which agent saw which customer's data. Today we cannot."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to live with custom integrations until the contract renews?",
+            "pin": "What happens if you do nothing for two more years?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Group Chief Information Security Officer",
+            "setup": "The pilot covered claims. Underwriting agents read medical history, so the assessment reopens for special category data.",
+            "partial": "We can reopen it now. Our medical officer also wants to approve every field an agent can see.",
+            "verbatim": "Five weeks on underwriting, with the medical officer's sign-off first. Start now and it lands before the life product launch."
+          },
+          "decision_process": {
+            "speaker": "Head of Integration",
+            "setup": "Claims runs through the layer. Now broker quoting, underwriting and renewals each want their agents on it.",
+            "partial": "Each line goes back through the design authority and the CISO. Nobody has set an order.",
+            "verbatim": "Design authority, then the CISO, then the line's director signs. Three weeks each, broker quoting first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Four lines on the layer makes it a group platform, well past the claims pilot.",
+            "partial": "Claims came from my budget. Broker, underwriting and renewals each fund their own agents.",
+            "verbatim": "Each line pays for its own tier. The executive committee signs the group agreement, and I set the order."
+          },
+          "competition": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Now that it works, our claims platform vendor offers its module to every line at no extra cost.",
+            "partial": "No extra cost is hard to argue against. The broker startup also wants to keep its own integration.",
+            "verbatim": "The vendor's module and the startup's integration. You win only on one scoped, logged path for every agent."
+          },
+          "metrics": {
+            "speaker": "Head of Integration",
+            "setup": "I back underwriting only if no agent read outside its scope while claims volume grew.",
+            "partial": "Claims agents settled faster. Underwriting cares about scope more than speed.",
+            "verbatim": "Zero reads outside approved fields, and every flagged read reviewed within a day, through a storm season."
+          },
+          "identify_pain": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Agents run through the layer now, yet the old custom integrations are still live and still supported.",
+            "partial": "Nobody retired the old integrations, so my engineers support both.",
+            "verbatim": "Nine old integrations still supported at eight hundred thousand a year. Finance wants them retired before the budget round."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Could security start now on the underwriting review?",
+            "pin": "How long will the review take with the medical officer's sign-off?"
+          },
+          "decision_process": {
+            "open": "What are the steps from claims to broker quoting, underwriting and renewals?",
+            "pin": "Once the design authority signs, who else needs to approve each line?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve a group platform across four lines?",
+            "pin": "If broker, underwriting and renewals fund their own agents, whose budget does this come from?"
+          },
+          "competition": {
+            "open": "Would the vendor's module do for every line, or do nothing?",
+            "pin": "What are you comparing us against: the module, or the startup's own integration?"
+          },
+          "metrics": {
+            "open": "Which number on scope must hold before you back underwriting?",
+            "pin": "How much do you need to cut review time on reads outside scope, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the old integrations are still live?",
+            "pin": "What happens if you do nothing and engineers support both?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The executive committee reviews a three-year renewal of the layer next quarter, beside the integration support contract.",
+            "partial": "They want the support contract for the old integrations ended in the same paper.",
+            "verbatim": "Three years are approved if the old integration support contract ends within six months of renewal."
+          },
+          "metrics": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The board follows claims hours, integration delivery time and data findings.",
+            "partial": "Claims hours are monthly. Data findings come from the annual audit.",
+            "verbatim": "Thirty thousand handling hours back, integrations delivered in half the time, and no data finding on agents, over three years."
+          },
+          "decision_criteria": {
+            "speaker": "Group Chief Information Security Officer",
+            "setup": "Three years of every agent reading policy data through one layer gets judged on scope before price.",
+            "partial": "Scope means each agent sees only its line's fields, every read logged, every year.",
+            "verbatim": "One agent caught outside its scope ends the contract. Clean quarterly scope reviews keep it."
+          },
+          "champion": {
+            "speaker": "Head of Integration",
+            "setup": "Claims, broker and underwriting leads each decide whether the layer is trusted.",
+            "partial": "I will present it. They want proof their teams reuse APIs instead of building new ones.",
+            "verbatim": "APIs reused per line, before and after, for a full year on one page. I take that to the COO."
+          },
+          "identify_pain": {
+            "speaker": "Claims Director",
+            "setup": "Our last platform promised reuse, and every vendor still built its own path around it.",
+            "partial": "Nobody stopped the side paths, so reuse was optional.",
+            "verbatim": "If vendors can still build around the layer, we fund two estates again and handlers keep rekeying."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would approve the three-year renewal at the executive committee?",
+            "pin": "With the support contract ended, whose budget does this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on integration delivery time, and by when?",
+            "pin": "How will you measure it, if data findings come from the annual audit?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years on scope before price?",
+            "pin": "What would rule us out on fields beyond each line?"
+          },
+          "champion": {
+            "open": "How would you make the case to claims, broker and underwriting leads?",
+            "pin": "If I am not in the room, what proof of reuse would they need?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if vendors built around the layer again?",
+            "pin": "What happens if you do nothing about the side paths?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Group Chief Information Security Officer",
+            "setup": "Each new agent product brings new fields it wants, and every field means a scope review.",
+            "partial": "Scope reviews take my team two weeks each. We cannot do that every month.",
+            "verbatim": "Scope reviews done in two days, new agents onboarded within a week, and integration cost per agent down a third by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on scope reviews would you need over three years?",
+            "pin": "How will you measure it, if each review takes your team two weeks?"
+          }
+        }
+      }
+    }
+  }
+}
