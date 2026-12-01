@@ -1,0 +1,71 @@
+/**
+ * Phone-size check (QA round 5, LU-15): plays drill 1 of one path per layer at 375x667 and fails if any move option
+ * sits under the sticky header or below the screen once the room has scrolled to it. Runs against a live URL, after
+ * each deploy (live-check workflow). Usage: node scripts/phone-check.cjs https://dealmaster.tech
+ */
+const { chromium } = require('playwright');
+
+const base = (process.argv[2] ?? 'https://dealmaster.tech').replace(/\/$/, '');
+const LAYERS = ['Agentic Harness', 'Compute & Cloud Infra', 'Data & Context', 'Foundation Models', 'Vertical Agents'];
+
+(async () => {
+  const browser = await chromium.launch();
+  const problems = [];
+  let checked = 0;
+  for (const layer of LAYERS) {
+    const page = await browser.newPage({ viewport: { width: 375, height: 667 } });
+    await page.goto(`${base}/start/`);
+    await page.waitForTimeout(600);
+    await page.getByText(layer, { exact: true }).first().click();
+    await page.waitForTimeout(400);
+    // The first company, then the first industry it plays: any path will do, the room layout is shared.
+    for (let step = 0; step < 4; step += 1) {
+      const start = page.getByRole('button', { name: /Start my path/ });
+      if ((await start.count()) && (await start.isEnabled())) break;
+      // The first enabled button with a label: skips the icon-only back button and the disabled start button.
+      const choice = page.locator('button:not([disabled])').filter({ hasText: /\w/ }).filter({ hasNotText: /Start my path/ });
+      await choice.first().click();
+      await page.waitForTimeout(300);
+    }
+    await page.getByRole('button', { name: /Start my path/ }).click();
+    await page.waitForTimeout(800);
+    await page.goto(`${base}/room/1/drill-1/`);
+    await page.getByRole('button', { name: 'Enter the room' }).click();
+    for (let move = 0; move < 14; move += 1) {
+      const sheet = page.getByRole('button', { name: 'Continue', exact: true });
+      if (await sheet.count()) {
+        await sheet.click();
+        await page.waitForTimeout(300);
+        continue;
+      }
+      const choices = page.locator('[role=group] button');
+      const count = await choices.count();
+      if (count === 0) break;
+      await page.waitForTimeout(500);
+      const header = await page.locator('.sticky').first().boundingBox();
+      for (let index = 0; index < count; index += 1) {
+        const option = choices.nth(index);
+        await option.scrollIntoViewIfNeeded();
+        const box = await option.boundingBox();
+        if (!box) continue;
+        checked += 1;
+        const under = header && box.y < header.y + header.height - 1;
+        const below = box.y + box.height > 667 + 1;
+        if (under || below) problems.push(`${layer}, move ${move + 1}, option ${index + 1}: ${under ? 'under the header' : 'below the screen'}`);
+      }
+      await choices.first().click();
+      await page.waitForTimeout(400);
+    }
+    await page.close();
+  }
+  await browser.close();
+  if (problems.length) {
+    console.error(problems.join('\n'));
+    process.exit(1);
+  }
+  if (checked < LAYERS.length * 9) {
+    console.error(`Phone check reached only ${checked} options; the flow may have changed.`);
+    process.exit(1);
+  }
+  console.log(`Phone check passed: ${checked} options across ${LAYERS.length} layers at 375x667.`);
+})();

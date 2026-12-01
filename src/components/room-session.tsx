@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Building2, Check, ChevronDown, Crown, Lock, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, X, Zap } from 'lucide-react';
+import { Building2, Check, ChevronDown, Crown, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND, PILLAR_TINT } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
@@ -134,6 +134,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   // Turns before this index were on screen before the learner's last move; later ones arrive with a rise.
   const lastLearnerIndex = sim.turns.map((turn) => turn.speaker).lastIndexOf('learner');
+  // The ledger behind the signals pill: everyone met so far, each with their posture, and where the deal stands.
+  const seats = [...new Set(sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))].map((role) => ({ role, posture: postureFor(room, role) }));
+  const stage = isBoss ? undefined : forecastFor(curriculum, trajectory).label;
 
   useEffect(() => {
     if (phase !== 'room') return;
@@ -268,6 +271,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 </li>
               ))}
             </ul>
+            {/* The stake carried in from the last drill: who walks in already cooled (QA round 5, LU-21). */}
+            {(setup.state.cold ?? []).length > 0 && (
+              <p className="flex items-center gap-2 t-small font-semibold text-leak-ink">
+                <span className="h-2 w-2 rounded-full bg-leak" aria-hidden="true" />
+                {listOf((setup.state.cold ?? []).map((role, index) => `${index === 0 ? 'The' : 'the'} ${role.split(',')[0]}`))} {(setup.state.cold ?? []).length === 1 ? 'walks' : 'walk'} in Guarded.
+              </p>
+            )}
           </section>
         )}
 
@@ -369,12 +379,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           <div className="min-w-16 flex-1">
             <ProgressBar value={progress.value} max={progress.max} label="Meeting progress" />
           </div>
-          <SignalTracker turns={sim.turns} bindings={sim.bindings} signals={isBoss ? [...SIGNAL_IDS] : sim.targetSignals} label={isBoss ? 'MEDDPICC' : 'Signals'} signalLabel={signalLabel} signalShort={(signal) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal)} named={!isBoss} />
+          <SignalTracker seats={seats} stage={stage} turns={sim.turns} bindings={sim.bindings} signals={isBoss ? [...SIGNAL_IDS] : sim.targetSignals} label={isBoss ? 'MEDDPICC' : 'Signals'} signalLabel={signalLabel} signalShort={(signal) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal)} named={!isBoss} />
         </div>
       }
       footer={footer}
     >
       <div className="flex flex-1 flex-col py-6">
+        {!isBoss && <QuoteDock turns={sim.turns} />}
         {carry?.quote && <LastMeeting quote={carry.quote} />}
         <Conversation turns={sim.turns} freshFrom={lastLearnerIndex} />
 
@@ -566,8 +577,13 @@ function SignalTracker({
   label,
   signalLabel,
   signalShort,
-  named = false
+  named = false,
+  seats = [],
+  stage
 }: {
+  /** The ledger (QA round 5, LU-03): everyone met so far with their posture, and the deal's stage. */
+  seats?: { role: string; posture: Posture }[];
+  stage?: string;
   turns: Turn[];
   bindings: RoomState['sim']['bindings'];
   signals: SignalId[];
@@ -608,7 +624,7 @@ function SignalTracker({
             {signals.map((signal) => {
               const won = bindings[signal].bars === 4;
               return (
-                <span key={`${signal}-${won}`} className={`flex min-w-0 items-center gap-1 ${won ? 'animate-pop text-profit-ink' : 'text-slate'}`}>
+                <span key={`${signal}-${won}`} data-signal-pill={signal} className={`flex min-w-0 items-center gap-1 ${won ? 'animate-pop text-profit-ink' : 'text-slate'}`}>
                   {won ? <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> : <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-dashed border-slate" aria-hidden="true" />}
                   <span className="truncate">{signalShort(signal)}</span>
                   <span className="sr-only">{won ? 'verified' : 'open'}</span>
@@ -625,6 +641,20 @@ function SignalTracker({
       </button>
       {open && (
         <div className="absolute right-0 top-12 z-30 w-popover-lg animate-rise rounded-panel border border-hairline bg-paper p-2 shadow-float">
+          {stage && <p className="px-3 pt-2 t-label">Deal · {stage}</p>}
+          {seats.length > 0 && (
+            <ul className="flex flex-col gap-1 border-b border-hairline px-3 py-2" aria-label="In the room">
+              {seats.map((seat) => (
+                <li key={seat.role} className="flex items-center justify-between gap-3 t-small">
+                  <span className="truncate text-ink">{seat.role.split(',')[0]}</span>
+                  <span className="flex shrink-0 items-center gap-1.5 font-semibold text-ink">
+                    <span className={`h-2 w-2 rounded-full ${POSTURE_DOT[seat.posture]}`} aria-hidden="true" />
+                    {loadCurriculum().room.posture[seat.posture]}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
           <ul className="flex flex-col">
             {signals.map((signal) => {
               const binding = bindings[signal];
@@ -668,6 +698,51 @@ function PostureChip({ posture: mood, buyer }: { posture: Posture; buyer: string
         {buyer ? <span className="text-slate">{buyer.split(',')[0]} · </span> : null}
         {label}
       </span>
+    </span>
+  );
+}
+
+/**
+ * "The quote docks" (QA round 5, LU-14): when the buyer says the words that verify a signal, the first few of them lift
+ * out of the bubble and settle on that signal's pill in the header, about 300ms. One motion for every proof; none at
+ * all with reduced motion, where the pill's own tick still shows.
+ */
+function QuoteDock({ turns }: { turns: Turn[] }) {
+  const [flight, setFlight] = useState<{ key: string; text: string; from: DOMRect; to: DOMRect; landed: boolean } | null>(null);
+  const seen = useRef(new Set(turns.filter((turn) => turn.reveal === 'verbatim').map((turn) => turn.id)));
+  useEffect(() => {
+    const proof = [...turns].reverse().find((turn) => turn.reveal === 'verbatim' && turn.signal && !seen.current.has(turn.id));
+    if (!proof || !proof.signal) return;
+    seen.current.add(proof.id);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Wait a frame so the new bubble and the ticked pill are on screen before measuring them.
+    const frame = window.requestAnimationFrame(() => {
+      const from = document.querySelector(`[data-turn-id="${proof.id}"]`)?.getBoundingClientRect();
+      const to = document.querySelector(`[data-signal-pill="${proof.signal}"]`)?.getBoundingClientRect();
+      if (!from || !to) return;
+      const text = proof.content.split(/\s+/).slice(0, 5).join(' ');
+      setFlight({ key: proof.id, text: `“${text}…”`, from, to, landed: false });
+      window.requestAnimationFrame(() => setFlight((current) => (current ? { ...current, landed: true } : current)));
+      window.setTimeout(() => setFlight(null), 520);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [turns]);
+  if (!flight) return null;
+  const { from, to, landed } = flight;
+  return (
+    <span
+      key={flight.key}
+      aria-hidden="true"
+      className="pointer-events-none fixed z-40 max-w-bubble truncate rounded-full bg-profit-soft px-3 py-1 t-small font-semibold text-profit-ink shadow-float transition-all duration-300 ease-out"
+      style={{
+        left: landed ? to.left : from.left + 16,
+        top: landed ? to.top : from.top + 8,
+        opacity: landed ? 0.2 : 1,
+        transform: landed ? 'scale(0.6)' : 'scale(1)',
+        transformOrigin: 'left center'
+      }}
+    >
+      {flight.text}
     </span>
   );
 }
@@ -746,7 +821,7 @@ function ChatTurn({ turn, showName, spaced, fresh, folded }: { turn: Turn; showN
   return (
     <li className={`flex flex-col gap-1 ${isLearner ? 'items-end' : 'items-start'} ${spaced ? 'mt-5' : 'mt-1.5'} ${fresh ? 'animate-rise' : ''}`}>
       {showName && <span className="t-small font-semibold text-ink">{isLearner ? 'You' : turn.speakerRole}</span>}
-      <p className={`max-w-bubble px-4 py-3 t-body ${bubble}`}>{turn.content}</p>
+      <p data-turn-id={turn.id} className={`max-w-bubble px-4 py-3 t-body ${bubble}`}>{turn.content}</p>
       {tag && (
         <span className={`flex items-center gap-1 t-chip font-semibold ${turn.objection ? 'text-leak-ink' : turn.reveal === 'verbatim' ? 'text-profit-ink' : 'text-slate'}`}>
           {turn.reveal === 'verbatim' && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -829,13 +904,14 @@ function Debrief({
             </button>
           ) : grade.passed ? (
             <>
-              {upNext && <p className="t-small mb-1 text-center">Up next · {upNext.title}</p>}
-              {next && (
-                <p className="t-small mb-1 flex items-center justify-center gap-1.5 text-center text-charcoal">
-                  <Lock className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
+              {/* One line on what comes next: who is waiting in the next meeting and on what, or the next step (QA round 5). */}
+              {next ? (
+                <p className="t-small mb-1 text-center text-charcoal">
                   Next meeting · the {next.role.split(',')[0]} {next.joins ? 'joins' : 'is waiting'}
                   {next.signals.length > 0 ? ` on ${listOf(next.signals.map((signal) => signalShort(signal)))}` : ''}.
                 </p>
+              ) : (
+                upNext && <p className="t-small mb-1 text-center">Up next · {upNext.title}</p>
               )}
               {/* A first pass goes to the path for the progress beat; a replay goes straight on. */}
               <Link href={firstPass ? beatHref(`/room/${tier}/drill-${drillIndex + 1}`) : (upNext?.href ?? '/path')} className="btn-lit">

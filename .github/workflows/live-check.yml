@@ -37,3 +37,14 @@ jobs:
           check http://dealmaster.tech/ '30[178] https://dealmaster.tech/'
           curl -fsS https://dealmaster.tech/ | grep -q 'rel="canonical" href="https://dealmaster.tech/"' || { echo "::error::canonical missing"; fail=1; }
           exit $fail
+      # Phone-size check (QA round 5, LU-15): one drill per layer at 375x667 on the live site; no option may sit under
+      # the sticky header or below the screen.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Phone-size room check
+        run: |
+          npm i --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node scripts/phone-check.cjs https://dealmaster.tech
