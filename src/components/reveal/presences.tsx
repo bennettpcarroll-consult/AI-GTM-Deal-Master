@@ -43,13 +43,13 @@ export function Presences({
   const words = loadCurriculum().room.posture;
   const litKey = youLit ? null : active;
   return (
-    <ul className="seat-row mt-2 max-w-full overflow-x-auto pb-1" aria-label="At the table">
+    <ul className="seat-row max-w-full overflow-x-auto" aria-label="At the table">
       {seats.map((seat) => {
         const hasSpoken = spoken.some((role) => role === seat.key || role === seat.role || (seat.role && role.endsWith(`, ${seat.role}`)) || (seat.name && role.startsWith(`${seat.name},`)));
         const mood = presencePosture(state, seat.key, hasSpoken);
         const lit = Boolean(!youLit && litKey && (seat.key === litKey || litKey === seat.role || (seat.role && litKey.endsWith(`, ${seat.role}`)) || (seat.name && litKey.startsWith(`${seat.name},`))));
         return (
-          <li key={seat.key} className="flex w-10 shrink-0 flex-col items-center sm:w-auto sm:min-w-0 sm:flex-1">
+          <li key={seat.key} className="flex shrink-0 flex-col items-center sm:min-w-0 sm:flex-1">
             <Presence name={seat.name} role={seat.role} mood={mood} word={words[mood]} lit={lit} />
           </li>
         );
