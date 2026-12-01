@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { allPaths } from '../../src/lib/paths';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS } from '../../src/lib/curriculum/schema';
+import { bots, playBot, playLearner } from './tell-bots';
 import { carryFrom, chooseMove, currentBeat, postureFor, roomDone, setUpRoom, whoIsNext, type MoveKind } from '../../src/lib/deal-room';
 
 /**
@@ -131,20 +132,21 @@ describe('T18 no more tells: the strong move is not the one that repeats the buy
     if ([...stems.values()].some((count) => count > 1)) repeatedStems += 1;
   }
 
-  it('lets word overlap with the buyer pick the strong move on at most half the beats (was 67% in round 4)', () => {
-    expect(echoWins / beats).toBeLessThanOrEqual(0.5);
+  it('lets word overlap with the buyer pick the strong move on at most 47% of beats (67% in round 4, 49% after it)', () => {
+    expect(echoWins / beats).toBeLessThanOrEqual(0.47);
   });
-  it('never opens two wrong moves in one drill the same way (ratchet: 4 of 948 drills)', () => {
+  it('never opens two wrong moves in one drill the same way (ratchet: 1 of 948 drills)', () => {
     expect(drills).toBeGreaterThan(900);
-    expect(repeatedStems).toBeLessThanOrEqual(4);
+    expect(repeatedStems).toBeLessThanOrEqual(1);
   });
   it('plays the buyer back on wrong moves, and a wrong move that echoes never earns proof', () => {
     expect(echoes.length).toBeGreaterThan(500);
     expect(echoes.filter((echo) => echo.evidence)).toEqual([]);
   });
-  it('says the buyer back in plain grammar: no capital mid-line opener, no half of a colon', () => {
-    const bad = echoes.filter(({ text }) => /^(So|Right,|Understood,|Got it:) (The|This|That|Neither|Nobody|None|Every|Each|Some|Our|We|My|With|If|When)\b/.test(text) || /^(So|Right,|Understood,|Got it:) [^.?]*:/.test(text));
-    expect(bad).toEqual([]);
+  it('says the buyer back as a bare statement: no stock opener a player could learn to skip (QA round 5)', () => {
+    const stock = echoes.filter(({ text }) => /^(So|Right,|Understood,|Got it:|Okay,)\s/.test(text));
+    expect(stock).toEqual([]);
+    expect(echoes.filter(({ text }) => /^[a-z]/.test(text))).toEqual([]);
   });
 });
 
@@ -186,5 +188,46 @@ describe('selection 4: the next meeting remembers', () => {
       expect(room.sim.turns.some((turn) => turn.speaker === 'buyer' && turn.speakerRole === next!.role), `${at} ${next!.role}`).toBe(true);
     }
     expect(whoIsNext(curriculum, { ...paths[0]!, tier: 1, mode: 'drill', drillIndex: 2 })).toBeNull();
+  });
+});
+
+describe('LU-18 the cheat bots are the referee (QA round 5)', () => {
+  // Drill pass rates for players who never read for meaning. Ratchets: each only goes down. Target for every bot: 5%.
+  // The learner is the hard one: wrong moves come from a pool of skill lines, so a player who remembers which lines
+  // were wrong still passes too many drills. Per-account wrong moves are the content job that closes it.
+  const LIMITS: Record<string, number> = { echo: 0.13, longest: 0.01, shortest: 0.02, question: 0.19 };
+  const all = bots(curriculum);
+  for (const [name, limit] of Object.entries(LIMITS)) {
+    it(`${name} bot passes at most ${Math.round(limit * 100)}% of drills`, () => {
+      expect(playBot(curriculum, all[name]!).passed).toBeLessThanOrEqual(limit);
+    });
+  }
+  it('a bot that skips "So / Got it / Right / Understood" options passes at most 9% of drills (63% before)', () => {
+    const lead = /^(So |Got it|Right,|Understood)/;
+    const echo = all.echo!;
+    expect(playBot(curriculum, (moves, buyer) => {
+      const open = moves.filter((move) => !lead.test(move.text));
+      return moves.indexOf(open[echo(open, buyer)] ?? moves[0]!);
+    }).passed).toBeLessThanOrEqual(0.09);
+  });
+  it('a player learning wrong lines by sight on one path passes at most 43% of drills (52% before)', () => {
+    expect(playLearner(curriculum).passed).toBeLessThanOrEqual(0.43);
+  });
+});
+
+describe('LU-19 every miss comes back (QA round 5)', () => {
+  it('keeps every missed beat on every path replayable: the line, the options as seen and the strong one among them', () => {
+    let missed = 0;
+    for (const path of paths) for (const tier of TIERS) {
+      const room = play({ ...path, tier, mode: 'drill', drillIndex: 0 }, (step) => (step % 2 === 0 ? 'weak' : 'elite'));
+      for (const pick of room.picks.filter((candidate) => candidate.kind !== 'elite' && candidate.skillId)) {
+        missed += 1;
+        expect(pick.options?.length, pick.beatId).toBeGreaterThanOrEqual(2);
+        expect(pick.options).toContain(pick.elite);
+        expect(pick.options).toContain(pick.text);
+        expect(pick.prompt.length).toBeGreaterThan(0);
+      }
+    }
+    expect(missed).toBeGreaterThan(300);
   });
 });

@@ -45,6 +45,24 @@
         "elite": "Fair. Ignore our number. Which one figure would you need to see move, and by how much?",
         "weak": "It is based on averages across our customer base, so it is quite conservative.",
         "trap": "Three of your peers saw more than that. I can introduce you to them."
+      },
+      "variants": {
+        "weak": [
+          "How would your team describe a win this year, in your own words?",
+          "In your own words, what does a good year look like for your team on this?"
+        ],
+        "off_move": [
+          "How about 40 percent as the target? That is what customers like you usually see.",
+          "Can we use 40 percent as the target? Customers like you usually see about that."
+        ],
+        "settle": [
+          "Sounds like efficiency is the priority. Can we firm up the numbers later?",
+          "Would it be fine to leave the numbers for later, now we know efficiency is the priority?"
+        ],
+        "assume": [
+          "Shall I note 40 percent for now, as most customers see?",
+          "Which is fine with you: 40 percent, as most customers see, or a little higher?"
+        ]
       }
     },
     {
@@ -88,6 +106,24 @@
         "elite": "Understood. What would the CFO need to see from us to sign, so you walk in with it?",
         "weak": "Of course. Just let me know if there is anything I can send to help.",
         "trap": "No problem. I will connect with the CFO informally so you do not have to."
+      },
+      "variants": {
+        "weak": [
+          "Which people on your side are involved in evaluating this?",
+          "How many on your side are part of the evaluation?"
+        ],
+        "off_move": [
+          "Could the two of us start on the commercials, since you are leading this?",
+          "You are leading this, so shall we start shaping the commercials together?"
+        ],
+        "settle": [
+          "Can I take it that the commercials run through you from here?",
+          "Shall I work through you on the commercials from here?"
+        ],
+        "assume": [
+          "Can I plan around your timeline, with you as the signer?",
+          "Shall I put you down as the signer and plan around your timeline?"
+        ]
       }
     },
     {
@@ -131,6 +167,24 @@
         "elite": "We will. Which five of those questions carry most of the weight in your scoring?",
         "weak": "No problem. Our team turns these around quickly.",
         "trap": "We usually skip RFPs and go straight to a pilot. Can we do that instead?"
+      },
+      "variants": {
+        "weak": [
+          "What features matter most to your team when you look at vendors?",
+          "How does your team rank the features you look at in a vendor?"
+        ],
+        "off_move": [
+          "How about a side-by-side? Most buyers find us ahead on accuracy in their trials.",
+          "Want a quick comparison? Most buyers find us ahead on accuracy."
+        ],
+        "settle": [
+          "Can I send a feature mapping against your list? We cover most of it.",
+          "Would a feature mapping help? We cover most of your list."
+        ],
+        "assume": [
+          "Can we treat ourselves as the front runner going into scoring?",
+          "Would you say we are the front runner now?"
+        ]
       }
     },
     {
@@ -174,6 +228,24 @@
         "elite": "Glad to hear it. Moving ahead means what next: whose sign-off comes after the committee, and when?",
         "weak": "That is great news. When do you think we will have a decision?",
         "trap": "Great. I will send the order form today so we can get going."
+      },
+      "variants": {
+        "weak": [
+          "What date are you hoping to have a decision by, and what drives it?",
+          "How soon would you like to decide, and why that date?"
+        ],
+        "off_move": [
+          "Can we aim for signature by month end if the pilot lands, and plan back from that?",
+          "How about month end for signature, assuming the pilot lands?"
+        ],
+        "settle": [
+          "So about a quarter. Can that be our working timeline for now?",
+          "Roughly a quarter, then. Shall I plan on that as our working timeline?"
+        ],
+        "assume": [
+          "Can I forecast signature next month, once the pilot is done?",
+          "Next month's forecast could show a signed contract, on the back of the pilot. Fair?"
+        ]
       }
     },
     {
@@ -217,6 +289,24 @@
         "elite": "Understood. Can we send our terms this week so your review runs alongside the pilot?",
         "weak": "No problem. We will wait for your redlines and turn them around quickly.",
         "trap": "Six weeks puts us past quarter end. Could you prioritize ours?"
+      },
+      "variants": {
+        "weak": [
+          "Can our standard terms follow once the scope is agreed?",
+          "Would it work to send our standard terms once the scope is settled?"
+        ],
+        "off_move": [
+          "How much do the terms matter at this stage? Ours are standard, so could we leave them for later?",
+          "The terms are pretty standard. Could we leave them until we get there?"
+        ],
+        "settle": [
+          "Can we focus on the pilot and leave the paperwork aside for now?",
+          "Should we park the paperwork and prove the pilot first?"
+        ],
+        "assume": [
+          "Can the contract come last, after your decision is made?",
+          "Shall we sort the contract at the end, once you have decided?"
+        ]
       }
     },
     {
@@ -260,6 +350,24 @@
         "elite": "Then let me test that. What does it cost you today in hours, and what happens if volume doubles?",
         "weak": "That is fair. A lot of our customers felt the same way at first.",
         "trap": "That is what most teams say before they see what AI can do. Let me show you."
+      },
+      "variants": {
+        "weak": [
+          "How long have you been living with that? It sounds rough.",
+          "That sounds hard. How long has it been that way?"
+        ],
+        "off_move": [
+          "Can I show you how our platform takes that headache away?",
+          "Would a quick look at how our platform takes that headache away help?"
+        ],
+        "settle": [
+          "Makes sense. Can I walk you through how we solved this for others?",
+          "Should I share how we fixed this for other customers?"
+        ],
+        "assume": [
+          "Can we jump to the rollout plan? Our tool makes that a non-issue.",
+          "Since our tool makes that a non-issue, shall we look at how a rollout would go?"
+        ]
       }
     },
     {
@@ -303,6 +411,24 @@
         "elite": "I will. Which objection will your boss raise first, and how would you answer it?",
         "weak": "Of course. I will send the full deck so you have everything.",
         "trap": "Great. I will make them detailed so you can present without me."
+      },
+      "variants": {
+        "weak": [
+          "How many others on your team share that view?",
+          "Good to hear. Who else on the team feels the same way about this?"
+        ],
+        "off_move": [
+          "Could you take the lead here and get us in front of procurement next week?",
+          "Can you champion this and get us in front of procurement next week?"
+        ],
+        "settle": [
+          "Can I lean on you to carry it internally from here, now that you are with us?",
+          "Would you carry it internally from here, now you are on board?"
+        ],
+        "assume": [
+          "Can you take it from here and sell it inside for us, as our champion?",
+          "As our champion, could you sell it internally for us from here?"
+        ]
       }
     },
     {
@@ -346,6 +472,24 @@
         "elite": "They might. What would you lose by building on their version, and who on your team would own it?",
         "weak": "Their version is less mature. Most customers find it falls short.",
         "trap": "We can match free for the first year if that helps."
+      },
+      "variants": {
+        "weak": [
+          "Would a comparison sheet help your evaluation? We see the same names in most deals.",
+          "A comparison sheet could help your evaluation. We see the same names in most deals."
+        ],
+        "off_move": [
+          "How worried do we need to be? We win most head-to-heads on accuracy.",
+          "Do we really need to worry about them? We win most head-to-heads on accuracy."
+        ],
+        "settle": [
+          "How much weight do features carry for you? We are confident we win there.",
+          "Is features the main thing you are weighing? We are confident we win on them."
+        ],
+        "assume": [
+          "Are we the only one in the running now? Nobody else can do this.",
+          "Can we assume it is just us in the running? Nobody else can do this."
+        ]
       }
     }
   ]

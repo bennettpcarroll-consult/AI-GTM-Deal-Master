@@ -37,6 +37,16 @@
         "elite": "Your last earnings call named operating cost as the priority. I think one workflow can move it this year.",
         "weak": "Thanks for making the time. I wanted to learn more about your goals for the year.",
         "trap": "We are the leading platform in this space and I would love to show you a demo."
+      },
+      "variants": {
+        "weak": [
+          "Which priorities top your list this year? I would rather hear them before I share anything.",
+          "Where is your team focused this year? I would like to hear that first."
+        ],
+        "off_move": [
+          "Which part of our core platform should I show you first? Most teams like yours start there.",
+          "Where would our core platform fit for you? Most teams like yours start with it."
+        ]
       }
     },
     {
@@ -73,6 +83,16 @@
         "elite": "You should not. Walk me through only the step where work waits longest, and I will build from there.",
         "weak": "Every company is different, so it helps us to hear it first hand from you.",
         "trap": "No need. We have seen enough companies like yours to know where the gaps are."
+      },
+      "variants": {
+        "weak": [
+          "Which challenges are hurting your team most right now with this work?",
+          "How would you sum up the main pain points your team has with this work today?"
+        ],
+        "off_move": [
+          "How much time do you lose at the handoff? Teams like yours stall there, and our platform removes it.",
+          "Our platform removes the handoff, which is where teams like yours stall. Want to see?"
+        ]
       }
     },
     {
@@ -108,6 +128,16 @@
         "elite": "So the test is whether you can hold headcount flat as volume grows. Is that the number?",
         "weak": "Understood. Speed and headcount usually move together, so both will improve.",
         "trap": "Then you will like our case study. One customer cut forty roles in six months."
+      },
+      "variants": {
+        "weak": [
+          "Got it. Can I note that down and keep us moving through the agenda?",
+          "Makes sense. Shall we capture that and move to the next item?"
+        ],
+        "off_move": [
+          "How quickly could you use a fix? Our platform solves that on day one, and it is why customers buy.",
+          "Want to see how our platform solves that on day one? It is why customers buy it."
+        ]
       }
     },
     {
@@ -143,6 +173,16 @@
         "elite": "Then one goal: decide if a second meeting is worth your time. If not, we stop there. Fair?",
         "weak": "No problem. I will move fast through the overview and save questions for the end.",
         "trap": "Understood. I will skip the intro and jump straight into the demo."
+      },
+      "variants": {
+        "weak": [
+          "Can I give a quick overview first and take questions at the end?",
+          "Would a short overview, then questions at the end, work for you?"
+        ],
+        "off_move": [
+          "Shall I go straight into the tailored demo I prepared?",
+          "Can I dive straight into the demo? I have tailored it for you."
+        ]
       }
     },
     {
@@ -178,6 +218,16 @@
         "elite": "That is fair to raise. Is the concern the incident itself, or how we disclosed and fixed it?",
         "weak": "That was a minor issue, fully resolved within a week. It did not affect customers.",
         "trap": "Every vendor has incidents. Ours was smaller than what your current provider had."
+      },
+      "variants": {
+        "weak": [
+          "Would our standard indemnity language help? It covers exactly that situation.",
+          "Fair question. Can I send the indemnity clause from our standard contract? It covers that."
+        ],
+        "off_move": [
+          "How about our accuracy benchmarks? We have never had a customer face that.",
+          "No customer has ever faced that. Would our accuracy benchmarks put your mind at rest?"
+        ]
       }
     },
     {
@@ -213,6 +263,16 @@
         "elite": "I will. Can we also hold twenty minutes on Thursday with your finance lead to test the numbers?",
         "weak": "Happy to. I will send the deck and a summary by end of day.",
         "trap": "Sure. I will check back in a couple of weeks to see where you landed."
+      },
+      "variants": {
+        "weak": [
+          "Can I follow up by email with a summary and some options for a next call?",
+          "Would a recap with next steps and a few possible times work?"
+        ],
+        "off_move": [
+          "Could you share it with the wider team first, and we reconnect after that?",
+          "When would suit to loop back, once you have socialized it internally with the wider team?"
+        ]
       }
     }
   ]

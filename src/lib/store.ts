@@ -33,6 +33,8 @@ export interface SessionMiss {
   beatId: string;
   skillId: string;
   failure?: string;
+  /** A generated beat as the learner met it: it has no authored source to look up, so it travels with the miss. */
+  replay?: { line: string; speaker?: string; options: string[]; answer: number };
 }
 
 /** A missed move scheduled for spaced retrieval in daily reps. */
@@ -41,6 +43,7 @@ export interface SharpenItem {
   beatId: string;
   skillId: string;
   failure?: string;
+  replay?: SessionMiss['replay'];
   /** Day (YYYY-MM-DD) the move is next due. */
   due: string;
   /** Clean recalls in a row. Three graduate the move. */
@@ -94,6 +97,8 @@ export interface Engagement {
   points: number;
   /** Skill ids the learner has practiced in quick reps. */
   repSkills: string[];
+  /** The last day (YYYY-MM-DD) each skill was answered right in daily reps. A later recall certifies a proven skill. */
+  recalls?: Record<string, string>;
 }
 
 export interface AppState {

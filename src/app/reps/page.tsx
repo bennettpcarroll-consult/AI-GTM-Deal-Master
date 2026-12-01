@@ -8,8 +8,8 @@ import { FocusScreen, Loading } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { currentEngagement, dayKey, recordActivity } from '@/lib/engagement';
 import { nextHref } from '@/lib/path';
-import { repToQuestion, sharpenQuestion } from '@/lib/questions';
-import { dueSharpen, findArcBeat, reviewSharpen } from '@/lib/sharpen';
+import { replayQuestion, repToQuestion, sharpenQuestion } from '@/lib/questions';
+import { addDays, dueSharpen, findArcBeat, reviewSharpen } from '@/lib/sharpen';
 import { dailyReps, familyOf, masteryMap } from '@/lib/skills';
 import { useAppState } from '@/lib/use-app-state';
 
@@ -28,7 +28,9 @@ export default function RepsPage() {
     const due = trajectory && round === 0 ? dueSharpen(state, trajectory.id, day) : [];
     const sharpen = due.flatMap((item) => {
       const found = findArcBeat(curriculum, item.trajectoryId, item.beatId);
-      return found ? [sharpenQuestion(found, day, item.failure ? curriculum.failureModes[item.failure]?.lesson : undefined)] : [];
+      if (found) return [sharpenQuestion(found, day, item.failure ? curriculum.failureModes[item.failure]?.lesson : undefined)];
+      const skill = curriculum.skills.find((candidate) => candidate.id === item.skillId);
+      return item.replay ? [replayQuestion(item.beatId, item.replay, day, skill)] : [];
     });
     const reps = dailyReps(curriculum, mastery, `${day}-${round}`, 5 - sharpen.length).map((rep) =>
       repToQuestion(rep, curriculum.families.find((family) => family.id === familyOf(curriculum, rep.skill.id))?.display_name ?? '')
@@ -68,6 +70,9 @@ export default function RepsPage() {
 
   if (result) {
     const engagement = currentEngagement(state);
+    // The streak is a weekday habit, so after Friday the next day that counts is Monday.
+    const nextDay = [5, 6].includes(new Date().getDay()) ? 'Monday' : 'Tomorrow';
+    const tomorrow = trajectory ? (state.sharpen ?? []).filter((item) => item.trajectoryId === trajectory.id && item.due <= addDays(dayKey(), 1)).length : 0;
     return (
       <FocusScreen
         top={<span />}
@@ -100,6 +105,8 @@ export default function RepsPage() {
           <p className="t-small">
             Trust {result.trust}% · {engagement.streak}-day streak
           </p>
+          {/* One line on tomorrow, so the set ends on a reason to come back (QA round 5, LU-13). */}
+          <p className="t-small font-semibold text-ink">{tomorrow > 0 ? `${nextDay}: ${tomorrow} ${tomorrow === 1 ? 'miss comes' : 'misses come'} back` : `${nextDay}: day ${engagement.streak + 1}`}</p>
         </div>
       </FocusScreen>
     );
@@ -117,9 +124,12 @@ export default function RepsPage() {
             .filter(([id]) => id.startsWith('beat:'))
             .map(([id, value]) => [id.slice('beat:'.length), value])
         );
+        // A missed move answered right counts as a recall of its skill, like a skill rep (QA round 5, LU-11).
+        const beatSkill = new Map<string, string>((state.sharpen ?? []).map((item) => [`beat:${item.beatId}`, item.skillId] as const));
         const correctSkills = Object.entries(answers)
-          .filter(([id, value]) => value && !id.startsWith('beat:'))
-          .map(([skill]) => skill);
+          .filter(([, value]) => value)
+          .map(([id]) => (id.startsWith('beat:') ? beatSkill.get(id) : id))
+          .filter((skill): skill is string => Boolean(skill));
         const correct = Object.values(answers).filter(Boolean).length;
         update((current) => {
           const reviewed = trajectory ? reviewSharpen(current, trajectory.id, beats, dayKey()) : current;

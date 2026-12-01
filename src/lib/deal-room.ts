@@ -73,6 +73,9 @@ export interface Pick {
   prompt: string;
   /** Authored beats only: the named failure mode of a wrong pick. */
   failure?: string;
+  /** The options as the learner saw them and who had just spoken, so a missed beat can come back in daily reps. */
+  options?: string[];
+  speaker?: string;
 }
 
 export interface RoomState {
@@ -380,11 +383,47 @@ function beatInPlay(rc: RoomContext, rs: RoomState): Beat | null {
         ];
   }
   const id = `${rs.cursor}-${kind}-${item.skillId}`;
+  moves = reworded(rc, item.skillId, kind, moves, `${id}:${lastBuyerLine(rs.sim)}`);
   if (kind === 'open' || kind === 'pin') moves = echoSwap(rc, moves, lastBuyerLine(rs.sim), id);
   return { id, kind, skillId: item.skillId, signal: item.kind === 'signal' ? item.signal : null, moves: shuffle(moves, `${id}:${rs.attempts}`, rc.attempt) };
 }
 
 const clamp = (value: number) => Math.max(0, Math.min(100, value));
+
+/**
+ * A wrong move in one of its wordings (QA round 5, LU-01): the skill's own line or a variant making the same mistake,
+ * chosen per beat, so a player cannot learn the wrong lines by sight. A seat's own line (its rival's trap) stays as written.
+ */
+function reworded(rc: RoomContext, skillId: string, kind: BeatKind, moves: Move[], key: string): Move[] {
+  const own = rc.curriculum.skills.find((skill) => skill.id === skillId);
+  const variants = own?.variants;
+  // Boss fights read red flags off the written traps, so they keep the original lines.
+  if (!own || !variants || rc.mode !== 'drill') return moves;
+  const field = (move: Move): keyof NonNullable<typeof variants> | null => {
+    if (move.kind === 'weak') return kind === 'pin' && own.talk_track.settle ? 'settle' : 'weak';
+    if (move.kind === 'trap') return kind === 'pin' && own.talk_track.assume ? 'assume' : 'off_move';
+    return null;
+  };
+  const original = (name: keyof NonNullable<typeof variants>) => (name === 'off_move' ? own.rep.off_move : own.talk_track[name]);
+  let out = moves;
+  for (const move of moves) {
+    const name = field(move);
+    const options = name ? variants[name] : undefined;
+    if (!name || !options?.length || move.text !== original(name)) continue;
+    // Start from this beat's wording and fall back through the others, keeping every option within 2x of the rest.
+    const wordings = [move.text, ...options];
+    const start = hash(`${key}:${move.kind}`) % wordings.length;
+    for (let step = 0; step < wordings.length; step += 1) {
+      const text = wordings[(start + step) % wordings.length]!;
+      const set = out.map((candidate) => (candidate === move || candidate.kind === move.kind ? { ...candidate, text } : candidate));
+      if (withinTwice(set)) {
+        out = set;
+        break;
+      }
+    }
+  }
+  return out;
+}
 
 // ---------------------------------------------------------------------------
 // Echo swap (QA round 4, selection 1). The strong move on an open or pin beat picks up the buyer's own words, so the
@@ -392,7 +431,6 @@ const clamp = (value: number) => Math.max(0, Math.min(100, value));
 // now plays the buyer's fact back first, then makes its own mistake. Its words, reply and lesson stay the skill's own.
 // ---------------------------------------------------------------------------
 
-const ECHO_LEADS = ['So {f}.', 'Got it: {f}.', 'Understood, {f}.', 'Right, {f}.'];
 const PRONOUNS: [RegExp, string][] = [
   [/\bI am\b/g, 'you are'],
   [/\bI was\b/g, 'you were'],
@@ -414,7 +452,7 @@ const wordCount = (text: string) => text.trim().split(/\s+/).length;
 function statements(line: string): string[] {
   const out: string[] = [];
   // A clause that opens on "if", "now that" or "because" is not a statement, so it cannot be said back alone.
-  const whole = (text: string) => !/^(if|when|whenever|once|now that|because|although|though|as|while|unless|before|after|since|until|whether|so that|with|without|for|in|on|at|by|during|despite|given|from|over|under)\b/i.test(text);
+  const whole = (text: string) => !/^(if|when|whenever|once|now that|because|although|though|as|while|unless|before|after|since|until|whether|so that|with|without|for|in|on|at|by|during|despite|given|from|over|under|so|then|right|okay|also|and|but|or)\b/i.test(text);
   for (const sentence of splitSentences(line)) {
     // A colon, semicolon or dash splits a thought in two, so half of it said back misleads.
     if (!sentence.endsWith('.') || /\byou\b|\byour\b|["“”:;—–]/i.test(sentence)) continue;
@@ -475,25 +513,23 @@ function echoSwap(rc: RoomContext, moves: Move[], buyerLine: string, id: string)
     .map(({ statement }) => restate(statement, plain));
   if (facts.length === 0) return moves;
   const seed = hash(`${id}:${buyerLine}`);
-  const said = (move: Move, fact: string, lead: string): Move | null => {
-    // A distractor that already opens on "So" or "Okay, so" takes a lead that does not stutter into it.
-    const opener = /^(so|okay, so|great, so|right|got it|understood)\b/i.test(move.text) ? 'Got it: {f}.' : lead;
-    const text = `${opener.replace('{f}', fact)} ${move.text}`;
+  const said = (move: Move, fact: string): Move | null => {
+    const text = `${fact.charAt(0).toUpperCase()}${fact.slice(1)}. ${move.text}`;
     return wordCount(text) > 35 ? null : { ...move, text, base: move.text };
   };
-  // Every way to echo: one wrong move, the other, or both (each with its own statement and lead).
+  // One or both wrong moves say the buyer back, as a bare statement with no stock opener. "Got it:" and "So" once marked
+  // a wrong move 97% of the time, and a bot that skipped them passed 63% of drills (QA round 5).
   const [first, second] = seed % 2 === 0 ? (['weak', 'trap'] as const) : (['trap', 'weak'] as const);
-  const leadA = ECHO_LEADS[seed % ECHO_LEADS.length]!;
-  const leadB = ECHO_LEADS[(seed + 1) % ECHO_LEADS.length]!;
   const options: Move[][] = [];
   for (const fact of facts) {
-    const one = moves.map((move) => (move.kind === first ? (said(move, fact, leadA) ?? move) : move));
-    const other = moves.map((move) => (move.kind === second ? (said(move, fact, leadA) ?? move) : move));
-    options.push(one, other);
-    const fact2 = facts.find((candidate) => candidate !== fact);
-    if (fact2) options.push(moves.map((move) => (move.kind === first ? (said(move, fact, leadA) ?? move) : move.kind === second ? (said(move, fact2, leadB) ?? move) : move)));
+    // The second statement must open differently, or the two wrong moves would start the same way.
+    const stem = (text: string) => text.toLowerCase().split(/\s+/).slice(0, 3).join(' ');
+    const fact2 = facts.find((candidate) => stem(candidate) !== stem(fact));
+    options.push(moves.map((move) => (move.kind === first ? (said(move, fact) ?? move) : move)));
+    options.push(moves.map((move) => (move.kind === second ? (said(move, fact) ?? move) : move)));
+    if (fact2) options.push(moves.map((move) => (move.kind === first ? (said(move, fact) ?? move) : move.kind === second ? (said(move, fact2) ?? move) : move)));
   }
-  // Form never gives the answer away: every option stays within 2x of the others, and an echo that would push the strong
+  // Form never gives the answer away: every option stays within 2x of the others, and a set that would push the strong
   // move down the length ranks is kept on half the beats, so no length rule (shortest, middle, longest) becomes the new tell.
   const before = lengthRank(moves, elite.text);
   const fits = options.filter((set) => set.some((move) => move.base) && withinTwice(set) && (lengthRank(set, elite.text) >= before || seed % 2 === 0));
@@ -540,7 +576,12 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
   // A "hears" line is said once per meeting; a repeat is dropped rather than shown twice (QA round 4, A-404).
   const thought = outcome.heard?.thought;
   const repeat = thought !== undefined && (rs.heard ?? []).includes(thought);
-  const next = { ...state, cold: [...cold], heard: thought && !repeat ? [...(rs.heard ?? []), thought] : (rs.heard ?? []) };
+  // The pick keeps the beat as it was seen, so a miss can be replayed word for word in daily reps (QA round 5, LU-19).
+  const speaker = [...rs.sim.turns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole;
+  const picks = state.picks.map((pick, index) =>
+    index === state.picks.length - 1 && index === rs.picks.length ? { ...pick, options: beat.moves.map((option) => option.text), ...(speaker ? { speaker } : {}) } : pick
+  );
+  const next = { ...state, picks, cold: [...cold], heard: thought && !repeat ? [...(rs.heard ?? []), thought] : (rs.heard ?? []) };
   const { heard, ...rest } = outcome;
   return { state: next, outcome: { ...rest, ...(heard && !repeat ? { heard } : {}), posture: postureFor(next, by) } };
 }
@@ -782,16 +823,18 @@ function speakers(rc: RoomContext, state: RoomState): string[] {
  * The one line a drill's debrief ends on: who is waiting in the next meeting. A new face "joins"; otherwise the person
  * who opens it "is waiting". Nothing after the third drill, where the pillar recap comes next.
  */
-export function whoIsNext(curriculum: Curriculum, input: RoomInput): { role: string; joins: boolean } | null {
+export function whoIsNext(curriculum: Curriculum, input: RoomInput): { role: string; joins: boolean; signals: SignalId[] } | null {
   if (input.mode !== 'drill' || input.drillIndex >= 2) return null;
   const current = setUpRoom(curriculum, { ...input, attempt: 0, carry: undefined });
   const next = setUpRoom(curriculum, { ...input, drillIndex: input.drillIndex + 1, attempt: 0, carry: undefined });
   const here = speakers(current.rc, current.state);
   const there = speakers(next.rc, next.state);
   const fresh = there.find((role) => !here.includes(role));
-  if (fresh) return { role: fresh, joins: true };
+  // Why it matters: the signals that meeting is about (QA round 5, LU-04: the line named who, never why).
+  const signals = next.state.sim.targetSignals;
+  if (fresh) return { role: fresh, joins: true, signals };
   const opener = there[0];
-  return opener ? { role: opener, joins: false } : null;
+  return opener ? { role: opener, joins: false, signals } : null;
 }
 
 const OBJECTION_STOP = new Set(['about', 'already', 'another', 'there', 'these', 'their', 'which', 'would', 'where', 'while', 'every', 'could', 'should']);

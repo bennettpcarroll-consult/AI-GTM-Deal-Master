@@ -54,6 +54,25 @@ export function sharpenQuestion(found: { beat: ArcBeat; pillar: ArcPillar; scene
   };
 }
 
+/** A missed generated beat, replayed as the learner met it, with the options in a new order (QA round 5, LU-19). */
+export function replayQuestion(
+  beatId: string,
+  replay: { line: string; speaker?: string; options: string[]; answer: number },
+  seed: string,
+  skill?: { label: string; talk_track: { move: string } }
+): FlowQuestion {
+  const order = replay.options.map((_, index) => index).sort((a, b) => seedHash(`${seed}:${beatId}:${a}`) - seedHash(`${seed}:${beatId}:${b}`));
+  return {
+    id: `beat:${beatId}`,
+    kicker: `Sharpen · ${skill?.label ?? 'Your miss'}`,
+    prompt: replay.line,
+    speaker: replay.speaker ?? 'The buyer',
+    options: order.map((index) => replay.options[index]!),
+    answer: order.indexOf(replay.answer),
+    why: skill?.talk_track.move ?? ''
+  };
+}
+
 function seedHash(text: string): number {
   let h = 2166136261;
   for (let i = 0; i < text.length; i += 1) {
