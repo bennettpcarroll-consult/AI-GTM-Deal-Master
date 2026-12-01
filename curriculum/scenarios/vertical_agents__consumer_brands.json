@@ -134,7 +134,7 @@
       },
       "economic_buyer": {
         "open": "Who signs when BPO spend goes to the agent, and up to what amount?",
-        "pin": "When the CFO signs, whose budget does this come from?"
+        "pin": "When the CFO signs, whose budget does this spend come out of?"
       },
       "decision_criteria": {
         "open": "How do you compare refunds, repeat contacts and cost per contact?",
@@ -226,7 +226,7 @@
         "talk_tracks": {
           "identify_pain": {
             "open": "What does it cost you when a third of contacts ask where their return is?",
-            "pin": "How much do you lose when customers call twice?"
+            "pin": "How much do you lose each time a customer has to call back a second time?"
           },
           "metrics": {
             "open": "What target on return status would the CFO need to see?",
@@ -238,7 +238,7 @@
           },
           "decision_criteria": {
             "open": "Which criterion breaks the tie on repeat contacts and tone?",
-            "pin": "How do you compare repeat contacts against tone?"
+            "pin": "When repeat contacts and tone pull apart, how do you compare them?"
           },
           "competition": {
             "open": "What is the alternative, a cheaper offshore BPO site?",

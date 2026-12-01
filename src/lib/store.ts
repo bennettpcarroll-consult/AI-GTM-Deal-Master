@@ -25,6 +25,8 @@ export interface SessionRecord {
   playedSkills?: string[];
   /** Authored capstones only: the full capstone, the fast track or a targeted retry. */
   variant?: 'full' | 'fast' | 'retry';
+  /** People the meeting left cooled. The next drill opens with them Guarded. Missing on sessions saved before 2026-12-01. */
+  cold?: string[];
 }
 
 export interface SessionMiss {

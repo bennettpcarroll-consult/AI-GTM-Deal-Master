@@ -2,13 +2,13 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Building2, Check, ChevronDown, Crown, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, X, Zap } from 'lucide-react';
+import { Building2, Check, ChevronDown, Crown, Lock, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND, PILLAR_TINT } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
-import { chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
+import { carryFrom, chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
 import { forecastFor, type Forecast } from '@/lib/forecast';
 import { play } from './sound';
 import { dayKey, recordActivity } from '@/lib/engagement';
@@ -62,10 +62,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [heardObjections] = useState(() => objectionsHeard(trajectory.sessions));
   // Earlier tries at this meeting. A retry turns each beat's option order, so it tests the skill, not memory (QA round 4, A-410).
   const [attempt] = useState(() => trajectory.sessions.filter((session) => session.tier === tier && session.mode === mode && (mode === 'boss' || session.drillId === (rubric.drills[drillIndex]?.id ?? null))).length);
+  // The next meeting remembers (QA round 4, selection 4): the last drill's proof opens this one, and anyone it left cold
+  // walks in Guarded. Read once as the room opens, like the objections.
+  const [carry] = useState(() => (mode === 'drill' ? carryFrom(trajectory.sessions, tier, rubric.drills.map((candidate) => candidate.id), drillIndex) : undefined));
   const setup = useMemo(
-    () => setUpRoom(curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatId, tier, mode, drillIndex, beatIds, fastTrack, heardObjections, attempt }),
+    () => setUpRoom(curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatId, tier, mode, drillIndex, beatIds, fastTrack, heardObjections, attempt, carry }),
     // beatIds is a fresh array per retry, so the memo keys on its contents.
-    [curriculum, cluster.id, vertical.id, seatId, tier, mode, drillIndex, fastTrack, beatIds?.join(','), heardObjections, attempt]
+    [curriculum, cluster.id, vertical.id, seatId, tier, mode, drillIndex, fastTrack, beatIds?.join(','), heardObjections, attempt, carry]
   );
   const { payload, rc } = setup;
   const scene = rc.arc;
@@ -173,7 +176,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       hintsUsed: 0,
       missedSkills: missedSkillIds(room.picks),
       playedSkills: playedSkillIds(room.picks),
-      ...(scene ? { misses: sessionMisses(room.picks), variant: scene.variant } : {})
+      ...(scene ? { misses: sessionMisses(room.picks), variant: scene.variant } : {}),
+      ...(room.cold?.length ? { cold: room.cold } : {})
     };
     const points = proofCount(record);
     const today = dayKey();
@@ -371,6 +375,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       footer={footer}
     >
       <div className="flex flex-1 flex-col py-6">
+        {carry?.quote && <LastMeeting quote={carry.quote} />}
         <Conversation turns={sim.turns} freshFrom={lastLearnerIndex} />
 
         {beat?.catchLine && catching && !feedback && (
@@ -667,6 +672,19 @@ function PostureChip({ posture: mood, buyer }: { posture: Posture; buyer: string
   );
 }
 
+/** The proof the last drill won, said by the buyer who gave it. It opens drills 2 and 3 and is never graded again. */
+function LastMeeting({ quote }: { quote: { content: string; speakerRole: string } }) {
+  return (
+    <figure className="mb-5 flex flex-col gap-1 border-l-2 border-profit pl-3" aria-label="From the last meeting">
+      <figcaption className="flex items-center gap-1 t-chip font-semibold text-profit-ink">
+        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+        Last meeting · {quote.speakerRole.split(',')[0]}
+      </figcaption>
+      <blockquote className="t-small text-charcoal">“{quote.content}”</blockquote>
+    </figure>
+  );
+}
+
 /** The person who speaks first is named first (QA round 4, A-426: the intro named the COO, then the Medical Director opened). */
 function openerFirst(roles: string[], opener: string | undefined): string[] {
   return opener && roles.includes(opener) ? [opener, ...roles.filter((role) => role !== opener)] : roles;
@@ -787,6 +805,11 @@ function Debrief({
   const { state: appState } = useAppState();
   const trajectory = appState?.trajectories.find((candidate) => candidate.id === trajectoryId);
   const upNext = grade.passed && appState && trajectory ? nextStep(pathFor(curriculum, appState, trajectory)) : undefined;
+  // One sealed line on who is waiting in the next meeting, so a pass pulls toward the next drill (QA round 4, selection 4).
+  const next = useMemo(
+    () => (grade.passed && !isBoss && trajectory ? whoIsNext(curriculum, { clusterId: trajectory.clusterId, verticalId: trajectory.verticalId, ...(trajectory.seatId ? { seatId: trajectory.seatId } : {}), tier, mode: 'drill', drillIndex }) : null),
+    [grade.passed, isBoss, trajectory, curriculum, tier, drillIndex]
+  );
   const proofTurn = (id: string | null | undefined) => (id ? record.transcript.find((turn) => turn.id === id && turn.speaker === 'buyer') : undefined);
 
   return (
@@ -801,6 +824,12 @@ function Debrief({
           ) : grade.passed ? (
             <>
               {upNext && <p className="t-small mb-1 text-center">Up next · {upNext.title}</p>}
+              {next && (
+                <p className="t-small mb-1 flex items-center justify-center gap-1.5 text-center text-charcoal">
+                  <Lock className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
+                  Next meeting · the {next.role.split(',')[0]} {next.joins ? 'joins' : 'is waiting'}.
+                </p>
+              )}
               {/* A first pass goes to the path for the progress beat; a replay goes straight on. */}
               <Link href={firstPass ? beatHref(`/room/${tier}/drill-${drillIndex + 1}`) : (upNext?.href ?? '/path')} className="btn-lit">
                 Continue

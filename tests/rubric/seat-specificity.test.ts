@@ -164,7 +164,7 @@ describe('seat deals: in the room', () => {
           const trap = beat.moves.find((move) => move.kind === 'trap');
           if (beat.signal && forked.has(beat.signal as SignalId)) expect(own.has(elite.text), `${at}: "${elite.text}" is the path's line, not ${seat.seat_id}'s`).toBe(true);
           if (beat.kind === 'objection') expect(own.has(elite.text), `${at}: objection answered with a generic line`).toBe(true);
-          if ((beat.kind === 'rep' || beat.kind === 'open') && beat.skillId && seat.traps[beat.skillId] && trap) expect(trap.text, at).toBe(seat.traps[beat.skillId]!.off_move);
+          if ((beat.kind === 'rep' || beat.kind === 'open') && beat.skillId && seat.traps[beat.skillId] && trap) expect(trap.base ?? trap.text, at).toBe(seat.traps[beat.skillId]!.off_move);
           const pitch = beat.kind === 'rep' && beat.skillId ? seat.rep_overrides?.[beat.skillId]?.strong : undefined;
           if (pitch) expect(elite.text, `${at}: the company's pitch line is not the elite move`).toBe(pitch);
           const index = beat.moves.findIndex((move) => move.kind === kind);
