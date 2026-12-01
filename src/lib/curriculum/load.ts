@@ -74,6 +74,10 @@ import playHarnessInsuranceIntegration from '../../../curriculum/scenarios/agent
 import playHarnessConsumerIntegration from '../../../curriculum/scenarios/agentic_harness__consumer_brands__agent_integration.json';
 import playHarnessHealthcareIntegration from '../../../curriculum/scenarios/agentic_harness__healthcare__agent_integration.json';
 import playHarnessSoftwareIntegration from '../../../curriculum/scenarios/agentic_harness__software_tech__agent_integration.json';
+import playDataBankingOntology from '../../../curriculum/scenarios/data_context__banking_fsi__operational_ontology.json';
+import playDataInsuranceOntology from '../../../curriculum/scenarios/data_context__insurance__operational_ontology.json';
+import playDataConsumerOntology from '../../../curriculum/scenarios/data_context__consumer_brands__operational_ontology.json';
+import playDataHealthcareOntology from '../../../curriculum/scenarios/data_context__healthcare__operational_ontology.json';
 import seatFoundationmodelsInsuranceOpenai from '../../../curriculum/seat_deals/foundation_models__insurance__openai.json';
 import seatFoundationmodelsInsuranceAnthropic from '../../../curriculum/seat_deals/foundation_models__insurance__anthropic.json';
 import seatFoundationmodelsInsuranceGoogle from '../../../curriculum/seat_deals/foundation_models__insurance__google.json';
@@ -224,6 +228,10 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/agentic_harness__consumer_brands__agent_integration.json', data: playHarnessConsumerIntegration },
   { file: 'scenarios/agentic_harness__healthcare__agent_integration.json', data: playHarnessHealthcareIntegration },
   { file: 'scenarios/agentic_harness__software_tech__agent_integration.json', data: playHarnessSoftwareIntegration },
+  { file: 'scenarios/data_context__banking_fsi__operational_ontology.json', data: playDataBankingOntology },
+  { file: 'scenarios/data_context__insurance__operational_ontology.json', data: playDataInsuranceOntology },
+  { file: 'scenarios/data_context__consumer_brands__operational_ontology.json', data: playDataConsumerOntology },
+  { file: 'scenarios/data_context__healthcare__operational_ontology.json', data: playDataHealthcareOntology },
   { file: 'seat_deals/foundation_models__insurance__openai.json', data: seatFoundationmodelsInsuranceOpenai },
   { file: 'seat_deals/foundation_models__insurance__anthropic.json', data: seatFoundationmodelsInsuranceAnthropic },
   { file: 'seat_deals/foundation_models__insurance__google.json', data: seatFoundationmodelsInsuranceGoogle },

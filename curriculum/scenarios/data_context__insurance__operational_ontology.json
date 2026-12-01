@@ -1,0 +1,404 @@
+{
+  "id": "data_context__insurance__operational_ontology",
+  "cluster_id": "data_context",
+  "vertical_id": "insurance",
+  "situation": "A property and casualty insurer handles each hurricane season with spreadsheets: claims, adjusters, policies and weather feeds sit in separate systems, and managers assign adjusters by phone. A transformation programme produced reports but no change in how claims get routed. The insurer wants a live claims operation on its own data, where AI proposes routing and handlers decide, proven in a five-day bootcamp before an enterprise agreement.",
+  "workload": "a live catastrophe claims operation built on the insurer's own data",
+  "consumption_profile": {
+    "unit": "operational use cases live on the platform",
+    "current_volume": "one use case in the bootcamp: catastrophe claims routing, about 30,000 claims in a bad storm month",
+    "growth": "three more use cases planned: fraud triage, subrogation and underwriting referrals",
+    "seasonality": "claims arrive in waves after each storm from June to November",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Claims Transformation",
+        "partial": "Catastrophe routing first. Fraud triage and subrogation want to follow.",
+        "verbatim": "One use case now, up to thirty thousand claims in a storm month. Three more in two years if routing changes how adjusters work."
+      },
+      "ramp": {
+        "speaker": "Chief Operating Officer",
+        "partial": "I sign one season, not five years.",
+        "verbatim": "A one-year agreement covering this storm season, then an enterprise agreement once routing and fraud triage both run in production."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "operational_ontology"
+    ],
+    "pricing": "subscription",
+    "deploy": "cloud",
+    "anchors": [
+      "gnp-seguros-palantir"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Operating Officer",
+        "kpis": [
+          "Days to settle after a storm",
+          "Loss adjustment expense"
+        ],
+        "primary_fear": "Another transformation programme that ends in reports and the same phone calls."
+      },
+      {
+        "role": "Head of Claims Transformation",
+        "kpis": [
+          "Claims routed to the right adjuster first time",
+          "Adjuster hours on travel"
+        ],
+        "primary_fear": "Adjusters crisscross a storm zone while the worst claims wait."
+      },
+      {
+        "role": "Chief Risk Officer",
+        "kpis": [
+          "Claims decisions with a reviewable reason",
+          "Reserve accuracy"
+        ],
+        "primary_fear": "AI routes or settles claims and nobody can show the regulator why."
+      },
+      {
+        "role": "Head of Underwriting",
+        "kpis": [
+          "Exposure known per storm",
+          "Renewals repriced on time"
+        ],
+        "primary_fear": "After a storm we still do not know our exposure until the claims are in."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Risk Officer",
+      "reason": "No AI proposal pays, denies or reserves a claim; a handler decides, and every routing proposal shows the data and reason behind it."
+    },
+    "signature_objections": [
+      "We already ran a transformation programme. Why would this end differently?",
+      "Five days is not enough to connect claims, policies and weather.",
+      "If our claims operation runs on your platform, what happens when we want to leave?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Operating Officer",
+        "setup": "After each storm, managers assign adjusters by phone and the worst claims wait days.",
+        "partial": "Speed only counts if a handler still decides every claim.",
+        "verbatim": "Settlement after a storm down from twenty-one days to ten, and loss adjustment expense down a tenth, with a handler deciding every claim."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Claims operations and the transformation budget both sit under me.",
+        "partial": "Moving the transformation budget onto a platform is mine. An enterprise agreement goes to the executive committee.",
+        "verbatim": "Three million covers one season on my signature. Anything multi-year, the CFO takes to the executive committee."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Risk Officer",
+        "setup": "Before results, I check whether every routing proposal shows the data and reason behind it.",
+        "partial": "Reasons are pass or fail. After that, no proposal ever pays or denies a claim on its own.",
+        "verbatim": "One proposal we cannot explain rules you out. Then handler decides, then reserves untouched, then cost."
+      },
+      "decision_process": {
+        "speaker": "Head of Claims Transformation",
+        "setup": "If the bootcamp routes real claims from last season, I want it live before the next storm.",
+        "partial": "Risk reviews first. Then the claims committee, then procurement.",
+        "verbatim": "Six weeks end to end if risk starts during the bootcamp, which puts us live by June."
+      },
+      "paper_process": {
+        "speaker": "Chief Risk Officer",
+        "setup": "Policyholder data in a vendor platform needs an outsourcing and data protection review, bootcamp included.",
+        "partial": "Security can start now. The regulator also wants notice before a critical claims process moves.",
+        "verbatim": "Six weeks for outsourcing, data protection and regulator notice. Start them in the bootcamp and we go live by June."
+      },
+      "identify_pain": {
+        "speaker": "Head of Claims Transformation",
+        "setup": "Managers assign adjusters by phone from five spreadsheets, and the transformation reports just count the backlog.",
+        "partial": "Thirty thousand claims in a bad month, four hundred adjusters, and nobody can see who is closest to the worst damage.",
+        "verbatim": "Adjusters spend a third of their day driving between claims, and the worst damage waits four days for a first visit."
+      },
+      "champion": {
+        "speaker": "Head of Claims Transformation",
+        "setup": "The COO will approve. The claims committee will ask why this is not another report.",
+        "partial": "I want it. I need managers routing in the platform, not on the phone.",
+        "verbatim": "Last season's claims rerouted in the bootcamp, with drive time cut by a third. Then I take it to the COO."
+      },
+      "competition": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Our claims system vendor says its next release adds AI routing.",
+        "partial": "Its routing sees claims only. Weather, policies and adjusters live elsewhere.",
+        "verbatim": "The claims vendor's next release is the benchmark. You win on joining claims, policies, weather and adjusters before the storm season."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target after a storm do you need to hit, and by when?",
+        "pin": "How will you measure it, if a handler still decides every claim?"
+      },
+      "economic_buyer": {
+        "open": "Who owns the budget for claims operations and the transformation programme?",
+        "pin": "If it is an enterprise agreement, who would approve it with the CFO?"
+      },
+      "decision_criteria": {
+        "open": "How would you score whether every routing proposal shows its data and reason?",
+        "pin": "What would rule us out once a proposal is on a claim?"
+      },
+      "decision_process": {
+        "open": "After a successful bootcamp on last season's claims, what are the steps to going live?",
+        "pin": "With risk done, who else signs off before procurement?"
+      },
+      "paper_process": {
+        "open": "Could security start now on the outsourcing review?",
+        "pin": "How long will the review take with regulator notice?"
+      },
+      "identify_pain": {
+        "open": "What does assigning adjusters by phone from five spreadsheets cost you?",
+        "pin": "What happens if you do nothing before the next storm season?"
+      },
+      "champion": {
+        "open": "If I'm not in the room, how would you make the case to the claims committee?",
+        "pin": "What would you need to take this to the COO, with managers routing in the platform?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, the claims vendor's next release?",
+        "pin": "What is your alternative, if its routing sees claims only?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "So what do you know about how we run a storm season?",
+        "strong": "I read your transformation programme produced reports. What changed for adjusters on the ground after it?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through the first days after a storm, from the first claim to the first adjuster visit."
+      },
+      "listening_summarizing": {
+        "buyer_line": "Wait. Settlement time is the symptom. Nobody seeing the whole picture is the problem.",
+        "strong": "So the problem is nobody seeing the whole picture, and settlement time is the symptom. Right?"
+      },
+      "commercial_insight": {
+        "strong": "Insurers that route adjusters on one live picture usually find drive time, not headcount, is the constraint after a storm. Here is the pattern."
+      },
+      "value_messaging": {
+        "strong": "Today, managers route by phone from spreadsheets. After, they route from one live picture, and a handler decides every claim."
+      },
+      "answer_first": {
+        "strong": "My recommendation: run the bootcamp on last season's catastrophe claims, and let risk set the bar first. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does a four-day wait for a first visit cost you on the worst claims?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the COO with risk on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Underwriting",
+            "setup": "Claims sees a backlog. I see renewals priced blind because nobody knows our storm exposure for weeks.",
+            "partial": "We learn our exposure from claims that trickle in over a month.",
+            "verbatim": "Last season we repriced coastal renewals six weeks late, and about forty million of premium renewed at the old rate."
+          },
+          "metrics": {
+            "speaker": "Head of Underwriting",
+            "setup": "If exposure is the cost, the underwriting committee wants a measure it already reports.",
+            "partial": "We report exposure per event and renewals repriced on time. Nobody ties them to claims routing.",
+            "verbatim": "Exposure per storm known in three days, not six weeks, and every coastal renewal repriced on time next season."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Underwriting",
+            "setup": "Operations pays for the platform, but premium lands in my underwriting numbers. Two budgets move.",
+            "partial": "Operations funds it. Underwriting wins only if exposure shows up fast.",
+            "verbatim": "Operations funds the platform. The CFO approves moving catastrophe modelling spend into it once exposure shows in days."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Risk Officer",
+            "setup": "Each of us scores this differently: me on reasons, claims on settlement, underwriting on exposure.",
+            "partial": "Reasons are the floor. Above them, settlement and exposure pull different ways.",
+            "verbatim": "Exposure breaks the tie. Between two options that keep reasons clear, the one that shows exposure fastest in the bootcamp wins."
+          },
+          "competition": {
+            "speaker": "Head of Claims Transformation",
+            "setup": "Some want to extend the transformation programme with a better reporting tool.",
+            "partial": "A better report shows the backlog faster. Managers still route by phone.",
+            "verbatim": "We would compare you against a second programme phase. Nobody has priced another season of phone routing."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when renewals are priced blind for weeks?",
+            "pin": "How much does it cost you while exposure trickles in over a month?"
+          },
+          "metrics": {
+            "open": "Which number would the underwriting committee need to see move?",
+            "pin": "How will you measure it, if nobody ties exposure to claims routing?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, with two budgets moving?",
+            "pin": "If underwriting wins only on fast exposure, which budget would this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on settlement and exposure?",
+            "pin": "How do you compare settlement and exposure, once reasons are met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house with a better reporting tool?",
+            "pin": "What are you comparing us against, if managers still route by phone?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Risk Officer",
+            "setup": "Some say we can wait for the claims system upgrade in two years.",
+            "partial": "Waiting means two more storm seasons routed by phone, with nothing to show the regulator.",
+            "verbatim": "The regulator's catastrophe review asked how we prioritise vulnerable customers after a storm. Today the answer is a manager's judgement."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait for the claims system upgrade?",
+            "pin": "What happens if you do nothing and managers keep routing by phone?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Risk Officer",
+            "setup": "Routing is live. Fraud triage flags claims for investigation, so the review reopens with a higher bar.",
+            "partial": "We can reopen it now. Legal also wants every fraud referral reviewed by an investigator before the customer hears anything.",
+            "verbatim": "Five weeks on fraud triage, with investigator review built in. Start now and it lands before peak season."
+          },
+          "decision_process": {
+            "speaker": "Head of Claims Transformation",
+            "setup": "Routing runs on the platform. Now fraud, subrogation and underwriting each want a use case.",
+            "partial": "Risk wants them one at a time. The lines all want to go first.",
+            "verbatim": "Risk, then the claims committee, then the line head signs. Four weeks each, fraud first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Fraud, subrogation and underwriting all asking at once turns a seasonal tool into core claims infrastructure.",
+            "partial": "Routing came from my budget. Fraud, subrogation and underwriting fund their own.",
+            "verbatim": "Lines pay from their own budgets. Anything multi-year needs the executive committee, and sequencing stays with me."
+          },
+          "competition": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Our data platform vendor heard about routing and offered engineers at cost for fraud and subrogation.",
+            "partial": "At cost is tempting. Our own data team also wants fraud triage for itself.",
+            "verbatim": "The vendor's engineers at cost, and our own team. You win only if fraud lands as fast as routing did."
+          },
+          "metrics": {
+            "speaker": "Head of Claims Transformation",
+            "setup": "I back fraud triage only if routing kept every proposal explainable through a full storm season.",
+            "partial": "Adjusters drive less now. Fraud cares about explainable referrals more than speed.",
+            "verbatim": "Every proposal explained through a full season, and no complaint upheld about a routing decision."
+          },
+          "identify_pain": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The platform routes claims now, yet we still license the old reporting tool.",
+            "partial": "Nobody retired the reporting tool, so we pay for both.",
+            "verbatim": "The reporting tool still costs nine hundred thousand a year. Finance wants it retired before the budget round."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Could security start now on fraud triage?",
+            "pin": "How long will legal need for investigator review on each referral?"
+          },
+          "decision_process": {
+            "open": "What are the steps from routing to fraud, subrogation and underwriting?",
+            "pin": "Who else signs off on fraud after risk reviews?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it as core claims infrastructure?",
+            "pin": "If fraud, subrogation and underwriting fund their own, which budget would this come from?"
+          },
+          "competition": {
+            "open": "Would the vendor's engineers at cost do, or do nothing?",
+            "pin": "What are you comparing us against: the vendor's engineers, or your own team?"
+          },
+          "metrics": {
+            "open": "Which number on explainable proposals must hold before you back fraud triage?",
+            "pin": "How much do you need to improve on explained proposals, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the old reporting tool is still licensed?",
+            "pin": "What happens if you do nothing and nobody retires it?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The executive committee reviews a five-year enterprise agreement next quarter, beside the reporting licence.",
+            "partial": "They want the reporting licence ended in the same decision.",
+            "verbatim": "Five years are approved if the reporting licence ends and our own team runs the ontology by year two."
+          },
+          "metrics": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The board follows settlement after storms, loss adjustment expense and regulator findings.",
+            "partial": "Settlement is reported per storm. Regulator findings come with each review.",
+            "verbatim": "Settlement under ten days for every storm, loss adjustment expense down a fifth, and no regulator finding on claims decisions, over five years."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Risk Officer",
+            "setup": "Five years of claims proposals on one platform get judged on explainability before price.",
+            "partial": "Explainability means every proposal shows its data and reason, and a handler decides, every season.",
+            "verbatim": "One unexplained proposal in a regulator review ends the agreement. Clean annual reviews renew it."
+          },
+          "champion": {
+            "speaker": "Head of Claims Transformation",
+            "setup": "Regional claims managers decide whether the platform is trusted.",
+            "partial": "I will back it. They want proof their adjusters drive less and close more.",
+            "verbatim": "Drive time and claims closed per adjuster, before and after, for every region on one page. That goes to the COO."
+          },
+          "identify_pain": {
+            "speaker": "Head of Underwriting",
+            "setup": "A tool we bought in 2019 needed a consultant for every tweak, and regional managers quietly rebuilt their spreadsheets.",
+            "partial": "The spreadsheets were faster to change than the tool.",
+            "verbatim": "If only the vendor can change the ontology, we are back to spreadsheets after two seasons."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would approve five years at the executive committee?",
+            "pin": "With the reporting licence ended, whose budget would this come from?"
+          },
+          "metrics": {
+            "open": "What has to move per storm on settlement days, and by when?",
+            "pin": "How will you measure it, if regulator findings come with each review?"
+          },
+          "decision_criteria": {
+            "open": "How would you score five years of claims proposals on explainability?",
+            "pin": "What would rule us out on a handler deciding every claim?"
+          },
+          "champion": {
+            "open": "How would you position this with regional claims managers?",
+            "pin": "If I am not in the room, what would they need to see on drive time?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if managers rebuilt their spreadsheets again?",
+            "pin": "What happens if you do nothing and spreadsheets win again?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Risk Officer",
+            "setup": "Each storm season brings new weather models and new rules, and each change needs my review.",
+            "partial": "A review of a routing change takes my team a month. Storms do not wait.",
+            "verbatim": "Routing changes reviewed in a week, new weather feeds live within a month, and loss adjustment expense down a tenth more by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on routing changes do you need over five years?",
+            "pin": "How will you measure it, if storms do not wait for a review?"
+          }
+        }
+      }
+    }
+  }
+}

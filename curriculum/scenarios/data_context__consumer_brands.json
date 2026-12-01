@@ -24,8 +24,7 @@
   },
   "fit": {
     "plays": [
-      "governed_data_ai",
-      "operational_ontology"
+      "governed_data_ai"
     ],
     "pricing": "usage",
     "deploy": "cloud",

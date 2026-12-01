@@ -1,0 +1,402 @@
+{
+  "id": "data_context__healthcare__operational_ontology",
+  "cluster_id": "data_context",
+  "vertical_id": "healthcare",
+  "situation": "A twelve-hospital health system runs bed management from a morning huddle and a whiteboard: admissions, discharges, staffing and transfers sit in separate systems. Emergency patients board in corridors for hours while beds sit empty waiting for discharge paperwork. The system wants a live capacity operation on its own data, where AI proposes bed and transfer moves and clinicians decide, proven in a five-day bootcamp before an enterprise agreement.",
+  "workload": "a live hospital capacity operation built on the system's own data",
+  "consumption_profile": {
+    "unit": "operational use cases live on the platform",
+    "current_volume": "one use case in the bootcamp: bed placement across 12 hospitals and 3,100 beds",
+    "growth": "three more use cases planned: discharge planning, nurse staffing and operating room scheduling",
+    "seasonality": "occupancy peaks in winter with flu and respiratory illness",
+    "reveals": {
+      "forecast": {
+        "speaker": "VP Patient Flow",
+        "partial": "Bed placement first. Discharge planning and staffing are waiting on it.",
+        "verbatim": "One use case now, three thousand one hundred beds across twelve hospitals. Three more within two years if the huddle actually runs from it."
+      },
+      "ramp": {
+        "speaker": "Chief Operating Officer",
+        "partial": "One winter first. Then we talk about years.",
+        "verbatim": "A one-year agreement through this winter, then an enterprise agreement once bed placement and discharge planning both run live."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "operational_ontology"
+    ],
+    "pricing": "subscription",
+    "deploy": "cloud",
+    "anchors": []
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Operating Officer",
+        "kpis": [
+          "Emergency boarding hours",
+          "Average length of stay"
+        ],
+        "primary_fear": "We buy a platform and the morning huddle still runs from a whiteboard."
+      },
+      {
+        "role": "VP Patient Flow",
+        "kpis": [
+          "Time from bed request to placement",
+          "Transfers accepted"
+        ],
+        "primary_fear": "Patients board in corridors while beds sit empty across town."
+      },
+      {
+        "role": "Chief Medical Information Officer",
+        "kpis": [
+          "Proposals clinicians can check",
+          "Clinical decisions left with clinicians"
+        ],
+        "primary_fear": "AI suggests a discharge or a bed move and a clinician feels pushed to accept it."
+      },
+      {
+        "role": "Chief Nursing Officer",
+        "kpis": [
+          "Nurse-to-patient ratios held",
+          "Overtime hours"
+        ],
+        "primary_fear": "Beds get filled faster than we can staff them safely."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Medical Information Officer",
+      "reason": "No AI proposal discharges, transfers or places a patient on its own; a clinician decides, and every proposal shows the data behind it and touches only the patient information it needs."
+    },
+    "signature_objections": [
+      "We already have a capacity dashboard. Why would the huddle use another screen?",
+      "Our EHR data is messy. Five days will not untangle it.",
+      "If our capacity operation runs on your platform, how do we ever leave?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Emergency patients board in corridors for hours while beds sit empty waiting on paperwork.",
+        "partial": "Faster placement only counts if a clinician still decides every move.",
+        "verbatim": "Boarding hours down by half and length of stay down a third of a day within a year, with a clinician deciding every move."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Patient flow and the capacity dashboard both come out of my operations budget.",
+        "partial": "Moving the dashboard spend onto a platform is mine. A multi-year agreement goes to the CFO.",
+        "verbatim": "Year one, up to two million, I approve. Multi-year, the CFO brings it to the board's finance committee."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Medical Information Officer",
+        "setup": "Before results, I check whether any proposal could discharge or move a patient without a clinician deciding.",
+        "partial": "Clinician decides is pass or fail. After that, each proposal touches only the patient information it needs.",
+        "verbatim": "One move without a clinician rules you out. Then minimum necessary data, then proposals clinicians can check, then cost."
+      },
+      "decision_process": {
+        "speaker": "VP Patient Flow",
+        "setup": "If the bootcamp places last winter's patients on our data, I want it live before flu season.",
+        "partial": "The CMIO's clinical informatics committee reviews first. Then the operations council, then supply chain.",
+        "verbatim": "From the bootcamp to go-live is about seven weeks, so starting the clinical review now beats flu season."
+      },
+      "paper_process": {
+        "speaker": "Chief Medical Information Officer",
+        "setup": "Patient data in a vendor platform needs a privacy and security review, bootcamp included.",
+        "partial": "Security can start now. Legal also needs a business associate agreement signed before any real patient data moves.",
+        "verbatim": "Five weeks for security and the agreement, both started inside the bootcamp week."
+      },
+      "identify_pain": {
+        "speaker": "VP Patient Flow",
+        "setup": "The morning huddle places patients from a whiteboard, and the dashboard shows yesterday.",
+        "partial": "Twelve hospitals, three thousand beds, and nobody sees an empty bed across town until someone phones.",
+        "verbatim": "Emergency patients board for an average of nine hours, and last winter we diverted ambulances on forty days."
+      },
+      "champion": {
+        "speaker": "VP Patient Flow",
+        "setup": "The COO will approve. The operations council will ask why the huddle would trust it.",
+        "partial": "I want it. I need the huddle running from the platform within the bootcamp.",
+        "verbatim": "Last winter's placements replayed in the bootcamp with boarding cut by half, run by my own bed managers. Then I take it to the COO."
+      },
+      "competition": {
+        "speaker": "Chief Operating Officer",
+        "setup": "Our EHR vendor says its capacity module will do this next year.",
+        "partial": "Its module sees its own hospitals. Two of ours run a different EHR.",
+        "verbatim": "The EHR vendor's module is the benchmark. You win on all twelve hospitals in one picture before flu season."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on boarding hours do you need to hit, and by when?",
+        "pin": "How will you measure it, if a clinician still decides every move?"
+      },
+      "economic_buyer": {
+        "open": "Who owns the budget for patient flow and the capacity dashboard?",
+        "pin": "Who would approve a multi-year agreement beyond your budget?"
+      },
+      "decision_criteria": {
+        "open": "How would you score whether a proposal could move a patient without a clinician?",
+        "pin": "What would rule us out on the patient information each proposal touches?"
+      },
+      "decision_process": {
+        "open": "After a successful bootcamp on last winter's patients, what are the steps to going live?",
+        "pin": "Once the clinical informatics committee reviews, who else needs to approve it?"
+      },
+      "paper_process": {
+        "open": "Could security start now on the privacy and security review?",
+        "pin": "What does legal need signed before real patient data moves?"
+      },
+      "identify_pain": {
+        "open": "What does placing patients from a whiteboard cost you?",
+        "pin": "What happens if you do nothing and nobody sees an empty bed across town?"
+      },
+      "champion": {
+        "open": "If I'm not in the room, how would you make the case to the operations council?",
+        "pin": "What would you need to take this to the COO, with the huddle running from it?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, the EHR vendor's capacity module?",
+        "pin": "What is your alternative for the two hospitals on a different EHR?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you know about how we run beds today?",
+        "strong": "I read your morning huddle runs from a whiteboard. What happens to a bed request after it ends?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through one emergency patient waiting for a bed, start to finish."
+      },
+      "listening_summarizing": {
+        "buyer_line": "Hold on. Speed is not the problem. Nobody trusts the bed count.",
+        "strong": "So the problem is trust in the bed count, more than speed. Is that fair?"
+      },
+      "commercial_insight": {
+        "strong": "Health systems that run capacity from one live picture usually find the bed exists, just across town. Here is the pattern."
+      },
+      "value_messaging": {
+        "strong": "Today, the huddle works from a whiteboard. After, it sees all twelve hospitals, and a clinician approves each move."
+      },
+      "answer_first": {
+        "strong": "My recommendation: run the bootcamp on last winter's placements, and let the CMIO set the rules first. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What did forty days of diversion cost you last winter?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the COO with the CMIO on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Nursing Officer",
+            "setup": "Flow talks about beds. Nurses see patients arriving on units that are already short-staffed.",
+            "partial": "Beds get filled before anyone checks whether the unit can staff them.",
+            "verbatim": "Last winter, nurse overtime ran twenty-two percent above budget, and three units broke our ratio policy every week."
+          },
+          "metrics": {
+            "speaker": "Chief Nursing Officer",
+            "setup": "If staffing is the cost, the nursing council wants a measure it already reports.",
+            "partial": "We report ratios held and overtime. Nobody ties them to bed placement.",
+            "verbatim": "Ratios held on every unit, every shift, and overtime back within budget, by next winter."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Nursing Officer",
+            "setup": "Operations pays for the platform, but overtime lands in my nursing budget. Two budgets move.",
+            "partial": "Operations funds it. Nursing wins only if placement checks staffing first.",
+            "verbatim": "Operations funds the platform. The CFO approves moving agency nurse spend into it once overtime falls."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Medical Information Officer",
+            "setup": "Each of us scores this differently: me on clinician control, flow on boarding, nursing on ratios.",
+            "partial": "Clinician control is the floor. Above it, boarding and ratios pull different ways.",
+            "verbatim": "Ratios break the tie. Between two options that keep clinicians in control, the one that places patients without breaking ratios wins."
+          },
+          "competition": {
+            "speaker": "VP Patient Flow",
+            "setup": "Some want to add a staffing column to the whiteboard and keep the huddle as it is.",
+            "partial": "A column shows the gap. The huddle still places by phone.",
+            "verbatim": "We would compare you against a better whiteboard. Nobody has priced another winter of diversion."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when patients arrive on units already short-staffed?",
+            "pin": "How much does it cost you when beds fill before anyone checks staffing?"
+          },
+          "metrics": {
+            "open": "Which number would the nursing council need to see move?",
+            "pin": "How will you measure it, if nobody ties ratios to bed placement?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when overtime lands in your nursing budget?",
+            "pin": "If operations funds it, which budget would this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on boarding and ratios?",
+            "pin": "How do you compare boarding against ratios, once clinician control is met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house with a staffing column on the whiteboard?",
+            "pin": "What are you comparing us against, if the huddle still places by phone?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Medical Information Officer",
+            "setup": "Some say we can wait for the EHR vendor's module next year.",
+            "partial": "Waiting means another winter where two hospitals stay invisible to the huddle.",
+            "verbatim": "The state health department asked why we diverted ambulances with beds open across town. Today we cannot show the answer."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to wait for the EHR vendor's module?",
+            "pin": "What happens if you do nothing for another winter?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Medical Information Officer",
+            "setup": "Bed placement is live. Discharge planning suggests which patients may be ready to go, so clinical review reopens.",
+            "partial": "We can reopen it now. The medical staff office also wants physicians to sign off the discharge rules.",
+            "verbatim": "Six weeks with physician sign-off on the rules, starting now, and discharge planning is ready before January."
+          },
+          "decision_process": {
+            "speaker": "VP Patient Flow",
+            "setup": "Placement works. Discharge planning, staffing and the operating rooms all want to go next.",
+            "partial": "The CMIO wants one at a time. Nursing wants staffing first.",
+            "verbatim": "The clinical informatics committee, then the operations council, then the department chief. Discharge first, four weeks each."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Discharge, staffing and the operating rooms on top of placement make this the system's operating backbone.",
+            "partial": "Placement came from my budget. Nursing would fund staffing, surgery the operating rooms.",
+            "verbatim": "Nursing and surgery fund their pieces. The CFO and the board's finance committee approve anything multi-year; I set the order."
+          },
+          "competition": {
+            "speaker": "Chief Operating Officer",
+            "setup": "Our EHR vendor heard about placement and offered its module free for a year across all twelve hospitals.",
+            "partial": "Twelve hospitals at no cost will tempt the board. Separately, my analysts think they can build discharge themselves.",
+            "verbatim": "The free module and our own analysts. You win only if discharge lands as fast as placement did."
+          },
+          "metrics": {
+            "speaker": "VP Patient Flow",
+            "setup": "I back discharge planning only if placement never moved a patient without a clinician deciding.",
+            "partial": "Boarding is down. Discharge cares about clinician trust more than speed.",
+            "verbatim": "Not one move without a clinician through a full winter, and clinicians accepting most proposals after checking them."
+          },
+          "identify_pain": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The huddle runs from the platform, but the old capacity dashboard still renews in April.",
+            "partial": "Nobody retired the dashboard, so we pay twice.",
+            "verbatim": "The dashboard still costs seven hundred thousand a year. Finance wants it ended in April."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Could security start now on discharge planning?",
+            "pin": "How long will the review take with physician sign-off on the rules?"
+          },
+          "decision_process": {
+            "open": "What are the steps from placement to discharge, staffing and the operating rooms?",
+            "pin": "Once the clinical informatics committee signs, who else needs to approve discharge?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it as the system's operating backbone?",
+            "pin": "If nursing funds staffing, whose budget does this come from?"
+          },
+          "competition": {
+            "open": "Would the free module across twelve hospitals do, or do nothing?",
+            "pin": "What are you comparing us against: the module, or your own analysts?"
+          },
+          "metrics": {
+            "open": "Which number must hold before you back discharge planning?",
+            "pin": "How much do you need to improve clinician trust, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the old dashboard still renews in April?",
+            "pin": "What happens if you do nothing and nobody retires the dashboard?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The board's finance committee looks at five years of the platform this spring, with the dashboard renewal.",
+            "partial": "They will only approve it with the dashboard ended in the same decision.",
+            "verbatim": "Five years pass if the dashboard ends and our own analysts can change the model by year two."
+          },
+          "metrics": {
+            "speaker": "Chief Operating Officer",
+            "setup": "The board follows boarding hours, length of stay and diversion days.",
+            "partial": "Boarding is daily. Diversion days get reported to the state.",
+            "verbatim": "Boarding under two hours, length of stay down half a day and no diversion with beds open, across five years."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Medical Information Officer",
+            "setup": "Five years of capacity proposals on one platform get judged on clinician control before price.",
+            "partial": "That means every move decided by a clinician, with only the data it needs, every winter.",
+            "verbatim": "One move made without a clinician ends the agreement. Clean quarterly clinical reviews renew it."
+          },
+          "champion": {
+            "speaker": "VP Patient Flow",
+            "setup": "Bed managers at each hospital decide whether the huddle keeps using it.",
+            "partial": "I will back it. They want proof their phones ring less.",
+            "verbatim": "Calls per placement, before and after, for every hospital on one sheet. That goes to the COO."
+          },
+          "identify_pain": {
+            "speaker": "Chief Nursing Officer",
+            "setup": "A staffing tool we bought three years ago was dropped by charge nurses within months.",
+            "partial": "Only the vendor could change it for each unit's rules, so charge nurses went back to paper.",
+            "verbatim": "If units cannot adjust it to their own rules, charge nurses go back to paper and we pay for nothing."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would approve it at the board's finance committee, with the dashboard renewal?",
+            "pin": "With the dashboard ended, whose budget would this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on length of stay, and by when?",
+            "pin": "How will you measure it, if diversion days go to the state?"
+          },
+          "decision_criteria": {
+            "open": "How would you score five years of capacity proposals on clinician control?",
+            "pin": "What would rule us out on data each move needs?"
+          },
+          "champion": {
+            "open": "How would you position this with bed managers at each hospital?",
+            "pin": "If I am not in the room, what would bed managers need to see?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if it was dropped within months, like the staffing tool?",
+            "pin": "What happens if you do nothing and only the vendor can change it?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Medical Information Officer",
+            "setup": "Every new hospital or unit brings its own clinical rules, and each change needs my committee.",
+            "partial": "My committee meets monthly. Units change faster than that.",
+            "verbatim": "Rule changes reviewed in a week, new units live in a month, and length of stay down another quarter day by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on rule changes do you need over five years?",
+            "pin": "How will you measure it, if units change faster than your committee meets?"
+          }
+        }
+      }
+    }
+  }
+}
