@@ -11,7 +11,9 @@ import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curricul
 import { carryFrom, chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
 import { coachingGoal, splitSpeaker, type RevealBeat } from '@/lib/reveal';
 import { MOTION } from '@/lib/tokens';
-import { Minutes, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
+import { ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
+import { MarkStrip, RecordRail } from './reveal/record-panel';
+import { buildExchanges } from '@/lib/record';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { useBeatScroll } from './reveal/use-beat-scroll';
 import { forecastFor, type Forecast } from '@/lib/forecast';
@@ -389,6 +391,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const table = committeeSeats(scene, payload.personas, spoken);
   const stageAt = stageTurn ? transcript.findIndex((turn) => turn.id === stageTurn.id) : -1;
   const minutes = stageAt > 0 ? transcript.slice(0, stageAt) : [];
+  const history = buildExchanges(minutes, reveal.reads, (id) => signals.find((definition) => definition.id === id)?.short ?? id);
   const stageRead = stageTurn ? reveal.reads[stageTurn.id] : undefined;
   const onRoomPointer = (event: ReactMouseEvent) => {
     if (!reveal.busy) return;
@@ -401,9 +404,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     <div data-reveal={reveal.beat} data-input={reveal.live ? 'live' : 'locked'} aria-busy={reveal.busy || undefined} onClick={onRoomPointer}>
       <RevealAnnouncer text={reveal.announcement} />
       <FocusScreen
+        layout="stage"
         top={
           // Pinned, so meeting progress and the signals pill stay in view as the conversation grows.
-          <div data-room-header className="sticky top-0 z-30 -mx-5 -mt-4 bg-paper px-5 pt-4">
+          <div data-room-header className="sticky top-0 z-30 -mx-5 -mt-4 bg-paper px-5 pt-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 lg:pt-2">
           <div className="flex h-tap items-center gap-3">
             {room.picks.length === 0 ? (
               <Link href="/path" aria-label="Leave the room" data-no-skip className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
@@ -414,20 +418,22 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 <X className="h-6 w-6" aria-hidden="true" />
               </button>
             )}
-            <div className="min-w-16 flex-1">
+            <p className="t-label hidden shrink-0 sm:block">{kicker}</p>
+            <div className="flex w-full min-w-16 max-w-progress flex-1">
               <ProgressBar value={progress.value} max={progress.max} label="Meeting progress" />
             </div>
             <SignalTracker seats={seats} stage={stage} turns={view.sim.turns} bindings={view.sim.bindings} signals={isBoss ? [...SIGNAL_IDS] : view.sim.targetSignals} label={isBoss ? 'MEDDPICC' : 'Signals'} signalLabel={signalLabel} signalShort={(signal) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal)} named={!isBoss} />
           </div>
           <SeatRow seats={table} active={stageTurn?.speaker === 'buyer' ? stageTurn.speakerRole : undefined} postureFor={(role) => postureFor(view, role)} />
+          <MarkStrip exchanges={history} />
           </div>
         }
         footer={footer}
       >
-        <div className="flex flex-1 flex-col py-6">
+        <div className="room-grid flex-1 py-6">
+          <div className="min-w-0">
           {!isBoss && <QuoteDock turns={view.sim.turns} />}
           {carry?.quote && <LastMeeting quote={carry.quote} />}
-          <Minutes turns={minutes} reads={reveal.reads} />
           {stageTurn && (
             <StageLine
               turn={stageTurn}
@@ -497,6 +503,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               </button>
             </div>
           )}
+          </div>
+          <div className="hidden lg:block">
+            <RecordRail exchanges={history} />
+          </div>
         </div>
       </FocusScreen>
     </div>
