@@ -73,34 +73,14 @@
     ],
     "quiz": [
       {
-        "prompt": "What does a vertical agent buyer pay for?",
+        "prompt": "A vertical agent takes on work a service team does today. What does the buyer usually pay for?",
         "options": [
           "The work the agent completes",
-          "Reserved capacity",
-          "Storage by the terabyte"
+          "The tokens the agent consumes",
+          "A seat for each agent it runs"
         ],
         "answer": 0,
-        "why": "Price follows the work: conversations, outcomes, agent compute or seats with usage."
-      },
-      {
-        "prompt": "Who carries accuracy risk in outcome pricing?",
-        "options": [
-          "The vendor",
-          "The buyer",
-          "The systems integrator"
-        ],
-        "answer": 0,
-        "why": "If the agent fails, the vendor does not get paid for that outcome."
-      },
-      {
-        "prompt": "Which threat comes from past failures?",
-        "options": [
-          "Pilot fatigue",
-          "Multi-model routing",
-          "Native databases"
-        ],
-        "answer": 0,
-        "why": "Buyers burned by earlier automation demand bounded proof."
+        "why": "Price follows the work: conversations, outcomes, or seats with usage, so the vendor carries the accuracy risk."
       }
     ]
   }

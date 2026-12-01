@@ -72,34 +72,14 @@
     ],
     "quiz": [
       {
-        "prompt": "How does an agentic harness deal usually grow?",
+        "prompt": "A platform team pilots agents in one business unit. How does the deal usually grow?",
         "options": [
-          "Seats first, then VPC and usage",
-          "One large upfront license",
-          "Per resolution fees"
+          "Seats for that team, then self-hosting and usage as more teams ship agents",
+          "One enterprise licence, signed before the pilot ends",
+          "A fee per agent decision once agents are live"
         ],
         "answer": 0,
-        "why": "It lands with seats and expands into deployment and trace usage."
-      },
-      {
-        "prompt": "Who is often the real competitor?",
-        "options": [
-          "The platform team building it themselves",
-          "A hyperscaler",
-          "The incumbent RPA vendor"
-        ],
-        "answer": 0,
-        "why": "In-house frameworks are the most common alternative."
-      },
-      {
-        "prompt": "Why does shadow-AI sprawl matter to your deal?",
-        "options": [
-          "It splits the buying decision across business units",
-          "It means security has already approved AI tools",
-          "It lets you go around the platform team"
-        ],
-        "answer": 0,
-        "why": "Teams adopt tools on their own, which fragments the buying decision. Consolidating it is your opening."
+        "why": "Harness deals land with the builders, then grow with every agent that reaches production."
       }
     ]
   }

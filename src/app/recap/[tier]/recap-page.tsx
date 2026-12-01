@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect } from 'react';
-import { ArrowRight, Check, ChevronRight, Flag, Repeat } from 'lucide-react';
+import { ArrowRight, ChevronRight, Flag, Repeat } from 'lucide-react';
 import { IconTile } from '@/components/glyph';
 import { FocusScreen, Loading } from '@/components/ui';
 import { BRAND, PILLAR_TINT } from '@/lib/brand';
@@ -13,7 +13,6 @@ import { SIGNAL_IDS, TIERS, type Tier } from '@/lib/curriculum/schema';
 import { arcPillar } from '@/lib/deal-room';
 import { beatHref } from '@/lib/path';
 import { queuedSharpen } from '@/lib/sharpen';
-import { pathTierSkillIds } from '@/lib/skills';
 import { completePillar, drillsPassed, type SessionRecord } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
@@ -65,10 +64,8 @@ export function RecapPage() {
     });
   });
   const proven = quotes.length;
-  const scores = rubric.drills.map((drill) => trajectory.drills[`${tier}:${drill.id}`]?.bestScore ?? 0);
-  const average = Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length);
-  const skillIds = pathTierSkillIds(curriculum, trajectory, tier);
-  const skills = skillIds.map((id) => curriculum.skills.find((skill) => skill.id === id)?.label).filter((label): label is string => Boolean(label));
+  // Honest progress (QA round 4, A-421): the recap counts drills passed on the first attempt, not the best retry.
+  const firstTime = rubric.drills.filter((drill) => sessions.find((session) => session.drillId === drill.id)?.passed).length;
   const queued = queuedSharpen(state, trajectory.id).filter((item) => item.beatId.startsWith(`t${tier}-`)).length;
   const last = tier === 4;
   const nextTier = (tier + 1) as Tier;
@@ -115,7 +112,7 @@ export function RecapPage() {
         {[
           ['Drills', '3/3'],
           ['Signals', String(proven)],
-          ['Score', `${average}%`]
+          ['First time', `${firstTime}/3`]
         ].map(([label, value]) => (
           <div key={label} className="panel flex flex-col items-center gap-0.5 p-3">
             <dt className="t-small order-2">{label}</dt>
@@ -135,21 +132,10 @@ export function RecapPage() {
         </Link>
       )}
 
-      <section className="mt-6 flex flex-col gap-2" aria-label="Skills gained">
-        <p className="t-label">Skills gained</p>
-        <ul className="flex flex-wrap gap-2">
-          {skills.map((label) => (
-            <li key={label} className="flex items-center gap-1.5 rounded-full bg-profit-soft px-3 py-1.5 t-small font-semibold text-profit-ink">
-              <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
-              {label}
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {quotes.length > 0 && (
-        <section className="mt-6 flex flex-col gap-3" aria-label="Proof you won">
-          <p className="t-label">Proof you won</p>
+        // The recap is a deal memo (QA round 4, A-420, A-423, B-409): the buyer's own words this pillar won, on one card.
+        <section className="card mt-6 flex flex-col gap-3 p-4" aria-label="Deal memo">
+          <p className="t-label">Deal memo</p>
           <ul className="flex flex-col gap-3">
             {quotes.map((turn) => (
               <li key={`${turn.id}-${turn.content}`} className="flex flex-col gap-0.5 border-l-3 pl-3" style={{ borderColor: BRAND.profit }}>

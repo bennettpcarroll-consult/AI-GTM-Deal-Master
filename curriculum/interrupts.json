@@ -23,7 +23,7 @@
         "why": "Find the gap in the home-built option by asking about its worst day.",
         "failures": {
           "weak": "generic_value",
-          "trap": "early_pitch"
+          "trap": "over_promise"
         },
         "catch": "Replaying a bad run still takes them a while."
       },
@@ -125,7 +125,7 @@
         "why": "Find the gap in the home-built option by asking about its worst day.",
         "failures": {
           "weak": "generic_value",
-          "trap": "early_pitch"
+          "trap": "over_promise"
         },
         "catch": "Replaying a bad run still takes them a while."
       },
@@ -227,7 +227,7 @@
         "why": "Find the gap in the home-built option by asking about its worst day.",
         "failures": {
           "weak": "generic_value",
-          "trap": "early_pitch"
+          "trap": "over_promise"
         },
         "catch": "Replaying a bad run still takes them a while."
       },
@@ -329,7 +329,7 @@
         "why": "Find the gap in the home-built option by asking about its worst day.",
         "failures": {
           "weak": "generic_value",
-          "trap": "early_pitch"
+          "trap": "over_promise"
         },
         "catch": "Replaying a bad run still takes them a while."
       },
@@ -431,7 +431,7 @@
         "why": "Find the gap in the home-built option by asking about its worst day.",
         "failures": {
           "weak": "generic_value",
-          "trap": "early_pitch"
+          "trap": "over_promise"
         },
         "catch": "Replaying a bad run still takes them a while."
       },
@@ -533,7 +533,7 @@
         "why": "Find the gap in the home-built option by asking about its worst day.",
         "failures": {
           "weak": "generic_value",
-          "trap": "early_pitch"
+          "trap": "over_promise"
         },
         "catch": "Replaying a bad run still takes them a while."
       },
@@ -635,7 +635,7 @@
         "why": "Test the alternative against what it must guarantee before you argue against it.",
         "failures": {
           "weak": "hand_over_control",
-          "trap": "early_pitch"
+          "trap": "over_promise"
         },
         "catch": "They think next quarter is realistic."
       },
@@ -737,7 +737,7 @@
         "why": "Test the alternative against what it must guarantee before you argue against it.",
         "failures": {
           "weak": "hand_over_control",
-          "trap": "early_pitch"
+          "trap": "over_promise"
         },
         "catch": "They think next quarter is realistic."
       },
@@ -839,7 +839,7 @@
         "why": "Test the alternative against what it must guarantee before you argue against it.",
         "failures": {
           "weak": "hand_over_control",
-          "trap": "early_pitch"
+          "trap": "over_promise"
         },
         "catch": "They think next quarter is realistic."
       },
@@ -941,7 +941,7 @@
         "why": "Test the alternative against what it must guarantee before you argue against it.",
         "failures": {
           "weak": "hand_over_control",
-          "trap": "early_pitch"
+          "trap": "over_promise"
         },
         "catch": "They think next quarter is realistic."
       },
@@ -1043,7 +1043,7 @@
         "why": "Test the alternative against what it must guarantee before you argue against it.",
         "failures": {
           "weak": "hand_over_control",
-          "trap": "early_pitch"
+          "trap": "over_promise"
         },
         "catch": "They think next quarter is realistic."
       },
@@ -1145,7 +1145,7 @@
         "why": "Test the alternative against what it must guarantee before you argue against it.",
         "failures": {
           "weak": "hand_over_control",
-          "trap": "early_pitch"
+          "trap": "over_promise"
         },
         "catch": "They think next quarter is realistic."
       },
@@ -1247,7 +1247,7 @@
         "why": "Separate the data needed on day one from the data that can wait.",
         "failures": {
           "weak": "over_promise",
-          "trap": "early_pitch"
+          "trap": "dodge_governance"
         },
         "catch": "Half the data behind KYC and AML investigation search still sits in systems your platform cannot read yet."
       },
@@ -1349,7 +1349,7 @@
         "why": "Separate the data needed on day one from the data that can wait.",
         "failures": {
           "weak": "over_promise",
-          "trap": "early_pitch"
+          "trap": "dodge_governance"
         },
         "catch": "Half the data behind demand forecasting across sales and inventory data still sits in systems your platform cannot read yet."
       },
@@ -1451,7 +1451,7 @@
         "why": "Separate the data needed on day one from the data that can wait.",
         "failures": {
           "weak": "over_promise",
-          "trap": "early_pitch"
+          "trap": "dodge_governance"
         },
         "catch": "Half the data behind clinical trial matching across patient records still sits in systems your platform cannot read yet."
       },
@@ -1553,7 +1553,7 @@
         "why": "Separate the data needed on day one from the data that can wait.",
         "failures": {
           "weak": "over_promise",
-          "trap": "early_pitch"
+          "trap": "dodge_governance"
         },
         "catch": "Half the data behind policy wording search for coverage disputes still sits in systems your platform cannot read yet."
       },
@@ -1655,7 +1655,7 @@
         "why": "Separate the data needed on day one from the data that can wait.",
         "failures": {
           "weak": "over_promise",
-          "trap": "early_pitch"
+          "trap": "dodge_governance"
         },
         "catch": "Half the data behind precedent and know-how search still sits in systems your platform cannot read yet."
       },
@@ -1757,7 +1757,7 @@
         "why": "Separate the data needed on day one from the data that can wait.",
         "failures": {
           "weak": "over_promise",
-          "trap": "early_pitch"
+          "trap": "dodge_governance"
         },
         "catch": "Half the data behind code and documentation search for engineers still sits in systems your platform cannot read yet."
       },
@@ -1859,7 +1859,7 @@
         "why": "Size the shadow use first. It is the real case for control.",
         "failures": {
           "weak": "accept_vague",
-          "trap": "early_pitch"
+          "trap": "premature_close"
         },
         "catch": "Nobody approved it, and nobody logs what goes in."
       },
@@ -1961,7 +1961,7 @@
         "why": "Size the shadow use first. It is the real case for control.",
         "failures": {
           "weak": "accept_vague",
-          "trap": "early_pitch"
+          "trap": "premature_close"
         },
         "catch": "Nobody approved it, and nobody logs what goes in."
       },
@@ -2063,7 +2063,7 @@
         "why": "Size the shadow use first. It is the real case for control.",
         "failures": {
           "weak": "accept_vague",
-          "trap": "early_pitch"
+          "trap": "premature_close"
         },
         "catch": "Nobody approved it, and nobody logs what goes in."
       },
@@ -2165,7 +2165,7 @@
         "why": "Size the shadow use first. It is the real case for control.",
         "failures": {
           "weak": "accept_vague",
-          "trap": "early_pitch"
+          "trap": "premature_close"
         },
         "catch": "Nobody approved it, and nobody logs what goes in."
       },
@@ -2267,7 +2267,7 @@
         "why": "Size the shadow use first. It is the real case for control.",
         "failures": {
           "weak": "accept_vague",
-          "trap": "early_pitch"
+          "trap": "premature_close"
         },
         "catch": "Nobody approved it, and nobody logs what goes in."
       },
@@ -2369,7 +2369,7 @@
         "why": "Size the shadow use first. It is the real case for control.",
         "failures": {
           "weak": "accept_vague",
-          "trap": "early_pitch"
+          "trap": "premature_close"
         },
         "catch": "Nobody approved it, and nobody logs what goes in."
       },

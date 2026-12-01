@@ -72,34 +72,14 @@
     ],
     "quiz": [
       {
-        "prompt": "When does a pure consumption deal make money?",
+        "prompt": "A customer signs a large data platform contract. When does the seller earn on it?",
         "options": [
-          "At signature",
-          "When usage runs",
-          "At renewal only"
-        ],
-        "answer": 1,
-        "why": "With pure consumption, revenue follows usage, not the contract."
-      },
-      {
-        "prompt": "What is the second half of a consumption sale?",
-        "options": [
-          "Closing the consumption",
-          "Negotiating the discount",
-          "Running procurement"
+          "As queries and jobs run against it",
+          "At signature, when the contract books",
+          "At renewal, once the term ends"
         ],
         "answer": 0,
-        "why": "Close the deal, then close the consumption."
-      },
-      {
-        "prompt": "Which threat keeps data where it is?",
-        "options": [
-          "Legacy data silos",
-          "Open-weight models",
-          "BPO incumbents"
-        ],
-        "answer": 0,
-        "why": "Migration effort is the biggest reason buyers stay put."
+        "why": "Consumption revenue lands as usage runs, so the second half of the sale is getting workloads live."
       }
     ]
   }

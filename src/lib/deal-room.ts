@@ -89,6 +89,13 @@ export interface RoomState {
   interrupting?: boolean;
   /** The interrupt has been answered. It comes once per room. */
   interrupted?: boolean;
+  /**
+   * People a weak or trap move cooled (QA round 4, A-406 and B-402: a trap often left the posture word unchanged). Each
+   * reads Guarded until the learner wins them back with a strong move.
+   */
+  cold?: string[];
+  /** "Hears" lines already shown in this meeting. Each shows once (QA round 4, A-404). */
+  heard?: string[];
 }
 
 export interface RoomContext {
@@ -108,6 +115,8 @@ export interface RoomContext {
   tier: Tier;
   /** The company the learner sells for, when this path has its seat deal: its objections and its traps. */
   seat?: SeatDeal;
+  /** Which attempt at this meeting this is. A retry turns the order of every beat's moves (QA round 4, A-410). */
+  attempt?: number;
 }
 
 /** One authored scene: a drill, a capstone, a fast-track capstone or a targeted retry. */
@@ -302,9 +311,11 @@ export function roomDone(rs: RoomState): boolean {
   return rs.walkedOut || (rs.cursor >= (rs.arcLength ?? rs.plan.length) && !rs.objection && !rs.interrupting);
 }
 
-function shuffle(moves: Move[], seed: string): Move[] {
+function shuffle(moves: Move[], seed: string, attempt = 0): Move[] {
   const order = moves.map((_, index) => index).sort((a, b) => hash(`${seed}:${a}`) - hash(`${seed}:${b}`));
-  return order.map((index) => moves[index]!);
+  // A retry rotates the order, so every option sits somewhere new and a replay cannot run on memory (QA round 4, A-410).
+  const turn = order.length > 0 ? attempt % order.length : 0;
+  return [...order.slice(turn), ...order.slice(0, turn)].map((index) => moves[index]!);
 }
 
 /** The beat in play. A move the learner already tried on this beat is taken off the table, so no line is said twice. */
@@ -318,7 +329,7 @@ export function currentBeat(rc: RoomContext, rs: RoomState): Beat | null {
 function beatInPlay(rc: RoomContext, rs: RoomState): Beat | null {
   if (roomDone(rs)) return null;
   if (rs.interrupting && rc.interrupt) return interruptBeat(rc, rc.interrupt, rs);
-  if (rc.arc) return arcBeat(rc.arc, rs);
+  if (rc.arc) return arcBeat(rc.arc, rs, rc.attempt);
   if (rs.objection) {
     const id = `objection-${rs.objectionIndex}`;
     const lines = seatObjection(rc, rs.objection)?.moves ?? rc.rules.objection_moves;
@@ -333,7 +344,8 @@ function beatInPlay(rc: RoomContext, rs: RoomState): Beat | null {
           { kind: 'weak', text: lines.weak },
           { kind: 'trap', text: lines.trap }
         ],
-        `${id}:${rs.attempts}`
+        `${id}:${rs.attempts}`,
+        rc.attempt
       )
     };
   }
@@ -366,7 +378,7 @@ function beatInPlay(rc: RoomContext, rs: RoomState): Beat | null {
         ];
   }
   const id = `${rs.cursor}-${kind}-${item.skillId}`;
-  return { id, kind, skillId: item.skillId, signal: item.kind === 'signal' ? item.signal : null, moves: shuffle(moves, `${id}:${rs.attempts}`) };
+  return { id, kind, skillId: item.skillId, signal: item.kind === 'signal' ? item.signal : null, moves: shuffle(moves, `${id}:${rs.attempts}`, rc.attempt) };
 }
 
 const clamp = (value: number) => Math.max(0, Math.min(100, value));
@@ -387,12 +399,34 @@ function lastBuyerLine(sim: SimState): string {
   return [...sim.turns].reverse().find((turn) => turn.speaker === 'buyer')?.content ?? '';
 }
 
+/** The posture of one person in the room: the room's mood, and Guarded for anyone a miss cooled until a strong move wins them back. */
+export function postureFor(rs: RoomState, role: string | undefined): Posture {
+  const base = posture(rs.mood, rs.walkedOut);
+  return role && rs.cold?.includes(role) && (base === 'open' || base === 'leaning_in') ? 'guarded' : base;
+}
+
 export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { state: RoomState; outcome: Outcome } {
   const beat = currentBeat(rc, rs);
   const move = beat?.moves[index];
   if (!beat || !move) throw new Error('No move to choose');
-  if (beat.kind === 'interrupt' && rc.interrupt) return chooseInterruptMove(rc, rc.interrupt, rs, beat, move);
-  if (rc.arc) return chooseArcMove(rc, rc.arc, rs, beat, move);
+  const { state, outcome } =
+    beat.kind === 'interrupt' && rc.interrupt ? chooseInterruptMove(rc, rc.interrupt, rs, beat, move) : rc.arc ? chooseArcMove(rc, rc.arc, rs, beat, move) : chooseGeneratedMove(rc, rs, beat, move);
+  // Posture that bites: the person the move answered cools after a miss and warms only after a strong move.
+  const by = outcome.heard?.by ?? [...rs.sim.turns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole;
+  const cold = new Set(rs.cold ?? []);
+  if (by) {
+    if (move.kind === 'elite') cold.delete(by);
+    else cold.add(by);
+  }
+  // A "hears" line is said once per meeting; a repeat is dropped rather than shown twice (QA round 4, A-404).
+  const thought = outcome.heard?.thought;
+  const repeat = thought !== undefined && (rs.heard ?? []).includes(thought);
+  const next = { ...state, cold: [...cold], heard: thought && !repeat ? [...(rs.heard ?? []), thought] : (rs.heard ?? []) };
+  const { heard, ...rest } = outcome;
+  return { state: next, outcome: { ...rest, ...(heard && !repeat ? { heard } : {}), posture: postureFor(next, by) } };
+}
+
+function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: Move): { state: RoomState; outcome: Outcome } {
   const elite = beat.moves.find((candidate) => candidate.kind === 'elite')!.text;
   const rules = rc.rules;
   const before = rs.sim;
@@ -567,6 +601,8 @@ export interface RoomInput {
    * path (QA 2026-11-30, A-033, A-035 to A-037: one objection looped through every drill), so later drills meet the next.
    */
   heardObjections?: string[];
+  /** Earlier attempts at this meeting. A retry turns every beat's option order, so it tests the skill, not memory. */
+  attempt?: number;
 }
 
 const OBJECTION_STOP = new Set(['about', 'already', 'another', 'there', 'these', 'their', 'which', 'would', 'where', 'while', 'every', 'could', 'should']);
@@ -619,7 +655,21 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
   const labelFor = (key: string) =>
     signals.find((signal) => signal.id === key)?.label ?? curriculum.skills.find((skill) => skill.id === key)?.label ?? key;
   const arcScene = arcSceneFor(curriculum, input);
-  const rc: RoomContext = { sim, rules: curriculum.room, curriculum, vertical, mode: input.mode, objections: freshObjections(payload.objection_queue, input.heardObjections ?? []), roles, labelFor, arc: arcScene, interrupt: interruptFor(curriculum, input), tier: input.tier, ...(seat ? { seat } : {}) };
+  const rc: RoomContext = {
+    sim,
+    rules: curriculum.room,
+    curriculum,
+    vertical,
+    mode: input.mode,
+    objections: freshObjections(payload.objection_queue, input.heardObjections ?? []),
+    roles,
+    labelFor,
+    arc: arcScene,
+    interrupt: interruptFor(curriculum, input),
+    tier: input.tier,
+    ...(seat ? { seat } : {}),
+    ...(input.attempt ? { attempt: input.attempt } : {})
+  };
   if (arcScene) return { payload, rc, state: startArcRoom(rc, arcScene, input.mode) };
   // The first beat's buyer line opens the meeting, so the generic simulator opener is dropped.
   const opened = startSimulation(sim, { mode: input.mode, targetSignals: payload.target_signals });
@@ -713,7 +763,7 @@ function settleArc(rc: RoomContext, scene: ArcScene, rs: RoomState): RoomState {
   return { ...rs, sim: addBuyerTurn(rs.sim, { speakerRole: castLabel(scene.cast[beat.speaker]), content: beat.line }) };
 }
 
-function arcBeat(scene: ArcScene, rs: RoomState): Beat | null {
+function arcBeat(scene: ArcScene, rs: RoomState, attempt?: number): Beat | null {
   const beat = scene.beats[rs.cursor];
   if (!beat) return null;
   const level = eliteOf(beat).evidence?.level;
@@ -723,7 +773,7 @@ function arcBeat(scene: ArcScene, rs: RoomState): Beat | null {
     kind,
     skillId: beat.skill,
     signal: beat.signal ?? null,
-    moves: shuffle(beat.options.map((option) => ({ kind: option.kind, text: option.text })), `${beat.id}:${rs.attempts}`),
+    moves: shuffle(beat.options.map((option) => ({ kind: option.kind, text: option.text })), `${beat.id}:${rs.attempts}`, attempt),
     speaker: scene.cast[beat.speaker],
     goal: scene.scaffold ? beat.goal : undefined
   };
@@ -881,7 +931,7 @@ function interruptBeat(rc: RoomContext, interrupt: Interrupt, rs: RoomState): Be
     kind: 'interrupt',
     skillId: null,
     signal: null,
-    moves: shuffle(moves, `${id}:${interrupt.line}`),
+    moves: shuffle(moves, `${id}:${interrupt.line}`, rc.attempt),
     goal: rc.rules.interrupt.goal,
     catchLine: { sentences, risk: sentences.indexOf(interrupt.catch) }
   };

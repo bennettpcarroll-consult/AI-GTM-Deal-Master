@@ -16,7 +16,7 @@ import { skipBriefing } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
 /**
- * The market briefing for the active path: four visual cards, then a three-question check. First node on Pillar 01.
+ * The market briefing for the active path: four visual cards, then a one-question check. First node on Pillar 01.
  * Finishing it plays the progress beat on the path; skipping returns to the path with drill 1 up next.
  */
 export default function BriefingPage() {

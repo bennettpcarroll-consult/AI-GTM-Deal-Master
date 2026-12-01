@@ -20,6 +20,7 @@
     {
       "id": "metrics",
       "label": "Metrics",
+      "short": "Metrics",
       "definition": "The quantified outcome the buyer must hit, stated in their own numbers.",
       "coach_hint": "Ask what success looks like in the buyer's own numbers, not yours.",
       "probes": {
@@ -44,6 +45,7 @@
     {
       "id": "economic_buyer",
       "label": "Economic buyer",
+      "short": "Buyer",
       "definition": "The person who can approve the spend and say no to it.",
       "coach_hint": "Ask who signs the PO and who has the power to say no.",
       "probes": {
@@ -66,6 +68,7 @@
     {
       "id": "decision_criteria",
       "label": "Decision criteria",
+      "short": "Criteria",
       "definition": "How the buyer will score vendors, and which rules rule a vendor out.",
       "coach_hint": "Ask how they will score vendors before you pitch a single feature.",
       "probes": {
@@ -87,6 +90,7 @@
     {
       "id": "decision_process",
       "label": "Decision process",
+      "short": "Process",
       "definition": "The steps, owners, and timing from evaluation to signature.",
       "coach_hint": "Ask the buyer to walk you through the approval path step by step.",
       "probes": {
@@ -109,6 +113,7 @@
     {
       "id": "paper_process",
       "label": "Paper process",
+      "short": "Paper",
       "definition": "The legal, procurement, and security steps that gate the signature, with real lead times.",
       "coach_hint": "Ask how long legal, procurement, and security take, in their words.",
       "probes": {
@@ -131,6 +136,7 @@
     {
       "id": "identify_pain",
       "label": "Identify pain",
+      "short": "Pain",
       "definition": "The business problem the buyer is paying to fix, and what it costs them today.",
       "coach_hint": "Ask what it is costing them today if nothing changes.",
       "probes": {
@@ -154,6 +160,7 @@
     {
       "id": "champion",
       "label": "Champion",
+      "short": "Champion",
       "definition": "A person with access and a personal stake who will sell the deal internally.",
       "coach_hint": "Ask what your champion would need to take this to their leadership team.",
       "probes": {
@@ -177,6 +184,7 @@
     {
       "id": "competition",
       "label": "Competition",
+      "short": "Rivals",
       "definition": "Who else the buyer is evaluating, including building the solution in house.",
       "coach_hint": "Ask who else they are talking to and what they are comparing you against.",
       "probes": {

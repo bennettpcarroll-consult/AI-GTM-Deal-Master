@@ -310,7 +310,7 @@
         "pays": "Tokens, agent runs and AI services on Amazon Bedrock, billed by use and drawn down against the cloud commit the customer already signed.",
         "money": "Revenue follows AI usage drawn against the commit. Each new workload on Amazon Bedrock draws the commit faster and sizes the next, larger one.",
         "check": {
-          "prompt": "How does a bank usually pay for Amazon Bedrock?",
+          "prompt": "How does an enterprise usually pay for Amazon Bedrock?",
           "options": [
             "Usage drawn against its cloud commit",
             "A licence per GPU",
@@ -342,7 +342,7 @@
         "pays": "Tokens, agent runs and AI services on Microsoft Foundry, billed by use and drawn down against the cloud commit the customer already signed.",
         "money": "Revenue follows AI usage drawn against the commit. Each new workload on Microsoft Foundry draws the commit faster and sizes the next, larger one.",
         "check": {
-          "prompt": "How does a bank usually pay for Microsoft Foundry?",
+          "prompt": "How does an enterprise usually pay for Microsoft Foundry?",
           "options": [
             "Usage drawn against its cloud commit",
             "A licence per GPU",
@@ -374,7 +374,7 @@
         "pays": "Tokens, agent runs and AI services on Vertex AI, billed by use and drawn down against the cloud commit the customer already signed.",
         "money": "Revenue follows AI usage drawn against the commit. Each new workload on Vertex AI draws the commit faster and sizes the next, larger one.",
         "check": {
-          "prompt": "How does a bank usually pay for Vertex AI?",
+          "prompt": "How does an enterprise usually pay for Vertex AI?",
           "options": [
             "Usage drawn against its cloud commit",
             "A licence per GPU",
