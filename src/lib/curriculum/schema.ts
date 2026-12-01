@@ -260,6 +260,19 @@ export const skillSchema = z.object({
     seller_led: z.boolean().optional()
   }),
   /**
+   * Other wordings of the same wrong moves (QA round 5, LU-01). One fixed line per skill was learned by sight: a bot that
+   * remembered which lines had been wrong passed half the drills. Each wording makes the same mistake, so the buyer's
+   * reply and "hears" line still answer it.
+   */
+  variants: z
+    .object({
+      weak: z.array(nonEmpty).optional(),
+      off_move: z.array(nonEmpty).optional(),
+      settle: z.array(nonEmpty).optional(),
+      assume: z.array(nonEmpty).optional()
+    })
+    .optional(),
+  /**
    * What the buyer actually heard: one short first-person thought per move, shown in the feedback
    * sheet as "<role> hears". Each answers that exact move, like a reply (docs/dialogue-style.md).
    */

@@ -51,7 +51,7 @@ export default function SkillsPage() {
           <Link href="/reps" className={`${LIST_ROW} hover:bg-deep`}>
             <Dumbbell className="h-5 w-5 text-value-ink" aria-hidden="true" />
             <span className="flex-1">Daily reps</span>
-            {due > 0 && <span className="t-small font-semibold tabular-nums text-value-ink">{due} to sharpen</span>}
+            {due > 0 ? <span className="t-small font-semibold tabular-nums text-value-ink">{due} to sharpen</span> : <span className="t-small tabular-nums">5 reps · 1 min</span>}
             <ChevronRight className="h-4 w-4 text-slate" aria-hidden="true" />
           </Link>
         ) : (

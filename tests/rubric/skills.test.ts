@@ -5,7 +5,7 @@ import { composeScenario } from '../../src/lib/composer';
 import { sendLearnerMessage, startSimulation, type SimContext } from '../../src/lib/simulator';
 import { gradeSession } from '../../src/lib/grader';
 import { addOrActivateTrajectory, emptyAppState, recordSession, type SessionRecord } from '../../src/lib/store';
-import { currentEngagement, POINTS_PER_PROOF, recordActivity } from '../../src/lib/engagement';
+import { currentEngagement, dayKey, POINTS_PER_PROOF, recordActivity } from '../../src/lib/engagement';
 import { lessonQuizQuestions } from '../../src/lib/questions';
 import {
   buildRep,
@@ -113,7 +113,7 @@ describe('mastery, reps and engagement', () => {
     expect(skillMastery(curriculum, withDiagnostic, trajectory, 'metrics')).toBe(2);
   });
 
-  it('marks a skill proven after a passed drill, and certified once proven in a completed pillar', () => {
+  it('marks a skill proven after a passed drill, and certified only when recalled in reps on a later day (QA round 5, LU-11)', () => {
     const record = (mode: 'drill' | 'boss', drillId: string | null, missedSkills?: string[]): SessionRecord => ({
       id: `s-${mode}`,
       tier: 1,
@@ -129,10 +129,16 @@ describe('mastery, reps and engagement', () => {
     });
     const afterDrill = recordSession(base, trajectory.id, record('drill', 'd1'));
     expect(skillMastery(curriculum, afterDrill, afterDrill.trajectories[0], 'metrics')).toBe(3);
+    // A completed pillar no longer certifies: one good meeting is not proof the habit stuck.
     const afterBoss = recordSession(afterDrill, trajectory.id, record('boss', null));
-    expect(skillMastery(curriculum, afterBoss, afterBoss.trajectories[0], 'metrics')).toBe(4);
-    // Certified needs proof first: a completed pillar alone never certifies a skill the learner has not proven.
-    expect(skillMastery(curriculum, afterBoss, afterBoss.trajectories[0], 'champion')).toBeLessThan(4);
+    expect(skillMastery(curriculum, afterBoss, afterBoss.trajectories[0], 'metrics')).toBe(3);
+    // A recall the same day does not count; a recall on a later day certifies.
+    const sameDay = recordActivity(afterBoss, { reps: 1, proofs: 0, skills: ['metrics'] }, dayKey(new Date('2026-11-25T00:00:00Z')));
+    expect(skillMastery(curriculum, sameDay, sameDay.trajectories[0], 'metrics')).toBe(3);
+    const later = recordActivity(afterBoss, { reps: 1, proofs: 0, skills: ['metrics', 'champion'] }, '2026-11-28');
+    expect(skillMastery(curriculum, later, later.trajectories[0], 'metrics')).toBe(4);
+    // Certified needs proof first: a recall alone never certifies a skill the learner has not proven.
+    expect(skillMastery(curriculum, later, later.trajectories[0], 'champion')).toBeLessThan(4);
   });
 
   it('never proves a skill whose own beat was missed, even when the drill passed (QA 2026-11-30, B-009)', () => {

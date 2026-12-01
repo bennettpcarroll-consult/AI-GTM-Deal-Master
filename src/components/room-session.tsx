@@ -176,7 +176,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       hintsUsed: 0,
       missedSkills: missedSkillIds(room.picks),
       playedSkills: playedSkillIds(room.picks),
-      ...(scene ? { misses: sessionMisses(room.picks), variant: scene.variant } : {}),
+      ...(scene ? { misses: sessionMisses(room.picks, null), variant: scene.variant } : { misses: sessionMisses(room.picks, `${tier}:${mode}:${drill?.id ?? 'boss'}`) }),
       ...(room.cold?.length ? { cold: room.cold } : {})
     };
     const points = proofCount(record);
@@ -672,6 +672,11 @@ function PostureChip({ posture: mood, buyer }: { posture: Posture; buyer: string
   );
 }
 
+/** "Paper", "Paper and Process", "Paper, Process and Pain". */
+function listOf(items: string[]): string {
+  return items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+}
+
 /** The proof the last drill won, said by the buyer who gave it. It opens drills 2 and 3 and is never graded again. */
 function LastMeeting({ quote }: { quote: { content: string; speakerRole: string } }) {
   return (
@@ -805,6 +810,7 @@ function Debrief({
   const { state: appState } = useAppState();
   const trajectory = appState?.trajectories.find((candidate) => candidate.id === trajectoryId);
   const upNext = grade.passed && appState && trajectory ? nextStep(pathFor(curriculum, appState, trajectory)) : undefined;
+  const signalShort = (signal: SignalId) => signalDefinitions(curriculum).find((definition) => definition.id === signal)?.short ?? signalLabel(signal);
   // One sealed line on who is waiting in the next meeting, so a pass pulls toward the next drill (QA round 4, selection 4).
   const next = useMemo(
     () => (grade.passed && !isBoss && trajectory ? whoIsNext(curriculum, { clusterId: trajectory.clusterId, verticalId: trajectory.verticalId, ...(trajectory.seatId ? { seatId: trajectory.seatId } : {}), tier, mode: 'drill', drillIndex }) : null),
@@ -827,7 +833,8 @@ function Debrief({
               {next && (
                 <p className="t-small mb-1 flex items-center justify-center gap-1.5 text-center text-charcoal">
                   <Lock className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
-                  Next meeting · the {next.role.split(',')[0]} {next.joins ? 'joins' : 'is waiting'}.
+                  Next meeting · the {next.role.split(',')[0]} {next.joins ? 'joins' : 'is waiting'}
+                  {next.signals.length > 0 ? ` on ${listOf(next.signals.map((signal) => signalShort(signal)))}` : ''}.
                 </p>
               )}
               {/* A first pass goes to the path for the progress beat; a replay goes straight on. */}
@@ -1021,12 +1028,20 @@ function SkillsBuilt({ skills, trajectoryId }: { skills: Skill[]; trajectoryId: 
   );
 }
 
-/** The missed beats of a session, once each, with the failure mode of the last wrong pick. */
-function sessionMisses(picks: Pick[]): SessionMiss[] {
+/**
+ * The missed beats of a session, once each, with the failure mode of the last wrong pick. An authored beat is found again
+ * by its id; a generated one carries its line and options, under an id unique to this meeting (QA round 5, LU-19: misses
+ * on generated paths never came back).
+ */
+function sessionMisses(picks: Pick[], scope: string | null): SessionMiss[] {
   const misses = new Map<string, SessionMiss>();
   for (const pick of picks) {
     if (pick.kind === 'elite' || !pick.skillId) continue;
-    misses.set(pick.beatId, { beatId: pick.beatId, skillId: pick.skillId, ...(pick.failure ? { failure: pick.failure } : {}) });
+    const answer = pick.options?.indexOf(pick.elite) ?? -1;
+    const replay = scope && pick.options && answer >= 0 ? { line: pick.prompt, ...(pick.speaker ? { speaker: pick.speaker } : {}), options: pick.options, answer } : undefined;
+    if (scope && !replay) continue;
+    const beatId = scope ? `${scope}:${pick.beatId}` : pick.beatId;
+    misses.set(beatId, { beatId, skillId: pick.skillId, ...(pick.failure ? { failure: pick.failure } : {}), ...(replay ? { replay } : {}) });
   }
   return [...misses.values()];
 }

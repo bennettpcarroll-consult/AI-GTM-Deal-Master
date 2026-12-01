@@ -37,6 +37,16 @@
         "elite": "Then let us fix it: at your volume, here is the monthly cost, with a ceiling we both agree.",
         "weak": "Most customers find it evens out over the year, so it is quite predictable.",
         "trap": "We can switch you to a flat license instead. It costs more, but it is fixed."
+      },
+      "variants": {
+        "weak": [
+          "Which format suits finance best? I can forward our per-million-token rate card after this call.",
+          "Pricing runs per million tokens. Would the full rate card help your team work it through?"
+        ],
+        "off_move": [
+          "Can we park price for now? Most customers find it lands below what they spend today.",
+          "How worried should we be? For most customers it lands below current spend, so I would not chase it yet."
+        ]
       }
     },
     {
@@ -72,6 +82,16 @@
         "elite": "Let us make it four weeks on the use case with the clearest number, with a pass bar agreed now.",
         "weak": "Happy to support that. We can staff it so every team gets attention.",
         "trap": "Sure. We will waive the fee so there is no risk on your side."
+      },
+      "variants": {
+        "weak": [
+          "Could we start with a free pilot and widen it as your team gets comfortable?",
+          "Why not an open pilot at no cost, expanding whenever the team feels ready?"
+        ],
+        "off_move": [
+          "Can all three teams join the pilot at once, so the full value shows up quickly?",
+          "Would it help to run the pilot across all three teams from day one, to show the whole picture fast?"
+        ]
       }
     },
     {
@@ -127,6 +147,24 @@
         "elite": "I can, but I would rather you start lower and step up as usage proves out. Here is that shape.",
         "weak": "Here is the three-year number. It includes our biggest discount tier.",
         "trap": "If you sign by Friday, I can add another ten percent off."
+      },
+      "variants": {
+        "weak": [
+          "Would you sign for the full forecast upfront? That is where I can get our best discount.",
+          "Signing the whole forecast now unlocks our top discount tier. Shall I price that?"
+        ],
+        "off_move": [
+          "Can procurement take a three-year deal, like most customers? It locks today's rates and gives price certainty.",
+          "Why not three years, as most customers sign? Procurement gets certainty and we hold today's rates."
+        ],
+        "settle": [
+          "Could the commit size wait until the pilot is behind us?",
+          "Let's leave the commit size open until the pilot wraps up. Does that work?"
+        ],
+        "assume": [
+          "Which commit tier gets the best discount? I would go straight for the biggest.",
+          "Should we lock in the largest commit now, so the discount is as deep as it goes?"
+        ]
       }
     },
     {
@@ -182,6 +220,24 @@
         "elite": "Only if we build the estimate together, from your monthly volume and your peaks. Can we do that now?",
         "weak": "Our estimates are usually within ten percent, so that should not happen.",
         "trap": "That vendor priced poorly. Our rates are much lower, so you are safe."
+      },
+      "variants": {
+        "weak": [
+          "How many people would use this, and which teams are they in?",
+          "Who would be on this day to day, and how big is that team?"
+        ],
+        "off_move": [
+          "Can I size it on our typical customer profile for now and true it up later?",
+          "Shall we start from our standard sizing profile and adjust once usage comes in?"
+        ],
+        "settle": [
+          "Lots of volume, then. Can we size on that and refine it later?",
+          "Would lots of volume work as our sizing assumption for now?"
+        ],
+        "assume": [
+          "Shall we treat you as our average customer and size from there?",
+          "Is it fair to size this on our average customer profile to start?"
+        ]
       }
     },
     {
@@ -217,6 +273,16 @@
         "elite": "Then let us start with ten people whose week it saves most, and show the others their numbers.",
         "weak": "We have great training content. I will share the full library with every manager.",
         "trap": "Usage will grow once they see it. Most teams come around within a quarter."
+      },
+      "variants": {
+        "weak": [
+          "Would a refresher training for the whole team next week help?",
+          "Can we book another round of training for everyone, maybe next week?"
+        ],
+        "off_move": [
+          "How long has it been live? Usage usually catches up by the second quarter, so this is normal early on.",
+          "Slow early usage is normal. It usually catches up by the second quarter, once habits form."
+        ]
       }
     },
     {
@@ -252,6 +318,16 @@
         "elite": "I can move on price if we move on something else. Would a longer term or narrower scope work?",
         "weak": "Twenty is hard. Let me see if I can get you twelve.",
         "trap": "Understood. I will get you the twenty so we can close this week."
+      },
+      "variants": {
+        "weak": [
+          "Would 15 percent help? I can probably get it approved if we sign this month.",
+          "How does 15 percent off sound, if we can get it signed this month?"
+        ],
+        "off_move": [
+          "Would matching their price get this done? If so, I can do that now.",
+          "Is their price the only gap? I will match it to get this done."
+        ]
       }
     }
   ]

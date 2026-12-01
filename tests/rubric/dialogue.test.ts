@@ -95,6 +95,8 @@ const sellerWords = new Set(
   [
     ...curriculum.skills.map((skill) => [skill.talk_track.strong, skill.talk_track.weak, skill.talk_track.pin, skill.talk_track.settle, skill.talk_track.assume, skill.rep.off_move].join(' ')),
     ...curriculum.skills.flatMap((skill) => Object.values(skill.tiers ?? {}).map((own) => [own.strong, own.weak, own.off_move].join(' '))),
+    // Other wordings of the skill's wrong moves are the same generic seller copy (QA round 5, LU-01).
+    ...curriculum.skills.map((skill) => Object.values(skill.variants ?? {}).flat().join(' ')),
     // Interrupt moves are the layer's shared seller copy: they answer the interrupt line, which raises the facts.
     ...Object.values(curriculum.interrupts).flatMap((pillars) => Object.values(pillars).map((interrupt) => Object.values(interrupt.moves).join(' '))),
     ...Object.values(curriculum.room.objection_moves)

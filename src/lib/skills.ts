@@ -1,3 +1,4 @@
+import { dayKey } from './engagement';
 import { arcFor, type Curriculum } from './curriculum/load';
 import { TIERS, type Rubric, type Scenario, type Skill, type Tier } from './curriculum/schema';
 import type { SkillProbe } from './simulator';
@@ -58,7 +59,8 @@ export function whereTaught(curriculum: Curriculum, skillId: string, path?: Skil
 
 /**
  * Mastery for one skill in one trajectory.
- * Certified: proven, and a pillar that teaches it is complete.
+ * Certified: proven, then answered right again in daily reps on a later day (QA round 5, LU-11: spaced retrieval proves
+ *   learning; one good meeting does not. "Certified 17" after one run read as inflated, A-435).
  * Proven: a drill that builds it was passed with the skill's own beat answered right first time (QA 2026-11-30, B-009).
  *   A pass with that beat missed proves the other skills, not this one.
  * Practiced: attempted in a drill or boss fight, answered correctly in the diagnostic, or done as a rep.
@@ -66,15 +68,19 @@ export function whereTaught(curriculum: Curriculum, skillId: string, path?: Skil
 export function skillMastery(curriculum: Curriculum, state: AppState, trajectory: Trajectory | undefined, skillId: string): Mastery {
   const places = whereTaught(curriculum, skillId, trajectory);
   if (trajectory) {
-    const proven = places.some(({ tier, drillIndex }) => {
+    // The first day this skill was proven: a drill pass with the skill's own beat answered right first time.
+    const provenDays = places.flatMap(({ tier, drillIndex }) => {
       const drillId = curriculum.rubrics[tier].drills[drillIndex]?.id ?? '';
-      if (!trajectory.drills[drillKey(tier, drillId)]?.passed) return false;
+      if (!trajectory.drills[drillKey(tier, drillId)]?.passed) return [];
       const passes = trajectory.sessions.filter((session) => session.mode === 'drill' && session.tier === tier && session.drillId === drillId && session.passed);
-      // A pass recorded without its session (an old save) keeps the credit it had.
-      return passes.length === 0 || passes.some((session) => !(session.missedSkills ?? []).includes(skillId));
+      // A pass recorded without its session (an old save) keeps the credit it had, dated to the path's start.
+      if (passes.length === 0) return [dayKey(new Date(trajectory.createdAt))];
+      return passes.filter((session) => !(session.missedSkills ?? []).includes(skillId)).map((session) => dayKey(new Date(session.createdAt)));
     });
-    if (proven && places.some(({ tier }) => trajectory.boss[String(tier)]?.passed)) return 4;
-    if (proven) return 3;
+    if (provenDays.length > 0) {
+      const recalled = state.engagement?.recalls?.[skillId];
+      return recalled && recalled > [...provenDays].sort()[0]! ? 4 : 3;
+    }
     const attempted = trajectory.sessions.some((session) => {
       if (session.mode === 'boss') return pathTierSkillIds(curriculum, trajectory, session.tier).includes(skillId);
       // A meeting that ended before this skill's beat did not practise it (R2/A-208). Older saves keep their credit.

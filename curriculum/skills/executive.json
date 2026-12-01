@@ -37,6 +37,16 @@
         "elite": "That most of your peers measure accuracy, and lose more to the review work around it. Here is that cost.",
         "weak": "AI adoption is accelerating fast. Companies that wait risk falling behind.",
         "trap": "Our models are the most advanced on the market. Let me show you the benchmarks."
+      },
+      "variants": {
+        "weak": [
+          "How much of the AI trend data for your industry have you seen? I can share a few trends.",
+          "There is a lot of AI interest across your industry right now. Can I walk you through the trends?"
+        ],
+        "off_move": [
+          "Which of our three most-used features should I show first? Our platform covers that end to end.",
+          "Let me show you the three features our customers use most every day. We cover that end to end."
+        ]
       }
     },
     {
@@ -72,6 +82,16 @@
         "elite": "The work that takes your team a week today takes a day, proven at a company your size.",
         "weak": "You get an AI platform that makes your whole operation smarter.",
         "trap": "You get the most advanced AI on the market, with every feature included."
+      },
+      "variants": {
+        "weak": [
+          "How much more could your team get out of every hour? We help teams like yours work smarter with AI.",
+          "Working smarter and faster is what teams like yours get from us. Would that matter here?"
+        ],
+        "off_move": [
+          "Why us? Because the top analyst firms named us a leader this year.",
+          "Did you see that the top analyst firms rated us a leader this year? That is the reason."
+        ]
       }
     },
     {
@@ -107,6 +127,16 @@
         "elite": "Approve a four-week proof on one workflow, with a go or no-go on the numbers. That is it.",
         "weak": "Let me take you through the key sections so the context is clear.",
         "trap": "There are a few decisions. Let me walk you through each option."
+      },
+      "variants": {
+        "weak": [
+          "Can I frame the context quickly first, then get to the recommendation?",
+          "Before the recommendation, may I take two minutes to set out the context?"
+        ],
+        "off_move": [
+          "Which would help more: the options side by side, or the pros and cons of each in turn?",
+          "Can I walk you through a few options, with the pros and cons of each?"
+        ]
       }
     },
     {
@@ -160,6 +190,16 @@
             "trap": "They want the term locked, not the case made."
           }
         }
+      },
+      "variants": {
+        "weak": [
+          "How long does payback need to be? Most customers see it inside a year, so the case usually makes itself.",
+          "Payback usually lands inside the first year. Do you need more than that for the case?"
+        ],
+        "off_move": [
+          "Can you sign this quarter? I can hold current pricing and add a year of onboarding at no cost.",
+          "Shall I hold today's pricing and add free onboarding for the first year, if you sign this quarter?"
+        ]
       }
     }
   ]

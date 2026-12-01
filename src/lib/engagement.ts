@@ -62,7 +62,8 @@ export function recordActivity(
       today,
       repsToday,
       points: before.points + activity.proofs * POINTS_PER_PROOF,
-      repSkills
+      repSkills,
+      recalls: { ...(before.recalls ?? {}), ...Object.fromEntries((activity.skills ?? []).map((skill) => [skill, today])) }
     }
   };
 }
