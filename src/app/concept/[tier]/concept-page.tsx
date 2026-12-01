@@ -8,7 +8,7 @@ import { IconTile } from '@/components/glyph';
 import { QuestionFlow } from '@/components/question-flow';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { PILLAR_TINT } from '@/lib/brand';
-import { loadCurriculum } from '@/lib/curriculum/load';
+import { arcFor, loadCurriculum } from '@/lib/curriculum/load';
 import { TIERS, type Tier } from '@/lib/curriculum/schema';
 import { arcPillar } from '@/lib/deal-room';
 import { recordActivity } from '@/lib/engagement';
@@ -29,7 +29,7 @@ export function ConceptPage() {
   const trajectory = state?.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
 
   if (!state) return <Loading />;
-  const pillar = trajectory && (TIERS as readonly number[]).includes(tier) ? arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier) : null;
+  const pillar = trajectory && (TIERS as readonly number[]).includes(tier) ? arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier, trajectory.seatId) : null;
   if (!trajectory || !pillar) {
     return (
       <FocusScreen top={<span />} footer={<Link href="/path" className="btn-lit">Back to my path</Link>}>
@@ -44,7 +44,7 @@ export function ConceptPage() {
   const color = rubric.text_color;
   const tint = PILLAR_TINT[tier];
   const { concept } = pillar;
-  const arc = curriculum.arcs[`${trajectory.clusterId}__${trajectory.verticalId}`];
+  const arc = arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId);
   const finish = () => {
     update((current) =>
       recordActivity({ ...current, conceptsDone: [...new Set([...(current.conceptsDone ?? []), `${trajectory.id}:${tier}`])] }, { reps: 1, proofs: 0 })

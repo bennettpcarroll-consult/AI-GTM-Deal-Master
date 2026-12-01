@@ -1,0 +1,404 @@
+{
+  "id": "agentic_harness__banking_fsi__agent_integration",
+  "cluster_id": "agentic_harness",
+  "vertical_id": "banking_fsi",
+  "situation": "A Tier-1 bank runs forty agents from three vendors, a CRM agent, a contact-centre agent and its own lending agent, each wired straight into core banking APIs. Nobody holds one list of which agent can call which API, and every new agent takes a quarter of integration work. An agent integration layer would register, govern and connect them all, if no agent reaches a core API outside the bank's own gateway.",
+  "workload": "governed agent access to core banking APIs",
+  "consumption_profile": {
+    "unit": "agent API calls",
+    "current_volume": "18 million agent API calls a month across 220 core APIs",
+    "growth": "about 70 percent a year as each business line adds agents",
+    "seasonality": "calls spike at month end when statements, payments and collections run together",
+    "reveals": {
+      "forecast": {
+        "speaker": "Head of Enterprise Architecture",
+        "partial": "Millions of agent calls a month, and month end is the worst. The API gateway logs have the exact count.",
+        "verbatim": "Eighteen million agent API calls a month across two hundred and twenty core APIs, up seventy percent a year. Month end doubles it."
+      },
+      "ramp": {
+        "speaker": "Chief Information Officer",
+        "partial": "I will not sign a tier for every agent before the retail agents run through it cleanly.",
+        "verbatim": "Subscribe for the retail agents in year one, about half the calls, and move lending and payments onto it once the gateway policies hold."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "agent_integration"
+    ],
+    "pricing": "subscription",
+    "deploy": "vpc",
+    "anchors": [
+      "moody-s-mulesoft"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Information Officer",
+        "kpis": [
+          "Time to put a new agent in production",
+          "Integration spend per business line"
+        ],
+        "primary_fear": "We buy another layer and every agent still gets wired by hand."
+      },
+      {
+        "role": "Head of Enterprise Architecture",
+        "kpis": [
+          "Point-to-point connections retired",
+          "APIs with a named owner"
+        ],
+        "primary_fear": "Three agent vendors each build their own connectors and the bank ends up with three integration estates."
+      },
+      {
+        "role": "Chief Information Security Officer",
+        "kpis": [
+          "Agent credentials with least privilege",
+          "Unregistered access to core systems"
+        ],
+        "primary_fear": "An agent nobody registered moves money through a core API with a shared service account."
+      },
+      {
+        "role": "Head of Retail Digital",
+        "kpis": [
+          "Digital journeys launched",
+          "Customer requests completed without a branch"
+        ],
+        "primary_fear": "My agent roadmap waits a quarter per agent on integration tickets."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Information Security Officer",
+      "reason": "No agent calls a core banking API unless it is registered, authenticates through the bank's own gateway with its own credential, and is limited to the actions its owner approved."
+    },
+    "signature_objections": [
+      "Each agent vendor already ships connectors to our core. Why put another layer between them?",
+      "If a registered agent still does something it should not, the regulator asks the bank, not you.",
+      "Our API gateway already authenticates traffic. What does an agent layer add on top?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Information Officer",
+        "setup": "Every new agent takes a quarter of integration work, and the business wants twelve more this year.",
+        "partial": "Faster matters only if each agent still goes through the gateway with its own credential.",
+        "verbatim": "A new agent in production in three weeks, not a quarter, with every agent registered and none on a shared service account."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Information Officer",
+        "setup": "Integration work for agents is funded from my technology budget, alongside the gateway licence.",
+        "partial": "Moving agent integration spend onto one platform is my call. Anything new needs the CFO.",
+        "verbatim": "Inside the five million agent integration line, I sign. Above it, the CFO approves at the technology investment committee."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Information Security Officer",
+        "setup": "Before speed, I check whether an agent can ever reach a core API without going through our gateway.",
+        "partial": "Gateway-only access is pass or fail. After that, each agent gets its own credential and only the actions its owner approved.",
+        "verbatim": "One path around our gateway rules you out. Then per-agent credentials, then approved actions only, then cost."
+      },
+      "decision_process": {
+        "speaker": "Head of Enterprise Architecture",
+        "setup": "If the retail agents run through the layer cleanly in a pilot, I want lending and payments approved this half.",
+        "partial": "The architecture board approves the pattern first. Then the CISO on access, then procurement.",
+        "verbatim": "Architecture board, then the CISO, then procurement. Six weeks, done before the next agent goes live."
+      },
+      "paper_process": {
+        "speaker": "Chief Information Security Officer",
+        "setup": "Anything sitting in the path to core banking is a critical service under our outsourcing rules, pilot included.",
+        "partial": "Security can start now. Critical services also need a resilience test and an exit plan before production.",
+        "verbatim": "Seven weeks for security and the resilience test. Run them with the pilot and production lands before lending's agent launches."
+      },
+      "identify_pain": {
+        "speaker": "Head of Enterprise Architecture",
+        "setup": "Every agent vendor wires its own connectors into core banking, and my team maintains all of them.",
+        "partial": "Forty agents, three vendors, and each change to a core API breaks something nobody owns.",
+        "verbatim": "Two hundred point-to-point connections, eleven integration engineers keeping them alive, and a core API change last quarter broke six agents for a day."
+      },
+      "champion": {
+        "speaker": "Head of Enterprise Architecture",
+        "setup": "The CIO will approve this. The architecture board will ask whether it is one more layer to run.",
+        "partial": "I want it. What I cannot show yet is fewer connections to maintain, not more.",
+        "verbatim": "Sixty point-to-point connections retired in the pilot and every retail agent registered. Then I take it to the CIO myself."
+      },
+      "competition": {
+        "speaker": "Chief Information Officer",
+        "setup": "Our CRM vendor offers its own agent connectors as part of the platform we already license.",
+        "partial": "Those connectors only govern its own agents. Building a registry on our API gateway is the other option.",
+        "verbatim": "The CRM vendor's connectors are the benchmark. You beat them on governing every vendor's agents, not just theirs, and on time to go live."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target does the business need on new agents, and by when?",
+        "pin": "How will you measure it, if every agent still needs its own credential?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for agent integration work and the gateway licence?",
+        "pin": "If it is new spend, which budget would this come from?"
+      },
+      "decision_criteria": {
+        "open": "How would you score whether an agent can reach a core API without your gateway?",
+        "pin": "What would rule us out on per-agent credentials?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot with the retail agents, what are the steps to lending and payments?",
+        "pin": "Once the architecture board approves the pattern, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Could security start now on the critical service review?",
+        "pin": "How long will security take on the resilience test?"
+      },
+      "identify_pain": {
+        "open": "What does maintaining every vendor's connectors cost you?",
+        "pin": "What happens if you do nothing and each core API change breaks something nobody owns?"
+      },
+      "champion": {
+        "open": "If I am not in the room, how would you make the case to the architecture board?",
+        "pin": "What would you need to take this to the CIO with fewer connections to show?"
+      },
+      "competition": {
+        "open": "What is your alternative, the CRM vendor's connectors, or do nothing?",
+        "pin": "What are you comparing us against: the CRM vendor, or a registry on your API gateway?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "What do you already know about our agents?",
+        "strong": "I read your retail, lending and service teams each launched agents with a different vendor this year. Who holds the list?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through how a new agent gets connected to core banking today, step by step."
+      },
+      "listening_summarizing": {
+        "buyer_line": "One thing before we go on. The bigger issue is nobody knowing which agent can call which API, not integration cost.",
+        "strong": "So the real cost is nobody knowing which agent can call which API, not integration cost. Did I get that right?"
+      },
+      "commercial_insight": {
+        "strong": "Banks running agents from several vendors usually spend more keeping connectors alive than building new ones. Here is the split we see."
+      },
+      "value_messaging": {
+        "strong": "Today, a new agent takes a quarter to connect. After, three weeks, through your gateway and on its own credential."
+      },
+      "answer_first": {
+        "strong": "My recommendation: register the retail agents first, and leave lending until the architecture board signs. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What does each quarter of integration work cost a new agent?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the CIO with the architecture board on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Head of Retail Digital",
+            "setup": "Technology talks about connectors. I talk about agents my customers are waiting for that sit in an integration queue.",
+            "partial": "They do. The mortgage agent was ready in March and went live in September.",
+            "verbatim": "Six months late on the mortgage agent cost us about nine thousand applications that went to faster banks."
+          },
+          "metrics": {
+            "speaker": "Head of Retail Digital",
+            "setup": "If late agents are the real cost, the retail board will want a launch number it can track.",
+            "partial": "We report digital journeys launched each quarter. Nobody ties them to integration time.",
+            "verbatim": "Twelve agents live this year instead of four, and every one in production within a month of being ready."
+          },
+          "economic_buyer": {
+            "speaker": "Head of Retail Digital",
+            "setup": "The layer comes out of technology, but applications land in my retail numbers. Two budgets move at once.",
+            "partial": "Technology pays the subscription. Retail only gains if agents launch on time.",
+            "verbatim": "Technology funds the layer. The CFO approves moving integration contractors into retail digital once launches speed up."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Each of us scores this differently: me on access, architecture on connections retired, retail on launch speed.",
+            "partial": "Access is the floor. Above it, retiring connections and launching fast pull different ways.",
+            "verbatim": "Connections retired break the tie. Between two vendors that keep the gateway closed, the one that retires more in the pilot wins."
+          },
+          "competition": {
+            "speaker": "Head of Enterprise Architecture",
+            "setup": "Some of my engineers want to write a shared connector library and keep integrating by hand.",
+            "partial": "A library helps reuse. It does not register agents or enforce who can call what.",
+            "verbatim": "We would compare you against a shared library plus our engineers. Nobody has counted how many agents would bypass it."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when agents customers are waiting for sit in an integration queue?",
+            "pin": "How much time did the mortgage agent lose from March to September?"
+          },
+          "metrics": {
+            "open": "Which number on launches would the retail board need to see move?",
+            "pin": "How will you measure it, if nobody ties journeys launched to integration time?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when applications land in your retail numbers?",
+            "pin": "If technology pays the subscription, which budget does this come from as agents launch?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on connections retired and launch speed?",
+            "pin": "How do you compare retiring connections against launching fast, once access is met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house with a shared connector library?",
+            "pin": "What are you comparing us against, if a library does not register agents?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Some here say we can let each vendor keep its connectors another year and decide later.",
+            "partial": "Waiting means another year of shared service accounts, and the regulator's operational resilience review is in June.",
+            "verbatim": "The June resilience review asks us to map every third party touching core banking. Today we cannot list which agents do."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to let each vendor keep its connectors another year?",
+            "pin": "What happens if you do nothing before the operational resilience review?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "The pilot governed retail agents. Payments agents can move money, so the critical service review reopens.",
+            "partial": "We can reopen it now. Security also wants every payments action signed by the agent's own key in our vault.",
+            "verbatim": "Six weeks on payments, signing in our own vault first. Start now and payments agents launch before year-end freeze."
+          },
+          "decision_process": {
+            "speaker": "Head of Enterprise Architecture",
+            "setup": "Retail agents run through the layer. Now lending, payments and the contact centre want theirs registered.",
+            "partial": "Each business line goes back to the architecture board, then the CISO. Nobody has set the order.",
+            "verbatim": "Architecture board, then the CISO, then the line's head signs. About four weeks each, payments first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Information Officer",
+            "setup": "Four business lines on the layer makes it a bank-wide platform, well past the retail pilot.",
+            "partial": "Retail came from my budget. Lending, payments and the contact centre each fund their own agents.",
+            "verbatim": "Each line pays for its own tier. The CFO signs the bank-wide agreement, and I decide the order."
+          },
+          "competition": {
+            "speaker": "Chief Information Officer",
+            "setup": "Now that it works, our cloud provider offers an agent gateway free inside our commit.",
+            "partial": "Free counts. Our contact-centre vendor also wants its agents kept on its own connectors.",
+            "verbatim": "The cloud provider's free gateway, and the contact-centre vendor's connectors. You win only on governing every vendor's agents in one place."
+          },
+          "metrics": {
+            "speaker": "Head of Enterprise Architecture",
+            "setup": "I will back payments only if no agent called an API outside its approved actions as volume grew.",
+            "partial": "Retail agents launched faster. Payments cares about blocked calls more than speed.",
+            "verbatim": "Zero calls outside approved actions, and every blocked call reviewed within a day, while agent volume doubles in two quarters."
+          },
+          "identify_pain": {
+            "speaker": "Chief Information Officer",
+            "setup": "Agents now go through the layer, yet the old connectors still run and still cost money.",
+            "partial": "Nobody switched off the vendors' connectors, so we run both paths.",
+            "verbatim": "Two hundred old connections still licensed and patched at one point two million a year. Finance wants them off by the next renewal."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Could security start now on the payments review?",
+            "pin": "How long will security take on your own vault?"
+          },
+          "decision_process": {
+            "open": "What are the steps from retail to lending, payments and the contact centre?",
+            "pin": "Once the architecture board signs, who else signs off for each line?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign for all four business lines at once?",
+            "pin": "If each line funds its own agents, which budget does this come from?"
+          },
+          "competition": {
+            "open": "Would the cloud provider's gateway cover this, or do nothing?",
+            "pin": "What are you comparing us against: the cloud gateway, or the contact-centre vendor's connectors?"
+          },
+          "metrics": {
+            "open": "Which number on actions outside the approved list must hold before you back payments?",
+            "pin": "How much do you need to cut review time on blocked actions, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the old connectors still run?",
+            "pin": "What happens if you do nothing and nobody switches off the vendors' connectors?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Information Officer",
+            "setup": "The technology investment committee sees three years of the layer next month, beside the connector licences.",
+            "partial": "The committee wants the old connector licences ended in the same paper.",
+            "verbatim": "The committee approves three years if every vendor connector licence ends within a year of go-live."
+          },
+          "metrics": {
+            "speaker": "Chief Information Officer",
+            "setup": "The board tracks agents in production, integration cost per agent and resilience findings.",
+            "partial": "Agents in production come quarterly. Resilience findings come from each annual review.",
+            "verbatim": "Fifty agents live, the integration bill for each one down two thirds and no resilience finding on agent access, within three years."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Three years of every agent going through one layer will be scored on access control before price.",
+            "partial": "Control means no path around the gateway, a credential per agent and approved actions only, every year.",
+            "verbatim": "One unregistered agent found on a core API ends the contract. Clean quarterly access reviews keep it."
+          },
+          "champion": {
+            "speaker": "Head of Enterprise Architecture",
+            "setup": "Architects for retail, lending and payments each decide whether the layer is trusted.",
+            "partial": "I will present it and back it. They want proof their teams maintain fewer connections.",
+            "verbatim": "A quarter of connection counts for all three lines, before and after, on one page. I take that to the CIO."
+          },
+          "identify_pain": {
+            "speaker": "Head of Retail Digital",
+            "setup": "Our last API programme built a catalogue nobody used, because vendors kept wiring direct.",
+            "partial": "Nobody blocked the direct connections, so the catalogue was optional.",
+            "verbatim": "If agents can still wire straight into core banking, this becomes another catalogue and we pay twice."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would approve this at the technology committee next month?",
+            "pin": "With the old connector licences ended, which budget does this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on integration cost per agent, and by when?",
+            "pin": "How will you measure it, if resilience findings come from each annual review?"
+          },
+          "decision_criteria": {
+            "open": "How would you score one control layer against each agent on access?",
+            "pin": "What would rule us out on approved actions only?"
+          },
+          "champion": {
+            "open": "How would you make the case to architects for retail, lending and payments without me there?",
+            "pin": "How would you present it, with proof their teams maintain fewer connections?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if vendors kept wiring direct again?",
+            "pin": "What happens if you do nothing and nobody blocks the direct connections?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Information Security Officer",
+            "setup": "Agent vendors change protocols every few months, and each change means re-testing access policies.",
+            "partial": "A new agent protocol means re-certifying the gateway rules. We cannot do that every quarter.",
+            "verbatim": "New agent protocols supported within a month of release with policies re-certified in a week, and cost per agent down a third by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on agent protocol changes would you need for three years?",
+            "pin": "How will you measure it, if each new protocol means re-certifying the gateway rules?"
+          }
+        }
+      }
+    }
+  }
+}

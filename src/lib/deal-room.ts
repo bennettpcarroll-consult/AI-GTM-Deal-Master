@@ -1,4 +1,4 @@
-import { scenarioFor, seatDealFor, signalDefinitions, type Curriculum } from './curriculum/load';
+import { arcFor, scenarioFor, seatDealFor, signalDefinitions, type Curriculum } from './curriculum/load';
 import { SIGNAL_IDS, type Arc, type ArcBeat, type ArcPillar, type ClusterId, type Interrupt, type RoomRules, type Rubric, type SignalId, type Skill, type Tier, type DealVertical, type VerticalId, type SeatDeal, type SeatObjection, dealVertical } from './curriculum/schema';
 import { composeScenario, type ScenarioPayload, type SessionMode } from './composer';
 import { sendLearnerMessage, startSimulation, type SimContext, type SimState, type Turn } from './simulator';
@@ -605,16 +605,14 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
 // buyer reply. Proof still comes only from buyer turns.
 // ---------------------------------------------------------------------------
 
-export function arcFor(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId): Arc | null {
-  return curriculum.arcs[`${clusterId}__${verticalId}`] ?? null;
-}
+export { arcFor };
 
-export function arcPillar(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, tier: Tier): ArcPillar | null {
-  return arcFor(curriculum, clusterId, verticalId)?.pillars.find((pillar) => pillar.tier === tier) ?? null;
+export function arcPillar(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, tier: Tier, seatId?: string): ArcPillar | null {
+  return arcFor(curriculum, clusterId, verticalId, seatId)?.pillars.find((pillar) => pillar.tier === tier) ?? null;
 }
 
 function arcSceneFor(curriculum: Curriculum, input: RoomInput): ArcScene | null {
-  const arc = arcFor(curriculum, input.clusterId, input.verticalId);
+  const arc = arcFor(curriculum, input.clusterId, input.verticalId, input.seatId);
   if (!arc) return null;
   const pillar = arc.pillars.find((candidate) => candidate.tier === input.tier);
   if (!pillar) throw new Error(`Arc ${arc.id} has no tier ${input.tier}`);

@@ -36,8 +36,8 @@ export const KIND_GLYPHS: Record<Exclude<PathNodeKind, 'drill'>, GlyphId> = {
  * then the glyph of the first skill the drill plays on this path. Every skill has one, so a new
  * drill or arc always gets a fitting icon without UI work.
  */
-export function drillGlyph(curriculum: Curriculum, trajectory: Pick<Trajectory, 'clusterId' | 'verticalId'>, tier: Tier, drillIndex: number): GlyphId {
-  const scene = arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier)?.drills[drillIndex];
+export function drillGlyph(curriculum: Curriculum, trajectory: Pick<Trajectory, 'clusterId' | 'verticalId' | 'seatId'>, tier: Tier, drillIndex: number): GlyphId {
+  const scene = arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier, trajectory.seatId)?.drills[drillIndex];
   if (scene?.glyph) return scene.glyph;
   const drill = curriculum.rubrics[tier].drills[drillIndex];
   if (!scene && drill?.glyph) return drill.glyph;
@@ -66,7 +66,7 @@ export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Tra
   const conceptsDone = state.conceptsDone ?? [];
   const pillars = TIERS.map((tier) => {
     const rubric = curriculum.rubrics[tier];
-    const pillar = arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier);
+    const pillar = arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier, trajectory.seatId);
     const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
     const drills: PathNode[] = rubric.drills.map((drill, index) => ({
       key: drill.id,

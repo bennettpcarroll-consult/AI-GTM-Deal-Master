@@ -48,7 +48,7 @@ export function RecapPage() {
   }
 
   const rubric = curriculum.rubrics[tier];
-  const pillar = arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier);
+  const pillar = arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier, trajectory.seatId);
   const color = rubric.text_color;
   const tint = PILLAR_TINT[tier];
   const sessions = trajectory.sessions.filter((session) => session.tier === tier && session.mode === 'drill');
@@ -66,7 +66,7 @@ export function RecapPage() {
   const queued = queuedSharpen(state, trajectory.id).filter((item) => item.beatId.startsWith(`t${tier}-`)).length;
   const last = tier === 4;
   const nextTier = (tier + 1) as Tier;
-  const nextPillar = last ? null : arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, nextTier);
+  const nextPillar = last ? null : arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, nextTier, trajectory.seatId);
   const nextRubric = last ? null : curriculum.rubrics[nextTier];
   // Start means start: an authored pillar opens on its big idea, so the learner does not land on the path and tap again.
   // The next pillar opens on the path with a progress beat: this pillar closes and its first step lights up.

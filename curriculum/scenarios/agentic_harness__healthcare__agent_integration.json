@@ -1,0 +1,404 @@
+{
+  "id": "agentic_harness__healthcare__agent_integration",
+  "cluster_id": "agentic_harness",
+  "vertical_id": "healthcare",
+  "situation": "A regional health system runs fifteen patient-facing agents: a scheduling agent from its EHR vendor, a messaging agent from its patient engagement vendor, and its own referral agent. Each reaches the EHR, scheduling and billing through its own interface, and patients calling the contact centre still wait while staff look things up. An agent integration layer would expose those systems once as governed APIs for every agent, if no agent sees more patient information than its task needs or writes to the clinical record.",
+  "workload": "governed agent access to EHR, scheduling and billing systems",
+  "consumption_profile": {
+    "unit": "agent API calls",
+    "current_volume": "4 million agent API calls a month across 70 EHR, scheduling and billing APIs",
+    "growth": "about 60 percent a year as each service line adds agents",
+    "seasonality": "calls jump every January when deductibles reset and in flu season",
+    "reveals": {
+      "forecast": {
+        "speaker": "Director of Interoperability",
+        "partial": "A few million calls a month, and January is brutal. Our interface engine logs have the exact count.",
+        "verbatim": "Four million agent API calls a month across seventy EHR, scheduling and billing APIs, up sixty percent a year. January adds half again."
+      },
+      "ramp": {
+        "speaker": "Chief Digital Officer",
+        "partial": "Scheduling first. Billing waits until scheduling runs a January through it.",
+        "verbatim": "Subscribe for scheduling and messaging in year one, then add referrals and billing once a January runs clean."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "agent_integration"
+    ],
+    "pricing": "subscription",
+    "deploy": "cloud",
+    "anchors": [
+      "rush-mulesoft"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief Digital Officer",
+        "kpis": [
+          "Patient inquiries resolved by agents",
+          "Cost to stand up a new agent"
+        ],
+        "primary_fear": "We fund a platform and the contact centre queue stays where it is."
+      },
+      {
+        "role": "Director of Interoperability",
+        "kpis": [
+          "Interfaces retired",
+          "APIs reused across agents"
+        ],
+        "primary_fear": "Each vendor builds its own interface into the EHR and my team supports every one through every upgrade."
+      },
+      {
+        "role": "Chief Medical Information Officer",
+        "kpis": [
+          "Agents limited to the minimum necessary patient data",
+          "Writes to the clinical record by agents"
+        ],
+        "primary_fear": "An agent sees a whole chart to book a flu shot, or writes something into the clinical record no clinician checked."
+      },
+      {
+        "role": "VP Patient Access",
+        "kpis": [
+          "Contact centre wait time",
+          "Calls abandoned"
+        ],
+        "primary_fear": "Patients hang up after twelve minutes on hold while agents cannot reach the schedule."
+      }
+    ],
+    "veto_holder": {
+      "role": "Chief Medical Information Officer",
+      "reason": "No agent sees more patient information than its task needs, writes to the clinical record, or acts on a patient's behalf without being registered and limited to approved actions."
+    },
+    "signature_objections": [
+      "Our EHR vendor already connects its scheduling agent. Why put anything between them?",
+      "Every interface we add is one more thing that breaks during an EHR upgrade.",
+      "If an agent sees more of a chart than it needs, the privacy breach is ours, not the vendor's."
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief Digital Officer",
+        "setup": "Patients wait on hold while staff look up things an agent could answer, and the board wants inquiries handled.",
+        "partial": "Volume handled matters, but only if no agent sees more of a chart than its task needs.",
+        "verbatim": "Fifteen percent of patient inquiries resolved by agents within a year, and every agent limited to the data its task needs."
+      },
+      "economic_buyer": {
+        "speaker": "Chief Digital Officer",
+        "setup": "Interface work and the patient access agents both sit in my digital budget.",
+        "partial": "Moving interface spend onto one platform is mine. A larger number needs the CFO.",
+        "verbatim": "Under one and a half million a year, I sign. Above it, the CFO approves at the capital committee."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Medical Information Officer",
+        "setup": "First I ask whether any agent can see more of a chart than its task needs.",
+        "partial": "Minimum necessary is pass or fail. Next, no agent writes to the clinical record.",
+        "verbatim": "One agent seeing a full chart for a booking rules you out. Then no clinical writes, then approved actions, then cost."
+      },
+      "decision_process": {
+        "speaker": "Director of Interoperability",
+        "setup": "If scheduling and messaging run through the layer cleanly in a pilot, I want referrals on it before flu season.",
+        "partial": "Our IT governance council approves the pattern. Then the CMIO on patient data, then supply chain.",
+        "verbatim": "Governance council, then the CMIO, then supply chain. Six weeks, signed before flu season."
+      },
+      "paper_process": {
+        "speaker": "Chief Medical Information Officer",
+        "setup": "Anything touching patient information needs a privacy and security review, pilot included.",
+        "partial": "Security can start now. Legal also needs a business associate agreement before production.",
+        "verbatim": "Five weeks for the security review and the business associate agreement. Start them with the pilot and referrals launch on time."
+      },
+      "identify_pain": {
+        "speaker": "Director of Interoperability",
+        "setup": "Each agent vendor built its own interface into the EHR, and my team keeps every one alive through upgrades.",
+        "partial": "Fifteen agents, eleven interfaces, and the last EHR upgrade broke the scheduling agent for two days.",
+        "verbatim": "Eleven custom interfaces, four analysts on them full time, and a two-day scheduling outage that sent nine hundred extra calls to the contact centre."
+      },
+      "champion": {
+        "speaker": "Director of Interoperability",
+        "setup": "The CDO will approve it. The governance council will ask whether it survives an EHR upgrade.",
+        "partial": "I want it. I need to show fewer interfaces to upgrade, not one more.",
+        "verbatim": "Four interfaces retired in the pilot, and scheduling surviving a test upgrade untouched. Then I take it to the CDO."
+      },
+      "competition": {
+        "speaker": "Chief Digital Officer",
+        "setup": "Our EHR vendor offers to connect every agent through its own marketplace.",
+        "partial": "That works for their agent. The messaging agent and our referral agent are a different story.",
+        "verbatim": "The EHR marketplace is the benchmark. You win on serving every vendor's agents and our own through one governed set of APIs."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What target on inquiries handled does the board need, and by when?",
+        "pin": "How will you measure it, if no agent may see more of a chart than it needs?"
+      },
+      "economic_buyer": {
+        "open": "Who owns the budget for interface work and the patient access agents?",
+        "pin": "If it is a larger number, who would approve it with the CFO?"
+      },
+      "decision_criteria": {
+        "open": "How would you score whether an agent can see more of a chart than its task needs?",
+        "pin": "What would rule us out on writes to the clinical record?"
+      },
+      "decision_process": {
+        "open": "After a successful pilot on scheduling and messaging, what are the steps to referrals?",
+        "pin": "Once the governance council approves, who else signs off?"
+      },
+      "paper_process": {
+        "open": "Could security start now on the patient information review?",
+        "pin": "What does legal need before production, beyond the security review?"
+      },
+      "identify_pain": {
+        "open": "What does keeping every vendor's interface alive through upgrades cost you?",
+        "pin": "What happens if you do nothing before the next EHR upgrade?"
+      },
+      "champion": {
+        "open": "If I'm not in the room, how would you make the case to the governance council?",
+        "pin": "What would you need to take this to the CDO, with fewer interfaces to show?"
+      },
+      "competition": {
+        "open": "What are you comparing us against, the EHR vendor's marketplace?",
+        "pin": "What is your alternative for the messaging agent and your referral agent?"
+      }
+    },
+    "rep_overrides": {
+      "account_research": {
+        "buyer_line": "Tell me what you already know about our patient-facing agents.",
+        "strong": "I read your scheduling, messaging and referral agents each came from a different place. Who decides how they reach the EHR?"
+      },
+      "discovery_questioning": {
+        "strong": "Walk me through what happens when a patient asks an agent something only the EHR can answer."
+      },
+      "listening_summarizing": {
+        "buyer_line": "Before you go on. Interfaces are a symptom. The real worry is agents seeing more of a chart than they should.",
+        "strong": "So the real worry is agents seeing more of a chart than they should, and interfaces are the symptom. Is that it?"
+      },
+      "commercial_insight": {
+        "strong": "Most health systems we see pay three vendors to build one EHR interface. Here is the bill for that duplication."
+      },
+      "value_messaging": {
+        "strong": "Today, each agent needs its own EHR interface. After, one governed set of APIs, with each agent seeing only what its task needs."
+      },
+      "answer_first": {
+        "strong": "My recommendation: put scheduling and messaging on first, and hold billing until the CMIO signs off. Three reasons."
+      },
+      "identify_pain": {
+        "strong": "What did the two-day scheduling outage cost the contact centre?"
+      },
+      "champion": {
+        "strong": "What would you need to take this to the CDO with the governance council on side?"
+      }
+    },
+    "tier_overrides": {
+      "2": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "VP Patient Access",
+            "setup": "Interfaces are a technology word. I see patients on hold for twelve minutes because staff look up what an agent could answer.",
+            "partial": "One in five calls is abandoned in January, mostly patients asking about appointments or bills.",
+            "verbatim": "Twenty percent of calls abandoned in January, and every abandoned scheduling call is about one hundred and fifty dollars of lost visit revenue."
+          },
+          "metrics": {
+            "speaker": "VP Patient Access",
+            "setup": "If abandoned calls are the cost, our patient access committee wants a measure it already reports.",
+            "partial": "We report wait time and calls abandoned. Nobody ties either to interfaces.",
+            "verbatim": "Wait time under three minutes and abandoned calls under five percent, by next January."
+          },
+          "economic_buyer": {
+            "speaker": "VP Patient Access",
+            "setup": "Digital pays for the layer, but staffing and visit revenue land in my numbers. Two budgets move.",
+            "partial": "Digital buys the subscription. Patient access only wins if agents can reach the schedule.",
+            "verbatim": "Digital funds the layer. The CFO approves moving temporary January staffing into digital once abandonment falls."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Medical Information Officer",
+            "setup": "Each of us scores this differently: me on patient data, interoperability on reuse, patient access on wait time.",
+            "partial": "Minimum necessary is the floor. Above it, reuse and wait time pull different ways.",
+            "verbatim": "Wait time breaks the tie. Between two vendors that keep patient data tight, the one that cuts holds in the pilot wins."
+          },
+          "competition": {
+            "speaker": "Director of Interoperability",
+            "setup": "Some analysts want to keep building interfaces and add a shared FHIR toolkit.",
+            "partial": "A toolkit speeds up builds. It does not register agents or limit what each one sees.",
+            "verbatim": "We would compare you against a toolkit plus our analysts. Nobody has priced limiting each agent's data by hand."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you when patients wait on hold for twelve minutes?",
+            "pin": "How much does it cost when one in five calls is abandoned?"
+          },
+          "metrics": {
+            "open": "Which number would the patient access committee need to see move?",
+            "pin": "How will you measure it, if nobody ties wait time to interfaces?"
+          },
+          "economic_buyer": {
+            "open": "Who would approve it, when staffing and visit revenue land in your numbers?",
+            "pin": "If digital buys the subscription, which budget does this come from?"
+          },
+          "decision_criteria": {
+            "open": "Which criterion breaks the tie on reuse and wait time?",
+            "pin": "How do you compare reuse against wait time, once minimum necessary is met?"
+          },
+          "competition": {
+            "open": "Would you do it in-house with a shared FHIR toolkit?",
+            "pin": "What are you comparing us against, if a toolkit does not limit what each agent sees?"
+          }
+        }
+      },
+      "2.3": {
+        "buyer_reveals": {
+          "identify_pain": {
+            "speaker": "Chief Medical Information Officer",
+            "setup": "Some say we can keep the vendor interfaces as they are until the EHR contract renews.",
+            "partial": "Keeping them means two more years where nobody can show which agent read which chart.",
+            "verbatim": "Our next privacy audit asks us to show which systems read patient charts. Today we cannot list the agents that do."
+          }
+        },
+        "talk_tracks": {
+          "identify_pain": {
+            "open": "What would it cost you to keep the vendor interfaces until the EHR contract renews?",
+            "pin": "What happens if you do nothing while no one can show who read each chart?"
+          }
+        }
+      },
+      "3": {
+        "buyer_reveals": {
+          "paper_process": {
+            "speaker": "Chief Medical Information Officer",
+            "setup": "The pilot covered scheduling. Billing agents see insurance and payment details, so the review reopens.",
+            "partial": "We can reopen it now. Revenue cycle also wants a person to approve any payment plan an agent offers.",
+            "verbatim": "Four weeks on billing, with the payment plan rule written first. Start now and billing launches before deductibles reset."
+          },
+          "decision_process": {
+            "speaker": "Director of Interoperability",
+            "setup": "Scheduling and messaging run through the layer. Now referrals, billing and pharmacy refills each want theirs on it.",
+            "partial": "Each one goes back through the governance council and the CMIO. Nobody has set the order.",
+            "verbatim": "Governance council, then the CMIO, then the service line leader signs. Three weeks each, billing first."
+          },
+          "economic_buyer": {
+            "speaker": "Chief Digital Officer",
+            "setup": "Five agents on the layer makes it a system-wide platform, far past the pilot.",
+            "partial": "Scheduling came from my budget. Referrals, billing and pharmacy each fund their own agents.",
+            "verbatim": "Each service line pays for its own tier. The CFO signs the system-wide contract, and I set the order."
+          },
+          "competition": {
+            "speaker": "Chief Digital Officer",
+            "setup": "Now that it works, our EHR vendor offers its marketplace to every service line at no cost.",
+            "partial": "No cost is hard to argue with. The engagement vendor also wants to keep its own interface.",
+            "verbatim": "The marketplace at no cost, and the engagement vendor's interface. You win only on one governed path for every agent."
+          },
+          "metrics": {
+            "speaker": "Director of Interoperability",
+            "setup": "I back billing only if no agent saw more than its task needed as volume grew.",
+            "partial": "Scheduling agents cut hold times. Billing cares about patient data more than speed.",
+            "verbatim": "Zero reads beyond minimum necessary, and every flagged read reviewed within a day, through a full January."
+          },
+          "identify_pain": {
+            "speaker": "Chief Digital Officer",
+            "setup": "Agents run through the layer now, yet the old vendor interfaces still run beside it.",
+            "partial": "Nobody retired the old interfaces, so analysts still patch them every upgrade.",
+            "verbatim": "Eleven old interfaces still patched at four hundred thousand a year. Finance wants them retired before the next EHR upgrade."
+          }
+        },
+        "talk_tracks": {
+          "paper_process": {
+            "open": "Could security start now on the billing agents?",
+            "pin": "How long will security take on billing, with revenue cycle approving each payment plan?"
+          },
+          "decision_process": {
+            "open": "What are the steps from scheduling to referrals, billing and pharmacy refills?",
+            "pin": "Once the governance council signs, who else needs to approve referrals, billing and pharmacy?"
+          },
+          "economic_buyer": {
+            "open": "Who would sign the system-wide contract?",
+            "pin": "If referrals, billing and pharmacy fund their own agents, which budget would this come from?"
+          },
+          "competition": {
+            "open": "Would the marketplace at no cost do, or do nothing?",
+            "pin": "What are you comparing us against: the marketplace, or the engagement vendor's interface?"
+          },
+          "metrics": {
+            "open": "Which number must hold before you back billing?",
+            "pin": "How much do you need to cut what agents see beyond each task, and by when?"
+          },
+          "identify_pain": {
+            "open": "What does it cost you that the old vendor interfaces still run?",
+            "pin": "What happens if you do nothing and analysts keep patching them?"
+          }
+        }
+      },
+      "4": {
+        "buyer_reveals": {
+          "economic_buyer": {
+            "speaker": "Chief Digital Officer",
+            "setup": "The capital committee reviews three years of the layer next quarter, beside the vendor interface fees.",
+            "partial": "They want the interface fees ended in the same decision.",
+            "verbatim": "The committee signs off on the term only once vendor interface fees stop inside twelve months."
+          },
+          "metrics": {
+            "speaker": "Chief Digital Officer",
+            "setup": "The board follows inquiries handled by agents, cost per new agent and privacy findings.",
+            "partial": "Inquiries are monthly. Privacy findings come from each annual audit.",
+            "verbatim": "One patient question in four answered by an agent, half the build bill for each new one, and a clean privacy record across all three years."
+          },
+          "decision_criteria": {
+            "speaker": "Chief Medical Information Officer",
+            "setup": "Three years of every agent reaching patient data through one layer get judged on minimum necessary before price.",
+            "partial": "That means each agent sees only what its task needs, never writes to the record, every year.",
+            "verbatim": "One agent caught reading a full chart ends the contract. Clean quarterly access reviews renew it."
+          },
+          "champion": {
+            "speaker": "Director of Interoperability",
+            "setup": "IT leads for each service line decide whether the layer can be trusted.",
+            "partial": "I will back it. They want proof their teams stopped patching interfaces.",
+            "verbatim": "Hours spent patching interfaces, before and after, for every service line on one page. That goes to the CDO."
+          },
+          "identify_pain": {
+            "speaker": "VP Patient Access",
+            "setup": "Our last interoperability project built an API catalogue, and vendors kept building direct interfaces anyway.",
+            "partial": "The direct interfaces stayed open, and the catalogue sat unused.",
+            "verbatim": "If vendors can still build around the layer, we fund two estates and patients stay on hold."
+          }
+        },
+        "talk_tracks": {
+          "economic_buyer": {
+            "open": "Who would approve three years at the capital committee?",
+            "pin": "With the interface fees ended, whose budget would this come from?"
+          },
+          "metrics": {
+            "open": "What has to move on cost per new agent, and by when?",
+            "pin": "How will you measure it month to month, if privacy findings are annual?"
+          },
+          "decision_criteria": {
+            "open": "How would you score three years of agents on minimum necessary?",
+            "pin": "What would rule us out on writes to the record?"
+          },
+          "champion": {
+            "open": "How would you frame this for IT leads in each service line?",
+            "pin": "If I am not in the room, what proof would they need that patching stopped?"
+          },
+          "identify_pain": {
+            "open": "What would it cost you if vendors kept building direct interfaces?",
+            "pin": "What happens if you do nothing and the direct interfaces stay open?"
+          }
+        }
+      },
+      "4.2": {
+        "buyer_reveals": {
+          "metrics": {
+            "speaker": "Chief Medical Information Officer",
+            "setup": "Each new agent asks for more patient data, and each request needs my review.",
+            "partial": "A data review takes my team two weeks. Service lines want agents faster than that.",
+            "verbatim": "Data reviews done in two days, new agents live in a week, and cost per agent down a third by year three."
+          }
+        },
+        "talk_tracks": {
+          "metrics": {
+            "open": "Which number on data reviews do you need over three years?",
+            "pin": "How will you measure it, if service lines want agents faster than your team reviews?"
+          }
+        }
+      }
+    }
+  }
+}
