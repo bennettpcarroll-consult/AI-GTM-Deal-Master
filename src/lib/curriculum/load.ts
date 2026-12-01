@@ -73,6 +73,7 @@ import playHarnessBankingIntegration from '../../../curriculum/scenarios/agentic
 import playHarnessInsuranceIntegration from '../../../curriculum/scenarios/agentic_harness__insurance__agent_integration.json';
 import playHarnessConsumerIntegration from '../../../curriculum/scenarios/agentic_harness__consumer_brands__agent_integration.json';
 import playHarnessHealthcareIntegration from '../../../curriculum/scenarios/agentic_harness__healthcare__agent_integration.json';
+import playHarnessSoftwareIntegration from '../../../curriculum/scenarios/agentic_harness__software_tech__agent_integration.json';
 import seatFoundationmodelsInsuranceOpenai from '../../../curriculum/seat_deals/foundation_models__insurance__openai.json';
 import seatFoundationmodelsInsuranceAnthropic from '../../../curriculum/seat_deals/foundation_models__insurance__anthropic.json';
 import seatFoundationmodelsInsuranceGoogle from '../../../curriculum/seat_deals/foundation_models__insurance__google.json';
@@ -222,6 +223,7 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/agentic_harness__insurance__agent_integration.json', data: playHarnessInsuranceIntegration },
   { file: 'scenarios/agentic_harness__consumer_brands__agent_integration.json', data: playHarnessConsumerIntegration },
   { file: 'scenarios/agentic_harness__healthcare__agent_integration.json', data: playHarnessHealthcareIntegration },
+  { file: 'scenarios/agentic_harness__software_tech__agent_integration.json', data: playHarnessSoftwareIntegration },
   { file: 'seat_deals/foundation_models__insurance__openai.json', data: seatFoundationmodelsInsuranceOpenai },
   { file: 'seat_deals/foundation_models__insurance__anthropic.json', data: seatFoundationmodelsInsuranceAnthropic },
   { file: 'seat_deals/foundation_models__insurance__google.json', data: seatFoundationmodelsInsuranceGoogle },

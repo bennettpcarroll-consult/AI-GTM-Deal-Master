@@ -4488,6 +4488,108 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "agentic_harness__software_tech__agent_integration": {
+      "1": {
+        "speaker": "Salesforce Platform Owner",
+        "line": "Half our CRM automations run as one integration user with admin rights, and the sales agent inherited that user last year. Registering the agent will not shrink what it can touch.",
+        "catch": "Registering the agent will not shrink what it can touch.",
+        "moves": {
+          "elite": "That matters more than registering. Which objects does the sales agent actually need, and can we move it off the admin user before the pilot?",
+          "weak": "Once the agent is registered, its access is governed, so admin rights stop mattering.",
+          "trap": "Barco runs its AI guardrails on our platform. Shall I send you their story?"
+        },
+        "replies": {
+          "elite": "Accounts, opportunities, renewals. Off the admin user first, then register it.",
+          "weak": "Registered with admin rights is still admin.",
+          "trap": "Their CRM is not our CRM."
+        },
+        "heard": {
+          "elite": "They asked what it needs.",
+          "weak": "Registered means safe. No.",
+          "trap": "Another company's guardrails."
+        },
+        "why": "Let the platform owner cut the agent's access before it is registered.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "feature_dump"
+        }
+      },
+      "2": {
+        "speaker": "Head of GRC",
+        "line": "Your pilot ran in a sandbox org, and production means real contracts and renewal prices. I have not seen who approves an agent that can change a price.",
+        "catch": "I have not seen who approves an agent that can change a price.",
+        "moves": {
+          "elite": "Fair. Which price changes should an agent never make alone, and who on your side signs a new agent's owner?",
+          "weak": "Price changes are covered by the platform's approval flows, so that is handled.",
+          "trap": "Could the sales agent go live with price edits on, and we add approvals next quarter?"
+        },
+        "replies": {
+          "elite": "Any discount past ten percent. Deal desk owns it. Write that in.",
+          "weak": "Handled where? Show me the approver.",
+          "trap": "Next quarter is after the SOX test."
+        },
+        "heard": {
+          "elite": "They let us name the approver.",
+          "weak": "Covered somewhere. No detail.",
+          "trap": "Live now, approve later. No."
+        },
+        "why": "Let governance name who approves agents that can change a price before production.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "work_around_veto"
+        }
+      },
+      "3": {
+        "speaker": "FP&A Director",
+        "line": "Quarter close pushed us up a subscription tier, and the next month fell back by a third. Nobody said one close week sets our tier for the year.",
+        "catch": "Nobody said one close week sets our tier for the year.",
+        "moves": {
+          "elite": "That should have been clear. Could we set the tier on an ordinary month and price the four close weeks on their own?",
+          "weak": "Close is when agents earn their keep, so the higher tier reflects value.",
+          "trap": "We can credit a month. Shall we lock the top tier so close never moves it again?"
+        },
+        "replies": {
+          "elite": "Ordinary month, close weeks priced apart. I can model that.",
+          "weak": "Value in one week is not a year of tier.",
+          "trap": "The top tier is paying for close every week."
+        },
+        "heard": {
+          "elite": "They priced close apart.",
+          "weak": "Close is value. Pay all year.",
+          "trap": "Credit, then upsell."
+        },
+        "why": "Fix how close weeks are priced before you defend the tier or sell a bigger one.",
+        "failures": {
+          "weak": "vanity_metric",
+          "trap": "discount_before_value"
+        }
+      },
+      "4": {
+        "speaker": "Chief Accounting Officer",
+        "line": "The audit committee liked the agent counts, and our external auditors closed two findings. If an agent posts a wrong journal entry, my signature is on the filing.",
+        "catch": "If an agent posts a wrong journal entry, my signature is on the filing.",
+        "moves": {
+          "elite": "That is the real exposure. Which entries should agents never post alone, and what review would your controllers want on the rest?",
+          "weak": "Agents only post through approved actions, so a wrong entry is very unlikely.",
+          "trap": "Wrong entries are rare in our experience. Could we design the review together at renewal?"
+        },
+        "replies": {
+          "elite": "Revenue and accruals go to a person. Controllers sample the rest weekly.",
+          "weak": "Unlikely is not a control my auditors accept.",
+          "trap": "Renewal is after the filing."
+        },
+        "heard": {
+          "elite": "They let finance decide what agents post.",
+          "weak": "Approved means right. It does not.",
+          "trap": "Rare, so wait."
+        },
+        "why": "Let the accounting owner decide which entries agents can post before the audit committee signs.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }
