@@ -3,6 +3,7 @@ import { allPaths } from '../../src/lib/paths';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS } from '../../src/lib/curriculum/schema';
 import { bots, playBot, playLearner } from './tell-bots';
+import { challengeHref, readChallenge } from '../../src/lib/challenge';
 import { carryFrom, chooseMove, currentBeat, postureFor, roomDone, setUpRoom, whoIsNext, type MoveKind } from '../../src/lib/deal-room';
 
 /**
@@ -229,5 +230,16 @@ describe('LU-19 every miss comes back (QA round 5)', () => {
       }
     }
     expect(missed).toBeGreaterThan(300);
+  });
+});
+
+describe('LU-20 challenge links (QA round 5)', () => {
+  it('opens only a path the app really plays, and carries nothing but the path, pillar and a first-time count', () => {
+    const path = paths.find((candidate) => candidate.seatId)!;
+    const href = challengeHref({ clusterId: path.clusterId, verticalId: path.verticalId, seatId: path.seatId!, tier: 2, firstTime: 3 });
+    expect(readChallenge(curriculum, href.split('?')[1]!)).toEqual({ clusterId: path.clusterId, verticalId: path.verticalId, seatId: path.seatId, tier: 2, firstTime: 3 });
+    expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=made_up&t=1`)).toBeNull();
+    expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=${path.seatId}&t=9`)).toBeNull();
+    expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=${path.seatId}&t=1&f=7`)).not.toHaveProperty('firstTime');
   });
 });

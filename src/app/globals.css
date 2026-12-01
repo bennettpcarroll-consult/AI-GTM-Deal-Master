@@ -137,3 +137,10 @@
   from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
   to { opacity: 1; transform: translateX(0); filter: blur(0); }
 }
+
+/* The deal memo prints alone, as one page (QA round 5, LU-10). */
+@media print {
+  body * { visibility: hidden; }
+  .print-memo, .print-memo * { visibility: visible; }
+  .print-memo { position: absolute; inset: 0 0 auto 0; box-shadow: none; border: 0; }
+}
