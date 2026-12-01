@@ -13,6 +13,7 @@ import { coachingGoal, splitSpeaker, type RevealBeat } from '@/lib/reveal';
 import { MOTION } from '@/lib/tokens';
 import { ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
 import { MarkStrip, RecordRail } from './reveal/record-panel';
+import { Presences } from './reveal/presences';
 import { buildExchanges } from '@/lib/record';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { useBeatScroll } from './reveal/use-beat-scroll';
@@ -407,7 +408,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         layout="stage"
         top={
           // Pinned, so meeting progress and the signals pill stay in view as the conversation grows.
-          <div data-room-header className="sticky top-0 z-30 -mx-5 -mt-4 bg-paper px-5 pt-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 lg:pt-2">
+          <div data-room-header className="sticky top-0 z-30 -mx-5 -mt-4 bg-paper px-5 pt-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
           <div className="flex h-tap items-center gap-3">
             {room.picks.length === 0 ? (
               <Link href="/path" aria-label="Leave the room" data-no-skip className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
@@ -424,7 +425,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             </div>
             <SignalTracker seats={seats} stage={stage} turns={view.sim.turns} bindings={view.sim.bindings} signals={isBoss ? [...SIGNAL_IDS] : view.sim.targetSignals} label={isBoss ? 'MEDDPICC' : 'Signals'} signalLabel={signalLabel} signalShort={(signal) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal)} named={!isBoss} />
           </div>
-          <SeatRow seats={table} active={stageTurn?.speaker === 'buyer' ? stageTurn.speakerRole : undefined} postureFor={(role) => postureFor(view, role)} />
+          <Presences
+            seats={table}
+            active={stageTurn?.speaker === 'buyer' ? stageTurn.speakerRole : reveal.plan?.added.replies[0]?.speakerRole}
+            youLit={reveal.beat === 'ready' && reveal.showOptions && !catching}
+            state={view}
+            spoken={spoken}
+          />
           <MarkStrip exchanges={history} />
           </div>
         }
@@ -741,20 +748,6 @@ const POSTURE_DOT: Record<Posture, string> = {
   gone: 'bg-leak-ink'
 };
 
-/** The buyer's posture in one word. It re-animates whenever it changes, so every move visibly lands. */
-function PostureChip({ posture: mood, buyer, compact = false }: { posture: Posture; buyer?: string; compact?: boolean }) {
-  const label = loadCurriculum().room.posture[mood];
-  return (
-    <span key={mood} className={`flex min-w-0 shrink animate-pop items-center gap-1 font-semibold text-ink ${compact ? 't-chip' : 't-small'}`}>
-      <span className={`h-2 w-2 shrink-0 rounded-full ${POSTURE_DOT[mood]}`} aria-hidden="true" />
-      <span className="truncate">
-        {!compact && buyer ? <span className="text-slate">{buyer.split(',')[0]} · </span> : null}
-        {label}
-      </span>
-    </span>
-  );
-}
-
 /**
  * "The quote docks" (QA round 5, LU-14): when the buyer says the words that verify a signal, the first few of them lift
  * out of the bubble and settle on that signal's pill in the header, about 300ms. One motion for every proof; none at
@@ -839,13 +832,6 @@ function stageAnchor(beat: RevealBeat): string | undefined {
   return undefined;
 }
 
-function initials(label: string): string {
-  const parts = label.split(/[\s,]+/).filter((word) => word && !/^(of|the|and)$/i.test(word));
-  if (parts.length === 0) return '';
-  if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();
-  return `${parts[0]![0] ?? ''}${parts[parts.length - 1]![0] ?? ''}`.toUpperCase();
-}
-
 function seatSpeaks(seat: { key: string; role: string }, speaker?: string): boolean {
   if (!speaker) return false;
   if (seat.key === speaker) return true;
@@ -860,40 +846,6 @@ function committeeSeats(scene: ArcScene | null, personas: { role: string }[], sp
     return { key: role, name: split.name, role: split.role };
   });
   return [...base, ...extra];
-}
-
-/** The committee, pinned with the header. The person speaking takes a quiet underline. */
-function SeatRow({
-  seats,
-  active,
-  postureFor: moodFor
-}: {
-  seats: { key: string; name: string; role: string }[];
-  active?: string;
-  postureFor: (role: string) => Posture;
-}) {
-  if (seats.length === 0) return null;
-  return (
-    <ul className="mt-2 flex gap-2 overflow-x-auto pb-3" aria-label="At the table">
-      {seats.map((seat) => {
-        const speaking = seatSpeaks(seat, active);
-        return (
-          <li key={seat.key} className={`flex min-w-16 flex-1 flex-col gap-1 border-b-2 pb-2 ${speaking ? 'border-ink' : 'border-transparent'}`}>
-            <span className="flex min-w-0 items-center gap-2">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-deep t-chip font-bold text-ink" aria-hidden="true">
-                {initials(seat.name)}
-              </span>
-              <span className="min-w-0">
-                <span className="block truncate t-small font-semibold text-ink">{seat.name}</span>
-                {seat.role ? <span className="block truncate t-chip text-slate">{seat.role}</span> : null}
-              </span>
-            </span>
-            <PostureChip posture={moodFor(seat.key)} compact />
-          </li>
-        );
-      })}
-    </ul>
-  );
 }
 
 function Debrief({
