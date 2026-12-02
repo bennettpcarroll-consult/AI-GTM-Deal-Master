@@ -1,91 +1,401 @@
 'use client';
 
-import { useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Circle,
+  Dumbbell,
+  Lock,
+  Share2,
+  Star,
+  X
+} from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { SellerDossierHero, type DisciplineAxis } from '@/components/skills/seller-dossier-hero';
-import { SkillMedallionGrid } from '@/components/skills/skill-medallion-grid';
+import { Glyph } from '@/components/glyph';
 import { Loading } from '@/components/ui';
 import { categoryStyle } from '@/lib/brand';
 import { briefFor } from '@/lib/brief';
-import { loadCurriculum, scenarioFor, seatDealFor } from '@/lib/curriculum/load';
+import { loadCurriculum } from '@/lib/curriculum/load';
+import type { Skill } from '@/lib/curriculum/schema';
 import { dayKey } from '@/lib/engagement';
 import { dueSharpen } from '@/lib/sharpen';
 import { masteryMap, whereTaught } from '@/lib/skills';
 import { tierUnlocked } from '@/lib/store';
+import { COLOR } from '@/lib/tokens';
 import { useAppState } from '@/lib/use-app-state';
+
+const RANKS = [
+  { id: 'builder', title: 'Discovery Builder', min: 0 },
+  { id: 'strategist', title: 'Deal Strategist', min: 8 },
+  { id: 'closer', title: 'Enterprise Closer', min: 16 },
+  { id: 'master', title: 'Deal Master', min: 22 }
+] as const;
+
+function rankFor(provenCount: number) {
+  let currentIdx = 0;
+  for (let i = 0; i < RANKS.length; i += 1) {
+    if (provenCount >= RANKS[i]!.min) currentIdx = i;
+  }
+  const current = RANKS[currentIdx]!;
+  const next = RANKS[currentIdx + 1];
+  const subtext = next
+    ? `${next.min - provenCount} more ${next.min - provenCount === 1 ? 'skill' : 'skills'} proven to reach ${next.title}`
+    : 'Top rank reached across all disciplines.';
+  const pct = Math.round(((currentIdx + (next ? (provenCount - current.min) / (next.min - current.min) : 1)) / RANKS.length) * 100);
+  return { currentIdx, current, subtext, pct: Math.min(100, Math.max(8, pct)) };
+}
 
 export default function SkillsPage() {
   const { state } = useAppState();
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [drawerFamilyId, setDrawerFamilyId] = useState<string | null>(null);
   const curriculum = loadCurriculum();
+
+  useEffect(() => {
+    if (!drawerFamilyId) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setDrawerFamilyId(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [drawerFamilyId]);
+
   if (!state) return <Loading />;
+
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
   const catStyle = categoryStyle(trajectory ? curriculum.clusters[trajectory.clusterId]?.stack_order : undefined);
   const mastery = masteryMap(curriculum, state, trajectory);
   const repsOpen = state.trajectories.some((candidate) => candidate.sessions.length > 0);
   const due = trajectory ? dueSharpen(state, trajectory.id, dayKey()).length : 0;
   const brief = trajectory ? briefFor(curriculum, trajectory, undefined, state.reviewer) : null;
-  const seatDeal = trajectory ? seatDealFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId) : undefined;
-  const pathDeal = trajectory ? scenarioFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId).deal : undefined;
-  const strongFor = (skillId: string) => seatDeal?.rep_overrides?.[skillId]?.strong ?? pathDeal?.rep_overrides?.[skillId]?.strong;
   const pathLabel = trajectory
     ? `${brief?.seat.name ?? curriculum.clusters[trajectory.clusterId]?.display_name ?? ''} × ${curriculum.verticals[trajectory.verticalId]?.display_name ?? ''}`
     : 'Skills';
 
-  const counts = {
-    certified: Object.values(mastery).filter((v) => v === 4).length,
-    proven: Object.values(mastery).filter((v) => v === 3).length,
-    practiced: Object.values(mastery).filter((v) => v === 2).length
+  const totalSkills = curriculum.skills.length;
+  const provenCount = curriculum.skills.filter((s) => (mastery[s.id] ?? 1) >= 3).length;
+  const rank = rankFor(provenCount);
+
+  const isUnlocked = (skill: Skill) => {
+    const level = mastery[skill.id] ?? 1;
+    const places = whereTaught(curriculum, skill.id, trajectory);
+    return (
+      level > 1 ||
+      state.reviewer ||
+      (trajectory ? places.some(({ tier }) => tierUnlocked(trajectory, tier, state.reviewer)) : false)
+    );
   };
 
-  const axes: DisciplineAxis[] = curriculum.families.map((family) => ({
-    id: family.id,
-    label: family.display_name.replace(' Selling', '').replace('Sales ', ''),
-    done: family.skills.filter((skill) => (mastery[skill.id] ?? 1) >= 3).length,
-    total: family.skills.length
-  }));
-
-  // Smart Default: first pillar that has at least one unlocked, un-proven skill
-  const defaultCategory =
-    curriculum.families.find((family) =>
-      family.skills.some((skill) => {
-        if ((mastery[skill.id] ?? 1) >= 3) return false;
-        const places = whereTaught(curriculum, skill.id, trajectory);
-        return (
-          state.reviewer ||
-          (trajectory ? places.some(({ tier }) => tierUnlocked(trajectory, tier, state.reviewer)) : false)
-        );
-      })
-    )?.id ?? curriculum.families[0]!.id;
-
-  const activeCategoryId = selectedCategory ?? defaultCategory;
+  const drawerFamily = drawerFamilyId
+    ? curriculum.families.find((f) => f.id === drawerFamilyId) ?? null
+    : null;
 
   return (
     <AppShell state={state} trajectory={trajectory}>
-      <div className="flex flex-col gap-6">
-        <SellerDossierHero
-          pathLabel={pathLabel}
-          axes={axes}
-          counts={counts}
-          accent={catStyle.ink}
-          repsOpen={repsOpen}
-          due={due}
-          brief={brief ? { seatName: brief.seat.name, unlocked: brief.unlocked, total: brief.sections.length } : null}
-          activeCategoryId={activeCategoryId}
-          onSelectCategory={setSelectedCategory}
-        />
+      <div className="flex flex-col gap-5">
+        {/* 1. Canvas Header */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="t-title">Skills</h1>
+            <span className="rounded-full border border-hairline bg-paper px-3 py-1 t-chip font-semibold text-slate">
+              {pathLabel}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
+          >
+            <Share2 className="h-4 w-4 text-slate" aria-hidden="true" />
+            Export card
+          </button>
+        </div>
 
-        <SkillMedallionGrid
-          curriculum={curriculum}
-          state={state}
-          trajectory={trajectory}
-          mastery={mastery}
-          accent={catStyle.ink}
-          strongFor={strongFor}
-          activeCategoryId={activeCategoryId}
-          onSelectCategory={setSelectedCategory}
-        />
+        {/* 2. Card 1: Rank & Momentum Hero */}
+        <section
+          aria-label="Rank and momentum"
+          className="print-memo rounded-card border border-hairline bg-paper p-6 shadow-sm"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="t-label">Current rank</p>
+              <p className="mt-1 t-display text-ink">{rank.current.title}</p>
+              <p className="mt-1 t-small text-slate">{rank.subtext}</p>
+            </div>
+            <div className="text-right">
+              <p className="tabular-nums">
+                <span className="t-stat text-ink">{provenCount}</span>
+                <span className="t-item text-slate"> / {totalSkills}</span>
+              </p>
+              <p className="t-chip text-slate">Skills proven</p>
+            </div>
+          </div>
+
+          <div className="mt-6 border-t border-hairline pt-5">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-deep">
+              <div
+                className="h-full rounded-full bg-profit transition-all duration-rise"
+                style={{ width: `${rank.pct}%` }}
+              />
+            </div>
+            <ol className="mt-3 grid grid-cols-4 gap-2">
+              {RANKS.map((step, idx) => {
+                const done = idx < rank.currentIdx;
+                const active = idx === rank.currentIdx;
+                return (
+                  <li key={step.id} className="flex items-center gap-1.5">
+                    {done && <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={2.5} aria-hidden="true" />}
+                    <span
+                      className={`t-chip ${
+                        active ? 'font-bold text-ink' : done ? 'font-semibold text-profit-ink' : 'text-slate'
+                      }`}
+                    >
+                      {step.title}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+
+        {/* 3. Card 2: 4-Pillar Mastery Overview */}
+        <section
+          aria-label="Pillar mastery"
+          className="overflow-hidden rounded-card border border-hairline bg-paper divide-y divide-hairline shadow-sm"
+        >
+          {curriculum.families.map((family) => {
+            const done = family.skills.filter((s) => (mastery[s.id] ?? 1) >= 3).length;
+            const total = family.skills.length;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            const nextOpen = family.skills.find((s) => isUnlocked(s) && (mastery[s.id] ?? 1) < 3);
+            const firstLocked = family.skills.find((s) => !isUnlocked(s));
+            const cue = nextOpen
+              ? `${total - done} left · ${nextOpen.label}`
+              : firstLocked
+                ? 'Unlocks in later pillars'
+                : 'Complete';
+
+            return (
+              <button
+                key={family.id}
+                type="button"
+                onClick={() => setDrawerFamilyId(family.id)}
+                className="group flex w-full items-center gap-4 px-6 py-4 text-left transition hover:bg-deep/60"
+              >
+                <span className="flex w-48 shrink-0 items-center gap-3">
+                  <span style={{ color: catStyle.ink }}>
+                    <Glyph name={family.glyph} className="h-4 w-4" />
+                  </span>
+                  <span className="t-small font-semibold text-ink">{family.display_name}</span>
+                </span>
+
+                <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-deep">
+                  <span
+                    className={`block h-full rounded-full transition-all duration-rise ${
+                      pct >= 75 ? 'bg-profit' : 'bg-ink'
+                    }`}
+                    style={{ width: `${pct}%` }}
+                  />
+                </span>
+
+                <span className="flex w-52 shrink-0 items-center justify-end gap-3 text-right">
+                  <span className="hidden truncate t-chip text-slate sm:inline" data-allow-truncate>
+                    {cue}
+                  </span>
+                  <span className="t-small font-semibold tabular-nums text-ink">
+                    {done}/{total}
+                  </span>
+                  <ChevronRight className="h-4 w-4 text-slate transition group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </button>
+            );
+          })}
+        </section>
+
+        {/* 5. Compact Utility Strip */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {repsOpen ? (
+            <Link
+              href="/reps"
+              className="flex items-center justify-between gap-3 rounded-panel border border-hairline bg-paper px-5 py-4 transition hover:border-rule-strong"
+            >
+              <span className="flex items-center gap-3">
+                <Dumbbell className="h-4 w-4 shrink-0" style={{ color: catStyle.ink }} aria-hidden="true" />
+                <span className="t-small font-semibold text-ink">Daily reps</span>
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="t-chip font-semibold tabular-nums text-slate">
+                  {due > 0 ? `${due} to sharpen` : '5 reps · 1 min'}
+                </span>
+                <ChevronRight className="h-4 w-4 text-slate" aria-hidden="true" />
+              </span>
+            </Link>
+          ) : (
+            <div className="flex items-center justify-between gap-3 rounded-panel border border-hairline bg-paper/60 px-5 py-4 text-slate" aria-disabled="true">
+              <span className="flex items-center gap-3">
+                <Dumbbell className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="t-small font-semibold">Daily reps</span>
+              </span>
+              <Lock className="h-4 w-4" aria-hidden="true" />
+            </div>
+          )}
+
+          {brief && (
+            <Link
+              href="/brief"
+              className="flex items-center justify-between gap-3 rounded-panel border border-hairline bg-paper px-5 py-4 transition hover:border-rule-strong"
+            >
+              <span className="flex items-center gap-3">
+                <BookOpen className="h-4 w-4 shrink-0 text-profit-ink" aria-hidden="true" />
+                <span className="t-small font-semibold text-ink">{brief.seat.name} brief</span>
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="t-chip font-semibold tabular-nums text-slate">
+                  {brief.unlocked}/{brief.sections.length} unlocked
+                </span>
+                <ChevronRight className="h-4 w-4 text-slate" aria-hidden="true" />
+              </span>
+            </Link>
+          )}
+        </div>
       </div>
+
+      {/* 4. On-Demand Slide-Over Drawer */}
+      {drawerFamily && (
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-ink/30"
+          role="dialog"
+          aria-modal="true"
+          aria-label={drawerFamily.display_name}
+          onClick={() => setDrawerFamilyId(null)}
+        >
+          <div
+            className="flex h-full w-full max-w-column flex-col gap-5 overflow-y-auto border-l border-hairline bg-paper p-6 shadow-float"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-hairline pb-4">
+              <div className="flex items-center gap-2">
+                <span style={{ color: catStyle.ink }}>
+                  <Glyph name={drawerFamily.glyph} className="h-5 w-5" />
+                </span>
+                <h2 className="t-heading text-ink">{drawerFamily.display_name}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDrawerFamilyId(null)}
+                aria-label="Close pillar detail"
+                className="grid h-10 w-10 place-items-center rounded-full text-slate hover:bg-deep"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            {(() => {
+              const openSkills = drawerFamily.skills.filter((s) => isUnlocked(s) && (mastery[s.id] ?? 1) < 3);
+              const provenSkills = drawerFamily.skills.filter((s) => (mastery[s.id] ?? 1) >= 3);
+              const lockedSkills = drawerFamily.skills.filter((s) => !isUnlocked(s));
+              return (
+                <>
+                  {openSkills.length > 0 && (
+                    <div className="flex flex-col gap-2">
+                      <p className="t-label">Up next</p>
+                      <ul className="flex flex-col gap-2">
+                        {openSkills.map((skill) => {
+                          const firstUnlocked = whereTaught(curriculum, skill.id, trajectory).find(
+                            ({ tier }) => trajectory && tierUnlocked(trajectory, tier, state.reviewer)
+                          );
+                          return (
+                            <li
+                              key={skill.id}
+                              className="flex items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-3"
+                            >
+                              <span className="flex items-center gap-2">
+                                <Circle className="h-4 w-4 shrink-0 text-slate" strokeWidth={2} aria-hidden="true" />
+                                <span className="t-small font-semibold text-ink">{skill.label}</span>
+                              </span>
+                              {firstUnlocked && (
+                                <Link
+                                  href={`/room/${firstUnlocked.tier}/drill-${firstUnlocked.drillIndex + 1}`}
+                                  className="inline-flex shrink-0 items-center gap-1 t-chip font-semibold hover:underline"
+                                  style={{ color: catStyle.ink }}
+                                >
+                                  Practice <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                </Link>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  )}
+
+                  {provenSkills.length > 0 && (
+                    <div className="flex flex-col gap-2">
+                      <p className="t-label">Proven</p>
+                      <ul className="flex flex-col gap-2">
+                        {provenSkills.map((skill) => {
+                          const certified = (mastery[skill.id] ?? 1) === 4;
+                          return (
+                            <li
+                              key={skill.id}
+                              style={
+                                certified
+                                  ? { background: COLOR.crestInk, borderColor: COLOR.crestInk }
+                                  : { background: COLOR.provenPaper }
+                              }
+                              className={`flex items-center gap-2 rounded-tile border px-3 py-2 ${
+                                certified ? 'text-white' : 'border-profit/40 text-ink'
+                              }`}
+                            >
+                              {certified ? (
+                                <Star className="h-4 w-4 shrink-0" style={{ color: COLOR.crestGold }} fill={COLOR.crestGold} />
+                              ) : (
+                                <Check className="h-4 w-4 shrink-0 text-profit-ink" strokeWidth={2.5} />
+                              )}
+                              <span className="flex-1 t-small font-semibold">{skill.label}</span>
+                              <span className={`t-chip ${certified ? 'text-white/80' : 'text-profit-ink'}`}>
+                                {certified ? 'Certified' : 'Proven'}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  )}
+
+                  {lockedSkills.length > 0 && (
+                    <details className="group border-t border-hairline pt-3">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 t-chip text-slate hover:text-ink [&::-webkit-details-marker]:hidden">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                          {lockedSkills.length} locked {lockedSkills.length === 1 ? 'skill' : 'skills'} · Unlocks in later pillars
+                        </span>
+                        <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden="true" />
+                      </summary>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {lockedSkills.map((skill) => (
+                          <li
+                            key={skill.id}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-rule-strong bg-deep/60 px-3 py-1 t-chip text-slate"
+                          >
+                            <Lock className="h-3 w-3" aria-hidden="true" />
+                            {skill.label}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
     </AppShell>
   );
 }
