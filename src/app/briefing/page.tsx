@@ -61,7 +61,6 @@ export default function BriefingPage() {
             value={card + 1}
             max={progressMax}
             label="Briefing progress"
-            caption={`Card ${card + 1} of ${cards.length}`}
             right={<span className="t-small hidden text-slate sm:inline">Market briefing</span>}
           />
         }
@@ -87,7 +86,7 @@ export default function BriefingPage() {
               curriculum={curriculum}
               cluster={cluster}
               index={card}
-              eyebrow={`Market briefing · ${card + 1} of ${cards.length}`}
+              eyebrow="Market briefing"
               proof={briefingSignals(loadFieldSignals().signals, cluster.id, trajectory.verticalId, seatVendor(cluster.id, trajectory.seatId))}
             />
           </div>
