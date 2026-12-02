@@ -54,7 +54,13 @@ export function TableStrip({
           const pulsed = !preview && Boolean(pulsedSpeaker && mood === 'leaning_in' && matchesSpeaker(seat, pulsedSpeaker));
           const portraitPosture = guarded ? 'guarded' : mood === 'leaning_in' && !preview ? 'leaning_in' : 'open';
 
-          const ring = guarded ? 'ring-2 ring-leak' : lit ? 'ring-2 ring-ink' : 'ring-1 ring-rule-strong';
+          const ring = guarded
+            ? 'ring-2 ring-leak'
+            : mood === 'leaning_in' && !preview
+              ? 'ring-2 ring-profit'
+              : lit
+                ? 'ring-2 ring-ink'
+                : 'ring-1 ring-rule-strong';
           const postureTone = guarded
             ? 'text-leak-ink'
             : pulsed
