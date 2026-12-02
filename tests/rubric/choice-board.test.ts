@@ -41,4 +41,10 @@ describe('onboarding choice board', () => {
     expect(topBlock).not.toContain('<button');
     expect(bodyBeforeBoard).not.toContain('<button');
   });
+
+  it('keeps Step 1 focused on categories only and defers company names to Step 2 (U8)', () => {
+    const step1 = start.slice(start.indexOf('aria-label="AI categories"'), start.indexOf('aria-label="Companies"'));
+    expect(step1).not.toContain('layerSeats.map');
+    expect(step1).toContain('{layerSeats.length} companies');
+  });
 });

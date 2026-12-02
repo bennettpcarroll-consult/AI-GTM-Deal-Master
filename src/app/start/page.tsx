@@ -162,20 +162,9 @@ export default function StartPage() {
                       </IconTile>
                       <Tick pressed={pressed} />
                     </span>
-                    <span className="flex w-full min-w-0 flex-1 flex-col gap-3">
+                    <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
                       <span className="t-heading text-ink">{item.display_name}</span>
-                      <span className="flex flex-wrap gap-1.5">
-                        {layerSeats.map((player) => (
-                          <span
-                            key={player.id}
-                            className={`rounded-full px-3 py-1 t-chip font-semibold ${
-                              pressed ? 'bg-paper text-ink' : 'bg-deep text-charcoal'
-                            }`}
-                          >
-                            {player.name}
-                          </span>
-                        ))}
-                      </span>
+                      <span className="t-small">{layerSeats.length} companies</span>
                     </span>
                   </button>
                 );
