@@ -62,7 +62,6 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = 
       {index === 2 && (
         <>
           <div className="rounded-card p-6" style={{ background: style.tint }}>
-            <Coins className="mb-4 h-8 w-8" style={{ color: style.ink }} strokeWidth={1.75} aria-hidden="true" />
             <p className="t-heading">{card.body}</p>
           </div>
           {proof.length > 0 && <InTheField signals={proof} />}
