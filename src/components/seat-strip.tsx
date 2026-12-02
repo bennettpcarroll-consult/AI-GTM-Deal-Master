@@ -40,15 +40,24 @@ export function SeatStrip({ curriculum, state, trajectory, update }: { curriculu
   }
 
   return (
-    <Link href="/brief" className="card flex items-center gap-3 p-4 transition hover:border-rule-strong" aria-label={`${brief.seat.name} brief, ${brief.unlocked} of ${brief.sections.length} sections`}>
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="t-label">You sell for {brief.seat.name}</span>
-        <span className="t-body font-semibold text-charcoal">{brief.seat.value}</span>
-      </span>
-      <span className={`t-chip shrink-0 rounded-full px-3 py-1 tabular-nums ${brief.complete ? 'bg-profit text-white' : 'bg-deep text-ink'}`}>
-        Brief {brief.unlocked}/{brief.sections.length}
-      </span>
-      <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
+    <Link
+      href="/brief"
+      className="card flex flex-col gap-2 p-4 transition hover:border-rule-strong"
+      aria-label={`${brief.seat.name} brief, ${brief.unlocked} of ${brief.sections.length} sections`}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="t-label">You sell for</span>
+        <span className="inline-flex shrink-0 items-center gap-1.5">
+          <span className={`t-chip rounded-full px-3 py-0.5 tabular-nums ${brief.complete ? 'bg-profit text-white' : 'bg-deep text-ink'}`}>
+            Brief {brief.unlocked}/{brief.sections.length}
+          </span>
+          <ChevronRight className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
+        </span>
+      </div>
+      <div className="flex flex-col gap-1">
+        <span className="t-body font-semibold text-ink">{brief.seat.name}</span>
+        <span className="t-small leading-relaxed text-slate">{brief.seat.value}</span>
+      </div>
     </Link>
   );
 }
