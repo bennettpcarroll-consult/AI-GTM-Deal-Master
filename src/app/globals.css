@@ -99,7 +99,7 @@
   }
   @media (min-width: 1024px) {
     .choice-board { gap: 1.25rem; }
-    .choice-board .choice { @apply p-6; min-height: 11.5rem; }
+    .choice-board .choice { @apply p-6; min-height: 9.5rem; }
     .choice-board[data-count='6'],
     .choice-board[data-count='5'],
     .choice-board[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
