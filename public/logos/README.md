@@ -4,13 +4,13 @@ Usable logo assets for every company that appears in the Deal Master user journe
 
 ## How the journey uses these
 
-On `/start/` step 2, each company is a row with an `IconTile` beside the name. In the source that tile is:
+On `/start/` step 2, each company is a row with the mark beside the name. The mark sits directly on the card's paper:
 
-- size `md`: **48×48px** (`h-12 w-12`)
-- corner radius **16px** (`rounded-panel`)
-- a soft layer tint behind a glyph (today: `player.name.slice(0, 1)`)
+- size **48×48px** (`h-12 w-12`), `object-contain`
+- no tile, fill, radius or border
+- a missing or broken file falls back to the company's initial on a neutral `bg-deep` tile
 
-Drop the square icon into that tile. The PNGs in this pack already include **~10% even padding**, so they can be placed at 48×48 (`object-contain`) without crowding the rounded corners.
+The PNGs in this pack already include **~10% even padding**, so they read at 48×48 without a surrounding tile.
 
 Company slugs are kebab-case forms of the app’s seat ids in `curriculum/competition.json` (`aws`, `azure`, `google-cloud`, `mulesoft`, …). `logos.ts` is keyed by the display name the app shows (`"Microsoft Azure"`, `"MuleSoft Agent Fabric"`, `"Factory AI"`, …) and also lists `appId`.
 
@@ -22,18 +22,7 @@ const logo = logos[player.name]; // or look up by logosById[player.id]
 // or the SVG: logo.iconSvg
 ```
 
-Suggested CSS for the existing tile:
-
-```css
-.company-logo {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  border-radius: 16px;
-}
-```
-
-The tinted `IconTile` background can stay. Prefer the transparent PNG/SVG icon, not a mark that already sits on a black or white square, unless you are using the `*-official-square.svg` variants (Harvey, Factory).
+Prefer the transparent PNG/SVG icon, not a mark that already sits on a black or white square, unless you are using the `*-official-square.svg` variants (Harvey, Factory).
 
 ## What’s in the pack
 
@@ -51,7 +40,7 @@ The tinted `IconTile` background can stay. Prefer the transparent PNG/SVG icon, 
 
 ## Fallback
 
-If a file is missing at runtime, keep the current generic `IconTile` with the company’s initial. Do not generate or approximate a mark. Companies flagged in the manifest (raster-only, no wordmark, Wikipedia host, etc.) should be swapped if a first-party SVG later becomes available.
+If a file is missing at runtime, show the company's initial on a neutral `bg-deep` tile. Do not generate or approximate a mark, and do not put a layer tint behind it. Companies flagged in the manifest (raster-only, no wordmark, Wikipedia host, etc.) should be swapped if a first-party SVG later becomes available.
 
 ## Colour and dark backgrounds
 
@@ -65,6 +54,6 @@ This pack does not grant a licence to use the marks. Do not modify the artwork, 
 
 ## App sizing recap
 
-- Journey company row icon: **48×48px**, **16px** corner radius.
+- Journey company row icon: **48×48px** on paper, no corner radius. The fallback initial uses a `rounded-panel` deep tile.
 - Prefer `png/<slug>-128.png` (or the SVG) in that slot.
 - Wordmarks are for headers, briefs and marketing, not the 48px slot.

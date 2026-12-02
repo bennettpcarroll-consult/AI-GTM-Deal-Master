@@ -1,7 +1,7 @@
 /**
  * Deal Master company logos. Keyed by the display name used in the journey (`player.name`)
  * and by curriculum seat id (`player.id`) via `logosById`.
- * Paths are relative to `public/logos`. The journey tile is 48x48 (`IconTile` size md).
+ * Paths are relative to `public/logos`. The onboarding mark is 48×48 on paper, with no tile.
  * Marks are trademarks of their owners, included for nominative use. See `public/logos/README.md`.
  */
 
@@ -385,7 +385,7 @@ export function tileUsesPng(logo: CompanyLogo): boolean {
 }
 
 /**
- * The file for the 48px tile. SVG when the icon file is a symbol. PNG when it is
+ * The file for the 48px mark. SVG when the icon file is a symbol. PNG when it is
  * missing or a wide lockup. On a dark surface, the on-dark file when the pack has one.
  * A mark with no dark variant stays as published. Do not recolour it.
  */
@@ -404,8 +404,8 @@ export function companyInitial(name: string): string {
 }
 
 /**
- * True when a tile fill is dark enough that a black mark would disappear.
- * The journey's layer tints are light pastels, so they stay on the primary mark.
+ * True when a surface is dark enough that a black mark would disappear.
+ * Onboarding sits on paper, so the journey uses the primary mark.
  */
 export function isDarkSurface(color: string): boolean {
   const match = /^#([0-9a-f]{6})$/i.exec(color.trim());
