@@ -15,7 +15,7 @@ import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thi
 import { DealSheet } from './reveal/deal-sheet';
 import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
-import { RampSliderBeat } from './reveal/tactile-beats';
+import { ProofPinDropBeat, RampSliderBeat, StanceTargetBeat } from './reveal/tactile-beats';
 import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
@@ -638,6 +638,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
                 {beat && !catching && beat.skillId === 'C4' ? (
                   <RampSliderBeat beat={beat} onCommit={(index) => commit(index)} />
+                ) : beat && !catching && (beat.skillId === 'C3' || beat.skillId === 'C5') ? (
+                  <ProofPinDropBeat beat={beat} onCommit={(index) => commit(index)} />
+                ) : beat && !catching && beat.skillId === 'E3' && table.length > 0 ? (
+                  <StanceTargetBeat beat={beat} seats={table} onCommit={(index) => commit(index)} />
                 ) : beat && !catching && (
                   <div
                     ref={movesRef}

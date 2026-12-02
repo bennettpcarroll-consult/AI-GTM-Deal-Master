@@ -1,13 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRight, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, Pin, SlidersHorizontal, Target } from 'lucide-react';
 import type { Beat } from '@/lib/deal-room';
+import { firstNameForRole } from '@/lib/role-archetypes';
+import type { TableSeat } from './deal-sheet';
 
 /**
- * Wave 2 Tactile Deal-Table Mechanic: Live Term-Sheet & Ramp Slider.
- * Replaces static text MCQ on Ramp & Commit beats with an interactive Year-1 Commit %
- * slider + On-Demand Burst toggle, mapping the chosen structure to the beat's moves.
+ * Wave 2 Tactile Deal-Table Mechanic 1: Live Term-Sheet & Ramp Slider (C4).
  */
 export function RampSliderBeat({
   beat,
@@ -23,7 +23,6 @@ export function RampSliderBeat({
   const unitCost = burst && commitPct <= 75 ? 'Protected' : 'Exposed';
 
   const handleCommit = () => {
-    // Map the chosen term structure to the matching move kind (elite = balanced ramp + burst, weak = middle, trap = rigid 100%)
     const targetKind =
       commitPct <= 75 && burst ? 'elite' : commitPct >= 85 && !burst ? 'trap' : 'weak';
     const idx = beat.moves.findIndex((m) => m.kind === targetKind);
@@ -84,6 +83,123 @@ export function RampSliderBeat({
         >
           Propose terms <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Wave 2 Tactile Deal-Table Mechanic 2: Proof Pin-Drop (C3 / C5).
+ * Tap a proof chip to pin it onto the buyer's blocker.
+ */
+export function ProofPinDropBeat({
+  beat,
+  onCommit
+}: {
+  beat: Beat;
+  onCommit: (moveIndex: number) => void;
+}) {
+  return (
+    <div
+      data-anchor="options"
+      className="flex w-full flex-col gap-3 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-2 t-label">
+          <Pin className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
+          Drop proof on the table
+        </span>
+        <span className="t-chip text-slate">Keys 1–{beat.moves.length}</span>
+      </div>
+      <div className="grid grid-cols-1 gap-2">
+        {beat.moves.map((move, index) => (
+          <button
+            key={move.text}
+            type="button"
+            onClick={() => onCommit(index)}
+            className="choice flex items-center gap-3 text-left"
+          >
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-sm border border-hairline bg-deep t-chip font-semibold text-slate">
+              {index + 1}
+            </span>
+            <span className="t-body text-ink">{move.text}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Wave 2 Tactile Deal-Table Mechanic 3: Two-Step Stance + Target Pivot (M7 / E3).
+ * Pick who you address on the table, then pick your stance.
+ */
+export function StanceTargetBeat({
+  beat,
+  seats,
+  onCommit
+}: {
+  beat: Beat;
+  seats: TableSeat[];
+  onCommit: (moveIndex: number) => void;
+}) {
+  const [targetKey, setTargetKey] = useState<string>(seats[0]?.key ?? '');
+  const stances = [
+    { id: 'quantify', label: 'Quantify', kind: 'elite' as const },
+    { id: 'derisk', label: 'De-risk', kind: 'weak' as const },
+    { id: 'challenge', label: 'Challenge', kind: 'trap' as const }
+  ];
+
+  const handleStance = (kind: 'elite' | 'weak' | 'trap') => {
+    const idx = beat.moves.findIndex((m) => m.kind === kind);
+    onCommit(idx >= 0 ? idx : 0);
+  };
+
+  return (
+    <div
+      data-anchor="options"
+      className="flex w-full flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-2 t-label">
+          <Target className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
+          1. Address stakeholder
+        </span>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {seats.slice(0, 4).map((seat) => {
+          const active = targetKey === seat.key;
+          return (
+            <button
+              key={seat.key}
+              type="button"
+              onClick={() => setTargetKey(seat.key)}
+              className={`rounded-full border px-3 py-1.5 t-chip font-semibold transition ${
+                active
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'
+              }`}
+            >
+              {firstNameForRole('default', seat.role)} · {seat.name}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="border-t border-hairline pt-3">
+        <p className="mb-2 t-label">2. Choose stance</p>
+        <div className="grid grid-cols-3 gap-2">
+          {stances.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => handleStance(s.kind)}
+              className="rounded-tile border border-hairline bg-paper px-3 py-2 t-small font-semibold text-ink transition hover:border-ink hover:bg-deep"
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
