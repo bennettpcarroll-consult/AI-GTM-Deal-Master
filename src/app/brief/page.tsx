@@ -37,29 +37,33 @@ export default function BriefPage() {
 
   return (
     <AppShell state={state} trajectory={trajectory}>
-      <div className="flex items-baseline justify-between gap-3">
-        <h1 className="t-title">{brief.seat.name} brief</h1>
-        <span className={`t-chip shrink-0 rounded-full px-3 py-1 tabular-nums ${brief.complete ? 'bg-profit text-white' : 'bg-deep text-ink'}`}>
-          {brief.unlocked}/{brief.sections.length}
-        </span>
-      </div>
-      {brief.complete ? (
-        <p className="mt-3 flex items-center gap-2 t-item text-profit-ink">
-          <Award className="h-5 w-5" aria-hidden="true" /> Interview ready
-        </p>
-      ) : (
-        brief.unlocked === brief.sections.length && (
-          <Link href="/review" className="mt-3 flex items-center gap-2 t-item text-ink underline underline-offset-2">
-            <Award className="h-5 w-5" aria-hidden="true" /> Pass the final review to finish
-          </Link>
-        )
-      )}
-      <div className="mt-5 flex flex-col gap-3">
-        {brief.sections.map((section) => (
-          <Section key={section.id} section={section} won={section.unlockTier > 0 ? pillarQuote(trajectory, section.unlockTier) : undefined}>
-            <Body id={section.id} brief={brief} />
-          </Section>
-        ))}
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3 rounded-card bg-paper lg:border lg:border-hairline lg:p-6 lg:shadow-sm">
+          <div className="flex items-baseline justify-between gap-3">
+            <h1 className="t-title">{brief.seat.name} brief</h1>
+            <span className={`t-chip shrink-0 rounded-full px-3 py-1 tabular-nums ${brief.complete ? 'bg-profit text-white' : 'bg-deep text-ink'}`}>
+              {brief.unlocked}/{brief.sections.length}
+            </span>
+          </div>
+          {brief.complete ? (
+            <p className="flex items-center gap-2 t-item text-profit-ink">
+              <Award className="h-5 w-5" aria-hidden="true" /> Interview ready
+            </p>
+          ) : (
+            brief.unlocked === brief.sections.length && (
+              <Link href="/review" className="flex items-center gap-2 t-item text-ink underline underline-offset-2">
+                <Award className="h-5 w-5" aria-hidden="true" /> Pass the final review to finish
+              </Link>
+            )
+          )}
+        </div>
+        <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+          {brief.sections.map((section) => (
+            <Section key={section.id} section={section} won={section.unlockTier > 0 ? pillarQuote(trajectory, section.unlockTier) : undefined}>
+              <Body id={section.id} brief={brief} />
+            </Section>
+          ))}
+        </div>
       </div>
     </AppShell>
   );

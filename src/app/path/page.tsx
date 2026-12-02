@@ -75,6 +75,9 @@ export default function PathPage() {
   }
 
   const allNodes = pathFor(curriculum, state, trajectory);
+  const scenario = curriculum.scenarios[`${trajectory.clusterId}__${trajectory.verticalId}`];
+  const cluster = curriculum.clusters[trajectory.clusterId];
+  const vertical = curriculum.verticals[trajectory.verticalId];
   // Before the beat plays, the finished step still looks open and the next step still looks locked.
   const held = Boolean(beat) && !revealed;
   const staged = (node: PathNode): PathNode =>
@@ -85,120 +88,146 @@ export default function PathPage() {
     <AppShell state={state} trajectory={trajectory}>
       {/* The path opens straight on the pillars: no daily goal, no optional side quests. Daily reps live on Skills. */}
       {state.reviewer && (
-        <p className="t-small -mt-1 mb-4 flex items-center justify-between gap-3 rounded-full bg-deep px-4 py-2 font-semibold text-ink">
+        <p className="t-small -mt-1 mb-4 flex items-center justify-between gap-3 rounded-full bg-deep px-4 py-2 font-semibold text-ink lg:bg-paper lg:border lg:border-hairline">
           Reviewer mode · all pillars open
           <button type="button" className="underline underline-offset-2" onClick={() => update((current) => setReviewer(current, false))}>
             Exit
           </button>
         </p>
       )}
-      <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />
-      {allNodes.map(({ tier, pillar, nodes }, pillarIndex) => {
-        const rubric = curriculum.rubrics[tier];
-        const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
-        const passedSteps = nodes.filter((node) => node.state === 'done').length;
-        const complete = passedSteps === nodes.length;
-        const pillarCurrent = nodes.find((node) => node.state === 'current');
-        const stage = pillar?.stage ?? rubric.transition_banner.title;
-        const trail = (
-          <ol className="mt-8 flex flex-col items-center gap-6">
-            {nodes.map((node, index) => (
-              <li
-                key={node.key}
-                className="flex flex-col items-center gap-3"
-                style={{ transform: `translateX(${OFFSETS[index] ?? '0px'})` }}
-              >
-                <PathButton node={staged(node)} fresh={fresh} beat={beat?.node.key === node.key && beat.tier === tier ? 'done' : node.state === 'current' && beat ? 'next' : undefined} />
-                {/* The label is part of the target too: a tap on the name opens the step, like a tap on the node. */}
-                {staged(node).state === 'locked' ? (
-                  <span className="max-w-label text-balance text-center t-body font-semibold leading-snug text-slate">{node.title}</span>
-                ) : (
-                  <Link
-                    href={node.href}
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    className={`max-w-label text-balance text-center t-body leading-snug ${staged(node).state === 'current' ? 'font-bold text-ink' : 'font-semibold text-charcoal'}`}
+      <div className="path-grid">
+        <div className="flex min-w-0 flex-col gap-4">
+          <div className="xl:hidden">
+            <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />
+          </div>
+          {allNodes.map(({ tier, pillar, nodes }) => {
+            const rubric = curriculum.rubrics[tier];
+            const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
+            const passedSteps = nodes.filter((node) => node.state === 'done').length;
+            const complete = passedSteps === nodes.length;
+            const stage = pillar?.stage ?? rubric.transition_banner.title;
+            const trail = (
+              <ol className="mt-8 flex flex-col items-center gap-6 pb-2">
+                {nodes.map((node, index) => (
+                  <li
+                    key={node.key}
+                    className="flex flex-col items-center gap-3"
+                    style={{ transform: `translateX(${OFFSETS[index] ?? '0px'})` }}
                   >
-                    {node.title}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ol>
-        );
+                    <PathButton node={staged(node)} fresh={fresh} beat={beat?.node.key === node.key && beat.tier === tier ? 'done' : node.state === 'current' && beat ? 'next' : undefined} />
+                    {/* The label is part of the target too: a tap on the name opens the step, like a tap on the node. */}
+                    {staged(node).state === 'locked' ? (
+                      <span className="max-w-label text-balance text-center t-body font-semibold leading-snug text-slate">{node.title}</span>
+                    ) : (
+                      <Link
+                        href={node.href}
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        className={`max-w-label text-balance text-center t-body leading-snug ${staged(node).state === 'current' ? 'font-bold text-ink' : 'font-semibold text-charcoal'}`}
+                      >
+                        {node.title}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            );
 
-        if (!unlocked || complete) {
-          // Finished and locked pillars fold to one short line: number, role and a state symbol. Order says what unlocks next.
-          return (
-            <details key={tier} className={`group ${pillarIndex === 0 ? '' : 'mt-3'}`}>
-              <summary
-                className="flex cursor-pointer list-none items-center gap-4 rounded-panel bg-deep p-4 [&::-webkit-details-marker]:hidden"
-                aria-label={`Pillar ${rubric.pillar}, ${rubric.role_title}, ${complete ? 'complete' : 'locked'}`}
+            if (!unlocked || complete) {
+              // Finished and locked pillars fold to one short line: number, role and a state symbol. Order says what unlocks next.
+              return (
+                <details key={tier} className="group">
+                  <summary
+                    className="flex cursor-pointer list-none items-center gap-4 rounded-panel bg-deep p-4 lg:border lg:border-hairline lg:bg-paper lg:shadow-sm [&::-webkit-details-marker]:hidden"
+                    aria-label={`Pillar ${rubric.pillar}, ${rubric.role_title}, ${complete ? 'complete' : 'locked'}`}
+                  >
+                    <span
+                      className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-tile ${complete ? 'bg-profit text-white' : 'bg-paper lg:bg-deep'}`}
+                      style={complete ? undefined : { color: rubric.text_color }}
+                      aria-hidden="true"
+                    >
+                      {complete ? <Check className="h-5 w-5" strokeWidth={3} /> : <PillarIcon name={rubric.icon} className="h-5 w-5" />}
+                      {!complete && (
+                        <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-paper text-slate ring-2 ring-deep">
+                          <Lock className="h-2.5 w-2.5" strokeWidth={2.75} />
+                        </span>
+                      )}
+                    </span>
+                    <span className="flex flex-1 flex-col leading-tight">
+                      <span className="t-label">Pillar {rubric.pillar}</span>
+                      <span className={`t-body font-bold ${complete ? 'text-ink' : 'text-charcoal'}`}>{rubric.role_title}</span>
+                    </span>
+                    <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  {trail}
+                </details>
+              );
+            }
+
+            return (
+              <section
+                key={tier}
+                className="rounded-card bg-paper lg:border lg:border-hairline lg:p-6 lg:shadow-sm"
+                aria-labelledby={`pillar-${tier}`}
               >
-                <span
-                  className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-tile ${complete ? 'bg-profit text-white' : 'bg-paper'}`}
-                  style={complete ? undefined : { color: rubric.text_color }}
-                  aria-hidden="true"
-                >
-                  {complete ? <Check className="h-5 w-5" strokeWidth={3} /> : <PillarIcon name={rubric.icon} className="h-5 w-5" />}
-                  {!complete && (
-                    <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-paper text-slate ring-2 ring-deep">
-                      <Lock className="h-2.5 w-2.5" strokeWidth={2.75} />
+                {/* The unit header: the one element at the top. Where you are (pillar and title) and how far through the course,
+                    on a solid band in the pillar's own colour. The next step is the gradient node below it, not a second button. */}
+                <header className="rounded-panel p-5 text-white" style={{ background: PILLAR_BAND[tier as Tier] }}>
+                  <div className="flex items-start gap-4">
+                    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                      {/* Steps done in this pillar, so progress reads as a number as well as a bar. It counts up with the beat. */}
+                      <p className="t-label text-white/80">
+                        Pillar {rubric.pillar} · {rubric.role_title} ·{' '}
+                        <span className="tabular-nums text-white">
+                          {held && beat?.tier === tier ? beat.before : passedSteps}/{nodes.length}
+                        </span>
+                      </p>
+                      <h2 id={`pillar-${tier}`} className="t-heading text-white">
+                        {stage}
+                      </h2>
+                    </div>
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-tile bg-white/15 text-white" aria-hidden="true">
+                      <PillarIcon name={rubric.icon} className="h-5 w-5" />
                     </span>
-                  )}
-                </span>
-                <span className="flex flex-1 flex-col leading-tight">
-                  <span className="t-label">Pillar {rubric.pillar}</span>
-                  <span className={`t-body font-bold ${complete ? 'text-ink' : 'text-charcoal'}`}>{rubric.role_title}</span>
-                </span>
-                <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
-              </summary>
-              {trail}
-            </details>
-          );
-        }
+                  </div>
+                  <CourseSegments pillars={allNodes} held={held && beat ? { tier: beat.tier, value: beat.before } : undefined} />
+                </header>
+                {trail}
+              </section>
+            );
+          })}
 
-        return (
-          <section key={tier} className={pillarIndex === 0 ? '' : 'mt-8'} aria-labelledby={`pillar-${tier}`}>
-            {/* The unit header: the one element at the top. Where you are (pillar and title) and how far through the course,
-                on a solid band in the pillar's own colour. The next step is the gradient node below it, not a second button. */}
-            <header className="rounded-panel p-5 text-white" style={{ background: PILLAR_BAND[tier as Tier] }}>
-              <div className="flex items-start gap-4">
-                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                  {/* Steps done in this pillar, so progress reads as a number as well as a bar. It counts up with the beat. */}
-                  <p className="t-label text-white/80">
-                    Pillar {rubric.pillar} · {rubric.role_title} ·{' '}
-                    <span className="tabular-nums text-white">
-                      {held && beat?.tier === tier ? beat.before : passedSteps}/{nodes.length}
-                    </span>
-                  </p>
-                  <h2 id={`pillar-${tier}`} className="t-heading text-white">
-                    {stage}
-                  </h2>
-                </div>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-tile bg-white/15 text-white" aria-hidden="true">
-                  <PillarIcon name={rubric.icon} className="h-5 w-5" />
-                </span>
-              </div>
-              <CourseSegments pillars={allNodes} held={held && beat ? { tier: beat.tier, value: beat.before } : undefined} />
-            </header>
-            {trail}
+          <section
+            className="flex items-center gap-4 rounded-panel border-2 border-dashed border-rule-strong bg-paper p-4"
+            aria-label={trajectory.finalReview?.passed ? 'Certificate earned' : 'Certificate, earned after the final review'}
+          >
+            <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-tile ${trajectory.finalReview?.passed ? 'bg-profit text-white' : 'bg-deep text-slate'}`} aria-hidden="true">
+              <Award className="h-5 w-5" />
+            </span>
+            <span className="flex flex-1 flex-col leading-tight">
+              <span className="t-label">{trajectory.finalReview?.passed ? 'Earned' : 'After the final review'}</span>
+              <span className="t-body font-bold text-charcoal">Deal playbook certificate</span>
+            </span>
           </section>
-        );
-      })}
+        </div>
 
-      <section
-        className="mt-3 flex items-center gap-4 rounded-panel border-2 border-dashed border-rule-strong p-3"
-        aria-label={trajectory.finalReview?.passed ? 'Certificate earned' : 'Certificate, earned after the final review'}
-      >
-        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-tile ${trajectory.finalReview?.passed ? 'bg-profit text-white' : 'bg-deep text-slate'}`} aria-hidden="true">
-          <Award className="h-5 w-5" />
-        </span>
-        <span className="flex flex-1 flex-col leading-tight">
-          <span className="t-label">{trajectory.finalReview?.passed ? 'Earned' : 'After the final review'}</span>
-          <span className="t-body font-bold text-charcoal">Deal playbook certificate</span>
-        </span>
-      </section>
+        <aside aria-label="Deal context" className="hidden xl:sticky xl:top-6 xl:flex xl:flex-col xl:gap-4">
+          <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />
+          <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Account overview">
+            <p className="t-label">Active account</p>
+            <div className="flex flex-col gap-1">
+              <p className="t-item text-ink">{vertical.display_name}</p>
+              <p className="t-small">{cluster.display_name}</p>
+            </div>
+            {scenario?.deal?.veto_holder?.role && (
+              <div className="border-t border-hairline pt-3">
+                <p className="t-label">Holds the veto</p>
+                <p className="mt-1 t-small font-semibold text-charcoal">{scenario.deal.veto_holder.role}</p>
+              </div>
+            )}
+          </section>
+        </aside>
+      </div>
     </AppShell>
   );
 }

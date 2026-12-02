@@ -62,4 +62,16 @@ describe('layout: frame and measures', () => {
     }
     expect(bad).toEqual([]);
   });
+
+  it('uses the desktop left nav rail in AppShell and hides the mobile bottom bar on lg+ (U2)', () => {
+    const shell = read('src/components/app-shell.tsx');
+    const css = read('src/app/globals.css');
+    const path = read('src/app/path/page.tsx');
+    expect(css).toContain('.hub-grid');
+    expect(css).toContain('.path-grid');
+    expect(shell).toContain('data-layout="split"');
+    expect(shell).toContain('hub-grid');
+    expect(shell).toContain('lg:hidden');
+    expect(path).toContain('path-grid');
+  });
 });

@@ -19,7 +19,7 @@ export function SeatStrip({ curriculum, state, trajectory, update }: { curriculu
 
   if (!brief) {
     return (
-      <section className="card mb-6 flex flex-col gap-3 p-4" aria-labelledby="seat-pick">
+      <section className="card flex flex-col gap-3 p-4" aria-labelledby="seat-pick">
         <h2 id="seat-pick" className="t-item">
           Who do you sell for?
         </h2>
@@ -40,7 +40,7 @@ export function SeatStrip({ curriculum, state, trajectory, update }: { curriculu
   }
 
   return (
-    <Link href="/brief" className="card mb-6 flex items-center gap-3 p-4 transition hover:border-rule-strong" aria-label={`${brief.seat.name} brief, ${brief.unlocked} of ${brief.sections.length} sections`}>
+    <Link href="/brief" className="card flex items-center gap-3 p-4 transition hover:border-rule-strong" aria-label={`${brief.seat.name} brief, ${brief.unlocked} of ${brief.sections.length} sections`}>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="t-label">You sell for {brief.seat.name}</span>
         <span className="t-body font-semibold text-charcoal">{brief.seat.value}</span>

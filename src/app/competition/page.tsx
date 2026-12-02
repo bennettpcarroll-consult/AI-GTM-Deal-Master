@@ -44,96 +44,100 @@ export default function CompetitionPage() {
 
   return (
     <AppShell state={state} trajectory={trajectory}>
-      <div className="flex items-baseline justify-between gap-3">
-        <h1 className="t-title">Competition</h1>
-        <Link href="/signals" className="t-small font-semibold hover:text-ink hover:underline">
-          Field signals
-        </Link>
-      </div>
-
-      {/* Scoped to the learner's path. Without a path, the layer is a choice. */}
-      {trajectory ? (
-        <p className="mt-3 flex items-center gap-3 t-item">
-          <IconTile tint={style.tint} color={style.ink} size="sm">
-            <Glyph name={cluster.glyph} className="h-4 w-4" />
-          </IconTile>
-          {cluster.display_name}
-        </p>
-      ) : (
-        <ChipRow
-          label="Layer"
-          value={clusterId}
-          options={CLUSTER_IDS.map((id) => ({ id, label: curriculum.clusters[id].display_name }))}
-          onPick={(id) => setBrowse(id as ClusterId)}
-        />
-      )}
-
-      {locked ? (
-        <p className="mt-5 t-label">You sell for {locked.name}</p>
-      ) : (
-        <ChipRow
-          label="You sell for"
-          value={seat?.id ?? ''}
-          options={seats.map((candidate) => ({ id: candidate.id, label: candidate.name }))}
-          onPick={(id) => update((current) => setSeat(current, clusterId, id))}
-        />
-      )}
-
-      {seat && (
-        <section className="mt-4 flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-4" aria-label={`Selling for ${seat.name}`}>
-          <p className="t-item">{seat.usp}</p>
-          <div className="rounded-tile bg-profit-soft p-3">
-            <p className="t-label text-profit-ink">Own the narrative</p>
-            <p className="t-body mt-1">{seat.narrative}</p>
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3 rounded-card bg-paper lg:border lg:border-hairline lg:p-6 lg:shadow-sm">
+          <div className="flex items-baseline justify-between gap-3">
+            <h1 className="t-title">Competition</h1>
+            <Link href="/signals" className="t-small font-semibold hover:text-ink hover:underline">
+              Field signals
+            </Link>
           </div>
-          {open('win') ? (
-            <Disclosure label="Where you win and where they’ll hit you">
-              <Detail player={seat} winsLabel="You win" exposedLabel="They’ll hit you on" clusterId={clusterId} verticalId={trajectory?.verticalId} />
-            </Disclosure>
+
+          {/* Scoped to the learner's path. Without a path, the layer is a choice. */}
+          {trajectory ? (
+            <p className="flex items-center gap-3 t-item">
+              <IconTile tint={style.tint} color={style.ink} size="sm">
+                <Glyph name={cluster.glyph} className="h-4 w-4" />
+              </IconTile>
+              {cluster.display_name}
+            </p>
           ) : (
-            <Locked label="Where you win" id="win" />
+            <ChipRow
+              label="Layer"
+              value={clusterId}
+              options={CLUSTER_IDS.map((id) => ({ id, label: curriculum.clusters[id].display_name }))}
+              onPick={(id) => setBrowse(id as ClusterId)}
+            />
           )}
-        </section>
-      )}
 
-      {seat && (
-        <ListGroup label="Rivals" right={rivals.length}>
-          {rivals.map(({ rival, counter }) => (
-            <details key={rival.id} className="group">
-              <summary className={`${LIST_ROW} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="flex items-center gap-2">
-                    {rival.name}
-                    {rival.id === dealRival && <span className="t-chip rounded-full bg-leak-soft px-2 py-0.5 text-leak-ink">In this deal</span>}
-                  </span>
-                  <span className="t-small font-normal">{rival.usp}</span>
-                </span>
-                <ChevronDown className="h-4 w-4 shrink-0 text-slate transition group-open:rotate-180" aria-hidden="true" />
-              </summary>
-              <div className="flex flex-col gap-3 px-4 pb-4">
-                {open('rivals') ? (
-                  <div className="rounded-tile bg-profit-soft p-3">
-                    <p className="t-label text-profit-ink">Your counter</p>
-                    <p className="t-body mt-1">{counter}</p>
-                  </div>
-                ) : (
-                  <Locked label="Your counter" id="rivals" />
-                )}
-                {open('questions') ? (
-                  <div className="rounded-tile bg-deep p-3">
-                    <p className="t-label">Ask</p>
-                    <p className="t-body mt-1">“{rival.ask}”</p>
-                  </div>
-                ) : (
-                  <Locked label="Ask" id="questions" />
-                )}
-                <Detail player={rival} winsLabel="They win" exposedLabel="They’re exposed" clusterId={clusterId} verticalId={trajectory?.verticalId} />
+          {locked ? (
+            <p className="t-label">You sell for {locked.name}</p>
+          ) : (
+            <ChipRow
+              label="You sell for"
+              value={seat?.id ?? ''}
+              options={seats.map((candidate) => ({ id: candidate.id, label: candidate.name }))}
+              onPick={(id) => update((current) => setSeat(current, clusterId, id))}
+            />
+          )}
+        </div>
+
+        {seat && (
+          <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
+            <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label={`Selling for ${seat.name}`}>
+              <p className="t-label">{seat.name}</p>
+              <p className="t-item">{seat.usp}</p>
+              <div className="rounded-tile bg-profit-soft p-3">
+                <p className="t-label text-profit-ink">Own the narrative</p>
+                <p className="t-body mt-1">{seat.narrative}</p>
               </div>
-            </details>
-          ))}
-        </ListGroup>
-      )}
+              {open('win') ? (
+                <Disclosure label="Where you win and where they’ll hit you">
+                  <Detail player={seat} winsLabel="You win" exposedLabel="They’ll hit you on" clusterId={clusterId} verticalId={trajectory?.verticalId} />
+                </Disclosure>
+              ) : (
+                <Locked label="Where you win" id="win" />
+              )}
+            </section>
 
+            <ListGroup label="Rivals" right={rivals.length} className="mt-0">
+              {rivals.map(({ rival, counter }) => (
+                <details key={rival.id} className="group">
+                  <summary className={`${LIST_ROW} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span className="flex items-center gap-2">
+                        {rival.name}
+                        {rival.id === dealRival && <span className="t-chip rounded-full bg-leak-soft px-2 py-0.5 text-leak-ink">In this deal</span>}
+                      </span>
+                      <span className="t-small font-normal">{rival.usp}</span>
+                    </span>
+                    <ChevronDown className="h-4 w-4 shrink-0 text-slate transition group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <div className="flex flex-col gap-3 px-4 pb-4">
+                    {open('rivals') ? (
+                      <div className="rounded-tile bg-profit-soft p-3">
+                        <p className="t-label text-profit-ink">Your counter</p>
+                        <p className="t-body mt-1">{counter}</p>
+                      </div>
+                    ) : (
+                      <Locked label="Your counter" id="rivals" />
+                    )}
+                    {open('questions') ? (
+                      <div className="rounded-tile bg-deep p-3">
+                        <p className="t-label">Ask</p>
+                        <p className="t-body mt-1">“{rival.ask}”</p>
+                      </div>
+                    ) : (
+                      <Locked label="Ask" id="questions" />
+                    )}
+                    <Detail player={rival} winsLabel="They win" exposedLabel="They’re exposed" clusterId={clusterId} verticalId={trajectory?.verticalId} />
+                  </div>
+                </details>
+              ))}
+            </ListGroup>
+          </div>
+        )}
+      </div>
     </AppShell>
   );
 }
