@@ -407,8 +407,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           !debrief.grade.passed
             ? () => {
                 const firstMiss = debrief.room.picks.find((p) => p.kind !== 'elite');
-                const snap = firstMiss ? snapshots[firstMiss.beatId] : undefined;
-                if (!snap) return;
+                const snap = (firstMiss ? snapshots[firstMiss.beatId] : undefined) ?? Object.values(snapshots)[0] ?? setup.state;
                 setRoom(snap);
                 setReaction(null);
                 setDebrief(null);
