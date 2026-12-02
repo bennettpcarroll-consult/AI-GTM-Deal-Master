@@ -13,9 +13,11 @@ import {
   Lock,
   Share2,
   Star,
-  X
+  X,
+  Zap
 } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
+import { CompanyLogo } from '@/components/company-logo';
 import { Glyph } from '@/components/glyph';
 import { PageHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading } from '@/components/ui';
@@ -101,7 +103,8 @@ export default function SkillsPage() {
         <PageHeader
           title="Skills"
           badge={
-            <span className="rounded-full border border-hairline bg-paper px-3 py-1 t-chip font-semibold text-slate">
+            <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-paper px-3 py-1 t-chip font-semibold text-slate">
+              {trajectory?.seatId && <CompanyLogo id={trajectory.seatId} name={pathLabel} />}
               {pathLabel}
             </span>
           }
@@ -190,7 +193,17 @@ export default function SkillsPage() {
                 className="group flex w-full items-center gap-4 px-6 py-4 text-left transition hover:bg-deep/60"
               >
                 <span className="flex w-48 shrink-0 items-center gap-3">
-                  <span style={{ color: catStyle.ink }}>
+                  <span
+                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-tile ${
+                      family.id === 'fundamentals'
+                        ? 'bg-profit-soft text-profit-ink'
+                        : family.id === 'meddpicc'
+                          ? 'bg-work-soft text-work-ink'
+                          : family.id === 'executive'
+                            ? 'bg-scale-soft text-scale-ink'
+                            : 'bg-people-soft text-people-ink'
+                    }`}
+                  >
                     <Glyph name={family.glyph} className="h-4 w-4" />
                   </span>
                   <span className="t-small font-semibold text-ink">{family.display_name}</span>
@@ -227,7 +240,9 @@ export default function SkillsPage() {
               className="flex items-center justify-between gap-3 rounded-panel border border-hairline bg-paper px-5 py-4 transition hover:border-rule-strong"
             >
               <span className="flex items-center gap-3">
-                <Dumbbell className="h-4 w-4 shrink-0" style={{ color: catStyle.ink }} aria-hidden="true" />
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-tile" style={{ background: catStyle.tint, color: catStyle.ink }}>
+                  <Zap className="h-4 w-4" aria-hidden="true" />
+                </span>
                 <span className="t-small font-semibold text-ink">Daily reps</span>
               </span>
               <span className="flex items-center gap-2">
@@ -253,12 +268,12 @@ export default function SkillsPage() {
               className="flex items-center justify-between gap-3 rounded-panel border border-hairline bg-paper px-5 py-4 transition hover:border-rule-strong"
             >
               <span className="flex items-center gap-3">
-                <BookOpen className="h-4 w-4 shrink-0 text-profit-ink" aria-hidden="true" />
+                <CompanyLogo id={brief.seat.id} name={brief.seat.name} />
                 <span className="t-small font-semibold text-ink">{brief.seat.name} brief</span>
               </span>
               <span className="flex items-center gap-2">
-                <span className="t-chip font-semibold tabular-nums text-slate">
-                  {brief.unlocked}/{brief.sections.length} unlocked
+                <span className="rounded-full bg-deep px-3 py-0.5 t-chip font-semibold tabular-nums text-ink">
+                  {brief.unlocked}/{brief.sections.length}
                 </span>
                 <ChevronRight className="h-4 w-4 text-slate" aria-hidden="true" />
               </span>
