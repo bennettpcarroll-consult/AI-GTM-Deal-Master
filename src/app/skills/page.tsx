@@ -104,6 +104,20 @@ export default function SkillsPage() {
                 {family.skills.map((skill) => {
                   const level = mastery[skill.id] ?? 1;
                   const places = whereTaught(curriculum, skill.id, trajectory);
+                  const unlocked =
+                    level > 1 ||
+                    state.reviewer ||
+                    (trajectory ? places.some(({ tier }) => tierUnlocked(trajectory, tier, state.reviewer)) : false);
+
+                  if (!unlocked) {
+                    return (
+                      <div key={skill.id} className={`${LIST_ROW} text-slate`} aria-disabled="true">
+                        <span className="flex-1">{skill.label}</span>
+                        <Lock className="h-4 w-4 text-slate" aria-label="Unlocks in a later pillar" />
+                      </div>
+                    );
+                  }
+
                   return (
                     <details key={skill.id} className="group">
                       <summary className={`${LIST_ROW} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
