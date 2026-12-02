@@ -7,7 +7,7 @@ import { CompanyLogo } from '@/components/company-logo';
 import { Glyph, IconTile } from '@/components/glyph';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { BRAND } from '@/lib/brand';
-import { companiesLine, loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
+import { loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
 import { loadCurriculum, scenarioFor, sharedDealName } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
 import { addOrActivateTrajectory } from '@/lib/store';
@@ -15,12 +15,17 @@ import { useAppState } from '@/lib/use-app-state';
 
 type Step = 'cluster' | 'seat' | 'vertical';
 const STEPS: Step[] = ['cluster', 'seat', 'vertical'];
+const STEP_LABELS: Record<Step, string> = {
+  cluster: 'Category',
+  seat: 'Company',
+  vertical: 'Industry'
+};
 
 /**
  * Three-step onboarding: the category you sell in, the company you sell for, then who you sell to
  * (Benney, 2026-11-30: category first, because the company only means something next to its rivals).
- * Steps 1 and 2 are one tap each. Step 3 opens on the seat card: the company's value line and the rival
- * it meets most, so the learner sees at once that the path is theirs, not a generic one.
+ * U4 (2026-12-01): anchored top-down workspace card, generous 3-col / 2-col card grids, and every
+ * single company visible by name on step 1 with zero "+2" truncation or vertical dead space.
  */
 export default function StartPage() {
   const router = useRouter();
@@ -48,7 +53,7 @@ export default function StartPage() {
       ? cluster.display_name
       : step === 'vertical' && cluster && seat
         ? `${cluster.display_name} › ${seat.name}`
-        : null;
+        : `${index + 1} of ${STEPS.length}`;
 
   // One tap on steps 1 and 2: the pick shows its tick for a beat, then the next step slides in. No Continue button.
   const pickCluster = (id: ClusterId) => {
@@ -80,7 +85,7 @@ export default function StartPage() {
           value={index + 1}
           max={STEPS.length}
           label="Setup progress"
-          right={crumb ? <span className="t-small text-right text-ink">{crumb}</span> : undefined}
+          right={<span className="t-small text-right font-semibold text-ink">{crumb}</span>}
         />
       }
       footer={
@@ -93,91 +98,156 @@ export default function StartPage() {
         )
       }
     >
-      <div className="flex flex-1 flex-col py-6">
-      <div className="flex flex-col rounded-card bg-paper lg:my-auto lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
-      {/* The bar already says which step this is, so there is no "Step 1 of 2" line above the title. */}
-      <div key={step} data-measure="" className="flex animate-rise flex-col gap-3 pt-2 lg:pt-0">
-        <h1 className="t-title max-w-column">{TITLES[step]}</h1>
-        {/* QA 2026-11-30 (A-001, B-016): the value of the pick lands before the pick, in one line. */}
-        {step === 'seat' && <p className="t-lede max-w-column">Sets your rival, your pitch and your interview brief.</p>}
-      </div>
+      <div className="flex flex-1 flex-col py-6 lg:py-8">
+        <div className="flex flex-col rounded-card bg-paper lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
+          {/* Crisp 3-step rail so the learner always sees the whole setup flow and can jump back to earlier picks. */}
+          <ol className="mb-6 flex flex-wrap items-center gap-4 border-b border-hairline pb-4" aria-label="Setup steps">
+            {STEPS.map((item, stepIndex) => {
+              const done = stepIndex < index;
+              const active = stepIndex === index;
+              const pickedLabel =
+                item === 'cluster' && cluster
+                  ? cluster.display_name
+                  : item === 'seat' && seat
+                    ? seat.name
+                    : null;
+              return (
+                <li key={item} className="flex items-center gap-2">
+                  {done ? (
+                    <button
+                      type="button"
+                      onClick={() => setStep(item)}
+                      className="flex items-center gap-2 rounded-full bg-deep px-3 py-1 t-chip font-semibold text-ink transition hover:bg-deep-hover"
+                    >
+                      <span className="grid h-4 w-4 place-items-center rounded-full bg-profit text-white" aria-hidden="true">
+                        <Check className="h-3 w-3" strokeWidth={3} />
+                      </span>
+                      <span>{pickedLabel ?? STEP_LABELS[item]}</span>
+                    </button>
+                  ) : (
+                    <span
+                      className={`flex items-center gap-2 t-chip ${
+                        active ? 'font-bold text-ink' : 'font-semibold text-slate'
+                      }`}
+                    >
+                      <span
+                        className={`grid h-5 w-5 place-items-center rounded-full tabular-nums ${
+                          active ? 'bg-ink text-white' : 'bg-deep text-slate'
+                        }`}
+                        aria-hidden="true"
+                      >
+                        {stepIndex + 1}
+                      </span>
+                      <span>{STEP_LABELS[item]}</span>
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
 
-      {step === 'vertical' && seat && (
-        <div className="mt-5 flex animate-rise flex-col gap-2 rounded-panel border border-hairline bg-deep p-4 xl:flex-row xl:flex-wrap xl:items-baseline xl:gap-x-8" aria-label="Your seat">
-          <span className="t-label text-ink">Your seat · {seat.name}</span>
-          <p className="t-item">{seat.value}</p>
-          {rival && <span className="t-small">Main rival: {rival.name}</span>}
-          {/* QA 2026-11-30 (A-003, B-021): an industry not yet written for this company plays the layer's shared deal, and says so. */}
-          {verticalId && clusterId && !tailored(verticalId) && <span className="t-small">Shared {sharedDealName(curriculum, clusterId, verticalId, seat.id)} deal</span>}
-        </div>
-      )}
+          <div key={step} data-measure="" className="flex animate-rise flex-col gap-2">
+            <h1 className="t-title max-w-column">{TITLES[step]}</h1>
+            {/* QA 2026-11-30 (A-001, B-016): the value of the pick lands before the pick, in one line. */}
+            {step === 'seat' && <p className="t-lede max-w-column">Sets your rival, your pitch and your interview brief.</p>}
+          </div>
 
-      {isCluster ? (
-        <div className="choice-board mt-6" role="group" aria-label="AI categories" data-count={CLUSTER_IDS.length}>
-          {CLUSTER_IDS.map((id) => {
-            const item = curriculum.clusters[id];
-            const pressed = clusterId === id;
-            return (
-              <div key={id} className="flex flex-col gap-2">
-                <button type="button" className="choice" aria-pressed={pressed} onClick={() => pickCluster(id)}>
-                  <IconTile tint={BRAND.deep} color={BRAND.ink}>
-                    <Glyph name={item.glyph} className="h-6 w-6" />
-                  </IconTile>
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="t-item">{item.display_name}</span>
-                    <span className="t-small">{companiesLine(seatsFor(competition, id).map((player) => player.name))}</span>
-                  </span>
-                  <Tick pressed={pressed} />
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      ) : step === 'seat' ? (
-        <div className="choice-board mt-6" role="group" aria-label="Companies" data-count={seats.length}>
-          {seats.map((player) => {
-            const pressed = seatId === player.id;
-            return (
-              <button key={player.id} type="button" className="choice" aria-pressed={pressed} onClick={() => pickSeat(player.id)}>
-                <CompanyLogo id={player.id} name={player.name} />
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="t-item">{player.name}</span>
-                  <span className="t-small">{player.tagline}</span>
-                </span>
-                <Tick pressed={pressed} />
-              </button>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="choice-board mt-6" role="group" aria-label="Industries" data-count={seatVerticals(seat).length}>
-          {seatVerticals(seat).map((id) => {
-            const item = curriculum.verticals[id];
-            const pressed = verticalId === id;
-            return (
-              <div key={id} className="flex flex-col gap-2">
-                <button type="button" className="choice" aria-pressed={pressed} onClick={() => setVerticalId(id)}>
-                  <IconTile tint={BRAND.deep} color={BRAND.ink}>
-                    <Glyph name={item.glyph} className="h-6 w-6" />
-                  </IconTile>
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="flex items-center gap-2">
-                      <span className="t-item">{item.short_name}</span>
-                      {tailored(id) && (
-                        <span className="t-chip rounded-full bg-profit-soft px-2 py-0.5 text-profit-ink">Tailored</span>
+          {step === 'vertical' && seat && (
+            <div className="mt-5 flex animate-rise flex-col gap-2 rounded-panel border border-hairline bg-deep p-4 xl:flex-row xl:flex-wrap xl:items-baseline xl:gap-x-8" aria-label="Your seat">
+              <span className="t-label text-ink">Your seat · {seat.name}</span>
+              <p className="t-item">{seat.value}</p>
+              {rival && <span className="t-small">Main rival: {rival.name}</span>}
+              {/* QA 2026-11-30 (A-003, B-021): an industry not yet written for this company plays the layer's shared deal, and says so. */}
+              {verticalId && clusterId && !tailored(verticalId) && <span className="t-small">Shared {sharedDealName(curriculum, clusterId, verticalId, seat.id)} deal</span>}
+            </div>
+          )}
+
+          {isCluster ? (
+            <div className="choice-board mt-6" role="group" aria-label="AI categories" data-count={CLUSTER_IDS.length}>
+              {CLUSTER_IDS.map((id) => {
+                const item = curriculum.clusters[id];
+                const layerSeats = seatsFor(competition, id);
+                const pressed = clusterId === id;
+                return (
+                  <button key={id} type="button" className="choice" aria-pressed={pressed} onClick={() => pickCluster(id)}>
+                    <span className="flex w-full items-start justify-between gap-3">
+                      <IconTile tint={BRAND.deep} color={BRAND.ink}>
+                        <Glyph name={item.glyph} className="h-6 w-6" />
+                      </IconTile>
+                      <Tick pressed={pressed} />
+                    </span>
+                    <span className="flex w-full min-w-0 flex-1 flex-col gap-3">
+                      <span className="t-heading text-ink">{item.display_name}</span>
+                      <span className="flex flex-wrap gap-1.5">
+                        {layerSeats.map((player) => (
+                          <span
+                            key={player.id}
+                            className={`rounded-full px-3 py-1 t-chip font-semibold ${
+                              pressed ? 'bg-paper text-ink' : 'bg-deep text-charcoal'
+                            }`}
+                          >
+                            {player.name}
+                          </span>
+                        ))}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : step === 'seat' ? (
+            <div className="choice-board mt-6" role="group" aria-label="Companies" data-count={seats.length}>
+              {seats.map((player) => {
+                const pressed = seatId === player.id;
+                const industries = seatVerticals(player);
+                return (
+                  <button key={player.id} type="button" className="choice" aria-pressed={pressed} onClick={() => pickSeat(player.id)}>
+                    <span className="flex w-full items-start justify-between gap-3">
+                      <CompanyLogo id={player.id} name={player.name} />
+                      <Tick pressed={pressed} />
+                    </span>
+                    <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
+                      <span className="t-heading text-ink">{player.name}</span>
+                      <span className="t-small">{player.tagline}</span>
+                      {industries.length === 1 && (
+                        <span className="t-chip mt-1 font-semibold text-slate">
+                          {curriculum.verticals[industries[0]!]?.short_name} only
+                        </span>
                       )}
                     </span>
-                    {/* The veto holder of this layer's deal in the industry, who really sits in the room (QA 2026-11-30, A-004, A-005). */}
-                    <span className="t-small">{clusterId ? scenarioFor(curriculum, clusterId, id, seatId ?? undefined).deal.veto_holder.role : item.veto_holder.role} holds the veto</span>
-                  </span>
-                  <Tick pressed={pressed} />
-                </button>
-              </div>
-            );
-          })}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="choice-board mt-6" role="group" aria-label="Industries" data-count={seatVerticals(seat).length}>
+              {seatVerticals(seat).map((id) => {
+                const item = curriculum.verticals[id];
+                const pressed = verticalId === id;
+                return (
+                  <button key={id} type="button" className="choice" aria-pressed={pressed} onClick={() => setVerticalId(id)}>
+                    <span className="flex w-full items-start justify-between gap-3">
+                      <IconTile tint={BRAND.deep} color={BRAND.ink}>
+                        <Glyph name={item.glyph} className="h-6 w-6" />
+                      </IconTile>
+                      <span className="flex items-center gap-2">
+                        {tailored(id) && (
+                          <span className="t-chip rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>
+                        )}
+                        <Tick pressed={pressed} />
+                      </span>
+                    </span>
+                    <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
+                      <span className="t-heading text-ink">{item.short_name}</span>
+                      {/* The veto holder of this layer's deal in the industry, who really sits in the room (QA 2026-11-30, A-004, A-005). */}
+                      <span className="t-small">{clusterId ? scenarioFor(curriculum, clusterId, id, seatId ?? undefined).deal.veto_holder.role : item.veto_holder.role} holds the veto</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
-      )}
-      </div>
       </div>
     </FocusScreen>
   );

@@ -62,31 +62,25 @@
   @media (min-width: 1024px) {
     .seat-row { gap: 1.5rem; }
   }
-  /* Choice board: one column, then two from 640, then N-up from 1280. An odd last card spans both below 1280. */
+  /* Choice board (U4): content dictates columns. 1-up on phone, 2-up on tablet, 3-up (3/5/6) or 2-up (2/4) from lg up.
+     Never squeezes 5 cards into a cramped 5-across ribbon; every card owns 100% of its inner text width. */
   .choice-board { @apply grid grid-cols-1 gap-3; }
+  .choice-board .choice {
+    @apply h-full flex-col items-start justify-start gap-4 p-5;
+  }
   @media (min-width: 640px) {
     .choice-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .choice-board > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .choice-board[data-count='1'] { grid-template-columns: minmax(0, 24rem); }
   }
-  @media (min-width: 1280px) {
-    .choice-board { gap: 1.5rem; }
-    .choice-board > :last-child:nth-child(odd) { grid-column: auto; }
-    .choice-board[data-count='5'] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .choice-board[data-count='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (min-width: 1024px) {
+    .choice-board { gap: 1.25rem; }
+    .choice-board .choice { @apply p-6; min-height: 11.5rem; }
     .choice-board[data-count='6'],
+    .choice-board[data-count='5'],
     .choice-board[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choice-board[data-count='4'],
     .choice-board[data-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .choice-board[data-count='1'] { grid-template-columns: 16rem; }
-    .choice-board .choice {
-      position: relative;
-      min-height: 11rem;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-start;
-      gap: 0.75rem;
-      padding-right: 2.75rem;
-    }
-    .choice-board .choice .choice-tick { position: absolute; top: 1rem; right: 1rem; }
+    .choice-board[data-count='1'] { grid-template-columns: minmax(0, 24rem); }
   }
 
   /* Brand gradient text. */
