@@ -5,7 +5,7 @@
  * miss, and a two-note deal bell when the forecast moves up. No audio files, nothing loud, and
  * it is skipped entirely when the learner turns sound off in Settings.
  */
-export type Cue = 'tick' | 'miss' | 'bell';
+export type Cue = 'tick' | 'miss' | 'bell' | 'tension';
 
 let context: AudioContext | null = null;
 
@@ -51,5 +51,8 @@ export function play(cue: Cue, enabled: boolean): void {
   if (cue === 'bell') {
     tone(ctx, 1046.5, 0, 0.9, 0.07, 'sine');
     tone(ctx, 1568, 0.12, 1.1, 0.05, 'sine');
+  }
+  if (cue === 'tension') {
+    tone(ctx, 130.8, 0, 0.28, 0.04, 'triangle');
   }
 }
