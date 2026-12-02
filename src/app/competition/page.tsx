@@ -2,32 +2,27 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ChevronDown, Lock } from 'lucide-react';
+import { Check, Copy, Lock, Zap } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { FactLink } from '@/components/fact-link';
-import { FieldSignalCard } from '@/components/field-signal';
-import { Glyph, IconTile } from '@/components/glyph';
-import { LIST_ROW, ListGroup, Loading } from '@/components/ui';
+import { CompanyLogo } from '@/components/company-logo';
+import { Glyph } from '@/components/glyph';
+import { Loading } from '@/components/ui';
 import { LAYER_STYLE } from '@/lib/brand';
 import { briefSectionOpen, unlockTierOf, type BriefSectionId } from '@/lib/brief';
-import { latestProof, loadCompetition, pickSeat, rivalsFor, seatById, seatsFor, type Player } from '@/lib/competition';
+import { loadCompetition, pickSeat, rivalsFor, seatById, seatsFor } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
+import { CLUSTER_IDS, type ClusterId } from '@/lib/curriculum/schema';
 import { setSeat } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
-/**
- * Competition: the competitive map for the learner's layer. Pick the company you sell for, see the
- * narrative to own, then each rival as one row (name and USP). Detail sits behind a tap: your counter,
- * the question that exposes them, where they win and where they are exposed, and cited proof.
- * On a company path the seat is locked to the path's company, and the rival its deal is played against
- * comes first, marked "In this deal" (Benney, 2026-11-30).
- */
 export default function CompetitionPage() {
   const { state, update } = useAppState();
   const curriculum = loadCurriculum();
   const competition = loadCompetition();
   const [browse, setBrowse] = useState<ClusterId | null>(null);
+  const [selectedRivalId, setSelectedRivalId] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
   if (!state) return <Loading />;
 
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
@@ -37,183 +32,257 @@ export default function CompetitionPage() {
   const seats = seatsFor(competition, clusterId);
   const locked = !browse && trajectory?.seatId ? seatById(competition, trajectory.clusterId, trajectory.seatId) : undefined;
   const seat = locked ?? pickSeat(competition, clusterId, state.seats?.[clusterId]);
-  const dealRival = locked && trajectory ? (curriculum.seatDeals[`${trajectory.clusterId}__${trajectory.verticalId}__${locked.id}`]?.rival ?? locked.rival) : undefined;
-  // On a company path the brief is the reward: counters, questions and where you win show here only once earned there.
+  const dealRival =
+    locked && trajectory
+      ? (curriculum.seatDeals[`${trajectory.clusterId}__${trajectory.verticalId}__${locked.id}`]?.rival ?? locked.rival)
+      : undefined;
   const open = (id: BriefSectionId) => !locked || briefSectionOpen(trajectory, id, state.reviewer);
-  const rivals = (seat ? rivalsFor(competition, clusterId, seat) : []).sort((a, b) => Number(b.rival.id === dealRival) - Number(a.rival.id === dealRival));
+  const rivals = (seat ? rivalsFor(competition, clusterId, seat) : []).sort(
+    (a, b) => Number(b.rival.id === dealRival) - Number(a.rival.id === dealRival)
+  );
+
+  const activeEntry = rivals.find((r) => r.rival.id === selectedRivalId) ?? rivals[0] ?? null;
+
+  const copyQuestion = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
 
   return (
     <AppShell state={state} trajectory={trajectory}>
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-3 rounded-card bg-paper lg:border lg:border-hairline lg:p-6 lg:shadow-sm">
-          <div className="flex items-baseline justify-between gap-3">
+      <div className="flex flex-col gap-5">
+        {/* Compact Header Row */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <h1 className="t-title">Competition</h1>
-            <Link href="/signals" className="t-small font-semibold hover:text-ink hover:underline">
-              Field signals
-            </Link>
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-semibold"
+              style={{ background: style.tint, color: style.ink }}
+            >
+              <Glyph name={cluster.glyph} className="h-3.5 w-3.5" />
+              {cluster.display_name}
+            </span>
           </div>
 
-          {/* Scoped to the learner's path. Without a path, the layer is a choice. */}
-          {trajectory ? (
-            <p className="flex items-center gap-3 t-item">
-              <IconTile tint={style.tint} color={style.ink} size="sm">
-                <Glyph name={cluster.glyph} className="h-4 w-4" />
-              </IconTile>
-              {cluster.display_name}
-            </p>
-          ) : (
-            <ChipRow
-              label="Layer"
-              value={clusterId}
-              options={CLUSTER_IDS.map((id) => ({ id, label: curriculum.clusters[id].display_name }))}
-              onPick={(id) => setBrowse(id as ClusterId)}
-            />
-          )}
-
-          {locked ? (
-            <p className="t-label">You sell for {locked.name}</p>
-          ) : (
-            <ChipRow
-              label="You sell for"
-              value={seat?.id ?? ''}
-              options={seats.map((candidate) => ({ id: candidate.id, label: candidate.name }))}
-              onPick={(id) => update((current) => setSeat(current, clusterId, id))}
-            />
+          {seat && (
+            <div className="flex items-center gap-2">
+              <span className="t-chip text-slate">Selling for</span>
+              {locked ? (
+                <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-paper px-3 py-1 t-small font-semibold text-ink">
+                  <CompanyLogo id={seat.id} name={seat.name} />
+                  {seat.name}
+                </span>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {seats.map((candidate) => (
+                    <button
+                      key={candidate.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedRivalId(null);
+                        update((current) => setSeat(current, clusterId, candidate.id));
+                      }}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-semibold transition ${
+                        candidate.id === seat.id
+                          ? 'border-ink bg-paper text-ink'
+                          : 'border-hairline bg-paper/60 text-slate hover:bg-paper'
+                      }`}
+                    >
+                      {candidate.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           )}
         </div>
 
-        {seat && (
-          <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
-            <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label={`Selling for ${seat.name}`}>
-              <p className="t-label">{seat.name}</p>
-              <p className="t-item">{seat.usp}</p>
-              <div className="rounded-tile bg-profit-soft p-3">
-                <p className="t-label text-profit-ink">Own the narrative</p>
-                <p className="t-body mt-1">{seat.narrative}</p>
-              </div>
-              {open('win') ? (
-                <Disclosure label="Where you win and where they’ll hit you">
-                  <Detail player={seat} winsLabel="You win" exposedLabel="They’ll hit you on" clusterId={clusterId} verticalId={trajectory?.verticalId} />
-                </Disclosure>
-              ) : (
-                <Locked label="Where you win" id="win" />
-              )}
-            </section>
-
-            <ListGroup label="Rivals" right={rivals.length} className="mt-0">
-              {rivals.map(({ rival, counter }) => (
-                <details key={rival.id} className="group">
-                  <summary className={`${LIST_ROW} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
-                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="flex items-center gap-2">
-                        {rival.name}
-                        {rival.id === dealRival && <span className="t-chip rounded-full bg-leak-soft px-2 py-0.5 text-leak-ink">In this deal</span>}
-                      </span>
-                      <span className="t-small font-normal">{rival.usp}</span>
-                    </span>
-                    <ChevronDown className="h-4 w-4 shrink-0 text-slate transition group-open:rotate-180" aria-hidden="true" />
-                  </summary>
-                  <div className="flex flex-col gap-3 px-4 pb-4">
-                    {open('rivals') ? (
-                      <div className="rounded-tile bg-profit-soft p-3">
-                        <p className="t-label text-profit-ink">Your counter</p>
-                        <p className="t-body mt-1">{counter}</p>
-                      </div>
-                    ) : (
-                      <Locked label="Your counter" id="rivals" />
-                    )}
-                    {open('questions') ? (
-                      <div className="rounded-tile bg-deep p-3">
-                        <p className="t-label">Ask</p>
-                        <p className="t-body mt-1">“{rival.ask}”</p>
-                      </div>
-                    ) : (
-                      <Locked label="Ask" id="questions" />
-                    )}
-                    <Detail player={rival} winsLabel="They win" exposedLabel="They’re exposed" clusterId={clusterId} verticalId={trajectory?.verticalId} />
+        {/* 4-Column Interactive Rival Selector Strip */}
+        {rivals.length > 0 && (
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" role="tablist" aria-label="Rivals">
+            {rivals.map(({ rival }) => {
+              const active = activeEntry?.rival.id === rival.id;
+              const inDeal = rival.id === dealRival;
+              return (
+                <button
+                  key={rival.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setCopied(false);
+                    setSelectedRivalId(rival.id);
+                  }}
+                  className={`flex items-center justify-between gap-2 rounded-panel border p-3 text-left transition ${
+                    active
+                      ? 'border-ink bg-paper shadow-sm'
+                      : 'border-hairline bg-paper/60 opacity-80 hover:bg-paper hover:opacity-100'
+                  }`}
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    <CompanyLogo id={rival.id} name={rival.name} />
+                    <div className="min-w-0">
+                      <p className="truncate t-small font-semibold text-ink">{rival.name}</p>
+                      <p className="truncate t-chip text-slate" data-allow-truncate>
+                        {rival.usp}
+                      </p>
+                    </div>
                   </div>
-                </details>
-              ))}
-            </ListGroup>
+                  {inDeal && (
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-leak-soft px-2 py-0.5 t-chip font-semibold text-leak-ink">
+                      <span className="h-1.5 w-1.5 rounded-full bg-leak" aria-hidden="true" />
+                      In deal
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
+        )}
+
+        {/* Single Head-to-Head Matchup Stage */}
+        {seat && activeEntry && (
+          <section
+            key={`${seat.id}-${activeEntry.rival.id}`}
+            role="tabpanel"
+            aria-label={`${seat.name} vs ${activeEntry.rival.name}`}
+            className="animate-rise overflow-hidden rounded-card border border-hairline bg-paper shadow-sm"
+          >
+            {/* Band A: Matchup Header + 1-Line Wedge */}
+            <div className="border-b border-hairline p-6 lg:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-2 t-small font-semibold text-ink">
+                    <CompanyLogo id={seat.id} name={seat.name} />
+                    {seat.name}
+                  </span>
+                  <span className="t-chip text-slate">vs.</span>
+                  <span className="inline-flex items-center gap-2 t-small font-semibold text-ink">
+                    <CompanyLogo id={activeEntry.rival.id} name={activeEntry.rival.name} />
+                    {activeEntry.rival.name}
+                  </span>
+                  {activeEntry.rival.id === dealRival && (
+                    <span className="rounded-full bg-leak-soft px-3 py-0.5 t-chip font-semibold text-leak-ink">
+                      In this deal
+                    </span>
+                  )}
+                </div>
+
+                <Link href="/signals" className="t-chip font-semibold text-slate hover:text-ink hover:underline">
+                  Field signals →
+                </Link>
+              </div>
+
+              <div className="mt-5">
+                <p className="t-label text-profit-ink">Own the narrative</p>
+                <p className="mt-1 t-heading text-ink">{seat.narrative}</p>
+              </div>
+            </div>
+
+            {/* Band B: 2-Column Visual Clash */}
+            <div className="grid grid-cols-1 divide-y divide-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
+              <div className="bg-profit-soft/30 p-6 lg:p-6">
+                <p className="mb-3 flex items-center gap-1.5 t-label text-profit-ink">
+                  <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+                  Where you win
+                </p>
+                {open('win') ? (
+                  <ul className="flex flex-col gap-2">
+                    {activeEntry.counter && (
+                      <li className="t-small font-semibold leading-relaxed text-ink">
+                        • {activeEntry.counter}
+                      </li>
+                    )}
+                    {seat.wins
+                      .split(/(?<=[.;])\s+/)
+                      .map((s) => s.trim())
+                      .filter(Boolean)
+                      .slice(0, 2)
+                      .map((line) => (
+                        <li key={line} className="t-small leading-relaxed text-charcoal">
+                          • {line}
+                        </li>
+                      ))}
+                  </ul>
+                ) : (
+                  <p className="flex items-center gap-2 t-small text-slate">
+                    <Lock className="h-4 w-4" aria-hidden="true" />
+                    Unlocks in Pillar 0{unlockTierOf('win')}
+                  </p>
+                )}
+              </div>
+
+              <div className="bg-leak-soft/25 p-6 lg:p-6">
+                <p className="mb-3 flex items-center gap-1.5 t-label text-leak-ink">
+                  <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+                  Where they’ll hit you
+                </p>
+                {open('win') ? (
+                  <ul className="flex flex-col gap-2">
+                    {activeEntry.rival.wins
+                      .split(/(?<=[.;])\s+/)
+                      .map((s) => s.trim())
+                      .filter(Boolean)
+                      .slice(0, 2)
+                      .map((line) => (
+                        <li key={line} className="t-small leading-relaxed text-charcoal">
+                          • {line}
+                        </li>
+                      ))}
+                    {seat.exposed
+                      .split(/(?<=[.;])\s+/)
+                      .map((s) => s.trim())
+                      .filter(Boolean)
+                      .slice(0, 1)
+                      .map((line) => (
+                        <li key={line} className="t-small leading-relaxed text-charcoal">
+                          • {line}
+                        </li>
+                      ))}
+                  </ul>
+                ) : (
+                  <p className="flex items-center gap-2 t-small text-slate">
+                    <Lock className="h-4 w-4" aria-hidden="true" />
+                    Unlocks in Pillar 0{unlockTierOf('win')}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Band C: Drop-In Room Counter */}
+            {activeEntry.rival.ask && (
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline bg-deep/50 px-6 py-4 lg:px-6">
+                <div className="min-w-0 flex-1">
+                  <p className="t-label">Trap question to ask</p>
+                  {open('win') ? (
+                    <p className="mt-1 t-small font-semibold text-ink">“{activeEntry.rival.ask}”</p>
+                  ) : (
+                    <p className="mt-1 flex items-center gap-1.5 t-small text-slate">
+                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                      Unlocks in Pillar 0{unlockTierOf('win')}
+                    </p>
+                  )}
+                </div>
+                {open('win') && (
+                  <button
+                    type="button"
+                    onClick={() => copyQuestion(activeEntry.rival.ask)}
+                    className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-semibold text-ink transition hover:bg-deep"
+                  >
+                    {copied ? <Check className="h-3.5 w-3.5 text-profit-ink" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5 text-slate" aria-hidden="true" />}
+                    {copied ? 'Copied' : 'Copy'}
+                  </button>
+                )}
+              </div>
+            )}
+          </section>
         )}
       </div>
     </AppShell>
-  );
-}
-
-/** A brief reward not yet earned: dashed, with the pillar that unlocks it. */
-function Locked({ label, id }: { label: string; id: BriefSectionId }) {
-  return (
-    <p className="flex items-center gap-2 rounded-tile border border-dashed border-rule-strong p-3 text-slate">
-      <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
-      <span className="t-label">{label}</span>
-      <span className="t-small ml-auto">Unlocks after Pillar 0{unlockTierOf(id)}</span>
-    </p>
-  );
-}
-
-/** Where a player wins and is exposed, its cited facts, and the newest customer proof. */
-function Detail({ player, winsLabel, exposedLabel, clusterId, verticalId }: { player: Player; winsLabel: string; exposedLabel: string; clusterId: ClusterId; verticalId?: VerticalId }) {
-  const proof = latestProof(clusterId, player, verticalId);
-  return (
-    <div className="flex flex-col gap-3">
-      <dl className="grid gap-2 t-body">
-        <div>
-          <dt className="t-label">{winsLabel}</dt>
-          <dd className="mt-0.5">{player.wins}</dd>
-        </div>
-        <div>
-          <dt className="t-label">{exposedLabel}</dt>
-          <dd className="mt-0.5">{player.exposed}</dd>
-        </div>
-      </dl>
-      {player.facts.length > 0 && (
-        <ul className="flex flex-col gap-1.5">
-          {player.facts.map((fact) => (
-            <li key={fact.source.url}>
-              <FactLink fact={fact} />
-            </li>
-          ))}
-        </ul>
-      )}
-      {proof && <FieldSignalCard signal={proof} />}
-    </div>
-  );
-}
-
-function Disclosure({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <details className="group">
-      <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-2 t-small font-semibold text-ink [&::-webkit-details-marker]:hidden">
-        {label}
-        <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
-      </summary>
-      <div className="pt-1">{children}</div>
-    </details>
-  );
-}
-
-function ChipRow({ label, value, options, onPick }: { label: string; value: string; options: { id: string; label: string }[]; onPick: (id: string) => void }) {
-  return (
-    <div className="mt-5 flex flex-col gap-2" role="group" aria-label={label}>
-      <p className="t-label">{label}</p>
-      <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
-        {options.map((option) => {
-          const pressed = option.id === value;
-          return (
-            <button
-              key={option.id}
-              type="button"
-              aria-pressed={pressed}
-              onClick={() => onPick(option.id)}
-              className={`t-chip min-h-10 shrink-0 whitespace-nowrap rounded-full border px-4 transition ${pressed ? 'border-ink bg-ink text-white' : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'}`}
-            >
-              {option.label}
-            </button>
-          );
-        })}
-      </div>
-    </div>
   );
 }
