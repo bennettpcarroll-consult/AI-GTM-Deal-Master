@@ -15,7 +15,7 @@ function initials(label: string): string {
 }
 
 const RING: Record<Posture, string> = {
-  leaning_in: 'ring-2 ring-profit',
+  leaning_in: 'ring-2 ring-slate',
   open: 'ring-2 ring-slate',
   guarded: 'ring-2 ring-leak',
   checking_out: 'ring-2 ring-leak',

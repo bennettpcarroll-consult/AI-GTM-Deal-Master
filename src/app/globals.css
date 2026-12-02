@@ -39,14 +39,18 @@
   .column { @apply mx-auto w-full max-w-column; }
 
   /* Compositions. Named here because a component may not write an arbitrary grid template.
-     Widths are the WIDTH tokens: Deal Sheet 20rem at lg and 22rem at xl, gaps 24 / 32 on the spacing scale.
+     Widths are the WIDTH tokens: Deal Ledger right rail 18rem (288px) on lg+ and xl+, gaps 24 / 32 on the spacing scale.
      Tracks stretch vertically by default so sticky DealSheet stays anchored across the entire meeting. */
   .room-grid { @apply grid grid-cols-1 gap-6; }
   @media (min-width: 1024px) {
-    .room-grid { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: 1.5rem; }
+    .room-grid { grid-template-columns: minmax(0, 1fr) 18rem; column-gap: 1.5rem; }
   }
   @media (min-width: 1280px) {
-    .room-grid { grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 2rem; }
+    .room-grid { grid-template-columns: minmax(0, 1fr) 18rem; column-gap: 2rem; }
+  }
+  /* Single-row desktop AT THE TABLE strip above the active Deal Room stage (U9). */
+  .table-strip {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   }
   /* Desktop hub shell: 240px left nav rail (WIDTH.nav) + main workspace from lg up. */
   .hub-grid { @apply grid grid-cols-1; }
@@ -197,6 +201,9 @@
   .choice[aria-pressed='true'] { @apply border-ink bg-deep; }
   .choice[data-state='right'] { @apply border-profit bg-profit-soft; }
   .choice[data-state='wrong'] { @apply border-leak bg-leak-soft; }
+
+  /* Live Signal Dock settle highlight (320ms, reduced-motion safe via media rule below). */
+  .signal-settled { animation: signal-pulse 320ms ease-out both; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -207,6 +214,10 @@
 @keyframes morph-in {
   from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
   to { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+@keyframes signal-pulse {
+  0% { transform: scale(0.985); box-shadow: 0 0 0 4px rgb(11 159 110 / 0.16); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgb(11 159 110 / 0); }
 }
 
 /* The deal memo prints alone, as one page (QA round 5, LU-10). */
