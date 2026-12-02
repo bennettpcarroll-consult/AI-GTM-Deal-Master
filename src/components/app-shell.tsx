@@ -79,11 +79,17 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
               if (!active) update((current) => setActiveTrajectory(current, candidate.id));
               setOpen(null);
             }}
-            className={`flex min-h-12 w-full items-center gap-3 rounded-tile px-3 text-left t-body hover:bg-deep ${active ? 'font-bold' : 'font-semibold'}`}
+            className={`flex w-full items-center justify-between gap-2 rounded-tile px-3 py-2 text-left transition hover:bg-deep ${
+              active ? 'bg-deep/70' : ''
+            }`}
           >
-            <span className="flex-1">{trajectoryLabel(candidate)}</span>
-            <span className="t-small font-semibold text-slate">{forecastFor(curriculum, candidate).label}</span>
-            {active && <Check className="h-4 w-4 text-profit-ink" strokeWidth={3} aria-hidden="true" />}
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className={`t-small leading-snug text-ink ${active ? 'font-bold' : 'font-semibold'}`}>
+                {trajectoryLabel(candidate)}
+              </span>
+              <span className="t-chip text-slate">{forecastFor(curriculum, candidate).label}</span>
+            </span>
+            {active && <Check className="h-4 w-4 shrink-0 text-profit-ink" strokeWidth={3} aria-hidden="true" />}
           </button>
         );
       })}
