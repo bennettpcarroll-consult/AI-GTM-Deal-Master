@@ -39,7 +39,7 @@ const RANKS = [
   { id: 'master', title: 'Deal Master', min: 22 }
 ] as const;
 
-function rankFor(provenCount: number) {
+function rankFor(provenCount: number, totalSkills: number) {
   let currentIdx = 0;
   for (let i = 0; i < RANKS.length; i += 1) {
     if (provenCount >= RANKS[i]!.min) currentIdx = i;
@@ -49,8 +49,8 @@ function rankFor(provenCount: number) {
   const subtext = next
     ? `${next.min - provenCount} more ${next.min - provenCount === 1 ? 'skill' : 'skills'} proven to reach ${next.title}`
     : 'Top rank reached across all disciplines.';
-  const pct = Math.round(((currentIdx + (next ? (provenCount - current.min) / (next.min - current.min) : 1)) / RANKS.length) * 100);
-  return { currentIdx, current, subtext, pct: Math.min(100, Math.max(8, pct)) };
+  const pct = totalSkills > 0 ? Math.round((provenCount / totalSkills) * 100) : 0;
+  return { currentIdx, current, subtext, pct: Math.min(100, Math.max(4, pct)) };
 }
 
 export default function SkillsPage() {
@@ -81,7 +81,7 @@ export default function SkillsPage() {
 
   const totalSkills = curriculum.skills.length;
   const provenCount = curriculum.skills.filter((s) => (mastery[s.id] ?? 1) >= 3).length;
-  const rank = rankFor(provenCount);
+  const rank = rankFor(provenCount, totalSkills);
 
   const isUnlocked = (skill: Skill) => {
     const level = mastery[skill.id] ?? 1;
