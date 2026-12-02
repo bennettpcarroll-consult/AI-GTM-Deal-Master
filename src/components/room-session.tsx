@@ -396,6 +396,19 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         onRetake={onRetake}
         scene={scene}
         onRetry={onRetry}
+        onRewind={
+          !debrief.grade.passed
+            ? () => {
+                const firstMiss = debrief.room.picks.find((p) => p.kind !== 'elite');
+                const snap = firstMiss ? snapshots[firstMiss.beatId] : undefined;
+                if (!snap) return;
+                setRoom(snap);
+                setReaction(null);
+                setDebrief(null);
+                setPhase('room');
+              }
+            : undefined
+        }
       />
     );
   }
@@ -1083,7 +1096,8 @@ function Debrief({
   color,
   onRetake,
   scene,
-  onRetry
+  onRetry,
+  onRewind
 }: {
   grade: GradeResult;
   record: SessionRecord;
@@ -1103,6 +1117,7 @@ function Debrief({
   onRetake: () => void;
   scene: ArcScene | null;
   onRetry?: (beatIds: string[]) => void;
+  onRewind?: () => void;
 }) {
   const curriculum = loadCurriculum();
   const missedBeats = [...new Set((record.misses ?? []).map((miss) => miss.beatId))];
@@ -1306,13 +1321,28 @@ function Debrief({
                   Continue <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               ) : (
-                <button
-                  type="button"
-                  onClick={onRetake}
-                  className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
-                >
-                  <Repeat className="h-4 w-4" aria-hidden="true" /> Try again
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {onRewind && misses.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={onRewind}
+                      className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+                    >
+                      <RotateCcw className="h-4 w-4" aria-hidden="true" /> Rewind to missed beat
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={onRetake}
+                    className={`inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full px-6 py-3 t-body font-semibold transition sm:w-auto ${
+                      onRewind && misses.length > 0
+                        ? 'border border-hairline bg-paper text-charcoal hover:bg-deep'
+                        : 'bg-ink text-white hover:bg-charcoal'
+                    }`}
+                  >
+                    <Repeat className="h-4 w-4" aria-hidden="true" /> Try again
+                  </button>
+                </div>
               )}
             </div>
           </div>
