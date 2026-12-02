@@ -92,4 +92,18 @@ describe('layout: frame and measures', () => {
     expect(viewport).toContain("'/path'");
     expect(viewport).toContain("'brief'");
   });
+
+  it('centers and tethers flow progress on a 3-column desktop grid across StepBar and the Deal Room (U5)', () => {
+    const css = read('src/app/globals.css');
+    const ui = read('src/components/ui.tsx');
+    const room = read('src/components/room-session.tsx');
+    expect(css).toContain('.flow-bar');
+    expect(css).toContain('.flow-progress');
+    expect(css).toContain('grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)');
+    expect(ui).toContain('className="flow-bar border-b border-hairline"');
+    expect(ui).toContain('className="flow-progress"');
+    expect(ui).toContain('const segmented = max > 0 && max <= 6');
+    expect(room).toContain('className="flow-bar"');
+    expect(room).toContain('className="flow-bar-center"');
+  });
 });

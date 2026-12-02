@@ -53,7 +53,7 @@ export default function StartPage() {
       ? cluster.display_name
       : step === 'vertical' && cluster && seat
         ? `${cluster.display_name} › ${seat.name}`
-        : `${index + 1} of ${STEPS.length}`;
+        : null;
 
   // One tap on steps 1 and 2: the pick shows its tick for a beat, then the next step slides in. No Continue button.
   const pickCluster = (id: ClusterId) => {
@@ -85,7 +85,9 @@ export default function StartPage() {
           value={index + 1}
           max={STEPS.length}
           label="Setup progress"
-          right={<span className="t-small text-right font-semibold text-ink">{crumb}</span>}
+          caption={`Step ${index + 1} of ${STEPS.length}`}
+          detail={STEP_LABELS[step]}
+          right={crumb ? <span className="t-small hidden text-right font-semibold text-ink sm:inline">{crumb}</span> : undefined}
         />
       }
       footer={
@@ -100,52 +102,6 @@ export default function StartPage() {
     >
       <div className="flex flex-1 flex-col py-6 lg:py-8">
         <div className="flex flex-col rounded-card bg-paper lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
-          {/* Crisp 3-step rail so the learner always sees the whole setup flow and can jump back to earlier picks. */}
-          <ol className="mb-6 flex flex-wrap items-center gap-4 border-b border-hairline pb-4" aria-label="Setup steps">
-            {STEPS.map((item, stepIndex) => {
-              const done = stepIndex < index;
-              const active = stepIndex === index;
-              const pickedLabel =
-                item === 'cluster' && cluster
-                  ? cluster.display_name
-                  : item === 'seat' && seat
-                    ? seat.name
-                    : null;
-              return (
-                <li key={item} className="flex items-center gap-2">
-                  {done ? (
-                    <button
-                      type="button"
-                      onClick={() => setStep(item)}
-                      className="flex items-center gap-2 rounded-full bg-deep px-3 py-1 t-chip font-semibold text-ink transition hover:bg-deep-hover"
-                    >
-                      <span className="grid h-4 w-4 place-items-center rounded-full bg-profit text-white" aria-hidden="true">
-                        <Check className="h-3 w-3" strokeWidth={3} />
-                      </span>
-                      <span>{pickedLabel ?? STEP_LABELS[item]}</span>
-                    </button>
-                  ) : (
-                    <span
-                      className={`flex items-center gap-2 t-chip ${
-                        active ? 'font-bold text-ink' : 'font-semibold text-slate'
-                      }`}
-                    >
-                      <span
-                        className={`grid h-5 w-5 place-items-center rounded-full tabular-nums ${
-                          active ? 'bg-ink text-white' : 'bg-deep text-slate'
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {stepIndex + 1}
-                      </span>
-                      <span>{STEP_LABELS[item]}</span>
-                    </span>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-
           <div key={step} data-measure="" className="flex animate-rise flex-col gap-2">
             <h1 className="t-title max-w-column">{TITLES[step]}</h1>
             {/* QA 2026-11-30 (A-001, B-016): the value of the pick lands before the pick, in one line. */}

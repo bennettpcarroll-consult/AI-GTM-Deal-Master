@@ -81,7 +81,17 @@ export function ConceptPage() {
   return (
     <FocusScreen
       layout="board"
-      top={<StepBar exitHref="/path" value={0} max={2} label="Concept progress" right={<span className="t-small text-slate">Pillar {rubric.pillar}</span>} />}
+      top={
+        <StepBar
+          exitHref="/path"
+          value={1}
+          max={2}
+          label="Concept progress"
+          caption="Step 1 of 2"
+          detail="Concept"
+          right={<span className="t-small text-slate">Pillar {rubric.pillar}</span>}
+        />
+      }
       footer={
         <div className="mx-auto flex w-full max-w-options sm:justify-end">
           <button type="button" className="btn-lit sm:w-auto sm:px-10" onClick={() => setStep('check')}>

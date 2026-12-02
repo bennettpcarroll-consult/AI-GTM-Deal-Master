@@ -30,4 +30,12 @@ describe('onboarding choice board', () => {
     expect(start).toContain('<CompanyLogo id={player.id} name={player.name} />');
     expect(start).not.toContain('LAYER_STYLE');
   });
+
+  it('tethers setup progress in StepBar and puts no extra labeled buttons before the choice board (U5)', () => {
+    expect(start).toContain('caption={`Step ${index + 1} of ${STEPS.length}`}');
+    expect(start).toContain('detail={STEP_LABELS[step]}');
+    // scripts/phone-check.cjs clicks the first enabled labeled <button> on /start; only choice cards may precede Start my path.
+    const beforeBoard = start.slice(start.indexOf('<div className="flex flex-1 flex-col'), start.indexOf('className="choice-board'));
+    expect(beforeBoard).not.toContain('<button');
+  });
 });

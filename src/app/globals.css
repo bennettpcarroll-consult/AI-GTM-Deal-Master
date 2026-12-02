@@ -57,6 +57,30 @@
   @media (min-width: 1280px) {
     .path-grid { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: 2rem; }
   }
+  /* Flow bar (U5): dead-center progress across every focused flow (onboarding, briefing, concept, reps, review,
+     Deal Room). Mobile stays a compact flex row; from lg up a strict 3-column grid (1fr auto 1fr) keeps the
+     grounded progress capsule mathematically centered regardless of left/right text width. */
+  .flow-bar { @apply flex h-14 items-center gap-3; }
+  .flow-bar-left { @apply flex min-w-0 shrink-0 items-center gap-2; }
+  .flow-bar-center { @apply flex min-w-0 flex-1 items-center justify-center; }
+  .flow-bar-right { @apply flex shrink-0 items-center justify-end; }
+  .flow-progress { @apply flex w-full min-w-16 max-w-progress items-center gap-3; }
+  @media (min-width: 1024px) {
+    .flow-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      column-gap: 1.5rem;
+    }
+    .flow-bar-left { justify-self: start; }
+    .flow-bar-center { justify-self: center; }
+    .flow-bar-right { justify-self: end; }
+    .flow-progress {
+      width: auto;
+      min-width: 20rem;
+      max-width: 26rem;
+      @apply rounded-full border border-rule-strong bg-paper px-4 py-2 shadow-sm;
+    }
+  }
   .seat-row { @apply flex items-start gap-2; }
   .floor-pointer { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid theme('colors.ink'); }
   @media (min-width: 1024px) {
