@@ -7,6 +7,7 @@ export interface ArchetypeAssignment {
   archetype: RoleArchetype;
   wash: string;
   variant: PortraitVariant;
+  avatarIndex: number;
 }
 
 /**
@@ -57,7 +58,8 @@ export function assignmentForRole(role: string): ArchetypeAssignment {
   return {
     archetype,
     wash: MINERAL_WASH[archetype],
-    variant
+    variant,
+    avatarIndex: (hashString(role) % 12) + 1
   };
 }
 
@@ -77,6 +79,7 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
 ): Record<string, ArchetypeAssignment & { firstName: string }> {
   const usedByArchetype: Partial<Record<RoleArchetype, Set<PortraitVariant>>> = {};
   const usedNames = new Set<string>();
+  const usedAvatars = new Set<number>();
   const result: Record<string, ArchetypeAssignment & { firstName: string }> = {};
 
   for (const seat of seats) {
@@ -103,10 +106,19 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
     }
     usedNames.add(firstName);
 
+    let avatarIndex = (hashString(`${accountSeed}::avatar::${seat.key || seat.role}`) % 12) + 1;
+    let avatarAttempts = 0;
+    while (usedAvatars.has(avatarIndex) && avatarAttempts < 12) {
+      avatarIndex = (avatarIndex % 12) + 1;
+      avatarAttempts += 1;
+    }
+    usedAvatars.add(avatarIndex);
+
     result[seat.key] = {
       archetype,
       wash: MINERAL_WASH[archetype],
       variant,
+      avatarIndex,
       firstName
     };
   }
