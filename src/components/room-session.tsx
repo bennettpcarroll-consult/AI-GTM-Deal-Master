@@ -1,21 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react';
-import { Building2, Check, ChevronDown, Crown, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, X, Zap } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ArrowRight, Building2, Check, ChevronDown, Crown, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND, PILLAR_TINT } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
 import { carryFrom, chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
-import { coachingGoal, splitSpeaker, type RevealBeat } from '@/lib/reveal';
+import { addedTurns, coachingGoal, splitSpeaker, verdictWord } from '@/lib/reveal';
 import { MOTION } from '@/lib/tokens';
-import { ConversationHistory, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
+import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
 import { DealSheet } from './reveal/deal-sheet';
+import { TableStrip } from './reveal/table-strip';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
-import { useBeatScroll } from './reveal/use-beat-scroll';
 import { forecastFor, type Forecast } from '@/lib/forecast';
 import { play } from './sound';
 import { dayKey, recordActivity } from '@/lib/engagement';
@@ -119,6 +119,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // "Catch the line": on an interrupt, the learner taps the risky sentence first. Not scored, so it never changes a grade.
   const [leaving, setLeaving] = useState(false);
   const [caught, setCaught] = useState<{ beatId: string; pick: number; seen: boolean } | null>(null);
+  const [reaction, setReaction] = useState<{
+    learnerTurn: Turn | null;
+    replyTurns: Turn[];
+    outcome: Outcome;
+    prevRoom: RoomState;
+    upgraded: { signal: SignalId; level: 'opened' | 'verified' } | null;
+    postureUp: string | null;
+  } | null>(null);
   const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; room: RoomState; before: Forecast; after: Forecast; firstPass: boolean } | null>(null);
   const { state: appState } = useAppState();
   const soundOn = appState?.sound !== false;
@@ -126,48 +134,72 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const reveal = useReveal({ coached: !isBoss, soundOn, reduced });
   const finger = useRef<DOMRect | null>(null);
   const movesRef = useRef<HTMLDivElement>(null);
-  const scroll = useBeatScroll(reveal.beat, phase === 'room', reduced, finger);
 
-  const view = reveal.metaHeld && reveal.prev ? reveal.prev : room;
+  const view = room;
   const sim = room.sim;
-  const transcript = reveal.filterTurns(sim.turns);
   const beat = currentBeat(rc, room);
   const done = roomDone(room);
-  const catching = Boolean(beat?.catchLine && beat.catchLine.risk >= 0 && !(caught?.beatId === beat.id && caught.seen));
+  const catching = Boolean(!reaction && beat?.catchLine && beat.catchLine.risk >= 0 && !(caught?.beatId === beat.id && caught.seen));
   const progress = roomProgress(view);
   const drill = rubric.drills[drillIndex];
   const title = scene ? scene.title : isBoss ? rubric.boss_fight.title.replace(/^Boss fight · /, '') : (drill?.title ?? '');
   const bossLabel = scene ? (scene.variant === 'retry' ? 'Capstone retry' : scene.variant === 'fast' ? 'Capstone fast track' : 'Capstone') : 'Boss fight';
   const kicker = `Pillar ${rubric.pillar} · ${isBoss ? bossLabel : `Drill ${drillIndex + 1} of 3`}`;
 
-  // The ledger behind the signals pill: everyone met so far, each with their posture, and where the deal stands.
-  // Meta (posture, signals, progress) stays on the previous room until the reply has been read.
+  // The ledger behind the mobile signals pill: everyone met so far, each with their posture, and where the deal stands.
   const seats = [...new Set(view.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))].map((role) => ({ role, posture: postureFor(view, role) }));
   const stage = isBoss ? undefined : forecastFor(curriculum, trajectory).label;
   const skillLabel = (id: string) => curriculum.skills.find((skill) => skill.id === id)?.label ?? '';
   const goalFor = (candidate: Beat | null) => coachingGoal(candidate, signalLabel, skillLabel, !isBoss);
 
+  const continueReaction = () => {
+    if (!reaction) return;
+    setReaction(null);
+    if (reveal.sheet) reveal.continueSheet();
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  };
+
   const commit = (index: number, source?: HTMLElement) => {
-    if (!beat || reveal.busy || !reveal.live || reveal.sheet) return;
+    if (!beat || reaction) return;
     if (source) finger.current = source.getBoundingClientRect();
     if (catching && beat.catchLine) {
       setCaught({ beatId: beat.id, pick: index, seen: true });
       reveal.startCatch({ prev: room, goal: goalFor(beat), note: { good: index === beat.catchLine.risk, risk: beat.catchLine.sentences[beat.catchLine.risk] ?? '', why: beat.catchLine.why }, moves: beat.moves.length });
+      reveal.skip();
       return;
     }
     const { state, outcome } = chooseMove(rc, room, index);
     played.current = [...played.current, index];
     saveMeeting({ key: meetingKey, moves: played.current });
     const nextBeat = currentBeat(rc, state);
+    const added = addedTurns(room, state, outcome);
+    const targets = isBoss ? [...SIGNAL_IDS] : state.sim.targetSignals;
+    const upgradedSignal = targets.find((signal) => state.sim.bindings[signal].bars > room.sim.bindings[signal].bars);
+    const upgraded = upgradedSignal
+      ? { signal: upgradedSignal, level: state.sim.bindings[upgradedSignal].bars === 4 ? ('verified' as const) : ('opened' as const) }
+      : null;
+    const replyRole = added.replies[0]?.speakerRole ?? null;
+    const postureUp =
+      replyRole && outcome.posture === 'leaning_in' && postureFor(room, replyRole) !== 'leaning_in'
+        ? replyRole
+        : null;
     setRoom(state);
-    // The tick waits until the buyer has spoken. A miss sound waits until the posture drops.
+    setReaction({
+      learnerTurn: added.learner,
+      replyTurns: added.replies,
+      outcome,
+      prevRoom: room,
+      upgraded,
+      postureUp
+    });
     reveal.start({ prev: room, next: state, outcome, goal: goalFor(nextBeat), moves: nextBeat?.moves.length ?? beat.moves.length });
+    reveal.skip();
   };
 
   useEffect(() => {
-    if (!reveal.live || !reveal.plan || reveal.beat !== 'ready' || reveal.sheet) return;
+    if (reaction || phase !== 'room') return;
     document.querySelector<HTMLButtonElement>('[data-reveal="ready"] [role="group"] button')?.focus({ preventScroll: true });
-  }, [reveal.live, reveal.beat, reveal.plan, reveal.sheet]);
+  }, [reaction, phase, beat?.id]);
 
   const finish = () => {
     saveMeeting(null);
@@ -205,31 +237,28 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     window.scrollTo({ top: 0 });
   };
 
-  // 1, 2, 3 play a move once the options are live. Space, Enter or Escape skip a reveal. Enter on a miss continues.
+  // 1, 2, 3 play a move on State A (Prompt). Enter advances State B (Reaction -> Continue or See your debrief).
   useEffect(() => {
     if (phase !== 'room' || leaving) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
-      if (reveal.busy) {
-        const keyTarget = event.target as HTMLElement | null;
-        if (keyTarget?.closest('[data-no-skip]')) return;
-        event.preventDefault();
-        reveal.skip();
-        return;
-      }
-      if (event.key === 'Enter' && reveal.sheet) {
-        event.preventDefault();
-        reveal.continueSheet();
+      if (document.querySelector('[role="dialog"]')) return;
+      if (reaction) {
+        if (event.key === 'Enter' && target?.tagName !== 'SUMMARY') {
+          event.preventDefault();
+          if (done) finish();
+          else continueReaction();
+        }
         return;
       }
       const number = Number(event.key);
       const options = catching ? (beat?.catchLine?.sentences.length ?? 0) : (beat?.moves.length ?? 0);
-      if (reveal.live && !reveal.sheet && beat && Number.isInteger(number) && number >= 1 && number <= options) {
+      if (beat && Number.isInteger(number) && number >= 1 && number <= options) {
         event.preventDefault();
         commit(number - 1);
-      } else if (event.key === 'Enter' && done && reveal.live && !(target instanceof HTMLButtonElement) && !(target instanceof HTMLAnchorElement)) {
+      } else if (event.key === 'Enter' && done && !(target instanceof HTMLButtonElement) && !(target instanceof HTMLAnchorElement)) {
         event.preventDefault();
         finish();
       }
@@ -407,38 +436,41 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         </Link>
       </div>
     </div>
-  ) : reveal.sheet && reveal.outcome ? (
-    <div data-room-footer>
-      <FeedbackDrawer outcome={reveal.outcome} onContinue={() => reveal.continueSheet()} />
-    </div>
-  ) : done && (reveal.beat === 'state' || reveal.beat === 'ready') ? (
-    <div data-room-footer className="sm:flex sm:justify-end">
-      <button type="button" onClick={finish} className="btn-lit sm:w-auto sm:px-10" autoFocus>
-        {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
-      </button>
-    </div>
   ) : null;
 
-  const stageTurn = (reveal.spotlightId ? transcript.find((turn) => turn.id === reveal.spotlightId) : undefined) ?? transcript.at(-1) ?? null;
-  const seatedTurns = reveal.metaHeld && reveal.prev ? reveal.prev.sim.turns : room.sim.turns;
-  const spoken = [...seatedTurns, ...(stageTurn && stageTurn.speaker === 'buyer' ? [stageTurn] : [])].filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole);
+  const allTurns = room.sim.turns;
+  const promptTurn = allTurns.at(-1) ?? null;
+  const priorTurns = reaction
+    ? reaction.prevRoom.sim.turns
+    : allTurns.length > 1
+      ? allTurns.slice(0, -1)
+      : [];
+  const spokenTurns = reaction
+    ? [...reaction.prevRoom.sim.turns, ...reaction.replyTurns]
+    : allTurns;
+  const spoken = spokenTurns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole);
   const table = committeeSeats(scene, payload.personas, spoken);
-  const stageAt = stageTurn ? transcript.findIndex((turn) => turn.id === stageTurn.id) : -1;
-  const priorTurns = stageAt > 0 ? transcript.slice(0, stageAt) : [];
   const signalShort = (signal: SignalId) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal);
-  const stageRead = stageTurn ? reveal.reads[stageTurn.id] : undefined;
-  const activeSpeaker = stageTurn?.speaker === 'buyer' ? stageTurn.speakerRole : reveal.plan?.added.replies[0]?.speakerRole;
-  const youLit = reveal.beat === 'ready' && reveal.showOptions && !catching;
+  const activeSpeaker = reaction
+    ? (reaction.replyTurns.at(-1)?.speakerRole ?? reaction.prevRoom.sim.turns.at(-1)?.speakerRole)
+    : promptTurn?.speaker === 'buyer'
+      ? promptTurn.speakerRole
+      : undefined;
+  const youLit = !reaction && !catching && !done;
   const roomSignals = isBoss ? [...SIGNAL_IDS] : view.sim.targetSignals;
-  const onRoomPointer = (event: ReactMouseEvent) => {
-    if (!reveal.busy) return;
-    const target = event.target as HTMLElement | null;
-    if (target?.closest('[data-no-skip]')) return;
-    reveal.skip();
-  };
+  const prevBuyerRole = [...priorTurns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole ?? null;
+  const promptSpeaker = promptTurn?.speaker === 'buyer' ? splitSpeaker(promptTurn.speakerRole) : null;
+  const handoffCue =
+    promptTurn?.speaker === 'buyer' && promptSpeaker
+      ? prevBuyerRole && prevBuyerRole !== promptTurn.speakerRole
+        ? `${promptSpeaker.name} steps in`
+        : promptSpeaker.name
+      : null;
+  const goal = beat ? coachingGoal(beat, signalLabel, skillLabel, !isBoss) : null;
+  const revealState = reaction ? (done ? 'ready' : 'sheet') : 'ready';
 
   return (
-    <div data-reveal={reveal.beat} data-input={reveal.live ? 'live' : 'locked'} aria-busy={reveal.busy || undefined} onClick={onRoomPointer}>
+    <div data-reveal={revealState} data-input={reaction ? 'locked' : 'live'}>
       <RevealAnnouncer text={reveal.announcement} />
       <FocusScreen
         layout="stage"
@@ -495,107 +527,156 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         footer={footer ? <div className="room-grid"><div className="min-w-0">{footer}</div></div> : undefined}
       >
         <div className="room-grid flex-1 py-5 lg:py-6">
-          <div className="min-w-0 self-start rounded-card bg-paper lg:border lg:border-hairline lg:p-6 lg:shadow-sm">
+          <div className="flex min-w-0 flex-col gap-4 self-start">
             {!isBoss && <QuoteDock turns={view.sim.turns} />}
+            <TableStrip
+              seats={table}
+              active={activeSpeaker}
+              state={view}
+              spoken={spoken}
+              pulsedSpeaker={reaction?.postureUp ?? null}
+            />
+
             {carry?.quote && (
               <div className="lg:hidden">
                 <LastMeeting quote={carry.quote} />
               </div>
             )}
-            <ConversationHistory turns={priorTurns} reads={reveal.reads} signalShort={signalShort} resetKey={stageTurn?.id ?? null} />
-            {stageTurn && (
-              <StageLine
-                turn={stageTurn}
-                hasHistory={priorTurns.length > 0}
+
+            <PriorWhisper turns={priorTurns} reads={reveal.reads} signalShort={signalShort} />
+
+            {reaction ? (
+              <ReactionCard
+                reaction={reaction}
+                done={done}
+                walkedOut={room.walkedOut}
                 reduced={reduced}
-                anchor={stageAnchor(reveal.beat)}
-                keep={stageTurn.speaker === 'learner' ? 'you' : 'reply'}
-                read={
-                  stageRead ? (
-                    <ReadLine turnId={stageRead.turnId} by={stageRead.by} thought={stageRead.thought} verdict={stageRead.verdict} good={stageRead.good} />
-                  ) : null
-                }
+                signalLabel={signalLabel}
+                onContinue={continueReaction}
+                onFinish={finish}
               />
-            )}
-
-            {beat?.catchLine && catching && reveal.live && (
-              <div key={`catch-${beat.id}`} className={`mt-6 flex flex-col gap-3 border-t border-hairline pt-6 ${reduced ? '' : 'animate-rise'}`} role="group" aria-label="Catch the line">
-                <div className="mb-1 flex flex-col gap-0.5">
-                  <p className="flex items-center gap-2 t-body font-bold" style={{ color }}>
-                    <span className="grid h-6 w-6 place-items-center rounded-sm" style={{ background: tint, color }} aria-hidden="true">
-                      <Zap className="h-3.5 w-3.5" />
-                    </span>
-                    Catch the line
-                  </p>
-                  <p className="t-small">Tap the sentence that puts the deal at risk.</p>
-                </div>
-                {beat.catchLine.sentences.map((sentence, index) => (
-                  <button key={sentence} type="button" className="choice" onClick={(event) => commit(index, event.currentTarget)}>
-                    <span className="t-body italic">“{sentence}”</span>
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {reveal.showCatch && reveal.catchNote && (
-              <div className="mt-6">
-                <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />
-              </div>
-            )}
-
-            {beat && reveal.showOptions && !catching && !reveal.sheet && (
-              <div
-                ref={movesRef}
-                key={`${beat.id}-${room.attempts}`}
-                data-anchor="options"
-                className={`mt-6 flex w-full max-w-options flex-col gap-3 border-t border-hairline pt-6 ${reduced ? '' : 'animate-rise'}`}
-                role="group"
-                aria-label="Your move"
-                aria-describedby={coachingGoal(beat, signalLabel, skillLabel, !isBoss) ? 'move-goal' : undefined}
-              >
-                <MoveHeading beat={beat} isBoss={isBoss} color={color} tint={tint} signalLabel={signalLabel} skillLabel={skillLabel} />
-                {beat.moves.map((move, index) => (
-                  <button
-                    key={move.text}
-                    type="button"
-                    className={`choice ${reveal.live ? '' : 'pointer-events-none'}`}
-                    style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
-                    aria-disabled={!reveal.live}
-                    onClick={(event) => {
-                      if (!reveal.live) return;
-                      commit(index, event.currentTarget);
-                    }}
+            ) : (
+              <>
+                {promptTurn && (
+                  <section
+                    aria-label="Active statement"
+                    className="rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6"
                   >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
-                      {index + 1}
-                    </span>
-                    <span className="t-body">{move.text}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-            {scroll.userScrolledUp && reveal.busy && (
-              <div className="sticky bottom-0 z-20 flex justify-center pt-3">
-                <button type="button" data-no-skip className="btn-quiet btn-small" onClick={scroll.jumpLatest}>
-                  Latest ↓
-                </button>
-              </div>
+                    {(handoffCue || goal) && (
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        {handoffCue ? (
+                          <p className="t-small font-medium text-slate">{handoffCue}</p>
+                        ) : (
+                          <span />
+                        )}
+                        {goal && beat && (
+                          <span
+                            id="move-goal"
+                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-bold"
+                            style={{ background: tint, color }}
+                          >
+                            {beat.kind === 'objection' ? (
+                              <MessageSquareWarning className="h-3.5 w-3.5" aria-hidden="true" />
+                            ) : beat.kind === 'interrupt' ? (
+                              <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+                            ) : beat.signal ? (
+                              <SignalIcon signal={beat.signal} className="h-3.5 w-3.5" />
+                            ) : (
+                              <Target className="h-3.5 w-3.5" aria-hidden="true" />
+                            )}
+                            {goal}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    <StageLine
+                      turn={promptTurn}
+                      reduced={reduced}
+                      anchor="reply"
+                      keep="reply"
+                    />
+                  </section>
+                )}
+
+                {beat?.catchLine && catching && (
+                  <div
+                    key={`catch-${beat.id}`}
+                    className={`flex flex-col gap-3 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6 ${reduced ? '' : 'animate-rise'}`}
+                    role="group"
+                    aria-label="Catch the line"
+                  >
+                    <div className="mb-1 flex flex-col gap-0.5">
+                      <p className="flex items-center gap-2 t-body font-bold" style={{ color }}>
+                        <span className="grid h-6 w-6 place-items-center rounded-sm" style={{ background: tint, color }} aria-hidden="true">
+                          <Zap className="h-3.5 w-3.5" />
+                        </span>
+                        Catch the line
+                      </p>
+                      <p className="t-small">Tap the sentence that puts the deal at risk.</p>
+                    </div>
+                    {beat.catchLine.sentences.map((sentence, index) => (
+                      <button key={sentence} type="button" className="choice" onClick={(event) => commit(index, event.currentTarget)}>
+                        <span className="t-body italic">“{sentence}”</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {reveal.showCatch && reveal.catchNote && (
+                  <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />
+                )}
+
+                {beat && !catching && (
+                  <div
+                    ref={movesRef}
+                    key={`${beat.id}-${room.attempts}`}
+                    data-anchor="options"
+                    className={`flex w-full max-w-options flex-col gap-3 ${reduced ? '' : 'animate-rise'}`}
+                    role="group"
+                    aria-label="Your move"
+                    aria-describedby={goal ? 'move-goal' : undefined}
+                  >
+                    <div className="flex items-center justify-between gap-2 px-1">
+                      <p className="t-label">Your move</p>
+                      <span className="t-chip hidden text-slate lg:inline">Keys 1–{beat.moves.length}</span>
+                    </div>
+                    {beat.moves.map((move, index) => (
+                      <button
+                        key={move.text}
+                        type="button"
+                        className="choice"
+                        style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
+                        onClick={(event) => commit(index, event.currentTarget)}
+                      >
+                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
+                          {index + 1}
+                        </span>
+                        <span className="t-body">{move.text}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {done && !beat && (
+                  <div className="sm:flex sm:justify-end">
+                    <button type="button" onClick={finish} className="btn-lit sm:w-auto sm:px-10" autoFocus>
+                      {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </div>
 
           <div className="hidden lg:block">
             <DealSheet
-              seats={table}
-              active={activeSpeaker}
-              youLit={youLit}
-              state={view}
-              spoken={spoken}
               signals={roomSignals}
               bindings={view.sim.bindings}
               turns={view.sim.turns}
               signalLabel={signalLabel}
               stage={stage}
               carryQuote={carry?.quote ?? null}
+              pulsingSignal={reaction?.upgraded?.signal ?? null}
             />
           </div>
         </div>
@@ -604,42 +685,121 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   );
 }
 
-/** "Your move" above the options, with the coaching goal beside it while the scaffold is on. */
-function MoveHeading({
-  beat,
-  isBoss,
-  color,
-  tint,
+/**
+ * State B — Inline Reaction Card (U9: Commit -> React -> Continue).
+ * Replaces the 3 move options cleanly so the buyer's verbatim reply, HEARS coaching note, and any
+ * live signal unlock register before the learner presses Continue (Enter) to advance.
+ */
+function ReactionCard({
+  reaction,
+  done,
+  walkedOut,
+  reduced,
   signalLabel,
-  skillLabel
+  onContinue,
+  onFinish
 }: {
-  beat: Beat;
-  isBoss: boolean;
-  color: string;
-  tint: string;
+  reaction: {
+    learnerTurn: Turn | null;
+    replyTurns: Turn[];
+    outcome: Outcome;
+    upgraded: { signal: SignalId; level: 'opened' | 'verified' } | null;
+  };
+  done: boolean;
+  walkedOut: boolean;
+  reduced: boolean;
   signalLabel: (signal: SignalId) => string;
-  skillLabel: (id: string) => string;
+  onContinue: () => void;
+  onFinish: () => void;
 }) {
-  const goal = coachingGoal(beat, signalLabel, skillLabel, !isBoss);
+  const { learnerTurn, replyTurns, outcome, upgraded } = reaction;
+  const good = outcome.kind === 'elite';
+  const primaryReply = replyTurns.at(-1) ?? null;
+  const earlierReplies = replyTurns.length > 1 ? replyTurns.slice(0, -1) : [];
+  const headline = !good && outcome.failure ? outcome.failure.label : verdictWord(outcome.verdict);
+  const heard = outcome.heard;
+  const missLine = !good ? (outcome.failure?.lesson ?? outcome.why) : null;
+
   return (
-    <div className="mb-1 flex flex-wrap items-center gap-3">
-      <p className="t-label">Your move</p>
-      {goal && (
-        <p id="move-goal" className="flex items-center gap-2 t-body font-bold" style={{ color }}>
-          <span className="grid h-6 w-6 place-items-center rounded-sm" style={{ background: tint, color }} aria-hidden="true">
-            {beat.kind === 'objection' ? (
-              <MessageSquareWarning className="h-3.5 w-3.5" />
-            ) : beat.kind === 'interrupt' ? (
-              <Zap className="h-3.5 w-3.5" />
-            ) : beat.signal ? (
-              <SignalIcon signal={beat.signal} className="h-3.5 w-3.5" />
-            ) : (
-              <Target className="h-3.5 w-3.5" />
-            )}
-          </span>
-          {goal}
-        </p>
-      )}
+    <div data-reaction-card className={`flex flex-col gap-4 ${reduced ? '' : 'animate-rise'}`}>
+      <section className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6" aria-label="Buyer reaction">
+        {learnerTurn && (
+          <div className="flex items-start gap-3 rounded-tile border border-hairline bg-deep px-4 py-3">
+            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink t-chip font-bold text-white" aria-hidden="true">
+              You
+            </span>
+            <p className="t-small font-medium text-ink">{learnerTurn.content}</p>
+          </div>
+        )}
+
+        {earlierReplies.map((turn) => (
+          <div key={turn.id} data-turn-id={turn.id} className="border-b border-hairline pb-3">
+            <p className="t-body text-charcoal">“{turn.content}”</p>
+            <p className="mt-1 t-chip font-semibold text-slate">{turn.speakerRole}</p>
+          </div>
+        ))}
+
+        {primaryReply ? (
+          <StageLine
+            turn={primaryReply}
+            reduced={reduced}
+            anchor="reply"
+            keep="reply"
+            read={
+              <ReadLine
+                turnId={primaryReply.id}
+                by={heard?.by ?? primaryReply.speakerRole}
+                thought={heard?.thought ?? ''}
+                verdict={headline}
+                good={good}
+              />
+            }
+          />
+        ) : (
+          <p className={`border-l-2 pl-3 t-small font-semibold ${good ? 'border-profit text-profit-ink' : 'border-leak text-leak-ink'}`}>
+            {headline}
+          </p>
+        )}
+
+        {upgraded && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-bold ${
+                upgraded.level === 'verified'
+                  ? 'bg-profit-soft text-profit-ink'
+                  : 'bg-value-soft text-value-ink'
+              }`}
+            >
+              <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+              + {signalLabel(upgraded.signal)} · {upgraded.level === 'verified' ? 'Verified' : 'Opened'}
+            </span>
+          </div>
+        )}
+
+        {!good && (
+          <div className="flex flex-col gap-3 rounded-panel border border-leak/25 bg-leak-soft/60 p-4">
+            {missLine && <p className="t-small text-charcoal">{missLine}</p>}
+            <div className="rounded-tile bg-paper">
+              <Disclosure label="See the elite move">
+                <span>“{outcome.elite}”</span>
+              </Disclosure>
+            </div>
+          </div>
+        )}
+      </section>
+
+      <div className="flex items-center justify-end gap-3">
+        <span className="t-chip hidden text-slate lg:inline">Press Enter</span>
+        {done ? (
+          <button type="button" onClick={onFinish} className="btn-lit sm:w-auto sm:px-10" autoFocus>
+            {walkedOut ? 'See what went wrong' : 'See your debrief'}
+          </button>
+        ) : (
+          <button type="button" onClick={onContinue} className="btn-lit sm:w-auto sm:px-10" autoFocus>
+            Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -656,47 +816,6 @@ function CatchVerdict({ good, risk, why }: { good: boolean; risk: string; why?: 
         {why && <span className="text-charcoal"> {why}</span>}
       </span>
     </p>
-  );
-}
-
-/**
- * The Duolingo reveal, kept lean. A pass shows one verdict, one line on why, and Continue: the
- * buyer's proof is already marked verified in the conversation above. A miss names the mistake
- * in one line and folds the elite move away for the learner who wants it.
- */
-function FeedbackDrawer({ outcome, onContinue }: { outcome: Outcome; onContinue: () => void }) {
-  const good = outcome.kind === 'elite';
-  const headline = !good && outcome.failure ? outcome.failure.label : outcome.verdict;
-  // What the buyer heard is the lesson in the buyer's own head. A named failure keeps its lesson beside it (QA round 4, A-405).
-  const heard = outcome.heard;
-  // A miss says what was missing, not only that it missed (QA round 4, A-414): the named lesson, or the move's own rule.
-  const line = good ? (heard ? null : outcome.why) : (outcome.failure?.lesson ?? outcome.why);
-  return (
-    <div data-anchor="sheet" data-no-skip className={`max-h-sheet animate-rise overflow-y-auto rounded-t-card border border-hairline px-5 pb-3 pt-5 shadow-float lg:rounded-panel ${good ? 'bg-profit-soft' : 'bg-leak-soft'}`} role="status">
-      <div className="mb-2 flex items-center gap-3">
-        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-white ${good ? 'bg-profit-ink' : 'bg-leak-ink'}`}>
-          {good ? <Check className="h-5 w-5" aria-hidden="true" /> : <X className="h-5 w-5" aria-hidden="true" />}
-        </span>
-        <p className={`t-item ${good ? 'text-profit-ink' : 'text-leak-ink'}`}>{headline}</p>
-      </div>
-      {heard && (
-        <p className="mb-4 flex flex-col gap-0.5">
-          <span className="t-label">{heard.by} hears</span>
-          <span className="t-body italic text-charcoal">“{heard.thought}”</span>
-        </p>
-      )}
-      {line && <p className="t-small mb-4 text-charcoal">{line}</p>}
-      {!good && (
-        <div className="mb-4 rounded-panel bg-paper/70">
-          <Disclosure label="See the elite move">
-            <span>“{outcome.elite}”</span>
-          </Disclosure>
-        </div>
-      )}
-      <button type="button" onClick={onContinue} className={good ? 'btn-profit' : 'btn-leak'} autoFocus>
-        Continue
-      </button>
-    </div>
   );
 }
 
@@ -910,13 +1029,6 @@ function meetLine(roles: string[]): string {
   if (roles.length === 2) return `You will meet the ${roles[0]} and the ${roles[1]}.`;
   const rest = roles.length - 2;
   return `You will meet the ${roles[0]}, the ${roles[1]} and ${rest} other${rest === 1 ? '' : 's'} from the buying committee.`;
-}
-
-function stageAnchor(beat: RevealBeat): string | undefined {
-  if (beat === 'thinking') return 'thinking';
-  if (beat === 'commit') return 'commit';
-  if (beat === 'reply' || beat === 'state' || beat === 'sheet') return 'reply';
-  return undefined;
 }
 
 function seatSpeaks(seat: { key: string; role: string }, speaker?: string): boolean {
