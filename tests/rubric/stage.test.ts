@@ -44,4 +44,15 @@ describe('deal room conversation workspace (U1)', () => {
     expect(room).toMatch(/Number\(event\.key\)/);
     expect(room).toMatch(/event\.key === 'Enter'/);
   });
+
+  it('caps prior turns in a sliding window and keeps DealSheet sticky across the full grid (U6)', () => {
+    const css = readFileSync(join(root, 'src/app/globals.css'), 'utf8');
+    expect(stage).toContain('export const RECENT_WINDOW = 2');
+    expect(stage).toContain('data-conversation-window');
+    expect(stage).toContain('Hide earlier');
+    expect(room).toContain('resetKey={stageTurn?.id ?? null}');
+    expect(css).not.toMatch(/\.room-grid\s*\{[^}]*items-start/);
+    expect(sheet).toContain('lg:sticky lg:top-20');
+    expect(sheet).toContain('data-signal-pill={signal}');
+  });
 });

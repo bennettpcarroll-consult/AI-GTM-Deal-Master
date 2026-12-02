@@ -458,7 +458,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   </button>
                 )}
                 <p className="t-label hidden shrink-0 sm:block">{kicker}</p>
-                {title && <p className="t-small hidden truncate font-semibold text-ink xl:block">· {title}</p>}
               </div>
               <div className="flow-bar-center">
                 <ProgressBar
@@ -469,17 +468,19 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 />
               </div>
               <div className="flow-bar-right">
-                <SignalTracker
-                  seats={seats}
-                  stage={stage}
-                  turns={view.sim.turns}
-                  bindings={view.sim.bindings}
-                  signals={roomSignals}
-                  label={isBoss ? 'MEDDPICC' : 'Signals'}
-                  signalLabel={signalLabel}
-                  signalShort={signalShort}
-                  named={!isBoss}
-                />
+                <div className="lg:hidden">
+                  <SignalTracker
+                    seats={seats}
+                    stage={stage}
+                    turns={view.sim.turns}
+                    bindings={view.sim.bindings}
+                    signals={roomSignals}
+                    label={isBoss ? 'MEDDPICC' : 'Signals'}
+                    signalLabel={signalLabel}
+                    signalShort={signalShort}
+                    named={!isBoss}
+                  />
+                </div>
               </div>
             </div>
             <Presences
@@ -494,14 +495,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         footer={footer ? <div className="room-grid"><div className="min-w-0">{footer}</div></div> : undefined}
       >
         <div className="room-grid flex-1 py-5 lg:py-6">
-          <div className="min-w-0 rounded-card bg-paper lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
+          <div className="min-w-0 self-start rounded-card bg-paper lg:border lg:border-hairline lg:p-6 lg:shadow-sm">
             {!isBoss && <QuoteDock turns={view.sim.turns} />}
             {carry?.quote && (
               <div className="lg:hidden">
                 <LastMeeting quote={carry.quote} />
               </div>
             )}
-            <ConversationHistory turns={priorTurns} reads={reveal.reads} signalShort={signalShort} />
+            <ConversationHistory turns={priorTurns} reads={reveal.reads} signalShort={signalShort} resetKey={stageTurn?.id ?? null} />
             {stageTurn && (
               <StageLine
                 turn={stageTurn}
@@ -847,7 +848,10 @@ function QuoteDock({ turns }: { turns: Turn[] }) {
     // Wait a frame so the new bubble and the ticked pill are on screen before measuring them.
     const frame = window.requestAnimationFrame(() => {
       const from = document.querySelector(`[data-turn-id="${proof.id}"]`)?.getBoundingClientRect();
-      const to = document.querySelector(`[data-signal-pill="${proof.signal}"]`)?.getBoundingClientRect();
+      const target = [...document.querySelectorAll(`[data-signal-pill="${proof.signal}"]`)].find(
+        (node) => node.getBoundingClientRect().width > 0
+      );
+      const to = target?.getBoundingClientRect();
       if (!from || !to) return;
       const text = proof.content.split(/\s+/).slice(0, 5).join(' ');
       setFlight({ key: proof.id, text: `“${text}…”`, from, to, landed: false });

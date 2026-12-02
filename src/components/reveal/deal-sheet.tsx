@@ -148,7 +148,7 @@ export function DealSheet({
                   : undefined;
               const StatusIcon = verified ? CircleCheck : partial ? CircleDot : Circle;
               return (
-                <li key={signal} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
+                <li key={signal} data-signal-pill={signal} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
                   <div className="flex items-center gap-2">
                     <SignalIcon signal={signal} className={`h-4 w-4 shrink-0 ${verified ? 'text-profit-ink' : 'text-slate'}`} />
                     <span className={`flex-1 t-small font-semibold ${verified ? 'text-profit-ink' : partial ? 'text-ink' : 'text-charcoal'}`}>

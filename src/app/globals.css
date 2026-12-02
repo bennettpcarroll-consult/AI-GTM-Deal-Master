@@ -39,8 +39,9 @@
   .column { @apply mx-auto w-full max-w-column; }
 
   /* Compositions. Named here because a component may not write an arbitrary grid template.
-     Widths are the WIDTH tokens: Deal Sheet 20rem at lg and 22rem at xl, gaps 24 / 32 on the spacing scale. */
-  .room-grid { @apply grid grid-cols-1 items-start gap-6; }
+     Widths are the WIDTH tokens: Deal Sheet 20rem at lg and 22rem at xl, gaps 24 / 32 on the spacing scale.
+     Tracks stretch vertically by default so sticky DealSheet stays anchored across the entire meeting. */
+  .room-grid { @apply grid grid-cols-1 gap-6; }
   @media (min-width: 1024px) {
     .room-grid { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: 1.5rem; }
   }
