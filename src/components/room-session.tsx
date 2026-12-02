@@ -633,7 +633,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     ref={movesRef}
                     key={`${beat.id}-${room.attempts}`}
                     data-anchor="options"
-                    className={`flex w-full max-w-options flex-col gap-3 ${reduced ? '' : 'animate-rise'}`}
+                    className={`flex w-full flex-col gap-3 ${reduced ? '' : 'animate-rise'}`}
                     role="group"
                     aria-label="Your move"
                     aria-describedby={goal ? 'move-goal' : undefined}

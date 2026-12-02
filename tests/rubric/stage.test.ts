@@ -29,7 +29,7 @@ describe('deal room conversation workspace (U1–U9 Iteration 2)', () => {
     const stageLayouts = room.match(/layout="stage"/g) ?? [];
     expect(stageLayouts.length).toBeGreaterThanOrEqual(3);
     expect(room).toContain('flow-bar-right');
-    expect(room).toContain('max-w-options');
+    expect(room).toContain('data-anchor="options"');
     expect(stage).toContain('data-anchor="read"');
     expect(stage).toMatch(/data-anchor="read"[^>]*mt-2/);
     expect(presences).toContain('lg:hidden');
