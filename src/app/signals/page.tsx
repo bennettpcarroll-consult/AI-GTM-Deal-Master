@@ -30,46 +30,52 @@ export default function SignalsPage() {
 
   return (
     <AppShell state={state} trajectory={trajectory}>
-      <div className="flex flex-col gap-2">
-        <p className="t-label">Field signals</p>
-        <h1 className="t-title">Proof from the market.</h1>
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3 rounded-card bg-paper lg:border lg:border-hairline lg:p-6 lg:shadow-sm">
+          <div className="flex flex-col gap-2">
+            <p className="t-label">Field signals</p>
+            <h1 className="t-title">Proof from the market.</h1>
+          </div>
+
+          <label className="mt-2 flex min-h-12 items-center gap-2 rounded-panel border border-hairline bg-paper px-3 focus-within:border-ink">
+            <Search className="h-4 w-4 text-slate" aria-hidden="true" />
+            <span className="sr-only">Search signals</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search a company or vendor"
+              className="t-body w-full bg-transparent outline-none placeholder:text-slate"
+            />
+          </label>
+
+          <Chips
+            label="Layer"
+            value={clusterId}
+            options={CLUSTER_IDS.map((id) => ({ id, label: curriculum.clusters[id].display_name }))}
+            onPick={(id) => setCluster(id as ClusterId | 'all')}
+          />
+          <Chips
+            label="Vertical"
+            value={verticalId}
+            options={VERTICAL_IDS.map((id) => ({ id, label: curriculum.verticals[id].short_name }))}
+            onPick={(id) => setVertical(id as VerticalId | 'all')}
+          />
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <p className="t-small">
+            {shown.length} {shown.length === 1 ? 'signal' : 'signals'}
+          </p>
+          <ul className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+            {shown.map((signal) => (
+              <li key={signal.id}>
+                <FieldSignalCard signal={signal} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-
-      <label className="mt-5 flex min-h-12 items-center gap-2 rounded-panel border border-hairline bg-paper px-3 focus-within:border-ink">
-        <Search className="h-4 w-4 text-slate" aria-hidden="true" />
-        <span className="sr-only">Search signals</span>
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search a company or vendor"
-          className="t-body w-full bg-transparent outline-none placeholder:text-slate"
-        />
-      </label>
-
-      <Chips
-        label="Layer"
-        value={clusterId}
-        options={CLUSTER_IDS.map((id) => ({ id, label: curriculum.clusters[id].display_name }))}
-        onPick={(id) => setCluster(id as ClusterId | 'all')}
-      />
-      <Chips
-        label="Vertical"
-        value={verticalId}
-        options={VERTICAL_IDS.map((id) => ({ id, label: curriculum.verticals[id].short_name }))}
-        onPick={(id) => setVertical(id as VerticalId | 'all')}
-      />
-
-      <p className="t-small mt-5">
-        {shown.length} {shown.length === 1 ? 'signal' : 'signals'}
-      </p>
-      <ul className="mt-2 flex flex-col gap-2">
-        {shown.map((signal) => (
-          <li key={signal.id}>
-            <FieldSignalCard signal={signal} />
-          </li>
-        ))}
-      </ul>
     </AppShell>
   );
 }

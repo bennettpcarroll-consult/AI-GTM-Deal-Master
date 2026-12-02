@@ -33,65 +33,72 @@ export default function SkillsPage() {
 
   return (
     <AppShell state={state} trajectory={trajectory}>
-      <h1 className="t-title">Skills</h1>
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-5 rounded-card bg-paper lg:border lg:border-hairline lg:p-6 lg:shadow-sm">
+          <h1 className="t-title">Skills</h1>
 
-      <dl className="mt-5 grid grid-cols-3 gap-2">
-        {([4, 3, 2] as const).map((level, index) => (
-          <div key={level} className="panel flex flex-col items-center gap-1 p-3">
-            <dt className="order-2">
-              <MasteryBadge level={level} />
-            </dt>
-            <dd className="order-1 t-figure">{counts[index]}</dd>
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2 xl:items-stretch">
+            <dl className="grid grid-cols-3 gap-2">
+              {([4, 3, 2] as const).map((level, index) => (
+                <div key={level} className="panel flex flex-col items-center justify-center gap-1 p-3">
+                  <dt className="order-2">
+                    <MasteryBadge level={level} />
+                  </dt>
+                  <dd className="order-1 t-figure">{counts[index]}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="overflow-hidden rounded-panel border border-hairline bg-paper">
+              {repsOpen ? (
+                <Link href="/reps" className={`${LIST_ROW} hover:bg-deep`}>
+                  <Dumbbell className="h-5 w-5 text-value-ink" aria-hidden="true" />
+                  <span className="flex-1">Daily reps</span>
+                  {due > 0 ? <span className="t-small font-semibold tabular-nums text-value-ink">{due} to sharpen</span> : <span className="t-small tabular-nums">5 reps · 1 min</span>}
+                  <ChevronRight className="h-4 w-4 text-slate" aria-hidden="true" />
+                </Link>
+              ) : (
+                <div className={`${LIST_ROW} text-slate`} aria-disabled="true">
+                  <Dumbbell className="h-5 w-5" aria-hidden="true" />
+                  <span className="flex-1">Daily reps</span>
+                  <Lock className="h-4 w-4" aria-label="Opens after your first drill" />
+                </div>
+              )}
+              {brief && (
+                <Link href="/brief" className={`${LIST_ROW} border-t border-hairline hover:bg-deep`}>
+                  <BookOpen className="h-5 w-5 text-profit-ink" aria-hidden="true" />
+                  <span className="flex-1">{brief.seat.name} brief</span>
+                  <span className="t-small font-semibold tabular-nums">
+                    {brief.unlocked}/{brief.sections.length}
+                  </span>
+                  <ChevronRight className="h-4 w-4 text-slate" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
           </div>
-        ))}
-      </dl>
+        </div>
 
-      <div className="mt-5 overflow-hidden rounded-panel border border-hairline bg-paper">
-        {repsOpen ? (
-          <Link href="/reps" className={`${LIST_ROW} hover:bg-deep`}>
-            <Dumbbell className="h-5 w-5 text-value-ink" aria-hidden="true" />
-            <span className="flex-1">Daily reps</span>
-            {due > 0 ? <span className="t-small font-semibold tabular-nums text-value-ink">{due} to sharpen</span> : <span className="t-small tabular-nums">5 reps · 1 min</span>}
-            <ChevronRight className="h-4 w-4 text-slate" aria-hidden="true" />
-          </Link>
-        ) : (
-          <div className={`${LIST_ROW} text-slate`} aria-disabled="true">
-            <Dumbbell className="h-5 w-5" aria-hidden="true" />
-            <span className="flex-1">Daily reps</span>
-            <Lock className="h-4 w-4" aria-label="Opens after your first drill" />
-          </div>
-        )}
-        {brief && (
-          <Link href="/brief" className={`${LIST_ROW} border-t border-hairline hover:bg-deep`}>
-            <BookOpen className="h-5 w-5 text-profit-ink" aria-hidden="true" />
-            <span className="flex-1">{brief.seat.name} brief</span>
-            <span className="t-small font-semibold tabular-nums">
-              {brief.unlocked}/{brief.sections.length}
-            </span>
-            <ChevronRight className="h-4 w-4 text-slate" aria-hidden="true" />
-          </Link>
-        )}
-      </div>
-
-      {curriculum.families.map((family) => {
-        const color = FAMILY_COLOR[family.id] ?? COLOR.slate;
-        return (
-          <ListGroup
-            key={family.id}
-            label={
-              <>
-                <span style={{ color }}>
-                  <Glyph name={family.glyph} className="h-4 w-4" />
-                </span>
-                {family.display_name}
-              </>
-            }
-            right={`${family.skills.filter((skill) => (mastery[skill.id] ?? 1) > 1).length}/${family.skills.length}`}
-          >
-              {family.skills.map((skill) => {
-                const level = mastery[skill.id] ?? 1;
-                const places = whereTaught(curriculum, skill.id, trajectory);
-                return (
+        <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
+          {curriculum.families.map((family) => {
+            const color = FAMILY_COLOR[family.id] ?? COLOR.slate;
+            return (
+              <ListGroup
+                key={family.id}
+                className="mt-0"
+                label={
+                  <>
+                    <span style={{ color }}>
+                      <Glyph name={family.glyph} className="h-4 w-4" />
+                    </span>
+                    {family.display_name}
+                  </>
+                }
+                right={`${family.skills.filter((skill) => (mastery[skill.id] ?? 1) > 1).length}/${family.skills.length}`}
+              >
+                {family.skills.map((skill) => {
+                  const level = mastery[skill.id] ?? 1;
+                  const places = whereTaught(curriculum, skill.id, trajectory);
+                  return (
                     <details key={skill.id} className="group">
                       <summary className={`${LIST_ROW} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
                         <span className="flex-1">{skill.label}</span>
@@ -131,11 +138,13 @@ export default function SkillsPage() {
                         )}
                       </div>
                     </details>
-                );
-              })}
-          </ListGroup>
-        );
-      })}
+                  );
+                })}
+              </ListGroup>
+            );
+          })}
+        </div>
+      </div>
     </AppShell>
   );
 }

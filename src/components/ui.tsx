@@ -184,14 +184,14 @@ export function Loading({ text = 'Loading…' }: { text?: string }) {
  * A grouped list: a short caps label, then rows in one bordered panel split by hairlines.
  * The one pattern for hub screens (Skills, Settings), so lists read as a set, not a stack of cards.
  */
-export function ListGroup({ label, right, children }: { label: ReactNode; right?: ReactNode; children: ReactNode }) {
+export function ListGroup({ label, right, className = 'mt-8', children }: { label: ReactNode; right?: ReactNode; className?: string; children: ReactNode }) {
   return (
-    <section className="mt-8 flex flex-col gap-3">
+    <section className={`flex flex-col gap-3 ${className}`}>
       <div className="flex items-center justify-between gap-3 px-1">
         <h2 className="t-label flex items-center gap-2">{label}</h2>
         {right && <span className="t-small font-semibold tabular-nums">{right}</span>}
       </div>
-      <div className="divide-y divide-hairline overflow-hidden rounded-panel border border-hairline bg-paper">{children}</div>
+      <div className="divide-y divide-hairline overflow-hidden rounded-panel border border-hairline bg-paper shadow-sm">{children}</div>
     </section>
   );
 }
