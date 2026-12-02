@@ -1091,122 +1091,180 @@ function Debrief({
   );
   const proofTurn = (id: string | null | undefined) => (id ? record.transcript.find((turn) => turn.id === id && turn.speaker === 'buyer') : undefined);
 
+  const roomSpeakers = [
+    ...new Map(
+      record.transcript
+        .filter((t) => t.speaker === 'buyer' && t.speakerRole)
+        .map((t) => [t.speakerRole, t.speakerRole] as const)
+    ).values()
+  ].slice(0, 4);
+
+  const continueHref = firstPass ? beatHref(`/room/${tier}/drill-${drillIndex + 1}`) : (upNext?.href ?? '/path');
+
   return (
     <FocusScreen
       layout="stage"
       top={
-        <div className="flex h-14 items-center justify-between gap-3 border-b border-hairline">
-          <div className="flex min-w-0 items-center gap-2">
+        <div className="flow-bar border-b border-hairline">
+          <div className="flow-bar-left">
             <Link href="/path" aria-label="Back to path" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
               <X className="h-6 w-6" aria-hidden="true" />
             </Link>
-            <p className="t-label">{kicker} · {title}</p>
+            <p className="t-label">{kicker}</p>
           </div>
-          <span className="t-chip font-semibold text-slate">Deal · {after.label}</span>
-        </div>
-      }
-      footer={
-        <div className="room-grid">
-          <div className="flex flex-col gap-3">
-            {grade.passed && !canRetry && (
-              next ? (
-                <p className="t-small text-center text-charcoal sm:text-left">
-                  Next meeting · the {next.role.split(',')[0]} {next.joins ? 'joins' : 'is waiting'}
-                  {next.signals.length > 0 ? ` on ${listOf(next.signals.map((signal) => signalShort(signal)))}` : ''}.
-                </p>
-              ) : (
-                upNext && <p className="t-small text-center sm:text-left">Up next · {upNext.title}</p>
-              )
-            )}
-            <div className="flex flex-col gap-2 sm:flex-row-reverse sm:items-center sm:justify-between">
-              {canRetry ? (
-                <button type="button" onClick={() => onRetry?.(missedBeats)} className="btn-lit sm:w-auto sm:px-10">
-                  <Repeat className="h-5 w-5" aria-hidden="true" /> Retry the {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
-                </button>
-              ) : grade.passed ? (
-                <Link href={firstPass ? beatHref(`/room/${tier}/drill-${drillIndex + 1}`) : (upNext?.href ?? '/path')} className="btn-lit sm:w-auto sm:px-10">
-                  Continue
-                </Link>
-              ) : (
-                // A miss is where a new seller quits, so the way back into the room is the one action (QA 2026-11-30, A-071).
-                <button type="button" onClick={onRetake} className="btn-lit sm:w-auto sm:px-10">
-                  <Repeat className="h-5 w-5" aria-hidden="true" /> Try again
-                </button>
-              )}
-              {grade.passed || canRetry ? (
-                <button type="button" onClick={onRetake} className="btn-quiet w-full sm:w-auto">
-                  {grade.passed ? 'Practice again' : 'Replay the whole capstone'}
-                </button>
-              ) : (
-                <Link href="/path" className="btn-quiet w-full sm:w-auto">
-                  Back to my path
-                </Link>
-              )}
-            </div>
+          <div className="flow-bar-center">
+            <ProgressBar
+              value={roomProgress(room).max}
+              max={roomProgress(room).max}
+              label="Drill complete"
+              caption={`${roomProgress(room).max} of ${roomProgress(room).max}`}
+            />
+          </div>
+          <div className="flow-bar-right">
+            <span className="t-chip font-semibold text-slate">Deal · {after.label}</span>
           </div>
         </div>
       }
     >
-      <div className="room-grid flex-1 py-6">
-        <div className="min-w-0 rounded-card bg-paper lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
-          <div className="flex animate-rise flex-col items-center gap-2 pt-2 text-center lg:items-start lg:text-left">
-            <p className="t-label">{kicker} · {title}</p>
-            <div className="flex flex-wrap items-baseline justify-center gap-4 lg:justify-start">
+      <div className="room-grid flex-1 items-start py-6">
+        <div className="min-w-0 overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
+          {/* Band A: Headline + Unified 3-Column Metric Strip */}
+          <div className="p-6 lg:p-8">
+            <div className="flex animate-rise flex-wrap items-baseline gap-4">
               <h1 className="t-display">{grade.passed ? (isBoss ? (scene ? 'Capstone cleared.' : 'Boss defeated.') : 'Drill passed.') : 'Not yet.'}</h1>
               <p className="t-stat animate-pop" style={{ color: grade.passed ? BRAND.profitInk : color }}>
                 {grade.score}%
               </p>
             </div>
-            {isBoss && grade.passed && tier < 4 && <p className="t-item text-profit-ink">Pillar 0{tier + 1} unlocked</p>}
-            {/* A miss always says why, so 80% "Not yet." never reads as arbitrary (R2/A-209). */}
-            {!grade.passed && !room.walkedOut && <p className="t-small text-charcoal">{failReason(grade)}</p>}
+            {isBoss && grade.passed && tier < 4 && <p className="mt-2 t-item text-profit-ink">Pillar 0{tier + 1} unlocked</p>}
+            {!grade.passed && !room.walkedOut && <p className="mt-2 t-small text-charcoal">{failReason(grade)}</p>}
+
+            <dl className="mt-6 grid grid-cols-3 divide-x divide-hairline rounded-panel border border-hairline bg-deep/60 py-4">
+              {[
+                {
+                  label: 'Deal stage',
+                  value: after.label,
+                  sub: after.stage > before.stage ? `↑ Up from ${before.label}` : 'Current stage',
+                  highlight: after.stage > before.stage
+                },
+                {
+                  label: 'Trust',
+                  value: trustLabel(room.mood, room.walkedOut),
+                  sub: room.walkedOut ? 'Meeting ended' : 'Committee aligned',
+                  highlight: false
+                },
+                {
+                  label: 'Signals',
+                  value: `${grade.verifiedCount} / ${grade.targetSignals.length}`,
+                  sub: grade.verifiedCount === grade.targetSignals.length ? 'All verified' : 'Target signals',
+                  highlight: false
+                }
+              ].map((col) => (
+                <div key={col.label} className="flex flex-col gap-0.5 px-4 lg:px-5">
+                  <dt className="t-label">{col.label}</dt>
+                  <dd className={`mt-1 t-item font-semibold tabular-nums ${col.highlight ? 'text-profit-ink' : 'text-ink'}`}>
+                    {col.value}
+                  </dd>
+                  <dd className={`t-chip ${col.highlight ? 'text-profit-ink' : 'text-slate'}`}>
+                    {col.sub}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            {walkoutRole && (
+              <div className="mt-4 flex flex-col gap-1 rounded-panel bg-leak-soft p-4" role="status">
+                <p className="t-body font-semibold text-leak-ink">The {walkoutRole} ended the meeting.</p>
+                {lostOn && <p className="t-small text-leak-ink">Lost on “{lostOn.text}”</p>}
+              </div>
+            )}
+
+            {grade.autoFails.length > 0 && (
+              <section className="mt-4 rounded-panel border border-leak bg-leak-soft p-4" aria-label="Red flags">
+                <p className="t-label text-leak-ink">Red flags</p>
+                <ul className="mt-2 flex flex-col gap-2">
+                  {grade.autoFails.map((flag) => (
+                    <li key={flag.id} className="flex items-start gap-2 t-body text-leak-ink">
+                      <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="font-bold">{flag.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {misses.length > 0 && <MovesToSharpen misses={misses} />}
           </div>
 
-          <dl className="mt-6 grid grid-cols-3 gap-3">
-            {[
-              // Each number says something new: where the deal is forecast, the buyer's trust and the signals the buyer proved.
-              ['Forecast', after.label],
-              ['Trust', trustLabel(room.mood, room.walkedOut)],
-              ['Signals', `${grade.verifiedCount}/${grade.targetSignals.length}`]
-            ].map(([label, value]) => {
-              // The forecast tile lights up only when this session moved the deal up a stage. A "+N" beside an unchanged
-              // stage read as noise (QA round 4, A-408), so the stage word stands alone until it really moves.
-              const moved = label === 'Forecast' && after.stage > before.stage;
-              const note = moved ? `Up from ${before.label}` : label;
-              return (
-                <div key={label} className={`panel flex flex-col items-center gap-0.5 p-4 ${moved ? 'animate-pop' : ''}`}>
-                  <dt className={`t-small order-2 ${moved ? 'font-semibold text-profit-ink' : ''}`}>{note}</dt>
-                  {/* A stage name is a word, not a number, so it sits a step down the ramp to fit the tile. */}
-                  <dd className={`order-1 ${label === 'Forecast' ? 't-heading flex min-h-10 items-center text-center font-bold' : 't-figure'} ${moved ? 'text-profit-ink' : ''}`}>{value}</dd>
-                </div>
-              );
-            })}
-          </dl>
-
-          {walkoutRole && (
-            <div className="mt-4 flex flex-col gap-1 rounded-panel bg-leak-soft p-4" role="status">
-              <p className="t-body font-semibold text-leak-ink">The {walkoutRole} ended the meeting.</p>
-              {lostOn && <p className="t-small text-leak-ink">Lost on “{lostOn.text}”</p>}
-            </div>
-          )}
-
-          {grade.autoFails.length > 0 && (
-            <section className="mt-4 rounded-panel border border-leak bg-leak-soft p-4" aria-label="Red flags">
-              <p className="t-label text-leak-ink">Red flags</p>
-              <ul className="mt-2 flex flex-col gap-2">
-                {grade.autoFails.map((flag) => (
-                  <li key={flag.id} className="flex items-start gap-2 t-body text-leak-ink">
-                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>
-                      <span className="font-bold">{flag.label}</span>
+          {/* Band B: Room Outcome Strip */}
+          {roomSpeakers.length > 0 && (
+            <div className="border-t border-hairline px-6 py-4 lg:px-8">
+              <p className="t-label mb-3">How you left the room</p>
+              <ul className="flex flex-wrap items-center gap-4">
+                {roomSpeakers.map((role) => (
+                  <li key={role} className="flex items-center gap-2">
+                    <RolePortrait assignment={assignmentForRole(role)} size="sm" />
+                    <span className="t-small font-semibold text-ink">
+                      {firstNameForRole('default', role)}
+                    </span>
+                    <span className="t-chip text-slate">
+                      · {room.walkedOut && walkoutRole === role ? 'Guarded' : 'Warm'}
                     </span>
                   </li>
                 ))}
               </ul>
-            </section>
+            </div>
           )}
 
-          {misses.length > 0 && <MovesToSharpen misses={misses} />}
+          {/* Band C: Anchored Action Footer */}
+          <div className="flex flex-col gap-3 border-t border-hairline bg-deep/50 px-6 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+            {grade.passed || canRetry ? (
+              <button
+                type="button"
+                onClick={onRetake}
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
+              >
+                {grade.passed ? 'Practice again' : 'Replay the whole capstone'}
+              </button>
+            ) : (
+              <Link
+                href="/path"
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
+              >
+                Back to my path
+              </Link>
+            )}
+
+            <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
+              {grade.passed && !canRetry && upNext && (
+                <span className="t-chip text-slate">Up next: {upNext.title}</span>
+              )}
+              {canRetry ? (
+                <button
+                  type="button"
+                  onClick={() => onRetry?.(missedBeats)}
+                  className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+                >
+                  <Repeat className="h-4 w-4" aria-hidden="true" /> Retry {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
+                </button>
+              ) : grade.passed ? (
+                <Link
+                  href={continueHref}
+                  className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+                >
+                  Continue <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onRetake}
+                  className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+                >
+                  <Repeat className="h-4 w-4" aria-hidden="true" /> Try again
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
         <aside aria-label="Session proof and skills" className="flex flex-col gap-4">
@@ -1250,7 +1308,9 @@ function Debrief({
                     {row.done && row.proof && (
                       <span className="mt-0.5 flex flex-col gap-0.5 border-l-2 pl-3" style={{ borderColor: BRAND.profit }}>
                         <span className="t-small text-charcoal">“{row.proof.content}”</span>
-                        <span className="t-chip text-slate">{row.proof.speakerRole}</span>
+                        <span className="t-chip text-slate">
+                          {firstNameForRole('default', row.proof.speakerRole)} · {row.proof.speakerRole}
+                        </span>
                       </span>
                     )}
                   </div>
