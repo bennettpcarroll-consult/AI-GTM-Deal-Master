@@ -47,7 +47,8 @@
   @media (min-width: 1280px) {
     .room-grid { column-gap: 3rem; }
   }
-  .seat-row { @apply flex items-start gap-3; }
+  .seat-row { @apply flex items-start gap-2; }
+  .floor-pointer { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid theme('colors.ink'); }
   @media (min-width: 1024px) {
     .seat-row { gap: 1.5rem; }
   }
