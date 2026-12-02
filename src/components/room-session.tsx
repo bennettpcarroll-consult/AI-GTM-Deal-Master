@@ -599,6 +599,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                         )}
                       </div>
                     )}
+                    {handoffCue && (
+                      <div className="mb-3 flex items-center gap-2 rounded-tile border border-hairline bg-deep/70 px-3 py-2 t-chip text-charcoal">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-profit" aria-hidden="true" />
+                        <span className="font-semibold text-ink">SE Whisper:</span>
+                        <span>{handoffCue}</span>
+                      </div>
+                    )}
                     <StageLine
                       turn={promptTurn}
                       reduced={reduced}
