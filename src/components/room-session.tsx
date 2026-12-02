@@ -446,8 +446,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           // Pinned and edge-aligned with the two-column workspace below. Desktop stays a single 56px utility bar;
           // mobile/tablet includes the compact horizontal Presences strip underneath.
           <div data-room-header className="sticky top-0 z-30 -mx-5 -mt-4 border-b border-hairline bg-paper px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:bg-deep lg:px-0">
-            <div className="flex h-14 items-center gap-3">
-              <div className="flex min-w-0 items-center gap-2">
+            <div className="flow-bar">
+              <div className="flow-bar-left">
                 {room.picks.length === 0 ? (
                   <Link href="/path" aria-label="Leave the room" data-no-skip className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
                     <X className="h-6 w-6" aria-hidden="true" />
@@ -458,12 +458,17 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   </button>
                 )}
                 <p className="t-label hidden shrink-0 sm:block">{kicker}</p>
-                {title && <p className="t-small hidden font-semibold text-ink xl:block">· {title}</p>}
+                {title && <p className="t-small hidden truncate font-semibold text-ink xl:block">· {title}</p>}
               </div>
-              <div className="mx-auto flex w-full min-w-16 max-w-progress flex-1">
-                <ProgressBar value={progress.value} max={progress.max} label="Meeting progress" />
+              <div className="flow-bar-center">
+                <ProgressBar
+                  value={progress.value}
+                  max={progress.max}
+                  label="Meeting progress"
+                  caption={`${progress.value} of ${progress.max}`}
+                />
               </div>
-              <div className="ml-auto flex shrink-0 items-center">
+              <div className="flow-bar-right">
                 <SignalTracker
                   seats={seats}
                   stage={stage}

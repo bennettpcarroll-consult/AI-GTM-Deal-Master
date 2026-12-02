@@ -120,13 +120,7 @@ export function QuestionFlow({
           value={bar.value}
           max={bar.max}
           label={progressLabel}
-          right={
-            stepLabel ? (
-              <span className="t-small text-slate tabular-nums">
-                {index + 1}/{questions.length}
-              </span>
-            ) : undefined
-          }
+          caption={stepLabel ? `${index + 1} of ${questions.length}` : `${bar.value} of ${bar.max}`}
         />
       }
       footer={

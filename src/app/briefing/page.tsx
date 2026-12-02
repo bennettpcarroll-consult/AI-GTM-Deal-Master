@@ -58,10 +58,11 @@ export default function BriefingPage() {
           <StepBar
             exitHref={card === 0 ? '/path' : undefined}
             onBack={card === 0 ? undefined : () => setCard(card - 1)}
-            value={card}
+            value={card + 1}
             max={progressMax}
             label="Briefing progress"
-            right={<span className="t-small text-slate tabular-nums">{card + 1}/{cards.length}</span>}
+            caption={`Card ${card + 1} of ${cards.length}`}
+            right={<span className="t-small hidden text-slate sm:inline">Market briefing</span>}
           />
         }
         footer={

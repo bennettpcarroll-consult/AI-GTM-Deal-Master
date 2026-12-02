@@ -3,19 +3,65 @@ import type { ReactNode } from 'react';
 import { Award, ChevronLeft, Circle, CircleCheck, CircleDot, X } from 'lucide-react';
 import type { Mastery } from '@/lib/skills';
 
-/** A rounded progress track. Progress is profit green everywhere, the same green as a done step on the path. */
-export function ProgressBar({ value, max, label }: { value: number; max: number; label: string }) {
-  const percent = max === 0 ? 0 : Math.min(100, Math.round((value / max) * 100));
+/**
+ * A clearly defined progress track (U5). Progress is profit green everywhere, matching completed steps on the path.
+ * Discrete flows of up to 6 steps render distinct bordered segments so every step's boundary is legible; longer
+ * flows render a continuous bordered track. The step or move count stays tethered right beside the track.
+ */
+export function ProgressBar({
+  value,
+  max,
+  label,
+  caption,
+  detail
+}: {
+  value: number;
+  max: number;
+  label: string;
+  caption?: string;
+  detail?: string;
+}) {
+  const clamped = max <= 0 ? 0 : Math.max(0, Math.min(max, value));
+  const percent = max === 0 ? 0 : Math.min(100, Math.round((clamped / max) * 100));
+  const segmented = max > 0 && max <= 6;
+  const count = caption ?? (max > 0 ? `${clamped} of ${max}` : undefined);
+
   return (
-    <div
-      className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted"
-      role="progressbar"
-      aria-label={label}
-      aria-valuenow={value}
-      aria-valuemin={0}
-      aria-valuemax={max}
-    >
-      <div className="h-full rounded-full bg-profit transition-[width] duration-bar ease-out" style={{ width: `${percent}%` }} />
+    <div className="flow-progress">
+      <div
+        className={
+          segmented
+            ? 'flex h-2 min-w-16 flex-1 items-center gap-1.5'
+            : 'h-2 min-w-16 flex-1 overflow-hidden rounded-full bg-muted ring-1 ring-inset ring-rule'
+        }
+        role="progressbar"
+        aria-label={label}
+        aria-valuenow={clamped}
+        aria-valuemin={0}
+        aria-valuemax={max}
+      >
+        {segmented ? (
+          Array.from({ length: max }, (_, idx) => {
+            const filled = idx < clamped;
+            return (
+              <span
+                key={idx}
+                className={`h-full flex-1 rounded-full transition-colors duration-bar ease-out ${
+                  filled ? 'bg-profit' : 'bg-muted ring-1 ring-inset ring-rule'
+                }`}
+              />
+            );
+          })
+        ) : (
+          <div className="h-full rounded-full bg-profit transition-[width] duration-bar ease-out" style={{ width: `${percent}%` }} />
+        )}
+      </div>
+      {count && (
+        <span className="t-chip shrink-0 whitespace-nowrap font-semibold tabular-nums text-ink">
+          {count}
+          {detail && <span className="hidden font-normal text-slate lg:inline"> · {detail}</span>}
+        </span>
+      )}
     </div>
   );
 }
@@ -59,6 +105,8 @@ export function StepBar({
   value,
   max,
   label,
+  caption,
+  detail,
   right
 }: {
   exitHref?: string;
@@ -66,25 +114,31 @@ export function StepBar({
   value: number;
   max: number;
   label: string;
+  caption?: string;
+  detail?: string;
   right?: ReactNode;
 }) {
   return (
-    <div className="flex h-14 items-center gap-3 border-b border-hairline">
-      {onBack ? (
-        <button type="button" onClick={onBack} aria-label="Back" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
-          <ChevronLeft className="h-6 w-6" aria-hidden="true" />
-        </button>
-      ) : exitHref ? (
-        <Link href={exitHref} aria-label="Close" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
-          <X className="h-6 w-6" aria-hidden="true" />
-        </Link>
-      ) : (
-        <span className="w-2 shrink-0" />
-      )}
-      <div className="mx-auto flex w-full min-w-16 max-w-progress flex-1">
-        <ProgressBar value={value} max={max} label={label} />
+    <div className="flow-bar border-b border-hairline">
+      <div className="flow-bar-left">
+        {onBack ? (
+          <button type="button" onClick={onBack} aria-label="Back" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
+            <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+          </button>
+        ) : exitHref ? (
+          <Link href={exitHref} aria-label="Close" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
+            <X className="h-6 w-6" aria-hidden="true" />
+          </Link>
+        ) : (
+          <span className="w-2 shrink-0" aria-hidden="true" />
+        )}
       </div>
-      {right ? <div className="ml-auto flex shrink-0 items-center">{right}</div> : <span className="w-11 shrink-0" aria-hidden="true" />}
+      <div className="flow-bar-center">
+        <ProgressBar value={value} max={max} label={label} caption={caption} detail={detail} />
+      </div>
+      <div className="flow-bar-right">
+        {right ?? <span className="w-11 shrink-0 lg:hidden" aria-hidden="true" />}
+      </div>
     </div>
   );
 }

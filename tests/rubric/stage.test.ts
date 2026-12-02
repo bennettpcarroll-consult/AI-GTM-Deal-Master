@@ -25,7 +25,7 @@ describe('deal room conversation workspace (U1)', () => {
   it('aligns brief, live room and debrief on one framed two-column workspace with an edge-aligned header', () => {
     const stageLayouts = room.match(/layout="stage"/g) ?? [];
     expect(stageLayouts.length).toBeGreaterThanOrEqual(3);
-    expect(room).toContain('ml-auto');
+    expect(room).toContain('flow-bar-right');
     expect(room).toContain('max-w-options');
     expect(stage).toContain('data-anchor="read"');
     expect(stage).toMatch(/data-anchor="read"[^>]*mt-2/);
