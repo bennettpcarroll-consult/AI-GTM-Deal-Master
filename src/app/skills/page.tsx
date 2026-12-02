@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { Glyph } from '@/components/glyph';
+import { PageHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading } from '@/components/ui';
 import { categoryStyle } from '@/lib/brand';
 import { briefFor } from '@/lib/brief';
@@ -96,24 +97,25 @@ export default function SkillsPage() {
 
   return (
     <AppShell state={state} trajectory={trajectory}>
-      <div className="flex flex-col gap-5">
-        {/* 1. Canvas Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="t-title">Skills</h1>
+      <WorkspacePage>
+        <PageHeader
+          title="Skills"
+          badge={
             <span className="rounded-full border border-hairline bg-paper px-3 py-1 t-chip font-semibold text-slate">
               {pathLabel}
             </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
-          >
-            <Share2 className="h-4 w-4 text-slate" aria-hidden="true" />
-            Export card
-          </button>
-        </div>
+          }
+          right={
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
+            >
+              <Share2 className="h-4 w-4 text-slate" aria-hidden="true" />
+              Export card
+            </button>
+          }
+        />
 
         {/* 2. Card 1: Rank & Momentum Hero */}
         <section
@@ -263,7 +265,7 @@ export default function SkillsPage() {
             </Link>
           )}
         </div>
-      </div>
+      </WorkspacePage>
 
       {/* 4. On-Demand Slide-Over Drawer */}
       {drawerFamily && (

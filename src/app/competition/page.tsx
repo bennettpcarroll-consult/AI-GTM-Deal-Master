@@ -6,6 +6,7 @@ import { Check, Copy, Lock, Zap } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { CompanyLogo } from '@/components/company-logo';
 import { Glyph } from '@/components/glyph';
+import { PageHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading } from '@/components/ui';
 import { LAYER_STYLE } from '@/lib/brand';
 import { briefSectionOpen, unlockTierOf, type BriefSectionId } from '@/lib/brief';
@@ -55,11 +56,10 @@ export default function CompetitionPage() {
 
   return (
     <AppShell state={state} trajectory={trajectory}>
-      <div className="flex flex-col gap-5">
-        {/* Compact Header Row */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="t-title">Competition</h1>
+      <WorkspacePage>
+        <PageHeader
+          title="Competition"
+          badge={
             <span
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-semibold"
               style={{ background: style.tint, color: style.ink }}
@@ -67,40 +67,41 @@ export default function CompetitionPage() {
               <Glyph name={cluster.glyph} className="h-3.5 w-3.5" />
               {cluster.display_name}
             </span>
-          </div>
-
-          {seat && (
-            <div className="flex items-center gap-2">
-              <span className="t-chip text-slate">Selling for</span>
-              {locked ? (
-                <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-paper px-3 py-1 t-small font-semibold text-ink">
-                  <CompanyLogo id={seat.id} name={seat.name} />
-                  {seat.name}
-                </span>
-              ) : (
-                <div className="flex flex-wrap gap-1.5">
-                  {seats.map((candidate) => (
-                    <button
-                      key={candidate.id}
-                      type="button"
-                      onClick={() => {
-                        setSelectedRivalId(null);
-                        update((current) => setSeat(current, clusterId, candidate.id));
-                      }}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-semibold transition ${
-                        candidate.id === seat.id
-                          ? 'border-ink bg-paper text-ink'
-                          : 'border-hairline bg-paper/60 text-slate hover:bg-paper'
-                      }`}
-                    >
-                      {candidate.name}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+          }
+          right={
+            seat && (
+              <div className="flex items-center gap-2">
+                <span className="t-chip text-slate">Selling for</span>
+                {locked ? (
+                  <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-paper px-3 py-1 t-small font-semibold text-ink">
+                    <CompanyLogo id={seat.id} name={seat.name} />
+                    {seat.name}
+                  </span>
+                ) : (
+                  <div className="flex flex-wrap gap-1.5">
+                    {seats.map((candidate) => (
+                      <button
+                        key={candidate.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedRivalId(null);
+                          update((current) => setSeat(current, clusterId, candidate.id));
+                        }}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-semibold transition ${
+                          candidate.id === seat.id
+                            ? 'border-ink bg-paper text-ink'
+                            : 'border-hairline bg-paper/60 text-slate hover:bg-paper'
+                        }`}
+                      >
+                        {candidate.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )
+          }
+        />
 
         {/* 4-Column Interactive Rival Selector Strip */}
         {rivals.length > 0 && (
@@ -282,7 +283,7 @@ export default function CompetitionPage() {
             )}
           </section>
         )}
-      </div>
+      </WorkspacePage>
     </AppShell>
   );
 }
