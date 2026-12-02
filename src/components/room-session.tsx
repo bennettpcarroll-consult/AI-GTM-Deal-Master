@@ -15,7 +15,7 @@ import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thi
 import { DealSheet } from './reveal/deal-sheet';
 import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
-import { assignmentForRole } from '@/lib/role-archetypes';
+import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, type Forecast } from '@/lib/forecast';
@@ -690,67 +690,79 @@ function ReactionCard({
 
   return (
     <div data-reaction-card className={`flex flex-col gap-4 ${reduced ? '' : 'animate-rise'}`}>
-      <section className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6" aria-label="Buyer reaction">
-        {learnerTurn && (
-          <div className="flex items-start gap-3 rounded-tile border border-hairline bg-deep px-4 py-3">
-            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink t-chip font-bold text-white" aria-hidden="true">
-              You
-            </span>
-            <p className="t-small font-medium text-ink">{learnerTurn.content}</p>
-          </div>
-        )}
+      <section className="overflow-hidden rounded-card border border-hairline bg-paper shadow-sm" aria-label="Buyer reaction">
+        <div className="flex flex-col gap-4 p-5 lg:p-6">
+          {learnerTurn && (
+            <p className="truncate t-small text-slate" data-allow-truncate title={learnerTurn.content}>
+              You: “{learnerTurn.content}”
+            </p>
+          )}
 
-        {earlierReplies.map((turn) => (
-          <div key={turn.id} data-turn-id={turn.id} className="border-b border-hairline pb-3">
-            <p className="t-body text-charcoal">“{turn.content}”</p>
-            <p className="mt-1 t-chip font-semibold text-slate">{turn.speakerRole}</p>
-          </div>
-        ))}
-
-        {primaryReply ? (
-          <StageLine
-            turn={primaryReply}
-            reduced={reduced}
-            anchor="reply"
-            keep="reply"
-            read={
-              <ReadLine
-                turnId={primaryReply.id}
-                by={heard?.by ?? primaryReply.speakerRole}
-                thought={heard?.thought ?? ''}
-                verdict={headline}
-                good={good}
-              />
-            }
-          />
-        ) : (
-          <p className={`border-l-2 pl-3 t-small font-semibold ${good ? 'border-profit text-profit-ink' : 'border-leak text-leak-ink'}`}>
-            {headline}
-          </p>
-        )}
-
-        {upgraded && (
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-bold ${
-                upgraded.level === 'verified' ? 'bg-profit-soft text-profit-ink' : ''
-              }`}
-              style={upgraded.level === 'opened' ? { background: accent.tint, color: accent.ink } : undefined}
-            >
-              <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
-              + {signalLabel(upgraded.signal)} · {upgraded.level === 'verified' ? 'Verified' : 'Opened'}
-            </span>
-          </div>
-        )}
-
-        {!good && (
-          <div className="flex flex-col gap-3 rounded-panel border border-leak/25 bg-leak-soft/60 p-4">
-            {missLine && <p className="t-small text-charcoal">{missLine}</p>}
-            <div className="rounded-tile bg-paper">
-              <Disclosure label="See the elite move">
-                <span>“{outcome.elite}”</span>
-              </Disclosure>
+          {earlierReplies.map((turn) => (
+            <div key={turn.id} data-turn-id={turn.id} className="border-b border-hairline pb-3">
+              <p className="t-body text-charcoal">“{turn.content}”</p>
+              <p className="mt-1 t-chip font-semibold text-slate">{turn.speakerRole}</p>
             </div>
+          ))}
+
+          {primaryReply ? (
+            <StageLine
+              turn={primaryReply}
+              reduced={reduced}
+              anchor="reply"
+              keep="reply"
+            />
+          ) : (
+            <p className={`border-l-2 pl-3 t-small font-semibold ${good ? 'border-profit text-profit-ink' : 'border-leak text-leak-ink'}`}>
+              {headline}
+            </p>
+          )}
+
+          {!good && (
+            <div className="flex flex-col gap-3 rounded-panel border border-leak/25 bg-leak-soft/60 p-4">
+              {missLine && <p className="t-small text-charcoal">{missLine}</p>}
+              <div className="rounded-tile bg-paper">
+                <Disclosure label="See the elite move">
+                  <span>“{outcome.elite}”</span>
+                </Disclosure>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {(upgraded || heard?.thought || primaryReply) && (
+          <div
+            data-anchor="read"
+            className={`flex flex-wrap items-center justify-between gap-2 border-t border-hairline px-5 py-3 lg:px-6 ${
+              !good ? 'bg-leak-soft/50' : upgraded?.level === 'verified' ? 'bg-profit-soft/50' : ''
+            }`}
+            style={good && upgraded?.level !== 'verified' ? { background: accent.tint } : undefined}
+          >
+            <p className="t-small text-charcoal">
+              {upgraded && (
+                <span
+                  className={`mr-2 inline-flex items-center gap-1 font-bold ${
+                    upgraded.level === 'verified' ? 'text-profit-ink' : 'text-ink'
+                  }`}
+                  style={upgraded.level === 'opened' ? { color: accent.ink } : undefined}
+                >
+                  <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+                  {signalLabel(upgraded.signal)} {upgraded.level === 'verified' ? 'verified' : 'opened'}
+                  {heard?.thought ? ' ·' : ''}
+                </span>
+              )}
+              {heard?.thought && (
+                <span>
+                  <span className="font-semibold text-ink">
+                    {firstNameForRole('default', heard.by ?? primaryReply?.speakerRole ?? '')}
+                  </span>{' '}
+                  hears “{heard.thought}”
+                </span>
+              )}
+              {!upgraded && !heard?.thought && (
+                <span className={`font-semibold ${good ? 'text-profit-ink' : 'text-leak-ink'}`}>{headline}</span>
+              )}
+            </p>
           </div>
         )}
       </section>
@@ -762,7 +774,12 @@ function ReactionCard({
             {walkedOut ? 'See what went wrong' : 'See your debrief'}
           </button>
         ) : (
-          <button type="button" onClick={onContinue} className="btn-lit sm:w-auto sm:px-10" autoFocus>
+          <button
+            type="button"
+            onClick={onContinue}
+            className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+            autoFocus
+          >
             Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </button>
         )}
