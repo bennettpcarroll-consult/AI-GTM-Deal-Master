@@ -94,93 +94,108 @@ export function RecapPage() {
 
   return (
     <FocusScreen
-      top={<span />}
+      layout="stage"
+      top={
+        <div className="flex h-14 items-center justify-between gap-3 border-b border-hairline">
+          <p className="t-label" style={{ color }}>
+            Pillar {rubric.pillar} complete
+          </p>
+          {nextRubric && <span className="t-small text-slate">Next · {nextPillar?.stage ?? nextRubric.role_title}</span>}
+        </div>
+      }
       footer={
-        <div className="flex flex-col gap-2">
-          {nextRubric && (
-            <p className="t-label mb-1 text-center">Next · {nextPillar?.stage ?? nextRubric.role_title}</p>
-          )}
-          <Link href={nextHref} className="btn-lit">
-            {last ? 'Take the final review' : `Start Pillar 0${tier + 1}`} <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </Link>
-          {last && (
-            <Link href="/path" className="btn-quiet w-full">
-              Back to my path
+        <div className="room-grid">
+          <div className="flex flex-col gap-2 sm:flex-row-reverse sm:items-center sm:justify-between">
+            <Link href={nextHref} className="btn-lit sm:w-auto sm:px-10">
+              {last ? 'Take the final review' : `Start Pillar 0${tier + 1}`} <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
-          )}
+            {last ? (
+              <Link href="/path" className="btn-quiet w-full sm:w-auto">
+                Back to my path
+              </Link>
+            ) : (
+              <span />
+            )}
+          </div>
         </div>
       }
     >
-      <div className="flex animate-rise flex-col items-center gap-2 pt-6 text-center">
-        <IconTile tint={tint} color={color} size="lg">
-          <Flag className="h-8 w-8" strokeWidth={1.75} />
-        </IconTile>
-        <p className="t-label mt-2" style={{ color }}>
-          Pillar {rubric.pillar} complete
-        </p>
-        <h1 className="t-title">{pillar?.stage ?? rubric.transition_banner.title}</h1>
-        {pillar && <p className="t-body text-charcoal">{pillar.concept.title}</p>}
-      </div>
-
-      <dl className="mt-6 grid grid-cols-3 gap-2">
-        {[
-          ['Drills', '3/3'],
-          ['Signals', String(proven)],
-          ['First time', `${firstTime}/3`]
-        ].map(([label, value]) => (
-          <div key={label} className="panel flex flex-col items-center gap-0.5 p-3">
-            <dt className="t-small order-2">{label}</dt>
-            <dd className="order-1 t-figure">{value}</dd>
+      <div className="room-grid flex-1 py-6">
+        <div className="flex min-w-0 flex-col gap-6 rounded-card bg-paper lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
+          <div className="flex animate-rise flex-col items-center gap-2 text-center lg:items-start lg:text-left">
+            <IconTile tint={tint} color={color} size="lg">
+              <Flag className="h-8 w-8" strokeWidth={1.75} />
+            </IconTile>
+            <p className="t-label mt-2" style={{ color }}>
+              Pillar {rubric.pillar} complete
+            </p>
+            <h1 className="t-title">{pillar?.stage ?? rubric.transition_banner.title}</h1>
+            {pillar && <p className="t-body text-charcoal">{pillar.concept.title}</p>}
           </div>
-        ))}
-      </dl>
 
-      {brief && earned && (
-        <Link href="/brief" className="card mt-6 flex items-center gap-3 p-4 transition hover:border-rule-strong">
-          <span className="t-chip shrink-0 rounded-full bg-profit px-3 py-1 text-white">Brief +1</span>
-          <span className="flex min-w-0 flex-1 flex-col leading-tight">
-            <span className="t-label">{brief.seat.name}</span>
-            <span className="t-body font-bold">{earned.title}</span>
-          </span>
-          <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
-        </Link>
-      )}
-
-      {quotes.length > 0 && (
-        // The recap is a deal memo (QA round 4, A-420, A-423, B-409): the buyer's own words this pillar won, on one card.
-        // It saves as a one-page PDF from the browser's print dialog, so proof can leave the app (QA round 5, LU-10).
-        <section className="print-memo card mt-6 flex flex-col gap-3 p-4" aria-label="Deal memo">
-          <div className="flex items-center justify-between gap-3">
-            <p className="t-label">Deal memo</p>
-            <span className="flex items-center gap-4 print:hidden">
-              <button type="button" onClick={challenge} className="flex min-h-tap items-center gap-1.5 t-small font-semibold text-ink hover:text-charcoal" aria-live="polite">
-                <Swords className="h-4 w-4" aria-hidden="true" /> {shared ? 'Link copied' : 'Challenge a colleague'}
-              </button>
-              <button type="button" onClick={() => window.print()} className="flex min-h-tap items-center gap-1.5 t-small font-semibold text-ink hover:text-charcoal">
-                <Download className="h-4 w-4" aria-hidden="true" /> PDF
-              </button>
-            </span>
-          </div>
-          <p className="hidden t-small print:block">
-            {curriculum.clusters[trajectory.clusterId].display_name} · {curriculum.verticals[trajectory.verticalId].display_name} · Pillar 0{tier} · Deal Master
-          </p>
-          <ul className="flex flex-col gap-3">
-            {quotes.map((turn) => (
-              <li key={`${turn.id}-${turn.content}`} className="flex flex-col gap-0.5 border-l-3 pl-3" style={{ borderColor: BRAND.profit }}>
-                <span className="t-quote">“{turn.content}”</span>
-                <span className="t-small">{turn.speakerRole}</span>
-              </li>
+          <dl className="grid grid-cols-3 gap-3">
+            {[
+              ['Drills', '3/3'],
+              ['Signals', String(proven)],
+              ['First time', `${firstTime}/3`]
+            ].map(([label, value]) => (
+              <div key={label} className="panel flex flex-col items-center gap-0.5 p-4">
+                <dt className="t-small order-2">{label}</dt>
+                <dd className="order-1 t-figure">{value}</dd>
+              </div>
             ))}
-          </ul>
-        </section>
-      )}
+          </dl>
 
-      {queued > 0 && (
-        <p className="mb-2 mt-6 flex items-center gap-2 rounded-panel bg-value-soft px-3 py-3 t-body font-semibold text-value-ink">
-          <Repeat className="h-4 w-4 shrink-0" aria-hidden="true" />
-          {queued === 1 ? '1 move you missed comes back' : `${queued} moves you missed come back`} in your daily reps.
-        </p>
-      )}
+          {brief && earned && (
+            <Link href="/brief" className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-4 transition hover:border-rule-strong">
+              <span className="t-chip shrink-0 rounded-full bg-profit px-3 py-1 text-white">Brief +1</span>
+              <span className="flex min-w-0 flex-1 flex-col leading-tight">
+                <span className="t-label">{brief.seat.name}</span>
+                <span className="t-body font-bold">{earned.title}</span>
+              </span>
+              <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
+            </Link>
+          )}
+
+          {queued > 0 && (
+            <p className="flex items-center gap-2 rounded-panel bg-value-soft px-4 py-3 t-body font-semibold text-value-ink">
+              <Repeat className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {queued === 1 ? '1 move you missed comes back' : `${queued} moves you missed come back`} in your daily reps.
+            </p>
+          )}
+        </div>
+
+        <aside aria-label="Pillar deal memo" className="flex flex-col gap-4">
+          {quotes.length > 0 && (
+            // The recap is a deal memo (QA round 4, A-420, A-423, B-409): the buyer's own words this pillar won, on one card.
+            // It saves as a one-page PDF from the browser's print dialog, so proof can leave the app (QA round 5, LU-10).
+            <section className="print-memo flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Deal memo">
+              <div className="flex items-center justify-between gap-3">
+                <p className="t-label">Deal memo</p>
+                <span className="flex items-center gap-4 print:hidden">
+                  <button type="button" onClick={challenge} className="flex min-h-tap items-center gap-1.5 t-small font-semibold text-ink hover:text-charcoal" aria-live="polite">
+                    <Swords className="h-4 w-4" aria-hidden="true" /> {shared ? 'Link copied' : 'Challenge a colleague'}
+                  </button>
+                  <button type="button" onClick={() => window.print()} className="flex min-h-tap items-center gap-1.5 t-small font-semibold text-ink hover:text-charcoal">
+                    <Download className="h-4 w-4" aria-hidden="true" /> PDF
+                  </button>
+                </span>
+              </div>
+              <p className="hidden t-small print:block">
+                {curriculum.clusters[trajectory.clusterId].display_name} · {curriculum.verticals[trajectory.verticalId].display_name} · Pillar 0{tier} · Deal Master
+              </p>
+              <ul className="flex flex-col gap-3">
+                {quotes.map((turn) => (
+                  <li key={`${turn.id}-${turn.content}`} className="flex flex-col gap-0.5 border-l-2 pl-3" style={{ borderColor: BRAND.profit }}>
+                    <span className="t-small text-charcoal">“{turn.content}”</span>
+                    <span className="t-chip text-slate">{turn.speakerRole}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </aside>
+      </div>
     </FocusScreen>
   );
 }

@@ -93,17 +93,17 @@ export default function StartPage() {
         )
       }
     >
-      <div className="flex flex-1 flex-col">
-      <div className="flex flex-col lg:my-auto">
+      <div className="flex flex-1 flex-col py-6">
+      <div className="flex flex-col rounded-card bg-paper lg:my-auto lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
       {/* The bar already says which step this is, so there is no "Step 1 of 2" line above the title. */}
-      <div key={step} data-measure="" className="flex animate-rise flex-col gap-3 pt-8 lg:pt-0">
+      <div key={step} data-measure="" className="flex animate-rise flex-col gap-3 pt-2 lg:pt-0">
         <h1 className="t-title max-w-column">{TITLES[step]}</h1>
         {/* QA 2026-11-30 (A-001, B-016): the value of the pick lands before the pick, in one line. */}
         {step === 'seat' && <p className="t-lede max-w-column">Sets your rival, your pitch and your interview brief.</p>}
       </div>
 
       {step === 'vertical' && seat && (
-        <div className="card mt-5 flex animate-rise flex-col gap-2 bg-deep p-4 xl:flex-row xl:flex-wrap xl:items-baseline xl:gap-x-8" aria-label="Your seat">
+        <div className="mt-5 flex animate-rise flex-col gap-2 rounded-panel border border-hairline bg-deep p-4 xl:flex-row xl:flex-wrap xl:items-baseline xl:gap-x-8" aria-label="Your seat">
           <span className="t-label text-ink">Your seat · {seat.name}</span>
           <p className="t-item">{seat.value}</p>
           {rival && <span className="t-small">Main rival: {rival.name}</span>}

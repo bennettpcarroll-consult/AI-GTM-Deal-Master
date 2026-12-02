@@ -53,29 +53,43 @@ export default function BriefingPage() {
     const last = card === cards.length - 1;
     return (
       <FocusScreen
-        top={<StepBar exitHref={card === 0 ? '/path' : undefined} onBack={card === 0 ? undefined : () => setCard(card - 1)} value={card} max={progressMax} label="Briefing progress" />}
+        layout="board"
+        top={
+          <StepBar
+            exitHref={card === 0 ? '/path' : undefined}
+            onBack={card === 0 ? undefined : () => setCard(card - 1)}
+            value={card}
+            max={progressMax}
+            label="Briefing progress"
+            right={<span className="t-small text-slate tabular-nums">{card + 1}/{cards.length}</span>}
+          />
+        }
         footer={
-          <div className="flex flex-col items-center gap-2">
-            <button type="button" className="btn-lit w-full" onClick={() => (last ? setStep('quiz') : setCard(card + 1))}>
+          <div className="mx-auto flex w-full max-w-options flex-col items-center gap-2 sm:flex-row-reverse sm:justify-between">
+            <button type="button" className="btn-lit sm:w-auto sm:px-10" onClick={() => (last ? setStep('quiz') : setCard(card + 1))}>
               {last ? 'Check what you learned' : 'Next'} <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
             {/* Experienced sellers can skip on any card. The path moves on, and the briefing stays open to play later. */}
-            {!briefingDone && (
+            {!briefingDone ? (
               <button type="button" onClick={skip} className="t-body min-h-tap font-semibold text-slate underline-offset-2 hover:text-ink hover:underline">
                 Skip the briefing
               </button>
+            ) : (
+              <span />
             )}
           </div>
         }
       >
-        <div key={card} className="animate-rise pt-6">
-          <MarketLessonCard
-            curriculum={curriculum}
-            cluster={cluster}
-            index={card}
-            eyebrow={`Market briefing · ${card + 1} of ${cards.length}`}
-            proof={briefingSignals(loadFieldSignals().signals, cluster.id, trajectory.verticalId, seatVendor(cluster.id, trajectory.seatId))}
-          />
+        <div key={card} className="mx-auto flex w-full max-w-options flex-1 animate-rise flex-col py-6">
+          <div className="rounded-card bg-paper lg:my-auto lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
+            <MarketLessonCard
+              curriculum={curriculum}
+              cluster={cluster}
+              index={card}
+              eyebrow={`Market briefing · ${card + 1} of ${cards.length}`}
+              proof={briefingSignals(loadFieldSignals().signals, cluster.id, trajectory.verticalId, seatVendor(cluster.id, trajectory.seatId))}
+            />
+          </div>
         </div>
       </FocusScreen>
     );

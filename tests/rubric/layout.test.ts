@@ -74,4 +74,22 @@ describe('layout: frame and measures', () => {
     expect(shell).toContain('lg:hidden');
     expect(path).toContain('path-grid');
   });
+
+  it('adopts framed desktop layouts across every focused module flow with zero 560px desktop letterbox (U3)', () => {
+    expect(WIDTH.sheet).toBe('22rem');
+    for (const file of [
+      'src/components/question-flow.tsx',
+      'src/app/briefing/page.tsx',
+      'src/app/concept/[tier]/concept-page.tsx',
+      'src/app/recap/[tier]/recap-page.tsx',
+      'src/app/reps/page.tsx',
+      'src/app/review/page.tsx',
+      'src/app/challenge/page.tsx'
+    ]) {
+      expect(read(file), file).toMatch(/layout="(board|stage)"/);
+    }
+    const viewport = read('scripts/viewport-check.cjs');
+    expect(viewport).toContain("'/path'");
+    expect(viewport).toContain("'brief'");
+  });
 });
