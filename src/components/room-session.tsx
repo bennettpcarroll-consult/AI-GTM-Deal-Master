@@ -13,7 +13,9 @@ import { addedTurns, coachingGoal, splitSpeaker, verdictWord } from '@/lib/revea
 import { MOTION } from '@/lib/tokens';
 import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
 import { DealSheet } from './reveal/deal-sheet';
+import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
+import { assignmentForRole } from '@/lib/role-archetypes';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, type Forecast } from '@/lib/forecast';
@@ -269,15 +271,20 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   });
 
   if (phase === 'brief') {
-    // The brief carries only what is new for this drill: its objective, the signals to win and any new faces.
-    // Static rules and the account story show once on mobile, and sit neatly in the right Deal Sheet rail on desktop
-    // so clicking "Enter the room" transitions inside the exact same two-column frame.
     const firstRoom = trajectory.sessions.length === 0;
-    // After a miss the pass rule shows again, since it is what the learner needs on the retry (R2/A-210).
     const retry = !isBoss && trajectory.sessions.some((session) => session.tier === tier && session.drillId === (drill?.id ?? null) && !session.passed);
     const rules = isBoss ? 'No coaching. Zero red flags.' : `Every move stands. Win every signal, score ${rubric.core_gate_pass_min}%.`;
     const newPeople = scene ? newFaces(scene, tier, drillIndex) : [];
     const briefRoles = openerFirst(payload.personas.map((persona) => persona.role), setup.state.sim.turns[0]?.speakerRole);
+    const roomPeople: Array<{ name: string; role: string }> = scene
+      ? (newPeople.length > 0 ? newPeople : Object.values(scene.cast).slice(0, 4).map(({ name, role }) => ({ name, role })))
+      : briefRoles.map((role) => ({ name: role, role }));
+    const intelBullets = situation
+      .split(/(?<=[.;])\s+/)
+      .map((s) => s.trim().replace(/[.;]+$/, ''))
+      .filter(Boolean)
+      .slice(0, 3);
+
     return (
       <FocusScreen
         layout="stage"
@@ -294,106 +301,87 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             {stage && <span className="t-chip font-semibold text-slate">Deal · {stage}</span>}
           </div>
         }
-        footer={
-          <div className="room-grid">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              {(firstRoom || isBoss || retry) ? <p className="t-small text-center sm:text-left">{rules}</p> : <span />}
+      >
+        <div className="mx-auto flex w-full max-w-stage flex-1 flex-col justify-center py-6">
+          <div className="overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
+            {/* Band 1: Title, setting, and WIN signals */}
+            <div className="flex flex-col gap-4 p-6 lg:p-8">
+              <div className="flex animate-rise flex-col gap-2">
+                <h1 className="t-title">{title}</h1>
+                <p className="t-lede text-charcoal">{scene ? scene.setting : isBoss ? rubric.boss_fight.learner_brief : drill?.prompt}</p>
+              </div>
+
+              {scene && <ArcBrief scene={scene} color={color} tint={tint} onFullCapstone={onFullCapstone} />}
+
+              {sim.targetSignals.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2 pt-1" aria-label="Win these signals">
+                  <span className="t-label mr-1">Win</span>
+                  {sim.targetSignals.map((signal) => (
+                    <span key={signal} className="inline-flex items-center gap-1.5 rounded-full py-1 pl-2 pr-3 t-small font-semibold text-ink" style={{ background: tint }}>
+                      <span style={{ color }}>
+                        <SignalIcon signal={signal} className="h-4 w-4" />
+                      </span>
+                      {signalLabel(signal)}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {(setup.state.cold ?? []).length > 0 && (
+                <p className="flex items-center gap-2 t-small font-semibold text-leak-ink">
+                  <span className="h-2 w-2 rounded-full bg-leak" aria-hidden="true" />
+                  {listOf((setup.state.cold ?? []).map((role, index) => `${index === 0 ? 'The' : 'the'} ${role.split(',')[0]}`))} {(setup.state.cold ?? []).length === 1 ? 'walks' : 'walk'} in Guarded.
+                </p>
+              )}
+            </div>
+
+            {/* Band 2: 50/50 IN THE ROOM & ACCOUNT INTEL */}
+            <div className="grid grid-cols-1 border-t border-hairline lg:grid-cols-2 lg:divide-x lg:divide-hairline">
+              <section className="flex flex-col gap-3 p-6" aria-label="In the room">
+                <h2 className="t-label">In the room</h2>
+                <ul className="flex flex-col gap-3">
+                  {roomPeople.map((person) => (
+                    <li key={`${person.name}-${person.role}`} className="flex items-center gap-3">
+                      <RolePortrait assignment={assignmentForRole(person.role)} size="md" />
+                      <div className="min-w-0 flex-1">
+                        <p className="t-small font-semibold text-ink">{person.name}</p>
+                        {person.role && person.role !== person.name && (
+                          <p className="t-chip text-slate">{person.role}</p>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="flex flex-col gap-3 border-t border-hairline p-6 lg:border-t-0" aria-label="Account intel">
+                <h2 className="t-label">Account intel</h2>
+                <ul className="flex flex-col gap-2">
+                  {intelBullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2 t-small leading-relaxed text-charcoal">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate" aria-hidden="true" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+                {fieldSignal && (
+                  <div className="mt-2 border-t border-hairline pt-3">
+                    <FieldSignalCard signal={fieldSignal} />
+                  </div>
+                )}
+              </section>
+            </div>
+
+            {/* Band 3: Integrated Footer */}
+            <div className="flex flex-col gap-3 border-t border-hairline bg-deep/60 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="t-small text-slate">
+                {firstRoom || isBoss || retry ? rules : 'Press Enter to start'}
+              </p>
               <button type="button" className="btn-lit sm:w-auto sm:px-10" onClick={() => setPhase('room')}>
                 Enter the room
               </button>
             </div>
           </div>
-        }
-      >
-        <div className="room-grid flex-1 py-6">
-          <div className="flex min-w-0 flex-col gap-6 rounded-card bg-paper lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
-            <div className="flex animate-rise flex-col gap-3">
-              <IconTile tint={tint} color={color} size="lg">
-                {isBoss ? <Crown className="h-8 w-8" strokeWidth={1.75} /> : <Glyph name={drillGlyph(curriculum, trajectory, tier, drillIndex)} className="h-8 w-8" />}
-              </IconTile>
-              <p className="t-label mt-1" style={{ color }}>
-                {kicker}
-              </p>
-              <h1 className="t-title max-w-column">{title}</h1>
-              <p className="t-lede max-w-column">{scene ? scene.setting : isBoss ? rubric.boss_fight.learner_brief : drill?.prompt}</p>
-            </div>
-
-            {scene && <ArcBrief scene={scene} color={color} tint={tint} onFullCapstone={onFullCapstone} />}
-
-            {sim.targetSignals.length > 0 && (
-              <section className="flex flex-col gap-3 border-t border-hairline pt-6" aria-label="Win these signals">
-                <p className="t-label">Win</p>
-                <ul className="flex flex-wrap gap-2">
-                  {sim.targetSignals.map((signal) => (
-                    <li key={signal} className="flex items-center gap-2 rounded-full py-1.5 pl-2 pr-4 t-body font-semibold text-ink" style={{ background: tint }}>
-                      <span style={{ color }}>
-                        <SignalIcon signal={signal} className="h-5 w-5" />
-                      </span>
-                      {signalLabel(signal)}
-                    </li>
-                  ))}
-                </ul>
-                {/* The stake carried in from the last drill: who walks in already cooled (QA round 5, LU-21). */}
-                {(setup.state.cold ?? []).length > 0 && (
-                  <p className="flex items-center gap-2 t-small font-semibold text-leak-ink">
-                    <span className="h-2 w-2 rounded-full bg-leak" aria-hidden="true" />
-                    {listOf((setup.state.cold ?? []).map((role, index) => `${index === 0 ? 'The' : 'the'} ${role.split(',')[0]}`))} {(setup.state.cold ?? []).length === 1 ? 'walks' : 'walk'} in Guarded.
-                  </p>
-                )}
-              </section>
-            )}
-          </div>
-
-          <aside aria-label="Meeting context" className="flex flex-col gap-4">
-            {scene ? (
-              newPeople.length > 0 && (
-                <div className="rounded-panel border border-hairline bg-paper p-5 shadow-sm">
-                  <PeopleGrid people={newPeople} color={color} tint={tint} label={firstRoom ? `In the room at ${scene.arc.account.name}` : 'New in the room'} />
-                </div>
-              )
-            ) : (
-              <div className="rounded-panel border border-hairline bg-paper p-5 shadow-sm">
-                <p className="t-label">In the room</p>
-                <p className="mt-3 flex items-start gap-3 t-body text-charcoal">
-                  <Users className="mt-0.5 h-5 w-5 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
-                  {meetLine(briefRoles)}
-                </p>
-                {firstRoom ? (
-                  <div className="mt-4 border-t border-hairline pt-4">
-                    <p className="t-label">Account</p>
-                    <p className="mt-2 flex items-start gap-3 t-small text-charcoal">
-                      <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
-                      {situation}
-                    </p>
-                  </div>
-                ) : (
-                  <>
-                    <div className="mt-4 hidden border-t border-hairline pt-4 lg:block">
-                      <p className="t-label">Account</p>
-                      <p className="mt-2 flex items-start gap-3 t-small text-charcoal">
-                        <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
-                        {situation}
-                      </p>
-                    </div>
-                    <details className="group mt-4 border-t border-hairline pt-3 lg:hidden">
-                      <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between t-label [&::-webkit-details-marker]:hidden">
-                        Account
-                        <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden="true" />
-                      </summary>
-                      <AccountBrief situation={situation} roles={[]} />
-                    </details>
-                  </>
-                )}
-              </div>
-            )}
-
-            {fieldSignal && (
-              <section className="flex flex-col gap-2 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Field signal">
-                <p className="t-label">Field signal</p>
-                <FieldSignalCard signal={fieldSignal} />
-              </section>
-            )}
-          </aside>
         </div>
       </FocusScreen>
     );
