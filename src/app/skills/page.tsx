@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { AppShell } from '@/components/app-shell';
 import { SellerDossierHero, type DisciplineAxis } from '@/components/skills/seller-dossier-hero';
 import { SkillMedallionGrid } from '@/components/skills/skill-medallion-grid';
@@ -9,11 +10,13 @@ import { briefFor } from '@/lib/brief';
 import { loadCurriculum, scenarioFor, seatDealFor } from '@/lib/curriculum/load';
 import { dayKey } from '@/lib/engagement';
 import { dueSharpen } from '@/lib/sharpen';
-import { masteryMap } from '@/lib/skills';
+import { masteryMap, whereTaught } from '@/lib/skills';
+import { tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
 export default function SkillsPage() {
   const { state } = useAppState();
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const curriculum = loadCurriculum();
   if (!state) return <Loading />;
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
@@ -42,6 +45,21 @@ export default function SkillsPage() {
     total: family.skills.length
   }));
 
+  // Smart Default: first pillar that has at least one unlocked, un-proven skill
+  const defaultCategory =
+    curriculum.families.find((family) =>
+      family.skills.some((skill) => {
+        if ((mastery[skill.id] ?? 1) >= 3) return false;
+        const places = whereTaught(curriculum, skill.id, trajectory);
+        return (
+          state.reviewer ||
+          (trajectory ? places.some(({ tier }) => tierUnlocked(trajectory, tier, state.reviewer)) : false)
+        );
+      })
+    )?.id ?? curriculum.families[0]!.id;
+
+  const activeCategoryId = selectedCategory ?? defaultCategory;
+
   return (
     <AppShell state={state} trajectory={trajectory}>
       <div className="flex flex-col gap-6">
@@ -53,6 +71,8 @@ export default function SkillsPage() {
           repsOpen={repsOpen}
           due={due}
           brief={brief ? { seatName: brief.seat.name, unlocked: brief.unlocked, total: brief.sections.length } : null}
+          activeCategoryId={activeCategoryId}
+          onSelectCategory={setSelectedCategory}
         />
 
         <SkillMedallionGrid
@@ -62,6 +82,8 @@ export default function SkillsPage() {
           mastery={mastery}
           accent={catStyle.ink}
           strongFor={strongFor}
+          activeCategoryId={activeCategoryId}
+          onSelectCategory={setSelectedCategory}
         />
       </div>
     </AppShell>

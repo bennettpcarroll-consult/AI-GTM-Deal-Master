@@ -36,10 +36,20 @@ function sellerRank(provenPlusCertified: number, certified: number): { title: st
 }
 
 /** Pure-SVG 4-axis Competency Diamond Radar (zero external chart libraries). */
-function CompetencyDiamond({ axes, accent }: { axes: DisciplineAxis[]; accent: string }) {
-  const cx = 120;
-  const cy = 96;
-  const r = 60;
+function CompetencyDiamond({
+  axes,
+  accent,
+  activeCategoryId,
+  onSelectCategory
+}: {
+  axes: DisciplineAxis[];
+  accent: string;
+  activeCategoryId?: string;
+  onSelectCategory?: (id: string) => void;
+}) {
+  const cx = 160;
+  const cy = 108;
+  const r = 56;
   // Top (0), Right (1), Bottom (2), Left (3)
   const dirs: Array<[number, number]> = [
     [0, -1],
@@ -63,8 +73,15 @@ function CompetencyDiamond({ axes, accent }: { axes: DisciplineAxis[]; accent: s
   const ringPoints = (scale: number) =>
     dirs.map(([dx, dy]) => `${cx + dx * r * scale},${cy + dy * r * scale}`).join(' ');
 
+  const labelPos = [
+    { x: cx, y: 20, anchor: 'middle' as const },
+    { x: cx + r + 10, y: cy + 4, anchor: 'start' as const },
+    { x: cx, y: 196, anchor: 'middle' as const },
+    { x: cx - r - 10, y: cy + 4, anchor: 'end' as const }
+  ];
+
   return (
-    <svg viewBox="0 0 240 196" className="mx-auto h-48 w-full select-none" role="img" aria-label="4-axis competency diamond">
+    <svg viewBox="0 0 320 212" className="mx-auto h-48 w-full select-none" role="img" aria-label="4-axis competency diamond">
       {/* Concentric diamond rings */}
       {[0.33, 0.66, 1].map((scale) => (
         <polygon
@@ -89,31 +106,42 @@ function CompetencyDiamond({ axes, accent }: { axes: DisciplineAxis[]; accent: s
         strokeLinejoin="round"
       />
       {dirs.map(([dx, dy], i) => {
-        const len = r * ratio(axes[i]);
-        return <circle key={i} cx={cx + dx * len} cy={cy + dy * len} r="3.5" fill={accent} />;
+        const axis = axes[i];
+        const len = r * ratio(axis);
+        const active = axis && activeCategoryId === axis.id;
+        return (
+          <circle
+            key={i}
+            cx={cx + dx * len}
+            cy={cy + dy * len}
+            r={active ? '4.5' : '3.5'}
+            fill={accent}
+            className={onSelectCategory ? 'cursor-pointer' : undefined}
+            onClick={() => axis && onSelectCategory?.(axis.id)}
+          />
+        );
       })}
 
-      {/* Axis labels + tabular ratios */}
-      {axes[0] && (
-        <text x={cx} y={16} textAnchor="middle" fill={COLOR.ink} fontSize="11" fontWeight="600">
-          {axes[0].label} ({axes[0].done}/{axes[0].total})
-        </text>
-      )}
-      {axes[1] && (
-        <text x={cx + r + 8} y={cy + 4} textAnchor="start" fill={COLOR.ink} fontSize="11" fontWeight="600">
-          {axes[1].done}/{axes[1].total}
-        </text>
-      )}
-      {axes[2] && (
-        <text x={cx} y={184} textAnchor="middle" fill={COLOR.ink} fontSize="11" fontWeight="600">
-          {axes[2].label} ({axes[2].done}/{axes[2].total})
-        </text>
-      )}
-      {axes[3] && (
-        <text x={cx - r - 8} y={cy + 4} textAnchor="end" fill={COLOR.ink} fontSize="11" fontWeight="600">
-          {axes[3].done}/{axes[3].total}
-        </text>
-      )}
+      {/* Clickable axis labels + tabular ratios */}
+      {axes.slice(0, 4).map((axis, i) => {
+        const pos = labelPos[i]!;
+        const active = activeCategoryId === axis.id;
+        return (
+          <text
+            key={axis.id}
+            x={pos.x}
+            y={pos.y}
+            textAnchor={pos.anchor}
+            fill={active ? COLOR.ink : COLOR.slate}
+            fontSize="11"
+            fontWeight={active ? '700' : '500'}
+            className={onSelectCategory ? 'cursor-pointer' : undefined}
+            onClick={() => onSelectCategory?.(axis.id)}
+          >
+            {axis.label} ({axis.done}/{axis.total})
+          </text>
+        );
+      })}
     </svg>
   );
 }
@@ -125,7 +153,9 @@ export function SellerDossierHero({
   accent,
   repsOpen,
   due,
-  brief
+  brief,
+  activeCategoryId,
+  onSelectCategory
 }: {
   pathLabel: string;
   axes: DisciplineAxis[];
@@ -134,6 +164,8 @@ export function SellerDossierHero({
   repsOpen: boolean;
   due: number;
   brief: { seatName: string; unlocked: number; total: number } | null;
+  activeCategoryId?: string;
+  onSelectCategory?: (id: string) => void;
 }) {
   const rank = sellerRank(counts.proven + counts.certified, counts.certified);
 
@@ -159,7 +191,12 @@ export function SellerDossierHero({
 
       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-2">
         <div className="rounded-panel bg-deep/60 p-4">
-          <CompetencyDiamond axes={axes} accent={accent} />
+          <CompetencyDiamond
+            axes={axes}
+            accent={accent}
+            activeCategoryId={activeCategoryId}
+            onSelectCategory={onSelectCategory}
+          />
         </div>
 
         <div className="flex flex-col gap-4">
