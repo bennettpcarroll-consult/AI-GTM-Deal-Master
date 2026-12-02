@@ -3,16 +3,17 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronRight, Download, Flag, Repeat, Swords } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronRight, Download, Flag, Repeat, Swords, X } from 'lucide-react';
 import { challengeHref } from '@/lib/challenge';
-import { IconTile } from '@/components/glyph';
-import { FocusScreen, Loading } from '@/components/ui';
+import { RolePortrait } from '@/components/reveal/role-portrait';
+import { FocusScreen, Loading, ProgressBar } from '@/components/ui';
 import { BRAND, categoryStyle } from '@/lib/brand';
 import { briefFor, sectionUnlockedBy } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, TIERS, type Tier } from '@/lib/curriculum/schema';
 import { arcPillar } from '@/lib/deal-room';
 import { beatHref } from '@/lib/path';
+import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
 import { queuedSharpen } from '@/lib/sharpen';
 import { completePillar, drillsPassed, type SessionRecord } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -31,6 +32,7 @@ export function RecapPage() {
   const ready = Boolean(trajectory && validTier && drillsPassed(trajectory, tier) === 3);
   const complete = Boolean(trajectory?.boss[String(tier)]?.passed);
   const [shared, setShared] = useState(false);
+  const [showAllQuotes, setShowAllQuotes] = useState(false);
 
   useEffect(() => {
     if (ready && !complete && trajectory) update((current) => completePillar(current, trajectory.id, tier));
@@ -94,106 +96,166 @@ export function RecapPage() {
     }
   };
 
+  const standingRoles = [...new Set(quotes.map((q) => q.speakerRole).filter(Boolean))].slice(0, 4);
+  const visibleQuotes = showAllQuotes ? quotes : quotes.slice(0, 3);
+
   return (
     <FocusScreen
       layout="stage"
       top={
-        <div className="flex h-14 items-center justify-between gap-3 border-b border-hairline">
-          <p className="t-label" style={{ color }}>
-            Pillar {rubric.pillar} complete
-          </p>
-          {nextRubric && <span className="t-small text-slate">Next · {nextPillar?.stage ?? nextRubric.role_title}</span>}
-        </div>
-      }
-      footer={
-        <div className="room-grid">
-          <div className="flex flex-col gap-2 sm:flex-row-reverse sm:items-center sm:justify-between">
-            <Link href={nextHref} className="btn-lit sm:w-auto sm:px-10">
-              {last ? 'Take the final review' : `Start Pillar 0${tier + 1}`} <ArrowRight className="h-5 w-5" aria-hidden="true" />
+        <div className="flow-bar border-b border-hairline">
+          <div className="flow-bar-left">
+            <Link href="/path" aria-label="Back to path" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
+              <X className="h-6 w-6" aria-hidden="true" />
             </Link>
-            {last ? (
-              <Link href="/path" className="btn-quiet w-full sm:w-auto">
-                Back to my path
-              </Link>
-            ) : (
-              <span />
-            )}
+            <p className="t-label" style={{ color }}>
+              Pillar {rubric.pillar} complete
+            </p>
+          </div>
+          <div className="flow-bar-center">
+            <ProgressBar value={3} max={3} label="Pillar complete" caption="3 of 3 drills" />
+          </div>
+          <div className="flow-bar-right">
+            <span className="t-chip font-semibold text-slate">
+              {nextRubric ? `Next · ${nextPillar?.stage ?? nextRubric.role_title}` : 'Final review'}
+            </span>
           </div>
         </div>
       }
     >
-      <div className="room-grid flex-1 py-6">
-        <div className="flex min-w-0 flex-col gap-6 rounded-card bg-paper lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
-          <div className="flex animate-rise flex-col items-center gap-2 text-center lg:items-start lg:text-left">
-            <IconTile tint={tint} color={color} size="lg">
-              <Flag className="h-8 w-8" strokeWidth={1.75} />
-            </IconTile>
-            <p className="t-label mt-2" style={{ color }}>
-              Pillar {rubric.pillar} complete
-            </p>
-            <h1 className="t-title">{pillar?.stage ?? rubric.transition_banner.title}</h1>
-            {pillar && <p className="t-body text-charcoal">{pillar.concept.title}</p>}
+      <div className="room-grid flex-1 items-start py-6">
+        <div className="min-w-0 overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
+          {/* Band A: Headline + Unified 3-Column Metric Strip */}
+          <div className="p-6 lg:p-8">
+            <div className="flex animate-rise items-center gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-tile" style={{ background: tint, color }} aria-hidden="true">
+                <Flag className="h-5 w-5" strokeWidth={2} />
+              </span>
+              <h1 className="t-display">{pillar?.stage ?? rubric.transition_banner.title}</h1>
+            </div>
+            {pillar && <p className="mt-2 t-body text-charcoal">{pillar.concept.title}</p>}
+
+            <dl className="mt-6 grid grid-cols-3 divide-x divide-hairline rounded-panel border border-hairline bg-deep/60 py-4">
+              {[
+                { label: 'Drills', value: '3 / 3', sub: 'All passed' },
+                { label: 'Signals', value: `${proven} verified`, sub: 'Buyer proof' },
+                { label: 'First time', value: `${firstTime} / 3`, sub: 'Clean runs' }
+              ].map((col) => (
+                <div key={col.label} className="flex flex-col gap-0.5 px-4 lg:px-5">
+                  <dt className="t-label">{col.label}</dt>
+                  <dd className="mt-1 t-item font-semibold tabular-nums text-ink">{col.value}</dd>
+                  <dd className="t-chip text-slate">{col.sub}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {queued > 0 && (
+              <p className="mt-4 flex items-center gap-2 rounded-panel px-4 py-3 t-small font-semibold" style={{ background: tint, color }}>
+                <Repeat className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {queued === 1 ? '1 move you missed comes back' : `${queued} moves you missed come back`} in your daily reps.
+              </p>
+            )}
           </div>
 
-          <dl className="grid grid-cols-3 gap-3">
-            {[
-              ['Drills', '3/3'],
-              ['Signals', String(proven)],
-              ['First time', `${firstTime}/3`]
-            ].map(([label, value]) => (
-              <div key={label} className="panel flex flex-col items-center gap-0.5 p-4">
-                <dt className="t-small order-2">{label}</dt>
-                <dd className="order-1 t-figure">{value}</dd>
-              </div>
-            ))}
-          </dl>
+          {/* Band B: Continuity Strip (Unlocked Brief + Room Standing) */}
+          {(Boolean(brief && earned) || standingRoles.length > 0) && (
+            <div className="flex flex-col gap-4 border-t border-hairline px-6 py-4 lg:px-8">
+              {brief && earned && (
+                <div>
+                  <p className="t-label mb-2">Unlocked</p>
+                  <Link href="/brief" className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-3 transition hover:border-rule-strong">
+                    <span className="t-chip shrink-0 rounded-full bg-profit px-3 py-1 text-white">Brief +1</span>
+                    <span className="flex min-w-0 flex-1 flex-col leading-tight">
+                      <span className="t-chip font-semibold text-slate">{brief.seat.name}</span>
+                      <span className="t-small font-bold text-ink">{earned.title}</span>
+                    </span>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
 
-          {brief && earned && (
-            <Link href="/brief" className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-4 transition hover:border-rule-strong">
-              <span className="t-chip shrink-0 rounded-full bg-profit px-3 py-1 text-white">Brief +1</span>
-              <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                <span className="t-label">{brief.seat.name}</span>
-                <span className="t-body font-bold">{earned.title}</span>
-              </span>
-              <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
-            </Link>
+              {standingRoles.length > 0 && (
+                <div>
+                  <p className="t-label mb-2">Room standing</p>
+                  <ul className="flex flex-wrap items-center gap-4">
+                    {standingRoles.map((role) => (
+                      <li key={role} className="flex items-center gap-2">
+                        <RolePortrait assignment={assignmentForRole(role)} size="sm" />
+                        <span className="t-small font-semibold text-ink">{firstNameForRole('default', role)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           )}
 
-          {queued > 0 && (
-            <p className="flex items-center gap-2 rounded-panel px-4 py-3 t-body font-semibold" style={{ background: tint, color }}>
-              <Repeat className="h-4 w-4 shrink-0" aria-hidden="true" />
-              {queued === 1 ? '1 move you missed comes back' : `${queued} moves you missed come back`} in your daily reps.
-            </p>
-          )}
+          {/* Band C: Anchored Action Footer */}
+          <div className="flex flex-col gap-3 border-t border-hairline bg-deep/50 px-6 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+            <div className="flex flex-wrap items-center gap-2 print:hidden">
+              <button
+                type="button"
+                onClick={challenge}
+                aria-live="polite"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
+              >
+                <Swords className="h-4 w-4" aria-hidden="true" /> {shared ? 'Link copied' : 'Challenge a colleague'}
+              </button>
+              {quotes.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" /> Export PDF
+                </button>
+              )}
+            </div>
+
+            <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
+              {nextRubric && (
+                <span className="t-chip text-slate">Next: {nextPillar?.stage ?? nextRubric.role_title}</span>
+              )}
+              <Link
+                href={nextHref}
+                className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+              >
+                {last ? 'Take the final review' : `Start Pillar 0${tier + 1}`} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
 
         <aside aria-label="Pillar deal memo" className="flex flex-col gap-4">
           {quotes.length > 0 && (
-            // The recap is a deal memo (QA round 4, A-420, A-423, B-409): the buyer's own words this pillar won, on one card.
-            // It saves as a one-page PDF from the browser's print dialog, so proof can leave the app (QA round 5, LU-10).
             <section className="print-memo flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Deal memo">
               <div className="flex items-center justify-between gap-3">
                 <p className="t-label">Deal memo</p>
-                <span className="flex items-center gap-4 print:hidden">
-                  <button type="button" onClick={challenge} className="flex min-h-tap items-center gap-1.5 t-small font-semibold text-ink hover:text-charcoal" aria-live="polite">
-                    <Swords className="h-4 w-4" aria-hidden="true" /> {shared ? 'Link copied' : 'Challenge a colleague'}
-                  </button>
-                  <button type="button" onClick={() => window.print()} className="flex min-h-tap items-center gap-1.5 t-small font-semibold text-ink hover:text-charcoal">
-                    <Download className="h-4 w-4" aria-hidden="true" /> PDF
-                  </button>
-                </span>
+                <span className="t-chip tabular-nums text-slate">{quotes.length} quotes</span>
               </div>
               <p className="hidden t-small print:block">
                 {curriculum.clusters[trajectory.clusterId].display_name} · {curriculum.verticals[trajectory.verticalId].display_name} · Pillar 0{tier} · Deal Master
               </p>
               <ul className="flex flex-col gap-3">
-                {quotes.map((turn) => (
+                {visibleQuotes.map((turn) => (
                   <li key={`${turn.id}-${turn.content}`} className="flex flex-col gap-0.5 border-l-2 pl-3" style={{ borderColor: BRAND.profit }}>
                     <span className="t-small text-charcoal">“{turn.content}”</span>
-                    <span className="t-chip text-slate">{turn.speakerRole}</span>
+                    <span className="t-chip text-slate">
+                      {firstNameForRole('default', turn.speakerRole)} · {turn.speakerRole}
+                    </span>
                   </li>
                 ))}
               </ul>
+              {quotes.length > 3 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllQuotes((prev) => !prev)}
+                  className="inline-flex items-center gap-1 self-start t-chip font-semibold text-slate hover:text-ink print:hidden"
+                >
+                  {showAllQuotes ? 'Show fewer quotes' : `Show all ${quotes.length} quotes`}
+                  <ChevronDown className={`h-3.5 w-3.5 transition ${showAllQuotes ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+              )}
             </section>
           )}
         </aside>
