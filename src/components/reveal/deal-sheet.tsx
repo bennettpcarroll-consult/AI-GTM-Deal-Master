@@ -1,6 +1,6 @@
 'use client';
 
-import { Circle, CircleCheck, CircleDot } from 'lucide-react';
+import { Circle, CircleCheck, CircleDot, Lock } from 'lucide-react';
 import { SignalIcon } from '@/components/glyph';
 import type { SignalId } from '@/lib/curriculum/schema';
 import type { RoomState } from '@/lib/deal-room';
@@ -26,7 +26,8 @@ export function DealSheet({
   stage,
   carryQuote,
   pulsingSignal,
-  accent
+  accent,
+  whisper
 }: {
   signals: SignalId[];
   bindings: RoomState['sim']['bindings'];
@@ -36,6 +37,7 @@ export function DealSheet({
   carryQuote?: { content: string; speakerRole: string } | null;
   pulsingSignal?: SignalId | null;
   accent?: { ink: string; tint: string };
+  whisper?: string | null;
 }) {
   const verifiedCount = signals.filter((signal) => bindings[signal].bars === 4).length;
 
@@ -149,6 +151,19 @@ export function DealSheet({
           </section>
         )}
       </div>
+
+      {whisper && (
+        <section
+          aria-label="Private ping from your SE"
+          className="rounded-panel border border-hairline bg-deep/70 px-4 py-3"
+        >
+          <p className="mb-1 flex items-center gap-1.5 t-chip font-semibold text-ink">
+            <Lock className="h-3 w-3 text-slate" aria-hidden="true" />
+            Private ping · Your SE
+          </p>
+          <p className="t-small leading-relaxed text-charcoal">{whisper}</p>
+        </section>
+      )}
 
       {carryQuote && (
         <details className="group rounded-panel bg-deep/80 px-4 py-3" aria-label="Carried from last meeting">
