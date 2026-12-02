@@ -3,15 +3,10 @@
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Posture, RoomState } from '@/lib/deal-room';
 import { presencePosture } from '@/lib/presence';
+import { assignRoomArchetypes } from '@/lib/role-archetypes';
+import { COLOR } from '@/lib/tokens';
 import type { TableSeat } from './deal-sheet';
-
-function initials(label: string): string {
-  const parts = label.split(/[\s,]+/).filter((word) => word && !/^(of|the|and)$/i.test(word) && /[A-Za-z]/.test(word));
-  const letter = (word: string) => word.match(/[A-Za-z]/)?.[0] ?? '';
-  if (parts.length === 0) return '';
-  if (parts.length === 1) return parts[0]!.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase();
-  return `${letter(parts[0]!)}${letter(parts[parts.length - 1]!)}`.toUpperCase();
-}
+import { RolePortrait } from './role-portrait';
 
 function matchesSpeaker(seat: TableSeat, speaker?: string | null): boolean {
   if (!speaker) return false;
@@ -44,6 +39,7 @@ export function TableStrip({
 }) {
   if (seats.length === 0) return null;
   const words = loadCurriculum().room.posture;
+  const archetypes = assignRoomArchetypes(seats);
 
   return (
     <section aria-label="At the table" className="hidden lg:block">
@@ -54,6 +50,7 @@ export function TableStrip({
           const lit = Boolean(active && matchesSpeaker(seat, active));
           const guarded = mood === 'guarded' || mood === 'checking_out' || mood === 'gone';
           const pulsed = Boolean(pulsedSpeaker && mood === 'leaning_in' && matchesSpeaker(seat, pulsedSpeaker));
+          const portraitPosture = guarded ? 'guarded' : mood === 'leaning_in' ? 'leaning_in' : 'open';
 
           const ring = guarded ? 'ring-2 ring-leak' : lit ? 'ring-2 ring-ink' : 'ring-1 ring-rule-strong';
           const postureTone = guarded
@@ -66,20 +63,19 @@ export function TableStrip({
             <li
               key={seat.key}
               data-seat-active={lit ? 'true' : undefined}
+              style={{ background: lit ? COLOR.warmPaper : COLOR.coolPaper }}
               className={`relative flex items-start gap-3 rounded-panel border px-3 py-3 transition-all duration-rise ease-out ${
                 lit
-                  ? 'border-ink bg-paper opacity-100 shadow-sm'
-                  : 'border-hairline bg-paper opacity-55'
+                  ? '-translate-y-0.5 border-ink opacity-100 shadow-sm'
+                  : 'border-hairline opacity-60'
               }`}
             >
-              <span
-                className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full t-chip font-bold transition-colors duration-rise ${ring} ${
-                  lit ? 'bg-ink text-white' : 'bg-deep text-ink'
-                }`}
-                aria-hidden="true"
-              >
-                {initials(seat.name)}
-              </span>
+              <RolePortrait
+                assignment={archetypes[seat.key]!}
+                size="lg"
+                posture={portraitPosture}
+                ringClass={ring}
+              />
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className={`t-small leading-snug ${lit ? 'font-bold text-ink' : 'font-semibold text-charcoal'}`}>
                   {seat.name}
