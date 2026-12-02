@@ -58,14 +58,14 @@ export const CATEGORY_COLOR = {
 
 /** Muted mineral washes for the 8 Deal Room editorial role archetypes. */
 export const MINERAL_WASH = {
-  finance: '#f5efe6',
-  risk: '#ebf0f5',
-  legal: '#f3ecea',
-  tech: '#ebf3f0',
-  ops: '#f0f2ea',
-  innovation: '#f7f1e3',
-  executive: '#efefef',
-  gtm: '#f5ece6'
+  finance: '#f3e7d3',
+  risk: '#dce6f0',
+  legal: '#efe0da',
+  tech: '#dcece5',
+  ops: '#e6ead9',
+  innovation: '#f6e9c8',
+  executive: '#e8e6e3',
+  gtm: '#f2dfd7'
 } as const;
 
 /* ---------- Type: one ramp. Each role is fluid between a phone (375px) and a laptop (1440px) and capped beyond. ---------- */

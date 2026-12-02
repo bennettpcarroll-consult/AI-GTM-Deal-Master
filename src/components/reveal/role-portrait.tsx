@@ -96,7 +96,8 @@ export function RolePortrait({
   ringClass?: string;
 }) {
   const Emblem = EMBLEM[assignment.archetype];
-  const sizeClass = size === 'lg' ? 'h-11 w-11' : size === 'md' ? 'h-9 w-9' : 'h-7 w-7';
+  const sizeClass = size === 'lg' ? 'h-12 w-12' : size === 'md' ? 'h-9 w-9' : 'h-7 w-7';
+  const frameClass = size === 'lg' ? 'rounded-t-full rounded-b-tile' : 'rounded-tile';
   const postureClass =
     posture === 'leaning_in'
       ? 'portrait-leaning'
@@ -106,7 +107,7 @@ export function RolePortrait({
 
   return (
     <span
-      className={`relative inline-grid shrink-0 place-items-center rounded-tile text-ink transition-all duration-rise ease-out ${sizeClass} ${ringClass} ${postureClass}`}
+      className={`relative inline-grid shrink-0 place-items-center text-ink transition-all duration-rise ease-out ${frameClass} ${sizeClass} ${ringClass} ${postureClass}`}
       style={{ background: assignment.wash }}
       aria-hidden="true"
     >

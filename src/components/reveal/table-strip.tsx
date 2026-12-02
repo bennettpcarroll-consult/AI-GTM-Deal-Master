@@ -67,7 +67,7 @@ export function TableStrip({
               className={`relative flex items-start gap-3 rounded-panel border px-3 py-3 transition-all duration-rise ease-out ${
                 lit
                   ? '-translate-y-0.5 border-ink opacity-100 shadow-sm'
-                  : 'border-hairline opacity-60'
+                  : 'border-hairline opacity-55'
               }`}
             >
               <RolePortrait
@@ -83,9 +83,11 @@ export function TableStrip({
                 {seat.role && seat.role !== seat.name && (
                   <span className="t-chip leading-snug text-slate">{seat.role}</span>
                 )}
-                <span className={`mt-0.5 t-chip font-semibold ${postureTone}`}>
-                  {words[mood]}
-                </span>
+                {mood !== 'open' && (
+                  <span className={`mt-0.5 t-chip font-semibold ${postureTone}`}>
+                    {words[mood]}
+                  </span>
+                )}
               </div>
               {lit && (
                 <span

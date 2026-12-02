@@ -213,7 +213,7 @@ export function StageLine({
     >
       <blockquote className="t-stage max-w-stage text-ink">“{turn.content}”</blockquote>
       {read}
-      <figcaption className="mt-3 flex items-center gap-2 t-small font-semibold text-ink">
+      <figcaption className="mt-3 flex items-center gap-2 t-small font-semibold text-ink sm:hidden">
         <RolePortrait assignment={assignmentForRole(turn.speakerRole)} size="sm" ringClass="ring-1 ring-ink" />
         <span>
           {who.name}
