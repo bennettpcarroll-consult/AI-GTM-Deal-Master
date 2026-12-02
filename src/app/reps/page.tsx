@@ -102,7 +102,7 @@ export default function RepsPage() {
       >
         <div className="mx-auto flex w-full max-w-options flex-1 flex-col py-6">
           <div className="flex flex-1 animate-rise flex-col items-center justify-center gap-4 rounded-card bg-paper text-center lg:my-auto lg:flex-none lg:border lg:border-hairline lg:p-10 lg:shadow-sm">
-            <span className="grid h-20 w-20 animate-pop place-items-center rounded-full bg-value-soft text-value-ink" aria-hidden="true">
+            <span className="grid h-20 w-20 animate-pop place-items-center rounded-full bg-profit-soft text-profit-ink" aria-hidden="true">
               <Flame className="h-10 w-10" fill="currentColor" />
             </span>
             <p className="t-label">Set complete</p>

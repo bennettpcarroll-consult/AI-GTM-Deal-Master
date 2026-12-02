@@ -129,9 +129,7 @@ describe('company logos', () => {
     const start = read('src/app/start/page.tsx');
     expect(start).toContain('<CompanyLogo');
     expect(start).not.toContain('player.name.slice(0, 1)');
-    expect(start).not.toContain('LAYER_STYLE');
-    expect(start).toContain('tint={BRAND.deep}');
-    expect(start).toContain('color={BRAND.ink}');
+    expect(start).toContain('categoryStyle');
     expect(start).toContain('bg-deep');
     expect(start).toContain('Who do you sell for?');
   });

@@ -9,7 +9,7 @@ import { play } from '@/components/sound';
 import { PillarIcon } from '@/components/pillar-icon';
 import { SeatStrip } from '@/components/seat-strip';
 import { Loading } from '@/components/ui';
-import { PILLAR_BAND } from '@/lib/brand';
+import { categoryStyle } from '@/lib/brand';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
 import { pathFor, progressBeat, type PathNode, type PillarPath, type ProgressBeat } from '@/lib/path';
@@ -77,6 +77,7 @@ export default function PathPage() {
   const allNodes = pathFor(curriculum, state, trajectory);
   const scenario = curriculum.scenarios[`${trajectory.clusterId}__${trajectory.verticalId}`];
   const cluster = curriculum.clusters[trajectory.clusterId];
+  const catStyle = categoryStyle(cluster.stack_order);
   const vertical = curriculum.verticals[trajectory.verticalId];
   // Before the beat plays, the finished step still looks open and the next step still looks locked.
   const held = Boolean(beat) && !revealed;
@@ -142,8 +143,8 @@ export default function PathPage() {
                     aria-label={`Pillar ${rubric.pillar}, ${rubric.role_title}, ${complete ? 'complete' : 'locked'}`}
                   >
                     <span
-                      className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-tile ${complete ? 'bg-profit text-white' : 'bg-paper lg:bg-deep'}`}
-                      style={complete ? undefined : { color: rubric.text_color }}
+                      className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-tile ${complete ? 'bg-profit text-white' : ''}`}
+                      style={complete ? undefined : { background: catStyle.tint, color: catStyle.ink }}
                       aria-hidden="true"
                     >
                       {complete ? <Check className="h-5 w-5" strokeWidth={3} /> : <PillarIcon name={rubric.icon} className="h-5 w-5" />}
@@ -170,9 +171,9 @@ export default function PathPage() {
                 className="rounded-card bg-paper lg:border lg:border-hairline lg:p-6 lg:shadow-sm"
                 aria-labelledby={`pillar-${tier}`}
               >
-                {/* The unit header: the one element at the top. Where you are (pillar and title) and how far through the course,
-                    on a solid band in the pillar's own colour. The next step is the gradient node below it, not a second button. */}
-                <header className="rounded-panel p-5 text-white" style={{ background: PILLAR_BAND[tier as Tier] }}>
+                {/* The unit header: anchored to the chosen technology stack category colour across every pillar
+                    (never ambiguous pillar orange). The next step is the gradient node below it. */}
+                <header className="rounded-panel p-5 text-white" style={{ background: catStyle.band }}>
                   <div className="flex items-start gap-4">
                     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                       {/* Steps done in this pillar, so progress reads as a number as well as a bar. It counts up with the beat. */}
@@ -217,7 +218,10 @@ export default function PathPage() {
             <p className="t-label">Active account</p>
             <div className="flex flex-col gap-1">
               <p className="t-item text-ink">{vertical.display_name}</p>
-              <p className="t-small">{cluster.display_name}</p>
+              <p className="inline-flex items-center gap-1.5 t-small font-semibold" style={{ color: catStyle.ink }}>
+                <span className="h-2 w-2 rounded-full" style={{ background: catStyle.band }} aria-hidden="true" />
+                {cluster.display_name}
+              </p>
             </div>
             {scenario?.deal?.veto_holder?.role && (
               <div className="border-t border-hairline pt-3">

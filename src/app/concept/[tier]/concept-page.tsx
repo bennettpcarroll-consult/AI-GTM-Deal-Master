@@ -7,7 +7,7 @@ import { ArrowRight, Check, Lightbulb, X } from 'lucide-react';
 import { IconTile } from '@/components/glyph';
 import { QuestionFlow } from '@/components/question-flow';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
-import { PILLAR_TINT } from '@/lib/brand';
+import { categoryStyle } from '@/lib/brand';
 import { arcFor, loadCurriculum } from '@/lib/curriculum/load';
 import { TIERS, type Tier } from '@/lib/curriculum/schema';
 import { arcPillar } from '@/lib/deal-room';
@@ -41,8 +41,10 @@ export function ConceptPage() {
     );
   }
   const rubric = curriculum.rubrics[tier];
-  const color = rubric.text_color;
-  const tint = PILLAR_TINT[tier];
+  const cluster = curriculum.clusters[trajectory.clusterId];
+  const catStyle = categoryStyle(cluster.stack_order);
+  const color = catStyle.ink;
+  const tint = catStyle.tint;
   const { concept } = pillar;
   const arc = arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId);
   const finish = () => {

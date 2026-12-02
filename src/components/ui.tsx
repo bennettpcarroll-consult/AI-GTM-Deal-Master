@@ -70,7 +70,7 @@ const MASTERY_STYLE = {
   1: { label: 'Not started', icon: Circle, className: 'bg-deep text-slate' },
   2: { label: 'Practiced', icon: CircleDot, className: 'bg-deep text-charcoal' },
   3: { label: 'Proven', icon: CircleCheck, className: 'bg-profit-soft text-profit-ink' },
-  4: { label: 'Certified', icon: Award, className: 'bg-value-soft text-value-ink' }
+  4: { label: 'Certified', icon: Award, className: 'bg-ink text-white' }
 } as const;
 
 /** Skill mastery as a word plus a symbol. Replaces bar meters, which read as an unexplained gauge. */
@@ -202,7 +202,7 @@ export function PeopleGrid({ people, color, tint, label }: { people: { name: str
   return (
     <section className="flex flex-col gap-3" aria-label={label}>
       <p className="t-label">{label}</p>
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-3">
+      <ul className="grid grid-cols-1 gap-x-3 gap-y-3 sm:grid-cols-2 lg:grid-cols-1">
         {people.map((person) => (
           <li key={person.name} className="flex min-w-0 items-center gap-3">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full t-small font-bold" style={{ background: tint, color }} aria-hidden="true">
@@ -213,7 +213,7 @@ export function PeopleGrid({ people, color, tint, label }: { people: { name: str
                 .slice(0, 2)}
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="truncate t-body font-semibold leading-tight text-ink">
+              <span className="t-body font-semibold leading-tight text-ink">
                 {person.name}
                 {person.back && <span className="font-normal text-slate"> · back</span>}
               </span>
