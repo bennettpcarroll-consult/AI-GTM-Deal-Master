@@ -16,6 +16,7 @@ import { DealSheet } from './reveal/deal-sheet';
 import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RampSliderBeat, StanceTargetBeat } from './reveal/tactile-beats';
+import { AudioDirector } from '@/lib/audio-director';
 import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
@@ -142,6 +143,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const reveal = useReveal({ coached: !isBoss, soundOn: effectiveSound, reduced });
   const finger = useRef<DOMRect | null>(null);
   const movesRef = useRef<HTMLDivElement>(null);
+
+  const directorRef = useRef<AudioDirector | null>(null);
+  useEffect(() => {
+    directorRef.current = new AudioDirector();
+    return () => directorRef.current?.stop();
+  }, []);
 
   const view = room;
   const sim = room.sim;
