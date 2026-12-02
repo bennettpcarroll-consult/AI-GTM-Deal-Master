@@ -15,6 +15,7 @@ import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thi
 import { DealSheet } from './reveal/deal-sheet';
 import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
+import { RampSliderBeat } from './reveal/tactile-beats';
 import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
@@ -622,7 +623,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />
                 )}
 
-                {beat && !catching && (
+                {beat && !catching && beat.skillId === 'C4' ? (
+                  <RampSliderBeat beat={beat} onCommit={(index) => commit(index)} />
+                ) : beat && !catching && (
                   <div
                     ref={movesRef}
                     key={`${beat.id}-${room.attempts}`}
