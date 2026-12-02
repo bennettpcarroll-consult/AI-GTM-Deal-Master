@@ -29,13 +29,15 @@ export function TableStrip({
   active,
   state,
   spoken,
-  pulsedSpeaker
+  pulsedSpeaker,
+  preview = false
 }: {
   seats: TableSeat[];
   active?: string;
   state: RoomState;
   spoken: string[];
   pulsedSpeaker?: string | null;
+  preview?: boolean;
 }) {
   if (seats.length === 0) return null;
   const words = loadCurriculum().room.posture;
@@ -47,10 +49,10 @@ export function TableStrip({
         {seats.map((seat) => {
           const hasSpoken = spoken.some((role) => matchesSpeaker(seat, role));
           const mood: Posture = presencePosture(state, seat.key, hasSpoken);
-          const lit = Boolean(active && matchesSpeaker(seat, active));
-          const guarded = mood === 'guarded' || mood === 'checking_out' || mood === 'gone';
-          const pulsed = Boolean(pulsedSpeaker && mood === 'leaning_in' && matchesSpeaker(seat, pulsedSpeaker));
-          const portraitPosture = guarded ? 'guarded' : mood === 'leaning_in' ? 'leaning_in' : 'open';
+          const lit = !preview && Boolean(active && matchesSpeaker(seat, active));
+          const guarded = !preview && (mood === 'guarded' || mood === 'checking_out' || mood === 'gone');
+          const pulsed = !preview && Boolean(pulsedSpeaker && mood === 'leaning_in' && matchesSpeaker(seat, pulsedSpeaker));
+          const portraitPosture = guarded ? 'guarded' : mood === 'leaning_in' && !preview ? 'leaning_in' : 'open';
 
           const ring = guarded ? 'ring-2 ring-leak' : lit ? 'ring-2 ring-ink' : 'ring-1 ring-rule-strong';
           const postureTone = guarded
@@ -63,11 +65,13 @@ export function TableStrip({
             <li
               key={seat.key}
               data-seat-active={lit ? 'true' : undefined}
-              style={{ background: lit ? COLOR.warmPaper : COLOR.coolPaper }}
+              style={{ background: lit ? COLOR.warmPaper : preview ? COLOR.paper : COLOR.coolPaper }}
               className={`relative flex items-start gap-3 rounded-panel border px-3 py-3 transition-all duration-rise ease-out ${
                 lit
                   ? '-translate-y-0.5 border-ink opacity-100 shadow-sm'
-                  : 'border-hairline opacity-55'
+                  : preview
+                    ? 'border-hairline opacity-100'
+                    : 'border-hairline opacity-55'
               }`}
             >
               <RolePortrait

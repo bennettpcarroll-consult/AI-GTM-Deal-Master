@@ -274,11 +274,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     const firstRoom = trajectory.sessions.length === 0;
     const retry = !isBoss && trajectory.sessions.some((session) => session.tier === tier && session.drillId === (drill?.id ?? null) && !session.passed);
     const rules = isBoss ? 'No coaching. Zero red flags.' : `Every move stands. Win every signal, score ${rubric.core_gate_pass_min}%.`;
-    const newPeople = scene ? newFaces(scene, tier, drillIndex) : [];
-    const briefRoles = openerFirst(payload.personas.map((persona) => persona.role), setup.state.sim.turns[0]?.speakerRole);
-    const roomPeople: Array<{ name: string; role: string }> = scene
-      ? (newPeople.length > 0 ? newPeople : Object.values(scene.cast).slice(0, 4).map(({ name, role }) => ({ name, role })))
-      : briefRoles.map((role) => ({ name: role, role }));
     const intelBullets = situation
       .split(/(?<=[.;])\s+/)
       .map((s) => s.trim().replace(/[.;]+$/, ''))
@@ -289,8 +284,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       <FocusScreen
         layout="stage"
         top={
-          <div className="flex h-14 items-center justify-between gap-3 border-b border-hairline">
-            <div className="flex min-w-0 items-center gap-2">
+          <div className="flow-bar border-b border-hairline">
+            <div className="flow-bar-left">
               <Link href="/path" aria-label="Close" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
                 <X className="h-6 w-6" aria-hidden="true" />
               </Link>
@@ -298,64 +293,35 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 {kicker}
               </p>
             </div>
-            {stage && <span className="t-chip font-semibold text-slate">Deal · {stage}</span>}
+            <div className="flow-bar-center">
+              <ProgressBar value={0} max={progress.max} label="Drill progress" caption={`0 of ${progress.max}`} />
+            </div>
+            <div className="flow-bar-right">
+              <span className="t-chip font-semibold text-slate">Deal setup</span>
+            </div>
           </div>
         }
       >
-        <div className="mx-auto flex w-full max-w-stage flex-1 flex-col justify-center py-6">
-          <div className="overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
-            {/* Band 1: Title, setting, and WIN signals */}
-            <div className="flex flex-col gap-4 p-6 lg:p-8">
+        <div className="room-grid flex-1 py-6">
+          <div className="flex min-w-0 flex-col gap-5">
+            <TableStrip
+              seats={payload.personas.map((persona) => ({ key: persona.role, name: persona.role, role: persona.role }))}
+              state={setup.state}
+              spoken={[]}
+              preview
+            />
+
+            <div className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-6 shadow-sm">
               <div className="flex animate-rise flex-col gap-2">
+                <p className="t-label" style={{ color }}>Drill briefing</p>
                 <h1 className="t-title">{title}</h1>
                 <p className="t-lede text-charcoal">{scene ? scene.setting : isBoss ? rubric.boss_fight.learner_brief : drill?.prompt}</p>
               </div>
 
               {scene && <ArcBrief scene={scene} color={color} tint={tint} onFullCapstone={onFullCapstone} />}
 
-              {sim.targetSignals.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 pt-1" aria-label="Win these signals">
-                  <span className="t-label mr-1">Win</span>
-                  {sim.targetSignals.map((signal) => (
-                    <span key={signal} className="inline-flex items-center gap-1.5 rounded-full py-1 pl-2 pr-3 t-small font-semibold text-ink" style={{ background: tint }}>
-                      <span style={{ color }}>
-                        <SignalIcon signal={signal} className="h-4 w-4" />
-                      </span>
-                      {signalLabel(signal)}
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              {(setup.state.cold ?? []).length > 0 && (
-                <p className="flex items-center gap-2 t-small font-semibold text-leak-ink">
-                  <span className="h-2 w-2 rounded-full bg-leak" aria-hidden="true" />
-                  {listOf((setup.state.cold ?? []).map((role, index) => `${index === 0 ? 'The' : 'the'} ${role.split(',')[0]}`))} {(setup.state.cold ?? []).length === 1 ? 'walks' : 'walk'} in Guarded.
-                </p>
-              )}
-            </div>
-
-            {/* Band 2: 50/50 IN THE ROOM & ACCOUNT INTEL */}
-            <div className="grid grid-cols-1 border-t border-hairline lg:grid-cols-2 lg:divide-x lg:divide-hairline">
-              <section className="flex flex-col gap-3 p-6" aria-label="In the room">
-                <h2 className="t-label">In the room</h2>
-                <ul className="flex flex-col gap-3">
-                  {roomPeople.map((person) => (
-                    <li key={`${person.name}-${person.role}`} className="flex items-center gap-3">
-                      <RolePortrait assignment={assignmentForRole(person.role)} size="md" />
-                      <div className="min-w-0 flex-1">
-                        <p className="t-small font-semibold text-ink">{person.name}</p>
-                        {person.role && person.role !== person.name && (
-                          <p className="t-chip text-slate">{person.role}</p>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section className="flex flex-col gap-3 border-t border-hairline p-6 lg:border-t-0" aria-label="Account intel">
-                <h2 className="t-label">Account intel</h2>
+              <div className="border-t border-hairline pt-4">
+                <h2 className="t-label pb-2">Account intel</h2>
                 <ul className="flex flex-col gap-2">
                   {intelBullets.map((bullet) => (
                     <li key={bullet} className="flex items-start gap-2 t-small leading-relaxed text-charcoal">
@@ -365,15 +331,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   ))}
                 </ul>
                 {fieldSignal && (
-                  <div className="mt-2 border-t border-hairline pt-3">
+                  <div className="mt-3 border-t border-hairline pt-3">
                     <FieldSignalCard signal={fieldSignal} />
                   </div>
                 )}
-              </section>
+              </div>
             </div>
 
-            {/* Band 3: Integrated Footer */}
-            <div className="flex flex-col gap-3 border-t border-hairline bg-deep/60 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper px-6 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
               <p className="t-small text-slate">
                 {firstRoom || isBoss || retry ? rules : 'Press Enter to start'}
               </p>
@@ -382,6 +347,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               </button>
             </div>
           </div>
+
+          <DealSheet
+            signals={sim.targetSignals}
+            bindings={setup.state.sim.bindings}
+            turns={setup.state.sim.turns}
+            signalLabel={signalLabel}
+            stage={stage}
+            carryQuote={carry?.quote ?? null}
+            accent={{ ink: color, tint }}
+          />
         </div>
       </FocusScreen>
     );
