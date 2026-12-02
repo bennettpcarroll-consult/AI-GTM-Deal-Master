@@ -51,18 +51,23 @@ export default function RepsPage() {
   if (state.trajectories.every((candidate) => candidate.sessions.length === 0)) {
     return (
       <FocusScreen
+        layout="board"
         top={<span />}
         footer={
-          <Link href={nextHref(curriculum, state)} className="btn-lit">
-            Continue my path
-          </Link>
+          <div className="mx-auto flex w-full max-w-options sm:justify-end">
+            <Link href={nextHref(curriculum, state)} className="btn-lit sm:w-auto sm:px-10">
+              Continue my path
+            </Link>
+          </div>
         }
       >
-        <div className="flex flex-1 animate-rise flex-col items-center justify-center gap-4 text-center">
-          <span className="grid h-20 w-20 place-items-center rounded-full bg-deep text-slate" aria-hidden="true">
-            <Dumbbell className="h-9 w-9" />
-          </span>
-          <h1 className="t-title">Reps open after your first drill</h1>
+        <div className="mx-auto flex w-full max-w-options flex-1 flex-col py-6">
+          <div className="flex flex-1 animate-rise flex-col items-center justify-center gap-4 rounded-card bg-paper text-center lg:my-auto lg:flex-none lg:border lg:border-hairline lg:p-10 lg:shadow-sm">
+            <span className="grid h-20 w-20 place-items-center rounded-full bg-deep text-slate" aria-hidden="true">
+              <Dumbbell className="h-9 w-9" />
+            </span>
+            <h1 className="t-title">Reps open after your first drill</h1>
+          </div>
         </div>
       </FocusScreen>
     );
@@ -75,15 +80,16 @@ export default function RepsPage() {
     const tomorrow = trajectory ? (state.sharpen ?? []).filter((item) => item.trajectoryId === trajectory.id && item.due <= addDays(dayKey(), 1)).length : 0;
     return (
       <FocusScreen
+        layout="board"
         top={<span />}
         footer={
-          <div className="flex flex-col gap-2">
-            <Link href="/path" className="btn-lit">
+          <div className="mx-auto flex w-full max-w-options flex-col gap-2 sm:flex-row-reverse sm:justify-between">
+            <Link href="/path" className="btn-lit sm:w-auto sm:px-10">
               Back to my path
             </Link>
             <button
               type="button"
-              className="btn-quiet w-full"
+              className="btn-quiet w-full sm:w-auto"
               onClick={() => {
                 setResult(null);
                 setRound(round + 1);
@@ -94,19 +100,21 @@ export default function RepsPage() {
           </div>
         }
       >
-        <div className="flex flex-1 animate-rise flex-col items-center justify-center gap-4 text-center">
-          <span className="grid h-20 w-20 animate-pop place-items-center rounded-full bg-value-soft text-value-ink" aria-hidden="true">
-            <Flame className="h-10 w-10" fill="currentColor" />
-          </span>
-          <p className="t-label">Set complete</p>
-          <h1 className="t-display">
-            {result.correct}/{result.total}
-          </h1>
-          <p className="t-small">
-            Trust {result.trust}% · {engagement.streak}-day streak
-          </p>
-          {/* One line on tomorrow, so the set ends on a reason to come back (QA round 5, LU-13). */}
-          <p className="t-small font-semibold text-ink">{tomorrow > 0 ? `${nextDay}: ${tomorrow} ${tomorrow === 1 ? 'miss comes' : 'misses come'} back` : `${nextDay}: day ${engagement.streak + 1}`}</p>
+        <div className="mx-auto flex w-full max-w-options flex-1 flex-col py-6">
+          <div className="flex flex-1 animate-rise flex-col items-center justify-center gap-4 rounded-card bg-paper text-center lg:my-auto lg:flex-none lg:border lg:border-hairline lg:p-10 lg:shadow-sm">
+            <span className="grid h-20 w-20 animate-pop place-items-center rounded-full bg-value-soft text-value-ink" aria-hidden="true">
+              <Flame className="h-10 w-10" fill="currentColor" />
+            </span>
+            <p className="t-label">Set complete</p>
+            <h1 className="t-display">
+              {result.correct}/{result.total}
+            </h1>
+            <p className="t-small">
+              Trust {result.trust}% · {engagement.streak}-day streak
+            </p>
+            {/* One line on tomorrow, so the set ends on a reason to come back (QA round 5, LU-13). */}
+            <p className="t-small font-semibold text-ink">{tomorrow > 0 ? `${nextDay}: ${tomorrow} ${tomorrow === 1 ? 'miss comes' : 'misses come'} back` : `${nextDay}: day ${engagement.streak + 1}`}</p>
+          </div>
         </div>
       </FocusScreen>
     );

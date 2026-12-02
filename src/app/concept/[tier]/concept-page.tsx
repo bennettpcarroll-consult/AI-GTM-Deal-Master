@@ -80,43 +80,50 @@ export function ConceptPage() {
 
   return (
     <FocusScreen
-      top={<StepBar exitHref="/path" value={0} max={2} label="Concept progress" />}
+      layout="board"
+      top={<StepBar exitHref="/path" value={0} max={2} label="Concept progress" right={<span className="t-small text-slate">Pillar {rubric.pillar}</span>} />}
       footer={
-        <button type="button" className="btn-lit" onClick={() => setStep('check')}>
-          Check the idea <ArrowRight className="h-5 w-5" aria-hidden="true" />
-        </button>
+        <div className="mx-auto flex w-full max-w-options sm:justify-end">
+          <button type="button" className="btn-lit sm:w-auto sm:px-10" onClick={() => setStep('check')}>
+            Check the idea <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
       }
     >
-      <div className="flex animate-rise flex-col gap-3 pt-6">
-        <IconTile tint={tint} color={color} size="lg">
-          <Lightbulb className="h-8 w-8" strokeWidth={1.75} />
-        </IconTile>
-        <p className="t-label mt-1" style={{ color }}>
-          Pillar {rubric.pillar} · {pillar.stage}
-        </p>
-        <h1 className="t-title">{concept.title}</h1>
-        <p className="t-body text-charcoal">{concept.body}</p>
+      <div className="mx-auto flex w-full max-w-options flex-1 flex-col py-6">
+        <div className="flex flex-col gap-6 rounded-card bg-paper lg:my-auto lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
+          <div className="flex animate-rise flex-col gap-3">
+            <IconTile tint={tint} color={color} size="lg">
+              <Lightbulb className="h-8 w-8" strokeWidth={1.75} />
+            </IconTile>
+            <p className="t-label mt-1" style={{ color }}>
+              Pillar {rubric.pillar} · {pillar.stage}
+            </p>
+            <h1 className="t-title max-w-column">{concept.title}</h1>
+            <p className="t-body max-w-column text-charcoal">{concept.body}</p>
+          </div>
+          <section className="grid grid-cols-1 gap-4 lg:grid-cols-2" aria-label="Worked example">
+            <div className="rounded-panel bg-leak-soft p-5">
+              <p className="t-label flex items-center gap-1.5 text-leak-ink">
+                <X className="h-4 w-4" aria-hidden="true" /> Sounds fine, earns nothing
+              </p>
+              <p className="t-quote mt-2">“{concept.weak}”</p>
+            </div>
+            <div className="rounded-panel bg-profit-soft p-5">
+              <p className="t-label flex items-center gap-1.5 text-profit-ink">
+                <Check className="h-4 w-4" aria-hidden="true" /> Elite
+              </p>
+              <p className="t-quote mt-2">“{concept.strong}”</p>
+            </div>
+          </section>
+          {/* The account is introduced once, on the first pillar. Who is in the room shows on each drill brief, new faces only. */}
+          {tier === 1 && arc && (
+            <p className="border-t border-hairline pt-5 t-body text-charcoal">
+              <span className="font-semibold text-ink">{arc.account.name}.</span> {arc.account.summary}
+            </p>
+          )}
+        </div>
       </div>
-      <section className="mt-6 flex flex-col gap-3 pb-2" aria-label="Worked example">
-        <div className="rounded-panel bg-leak-soft p-4">
-          <p className="t-label flex items-center gap-1.5 text-leak-ink">
-            <X className="h-4 w-4" aria-hidden="true" /> Sounds fine, earns nothing
-          </p>
-          <p className="t-quote mt-1.5">“{concept.weak}”</p>
-        </div>
-        <div className="rounded-panel bg-profit-soft p-4">
-          <p className="t-label flex items-center gap-1.5 text-profit-ink">
-            <Check className="h-4 w-4" aria-hidden="true" /> Elite
-          </p>
-          <p className="t-quote mt-1.5">“{concept.strong}”</p>
-        </div>
-      </section>
-      {/* The account is introduced once, on the first pillar. Who is in the room shows on each drill brief, new faces only. */}
-      {tier === 1 && arc && (
-        <p className="mt-4 border-t border-rule pb-2 pt-5 t-body text-charcoal">
-          <span className="font-semibold text-ink">{arc.account.name}.</span> {arc.account.summary}
-        </p>
-      )}
     </FocusScreen>
   );
 }

@@ -107,7 +107,16 @@ async function readLayout(page) {
         }
         await page.getByRole('button', { name: /Start my path/ }).click();
         await page.waitForTimeout(600);
+        const pathView = await readLayout(page);
+        if (pathView.overflow > 1) problems.push(`${where} /path overflows by ${pathView.overflow}px`);
+        if (pathView.clipped.length) problems.push(`${where} /path clips: ${pathView.clipped.join(' | ')}`);
+        noteFrame(problems, log, where, '/path', width, pathView);
         await page.goto(`${base}/room/1/drill-1/`);
+        await page.waitForTimeout(400);
+        const briefView = await readLayout(page);
+        if (briefView.overflow > 1) problems.push(`${where} brief overflows by ${briefView.overflow}px`);
+        if (briefView.clipped.length) problems.push(`${where} brief clips: ${briefView.clipped.join(' | ')}`);
+        noteFrame(problems, log, where, 'brief', width, briefView);
         await page.getByRole('button', { name: 'Enter the room' }).click();
         let sawReady = false;
         let oneLine = 0;

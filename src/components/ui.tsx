@@ -69,22 +69,22 @@ export function StepBar({
   right?: ReactNode;
 }) {
   return (
-    <div className="flex h-11 items-center gap-3">
+    <div className="flex h-14 items-center gap-3 border-b border-hairline">
       {onBack ? (
-        <button type="button" onClick={onBack} aria-label="Back" className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
+        <button type="button" onClick={onBack} aria-label="Back" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
           <ChevronLeft className="h-6 w-6" aria-hidden="true" />
         </button>
       ) : exitHref ? (
-        <Link href={exitHref} aria-label="Close" className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
+        <Link href={exitHref} aria-label="Close" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
           <X className="h-6 w-6" aria-hidden="true" />
         </Link>
       ) : (
-        <span className="w-2" />
+        <span className="w-2 shrink-0" />
       )}
-      <div className="flex w-full min-w-16 max-w-progress flex-1">
+      <div className="mx-auto flex w-full min-w-16 max-w-progress flex-1">
         <ProgressBar value={value} max={max} label={label} />
       </div>
-      {right}
+      {right ? <div className="ml-auto flex shrink-0 items-center">{right}</div> : <span className="w-11 shrink-0" aria-hidden="true" />}
     </div>
   );
 }

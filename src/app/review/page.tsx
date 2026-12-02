@@ -25,10 +25,20 @@ export default function ReviewPage() {
   if (!state) return <Loading />;
   if (!trajectory || bossesPassed(trajectory) < 4) {
     return (
-      <FocusScreen top={<span />} footer={<Link href="/path" className="btn-lit">Back to my path</Link>}>
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-          <h1 className="t-title">Final review is locked</h1>
-          <p className="t-lede">Finish all four pillars.</p>
+      <FocusScreen
+        layout="board"
+        top={<span />}
+        footer={
+          <div className="mx-auto flex w-full max-w-options sm:justify-end">
+            <Link href="/path" className="btn-lit sm:w-auto sm:px-10">Back to my path</Link>
+          </div>
+        }
+      >
+        <div className="mx-auto flex w-full max-w-options flex-1 flex-col py-6">
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-card bg-paper text-center lg:my-auto lg:flex-none lg:border lg:border-hairline lg:p-10 lg:shadow-sm">
+            <h1 className="t-title">Final review is locked</h1>
+            <p className="t-lede">Finish all four pillars.</p>
+          </div>
         </div>
       </FocusScreen>
     );
@@ -37,16 +47,17 @@ export default function ReviewPage() {
   if (result) {
     return (
       <FocusScreen
+        layout="board"
         top={<span />}
         footer={
-          <div className="flex flex-col gap-2">
-            <Link href="/path" className="btn-lit">
+          <div className="mx-auto flex w-full max-w-options flex-col gap-2 sm:flex-row-reverse sm:justify-between">
+            <Link href="/path" className="btn-lit sm:w-auto sm:px-10">
               {result.passed ? 'See your certificate' : 'Back to my path'}
             </Link>
-            {!result.passed && (
+            {!result.passed ? (
               <button
                 type="button"
-                className="btn-quiet w-full"
+                className="btn-quiet w-full sm:w-auto"
                 onClick={() => {
                   setResult(null);
                   setAttempt(attempt + 1);
@@ -54,19 +65,23 @@ export default function ReviewPage() {
               >
                 Try the review again
               </button>
+            ) : (
+              <span />
             )}
           </div>
         }
       >
-        <div className="flex flex-1 animate-rise flex-col items-center justify-center gap-3 text-center">
-          <span className="grid h-20 w-20 animate-pop place-items-center rounded-full bg-profit-soft text-profit-ink" aria-hidden="true">
-            {result.passed ? <Award className="h-10 w-10" /> : <GraduationCap className="h-10 w-10" />}
-          </span>
-          <p className="t-label">Final review</p>
-          <h1 className="t-display">
-            {result.correct} of {result.total}
-          </h1>
-          <p className="t-lede">{result.passed ? 'Course complete. Certificate unlocked.' : `${Math.ceil(result.total * FINAL_REVIEW_PASS)} to pass. Misses return in reps.`}</p>
+        <div className="mx-auto flex w-full max-w-options flex-1 flex-col py-6">
+          <div className="flex flex-1 animate-rise flex-col items-center justify-center gap-3 rounded-card bg-paper text-center lg:my-auto lg:flex-none lg:border lg:border-hairline lg:p-10 lg:shadow-sm">
+            <span className="grid h-20 w-20 animate-pop place-items-center rounded-full bg-profit-soft text-profit-ink" aria-hidden="true">
+              {result.passed ? <Award className="h-10 w-10" /> : <GraduationCap className="h-10 w-10" />}
+            </span>
+            <p className="t-label">Final review</p>
+            <h1 className="t-display">
+              {result.correct} of {result.total}
+            </h1>
+            <p className="t-lede">{result.passed ? 'Course complete. Certificate unlocked.' : `${Math.ceil(result.total * FINAL_REVIEW_PASS)} to pass. Misses return in reps.`}</p>
+          </div>
         </div>
       </FocusScreen>
     );

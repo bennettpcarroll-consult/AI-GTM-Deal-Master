@@ -85,6 +85,7 @@ Every CI run feeds the next change:
 
 ## Lessons from CI
 
+- 2026-12-01 (UI system overhaul, U1–U3): piecemeal per-screen layouts caused jarring desktop jumps (1440 landing → 560 letterboxed `/path` and brief → unframed 1440 room with exposed margins, a half-width header, vanishing turns, and cryptic `1 CU` Minutes). Every desktop route (`AppShell` hubs, `/start`, modules, Brief → Live Deal Room → Debrief) now shares one `1440px` `bg-deep` canvas with framed `bg-paper` panels, edge-aligned top bars, a `240px` desktop sidebar (`lg+`), continuous `ConversationHistory` above `StageLine`, and a Turn-1-populated `DealSheet` rail (`At the table` + live `Signals to win`). `layout.test.ts`, `stage.test.ts`, and `viewport-check.cjs` (`/start`, `/path`, `brief`, `room`) gate this permanently.
 - 2026-12-01 (QA round 4, engagement): accuracy is not engagement. The best move shared the most words with the buyer's last line 67% of the time, so a drill could pass at 100% unread; 3 taps per decision and a posture word that ignored a third of traps made the play feel like clicking. Measure tells and dead taps on the engine before building, and gate them (`engagement.test.ts`). A reviewer without site access only restates the brief: send recorded play.
 - 2026-12-01 (QA round 5): the round 4 echo fix created the next tell (every echo opened "So / Got it / Right / Understood"; a bot skipping them passed 63% of drills). Gate on cheat bots that hunt any surface pattern (`tests/rubric/tell-bots.ts`), not on the rate of the tell just fixed.
 

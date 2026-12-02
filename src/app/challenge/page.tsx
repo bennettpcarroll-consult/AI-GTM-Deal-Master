@@ -33,22 +33,27 @@ export default function ChallengePage() {
   };
   return (
     <FocusScreen
+      layout="board"
       top={<span />}
       footer={
-        <button type="button" className="btn-lit" onClick={accept}>
-          Take the challenge
-        </button>
+        <div className="mx-auto flex w-full max-w-options sm:justify-end">
+          <button type="button" className="btn-lit sm:w-auto sm:px-10" onClick={accept}>
+            Take the challenge
+          </button>
+        </div>
       }
     >
-      <div className="flex flex-1 animate-rise flex-col items-center justify-center gap-4 text-center">
-        <span className="grid h-20 w-20 place-items-center rounded-full bg-deep text-ink" aria-hidden="true">
-          <Swords className="h-9 w-9" />
-        </span>
-        <p className="t-label">A colleague sent you a deal</p>
-        <h1 className="t-title">{deal}</h1>
-        <p className="t-body text-charcoal">
-          Pillar 0{challenge.tier}, drill 1. {challenge.firstTime !== undefined ? `They passed ${challenge.firstTime} of 3 drills first time.` : 'Pass it first time.'}
-        </p>
+      <div className="mx-auto flex w-full max-w-options flex-1 flex-col py-6">
+        <div className="flex flex-1 animate-rise flex-col items-center justify-center gap-4 rounded-card bg-paper text-center lg:my-auto lg:flex-none lg:border lg:border-hairline lg:p-10 lg:shadow-sm">
+          <span className="grid h-20 w-20 place-items-center rounded-full bg-deep text-ink" aria-hidden="true">
+            <Swords className="h-9 w-9" />
+          </span>
+          <p className="t-label">A colleague sent you a deal</p>
+          <h1 className="t-title">{deal}</h1>
+          <p className="t-body text-charcoal">
+            Pillar 0{challenge.tier}, drill 1. {challenge.firstTime !== undefined ? `They passed ${challenge.firstTime} of 3 drills first time.` : 'Pass it first time.'}
+          </p>
+        </div>
       </div>
     </FocusScreen>
   );

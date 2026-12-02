@@ -112,6 +112,7 @@ export function QuestionFlow({
 
   return (
     <FocusScreen
+      layout="board"
       top={
         <StepBar
           exitHref={exitHref}
@@ -119,91 +120,106 @@ export function QuestionFlow({
           value={bar.value}
           max={bar.max}
           label={progressLabel}
+          right={
+            stepLabel ? (
+              <span className="t-small text-slate tabular-nums">
+                {index + 1}/{questions.length}
+              </span>
+            ) : undefined
+          }
         />
       }
       footer={
-        checked ? (
-          <div
-            className={`-mx-5 animate-rise rounded-t-card px-5 pb-2 pt-5 ${correct ? 'bg-profit-soft' : 'bg-leak-soft'}`}
-            role="status"
-          >
-            <div className="mb-3 flex items-center gap-3">
-              <span className={`grid h-9 w-9 place-items-center rounded-full text-white ${correct ? 'bg-profit-ink' : 'bg-leak-ink'}`}>
-                {correct ? <Check className="h-5 w-5" aria-hidden="true" /> : <X className="h-5 w-5" aria-hidden="true" />}
-              </span>
-              <p className={`t-heading ${correct ? 'text-profit-ink' : 'text-leak-ink'}`}>{correct ? (isMove ? 'Strong move.' : 'Correct.') : 'Not quite.'}</p>
-              {!correct && picked !== null && (question.trustCost?.[picked] ?? 0) > 0 && (
-                <span className="ml-auto rounded-full bg-paper px-3 py-1 t-small font-bold tabular-nums text-leak-ink">Trust −{question.trustCost![picked]}</span>
+        <div className="mx-auto w-full max-w-options">
+          {checked ? (
+            <div
+              className={`animate-rise rounded-t-card border border-hairline px-5 pb-3 pt-5 shadow-float lg:rounded-panel ${correct ? 'bg-profit-soft' : 'bg-leak-soft'}`}
+              role="status"
+            >
+              <div className="mb-3 flex items-center gap-3">
+                <span className={`grid h-9 w-9 place-items-center rounded-full text-white ${correct ? 'bg-profit-ink' : 'bg-leak-ink'}`}>
+                  {correct ? <Check className="h-5 w-5" aria-hidden="true" /> : <X className="h-5 w-5" aria-hidden="true" />}
+                </span>
+                <p className={`t-heading ${correct ? 'text-profit-ink' : 'text-leak-ink'}`}>{correct ? (isMove ? 'Strong move.' : 'Correct.') : 'Not quite.'}</p>
+                {!correct && picked !== null && (question.trustCost?.[picked] ?? 0) > 0 && (
+                  <span className="ml-auto rounded-full bg-paper px-3 py-1 t-small font-bold tabular-nums text-leak-ink">Trust −{question.trustCost![picked]}</span>
+                )}
+              </div>
+              {!correct && (
+                <p className="t-body mb-2">
+                  <span className="font-bold">{isMove ? 'Strongest reply:' : 'Answer:'}</span> {question.options[question.answer]}
+                </p>
+              )}
+              {explanation ? <p className="t-body mb-4 text-charcoal">{explanation}</p> : <div className="mb-2" />}
+              <div className="sm:flex sm:justify-end">
+                <button type="button" onClick={next} className={`${correct ? 'btn-profit' : 'btn-leak'} sm:w-auto sm:px-10`} autoFocus>
+                  Continue
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-col items-center gap-2 sm:flex-row-reverse sm:justify-between">
+              <button type="button" onClick={check} disabled={picked === null} className="btn-lit sm:w-auto sm:px-10">
+                Check
+              </button>
+              {skip ? (
+                <button type="button" onClick={skip.onSkip} className="t-body min-h-tap font-semibold text-slate underline-offset-2 hover:text-ink hover:underline">
+                  {skip.label}
+                </button>
+              ) : (
+                <span />
               )}
             </div>
-            {!correct && (
-              <p className="t-body mb-2">
-                <span className="font-bold">{isMove ? 'Strongest reply:' : 'Answer:'}</span> {question.options[question.answer]}
-              </p>
-            )}
-            {explanation ? <p className="t-body mb-4 text-charcoal">{explanation}</p> : <div className="mb-2" />}
-            <button type="button" onClick={next} className={correct ? 'btn-profit' : 'btn-leak'} autoFocus>
-              Continue
-            </button>
-          </div>
-        ) : (
-          <div className="flex flex-col items-center gap-2">
-            <button type="button" onClick={check} disabled={picked === null} className="btn-lit w-full">
-              Check
-            </button>
-            {skip && (
-              <button type="button" onClick={skip.onSkip} className="t-body min-h-tap font-semibold text-slate underline-offset-2 hover:text-ink hover:underline">
-                {skip.label}
-              </button>
-            )}
-          </div>
-        )
+          )}
+        </div>
       }
     >
-      <div key={question.id} className="flex animate-rise flex-col gap-5 pt-8">
-        <div className="flex flex-col gap-1">
-          {stepLabel && (
-            <p className="t-label">
-              {stepLabel} · {index + 1} of {questions.length}
-            </p>
+      <div className="mx-auto flex w-full max-w-options flex-1 flex-col py-6">
+        <div key={question.id} className="flex animate-rise flex-col gap-5 rounded-card bg-paper lg:my-auto lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
+          <div className="flex flex-col gap-1">
+            {stepLabel && (
+              <p className="t-label">
+                {stepLabel} · {index + 1} of {questions.length}
+              </p>
+            )}
+            <p className={stepLabel ? 't-label text-ink' : 't-label'}>{question.kicker}</p>
+          </div>
+          {question.speaker ? (
+            <div className="flex flex-col gap-3">
+              <p className="t-small font-semibold text-charcoal">{question.speaker}</p>
+              <blockquote className="t-quote rounded-bubble rounded-tl-xs bg-deep px-5 py-4">{question.prompt}</blockquote>
+              {/* The choices make the ask obvious, so a generic "what is your reply" line never repeats on every card. */}
+              {question.ask && <p className="t-item">{question.ask}</p>}
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2">
+              <h1 className="t-title">{question.prompt}</h1>
+              {question.ask && <p className="t-item">{question.ask}</p>}
+            </div>
           )}
-          <p className={stepLabel ? 't-label text-ink' : 't-label'}>{question.kicker}</p>
-        </div>
-        {question.speaker ? (
-          <div className="flex flex-col gap-3">
-            <p className="t-small font-semibold text-charcoal">{question.speaker}</p>
-            <blockquote className="t-quote rounded-bubble rounded-tl-xs bg-deep px-5 py-4">{question.prompt}</blockquote>
-            {/* The choices make the ask obvious, so a generic "what is your reply" line never repeats on every card. */}
-            {question.ask && <p className="t-item">{question.ask}</p>}
+          <div className="flex flex-col gap-3" role="group" aria-label="Replies">
+            {question.options.map((option, optionIndex) => {
+              let stateAttr: string | undefined;
+              if (checked && optionIndex === question.answer) stateAttr = 'right';
+              else if (checked && optionIndex === picked) stateAttr = 'wrong';
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  className="choice"
+                  aria-pressed={picked === optionIndex}
+                  data-state={stateAttr}
+                  disabled={checked}
+                  onClick={() => setPicked(optionIndex)}
+                >
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
+                    {optionIndex + 1}
+                  </span>
+                  <span className="t-body">{option}</span>
+                </button>
+              );
+            })}
           </div>
-        ) : (
-          <div className="flex flex-col gap-2">
-            <h1 className="t-title">{question.prompt}</h1>
-            {question.ask && <p className="t-item">{question.ask}</p>}
-          </div>
-        )}
-        <div className="flex flex-col gap-3" role="group" aria-label="Replies">
-          {question.options.map((option, optionIndex) => {
-            let stateAttr: string | undefined;
-            if (checked && optionIndex === question.answer) stateAttr = 'right';
-            else if (checked && optionIndex === picked) stateAttr = 'wrong';
-            return (
-              <button
-                key={option}
-                type="button"
-                className="choice"
-                aria-pressed={picked === optionIndex}
-                data-state={stateAttr}
-                disabled={checked}
-                onClick={() => setPicked(optionIndex)}
-              >
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
-                  {optionIndex + 1}
-                </span>
-                <span className="t-body">{option}</span>
-              </button>
-            );
-          })}
         </div>
       </div>
     </FocusScreen>

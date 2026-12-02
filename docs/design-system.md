@@ -14,10 +14,11 @@ A frame is how wide the screen may be. A measure is how wide the text stays. The
 | Reading measure | `max-w-column` 560 | Running text, and the whole screen below `lg`. A narrow block inside a wide frame carries `data-measure`. |
 | Stage | `max-w-stage` 736 (`46rem`) | The spotlight pull-quote. |
 | Options | `max-w-options` 896 (`56rem`) | The move cards. |
-| Rail | `max-w-rail` 288 (`18rem`) | The Minutes record. |
-| Nav | `max-w-nav` 240 (`15rem`) | The hub sidebar (wave 3). |
+| Rail | `max-w-rail` 288 (`18rem`) | Compact secondary rail token. |
+| Sheet | `max-w-sheet` 352 (`22rem`) | The Deal Sheet right rail (At the table + Signals to win + Carried in) beside the conversation table on `xl+`. |
+| Nav | `max-w-nav` 240 (`15rem`) | The desktop hub sidebar (`AppShell` `.hub-grid` from `lg` up; mobile bottom tab bar stays `< lg`). |
 
-`SCREENS` in `src/lib/tokens.ts` pins the breakpoints the tests read: `sm` 640, `lg` 1024, `xl` 1280, `wide` 1440. Phone is the base. Desktop is the phone layout plus columns, never a second product. Screens that have not adopted a layout (`data-layout="column"`) stay a centred 560 inside the frame, so a rollout does not stretch them.
+`SCREENS` in `src/lib/tokens.ts` pins the breakpoints the tests read: `sm` 640, `lg` 1024, `xl` 1280, `wide` 1440. Phone is the base. Desktop is the phone layout plus columns, never a second product. On desktop (`lg+`), every app workspace (`AppShell` hubs and `FocusScreen` `board`/`stage` flows) sits on a subtle `bg-deep` (`#F4F5F7`) outer canvas framing hairline-bordered `bg-paper` (`#FFFFFF`) panels so margins are intentional and zero screens drop into a 560px desktop letterbox.
 
 The page is not locked to the viewport height. `min-h-dvh` lets a screen fill the window; content still reflows at 200% zoom and with long lines (WCAG 1.4.10). Nothing uses `h-dvh` to pin the options on screen.
 
