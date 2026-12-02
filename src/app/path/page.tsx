@@ -2,17 +2,21 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Award, Check, ChevronDown, Lock } from 'lucide-react';
+import { Award, Check, ChevronDown, ChevronRight, Lock } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
+import { CompanyLogo } from '@/components/company-logo';
 import { Glyph } from '@/components/glyph';
 import { play } from '@/components/sound';
 import { PillarIcon } from '@/components/pillar-icon';
+import { RolePortrait } from '@/components/reveal/role-portrait';
 import { SeatStrip } from '@/components/seat-strip';
 import { Loading } from '@/components/ui';
 import { categoryStyle } from '@/lib/brand';
+import { loadCompetition, seatById } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
 import { pathFor, progressBeat, type PathNode, type PillarPath, type ProgressBeat } from '@/lib/path';
+import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
 import { setReviewer, tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
@@ -214,21 +218,61 @@ export default function PathPage() {
 
         <aside aria-label="Deal context" className="hidden xl:sticky xl:top-6 xl:flex xl:flex-col xl:gap-4">
           <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />
-          <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-4 shadow-sm" aria-label="Account overview">
-            <p className="t-label">Active account</p>
-            <div className="flex flex-col gap-1">
-              <p className="t-item text-ink">{vertical.display_name}</p>
-              <p className="inline-flex items-center gap-1.5 t-small font-semibold" style={{ color: catStyle.ink }}>
-                <span className="h-2 w-2 rounded-full" style={{ background: catStyle.band }} aria-hidden="true" />
+          <section className="overflow-hidden rounded-card border border-hairline bg-paper divide-y divide-hairline shadow-sm" aria-label="Account overview">
+            <div className="p-5">
+              <p className="t-label">Active account</p>
+              <p className="mt-1 t-item text-ink">{vertical.display_name}</p>
+              <span
+                className="mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 t-chip font-semibold"
+                style={{ background: catStyle.tint, color: catStyle.ink }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: catStyle.band }} aria-hidden="true" />
                 {cluster.display_name}
-              </p>
+              </span>
             </div>
+
             {scenario?.deal?.veto_holder?.role && (
-              <div className="border-t border-hairline pt-3">
-                <p className="t-label">Holds the veto</p>
-                <p className="mt-1 t-small font-semibold text-charcoal">{scenario.deal.veto_holder.role}</p>
+              <div className="px-5 py-4">
+                <p className="mb-2 t-label">Holds the veto</p>
+                <div className="flex items-center gap-3">
+                  <RolePortrait assignment={assignmentForRole(scenario.deal.veto_holder.role)} size="md" />
+                  <div className="min-w-0">
+                    <p className="t-small font-semibold text-ink">
+                      {firstNameForRole('default', scenario.deal.veto_holder.role)}
+                    </p>
+                    <p className="t-chip text-slate">{scenario.deal.veto_holder.role}</p>
+                  </div>
+                </div>
               </div>
             )}
+
+            {(() => {
+              const comp = loadCompetition();
+              const seat = trajectory.seatId ? seatById(comp, trajectory.clusterId, trajectory.seatId) : undefined;
+              const rivalId = seat
+                ? (curriculum.seatDeals[`${trajectory.clusterId}__${trajectory.verticalId}__${seat.id}`]?.rival ?? seat.rival)
+                : undefined;
+              const rival = rivalId ? comp.layers[trajectory.clusterId]?.find((p) => p.id === rivalId) : undefined;
+              if (!rival) return null;
+              return (
+                <Link
+                  href="/competition"
+                  className="flex items-center justify-between gap-2 bg-deep/50 px-5 py-3 transition hover:bg-deep"
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <CompanyLogo id={rival.id} name={rival.name} />
+                    <span className="truncate t-small font-semibold text-ink">{rival.name}</span>
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-leak-soft px-2 py-0.5 t-chip font-semibold text-leak-ink">
+                      <span className="h-1.5 w-1.5 rounded-full bg-leak" aria-hidden="true" />
+                      In deal
+                    </span>
+                    <ChevronRight className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            })()}
           </section>
         </aside>
       </div>
