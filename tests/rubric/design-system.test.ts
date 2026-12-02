@@ -164,4 +164,19 @@ describe('design system: colour', () => {
     const ui = components.find(({ path }) => path.endsWith('components/ui.tsx'))!.text;
     expect(ui).not.toMatch(/#c77dff|people-soft|people-ink/i);
   });
+
+  it('keeps onboarding neutral and leaves layer colours on Competition and the market lesson', () => {
+    const start = components.find(({ path }) => path.endsWith('app/start/page.tsx'))!.text;
+    const logo = components.find(({ path }) => path.endsWith('components/company-logo.tsx'))!.text;
+    expect(start).not.toMatch(/LAYER_STYLE/);
+    expect(start).toContain('tint={BRAND.deep}');
+    expect(start).toContain('color={BRAND.ink}');
+    expect(start).toContain('bg-deep');
+    expect(logo).not.toMatch(/LAYER_STYLE|IconTile|background:/);
+    expect(logo).toContain('bg-deep');
+    expect(components.find(({ path }) => path.endsWith('app/competition/page.tsx'))!.text).toMatch(/LAYER_STYLE/);
+    expect(components.find(({ path }) => path.endsWith('components/market-lesson.tsx'))!.text).toMatch(/LAYER_STYLE/);
+    expect(components.find(({ path }) => path.endsWith('app/concept/[tier]/concept-page.tsx'))!.text).toMatch(/PILLAR_TINT/);
+    expect(components.find(({ path }) => path.endsWith('app/recap/[tier]/recap-page.tsx'))!.text).toMatch(/PILLAR_TINT/);
+  });
 });

@@ -25,8 +25,8 @@ describe('onboarding choice board', () => {
     expect(css).toContain('grid-column: 1 / -1');
   });
 
-  it('keeps the company mark props the logo story owns', () => {
-    expect(start).toContain('<CompanyLogo');
-    expect(start).toContain('tint={layer.tint}');
+  it('keeps the neutral company mark the logo story owns', () => {
+    expect(start).toContain('<CompanyLogo id={player.id} name={player.name} />');
+    expect(start).not.toContain('LAYER_STYLE');
   });
 });

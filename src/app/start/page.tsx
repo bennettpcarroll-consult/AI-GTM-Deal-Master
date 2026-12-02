@@ -6,7 +6,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { CompanyLogo } from '@/components/company-logo';
 import { Glyph, IconTile } from '@/components/glyph';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
-import { LAYER_STYLE } from '@/lib/brand';
+import { BRAND } from '@/lib/brand';
 import { companiesLine, loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
 import { loadCurriculum, scenarioFor, sharedDealName } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
@@ -42,7 +42,6 @@ export default function StartPage() {
   const rival = clusterId ? playerById(competition, clusterId, rivalId) : undefined;
   // Industries where the company's own deal is written: objections, lines and traps all theirs.
   const tailored = (id: VerticalId) => Boolean(clusterId && seatId && curriculum.seatDeals[`${clusterId}__${id}__${seatId}`]);
-  const layer = clusterId ? (LAYER_STYLE[curriculum.clusters[clusterId].stack_order] ?? LAYER_STYLE[1]!) : LAYER_STYLE[1]!;
   const cluster = clusterId ? curriculum.clusters[clusterId] : null;
   const crumb =
     step === 'seat' && cluster
@@ -104,10 +103,8 @@ export default function StartPage() {
       </div>
 
       {step === 'vertical' && seat && (
-        <div className="card mt-5 flex animate-rise flex-col gap-2 p-4 xl:flex-row xl:flex-wrap xl:items-baseline xl:gap-x-8" style={{ background: layer.tint }} aria-label="Your seat">
-          <span className="t-label" style={{ color: layer.ink }}>
-            Your seat · {seat.name}
-          </span>
+        <div className="card mt-5 flex animate-rise flex-col gap-2 bg-deep p-4 xl:flex-row xl:flex-wrap xl:items-baseline xl:gap-x-8" aria-label="Your seat">
+          <span className="t-label text-ink">Your seat · {seat.name}</span>
           <p className="t-item">{seat.value}</p>
           {rival && <span className="t-small">Main rival: {rival.name}</span>}
           {/* QA 2026-11-30 (A-003, B-021): an industry not yet written for this company plays the layer's shared deal, and says so. */}
@@ -119,12 +116,11 @@ export default function StartPage() {
         <div className="choice-board mt-6" role="group" aria-label="AI categories" data-count={CLUSTER_IDS.length}>
           {CLUSTER_IDS.map((id) => {
             const item = curriculum.clusters[id];
-            const style = LAYER_STYLE[item.stack_order] ?? LAYER_STYLE[1]!;
             const pressed = clusterId === id;
             return (
               <div key={id} className="flex flex-col gap-2">
                 <button type="button" className="choice" aria-pressed={pressed} onClick={() => pickCluster(id)}>
-                  <IconTile tint={style.tint} color={style.ink}>
+                  <IconTile tint={BRAND.deep} color={BRAND.ink}>
                     <Glyph name={item.glyph} className="h-6 w-6" />
                   </IconTile>
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -143,7 +139,7 @@ export default function StartPage() {
             const pressed = seatId === player.id;
             return (
               <button key={player.id} type="button" className="choice" aria-pressed={pressed} onClick={() => pickSeat(player.id)}>
-                <CompanyLogo id={player.id} name={player.name} tint={layer.tint} color={layer.ink} />
+                <CompanyLogo id={player.id} name={player.name} />
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="t-item">{player.name}</span>
                   <span className="t-small">{player.tagline}</span>
@@ -161,8 +157,7 @@ export default function StartPage() {
             return (
               <div key={id} className="flex flex-col gap-2">
                 <button type="button" className="choice" aria-pressed={pressed} onClick={() => setVerticalId(id)}>
-                  {/* Step 2 carries the colour of the market picked on step 1, so the pair reads as one deal. */}
-                  <IconTile tint={layer.tint} color={layer.ink}>
+                  <IconTile tint={BRAND.deep} color={BRAND.ink}>
                     <Glyph name={item.glyph} className="h-6 w-6" />
                   </IconTile>
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">

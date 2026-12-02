@@ -84,31 +84,43 @@ describe('company logos', () => {
     expect(publicAsset('/logos/png/anthropic-128.png', '/AI-GTM-Deal-Master/')).toBe('/AI-GTM-Deal-Master/logos/png/anthropic-128.png');
   });
 
-  it('falls back to the company initial when a logo is missing', () => {
+  it('falls back to a neutral tile when a logo is missing', () => {
     expect(logoFor('not_a_company')).toBeUndefined();
     expect(companyInitial('Microsoft Azure')).toBe('M');
     expect(companyInitial('NVIDIA')).toBe('N');
-    const fallback = renderToStaticMarkup(createElement(CompanyMark, { name: 'Zoom', tint: COLOR.paper, color: COLOR.ink }));
+    const fallback = renderToStaticMarkup(createElement(CompanyMark, { name: 'Zoom' }));
     expect(fallback).toContain('>Z<');
     expect(fallback).not.toContain('<img');
-    const mark = renderToStaticMarkup(createElement(CompanyMark, { name: 'OpenAI', src: '/logos/svg/openai.svg', tint: COLOR.paper, color: COLOR.ink }));
+    expect(fallback).toContain('bg-deep');
+    expect(fallback).toContain('text-ink');
+    expect(fallback).not.toMatch(/background:/);
+    const mark = renderToStaticMarkup(createElement(CompanyMark, { name: 'OpenAI', src: '/logos/svg/openai.svg' }));
     expect(mark).toContain('alt="OpenAI"');
     expect(mark).toContain('src="/logos/svg/openai.svg"');
     expect(mark).toContain('object-contain');
     expect(mark).toContain('h-12 w-12');
     expect(mark).not.toContain('>O<');
+    expect(mark).not.toMatch(/background:/);
+    expect(mark).not.toContain('rounded-');
   });
 
-  it('renders a logo with the company name as alt text for every mapped seat', () => {
-    const html = renderToStaticMarkup(createElement(CompanyLogo, { id: 'openai', name: 'OpenAI', tint: LAYER_STYLE[2]!.tint, color: LAYER_STYLE[2]!.ink }));
+  it('renders the mark with no background style', () => {
+    const html = renderToStaticMarkup(createElement(CompanyLogo, { id: 'openai', name: 'OpenAI' }));
     expect(html).toContain('alt="OpenAI"');
     expect(html).toContain('src="/logos/svg/openai.svg"');
     expect(html).toContain('object-contain');
-    const png = renderToStaticMarkup(createElement(CompanyLogo, { id: 'anthropic', name: 'Anthropic', tint: COLOR.paper, color: COLOR.ink }));
+    expect(html).toContain('width="48"');
+    expect(html).toContain('height="48"');
+    expect(html).not.toMatch(/background:/);
+    expect(html).not.toContain('bg-');
+    const png = renderToStaticMarkup(createElement(CompanyLogo, { id: 'anthropic', name: 'Anthropic' }));
     expect(png).toContain('alt="Anthropic"');
     expect(png).toContain('src="/logos/png/anthropic-128.png"');
-    const missing = renderToStaticMarkup(createElement(CompanyLogo, { id: 'not_a_company', name: 'Zoom', tint: COLOR.paper, color: COLOR.ink }));
+    expect(png).not.toMatch(/background:/);
+    const missing = renderToStaticMarkup(createElement(CompanyLogo, { id: 'not_a_company', name: 'Zoom' }));
     expect(missing).toContain('>Z<');
+    expect(missing).toContain('bg-deep');
+    expect(missing).toContain('text-ink');
     expect(missing).not.toContain('<img');
   });
 
@@ -117,6 +129,10 @@ describe('company logos', () => {
     const start = read('src/app/start/page.tsx');
     expect(start).toContain('<CompanyLogo');
     expect(start).not.toContain('player.name.slice(0, 1)');
+    expect(start).not.toContain('LAYER_STYLE');
+    expect(start).toContain('tint={BRAND.deep}');
+    expect(start).toContain('color={BRAND.ink}');
+    expect(start).toContain('bg-deep');
     expect(start).toContain('Who do you sell for?');
   });
 });
