@@ -7,10 +7,11 @@ import { presencePosture } from '@/lib/presence';
 import type { RoomState } from '@/lib/deal-room';
 
 function initials(label: string): string {
-  const parts = label.split(/[\s,]+/).filter((word) => word && !/^(of|the|and)$/i.test(word));
+  const parts = label.split(/[\s,]+/).filter((word) => word && !/^(of|the|and)$/i.test(word) && /[A-Za-z]/.test(word));
+  const letter = (word: string) => word.match(/[A-Za-z]/)?.[0] ?? '';
   if (parts.length === 0) return '';
-  if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();
-  return `${parts[0]![0] ?? ''}${parts[parts.length - 1]![0] ?? ''}`.toUpperCase();
+  if (parts.length === 1) return parts[0]!.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase();
+  return `${letter(parts[0]!)}${letter(parts[parts.length - 1]!)}`.toUpperCase();
 }
 
 const RING: Record<Posture, string> = {
@@ -43,13 +44,13 @@ export function Presences({
   const words = loadCurriculum().room.posture;
   const litKey = youLit ? null : active;
   return (
-    <ul className="seat-row mt-2 max-w-full overflow-x-auto pb-1" aria-label="At the table">
+    <ul className="seat-row max-w-full overflow-x-auto" aria-label="At the table">
       {seats.map((seat) => {
         const hasSpoken = spoken.some((role) => role === seat.key || role === seat.role || (seat.role && role.endsWith(`, ${seat.role}`)) || (seat.name && role.startsWith(`${seat.name},`)));
         const mood = presencePosture(state, seat.key, hasSpoken);
         const lit = Boolean(!youLit && litKey && (seat.key === litKey || litKey === seat.role || (seat.role && litKey.endsWith(`, ${seat.role}`)) || (seat.name && litKey.startsWith(`${seat.name},`))));
         return (
-          <li key={seat.key} className="flex w-10 shrink-0 flex-col items-center sm:w-auto sm:min-w-0 sm:flex-1">
+          <li key={seat.key} className="flex shrink-0 flex-col items-center sm:min-w-0 sm:flex-1">
             <Presence name={seat.name} role={seat.role} mood={mood} word={words[mood]} lit={lit} />
           </li>
         );

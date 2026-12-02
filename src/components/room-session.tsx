@@ -363,7 +363,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   // Leaving mid-meeting drops the moves made so far, so the close button asks once before it discards them.
   const footer = leaving ? (
-    <div className="-mx-5 animate-rise rounded-t-card bg-deep px-5 pb-2 pt-5" role="alertdialog" aria-label="Leave the meeting">
+    <div className="animate-rise rounded-t-card bg-deep px-5 pb-2 pt-5" role="alertdialog" aria-label="Leave the meeting">
       <p className="t-heading mb-4">Leave the meeting?</p>
       <div className="flex flex-col gap-2">
         <button type="button" onClick={() => setLeaving(false)} className="btn-lit" autoFocus>
@@ -392,6 +392,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const table = committeeSeats(scene, payload.personas, spoken);
   const stageAt = stageTurn ? transcript.findIndex((turn) => turn.id === stageTurn.id) : -1;
   const minutes = stageAt > 0 ? transcript.slice(0, stageAt) : [];
+  const prior = stageAt > 0 ? transcript[stageAt - 1] : null;
   const history = buildExchanges(minutes, reveal.reads, (id) => signals.find((definition) => definition.id === id)?.short ?? id);
   const stageRead = stageTurn ? reveal.reads[stageTurn.id] : undefined;
   const onRoomPointer = (event: ReactMouseEvent) => {
@@ -408,7 +409,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         layout="stage"
         top={
           // Pinned, so meeting progress and the signals pill stay in view as the conversation grows.
-          <div data-room-header className="sticky top-0 z-30 -mx-5 -mt-4 bg-paper px-5 pt-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
+          <div data-room-header className="sticky top-0 z-30 -mx-5 -mt-4 bg-paper px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
           <div className="flex h-tap items-center gap-3">
             {room.picks.length === 0 ? (
               <Link href="/path" aria-label="Leave the room" data-no-skip className="-ml-icon-inset grid h-11 w-11 place-items-center rounded-full text-slate hover:bg-deep">
@@ -435,7 +436,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           <MarkStrip exchanges={history} />
           </div>
         }
-        footer={footer}
+        footer={footer ? <div className="room-grid"><div className="max-w-options">{footer}</div></div> : undefined}
       >
         <div className="room-grid flex-1 py-6">
           <div className="min-w-0">
@@ -444,6 +445,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           {stageTurn && (
             <StageLine
               turn={stageTurn}
+              prior={prior}
               reduced={reduced}
               anchor={stageAnchor(reveal.beat)}
               keep={stageTurn.speaker === 'learner' ? 'you' : 'reply'}
@@ -481,7 +483,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           )}
 
           {beat && reveal.showOptions && !catching && !reveal.sheet && (
-            <div ref={movesRef} key={`${beat.id}-${room.attempts}`} data-anchor="options" className={`mt-6 flex flex-col gap-3 border-t border-rule pt-5 ${reduced ? '' : 'animate-rise'}`} role="group" aria-label="Your move" aria-describedby={coachingGoal(beat, signalLabel, skillLabel, !isBoss) ? 'move-goal' : undefined}>
+            <div ref={movesRef} key={`${beat.id}-${room.attempts}`} data-anchor="options" className={`mt-6 flex max-w-options flex-col gap-3 border-t border-rule pt-6 ${reduced ? '' : 'animate-rise'}`} role="group" aria-label="Your move" aria-describedby={coachingGoal(beat, signalLabel, skillLabel, !isBoss) ? 'move-goal' : undefined}>
               <MoveHeading beat={beat} isBoss={isBoss} color={color} tint={tint} signalLabel={signalLabel} skillLabel={skillLabel} />
               {beat.moves.map((move, index) => (
                 <button
@@ -538,7 +540,7 @@ function MoveHeading({
 }) {
   const goal = coachingGoal(beat, signalLabel, skillLabel, !isBoss);
   return (
-    <div className="mb-1 flex flex-col gap-1.5">
+    <div className="mb-1 flex flex-wrap items-center gap-3">
       <p className="t-label">Your move</p>
       {goal && (
         <p id="move-goal" className="flex items-center gap-2 t-body font-bold" style={{ color }}>
@@ -588,7 +590,7 @@ function FeedbackDrawer({ outcome, onContinue }: { outcome: Outcome; onContinue:
   // A miss says what was missing, not only that it missed (QA round 4, A-414): the named lesson, or the move's own rule.
   const line = good ? (heard ? null : outcome.why) : (outcome.failure?.lesson ?? outcome.why);
   return (
-    <div data-anchor="sheet" data-no-skip className={`-mx-5 max-h-sheet animate-rise overflow-y-auto rounded-t-card px-5 pb-2 pt-5 ${good ? 'bg-profit-soft' : 'bg-leak-soft'}`} role="status">
+    <div data-anchor="sheet" data-no-skip className={`max-h-sheet animate-rise overflow-y-auto rounded-t-card px-5 pb-2 pt-5 ${good ? 'bg-profit-soft' : 'bg-leak-soft'}`} role="status">
       <div className="mb-2 flex items-center gap-3">
         <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-white ${good ? 'bg-profit-ink' : 'bg-leak-ink'}`}>
           {good ? <Check className="h-5 w-5" aria-hidden="true" /> : <X className="h-5 w-5" aria-hidden="true" />}
