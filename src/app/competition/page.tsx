@@ -227,7 +227,7 @@ export default function CompetitionPage() {
                   <Zap className="h-3.5 w-3.5" aria-hidden="true" />
                   Where they’ll hit you
                 </p>
-                {open('win') ? (
+                {open('rivals') ? (
                   <ul className="flex flex-col gap-2">
                     {activeEntry.rival.wins
                       .split(/(?<=[.;])\s+/)
@@ -253,7 +253,7 @@ export default function CompetitionPage() {
                 ) : (
                   <p className="flex items-center gap-2 t-small text-slate">
                     <Lock className="h-4 w-4" aria-hidden="true" />
-                    Unlocks in Pillar 0{unlockTierOf('win')}
+                    Unlocks in Pillar 0{unlockTierOf('rivals')}
                   </p>
                 )}
               </div>
@@ -264,7 +264,7 @@ export default function CompetitionPage() {
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline bg-deep/50 px-6 py-4 lg:px-6">
                 <div className="min-w-0 flex-1">
                   <p className="t-label">Trap question to ask</p>
-                  {open('win') ? (
+                  {open('questions') ? (
                     <p className="mt-1 t-small font-semibold text-ink">“{activeEntry.rival.ask}”</p>
                   ) : (
                     <p className="mt-1 flex items-center gap-1.5 t-small text-slate">
@@ -273,7 +273,7 @@ export default function CompetitionPage() {
                     </p>
                   )}
                 </div>
-                {open('win') && (
+                {open('questions') && (
                   <button
                     type="button"
                     onClick={() => copyQuestion(activeEntry.rival.ask)}
