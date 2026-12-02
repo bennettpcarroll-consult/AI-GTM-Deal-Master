@@ -81,7 +81,7 @@ export function DealSheet({
   carryQuote?: { content: string; speakerRole: string } | null;
 }) {
   const words = loadCurriculum().room.posture;
-  const litSpeaker = youLit ? null : active;
+  const litSpeaker = active;
   const verifiedCount = signals.filter((signal) => bindings[signal].bars === 4).length;
 
   return (

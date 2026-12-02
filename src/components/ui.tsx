@@ -8,7 +8,7 @@ export function ProgressBar({ value, max, label }: { value: number; max: number;
   const percent = max === 0 ? 0 : Math.min(100, Math.round((value / max) * 100));
   return (
     <div
-      className="h-2.5 flex-1 overflow-hidden rounded-full bg-deep"
+      className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted"
       role="progressbar"
       aria-label={label}
       aria-valuenow={value}
@@ -121,13 +121,13 @@ export function FocusScreen({
         }
       >
         {top}
-        <div className={`flex flex-1 flex-col ${footer ? 'pb-6' : ''}`} {...(adopted ? {} : { 'data-measure': '' })}>
+        <div className={`flex flex-1 flex-col ${footer ? (adopted ? 'pb-6 lg:flex-none lg:pb-2' : 'pb-6') : ''}`} {...(adopted ? {} : { 'data-measure': '' })}>
           {children}
         </div>
         {footer && (
           <div
             data-room-footer={layout === 'stage' ? '' : undefined}
-            className={`sticky bottom-0 pb-1 pt-3 ${adopted ? 'bg-paper shadow-fade lg:bg-deep lg:shadow-none' : '-mx-5 bg-paper px-5 shadow-fade'}`}
+            className={`sticky bottom-0 pb-1 pt-3 ${adopted ? 'bg-paper shadow-fade lg:bg-deep lg:pb-6 lg:pt-2 lg:shadow-none' : '-mx-5 bg-paper px-5 shadow-fade'}`}
           >
             {footer}
           </div>

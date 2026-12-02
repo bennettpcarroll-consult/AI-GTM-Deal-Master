@@ -2,27 +2,28 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-/** Onboarding is a choice board from the laptop up (the living table, L3). */
+/** Onboarding is a balanced, full-visibility choice board from the laptop up (U4). */
 const start = readFileSync(join(__dirname, '../../src/app/start/page.tsx'), 'utf8');
 const css = readFileSync(join(__dirname, '../../src/app/globals.css'), 'utf8');
 
 describe('onboarding choice board', () => {
-  it('uses the board layout, keeps the choice class, and does not truncate a line', () => {
+  it('uses the board layout, keeps the choice class, and never truncates or hides companies behind +N', () => {
     expect(start).toContain('layout="board"');
     expect(start).toContain('className="choice"');
     expect(start).not.toContain('truncate');
+    expect(start).not.toContain('companiesLine');
     expect(start).toContain('aria-label="Your seat"');
     expect(start).toContain('sm:justify-end');
     expect(start).toContain('sm:w-auto');
   });
 
-  it('lays five, four and six items out as five, four and three across from 1280', () => {
+  it('uses comfortable 3-up (3/5/6) and 2-up (2/4) desktop grids and never squeezes 5 cards into one row', () => {
     expect(css).toContain(".choice-board[data-count='5']");
     expect(css).toContain(".choice-board[data-count='4']");
     expect(css).toContain(".choice-board[data-count='6']");
     expect(css).toContain(".choice-board[data-count='3']");
     expect(css).toContain(".choice-board[data-count='1']");
-    expect(css).toContain('grid-column: 1 / -1');
+    expect(css).not.toContain('repeat(5,');
   });
 
   it('keeps the neutral company mark the logo story owns', () => {
