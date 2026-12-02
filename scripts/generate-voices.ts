@@ -1,0 +1,77 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadCurriculum } from '../src/lib/curriculum/load';
+import { archetypeForRole, type RoleArchetype } from '../src/lib/role-archetypes';
+
+const GEMINI_VOICE: Record<RoleArchetype, string> = {
+  finance: 'Charon',
+  risk: 'Fenrir',
+  legal: 'Orus',
+  tech: 'Puck',
+  ops: 'Kore',
+  innovation: 'Aoede',
+  executive: 'Zephyr',
+  gtm: 'Leda'
+};
+
+async function synthesizeGemini(text: string, voiceName: string, apiKey: string): Promise<Buffer> {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text }] }],
+      generationConfig: {
+        responseModalities: ['AUDIO'],
+        speechConfig: {
+          voiceConfig: {
+            prebuiltVoiceConfig: { voiceName }
+          }
+        }
+      }
+    })
+  });
+  if (!res.ok) {
+    throw new Error(`Gemini TTS failed (${res.status}): ${await res.text()}`);
+  }
+  const json = (await res.json()) as {
+    candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { data?: string } }> } }>;
+  };
+  const b64 = json.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+  if (!b64) throw new Error('No audio data returned from Gemini TTS');
+  return Buffer.from(b64, 'base64');
+}
+
+async function main() {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    console.error('Missing GEMINI_API_KEY environment variable.');
+    process.exit(1);
+  }
+
+  const curriculum = loadCurriculum();
+  const outRoot = path.join(process.cwd(), 'public', 'audio');
+  let generated = 0;
+
+  for (const arc of Object.values(curriculum.arcs)) {
+    for (const pillar of arc.pillars) {
+      for (const drill of pillar.drills) {
+        const dir = path.join(outRoot, drill.id);
+        fs.mkdirSync(dir, { recursive: true });
+        for (const beat of drill.beats) {
+          const outPath = path.join(dir, `${beat.id}.mp3`);
+          if (fs.existsSync(outPath)) continue;
+          const voice = GEMINI_VOICE[archetypeForRole(beat.speaker)];
+          const buf = await synthesizeGemini(beat.line, voice, apiKey);
+          fs.writeFileSync(outPath, buf);
+          generated += 1;
+          console.log(`Generated ${drill.id}/${beat.id}.mp3 (${voice})`);
+        }
+      }
+    }
+  }
+
+  console.log(`Done. Generated ${generated} audio clips.`);
+}
+
+void main();
