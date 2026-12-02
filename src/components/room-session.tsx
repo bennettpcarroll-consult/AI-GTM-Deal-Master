@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Building2, Check, ChevronDown, Crown, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, X, Zap } from 'lucide-react';
+import { ArrowRight, Building2, Check, ChevronDown, Crown, MessageSquareWarning, Repeat, RotateCcw, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND, categoryStyle } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
@@ -133,8 +133,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; room: RoomState; before: Forecast; after: Forecast; firstPass: boolean } | null>(null);
   const { state: appState } = useAppState();
   const soundOn = appState?.sound !== false;
+  const [muted, setMuted] = useState(!soundOn);
+  const [speed, setSpeed] = useState<1 | 1.25>(1);
+  const [snapshots, setSnapshots] = useState<Record<string, RoomState>>({});
+  const effectiveSound = soundOn && !muted;
   const reduced = useReducedMotion();
-  const reveal = useReveal({ coached: !isBoss, soundOn, reduced });
+  const reveal = useReveal({ coached: !isBoss, soundOn: effectiveSound, reduced });
   const finger = useRef<DOMRect | null>(null);
   const movesRef = useRef<HTMLDivElement>(null);
 
@@ -186,6 +190,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       replyRole && outcome.posture === 'leaning_in' && postureFor(room, replyRole) !== 'leaning_in'
         ? replyRole
         : null;
+    setSnapshots((prev) => (prev[beat.id] ? prev : { ...prev, [beat.id]: room }));
+    if ((state.cold?.length ?? 0) > (room.cold?.length ?? 0)) {
+      play('tension', effectiveSound);
+    }
     setRoom(state);
     setReaction({
       learnerTurn: added.learner,
@@ -468,6 +476,25 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 />
               </div>
               <div className="flow-bar-right">
+                <div className="hidden items-center gap-1.5 lg:flex">
+                  <button
+                    type="button"
+                    onClick={() => setSpeed((s) => (s === 1 ? 1.25 : 1))}
+                    aria-label={`Playback speed ${speed}x`}
+                    className="rounded-full border border-hairline bg-paper px-2 py-1 t-chip font-semibold tabular-nums text-slate transition hover:border-rule-strong hover:text-ink"
+                  >
+                    {speed}×
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMuted((m) => !m)}
+                    aria-label={muted ? 'Unmute audio' : 'Mute audio'}
+                    aria-pressed={muted}
+                    className="grid h-8 w-8 place-items-center rounded-full border border-hairline bg-paper text-slate transition hover:border-rule-strong hover:text-ink"
+                  >
+                    {muted ? <VolumeX className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
+                  </button>
+                </div>
                 <div className="lg:hidden">
                   <SignalTracker
                     seats={seats}
