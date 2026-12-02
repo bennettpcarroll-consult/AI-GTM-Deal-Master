@@ -56,6 +56,7 @@ Every theme that recurs, or that both reviewers found, becomes a deterministic c
 | `T10 state` | Progress bleeding across paths, refresh losing a turn | `company-path.test.ts`, `store.test.ts` |
 | `T15 text load` to `T21 empty reward` | Engagement (round 4): more reading than the decision needs, the same act again, a tap that decides nothing, a best move found without reading, a deal change nobody can see, no pull to the next step, a reward that does not match the play | `engagement.test.ts` (posture bites, retry reshuffles, "hears" once, right lesson, briefing check) |
 | `T22 reveal order` | The reply, the read and the deal state arriving in one frame, or a speaker label with no bubble | `reveal.test.ts` (beat order, skip, reduced motion, scroll anchor, 3,500ms cap, words before the next tap) |
+| `T23 letterbox` | An adopted desktop screen (`board`, `stage`, `split`) still sitting in the 560 column: under 70% of the viewport at 1024 and 1280, or short of the 1312 content frame at 1440 and 1920 | `scripts/viewport-check.cjs`. A `column` layout is the rollout measure and is exempt until that screen adopts a layout |
 
 A new theme gets a new code, a row here, a block in `qa-themes.test.ts` (or its own file if large) and a line in the briefs' theme list.
 

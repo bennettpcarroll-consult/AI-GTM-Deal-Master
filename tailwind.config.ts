@@ -1,5 +1,5 @@
 import type { Config } from 'tailwindcss';
-import { COLOR, MOTION, RADIUS, SHADOW, SPACE_NAMED, WIDTH, fontSizes } from './src/lib/tokens';
+import { COLOR, MOTION, RADIUS, SCREENS, SHADOW, SPACE_NAMED, WIDTH, fontSizes } from './src/lib/tokens';
 
 /**
  * The theme is built from src/lib/tokens.ts. Colours, font sizes, radii, shadows and max widths replace
@@ -15,6 +15,7 @@ const config: Config = {
     boxShadow: { ...SHADOW, DEFAULT: SHADOW.sm },
     maxWidth: WIDTH,
     extend: {
+      screens: { wide: SCREENS.wide },
       spacing: SPACE_NAMED,
       width: { popover: WIDTH.popover, 'popover-lg': WIDTH['popover-lg'] },
       maxHeight: { sheet: '70dvh' },
@@ -39,13 +40,16 @@ const config: Config = {
         rise: { from: { opacity: '0', transform: 'translateY(12px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
         drop: { from: { transform: 'translateY(-6px)' }, to: { transform: 'translateY(0)' } },
         pop: { '0%': { transform: 'scale(0.9)' }, '60%': { transform: 'scale(1.04)' }, '100%': { transform: 'scale(1)' } },
-        'settle-out': { from: { opacity: '1' }, to: { opacity: '0' } }
+        'settle-out': { from: { opacity: '1' }, to: { opacity: '0' } },
+        /** A verified quote settling into its record row. Same 320ms as a posture change. */
+        'dock-settle': { from: { opacity: '0', transform: 'translateY(8px)' }, to: { opacity: '1', transform: 'translateY(0)' } }
       },
       animation: {
         rise: `rise ${MOTION.dur.rise}ms ${MOTION.ease.settle} both`,
         drop: `drop ${MOTION.dur.quick}ms ${MOTION.ease.out} both`,
         pop: `pop ${MOTION.dur.pop}ms ${MOTION.ease.out} both`,
-        'settle-out': `settle-out ${MOTION.dur.quick}ms ${MOTION.ease.out} both`
+        'settle-out': `settle-out ${MOTION.dur.quick}ms ${MOTION.ease.out} both`,
+        'dock-settle': `dock-settle ${MOTION.dur.pop}ms ${MOTION.ease.settle} both`
       }
     }
   },

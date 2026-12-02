@@ -25,6 +25,7 @@
   .t-heading { @apply font-display text-heading font-bold; }
   .t-figure { @apply font-display text-figure font-extrabold tabular-nums; }
   .t-quote { @apply font-display text-quote font-bold; }
+  .t-stage { @apply font-display text-stage font-bold; }
   .t-lede { @apply text-lede text-slate; }
   .t-item { @apply text-item font-bold; }
   .t-body { @apply text-body; }
@@ -33,9 +34,39 @@
   .t-chip { @apply text-chip font-semibold; }
   .t-brand { @apply font-display text-wordmark font-extrabold; }
 
-  /* Rails. Marketing pages sit on the page rail (1440 max, fluid gutters); the app sits on one 560 column. */
+  /* Rails. The front door keeps its own gutters. The app frame is max-w-page from lg; below lg the screen is the 560 column. */
   .page { @apply relative isolate mx-auto flex min-h-dvh w-full max-w-page flex-col px-6 pb-16 pt-4 sm:px-10 lg:px-16; }
   .column { @apply mx-auto w-full max-w-column; }
+
+  /* Compositions. Named here because a component may not write an arbitrary grid template.
+     Widths are the WIDTH tokens: rail 18rem, gaps 16 / 24 / 32 / 48 on the spacing scale. */
+  .room-grid { @apply grid grid-cols-1 items-start gap-6; }
+  @media (min-width: 1024px) {
+    .room-grid { grid-template-columns: minmax(0, 1fr) 18rem; column-gap: 2rem; }
+  }
+  @media (min-width: 1280px) {
+    .room-grid { column-gap: 3rem; }
+  }
+  .seat-row { @apply flex items-start gap-3; }
+  @media (min-width: 1024px) {
+    .seat-row { gap: 1.5rem; }
+  }
+  /* Choice board: one column, then two from 640, then N-up from 1280. An odd last card spans both below 1280. */
+  .choice-board { @apply grid grid-cols-1 gap-3; }
+  @media (min-width: 640px) {
+    .choice-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .choice-board > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1280px) {
+    .choice-board { gap: 1.5rem; }
+    .choice-board > :last-child:nth-child(odd) { grid-column: auto; }
+    .choice-board[data-count='5'] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .choice-board[data-count='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .choice-board[data-count='6'],
+    .choice-board[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choice-board[data-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice-board[data-count='1'] { grid-template-columns: 16rem; }
+  }
 
   /* Brand gradient text. */
   .text-gradient { @apply bg-gradient-to-r from-brand-ink-orange via-brand-ink-pink to-brand-ink-violet bg-clip-text text-transparent; }

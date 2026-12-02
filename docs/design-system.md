@@ -4,16 +4,22 @@ Benney, 2026-11-30: "a rigorous structure on sizes, spacing, font formats and co
 
 **One source of truth:** `src/lib/tokens.ts`. `tailwind.config.ts` builds the theme from it and *replaces* Tailwind's default colours, font sizes, radii, shadows and max widths, so an off-system class (`text-sm`, `rounded-lg`, `bg-red-500`) does not exist. `tests/rubric/design-system.test.ts` fails CI on anything off-scale. When a screen needs a value the scale lacks, add a named token with a one-line reason. Never write an arbitrary class, and never loosen the gate.
 
-## 1. Two rails
+## 1. Frame, then measure
 
-Every screen sits on one of two rails.
+A frame is how wide the screen may be. A measure is how wide the text stays. The frame is wide. Text is measured separately.
 
-| Rail | Token | Used by |
+| | Token | Used by |
 | --- | --- | --- |
-| Page | `.page` (`max-w-page` 1440, gutters 24 / 40 / 64) | Landing, Connect |
-| Column | `max-w-column` 560, gutter 20 | Every app screen: AppShell hubs, FocusScreen flows, the room |
+| Page frame | `.page` and `max-w-page` 1440 | Landing and Connect keep `.page` (gutters 24 / 40 / 64). From `lg` (1024), an adopted app screen uses the same 1440 frame: gutter 20 below 640, 32 from `sm`, 40 from `lg`, 64 from `xl`. The frame stops growing at 1440, so 1920 is a centred frame. |
+| Reading measure | `max-w-column` 560 | Running text, and the whole screen below `lg`. A narrow block inside a wide frame carries `data-measure`. |
+| Stage | `max-w-stage` 736 (`46rem`) | The spotlight pull-quote. |
+| Options | `max-w-options` 896 (`56rem`) | The move cards. |
+| Rail | `max-w-rail` 288 (`18rem`) | The Minutes record. |
+| Nav | `max-w-nav` 240 (`15rem`) | The hub sidebar (wave 3). |
 
-The app column stays 560 at every width. It is a focus column, so its type does not grow with the window. Marketing pages use the full rail.
+`SCREENS` in `src/lib/tokens.ts` pins the breakpoints the tests read: `sm` 640, `lg` 1024, `xl` 1280, `wide` 1440. Phone is the base. Desktop is the phone layout plus columns, never a second product. Screens that have not adopted a layout (`data-layout="column"`) stay a centred 560 inside the frame, so a rollout does not stretch them.
+
+The page is not locked to the viewport height. `min-h-dvh` lets a screen fill the window; content still reflows at 200% zoom and with long lines (WCAG 1.4.10). Nothing uses `h-dvh` to pin the options on screen.
 
 ## 2. Type: one fluid ramp
 
@@ -26,7 +32,8 @@ Each role is fluid: it grows linearly from a 375px phone to a 1440px laptop and 
 | `t-title` | 28 → 32 | Screen title |
 | `t-heading` | 20 → 22 | Section or card head |
 | `t-figure` | 24 | Stat numbers in tiles |
-| `t-quote` | 17 → 18 | A buyer's line |
+| `t-stage` | 19 → 26 | The spotlight pull-quote only. Bricolage Grotesque bold. Not part of the descending ramp |
+| `t-quote` | 17 → 18 | A buyer's line elsewhere (debrief, concept, recap) |
 | `t-lede` | 16 → 18 | The one line under a title |
 | `t-item` | 16 → 17 | Row and option titles |
 | `t-body` | 15 → 16 | Body copy |
@@ -47,6 +54,7 @@ Allowed steps: `0.5 1 1.5 2 3 4 5 6 8 10 12 16 20 24` (2 to 96px). Half steps su
 | `icon-inset` | 10px | `-ml-icon-inset` puts a 44px icon button's glyph on the rail |
 | `nav` | 112px | Clearance above the fixed tab bar |
 | `node` | 72px | A path node |
+| `presence` | 56px | A desktop seat at the table |
 | `safe` | max(safe area, 12px) | The tab bar's bottom padding |
 | `section` | clamp(40px, 8vh, 96px) | Vertical rhythm of a marketing section |
 | `stack` | clamp(24px, 5vh, 64px) | The gap between the front door's hero blocks |
@@ -90,7 +98,7 @@ One easing, one duration scale, in `MOTION` inside `src/lib/tokens.ts`. Tailwind
 | `dur.quick` | 160ms | Drop, option fade-out |
 | `dur.morph` | 220ms | A tapped option becomes the bubble |
 | `dur.rise` | 240ms | Bubble, read, option entry |
-| `dur.pop` | 320ms | Posture, signal pill |
+| `dur.pop` | 320ms | Posture, signal pill, a verbatim quote settling into the record (`animate-dock-settle`) |
 | `dur.dock` | 300ms | The quote flying to its pill |
 | `dur.bar` | 500ms | Meeting and course bars |
 | `beat.*` | See `tokens.ts` | The deal room's reveal. Dwells scale so a turn stays under 3,500ms |

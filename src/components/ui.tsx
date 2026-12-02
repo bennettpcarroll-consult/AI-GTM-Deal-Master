@@ -87,13 +87,41 @@ export function StepBar({
   );
 }
 
-/** A focused single-column screen with the action pinned to the bottom. */
-export function FocusScreen({ top, children, footer }: { top: ReactNode; children: ReactNode; footer?: ReactNode }) {
+/** How a flow uses the frame. `column` keeps the 560 measure at every width until that screen's own story. */
+export type FrameLayout = 'column' | 'board' | 'stage' | 'split';
+
+/**
+ * A focused flow. Below `lg`, and for any screen that has not adopted a layout, this is the 560 column.
+ * From `lg`, an adopted layout (`board`, `stage`, `split`) uses the 1440 frame. The page can grow and
+ * scroll: nothing is locked to the viewport height, so 200% zoom and long lines still reflow.
+ */
+export function FocusScreen({
+  top,
+  children,
+  footer,
+  layout = 'column'
+}: {
+  top: ReactNode;
+  children: ReactNode;
+  footer?: ReactNode;
+  layout?: FrameLayout;
+}) {
+  const adopted = layout !== 'column';
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-column flex-col px-5 pb-6 pt-4">
+    <div
+      data-frame=""
+      data-layout={layout}
+      className={
+        adopted
+          ? 'mx-auto flex min-h-dvh w-full max-w-page flex-col px-5 pb-6 pt-4 sm:px-8 lg:px-10 xl:px-16'
+          : 'mx-auto flex min-h-dvh w-full max-w-column flex-col px-5 pb-6 pt-4'
+      }
+    >
       {top}
-      <div className={`flex flex-1 flex-col ${footer ? 'pb-6' : ''}`}>{children}</div>
-      {footer && <div className="sticky bottom-0 -mx-5 bg-paper px-5 pb-1 pt-3 shadow-fade">{footer}</div>}
+      <div className={`flex flex-1 flex-col ${footer ? 'pb-6' : ''}`} {...(adopted ? {} : { 'data-measure': '' })}>
+        {children}
+      </div>
+      {footer && <div data-room-footer={layout === 'stage' ? '' : undefined} className={`sticky bottom-0 bg-paper pb-1 pt-3 shadow-fade ${adopted ? '' : '-mx-5 px-5'}`}>{footer}</div>}
     </div>
   );
 }
@@ -133,8 +161,10 @@ export function PeopleGrid({ people, color, tint, label }: { people: { name: str
 
 export function Loading({ text = 'Loading…' }: { text?: string }) {
   return (
-    <div className="mx-auto grid min-h-dvh max-w-column place-items-center px-5">
-      <p className="t-small">{text}</p>
+    <div data-frame="" data-layout="column" className="mx-auto grid min-h-dvh w-full max-w-column place-items-center px-5 lg:max-w-page">
+      <p className="t-small" data-measure="">
+        {text}
+      </p>
     </div>
   );
 }

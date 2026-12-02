@@ -67,6 +67,8 @@ export const TYPE = {
   lede: { min: 16, max: 18, leading: '1.5' },
   button: { min: 17, max: 17, leading: '1.2' },
   quote: { min: 17, max: 18, leading: '1.35', tracking: '-0.01em' },
+  /** The spotlight pull-quote only. 19 on a phone, 26 at 1440: large enough to be the line, still under the 40% growth rule. */
+  stage: { min: 19, max: 26, leading: '1.25', tracking: '-0.02em' },
   wordmark: { min: 17, max: 17, leading: '1.2', tracking: '-0.02em' },
   heading: { min: 20, max: 22, leading: '1.2', tracking: '-0.02em' },
   figure: { min: 24, max: 24, leading: '1', tracking: '-0.02em' },
@@ -108,6 +110,8 @@ export const SPACE_NAMED = {
   nav: '7rem',
   /** A 72px path node. */
   node: '4.5rem',
+  /** A desktop presence at the table: 56px, so the ring and initials read across the frame. */
+  presence: '3.5rem',
   /** Bottom padding that clears the phone's home indicator. */
   safe: 'max(env(safe-area-inset-bottom), 0.75rem)',
   /** Vertical rhythm of a marketing section: grows with viewport height so the fold holds. */
@@ -129,10 +133,24 @@ export const RADIUS = {
   full: '9999px'
 } as const;
 
-/** Two rails: the marketing page and the app column. Every screen sits on one of them. */
+/**
+ * The page frame, the reading measure, and the columns composed inside the frame.
+ * `column` is the reading measure and the whole screen below `lg`. It is not the desktop page shell.
+ */
 export const WIDTH = {
   page: '1440px',
+  /** Running text, and every screen below the laptop breakpoint. About 65 characters at 16px. */
   column: '560px',
+  /** The pull-quote's measure. About 56 characters a line at 26px. */
+  stage: '46rem',
+  /** The widest an option card grows. About 100 characters a line, so most moves sit on one line at 1440. */
+  options: '56rem',
+  /** The Minutes rail beside the stage. */
+  rail: '18rem',
+  /** The hub sidebar. Wave 3; the token lands with the frame so later shells do not invent a width. */
+  nav: '15rem',
+  /** Meeting and setup progress, so the track does not stretch across the frame. */
+  progress: '20rem',
   measure: '42ch',
   label: '13rem',
   bubble: '85%',
@@ -140,6 +158,17 @@ export const WIDTH = {
   'popover-lg': 'min(340px, calc(100vw - 40px))',
   none: 'none',
   full: '100%'
+} as const;
+
+/**
+ * Breakpoints the layout tests can read. Tailwind's defaults already supply sm, lg and xl;
+ * `wide` is added in tailwind.config.ts. `wide` is where the type ramp caps.
+ */
+export const SCREENS = {
+  sm: '640px',
+  lg: '1024px',
+  xl: '1280px',
+  wide: '1440px'
 } as const;
 
 export const SHADOW = {
