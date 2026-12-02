@@ -60,7 +60,7 @@ describe('deal room conversation workspace (U1–U9 Iteration 2)', () => {
     expect(room).toContain('data-reaction-card');
     expect(room).toContain('aria-label="Active statement"');
     // Reaction branch and Prompt branch are mutually exclusive (reaction ? <ReactionCard ... /> : <>...</>)
-    const reactionBranch = room.slice(room.indexOf('{reaction ? ('), room.indexOf('<DealSheet'));
+    const reactionBranch = room.slice(room.indexOf('{reaction ? ('), room.lastIndexOf('<DealSheet'));
     expect(reactionBranch).toContain('<ReactionCard');
     expect(reactionBranch).toContain('aria-label="Your move"');
     // Calm colour system: baseline Leaning in stays neutral slate (not persistent profit green)
