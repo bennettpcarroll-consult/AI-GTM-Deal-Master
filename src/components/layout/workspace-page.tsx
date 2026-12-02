@@ -16,7 +16,7 @@ export function PageHeader({
   right?: ReactNode;
 }) {
   return (
-    <div className="flex min-h-11 flex-wrap items-center justify-between gap-3">
+    <div className="flex h-16 flex-wrap items-center justify-between gap-4 border-b border-hairline">
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="t-title">{title}</h1>
         {badge}
