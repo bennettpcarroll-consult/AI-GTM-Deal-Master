@@ -1,102 +1,233 @@
 'use client';
 
 import Link from 'next/link';
+import { useState } from 'react';
 import { Check, Plus } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { LIST_ROW, ListGroup, Loading } from '@/components/ui';
+import { CompanyLogo } from '@/components/company-logo';
+import { Loading } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { forecastFor } from '@/lib/forecast';
 import { emptyAppState, resetTrajectory, setActiveTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 import { trajectoryLabel } from '@/lib/views';
 
-/** Settings as grouped rows: labels and values only. Explanations live in the confirm dialogs. */
 export default function SettingsPage() {
   const { state, update } = useAppState();
+  const [confirmAction, setConfirmAction] = useState<'reset' | 'clear' | null>(null);
   const curriculum = loadCurriculum();
   if (!state) return <Loading />;
+
   const active = state.trajectories.find((trajectory) => trajectory.id === state.activeTrajectoryId);
+  const soundOn = state.sound !== false;
 
   return (
     <AppShell state={state} trajectory={active}>
-      <div className="flex flex-col gap-6">
-        <h1 className="t-title">Settings</h1>
+      <div className="mx-auto flex w-full max-w-stage flex-col gap-6">
+        {/* 1. Canvas Header */}
+        <div>
+          <h1 className="t-title">Settings</h1>
+          <p className="mt-1 t-small text-slate">
+            Manage your active deal paths, room preferences, and local data.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
-          <div className="flex flex-col gap-6">
-            <ListGroup label="Paths" className="mt-0">
-              {state.trajectories.map((trajectory) => {
-                const isActive = trajectory.id === state.activeTrajectoryId;
-                return (
-                  <button
-                    key={trajectory.id}
-                    type="button"
-                    aria-pressed={isActive}
-                    className={`${LIST_ROW} hover:bg-deep`}
-                    onClick={() => !isActive && update((current) => setActiveTrajectory(current, trajectory.id))}
-                  >
-                    <span data-allow-truncate="" className="min-w-0 flex-1 truncate">{trajectoryLabel(trajectory)}</span>
-                    {/* Each path is a deal in your book: its forecast category, closed won once the final review is passed. */}
-                    <span className={`t-small font-semibold ${forecastFor(curriculum, trajectory).stage === 3 ? 'text-profit-ink' : ''}`}>{forecastFor(curriculum, trajectory).label}</span>
-                    <span className="grid w-5 place-items-center" aria-hidden="true">
-                      {isActive && <Check className="h-4 w-4 text-ink" strokeWidth={3} />}
-                    </span>
-                  </button>
-                );
-              })}
-              <Link href="/start" className={`${LIST_ROW} text-slate hover:bg-deep`}>
-                <Plus className="h-4 w-4" aria-hidden="true" /> Add a path
-              </Link>
-            </ListGroup>
-
-            <ListGroup label="Score" className="mt-0">
-              <div className={LIST_ROW}>
-                <span className="flex-1">MEDDPICC</span>
-                <span className="font-bold tabular-nums">{state.globalCompetencies.meddpicc}%</span>
-              </div>
-            </ListGroup>
+        {/* 2. Deal Paths */}
+        <section aria-label="Deal paths">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h2 className="t-label">Deal paths</h2>
+            <Link
+              href="/start"
+              className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-semibold text-charcoal transition hover:border-rule-strong hover:bg-deep"
+            >
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              Add path
+            </Link>
           </div>
+          <div className="overflow-hidden rounded-card border border-hairline bg-paper divide-y divide-hairline shadow-sm">
+            {state.trajectories.map((trajectory) => {
+              const isActive = trajectory.id === state.activeTrajectoryId;
+              const forecast = forecastFor(curriculum, trajectory);
+              const label = trajectoryLabel(trajectory);
+              return (
+                <button
+                  key={trajectory.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => !isActive && update((current) => setActiveTrajectory(current, trajectory.id))}
+                  className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition hover:bg-deep/60"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    {trajectory.seatId && (
+                      <CompanyLogo id={trajectory.seatId} name={label} />
+                    )}
+                    <div className="min-w-0">
+                      <p className="truncate t-small font-semibold text-ink" data-allow-truncate>
+                        {label}
+                      </p>
+                      <p className="t-chip tabular-nums text-slate">
+                        {forecast.verified}/{forecast.slots} signals verified
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-3">
+                    <span
+                      className={`rounded-full px-3 py-0.5 t-chip font-semibold ${
+                        forecast.stage >= 2
+                          ? 'bg-profit-soft text-profit-ink'
+                          : 'bg-deep text-slate'
+                      }`}
+                    >
+                      {forecast.label}
+                    </span>
+                    <span
+                      className={`grid h-5 w-5 place-items-center rounded-full border ${
+                        isActive ? 'border-ink bg-ink text-white' : 'border-rule-strong bg-paper'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {isActive && <Check className="h-3 w-3" strokeWidth={3} />}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
-          <div className="flex flex-col gap-6">
-            <ListGroup label="Deal room" className="mt-0">
+        {/* 3. Deal Room Preferences */}
+        <section aria-label="Deal room preferences">
+          <h2 className="mb-3 t-label">Deal room</h2>
+          <div className="overflow-hidden rounded-card border border-hairline bg-paper divide-y divide-hairline shadow-sm">
+            <div className="flex items-center justify-between gap-4 px-6 py-4">
+              <div>
+                <p className="t-small font-semibold text-ink">Sound effects</p>
+                <p className="mt-0.5 t-chip text-slate">
+                  Subtle audio cues for turns, signal wins, and drill completion.
+                </p>
+              </div>
               <button
                 type="button"
                 role="switch"
-                aria-checked={state.sound !== false}
-                className={`${LIST_ROW} hover:bg-deep`}
+                aria-checked={soundOn}
+                aria-label="Sound effects"
                 onClick={() => update((current) => ({ ...current, sound: current.sound === false }))}
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+                  soundOn ? 'bg-ink' : 'bg-muted'
+                }`}
               >
-                <span className="flex-1 text-left">Sound</span>
-                <span className="t-small font-semibold">{state.sound !== false ? 'On' : 'Off'}</span>
+                <span
+                  className={`inline-block h-5 w-5 transform rounded-full bg-paper shadow-sm transition-transform ${
+                    soundOn ? 'translate-x-5' : 'translate-x-0.5'
+                  }`}
+                />
               </button>
-            </ListGroup>
+            </div>
 
-            <ListGroup label="Data" className="mt-0">
-              {active && (
+            <div className="flex items-center justify-between gap-4 px-6 py-4">
+              <div>
+                <p className="t-small font-semibold text-ink">Keyboard shortcuts</p>
+                <p className="mt-0.5 t-chip text-slate">
+                  Use 1–3 to choose moves and Enter to advance.
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+                {['1', '2', '3', 'Enter'].map((key) => (
+                  <kbd
+                    key={key}
+                    className="rounded-sm border border-hairline bg-deep px-2 py-0.5 t-chip font-semibold text-charcoal"
+                  >
+                    {key}
+                  </kbd>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Data & Reset */}
+        <section aria-label="Data and reset">
+          <h2 className="mb-3 t-label">Data &amp; reset</h2>
+          <div className="overflow-hidden rounded-card border border-leak/25 bg-paper divide-y divide-leak/15 shadow-sm">
+            {active && (
+              <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
+                <div>
+                  <p className="t-small font-semibold text-ink">Reset current path</p>
+                  <p className="mt-0.5 t-chip text-slate">
+                    Clears drills and signals for {trajectoryLabel(active)} only.
+                  </p>
+                </div>
+                {confirmAction === 'reset' ? (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setConfirmAction(null)}
+                      className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-semibold text-charcoal hover:bg-deep"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        update((current) => resetTrajectory(current, active.id));
+                        setConfirmAction(null);
+                      }}
+                      className="rounded-full bg-leak px-4 py-1.5 t-chip font-semibold text-white hover:opacity-90"
+                    >
+                      Confirm reset
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmAction('reset')}
+                    className="rounded-full border border-hairline bg-paper px-4 py-1.5 t-chip font-semibold text-leak-ink transition hover:border-leak/30 hover:bg-leak-soft"
+                  >
+                    Reset path
+                  </button>
+                )}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
+              <div>
+                <p className="t-small font-semibold text-ink">Clear all local data</p>
+                <p className="mt-0.5 t-chip text-slate">
+                  Permanently removes all paths, streaks, and saved progress from this browser.
+                </p>
+              </div>
+              {confirmAction === 'clear' ? (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setConfirmAction(null)}
+                    className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-semibold text-charcoal hover:bg-deep"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      update(() => emptyAppState());
+                      setConfirmAction(null);
+                    }}
+                    className="rounded-full bg-leak px-4 py-1.5 t-chip font-semibold text-white hover:opacity-90"
+                  >
+                    Confirm clear
+                  </button>
+                </div>
+              ) : (
                 <button
                   type="button"
-                  className={`${LIST_ROW} text-leak-ink hover:bg-deep`}
-                  onClick={() => {
-                    if (window.confirm(`Reset progress for ${trajectoryLabel(active)}? Other paths are not affected.`)) {
-                      update((current) => resetTrajectory(current, active.id));
-                    }
-                  }}
+                  onClick={() => setConfirmAction('clear')}
+                  className="rounded-full border border-leak/30 bg-leak-soft/60 px-4 py-1.5 t-chip font-semibold text-leak-ink transition hover:bg-leak-soft"
                 >
-                  Reset this path
+                  Clear all data
                 </button>
               )}
-              <button
-                type="button"
-                className={`${LIST_ROW} text-leak-ink hover:bg-deep`}
-                onClick={() => {
-                  if (window.confirm('Delete all progress on this device, including your streak? This cannot be undone.')) update(() => emptyAppState());
-                }}
-              >
-                Clear all data
-              </button>
-            </ListGroup>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
     </AppShell>
   );
