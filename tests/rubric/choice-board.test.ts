@@ -31,11 +31,14 @@ describe('onboarding choice board', () => {
     expect(start).not.toContain('LAYER_STYLE');
   });
 
-  it('tethers setup progress in StepBar and puts no extra labeled buttons before the choice board (U5)', () => {
-    expect(start).toContain('caption={`Step ${index + 1} of ${STEPS.length}`}');
-    expect(start).toContain('detail={STEP_LABELS[step]}');
+  it('shows only the 3 step capsules in StepBar (no redundant progress bar or 1-of-3 counter) and puts no buttons before choices (U7)', () => {
+    expect(start).toContain('aria-label="Setup steps"');
+    expect(start).not.toContain('Setup progress');
+    expect(start).not.toContain('of ${STEPS.length}');
     // scripts/phone-check.cjs clicks the first enabled labeled <button> on /start; only choice cards may precede Start my path.
-    const beforeBoard = start.slice(start.indexOf('<div className="flex flex-1 flex-col'), start.indexOf('className="choice-board'));
-    expect(beforeBoard).not.toContain('<button');
+    const topBlock = start.slice(start.indexOf('<StepBar'), start.indexOf('footer={'));
+    const bodyBeforeBoard = start.slice(start.indexOf('<div className="flex flex-1 flex-col'), start.indexOf('className="choice-board'));
+    expect(topBlock).not.toContain('<button');
+    expect(bodyBeforeBoard).not.toContain('<button');
   });
 });
