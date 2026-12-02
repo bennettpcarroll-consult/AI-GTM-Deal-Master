@@ -82,11 +82,11 @@ export function TableStrip({
               />
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className={`t-small leading-snug ${lit ? 'font-bold text-ink' : 'font-semibold text-charcoal'}`}>
-                  {seat.name}
+                  {archetypes[seat.key]!.firstName}
                 </span>
-                {seat.role && seat.role !== seat.name && (
-                  <span className="t-chip leading-snug text-slate">{seat.role}</span>
-                )}
+                <span className="t-chip leading-snug text-slate">
+                  {seat.role && seat.role !== seat.name ? `${seat.name}, ${seat.role}` : seat.name}
+                </span>
                 {mood !== 'open' && (
                   <span className={`mt-0.5 t-chip font-semibold ${postureTone}`}>
                     {words[mood]}
