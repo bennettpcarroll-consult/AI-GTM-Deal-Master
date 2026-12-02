@@ -102,20 +102,22 @@ export function SignalState({ bars, label }: { bars: number; label: string }) {
 export function StepBar({
   exitHref,
   onBack,
-  value,
-  max,
-  label,
+  value = 0,
+  max = 0,
+  label = 'Progress',
   caption,
   detail,
+  center,
   right
 }: {
   exitHref?: string;
   onBack?: () => void;
-  value: number;
-  max: number;
-  label: string;
+  value?: number;
+  max?: number;
+  label?: string;
   caption?: string;
   detail?: string;
+  center?: ReactNode;
   right?: ReactNode;
 }) {
   return (
@@ -134,7 +136,7 @@ export function StepBar({
         )}
       </div>
       <div className="flow-bar-center">
-        <ProgressBar value={value} max={max} label={label} caption={caption} detail={detail} />
+        {center ?? <ProgressBar value={value} max={max} label={label} caption={caption} detail={detail} />}
       </div>
       <div className="flow-bar-right">
         {right ?? <span className="w-11 shrink-0 lg:hidden" aria-hidden="true" />}

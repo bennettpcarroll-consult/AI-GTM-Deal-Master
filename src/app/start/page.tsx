@@ -48,13 +48,6 @@ export default function StartPage() {
   // Industries where the company's own deal is written: objections, lines and traps all theirs.
   const tailored = (id: VerticalId) => Boolean(clusterId && seatId && curriculum.seatDeals[`${clusterId}__${id}__${seatId}`]);
   const cluster = clusterId ? curriculum.clusters[clusterId] : null;
-  const crumb =
-    step === 'seat' && cluster
-      ? cluster.display_name
-      : step === 'vertical' && cluster && seat
-        ? `${cluster.display_name} › ${seat.name}`
-        : null;
-
   // One tap on steps 1 and 2: the pick shows its tick for a beat, then the next step slides in. No Continue button.
   const pickCluster = (id: ClusterId) => {
     if (id !== clusterId) setSeatId(null);
@@ -82,12 +75,49 @@ export default function StartPage() {
         <StepBar
           exitHref={isCluster ? (state.trajectories.length > 0 ? '/path' : '/') : undefined}
           onBack={isCluster ? undefined : () => setStep(STEPS[index - 1]!)}
-          value={index + 1}
-          max={STEPS.length}
-          label="Setup progress"
-          caption={`Step ${index + 1} of ${STEPS.length}`}
-          detail={STEP_LABELS[step]}
-          right={crumb ? <span className="t-small hidden text-right font-semibold text-ink sm:inline">{crumb}</span> : undefined}
+          center={
+            <ol
+              className="flex items-center gap-3 lg:gap-5 lg:rounded-full lg:border lg:border-rule-strong lg:bg-paper lg:px-5 lg:py-1.5 lg:shadow-sm"
+              aria-label="Setup steps"
+            >
+              {STEPS.map((item, stepIndex) => {
+                const done = stepIndex < index;
+                const active = stepIndex === index;
+                const pickedLabel =
+                  item === 'cluster' && cluster
+                    ? cluster.display_name
+                    : item === 'seat' && seat
+                      ? seat.name
+                      : null;
+                return (
+                  <li
+                    key={item}
+                    aria-current={active ? 'step' : undefined}
+                    className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap t-chip ${
+                      active ? 'font-bold text-ink' : done ? 'font-semibold text-ink' : 'font-semibold text-slate'
+                    }`}
+                  >
+                    <span
+                      className={`grid h-5 w-5 shrink-0 place-items-center rounded-full tabular-nums ${
+                        done ? 'bg-profit text-white' : active ? 'bg-ink text-white' : 'bg-deep text-slate'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {done ? <Check className="h-3 w-3" strokeWidth={3} /> : stepIndex + 1}
+                    </span>
+                    {done && pickedLabel ? (
+                      <>
+                        <span className="hidden sm:inline">{pickedLabel}</span>
+                        <span className="sm:hidden">{STEP_LABELS[item]}</span>
+                      </>
+                    ) : (
+                      <span>{STEP_LABELS[item]}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          }
         />
       }
       footer={
