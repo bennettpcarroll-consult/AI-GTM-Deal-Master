@@ -1176,6 +1176,23 @@ function Debrief({
               ))}
             </dl>
 
+            {room.picks.length > 0 && (
+              <div className="mt-4 flex items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2">
+                <span className="t-chip font-semibold text-slate">Room temperature</span>
+                <div className="flex items-center gap-1.5" aria-label="Beat-by-beat momentum">
+                  {room.picks.map((pick, idx) => (
+                    <span
+                      key={`${pick.beatId}-${idx}`}
+                      title={`Beat ${idx + 1}: ${pick.kind === 'elite' ? 'Strong' : 'Miss'}`}
+                      className={`h-2.5 w-6 rounded-full ${
+                        pick.kind === 'elite' ? 'bg-profit' : 'bg-leak'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
             {walkoutRole && (
               <div className="mt-4 flex flex-col gap-1 rounded-panel bg-leak-soft p-4" role="status">
                 <p className="t-body font-semibold text-leak-ink">The {walkoutRole} ended the meeting.</p>
