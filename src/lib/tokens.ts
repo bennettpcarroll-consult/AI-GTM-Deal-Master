@@ -10,6 +10,8 @@
 
 export const COLOR = {
   paper: '#ffffff',
+  warmPaper: '#fffdf9',
+  coolPaper: '#f8f9fb',
   deep: '#f4f5f7',
   'deep-hover': '#eaecef',
   muted: '#e5e7eb',
@@ -52,6 +54,18 @@ export const CATEGORY_COLOR = {
   agents: { band: '#be185d', ink: '#be185d', soft: '#fcebf3' },
   /** 6. Reserved 6th category slot — Steel Slate */
   platform: { band: '#334155', ink: '#334155', soft: '#eef2f6' }
+} as const;
+
+/** Muted mineral washes for the 8 Deal Room editorial role archetypes. */
+export const MINERAL_WASH = {
+  finance: '#f5efe6',
+  risk: '#ebf0f5',
+  legal: '#f3ecea',
+  tech: '#ebf3f0',
+  ops: '#f0f2ea',
+  innovation: '#f7f1e3',
+  executive: '#efefef',
+  gtm: '#f5ece6'
 } as const;
 
 /* ---------- Type: one ramp. Each role is fluid between a phone (375px) and a laptop (1440px) and capped beyond. ---------- */

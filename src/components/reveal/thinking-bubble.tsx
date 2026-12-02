@@ -4,16 +4,10 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Check, ChevronRight, History, X } from 'lucide-react';
 import type { SignalId } from '@/lib/curriculum/schema';
 import { splitSpeaker } from '@/lib/reveal';
+import { assignmentForRole } from '@/lib/role-archetypes';
 import type { Turn } from '@/lib/simulator';
+import { RolePortrait } from './role-portrait';
 import type { ReadNote } from './use-reveal';
-
-function initials(label: string): string {
-  const parts = label.split(/[\s,]+/).filter((word) => word && !/^(of|the|and)$/i.test(word) && /[A-Za-z]/.test(word));
-  const letter = (word: string) => word.match(/[A-Za-z]/)?.[0] ?? '';
-  if (parts.length === 0) return '';
-  if (parts.length === 1) return parts[0]!.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase();
-  return `${letter(parts[0]!)}${letter(parts[parts.length - 1]!)}`.toUpperCase();
-}
 
 function shortExcerpt(text: string, maxWords = 7): string {
   const words = text.trim().split(/\s+/).filter(Boolean);
@@ -56,12 +50,7 @@ export function ConversationHistory({
         const verified = turn.reveal === 'verbatim' && turn.signal;
         return (
           <li key={turn.id} data-turn-id={turn.id} className="flex items-start gap-3">
-            <span
-              className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-deep t-chip font-bold text-ink ring-1 ring-rule-strong"
-              aria-hidden="true"
-            >
-              {initials(who.name)}
-            </span>
+            <RolePortrait assignment={assignmentForRole(turn.speakerRole)} size="sm" />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="t-small font-semibold text-ink">{who.name}</span>
@@ -116,7 +105,7 @@ export function PriorWhisper({
   if (visible.length === 0) return null;
 
   const last = [...visible].reverse().find((turn) => turn.speaker === 'buyer') ?? visible.at(-1)!;
-  const lastWho = last.speaker === 'learner' ? 'You' : initials(splitSpeaker(last.speakerRole).name);
+  const lastWho = last.speaker === 'learner' ? 'You' : splitSpeaker(last.speakerRole).name;
   const snippet = shortExcerpt(last.content, 7);
 
   return (
@@ -225,9 +214,7 @@ export function StageLine({
       <blockquote className="t-stage max-w-stage text-ink">“{turn.content}”</blockquote>
       {read}
       <figcaption className="mt-3 flex items-center gap-2 t-small font-semibold text-ink">
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink t-chip font-bold text-white" aria-hidden="true">
-          {initials(who.name)}
-        </span>
+        <RolePortrait assignment={assignmentForRole(turn.speakerRole)} size="sm" ringClass="ring-1 ring-ink" />
         <span>
           {who.name}
           {who.role ? <span className="font-normal text-slate">, {who.role}</span> : null}
