@@ -147,6 +147,8 @@ export const WIDTH = {
   options: '56rem',
   /** The Minutes rail beside the stage. */
   rail: '18rem',
+  /** The Deal Sheet right rail beside the conversation table on xl+ desktops. */
+  sheet: '22rem',
   /** The hub sidebar. Wave 3; the token lands with the frame so later shells do not invent a width. */
   nav: '15rem',
   /** Meeting and setup progress, so the track does not stretch across the frame. */
