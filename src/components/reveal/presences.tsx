@@ -44,7 +44,7 @@ export function Presences({
   const words = loadCurriculum().room.posture;
   const litKey = youLit ? null : active;
   return (
-    <ul className="seat-row max-w-full overflow-x-auto" aria-label="At the table">
+    <ul className="seat-row max-w-full overflow-x-auto pb-1 lg:hidden" aria-label="At the table">
       {seats.map((seat) => {
         const hasSpoken = spoken.some((role) => role === seat.key || role === seat.role || (seat.role && role.endsWith(`, ${seat.role}`)) || (seat.name && role.startsWith(`${seat.name},`)));
         const mood = presencePosture(state, seat.key, hasSpoken);

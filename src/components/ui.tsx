@@ -110,20 +110,29 @@ export function FocusScreen({
 }) {
   const adopted = layout !== 'column';
   return (
-    <div
-      data-frame=""
-      data-layout={layout}
-      className={
-        adopted
-          ? 'mx-auto flex min-h-dvh w-full max-w-page flex-col px-5 pb-6 pt-4 sm:px-8 lg:px-10 xl:px-16'
-          : 'mx-auto flex min-h-dvh w-full max-w-column flex-col px-5 pb-6 pt-4'
-      }
-    >
-      {top}
-      <div className={`flex flex-1 flex-col ${footer ? 'pb-6' : ''}`} {...(adopted ? {} : { 'data-measure': '' })}>
-        {children}
+    <div className={adopted ? 'min-h-dvh w-full bg-paper lg:bg-deep' : 'min-h-dvh w-full bg-paper'}>
+      <div
+        data-frame=""
+        data-layout={layout}
+        className={
+          adopted
+            ? 'mx-auto flex min-h-dvh w-full max-w-page flex-col px-5 pb-6 pt-4 sm:px-8 lg:px-10 xl:px-16'
+            : 'mx-auto flex min-h-dvh w-full max-w-column flex-col px-5 pb-6 pt-4'
+        }
+      >
+        {top}
+        <div className={`flex flex-1 flex-col ${footer ? 'pb-6' : ''}`} {...(adopted ? {} : { 'data-measure': '' })}>
+          {children}
+        </div>
+        {footer && (
+          <div
+            data-room-footer={layout === 'stage' ? '' : undefined}
+            className={`sticky bottom-0 pb-1 pt-3 ${adopted ? 'bg-paper shadow-fade lg:bg-deep lg:shadow-none' : '-mx-5 bg-paper px-5 shadow-fade'}`}
+          >
+            {footer}
+          </div>
+        )}
       </div>
-      {footer && <div data-room-footer={layout === 'stage' ? '' : undefined} className={`sticky bottom-0 bg-paper pb-1 pt-3 shadow-fade ${adopted ? '' : '-mx-5 px-5'}`}>{footer}</div>}
     </div>
   );
 }
