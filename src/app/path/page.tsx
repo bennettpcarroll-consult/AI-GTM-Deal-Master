@@ -214,7 +214,7 @@ export default function PathPage() {
 
         <aside aria-label="Deal context" className="hidden xl:sticky xl:top-6 xl:flex xl:flex-col xl:gap-4">
           <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />
-          <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Account overview">
+          <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-4 shadow-sm" aria-label="Account overview">
             <p className="t-label">Active account</p>
             <div className="flex flex-col gap-1">
               <p className="t-item text-ink">{vertical.display_name}</p>
