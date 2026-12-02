@@ -81,7 +81,9 @@ export function StepBar({
       ) : (
         <span className="w-2" />
       )}
-      <ProgressBar value={value} max={max} label={label} />
+      <div className="flex w-full min-w-16 max-w-progress flex-1">
+        <ProgressBar value={value} max={max} label={label} />
+      </div>
       {right}
     </div>
   );
