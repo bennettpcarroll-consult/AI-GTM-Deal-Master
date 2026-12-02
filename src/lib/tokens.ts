@@ -33,6 +33,27 @@ export const COLOR = {
   linkedin: '#0a66c2'
 } as const;
 
+/**
+ * Category path identity palette (Benney, 2026-12-02): 6 distinct, WCAG AA white-text-safe palettes
+ * for the AI technology stack categories (5 active + 6th slot ready). Anchored evenly across Start,
+ * Briefing, Path, Concept, Deal Room, Recap, Competition, Skills and AppShell. Never overlaps profit
+ * green (completed modules & verified proof) or ambiguous pillar orange.
+ */
+export const CATEGORY_COLOR = {
+  /** 1. Compute & Cloud Infra — Cobalt Blue */
+  compute: { band: '#1f6fd1', ink: '#1f6fd1', soft: '#e8f2ff' },
+  /** 2. Foundation Models — Royal Violet */
+  models: { band: '#7c3aed', ink: '#7c3aed', soft: '#f3edff' },
+  /** 3. Data & Context — Deep Ocean Cyan */
+  data: { band: '#0e7490', ink: '#0e7490', soft: '#e6f6fa' },
+  /** 4. Agentic Harness — Deep Indigo */
+  harness: { band: '#4338ca', ink: '#4338ca', soft: '#eef0ff' },
+  /** 5. Vertical Agents — Deep Berry */
+  agents: { band: '#be185d', ink: '#be185d', soft: '#fcebf3' },
+  /** 6. Reserved 6th category slot — Steel Slate */
+  platform: { band: '#334155', ink: '#334155', soft: '#eef2f6' }
+} as const;
+
 /* ---------- Type: one ramp. Each role is fluid between a phone (375px) and a laptop (1440px) and capped beyond. ---------- */
 
 const MIN_VW = 375;

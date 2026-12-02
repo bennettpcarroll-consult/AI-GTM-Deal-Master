@@ -25,7 +25,8 @@ export function DealSheet({
   signalLabel,
   stage,
   carryQuote,
-  pulsingSignal
+  pulsingSignal,
+  accent
 }: {
   signals: SignalId[];
   bindings: RoomState['sim']['bindings'];
@@ -34,6 +35,7 @@ export function DealSheet({
   stage?: string;
   carryQuote?: { content: string; speakerRole: string } | null;
   pulsingSignal?: SignalId | null;
+  accent?: { ink: string; tint: string };
 }) {
   const verifiedCount = signals.filter((signal) => bindings[signal].bars === 4).length;
 
@@ -70,13 +72,8 @@ export function DealSheet({
               const cardBorder = verified
                 ? 'border-profit/40 bg-paper'
                 : partial
-                  ? 'border-value/60 bg-paper'
+                  ? 'border-rule-strong bg-paper'
                   : 'border-hairline bg-paper';
-              const statusTone = verified
-                ? 'bg-profit-soft text-profit-ink'
-                : partial
-                  ? 'bg-value-soft text-value-ink'
-                  : 'bg-deep text-slate';
 
               return (
                 <li
@@ -85,14 +82,17 @@ export function DealSheet({
                   className={`flex flex-col gap-2 rounded-tile border p-3 transition-colors duration-pop ${cardBorder} ${
                     pulsing ? 'signal-settled' : ''
                   }`}
+                  style={partial && accent ? { borderColor: accent.ink } : undefined}
                 >
                   <div className="flex items-center gap-2">
-                    <SignalIcon
-                      signal={signal}
-                      className={`h-4 w-4 shrink-0 ${
-                        verified ? 'text-profit-ink' : partial ? 'text-value-ink' : 'text-slate'
-                      }`}
-                    />
+                    <span style={partial && accent ? { color: accent.ink } : undefined}>
+                      <SignalIcon
+                        signal={signal}
+                        className={`h-4 w-4 shrink-0 ${
+                          verified ? 'text-profit-ink' : partial ? 'text-ink' : 'text-slate'
+                        }`}
+                      />
+                    </span>
                     <span
                       className={`flex-1 t-small font-semibold ${
                         verified ? 'text-ink' : partial ? 'text-ink' : 'text-charcoal'
@@ -100,7 +100,12 @@ export function DealSheet({
                     >
                       {signalLabel(signal)}
                     </span>
-                    <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-semibold ${statusTone}`}>
+                    <span
+                      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-semibold ${
+                        verified ? 'bg-profit-soft text-profit-ink' : 'bg-deep text-slate'
+                      }`}
+                      style={partial && accent ? { background: accent.tint, color: accent.ink } : undefined}
+                    >
                       <StatusIcon className="h-3 w-3" strokeWidth={2.25} aria-hidden="true" />
                       {verified ? 'Verified' : partial ? 'Opened' : 'Open'}
                     </span>
@@ -108,8 +113,9 @@ export function DealSheet({
                   {quoteTurn && (
                     <blockquote
                       className={`rounded-sm border-l-2 px-3 py-2 t-chip leading-relaxed text-charcoal ${
-                        verified ? 'border-profit bg-profit-soft/50' : 'border-value bg-value-soft/60'
+                        verified ? 'border-profit bg-profit-soft/50' : 'border-ink bg-deep'
                       }`}
+                      style={partial && accent ? { borderLeftColor: accent.ink, background: accent.tint } : undefined}
                     >
                       “{quoteTurn.content}”
                     </blockquote>

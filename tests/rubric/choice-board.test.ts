@@ -26,9 +26,9 @@ describe('onboarding choice board', () => {
     expect(css).not.toContain('repeat(5,');
   });
 
-  it('keeps the neutral company mark the logo story owns', () => {
+  it('keeps the neutral company mark on Step 2 and distinct category colours on Step 1 (U10)', () => {
     expect(start).toContain('<CompanyLogo id={player.id} name={player.name} />');
-    expect(start).not.toContain('LAYER_STYLE');
+    expect(start).toContain('categoryStyle(item.stack_order)');
   });
 
   it('shows only the 3 step capsules in StepBar (no redundant progress bar or 1-of-3 counter) and puts no buttons before choices (U7)', () => {

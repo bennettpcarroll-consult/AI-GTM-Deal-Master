@@ -10,6 +10,7 @@ import { currentEngagement } from '@/lib/engagement';
 import { setActiveTrajectory, type AppState, type Trajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 import { Mark } from '@/components/logo';
+import { categoryStyle } from '@/lib/brand';
 import { trajectoryLabel } from '@/lib/views';
 import { COLOR } from '@/lib/tokens';
 
@@ -34,6 +35,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
   const { update } = useAppState();
   const engagement = currentEngagement(state);
   const curriculum = loadCurriculum();
+  const catStyle = trajectory ? categoryStyle(curriculum.clusters[trajectory.clusterId]?.stack_order) : null;
   const forecast = trajectory ? forecastFor(curriculum, trajectory) : null;
   const [open, setOpen] = useState<Panel>(null);
   const mobileHeaderRef = useRef<HTMLElement>(null);
@@ -131,7 +133,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                   aria-label={`${engagement.streak} day streak`}
                   title="Day streak"
                   className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-bold tabular-nums hover:bg-deep"
-                  style={{ color: engagement.streak > 0 ? COLOR.value.ink : COLOR.slate }}
+                  style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
                 >
                   <Flame className="h-5 w-5" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
                   {engagement.streak}
@@ -160,7 +162,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
             <div className="absolute right-4 top-full z-50 mt-2 w-popover animate-drop rounded-panel border border-rule-strong bg-paper p-4 opacity-100 shadow-float" role="status">
               {open === 'streak' ? (
                 <>
-                  <p className="t-item flex items-center gap-2 text-value-ink">
+                  <p className="t-item flex items-center gap-2 text-ink">
                     <Flame className="h-4 w-4" aria-hidden="true" /> {engagement.streak}-day streak
                   </p>
                   <p className="t-small mt-1">Practice daily to keep it.</p>
@@ -211,7 +213,10 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                   className="flex min-h-12 w-full items-center justify-between gap-2 rounded-panel border border-hairline bg-paper px-3 py-2 text-left shadow-sm transition hover:border-rule-strong"
                 >
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="t-label">Active path</span>
+                    <span className="inline-flex items-center gap-1.5 t-label">
+                      {catStyle && <span className="h-2 w-2 rounded-full" style={{ background: catStyle.band }} aria-hidden="true" />}
+                      Active path
+                    </span>
                     <span className="t-small font-bold text-ink">{trajectoryLabel(trajectory)}</span>
                   </span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition ${open === 'trajectory' ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -249,7 +254,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                   <div className="rounded-panel border border-hairline bg-paper p-3 shadow-sm">
                     <p
                       className="flex items-center gap-2 t-small font-bold tabular-nums"
-                      style={{ color: engagement.streak > 0 ? COLOR.value.ink : COLOR.slate }}
+                      style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
                     >
                       <Flame className="h-4 w-4 shrink-0" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
                       {engagement.streak}-day streak

@@ -6,7 +6,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { CompanyLogo } from '@/components/company-logo';
 import { Glyph, IconTile } from '@/components/glyph';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
-import { BRAND } from '@/lib/brand';
+import { categoryStyle } from '@/lib/brand';
 import { loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
 import { loadCurriculum, scenarioFor, sharedDealName } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
@@ -152,15 +152,23 @@ export default function StartPage() {
             <div className="choice-board mt-6" role="group" aria-label="AI categories" data-count={CLUSTER_IDS.length}>
               {CLUSTER_IDS.map((id) => {
                 const item = curriculum.clusters[id];
+                const style = categoryStyle(item.stack_order);
                 const layerSeats = seatsFor(competition, id);
                 const pressed = clusterId === id;
                 return (
-                  <button key={id} type="button" className="choice" aria-pressed={pressed} onClick={() => pickCluster(id)}>
+                  <button
+                    key={id}
+                    type="button"
+                    className="choice"
+                    aria-pressed={pressed}
+                    style={pressed ? { borderColor: style.ink, background: style.tint } : undefined}
+                    onClick={() => pickCluster(id)}
+                  >
                     <span className="flex w-full items-start justify-between gap-3">
-                      <IconTile tint={BRAND.deep} color={BRAND.ink}>
+                      <IconTile tint={style.tint} color={style.ink}>
                         <Glyph name={item.glyph} className="h-6 w-6" />
                       </IconTile>
-                      <Tick pressed={pressed} />
+                      <Tick pressed={pressed} accent={style.ink} />
                     </span>
                     <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
                       <span className="t-heading text-ink">{item.display_name}</span>
@@ -198,18 +206,26 @@ export default function StartPage() {
             <div className="choice-board mt-6" role="group" aria-label="Industries" data-count={seatVerticals(seat).length}>
               {seatVerticals(seat).map((id) => {
                 const item = curriculum.verticals[id];
+                const style = categoryStyle(cluster?.stack_order);
                 const pressed = verticalId === id;
                 return (
-                  <button key={id} type="button" className="choice" aria-pressed={pressed} onClick={() => setVerticalId(id)}>
+                  <button
+                    key={id}
+                    type="button"
+                    className="choice"
+                    aria-pressed={pressed}
+                    style={pressed ? { borderColor: style.ink, background: style.tint } : undefined}
+                    onClick={() => setVerticalId(id)}
+                  >
                     <span className="flex w-full items-start justify-between gap-3">
-                      <IconTile tint={BRAND.deep} color={BRAND.ink}>
+                      <IconTile tint={style.tint} color={style.ink}>
                         <Glyph name={item.glyph} className="h-6 w-6" />
                       </IconTile>
                       <span className="flex items-center gap-2">
                         {tailored(id) && (
                           <span className="t-chip rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>
                         )}
-                        <Tick pressed={pressed} />
+                        <Tick pressed={pressed} accent={style.ink} />
                       </span>
                     </span>
                     <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
@@ -234,9 +250,13 @@ const TITLES: Record<Step, string> = {
   vertical: 'Who are you selling into?'
 };
 
-function Tick({ pressed }: { pressed: boolean }) {
+function Tick({ pressed, accent }: { pressed: boolean; accent?: string }) {
   return (
-    <span className={`choice-tick grid h-6 w-6 shrink-0 place-items-center rounded-full ${pressed ? 'bg-ink text-white' : 'border-2 border-rule-strong'}`} aria-hidden="true">
+    <span
+      className={`choice-tick grid h-6 w-6 shrink-0 place-items-center rounded-full ${pressed ? 'bg-ink text-white' : 'border-2 border-rule-strong'}`}
+      style={pressed && accent ? { background: accent } : undefined}
+      aria-hidden="true"
+    >
       {pressed && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
     </span>
   );

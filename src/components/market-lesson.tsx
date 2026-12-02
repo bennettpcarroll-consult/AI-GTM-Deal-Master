@@ -1,5 +1,5 @@
 import { Coins, Layers, Lightbulb, Receipt, Swords } from 'lucide-react';
-import { FAMILY_COLOR, FAMILY_TINT, LAYER_STYLE } from '@/lib/brand';
+import { LAYER_STYLE, categoryStyle } from '@/lib/brand';
 import type { Curriculum } from '@/lib/curriculum/load';
 import type { Cluster } from '@/lib/curriculum/schema';
 import { familyOf } from '@/lib/skills';
@@ -17,7 +17,7 @@ const CARD_ICONS = [Layers, Receipt, Coins, Swords];
  */
 export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = [] }: { curriculum: Curriculum; cluster: Cluster; index: number; eyebrow: string; proof?: FieldSignal[] }) {
   const card = cluster.lesson.cards[index];
-  const style = LAYER_STYLE[cluster.stack_order] ?? LAYER_STYLE[1]!;
+  const style = categoryStyle(cluster.stack_order);
   const Icon = CARD_ICONS[index] ?? Lightbulb;
   if (!card) return null;
 
@@ -91,7 +91,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = 
                 if (!skill || !family) return null;
                 return (
                   <li key={id} className="flex items-center gap-3">
-                    <IconTile tint={FAMILY_TINT[familyId] ?? COLOR.deep} color={FAMILY_COLOR[familyId] ?? COLOR.slate} size="sm">
+                    <IconTile tint={style.tint} color={style.ink} size="sm">
                       <Glyph name={family.glyph} className="h-4 w-4" />
                     </IconTile>
                     <span className="t-item">{skill.label}</span>

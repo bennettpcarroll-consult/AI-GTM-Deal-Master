@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { COLOR, HERO, MOTION, RADIUS, RAMP, SPACE_NAMED, SPACE_STEPS, TYPE, WIDTH, fluid } from '@/lib/tokens';
+import { CATEGORY_COLOR, COLOR, HERO, MOTION, RADIUS, RAMP, SPACE_NAMED, SPACE_STEPS, TYPE, WIDTH, fluid } from '@/lib/tokens';
 
 /**
  * The design system gate (docs/design-system.md). Benney, 2026-11-29: one clear descending hierarchy.
@@ -165,18 +165,40 @@ describe('design system: colour', () => {
     expect(ui).not.toMatch(/#c77dff|people-soft|people-ink/i);
   });
 
-  it('keeps onboarding neutral and leaves layer colours on Competition and the market lesson', () => {
+  it('anchors one distinct non-profit category colour across the entire platform and bans ambiguous journey orange (U10)', () => {
     const start = components.find(({ path }) => path.endsWith('app/start/page.tsx'))!.text;
     const logo = components.find(({ path }) => path.endsWith('components/company-logo.tsx'))!.text;
-    expect(start).not.toMatch(/LAYER_STYLE/);
-    expect(start).toContain('tint={BRAND.deep}');
-    expect(start).toContain('color={BRAND.ink}');
-    expect(start).toContain('bg-deep');
-    expect(logo).not.toMatch(/LAYER_STYLE|IconTile|background:/);
+    const pathPage = components.find(({ path }) => path.endsWith('app/path/page.tsx'))!.text;
+    const room = components.find(({ path }) => path.endsWith('components/room-session.tsx'))!.text;
+    const concept = components.find(({ path }) => path.endsWith('app/concept/[tier]/concept-page.tsx'))!.text;
+    const recap = components.find(({ path }) => path.endsWith('app/recap/[tier]/recap-page.tsx'))!.text;
+    const skills = components.find(({ path }) => path.endsWith('app/skills/page.tsx'))!.text;
+    const shell = components.find(({ path }) => path.endsWith('components/app-shell.tsx'))!.text;
+    const brandTs = read(join(ROOT, 'src/lib/brand.ts')).text;
+
+    // Third-party company logos stay on neutral bg-deep (never category-tinted).
+    expect(logo).not.toMatch(/LAYER_STYLE|categoryStyle|IconTile|background:/);
     expect(logo).toContain('bg-deep');
+
+    // Six distinct category slots, none overlapping profit green or pillar orange.
+    expect(Object.keys(CATEGORY_COLOR)).toHaveLength(6);
+    const bands = Object.values(CATEGORY_COLOR).map((entry) => entry.band);
+    expect(new Set(bands).size).toBe(6);
+    for (const entry of Object.values(CATEGORY_COLOR)) {
+      expect(entry.band).not.toBe(COLOR.profit.DEFAULT);
+      expect(entry.band).not.toBe(COLOR.profit.ink);
+      expect(entry.band).not.toBe(COLOR.value.DEFAULT);
+      expect(entry.band).not.toBe(COLOR.value.ink);
+      expect(entry.band).not.toBe(COLOR['brand-ink'].orange);
+    }
+
+    // Category palette anchored evenly across every platform flow; zero ambiguous orange (PILLAR_BAND / value-ink / value-soft).
+    for (const source of [start, pathPage, room, concept, recap, skills, shell]) {
+      expect(source).toMatch(/categoryStyle/);
+      expect(source).not.toMatch(/PILLAR_BAND|PILLAR_TINT|value-soft|value-ink/);
+    }
+    expect(brandTs).not.toContain('PILLAR_BAND');
     expect(components.find(({ path }) => path.endsWith('app/competition/page.tsx'))!.text).toMatch(/LAYER_STYLE/);
-    expect(components.find(({ path }) => path.endsWith('components/market-lesson.tsx'))!.text).toMatch(/LAYER_STYLE/);
-    expect(components.find(({ path }) => path.endsWith('app/concept/[tier]/concept-page.tsx'))!.text).toMatch(/PILLAR_TINT/);
-    expect(components.find(({ path }) => path.endsWith('app/recap/[tier]/recap-page.tsx'))!.text).toMatch(/PILLAR_TINT/);
+    expect(components.find(({ path }) => path.endsWith('components/market-lesson.tsx'))!.text).toMatch(/categoryStyle/);
   });
 });

@@ -5,7 +5,7 @@ import { BookOpen, ChevronDown, ChevronRight, Dumbbell, Lock } from 'lucide-reac
 import { AppShell } from '@/components/app-shell';
 import { Glyph } from '@/components/glyph';
 import { LIST_ROW, ListGroup, Loading, MasteryBadge } from '@/components/ui';
-import { FAMILY_COLOR } from '@/lib/brand';
+import { categoryStyle } from '@/lib/brand';
 import { briefFor } from '@/lib/brief';
 import { loadCurriculum, scenarioFor, seatDealFor } from '@/lib/curriculum/load';
 import { dueSharpen } from '@/lib/sharpen';
@@ -13,13 +13,13 @@ import { masteryMap, whereTaught } from '@/lib/skills';
 import { dayKey } from '@/lib/engagement';
 import { tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
-import { COLOR } from '@/lib/tokens';
 
 export default function SkillsPage() {
   const { state } = useAppState();
   const curriculum = loadCurriculum();
   if (!state) return <Loading />;
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
+  const catStyle = categoryStyle(trajectory ? curriculum.clusters[trajectory.clusterId]?.stack_order : undefined);
   const mastery = masteryMap(curriculum, state, trajectory);
   // Daily reps sharpen what the room taught, so they open after the first drill. Missed moves due today lead the set.
   const repsOpen = state.trajectories.some((candidate) => candidate.sessions.length > 0);
@@ -52,9 +52,15 @@ export default function SkillsPage() {
             <div className="overflow-hidden rounded-panel border border-hairline bg-paper">
               {repsOpen ? (
                 <Link href="/reps" className={`${LIST_ROW} hover:bg-deep`}>
-                  <Dumbbell className="h-5 w-5 text-value-ink" aria-hidden="true" />
+                  <Dumbbell className="h-5 w-5" style={{ color: catStyle.ink }} aria-hidden="true" />
                   <span className="flex-1">Daily reps</span>
-                  {due > 0 ? <span className="t-small font-semibold tabular-nums text-value-ink">{due} to sharpen</span> : <span className="t-small tabular-nums">5 reps · 1 min</span>}
+                  {due > 0 ? (
+                    <span className="t-small font-semibold tabular-nums" style={{ color: catStyle.ink }}>
+                      {due} to sharpen
+                    </span>
+                  ) : (
+                    <span className="t-small tabular-nums">5 reps · 1 min</span>
+                  )}
                   <ChevronRight className="h-4 w-4 text-slate" aria-hidden="true" />
                 </Link>
               ) : (
@@ -80,7 +86,7 @@ export default function SkillsPage() {
 
         <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
           {curriculum.families.map((family) => {
-            const color = FAMILY_COLOR[family.id] ?? COLOR.slate;
+            const color = catStyle.ink;
             return (
               <ListGroup
                 key={family.id}

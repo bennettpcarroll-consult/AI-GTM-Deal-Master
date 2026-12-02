@@ -7,7 +7,7 @@ import { ArrowRight, ChevronRight, Download, Flag, Repeat, Swords } from 'lucide
 import { challengeHref } from '@/lib/challenge';
 import { IconTile } from '@/components/glyph';
 import { FocusScreen, Loading } from '@/components/ui';
-import { BRAND, PILLAR_TINT } from '@/lib/brand';
+import { BRAND, categoryStyle } from '@/lib/brand';
 import { briefFor, sectionUnlockedBy } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, TIERS, type Tier } from '@/lib/curriculum/schema';
@@ -49,9 +49,11 @@ export function RecapPage() {
   }
 
   const rubric = curriculum.rubrics[tier];
+  const cluster = curriculum.clusters[trajectory.clusterId];
+  const catStyle = categoryStyle(cluster.stack_order);
   const pillar = arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier, trajectory.seatId);
-  const color = rubric.text_color;
-  const tint = PILLAR_TINT[tier];
+  const color = catStyle.ink;
+  const tint = catStyle.tint;
   const sessions = trajectory.sessions.filter((session) => session.tier === tier && session.mode === 'drill');
   const latestPassed = rubric.drills
     .map((drill) => [...sessions].reverse().find((session) => session.drillId === drill.id && session.passed))
@@ -158,7 +160,7 @@ export function RecapPage() {
           )}
 
           {queued > 0 && (
-            <p className="flex items-center gap-2 rounded-panel bg-value-soft px-4 py-3 t-body font-semibold text-value-ink">
+            <p className="flex items-center gap-2 rounded-panel px-4 py-3 t-body font-semibold" style={{ background: tint, color }}>
               <Repeat className="h-4 w-4 shrink-0" aria-hidden="true" />
               {queued === 1 ? '1 move you missed comes back' : `${queued} moves you missed come back`} in your daily reps.
             </p>

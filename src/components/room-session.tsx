@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Building2, Check, ChevronDown, Crown, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
-import { BRAND, PILLAR_TINT } from '@/lib/brand';
+import { BRAND, categoryStyle } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
@@ -62,8 +62,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const rubric = curriculum.rubrics[tier];
   const signals = signalDefinitions(curriculum);
   const isBoss = mode === 'boss';
-  const color = rubric.text_color;
-  const tint = PILLAR_TINT[tier];
+  const catStyle = categoryStyle(cluster.stack_order);
+  const color = catStyle.ink;
+  const tint = catStyle.tint;
 
   // Objections the path's buyers already raised, read once as the room opens, so saving this meeting never reshapes it.
   const [heardObjections] = useState(() => objectionsHeard(trajectory.sessions));
@@ -552,6 +553,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 walkedOut={room.walkedOut}
                 reduced={reduced}
                 signalLabel={signalLabel}
+                accent={{ ink: color, tint }}
                 onContinue={continueReaction}
                 onFinish={finish}
               />
@@ -677,6 +679,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               stage={stage}
               carryQuote={carry?.quote ?? null}
               pulsingSignal={reaction?.upgraded?.signal ?? null}
+              accent={{ ink: color, tint }}
             />
           </div>
         </div>
@@ -696,6 +699,7 @@ function ReactionCard({
   walkedOut,
   reduced,
   signalLabel,
+  accent,
   onContinue,
   onFinish
 }: {
@@ -709,6 +713,7 @@ function ReactionCard({
   walkedOut: boolean;
   reduced: boolean;
   signalLabel: (signal: SignalId) => string;
+  accent: { ink: string; tint: string };
   onContinue: () => void;
   onFinish: () => void;
 }) {
@@ -765,10 +770,9 @@ function ReactionCard({
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-bold ${
-                upgraded.level === 'verified'
-                  ? 'bg-profit-soft text-profit-ink'
-                  : 'bg-value-soft text-value-ink'
+                upgraded.level === 'verified' ? 'bg-profit-soft text-profit-ink' : ''
               }`}
+              style={upgraded.level === 'opened' ? { background: accent.tint, color: accent.ink } : undefined}
             >
               <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
               + {signalLabel(upgraded.signal)} · {upgraded.level === 'verified' ? 'Verified' : 'Opened'}
@@ -1451,8 +1455,8 @@ function Recap({ room, record }: { room: RoomState; record: SessionRecord }) {
         </div>
       )}
       {queued > 0 && (
-        <p className="flex items-center gap-2 t-small font-semibold text-value-ink">
-          <Repeat className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <p className="flex items-center gap-2 t-small font-semibold text-ink">
+          <Repeat className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
           {queued === 1 ? '1 move' : `${queued} moves`} back in reps
         </p>
       )}
