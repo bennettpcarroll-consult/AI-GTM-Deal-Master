@@ -46,7 +46,7 @@ export function SeatStrip({ curriculum, state, trajectory, update }: { curriculu
       aria-label={`${brief.seat.name} brief, ${brief.unlocked} of ${brief.sections.length} sections`}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="t-label">You sell for</span>
+        <span className="t-item text-ink">{brief.seat.name}</span>
         <span className="inline-flex shrink-0 items-center gap-1.5">
           <span className={`t-chip rounded-full px-3 py-0.5 tabular-nums ${brief.complete ? 'bg-profit text-white' : 'bg-deep text-ink'}`}>
             Brief {brief.unlocked}/{brief.sections.length}
@@ -54,10 +54,7 @@ export function SeatStrip({ curriculum, state, trajectory, update }: { curriculu
           <ChevronRight className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
         </span>
       </div>
-      <div className="flex flex-col gap-1">
-        <span className="t-body font-semibold text-ink">{brief.seat.name}</span>
-        <span className="t-small leading-relaxed text-slate">{brief.seat.value}</span>
-      </div>
+      <span className="t-small leading-relaxed text-slate">{brief.seat.value}</span>
     </Link>
   );
 }
