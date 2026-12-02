@@ -218,8 +218,8 @@ export default function SkillsPage() {
                   />
                 </span>
 
-                <span className="flex w-52 shrink-0 items-center justify-end gap-3 text-right">
-                  <span className="hidden truncate t-chip text-slate sm:inline" data-allow-truncate>
+                <span className="flex shrink-0 items-center justify-end gap-3 text-right">
+                  <span className="hidden t-chip text-slate sm:inline">
                     {cue}
                   </span>
                   <span className="t-small font-semibold tabular-nums text-ink">

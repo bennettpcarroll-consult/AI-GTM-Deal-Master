@@ -342,7 +342,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               <p className="t-small text-slate">
                 {firstRoom || isBoss || retry ? rules : 'Press Enter to start'}
               </p>
-              <button type="button" className="btn-lit sm:w-auto sm:px-10" onClick={() => setPhase('room')}>
+              <button
+                type="button"
+                className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+                onClick={() => setPhase('room')}
+              >
                 Enter the room
               </button>
             </div>

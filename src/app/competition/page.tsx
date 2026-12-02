@@ -103,9 +103,13 @@ export default function CompetitionPage() {
           }
         />
 
-        {/* 4-Column Interactive Rival Selector Strip */}
+        {/* Interactive Rival Selector Strip */}
         {rivals.length > 0 && (
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" role="tablist" aria-label="Rivals">
+          <div
+            className={`grid grid-cols-2 gap-3 ${rivals.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}
+            role="tablist"
+            aria-label="Rivals"
+          >
             {rivals.map(({ rival }) => {
               const active = activeEntry?.rival.id === rival.id;
               const inDeal = rival.id === dealRival;
@@ -128,8 +132,8 @@ export default function CompetitionPage() {
                   <div className="flex min-w-0 items-center gap-2">
                     <CompanyLogo id={rival.id} name={rival.name} />
                     <div className="min-w-0">
-                      <p className="truncate t-small font-semibold text-ink">{rival.name}</p>
-                      <p className="truncate t-chip text-slate" data-allow-truncate>
+                      <p className="t-small font-semibold text-ink">{rival.name}</p>
+                      <p className="t-chip leading-snug text-slate">
                         {rival.usp}
                       </p>
                     </div>

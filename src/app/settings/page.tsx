@@ -101,6 +101,15 @@ export default function SettingsPage() {
               </button>
             );
           })}
+          {state.trajectories.length % 2 === 1 && (
+            <Link
+              href="/start"
+              className="flex flex-col items-center justify-center gap-2 rounded-card border border-dashed border-rule-strong bg-paper/50 p-5 text-slate transition hover:border-ink hover:bg-paper hover:text-ink"
+            >
+              <Plus className="h-5 w-5" aria-hidden="true" />
+              <span className="t-small font-semibold">Add path</span>
+            </Link>
+          )}
         </div>
 
         {/* Single Unified Control & Reset Bar */}
