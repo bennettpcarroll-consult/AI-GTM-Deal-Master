@@ -245,9 +245,9 @@
     box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
-  /* Primary activation shade — harmonizes with .btn-lit without muddy dark starts */
+  /* Restrained executive highlight — high-contrast 2-stop deep indigo to teal (zero rainbow/consumer tones) */
   .v6-hero-accent {
-    background: linear-gradient(95deg, theme('colors.leak.DEFAULT') 0%, theme('colors.work.DEFAULT') 55%, theme('colors.scale.DEFAULT') 100%);
+    background: linear-gradient(95deg, theme('colors.work.ink') 0%, theme('colors.scale.ink') 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

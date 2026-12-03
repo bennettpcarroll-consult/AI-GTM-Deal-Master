@@ -232,7 +232,7 @@ export default function FrontDoor() {
               Rehearse live AI buying rooms, clear enterprise compliance vetoes, and build the instincts that win the next decade.
             </p>
 
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-2 flex items-center justify-center">
               <button
                 type="button"
                 onClick={handlePrimaryHeroEntry}
@@ -242,9 +242,6 @@ export default function FrontDoor() {
                   ? `Resume ${trajectoryLabel(active)} →`
                   : 'Step Into a Live Room →'}
               </button>
-              <Link href="/start" className="btn-quiet min-h-tap px-6">
-                Choose Your AI Stack
-              </Link>
             </div>
           </div>
 
