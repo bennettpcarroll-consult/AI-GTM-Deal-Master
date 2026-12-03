@@ -225,7 +225,7 @@ export default function FrontDoor() {
             )}
 
             <h1 className="max-w-none t-display text-ink">
-              Own the room in the AI era.
+              <span className="v6-hero-accent">Own the room</span> in the AI era.
             </h1>
 
             <p className="max-w-stage t-lede text-charcoal">
@@ -260,7 +260,7 @@ export default function FrontDoor() {
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {/* Card 1: Interactive Stance-Shift Telemetry */}
-            <article className="flex flex-col justify-between gap-5 rounded-card border border-hairline bg-paper p-5 shadow-card">
+            <article className="flex flex-col justify-between gap-6 rounded-card border border-hairline bg-paper p-6 shadow-sm">
               <div className="rounded-panel border border-hairline bg-coolPaper p-4">
                 <div className="grid grid-cols-3 gap-2" role="group" aria-label="Interactive buyer stance selector">
                   {STANCE_DEMO.map((item, idx) => {
@@ -301,15 +301,15 @@ export default function FrontDoor() {
               </div>
 
               <div>
-                <h3 className="t-heading text-ink">Build AI-era instincts before it counts</h3>
-                <p className="mt-1.5 t-small text-slate">
-                  Read the exact moment a CDO pulls back or an architect leans in—building the executive presence that lands frontier AI roles.
+                <h3 className="t-heading text-ink">Read the room live.</h3>
+                <p className="mt-2 t-small text-slate">
+                  Spot the exact moment a CDO pulls back or an architect leans in—before your quarter is on the line.
                 </p>
               </div>
             </article>
 
             {/* Card 2: Enterprise Compliance & Production Risk Monitor */}
-            <article className="flex flex-col justify-between gap-5 rounded-card border border-hairline bg-paper p-5 shadow-card">
+            <article className="flex flex-col justify-between gap-6 rounded-card border border-hairline bg-paper p-6 shadow-sm">
               <div className="flex flex-col gap-2 rounded-panel border border-hairline bg-coolPaper p-4">
                 <div className="mb-1 flex items-center justify-between">
                   <span className="font-mono t-label text-slate">ARCHITECTURE GATE</span>
@@ -339,15 +339,15 @@ export default function FrontDoor() {
               </div>
 
               <div>
-                <h3 className="t-heading text-ink">Master enterprise AI buying &amp; compliance</h3>
-                <p className="mt-1.5 t-small text-slate">
-                  Rehearse real procurement vetoes—data sovereignty, FinOps, and 2am ops—not recycled SaaS discovery scripts.
+                <h3 className="t-heading text-ink">Clear real AI vetoes.</h3>
+                <p className="mt-2 t-small text-slate">
+                  Rehearse data egress, model risk, and 2am ops—not recycled SaaS discovery scripts.
                 </p>
               </div>
             </article>
 
             {/* Card 3: Light-Mode Closed-Won Ledger Card */}
-            <article className="flex flex-col justify-between gap-5 rounded-card border border-profit bg-paper p-5 shadow-card">
+            <article className="flex flex-col justify-between gap-6 rounded-card border border-hairline bg-paper p-6 shadow-sm">
               <div className="rounded-panel border border-profit/40 bg-provenPaper p-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono t-label text-profit-ink">CLOSED-WON LEDGER</span>
@@ -367,9 +367,9 @@ export default function FrontDoor() {
               </div>
 
               <div>
-                <h3 className="t-heading text-ink">Earn a record that opens doors</h3>
-                <p className="mt-1.5 t-small text-slate">
-                  Close all 4 pillars to engrave your Closed-Won ledger. Verifiable proof of judgment for hiring managers—zero HR certificates.
+                <h3 className="t-heading text-ink">Prove your judgment.</h3>
+                <p className="mt-2 t-small text-slate">
+                  Close all 4 pillars to engrave a verifiable Closed-Won record. Zero HR certificates.
                 </p>
               </div>
             </article>
@@ -379,11 +379,11 @@ export default function FrontDoor() {
         {/* BEAT 3: Abstracted 5-Layer Strip */}
         <section id="configurator" className="border-t border-hairline bg-coolPaper py-16 lg:py-20">
           <div className="mx-auto flex w-full max-w-architect flex-col items-center px-4 text-center">
-            <h2 className="max-w-stage t-title text-ink">
-              Five layers of the AI stack. Six enterprise verticals.
+            <h2 className="max-w-none t-title text-ink">
+              Five AI stack layers. <span className="v6-hero-accent">Six enterprise verticals.</span>
             </h2>
-            <p className="mt-3 max-w-column t-lede text-slate">
-              Pick your arena and step into a live buying room—free, no login.
+            <p className="mt-2 max-w-stage t-lede text-slate">
+              Pick your arena. Step into a live room—free, no login.
             </p>
 
             <div className="mt-8 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -399,7 +399,9 @@ export default function FrontDoor() {
                     <IconTile tint={style.tint} color={style.ink}>
                       <Glyph name={item.glyph} className="h-6 w-6" />
                     </IconTile>
-                    <span className="t-item text-ink">{item.display_name}</span>
+                    <span className="w-full truncate t-item text-ink">
+                      {id === 'compute_infra' ? 'Compute & Cloud' : item.display_name}
+                    </span>
                   </Link>
                 );
               })}
