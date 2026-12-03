@@ -123,27 +123,27 @@ export default function CompetitionPage() {
                     setCopied(false);
                     setSelectedRivalId(rival.id);
                   }}
-                  className={`flex items-center justify-between gap-2 rounded-panel border p-3 text-left transition ${
+                  className={`flex flex-col gap-1.5 rounded-panel border p-3 text-left transition ${
                     active
                       ? 'border-ink bg-paper shadow-sm'
                       : 'border-hairline bg-paper/60 opacity-80 hover:bg-paper hover:opacity-100'
                   }`}
                 >
-                  <div className="flex min-w-0 items-center gap-2">
-                    <CompanyLogo id={rival.id} name={rival.name} />
-                    <div className="min-w-0">
-                      <p className="t-small font-semibold text-ink">{rival.name}</p>
-                      <p className="t-chip leading-snug text-slate">
-                        {rival.usp}
-                      </p>
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <CompanyLogo id={rival.id} name={rival.name} />
+                      <p className="truncate t-small font-semibold text-ink">{rival.name}</p>
                     </div>
+                    {inDeal && (
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-leak-soft px-2 py-0.5 t-chip font-semibold text-leak-ink">
+                        <span className="h-1.5 w-1.5 rounded-full bg-leak" aria-hidden="true" />
+                        In deal
+                      </span>
+                    )}
                   </div>
-                  {inDeal && (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-leak-soft px-2 py-0.5 t-chip font-semibold text-leak-ink">
-                      <span className="h-1.5 w-1.5 rounded-full bg-leak" aria-hidden="true" />
-                      In deal
-                    </span>
-                  )}
+                  <p className="t-chip leading-snug text-slate">
+                    {rival.usp}
+                  </p>
                 </button>
               );
             })}
@@ -172,8 +172,9 @@ export default function CompetitionPage() {
                     {activeEntry.rival.name}
                   </span>
                   {activeEntry.rival.id === dealRival && (
-                    <span className="rounded-full bg-leak-soft px-3 py-0.5 t-chip font-semibold text-leak-ink">
-                      In this deal
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-leak-soft px-2 py-0.5 t-chip font-semibold text-leak-ink">
+                      <span className="h-1.5 w-1.5 rounded-full bg-leak" aria-hidden="true" />
+                      In deal
                     </span>
                   )}
                 </div>
@@ -269,7 +270,7 @@ export default function CompetitionPage() {
                   ) : (
                     <p className="mt-1 flex items-center gap-1.5 t-small text-slate">
                       <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                      Unlocks in Pillar 0{unlockTierOf('win')}
+                      Unlocks in Pillar 0{unlockTierOf('questions')}
                     </p>
                   )}
                 </div>

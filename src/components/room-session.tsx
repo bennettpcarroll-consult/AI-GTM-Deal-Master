@@ -136,6 +136,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const { state: appState } = useAppState();
   const soundOn = appState?.sound !== false;
   const [muted, setMuted] = useState(!soundOn);
+  useEffect(() => {
+    setMuted(!soundOn);
+  }, [soundOn]);
   const [speed, setSpeed] = useState<1 | 1.25>(1);
   const [snapshots, setSnapshots] = useState<Record<string, RoomState>>({});
   const effectiveSound = soundOn && !muted;
@@ -256,16 +259,46 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     window.scrollTo({ top: 0 });
   };
 
-  // 1, 2, 3 play a move on State A (Prompt). Enter advances State B (Reaction -> Continue or See your debrief).
+  // 1, 2, 3 play a move on State A (Prompt). Enter / Space advance Brief, Reaction, and failed Debrief Rewind.
   useEffect(() => {
-    if (phase !== 'room' || leaving) return;
+    if (leaving) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.tagName === 'SUMMARY' ||
+          target.isContentEditable ||
+          target.closest('button[aria-expanded]'))
+      ) {
+        return;
+      }
       if (document.querySelector('[role="dialog"]')) return;
+
+      const isAdvanceKey = event.key === 'Enter' || event.key === ' ';
+      if (phase === 'brief') {
+        if (isAdvanceKey) {
+          event.preventDefault();
+          setPhase('room');
+        }
+        return;
+      }
+
+      if (phase === 'debrief') {
+        if (isAdvanceKey && debrief && !debrief.record.passed && (debrief.record.misses?.length ?? 0) > 0) {
+          event.preventDefault();
+          document.querySelector<HTMLButtonElement>('[data-rewind-btn]')?.click();
+        }
+        return;
+      }
+
+      if (phase !== 'room') return;
+
       if (reaction) {
-        if (event.key === 'Enter' && target?.tagName !== 'SUMMARY') {
+        if (isAdvanceKey) {
           event.preventDefault();
           if (done) finish();
           else continueReaction();
@@ -277,7 +310,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       if (beat && Number.isInteger(number) && number >= 1 && number <= options) {
         event.preventDefault();
         commit(number - 1);
-      } else if (event.key === 'Enter' && done && !(target instanceof HTMLButtonElement) && !(target instanceof HTMLAnchorElement)) {
+      } else if (isAdvanceKey && done && !(target instanceof HTMLButtonElement) && !(target instanceof HTMLAnchorElement)) {
         event.preventDefault();
         finish();
       }
@@ -507,8 +540,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   </button>
                   <button
                     type="button"
-                    onClick={() => setMuted((m) => !m)}
-                    aria-label={muted ? 'Unmute audio' : 'Mute audio'}
+                    onClick={() => {
+                      const nextSound = muted;
+                      setMuted(!nextSound);
+                      update((current) => ({ ...current, sound: nextSound }));
+                    }}
+                    aria-label={muted ? 'Sound effects: Off' : 'Sound effects: On'}
+                    title={muted ? 'Sound effects: Off' : 'Sound effects: On'}
                     aria-pressed={muted}
                     className="grid h-8 w-8 place-items-center rounded-full border border-hairline bg-paper text-slate transition hover:border-rule-strong hover:text-ink"
                   >
@@ -1278,17 +1316,23 @@ function Debrief({
             <div className="border-t border-hairline px-6 py-4 lg:px-8">
               <p className="t-label mb-3">How you left the room</p>
               <ul className="flex flex-wrap items-center gap-4">
-                {roomSpeakers.map((role) => (
-                  <li key={role} className="flex items-center gap-2">
-                    <RolePortrait assignment={assignmentForRole(role)} size="sm" />
-                    <span className="t-small font-semibold text-ink">
-                      {firstNameForRole('default', role)}
-                    </span>
-                    <span className="t-chip text-slate">
-                      · {room.walkedOut && walkoutRole === role ? 'Guarded' : 'Warm'}
-                    </span>
-                  </li>
-                ))}
+                {roomSpeakers.map((role) => {
+                  const posture = room.walkedOut && walkoutRole === role ? 'guarded' : postureFor(room, role);
+                  const postureLabel = posture === 'guarded' ? 'Guarded' : posture === 'leaning_in' ? 'Leaning in' : 'Warm';
+                  const postureTone = posture === 'guarded' ? 'text-leak-ink' : posture === 'leaning_in' ? 'text-profit-ink' : 'text-slate';
+                  const portraitPosture = posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture;
+                  return (
+                    <li key={role} className="flex items-center gap-2">
+                      <RolePortrait assignment={assignmentForRole(role)} size="sm" posture={portraitPosture} />
+                      <span className="t-small font-semibold text-ink">
+                        {firstNameForRole('default', role)}
+                      </span>
+                      <span className={`t-chip font-medium ${postureTone}`}>
+                        · {postureLabel}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
@@ -1336,10 +1380,12 @@ function Debrief({
                   {onRewind && misses.length > 0 && (
                     <button
                       type="button"
+                      data-rewind-btn
                       onClick={onRewind}
                       className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
                     >
                       <RotateCcw className="h-4 w-4" aria-hidden="true" /> Rewind to missed beat
+                      <span className="ml-1 hidden rounded bg-white/15 px-1.5 py-0.5 t-chip font-medium text-white/90 lg:inline">Press Enter</span>
                     </button>
                   )}
                   <button
