@@ -13,6 +13,7 @@ import { addedTurns, coachingGoal, splitSpeaker, verdictWord } from '@/lib/revea
 import { MOTION } from '@/lib/tokens';
 import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
 import { DealSheet } from './reveal/deal-sheet';
+import { DealTableBoard, type BoardLaneDelta } from './reveal/deal-table-board';
 import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RampSliderBeat, StanceTargetBeat } from './reveal/tactile-beats';
@@ -141,6 +142,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   }, [soundOn]);
   const [speed, setSpeed] = useState<1 | 1.25>(1);
   const [snapshots, setSnapshots] = useState<Record<string, RoomState>>({});
+  const [hoveredMoveIndex, setHoveredMoveIndex] = useState<number | null>(null);
   const effectiveSound = soundOn && !muted;
   const reduced = useReducedMotion();
   const reveal = useReveal({ coached: !isBoss, soundOn: effectiveSound, reduced });
@@ -700,13 +702,45 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                       <p className="t-label">Your move</p>
                       <span className="t-chip hidden text-slate lg:inline">Keys 1–{beat.moves.length}</span>
                     </div>
+                    {beat.kind === 'interrupt' && (
+                      <DealTableBoard
+                        preview={
+                          hoveredMoveIndex !== null && beat.moves[hoveredMoveIndex]
+                            ? (beat.moves[hoveredMoveIndex]!.kind === 'elite'
+                                ? {
+                                    'data-plane': { owner: 'Customer VPC', status: 'aligned' },
+                                    patching: { owner: 'Joint Runbook', status: 'aligned' },
+                                    'p1-ops': { owner: '15-min P1 Escalation', status: 'aligned' }
+                                  }
+                                : beat.moves[hoveredMoveIndex]!.kind === 'weak'
+                                  ? {
+                                      'data-plane': { owner: 'Customer VPC', status: 'risk' },
+                                      patching: { owner: 'Customer Ops', status: 'risk' },
+                                      'p1-ops': { owner: 'Best-effort', status: 'risk' }
+                                    }
+                                  : {
+                                      'data-plane': { owner: 'Vendor Cloud', status: 'blocked' },
+                                      patching: { owner: 'Unassigned', status: 'blocked' },
+                                      'p1-ops': { owner: 'No SLA', status: 'blocked' }
+                                    }) as Record<string, BoardLaneDelta>
+                            : null
+                        }
+                      />
+                    )}
                     {beat.moves.map((move, index) => (
                       <button
                         key={move.text}
                         type="button"
                         className="choice"
                         style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
-                        onClick={(event) => commit(index, event.currentTarget)}
+                        onMouseEnter={() => setHoveredMoveIndex(index)}
+                        onMouseLeave={() => setHoveredMoveIndex(null)}
+                        onFocus={() => setHoveredMoveIndex(index)}
+                        onBlur={() => setHoveredMoveIndex(null)}
+                        onClick={(event) => {
+                          setHoveredMoveIndex(null);
+                          commit(index, event.currentTarget);
+                        }}
                       >
                         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
                           {index + 1}
