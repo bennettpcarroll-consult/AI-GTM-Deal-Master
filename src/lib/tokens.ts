@@ -177,6 +177,10 @@ export const RADIUS = {
  */
 export const WIDTH = {
   page: '1440px',
+  /** Architectural guide-rail frame on the front door (1160px). */
+  architect: '72.5rem',
+  /** Hero subline measure on the front door (600px). */
+  hero: '37.5rem',
   /** Running text, and every screen below the laptop breakpoint. About 65 characters at 16px. */
   column: '560px',
   /** The pull-quote's measure. About 56 characters a line at 26px. */
