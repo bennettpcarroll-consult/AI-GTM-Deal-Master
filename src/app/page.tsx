@@ -7,11 +7,13 @@ import { ArrowRight, CheckCircle2, Crown, ShieldAlert } from 'lucide-react';
 import { Loading } from '@/components/ui';
 import { useAppState } from '@/lib/use-app-state';
 import { HeroSandbox } from '@/components/home/hero-sandbox';
+import { Glyph, IconTile } from '@/components/glyph';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import { Mark } from '@/components/logo';
 import { CAST_BY_ID } from '@/data/cast/cast-registry';
+import { categoryStyle } from '@/lib/brand';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import type { ClusterId, VerticalId } from '@/lib/curriculum/schema';
+import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
 import { forecastFor } from '@/lib/forecast';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
 import { addOrActivateTrajectory } from '@/lib/store';
@@ -206,8 +208,8 @@ export default function FrontDoor() {
       {/* Architectural Guide-Rail Frame */}
       <main className="v6-rails mx-auto w-full max-w-architect">
         {/* BEAT 1: Monumental Hero + Interactive Living Table Cockpit */}
-        <section className="v6-rails border-b border-hairline bg-coolPaper py-12 lg:py-16">
-          <div className="mx-auto flex max-w-hero flex-col items-center gap-4 px-4 text-center">
+        <section className="border-b border-hairline bg-coolPaper py-12 lg:py-16">
+          <div className="mx-auto flex w-full max-w-options flex-col items-center gap-4 px-4 text-center">
             {showReturningPill && active && (
               <Link
                 href="/path"
@@ -222,12 +224,12 @@ export default function FrontDoor() {
               </Link>
             )}
 
-            <h1 className="max-w-column t-display text-ink">
+            <h1 className="max-w-none t-display text-ink">
               Own the room in the AI era.
             </h1>
 
-            <p className="max-w-column t-lede text-slate">
-              The dream roles of the next decade belong to sellers who can lead an AI buying room. Rehearse live compliance vetoes, read the committee in real time, and close the workload.
+            <p className="max-w-stage t-lede text-charcoal">
+              Rehearse live AI buying rooms, clear enterprise compliance vetoes, and build the instincts that win the next decade.
             </p>
 
             <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
@@ -374,135 +376,38 @@ export default function FrontDoor() {
           </div>
         </section>
 
-        {/* BEAT 3: Split-Panel Mission Configurator */}
-        <section id="configurator" className="v6-divider px-4 py-16 sm:px-8 sm:py-20">
-          <div className="mb-10 text-center">
-            <h2 className="t-title text-ink">Where are you winning next?</h2>
-            <p className="mx-auto mt-2 max-w-hero t-body text-slate">
-              Pair your layer of the AI stack with the buying committee across the table. 30 live enterprise situations—free, no login.
+        {/* BEAT 3: Abstracted 5-Layer Strip */}
+        <section id="configurator" className="border-t border-hairline bg-coolPaper py-16 lg:py-20">
+          <div className="mx-auto flex w-full max-w-architect flex-col items-center px-4 text-center">
+            <h2 className="max-w-stage t-title text-ink">
+              Five layers of the AI stack. Six enterprise verticals.
+            </h2>
+            <p className="mt-3 max-w-column t-lede text-slate">
+              Pick your arena and step into a live buying room—free, no login.
             </p>
-          </div>
 
-          <div className="v6-cockpit-stage grid grid-cols-1 overflow-hidden rounded-card bg-paper lg:grid-cols-12">
-            {/* Left Column: Tactile Stack + Vertical Selectors */}
-            <div className="flex flex-col gap-8 bg-paper p-6 sm:p-8 lg:col-span-7">
-              <div>
-                <p className="mb-3 font-mono t-label text-slate">
-                  STEP 1 · WHAT YOU SELL (5 AI STACK LAYERS)
-                </p>
-                <div className="flex flex-col gap-2">
-                  {STACK_LAYERS.map((layer) => {
-                    const isSelected = layer.id === selectedClusterId;
-                    return (
-                      <button
-                        key={layer.id}
-                        type="button"
-                        aria-pressed={isSelected}
-                        onClick={() => setSelectedClusterId(layer.id)}
-                        className={`flex items-center justify-between gap-4 rounded-panel border px-4 py-3 text-left transition-all duration-morph ${
-                          isSelected
-                            ? 'border-ink bg-deep shadow-sm'
-                            : 'border-hairline bg-paper hover:border-rule-strong hover:bg-coolPaper'
-                        }`}
-                      >
-                        <div className="min-w-0">
-                          <p className="t-small font-bold text-ink">{layer.name}</p>
-                          <p className="truncate t-chip text-slate">{layer.vendors}</p>
-                        </div>
-                        <span className="shrink-0 whitespace-nowrap font-mono t-chip font-semibold text-slate">
-                          {layer.pricing}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <p className="mb-3 font-mono t-label text-slate">
-                  STEP 2 · WHO’S ACROSS THE TABLE (6 ENTERPRISE VERTICALS)
-                </p>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {VERTICALS.map((vert) => {
-                    const isSelected = vert.id === selectedVerticalId;
-                    return (
-                      <button
-                        key={vert.id}
-                        type="button"
-                        aria-pressed={isSelected}
-                        onClick={() => setSelectedVerticalId(vert.id)}
-                        className={`rounded-panel border px-3 py-3 text-left t-small font-semibold transition-all duration-morph ${
-                          isSelected
-                            ? 'border-profit bg-provenPaper text-profit-ink shadow-sm'
-                            : 'border-hairline bg-paper text-ink hover:border-rule-strong hover:bg-coolPaper'
-                        }`}
-                      >
-                        {vert.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+            <div className="mt-8 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {CLUSTER_IDS.map((id) => {
+                const item = curriculum.clusters[id];
+                const style = categoryStyle(item.stack_order);
+                return (
+                  <Link
+                    key={id}
+                    href={`/start?cluster=${id}`}
+                    className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-4 text-left shadow-sm transition-all duration-quick hover:border-rule-strong hover:shadow-lift lg:flex-col lg:items-start lg:gap-4 lg:p-5"
+                  >
+                    <IconTile tint={style.tint} color={style.ink}>
+                      <Glyph name={item.glyph} className="h-6 w-6" />
+                    </IconTile>
+                    <span className="t-item text-ink">{item.display_name}</span>
+                  </Link>
+                );
+              })}
             </div>
 
-            {/* Right Column: Live Deal Brief Telemetry Panel */}
-            <aside
-              aria-label="Live deal brief"
-              className="flex flex-col justify-between gap-6 border-t border-hairline bg-coolPaper p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0"
-            >
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-profit" aria-hidden="true" />
-                  <span className="font-mono t-label text-profit-ink">LIVE DEAL BRIEF</span>
-                </div>
-
-                <h3 className="mt-3 t-heading text-ink">
-                  {selectedStack.name} × {selectedVertical.name}
-                </h3>
-
-                <div className="mt-6 flex flex-col gap-4 border-t border-hairline pt-5">
-                  <div>
-                    <p className="font-mono t-label text-slate">COMMERCIAL MODEL</p>
-                    <p className="mt-1 t-small font-semibold text-ink">
-                      {selectedStack.pricing} · <span className="font-normal text-slate">{selectedStack.vendors}</span>
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="font-mono t-label text-slate">PRIMARY COMPLIANCE VETO</p>
-                    <div className="mt-1.5 flex items-start gap-2 rounded-tile border border-leak/30 bg-leak-soft/40 px-3 py-2">
-                      <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-leak-ink" aria-hidden="true" />
-                      <span className="t-chip font-semibold text-ink">{selectedVertical.veto}</span>
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className="font-mono t-label text-slate">5-SEAT BUYING COMMITTEE</p>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {selectedVertical.committee.map((seatTitle) => (
-                        <span
-                          key={seatTitle}
-                          className="rounded-sm border border-hairline bg-paper px-2 py-1 font-mono t-chip text-charcoal"
-                        >
-                          {seatTitle}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => launchPath(selectedClusterId, selectedVerticalId)}
-                  className="btn-lit min-h-tap w-full justify-between px-5"
-                >
-                  <span>Enter Deal Room</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            </aside>
+            <Link href="/start" className="btn-lit mt-8 min-h-tap w-auto px-8">
+              Choose Your Path →
+            </Link>
           </div>
         </section>
       </main>
