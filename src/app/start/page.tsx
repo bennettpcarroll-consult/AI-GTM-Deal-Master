@@ -6,6 +6,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { CompanyLogo } from '@/components/company-logo';
 import { Glyph, IconTile } from '@/components/glyph';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
+import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { categoryStyle } from '@/lib/brand';
 import { loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
 import { loadCurriculum, scenarioFor, sharedDealName } from '@/lib/curriculum/load';
@@ -76,47 +77,9 @@ export default function StartPage() {
           exitHref={isCluster ? (state.trajectories.length > 0 ? '/path' : '/') : undefined}
           onBack={isCluster ? undefined : () => setStep(STEPS[index - 1]!)}
           center={
-            <ol
-              className="flex items-center gap-3 lg:gap-5 lg:rounded-full lg:border lg:border-rule-strong lg:bg-paper lg:px-5 lg:py-1.5 lg:shadow-sm"
-              aria-label="Setup steps"
-            >
-              {STEPS.map((item, stepIndex) => {
-                const done = stepIndex < index;
-                const active = stepIndex === index;
-                const pickedLabel =
-                  item === 'cluster' && cluster
-                    ? cluster.display_name
-                    : item === 'seat' && seat
-                      ? seat.name
-                      : null;
-                return (
-                  <li
-                    key={item}
-                    aria-current={active ? 'step' : undefined}
-                    className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap t-chip ${
-                      active ? 'font-bold text-ink' : done ? 'font-semibold text-ink' : 'font-semibold text-slate'
-                    }`}
-                  >
-                    <span
-                      className={`grid h-5 w-5 shrink-0 place-items-center rounded-full tabular-nums ${
-                        done ? 'bg-profit text-white' : active ? 'bg-ink text-white' : 'bg-deep text-slate'
-                      }`}
-                      aria-hidden="true"
-                    >
-                      {done ? <Check className="h-3 w-3" strokeWidth={3} /> : stepIndex + 1}
-                    </span>
-                    {done && pickedLabel ? (
-                      <>
-                        <span className="hidden sm:inline">{pickedLabel}</span>
-                        <span className="sm:hidden">{STEP_LABELS[item]}</span>
-                      </>
-                    ) : (
-                      <span>{STEP_LABELS[item]}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
+            <div className="mx-auto w-full max-w-progress">
+              <SegmentedProgressBar completed={index + 1} total={3} variant="green" />
+            </div>
           }
         />
       }
@@ -130,12 +93,11 @@ export default function StartPage() {
         )
       }
     >
-      <div className="flex flex-1 flex-col py-6 lg:py-8">
-        <div className="flex flex-col rounded-card bg-paper lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
+      <div className="mx-auto flex w-full max-w-stage flex-1 flex-col justify-center py-8 lg:py-16">
+        <div className="flex flex-col rounded-card border border-hairline bg-paper p-6 shadow-sm lg:p-10">
           <div key={step} data-measure="" className="flex animate-rise flex-col gap-2">
             <h1 className="t-title max-w-column">{TITLES[step]}</h1>
-            {/* QA 2026-11-30 (A-001, B-016): the value of the pick lands before the pick, in one line. */}
-            {step === 'seat' && <p className="t-lede max-w-column">Sets your rival, your pitch and your interview brief.</p>}
+            {step === 'seat' && <p className="t-small max-w-column text-slate">Sets your rival and buying committee.</p>}
           </div>
 
           {step === 'vertical' && seat && (
@@ -143,61 +105,60 @@ export default function StartPage() {
               <span className="t-label text-ink">Your seat · {seat.name}</span>
               <p className="t-item">{seat.value}</p>
               {rival && <span className="t-small">Main rival: {rival.name}</span>}
-              {/* QA 2026-11-30 (A-003, B-021): an industry not yet written for this company plays the layer's shared deal, and says so. */}
               {verticalId && clusterId && !tailored(verticalId) && <span className="t-small">Shared {sharedDealName(curriculum, clusterId, verticalId, seat.id)} deal</span>}
             </div>
           )}
 
           {isCluster ? (
-            <div className="choice-board mt-6" role="group" aria-label="AI categories" data-count={CLUSTER_IDS.length}>
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="AI categories">
               {CLUSTER_IDS.map((id) => {
                 const item = curriculum.clusters[id];
                 const style = categoryStyle(item.stack_order);
-                const layerSeats = seatsFor(competition, id);
                 const pressed = clusterId === id;
                 return (
                   <button
                     key={id}
                     type="button"
-                    className="choice"
+                    className="flex min-h-tap items-center gap-4 rounded-panel border border-rule bg-paper p-4 text-left transition-all duration-quick hover:border-rule-strong hover:shadow-lift"
                     aria-pressed={pressed}
                     style={pressed ? { borderColor: style.ink, background: style.tint } : undefined}
                     onClick={() => pickCluster(id)}
                   >
-                    <span className="flex w-full items-start justify-between gap-3">
-                      <IconTile tint={style.tint} color={style.ink}>
-                        <Glyph name={item.glyph} className="h-6 w-6" />
-                      </IconTile>
-                      <Tick pressed={pressed} accent={style.ink} />
-                    </span>
-                    <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
+                    <IconTile tint={style.tint} color={style.ink}>
+                      <Glyph name={item.glyph} className="h-6 w-6" />
+                    </IconTile>
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="t-heading text-ink">{item.display_name}</span>
-                      <span className="t-small">{layerSeats.length} companies</span>
                     </span>
+                    {pressed && <Tick pressed={true} accent={style.ink} />}
                   </button>
                 );
               })}
             </div>
           ) : step === 'seat' ? (
-            <div className="choice-board mt-6" role="group" aria-label="Companies" data-count={seats.length}>
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="Companies">
               {seats.map((player) => {
                 const pressed = seatId === player.id;
                 const industries = seatVerticals(player);
                 return (
-                  <button key={player.id} type="button" className="choice" aria-pressed={pressed} onClick={() => pickSeat(player.id)}>
-                    <span className="flex w-full items-start justify-between gap-3">
-                      <CompanyLogo id={player.id} name={player.name} />
-                      <Tick pressed={pressed} />
-                    </span>
-                    <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
+                  <button
+                    key={player.id}
+                    type="button"
+                    className="flex min-h-tap items-center gap-4 rounded-panel border border-rule bg-paper p-4 text-left transition-all duration-quick hover:border-rule-strong hover:shadow-lift"
+                    aria-pressed={pressed}
+                    onClick={() => pickSeat(player.id)}
+                  >
+                    <CompanyLogo id={player.id} name={player.name} />
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="t-heading text-ink">{player.name}</span>
-                      <span className="t-small">{player.tagline}</span>
+                      <span className="t-small text-slate">{player.tagline}</span>
                       {industries.length === 1 && (
-                        <span className="t-chip mt-1 font-semibold text-slate">
+                        <span className="t-small text-slate">
                           {curriculum.verticals[industries[0]!]?.short_name} only
                         </span>
                       )}
                     </span>
+                    {pressed && <Tick pressed={true} />}
                   </button>
                 );
               })}
