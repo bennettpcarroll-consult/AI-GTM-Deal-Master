@@ -1470,7 +1470,7 @@ function Debrief({
 /** Folded by default: each miss with what the buyer said, what you said and the elite move. */
 function MovesToSharpen({ misses }: { misses: Pick[] }) {
   return (
-    <details className="group mt-6 rounded-panel border border-hairline">
+    <details open className="group mt-6 rounded-panel border border-hairline">
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 [&::-webkit-details-marker]:hidden">
         <span className="t-item">Moves to sharpen ({misses.length})</span>
         <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />

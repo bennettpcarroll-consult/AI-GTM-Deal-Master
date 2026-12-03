@@ -73,6 +73,8 @@ export function TableStrip({
               data-seat-active={lit ? 'true' : undefined}
               style={{ background: lit ? COLOR.warmPaper : preview ? COLOR.paper : COLOR.coolPaper }}
               className={`relative flex min-h-24 items-start gap-3 rounded-panel border px-3 py-3 transition-all duration-rise ease-out ${
+                mood === 'guarded' ? 'animate-guarded-shake ' : ''
+              }${
                 lit
                   ? '-translate-y-0.5 border-ink opacity-100 shadow-sm'
                   : preview

@@ -228,6 +228,14 @@
   0% { transform: scale(0.985); box-shadow: 0 0 0 4px rgb(11 159 110 / 0.16); }
   100% { transform: scale(1); box-shadow: 0 0 0 0 rgb(11 159 110 / 0); }
 }
+@keyframes guarded-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+.animate-guarded-shake {
+  animation: guarded-shake 180ms ease-in-out;
+}
 
 /* The deal memo prints alone, as one page (QA round 5, LU-10). */
 @media print {
