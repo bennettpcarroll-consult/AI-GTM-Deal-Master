@@ -225,7 +225,7 @@ export default function SkillsPage() {
                 <SegmentedProgressBar
                   total={total}
                   completed={done}
-                  variant={pct >= 75 ? 'green' : 'black'}
+                  variant="green"
                   className="flex-1"
                 />
 
