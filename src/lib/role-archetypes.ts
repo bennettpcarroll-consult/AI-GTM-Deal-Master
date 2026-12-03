@@ -14,14 +14,51 @@ export interface ArchetypeAssignment {
  * Deep, culturally diverse pool of 48 first names so different accounts/companies
  * never feel like they share the same handful of names.
  */
-const FIRST_NAMES = [
-  'Alex', 'Priya', 'Soren', 'Maya', 'Tariq', 'Elena', 'Kenji', 'Nadia',
-  'Jordan', 'Ananya', 'Mateo', 'Clara', 'Idris', 'Yuki', 'Henrik', 'Zara',
-  'Sam', 'Rohan', 'Camille', 'Omar', 'Tessa', 'Arjun', 'Lin', 'Rafael',
-  'Morgan', 'Leila', 'Viktor', 'Asha', 'Lucas', 'Mei', 'Samir', 'Ingrid',
-  'Devon', 'Farah', 'Julian', 'Noor', 'Gabe', 'Hannah', 'Kai', 'Amara',
-  'Rowan', 'Chloe', 'Noah', 'Bina', 'Theo', 'Sana', 'felix', 'Mira'
-].map((n) => n.charAt(0).toUpperCase() + n.slice(1));
+export type GenderPresentation = 'feminine' | 'masculine' | 'neutral';
+
+export const PORTRAIT_MANIFEST: Array<{ index: number; gender: 'feminine' | 'masculine' }> = [
+  { index: 1, gender: 'feminine' },
+  { index: 2, gender: 'masculine' },
+  { index: 3, gender: 'feminine' },
+  { index: 4, gender: 'masculine' },
+  { index: 5, gender: 'feminine' },
+  { index: 6, gender: 'masculine' },
+  { index: 7, gender: 'feminine' },
+  { index: 8, gender: 'masculine' },
+  { index: 9, gender: 'feminine' },
+  { index: 10, gender: 'masculine' },
+  { index: 11, gender: 'feminine' },
+  { index: 12, gender: 'masculine' }
+];
+
+const NAME_ENTRIES: Array<{ name: string; gender: GenderPresentation }> = [
+  { name: 'Alex', gender: 'neutral' }, { name: 'Priya', gender: 'feminine' },
+  { name: 'Soren', gender: 'masculine' }, { name: 'Maya', gender: 'feminine' },
+  { name: 'Tariq', gender: 'masculine' }, { name: 'Elena', gender: 'feminine' },
+  { name: 'Kenji', gender: 'masculine' }, { name: 'Nadia', gender: 'feminine' },
+  { name: 'Jordan', gender: 'neutral' }, { name: 'Ananya', gender: 'feminine' },
+  { name: 'Mateo', gender: 'masculine' }, { name: 'Clara', gender: 'feminine' },
+  { name: 'Idris', gender: 'masculine' }, { name: 'Yuki', gender: 'neutral' },
+  { name: 'Henrik', gender: 'masculine' }, { name: 'Zara', gender: 'feminine' },
+  { name: 'Sam', gender: 'neutral' }, { name: 'Rohan', gender: 'masculine' },
+  { name: 'Camille', gender: 'feminine' }, { name: 'Omar', gender: 'masculine' },
+  { name: 'Tessa', gender: 'feminine' }, { name: 'Arjun', gender: 'masculine' },
+  { name: 'Lin', gender: 'neutral' }, { name: 'Rafael', gender: 'masculine' },
+  { name: 'Morgan', gender: 'neutral' }, { name: 'Leila', gender: 'feminine' },
+  { name: 'Viktor', gender: 'masculine' }, { name: 'Asha', gender: 'feminine' },
+  { name: 'Lucas', gender: 'masculine' }, { name: 'Mei', gender: 'feminine' },
+  { name: 'Samir', gender: 'masculine' }, { name: 'Ingrid', gender: 'feminine' },
+  { name: 'Devon', gender: 'neutral' }, { name: 'Farah', gender: 'feminine' },
+  { name: 'Julian', gender: 'masculine' }, { name: 'Noor', gender: 'feminine' },
+  { name: 'Gabe', gender: 'masculine' }, { name: 'Hannah', gender: 'feminine' },
+  { name: 'Kai', gender: 'masculine' }, { name: 'Amara', gender: 'feminine' },
+  { name: 'Rowan', gender: 'neutral' }, { name: 'Chloe', gender: 'feminine' },
+  { name: 'Noah', gender: 'masculine' }, { name: 'Bina', gender: 'feminine' },
+  { name: 'Theo', gender: 'masculine' }, { name: 'Sana', gender: 'feminine' },
+  { name: 'Felix', gender: 'masculine' }, { name: 'Mira', gender: 'feminine' }
+];
+
+const FIRST_NAMES = NAME_ENTRIES.map((e) => e.name);
 
 const KEYWORDS: Array<{ archetype: RoleArchetype; pattern: RegExp }> = [
   { archetype: 'finance', pattern: /\b(cfo|finops|finance|procurement|budget|commercial|purchasing|treasury|controller)\b/i },
@@ -51,15 +88,24 @@ export function archetypeForRole(role: string): RoleArchetype {
   return 'executive';
 }
 
+export function portraitForGender(seed: string, gender: GenderPresentation): number {
+  const pool =
+    gender === 'neutral'
+      ? PORTRAIT_MANIFEST
+      : PORTRAIT_MANIFEST.filter((p) => p.gender === gender);
+  return pool[hashString(seed) % pool.length]!.index;
+}
+
 /** Single-speaker fallback (used in transcript / stage byline when full room seats aren't passed). */
 export function assignmentForRole(role: string): ArchetypeAssignment {
   const archetype = archetypeForRole(role);
   const variant = (hashString(role) % 6) as PortraitVariant;
+  const entry = NAME_ENTRIES[hashString(`default::${role}`) % NAME_ENTRIES.length]!;
   return {
     archetype,
     wash: MINERAL_WASH[archetype],
     variant,
-    avatarIndex: (hashString(role) % 12) + 1
+    avatarIndex: portraitForGender(`avatar::${role}`, entry.gender)
   };
 }
 
@@ -106,7 +152,17 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
     }
     usedNames.add(firstName);
 
-    const avatarIndex = (hashString(`avatar::${seat.key || seat.role}`) % 12) + 1;
+    const nameEntry = NAME_ENTRIES[nameIdx]!;
+    const genderPool =
+      nameEntry.gender === 'neutral'
+        ? PORTRAIT_MANIFEST
+        : PORTRAIT_MANIFEST.filter((p) => p.gender === nameEntry.gender);
+    let avatarIndex = portraitForGender(`avatar::${seat.key || seat.role}`, nameEntry.gender);
+    if (usedAvatars.has(avatarIndex)) {
+      const alt = genderPool.find((p) => !usedAvatars.has(p.index));
+      if (alt) avatarIndex = alt.index;
+    }
+    usedAvatars.add(avatarIndex);
 
     result[seat.key] = {
       archetype,
