@@ -10,12 +10,14 @@ import { Loading } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { forecastFor } from '@/lib/forecast';
 import { emptyAppState, resetTrajectory, setActiveTrajectory } from '@/lib/store';
+import { loadSellerProfile, saveSellerProfile } from '@/lib/trophy';
 import { useAppState } from '@/lib/use-app-state';
 import { trajectoryLabel } from '@/lib/views';
 
 export default function SettingsPage() {
   const { state, update } = useAppState();
   const [confirmAction, setConfirmAction] = useState<'reset' | 'clear' | null>(null);
+  const [seller, setSeller] = useState(() => loadSellerProfile());
   const curriculum = loadCurriculum();
   if (!state) return <Loading />;
 
@@ -111,6 +113,44 @@ export default function SettingsPage() {
             </Link>
           )}
         </div>
+
+        {/* Seller Identity (Trophy Engraving) */}
+        <section aria-label="Seller identity" className="mb-6 rounded-card border border-hairline bg-paper p-5 shadow-sm">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="t-label text-slate">Seller Identity (Trophy Engraving)</p>
+            <span className="t-chip text-slate">
+              Engraved as: <strong className="text-ink">{seller.displayName}</strong> · {seller.roleTitle}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="flex flex-col gap-1">
+              <span className="t-chip font-semibold text-slate">Display Name</span>
+              <input
+                type="text"
+                value={seller.displayName}
+                onChange={(e) => {
+                  const next = { ...seller, displayName: e.target.value };
+                  setSeller(next);
+                  saveSellerProfile(next);
+                }}
+                className="min-h-10 rounded-panel border border-hairline bg-deep/40 px-3 py-2 t-small text-ink focus:border-ink focus:outline-none"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="t-chip font-semibold text-slate">Role / Title</span>
+              <input
+                type="text"
+                value={seller.roleTitle}
+                onChange={(e) => {
+                  const next = { ...seller, roleTitle: e.target.value };
+                  setSeller(next);
+                  saveSellerProfile(next);
+                }}
+                className="min-h-10 rounded-panel border border-hairline bg-deep/40 px-3 py-2 t-small text-ink focus:border-ink focus:outline-none"
+              />
+            </label>
+          </div>
+        </section>
 
         {/* Single Unified Control & Reset Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-hairline bg-paper px-6 py-4 shadow-sm">
