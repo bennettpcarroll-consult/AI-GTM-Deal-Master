@@ -16,6 +16,8 @@ import { loadCompetition, seatById } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
 import { pathFor, progressBeat, type PathNode, type PillarPath, type ProgressBeat } from '@/lib/path';
+import { DealTrophyPlaque } from '@/components/trophy/deal-trophy-plaque';
+import { deriveDealTrophy, loadSellerProfile } from '@/lib/trophy';
 import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
 import { setReviewer, tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -202,18 +204,10 @@ export default function PathPage() {
             );
           })}
 
-          <section
-            className="flex items-center gap-4 rounded-panel border-2 border-dashed border-rule-strong bg-paper p-4"
-            aria-label={trajectory.finalReview?.passed ? 'Certificate earned' : 'Certificate, earned after the final review'}
-          >
-            <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-tile ${trajectory.finalReview?.passed ? 'bg-profit text-white' : 'bg-deep text-slate'}`} aria-hidden="true">
-              <Award className="h-5 w-5" />
-            </span>
-            <span className="flex flex-1 flex-col leading-tight">
-              <span className="t-label">{trajectory.finalReview?.passed ? 'Earned' : 'After the final review'}</span>
-              <span className="t-body font-bold text-charcoal">Deal playbook certificate</span>
-            </span>
-          </section>
+          <DealTrophyPlaque
+            trophy={deriveDealTrophy(curriculum, trajectory)}
+            seller={loadSellerProfile()}
+          />
         </div>
 
         <aside aria-label="Deal context" className="hidden xl:sticky xl:top-6 xl:flex xl:flex-col xl:gap-4">

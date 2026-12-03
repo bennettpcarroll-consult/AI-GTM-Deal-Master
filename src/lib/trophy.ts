@@ -1,0 +1,105 @@
+import type { Curriculum } from './curriculum/load';
+import { forecastFor } from './forecast';
+import { tierUnlocked, type Trajectory } from './store';
+import type { DealTrophy, SellerProfile, TrophyPlate } from '@/types/trophy';
+
+const SELLER_PROFILE_KEY = 'dealmaster.sellerProfile';
+
+export const DEFAULT_SELLER_PROFILE: SellerProfile = {
+  displayName: 'Enterprise Seller',
+  roleTitle: 'Account Executive'
+};
+
+export function loadSellerProfile(): SellerProfile {
+  if (typeof window === 'undefined') return DEFAULT_SELLER_PROFILE;
+  try {
+    const raw = window.localStorage.getItem(SELLER_PROFILE_KEY);
+    if (!raw) return DEFAULT_SELLER_PROFILE;
+    const parsed = JSON.parse(raw) as Partial<SellerProfile>;
+    return {
+      displayName: parsed.displayName?.trim() || DEFAULT_SELLER_PROFILE.displayName,
+      roleTitle: parsed.roleTitle?.trim() || DEFAULT_SELLER_PROFILE.roleTitle,
+      targetTrack: parsed.targetTrack?.trim() || undefined
+    };
+  } catch {
+    return DEFAULT_SELLER_PROFILE;
+  }
+}
+
+export function saveSellerProfile(profile: SellerProfile): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(SELLER_PROFILE_KEY, JSON.stringify(profile));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+export function deriveDealTrophy(
+  curriculum: Curriculum,
+  trajectory: Trajectory
+): DealTrophy {
+  const cluster = curriculum.clusters[trajectory.clusterId];
+  const vertical = curriculum.verticals[trajectory.verticalId];
+  const scenarioKey = `${trajectory.clusterId}__${trajectory.verticalId}`;
+  const scenario = curriculum.scenarios[scenarioKey];
+  const vendorName = trajectory.seatId ?? cluster?.display_name ?? trajectory.clusterId;
+  const verticalName = vertical?.display_name ?? trajectory.verticalId;
+  const stackLayer = cluster?.display_name ?? trajectory.clusterId;
+  const displacedRival = 'Status Quo';
+  const vetoHolderLabel = scenario?.deal?.veto_holder?.role ?? 'Executive Sponsor';
+
+  const t1 = tierUnlocked(trajectory, 2);
+  const t2 = tierUnlocked(trajectory, 3);
+  const t3 = tierUnlocked(trajectory, 4);
+  const t4 = Boolean(trajectory.finalReview?.passed);
+
+  const plates: [TrophyPlate, TrophyPlate, TrophyPlate, TrophyPlate] = [
+    {
+      pillarIndex: 1,
+      pillarTitle: 'Deal Inspector',
+      label: '01 Veto Mapped',
+      proofSummary: vetoHolderLabel,
+      unlocked: t1
+    },
+    {
+      pillarIndex: 2,
+      pillarTitle: 'Value Architect',
+      label: '02 Rival Displaced',
+      proofSummary: `Displaced ${displacedRival}`,
+      unlocked: t2
+    },
+    {
+      pillarIndex: 3,
+      pillarTitle: 'Consumption Architect',
+      label: '03 Production Cleared',
+      proofSummary: 'Exit gates & ramp signed',
+      unlocked: t3
+    },
+    {
+      pillarIndex: 4,
+      pillarTitle: 'Executive Closer',
+      label: '04 Closed Won',
+      proofSummary: 'Board case & paper closed',
+      unlocked: t4
+    }
+  ];
+
+  const forecast = forecastFor(curriculum, trajectory);
+  const signalsVerified = forecast.verified;
+  const signalsTotal = Math.max(forecast.slots, 1);
+  const isClaimed = plates.every((p) => p.unlocked);
+
+  return {
+    pathId: trajectory.id,
+    vendorName,
+    verticalName,
+    stackLayer,
+    displacedRival,
+    vetoHolderLabel,
+    signalsVerified,
+    signalsTotal,
+    plates,
+    isClaimed
+  };
+}
