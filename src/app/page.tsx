@@ -228,9 +228,7 @@ export default function FrontDoor() {
               <span className="v6-hero-accent">Own the room</span> in the AI era.
             </h1>
 
-            <p className="max-w-stage t-lede text-charcoal">
-              Rehearse live AI buying rooms, clear enterprise compliance vetoes, and build the instincts that win the next decade.
-            </p>
+            <HeroValueStrip />
 
             <div className="mt-2 flex items-center justify-center">
               <button
@@ -434,5 +432,39 @@ function SectionHeader({
       <h2 className="t-title text-ink max-w-none">{title}</h2>
       <p className="t-lede text-slate max-w-stage mt-1">{subtitle}</p>
     </div>
+  );
+}
+
+const VALUE_PROPS = [
+  { id: '01', label: 'Rehearse live enterprise AI buying rooms' },
+  { id: '02', label: 'Clear compliance vetoes' },
+  { id: '03', label: 'Build the instincts that win the next decade' },
+] as const;
+
+function HeroValueStrip() {
+  return (
+    <ul
+      aria-label="Core value propositions"
+      className="mt-6 mb-8 flex flex-col items-start gap-2 sm:items-center lg:flex-row lg:items-center lg:justify-center lg:gap-6"
+    >
+      {VALUE_PROPS.map((item, idx) => (
+        <li key={item.id} className="flex items-center lg:gap-6">
+          <div className="flex items-center gap-2 whitespace-nowrap">
+            <span className="t-body font-bold tabular-nums text-scale-ink">
+              {item.id}
+            </span>
+            <span className="t-body font-medium tracking-tight text-charcoal">
+              {item.label}
+            </span>
+          </div>
+          {idx < VALUE_PROPS.length - 1 && (
+            <span
+              aria-hidden="true"
+              className="hidden h-4 w-px bg-hairline lg:block"
+            />
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
