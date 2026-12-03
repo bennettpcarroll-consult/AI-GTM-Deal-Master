@@ -232,6 +232,9 @@ export default function PathPage() {
                 name: m.role,
                 role: m.role
               }));
+              if (!committee.some((m) => m.role === vetoRole)) {
+                committee.push({ key: vetoRole, name: vetoRole, role: vetoRole });
+              }
               const assigned = assignRoomArchetypes(committee, scenario.id)[vetoRole];
               const portrait = assigned ?? assignmentForRole(vetoRole);
               const vetoName = assigned?.firstName ?? firstNameForRole(scenario.id, vetoRole);

@@ -147,13 +147,18 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
 
     let idx = hashString(`${accountSeed}::${seat.key || seat.role}`) % CANONICAL_PORTRAITS.length;
     let attempts = 0;
-    while (usedNames.has(CANONICAL_PORTRAITS[idx]!.firstName) && attempts < CANONICAL_PORTRAITS.length) {
+    while (
+      (usedNames.has(CANONICAL_PORTRAITS[idx]!.firstName) ||
+        usedAvatars.has(Number(CANONICAL_PORTRAITS[idx]!.id.replace('cast-', '')) || idx + 13)) &&
+      attempts < CANONICAL_PORTRAITS.length
+    ) {
       idx = (idx + 1) % CANONICAL_PORTRAITS.length;
       attempts += 1;
     }
     const chosen = CANONICAL_PORTRAITS[idx]!;
     usedNames.add(chosen.firstName);
     const avatarIndex = Number(chosen.id.replace('cast-', '')) || (idx + 13);
+    usedAvatars.add(avatarIndex);
 
     result[seat.key] = {
       archetype,
