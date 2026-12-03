@@ -52,25 +52,25 @@ export default function FrontDoor() {
 
         <div className="flex max-w-column flex-col items-center gap-4">
           <h1 className="t-display font-bold tracking-tight text-ink">
-            Close the deal, then close the workload.
+            Own the room in the AI era.
           </h1>
           <p className="t-body text-slate">
-            Zero-typing enterprise AI sales simulations. Every move stands.
+            The dream roles of the next decade belong to those who can lead an AI buying room. Build AI-era instincts, master enterprise buying behaviors and compliance vetoes, and rehearse the moves that close the workload.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <Link
               href="/path"
               className="inline-flex min-h-tap items-center gap-2 rounded-full bg-ink px-5 py-3 t-small font-semibold text-white transition hover:bg-charcoal"
             >
-              Start a Live Deal
+              {showReturningPill && active ? `Resume ${trajectoryLabel(active)}` : 'Step Into a Live Room'}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link
-              href="/start"
+            <a
+              href="#section-composer"
               className="inline-flex min-h-tap items-center rounded-full border border-hairline bg-paper px-5 py-3 t-small font-semibold text-ink transition hover:bg-deep"
             >
-              Choose Your AI Stack
-            </Link>
+              Explore Buyer Situations
+            </a>
           </div>
         </div>
 
@@ -80,9 +80,10 @@ export default function FrontDoor() {
       </section>
 
       {/* BEAT 2: Abstracted Visual Proof */}
-      <section className="border-t border-hairline py-10">
+      <section id="section-why" className="border-t border-hairline py-10">
+        <p className="mb-2 text-center t-label text-slate">Built for your next career leap</p>
         <h2 className="mb-6 text-center t-title font-bold text-ink">
-          Read the room. Verify the deal.
+          Train for the room you want to lead.
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div className="rounded-card border border-hairline bg-paper p-5 shadow-sm">
@@ -130,9 +131,9 @@ export default function FrontDoor() {
       </section>
 
       {/* BEAT 3: 5x6 Composable Path Builder */}
-      <section className="border-t border-hairline py-10">
+      <section id="section-composer" className="border-t border-hairline py-10">
         <div className="mb-6 text-center">
-          <h2 className="t-title font-bold text-ink">Pick your stack. Pick your buyer.</h2>
+          <h2 className="t-title font-bold text-ink">Where are you winning next?</h2>
           <p className="mt-1 t-small text-slate">
             {clusters.length} AI stack layers × {verticals.length} enterprise verticals. {clusters.length * verticals.length} live deal paths—free, no login.
           </p>
