@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Crown, ShieldAlert, Zap } from 'lucide-react';
 import { Loading } from '@/components/ui';
 import { useAppState } from '@/lib/use-app-state';
 import { Masthead } from '@/components/masthead';
@@ -11,13 +11,6 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import { forecastFor } from '@/lib/forecast';
 import { trajectoryLabel } from '@/lib/views';
 
-const PROOF_STRIP = [
-  { stat: '90s', label: 'Per drill' },
-  { stat: '1–3', label: 'Zero-typing keys' },
-  { stat: '22', label: 'MEDDPICC signals' },
-  { stat: '$0', label: 'Free, no login' }
-] as const;
-
 export default function FrontDoor() {
   const { state } = useAppState();
   if (!state) return <Loading />;
@@ -26,7 +19,9 @@ export default function FrontDoor() {
   const active = state.trajectories.find((t) => t.id === state.activeTrajectoryId) ?? state.trajectories[0];
   const forecast = active ? forecastFor(curriculum, active) : null;
   const verifiedSignals = forecast?.verified ?? 0;
-  const showReturningBar = Boolean(active && verifiedSignals > 0);
+  const showReturningPill = Boolean(active && verifiedSignals > 0);
+  const clusters = Object.values(curriculum.clusters);
+  const verticals = Object.values(curriculum.verticals);
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-page flex-col px-4 py-6 sm:px-8">
@@ -39,76 +34,134 @@ export default function FrontDoor() {
         end={{ href: '/connect', label: 'Connect' }}
       />
 
-      {showReturningBar && active && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-panel border border-hairline bg-paper px-4 py-3 shadow-sm">
-          <div className="flex flex-wrap items-center gap-3">
+      {/* BEAT 1: Centered Monumental Hero + Full-Width Living Table Stage */}
+      <section className="flex flex-col items-center gap-6 py-8 text-center">
+        {showReturningPill && active && (
+          <Link
+            href="/path"
+            className="inline-flex items-center gap-2 rounded-full border border-hairline bg-paper px-4 py-1.5 t-chip font-semibold text-ink shadow-sm transition hover:bg-deep"
+          >
             <span className="h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
-            <span className="t-small font-semibold text-ink">
-              {trajectoryLabel(active)}
+            <span>{trajectoryLabel(active)}</span>
+            <span className="tabular-nums text-slate">
+              · {verifiedSignals}/{forecast?.slots ?? 22} Signals
             </span>
-            <span className="t-chip tabular-nums text-slate">
-              {verifiedSignals} / {forecast?.slots ?? 22} Verified Signals
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Link
-              href="/start"
-              className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-semibold text-charcoal transition hover:bg-deep"
-            >
-              Switch Territory
-            </Link>
-            <Link
-              href="/path"
-              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 t-chip font-semibold text-white transition hover:bg-charcoal"
-            >
-              Resume Drill
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      )}
+            <span className="text-profit-ink">Resume →</span>
+          </Link>
+        )}
 
-      {/* Side-by-side 12-column Above-the-Fold Hero */}
-      <section className="grid flex-1 grid-cols-1 items-center gap-8 py-6 lg:grid-cols-12">
-        <div className="flex flex-col gap-5 lg:col-span-4">
-          <span className="inline-flex w-fit items-center rounded-full border border-hairline bg-paper px-3 py-1 t-chip font-semibold text-slate">
-            Enterprise AI Deal Simulator
-          </span>
+        <div className="flex max-w-column flex-col items-center gap-4">
           <h1 className="t-display font-bold tracking-tight text-ink">
             Close the deal, then close the workload.
           </h1>
           <p className="t-body text-slate">
-            Practice live MEDDPICC discovery, executive objections, and consumption pricing against a reactive buying committee.
+            Zero-typing enterprise AI sales simulations. Every move stands.
           </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <Link
               href="/path"
               className="inline-flex min-h-tap items-center gap-2 rounded-full bg-ink px-5 py-3 t-small font-semibold text-white transition hover:bg-charcoal"
             >
-              Start 90-Second Drill
+              Start a Live Deal
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/start"
               className="inline-flex min-h-tap items-center rounded-full border border-hairline bg-paper px-5 py-3 t-small font-semibold text-ink transition hover:bg-deep"
             >
-              Pick a Territory
+              Choose Your AI Stack
             </Link>
           </div>
-
-          <dl className="grid grid-cols-4 gap-3 border-t border-hairline pt-4">
-            {PROOF_STRIP.map((item) => (
-              <div key={item.stat}>
-                <dt className="t-heading font-bold tabular-nums text-ink">{item.stat}</dt>
-                <dd className="t-chip text-slate">{item.label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
-        <div className="lg:col-span-8">
+        <div className="w-full text-left">
           <HeroSandbox />
+        </div>
+      </section>
+
+      {/* BEAT 2: Abstracted Visual Proof */}
+      <section className="border-t border-hairline py-10">
+        <h2 className="mb-6 text-center t-title font-bold text-ink">
+          Read the room. Verify the deal.
+        </h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="rounded-card border border-hairline bg-paper p-5 shadow-sm">
+            <div className="mb-3 flex items-center gap-2">
+              <span className="rounded-full bg-leak-soft px-2 py-0.5 t-chip font-semibold text-leak-ink">Guarded</span>
+              <span className="t-chip text-slate">→</span>
+              <span className="rounded-full bg-deep px-2 py-0.5 t-chip font-semibold text-ink">Warming up</span>
+              <span className="t-chip text-slate">→</span>
+              <span className="rounded-full bg-profit-soft px-2 py-0.5 t-chip font-semibold text-profit-ink">Leaning in</span>
+            </div>
+            <p className="t-small text-slate">
+              Every move shifts buyer posture live across the committee.
+            </p>
+          </div>
+
+          <div className="rounded-card border border-hairline bg-paper p-5 shadow-sm">
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 rounded-full bg-deep px-2 py-0.5 t-chip font-semibold text-ink">
+                <Zap className="h-3 w-3" aria-hidden="true" />
+                Catch the line
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-leak-soft px-2 py-0.5 t-chip font-semibold text-leak-ink">
+                <ShieldAlert className="h-3 w-3" aria-hidden="true" />
+                2am P1 Escalation
+              </span>
+            </div>
+            <p className="t-small text-slate">
+              Spot hidden production risks and lock shared responsibility on the table.
+            </p>
+          </div>
+
+          <div className="rounded-card border border-hairline bg-paper p-5 shadow-sm">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 t-chip font-bold text-profit-ink">
+                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                22 / 22 Signals · 4 Pillars
+              </span>
+              <Crown className="h-4 w-4 text-ink" aria-hidden="true" />
+            </div>
+            <p className="t-small text-slate">
+              Only verbatim buyer proof advances your forecast to Closed Won.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* BEAT 3: 5x6 Composable Path Builder */}
+      <section className="border-t border-hairline py-10">
+        <div className="mb-6 text-center">
+          <h2 className="t-title font-bold text-ink">Pick your stack. Pick your buyer.</h2>
+          <p className="mt-1 t-small text-slate">
+            {clusters.length} AI stack layers × {verticals.length} enterprise verticals. {clusters.length * verticals.length} live deal paths—free, no login.
+          </p>
+        </div>
+
+        <div className="rounded-card border border-hairline bg-paper p-6 shadow-sm">
+          <div className="mb-4 flex flex-wrap gap-2">
+            {clusters.map((c) => (
+              <span key={c.id} className="rounded-full border border-hairline bg-deep/50 px-3 py-1 t-chip font-semibold text-ink">
+                {c.display_name}
+              </span>
+            ))}
+          </div>
+          <div className="mb-5 flex flex-wrap gap-2">
+            {verticals.map((v) => (
+              <span key={v.id} className="rounded-full border border-hairline bg-paper px-3 py-1 t-chip text-slate">
+                {v.display_name}
+              </span>
+            ))}
+          </div>
+          <div className="flex justify-end border-t border-hairline pt-4">
+            <Link
+              href="/start"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-5 py-2 t-small font-semibold text-white transition hover:bg-charcoal"
+            >
+              Enter Deal Room
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
     </main>
