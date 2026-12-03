@@ -103,6 +103,15 @@ export default function SettingsPage() {
               </button>
             );
           })}
+          {state.trajectories.length % 2 === 1 && (
+            <Link
+              href="/start"
+              className="flex flex-col items-center justify-center gap-2 rounded-panel border border-dashed border-rule-strong bg-paper/50 p-5 text-center transition hover:border-ink hover:bg-paper"
+            >
+              <span className="t-body font-semibold text-ink">+ Add path</span>
+              <span className="t-small text-slate">Start a new AI stack or vertical</span>
+            </Link>
+          )}
         </div>
 
         {/* Seller Identity (Trophy Engraving) */}
