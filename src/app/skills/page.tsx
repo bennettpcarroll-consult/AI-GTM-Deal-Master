@@ -181,9 +181,11 @@ export default function SkillsPage() {
             const firstLocked = family.skills.find((s) => !isUnlocked(s));
             const cue = nextOpen
               ? `${total - done} left · ${nextOpen.label}`
-              : firstLocked
-                ? 'Unlocks in later pillars'
-                : 'Complete';
+              : done > 0 && firstLocked
+                ? `${total - done} left`
+                : firstLocked
+                  ? 'Unlocks in later pillars'
+                  : 'Complete';
 
             return (
               <button

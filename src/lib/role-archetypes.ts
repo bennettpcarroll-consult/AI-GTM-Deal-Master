@@ -106,13 +106,7 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
     }
     usedNames.add(firstName);
 
-    let avatarIndex = (hashString(`${accountSeed}::avatar::${seat.key || seat.role}`) % 12) + 1;
-    let avatarAttempts = 0;
-    while (usedAvatars.has(avatarIndex) && avatarAttempts < 12) {
-      avatarIndex = (avatarIndex % 12) + 1;
-      avatarAttempts += 1;
-    }
-    usedAvatars.add(avatarIndex);
+    const avatarIndex = (hashString(`avatar::${seat.key || seat.role}`) % 12) + 1;
 
     result[seat.key] = {
       archetype,
