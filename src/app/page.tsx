@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import { Loading } from '@/components/ui';
 import { useAppState } from '@/lib/use-app-state';
 import { Masthead } from '@/components/masthead';
+import { HeroSandbox } from '@/components/home/hero-sandbox';
 import { Mark } from '@/components/logo';
 import { COLOR } from '@/lib/tokens';
 
@@ -114,6 +115,7 @@ export default function FrontDoor() {
         </ol>
       </section>
 
+      <HeroSandbox />
     </main>
   );
 }
