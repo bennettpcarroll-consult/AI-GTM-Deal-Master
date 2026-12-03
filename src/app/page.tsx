@@ -53,6 +53,29 @@ export default function FrontDoor() {
           </p>
         }
         end={{ href: '/connect', label: 'Connect' }} />
+      {returning && (
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-panel border border-hairline bg-paper px-4 py-3 shadow-sm">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
+            <span className="t-small font-semibold text-ink">Active territory in progress</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/start"
+              className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-semibold text-charcoal transition hover:bg-deep"
+            >
+              Switch territory
+            </Link>
+            <Link
+              href="/path"
+              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 t-chip font-semibold text-white transition hover:bg-charcoal"
+            >
+              Resume drill
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      )}
       <section className="flex flex-1 flex-col justify-center gap-stack py-section">
         <hgroup className="flex flex-col gap-4 sm:gap-6">
           <h1 className="marque">Deal Master</h1>
