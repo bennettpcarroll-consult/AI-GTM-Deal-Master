@@ -35,7 +35,7 @@ export function RolePortrait({
       : posture === 'guarded'
         ? 'portrait-guarded'
         : '';
-  const src = `/avatars/cast-${String(assignment.avatarIndex).padStart(2, '0')}.webp`;
+  const src = assignment.src ?? `/avatars/cast-${String(assignment.avatarIndex).padStart(2, '0')}.webp`;
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {

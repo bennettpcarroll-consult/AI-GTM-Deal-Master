@@ -1,4 +1,5 @@
 import { MINERAL_WASH } from '@/lib/tokens';
+import { allocateDealRoomCast, PORTRAIT_MANIFEST as CANONICAL_PORTRAITS } from '@/data/cast/cast-registry';
 
 export type RoleArchetype = 'finance' | 'risk' | 'legal' | 'tech' | 'ops' | 'innovation' | 'executive' | 'gtm';
 export type PortraitVariant = 0 | 1 | 2 | 3 | 4 | 5;
@@ -8,6 +9,7 @@ export interface ArchetypeAssignment {
   wash: string;
   variant: PortraitVariant;
   avatarIndex: number;
+  src?: string;
 }
 
 /**
