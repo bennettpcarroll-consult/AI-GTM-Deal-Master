@@ -5,6 +5,7 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
   }
   body {
     @apply bg-paper font-sans text-ink antialiased;
