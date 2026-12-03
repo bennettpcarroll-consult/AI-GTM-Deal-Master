@@ -252,11 +252,12 @@ export default function FrontDoor() {
         </section>
 
         {/* BEAT 2: Crafted Proof Bento */}
-        <section id="why" className="v6-divider px-4 py-16 sm:px-8 sm:py-20">
-          <div className="mb-10 text-center">
-            <p className="font-mono t-label text-profit-ink">BUILT FOR YOUR NEXT CAREER LEAP</p>
-            <h2 className="mt-2 t-title text-ink">Train for the room you want to lead.</h2>
-          </div>
+        <section id="why" className="border-t border-hairline bg-coolPaper px-4 py-16 sm:px-8 lg:py-20">
+          <SectionHeader
+            eyebrow="BUILT FOR YOUR NEXT CAREER LEAP"
+            title="Train for the room you want to lead."
+            subtitle="Build real committee instincts, clear procurement vetoes, and earn verifiable proof."
+          />
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {/* Card 1: Interactive Stance-Shift Telemetry */}
@@ -379,12 +380,16 @@ export default function FrontDoor() {
         {/* BEAT 3: Abstracted 5-Layer Strip */}
         <section id="configurator" className="border-t border-hairline bg-coolPaper py-16 lg:py-20">
           <div className="mx-auto flex w-full max-w-architect flex-col items-center px-4 text-center">
-            <h2 className="max-w-none t-title text-ink">
-              Five AI stack layers. <span className="v6-hero-accent">Six enterprise verticals.</span>
-            </h2>
-            <p className="mt-2 max-w-stage t-lede text-slate">
-              Pick your arena. Step into a live room—free, no login.
-            </p>
+            <SectionHeader
+              eyebrow="CHOOSE YOUR ARENA"
+              title={
+                <>
+                  Five AI stack layers.{' '}
+                  <span className="v6-section-accent">Six enterprise verticals.</span>
+                </>
+              }
+              subtitle="Pick your layer of the stack and step into a live room—free, no login."
+            />
 
             <div className="mt-8 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {CLUSTER_IDS.map((id) => {
@@ -413,6 +418,24 @@ export default function FrontDoor() {
           </div>
         </section>
       </main>
+    </div>
+  );
+}
+
+function SectionHeader({
+  eyebrow,
+  title,
+  subtitle,
+}: {
+  eyebrow: string;
+  title: React.ReactNode;
+  subtitle: string;
+}) {
+  return (
+    <div className="mx-auto mb-10 flex w-full max-w-options flex-col items-center gap-2 text-center">
+      <span className="t-label text-slate">{eyebrow}</span>
+      <h2 className="t-title text-ink max-w-none">{title}</h2>
+      <p className="t-lede text-slate max-w-stage mt-1">{subtitle}</p>
     </div>
   );
 }
