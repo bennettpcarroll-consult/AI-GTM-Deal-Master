@@ -16,30 +16,41 @@ const GEMINI_VOICE: Record<RoleArchetype, string> = {
 
 async function synthesizeGemini(text: string, voiceName: string, apiKey: string): Promise<Buffer> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text }] }],
-      generationConfig: {
-        responseModalities: ['AUDIO'],
-        speechConfig: {
-          voiceConfig: {
-            prebuiltVoiceConfig: { voiceName }
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text }] }],
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName }
+            }
           }
         }
-      }
-    })
-  });
-  if (!res.ok) {
-    throw new Error(`Gemini TTS failed (${res.status}): ${await res.text()}`);
+      })
+    });
+    if (res.status === 429) {
+      const body = await res.text();
+      const match = body.match(/retry in ([\d.]+)s/i);
+      const waitSec = match ? Math.ceil(Number(match[1])) + 2 : 22;
+      console.log(`Rate limited (429). Waiting ${waitSec}s before retry...`);
+      await new Promise((r) => setTimeout(r, waitSec * 1000));
+      continue;
+    }
+    if (!res.ok) {
+      throw new Error(`Gemini TTS failed (${res.status}): ${await res.text()}`);
+    }
+    const json = (await res.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { data?: string } }> } }>;
+    };
+    const b64 = json.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+    if (!b64) throw new Error('No audio data returned from Gemini TTS');
+    return Buffer.from(b64, 'base64');
   }
-  const json = (await res.json()) as {
-    candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { data?: string } }> } }>;
-  };
-  const b64 = json.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-  if (!b64) throw new Error('No audio data returned from Gemini TTS');
-  return Buffer.from(b64, 'base64');
+  throw new Error('Gemini TTS failed after max 429 retries');
 }
 
 async function main() {
