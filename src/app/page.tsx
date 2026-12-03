@@ -185,97 +185,68 @@ export default function FrontDoor() {
 
   return (
     <div className="min-h-dvh bg-coolPaper text-ink">
-      {/* Precision Sticky Header */}
-      <header className="sticky top-0 z-30 border-b border-hairline bg-coolPaper/85 backdrop-blur-md">
+      {/* Sticky Light-Mode Header */}
+      <header className="sticky top-0 z-30 border-b border-hairline bg-paper">
         <div className="mx-auto flex h-14 w-full max-w-architect items-center justify-between gap-4 px-4 sm:px-8">
           <Link href="/" className="inline-flex items-center gap-2 text-ink">
             <Mark className="h-8 w-8" />
-            <span className="t-item tracking-tight text-ink">DealMaster</span>
+            <span className="t-brand text-ink">DealMaster</span>
           </Link>
 
-          <nav aria-label="Homepage sections" className="hidden items-center gap-6 md:flex">
-            <a href="#cockpit" className="t-chip font-medium text-slate transition hover:text-ink">
-              The Room
-            </a>
-            <a href="#why" className="t-chip font-medium text-slate transition hover:text-ink">
-              Why Train Here
-            </a>
-            <a href="#configurator" className="t-chip font-medium text-slate transition hover:text-ink">
-              Buyer Situations
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <Link href="/connect" className="hidden t-chip font-medium text-slate transition hover:text-ink sm:inline">
-              Connect
-            </Link>
-            <button
-              type="button"
-              onClick={handlePrimaryHeroEntry}
-              className="inline-flex items-center gap-1.5 rounded-full bg-crestInk px-4 py-2 t-chip font-semibold text-white shadow-sm transition hover:bg-charcoal"
-            >
-              Step In Free
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handlePrimaryHeroEntry}
+            className="btn-quiet btn-small"
+          >
+            Step In Free →
+          </button>
         </div>
       </header>
 
       {/* Architectural Guide-Rail Frame */}
       <main className="v6-rails mx-auto w-full max-w-architect">
-        {/* BEAT 1: Monumental Hero + Executive Cockpit */}
-        <section className="relative px-4 pb-16 pt-12 sm:px-8 sm:pt-16">
-          <div className="v6-hero-dots pointer-events-none absolute inset-x-0 top-0 h-80" aria-hidden="true" />
-
-          <div className="relative flex flex-col items-center text-center">
+        {/* BEAT 1: Monumental Hero + Interactive Living Table Cockpit */}
+        <section className="v6-rails border-b border-hairline bg-coolPaper py-12 lg:py-16">
+          <div className="mx-auto flex max-w-hero flex-col items-center gap-4 px-4 text-center">
             {showReturningPill && active && (
               <Link
                 href="/path"
-                className="mb-5 inline-flex items-center gap-2 rounded-full border border-hairline bg-paper py-1 pl-3 pr-1.5 shadow-sm transition hover:border-rule-strong"
+                className="inline-flex min-h-tap items-center gap-2 rounded-full border border-rule bg-paper px-4 py-1.5 shadow-sm transition-colors duration-quick hover:border-rule-strong"
               >
-                <span className="h-2 w-2 animate-pulse rounded-full bg-profit" aria-hidden="true" />
-                <span className="t-chip font-semibold text-ink">{trajectoryLabel(active)}</span>
-                <span className="text-slate" aria-hidden="true">·</span>
-                <span className="font-mono t-chip tabular-nums text-slate">
+                <span className="h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
+                <span className="t-chip text-ink">{trajectoryLabel(active)}</span>
+                <span className="t-chip text-slate">
                   {verifiedSignals}/{forecast?.slots ?? 22} Signals
                 </span>
-                <span className="rounded-full bg-crestInk px-3 py-0.5 t-chip font-semibold text-white">
-                  Resume →
-                </span>
+                <span className="t-chip text-profit-ink">Resume →</span>
               </Link>
             )}
 
-            <h1 className="t-display tracking-tight text-ink">
-              Own the room
-              <br />
-              <span className="v6-hero-accent">in the AI era.</span>
+            <h1 className="max-w-column t-display text-ink">
+              Own the room in the AI era.
             </h1>
 
-            <p className="mx-auto mt-5 max-w-hero t-lede text-slate">
-              The dream roles of the next decade belong to those who can lead an enterprise AI buying room. Build AI-era instincts, master procurement and compliance vetoes, and rehearse the moves that close the workload.
+            <p className="max-w-column t-lede text-slate">
+              The dream roles of the next decade belong to sellers who can lead an AI buying room. Rehearse live compliance vetoes, read the committee in real time, and close the workload.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={handlePrimaryHeroEntry}
-                className="inline-flex min-h-tap items-center gap-2 rounded-full bg-crestInk px-6 py-3 t-small font-semibold text-white shadow-lift transition-all duration-morph hover:-translate-y-0.5 hover:bg-charcoal"
+                className="btn-lit min-h-tap w-auto px-6"
               >
-                {showReturningPill && active ? `Resume ${trajectoryLabel(active)}` : 'Step Into a Live Room'}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                {showReturningPill && active
+                  ? `Resume ${trajectoryLabel(active)} →`
+                  : 'Step Into a Live Room →'}
               </button>
-              <a
-                href="#configurator"
-                className="inline-flex min-h-tap items-center rounded-full border border-rule-strong bg-paper px-5 py-3 t-small font-semibold text-ink shadow-sm transition-all duration-morph hover:border-ink"
-              >
-                Explore 30 Buyer Situations
-              </a>
+              <Link href="/start" className="btn-quiet min-h-tap px-6">
+                Choose Your AI Stack
+              </Link>
             </div>
           </div>
 
-          <div className="relative mt-12">
-            <HeroSandbox onLaunchDefault={handlePrimaryHeroEntry} />
-          </div>
+          <HeroSandbox onLaunchDefault={handlePrimaryHeroEntry} />
         </section>
 
         {/* BEAT 2: Crafted Proof Bento */}
