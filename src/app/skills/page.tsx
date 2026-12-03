@@ -59,6 +59,7 @@ function rankFor(provenCount: number, totalSkills: number) {
 export default function SkillsPage() {
   const { state } = useAppState();
   const [drawerFamilyId, setDrawerFamilyId] = useState<string | null>(null);
+  const [scope, setScope] = useState<'book' | 'active'>('book');
   const curriculum = loadCurriculum();
 
   useEffect(() => {
@@ -112,14 +113,36 @@ export default function SkillsPage() {
             </span>
           }
           right={
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
-            >
-              <Share2 className="h-4 w-4 text-slate" aria-hidden="true" />
-              Export card
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex rounded-full border border-hairline bg-paper p-0.5" role="group" aria-label="Mastery scope">
+                <button
+                  type="button"
+                  onClick={() => setScope('book')}
+                  className={`rounded-full px-3 py-1 t-chip font-semibold transition ${
+                    scope === 'book' ? 'bg-ink text-white' : 'text-slate hover:text-ink'
+                  }`}
+                >
+                  All Territories
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setScope('active')}
+                  className={`rounded-full px-3 py-1 t-chip font-semibold transition ${
+                    scope === 'active' ? 'bg-ink text-white' : 'text-slate hover:text-ink'
+                  }`}
+                >
+                  Active Path
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
+              >
+                <Share2 className="h-4 w-4 text-slate" aria-hidden="true" />
+                Export card
+              </button>
+            </div>
           }
         />
 
@@ -130,9 +153,13 @@ export default function SkillsPage() {
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="t-label">Current rank</p>
-              <p className="mt-1 t-display text-ink">{rank.current.title}</p>
-              <p className="mt-1 t-small text-slate">{rank.subtext}</p>
+              <p className="t-label">{scope === 'book' ? 'Career standing' : 'Active path rank'}</p>
+              <p className="mt-1 t-display text-ink">
+                {scope === 'book' ? selectCareerStanding(curriculum, state.trajectories).rankTitle : rank.current.title}
+              </p>
+              <p className="mt-1 t-small text-slate">
+                {scope === 'book' ? selectCareerStanding(curriculum, state.trajectories).nextMilestoneCopy : rank.subtext}
+              </p>
             </div>
             <div className="flex items-center gap-6">
               <div className="hidden sm:block">
