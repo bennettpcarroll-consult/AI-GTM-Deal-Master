@@ -344,18 +344,18 @@ export default function FrontDoor() {
               </div>
             </article>
 
-            {/* Card 3: High-Contrast Obsidian & Champagne Credential Card */}
-            <article className="v6-obsidian-ledger flex flex-col justify-between gap-5 rounded-card p-5 text-white">
-              <div className="rounded-panel border border-white/10 bg-white/5 p-4">
+            {/* Card 3: Light-Mode Closed-Won Ledger Card */}
+            <article className="flex flex-col justify-between gap-5 rounded-card border border-profit bg-paper p-5 shadow-card">
+              <div className="rounded-panel border border-profit/40 bg-provenPaper p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono t-label text-crestGold">CLOSED-WON LEDGER</span>
-                  <Crown className="h-4 w-4 text-crestGold" aria-hidden="true" />
+                  <span className="font-mono t-label text-profit-ink">CLOSED-WON LEDGER</span>
+                  <Crown className="h-4 w-4 text-profit-ink" aria-hidden="true" />
                 </div>
 
-                <p className="mt-3 t-item text-white">Data &amp; Context × Banking &amp; FSI</p>
-                <p className="mt-1 t-chip text-white/70">Displaced legacy warehouse · Veto cleared</p>
+                <p className="mt-3 t-item text-ink">Data &amp; Context × Banking &amp; FSI</p>
+                <p className="mt-1 t-chip text-slate">Displaced legacy warehouse · Veto cleared</p>
 
-                <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3 font-mono t-chip tabular-nums text-crestGold">
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-profit/20 pt-3 font-mono t-chip tabular-nums text-profit-ink">
                   <span className="inline-flex items-center gap-1">
                     <CheckCircle2 className="h-3.5 w-3.5 text-profit" aria-hidden="true" />
                     22 / 22 SIGNALS
@@ -365,8 +365,8 @@ export default function FrontDoor() {
               </div>
 
               <div>
-                <h3 className="t-heading text-white">Earn a record that opens doors</h3>
-                <p className="mt-1.5 t-small text-white/70">
+                <h3 className="t-heading text-ink">Earn a record that opens doors</h3>
+                <p className="mt-1.5 t-small text-slate">
                   Close all 4 pillars to engrave your Closed-Won ledger. Verifiable proof of judgment for hiring managers—zero HR certificates.
                 </p>
               </div>
@@ -390,7 +390,7 @@ export default function FrontDoor() {
                 <p className="mb-3 font-mono t-label text-slate">
                   STEP 1 · WHAT YOU SELL (5 AI STACK LAYERS)
                 </p>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="flex flex-col gap-2">
                   {STACK_LAYERS.map((layer) => {
                     const isSelected = layer.id === selectedClusterId;
                     return (
@@ -399,24 +399,18 @@ export default function FrontDoor() {
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => setSelectedClusterId(layer.id)}
-                        className={`flex flex-col items-start gap-1 rounded-panel border p-3 text-left transition-all duration-morph ${
+                        className={`flex items-center justify-between gap-4 rounded-panel border px-4 py-3 text-left transition-all duration-morph ${
                           isSelected
-                            ? 'border-crestInk bg-crestInk text-white shadow-sm'
-                            : 'border-hairline bg-coolPaper text-ink hover:border-rule-strong hover:bg-paper'
+                            ? 'border-ink bg-deep shadow-sm'
+                            : 'border-hairline bg-paper hover:border-rule-strong hover:bg-coolPaper'
                         }`}
                       >
-                        <div className="flex w-full items-center justify-between gap-2">
-                          <span className="t-small font-bold">{layer.name}</span>
-                          <span
-                            className={`font-mono t-chip ${
-                              isSelected ? 'text-crestGold' : 'text-slate'
-                            }`}
-                          >
-                            {layer.pricing}
-                          </span>
+                        <div className="min-w-0">
+                          <p className="t-small font-bold text-ink">{layer.name}</p>
+                          <p className="truncate t-chip text-slate">{layer.vendors}</p>
                         </div>
-                        <span className={`t-chip ${isSelected ? 'text-white/75' : 'text-slate'}`}>
-                          {layer.vendors}
+                        <span className="shrink-0 whitespace-nowrap font-mono t-chip font-semibold text-slate">
+                          {layer.pricing}
                         </span>
                       </button>
                     );
@@ -439,8 +433,8 @@ export default function FrontDoor() {
                         onClick={() => setSelectedVerticalId(vert.id)}
                         className={`rounded-panel border px-3 py-3 text-left t-small font-semibold transition-all duration-morph ${
                           isSelected
-                            ? 'border-profit bg-profit-soft text-profit-ink shadow-sm'
-                            : 'border-hairline bg-coolPaper text-ink hover:border-rule-strong hover:bg-paper'
+                            ? 'border-profit bg-provenPaper text-profit-ink shadow-sm'
+                            : 'border-hairline bg-paper text-ink hover:border-rule-strong hover:bg-coolPaper'
                         }`}
                       >
                         {vert.name}
@@ -454,41 +448,41 @@ export default function FrontDoor() {
             {/* Right Column: Live Deal Brief Telemetry Panel */}
             <aside
               aria-label="Live deal brief"
-              className="flex flex-col justify-between gap-6 bg-crestInk p-6 text-white sm:p-8 lg:col-span-5"
+              className="flex flex-col justify-between gap-6 border-t border-hairline bg-coolPaper p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0"
             >
               <div>
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-profit" aria-hidden="true" />
-                  <span className="font-mono t-label text-profit">LIVE DEAL BRIEF</span>
+                  <span className="font-mono t-label text-profit-ink">LIVE DEAL BRIEF</span>
                 </div>
 
-                <h3 className="mt-3 t-heading text-white">
+                <h3 className="mt-3 t-heading text-ink">
                   {selectedStack.name} × {selectedVertical.name}
                 </h3>
 
-                <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-5">
+                <div className="mt-6 flex flex-col gap-4 border-t border-hairline pt-5">
                   <div>
-                    <p className="font-mono t-label text-white/60">COMMERCIAL MODEL</p>
-                    <p className="mt-1 t-small font-semibold text-white">
-                      {selectedStack.pricing} · <span className="font-normal text-white/75">{selectedStack.vendors}</span>
+                    <p className="font-mono t-label text-slate">COMMERCIAL MODEL</p>
+                    <p className="mt-1 t-small font-semibold text-ink">
+                      {selectedStack.pricing} · <span className="font-normal text-slate">{selectedStack.vendors}</span>
                     </p>
                   </div>
 
                   <div>
-                    <p className="font-mono t-label text-white/60">PRIMARY COMPLIANCE VETO</p>
-                    <div className="mt-1.5 flex items-start gap-2 rounded-tile border border-leak/40 bg-leak/15 px-3 py-2">
-                      <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-leak" aria-hidden="true" />
-                      <span className="t-chip font-semibold text-white">{selectedVertical.veto}</span>
+                    <p className="font-mono t-label text-slate">PRIMARY COMPLIANCE VETO</p>
+                    <div className="mt-1.5 flex items-start gap-2 rounded-tile border border-leak/30 bg-leak-soft/40 px-3 py-2">
+                      <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-leak-ink" aria-hidden="true" />
+                      <span className="t-chip font-semibold text-ink">{selectedVertical.veto}</span>
                     </div>
                   </div>
 
                   <div>
-                    <p className="font-mono t-label text-white/60">5-SEAT BUYING COMMITTEE</p>
+                    <p className="font-mono t-label text-slate">5-SEAT BUYING COMMITTEE</p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {selectedVertical.committee.map((seatTitle) => (
                         <span
                           key={seatTitle}
-                          className="rounded-sm border border-white/15 bg-white/5 px-2 py-1 font-mono t-chip text-white/90"
+                          className="rounded-sm border border-hairline bg-paper px-2 py-1 font-mono t-chip text-charcoal"
                         >
                           {seatTitle}
                         </span>
@@ -502,7 +496,7 @@ export default function FrontDoor() {
                 <button
                   type="button"
                   onClick={() => launchPath(selectedClusterId, selectedVerticalId)}
-                  className="flex min-h-tap w-full items-center justify-between rounded-panel bg-paper px-5 py-3 t-small font-bold text-crestInk shadow-lift transition-all duration-morph hover:bg-deep"
+                  className="btn-lit min-h-tap w-full justify-between px-5"
                 >
                   <span>Enter Deal Room</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
