@@ -103,15 +103,6 @@ export default function SettingsPage() {
               </button>
             );
           })}
-          {state.trajectories.length % 2 === 1 && (
-            <Link
-              href="/start"
-              className="flex flex-col items-center justify-center gap-2 rounded-card border border-dashed border-rule-strong bg-paper/50 p-5 text-slate transition hover:border-ink hover:bg-paper hover:text-ink"
-            >
-              <Plus className="h-5 w-5" aria-hidden="true" />
-              <span className="t-small font-semibold">Add path</span>
-            </Link>
-          )}
         </div>
 
         {/* Seller Identity (Trophy Engraving) */}
@@ -175,6 +166,21 @@ export default function SettingsPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `dealmaster-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+              }}
+              className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-semibold text-ink transition hover:bg-deep"
+            >
+              Export JSON
+            </button>
             {active && (
               confirmAction === 'reset' ? (
                 <div className="flex items-center gap-2">

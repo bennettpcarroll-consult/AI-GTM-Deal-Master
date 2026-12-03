@@ -20,6 +20,7 @@ import { AppShell } from '@/components/app-shell';
 import { CompanyLogo } from '@/components/company-logo';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { MasteryRadar } from '@/components/trophy/mastery-radar';
+import { selectCareerStanding, selectWonTerritories } from '@/state/masterySelectors';
 import { Glyph } from '@/components/glyph';
 import { PageHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading } from '@/components/ui';
@@ -178,6 +179,37 @@ export default function SkillsPage() {
             </ol>
           </div>
         </section>
+
+        {/* Closed-Won Trophy Shelf */}
+        {(() => {
+          const won = selectWonTerritories(curriculum, state.trajectories);
+          const standing = selectCareerStanding(curriculum, state.trajectories);
+          return (
+            <section aria-label="Trophy room" className="rounded-card border border-hairline bg-paper p-5 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="t-label text-slate">Trophy Room · {standing.wonCount} / {state.trajectories.length} Territories Claimed</p>
+                  <p className="t-small text-slate">{standing.nextMilestoneCopy}</p>
+                </div>
+              </div>
+              {won.length === 0 ? (
+                <p className="mt-3 rounded-panel border border-dashed border-rule-strong bg-deep/40 px-4 py-3 t-small text-slate">
+                  Your Book of Business starts with Deal #1 — close all 4 pillars on any path to claim its Deal Trophy.
+                </p>
+              ) : (
+                <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {won.map((w) => (
+                    <li key={w.pathId} className="rounded-panel border border-profit bg-profit-soft/40 p-3">
+                      <p className="t-chip font-bold text-profit-ink">CLOSED WON</p>
+                      <p className="mt-0.5 t-small font-semibold text-ink">{w.label}</p>
+                      <p className="t-chip text-slate">{w.signalsVerified}/{w.signalsTotal} signals verified</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          );
+        })()}
 
         {/* 3. Card 2: 4-Pillar Mastery Overview */}
         <section
