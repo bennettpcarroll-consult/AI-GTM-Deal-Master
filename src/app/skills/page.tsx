@@ -19,7 +19,6 @@ import {
 import { AppShell } from '@/components/app-shell';
 import { CompanyLogo } from '@/components/company-logo';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
-import { MasteryRadar } from '@/components/trophy/mastery-radar';
 import { selectCareerStanding, selectWonTerritories } from '@/state/masterySelectors';
 import { Glyph } from '@/components/glyph';
 import { PageHeader, WorkspacePage } from '@/components/layout/workspace-page';
@@ -161,27 +160,6 @@ export default function SkillsPage() {
                 {scope === 'book' ? selectCareerStanding(curriculum, state.trajectories).nextMilestoneCopy : rank.subtext}
               </p>
             </div>
-            <div className="flex items-center gap-6">
-              <div className="hidden sm:block">
-                <MasteryRadar
-                  axes={curriculum.families.map((family) => {
-                    const done = family.skills.filter((s) => (mastery[s.id] ?? 1) >= 3).length;
-                    const total = family.skills.length;
-                    return {
-                      label: family.display_name,
-                      provenPct: total > 0 ? Math.round((done / total) * 100) : 0
-                    };
-                  })}
-                />
-              </div>
-              <div className="text-right">
-                <p className="tabular-nums">
-                  <span className="t-stat text-ink">{provenCount}</span>
-                  <span className="t-item text-slate"> / {totalSkills}</span>
-                </p>
-                <p className="t-chip text-slate">Skills proven</p>
-              </div>
-            </div>
           </div>
 
           <div className="mt-6 border-t border-hairline pt-5">
@@ -291,9 +269,6 @@ export default function SkillsPage() {
                 <span className="flex shrink-0 items-center justify-end gap-3 text-right">
                   <span className="hidden t-chip text-slate sm:inline">
                     {cue}
-                  </span>
-                  <span className="t-small font-semibold tabular-nums text-ink">
-                    {done}/{total}
                   </span>
                   <ChevronRight className="h-4 w-4 text-slate transition group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>

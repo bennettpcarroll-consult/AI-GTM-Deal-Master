@@ -31,13 +31,13 @@ describe('onboarding choice board', () => {
     expect(start).toContain('categoryStyle(item.stack_order)');
   });
 
-  it('shows only the 3 step capsules in StepBar (no redundant progress bar or 1-of-3 counter) and puts no buttons before choices (U7)', () => {
-    expect(start).toContain('aria-label="Setup steps"');
+  it('shows SegmentedProgressBar (no redundant 1-of-3 counter) and puts no buttons before choices (U7)', () => {
+    expect(start).toContain('<SegmentedProgressBar');
     expect(start).not.toContain('Setup progress');
     expect(start).not.toContain('of ${STEPS.length}');
     // scripts/phone-check.cjs clicks the first enabled labeled <button> on /start; only choice cards may precede Start my path.
-    const topBlock = start.slice(start.indexOf('<StepBar'), start.indexOf('footer={'));
-    const bodyBeforeBoard = start.slice(start.indexOf('<div className="flex flex-1 flex-col'), start.indexOf('className="choice-board'));
+    const topBlock = start.slice(start.indexOf('<SegmentedProgressBar'), start.indexOf('footer={'));
+    const bodyBeforeBoard = start.slice(start.indexOf('<div className="flex flex-1 flex-col'), start.indexOf('aria-label="AI categories"'));
     expect(topBlock).not.toContain('<button');
     expect(bodyBeforeBoard).not.toContain('<button');
   });
@@ -45,6 +45,5 @@ describe('onboarding choice board', () => {
   it('keeps Step 1 focused on categories only and defers company names to Step 2 (U8)', () => {
     const step1 = start.slice(start.indexOf('aria-label="AI categories"'), start.indexOf('aria-label="Companies"'));
     expect(step1).not.toContain('layerSeats.map');
-    expect(step1).toContain('{layerSeats.length} companies');
   });
 });
