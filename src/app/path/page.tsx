@@ -18,7 +18,7 @@ import type { Tier } from '@/lib/curriculum/schema';
 import { pathFor, progressBeat, type PathNode, type PillarPath, type ProgressBeat } from '@/lib/path';
 import { DealTrophyPlaque } from '@/components/trophy/deal-trophy-plaque';
 import { deriveDealTrophy, loadSellerProfile } from '@/lib/trophy';
-import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
+import { assignRoomArchetypes, assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
 import { setReviewer, tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
@@ -225,20 +225,29 @@ export default function PathPage() {
               </span>
             </div>
 
-            {scenario?.deal?.veto_holder?.role && (
-              <div className="px-5 py-4">
-                <p className="mb-2 t-label">Holds the veto</p>
-                <div className="flex items-center gap-3">
-                  <RolePortrait assignment={assignmentForRole(scenario.deal.veto_holder.role)} size="md" />
-                  <div className="min-w-0">
-                    <p className="t-small font-semibold text-ink">
-                      {firstNameForRole('default', scenario.deal.veto_holder.role)}
-                    </p>
-                    <p className="t-chip text-slate">{scenario.deal.veto_holder.role}</p>
+            {scenario?.deal?.veto_holder?.role && (() => {
+              const vetoRole = scenario.deal.veto_holder.role;
+              const committee = (scenario.deal.buying_committee ?? []).map((m) => ({
+                key: m.role,
+                name: m.role,
+                role: m.role
+              }));
+              const assigned = assignRoomArchetypes(committee, scenario.id)[vetoRole];
+              const portrait = assigned ?? assignmentForRole(vetoRole);
+              const vetoName = assigned?.firstName ?? firstNameForRole(scenario.id, vetoRole);
+              return (
+                <div className="px-5 py-4">
+                  <p className="mb-2 t-label">Holds the veto</p>
+                  <div className="flex items-center gap-3">
+                    <RolePortrait assignment={portrait} size="md" />
+                    <div className="min-w-0">
+                      <p className="t-small font-semibold text-ink">{vetoName}</p>
+                      <p className="t-chip text-slate">{vetoRole}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
 
             {(() => {
               const comp = loadCompetition();
