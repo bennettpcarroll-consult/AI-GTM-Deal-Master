@@ -41,6 +41,8 @@ export interface Beat {
   /** Authored beats only: who speaks, and the move's goal while the coaching scaffold is on. */
   speaker?: CastMember;
   goal?: string;
+  /** Optional SE tactical whisper shown in the right-rail Private ping card. */
+  whisper?: string;
   /** Interrupt beats only: tap the sentence that puts the deal at risk before you answer. Not scored. */
   /** `why` says what the risky sentence opens up, so a miss is never a bare verdict (QA round 4, A-416). */
   catchLine?: { sentences: string[]; risk: number; why?: string };
@@ -1013,7 +1015,8 @@ function arcBeat(scene: ArcScene, rs: RoomState, attempt?: number): Beat | null 
     signal: beat.signal ?? null,
     moves: shuffle(beat.options.map((option) => ({ kind: option.kind, text: option.text })), `${beat.id}:${rs.attempts}`, attempt),
     speaker: scene.cast[beat.speaker],
-    goal: scene.scaffold ? beat.goal : undefined
+    goal: scene.scaffold ? beat.goal : undefined,
+    whisper: beat.whisper
   };
 }
 

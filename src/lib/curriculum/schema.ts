@@ -652,6 +652,8 @@ const arcBeatSchema = z.object({
   line: nonEmpty,
   /** The move's goal, shown as a label while the scaffold is on. */
   goal: z.string().optional(),
+  /** Optional SE tactical whisper shown in the right-rail Private ping card on high-stakes beats. */
+  whisper: z.string().optional(),
   skill: skillIdSchema,
   signal: signalIdSchema.optional(),
   /** Capstone beats on the fast track. */

@@ -700,6 +700,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               carryQuote={carry?.quote ?? null}
               pulsingSignal={reaction?.upgraded?.signal ?? null}
               accent={{ ink: color, tint }}
+              whisper={beat?.whisper ?? null}
             />
           </div>
         </div>
