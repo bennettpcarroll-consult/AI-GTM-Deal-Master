@@ -10,24 +10,24 @@ import { assignmentForRole } from '@/lib/role-archetypes';
 const HERO_MOVES = [
   {
     key: '1',
-    text: 'We can deploy our full governance suite in week one to cover every gap.',
+    text: 'Let’s migrate all of your data into our platform first.',
     optimal: false,
-    reply: 'That sounds like a six-month rollout before we see one workflow live.',
-    hears: 'Pitching the whole platform before isolating which gap blocks production.'
+    reply: 'Regulated KYC data cannot leave our boundary for a pilot.',
+    hears: 'Tariq (CDO) pulls back—regulated KYC data egress boundary violated.'
   },
   {
     key: '2',
-    text: 'Can we schedule a technical deep-dive with your architecture team next Tuesday?',
+    text: 'We have connectors for most systems—we’ll cover gaps later.',
     optimal: false,
-    reply: 'We already had two architecture calls. Tell me what changes our timeline.',
-    hears: 'Asking for another meeting without tying it to a decision gate.'
+    reply: '“Later” is where our last two integration projects stalled.',
+    hears: 'Kavita (Architect) goes Guarded—hand-waving integration risk.'
   },
   {
     key: '3',
-    text: 'Of those three data gaps, which one actually blocks your Q3 sign-off?',
+    text: 'Which sources hold that half—and which break day one?',
     optimal: true,
     reply: 'Two of them really matter. The rest is nice to have.',
-    hears: 'They want to know which gaps actually matter.'
+    hears: 'Kavita leans in; Decision Process signal verified.'
   }
 ] as const;
 
@@ -119,7 +119,7 @@ export function HeroSandbox() {
           </div>
 
           <p className="t-body font-medium text-ink">
-            “We have three data-lineage gaps in KYC/AML. Until those are clean, Risk won’t sign off.”
+            “Half our KYC data sits in systems you can’t read yet. The other half is already in our warehouse.”
           </p>
 
           {!move ? (
