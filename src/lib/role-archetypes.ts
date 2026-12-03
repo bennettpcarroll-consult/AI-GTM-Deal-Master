@@ -130,7 +130,8 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
   const usedAvatars = new Set<number>();
   const result: Record<string, ArchetypeAssignment & { firstName: string }> = {};
 
-  for (const seat of seats) {
+  const orderedSeats = [...seats].sort((a, b) => (a.role || a.key).localeCompare(b.role || b.key));
+  for (const seat of orderedSeats) {
     const label = `${seat.role} ${seat.name}`.trim();
     const archetype = archetypeForRole(label);
     const used = usedByArchetype[archetype] ?? new Set<PortraitVariant>();
