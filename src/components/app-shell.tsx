@@ -240,6 +240,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                   <Link
                     key={href}
                     href={href}
+                    prefetch={true}
                     aria-current={active ? 'page' : undefined}
                     className={`flex min-h-12 items-center gap-3 rounded-panel px-3 t-body transition ${
                       active

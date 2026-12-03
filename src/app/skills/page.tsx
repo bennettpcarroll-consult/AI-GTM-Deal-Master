@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { CompanyLogo } from '@/components/company-logo';
+import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { Glyph } from '@/components/glyph';
 import { PageHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading } from '@/components/ui';
@@ -141,12 +142,7 @@ export default function SkillsPage() {
           </div>
 
           <div className="mt-6 border-t border-hairline pt-5">
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-deep">
-              <div
-                className="h-full rounded-full bg-profit transition-all duration-rise"
-                style={{ width: `${rank.pct}%` }}
-              />
-            </div>
+            <SegmentedProgressBar total={totalSkills} completed={provenCount} variant="green" />
             <ol className="mt-3 grid grid-cols-4 gap-2">
               {RANKS.map((step, idx) => {
                 const done = idx < rank.currentIdx;
@@ -211,14 +207,12 @@ export default function SkillsPage() {
                   <span className="t-small font-semibold text-ink">{family.display_name}</span>
                 </span>
 
-                <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-deep">
-                  <span
-                    className={`block h-full rounded-full transition-all duration-rise ${
-                      pct >= 75 ? 'bg-profit' : 'bg-ink'
-                    }`}
-                    style={{ width: `${pct}%` }}
-                  />
-                </span>
+                <SegmentedProgressBar
+                  total={total}
+                  completed={done}
+                  variant={pct >= 75 ? 'green' : 'black'}
+                  className="flex-1"
+                />
 
                 <span className="flex shrink-0 items-center justify-end gap-3 text-right">
                   <span className="hidden t-chip text-slate sm:inline">

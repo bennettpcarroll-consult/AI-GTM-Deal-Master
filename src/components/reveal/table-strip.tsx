@@ -72,7 +72,7 @@ export function TableStrip({
               key={seat.key}
               data-seat-active={lit ? 'true' : undefined}
               style={{ background: lit ? COLOR.warmPaper : preview ? COLOR.paper : COLOR.coolPaper }}
-              className={`relative flex items-start gap-3 rounded-panel border px-3 py-3 transition-all duration-rise ease-out ${
+              className={`relative flex min-h-24 items-start gap-3 rounded-panel border px-3 py-3 transition-all duration-rise ease-out ${
                 lit
                   ? '-translate-y-0.5 border-ink opacity-100 shadow-sm'
                   : preview
@@ -90,7 +90,10 @@ export function TableStrip({
                 <span className={`t-small leading-snug ${lit ? 'font-bold text-ink' : 'font-semibold text-charcoal'}`}>
                   {archetypes[seat.key]!.firstName}
                 </span>
-                <span className="t-chip leading-snug text-slate">
+                <span
+                  title={seat.role && seat.role !== seat.name ? `${seat.name}, ${seat.role}` : seat.name}
+                  className="line-clamp-2 t-chip leading-snug text-slate"
+                >
                   {seat.role && seat.role !== seat.name ? `${seat.name}, ${seat.role}` : seat.name}
                 </span>
                 {mood !== 'open' && (
