@@ -19,6 +19,7 @@ import {
 import { AppShell } from '@/components/app-shell';
 import { CompanyLogo } from '@/components/company-logo';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
+import { MasteryRadar } from '@/components/trophy/mastery-radar';
 import { Glyph } from '@/components/glyph';
 import { PageHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading } from '@/components/ui';
@@ -132,12 +133,26 @@ export default function SkillsPage() {
               <p className="mt-1 t-display text-ink">{rank.current.title}</p>
               <p className="mt-1 t-small text-slate">{rank.subtext}</p>
             </div>
-            <div className="text-right">
-              <p className="tabular-nums">
-                <span className="t-stat text-ink">{provenCount}</span>
-                <span className="t-item text-slate"> / {totalSkills}</span>
-              </p>
-              <p className="t-chip text-slate">Skills proven</p>
+            <div className="flex items-center gap-6">
+              <div className="hidden sm:block">
+                <MasteryRadar
+                  axes={curriculum.families.map((family) => {
+                    const done = family.skills.filter((s) => (mastery[s.id] ?? 1) >= 3).length;
+                    const total = family.skills.length;
+                    return {
+                      label: family.display_name,
+                      provenPct: total > 0 ? Math.round((done / total) * 100) : 0
+                    };
+                  })}
+                />
+              </div>
+              <div className="text-right">
+                <p className="tabular-nums">
+                  <span className="t-stat text-ink">{provenCount}</span>
+                  <span className="t-item text-slate"> / {totalSkills}</span>
+                </p>
+                <p className="t-chip text-slate">Skills proven</p>
+              </div>
             </div>
           </div>
 
