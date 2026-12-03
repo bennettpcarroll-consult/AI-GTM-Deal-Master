@@ -145,34 +145,23 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
     }
     used.add(variant);
 
-    let nameIdx = hashString(`${accountSeed}::${seat.key || seat.role}`) % FIRST_NAMES.length;
-    let firstName = FIRST_NAMES[nameIdx]!;
+    let idx = hashString(`${accountSeed}::${seat.key || seat.role}`) % CANONICAL_PORTRAITS.length;
     let attempts = 0;
-    while (usedNames.has(firstName) && attempts < FIRST_NAMES.length) {
-      nameIdx = (nameIdx + 1) % FIRST_NAMES.length;
-      firstName = FIRST_NAMES[nameIdx]!;
+    while (usedNames.has(CANONICAL_PORTRAITS[idx]!.firstName) && attempts < CANONICAL_PORTRAITS.length) {
+      idx = (idx + 1) % CANONICAL_PORTRAITS.length;
       attempts += 1;
     }
-    usedNames.add(firstName);
-
-    const nameEntry = NAME_ENTRIES[nameIdx]!;
-    const genderPool =
-      nameEntry.gender === 'neutral'
-        ? PORTRAIT_MANIFEST
-        : PORTRAIT_MANIFEST.filter((p) => p.gender === nameEntry.gender);
-    let avatarIndex = portraitForGender(`avatar::${seat.key || seat.role}`, nameEntry.gender);
-    if (usedAvatars.has(avatarIndex)) {
-      const alt = genderPool.find((p) => !usedAvatars.has(p.index));
-      if (alt) avatarIndex = alt.index;
-    }
-    usedAvatars.add(avatarIndex);
+    const chosen = CANONICAL_PORTRAITS[idx]!;
+    usedNames.add(chosen.firstName);
+    const avatarIndex = Number(chosen.id.replace('cast-', '')) || (idx + 13);
 
     result[seat.key] = {
       archetype,
       wash: MINERAL_WASH[archetype],
       variant,
       avatarIndex,
-      firstName
+      src: chosen.src,
+      firstName: chosen.firstName
     };
   }
 
