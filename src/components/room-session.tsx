@@ -360,6 +360,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               state={setup.state}
               spoken={[]}
               preview
+              accountSeed={`${trajectory.clusterId}__${trajectory.verticalId}`}
             />
 
             <div className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-6 shadow-sm">
@@ -590,6 +591,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               state={view}
               spoken={spoken}
               pulsedSpeaker={reaction?.postureUp ?? null}
+              accountSeed={`${trajectory.clusterId}__${trajectory.verticalId}`}
             />
 
             {carry?.quote && (

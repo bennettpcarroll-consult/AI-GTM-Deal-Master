@@ -30,7 +30,8 @@ export function TableStrip({
   state,
   spoken,
   pulsedSpeaker,
-  preview = false
+  preview = false,
+  accountSeed
 }: {
   seats: TableSeat[];
   active?: string;
@@ -38,10 +39,11 @@ export function TableStrip({
   spoken: string[];
   pulsedSpeaker?: string | null;
   preview?: boolean;
+  accountSeed?: string;
 }) {
   if (seats.length === 0) return null;
   const words = loadCurriculum().room.posture;
-  const archetypes = assignRoomArchetypes(seats);
+  const archetypes = assignRoomArchetypes(seats, accountSeed);
 
   return (
     <section aria-label="At the table" className="hidden lg:block">
