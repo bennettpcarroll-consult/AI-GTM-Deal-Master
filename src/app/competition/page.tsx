@@ -192,7 +192,7 @@ export default function CompetitionPage() {
 
             {/* Band B: 2-Column Visual Clash */}
             <div className="grid grid-cols-1 divide-y divide-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
-              <div className="bg-profit-soft/30 p-6 lg:p-6">
+              <div className="bg-paper p-6">
                 <p className="mb-3 flex items-center gap-1.5 t-label text-profit-ink">
                   <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
                   Where you win
@@ -223,7 +223,7 @@ export default function CompetitionPage() {
                 )}
               </div>
 
-              <div className="bg-leak-soft/25 p-6 lg:p-6">
+              <div className="bg-paper p-6">
                 <p className="mb-3 flex items-center gap-1.5 t-label text-leak-ink">
                   <Zap className="h-3.5 w-3.5" aria-hidden="true" />
                   Where they’ll hit you
