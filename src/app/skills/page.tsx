@@ -156,7 +156,7 @@ export default function SkillsPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="t-label">{scope === 'book' ? 'Career standing' : 'Active path rank'}</p>
-              <p className="mt-1 t-display text-ink">
+              <p className="mt-1 t-title text-ink">
                 {scope === 'book' ? selectCareerStanding(curriculum, state.trajectories).rankTitle : rank.current.title}
               </p>
               <p className="mt-1 t-small text-slate">
@@ -321,17 +321,7 @@ export default function SkillsPage() {
                 className="group flex w-full items-center gap-4 px-6 py-4 text-left transition hover:bg-deep/60"
               >
                 <span className="flex w-48 shrink-0 items-center gap-3">
-                  <span
-                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-tile ${
-                      family.id === 'fundamentals'
-                        ? 'bg-profit-soft text-profit-ink'
-                        : family.id === 'meddpicc'
-                          ? 'bg-work-soft text-work-ink'
-                          : family.id === 'executive'
-                            ? 'bg-scale-soft text-scale-ink'
-                            : 'bg-people-soft text-people-ink'
-                    }`}
-                  >
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-tile border border-hairline bg-deep/50 text-slate">
                     <Glyph name={family.glyph} className="h-4 w-4" />
                   </span>
                   <span className="t-small font-semibold text-ink">{family.display_name}</span>
