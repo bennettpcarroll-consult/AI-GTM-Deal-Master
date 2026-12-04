@@ -101,17 +101,11 @@ export function TableStrip({
                   {seat.role && seat.role !== seat.name ? `${seat.name}, ${seat.role}` : seat.name}
                 </span>
                 {mood !== 'open' && (
-                  <span className={`mt-0.5 t-chip font-semibold ${postureTone}`}>
+                  <span className={`mt-0.5 t-chip font-medium ${postureTone}`}>
                     {words[mood]}
                   </span>
                 )}
               </div>
-              {lit && (
-                <span
-                  className="floor-pointer absolute -bottom-1.5 left-1/2 -translate-x-1/2"
-                  aria-hidden="true"
-                />
-              )}
             </li>
           );
         })}

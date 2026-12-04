@@ -866,33 +866,31 @@ function ReactionCard({
           <div
             data-anchor="read"
             className={`flex flex-wrap items-center justify-between gap-2 border-t border-hairline px-5 py-3 lg:px-6 ${
-              !good ? 'bg-leak-soft/50' : upgraded?.level === 'verified' ? 'bg-profit-soft/50' : ''
+              !good ? 'bg-leak-soft/40' : 'bg-deep/50'
             }`}
-            style={good && upgraded?.level !== 'verified' ? { background: accent.tint } : undefined}
           >
             <p className="t-small text-charcoal">
               {upgraded && (
                 <span
-                  className={`mr-2 inline-flex items-center gap-1 font-bold ${
+                  className={`mr-2 inline-flex items-center gap-1 font-medium ${
                     upgraded.level === 'verified' ? 'text-profit-ink' : 'text-ink'
                   }`}
-                  style={upgraded.level === 'opened' ? { color: accent.ink } : undefined}
                 >
-                  <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                   {signalLabel(upgraded.signal)} {upgraded.level === 'verified' ? 'verified' : 'opened'}
                   {heard?.thought ? ' ·' : ''}
                 </span>
               )}
               {heard?.thought && (
                 <span>
-                  <span className="font-semibold text-ink">
-                    {heard.by ?? primaryReply?.speakerRole ?? ''}
+                  <span className="text-slate">
+                    {heard.by ?? primaryReply?.speakerRole ?? ''} hears
                   </span>{' '}
-                  hears “{heard.thought}”
+                  <span className="italic text-ink">“{heard.thought}”</span>
                 </span>
               )}
               {!upgraded && !heard?.thought && (
-                <span className={`font-semibold ${good ? 'text-profit-ink' : 'text-leak-ink'}`}>{headline}</span>
+                <span className={`font-medium ${good ? 'text-profit-ink' : 'text-leak-ink'}`}>{headline}</span>
               )}
             </p>
           </div>

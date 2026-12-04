@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import { Award, ChevronLeft, Circle, CircleCheck, CircleDot, X } from 'lucide-react';
 import type { Mastery } from '@/lib/skills';
+import { logoFor, publicAsset, tileMark } from '@/lib/logos';
 
 /**
  * A clearly defined progress track (U5). Progress is profit green everywhere, matching completed steps on the path.
@@ -348,24 +349,43 @@ export function PresidentsClubVault({
 }
 
 export function VendorBadge({
+  id,
   src,
   alt,
+  size = 'md',
   fallbackInitial,
 }: {
+  id?: string;
   src?: string;
   alt: string;
+  size?: 'sm' | 'md';
   fallbackInitial?: string;
 }) {
+  const [failed, setFailed] = useState(false);
+  const resolvedSrc = src ?? (() => {
+    if (!id) return undefined;
+    const logo = logoFor(id, alt);
+    const mark = logo ? tileMark(logo, false) : undefined;
+    return mark ? publicAsset(mark.src) : undefined;
+  })();
+  const boxClass = size === 'sm' ? 'h-7 w-7' : 'h-8 w-8';
+  const imgClass = size === 'sm' ? 'h-4 w-4' : 'h-5 w-5';
+
   return (
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-tile border border-hairline bg-deep/40">
-      {src ? (
-        <img src={src} alt={alt} className="h-4 w-4 object-contain" />
+    <span className={`inline-flex shrink-0 items-center justify-center rounded-tile border border-hairline bg-deep/40 ${boxClass}`}>
+      {resolvedSrc && !failed ? (
+        <img
+          src={resolvedSrc}
+          alt={alt}
+          className={`${imgClass} object-contain`}
+          onError={() => setFailed(true)}
+        />
       ) : (
-        <span className="t-chip font-semibold text-slate">
+        <span className="t-chip font-medium text-slate">
           {fallbackInitial ?? alt.slice(0, 1).toUpperCase()}
         </span>
       )}
-    </div>
+    </span>
   );
 }
 

@@ -220,10 +220,10 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                 >
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="inline-flex items-center gap-1.5 t-label">
-                      {catStyle && <span className="h-2 w-2 rounded-full" style={{ background: catStyle.band }} aria-hidden="true" />}
+                      <span className="h-1.5 w-1.5 rounded-full bg-scale-ink" aria-hidden="true" />
                       Active path
                     </span>
-                    <span className="t-small font-bold text-ink">{trajectoryLabel(trajectory)}</span>
+                    <span className="t-small font-medium text-ink">{trajectoryLabel(trajectory)}</span>
                   </span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition ${open === 'trajectory' ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
@@ -242,13 +242,13 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                     href={href}
                     prefetch={true}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex min-h-12 items-center gap-3 rounded-panel px-3 t-body transition ${
+                    className={`flex min-h-11 items-center gap-3 rounded-panel px-3 t-body transition ${
                       active
-                        ? 'border border-hairline bg-paper font-bold text-ink shadow-sm'
-                        : 'border border-transparent font-semibold text-slate hover:bg-paper hover:text-ink'
+                        ? 'border border-hairline bg-paper font-medium text-ink shadow-sm'
+                        : 'border border-transparent font-normal text-slate hover:bg-paper hover:text-ink'
                     }`}
                   >
-                    <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     {label}
                   </Link>
                 );
@@ -256,11 +256,11 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
             </nav>
 
             {(showStreak || (forecast && forecast.verified > 0)) && (
-              <div className="flex flex-col gap-3 border-t border-hairline pt-4">
+              <div className="mt-auto flex flex-col gap-3 border-t border-hairline pt-4">
                 {showStreak && (
-                  <div className="rounded-panel border border-hairline bg-paper p-3 shadow-sm">
+                  <div className="px-2 py-1">
                     <p
-                      className="flex items-center gap-2 t-small font-bold tabular-nums"
+                      className="flex items-center gap-2 t-small font-medium tabular-nums"
                       style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
                     >
                       <Flame className="h-4 w-4 shrink-0" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
@@ -270,14 +270,14 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                 )}
                 {forecast && forecast.verified > 0 && (
                   <div className="rounded-panel border border-hairline bg-paper p-4 shadow-sm">
-                    <p className="flex items-center gap-2 t-small font-bold text-profit-ink">
+                    <p className="flex items-center gap-2 t-small font-medium text-profit-ink">
                       <TrendingUp className="h-4 w-4 shrink-0" aria-hidden="true" />
                       {forecast.label}
                     </p>
                     <ol className="mt-3 flex gap-1" aria-label="Forecast stages">
                       {curriculum.room.forecast.stages.map((stage, index) => (
                         <li key={stage} className="flex flex-1 flex-col gap-1">
-                          <span className={`h-1.5 rounded-full ${index <= forecast.stage ? 'bg-profit' : 'bg-deep'}`} aria-hidden="true" />
+                          <span className={`h-1.5 rounded-full ${index <= forecast.stage ? 'bg-scale-ink' : 'bg-deep'}`} aria-hidden="true" />
                         </li>
                       ))}
                     </ol>
