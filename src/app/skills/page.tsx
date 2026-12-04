@@ -20,6 +20,8 @@ import { AppShell } from '@/components/app-shell';
 import { CompanyLogo } from '@/components/company-logo';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { selectCareerStanding, selectWonTerritories } from '@/state/masterySelectors';
+import { PresidentsClubVault } from '@/components/ui';
+import { resolvePresidentsClubAsset } from '@/lib/role-archetypes';
 import { Glyph } from '@/components/glyph';
 import { PageHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading } from '@/components/ui';
@@ -189,8 +191,15 @@ export default function SkillsPage() {
         {(() => {
           const won = selectWonTerritories(curriculum, state.trajectories);
           const standing = selectCareerStanding(curriculum, state.trajectories);
+          const vault = resolvePresidentsClubAsset(standing.wonCount);
           return (
-            <section aria-label="Trophy room" className="rounded-card border border-hairline bg-paper p-5 shadow-sm">
+            <section aria-label="Trophy room" className="space-y-4 rounded-card border border-hairline bg-paper p-5 shadow-sm">
+              <PresidentsClubVault
+                closedWonCount={standing.wonCount}
+                assetSrc={vault.src}
+                stage={vault.stage}
+                remaining={vault.remaining}
+              />
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="t-label text-slate">Trophy Room · {standing.wonCount} / {state.trajectories.length} Territories Claimed</p>
