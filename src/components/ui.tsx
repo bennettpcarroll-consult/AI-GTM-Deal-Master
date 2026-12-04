@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Award, ChevronLeft, Circle, CircleCheck, CircleDot, X } from 'lucide-react';
 import type { Mastery } from '@/lib/skills';
 
@@ -254,3 +254,95 @@ export function ListGroup({ label, right, className = 'mt-8', children }: { labe
 
 /** One row of a ListGroup: a title on the left, a short value or symbol on the right. */
 export const LIST_ROW = 'flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left t-body font-semibold text-ink';
+
+export function DealAwardPlaque({
+  title,
+  subtitle,
+  assetSrc,
+  status,
+  progressText,
+}: {
+  title: string;
+  subtitle: string;
+  assetSrc: string;
+  status: 'complete' | 'active' | 'locked';
+  progressText?: string;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const frameClass =
+    status === 'complete'
+      ? 'border-award-complete-border bg-award-complete-bg'
+      : status === 'locked'
+        ? 'border-dashed border-award-locked-border bg-award-locked-bg'
+        : 'border-hairline bg-paper';
+
+  return (
+    <div className={`flex items-center gap-4 rounded-panel border p-4 transition ${frameClass}`}>
+      <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-tile border border-hairline bg-paper">
+        {!imgFailed ? (
+          <img
+            src={assetSrc}
+            alt={title}
+            className="award-illustration h-12 w-12 object-contain"
+            onError={() => setImgFailed(true)}
+          />
+        ) : (
+          <span className="t-label text-slate">{status === 'locked' ? 'Locked' : status === 'complete' ? 'Won' : 'Active'}</span>
+        )}
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="t-small font-semibold text-ink">{title}</p>
+        <p className="t-chip text-slate">{subtitle}</p>
+      </div>
+      {progressText && (
+        <span className="t-chip shrink-0 font-semibold tabular-nums text-award-complete-ink">
+          {progressText}
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function PresidentsClubVault({
+  closedWonCount,
+  assetSrc,
+  stage,
+  remaining,
+}: {
+  closedWonCount: number;
+  assetSrc: string;
+  stage: 'blueprint' | 'progress' | 'qualified';
+  remaining: number;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const headline =
+    stage === 'qualified'
+      ? "President's Club Qualified"
+      : stage === 'progress'
+        ? `${remaining} more Closed Won to qualify`
+        : 'Close 3 deals to unlock President’s Club';
+
+  return (
+    <div className="vault-parchment-wash flex items-center justify-between gap-4 rounded-card border border-award-vault-gold-soft p-5 shadow-sm">
+      <div className="min-w-0">
+        <p className="t-label text-award-vault-gold">President’s Club Vault</p>
+        <p className="mt-1 t-heading text-ink">{headline}</p>
+        <p className="mt-1 t-small text-slate tabular-nums">
+          {closedWonCount} Closed Won
+        </p>
+      </div>
+      <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-tile border border-award-vault-gold-soft bg-paper">
+        {!imgFailed ? (
+          <img
+            src={assetSrc}
+            alt="President's Club Vault"
+            className="award-illustration h-14 w-14 object-contain"
+            onError={() => setImgFailed(true)}
+          />
+        ) : (
+          <span className="t-label text-award-vault-gold">{closedWonCount}/3</span>
+        )}
+      </div>
+    </div>
+  );
+}

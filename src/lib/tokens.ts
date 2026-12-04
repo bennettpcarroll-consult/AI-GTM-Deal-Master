@@ -286,3 +286,74 @@ export const MOTION = {
     briskAfter: 3
   }
 } as const;
+
+export type AiVerticalSlug =
+  | 'compute-cloud'
+  | 'foundation-models'
+  | 'data-context'
+  | 'agentic-harness'
+  | 'vertical-agents';
+
+export const awardTokens = {
+  surface: {
+    vaultParchment: '#FBF7EE',
+    vaultParchmentEdge: '#F3E9D2',
+    plaqueComplete: '#F6FAF8',
+    plaqueActive: '#FFFFFF',
+    plaqueLocked: '#F8F9FA'
+  },
+  border: {
+    inkSubtle: '#D6D9DF',
+    inkDashed: '#CBD1DA',
+    completeEmerald: '#7EB09B',
+    vaultGold: '#D8BD86'
+  },
+  accent: {
+    completeEmerald: '#1F6F54',
+    vaultGold: '#B8893A',
+    vaultGoldSoft: '#E7CFA0',
+    inkCharcoal: '#1F2329',
+    inkMuted: '#68707C'
+  }
+} as const;
+
+export const verticalAwardTokens: Record<
+  AiVerticalSlug,
+  {
+    label: string;
+    accent: string;
+    surface: string;
+    border: string;
+  }
+> = {
+  'compute-cloud': {
+    label: 'Compute & Cloud Infra',
+    accent: '#2563EB',
+    surface: '#F4F8FF',
+    border: '#BFDBFE'
+  },
+  'foundation-models': {
+    label: 'Foundation Models',
+    accent: '#7C3AED',
+    surface: '#F9F5FF',
+    border: '#DDD6FE'
+  },
+  'data-context': {
+    label: 'Data & Context',
+    accent: '#0D9488',
+    surface: '#F2FBF9',
+    border: '#99F6E4'
+  },
+  'agentic-harness': {
+    label: 'Agentic Harness',
+    accent: '#4F46E5',
+    surface: '#F5F6FF',
+    border: '#C7D2FE'
+  },
+  'vertical-agents': {
+    label: 'Vertical Agents',
+    accent: '#E11D48',
+    surface: '#FFF5F7',
+    border: '#FECDD3'
+  }
+};
