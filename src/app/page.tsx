@@ -194,14 +194,6 @@ export default function FrontDoor() {
             <Mark className="h-8 w-8" />
             <span className="t-brand text-ink">DealMaster</span>
           </Link>
-
-          <button
-            type="button"
-            onClick={handlePrimaryHeroEntry}
-            className="btn-quiet btn-small"
-          >
-            Step In Free →
-          </button>
         </div>
       </header>
 
@@ -211,17 +203,14 @@ export default function FrontDoor() {
         <section className="border-b border-hairline bg-coolPaper py-12 lg:py-16">
           <div className="mx-auto flex w-full max-w-options flex-col items-center gap-4 px-4 text-center">
             {showReturningPill && active && (
-              <Link
-                href="/path"
-                className="inline-flex min-h-tap items-center gap-2 rounded-full border border-rule bg-paper px-4 py-1.5 shadow-sm transition-colors duration-quick hover:border-rule-strong"
-              >
+              <div className="inline-flex items-center gap-2 rounded-full border border-rule bg-paper px-4 py-1.5 shadow-sm">
                 <span className="h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
                 <span className="t-chip text-ink">{trajectoryLabel(active)}</span>
+                <span className="t-chip text-slate" aria-hidden="true">·</span>
                 <span className="t-chip text-slate">
                   {verifiedSignals}/{forecast?.slots ?? 22} Signals
                 </span>
-                <span className="t-chip text-profit-ink">Resume →</span>
-              </Link>
+              </div>
             )}
 
             <h1 className="max-w-none t-display text-ink">
