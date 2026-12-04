@@ -89,11 +89,11 @@ export function SkillMedallionGrid({
                 <span style={{ color: active ? accent : undefined }}>
                   <Glyph name={family.glyph} className="h-4 w-4" />
                 </span>
-                <span className="t-chip font-bold tabular-nums">
+                <span className="t-chip font-medium tabular-nums">
                   {done}/{total}
                 </span>
               </div>
-              <span className="t-small font-semibold leading-snug">
+              <span className="t-small font-medium leading-snug">
                 {family.display_name.replace(' Selling', '').replace('Sales ', '')}
               </span>
               <span className="absolute inset-x-0 bottom-0 h-1 bg-deep" aria-hidden="true">
@@ -121,7 +121,7 @@ export function SkillMedallionGrid({
             </span>
             <h2 className="t-heading text-ink">{activeFamily.display_name}</h2>
           </div>
-          <span className="t-small font-semibold tabular-nums text-slate">
+          <span className="t-small font-medium tabular-nums text-slate">
             {provenCount} of {activeFamily.skills.length} proven
           </span>
         </header>
@@ -147,12 +147,12 @@ export function SkillMedallionGrid({
                       className="flex min-w-0 flex-1 items-center gap-3 text-left"
                     >
                       <Circle className="h-4 w-4 shrink-0 text-slate" strokeWidth={2} aria-hidden="true" />
-                      <span className="t-small font-semibold text-ink">{skill.label}</span>
+                      <span className="t-small font-medium text-ink">{skill.label}</span>
                     </button>
                     {firstUnlocked ? (
                       <Link
                         href={`/room/${firstUnlocked.tier}/drill-${firstUnlocked.drillIndex + 1}`}
-                        className="inline-flex shrink-0 items-center gap-1 t-chip font-semibold text-ink hover:underline"
+                        className="inline-flex shrink-0 items-center gap-1 t-chip font-medium text-ink hover:underline"
                         style={{ color: accent }}
                       >
                         Practice <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -161,7 +161,7 @@ export function SkillMedallionGrid({
                       <button
                         type="button"
                         onClick={() => setSelected(skill)}
-                        className="t-chip font-semibold text-slate hover:text-ink"
+                        className="t-chip font-medium text-slate hover:text-ink"
                       >
                         View
                       </button>
@@ -201,7 +201,7 @@ export function SkillMedallionGrid({
                     ) : (
                       <Check className="h-4 w-4 shrink-0 text-profit-ink" strokeWidth={2.5} />
                     )}
-                    <span className={`flex-1 t-small font-semibold ${certified ? 'text-white' : 'text-ink'}`}>
+                    <span className={`flex-1 t-small font-medium ${certified ? 'text-white' : 'text-ink'}`}>
                       {skill.label}
                     </span>
                     <span className={`t-chip ${certified ? 'text-white/80' : 'text-profit-ink'}`}>
@@ -300,7 +300,7 @@ export function SkillMedallionGrid({
                   ) : (
                     <span
                       key={label}
-                      className="inline-flex min-h-10 items-center rounded-full border border-dashed border-rule-strong px-3 t-small font-semibold text-slate"
+                      className="inline-flex min-h-10 items-center rounded-full border border-dashed border-rule-strong px-3 t-small font-medium text-slate"
                     >
                       {label}
                     </span>

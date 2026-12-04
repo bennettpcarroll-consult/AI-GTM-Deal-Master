@@ -20,20 +20,20 @@
   /* Type roles: one strict ramp from src/lib/tokens.ts (TYPE). Each size is fluid from a 375px phone to a 1440px
      laptop and capped beyond, so nothing jumps at a breakpoint or balloons on a large screen. Line height and
      tracking travel with the size. Every line of copy uses one of these roles; components never set a size. */
-  .t-display { @apply font-display text-display font-extrabold; }
-  .t-stat { @apply font-display text-stat font-extrabold tabular-nums; }
-  .t-title { @apply font-display text-title font-extrabold; }
-  .t-heading { @apply font-display text-heading font-bold; }
-  .t-figure { @apply font-display text-figure font-extrabold tabular-nums; }
-  .t-quote { @apply font-display text-quote font-bold; }
-  .t-stage { @apply font-display text-stage font-bold; }
-  .t-lede { @apply text-lede text-slate; }
-  .t-item { @apply text-item font-bold; }
-  .t-body { @apply text-body; }
-  .t-small { @apply text-small text-slate; }
-  .t-label { @apply text-label font-semibold uppercase text-slate; }
-  .t-chip { @apply text-chip font-semibold; }
-  .t-brand { @apply font-display text-wordmark font-extrabold; }
+  .t-display { @apply font-sans text-display font-medium; }
+  .t-stat { @apply font-sans text-stat font-medium tabular-nums; }
+  .t-title { @apply font-sans text-title font-medium; }
+  .t-heading { @apply font-sans text-heading font-medium; }
+  .t-figure { @apply font-sans text-figure font-medium tabular-nums; }
+  .t-quote { @apply font-sans text-quote font-normal italic; }
+  .t-stage { @apply font-sans text-stage font-normal; }
+  .t-lede { @apply text-lede font-normal text-slate; }
+  .t-item { @apply text-item font-medium; }
+  .t-body { @apply text-body font-normal; }
+  .t-small { @apply text-small font-normal text-slate; }
+  .t-label { @apply text-label font-medium uppercase text-slate; }
+  .t-chip { @apply text-chip font-medium; }
+  .t-brand { @apply font-sans text-wordmark font-medium; }
 
   /* Rails. The front door keeps its own gutters. The app frame is max-w-page from lg; below lg the screen is the 560 column. */
   .page { @apply relative isolate mx-auto flex min-h-dvh w-full max-w-page flex-col px-6 pb-16 pt-4 sm:px-10 lg:px-16; }
@@ -137,8 +137,8 @@
   .stack-node { @apply flex w-full items-center; }
   .stack li:not(:last-child) .stack-node::after { content: ''; @apply mx-2 h-px flex-1 bg-gradient-to-r from-brand-ink-orange via-brand-ink-pink to-brand-ink-violet opacity-60; }
   .stack-icon { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-rule-strong bg-paper text-brand-ink-pink sm:h-10 sm:w-10; }
-  .marque { margin-left: -0.06em; @apply font-display text-hero font-extrabold lg:whitespace-nowrap; }
-  .marque-sub { margin-left: -0.02em; @apply font-display text-hero-sub font-extrabold; }
+  .marque { margin-left: -0.06em; @apply font-display text-hero font-medium lg:whitespace-nowrap; }
+  .marque-sub { margin-left: -0.02em; @apply font-display text-hero-sub font-medium; }
   .circled { margin-right: 0.1em; }
   .mark { @apply pointer-events-none absolute overflow-visible; fill: none; }
   .mark path { stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -176,23 +176,23 @@
   }
   .action-lit { background-image: linear-gradient(135deg, theme('colors.brand.orange'), theme('colors.brand.pink') 45%, theme('colors.brand.violet')); }
   .btn-lit {
-    @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full px-6 text-button font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full px-6 text-button font-medium text-white transition disabled:cursor-not-allowed disabled:opacity-40;
     box-shadow: 0 10px 28px -10px rgb(214 51 108 / 0.55);
   }
   .btn-lit:disabled { background-image: none; background-color: theme('colors.muted'); color: theme('colors.slate'); box-shadow: none; opacity: 1; }
   .btn-lit:hover:not(:disabled) { filter: brightness(1.06); }
   .btn-lit:active:not(:disabled) { box-shadow: inset 0 2px 0 rgb(14 17 22 / 0.18); }
   .btn-quiet {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-rule-strong bg-paper px-5 text-body font-bold text-ink transition hover:bg-deep disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-rule-strong bg-paper px-5 text-body font-medium text-ink transition hover:bg-deep disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-small { @apply min-h-10 px-4 text-small; }
   /* A brand-logo link (LinkedIn, X): quiet ring, same 56px height as the lit CTA it sits beside. */
   .btn-icon { @apply inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-rule-strong bg-paper transition hover:bg-deep; }
   .btn-profit {
-    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full px-6 text-button font-bold text-white transition hover:brightness-110;
+    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full px-6 text-button font-medium text-white transition hover:brightness-110;
   }
   .btn-leak {
-    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full px-6 text-button font-bold text-white transition hover:brightness-110;
+    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full px-6 text-button font-medium text-white transition hover:brightness-110;
   }
 
   /* Choice rows used for one-question-per-screen steps. */

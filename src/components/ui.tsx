@@ -58,7 +58,7 @@ export function ProgressBar({
         )}
       </div>
       {count && (
-        <span className="t-chip shrink-0 whitespace-nowrap font-semibold tabular-nums text-ink">
+        <span className="t-chip shrink-0 whitespace-nowrap font-medium tabular-nums text-ink">
           {count}
           {detail && <span className="hidden font-normal text-slate lg:inline"> · {detail}</span>}
         </span>
@@ -79,7 +79,7 @@ export function MasteryBadge({ level }: { level: Mastery }) {
   const style = MASTERY_STYLE[level];
   const Icon = style.icon;
   return (
-    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 t-chip font-bold ${style.className}`}>
+    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 t-chip font-medium ${style.className}`}>
       <Icon className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden="true" />
       {style.label}
     </span>
@@ -92,7 +92,7 @@ export function SignalState({ bars, label }: { bars: number; label: string }) {
   const partial = bars === 3;
   const Icon = verified ? CircleCheck : partial ? CircleDot : Circle;
   return (
-    <span className={`inline-flex items-center gap-1.5 t-small font-semibold ${verified ? 'text-profit-ink' : partial ? 'text-ink' : 'text-slate'}`}>
+    <span className={`inline-flex items-center gap-1.5 t-small font-medium ${verified ? 'text-profit-ink' : partial ? 'text-ink' : 'text-slate'}`}>
       <Icon className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
       {label}
       <span className="sr-only">{verified ? ', verified' : partial ? ', partial' : ', open'}</span>
@@ -206,7 +206,7 @@ export function PeopleGrid({ people, color, tint, label }: { people: { name: str
       <ul className="grid grid-cols-1 gap-x-3 gap-y-3 sm:grid-cols-2 lg:grid-cols-1">
         {people.map((person) => (
           <li key={person.name} className="flex min-w-0 items-center gap-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full t-small font-bold" style={{ background: tint, color }} aria-hidden="true">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full t-small font-medium" style={{ background: tint, color }} aria-hidden="true">
               {person.name
                 .split(' ')
                 .map((part) => part[0])
@@ -214,7 +214,7 @@ export function PeopleGrid({ people, color, tint, label }: { people: { name: str
                 .slice(0, 2)}
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="t-body font-semibold leading-tight text-ink">
+              <span className="t-body font-medium leading-tight text-ink">
                 {person.name}
                 {person.back && <span className="font-normal text-slate"> · back</span>}
               </span>
@@ -246,7 +246,7 @@ export function ListGroup({ label, right, className = 'mt-8', children }: { labe
     <section className={`flex flex-col gap-3 ${className}`}>
       <div className="flex items-center justify-between gap-3 px-1">
         <h2 className="t-label flex items-center gap-2">{label}</h2>
-        {right && <span className="t-small font-semibold tabular-nums">{right}</span>}
+        {right && <span className="t-small font-medium tabular-nums">{right}</span>}
       </div>
       <div className="divide-y divide-hairline overflow-hidden rounded-panel border border-hairline bg-paper shadow-sm">{children}</div>
     </section>
@@ -254,7 +254,7 @@ export function ListGroup({ label, right, className = 'mt-8', children }: { labe
 }
 
 /** One row of a ListGroup: a title on the left, a short value or symbol on the right. */
-export const LIST_ROW = 'flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left t-body font-semibold text-ink';
+export const LIST_ROW = 'flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left t-body font-medium text-ink';
 
 export function DealAwardPlaque({
   title,
@@ -292,11 +292,11 @@ export function DealAwardPlaque({
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="t-small font-semibold text-ink">{title}</p>
+        <p className="t-small font-medium text-ink">{title}</p>
         <p className="t-chip text-slate">{subtitle}</p>
       </div>
       {progressText && (
-        <span className="t-chip shrink-0 font-semibold tabular-nums text-award-complete-ink">
+        <span className="t-chip shrink-0 font-medium tabular-nums text-award-complete-ink">
           {progressText}
         </span>
       )}

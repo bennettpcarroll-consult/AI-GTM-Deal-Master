@@ -92,11 +92,11 @@ export function DealTrophyPlaque({
               <p className="t-label text-slate">
                 {trophy.isClaimed ? 'Victory · Closed Won' : `Deal Trophy · ${unlockedCount}/4 Plates`}
               </p>
-              <h3 className="t-heading font-bold text-ink">
+              <h3 className="t-heading font-medium text-ink">
                 {trophy.vendorName} × {trophy.verticalName}
               </h3>
               <p className="t-chip text-slate">
-                Engraved for <span className="font-semibold text-ink">{seller.displayName}</span> ·{' '}
+                Engraved for <span className="font-medium text-ink">{seller.displayName}</span> ·{' '}
                 <Link href="/settings" className="underline hover:text-ink">
                   Edit in Settings
                 </Link>
@@ -109,7 +109,7 @@ export function DealTrophyPlaque({
               <button
                 type="button"
                 onClick={() => setPlaybookOpen(true)}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-ink transition hover:bg-deep"
+                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-medium text-ink transition hover:bg-deep"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 Open Victory Playbook
@@ -117,7 +117,7 @@ export function DealTrophyPlaque({
               <button
                 type="button"
                 onClick={exportTrophyCard}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 py-2 t-small font-semibold text-white transition hover:bg-charcoal"
+                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 py-2 t-small font-medium text-white transition hover:bg-charcoal"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Export Trophy Card
@@ -137,7 +137,7 @@ export function DealTrophyPlaque({
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="t-chip font-bold text-ink">{plate.label}</span>
+                <span className="t-chip font-medium text-ink">{plate.label}</span>
                 {plate.unlocked ? (
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-profit-ink" aria-hidden="true" />
                 ) : (
@@ -163,7 +163,7 @@ export function DealTrophyPlaque({
             <div className="flex items-start justify-between gap-4 border-b border-hairline pb-4">
               <div>
                 <p className="t-label text-profit-ink">Victory Playbook · Closed Won</p>
-                <h3 className="t-title font-bold text-ink">
+                <h3 className="t-title font-medium text-ink">
                   {trophy.vendorName} × {trophy.verticalName}
                 </h3>
                 <p className="t-small text-slate">
@@ -184,7 +184,7 @@ export function DealTrophyPlaque({
               {trophy.plates.map((plate) => (
                 <div key={plate.pillarIndex} className="rounded-panel border border-hairline bg-deep/40 p-3">
                   <p className="t-label text-slate">{plate.label}</p>
-                  <p className="mt-1 t-small font-semibold text-ink">{plate.proofSummary}</p>
+                  <p className="mt-1 t-small font-medium text-ink">{plate.proofSummary}</p>
                 </div>
               ))}
             </div>
@@ -193,7 +193,7 @@ export function DealTrophyPlaque({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-5 py-2 t-small font-semibold text-white transition hover:bg-charcoal"
+                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-5 py-2 t-small font-medium text-white transition hover:bg-charcoal"
               >
                 Print / Save PDF
               </button>

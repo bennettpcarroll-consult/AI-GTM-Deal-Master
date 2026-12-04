@@ -16,7 +16,7 @@ export function FieldSignalCard({ signal }: { signal: FieldSignal }) {
       className="group flex flex-col gap-1.5 rounded-panel border border-hairline bg-paper p-4 transition hover:border-rule-strong"
     >
       <span className="t-label text-profit-ink">{signalStamp(signal)}</span>
-      <span className="t-body font-semibold leading-snug text-ink">{signal.headline}</span>
+      <span className="t-body font-medium leading-snug text-ink">{signal.headline}</span>
       <span className="t-small inline-flex items-center gap-1 group-hover:text-ink">
         {signal.source.name}
         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

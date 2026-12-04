@@ -84,7 +84,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
             }`}
           >
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className={`t-small leading-snug text-ink ${active ? 'font-bold' : 'font-semibold'}`}>
+              <span className={`t-small leading-snug text-ink ${active ? 'font-medium' : 'font-medium'}`}>
                 {trajectoryLabel(candidate)}
               </span>
               <span className="t-chip text-slate">{forecastFor(curriculum, candidate).label}</span>
@@ -93,7 +93,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
           </button>
         );
       })}
-      <Link href="/start" role="menuitem" className="mt-1 flex min-h-12 items-center gap-3 rounded-tile border-t border-rule px-3 t-body font-semibold text-ink hover:bg-deep">
+      <Link href="/start" role="menuitem" className="mt-1 flex min-h-12 items-center gap-3 rounded-tile border-t border-rule px-3 t-body font-medium text-ink hover:bg-deep">
         <Plus className="h-4 w-4" aria-hidden="true" /> Add a path
       </Link>
     </div>
@@ -121,7 +121,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                   aria-haspopup="true"
                   className="group flex h-11 min-w-0 items-center"
                 >
-                  <span className="flex h-9 min-w-0 items-center gap-1 rounded-full bg-deep pl-4 pr-3 t-small font-bold text-ink group-hover:bg-deep-hover">
+                  <span className="flex h-9 min-w-0 items-center gap-1 rounded-full bg-deep pl-4 pr-3 t-small font-medium text-ink group-hover:bg-deep-hover">
                     <span data-allow-truncate="" className="truncate">{trajectoryLabel(trajectory)}</span>
                     <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition ${open === 'trajectory' ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </span>
@@ -138,7 +138,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                   aria-expanded={open === 'streak'}
                   aria-label={`${engagement.streak} day streak`}
                   title="Day streak"
-                  className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-bold tabular-nums hover:bg-deep"
+                  className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-medium tabular-nums hover:bg-deep"
                   style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
                 >
                   <Flame className="h-5 w-5" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
@@ -152,7 +152,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                   aria-expanded={open === 'forecast'}
                   aria-label={`Deal forecast: ${forecast.label}`}
                   title="Deal forecast"
-                  className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-bold text-profit-ink hover:bg-deep"
+                  className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-medium text-profit-ink hover:bg-deep"
                 >
                   <TrendingUp className="h-5 w-5" aria-hidden="true" />
                   {forecast.label}
@@ -183,7 +183,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                       {curriculum.room.forecast.stages.map((stage, index) => (
                         <li key={stage} className="flex flex-1 flex-col gap-1.5">
                           <span className={`h-1.5 rounded-full ${index <= forecast.stage ? 'bg-profit' : 'bg-deep'}`} aria-hidden="true" />
-                          <span className={`t-chip ${index === forecast.stage ? 'font-bold text-ink' : 'text-slate'}`}>{stage}</span>
+                          <span className={`t-chip ${index === forecast.stage ? 'font-medium text-ink' : 'text-slate'}`}>{stage}</span>
                         </li>
                       ))}
                     </ol>
@@ -216,16 +216,15 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                   onClick={() => toggle('trajectory')}
                   aria-expanded={open === 'trajectory'}
                   aria-haspopup="true"
-                  className="flex min-h-12 w-full items-center justify-between gap-2 rounded-panel border border-hairline bg-paper px-3 py-2 text-left shadow-sm transition hover:border-rule-strong"
+                  className="flex h-10 w-full items-center justify-between gap-2 rounded-panel border border-hairline bg-paper px-3 text-left shadow-sm transition hover:border-rule-strong"
                 >
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="inline-flex items-center gap-1.5 t-label">
-                      <span className="h-1.5 w-1.5 rounded-full bg-scale-ink" aria-hidden="true" />
-                      Active path
+                  <span className="flex min-w-0 flex-1 items-center gap-2">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-scale-ink" aria-hidden="true" />
+                    <span className="truncate t-small font-medium text-ink" data-allow-truncate>
+                      {trajectoryLabel(trajectory)}
                     </span>
-                    <span className="t-small font-medium text-ink">{trajectoryLabel(trajectory)}</span>
                   </span>
-                  <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition ${open === 'trajectory' ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition ${open === 'trajectory' ? 'rotate-180' : ''}`} strokeWidth={1.5} aria-hidden="true" />
                 </button>
                 {open === 'trajectory' && (
                   <div className="absolute left-0 right-0 top-full z-50 mt-2">{trajectoryMenu}</div>
@@ -307,7 +306,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                   href={href}
                   aria-current={active ? 'page' : undefined}
                   className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-panel t-chip ${
-                    active ? 'font-bold text-ink' : 'font-semibold text-slate hover:text-ink'
+                    active ? 'font-medium text-ink' : 'font-medium text-slate hover:text-ink'
                   }`}
                 >
                   <Icon className="h-6 w-6" aria-hidden="true" />

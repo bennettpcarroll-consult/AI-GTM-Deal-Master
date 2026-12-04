@@ -47,7 +47,7 @@ export function DealSheet({
         <div className="flex items-center justify-between gap-2 px-4 py-3">
           <span className="t-label">Deal ledger</span>
           {stage && (
-            <span className="rounded-full bg-deep px-3 py-0.5 t-chip font-semibold text-ink">
+            <span className="rounded-full bg-deep px-3 py-0.5 t-chip font-medium text-ink">
               {stage}
             </span>
           )}
@@ -57,7 +57,7 @@ export function DealSheet({
           <section aria-label="Signals to win" className="border-t border-hairline p-4">
             <div className="flex items-center justify-between gap-2 pb-3">
               <h2 className="t-label">Signals to win</h2>
-              <span className={`t-chip font-bold tabular-nums ${verifiedCount === signals.length ? 'text-profit-ink' : 'text-slate'}`}>
+              <span className={`t-chip font-medium tabular-nums ${verifiedCount === signals.length ? 'text-profit-ink' : 'text-slate'}`}>
                 {verifiedCount}/{signals.length}
               </span>
             </div>
@@ -90,12 +90,12 @@ export function DealSheet({
                           }`}
                         />
                       </span>
-                      <span className={`flex-1 t-small ${verified || partial ? 'font-semibold text-ink' : 'text-slate'}`}>
+                      <span className={`flex-1 t-small ${verified || partial ? 'font-medium text-ink' : 'text-slate'}`}>
                         {signalLabel(signal)}
                       </span>
                       {(verified || partial) && (
                         <span
-                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-semibold ${
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-medium ${
                             verified ? 'bg-profit-soft text-profit-ink' : 'bg-deep text-slate'
                           }`}
                           style={partial && accent ? { background: accent.tint, color: accent.ink } : undefined}
@@ -122,11 +122,11 @@ export function DealSheet({
                             className={`h-4 w-4 shrink-0 ${verified ? 'text-profit-ink' : 'text-ink'}`}
                           />
                         </span>
-                        <span className="flex-1 t-small font-semibold text-ink">
+                        <span className="flex-1 t-small font-medium text-ink">
                           {signalLabel(signal)}
                         </span>
                         <span
-                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-semibold ${
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-medium ${
                             verified ? 'bg-profit-soft text-profit-ink' : 'bg-deep text-slate'
                           }`}
                           style={partial && accent ? { background: accent.tint, color: accent.ink } : undefined}
@@ -157,7 +157,7 @@ export function DealSheet({
           aria-label="Private ping from your SE"
           className="rounded-panel border border-hairline bg-deep/70 px-4 py-3"
         >
-          <p className="mb-1 flex items-center gap-1.5 t-chip font-semibold text-ink">
+          <p className="mb-1 flex items-center gap-1.5 t-chip font-medium text-ink">
             <Lock className="h-3 w-3 text-slate" aria-hidden="true" />
             Private ping · Your SE
           </p>
@@ -167,7 +167,7 @@ export function DealSheet({
 
       {carryQuote && (
         <details className="group rounded-panel bg-deep/80 px-4 py-3" aria-label="Carried from last meeting">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 t-chip font-semibold text-slate [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 t-chip font-medium text-slate [&::-webkit-details-marker]:hidden">
             <span>Carried in · {carryQuote.speakerRole}</span>
             <span className="t-chip text-slate group-open:hidden">Show</span>
             <span className="hidden t-chip text-slate group-open:inline">Hide</span>

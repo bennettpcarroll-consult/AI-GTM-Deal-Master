@@ -119,7 +119,7 @@ export default function SettingsPage() {
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="flex flex-col gap-1">
-              <span className="t-chip font-semibold text-slate">Display Name</span>
+              <span className="t-chip font-medium text-slate">Display Name</span>
               <input
                 type="text"
                 value={seller.displayName}
@@ -132,7 +132,7 @@ export default function SettingsPage() {
               />
             </label>
             <label className="flex flex-col gap-1">
-              <span className="t-chip font-semibold text-slate">Role / Title</span>
+              <span className="t-chip font-medium text-slate">Role / Title</span>
               <input
                 type="text"
                 value={seller.roleTitle}
@@ -150,7 +150,7 @@ export default function SettingsPage() {
         {/* Single Unified Control & Reset Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-hairline bg-paper px-6 py-4 shadow-sm">
           <div className="flex items-center gap-3">
-            <span className="t-small font-semibold text-ink">Sound effects</span>
+            <span className="t-small font-medium text-ink">Sound effects</span>
             <button
               type="button"
               role="switch"
@@ -181,7 +181,7 @@ export default function SettingsPage() {
                 a.click();
                 URL.revokeObjectURL(url);
               }}
-              className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-semibold text-ink transition hover:bg-deep"
+              className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-ink transition hover:bg-deep"
             >
               Export JSON
             </button>
@@ -191,7 +191,7 @@ export default function SettingsPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmAction(null)}
-                    className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-semibold text-charcoal hover:bg-deep"
+                    className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-charcoal hover:bg-deep"
                   >
                     Cancel
                   </button>
@@ -201,7 +201,7 @@ export default function SettingsPage() {
                       update((current) => resetTrajectory(current, active.id));
                       setConfirmAction(null);
                     }}
-                    className="rounded-full bg-leak px-4 py-1.5 t-chip font-semibold text-white hover:opacity-90"
+                    className="rounded-full bg-leak px-4 py-1.5 t-chip font-medium text-white hover:opacity-90"
                   >
                     Confirm reset
                   </button>
@@ -210,7 +210,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmAction('reset')}
-                  className="rounded-full border border-hairline bg-paper px-4 py-1.5 t-chip font-semibold text-leak-ink transition hover:border-leak/30 hover:bg-leak-soft"
+                  className="rounded-full border border-hairline bg-paper px-4 py-1.5 t-chip font-medium text-leak-ink transition hover:border-leak/30 hover:bg-leak-soft"
                 >
                   Reset current path
                 </button>
@@ -222,7 +222,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmAction(null)}
-                  className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-semibold text-charcoal hover:bg-deep"
+                  className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-charcoal hover:bg-deep"
                 >
                   Cancel
                 </button>
@@ -232,7 +232,7 @@ export default function SettingsPage() {
                     update(() => emptyAppState());
                     setConfirmAction(null);
                   }}
-                  className="rounded-full bg-leak px-4 py-1.5 t-chip font-semibold text-white hover:opacity-90"
+                  className="rounded-full bg-leak px-4 py-1.5 t-chip font-medium text-white hover:opacity-90"
                 >
                   Confirm clear
                 </button>
@@ -241,7 +241,7 @@ export default function SettingsPage() {
               <button
                 type="button"
                 onClick={() => setConfirmAction('clear')}
-                className="rounded-full border border-leak/30 bg-leak-soft/60 px-4 py-1.5 t-chip font-semibold text-leak-ink transition hover:bg-leak-soft"
+                className="rounded-full border border-leak/30 bg-leak-soft/60 px-4 py-1.5 t-chip font-medium text-leak-ink transition hover:bg-leak-soft"
               >
                 Clear all data
               </button>

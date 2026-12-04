@@ -116,7 +116,7 @@ export function RecapPage() {
             <ProgressBar value={3} max={3} label="Pillar complete" caption="3 of 3 drills" />
           </div>
           <div className="flow-bar-right">
-            <span className="t-chip font-semibold text-slate">
+            <span className="t-chip font-medium text-slate">
               {nextRubric ? `Next · ${nextPillar?.stage ?? nextRubric.role_title}` : 'Final review'}
             </span>
           </div>
@@ -143,14 +143,14 @@ export function RecapPage() {
               ].map((col) => (
                 <div key={col.label} className="flex flex-col gap-0.5 px-4 lg:px-5">
                   <dt className="t-label">{col.label}</dt>
-                  <dd className="mt-1 t-item font-semibold tabular-nums text-ink">{col.value}</dd>
+                  <dd className="mt-1 t-item font-medium tabular-nums text-ink">{col.value}</dd>
                   <dd className="t-chip text-slate">{col.sub}</dd>
                 </div>
               ))}
             </dl>
 
             {queued > 0 && (
-              <p className="mt-4 flex items-center gap-2 rounded-panel px-4 py-3 t-small font-semibold" style={{ background: tint, color }}>
+              <p className="mt-4 flex items-center gap-2 rounded-panel px-4 py-3 t-small font-medium" style={{ background: tint, color }}>
                 <Repeat className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {queued === 1 ? '1 move you missed comes back' : `${queued} moves you missed come back`} in your daily reps.
               </p>
@@ -166,8 +166,8 @@ export function RecapPage() {
                   <Link href="/brief" className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-3 transition hover:border-rule-strong">
                     <span className="t-chip shrink-0 rounded-full bg-profit px-3 py-1 text-white">Brief +1</span>
                     <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                      <span className="t-chip font-semibold text-slate">{brief.seat.name}</span>
-                      <span className="t-small font-bold text-ink">{earned.title}</span>
+                      <span className="t-chip font-medium text-slate">{brief.seat.name}</span>
+                      <span className="t-small font-medium text-ink">{earned.title}</span>
                     </span>
                     <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
                   </Link>
@@ -181,7 +181,7 @@ export function RecapPage() {
                     {standingRoles.map((role) => (
                       <li key={role} className="flex items-center gap-2">
                         <RolePortrait assignment={assignmentForRole(role)} size="sm" />
-                        <span className="t-small font-semibold text-ink">{firstNameForRole('default', role)}</span>
+                        <span className="t-small font-medium text-ink">{firstNameForRole('default', role)}</span>
                       </li>
                     ))}
                   </ul>
@@ -197,7 +197,7 @@ export function RecapPage() {
                 type="button"
                 onClick={challenge}
                 aria-live="polite"
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-medium text-charcoal transition hover:bg-deep"
               >
                 <Swords className="h-4 w-4" aria-hidden="true" /> {shared ? 'Link copied' : 'Challenge a colleague'}
               </button>
@@ -205,7 +205,7 @@ export function RecapPage() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-medium text-charcoal transition hover:bg-deep"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" /> Export PDF
                 </button>
@@ -218,7 +218,7 @@ export function RecapPage() {
               )}
               <Link
                 href={nextHref}
-                className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+                className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal sm:w-auto"
               >
                 {last ? 'Take the final review' : `Start Pillar 0${tier + 1}`} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -250,7 +250,7 @@ export function RecapPage() {
                 <button
                   type="button"
                   onClick={() => setShowAllQuotes((prev) => !prev)}
-                  className="inline-flex items-center gap-1 self-start t-chip font-semibold text-slate hover:text-ink print:hidden"
+                  className="inline-flex items-center gap-1 self-start t-chip font-medium text-slate hover:text-ink print:hidden"
                 >
                   {showAllQuotes ? 'Show fewer quotes' : `Show all ${quotes.length} quotes`}
                   <ChevronDown className={`h-3.5 w-3.5 transition ${showAllQuotes ? 'rotate-180' : ''}`} aria-hidden="true" />

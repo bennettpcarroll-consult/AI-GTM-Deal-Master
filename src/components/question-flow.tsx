@@ -136,12 +136,12 @@ export function QuestionFlow({
                 </span>
                 <p className={`t-heading ${correct ? 'text-profit-ink' : 'text-leak-ink'}`}>{correct ? (isMove ? 'Strong move.' : 'Correct.') : 'Not quite.'}</p>
                 {!correct && picked !== null && (question.trustCost?.[picked] ?? 0) > 0 && (
-                  <span className="ml-auto rounded-full bg-paper px-3 py-1 t-small font-bold tabular-nums text-leak-ink">Trust −{question.trustCost![picked]}</span>
+                  <span className="ml-auto rounded-full bg-paper px-3 py-1 t-small font-medium tabular-nums text-leak-ink">Trust −{question.trustCost![picked]}</span>
                 )}
               </div>
               {!correct && (
                 <p className="t-body mb-2">
-                  <span className="font-bold">{isMove ? 'Strongest reply:' : 'Answer:'}</span> {question.options[question.answer]}
+                  <span className="font-medium">{isMove ? 'Strongest reply:' : 'Answer:'}</span> {question.options[question.answer]}
                 </p>
               )}
               {explanation ? <p className="t-body mb-4 text-charcoal">{explanation}</p> : <div className="mb-2" />}
@@ -157,7 +157,7 @@ export function QuestionFlow({
                 Check
               </button>
               {skip ? (
-                <button type="button" onClick={skip.onSkip} className="t-body min-h-tap font-semibold text-slate underline-offset-2 hover:text-ink hover:underline">
+                <button type="button" onClick={skip.onSkip} className="t-body min-h-tap font-medium text-slate underline-offset-2 hover:text-ink hover:underline">
                   {skip.label}
                 </button>
               ) : (
@@ -180,7 +180,7 @@ export function QuestionFlow({
           </div>
           {question.speaker ? (
             <div className="flex flex-col gap-3">
-              <p className="t-small font-semibold text-charcoal">{question.speaker}</p>
+              <p className="t-small font-medium text-charcoal">{question.speaker}</p>
               <blockquote className="t-quote rounded-bubble rounded-tl-xs bg-deep px-5 py-4">{question.prompt}</blockquote>
               {/* The choices make the ask obvious, so a generic "what is your reply" line never repeats on every card. */}
               {question.ask && <p className="t-item">{question.ask}</p>}
@@ -206,7 +206,7 @@ export function QuestionFlow({
                   disabled={checked}
                   onClick={() => setPicked(optionIndex)}
                 >
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-medium text-slate" aria-hidden="true">
                     {optionIndex + 1}
                   </span>
                   <span className="t-body">{option}</span>

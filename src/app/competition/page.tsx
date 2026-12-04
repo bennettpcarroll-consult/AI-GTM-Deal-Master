@@ -170,7 +170,7 @@ export default function CompetitionPage() {
                 {open('win') ? (
                   <ul className="flex flex-col gap-2">
                     {activeEntry.counter && (
-                      <li className="t-small font-semibold leading-relaxed text-ink">
+                      <li className="t-small font-medium leading-relaxed text-ink">
                         • {activeEntry.counter}
                       </li>
                     )}
@@ -236,7 +236,7 @@ export default function CompetitionPage() {
                 <div className="min-w-0 flex-1">
                   <p className="t-label">Trap question to ask</p>
                   {open('questions') ? (
-                    <p className="mt-1 t-small font-semibold text-ink">“{activeEntry.rival.ask}”</p>
+                    <p className="mt-1 t-small font-medium text-ink">“{activeEntry.rival.ask}”</p>
                   ) : (
                     <p className="mt-1 flex items-center gap-1.5 t-small text-slate">
                       <Lock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -248,7 +248,7 @@ export default function CompetitionPage() {
                   <button
                     type="button"
                     onClick={() => copyQuestion(activeEntry.rival.ask)}
-                    className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-semibold text-ink transition hover:bg-deep"
+                    className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-ink transition hover:bg-deep"
                   >
                     {copied ? <Check className="h-3.5 w-3.5 text-profit-ink" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5 text-slate" aria-hidden="true" />}
                     {copied ? 'Copied' : 'Copy'}

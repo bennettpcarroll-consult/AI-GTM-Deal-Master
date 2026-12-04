@@ -91,7 +91,7 @@ export function TableStrip({
                 ringClass={ring}
               />
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className={`t-small leading-snug ${lit ? 'font-bold text-ink' : 'font-semibold text-charcoal'}`}>
+                <span className={`t-small leading-snug ${lit ? 'font-medium text-ink' : 'font-medium text-charcoal'}`}>
                   {archetypes[seat.key]!.firstName}
                 </span>
                 <span

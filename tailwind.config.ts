@@ -45,7 +45,7 @@ const config: Config = {
       maxHeight: { sheet: '70dvh' },
       borderWidth: { 3: '3px' },
       fontFamily: {
-        display: ['"Bricolage Grotesque Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Geist Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['"Geist Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif']
       },
       transitionDuration: {

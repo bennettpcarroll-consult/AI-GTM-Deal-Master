@@ -39,7 +39,7 @@ export function RampSliderBeat({
           <SlidersHorizontal className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
           Term-sheet ramp
         </span>
-        <span className="t-chip font-semibold tabular-nums text-ink">{commitPct}% Year-1 commit</span>
+        <span className="t-chip font-medium tabular-nums text-ink">{commitPct}% Year-1 commit</span>
       </div>
 
       <input
@@ -59,17 +59,17 @@ export function RampSliderBeat({
           role="switch"
           aria-checked={burst}
           onClick={() => setBurst((b) => !b)}
-          className="inline-flex items-center gap-2 rounded-full border border-hairline bg-deep px-3 py-1.5 t-chip font-semibold text-ink transition hover:border-rule-strong"
+          className="inline-flex items-center gap-2 rounded-full border border-hairline bg-deep px-3 py-1.5 t-chip font-medium text-ink transition hover:border-rule-strong"
         >
           <span className={`h-2 w-2 rounded-full ${burst ? 'bg-profit' : 'bg-slate'}`} aria-hidden="true" />
           On-demand burst: {burst ? 'Included' : 'Off'}
         </button>
 
         <div className="flex items-center gap-4 t-chip">
-          <span className={shelfwareRisk === 'High' ? 'font-semibold text-leak-ink' : 'text-slate'}>
+          <span className={shelfwareRisk === 'High' ? 'font-medium text-leak-ink' : 'text-slate'}>
             Shelfware risk: {shelfwareRisk}
           </span>
-          <span className={unitCost === 'Protected' ? 'font-semibold text-profit-ink' : 'text-slate'}>
+          <span className={unitCost === 'Protected' ? 'font-medium text-profit-ink' : 'text-slate'}>
             Unit cost: {unitCost}
           </span>
         </div>
@@ -79,7 +79,7 @@ export function RampSliderBeat({
         <button
           type="button"
           onClick={handleCommit}
-          className="inline-flex min-h-tap items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal"
+          className="inline-flex min-h-tap items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal"
         >
           Propose terms <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -119,7 +119,7 @@ export function ProofPinDropBeat({
             onClick={() => onCommit(index)}
             className="choice flex items-center gap-3 text-left"
           >
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-sm border border-hairline bg-deep t-chip font-semibold text-slate">
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-sm border border-hairline bg-deep t-chip font-medium text-slate">
               {index + 1}
             </span>
             <span className="t-body text-ink">{move.text}</span>
@@ -174,7 +174,7 @@ export function StanceTargetBeat({
               key={seat.key}
               type="button"
               onClick={() => setTargetKey(seat.key)}
-              className={`rounded-full border px-3 py-1.5 t-chip font-semibold transition ${
+              className={`rounded-full border px-3 py-1.5 t-chip font-medium transition ${
                 active
                   ? 'border-ink bg-ink text-white'
                   : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'
@@ -194,7 +194,7 @@ export function StanceTargetBeat({
               key={s.id}
               type="button"
               onClick={() => handleStance(s.kind)}
-              className="rounded-tile border border-hairline bg-paper px-3 py-2 t-small font-semibold text-ink transition hover:border-ink hover:bg-deep"
+              className="rounded-tile border border-hairline bg-paper px-3 py-2 t-small font-medium text-ink transition hover:border-ink hover:bg-deep"
             >
               {s.label}
             </button>

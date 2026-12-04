@@ -200,8 +200,26 @@ describe('design system: colour', () => {
     expect(components.find(({ path }) => path.endsWith('components/market-lesson.tsx'))!.text).toMatch(/categoryStyle/);
   });
 
-  it('enforces PageShellHeader uniformity, VendorBadge logo normalization, single Hero CTA, award assets, and copy guardrails', () => {
-    const fs = require('node:fs');
+  it('enforces Spec v3 gates: 400/500 weight ceiling, no fantasy raster trophies on Skills, silent inline Skills accordion, header/logo normalization, and copy guardrails', () => {
+    // 1. Typography Weight Ceiling: ban font-semibold, font-bold, font-extrabold, font-black across src/app and src/components
+    const heavyWeights = offenders((token) => /^font-(semibold|bold|extrabold|black)$/.test(token));
+    expect(heavyWeights).toEqual([]);
+
+    // 2. No Fantasy Raster Trophies on Skills
+    const skillsText = components.find(({ path }) => path === 'src/app/skills/page.tsx')!.text;
+    expect(skillsText).not.toMatch(/\/awards\/|\.webp/);
+    expect(skillsText).not.toContain('resolveVerticalAwardAsset');
+
+    // 3. Silent Skills Rows & No Drawer
+    expect(skillsText).not.toContain('role="dialog"');
+    expect(skillsText).not.toMatch(/left\s*·/i);
+    expect(skillsText).not.toMatch(/Unlocks in later pillars/i);
+
+    // 4. Focus & Border Uniformity (no ring-blue-*, border-blue-*, or ad-hoc pastel pills)
+    const rogueChrome = offenders((token) => /^(ring-blue-|border-blue-|bg-(blue|pink|orange|rose)-50|bg-fuchsia-)/.test(token));
+    expect(rogueChrome).toEqual([]);
+
+    // 5. Header & Logo Normalization across all 4 hubs + single Hero CTA
     const hubPaths = [
       'src/app/path/page.tsx',
       'src/app/skills/page.tsx',
@@ -219,18 +237,7 @@ describe('design system: colour', () => {
     expect(homePage).not.toContain('Step In Free →');
     expect(homePage).not.toContain('Choose Your AI Stack');
 
-    const awardSlugs = [
-      'compute-cloud',
-      'foundation-models',
-      'data-context',
-      'agentic-harness',
-      'vertical-agents'
-    ];
-    for (const slug of awardSlugs) {
-      expect(fs.existsSync(join(ROOT, `public/awards/vertical-${slug}-prewin.webp`))).toBe(true);
-      expect(fs.existsSync(join(ROOT, `public/awards/vertical-${slug}-complete.webp`))).toBe(true);
-    }
-
+    // 6. Copy Guardrail
     for (const { path, text } of components) {
       expect(text, `${path} must not use tombstone metaphor`).not.toMatch(/tombstone/i);
     }

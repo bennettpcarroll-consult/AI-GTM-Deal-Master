@@ -5,7 +5,8 @@ import { Award, Lock } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { FactLink } from '@/components/fact-link';
 import { FieldSignalCard } from '@/components/field-signal';
-import { Loading } from '@/components/ui';
+import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
+import { Loading, VendorBadge } from '@/components/ui';
 import { briefFor, type BriefSection, type CompanyBrief } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Trajectory } from '@/lib/store';
@@ -26,7 +27,7 @@ export default function BriefPage() {
     return (
       <AppShell state={state} trajectory={trajectory}>
         <div className="card mt-6 flex flex-col items-start gap-3 p-6">
-          <h1 className="t-heading">Pick your company</h1>
+          <h1 className="t-heading font-medium">Pick your company</h1>
           <Link href={trajectory ? '/path' : '/start'} className="btn-lit mt-2">
             {trajectory ? 'Back to path' : 'Get started'}
           </Link>
@@ -35,104 +36,119 @@ export default function BriefPage() {
     );
   }
 
+  const pitchSection = brief.sections.find((s) => s.id === 'pitch');
+  const chapters = brief.sections.filter((s) => s.id !== 'pitch');
+  const verticalName = curriculum.verticals[trajectory.verticalId]?.short_name ?? '';
+
   return (
     <AppShell state={state} trajectory={trajectory}>
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-3 rounded-card bg-paper lg:border lg:border-hairline lg:p-6 lg:shadow-sm">
-          <div className="flex items-baseline justify-between gap-3">
-            <h1 className="t-title">{brief.seat.name} brief</h1>
-            <span className={`t-chip shrink-0 rounded-full px-3 py-1 tabular-nums ${brief.complete ? 'bg-profit text-white' : 'bg-deep text-ink'}`}>
-              {brief.unlocked}/{brief.sections.length}
+      <WorkspacePage>
+        <PageShellHeader
+          title={`${brief.seat.name} Brief`}
+          context={verticalName}
+          actions={
+            <span className="rounded-sm bg-deep px-3 py-1 t-chip font-medium tabular-nums text-ink">
+              {brief.unlocked}/{brief.sections.length} unlocked
             </span>
-          </div>
-          {brief.complete ? (
-            <p className="flex items-center gap-2 t-item text-profit-ink">
-              <Award className="h-5 w-5" aria-hidden="true" /> Interview ready
-            </p>
-          ) : (
-            brief.unlocked === brief.sections.length && (
-              <Link href="/review" className="flex items-center gap-2 t-item text-ink underline underline-offset-2">
-                <Award className="h-5 w-5" aria-hidden="true" /> Pass the final review to finish
-              </Link>
-            )
+          }
+        />
+
+        {brief.complete ? (
+          <p className="flex items-center gap-2 t-small font-medium text-profit-ink">
+            <Award className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Interview ready
+          </p>
+        ) : (
+          brief.unlocked === brief.sections.length && (
+            <Link href="/review" className="flex items-center gap-2 t-small font-medium text-ink underline underline-offset-2">
+              <Award className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Pass the final review to finish
+            </Link>
+          )
+        )}
+
+        <div className="flex flex-col gap-4">
+          {pitchSection && (
+            <section className="rounded-card border border-hairline bg-paper p-6 shadow-sm" aria-label="Your pitch">
+              <div className="flex items-center gap-2">
+                <VendorBadge id={brief.seat.id} alt={brief.seat.name} size="sm" />
+                <span className="t-label text-slate">Your pitch</span>
+              </div>
+              <p className="mt-3 t-heading font-medium text-ink">{brief.seat.value}</p>
+              <div className="mt-4 rounded-tile border-l-2 border-l-scale-ink bg-deep/50 px-4 py-3">
+                <p className="t-label text-scale-ink">Own the narrative</p>
+                <p className="mt-1 t-body font-normal text-charcoal">{brief.seat.narrative}</p>
+              </div>
+            </section>
           )}
+
+          <section className="divide-y divide-hairline overflow-hidden rounded-card border border-hairline bg-paper shadow-sm" aria-label="Brief chapters">
+            {chapters.map((section) => {
+              const won = section.unlockTier > 0 ? pillarQuote(trajectory, section.unlockTier) : undefined;
+              if (!section.unlocked) {
+                return (
+                  <div
+                    key={section.id}
+                    className="flex h-14 items-center justify-between gap-4 px-5"
+                    aria-label={`${section.title}, unlocks after Pillar 0${section.unlockTier}`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <Lock className="h-3.5 w-3.5 shrink-0 text-slate/60" strokeWidth={1.5} aria-hidden="true" />
+                      <span className="t-small font-medium text-charcoal">{section.title}</span>
+                    </div>
+                    <span className="rounded-sm bg-deep px-2 py-0.5 t-chip font-medium text-slate">
+                      Pillar 0{section.unlockTier}
+                    </span>
+                  </div>
+                );
+              }
+
+              return (
+                <div key={section.id} className="flex flex-col gap-3 p-5" aria-labelledby={`brief-${section.id}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 id={`brief-${section.id}`} className="t-label text-slate">
+                      {section.title}
+                    </h2>
+                    <span className="t-chip font-medium text-profit-ink">Unlocked</span>
+                  </div>
+                  {won && (
+                    <p className="flex flex-col gap-0.5 border-l-2 border-l-scale-ink pl-3">
+                      <span className="t-body italic text-ink">“{won.content}”</span>
+                      <span className="t-chip text-slate">{won.speakerRole}</span>
+                    </p>
+                  )}
+                  <Body id={section.id} brief={brief} />
+                </div>
+              );
+            })}
+          </section>
         </div>
-        <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
-          {brief.sections.map((section) => (
-            <Section key={section.id} section={section} won={section.unlockTier > 0 ? pillarQuote(trajectory, section.unlockTier) : undefined}>
-              <Body id={section.id} brief={brief} />
-            </Section>
-          ))}
-        </div>
-      </div>
+      </WorkspacePage>
     </AppShell>
   );
 }
 
-/**
- * The buyer line this pillar won that a seller would quote in an interview: verified proof from the pillar's passing
- * drills, a figure first (QA round 4, A-420: the unlocked section was a static card with none of the proof won).
- */
 function pillarQuote(trajectory: Trajectory, tier: number): { content: string; speakerRole: string } | undefined {
   const turns = trajectory.sessions
     .filter((session) => session.tier === tier && session.mode === 'drill' && session.passed)
     .flatMap((session) => session.transcript.filter((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim'));
-  return turns.find((turn) => /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand|million|percent)\b/i.test(turn.content)) ?? turns[0];
-}
-
-function Section({ section, won, children }: { section: BriefSection; won?: { content: string; speakerRole: string }; children: React.ReactNode }) {
-  if (!section.unlocked) {
-    return (
-      <section className="flex items-center gap-4 rounded-panel border-2 border-dashed border-rule-strong p-4" aria-label={`${section.title}, unlocks after Pillar 0${section.unlockTier}`}>
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-tile bg-deep text-slate" aria-hidden="true">
-          <Lock className="h-4 w-4" />
-        </span>
-        <span className="flex flex-1 flex-col leading-tight">
-          <span className="t-label">Unlocks after Pillar 0{section.unlockTier}</span>
-          <span className="t-body font-bold text-charcoal">{section.title}</span>
-        </span>
-      </section>
-    );
-  }
   return (
-    <section className="card flex flex-col gap-3 p-4" aria-labelledby={`brief-${section.id}`}>
-      <h2 id={`brief-${section.id}`} className="t-label">
-        {section.title}
-      </h2>
-      {won && (
-        <p className="flex flex-col gap-0.5 border-l-3 border-profit pl-3">
-          <span className="t-quote">“{won.content}”</span>
-          <span className="t-small">{won.speakerRole}</span>
-        </p>
-      )}
-      {children}
-    </section>
+    turns.find((turn) =>
+      /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand|million|percent)\b/i.test(turn.content)
+    ) ?? turns[0]
   );
 }
 
 function Body({ id, brief }: { id: BriefSection['id']; brief: CompanyBrief }) {
   const { seat } = brief;
-  if (id === 'pitch') {
-    return (
-      <>
-        <p className="t-item">{seat.value}</p>
-        <div className="rounded-tile bg-profit-soft p-3">
-          <p className="t-label text-profit-ink">Own the narrative</p>
-          <p className="t-body mt-1">{seat.narrative}</p>
-        </div>
-      </>
-    );
-  }
   if (id === 'win') {
     return (
-      <dl className="grid gap-2 t-body">
+      <dl className="grid gap-3 t-body">
         <div>
-          <dt className="t-label">You win</dt>
-          <dd className="mt-0.5">{seat.wins}</dd>
+          <dt className="t-label text-profit-ink">Where you win</dt>
+          <dd className="mt-1 text-charcoal">{seat.wins}</dd>
         </div>
         <div>
-          <dt className="t-label">They’ll hit you on</dt>
-          <dd className="mt-0.5">{seat.exposed}</dd>
+          <dt className="t-label text-leak-ink">Where they&apos;ll hit you</dt>
+          <dd className="mt-1 text-charcoal">{seat.exposed}</dd>
         </div>
       </dl>
     );
@@ -142,11 +158,11 @@ function Body({ id, brief }: { id: BriefSection['id']; brief: CompanyBrief }) {
       <ul className="flex flex-col gap-3">
         {brief.rivals.map(({ rival, counter }) => (
           <li key={rival.id} className="flex flex-col gap-0.5">
-            <span className="t-body font-bold">
+            <span className="t-small font-medium text-ink">
               {rival.name}
-              {rival.id === brief.rival?.id && <span className="t-small font-semibold"> · main rival</span>}
+              {rival.id === brief.rival?.id && <span className="t-chip text-slate"> · main rival</span>}
             </span>
-            <span className="t-body">{counter}</span>
+            <span className="t-body text-charcoal">{counter}</span>
           </li>
         ))}
       </ul>
@@ -168,8 +184,8 @@ function Body({ id, brief }: { id: BriefSection['id']; brief: CompanyBrief }) {
     <ul className="flex flex-col gap-3">
       {brief.rivals.map(({ rival }) => (
         <li key={rival.id} className="flex flex-col gap-0.5">
-          <span className="t-label">vs {rival.name}</span>
-          <span className="t-body">“{rival.ask}”</span>
+          <span className="t-label text-slate">vs {rival.name}</span>
+          <span className="t-body italic text-ink">“{rival.ask}”</span>
         </li>
       ))}
     </ul>

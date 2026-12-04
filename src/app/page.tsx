@@ -257,7 +257,7 @@ export default function FrontDoor() {
                           posture={item.id}
                           ringClass={item.ring}
                         />
-                        <span className={`t-chip font-bold ${item.tone}`}>{item.label}</span>
+                        <span className={`t-chip font-medium ${item.tone}`}>{item.label}</span>
                       </button>
                     );
                   })}
@@ -265,8 +265,8 @@ export default function FrontDoor() {
 
                 <div className="mt-3">
                   <div className="mb-1.5 flex items-center justify-between gap-2">
-                    <span className="t-chip font-semibold text-ink">{activeStance.name}</span>
-                    <span className={`font-mono t-chip font-bold ${activeStance.tone}`}>{activeStance.label}</span>
+                    <span className="t-chip font-medium text-ink">{activeStance.name}</span>
+                    <span className={`font-mono t-chip font-medium ${activeStance.tone}`}>{activeStance.label}</span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-deep">
                     <div className={`h-full rounded-full transition-all duration-morph ${activeStance.bar}`} />
@@ -292,22 +292,22 @@ export default function FrontDoor() {
                 </div>
 
                 <div className="flex items-center justify-between gap-2 rounded-tile border border-hairline bg-paper px-3 py-2">
-                  <span className="t-chip font-semibold text-ink">VPC &amp; Data Egress</span>
-                  <span className="rounded-full bg-profit-soft px-2 py-0.5 font-mono t-chip font-bold text-profit-ink">
+                  <span className="t-chip font-medium text-ink">VPC &amp; Data Egress</span>
+                  <span className="rounded-full bg-profit-soft px-2 py-0.5 font-mono t-chip font-medium text-profit-ink">
                     Owned
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-2 rounded-tile border border-hairline bg-paper px-3 py-2">
-                  <span className="t-chip font-semibold text-ink">Model Risk (SR 11-7)</span>
-                  <span className="rounded-full bg-work-soft px-2 py-0.5 font-mono t-chip font-bold text-work-ink">
+                  <span className="t-chip font-medium text-ink">Model Risk (SR 11-7)</span>
+                  <span className="rounded-full bg-work-soft px-2 py-0.5 font-mono t-chip font-medium text-work-ink">
                     Review
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-2 rounded-tile border border-leak/30 bg-leak-soft/40 px-3 py-2">
-                  <span className="t-chip font-semibold text-ink">2am P1 Escalation</span>
-                  <span className="rounded-full bg-leak-soft px-2 py-0.5 font-mono t-chip font-bold text-leak-ink">
+                  <span className="t-chip font-medium text-ink">2am P1 Escalation</span>
+                  <span className="rounded-full bg-leak-soft px-2 py-0.5 font-mono t-chip font-medium text-leak-ink">
                     Unclear
                   </span>
                 </div>
@@ -429,7 +429,7 @@ function HeroValueStrip() {
       {VALUE_PROPS.map((item, idx) => (
         <li key={item.id} className="flex items-center lg:gap-6">
           <div className="flex items-center gap-2 whitespace-nowrap">
-            <span className="t-body font-bold tabular-nums text-scale-ink">
+            <span className="t-body font-medium tabular-nums text-scale-ink">
               {item.id}
             </span>
             <span className="t-body font-medium tracking-tight text-charcoal">

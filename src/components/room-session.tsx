@@ -348,7 +348,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               <ProgressBar value={0} max={progress.max} label="Drill progress" caption={`0 of ${progress.max}`} />
             </div>
             <div className="flow-bar-right">
-              <span className="t-chip font-semibold text-slate">Deal setup</span>
+              <span className="t-chip font-medium text-slate">Deal setup</span>
             </div>
           </div>
         }
@@ -396,7 +396,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               </p>
               <button
                 type="button"
-                className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+                className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal sm:w-auto"
                 onClick={() => setPhase('room')}
               >
                 Enter the room
@@ -537,7 +537,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     type="button"
                     onClick={() => setSpeed((s) => (s === 1 ? 1.25 : 1))}
                     aria-label={`Playback speed ${speed}x`}
-                    className="rounded-full border border-hairline bg-paper px-2 py-1 t-chip font-semibold tabular-nums text-slate transition hover:border-rule-strong hover:text-ink"
+                    className="rounded-full border border-hairline bg-paper px-2 py-1 t-chip font-medium tabular-nums text-slate transition hover:border-rule-strong hover:text-ink"
                   >
                     {speed}×
                   </button>
@@ -630,7 +630,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                         {goal && beat && (
                           <span
                             id="move-goal"
-                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-bold"
+                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-medium"
                             style={{ background: tint, color }}
                           >
                             {beat.kind === 'objection' ? (
@@ -664,7 +664,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     aria-label="Catch the line"
                   >
                     <div className="mb-1 flex flex-col gap-0.5">
-                      <p className="flex items-center gap-2 t-body font-bold" style={{ color }}>
+                      <p className="flex items-center gap-2 t-body font-medium" style={{ color }}>
                         <span className="grid h-6 w-6 place-items-center rounded-sm" style={{ background: tint, color }} aria-hidden="true">
                           <Zap className="h-3.5 w-3.5" />
                         </span>
@@ -744,7 +744,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                           commit(index, event.currentTarget);
                         }}
                       >
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-bold text-slate" aria-hidden="true">
+                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-medium text-slate" aria-hidden="true">
                           {index + 1}
                         </span>
                         <span className="t-body">{move.text}</span>
@@ -833,7 +833,7 @@ function ReactionCard({
           {earlierReplies.map((turn) => (
             <div key={turn.id} data-turn-id={turn.id} className="border-b border-hairline pb-3">
               <p className="t-body text-charcoal">“{turn.content}”</p>
-              <p className="mt-1 t-chip font-semibold text-slate">{turn.speakerRole}</p>
+              <p className="mt-1 t-chip font-medium text-slate">{turn.speakerRole}</p>
             </div>
           ))}
 
@@ -845,7 +845,7 @@ function ReactionCard({
               keep="reply"
             />
           ) : (
-            <p className={`border-l-2 pl-3 t-small font-semibold ${good ? 'border-profit text-profit-ink' : 'border-leak text-leak-ink'}`}>
+            <p className={`border-l-2 pl-3 t-small font-medium ${good ? 'border-profit text-profit-ink' : 'border-leak text-leak-ink'}`}>
               {headline}
             </p>
           )}
@@ -907,7 +907,7 @@ function ReactionCard({
           <button
             type="button"
             onClick={onContinue}
-            className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+            className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal sm:w-auto"
             autoFocus
           >
             Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -924,7 +924,7 @@ function CatchVerdict({ good, risk, why }: { good: boolean; risk: string; why?: 
     <p className={`flex animate-pop items-start gap-2 rounded-panel px-3 py-2 t-small ${good ? 'bg-profit-soft text-profit-ink' : 'bg-leak-soft text-leak-ink'}`}>
       {good ? <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> : <X className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
       <span>
-        <span className="font-bold">{good ? 'Caught it.' : 'Missed the risk.'}</span>
+        <span className="font-medium">{good ? 'Caught it.' : 'Missed the risk.'}</span>
         {!good && <span className="text-charcoal"> It was “{risk}”</span>}
         {/* The reason, in one clause, caught or not (QA round 4, A-416: a bare "Missed the risk." taught nothing). */}
         {why && <span className="text-charcoal"> {why}</span>}
@@ -936,7 +936,7 @@ function CatchVerdict({ good, risk, why }: { good: boolean; risk: string; why?: 
 function Disclosure({ label, children }: { label: string; children: ReactNode }) {
   return (
     <details className="group px-4">
-      <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-2 t-body font-semibold [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-2 t-body font-medium [&::-webkit-details-marker]:hidden">
         {label}
         <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
       </summary>
@@ -994,7 +994,7 @@ function SignalTracker({
         onClick={() => setOpen(!open)}
         data-no-skip
         aria-expanded={open}
-        className="flex min-h-tap max-w-full items-center gap-1.5 rounded-full border border-rule-strong bg-paper px-3 t-small font-bold tabular-nums text-ink hover:bg-deep"
+        className="flex min-h-tap max-w-full items-center gap-1.5 rounded-full border border-rule-strong bg-paper px-3 t-small font-medium tabular-nums text-ink hover:bg-deep"
       >
         {named ? (
           <span className="flex min-w-0 items-center gap-2">
@@ -1024,7 +1024,7 @@ function SignalTracker({
               {seats.map((seat) => (
                 <li key={seat.role} className="flex items-center justify-between gap-3 t-small">
                   <span className="truncate text-ink">{seat.role.split(',')[0]}</span>
-                  <span className="flex shrink-0 items-center gap-1.5 font-semibold text-ink">
+                  <span className="flex shrink-0 items-center gap-1.5 font-medium text-ink">
                     <span className={`h-2 w-2 rounded-full ${POSTURE_DOT[seat.posture]}`} aria-hidden="true" />
                     {loadCurriculum().room.posture[seat.posture]}
                   </span>
@@ -1099,7 +1099,7 @@ function QuoteDock({ turns }: { turns: Turn[] }) {
     <span
       key={flight.key}
       aria-hidden="true"
-      className="pointer-events-none fixed z-40 max-w-bubble truncate rounded-full bg-profit-soft px-3 py-1 t-small font-semibold text-profit-ink shadow-float transition-all duration-dock ease-out"
+      className="pointer-events-none fixed z-40 max-w-bubble truncate rounded-full bg-profit-soft px-3 py-1 t-small font-medium text-profit-ink shadow-float transition-all duration-dock ease-out"
       style={{
         left: landed ? to.left : from.left + 16,
         top: landed ? to.top : from.top + 8,
@@ -1122,7 +1122,7 @@ function listOf(items: string[]): string {
 function LastMeeting({ quote }: { quote: { content: string; speakerRole: string } }) {
   return (
     <figure className="mb-5 flex flex-col gap-1 border-l-2 border-profit pl-3" aria-label="From the last meeting">
-      <figcaption className="flex items-center gap-1 t-chip font-semibold text-profit-ink">
+      <figcaption className="flex items-center gap-1 t-chip font-medium text-profit-ink">
         <Check className="h-3.5 w-3.5" aria-hidden="true" />
         Last meeting · {quote.speakerRole.split(',')[0]}
       </figcaption>
@@ -1253,7 +1253,7 @@ function Debrief({
             />
           </div>
           <div className="flow-bar-right">
-            <span className="t-chip font-semibold text-slate">Deal · {after.label}</span>
+            <span className="t-chip font-medium text-slate">Deal · {after.label}</span>
           </div>
         </div>
       }
@@ -1294,7 +1294,7 @@ function Debrief({
               ].map((col) => (
                 <div key={col.label} className="flex flex-col gap-0.5 px-4 lg:px-5">
                   <dt className="t-label">{col.label}</dt>
-                  <dd className={`mt-1 t-item font-semibold tabular-nums ${col.highlight ? 'text-profit-ink' : 'text-ink'}`}>
+                  <dd className={`mt-1 t-item font-medium tabular-nums ${col.highlight ? 'text-profit-ink' : 'text-ink'}`}>
                     {col.value}
                   </dd>
                   <dd className={`t-chip ${col.highlight ? 'text-profit-ink' : 'text-slate'}`}>
@@ -1306,7 +1306,7 @@ function Debrief({
 
             {room.picks.length > 0 && (
               <div className="mt-4 flex items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2">
-                <span className="t-chip font-semibold text-slate">Room temperature</span>
+                <span className="t-chip font-medium text-slate">Room temperature</span>
                 <div className="flex items-center gap-1.5" aria-label="Beat-by-beat momentum">
                   {room.picks.map((pick, idx) => (
                     <span
@@ -1323,7 +1323,7 @@ function Debrief({
 
             {walkoutRole && (
               <div className="mt-4 flex flex-col gap-1 rounded-panel bg-leak-soft p-4" role="status">
-                <p className="t-body font-semibold text-leak-ink">The {walkoutRole} ended the meeting.</p>
+                <p className="t-body font-medium text-leak-ink">The {walkoutRole} ended the meeting.</p>
                 {lostOn && <p className="t-small text-leak-ink">Lost on “{lostOn.text}”</p>}
               </div>
             )}
@@ -1335,7 +1335,7 @@ function Debrief({
                   {grade.autoFails.map((flag) => (
                     <li key={flag.id} className="flex items-start gap-2 t-body text-leak-ink">
                       <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span className="font-bold">{flag.label}</span>
+                      <span className="font-medium">{flag.label}</span>
                     </li>
                   ))}
                 </ul>
@@ -1365,7 +1365,7 @@ function Debrief({
                     return (
                       <li key={role} className="flex items-center gap-2">
                         <RolePortrait assignment={member ?? assignmentForRole(role)} size="sm" posture={portraitPosture} />
-                        <span className="t-small font-semibold text-ink">
+                        <span className="t-small font-medium text-ink">
                           {member?.firstName ?? firstNameForRole(accountSeed, role)}
                         </span>
                         <span className={`t-chip font-medium ${postureTone}`}>
@@ -1385,14 +1385,14 @@ function Debrief({
               <button
                 type="button"
                 onClick={onRetake}
-                className="inline-flex min-h-10 items-center justify-center rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-hairline bg-paper px-4 py-2 t-small font-medium text-charcoal transition hover:bg-deep"
               >
                 {grade.passed ? 'Practice again' : 'Replay the whole capstone'}
               </button>
             ) : (
               <Link
                 href="/path"
-                className="inline-flex min-h-10 items-center justify-center rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-hairline bg-paper px-4 py-2 t-small font-medium text-charcoal transition hover:bg-deep"
               >
                 Back to my path
               </Link>
@@ -1406,14 +1406,14 @@ function Debrief({
                 <button
                   type="button"
                   onClick={() => onRetry?.(missedBeats)}
-                  className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+                  className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal sm:w-auto"
                 >
                   <Repeat className="h-4 w-4" aria-hidden="true" /> Retry {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
                 </button>
               ) : grade.passed ? (
                 <Link
                   href={continueHref}
-                  className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+                  className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal sm:w-auto"
                 >
                   Continue <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -1424,7 +1424,7 @@ function Debrief({
                       type="button"
                       data-rewind-btn
                       onClick={onRewind}
-                      className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-semibold text-white transition hover:bg-charcoal sm:w-auto"
+                      className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal sm:w-auto"
                     >
                       <RotateCcw className="h-4 w-4" aria-hidden="true" /> Rewind to missed beat
                       <span className="ml-1 hidden rounded bg-white/15 px-1.5 py-0.5 t-chip font-medium text-white/90 lg:inline">Press Enter</span>
@@ -1433,7 +1433,7 @@ function Debrief({
                   <button
                     type="button"
                     onClick={onRetake}
-                    className={`inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full px-6 py-3 t-body font-semibold transition sm:w-auto ${
+                    className={`inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full px-6 py-3 t-body font-medium transition sm:w-auto ${
                       onRewind && misses.length > 0
                         ? 'border border-hairline bg-paper text-charcoal hover:bg-deep'
                         : 'bg-ink text-white hover:bg-charcoal'
@@ -1479,7 +1479,7 @@ function Debrief({
                     {row.done && <Check className="h-3 w-3" strokeWidth={3.5} />}
                   </span>
                   <div className="flex flex-col gap-1">
-                    <span className="t-body font-semibold">
+                    <span className="t-body font-medium">
                       {row.label}
                       <span className="sr-only">{row.done ? ', verified' : ', not verified'}</span>
                     </span>
@@ -1526,7 +1526,7 @@ function MovesToSharpen({ misses }: { misses: Pick[] }) {
               <X className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{pick.text}</span>
             </p>
-            <p className="flex items-start gap-2 t-body font-semibold text-profit-ink">
+            <p className="flex items-start gap-2 t-body font-medium text-profit-ink">
               <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{pick.elite}</span>
             </p>
@@ -1554,7 +1554,7 @@ function SkillsBuilt({ skills, trajectoryId }: { skills: Skill[]; trajectoryId: 
           const level = (levels[skill.id] ?? 1) as 1 | 2 | 3 | 4;
           return (
             <li key={skill.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-              <span className="flex-1 t-body font-semibold">{skill.label}</span>
+              <span className="flex-1 t-body font-medium">{skill.label}</span>
               <MasteryBadge level={level} />
             </li>
           );
@@ -1635,7 +1635,7 @@ function ArcBrief({ scene, color, tint, onFullCapstone }: { scene: ArcScene; col
             <span className="t-item">Fast track: {scene.beats.length} moves</span>
             <span className="t-small">You landed every drill move first time, so you only play the core moves.</span>
             {onFullCapstone && (
-              <button type="button" onClick={onFullCapstone} className="mt-1 self-start t-body font-semibold text-ink underline">
+              <button type="button" onClick={onFullCapstone} className="mt-1 self-start t-body font-medium text-ink underline">
                 Play the full capstone instead
               </button>
             )}
@@ -1670,12 +1670,12 @@ function Recap({ room, record }: { room: RoomState; record: SessionRecord }) {
       {habit && (
         <div className="flex flex-col gap-1">
           <p className="t-label">Fix</p>
-          <p className="t-body font-semibold text-ink">{habit.label}</p>
+          <p className="t-body font-medium text-ink">{habit.label}</p>
           <p className="t-small">{habit.lesson}</p>
         </div>
       )}
       {queued > 0 && (
-        <p className="flex items-center gap-2 t-small font-semibold text-ink">
+        <p className="flex items-center gap-2 t-small font-medium text-ink">
           <Repeat className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
           {queued === 1 ? '1 move' : `${queued} moves`} back in reps
         </p>
