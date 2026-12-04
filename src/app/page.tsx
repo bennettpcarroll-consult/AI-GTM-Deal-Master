@@ -197,21 +197,11 @@ export default function FrontDoor() {
         </div>
       </header>
 
-      {/* Architectural Guide-Rail Frame */}
-      <main className="v6-rails mx-auto w-full max-w-architect">
+      {/* Main Frame */}
+      <main className="mx-auto w-full max-w-architect">
         {/* BEAT 1: Monumental Hero + Interactive Living Table Cockpit */}
         <section className="border-b border-hairline bg-coolPaper py-12 lg:py-16">
           <div className="mx-auto flex w-full max-w-options flex-col items-center gap-4 px-4 text-center">
-            {showReturningPill && active && (
-              <div className="inline-flex items-center gap-2 rounded-full border border-rule bg-paper px-4 py-1.5 shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
-                <span className="t-chip text-ink">{trajectoryLabel(active)}</span>
-                <span className="t-chip text-slate" aria-hidden="true">·</span>
-                <span className="t-chip text-slate">
-                  {verifiedSignals}/{forecast?.slots ?? 22} Signals
-                </span>
-              </div>
-            )}
 
             <h1 className="max-w-none t-display text-ink">
               <span className="v6-hero-accent">Own the room</span> in the AI era.
