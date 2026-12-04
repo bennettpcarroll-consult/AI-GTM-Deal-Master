@@ -160,7 +160,7 @@ export default function SkillsPage() {
                 {scope === 'book' ? selectCareerStanding(curriculum, state.trajectories).rankTitle : rank.current.title}
               </p>
               <p className="mt-1 t-small text-slate">
-                {scope === 'book' ? selectCareerStanding(curriculum, state.trajectories).nextMilestoneCopy : rank.subtext}
+                {provenCount} / {totalSkills} skills proven
               </p>
             </div>
           </div>
@@ -196,8 +196,19 @@ export default function SkillsPage() {
           const vault = resolvePresidentsClubAsset(standing.wonCount);
           const clubHeadline =
             vault.stage === 'qualified'
-              ? 'Qualified for President’s Club'
-              : `${vault.remaining} more Closed Won to qualify`;
+              ? 'Qualified'
+              : `${vault.remaining} wins to qualify`;
+
+          const uniqueTerritories = Array.from(
+            state.trajectories.reduce((map, traj) => {
+              const key = `${traj.clusterId}__${traj.verticalId}`;
+              const existing = map.get(key);
+              if (!existing || wonIds.has(traj.id)) {
+                map.set(key, traj);
+              }
+              return map;
+            }, new Map<string, (typeof state.trajectories)[number]>()).values()
+          );
 
           return (
             <section
@@ -209,12 +220,12 @@ export default function SkillsPage() {
                 <div className="flex items-center justify-between gap-2">
                   <p className="t-label text-slate">Trophy Cabinet</p>
                   <p className="t-chip font-semibold tabular-nums text-slate">
-                    {standing.wonCount} / {state.trajectories.length} Territories
+                    {standing.wonCount} / {uniqueTerritories.length} won
                   </p>
                 </div>
 
                 <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
-                  {state.trajectories.map((traj) => {
+                  {uniqueTerritories.map((traj) => {
                     const isWon = wonIds.has(traj.id);
                     const wonEntry = won.find((w) => w.pathId === traj.id);
                     const slug: AiVerticalSlug = traj.clusterId.startsWith('compute')
@@ -249,7 +260,7 @@ export default function SkillsPage() {
                           alt={label}
                           className={`award-illustration h-16 w-16 object-contain ${isWon ? '' : 'opacity-60'}`}
                         />
-                        <p className={`t-chip font-semibold ${isWon ? 'text-ink' : 'text-slate'}`}>
+                        <p className={`line-clamp-2 t-chip font-semibold ${isWon ? 'text-ink' : 'text-slate'}`}>
                           {label}
                         </p>
                         {isWon && (
@@ -268,12 +279,9 @@ export default function SkillsPage() {
                 <p className="t-label text-award-vault-gold">President’s Club</p>
                 <div className="grid h-20 w-20 place-items-center overflow-hidden rounded-tile border border-award-vault-gold-soft bg-paper">
                   <span className="t-heading tabular-nums text-award-vault-gold">
-                    {standing.wonCount}/3
+                    {standing.wonCount} / 3
                   </span>
                 </div>
-                <p className="t-heading tabular-nums text-ink">
-                  {standing.wonCount} / 3 Club Wins
-                </p>
                 <SegmentedProgressBar
                   total={3}
                   completed={Math.min(3, standing.wonCount)}
