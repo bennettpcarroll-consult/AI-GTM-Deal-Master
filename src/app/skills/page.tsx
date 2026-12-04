@@ -20,8 +20,9 @@ import { AppShell } from '@/components/app-shell';
 import { CompanyLogo } from '@/components/company-logo';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { selectCareerStanding, selectWonTerritories } from '@/state/masterySelectors';
-import { PresidentsClubVault } from '@/components/ui';
-import { resolvePresidentsClubAsset } from '@/lib/role-archetypes';
+import { DealAwardPlaque, PresidentsClubVault } from '@/components/ui';
+import { resolvePresidentsClubAsset, resolveVerticalAwardAsset } from '@/lib/role-archetypes';
+import type { AiVerticalSlug } from '@/lib/tokens';
 import { Glyph } from '@/components/glyph';
 import { PageHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading } from '@/components/ui';
@@ -211,14 +212,29 @@ export default function SkillsPage() {
                   Your Book of Business starts with Deal #1 — close all 4 pillars on any path to claim its Deal Trophy.
                 </p>
               ) : (
-                <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {won.map((w) => (
-                    <li key={w.pathId} className="rounded-panel border border-profit bg-profit-soft/40 p-3">
-                      <p className="t-chip font-bold text-profit-ink">CLOSED WON</p>
-                      <p className="mt-0.5 t-small font-semibold text-ink">{w.label}</p>
-                      <p className="t-chip text-slate">{w.signalsVerified}/{w.signalsTotal} signals verified</p>
-                    </li>
-                  ))}
+                <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {won.map((w) => {
+                    const slug: AiVerticalSlug = w.pathId.startsWith('compute')
+                      ? 'compute-cloud'
+                      : w.pathId.startsWith('foundation') || w.pathId.startsWith('models')
+                        ? 'foundation-models'
+                        : w.pathId.startsWith('data')
+                          ? 'data-context'
+                          : w.pathId.startsWith('vertical')
+                            ? 'vertical-agents'
+                            : 'agentic-harness';
+                    return (
+                      <li key={w.pathId}>
+                        <DealAwardPlaque
+                          title={w.label}
+                          subtitle="Closed Won"
+                          assetSrc={resolveVerticalAwardAsset(slug, w.signalsVerified, w.signalsTotal)}
+                          status="complete"
+                          progressText={`${w.signalsVerified}/${w.signalsTotal} signals`}
+                        />
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </section>
