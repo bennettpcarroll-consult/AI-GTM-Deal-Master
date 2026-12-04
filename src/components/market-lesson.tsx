@@ -29,7 +29,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = 
         </IconTile>
         <div className="flex flex-col">
           <p className="t-label">{eyebrow}</p>
-          <p className="t-body font-semibold" style={{ color: style.ink }}>
+          <p className="t-body font-medium" style={{ color: style.ink }}>
             {cluster.display_name}
           </p>
         </div>
@@ -50,7 +50,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = 
                   <IconTile tint={style.tint} color={style.ink} size="sm">
                     <Receipt className="h-4 w-4" strokeWidth={2} />
                   </IconTile>
-                  <span className="t-body font-semibold leading-snug">{unit}</span>
+                  <span className="t-body font-medium leading-snug">{unit}</span>
                 </li>
               ))}
             </ul>
@@ -76,7 +76,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = 
                 <IconTile tint={COLOR.paper} color={COLOR.leak.ink} size="sm">
                   <Swords className="h-4 w-4" strokeWidth={2} />
                 </IconTile>
-                <span className="t-body font-semibold leading-snug">{threat}</span>
+                <span className="t-body font-medium leading-snug">{threat}</span>
               </li>
             ))}
           </ul>
@@ -128,9 +128,9 @@ function ValueChain({ curriculum, cluster, body }: { curriculum: Curriculum; clu
                 <IconTile tint={here ? style.tint : COLOR.paper} color={here ? style.ink : COLOR.slate} size="sm">
                   <Glyph name={layer.glyph} className="h-4 w-4" />
                 </IconTile>
-                <span className={`flex-1 t-body ${here ? 'font-bold' : 'font-semibold text-slate'}`}>{layer.display_name}</span>
+                <span className={`flex-1 t-body ${here ? 'font-medium' : 'font-medium text-slate'}`}>{layer.display_name}</span>
                 {here && (
-                  <span className="rounded-full px-3 py-1 t-chip font-bold text-white" style={{ background: style.ink }}>
+                  <span className="rounded-full px-3 py-1 t-chip font-medium text-white" style={{ background: style.ink }}>
                     You sell here
                   </span>
                 )}
@@ -141,7 +141,7 @@ function ValueChain({ curriculum, cluster, body }: { curriculum: Curriculum; clu
         <p className="t-label">Closer to the silicon</p>
       </figure>
       <p className="t-small">
-        <span className="font-semibold text-ink">Who plays here:</span> {cluster.archetypal_vendors.join(', ')}
+        <span className="font-medium text-ink">Who plays here:</span> {cluster.archetypal_vendors.join(', ')}
       </p>
     </>
   );

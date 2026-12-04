@@ -113,7 +113,7 @@ export default function RepsPage() {
               Trust {result.trust}% · {engagement.streak}-day streak
             </p>
             {/* One line on tomorrow, so the set ends on a reason to come back (QA round 5, LU-13). */}
-            <p className="t-small font-semibold text-ink">{tomorrow > 0 ? `${nextDay}: ${tomorrow} ${tomorrow === 1 ? 'miss comes' : 'misses come'} back` : `${nextDay}: day ${engagement.streak + 1}`}</p>
+            <p className="t-small font-medium text-ink">{tomorrow > 0 ? `${nextDay}: ${tomorrow} ${tomorrow === 1 ? 'miss comes' : 'misses come'} back` : `${nextDay}: day ${engagement.streak + 1}`}</p>
           </div>
         </div>
       </FocusScreen>

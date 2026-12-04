@@ -131,7 +131,7 @@ export function ConceptPage() {
           {/* The account is introduced once, on the first pillar. Who is in the room shows on each drill brief, new faces only. */}
           {tier === 1 && arc && (
             <p className="border-t border-hairline pt-5 t-body text-charcoal">
-              <span className="font-semibold text-ink">{arc.account.name}.</span> {arc.account.summary}
+              <span className="font-medium text-ink">{arc.account.name}.</span> {arc.account.summary}
             </p>
           )}
         </div>

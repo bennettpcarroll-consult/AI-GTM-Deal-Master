@@ -119,16 +119,17 @@ export default function StartPage() {
                   <button
                     key={id}
                     type="button"
-                    className="flex min-h-tap items-center gap-4 rounded-panel border border-rule bg-paper p-4 text-left transition-all duration-quick hover:border-rule-strong hover:shadow-lift"
+                    className={`flex min-h-tap items-center gap-4 rounded-panel border bg-paper p-4 text-left transition-all duration-quick ${
+                      pressed ? 'border-ink shadow-sm' : 'border-hairline hover:border-rule-strong'
+                    }`}
                     aria-pressed={pressed}
-                    style={pressed ? { borderColor: style.ink, background: style.tint } : undefined}
                     onClick={() => pickCluster(id)}
                   >
-                    <IconTile tint={style.tint} color={style.ink}>
-                      <Glyph name={item.glyph} className="h-6 w-6" />
-                    </IconTile>
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-tile border border-hairline bg-deep/40 text-slate">
+                      <Glyph name={item.glyph} className="h-4 w-4" strokeWidth={1.5} />
+                    </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="t-heading text-ink">{item.display_name}</span>
+                      <span className="t-heading font-medium text-ink">{item.display_name}</span>
                     </span>
                     {pressed && <Tick pressed={true} accent={style.ink} />}
                   </button>

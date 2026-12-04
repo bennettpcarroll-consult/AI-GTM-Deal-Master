@@ -226,3 +226,23 @@ export function resolvePresidentsClubAsset(closedWonCount: number): {
     remaining: 3
   };
 }
+
+export function resolvePresidentsClubLadder(wonCount: number, totalVerticals = 5) {
+  const target = 3;
+  const clamped = Math.min(wonCount, target);
+  const remaining = Math.max(target - clamped, 0);
+  const isFullMastery = wonCount >= totalVerticals;
+
+  return {
+    wonCount,
+    target,
+    filledSegments: clamped,
+    qualified: wonCount >= target,
+    isFullMastery,
+    statusLine: isFullMastery
+      ? 'Full-Stack AI Deal Master'
+      : remaining === 0
+        ? 'Qualified'
+        : `${remaining} ${remaining === 1 ? 'win' : 'wins'} to qualify`
+  } as const;
+}

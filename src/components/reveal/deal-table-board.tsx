@@ -74,8 +74,8 @@ export function DealTableBoard({
               key={lane.id}
               className={`flex flex-col gap-0.5 rounded-tile border px-3 py-2 transition-colors ${STATUS_STYLE[status]}`}
             >
-              <span className="t-chip font-semibold text-slate">{lane.label}</span>
-              <span className="flex items-center gap-1 t-small font-semibold">
+              <span className="t-chip font-medium text-slate">{lane.label}</span>
+              <span className="flex items-center gap-1 t-small font-medium">
                 {status === 'aligned' && <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
                 {status === 'blocked' && <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
                 <span className="truncate">{owner}</span>

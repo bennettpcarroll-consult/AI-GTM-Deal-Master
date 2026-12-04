@@ -89,12 +89,12 @@ function Presence({
         aria-label={word ? `${label}, ${word}` : label}
         onClick={() => setOpen((value) => !value)}
       >
-        <span className={`grid h-10 w-10 place-items-center rounded-full t-chip font-bold lg:h-presence lg:w-presence ${you ? 'ring-2 ring-slate' : RING[mood]} ${lit ? 'bg-ink text-white' : 'bg-deep text-ink'}`} aria-hidden="true">
+        <span className={`grid h-10 w-10 place-items-center rounded-full t-chip font-medium lg:h-presence lg:w-presence ${you ? 'ring-2 ring-slate' : RING[mood]} ${lit ? 'bg-ink text-white' : 'bg-deep text-ink'}`} aria-hidden="true">
           {you ? 'You' : initials(name)}
         </span>
-        {word && <span className="t-chip font-semibold text-ink">{word}</span>}
+        {word && <span className="t-chip font-medium text-ink">{word}</span>}
         {!you && <span className="hidden w-full sm:block">
-          <span className={`block t-small font-semibold ${lit ? 'text-ink' : 'text-slate'}`}>{name}</span>
+          <span className={`block t-small font-medium ${lit ? 'text-ink' : 'text-slate'}`}>{name}</span>
           {role && role !== name ? <span className="block t-chip text-slate">{role}</span> : null}
         </span>}
         {lit && <span className="floor-pointer" aria-hidden="true" />}

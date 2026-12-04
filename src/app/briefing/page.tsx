@@ -71,7 +71,7 @@ export default function BriefingPage() {
             </button>
             {/* Experienced sellers can skip on any card. The path moves on, and the briefing stays open to play later. */}
             {!briefingDone ? (
-              <button type="button" onClick={skip} className="t-body min-h-tap font-semibold text-slate underline-offset-2 hover:text-ink hover:underline">
+              <button type="button" onClick={skip} className="t-body min-h-tap font-medium text-slate underline-offset-2 hover:text-ink hover:underline">
                 Skip the briefing
               </button>
             ) : (

@@ -182,7 +182,7 @@ export function SellerDossierHero({
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 t-small font-semibold text-ink transition hover:border-rule-strong"
+          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 t-small font-medium text-ink transition hover:border-rule-strong"
         >
           <Share2 className="h-4 w-4 text-slate" aria-hidden="true" />
           Export card
@@ -207,13 +207,13 @@ export function SellerDossierHero({
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <span className="rounded-full bg-ink px-3 py-1 t-chip font-semibold text-white tabular-nums">
+            <span className="rounded-full bg-ink px-3 py-1 t-chip font-medium text-white tabular-nums">
               {counts.certified} Certified
             </span>
-            <span className="rounded-full bg-profit-soft px-3 py-1 t-chip font-semibold text-profit-ink tabular-nums">
+            <span className="rounded-full bg-profit-soft px-3 py-1 t-chip font-medium text-profit-ink tabular-nums">
               {counts.proven} Proven
             </span>
-            <span className="rounded-full bg-deep px-3 py-1 t-chip font-semibold text-charcoal tabular-nums">
+            <span className="rounded-full bg-deep px-3 py-1 t-chip font-medium text-charcoal tabular-nums">
               {counts.practiced} Practiced
             </span>
           </div>
@@ -227,7 +227,7 @@ export function SellerDossierHero({
               >
                 <Dumbbell className="h-4 w-4 shrink-0" style={{ color: accent }} aria-hidden="true" />
                 <span className="min-w-0 flex-1">
-                  <span className="block t-small font-semibold text-ink">Daily reps</span>
+                  <span className="block t-small font-medium text-ink">Daily reps</span>
                   <span className="block t-chip text-slate tabular-nums">
                     {due > 0 ? `${due} to sharpen` : '5 reps · 1 min'}
                   </span>
@@ -238,7 +238,7 @@ export function SellerDossierHero({
               <div className="flex items-center gap-2 rounded-panel border border-hairline bg-deep/60 px-3 py-2 text-slate" aria-disabled="true">
                 <Dumbbell className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 flex-1">
-                  <span className="block t-small font-semibold">Daily reps</span>
+                  <span className="block t-small font-medium">Daily reps</span>
                   <span className="block t-chip">After 1st drill</span>
                 </span>
                 <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -252,7 +252,7 @@ export function SellerDossierHero({
               >
                 <BookOpen className="h-4 w-4 shrink-0 text-profit-ink" aria-hidden="true" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate t-small font-semibold text-ink">{brief.seatName} brief</span>
+                  <span className="block truncate t-small font-medium text-ink">{brief.seatName} brief</span>
                   <span className="block t-chip text-slate tabular-nums">
                     {brief.unlocked}/{brief.total} unlocked
                   </span>

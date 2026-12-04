@@ -39,7 +39,7 @@ export function ConversationHistory({
           return (
             <li key={turn.id} data-turn-id={turn.id} className="flex justify-end">
               <div className="max-w-bubble rounded-panel bg-deep px-4 py-3">
-                <p className="t-chip font-semibold text-slate">You</p>
+                <p className="t-chip font-medium text-slate">You</p>
                 <p className="mt-1 t-small text-charcoal">{turn.content}</p>
               </div>
             </li>
@@ -53,10 +53,10 @@ export function ConversationHistory({
             <RolePortrait assignment={assignmentForRole(turn.speakerRole)} size="sm" />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="t-small font-semibold text-ink">{who.name}</span>
+                <span className="t-small font-medium text-ink">{who.name}</span>
                 {who.role && <span className="t-chip text-slate">{who.role}</span>}
                 {verified && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-profit-soft px-2 py-0.5 t-chip font-semibold text-profit-ink">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-profit-soft px-2 py-0.5 t-chip font-medium text-profit-ink">
                     <Check className="h-3 w-3" aria-hidden="true" />
                     {signalShort(turn.signal!)}
                   </span>
@@ -120,7 +120,7 @@ export function PriorWhisper({
       >
         <span className="flex min-w-0 flex-1 items-center gap-2">
           <History className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
-          <span className="t-chip shrink-0 font-semibold text-ink tabular-nums">
+          <span className="t-chip shrink-0 font-medium text-ink tabular-nums">
             {visible.length} earlier {visible.length === 1 ? 'turn' : 'turns'}
           </span>
           <span className="t-chip hidden text-slate sm:inline" aria-hidden="true">·</span>
@@ -197,7 +197,7 @@ export function StageLine({
         className={`flex justify-end ${reduced ? '' : 'animate-rise'}`}
       >
         <div className="max-w-bubble rounded-panel bg-deep px-4 py-3">
-          <p className="t-chip font-semibold text-slate">You</p>
+          <p className="t-chip font-medium text-slate">You</p>
           <p className="mt-1 t-body text-ink">{turn.content}</p>
         </div>
       </div>
@@ -213,7 +213,7 @@ export function StageLine({
     >
       <blockquote className="t-stage max-w-stage font-normal italic text-ink">“{turn.content}”</blockquote>
       {read}
-      <figcaption className="mt-3 flex items-center gap-2 t-small font-semibold text-ink sm:hidden">
+      <figcaption className="mt-3 flex items-center gap-2 t-small font-medium text-ink sm:hidden">
         <RolePortrait assignment={assignmentForRole(turn.speakerRole)} size="sm" ringClass="ring-1 ring-ink" />
         <span>
           {who.name}
@@ -240,7 +240,7 @@ export function ReadLine({
 }) {
   return (
     <p data-read-for={turnId} data-anchor="read" className={`mt-2 border-l-2 pl-3 t-small italic text-charcoal ${good ? 'border-profit' : 'border-leak'}`}>
-      <span className="not-italic font-semibold text-ink">{verdict}</span>
+      <span className="not-italic font-medium text-ink">{verdict}</span>
       {thought ? ` ${by.split(',')[0]} hears “${thought}”` : ''}
     </p>
   );

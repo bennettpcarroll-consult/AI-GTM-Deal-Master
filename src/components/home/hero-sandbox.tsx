@@ -211,7 +211,7 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
                 }`}
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <p className="t-body font-semibold text-ink">“{move.reply}”</p>
+                  <p className="t-body font-medium text-ink">“{move.reply}”</p>
                   <p className="t-small text-charcoal">{move.hears}</p>
                 </div>
                 {verified ? (
@@ -248,7 +248,7 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
 
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between rounded-tile border border-profit bg-provenPaper px-4 py-3">
-                  <span className="t-small font-semibold text-ink">Decision criteria</span>
+                  <span className="t-small font-medium text-ink">Decision criteria</span>
                   <span className="t-chip text-profit-ink">✓ Verified</span>
                 </div>
 
@@ -260,7 +260,7 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
                       : 'border-hairline bg-paper'
                   }`}
                 >
-                  <span className="t-small font-semibold text-ink">Decision process</span>
+                  <span className="t-small font-medium text-ink">Decision process</span>
                   <span className={`t-chip ${verified ? 'text-profit-ink' : 'text-slate'}`}>
                     {verified ? '✓ Verified' : 'Open'}
                   </span>
