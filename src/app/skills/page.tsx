@@ -188,55 +188,100 @@ export default function SkillsPage() {
           </div>
         </section>
 
-        {/* Closed-Won Trophy Shelf */}
+        {/* Two-Zone Trophy Cabinet + President's Club Pedestal */}
         {(() => {
           const won = selectWonTerritories(curriculum, state.trajectories);
+          const wonIds = new Set(won.map((w) => w.pathId));
           const standing = selectCareerStanding(curriculum, state.trajectories);
           const vault = resolvePresidentsClubAsset(standing.wonCount);
+          const clubHeadline =
+            vault.stage === 'qualified'
+              ? 'Qualified for President’s Club'
+              : `${vault.remaining} more Closed Won to qualify`;
+
           return (
-            <section aria-label="Trophy room" className="space-y-4 rounded-card border border-hairline bg-paper p-5 shadow-sm">
-              <PresidentsClubVault
-                closedWonCount={standing.wonCount}
-                assetSrc={vault.src}
-                stage={vault.stage}
-                remaining={vault.remaining}
-              />
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="t-label text-slate">Trophy Room · {standing.wonCount} / {state.trajectories.length} Territories Claimed</p>
-                  <p className="t-small text-slate">{standing.nextMilestoneCopy}</p>
+            <section
+              aria-label="Trophy cabinet"
+              className="grid grid-cols-1 overflow-hidden rounded-card border border-hairline bg-paper shadow-sm lg:grid-cols-12"
+            >
+              {/* Left Zone: Trophy Cabinet */}
+              <div className="p-6 lg:col-span-8">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="t-label text-slate">Trophy Cabinet</p>
+                  <p className="t-chip font-semibold tabular-nums text-slate">
+                    {standing.wonCount} / {state.trajectories.length} Territories
+                  </p>
                 </div>
-              </div>
-              {won.length === 0 ? (
-                <p className="mt-3 rounded-panel border border-dashed border-rule-strong bg-deep/40 px-4 py-3 t-small text-slate">
-                  Your Book of Business starts with Deal #1 — close all 4 pillars on any path to claim its Deal Trophy.
-                </p>
-              ) : (
-                <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {won.map((w) => {
-                    const slug: AiVerticalSlug = w.pathId.startsWith('compute')
+
+                <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+                  {state.trajectories.map((traj) => {
+                    const isWon = wonIds.has(traj.id);
+                    const wonEntry = won.find((w) => w.pathId === traj.id);
+                    const slug: AiVerticalSlug = traj.clusterId.startsWith('compute')
                       ? 'compute-cloud'
-                      : w.pathId.startsWith('foundation') || w.pathId.startsWith('models')
+                      : traj.clusterId.startsWith('foundation') || traj.clusterId.startsWith('models')
                         ? 'foundation-models'
-                        : w.pathId.startsWith('data')
+                        : traj.clusterId.startsWith('data')
                           ? 'data-context'
-                          : w.pathId.startsWith('vertical')
+                          : traj.clusterId.startsWith('vertical')
                             ? 'vertical-agents'
                             : 'agentic-harness';
+                    const assetSrc = resolveVerticalAwardAsset(
+                      slug,
+                      isWon ? 1 : 0,
+                      1
+                    );
+                    const label =
+                      wonEntry?.label ??
+                      `${curriculum.clusters[traj.clusterId]?.display_name ?? traj.clusterId} × ${curriculum.verticals[traj.verticalId]?.short_name ?? traj.verticalId}`;
+
                     return (
-                      <li key={w.pathId}>
-                        <DealAwardPlaque
-                          title={w.label}
-                          subtitle="Closed Won"
-                          assetSrc={resolveVerticalAwardAsset(slug, w.signalsVerified, w.signalsTotal)}
-                          status="complete"
-                          progressText={`${w.signalsVerified}/${w.signalsTotal} signals`}
+                      <li
+                        key={traj.id}
+                        className={`flex flex-col items-center gap-2 rounded-panel p-3 text-center transition ${
+                          isWon
+                            ? 'bg-award-complete-bg/60'
+                            : 'border border-dashed border-hairline bg-deep/30'
+                        }`}
+                      >
+                        <img
+                          src={assetSrc}
+                          alt={label}
+                          className={`award-illustration h-16 w-16 object-contain ${isWon ? '' : 'opacity-60'}`}
                         />
+                        <p className={`t-chip font-semibold ${isWon ? 'text-ink' : 'text-slate'}`}>
+                          {label}
+                        </p>
+                        {isWon && (
+                          <span className="t-chip font-semibold text-award-complete-ink">
+                            Closed Won
+                          </span>
+                        )}
                       </li>
                     );
                   })}
                 </ul>
-              )}
+              </div>
+
+              {/* Right Zone: President's Club Pedestal */}
+              <div className="vault-parchment-wash flex flex-col items-center justify-center gap-3 border-t border-hairline p-6 text-center lg:col-span-4 lg:border-l lg:border-t-0">
+                <p className="t-label text-award-vault-gold">President’s Club</p>
+                <div className="grid h-20 w-20 place-items-center overflow-hidden rounded-tile border border-award-vault-gold-soft bg-paper">
+                  <span className="t-heading tabular-nums text-award-vault-gold">
+                    {standing.wonCount}/3
+                  </span>
+                </div>
+                <p className="t-heading tabular-nums text-ink">
+                  {standing.wonCount} / 3 Club Wins
+                </p>
+                <SegmentedProgressBar
+                  total={3}
+                  completed={Math.min(3, standing.wonCount)}
+                  variant="green"
+                  className="w-full"
+                />
+                <p className="t-small text-slate">{clubHeadline}</p>
+              </div>
             </section>
           );
         })()}
