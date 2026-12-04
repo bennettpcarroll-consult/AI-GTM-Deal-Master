@@ -346,3 +346,50 @@ export function PresidentsClubVault({
     </div>
   );
 }
+
+export function VendorBadge({
+  src,
+  alt,
+  fallbackInitial,
+}: {
+  src?: string;
+  alt: string;
+  fallbackInitial?: string;
+}) {
+  return (
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-tile border border-hairline bg-deep/40">
+      {src ? (
+        <img src={src} alt={alt} className="h-4 w-4 object-contain" />
+      ) : (
+        <span className="t-chip font-semibold text-slate">
+          {fallbackInitial ?? alt.slice(0, 1).toUpperCase()}
+        </span>
+      )}
+    </div>
+  );
+}
+
+type StatusPillVariant = 'neutral' | 'won' | 'prestige' | 'risk';
+
+const STATUS_PILL_STYLES: Record<StatusPillVariant, string> = {
+  neutral: 'border-hairline bg-deep/50 text-slate',
+  won: 'border-award-complete-border bg-profit-soft text-profit-ink',
+  prestige: 'border-award-vault-gold-soft bg-award-vault-bg text-award-vault-gold',
+  risk: 'border-leak/30 bg-leak-soft text-leak-ink',
+};
+
+export function StatusPill({
+  children,
+  variant = 'neutral',
+}: {
+  children: ReactNode;
+  variant?: StatusPillVariant;
+}) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-medium ${STATUS_PILL_STYLES[variant]}`}
+    >
+      {children}
+    </span>
+  );
+}
