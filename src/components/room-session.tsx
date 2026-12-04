@@ -18,7 +18,7 @@ import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RampSliderBeat, StanceTargetBeat } from './reveal/tactile-beats';
 import { AudioDirector } from '@/lib/audio-director';
-import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
+import { assignRoomArchetypes, assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, type Forecast } from '@/lib/forecast';
@@ -886,7 +886,7 @@ function ReactionCard({
               {heard?.thought && (
                 <span>
                   <span className="font-semibold text-ink">
-                    {firstNameForRole('default', heard.by ?? primaryReply?.speakerRole ?? '')}
+                    {heard.by ?? primaryReply?.speakerRole ?? ''}
                   </span>{' '}
                   hears “{heard.thought}”
                 </span>
@@ -1348,30 +1348,38 @@ function Debrief({
           </div>
 
           {/* Band B: Room Outcome Strip */}
-          {roomSpeakers.length > 0 && (
-            <div className="border-t border-hairline px-6 py-4 lg:px-8">
-              <p className="t-label mb-3">How you left the room</p>
-              <ul className="flex flex-wrap items-center gap-4">
-                {roomSpeakers.map((role) => {
-                  const posture = room.walkedOut && walkoutRole === role ? 'guarded' : postureFor(room, role);
-                  const postureLabel = posture === 'guarded' ? 'Guarded' : posture === 'leaning_in' ? 'Leaning in' : 'Warm';
-                  const postureTone = posture === 'guarded' ? 'text-leak-ink' : posture === 'leaning_in' ? 'text-profit-ink' : 'text-slate';
-                  const portraitPosture = posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture;
-                  return (
-                    <li key={role} className="flex items-center gap-2">
-                      <RolePortrait assignment={assignmentForRole(role)} size="sm" posture={portraitPosture} />
-                      <span className="t-small font-semibold text-ink">
-                        {firstNameForRole('default', role)}
-                      </span>
-                      <span className={`t-chip font-medium ${postureTone}`}>
-                        · {postureLabel}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
+          {roomSpeakers.length > 0 && (() => {
+            const accountSeed = trajectory ? `${trajectory.clusterId}__${trajectory.verticalId}` : 'default';
+            const roomCast = assignRoomArchetypes(
+              roomSpeakers.map((r) => ({ key: r, name: r, role: r })),
+              accountSeed
+            );
+            return (
+              <div className="border-t border-hairline px-6 py-4 lg:px-8">
+                <p className="t-label mb-3">How you left the room</p>
+                <ul className="flex flex-wrap items-center gap-4">
+                  {roomSpeakers.map((role) => {
+                    const posture = room.walkedOut && walkoutRole === role ? 'guarded' : postureFor(room, role);
+                    const postureLabel = posture === 'guarded' ? 'Guarded' : posture === 'leaning_in' ? 'Leaning in' : 'Warm';
+                    const postureTone = posture === 'guarded' ? 'text-leak-ink' : posture === 'leaning_in' ? 'text-profit-ink' : 'text-slate';
+                    const portraitPosture = posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture;
+                    const member = roomCast[role];
+                    return (
+                      <li key={role} className="flex items-center gap-2">
+                        <RolePortrait assignment={member ?? assignmentForRole(role)} size="sm" posture={portraitPosture} />
+                        <span className="t-small font-semibold text-ink">
+                          {member?.firstName ?? firstNameForRole(accountSeed, role)}
+                        </span>
+                        <span className={`t-chip font-medium ${postureTone}`}>
+                          · {postureLabel}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })()}
 
           {/* Band C: Anchored Action Footer */}
           <div className="flex flex-col gap-3 border-t border-hairline bg-deep/50 px-6 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-8">
@@ -1483,7 +1491,7 @@ function Debrief({
                       <span className="mt-0.5 flex flex-col gap-0.5 border-l-2 pl-3" style={{ borderColor: BRAND.profit }}>
                         <span className="t-small text-charcoal">“{row.proof.content}”</span>
                         <span className="t-chip text-slate">
-                          {firstNameForRole('default', row.proof.speakerRole)} · {row.proof.speakerRole}
+                          {firstNameForRole(trajectory ? `${trajectory.clusterId}__${trajectory.verticalId}` : 'default', row.proof.speakerRole)} · {row.proof.speakerRole}
                         </span>
                       </span>
                     )}
