@@ -1,5 +1,5 @@
 import type { Config } from 'tailwindcss';
-import { COLOR, MOTION, RADIUS, SCREENS, SHADOW, SPACE_NAMED, WIDTH, fontSizes } from './src/lib/tokens';
+import { COLOR, MOTION, RADIUS, SCREENS, SHADOW, SPACE_NAMED, WIDTH, awardTokens, fontSizes, verticalAwardTokens } from './src/lib/tokens';
 
 /**
  * The theme is built from src/lib/tokens.ts. Colours, font sizes, radii, shadows and max widths replace
@@ -9,7 +9,31 @@ import { COLOR, MOTION, RADIUS, SCREENS, SHADOW, SPACE_NAMED, WIDTH, fontSizes }
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
-    colors: { transparent: 'transparent', current: 'currentColor', inherit: 'inherit', white: COLOR.paper, ...COLOR },
+    colors: {
+      transparent: 'transparent',
+      current: 'currentColor',
+      inherit: 'inherit',
+      white: COLOR.paper,
+      ...COLOR,
+      award: {
+        'vault-bg': awardTokens.surface.vaultParchment,
+        'vault-edge': awardTokens.surface.vaultParchmentEdge,
+        'vault-gold': awardTokens.accent.vaultGold,
+        'vault-gold-soft': awardTokens.accent.vaultGoldSoft,
+        'complete-bg': awardTokens.surface.plaqueComplete,
+        'complete-border': awardTokens.border.completeEmerald,
+        'complete-ink': awardTokens.accent.completeEmerald,
+        'locked-bg': awardTokens.surface.plaqueLocked,
+        'locked-border': awardTokens.border.inkDashed
+      },
+      vertical: {
+        'compute-cloud': verticalAwardTokens['compute-cloud'].accent,
+        'foundation-models': verticalAwardTokens['foundation-models'].accent,
+        'data-context': verticalAwardTokens['data-context'].accent,
+        'agentic-harness': verticalAwardTokens['agentic-harness'].accent,
+        'vertical-agents': verticalAwardTokens['vertical-agents'].accent
+      }
+    },
     fontSize: fontSizes(),
     borderRadius: { ...RADIUS, DEFAULT: RADIUS.sm },
     boxShadow: { ...SHADOW, DEFAULT: SHADOW.sm },

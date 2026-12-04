@@ -172,3 +172,57 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
 
   return result;
 }
+
+export type VerticalCompletionStage = 'prewin' | 'complete';
+export type TerritorySlotStatus = 'complete' | 'active' | 'locked';
+
+export function resolveVerticalStage(
+  verifiedSignals: number,
+  totalSignals: number
+): VerticalCompletionStage {
+  return totalSignals > 0 && verifiedSignals >= totalSignals ? 'complete' : 'prewin';
+}
+
+export function resolveVerticalAwardPair(vertical: import('./tokens').AiVerticalSlug) {
+  return {
+    prewin: `/awards/vertical-${vertical}-prewin.webp`,
+    complete: `/awards/vertical-${vertical}-complete.webp`
+  } as const;
+}
+
+export function resolveVerticalAwardAsset(
+  vertical: import('./tokens').AiVerticalSlug,
+  verifiedSignals: number,
+  totalSignals: number,
+  isLocked = false
+): string {
+  if (isLocked) return '/awards/award-territory-locked.webp';
+  const stage = resolveVerticalStage(verifiedSignals, totalSignals);
+  return `/awards/vertical-${vertical}-${stage}.webp`;
+}
+
+export function resolvePresidentsClubAsset(closedWonCount: number): {
+  src: string;
+  stage: 'blueprint' | 'progress' | 'qualified';
+  remaining: number;
+} {
+  if (closedWonCount >= 3) {
+    return {
+      src: '/awards/presidents-club-qualified.webp',
+      stage: 'qualified',
+      remaining: 0
+    };
+  }
+  if (closedWonCount >= 1) {
+    return {
+      src: '/awards/presidents-club-stage-progress.webp',
+      stage: 'progress',
+      remaining: 3 - closedWonCount
+    };
+  }
+  return {
+    src: '/awards/presidents-club-stage-0.webp',
+    stage: 'blueprint',
+    remaining: 3
+  };
+}
