@@ -12,19 +12,23 @@ export function SegmentedProgressBar({
 }: {
   total: number;
   completed: number;
-  variant?: 'green' | 'black' | 'white';
+  variant?: 'green' | 'black' | 'white' | 'gold' | 'accent';
   className?: string;
 }) {
   const count = Math.max(1, total);
   const filled = Math.max(0, Math.min(count, completed));
   const fillClass =
-    variant === 'green'
-      ? 'bg-profit'
-      : variant === 'black'
-        ? 'bg-ink'
-        : 'bg-white';
+    variant === 'gold'
+      ? 'bg-award-vault-gold'
+      : variant === 'accent'
+        ? 'bg-scale-ink'
+        : variant === 'green'
+          ? 'bg-profit'
+          : variant === 'black'
+            ? 'bg-ink'
+            : 'bg-white';
   const trackClass =
-    variant === 'white' ? 'bg-white/25' : 'bg-deep';
+    variant === 'white' ? 'bg-white/25' : variant === 'gold' ? 'bg-award-vault-gold-soft/50' : 'bg-deep';
 
   return (
     <div

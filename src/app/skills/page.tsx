@@ -17,15 +17,13 @@ import {
   Zap
 } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { CompanyLogo } from '@/components/company-logo';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { selectCareerStanding, selectWonTerritories } from '@/state/masterySelectors';
-import { DealAwardPlaque, PresidentsClubVault } from '@/components/ui';
+import { Loading, VendorBadge } from '@/components/ui';
 import { resolvePresidentsClubAsset, resolveVerticalAwardAsset } from '@/lib/role-archetypes';
 import type { AiVerticalSlug } from '@/lib/tokens';
 import { Glyph } from '@/components/glyph';
-import { PageHeader, WorkspacePage } from '@/components/layout/workspace-page';
-import { Loading } from '@/components/ui';
+import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { categoryStyle } from '@/lib/brand';
 import { briefFor } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
@@ -106,21 +104,16 @@ export default function SkillsPage() {
   return (
     <AppShell state={state} trajectory={trajectory}>
       <WorkspacePage>
-        <PageHeader
+        <PageShellHeader
           title="Skills"
-          badge={
-            <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-paper px-3 py-1 t-chip font-semibold text-slate">
-              {trajectory?.seatId && <CompanyLogo id={trajectory.seatId} name={pathLabel} />}
-              {pathLabel}
-            </span>
-          }
-          right={
+          context={pathLabel}
+          actions={
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex rounded-full border border-hairline bg-paper p-0.5" role="group" aria-label="Mastery scope">
                 <button
                   type="button"
                   onClick={() => setScope('book')}
-                  className={`rounded-full px-3 py-1 t-chip font-semibold transition ${
+                  className={`rounded-full px-3 py-1 t-chip font-medium transition ${
                     scope === 'book' ? 'bg-ink text-white' : 'text-slate hover:text-ink'
                   }`}
                 >
@@ -129,7 +122,7 @@ export default function SkillsPage() {
                 <button
                   type="button"
                   onClick={() => setScope('active')}
-                  className={`rounded-full px-3 py-1 t-chip font-semibold transition ${
+                  className={`rounded-full px-3 py-1 t-chip font-medium transition ${
                     scope === 'active' ? 'bg-ink text-white' : 'text-slate hover:text-ink'
                   }`}
                 >
@@ -139,7 +132,7 @@ export default function SkillsPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-semibold text-charcoal transition hover:bg-deep"
+                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-medium text-charcoal transition hover:bg-deep"
               >
                 <Share2 className="h-4 w-4 text-slate" aria-hidden="true" />
                 Export card
@@ -285,7 +278,7 @@ export default function SkillsPage() {
                 <SegmentedProgressBar
                   total={3}
                   completed={Math.min(3, standing.wonCount)}
-                  variant="green"
+                  variant="gold"
                   className="w-full"
                 />
                 <p className="t-small text-slate">{clubHeadline}</p>
@@ -302,7 +295,6 @@ export default function SkillsPage() {
           {curriculum.families.map((family) => {
             const done = family.skills.filter((s) => (mastery[s.id] ?? 1) >= 3).length;
             const total = family.skills.length;
-            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
             const nextOpen = family.skills.find((s) => isUnlocked(s) && (mastery[s.id] ?? 1) < 3);
             const firstLocked = family.skills.find((s) => !isUnlocked(s));
             const cue = nextOpen
@@ -322,15 +314,15 @@ export default function SkillsPage() {
               >
                 <span className="flex w-48 shrink-0 items-center gap-3">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-tile border border-hairline bg-deep/50 text-slate">
-                    <Glyph name={family.glyph} className="h-4 w-4" />
+                    <Glyph name={family.glyph} className="h-4 w-4" strokeWidth={1.5} />
                   </span>
-                  <span className="t-small font-semibold text-ink">{family.display_name}</span>
+                  <span className="t-small font-medium text-ink">{family.display_name}</span>
                 </span>
 
                 <SegmentedProgressBar
                   total={total}
                   completed={done}
-                  variant="green"
+                  variant="accent"
                   className="flex-1"
                 />
 
@@ -381,8 +373,8 @@ export default function SkillsPage() {
               className="flex items-center justify-between gap-3 rounded-panel border border-hairline bg-paper px-5 py-4 transition hover:border-rule-strong"
             >
               <span className="flex items-center gap-3">
-                <CompanyLogo id={brief.seat.id} name={brief.seat.name} />
-                <span className="t-small font-semibold text-ink">{brief.seat.name} brief</span>
+                <VendorBadge id={brief.seat.id} alt={brief.seat.name} size="sm" />
+                <span className="t-small font-medium text-ink">{brief.seat.name} brief</span>
               </span>
               <span className="flex items-center gap-2">
                 <span className="rounded-full bg-deep px-3 py-0.5 t-chip font-semibold tabular-nums text-ink">

@@ -4,9 +4,8 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Check, Plus } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { CompanyLogo } from '@/components/company-logo';
-import { PageHeader, WorkspacePage } from '@/components/layout/workspace-page';
-import { Loading } from '@/components/ui';
+import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
+import { Loading, StatusPill, VendorBadge } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { forecastFor } from '@/lib/forecast';
 import { emptyAppState, resetTrajectory, setActiveTrajectory } from '@/lib/store';
@@ -27,12 +26,12 @@ export default function SettingsPage() {
   return (
     <AppShell state={state} trajectory={active}>
       <WorkspacePage>
-        <PageHeader
+        <PageShellHeader
           title="Settings"
-          right={
+          actions={
             <Link
               href="/start"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-ink px-4 py-2 t-small font-semibold text-white transition hover:bg-charcoal"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-ink px-4 py-2 t-small font-medium text-white transition hover:bg-charcoal"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Add path
@@ -62,20 +61,16 @@ export default function SettingsPage() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    {trajectory.seatId && <CompanyLogo id={trajectory.seatId} name={label} />}
+                    <VendorBadge id={trajectory.seatId} alt={label} />
                     <div className="min-w-0">
-                      <p className="truncate t-body font-semibold text-ink" data-allow-truncate>
+                      <p className="truncate t-body font-medium text-ink" data-allow-truncate>
                         {label}
                       </p>
-                      <span
-                        className={`mt-1 inline-block rounded-full px-3 py-0.5 t-chip font-semibold ${
-                          forecast.stage >= 2
-                            ? 'bg-profit-soft text-profit-ink'
-                            : 'bg-deep text-slate'
-                        }`}
-                      >
-                        {forecast.label}
-                      </span>
+                      <div className="mt-1">
+                        <StatusPill variant={forecast.stage >= 2 ? 'won' : 'neutral'}>
+                          {forecast.label}
+                        </StatusPill>
+                      </div>
                     </div>
                   </div>
                   <span
@@ -84,7 +79,7 @@ export default function SettingsPage() {
                     }`}
                     aria-hidden="true"
                   >
-                    {isActive && <Check className="h-3 w-3" strokeWidth={3} />}
+                    {isActive && <Check className="h-3 w-3" strokeWidth={2.5} />}
                   </span>
                 </div>
 
@@ -95,7 +90,7 @@ export default function SettingsPage() {
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-deep">
                     <div
-                      className="h-full rounded-full bg-profit transition-all duration-rise"
+                      className="h-full rounded-full bg-scale-ink transition-all duration-rise"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -108,7 +103,7 @@ export default function SettingsPage() {
               href="/start"
               className="flex flex-col items-center justify-center gap-2 rounded-panel border border-dashed border-rule-strong bg-paper/50 p-5 text-center transition hover:border-ink hover:bg-paper"
             >
-              <span className="t-body font-semibold text-ink">+ Add path</span>
+              <span className="t-body font-medium text-ink">+ Add path</span>
               <span className="t-small text-slate">Start a new AI stack or vertical</span>
             </Link>
           )}

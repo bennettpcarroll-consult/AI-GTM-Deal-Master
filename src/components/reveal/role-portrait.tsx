@@ -1,19 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Building2, Coins, Compass, Cpu, Layers, Radio, Scale, Shield } from 'lucide-react';
-import type { ArchetypeAssignment, RoleArchetype } from '@/lib/role-archetypes';
-
-const EMBLEM: Record<RoleArchetype, typeof Coins> = {
-  finance: Coins,
-  risk: Shield,
-  legal: Scale,
-  tech: Cpu,
-  ops: Layers,
-  innovation: Compass,
-  executive: Building2,
-  gtm: Radio
-};
+import type { ArchetypeAssignment } from '@/lib/role-archetypes';
 
 export function RolePortrait({
   assignment,
@@ -26,7 +14,6 @@ export function RolePortrait({
   posture?: 'open' | 'leaning_in' | 'guarded';
   ringClass?: string;
 }) {
-  const Emblem = EMBLEM[assignment.archetype];
   const sizeClass = size === 'lg' ? 'h-12 w-12' : size === 'md' ? 'h-9 w-9' : 'h-7 w-7';
   const frameClass = size === 'lg' ? 'rounded-t-full rounded-b-tile' : 'rounded-tile';
   const postureClass =
@@ -51,7 +38,7 @@ export function RolePortrait({
       aria-hidden="true"
     >
       {imgError ? (
-        <span className="t-chip font-bold tracking-wide text-ink">{initials}</span>
+        <span className="t-chip font-medium tracking-wide text-ink">{initials}</span>
       ) : (
         <img
           src={src}
@@ -60,11 +47,6 @@ export function RolePortrait({
           loading="eager"
           onError={() => setImgError(true)}
         />
-      )}
-      {size !== 'sm' && (
-        <span className="absolute -bottom-1 -right-1 grid h-4 w-4 place-items-center rounded-full bg-paper text-ink ring-1 ring-hairline">
-          <Emblem className="h-2.5 w-2.5" strokeWidth={2.25} />
-        </span>
       )}
     </span>
   );

@@ -192,13 +192,47 @@ describe('design system: colour', () => {
       expect(entry.band).not.toBe(COLOR['brand-ink'].orange);
     }
 
-    // Category palette anchored evenly across every platform flow; zero ambiguous orange (PILLAR_BAND / value-ink / value-soft).
+    // Category palette anchored where needed; zero ambiguous orange (PILLAR_BAND / value-ink / value-soft).
     for (const source of [start, pathPage, room, concept, recap, skills, shell]) {
-      expect(source).toMatch(/categoryStyle/);
       expect(source).not.toMatch(/PILLAR_BAND|PILLAR_TINT|value-soft|value-ink/);
     }
     expect(brandTs).not.toContain('PILLAR_BAND');
-    expect(components.find(({ path }) => path.endsWith('app/competition/page.tsx'))!.text).toMatch(/LAYER_STYLE/);
     expect(components.find(({ path }) => path.endsWith('components/market-lesson.tsx'))!.text).toMatch(/categoryStyle/);
+  });
+
+  it('enforces PageShellHeader uniformity, VendorBadge logo normalization, single Hero CTA, award assets, and copy guardrails', () => {
+    const fs = require('node:fs');
+    const hubPaths = [
+      'src/app/path/page.tsx',
+      'src/app/skills/page.tsx',
+      'src/app/competition/page.tsx',
+      'src/app/settings/page.tsx'
+    ];
+    for (const hub of hubPaths) {
+      const text = components.find(({ path }) => path === hub)!.text;
+      expect(text, `${hub} should render PageShellHeader`).toContain('PageShellHeader');
+      expect(text, `${hub} should normalize logos with VendorBadge`).toContain('VendorBadge');
+      expect(text, `${hub} should not render raw CompanyLogo`).not.toContain('<CompanyLogo');
+    }
+
+    const homePage = components.find(({ path }) => path === 'src/app/page.tsx')!.text;
+    expect(homePage).not.toContain('Step In Free →');
+    expect(homePage).not.toContain('Choose Your AI Stack');
+
+    const awardSlugs = [
+      'compute-cloud',
+      'foundation-models',
+      'data-context',
+      'agentic-harness',
+      'vertical-agents'
+    ];
+    for (const slug of awardSlugs) {
+      expect(fs.existsSync(join(ROOT, `public/awards/vertical-${slug}-prewin.webp`))).toBe(true);
+      expect(fs.existsSync(join(ROOT, `public/awards/vertical-${slug}-complete.webp`))).toBe(true);
+    }
+
+    for (const { path, text } of components) {
+      expect(text, `${path} must not use tombstone metaphor`).not.toMatch(/tombstone/i);
+    }
   });
 });

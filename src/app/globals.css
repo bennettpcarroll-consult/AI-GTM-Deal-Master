@@ -11,8 +11,8 @@
     @apply bg-paper font-sans text-ink antialiased;
   }
   :focus-visible {
-    outline: 2.5px solid theme('colors.work.ink');
-    outline-offset: 3px;
+    outline: 1.5px solid theme('colors.ink');
+    outline-offset: 2px;
   }
 }
 
@@ -197,9 +197,9 @@
 
   /* Choice rows used for one-question-per-screen steps. */
   .choice {
-    @apply flex min-h-16 w-full items-center gap-4 rounded-panel border-2 border-rule-strong bg-paper px-4 py-3 text-left transition hover:border-slate/60;
+    @apply flex min-h-16 w-full items-center gap-4 rounded-panel border border-hairline bg-paper px-4 py-3 text-left transition hover:border-rule-strong;
   }
-  .choice[aria-pressed='true'] { @apply border-ink bg-deep; }
+  .choice[aria-pressed='true'] { @apply border-ink bg-paper; }
   .choice[data-state='right'] { @apply border-profit bg-profit-soft; }
   .choice[data-state='wrong'] { @apply border-leak bg-leak-soft; }
 

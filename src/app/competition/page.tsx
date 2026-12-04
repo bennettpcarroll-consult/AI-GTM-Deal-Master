@@ -4,11 +4,8 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Check, Copy, Lock, Zap } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { CompanyLogo } from '@/components/company-logo';
-import { Glyph } from '@/components/glyph';
-import { PageHeader, WorkspacePage } from '@/components/layout/workspace-page';
-import { Loading } from '@/components/ui';
-import { LAYER_STYLE } from '@/lib/brand';
+import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
+import { Loading, StatusPill, VendorBadge } from '@/components/ui';
 import { briefSectionOpen, unlockTierOf, type BriefSectionId } from '@/lib/brief';
 import { loadCompetition, pickSeat, rivalsFor, seatById, seatsFor } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
@@ -20,7 +17,7 @@ export default function CompetitionPage() {
   const { state, update } = useAppState();
   const curriculum = loadCurriculum();
   const competition = loadCompetition();
-  const [browse, setBrowse] = useState<ClusterId | null>(null);
+  const [browse] = useState<ClusterId | null>(null);
   const [selectedRivalId, setSelectedRivalId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -29,7 +26,6 @@ export default function CompetitionPage() {
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
   const clusterId = browse ?? trajectory?.clusterId ?? CLUSTER_IDS[0];
   const cluster = curriculum.clusters[clusterId];
-  const style = LAYER_STYLE[cluster.stack_order] ?? LAYER_STYLE[1]!;
   const seats = seatsFor(competition, clusterId);
   const locked = !browse && trajectory?.seatId ? seatById(competition, trajectory.clusterId, trajectory.seatId) : undefined;
   const seat = locked ?? pickSeat(competition, clusterId, state.seats?.[clusterId]);
@@ -57,49 +53,31 @@ export default function CompetitionPage() {
   return (
     <AppShell state={state} trajectory={trajectory}>
       <WorkspacePage>
-        <PageHeader
+        <PageShellHeader
           title="Competition"
-          badge={
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-semibold"
-              style={{ background: style.tint, color: style.ink }}
-            >
-              <Glyph name={cluster.glyph} className="h-3.5 w-3.5" />
-              {cluster.display_name}
-            </span>
-          }
-          right={
-            seat && (
-              <div className="flex items-center gap-2">
-                <span className="t-chip text-slate">Selling for</span>
-                {locked ? (
-                  <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-paper px-3 py-1 t-small font-semibold text-ink">
-                    <CompanyLogo id={seat.id} name={seat.name} />
-                    {seat.name}
-                  </span>
-                ) : (
-                  <div className="flex flex-wrap gap-1.5">
-                    {seats.map((candidate) => (
-                      <button
-                        key={candidate.id}
-                        type="button"
-                        onClick={() => {
-                          setSelectedRivalId(null);
-                          update((current) => setSeat(current, clusterId, candidate.id));
-                        }}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-semibold transition ${
-                          candidate.id === seat.id
-                            ? 'border-ink bg-paper text-ink'
-                            : 'border-hairline bg-paper/60 text-slate hover:bg-paper'
-                        }`}
-                      >
-                        {candidate.name}
-                      </button>
-                    ))}
-                  </div>
-                )}
+          context={seat ? `${cluster.display_name} · ${seat.name}` : cluster.display_name}
+          actions={
+            !locked && seat ? (
+              <div className="flex flex-wrap gap-1.5">
+                {seats.map((candidate) => (
+                  <button
+                    key={candidate.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedRivalId(null);
+                      update((current) => setSeat(current, clusterId, candidate.id));
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-medium transition ${
+                      candidate.id === seat.id
+                        ? 'border-ink bg-paper text-ink'
+                        : 'border-hairline bg-paper/60 text-slate hover:bg-paper'
+                    }`}
+                  >
+                    {candidate.name}
+                  </button>
+                ))}
               </div>
-            )
+            ) : undefined
           }
         />
 
@@ -131,15 +109,10 @@ export default function CompetitionPage() {
                 >
                   <div className="flex w-full items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2">
-                      <CompanyLogo id={rival.id} name={rival.name} />
-                      <p className="truncate t-small font-semibold text-ink">{rival.name}</p>
+                      <VendorBadge id={rival.id} alt={rival.name} size="sm" />
+                      <p className="truncate t-small font-medium text-ink">{rival.name}</p>
                     </div>
-                    {inDeal && (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-leak-soft px-2 py-0.5 t-chip font-semibold text-leak-ink">
-                        <span className="h-1.5 w-1.5 rounded-full bg-leak" aria-hidden="true" />
-                        In deal
-                      </span>
-                    )}
+                    {inDeal && <StatusPill variant="risk">In deal</StatusPill>}
                   </div>
                   <p className="t-chip leading-snug text-slate">
                     {rival.usp}
@@ -162,31 +135,28 @@ export default function CompetitionPage() {
             <div className="border-b border-hairline p-6 lg:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-2 t-small font-semibold text-ink">
-                    <CompanyLogo id={seat.id} name={seat.name} />
+                  <span className="inline-flex items-center gap-2 t-small font-medium text-ink">
+                    <VendorBadge id={seat.id} alt={seat.name} size="sm" />
                     {seat.name}
                   </span>
                   <span className="t-chip text-slate">vs.</span>
-                  <span className="inline-flex items-center gap-2 t-small font-semibold text-ink">
-                    <CompanyLogo id={activeEntry.rival.id} name={activeEntry.rival.name} />
+                  <span className="inline-flex items-center gap-2 t-small font-medium text-ink">
+                    <VendorBadge id={activeEntry.rival.id} alt={activeEntry.rival.name} size="sm" />
                     {activeEntry.rival.name}
                   </span>
                   {activeEntry.rival.id === dealRival && (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-leak-soft px-2 py-0.5 t-chip font-semibold text-leak-ink">
-                      <span className="h-1.5 w-1.5 rounded-full bg-leak" aria-hidden="true" />
-                      In deal
-                    </span>
+                    <StatusPill variant="risk">In deal</StatusPill>
                   )}
                 </div>
 
-                <Link href="/signals" className="t-chip font-semibold text-slate hover:text-ink hover:underline">
+                <Link href="/signals" className="t-chip font-medium text-slate hover:text-ink hover:underline">
                   Field signals →
                 </Link>
               </div>
 
               <div className="mt-5">
                 <p className="t-label text-profit-ink">Own the narrative</p>
-                <p className="mt-1 t-heading text-ink">{seat.narrative}</p>
+                <p className="mt-1 t-heading font-medium text-ink">{seat.narrative}</p>
               </div>
             </div>
 
