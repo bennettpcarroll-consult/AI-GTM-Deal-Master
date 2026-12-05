@@ -6124,12 +6124,12 @@
     "foundation_models__banking_fsi__mistral": {
       "1": {
         "speaker": "Siobhan Kelly, Chief Information Security Officer",
-        "line": "Our tenancy with the US lab renews next year, and every desk uses it daily. Legal says customer data in prompts never leaves Australia. I cannot prove that today.",
-        "catch": "I cannot prove that today.",
+        "line": "Every desk uses ChatGPT Enterprise daily, and that suits me. Legal wants proof that borrower data in prompts stays in Australia. For credit work I cannot show that today.",
+        "catch": "For credit work I cannot show that today.",
         "moves": {
           "elite": "Then that gap is the case. Which workloads put customer data in prompts, and would running those on your own compute close it?",
-          "weak": "Most providers offer data residency options now, so the incumbent can probably fix that at renewal.",
-          "trap": "Then move everything to us before renewal. Shall we scope a full replacement of the assistant now?"
+          "weak": "Most providers offer data residency options now, so OpenAI can probably sort that out at your next renewal.",
+          "trap": "Then move everything to us. Shall we scope a full replacement of ChatGPT Enterprise this quarter?"
         },
         "replies": {
           "elite": "Credit and collections. Both sit with model risk, and our own compute would close it.",
@@ -6149,8 +6149,8 @@
       },
       "2": {
         "speaker": "Rohan Mehta, Head of Digital Banking",
-        "line": "The US lab just offered their newest model at no extra cost inside our current deal. My team loved the demo. Why would we pay a second provider?",
-        "catch": "The US lab just offered their newest model at no extra cost inside our current deal.",
+        "line": "Say OpenAI puts its newest model inside our current deal at no extra cost. My team loved the demo. Why would we pay a second provider?",
+        "catch": "Say OpenAI puts its newest model inside our current deal at no extra cost.",
         "moves": {
           "elite": "Free inside the seat deal, yes. Does it run on your compute, and will model risk sign off each version change it brings?",
           "weak": "Our models score well on public benchmarks, so quality should hold up against their new release.",

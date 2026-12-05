@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { casesFor } from '@/lib/cases';
 
 /**
- * The case on this path, one tap from Path: only this company in this industry (Mistral × Banking shows Harbourline,
+ * The case on this path, one tap from Path: only this company in this industry (Mistral × Banking shows the CBA case,
  * never the federal or defence cases). Nothing shows on a path without a case.
  */
 export function CaseBanner({ seatId, verticalId }: { seatId?: string | null; verticalId?: string | null }) {

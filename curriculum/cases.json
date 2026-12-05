@@ -3,31 +3,49 @@
   "note": "Case files: a company's bespoke deals, each built from cited public facts. Fictional accounts say what they are modelled on; their people are invented.",
   "cases": [
     {
-      "id": "harbourline",
+      "id": "cba",
       "seat": "mistral",
       "cluster": "foundation_models",
       "vertical": "banking_fsi",
       "region": "ANZ",
       "label": "Bank",
-      "title": "Harbourline",
-      "subtitle": "Tier-1 Australian bank",
+      "title": "Commonwealth Bank",
+      "subtitle": "Credit memo AI on the bank's own compute",
       "status": "live",
-      "modelled_on": "Modelled on Commonwealth Bank of Australia from public facts only. Harbourline and its people are fictional.",
-      "situation": "A US lab's assistant is on every desk. The bank's own AI compute is coming online. Credit memos are stuck in pilot, and model risk must re-approve every model version change.",
-      "play": "Don't fight for seats. Win the credit memo workload that can't leave the bank, on the bank's own compute, with model risk's veto built into the proof.",
+      "modelled_on": "Built on Commonwealth Bank's public AI posture. The people, internal numbers and dialogue are simulated.",
+      "situation": "ChatGPT Enterprise is on 50,000 desks, the bank invests in Anthropic, and its own AI compute is coming online. In this simulation, credit memos stay in pilot because model risk re-approves every model change.",
+      "play": "Don't fight four incumbents for seats. Win the credit memo workload that must run on the bank's own cluster, with versions model risk can pin and a tested CPS 230 exit.",
       "moves": [
-        "Qualify the wedge: 6,000 credit memos a month, nine lost loans a quarter",
-        "Reframe before price: free seats don't clear a version-change veto",
+        "Qualify the wedge: why a fourth model vendor, and which work can't leave the bank",
+        "Reframe before price: free seats from the incumbent don't clear a version-change veto",
         "Prove it on 400 past memos, then ramp from 40% of volume",
         "Close multi-year with a tested exit inside the CPS 230 plan"
       ],
       "facts": [
         {
-          "text": "CBA rolled out ChatGPT Enterprise to nearly 50,000 staff, then planned agents for service, fraud and scams.",
+          "text": "CBA signed a multi-year strategic partnership with OpenAI.",
+          "date": "2025-08-13",
+          "source": {
+            "name": "CommBank",
+            "url": "https://www.commbank.com.au/articles/newsroom/2025/08/tech-ai-partnership.html"
+          },
+          "checked": "2026-12-05"
+        },
+        {
+          "text": "CBA rolled out ChatGPT Enterprise to more than 50,000 employees.",
           "date": "2025-12-09",
           "source": {
             "name": "OpenAI",
             "url": "https://openai.com/index/commonwealth-bank-of-australia"
+          },
+          "checked": "2026-12-05"
+        },
+        {
+          "text": "CBA expanded its partnership with Anthropic and invested in the company.",
+          "date": "2025-03-14",
+          "source": {
+            "name": "CommBank",
+            "url": "https://commbank.com.au/articles/newsroom/2025/03/anthropic.html"
           },
           "checked": "2026-12-05"
         },
@@ -41,15 +59,6 @@
           "checked": "2026-12-05"
         },
         {
-          "text": "APRA's CPS 230 operational risk standard took effect, covering material service providers.",
-          "date": "2025-07-01",
-          "source": {
-            "name": "APRA",
-            "url": "https://www.apra.gov.au/news-and-publications/apra-finalises-new-prudential-standard-operational-risk"
-          },
-          "checked": "2026-12-05"
-        },
-        {
           "text": "HSBC signed a multi-year deal for Mistral models, including self-hosted models on its own systems.",
           "date": "2025-12-01",
           "source": {
@@ -59,7 +68,12 @@
           "checked": "2026-12-05"
         }
       ],
-      "tag": "CBA case"
+      "tag": "CBA case",
+      "narrative": "Sell resilience the bank controls: weights on its own cluster, no forced re-validation when a provider retires a model, and a tested CPS 230 exit.",
+      "counters": {
+        "openai": "OpenAI owns the desks, so don't fight for seats. Win the credit work that must run on the bank's own cluster, on versions model risk can pin.",
+        "anthropic": "The bank invests in Anthropic, so never knock it. Position on what runs inside the bank: pinned weights on its own compute, priced per GPU."
+      }
     },
     {
       "id": "federal",

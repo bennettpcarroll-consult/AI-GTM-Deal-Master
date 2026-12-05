@@ -49,7 +49,7 @@ export default function StartPage() {
   // Industries where the company's own deal is written (lines and traps theirs), else the layer's shared deal.
   const ownDeal = (id: VerticalId) =>
     Boolean(clusterId && seatId && (curriculum.seatDeals[`${clusterId}__${id}__${seatId}`] || curriculum.arcs[`${clusterId}__${id}__${seatId}`]));
-  // "Tailored" means a bespoke case built for this company in this industry (Harbourline), never a reworded shared deal
+  // "Tailored" means a bespoke case built for this company in this industry (the CBA case), never a reworded shared deal
   // (Benney, 2026-12-06: Insurance is not tailored).
   const tailored = (id: VerticalId) => casesFor(seatId, id).length > 0;
   const upcoming = upcomingTracks(seatId);

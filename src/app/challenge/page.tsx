@@ -26,7 +26,7 @@ export default function ChallengePage() {
   if (!state || !challenge) return <Loading />;
   const curriculum = loadCurriculum();
   const seat = playerById(loadCompetition(), challenge.clusterId, challenge.seatId);
-  // A company's own case names its account (Harbourline), so the link says exactly which deal it opens.
+  // A company's own case names its account (Commonwealth Bank), so the link says exactly which deal it opens.
   const account = dealAccount(curriculum, challenge.clusterId, challenge.verticalId, challenge.seatId);
   const deal = [seat?.name, account.name ?? curriculum.verticals[challenge.verticalId].display_name].filter(Boolean).join(' · ');
   const accept = () => {

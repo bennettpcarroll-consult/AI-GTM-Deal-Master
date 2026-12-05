@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { casesFor, loadCases, staleCaseFacts, upcomingTracks } from '../../src/lib/cases';
 import { loadCompetition, seatById } from '../../src/lib/competition';
 import { arcFor, loadCurriculum } from '../../src/lib/curriculum/load';
+import { loadFieldSignals } from '../../src/lib/field-signals';
 
 const curriculum = loadCurriculum();
 const competition = loadCompetition();
@@ -21,15 +22,25 @@ describe('case files: bespoke deals up front, every claim cited (Benney, 2026-12
   });
 
   it('shows a path only its own company × industry cases, and other tracks only as a track to add (Benney, 2026-12-06)', () => {
-    expect(casesFor('mistral', 'banking_fsi').map((item) => item.id)).toEqual(['harbourline']);
+    expect(casesFor('mistral', 'banking_fsi').map((item) => item.id)).toEqual(['cba']);
     expect(casesFor('mistral', 'insurance')).toEqual([]);
     expect(casesFor('openai', 'banking_fsi')).toEqual([]);
     expect(upcomingTracks('mistral')).toEqual([{ track: 'Public Sector', cases: cases.filter((item) => item.track === 'Public Sector') }]);
     for (const item of cases) expect(Boolean(item.vertical) !== Boolean(item.track), `${item.id}: vertical or track, not both`).toBe(true);
   });
 
+  it('pins only real field signals as a scene’s peer proof, and counters only rivals the company meets', () => {
+    const ids = new Set(loadFieldSignals().signals.map((signal) => signal.id));
+    for (const arc of Object.values(curriculum.arcs))
+      for (const pillar of arc.pillars) for (const scene of [...pillar.drills, pillar.capstone]) if (scene.proof) expect(ids.has(scene.proof), `${arc.id}: ${scene.proof}`).toBe(true);
+    for (const item of cases) {
+      const seat = seatById(competition, item.cluster, item.seat)!;
+      for (const rival of Object.keys(item.counters ?? {})) expect(Object.keys(seat.counters ?? {}), `${item.id}: ${rival}`).toContain(rival);
+    }
+  });
+
   it('says what a case is modelled on and that its people are not real', () => {
-    for (const item of cases) expect(item.modelled_on, item.id).toMatch(/fictional|No real/);
+    for (const item of cases) expect(item.modelled_on, item.id).toMatch(/simulated|fictional|No real/);
   });
 
   it('keeps facts short, dated, sourced over https and recently checked', () => {

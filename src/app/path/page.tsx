@@ -78,7 +78,7 @@ export default function PathPage() {
   }
 
   const allNodes = pathFor(curriculum, state, trajectory);
-  // The account this path plays: a company's own arc (Harbourline for Mistral) names its account and veto.
+  // The account this path plays: a company's own arc (Commonwealth Bank for Mistral) names its account and veto.
   const account = dealAccount(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined);
   const scenario = account.scenario;
   const ownArc = account.name ? arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined) : null;
@@ -242,6 +242,7 @@ export default function PathPage() {
                 <p className="t-label text-slate">Account</p>
                 <p className="mt-1 t-small font-medium text-ink">{account.name ? `${account.name} · ${vertical.short_name}` : vertical.display_name}</p>
                 {account.summary && <p className="mt-1 t-chip text-slate">{account.summary}</p>}
+                {account.disclosure && <p className="mt-1 t-chip italic text-slate">{account.disclosure}</p>}
                 <p className="mt-1 flex items-center gap-1.5 t-chip text-slate">
                   <span className="h-1.5 w-1.5 rounded-full bg-scale-ink" aria-hidden="true" />
                   {cluster.display_name}

@@ -52,10 +52,10 @@ describe('authored arc content', () => {
       for (const other of Object.keys(curriculum.plays.seats).filter((seat) => seat !== arc.seat)) expect(arcFor(curriculum, arc.cluster, arc.vertical, other)?.id).not.toBe(arc.id);
       expect(allPaths(curriculum).some((path) => path.clusterId === arc.cluster && path.verticalId === arc.vertical && path.seatId === arc.seat)).toBe(true);
     }
-    expect(curriculum.arcs.foundation_models__banking_fsi__mistral?.account.name).toBe('Harbourline');
+    expect(curriculum.arcs.foundation_models__banking_fsi__mistral?.account.name).toBe('Commonwealth Bank');
   });
 
-  it('shows each Harbourline buyer with the name the other buyers use for them', () => {
+  it('shows each CBA-case buyer with the name the other buyers use for them', () => {
     const arc = curriculum.arcs.foundation_models__banking_fsi__mistral!;
     for (const pillar of arc.pillars) {
       const seats = pillar.cast.map((member) => ({ key: `${member.name}, ${member.role}`, name: member.name, role: member.role }));
