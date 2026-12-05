@@ -54,6 +54,7 @@ export default function BriefingPage() {
     return (
       <FocusScreen
         layout="board"
+        pinFooter
         top={
           <StepBar
             exitHref={card === 0 ? '/path' : undefined}
@@ -81,7 +82,7 @@ export default function BriefingPage() {
         }
       >
         <div key={card} className="mx-auto flex w-full max-w-options flex-1 animate-rise flex-col py-6">
-          <div className="rounded-card bg-paper lg:my-auto lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
+          <div className="rounded-card bg-paper lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
             <MarketLessonCard
               curriculum={curriculum}
               cluster={cluster}

@@ -41,7 +41,8 @@ describe('deal room conversation workspace (U1–U9 Iteration 2)', () => {
     expect(room).not.toContain('<RecordRail');
     expect(strip).toContain('aria-label="At the table"');
     expect(strip).toContain('opacity-55');
-    expect(strip).toContain('floor-pointer');
+    // The lit seat is marked by its own ink border (PR 182 dropped the floor pointer; audit 2026-12-05 dropped the second ring).
+    expect(strip).toContain('data-seat-active');
     expect(strip).not.toContain('truncate');
     expect(sheet).toContain('aria-label="Deal sheet"');
     expect(sheet).toContain('aria-label="Signals to win"');

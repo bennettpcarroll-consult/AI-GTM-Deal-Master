@@ -62,7 +62,7 @@ export function SeatStrip({ curriculum, state, trajectory, update }: { curriculu
           <ChevronRight className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
         </span>
       </div>
-      <span className="truncate t-chip text-slate" data-allow-truncate>{brief.seat.value}</span>
+      <span className="line-clamp-2 t-chip text-slate">{brief.seat.value}</span>
       <span className="h-1 w-full overflow-hidden rounded-full bg-deep" aria-hidden="true">
         <span className="block h-full rounded-full bg-scale-ink transition-all duration-rise" style={{ width: `${pct}%` }} />
       </span>

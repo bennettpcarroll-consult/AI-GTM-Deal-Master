@@ -79,7 +79,7 @@ export function RampSliderBeat({
         <button
           type="button"
           onClick={handleCommit}
-          className="inline-flex min-h-tap items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal"
+          className="btn-lit sm:w-auto sm:px-10"
         >
           Propose terms <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>

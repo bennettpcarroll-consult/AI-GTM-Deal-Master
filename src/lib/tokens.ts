@@ -164,6 +164,8 @@ export const RADIUS = {
   none: '0',
   xs: '4px',
   sm: '8px',
+  /** Editable fields (text, search). Never a pill: a pill reads as a button or chip (audit 2026-12-05). */
+  field: '8px',
   tile: '12px',
   panel: '16px',
   bubble: '20px',

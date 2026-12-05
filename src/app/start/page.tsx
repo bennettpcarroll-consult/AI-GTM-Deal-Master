@@ -1,13 +1,12 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { CompanyLogo } from '@/components/company-logo';
-import { Glyph, IconTile } from '@/components/glyph';
+import { Glyph } from '@/components/glyph';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
-import { categoryStyle } from '@/lib/brand';
 import { loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
 import { loadCurriculum, scenarioFor, sharedDealName } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
@@ -48,7 +47,6 @@ export default function StartPage() {
   const rival = clusterId ? playerById(competition, clusterId, rivalId) : undefined;
   // Industries where the company's own deal is written: objections, lines and traps all theirs.
   const tailored = (id: VerticalId) => Boolean(clusterId && seatId && curriculum.seatDeals[`${clusterId}__${id}__${seatId}`]);
-  const cluster = clusterId ? curriculum.clusters[clusterId] : null;
   // One tap on steps 1 and 2: the pick shows its tick for a beat, then the next step slides in. No Continue button.
   const pickCluster = (id: ClusterId) => {
     if (id !== clusterId) setSeatId(null);
@@ -72,20 +70,23 @@ export default function StartPage() {
   return (
     <FocusScreen
       layout="board"
+      pinFooter
       top={
         <StepBar
           exitHref={isCluster ? (state.trajectories.length > 0 ? '/path' : '/') : undefined}
           onBack={isCluster ? undefined : () => setStep(STEPS[index - 1]!)}
           center={
-            <div className="mx-auto w-full max-w-progress">
-              <SegmentedProgressBar completed={index + 1} total={3} variant="green" />
+            // flow-progress holds a real width in the bar's auto-sized centre column; a bare w-full collapsed to 0px
+            // there, so the desktop setup showed no progress at all (audit 2026-12-05).
+            <div className="flow-progress">
+              <SegmentedProgressBar completed={index + 1} total={STEPS.length} variant="green" className="flex-1" />
             </div>
           }
         />
       }
       footer={
         step !== 'vertical' ? undefined : (
-          <div className="sm:flex sm:justify-end">
+          <div className="mx-auto w-full max-w-stage sm:flex sm:justify-end">
             <button type="button" className="btn-lit sm:w-auto sm:px-10" disabled={!verticalId} onClick={finish}>
               Start my path <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -113,25 +114,22 @@ export default function StartPage() {
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="AI categories">
               {CLUSTER_IDS.map((id) => {
                 const item = curriculum.clusters[id];
-                const style = categoryStyle(item.stack_order);
                 const pressed = clusterId === id;
                 return (
                   <button
                     key={id}
                     type="button"
-                    className={`flex min-h-tap items-center gap-4 rounded-panel border bg-paper p-4 text-left transition-all duration-quick ${
-                      pressed ? 'border-ink shadow-sm' : 'border-hairline hover:border-rule-strong'
-                    }`}
+                    className="choice"
                     aria-pressed={pressed}
                     onClick={() => pickCluster(id)}
                   >
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-tile border border-hairline bg-deep/40 text-slate">
-                      <Glyph name={item.glyph} className="h-4 w-4" strokeWidth={1.5} />
-                    </span>
+                    <ChoiceTile>
+                      <Glyph name={item.glyph} className="h-6 w-6" strokeWidth={1.5} />
+                    </ChoiceTile>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="t-heading font-medium text-ink">{item.display_name}</span>
+                      <span className="t-heading text-ink">{item.display_name}</span>
                     </span>
-                    {pressed && <Tick pressed={true} accent={style.ink} />}
+                    {pressed && <Tick pressed />}
                   </button>
                 );
               })}
@@ -145,11 +143,13 @@ export default function StartPage() {
                   <button
                     key={player.id}
                     type="button"
-                    className="flex min-h-tap items-center gap-4 rounded-panel border border-rule bg-paper p-4 text-left transition-all duration-quick hover:border-rule-strong hover:shadow-lift"
+                    className="choice"
                     aria-pressed={pressed}
                     onClick={() => pickSeat(player.id)}
                   >
-                    <CompanyLogo id={player.id} name={player.name} />
+                    <ChoiceTile>
+                      <CompanyLogo id={player.id} name={player.name} size="tile" />
+                    </ChoiceTile>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="t-heading text-ink">{player.name}</span>
                       <span className="t-small text-slate">{player.tagline}</span>
@@ -159,7 +159,7 @@ export default function StartPage() {
                         </span>
                       )}
                     </span>
-                    {pressed && <Tick pressed={true} />}
+                    {pressed && <Tick pressed />}
                   </button>
                 );
               })}
@@ -168,7 +168,6 @@ export default function StartPage() {
             <div className="choice-board mt-6" role="group" aria-label="Industries" data-count={seatVerticals(seat).length}>
               {seatVerticals(seat).map((id) => {
                 const item = curriculum.verticals[id];
-                const style = categoryStyle(cluster?.stack_order);
                 const pressed = verticalId === id;
                 return (
                   <button
@@ -176,18 +175,17 @@ export default function StartPage() {
                     type="button"
                     className="choice"
                     aria-pressed={pressed}
-                    style={pressed ? { borderColor: style.ink, background: style.tint } : undefined}
                     onClick={() => setVerticalId(id)}
                   >
                     <span className="flex w-full items-start justify-between gap-3">
-                      <IconTile tint={style.tint} color={style.ink}>
-                        <Glyph name={item.glyph} className="h-6 w-6" />
-                      </IconTile>
+                      <ChoiceTile>
+                        <Glyph name={item.glyph} className="h-6 w-6" strokeWidth={1.5} />
+                      </ChoiceTile>
                       <span className="flex items-center gap-2">
                         {tailored(id) && (
                           <span className="t-chip rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>
                         )}
-                        <Tick pressed={pressed} accent={style.ink} />
+                        <Tick pressed={pressed} />
                       </span>
                     </span>
                     <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
@@ -212,14 +210,26 @@ const TITLES: Record<Step, string> = {
   vertical: 'Who are you selling into?'
 };
 
-function Tick({ pressed, accent }: { pressed: boolean; accent?: string }) {
+/**
+ * One selection grammar on every pick in setup (audit 2026-12-05): ink border and an ink tick on paper. Ink marks
+ * selection everywhere in the app; pillar and category colours are identity only.
+ */
+function Tick({ pressed }: { pressed: boolean }) {
   return (
     <span
       className={`choice-tick grid h-6 w-6 shrink-0 place-items-center rounded-full ${pressed ? 'bg-ink text-white' : 'border-2 border-rule-strong'}`}
-      style={pressed && accent ? { background: accent } : undefined}
       aria-hidden="true"
     >
       {pressed && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
+    </span>
+  );
+}
+
+/** One 48px tile for every symbol in setup: category glyphs, company marks and industry glyphs alike. */
+function ChoiceTile({ children }: { children: ReactNode }) {
+  return (
+    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-tile border border-hairline bg-deep text-ink" aria-hidden="true">
+      {children}
     </span>
   );
 }

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
-import { Award, ChevronLeft, Circle, CircleCheck, CircleDot, X } from 'lucide-react';
+import { Award, Blocks, ChevronLeft, Circle, CircleCheck, CircleDot, X } from 'lucide-react';
 import type { Mastery } from '@/lib/skills';
 import { logoFor, publicAsset, tileMark } from '@/lib/logos';
 
@@ -158,12 +158,15 @@ export function FocusScreen({
   top,
   children,
   footer,
-  layout = 'column'
+  layout = 'column',
+  pinFooter = false
 }: {
   top: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
   layout?: FrameLayout;
+  /** Keep the action rail at the foot of the frame on desktop too, so it never moves between steps of uneven height. */
+  pinFooter?: boolean;
 }) {
   const adopted = layout !== 'column';
   return (
@@ -178,7 +181,7 @@ export function FocusScreen({
         }
       >
         {top}
-        <div className={`flex flex-1 flex-col ${footer ? (adopted ? 'pb-6 lg:flex-none lg:pb-2' : 'pb-6') : ''}`} {...(adopted ? {} : { 'data-measure': '' })}>
+        <div className={`flex flex-1 flex-col ${footer ? (adopted ? (pinFooter ? 'pb-6 lg:pb-2' : 'pb-6 lg:flex-none lg:pb-2') : 'pb-6') : ''}`} {...(adopted ? {} : { 'data-measure': '' })}>
           {children}
         </div>
         {footer && (
@@ -352,14 +355,12 @@ export function VendorBadge({
   id,
   src,
   alt,
-  size = 'md',
-  fallbackInitial,
+  size = 'md'
 }: {
   id?: string;
   src?: string;
   alt: string;
   size?: 'sm' | 'md';
-  fallbackInitial?: string;
 }) {
   const [failed, setFailed] = useState(false);
   const resolvedSrc = src ?? (() => {
@@ -381,9 +382,9 @@ export function VendorBadge({
           onError={() => setFailed(true)}
         />
       ) : (
-        <span className="t-chip font-medium text-slate">
-          {fallbackInitial ?? alt.slice(0, 1).toUpperCase()}
-        </span>
+        // A rival with no mark is the status quo the team already runs (built-in search, home-built, open weights):
+        // one neutral glyph, never a letter monogram (audit 2026-12-05).
+        <Blocks className={`${imgClass} text-slate`} strokeWidth={1.5} aria-hidden="true" />
       )}
     </span>
   );

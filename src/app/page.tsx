@@ -9,7 +9,7 @@ import { useAppState } from '@/lib/use-app-state';
 import { HeroSandbox } from '@/components/home/hero-sandbox';
 import { Glyph, IconTile } from '@/components/glyph';
 import { RolePortrait } from '@/components/reveal/role-portrait';
-import { Mark } from '@/components/logo';
+import { BrandMark } from '@/components/logo';
 import { CAST_BY_ID } from '@/data/cast/cast-registry';
 import { categoryStyle } from '@/lib/brand';
 import { loadCurriculum } from '@/lib/curriculum/load';
@@ -190,9 +190,8 @@ export default function FrontDoor() {
       {/* Sticky Light-Mode Header */}
       <header className="sticky top-0 z-30 border-b border-hairline bg-paper">
         <div className="mx-auto flex h-14 w-full max-w-architect items-center justify-between gap-4 px-4 sm:px-8">
-          <Link href="/" className="inline-flex items-center gap-2 text-ink">
-            <Mark className="h-8 w-8" />
-            <span className="t-brand text-ink">DealMaster</span>
+          <Link href="/" aria-label="Deal Master home">
+            <BrandMark />
           </Link>
         </div>
       </header>
@@ -233,9 +232,10 @@ export default function FrontDoor() {
             subtitle="Build real committee instincts, clear procurement vetoes, and earn verifiable proof."
           />
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {/* Each card is two rows of one shared subgrid, so the previews match in height and every heading sits on one line (audit 2026-12-05). */}
+          <div className="grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-3">
             {/* Card 1: Interactive Stance-Shift Telemetry */}
-            <article className="flex flex-col justify-between gap-6 rounded-card border border-hairline bg-paper p-6 shadow-sm">
+            <article className="row-span-2 grid grid-rows-subgrid gap-6 rounded-card border border-hairline bg-paper p-6 shadow-sm">
               <div className="rounded-panel border border-hairline bg-coolPaper p-4">
                 <div className="grid grid-cols-3 gap-2" role="group" aria-label="Interactive buyer stance selector">
                   {STANCE_DEMO.map((item, idx) => {
@@ -284,7 +284,7 @@ export default function FrontDoor() {
             </article>
 
             {/* Card 2: Enterprise Compliance & Production Risk Monitor */}
-            <article className="flex flex-col justify-between gap-6 rounded-card border border-hairline bg-paper p-6 shadow-sm">
+            <article className="row-span-2 grid grid-rows-subgrid gap-6 rounded-card border border-hairline bg-paper p-6 shadow-sm">
               <div className="flex flex-col gap-2 rounded-panel border border-hairline bg-coolPaper p-4">
                 <div className="mb-1 flex items-center justify-between">
                   <span className="font-mono t-label text-slate">ARCHITECTURE GATE</span>
@@ -322,7 +322,7 @@ export default function FrontDoor() {
             </article>
 
             {/* Card 3: Light-Mode Closed-Won Ledger Card */}
-            <article className="flex flex-col justify-between gap-6 rounded-card border border-hairline bg-paper p-6 shadow-sm">
+            <article className="row-span-2 grid grid-rows-subgrid gap-6 rounded-card border border-hairline bg-paper p-6 shadow-sm">
               <div className="rounded-panel border border-profit/40 bg-provenPaper p-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono t-label text-profit-ink">CLOSED-WON LEDGER</span>
@@ -378,8 +378,8 @@ export default function FrontDoor() {
                     <IconTile tint={style.tint} color={style.ink}>
                       <Glyph name={item.glyph} className="h-6 w-6" />
                     </IconTile>
-                    <span className="w-full truncate t-item text-ink">
-                      {id === 'compute_infra' ? 'Compute & Cloud' : item.display_name}
+                    <span className="w-full t-item text-ink">
+                      {item.display_name}
                     </span>
                   </Link>
                 );

@@ -32,3 +32,16 @@ export function Mark({ className = 'h-8 w-8' }: { className?: string }) {
     </svg>
   );
 }
+
+/** The product name, written one way everywhere (audit 2026-12-05: the landing said "DealMaster", the app "Deal Master"). */
+export const BRAND_NAME = 'Deal Master';
+
+/** Mark plus name: the one lockup for every header that shows the brand. */
+export function BrandMark({ className = '' }: { className?: string }) {
+  return (
+    <span className={`inline-flex items-center gap-2 text-ink ${className}`}>
+      <Mark className="h-8 w-8" />
+      <span className="t-brand">{BRAND_NAME}</span>
+    </span>
+  );
+}

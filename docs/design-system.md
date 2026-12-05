@@ -64,7 +64,7 @@ Rhythm: 4 to 8 inside a component, 12 to 16 between related items, 24 to 32 betw
 
 ## 4. Radius
 
-`xs` 4 (a bubble's tail corner) · `sm` 8 (small keys and tiles) · `tile` 12 (40px icon tiles, menu rows) · `panel` 16 (rows, headers, panels, sheets) · `bubble` 20 (chat bubbles, large tiles) · `card` 28 (the one floating card) · `full` (nodes, pills, buttons).
+`xs` 4 (a bubble's tail corner) · `sm` 8 (small keys and tiles) · `field` 8 (text and search inputs: never a pill, so a field never reads as a button) · `tile` 12 (40px icon tiles, menu rows) · `panel` 16 (rows, headers, panels, sheets) · `bubble` 20 (chat bubbles, large tiles) · `card` 28 (the one floating card) · `full` (nodes, pills, buttons).
 
 ## 5. Colour: one job each
 

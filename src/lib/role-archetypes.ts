@@ -173,6 +173,33 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
   return result;
 }
 
+/** A seat at the table, as the room's table strip draws it. */
+export type CastSeat = { key: string; name: string; role: string };
+
+/** True when a transcript speaker ("Eleni, Head of …" or a bare role) sits in this seat. */
+export function seatMatchesSpeaker(seat: CastSeat, speaker?: string | null): boolean {
+  if (!speaker) return false;
+  return (
+    seat.key === speaker ||
+    speaker === seat.role ||
+    Boolean(seat.role && speaker.endsWith(`, ${seat.role}`)) ||
+    Boolean(seat.name && speaker.startsWith(`${seat.name},`))
+  );
+}
+
+/**
+ * One cast per room (audit 2026-12-05, P0: the debrief named Henrik and Noor for buyers the room drew as Eleni
+ * and Tariq). Every surface that names or draws a buyer (table strip, debrief, buyer proof) looks the speaker up
+ * here, over the same seats and seed, so a person keeps one face and one name from setup to debrief.
+ */
+export function castLookup(seats: CastSeat[], accountSeed: string) {
+  const assigned = assignRoomArchetypes(seats, accountSeed);
+  return (speaker?: string | null): (ArchetypeAssignment & { firstName: string }) | undefined => {
+    const seat = seats.find((candidate) => seatMatchesSpeaker(candidate, speaker));
+    return seat ? assigned[seat.key] : undefined;
+  };
+}
+
 export type VerticalCompletionStage = 'prewin' | 'complete';
 export type TerritorySlotStatus = 'complete' | 'active' | 'locked';
 

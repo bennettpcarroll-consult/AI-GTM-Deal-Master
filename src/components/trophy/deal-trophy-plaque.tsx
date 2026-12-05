@@ -117,7 +117,7 @@ export function DealTrophyPlaque({
               <button
                 type="button"
                 onClick={exportTrophyCard}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 py-2 t-small font-medium text-white transition hover:bg-charcoal"
+                className="btn-quiet btn-small"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Export Trophy Card
@@ -193,7 +193,7 @@ export function DealTrophyPlaque({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-5 py-2 t-small font-medium text-white transition hover:bg-charcoal"
+                className="btn-lit btn-small w-auto"
               >
                 Print / Save PDF
               </button>
