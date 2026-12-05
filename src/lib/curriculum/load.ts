@@ -29,6 +29,7 @@ import interrupts from '../../../curriculum/interrupts.json';
 import plays from '../../../curriculum/plays.json';
 import competitionRegistry from '../../../curriculum/competition.json';
 import arcAgenticharnessBankingfsi from '../../../curriculum/arcs/agentic_harness__banking_fsi.json';
+import arcFoundationmodelsBankingfsiMistral from '../../../curriculum/arcs/foundation_models__banking_fsi__mistral.json';
 import scnComputeinfraBankingfsi from '../../../curriculum/scenarios/compute_infra__banking_fsi.json';
 import scnComputeinfraInsurance from '../../../curriculum/scenarios/compute_infra__insurance.json';
 import scnComputeinfraLawfirms from '../../../curriculum/scenarios/compute_infra__law_firms.json';
@@ -194,6 +195,7 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'interrupts.json', data: interrupts },
   { file: 'plays.json', data: plays },
   { file: 'arcs/agentic_harness__banking_fsi.json', data: arcAgenticharnessBankingfsi },
+  { file: 'arcs/foundation_models__banking_fsi__mistral.json', data: arcFoundationmodelsBankingfsiMistral },
   { file: 'scenarios/compute_infra__banking_fsi.json', data: scnComputeinfraBankingfsi },
   { file: 'scenarios/compute_infra__insurance.json', data: scnComputeinfraInsurance },
   { file: 'scenarios/compute_infra__law_firms.json', data: scnComputeinfraLawfirms },
@@ -378,7 +380,7 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
     } else if (folder === 'arcs') {
       const arc = parseSource(source, arcSchema, issues);
       if (!arc) continue;
-      if (arc.id !== stem || arc.id !== `${arc.cluster}__${arc.vertical}`) issues.push(`${source.file}: id must be <cluster>__<vertical> and match the file name`);
+      if (arc.id !== stem || arc.id !== `${arc.cluster}__${arc.vertical}${arc.seat ? `__${arc.seat}` : ''}`) issues.push(`${source.file}: id must be <cluster>__<vertical>[__<seat>] and match the file name`);
       arcs[arc.id] = arc;
     } else {
       issues.push(`${source.file}: unknown curriculum folder "${folder}"`);
@@ -469,7 +471,7 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   for (const seat of Object.values(seatDeals)) {
     const scenario = scenarios[`${seat.cluster_id}__${seat.vertical_id}`] ? pickScenario(scenarios, playsPack, seat.cluster_id, seat.vertical_id, seat.seat_id) : undefined;
     if (!scenario) issues.push(`seat deal ${seat.id}: no scenario for its path`);
-    if (arcs[`${seat.cluster_id}__${seat.vertical_id}`]) issues.push(`seat deal ${seat.id}: its path plays an authored arc, which never reads a seat deal`);
+    if (arcs[`${seat.cluster_id}__${seat.vertical_id}`] || arcs[seat.id]) issues.push(`seat deal ${seat.id}: its path plays an authored arc, which never reads a seat deal`);
     // A path override wins over the seat's line one level up, so a forked signal must be forked again at every override the path plays it in.
     for (const part of ['buyer_reveals', 'talk_tracks'] as const) {
       const forked = new Set([...Object.keys(seat[part]), ...Object.values(seat.tier_overrides ?? {}).flatMap((override) => Object.keys(override[part] ?? {}))]);
@@ -486,6 +488,11 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   const failureIds = new Set((failurePack ?? []).map((mode) => mode.id));
   if (!failurePack) issues.push('missing failure_modes.json');
   for (const arc of Object.values(arcs)) arcIssues(arc, { skillIds, failureIds, rubrics }).forEach((issue) => issues.push(`arc ${arc.id}: ${issue}`));
+  for (const arc of Object.values(arcs)) {
+    if (!arc.seat) continue;
+    if (!playsPack?.seats[arc.seat]) issues.push(`arc ${arc.id}: seat "${arc.seat}" is not a company in plays.json`);
+    else if (pickScenario(scenarios, playsPack, arc.cluster, arc.vertical, arc.seat).id !== `${arc.cluster}__${arc.vertical}`) issues.push(`arc ${arc.id}: ${arc.seat} does not sell this path's account, so its arc would never play`);
+  }
 
   if (!playsPack) issues.push('missing plays.json');
   for (const scenario of Object.values(scenarios)) {
@@ -621,10 +628,13 @@ export function scenarioFor(curriculum: Curriculum, clusterId: ClusterId, vertic
  * What a company shares when its deal for the industry is not written: the layer's account ("Shared Vertical Agents"),
  * or its play's account, which every company selling that play meets ("Shared coding agent").
  */
-/** The authored arc a path plays. A company that sells a different play on this account plays its own account, not the arc. */
+/**
+ * The authored arc a path plays: the company's own arc when one is written (Mistral ANZ, 2026-12-05), else the layer's.
+ * A company that sells a different play on this account plays its own account, not the arc.
+ */
 export function arcFor(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, seatId?: string): Arc | null {
   const id = `${clusterId}__${verticalId}`;
-  const arc = curriculum.arcs[id];
+  const arc = (seatId ? curriculum.arcs[`${id}__${seatId}`] : undefined) ?? curriculum.arcs[id];
   if (!arc) return null;
   return scenarioFor(curriculum, clusterId, verticalId, seatId).id === id ? arc : null;
 }

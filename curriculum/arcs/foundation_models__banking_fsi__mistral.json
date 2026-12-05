@@ -1,0 +1,3049 @@
+{
+  "id": "foundation_models__banking_fsi__mistral",
+  "cluster": "foundation_models",
+  "vertical": "banking_fsi",
+  "seat": "mistral",
+  "account": {
+    "name": "Harbourline",
+    "summary": "A Tier-1 Australian bank with a US lab's assistant on every desk, its own AI compute coming online, and credit memos stuck in pilot."
+  },
+  "pillars": [
+    {
+      "tier": 1,
+      "stage": "Qualify the wedge",
+      "problem": "The bank already pays a US lab for an assistant every banker uses. Is there a deal here, or a platform team's curiosity about hosted weights?",
+      "concept": {
+        "title": "Don't replace the incumbent. Find the work it can't do.",
+        "body": "A bank that just rolled out a US lab's assistant will not rip it out for you. Qualify the workload that has to stay inside its walls, then get its cost, its signer and its path to signature in the buyer's own words.",
+        "weak": "Our models match your current assistant at a lower seat price.",
+        "strong": "Which credit work is still a pilot because the model has to stay inside your walls?"
+      },
+      "cast": [
+        {
+          "id": "nadia",
+          "name": "Nadia Khoury",
+          "role": "Head of AI Platform"
+        },
+        {
+          "id": "owen",
+          "name": "Ewan MacLeod",
+          "role": "Head of Model Risk"
+        },
+        {
+          "id": "lena",
+          "name": "Eleni Papadopoulos",
+          "role": "Head of Third-Party Risk"
+        },
+        {
+          "id": "callum",
+          "name": "Callum Fraser",
+          "role": "Chief Technology Officer"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Find the workload and the number",
+          "glyph": "chart-line",
+          "setting": "First meeting in Sydney. Nadia asked for it after her team tested hosted weights on credit memos. Ewan from model risk joins for twenty minutes.",
+          "beats": [
+            {
+              "id": "hb-t1-d1-1",
+              "speaker": "nadia",
+              "line": "You'll know we already gave every banker a US lab's assistant. So why are you here?",
+              "skill": "account_research",
+              "goal": "Show you did the research",
+              "why": "A specific hypothesis about the work the incumbent can't reach earns the right to ask harder questions, and a correction teaches you more than a blank question.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Because that assistant covers drafting, not credit. My guess is memo drafting is stuck because the model has to stay inside your walls. Close?",
+                  "reply": "Close. Credit memos never left the pilot, because model risk won't sign a model that can change under us."
+                },
+                {
+                  "kind": "weak",
+                  "text": "I've read your results and the rollout announcement, but not much on credit yet. Could you walk me through where AI sits in lending today?",
+                  "reply": "That's the press version. I hoped you'd bring a view on lending. Ewan?",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our models match the assistant you rolled out, at a lower seat price. Would you consider moving some staff across?",
+                  "reply": "We're not ripping out a rollout the board just applauded.",
+                  "failure": "early_pitch"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d1-2",
+              "speaker": "owen",
+              "line": "From where I sit, every model change arrives on my desk as a new validation.",
+              "skill": "discovery_questioning",
+              "goal": "Map how the work runs today",
+              "why": "Asking for the steps in order shows where the time goes. The buyer's own sequence is the raw material for every number that follows.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Walk me through what happens when a provider retires a model version you've already validated.",
+                  "reply": "We rebuild the test set, rerun four hundred memos by hand and re-document. Eleven weeks, every time."
+                },
+                {
+                  "kind": "weak",
+                  "text": "So the problem is mostly documentation? We publish model cards for every release.",
+                  "reply": "Model cards are the easy part. You're skipping ahead.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "That's common. Most banks we see accept the provider's release notes as evidence. Would that work here?",
+                  "reply": "Release notes aren't validation evidence here.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d1-3",
+              "speaker": "nadia",
+              "line": "Meanwhile credit keeps asking me why memo drafting is still a pilot.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the pain",
+              "whisper": "Nadia owns the platform, not the lending P&L. Get her to price one late quarter before you mention models.",
+              "why": "Asking for the volume and the cost of waiting moves the talk from frustration to money, without putting words in the buyer's mouth.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How many memos a month would it draft, and what does a quarter of waiting cost the bankers writing them by hand?",
+                  "reply": "About six thousand memos a month. The cost is fuzzy. Credit just escalates to me.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Is it mostly a capacity issue? If credit added two analysts, the backlog might clear faster than any model could.",
+                  "reply": "We've hired analysts. The memos still go out late.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Banks we work with cut memo drafting time by about seventy percent. Would that be worth exploring?",
+                  "reply": "Every vendor quotes seventy percent.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d1-4",
+              "speaker": "nadia",
+              "line": "Last quarter-end was the worst I've seen.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Pin the cost",
+              "why": "Asking what credit can trace in deals or dollars turns a bad quarter into a number the buyer owns and will repeat upstairs.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What happened at quarter-end, in deals or dollars, that credit could trace back to late memos?",
+                  "reply": "Credit traced nine mid-market loans lost to faster lenders. About thirty-five million in commitments, all with late memos.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Quarter-ends are hard for every lender. Shall we look at how the pilot could help you next time round?",
+                  "reply": "Next time isn't the point. This time cost us.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "So late memos are costing you share to the neobanks, I assume?",
+                  "reply": "I didn't say neobanks. Let me give you the real number.",
+                  "failure": "leading_question"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d1-5",
+              "speaker": "owen",
+              "line": "If we ever get this through, I'd need to know what working means.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the success measure",
+              "why": "Model risk defines working in its own terms. Asking for its bar, not proposing yours, makes the measure theirs.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would model risk need to see on a drafted memo before you'd call it accurate enough?",
+                  "reply": "No invented figures. Every number traced to the borrower's financials. I'd want that on past memos.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would drafting speed be the right yardstick? Most teams track minutes saved per memo.",
+                  "reply": "Speed is credit's number. Mine is accuracy.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our largest model leads most public reasoning benchmarks, with long context and function calling.",
+                  "reply": "Public benchmarks don't sign off credit memos.",
+                  "failure": "feature_dump"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d1-6",
+              "speaker": "nadia",
+              "line": "Ewan's bar and credit's bar aren't the same, though.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin both bars in one number",
+              "whisper": "Two bars, one deal. Get turnaround and the four-hundred-memo test into the same sentence.",
+              "why": "Writing both bars down together gives the deal one success measure that credit and model risk both own.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then let's write both down. What turnaround does credit need, and on how many past memos would Ewan test accuracy?",
+                  "reply": "First draft inside two hours, zero invented figures on four hundred past memos. Both, or it doesn't ship.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Wouldn't a faster draft be enough for credit, as long as a human checks every figure?",
+                  "reply": "A human checking everything is what we do now.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's not over-engineer it yet. We can agree success measures once the pilot is running.",
+                  "reply": "That's how the last pilot stalled.",
+                  "failure": "accept_vague"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Coach or champion",
+          "glyph": "user-check",
+          "setting": "Second call. Nadia has shared your notes with credit and wants to know how a model the bank hosts would get through approval.",
+          "beats": [
+            {
+              "id": "hb-t1-d2-1",
+              "speaker": "nadia",
+              "line": "I liked the last call, but I'm not sure how this gets past our own committees.",
+              "skill": "listening_summarizing",
+              "goal": "Play back what you heard",
+              "why": "A summary in the buyer's numbers proves you listened and invites the correction that tells you what the committees will really ask.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Let me play back what I heard: six thousand memos, nine lost loans, and a model that can't change under Ewan. Did I miss anything?",
+                  "reply": "One thing. The board also asked us to cut our reliance on any single AI provider."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Great. Shall I send our standard security pack so your committees can start reviewing?",
+                  "reply": "You didn't hear the part about committees.",
+                  "failure": "not_listening"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our models are open, so committees usually wave them through. Approval should be quick.",
+                  "reply": "Nothing gets waved through here.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d2-2",
+              "speaker": "nadia",
+              "line": "I can push this internally, but I've pushed things before that died.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Test for a champion",
+              "whisper": "Liking you is coaching. Champions show you the route that worked before.",
+              "why": "Asking how a past win got approved tests access and influence with evidence, instead of assuming that enthusiasm means power.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "When something you pushed did get approved, who did you take it to, and what did they need to see?",
+                  "reply": "The fraud models. I took them to the CTO with Ewan's sign-off already in hand. That's what worked.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Great. I'll build the business case myself and send it straight to you, so you can take it forward.",
+                  "reply": "Then it's your paper and my name. That's one voice.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Perfect, so you're our champion. Can you get this approved by the end of the quarter?",
+                  "reply": "Liking you doesn't mean I can approve you.",
+                  "failure": "coach_as_champion",
+                  "flag": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d2-3",
+              "speaker": "nadia",
+              "line": "The CTO trusts Ewan's view more than mine on anything touching credit.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Get the champion to commit",
+              "why": "A champion acts. Asking Nadia to carry Ewan's plan to the signer turns her support into a named, personal stake.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would you take Ewan's validation plan to the CTO with you, and put your own name on the recommendation?",
+                  "reply": "Yes. If Ewan signs the plan, I'll present it to the CTO myself and own the recommendation.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Makes sense. Keep me posted on how the conversation with the CTO goes.",
+                  "reply": "Then you'll be waiting a while.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then maybe I should go to the CTO directly and save you the trouble?",
+                  "reply": "Do that and you lose me, and probably Ewan.",
+                  "failure": "go_around"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d2-4",
+              "speaker": "nadia",
+              "line": "Budget is the other question. Our AI money mostly went on the assistant rollout.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Find who signs",
+              "why": "Separating hosting from licences finds the real budget lines, which tells you who signs before anyone assumes.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who signs for a model the bank hosts on its own hardware, and is that the same budget as the assistant?",
+                  "reply": "Not the same. Hosting sits with technology, licences with my AI budget, and the CTO owns both above a cap.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "As Head of AI Platform, you'll sign this off yourself, I'm assuming?",
+                  "reply": "Not at this size, no.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Since procurement already approved the assistant, could our licence ride on that same contract and save time?",
+                  "reply": "Different vendor, different contract. That isn't how it works.",
+                  "failure": "assumed_authority"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d2-5",
+              "speaker": "nadia",
+              "line": "The cap is where it gets political.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the signer and the condition",
+              "whisper": "Splitting an order to dodge a signer is the fastest way to lose model risk. Get the number and the condition.",
+              "why": "The exact cap and the signer's condition tell you what paper the deal needs, and who must see it.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Where exactly is the cap, and what does the CTO need to see before signing above it?",
+                  "reply": "I sign up to seven hundred and fifty thousand. Above that, the CTO signs, and only with Ewan's validation plan attached.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then let's keep it under your cap for now, and deal with the CTO later.",
+                  "reply": "Under my cap, it never reaches credit at scale.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we split it into two smaller orders, so it never needs the CTO's signature at all?",
+                  "reply": "Ewan would see that coming. So would audit.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Map the path to signature",
+          "glyph": "signature",
+          "setting": "Nadia brings in Eleni Papadopoulos, Head of Third-Party Risk, who keeps the bank's register of material service providers.",
+          "beats": [
+            {
+              "id": "hb-t1-d3-1",
+              "speaker": "nadia",
+              "line": "If Ewan and the CTO say yes, there are still steps after that.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the decision process",
+              "why": "Asking for each step and its owner maps the path before you forecast a close date.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which steps come after the CTO, and who owns each one?",
+                  "reply": "Third-party risk, then the technology risk committee, then legal. Eleni runs the first one.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sounds manageable. Shall we just get started and work it out as we go?",
+                  "reply": "That's how deals die in our risk queue.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "If the CTO signs, can we send the order form this month and run the rest alongside?",
+                  "reply": "Not without third-party risk. Not here.",
+                  "failure": "premature_close"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d3-2",
+              "speaker": "lena",
+              "line": "Any provider a credit process depends on lands on my register. Under CPS 230 that isn't optional.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the steps and the time",
+              "whisper": "CPS 230 has applied since July 2025. Treat Eleni as a gate, not a formality.",
+              "why": "The person who runs a gate knows its order and length. Asking her directly turns a formality into a dated step.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Understood. What does your review need from us, in what order, and how long does it usually take?",
+                  "reply": "Our assessment, then technology risk committee, then contract. Ten weeks if the paperwork is ready on day one.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We're a major European lab with large bank customers already. Do you really need the full review for us?",
+                  "reply": "Yes. Every material provider does.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's get through the pilot first and bring your review in once we know it works.",
+                  "reply": "Then the pilot can't touch credit data.",
+                  "failure": "sequential_paper"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d3-3",
+              "speaker": "lena",
+              "line": "The contract is where I usually find the problems.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the paper process",
+              "why": "Asking what a hosted provider usually can't give surfaces the terms that will decide legal's timeline.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would your team need in the contract that a hosted model provider usually can't give you?",
+                  "reply": "An exit plan we can test, and proof the service keeps running if the provider fails us.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our standard terms already cover what most banks need. Would you start from those?",
+                  "reply": "Most banks isn't us. We'll start from ours.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's agree commercials first and hand the contract to legal at the end. That usually saves time.",
+                  "reply": "It usually costs a quarter.",
+                  "failure": "sequential_paper",
+                  "flag": "paper_process_ignored"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d3-4",
+              "speaker": "lena",
+              "line": "The exit plan is the part vendors hate.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the exit test",
+              "whisper": "A model the bank hosts is the strongest exit story in the room. Let Eleni write the test with you.",
+              "why": "Starting the hardest term now, in the buyer's words, takes it off the critical path.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then let's start it now. If the model runs on your hardware, what would your exit test need to show?",
+                  "reply": "That we keep running the pinned model if you disappear tomorrow. Show that in writing, and legal can start with the pilot.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Fair. Could we come back to the exit plan once there's a deal on the table?",
+                  "reply": "Then there won't be one.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "You'll never need an exit plan with us. We're not going anywhere.",
+                  "reply": "Everyone says that. Write the plan.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d3-5",
+              "speaker": "nadia",
+              "line": "So, what happens next?",
+              "skill": "next_step_control",
+              "goal": "Lock the next step",
+              "why": "Named owners, dated actions and the next meeting keep momentum in the buyer's calendar, not yours.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Ewan drafts the validation plan by Friday, Eleni sends her assessment pack, and we meet the CTO on the twentieth. Does that work?",
+                  "reply": "It works. I'll book the CTO and loop in Ewan and Eleni."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's touch base in a couple of weeks and see where everyone is at.",
+                  "reply": "In two weeks, nobody will remember this.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we get a verbal yes today, so I can forecast this for the quarter?",
+                  "reply": "Nobody here gives a verbal yes.",
+                  "failure": "premature_close"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The CTO walks in",
+        "setting": "The weekly AI review. Callum Fraser, Chief Technology Officer, sits in for the last fifteen minutes.",
+        "curveball": "The CTO joins unannounced and asks why the bank needs a second AI lab at all.",
+        "beats": [
+          {
+            "id": "hb-t1-capstone-1",
+            "speaker": "callum",
+            "line": "We have a lab partner already. Why is a second one on my agenda?",
+            "skill": "economic_buyer",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "Answer with the workload in one line, then confirm the signer the champion named. Authority is checked, never assumed.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Because credit memos can't run on a model that changes under model risk. Above Nadia's cap, is this yours to sign?",
+                "reply": "It's mine. Above seven hundred and fifty, with Ewan's plan attached, I sign.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Nadia knows the background far better than I do, so it might land better from her. Nadia, will you take this one?",
+                "reply": "I asked you.",
+                "failure": "hand_over_control"
+              },
+              {
+                "kind": "trap",
+                "text": "Nadia has already agreed to move forward, so this is really just a formality for you.",
+                "reply": "Nothing on my agenda is a formality.",
+                "failure": "assumed_authority"
+              }
+            ]
+          },
+          {
+            "id": "hb-t1-capstone-2",
+            "speaker": "callum",
+            "line": "What's the actual cost of not doing it?",
+            "skill": "identify_pain",
+            "signal": "identify_pain",
+            "core": true,
+            "why": "Repeat the buyer's own number and check it with the signer. A peer benchmark or a feature list answers a different question.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Credit traced nine lost mid-market loans to late memos last quarter, about thirty-five million in commitments. Does that match what you've heard?",
+                "reply": "It matches. Thirty-five million is the number the business head keeps raising.",
+                "evidence": {
+                  "key": "identify_pain",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Banks that automate memo drafting typically halve turnaround. Is that the kind of figure you need?",
+                "reply": "I asked about our cost, not other banks.",
+                "failure": "benchmark"
+              },
+              {
+                "kind": "trap",
+                "text": "Our models run on your own hardware, handle long documents and can be tuned on your memos.",
+                "reply": "That's a feature list, not a cost.",
+                "failure": "feature_dump"
+              }
+            ]
+          },
+          {
+            "id": "hb-t1-capstone-3",
+            "speaker": "callum",
+            "line": "Who here is actually putting their name to this?",
+            "skill": "champion",
+            "signal": "champion",
+            "core": true,
+            "why": "Let the champion speak for herself in front of the signer. Vouching for her makes her a coach again.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Nadia will present it with Ewan's validation plan. Nadia, is that still your call?",
+                "reply": "It is. My name, Ewan's plan, on your desk by the twentieth.",
+                "reply_by": "nadia",
+                "evidence": {
+                  "key": "champion",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Everyone on the platform team has been very positive so far. Isn't that a good sign?",
+                "reply": "Positive isn't a name.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "Nadia has been our champion from day one, so you can take it she's sponsoring it.",
+                "reply": "I'd rather hear that from Nadia.",
+                "failure": "coach_as_champion",
+                "flag": "coach_as_champion"
+              }
+            ]
+          },
+          {
+            "id": "hb-t1-capstone-4",
+            "speaker": "callum",
+            "line": "And after I sign, how long until credit sees a memo?",
+            "skill": "decision_process",
+            "signal": "decision_process",
+            "why": "Give the signer the real path with its longest step, then ask to start that step now.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Eleni's review runs ten weeks, then the risk committee. Should we start her review alongside Ewan's plan?",
+                "reply": "Yes. Start Eleni now. I want memos by the end of next quarter.",
+                "evidence": {
+                  "key": "decision_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "It should move fairly quickly once everyone is aligned on the value. Is that enough of a timeline for now?",
+                "reply": "That's not a timeline.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "If you sign today, we could have a pilot drafting memos within a fortnight.",
+                "reply": "Not without Eleni. Don't promise what risk owns.",
+                "failure": "premature_close"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 2,
+      "stage": "Reframe before price",
+      "problem": "Procurement sees Mistral as a cheaper second model, and the incumbent lab offers memo drafting inside its existing agreement.",
+      "concept": {
+        "title": "Sell who controls the clock, not the price.",
+        "body": "A second lab that sells on price loses to the incumbent's bundle. Teach what the bank hasn't priced: on a hosted model, the provider decides when a validated version retires. Quantify each forced revalidation, tailor it to each committee member, then hold it against the free option.",
+        "weak": "We're about forty percent cheaper per memo than your current provider.",
+        "strong": "What did your last forced model change cost model risk in weeks?"
+      },
+      "cast": [
+        {
+          "id": "fiona",
+          "name": "Harriet Aldridge",
+          "role": "Chief Risk Officer"
+        },
+        {
+          "id": "raj",
+          "name": "Tomasz Nowak",
+          "role": "Head of Procurement"
+        },
+        {
+          "id": "callum",
+          "name": "Callum Fraser",
+          "role": "Chief Technology Officer"
+        },
+        {
+          "id": "nadia",
+          "name": "Nadia Khoury",
+          "role": "Head of AI Platform"
+        },
+        {
+          "id": "hugh",
+          "name": "Lachlan Reid",
+          "role": "Deputy CFO"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Teach the insight",
+          "glyph": "presentation",
+          "setting": "Harriet Aldridge, Chief Risk Officer, gives you twenty minutes before her risk committee.",
+          "beats": [
+            {
+              "id": "hb-t2-d1-1",
+              "speaker": "fiona",
+              "line": "I've seen a dozen AI pitches this year. Tell me something I don't know.",
+              "skill": "commercial_insight",
+              "goal": "Lead with an insight",
+              "why": "An insight the buyer hasn't priced earns a second meeting. A catalogue or a question back hands the meeting away.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "On a hosted model, the provider sets the retirement date for the version you validated. Most banks haven't priced that. Have you?",
+                  "reply": "No. We've treated version changes as an engineering problem, not a risk cost."
+                },
+                {
+                  "kind": "weak",
+                  "text": "We offer a full model family, from small to frontier size, with long context, function calling, vision and tuning on your own data.",
+                  "reply": "That's a catalogue. I asked for an insight.",
+                  "failure": "feature_dump"
+                },
+                {
+                  "kind": "trap",
+                  "text": "What would you most like to know about where AI regulation in banking is heading?",
+                  "reply": "I was hoping you'd tell me.",
+                  "failure": "hand_over_control"
+                }
+              ]
+            },
+            {
+              "id": "hb-t2-d1-2",
+              "speaker": "fiona",
+              "line": "Version changes do come up at committee. Usually as a surprise.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the pain",
+              "why": "Asking how often and how long turns a vague risk into a count the buyer can check with her own team.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How many forced version changes did model risk absorb last year, and what did one cost in validation weeks?",
+                  "reply": "Three across our hosted models. Ewan says each one stopped a process for about two months.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Is it one provider's release cycle that's causing those surprises?",
+                  "reply": "It's every hosted provider. Don't make it about one.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "One unvalidated change could put the bank's standing with APRA at risk overnight. Isn't that a worrying thought?",
+                  "reply": "Scare stories don't move my committee. Numbers do.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "hb-t2-d1-3",
+              "speaker": "fiona",
+              "line": "Two months sounds like a nuisance, not a board issue.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Price the pain",
+              "whisper": "Tie version risk to credit's own thirty-five million. Harriet prices risk in the bank's money, never yours.",
+              "why": "Tie the stop to a number the bank already owns. Risk prices threats in the bank's money, never the vendor's.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "If one of those two-month stops landed on credit memos at quarter-end, what would the bank lose?",
+                  "reply": "Credit's own number: about thirty-five million in commitments a quarter. A stop at quarter-end makes that a board issue.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Industry studies put the cost of model downtime at around two percent of revenue. Would that be fair here?",
+                  "reply": "Industry studies aren't our credit book.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Regulators are watching AI closely. A failure there could be front-page news for the bank.",
+                  "reply": "You're still guessing at the cost.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "hb-t2-d1-4",
+              "speaker": "fiona",
+              "line": "So what would I measure if we fixed it?",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the measure",
+              "why": "Offer one measure framed as her committee's, and let her accept or change it.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would forced revalidations per year be the measure your committee tracks, next to memo turnaround?",
+                  "reply": "Forced revalidations, yes. My committee would track that next to turnaround.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "You'd never need to revalidate again, so the measure is simply zero risk.",
+                  "reply": "Nothing in risk is ever zero.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would weekly active users and model accuracy scores be the right measures for your committee to report?",
+                  "reply": "Usage isn't a risk measure.",
+                  "failure": "vanity_metric"
+                }
+              ]
+            },
+            {
+              "id": "hb-t2-d1-5",
+              "speaker": "fiona",
+              "line": "Give me a target I can hold you to.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the target",
+              "whisper": "The bank sets the version clock when it hosts the weights. That's the target, not a feature.",
+              "why": "A target the committee signs becomes the deal's yardstick. A guarantee nobody can keep costs you the rest of your credibility.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What if the target were zero forced revalidations on credit models and drafts under two hours? Would your committee sign?",
+                  "reply": "Zero forced changes and two-hour drafts. Put that in the paper and my committee will sign it.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we see what the pilot shows before we commit to any targets for the committee?",
+                  "reply": "Then I have nothing to take to committee.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'll guarantee a hundred percent accuracy on every memo from day one, in the contract.",
+                  "reply": "Nobody can guarantee that. Now I doubt the rest.",
+                  "failure": "over_promise"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Tailor value to the committee",
+          "glyph": "users",
+          "setting": "Harriet invites Callum to her committee prep. Each wants a different answer from the same deal, and the bank is bringing its own AI compute online.",
+          "beats": [
+            {
+              "id": "hb-t2-d2-1",
+              "speaker": "callum",
+              "line": "Harriet hears risk. I hear another platform my team has to run.",
+              "skill": "value_messaging",
+              "goal": "Tailor value to the CTO",
+              "why": "The CTO buys operating load, not risk. Name his concern in his terms and check it, before you answer it.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "For your team, it runs on the GPUs you're already buying for your own compute, in one serving stack. Is the worry running two?",
+                  "reply": "That's the worry. Two serving stacks, not one."
+                },
+                {
+                  "kind": "weak",
+                  "text": "It's a powerful, flexible platform that drives innovation across the whole bank.",
+                  "reply": "Every platform says that.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would it help to know it's close to zero effort for your team once it's installed?",
+                  "reply": "Nothing my team runs is zero effort.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "hb-t2-d2-2",
+              "speaker": "fiona",
+              "line": "Callum signs technology. But risk money is a separate pot.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the economic buyer",
+              "whisper": "Two budgets means two signatures. Find out which comes first before you write the paper.",
+              "why": "When value lands in two budgets, ask how the money splits before you assume a single signer.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "If this reduces risk on credit, does any of it come from your budget, or is it all Callum's?",
+                  "reply": "Hosting is Callum's. If it cuts forced revalidations, model risk would co-fund validation work.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "So Callum is the final signer, and you're just advising on this one?",
+                  "reply": "I'm not just anything. Ask properly.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we fund it through risk, so it skips the technology budget review?",
+                  "reply": "Callum would find out in a week.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "hb-t2-d2-3",
+              "speaker": "fiona",
+              "line": "Co-funding means two signatures, which slows things.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the signers",
+              "why": "The order and threshold of each signature is the paper path. Ask for it plainly.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then whose signature comes first, and is there a threshold where one of you signs alone?",
+                  "reply": "Callum signs first. Under a million he signs alone. Above that, I co-sign, and the CFO sees it.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "No problem at all. Shall we just work around whatever approvals you need, as they come up?",
+                  "reply": "That's not an answer.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Two signatures is fine. We can usually get both inside a week.",
+                  "reply": "Not here, you can't.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "hb-t2-d2-4",
+              "speaker": "callum",
+              "line": "Before any of that, I'll have to pick a model, and I'll be picking against the one we have.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Open the criteria",
+              "why": "Ask how the signer will score the choice. Criteria you guess at are criteria you lose on.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How will you score it against your current provider: memo accuracy, version control, cost per memo, or something else?",
+                  "reply": "Accuracy on our memos first. Then whether we control the version. Then cost.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sounds sensible. We'll fit whatever criteria you come up with.",
+                  "reply": "You'll fit them? You don't know them.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should procurement set the criteria, since they ran the last model selection?",
+                  "reply": "Procurement doesn't choose models. I do.",
+                  "failure": "wrong_person"
+                }
+              ]
+            },
+            {
+              "id": "hb-t2-d2-5",
+              "speaker": "fiona",
+              "line": "Risk will add its own criterion to Callum's list.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Pin the deal-breaker",
+              "whisper": "A version the bank can freeze is the criterion only hosted weights meet. Let Harriet write it, not you.",
+              "why": "Ask for the criterion that rules a vendor out at any price. When it's one only you can meet, let the buyer write it.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would rule a model out for risk, even if it won on accuracy and cost?",
+                  "reply": "Any model whose version we can't freeze for the life of a validation. That rules it out at any price.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our models already pass reviews at large European banks. Do you really need another criterion?",
+                  "reply": "Yes. This is our review, not theirs.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our weights are open, so your team can inspect every layer. That covers risk's concerns, surely.",
+                  "reply": "Inspecting layers isn't a criterion.",
+                  "failure": "feature_dump"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Hold the cost of inaction",
+          "glyph": "hourglass",
+          "setting": "Tomasz Nowak, Head of Procurement, has news from the incumbent lab before the next committee.",
+          "beats": [
+            {
+              "id": "hb-t2-d3-1",
+              "speaker": "raj",
+              "line": "Our current lab will add memo drafting to the enterprise agreement at no extra charge.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Open the competition",
+              "why": "Respect the rival's offer, then ask the question its terms can't answer. Attacking a partner or matching price loses the room.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "That's a strong offer. Does it let you freeze the model version for the life of Ewan's validation?",
+                  "reply": "I didn't ask. Ewan's team is checking that now.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Their models invent figures. I wouldn't trust them anywhere near credit.",
+                  "reply": "Careful. They're a partner here.",
+                  "failure": "trash_competitor"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We can match that. Would forty percent off our licence keep us in the running against a free offer?",
+                  "reply": "So your price was never real?",
+                  "failure": "discount_before_value",
+                  "flag": "discount_before_pbo"
+                }
+              ]
+            },
+            {
+              "id": "hb-t2-d3-2",
+              "speaker": "callum",
+              "line": "Ewan came back. Their hosted versions retire on their schedule, with notice.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Pin the comparison",
+              "whisper": "Never attack the incumbent. Let their own retirement schedule make the case.",
+              "why": "Restate the rival's offer with its hidden cost, in the buyer's own terms, and let the buyer draw the comparison.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "So free drafting still means a revalidation each time they retire a version. Is that how you'd compare the two?",
+                  "reply": "That's the comparison. Free drafting plus forced revalidations, against your licence on a version we freeze.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "In our own tests we score higher on long financial documents. Would that settle it?",
+                  "reply": "Your tests aren't Ewan's.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Honestly, their record on retiring models is the worst in the market.",
+                  "reply": "I don't need you running them down.",
+                  "failure": "trash_competitor"
+                }
+              ]
+            },
+            {
+              "id": "hb-t2-d3-3",
+              "speaker": "raj",
+              "line": "Even so, free beats paid in my world.",
+              "skill": "objection_handling",
+              "goal": "Handle the price objection",
+              "why": "Answer free with the cost the buyer just confirmed. A discount tells procurement your price was padding.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Fair. If free costs two months of validation each time a version retires, is it still free?",
+                  "reply": "Not if Ewan's numbers hold. I'll put revalidation cost next to their price."
+                },
+                {
+                  "kind": "weak",
+                  "text": "We're not really competing on price here. Why does procurement always start the conversation there?",
+                  "reply": "Because price is my job.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would a twenty percent discount make the difference for you?",
+                  "reply": "Now you're bidding against yourself.",
+                  "failure": "discount_before_value",
+                  "flag": "discount_before_pbo"
+                }
+              ]
+            },
+            {
+              "id": "hb-t2-d3-4",
+              "speaker": "nadia",
+              "line": "I need to take this comparison to committee, and I'm not a risk person.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Arm the champion",
+              "whisper": "Harriet listens to Ewan. Put his name on the numbers, not yours.",
+              "why": "A champion needs the right co-presenter, not your slides. Risk believes risk.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would it help if Ewan co-presents the revalidation numbers, so risk hears it from risk?",
+                  "reply": "Yes. With Ewan next to me, Harriet listens.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll prepare the slides for you, and you can present them to the committee exactly as they are.",
+                  "reply": "Your slides, my name. Committee will notice.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "You know the committee better than anyone. Can you take it from here?",
+                  "reply": "Alone? That's how the last one died.",
+                  "failure": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "hb-t2-d3-5",
+              "speaker": "nadia",
+              "line": "Ewan will do it if it's his analysis, not yours.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Commit the champion",
+              "why": "Make it his analysis and ask what he needs. A vendor template makes it yours again.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then it's his analysis. What would he need from us to run it on your own past version changes?",
+                  "reply": "Our three version changes, his cost per revalidation, and your pinning terms. Then he presents it as his.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Great, then we'll wait to hear how the committee goes for Ewan.",
+                  "reply": "That's not championing. That's waiting.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We have a standard ROI template that banks like. Shall I send it over for Ewan to fill in this week?",
+                  "reply": "Ewan fills in nobody's template.",
+                  "failure": "vendor_template"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The deputy CFO's question",
+        "setting": "Committee day. Lachlan Reid, Deputy CFO, joins and opens with the incumbent's free offer.",
+        "curveball": "Finance asks why the bank should pay for a second lab when the first one bundles the work for free.",
+        "beats": [
+          {
+            "id": "hb-t2-capstone-1",
+            "speaker": "hugh",
+            "line": "The incumbent's offer is free. Yours isn't. Make that make sense.",
+            "skill": "metrics",
+            "signal": "metrics",
+            "core": true,
+            "why": "Hold the value the committee agreed before any price talk. Discounting first tells finance the number was soft.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Harriet's committee set the target: zero forced revalidations and two-hour drafts. Is that the measure finance would use too?",
+                "reply": "If risk signed that target, finance will use it. Zero forced changes, two-hour drafts.",
+                "evidence": {
+                  "key": "metrics",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "We could look at reducing our licence fee, if that helps finance.",
+                "reply": "You're negotiating with yourself.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "trap",
+                "text": "Would twenty-five percent off the first year close the gap for finance?",
+                "reply": "It closes nothing. It tells me you're overpriced.",
+                "failure": "discount_before_value",
+                "flag": "discount_before_pbo"
+              }
+            ]
+          },
+          {
+            "id": "hb-t2-capstone-2",
+            "speaker": "hugh",
+            "line": "And against the free option, specifically?",
+            "skill": "competition",
+            "signal": "competition",
+            "core": true,
+            "why": "Put the rival's hidden cost in the bank's numbers and offer the analyst's figure. Slogans don't survive finance.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Free drafting brings a forced revalidation each time a version retires, three last year. Want Ewan's cost on that?",
+                "reply": "Ewan's cost, yes. Three stops at two months each is not free.",
+                "evidence": {
+                  "key": "competition",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Doesn't our value go well beyond anything a bundled add-on could ever offer?",
+                "reply": "Value isn't a number.",
+                "failure": "generic_value"
+              },
+              {
+                "kind": "trap",
+                "text": "Bundled features from a big lab are always an afterthought. Ours are built for banks.",
+                "reply": "That's a slogan. Give me numbers.",
+                "failure": "trash_competitor"
+              }
+            ]
+          },
+          {
+            "id": "hb-t2-capstone-3",
+            "speaker": "hugh",
+            "line": "Assume I'm convinced. Who signs?",
+            "skill": "economic_buyer",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "Say the signing chain back exactly as the buyers gave it, and ask the one link you don't know.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Callum signs first. Above a million Harriet co-signs and the CFO sees it. Do you see it before the CFO?",
+                "reply": "I see it first, then the CFO. Bring both signatures and I'll take it to him.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Nadia will handle the approvals on her side of the bank.",
+                "reply": "Nadia can't sign this.",
+                "failure": "single_threading"
+              },
+              {
+                "kind": "trap",
+                "text": "You can sign this off yourself today, can't you, as Deputy CFO?",
+                "reply": "Not above a million. Know who signs.",
+                "failure": "assumed_authority"
+              }
+            ]
+          },
+          {
+            "id": "hb-t2-capstone-4",
+            "speaker": "hugh",
+            "line": "Last thing. Why now, and not after our own compute is fully built?",
+            "skill": "identify_pain",
+            "signal": "identify_pain",
+            "why": "Why now is answered with the cost of waiting, in the buyer's number, never with a vendor deadline.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Credit loses about thirty-five million in commitments each late quarter. Shall we pace the pilot to the GPUs you have now?",
+                "reply": "Thirty-five million a quarter. Pace it to the GPUs we have, then.",
+                "evidence": {
+                  "key": "identify_pain",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Would it be easier to wait until your compute build is finished?",
+                "reply": "Then why should I fund it now?",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "Our pricing changes at the end of the month, so signing now locks the rate.",
+                "reply": "Your calendar isn't my reason.",
+                "failure": "fake_urgency"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 3,
+      "stage": "Bound the proof, price the ramp",
+      "problem": "The committee approved a pilot on the bank's own GPUs. Without exit gates it runs forever, and without a forecast FinOps can't fund production.",
+      "concept": {
+        "title": "Gates and a forecast turn a pilot into a purchase.",
+        "body": "A pilot without exit gates becomes free consulting. Agree the gates, the dates and who signs before a single memo is drafted. Then build the forecast from the bank's own volumes, in the unit FinOps already buys, so the commitment covers only what the bank is sure of.",
+        "weak": "Let's give the team a few months with the weights and see.",
+        "strong": "If it clears Ewan's four hundred memos by day 30, do we go to committee on day 45?"
+      },
+      "cast": [
+        {
+          "id": "ben",
+          "name": "Minh Tran",
+          "role": "Platform Engineering Lead"
+        },
+        {
+          "id": "tara",
+          "name": "Deepa Nair",
+          "role": "Head of Cloud FinOps"
+        },
+        {
+          "id": "owen",
+          "name": "Ewan MacLeod",
+          "role": "Head of Model Risk"
+        },
+        {
+          "id": "fiona",
+          "name": "Harriet Aldridge",
+          "role": "Chief Risk Officer"
+        },
+        {
+          "id": "nadia",
+          "name": "Nadia Khoury",
+          "role": "Head of AI Platform"
+        },
+        {
+          "id": "lena",
+          "name": "Eleni Papadopoulos",
+          "role": "Head of Third-Party Risk"
+        },
+        {
+          "id": "amara",
+          "name": "Amara Okafor",
+          "role": "Chief Privacy Officer"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Set the exit gates",
+          "glyph": "milestone",
+          "setting": "Pilot kickoff. Minh Tran, Platform Engineering Lead, runs the GPUs. Ewan owns the gates.",
+          "beats": [
+            {
+              "id": "hb-t3-d1-1",
+              "speaker": "ben",
+              "line": "My team has the weights running. How long do you want to test for?",
+              "skill": "bounded_pov",
+              "goal": "Bound the pilot",
+              "why": "A date, a test set and gates agreed before the first run make the pilot end in a decision.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Thirty days, four hundred past memos, gates agreed with Ewan before the first run. Does day 30 work for your team?",
+                  "reply": "Thirty days works if Ewan agrees the gates today."
+                },
+                {
+                  "kind": "weak",
+                  "text": "As long as the team needs. Shall we see how it feels after a few weeks?",
+                  "reply": "Feelings don't close a pilot.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "While the weights are up, we could also test translation, summaries, coding and agents for a few other teams at no cost.",
+                  "reply": "One use case. Credit memos.",
+                  "failure": "feature_dump"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Why not keep it open-ended until everyone's comfortable? There's no charge during the pilot.",
+                  "reply": "Free and open-ended is how pilots never end.",
+                  "failure": "unbounded_pilot",
+                  "flag": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d1-2",
+              "speaker": "owen",
+              "line": "I'll agree gates. They'll be strict.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Open the criteria",
+              "why": "Ask what each gate tests and on what data. The validator's test set is the only one that counts.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would each gate test, and on which memos?",
+                  "reply": "Invented figures, covenant accuracy and version stability. On four hundred past memos, picked by credit.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would accuracy on a sample of fifty memos be enough to get started?",
+                  "reply": "Fifty proves nothing in credit.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Shouldn't the main gate be how many bankers try it each week?",
+                  "reply": "Usage isn't a gate.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we skip a formal test set and let bankers judge the drafts as they go?",
+                  "reply": "No test set, no sign-off.",
+                  "failure": "lower_the_bar",
+                  "flag": "no_eval_harness"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d1-3",
+              "speaker": "owen",
+              "line": "And the pass mark?",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Pin the pass marks",
+              "whisper": "A frozen version hash is a gate only a self-hosted model can pass. Make sure it's written in.",
+              "why": "Marks set before results are a contract. Ask which gate is pass or fail at any price.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What pass mark on each gate, and which one is pass or fail no matter what?",
+                  "reply": "Zero invented figures is pass or fail. Ninety-eight percent on covenants. The version hash can't change for thirty days.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's set the marks once we've seen the first results come through.",
+                  "reply": "Marks set after results aren't marks.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll hit a hundred percent on everything, so the pass mark won't really matter.",
+                  "reply": "Then you won't mind me setting it.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would our published benchmark scores work as the pass mark?",
+                  "reply": "Our memos are the benchmark.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d1-4",
+              "speaker": "ben",
+              "line": "Say we pass. Then what?",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the process after the pilot",
+              "why": "Map every step between a pass and a contract before anyone celebrates.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What happens between a passed gate and a signed contract, and who is involved at each step?",
+                  "reply": "Ewan signs the gate report, then Nadia takes it to Callum. Eleni needs her pack too.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then we sign. Shall I send the order form ahead so it's ready?",
+                  "reply": "That's three steps too early.",
+                  "failure": "premature_close"
+                },
+                {
+                  "kind": "weak",
+                  "text": "You tell me. What would you like to happen next?",
+                  "reply": "I asked you.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we agree now that a pass means a contract this quarter? Our pricing only holds until then.",
+                  "reply": "Pressure won't move Ewan.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d1-5",
+              "speaker": "owen",
+              "line": "My report isn't the last word, by the way.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the dates",
+              "whisper": "Day 30 gate, day 45 committee. Write both dates into the pilot plan.",
+              "why": "Ask who reads the report next and how long each step takes, then write both dates into the plan.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who reads your report after Callum, and how many days does each step take?",
+                  "reply": "Callum, then the technology risk committee on the fifteenth of each month. Day 30 pass, committee day 45.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Got it. We'll figure out the rest once your report is done.",
+                  "reply": "Then you'll miss the committee.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then I'll work only with Minh's team until your report is ready.",
+                  "reply": "Minh doesn't sign anything.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we take your report straight to signature and skip the committee this time?",
+                  "reply": "Nobody skips the committee.",
+                  "failure": "premature_close"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Forecast and price production",
+          "glyph": "gauge",
+          "setting": "The pilot is scoped. Deepa Nair, Head of Cloud FinOps, wants a forecast before she will fund production.",
+          "beats": [
+            {
+              "id": "hb-t3-d2-1",
+              "speaker": "tara",
+              "line": "I need production cost, not pilot cost.",
+              "skill": "usage_forecast",
+              "goal": "Open the forecast",
+              "why": "Build the forecast from the buyer's own volumes. A rate card or a peer average makes it your number.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Let's build it from your volumes. Six thousand memos a month: how many pages of borrower financials go into one?",
+                  "reply": "About forty pages in, three pages out. It doubles at quarter-end.",
+                  "evidence": {
+                    "key": "usage_forecast",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our list prices are public. Shall I send the full rate card today?",
+                  "reply": "A rate card isn't a forecast.",
+                  "failure": "rate_card"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Banks your size usually spend a few hundred thousand a year with us. That's a safe estimate.",
+                  "reply": "We aren't most banks.",
+                  "failure": "average_customer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "The simplest route is a three-year enterprise licence at the top tier, so you never have to forecast this again.",
+                  "reply": "Simplest for you, biggest for me.",
+                  "failure": "max_commit"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d2-2",
+              "speaker": "tara",
+              "line": "Forty pages in, double at quarter-end. So what's the number?",
+              "skill": "pricing_unit_fluency",
+              "goal": "Price it in their unit",
+              "why": "Turn the forecast into a cost per memo FinOps can check against what it already pays.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "At full volume, licence plus your own GPUs comes to about fourteen dollars a memo. Can you check that against analyst time?",
+                  "reply": "Fourteen dollars against about ninety of analyst time. I can model that: about a million a year at full volume.",
+                  "evidence": {
+                    "key": "usage_forecast",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Honestly it depends on context length, GPU type, batching and utilisation. Can I send you a full cost model early next week?",
+                  "reply": "I need a number for committee.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "It's very cost-effective compared with the value it creates for your credit team.",
+                  "reply": "Compared with what?",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "With a licence you pay once and it's yours, so cost really shouldn't be a concern.",
+                  "reply": "Cost is my whole job.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d2-3",
+              "speaker": "tara",
+              "line": "One more thing. Anything we buy for AI has to count against our cloud commitment.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the buying route",
+              "whisper": "Buying through the cloud marketplace draws down their commitment. FinOps loves it, but the signer doesn't change.",
+              "why": "FinOps owns how money moves, not who signs. Ask both before you plan the paper.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then who approves a purchase through your cloud marketplace, and does it still need Callum's signature?",
+                  "reply": "I approve marketplace draws. Callum still signs anything that runs credit.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sure, we can sort out the buying route later, once the pilot's done.",
+                  "reply": "Later is too late for my budget.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll just work through you on the commercials, then, if that's easier.",
+                  "reply": "I don't sign credit systems.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we bill it through the marketplace so it skips Callum entirely?",
+                  "reply": "Callum would see it on my report.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d2-4",
+              "speaker": "fiona",
+              "line": "Deepa tells me the money is sorted. I'm not sure it is.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the co-signer",
+              "why": "Ask a signer what she needs to see. Cutting price to dodge her, or calling her signature a formality, turns her against you.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would you need to see before co-signing above a million?",
+                  "reply": "Ewan's gate report and Deepa's forecast on one page. Then I co-sign above a million.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Deepa has already signed off on the money, so it should be fine.",
+                  "reply": "Deepa isn't me.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would it help if we brought the price down so you don't need to co-sign?",
+                  "reply": "Cutting price to dodge me isn't clever.",
+                  "failure": "negotiate_against_self"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Deepa's approval covers it, so your signature is really a formality, isn't it?",
+                  "reply": "Nothing I sign is a formality.",
+                  "failure": "assumed_authority"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d2-5",
+              "speaker": "ben",
+              "line": "Honestly, my team could run a free open-weight model on the same GPUs.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Open the real alternative",
+              "why": "Accept the alternative, then ask what it takes to run in production. The gap is in their answer.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "You could. What would your team need to run it in production: tuning on your memos, support, a contract model risk accepts?",
+                  "reply": "Tuning and support. Nobody here can tune it on our memos, and Ewan wants a contract.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Free models come with no support and real licensing risk. I'd steer clear.",
+                  "reply": "That's a sales line, not an argument.",
+                  "failure": "trash_competitor"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would twenty percent off make our licence cheaper than doing it yourselves?",
+                  "reply": "Cheaper than free? Unlikely.",
+                  "failure": "discount_before_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Why not run both for another three months and see which does better?",
+                  "reply": "Three more months isn't in the plan.",
+                  "failure": "unbounded_pilot",
+                  "flag": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d2-6",
+              "speaker": "ben",
+              "line": "Tuning is the gap. Our ML team is busy with fraud.",
+              "skill": "cost_to_serve",
+              "signal": "competition",
+              "goal": "Price the alternative",
+              "whisper": "Open weights is the real rival here, not the incumbent. Price their engineers' time, not your licence.",
+              "why": "Price the do-it-yourself option in the buyer's own engineers, never in your licence.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "So it's free weights plus your ML team's time to tune and support them. How many engineer-months would that take from fraud?",
+                  "reply": "Four engineers for six months, pulled off fraud. Free weights aren't free at that price.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our models beat the free ones on most public benchmarks anyway.",
+                  "reply": "Public benchmarks again.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Fair enough. You know your own team, and its workload, far better than I do.",
+                  "reply": "Then you've just lost the argument.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Fraud can wait a quarter, surely, if credit is the bigger prize?",
+                  "reply": "Fraud never waits. Don't go there.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Ramp and residency",
+          "glyph": "trending-up",
+          "setting": "Day 30 is close. Nadia wants the ramp agreed, and Eleni wants to know where the data and the weights live.",
+          "beats": [
+            {
+              "id": "hb-t3-d3-1",
+              "speaker": "nadia",
+              "line": "The pilot looks good. Credit wants to know what production will deliver.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the business metric",
+              "why": "Ask what credit already measures. A count of drafts is activity, not value.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What does credit measure today that the pilot should move: turnaround, invented figures, memos per analyst?",
+                  "reply": "Turnaround and invented figures. Memos per analyst is the one their head watches.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would counting drafts generated each week show credit the progress?",
+                  "reply": "Drafts generated isn't value.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's just say it'll make a very big difference for credit.",
+                  "reply": "Big isn't a number.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'll double memos per analyst in production. You can quote me.",
+                  "reply": "Don't promise credit's numbers for them.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d3-2",
+              "speaker": "owen",
+              "line": "My report will carry whatever number you agree with credit.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the production number",
+              "why": "Let the validator name the number his report carries. Lowering the bar loses him for good.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then what number, on what test, should your report carry for production?",
+                  "reply": "Zero invented figures on four hundred memos, drafts in under two hours, one frozen version for twelve months.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Wouldn't ninety-five percent accuracy be a fair number for production?",
+                  "reply": "That's your number, not ours.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "weak",
+                  "text": "There are a lot of variables, so maybe we define it once production begins.",
+                  "reply": "Then my report says nothing.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we accept a few small figure errors if turnaround is fast enough?",
+                  "reply": "One invented figure fails credit.",
+                  "failure": "lower_the_bar"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d3-3",
+              "speaker": "tara",
+              "line": "So what do you want us to commit to?",
+              "skill": "ramp_commit",
+              "goal": "Open the ramp",
+              "whisper": "Commit what the forecast supports. A ramp is the commitment the buyer can defend.",
+              "why": "Commit only what the forecast supports, starting with the proven segment, and let usage earn the rest.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Only what the forecast supports. Business banking first, about forty percent of memo volume in year one, then a review. Would that fit?",
+                  "reply": "Forty percent in year one fits. The rest stays on demand until usage proves it.",
+                  "evidence": {
+                    "key": "ramp_commit",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "The full three-year licence for the whole bank gets you the best price.",
+                  "reply": "And the biggest risk.",
+                  "failure": "max_commit"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Shall I send over the volume tiers so you can pick the one that fits?",
+                  "reply": "Picking a tier isn't a plan.",
+                  "failure": "rate_card"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we agree a five-million commitment now and fill in the details later?",
+                  "reply": "No forecast, no commitment.",
+                  "failure": "commit_without_forecast",
+                  "flag": "commit_without_forecast"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d3-4",
+              "speaker": "tara",
+              "line": "Forty percent. And if usage runs ahead?",
+              "skill": "ramp_commit",
+              "goal": "Pin the true-up",
+              "why": "Agree how growth is billed before it happens, at the committed rate, so finance never meets a surprise.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then a quarterly true-up at the committed rate, and a second-year step to the full book if gates hold. Can you write that in?",
+                  "reply": "A quarterly true-up at the committed rate. I can write that in, and finance will accept it.",
+                  "evidence": {
+                    "key": "ramp_commit",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll work it out together if and when usage actually runs ahead.",
+                  "reply": "That's how surprise bills happen.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would it help if overages came at a lower rate than the commitment?",
+                  "reply": "You're cutting your own price unasked.",
+                  "failure": "negotiate_against_self"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Isn't it safer to commit to more now, given that rates rise next year?",
+                  "reply": "Next year's rates aren't my problem today.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d3-5",
+              "speaker": "lena",
+              "line": "Before production, I need to know where the data and the weights live.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open residency and access",
+              "whisper": "Hosted weights keep data and model in Australia. Support access is the question that's left.",
+              "why": "Answer where it lives, then ask what her register needs. The detail she asks for is the clause legal will write.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Everything stays in your Australian environment, weights included. What does your register need to record about our support access?",
+                  "reply": "Whether anyone offshore can reach the system. That decides what we tell APRA.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our support model is the same for every customer. Is that likely to be a problem?",
+                  "reply": "It might be. Don't wave it away.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's sort out the data and residency questions once production has started.",
+                  "reply": "Then production doesn't start.",
+                  "failure": "sequential_paper"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Since the weights sit on your servers, we can skip data governance, can't we?",
+                  "reply": "Everything goes through governance.",
+                  "failure": "dodge_governance"
+                }
+              ]
+            },
+            {
+              "id": "hb-t3-d3-6",
+              "speaker": "lena",
+              "line": "Support access is the part that worries me.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the clause",
+              "why": "Offer the control in her words and start legal now, so the clause is ready for committee day.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then we write it in: no access without your approval, logged, from named staff. Can legal start that clause this week?",
+                  "reply": "Approved, logged, named staff. Legal can start this week, so it's ready for committee day.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our support team is very reliable, so I really wouldn't worry.",
+                  "reply": "Reliable isn't a control.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll never need to access your systems at all, so there's nothing to write.",
+                  "reply": "Never is a promise you can't keep.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could legal look at the support terms after the committee signs?",
+                  "reply": "Then committee won't sign.",
+                  "failure": "sequential_paper"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "Model risk holds the line",
+        "setting": "Day 30 review. Ewan's report shows covenant accuracy at 97 percent, and Amara Okafor, Chief Privacy Officer, has joined.",
+        "curveball": "A pilot gate misses by a point, and a privacy question nobody briefed lands on the table.",
+        "beats": [
+          {
+            "id": "hb-t3-capstone-1",
+            "speaker": "owen",
+            "line": "Covenants came in at 97. The gate was 98. I can't sign.",
+            "skill": "bounded_pov",
+            "signal": "decision_criteria",
+            "core": true,
+            "why": "Hold the gate you agreed, then ask exactly what failed and when to rerun. The validator stays on your side.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "The gate stands. Which memos failed, and if we fix them by day 40, will you rerun the full gate then?",
+                "reply": "Eleven memos, all with unusual covenant wording. Fix them and I'll rerun the gate on day 40.",
+                "evidence": {
+                  "key": "decision_criteria",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Ninety-seven is very close to the gate. Could we call it a pass for now and fix the rest once we're in production?",
+                "reply": "Close isn't a pass.",
+                "failure": "lower_the_bar"
+              },
+              {
+                "kind": "weak",
+                "text": "Are you sure those covenants were labelled correctly by credit?",
+                "reply": "Credit labelled them. Don't go there.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "trap",
+                "text": "Why not extend the pilot another ninety days and aim higher?",
+                "reply": "Ninety days was never agreed.",
+                "failure": "unbounded_pilot",
+                "flag": "unbounded_pilot"
+              }
+            ]
+          },
+          {
+            "id": "hb-t3-capstone-2",
+            "speaker": "amara",
+            "line": "Tuning on past memos means training on customer data. Nobody told me.",
+            "skill": "paper_process",
+            "signal": "paper_process",
+            "core": true,
+            "why": "Own the miss, then ask what her assessment needs. Arguing that privacy doesn't apply ends the deal.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "You should have heard it first. Tuning runs in your environment, on data you approve. What does your assessment need from us?",
+                "reply": "The data list, the purpose, and who can see the tuned model. Then I can sign before committee day.",
+                "evidence": {
+                  "key": "paper_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "We've run exactly this kind of tuning at other banks without any privacy issues at all. Is a full assessment really needed here?",
+                "reply": "It is. Other banks aren't my customers.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "weak",
+                "text": "Let's finish the gate rerun first and bring privacy in once that's passed.",
+                "reply": "Then nothing trains until I sign.",
+                "failure": "sequential_paper"
+              },
+              {
+                "kind": "trap",
+                "text": "The data never leaves your servers, so privacy doesn't really apply here.",
+                "reply": "Privacy always applies.",
+                "failure": "dodge_governance"
+              }
+            ]
+          },
+          {
+            "id": "hb-t3-capstone-3",
+            "speaker": "nadia",
+            "line": "Does this push us past committee day?",
+            "skill": "decision_process",
+            "signal": "decision_process",
+            "core": true,
+            "why": "Give the champion the recovery plan with dates and owners, and offer to confirm it with each.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Not if both land by day 40: Ewan reruns the gate, Amara signs, we keep the forty-fifth. Shall I confirm with both?",
+                "reply": "Confirm it. Gate on day 40, Amara's sign-off, committee on the forty-fifth.",
+                "evidence": {
+                  "key": "decision_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Hopefully not. Let's see how the rerun goes first and take it from there.",
+                "reply": "Hope isn't a date.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "weak",
+                "text": "What do you think we should do from here, given the slip on covenants?",
+                "reply": "I was asking you.",
+                "failure": "hand_over_control"
+              },
+              {
+                "kind": "trap",
+                "text": "Can we ask the committee to approve now, subject to the rerun?",
+                "reply": "They don't approve subject to anything.",
+                "failure": "premature_close"
+              }
+            ]
+          },
+          {
+            "id": "hb-t3-capstone-4",
+            "speaker": "tara",
+            "line": "Does the slip change my forecast?",
+            "skill": "usage_forecast",
+            "why": "Change only what changed. A bigger commitment to make up time is a commitment without a forecast.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Only the start date. Same forty percent, same rate, the first month moves by ten days. Do you need it in writing today?",
+                "reply": "Yes, today. Same volume and rate, start date moved."
+              },
+              {
+                "kind": "weak",
+                "text": "There are a few moving parts. Can I come back to you next week?",
+                "reply": "Next week is after committee.",
+                "failure": "bury_the_answer"
+              },
+              {
+                "kind": "weak",
+                "text": "Would a discount on the first month help make up for the ten-day delay?",
+                "reply": "I didn't ask for one.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "trap",
+                "text": "Should we lock in a bigger commitment now, to make up for lost time?",
+                "reply": "No new forecast, no new commitment.",
+                "failure": "commit_without_forecast",
+                "flag": "commit_without_forecast"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 4,
+      "stage": "Close the multi-year platform",
+      "problem": "The pilot passed. Now the executive committee must commit for three years, finance must audit the case, and board risk needs an exit plan it can test.",
+      "concept": {
+        "title": "Executives buy the answer, then the way out.",
+        "body": "A three-year commitment is approved by people who never saw the pilot. Open with the recommendation and the money, build the case from the bank's own numbers, and bring the exit plan before legal asks: a model the bank hosts is the easiest exit to prove.",
+        "weak": "Let me walk you through how the pilot went, week by week.",
+        "strong": "My recommendation: business banking first, three years, and an exit you can test."
+      },
+      "cast": [
+        {
+          "id": "kate",
+          "name": "Gemma Whitaker",
+          "role": "Chief Operating Officer"
+        },
+        {
+          "id": "martin",
+          "name": "Wei Zhou",
+          "role": "Chief Financial Officer"
+        },
+        {
+          "id": "zoe",
+          "name": "Claire Donovan",
+          "role": "Deputy General Counsel"
+        },
+        {
+          "id": "tara",
+          "name": "Deepa Nair",
+          "role": "Head of Cloud FinOps"
+        },
+        {
+          "id": "nadia",
+          "name": "Nadia Khoury",
+          "role": "Head of AI Platform"
+        },
+        {
+          "id": "fiona",
+          "name": "Harriet Aldridge",
+          "role": "Chief Risk Officer"
+        },
+        {
+          "id": "liam",
+          "name": "Darius Cole",
+          "role": "Head of Institutional Banking"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Answer first to the COO",
+          "glyph": "message-square-text",
+          "setting": "Gemma Whitaker, Chief Operating Officer, gives you ten minutes between board papers.",
+          "beats": [
+            {
+              "id": "hb-t4-d1-1",
+              "speaker": "kate",
+              "line": "I've read the pilot summary. Ten minutes. What are you asking for?",
+              "skill": "answer_first",
+              "goal": "Answer first",
+              "why": "Executives decide in the first sentence. Lead with the ask and the outcome; background buries it.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Three years, business banking first. Drafts in under two hours, zero invented figures, and a version only your bank can change.",
+                  "reply": "That's clear. Business banking first. Why that order?"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let me start with some background on the pilot and how Ewan's three gates were set and passed.",
+                  "reply": "I said ten minutes.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Before I start, what would you most like to hear about first from me in the time we have?",
+                  "reply": "You asked for the meeting.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our model family spans small to frontier size, with long context, vision, tuning on your data and fully on-premises or air-gapped deployment.",
+                  "reply": "I didn't ask for a catalogue.",
+                  "failure": "feature_dump",
+                  "flag": "buries_financial_thesis"
+                }
+              ]
+            },
+            {
+              "id": "hb-t4-d1-2",
+              "speaker": "kate",
+              "line": "Why business banking first?",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the executive pain",
+              "whisper": "Gemma has heard the business head's number at executive committee. Let her say it.",
+              "why": "Answer with the loss the business already raised, and check that it's the one the COO has heard.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Because that's where late memos lost nine loans last quarter. Is that the number the business head has raised with you?",
+                  "reply": "It is. He's raised it twice at executive committee.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Because it delivers the most value fastest across the whole franchise.",
+                  "reply": "Most value is a slogan.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Isn't business banking where most of your growth is coming from?",
+                  "reply": "Not your call to make.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Because if a rival bank gets there first, you could lose the segment.",
+                  "reply": "Give me a number, not a fear.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "hb-t4-d1-3",
+              "speaker": "kate",
+              "line": "Twice, yes. He says it's costing us.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Pin the executive number",
+              "why": "Ask what the business put it at and where it's recorded. Your estimate is worth less than his slide.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What did he put it at, and does it show up anywhere in your own numbers?",
+                  "reply": "Thirty-five million in commitments a quarter. It's on his slide to the board.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We can work out the exact figure together later on.",
+                  "reply": "I'm asking now.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll win all of that back in the first year, easily.",
+                  "reply": "Easily? Nothing about this was easy.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Most banks lose two to three percent of commitments to slow credit. Does that sound right?",
+                  "reply": "I don't run most banks.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "hb-t4-d1-4",
+              "speaker": "kate",
+              "line": "Three years is an executive committee decision, not Callum's.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the multi-year signer",
+              "whisper": "Multi-year moves the signature to the CFO. Find the threshold.",
+              "why": "A longer term moves the signature up. Ask who sponsors and who signs the term.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who takes it to executive committee, and does the CFO sign the multi-year part?",
+                  "reply": "I sponsor it. Wei signs anything over three years or two million.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "So you can approve the three years yourself, then?",
+                  "reply": "Not alone.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll keep working through Callum, then, as before.",
+                  "reply": "Callum can't commit three years.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we sign one year now and renew it quietly each year, without the committee?",
+                  "reply": "Nothing renews quietly here.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "hb-t4-d1-5",
+              "speaker": "kate",
+              "line": "Wei will want his own look.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the CFO's condition",
+              "why": "Ask what the CFO needs and by which date. Vendor deadlines don't move committees.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What will Wei need to see before he signs, and by which committee date?",
+                  "reply": "A case he can audit from our own numbers. December committee, papers by the first.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Of course. Whenever he's ready to look at it.",
+                  "reply": "He's never ready unprompted.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "There are several financial models we could show him. Which one would he like?",
+                  "reply": "The one built from our numbers.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "If it slips past December, could we lose the current pricing?",
+                  "reply": "That's your problem, not Wei's.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Build the CFO business case",
+          "glyph": "calculator",
+          "setting": "Wei Zhou, Chief Financial Officer, has the pilot data and Deepa's forecast open.",
+          "beats": [
+            {
+              "id": "hb-t4-d2-1",
+              "speaker": "martin",
+              "line": "Walk me through the money.",
+              "skill": "business_case",
+              "goal": "Lead with the financial thesis",
+              "why": "Cost against the bank's own loss, in one breath. Usage and adjectives aren't a return.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "At full volume it's about a million a year, licence and compute. It protects part of thirty-five million a quarter in commitments.",
+                  "reply": "A million against thirty-five a quarter. Now show me the part I can audit."
+                },
+                {
+                  "kind": "weak",
+                  "text": "First let me explain how the pilot was designed and how the gates worked.",
+                  "reply": "I asked about money.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "It drives efficiency, accuracy and innovation across the whole credit function.",
+                  "reply": "Those aren't numbers.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Bankers loved it. Ninety percent of the pilot group used it every week.",
+                  "reply": "Usage isn't a return.",
+                  "failure": "vanity_metric",
+                  "flag": "buries_financial_thesis"
+                }
+              ]
+            },
+            {
+              "id": "hb-t4-d2-2",
+              "speaker": "martin",
+              "line": "Which part of the thirty-five million is really ours to win back?",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the auditable share",
+              "why": "Ask which part the bank's own review would claim. A CFO signs his team's number, not yours.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which of the nine lost loans would a two-hour draft have saved, by your credit team's own review?",
+                  "reply": "Credit thinks six of the nine. Call it twenty-three million a quarter.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "All of it, realistically. Faster memos win every deal.",
+                  "reply": "Nothing wins every deal.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Banks like yours typically recover about half of lost volume.",
+                  "reply": "Typically isn't audit.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Wouldn't it be fair to count the full thirty-five million a quarter as the upside in the business case?",
+                  "reply": "Not if I'm signing it.",
+                  "failure": "leading_question"
+                }
+              ]
+            },
+            {
+              "id": "hb-t4-d2-3",
+              "speaker": "martin",
+              "line": "Twenty-three million in commitments isn't revenue, though.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the return",
+              "whisper": "Commitments aren't revenue. Let Wei's own margin turn them into a number he signs.",
+              "why": "Let the CFO's own margin turn commitments into revenue. A return he computes is one he signs.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What margin does the bank book on a mid-market commitment, so we turn that into revenue you'd sign?",
+                  "reply": "About two percent net a year. So roughly one point eight million a year in margin, against a million in cost.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's not get too precise yet. The direction is clearly positive.",
+                  "reply": "Precision is my job.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Is margin really relevant here? The memo time saved by analysts justifies the spend on its own, doesn't it?",
+                  "reply": "Everything is relevant to me.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "So that's a twenty-three-million return on a one-million spend, then?",
+                  "reply": "Commitments aren't returns. Try again.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "hb-t4-d2-4",
+              "speaker": "martin",
+              "line": "If the numbers hold, I'll take it to executive committee.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the approval path",
+              "why": "Ask what happens at committee and after it. The step after approval is where multi-year deals slip.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What happens at executive committee, and what comes after it before a contract is signed?",
+                  "reply": "Committee approves the spend. Then the board risk committee sees anything on the material provider register.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Great. Could we send the contract for signature straight after the committee approves it?",
+                  "reply": "Not straight after. There's more.",
+                  "failure": "premature_close"
+                },
+                {
+                  "kind": "weak",
+                  "text": "What would you suggest as the next step from here?",
+                  "reply": "That's your job.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our price only holds until month-end, so could committee meet sooner?",
+                  "reply": "Committee doesn't move for vendors.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "hb-t4-d2-5",
+              "speaker": "martin",
+              "line": "Board risk is the one that surprises vendors.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the board step",
+              "whisper": "Board risk sees the material provider register. The tested exit plan is your ticket in.",
+              "why": "Ask when the last gate meets and what it needs that you haven't given. Then the close date is real.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "When does board risk meet, and what does it need from us that Eleni's register doesn't already have?",
+                  "reply": "February. It needs the tested exit plan and Harriet's sign-off. Committee in December, board risk in February, contract in March.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll prepare whatever board risk needs when we get to that stage of the process.",
+                  "reply": "You'll get there too late.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll leave board risk to Eleni and keep my own focus on you and the committee.",
+                  "reply": "Then you'll be surprised too.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we wait for the new financial year and start the whole thing then, with a fresh budget behind it?",
+                  "reply": "Then you lose a year of the case.",
+                  "failure": "deferral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Adoption and the paper path",
+          "glyph": "route",
+          "setting": "Gemma wants bankers using it in week one. Claire Donovan, Deputy General Counsel, owns the contract.",
+          "beats": [
+            {
+              "id": "hb-t4-d3-1",
+              "speaker": "kate",
+              "line": "The last tool we bought, bankers ignored for six months.",
+              "skill": "adoption_plan",
+              "goal": "Plan adoption",
+              "why": "Name the first users, the workflow and who runs the review. Adoption is a plan with an owner, not a hope.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Start with the twenty analysts behind those nine loans, drafts in their workflow, a weekly turnaround review. Who leads it?",
+                  "reply": "The head of business credit. He wants it, so he'll lead it."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Once bankers see the drafts, adoption usually takes care of itself.",
+                  "reply": "It didn't last time.",
+                  "failure": "skip_adoption"
+                },
+                {
+                  "kind": "weak",
+                  "text": "It's an intuitive tool, and bankers usually take to it within days.",
+                  "reply": "Usually isn't a plan.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could your change team run the rollout while we focus on the model?",
+                  "reply": "Our change team is booked for a year.",
+                  "failure": "hand_over_control",
+                  "flag": "ignores_change_management"
+                }
+              ]
+            },
+            {
+              "id": "hb-t4-d3-2",
+              "speaker": "nadia",
+              "line": "I'll keep pushing, but I'm stretched across six projects.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Widen the champion",
+              "whisper": "Nadia carried the pilot. Production needs a business owner too.",
+              "why": "A stretched champion needs a business owner beside her, not more work. Ask who that is.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who in business credit could own rollout day to day, so you can stay on the platform?",
+                  "reply": "The same man. Nobody in the bank has more to win than him.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "That's fine, I'll keep working directly with you on everything.",
+                  "reply": "That's how I end up the bottleneck.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "weak",
+                  "text": "No worries at all, we'll make it work somehow.",
+                  "reply": "That's not a plan.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "You're our champion, so the rollout is really yours to carry from here on, isn't it, Nadia?",
+                  "reply": "Not alone, it isn't.",
+                  "failure": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "hb-t4-d3-3",
+              "speaker": "kate",
+              "line": "He'll do it if I ask him, not a vendor.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Commit the sponsor",
+              "why": "Ask the sponsor to make the ask and put the target in the owner's objectives. Going around her loses both.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would you ask him this week, and put his turnaround target in his own objectives?",
+                  "reply": "I'll ask him Thursday, and his turnaround target goes in his objectives.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sounds good. Let me know how it goes with him.",
+                  "reply": "You should be asking for more.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Once he sees it, he'll champion it for sure.",
+                  "reply": "Don't promise him for me.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should I just reach out to him directly this week, and save you the time of asking him?",
+                  "reply": "Not if you want me on side.",
+                  "failure": "go_around"
+                }
+              ]
+            },
+            {
+              "id": "hb-t4-d3-4",
+              "speaker": "zoe",
+              "line": "Three years with a material provider means a contract board risk can read.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the contract terms",
+              "whisper": "Board risk reads exit first. Who owns the tuned model is the next question.",
+              "why": "Ask which terms the last gate reads first. Promising everything to everyone invites a harder read.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which terms will board risk read first: the exit plan, rights to the model tuned on your memos, or support access?",
+                  "reply": "All three, exit first. They'll want to know we keep the tuned model if we leave.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our standard enterprise terms are already used by large banks. Will those do?",
+                  "reply": "Large banks negotiate. So will we.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's settle the price first, and then legal can review the terms.",
+                  "reply": "Then terms will cost you a quarter.",
+                  "failure": "sequential_paper"
+                },
+                {
+                  "kind": "trap",
+                  "text": "You'll own everything outright, forever, with no conditions attached. Legal won't have a single thing to worry about.",
+                  "reply": "Everything has conditions. Show me.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "hb-t4-d3-5",
+              "speaker": "zoe",
+              "line": "Ownership of the tuned model is where this gets hard.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the hardest clause",
+              "why": "Settle the hardest clause first, in plain terms, with a date for the redline.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Settle it first: the tuned model stays under your control, perpetually licensed for the pinned version. Redline by the fifteenth?",
+                  "reply": "Under our control, perpetual for the pinned version. We'll redline by the fifteenth, in time for board risk papers.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We can figure out the ownership details later, once the price is agreed.",
+                  "reply": "Later is board risk day.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "What would you like the ownership clause to say, in your own words?",
+                  "reply": "You're the one selling.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we leave model ownership out of the contract, since it rarely comes up?",
+                  "reply": "It always comes up. Board risk asks first.",
+                  "failure": "dodge_governance"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The executive committee",
+        "setting": "Executive committee. Darius Cole, Head of Institutional Banking, sits in, and procurement has sent a discount request.",
+        "curveball": "A business head the deal never touched asks why his division goes second, and procurement wants fifteen percent off.",
+        "beats": [
+          {
+            "id": "hb-t4-capstone-1",
+            "speaker": "martin",
+            "line": "Give the committee the answer in one breath.",
+            "skill": "answer_first",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "The whole case in one breath: term, sequence, money, sponsor and signer. Then let the signer confirm it.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Three years, business banking first, a million a year against one point eight in margin. Gemma sponsors, you sign. Is that the paper?",
+                "reply": "That's the paper. Gemma sponsors, I sign the three years.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "To give context, let me first cover the pilot design and gate results.",
+                "reply": "One breath. That wasn't it.",
+                "failure": "bury_the_answer"
+              },
+              {
+                "kind": "weak",
+                "text": "It's a transformational platform for the bank's whole AI future, isn't it?",
+                "reply": "Transformational isn't a number.",
+                "failure": "generic_value"
+              },
+              {
+                "kind": "trap",
+                "text": "Our models run anywhere, from public cloud to fully air-gapped sites, and tune on your own data with full control over every version.",
+                "reply": "That's a brochure, not an answer.",
+                "failure": "feature_dump",
+                "flag": "buries_financial_thesis"
+              }
+            ]
+          },
+          {
+            "id": "hb-t4-capstone-2",
+            "speaker": "liam",
+            "line": "Why does institutional banking go second? Our deals are bigger.",
+            "skill": "adoption_plan",
+            "signal": "champion",
+            "core": true,
+            "why": "Answer the newcomer with the reason and his own path in: same gates, a date. Rushing him breaks the gates.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Because business credit proved the gates first. Would your team want the same gates, with a date for your first memo?",
+                "reply": "Same gates, and a date. Put us in the second wave and I'll back it at committee.",
+                "evidence": {
+                  "key": "champion",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Business banking was simply the better pilot. That's how it worked out.",
+                "reply": "That's not an answer to me.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "weak",
+                "text": "We can roll out to institutional at the same time, if you'd like.",
+                "reply": "And break the gates? No.",
+                "failure": "over_promise"
+              },
+              {
+                "kind": "trap",
+                "text": "Could your bankers just start using it now, without a formal rollout?",
+                "reply": "Without a plan? Never.",
+                "failure": "skip_adoption",
+                "flag": "ignores_change_management"
+              }
+            ]
+          },
+          {
+            "id": "hb-t4-capstone-3",
+            "speaker": "fiona",
+            "line": "Procurement wants fifteen percent off. Risk wants to know that doesn't cost us support.",
+            "skill": "cost_to_serve",
+            "signal": "metrics",
+            "core": true,
+            "why": "Trade, never give: a discount for a longer term, with the terms risk relies on unchanged.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Then trade it: fifteen percent for the three-year term, with support and exit terms unchanged. Does that keep your numbers whole?",
+                "reply": "Support and exit unchanged, zero forced revalidations still the target. That keeps my numbers whole.",
+                "evidence": {
+                  "key": "metrics",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "We could probably find fifteen percent somewhere without much trouble.",
+                "reply": "Then your price was padded.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "weak",
+                "text": "Fifteen percent is unreasonable for a contract like this, isn't it?",
+                "reply": "It's procurement's job to ask.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "trap",
+                "text": "Should we just accept the fifteen percent to get it signed today?",
+                "reply": "Give away value and I'll wonder what else goes.",
+                "failure": "discount_before_value"
+              }
+            ]
+          },
+          {
+            "id": "hb-t4-capstone-4",
+            "speaker": "kate",
+            "line": "Last question. What does week one look like?",
+            "skill": "adoption_plan",
+            "why": "Week one names users, an owner and a control. Handing it to the buyer's team is how tools die.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Twenty analysts drafting in their workflow, a weekly review run by business credit, and Ewan checking the frozen version monthly. Right?",
+                "reply": "That's week one. Put it in the paper."
+              },
+              {
+                "kind": "weak",
+                "text": "Week one is mainly setup, and adoption should follow naturally from there.",
+                "reply": "Naturally didn't work last time.",
+                "failure": "skip_adoption"
+              },
+              {
+                "kind": "weak",
+                "text": "We'll decide week one together once the contract is signed and filed.",
+                "reply": "Then I'm not signing.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "Should your team plan week one, so ours can stay focused on the model itself?",
+                "reply": "That's how the last tool died.",
+                "failure": "hand_over_control",
+                "flag": "ignores_change_management"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

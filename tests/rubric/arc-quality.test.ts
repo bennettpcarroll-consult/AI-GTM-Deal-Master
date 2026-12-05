@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { loadCurriculum } from '../../src/lib/curriculum/load';
+import { arcFor, loadCurriculum } from '../../src/lib/curriculum/load';
+import { allPaths } from '../../src/lib/paths';
+import { assignRoomArchetypes } from '../../src/lib/role-archetypes';
 import { TIERS, type ArcBeat, type Tier } from '../../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, roomDone, setUpRoom, type MoveKind, type RoomContext, type RoomInput, type RoomState, firstPickScore } from '../../src/lib/deal-room';
 import { gradeSession } from '../../src/lib/grader';
@@ -14,6 +16,7 @@ import { emptyAppState } from '../../src/lib/store';
 const curriculum = loadCurriculum();
 const arcs = Object.values(curriculum.arcs);
 const base = { clusterId: 'agentic_harness', verticalId: 'banking_fsi' } as const;
+type Base = { clusterId: RoomInput['clusterId']; verticalId: RoomInput['verticalId']; seatId?: string };
 
 function scenes(arc: (typeof arcs)[number]) {
   return arc.pillars.flatMap((pillar) => [...pillar.drills, pillar.capstone].map((scene) => ({ pillar, scene })));
@@ -33,13 +36,32 @@ function play(rc: RoomContext, start: RoomState, choose: (rs: RoomState) => Move
   return rs;
 }
 
-function room(input: Partial<RoomInput> & { tier: Tier; mode: 'drill' | 'boss' }) {
-  return setUpRoom(curriculum, { ...base, drillIndex: 0, ...input });
+function room(input: Partial<RoomInput> & { tier: Tier; mode: 'drill' | 'boss' }, path: Base = base) {
+  return setUpRoom(curriculum, { ...path, drillIndex: 0, ...input });
 }
 
 describe('authored arc content', () => {
   it('has the reference arc for Agentic Harness x Banking', () => {
     expect(curriculum.arcs.agentic_harness__banking_fsi?.account.name).toBe('Northbridge');
+  });
+
+  it('plays a company arc only on that company path, which every gate then iterates (Mistral ANZ, 2026-12-05)', () => {
+    for (const arc of arcs.filter((candidate) => candidate.seat)) {
+      expect(arcFor(curriculum, arc.cluster, arc.vertical, arc.seat)?.id).toBe(arc.id);
+      expect(arcFor(curriculum, arc.cluster, arc.vertical)?.id).not.toBe(arc.id);
+      for (const other of Object.keys(curriculum.plays.seats).filter((seat) => seat !== arc.seat)) expect(arcFor(curriculum, arc.cluster, arc.vertical, other)?.id).not.toBe(arc.id);
+      expect(allPaths(curriculum).some((path) => path.clusterId === arc.cluster && path.verticalId === arc.vertical && path.seatId === arc.seat)).toBe(true);
+    }
+    expect(curriculum.arcs.foundation_models__banking_fsi__mistral?.account.name).toBe('Harbourline');
+  });
+
+  it('shows each Harbourline buyer with the name the other buyers use for them', () => {
+    const arc = curriculum.arcs.foundation_models__banking_fsi__mistral!;
+    for (const pillar of arc.pillars) {
+      const seats = pillar.cast.map((member) => ({ key: `${member.name}, ${member.role}`, name: member.name, role: member.role }));
+      const drawn = assignRoomArchetypes(seats, `${arc.cluster}__${arc.vertical}`);
+      for (const seat of seats) expect(drawn[seat.key]?.firstName, `tier ${pillar.tier} ${seat.key}`).toBe(seat.name.split(' ')[0]);
+    }
   });
 
   it('never repeats a buyer line or an option anywhere in the arc', () => {
@@ -114,7 +136,10 @@ describe('authored arc content', () => {
   });
 });
 
-describe('authored deal room', () => {
+for (const arc of arcs) {
+  const path: Base = { clusterId: arc.cluster, verticalId: arc.vertical, seatId: arc.seat };
+  // Every authored arc, the layer's and each company's own (Mistral ANZ, 2026-12-05), plays through the engine.
+  describe(`authored deal room: ${arc.id}`, () => {
   it('passes every drill and capstone at 100 when the learner always picks the elite move', () => {
     for (const tier of TIERS) {
       for (const input of [
@@ -124,7 +149,7 @@ describe('authored deal room', () => {
         { mode: 'boss' as const, drillIndex: 0 },
         { mode: 'boss' as const, drillIndex: 0, fastTrack: true }
       ]) {
-        const { rc, state } = room({ tier, ...input });
+        const { rc, state } = room({ tier, ...input }, path);
         const end = play(rc, state, () => 'elite');
         const grade = gradeSession(curriculum.rubrics[tier], end.sim);
         const where = `tier ${tier} ${input.mode} ${input.drillIndex + 1}${'fastTrack' in input ? ' fast' : ''}`;
@@ -139,7 +164,7 @@ describe('authored deal room', () => {
   it('never earns buyer evidence from a weak or trap move', () => {
     for (const tier of TIERS) {
       for (const drillIndex of [0, 1, 2]) {
-        const { rc, state } = room({ tier, mode: 'drill', drillIndex });
+        const { rc, state } = room({ tier, mode: 'drill', drillIndex }, path);
         let rs = state;
         while (!roomDone(rs)) {
           const beat = currentBeat(rc, rs)!;
@@ -157,7 +182,7 @@ describe('authored deal room', () => {
   });
 
   it('opens a signal with a partial answer and needs the follow-up beat for proof', () => {
-    const { rc, state } = room({ tier: 1, mode: 'drill', drillIndex: 0 });
+    const { rc, state } = room({ tier: 1, mode: 'drill', drillIndex: 0 }, path);
     let rs = state;
     while (currentBeat(rc, rs)?.kind !== 'open') rs = chooseMove(rc, rs, currentBeat(rc, rs)!.moves.findIndex((move) => move.kind === 'elite')).state;
     const opened = chooseMove(rc, rs, currentBeat(rc, rs)!.moves.findIndex((move) => move.kind === 'elite'));
@@ -168,7 +193,7 @@ describe('authored deal room', () => {
   });
 
   it('plays a missed drill beat forward with the buyer pushing back, and scores first-pick accuracy', () => {
-    const { rc, state } = room({ tier: 2, mode: 'drill', drillIndex: 0 });
+    const { rc, state } = room({ tier: 2, mode: 'drill', drillIndex: 0 }, path);
     const first = currentBeat(rc, state)!;
     const missed = chooseMove(rc, state, first.moves.findIndex((move) => move.kind === 'weak'));
     expect(currentBeat(rc, missed.state)!.id).not.toBe(first.id);
@@ -181,10 +206,10 @@ describe('authored deal room', () => {
 
   it('trips the matching red flag when the learner takes a flagged trap in a capstone', () => {
     for (const tier of TIERS) {
-      const flagged = curriculum.arcs.agentic_harness__banking_fsi!.pillars[tier - 1]!.capstone.beats.find((beat) => beat.options.some((option) => option.flag));
+      const flagged = arc.pillars[tier - 1]!.capstone.beats.find((beat) => beat.options.some((option) => option.flag));
       if (!flagged) continue;
       const flag = flagged.options.find((option) => option.flag)!;
-      const { rc, state } = room({ tier, mode: 'boss' });
+      const { rc, state } = room({ tier, mode: 'boss' }, path);
       const end = play(rc, state, (rs) => (currentBeat(rc, rs)?.id === flagged.id ? (flag.kind as MoveKind) : 'elite'));
       const grade = gradeSession(curriculum.rubrics[tier], end.sim);
       expect(grade.autoFails.map((hit) => hit.id), `tier ${tier}`).toContain(flag.flag);
@@ -193,18 +218,18 @@ describe('authored deal room', () => {
   });
 
   it('fails a capstone on a missed core move, then clears it with a retry of only that move', () => {
-    const { rc, state } = room({ tier: 3, mode: 'boss' });
+    const { rc, state } = room({ tier: 3, mode: 'boss' }, path);
     const core = rc.arc!.beats.find((beat) => beat.core)!;
     const end = play(rc, state, (rs) => (currentBeat(rc, rs)?.id === core.id ? 'weak' : 'elite'));
     expect(gradeSession(curriculum.rubrics[3], end.sim).passed).toBe(false);
-    const retry = room({ tier: 3, mode: 'boss', beatIds: [core.id] });
+    const retry = room({ tier: 3, mode: 'boss', beatIds: [core.id] }, path);
     expect(retry.rc.arc!.beats.map((beat) => beat.id)).toEqual([core.id]);
     const cleared = play(retry.rc, retry.state, () => 'elite');
     expect(gradeSession(curriculum.rubrics[3], cleared.sim).passed).toBe(true);
   });
 
   it('still passes a capstone when only a non-core move is missed', () => {
-    const { rc, state } = room({ tier: 1, mode: 'boss' });
+    const { rc, state } = room({ tier: 1, mode: 'boss' }, path);
     const extra = rc.arc!.beats.find((beat) => !beat.core)!;
     const end = play(rc, state, (rs) => (currentBeat(rc, rs)?.id === extra.id ? 'weak' : 'elite'));
     const grade = gradeSession(curriculum.rubrics[1], end.sim);
@@ -213,11 +238,12 @@ describe('authored deal room', () => {
   });
 
   it('plays only the core moves on the fast track', () => {
-    const fast = room({ tier: 2, mode: 'boss', fastTrack: true });
+    const fast = room({ tier: 2, mode: 'boss', fastTrack: true }, path);
     expect(fast.rc.arc!.beats.every((beat) => beat.core)).toBe(true);
     expect(fast.rc.arc!.beats.length).toBe(3);
   });
 });
+}
 
 describe('spaced retrieval of missed moves', () => {
   const today = '2026-11-26';

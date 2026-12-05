@@ -148,7 +148,8 @@
         "room_line": "OpenAI is bidding too, with its hosted models and a lower price per token.",
         "products": [
           "Mistral",
-          "Le Chat"
+          "Le Chat",
+          "Forge"
         ],
         "never": [
           "your token price",
@@ -156,7 +157,7 @@
         ],
         "vendor": "Mistral AI",
         "usp": "European frontier lab: open and commercial models you can run on your own servers.",
-        "wins": "EU banks, public sector and industrials that need sovereignty and self-hosted deployment.",
+        "wins": "Banks, governments and defence buyers that need models on their own infrastructure.",
         "exposed": "Smaller ecosystem and fewer US enterprise references than the American labs.",
         "narrative": "Sell control: European ownership, weights the customer can host, and no dependency on a US provider's terms or region.",
         "ask": "Which use case fails on today's accuracy bar, and has Mistral been tested on it?",
@@ -169,6 +170,42 @@
               "url": "https://www.tomshardware.com/tech-industry/semiconductors/asml-makes-usd1-5billion-investment-in-mistral-ai-asml-becomes-the-largest-shareholder-for-the-french-ai-start-up"
             },
             "checked": "2026-11-30"
+          },
+          {
+            "text": "Mistral launched Forge so enterprises train models on their own knowledge.",
+            "date": "2026-03-17",
+            "source": {
+              "name": "Mistral AI",
+              "url": "https://mistral.ai/news/forge"
+            },
+            "checked": "2026-12-05"
+          },
+          {
+            "text": "France's armed forces ministry awarded Mistral a framework agreement.",
+            "date": "2026-01-08",
+            "source": {
+              "name": "Reuters via The Star",
+              "url": "https://www.thestar.com.my/tech/tech-news/2026/01/08/france039s-armed-forces-ministry-awards-mistral-ai-framework-agreement"
+            },
+            "checked": "2026-12-05"
+          },
+          {
+            "text": "Microsoft Foundry runs Mistral models in cloud or fully disconnected environments.",
+            "date": "2026-07-21",
+            "source": {
+              "name": "Microsoft",
+              "url": "https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/"
+            },
+            "checked": "2026-12-05"
+          },
+          {
+            "text": "Cloudera and Mistral partnered to run Mistral on-premises and air-gapped.",
+            "date": "2026-09-11",
+            "source": {
+              "name": "IT Brief Australia",
+              "url": "https://itbrief.com.au/story/cloudera-mistral-partner-on-sovereign-enterprise-ai"
+            },
+            "checked": "2026-12-05"
           }
         ],
         "counters": {
