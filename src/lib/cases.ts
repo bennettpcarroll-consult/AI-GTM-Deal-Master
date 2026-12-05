@@ -19,6 +19,8 @@ export const caseSchema = z
     track: z.string().min(1).optional(),
     region: z.string().min(1),
     label: z.string().min(1).max(16),
+    /** The case's name at setup, by what it is modelled on ("CBA case"), so the learner knows the deal at a glance. */
+    tag: z.string().min(1).max(24),
     title: z.string().min(1),
     subtitle: z.string().min(1),
     status: z.enum(['live', 'next']),

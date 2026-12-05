@@ -30,7 +30,7 @@ describe('onboarding choice board', () => {
     // Category glyphs, company marks and industry glyphs share ChoiceTile; selection is ink on every step,
     // never a category tint or a teal tick on one step and a black one on the next.
     expect(start).toContain('<CompanyLogo id={player.id} name={player.name} size="tile" />');
-    expect(start.match(/<ChoiceTile>/g)?.length).toBe(3);
+    expect(start.match(/<ChoiceTile>/g)?.length).toBe(4); // categories, companies, industries, and a company's upcoming track (Public Sector)
     expect(start).not.toContain('categoryStyle');
     expect(start).not.toContain('IconTile');
     expect(start).not.toContain('accent');
