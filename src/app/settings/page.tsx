@@ -22,6 +22,7 @@ export default function SettingsPage() {
 
   const active = state.trajectories.find((trajectory) => trajectory.id === state.activeTrajectoryId);
   const soundOn = state.sound !== false;
+  const coachOn = state.coach !== false;
 
   return (
     <AppShell state={state} trajectory={active}>
@@ -139,24 +140,47 @@ export default function SettingsPage() {
 
         {/* Single Unified Control & Reset Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-hairline bg-paper px-6 py-4 shadow-sm">
-          <div className="flex items-center gap-3">
-            <span className="t-small font-medium text-ink">Sound effects</span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={soundOn}
-              aria-label="Sound effects"
-              onClick={() => update((current) => ({ ...current, sound: current.sound === false }))}
-              className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-                soundOn ? 'bg-ink' : 'bg-muted'
-              }`}
-            >
-              <span
-                className={`inline-block h-5 w-5 transform rounded-full bg-paper shadow-sm transition-transform ${
-                  soundOn ? 'translate-x-5' : 'translate-x-0.5'
+          <div className="flex flex-wrap items-center gap-6">
+            <div className="flex items-center gap-3">
+              <span className="t-small font-medium text-ink">Sound effects</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={soundOn}
+                aria-label="Sound effects"
+                onClick={() => update((current) => ({ ...current, sound: current.sound === false }))}
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+                  soundOn ? 'bg-ink' : 'bg-muted'
                 }`}
-              />
-            </button>
+              >
+                <span
+                  className={`inline-block h-5 w-5 transform rounded-full bg-paper shadow-sm transition-transform ${
+                    soundOn ? 'translate-x-5' : 'translate-x-0.5'
+                  }`}
+                />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="t-small font-medium text-ink">Coach hints</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={coachOn}
+                aria-label="Coach hints"
+                onClick={() => update((current) => ({ ...current, coach: current.coach === false }))}
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+                  coachOn ? 'bg-ink' : 'bg-muted'
+                }`}
+              >
+                <span
+                  className={`inline-block h-5 w-5 transform rounded-full bg-paper shadow-sm transition-transform ${
+                    coachOn ? 'translate-x-5' : 'translate-x-0.5'
+                  }`}
+                />
+              </button>
+            </div>
+
           </div>
 
           <div className="flex flex-wrap items-center gap-2">

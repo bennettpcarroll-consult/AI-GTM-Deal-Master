@@ -6,6 +6,7 @@ import { Check, ChevronDown, ChevronRight, Lock } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { AddIndustry } from '@/components/add-industry';
 import { CaseBanner } from '@/components/case-banner';
+import { DealCanvas } from '@/components/deal-canvas';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
@@ -14,7 +15,8 @@ import { RolePortrait } from '@/components/reveal/role-portrait';
 import { SeatStrip } from '@/components/seat-strip';
 import { Loading, VendorBadge } from '@/components/ui';
 import { loadCompetition, seatById } from '@/lib/competition';
-import { arcFor, dealAccount, loadCurriculum } from '@/lib/curriculum/load';
+import { dealCanvas } from '@/lib/canvas';
+import { arcFor, dealAccount, loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
 import { pathFor, progressBeat, type PathNode, type PillarPath, type ProgressBeat } from '@/lib/path';
 import { DealTrophyPlaque } from '@/components/trophy/deal-trophy-plaque';
@@ -86,6 +88,11 @@ export default function PathPage() {
   const vertical = curriculum.verticals[trajectory.verticalId];
   const comp = loadCompetition();
   const activeSeat = trajectory.seatId ? seatById(comp, trajectory.clusterId, trajectory.seatId) : undefined;
+  // What the buyers have told you on this path so far, across pillars.
+  const canvas = dealCanvas(trajectory.sessions);
+  const signalDefs = signalDefinitions(curriculum);
+  const signalLabel = (id: string) => signalDefs.find((definition) => definition.id === id)?.label ?? id;
+  const canvasCard = <DealCanvas canvas={canvas} signalLabel={signalLabel} />;
   const headerContext = `${activeSeat?.name ?? cluster.display_name} × ${vertical.short_name}`;
 
   // Before the beat plays, the finished step still looks open and the next step still looks locked.
@@ -226,6 +233,7 @@ export default function PathPage() {
               );
             })}
 
+            <div className="xl:hidden empty:hidden">{canvasCard}</div>
             <DealTrophyPlaque
               trophy={deriveDealTrophy(curriculum, trajectory)}
               seller={loadSellerProfile()}
@@ -243,6 +251,11 @@ export default function PathPage() {
                 <p className="mt-1 t-small font-medium text-ink">{account.name ? `${account.name} · ${vertical.short_name}` : vertical.display_name}</p>
                 {account.summary && <p className="mt-1 t-chip text-slate">{account.summary}</p>}
                 {account.disclosure && <p className="mt-1 t-chip italic text-slate">{account.disclosure}</p>}
+                {account.value && (
+                  <p className="mt-2 t-chip text-slate" title={account.value.basis}>
+                    <span className="font-medium text-ink">{account.value.amount}</span> · deal value
+                  </p>
+                )}
                 <p className="mt-1 flex items-center gap-1.5 t-chip text-slate">
                   <span className="h-1.5 w-1.5 rounded-full bg-scale-ink" aria-hidden="true" />
                   {cluster.display_name}
@@ -296,6 +309,7 @@ export default function PathPage() {
                 );
               })()}
             </section>
+            {canvasCard}
             <div className="rounded-card border border-hairline bg-paper px-4 py-3 shadow-sm empty:hidden">
               <AddIndustry state={state} trajectory={trajectory} update={update} />
             </div>

@@ -689,7 +689,9 @@ export const arcSchema = z.object({
     /** A short label for the case this arc plays (e.g. "ANZ case"), shown on its industry at setup and on the path. */
     badge: z.string().max(16).optional(),
     /** A real company played as a simulation says so wherever the account appears (Benney, 2026-12-06: name CBA, people simulated). */
-    disclosure: z.string().optional()
+    disclosure: z.string().optional(),
+    /** The deal's size from the arc's own economics, shown beside the forecast stage. basis says how it was reached. */
+    value: z.object({ amount: z.string().max(24), basis: z.string().max(90) }).optional()
   }),
   pillars: z
     .array(
