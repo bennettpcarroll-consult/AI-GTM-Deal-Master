@@ -1,6 +1,7 @@
 import { buildCurriculum, CurriculumError, pathVertical, type Curriculum } from '../src/lib/curriculum/load';
 import { composeScenario, trajectoryId } from '../src/lib/composer';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../src/lib/curriculum/schema';
+import { loadCases, staleCaseFacts } from '../src/lib/cases';
 import { loadCompetition, staleFacts } from '../src/lib/competition';
 import { loadFieldSignals, staleSignals } from '../src/lib/field-signals';
 
@@ -71,6 +72,10 @@ function main(): number {
   const competition = loadCompetition();
   for (const report of staleFacts(competition, new Date())) problems.push(`competition fact ${report.id}: ${report.reason}`);
 
+  // Case files: the same re-check window as competition facts.
+  const cases = loadCases();
+  for (const report of staleCaseFacts(cases, new Date(), competition.recheck_days)) problems.push(`case fact ${report.id}: ${report.reason}`);
+
   if (problems.length > 0) {
     console.error(`Curriculum check failed with ${problems.length} problem(s):`);
     for (const problem of problems) console.error(`- ${problem}`);
@@ -82,6 +87,7 @@ function main(): number {
   );
   console.log(`Field signals OK: ${fieldSignals.signals.length} cited cards, none stale.`);
   console.log(`Competition OK: ${Object.values(competition.layers).flat().length} players, none stale.`);
+  console.log(`Case files OK: ${cases.length} cases, none stale.`);
   console.log(`Composed ${scenarios} scenarios across ${trajectories.size} cluster x vertical trajectories.`);
   return 0;
 }

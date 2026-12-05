@@ -16,9 +16,9 @@ import { COLOR } from '@/lib/tokens';
 
 const NAV = [
   { href: '/path', label: 'Path', icon: Home, also: [] },
-  // Daily reps sit under Skills, field signals under Competition, so their tab stays lit.
+  // Daily reps sit under Skills, field signals and case files under Competition, so their tab stays lit.
   { href: '/skills', label: 'Skills', icon: BarChart3, also: ['/reps'] },
-  { href: '/competition', label: 'Competition', icon: Swords, also: ['/signals'] },
+  { href: '/competition', label: 'Competition', icon: Swords, also: ['/signals', '/cases'] },
   { href: '/settings', label: 'Settings', icon: Settings, also: [] }
 ] as const;
 

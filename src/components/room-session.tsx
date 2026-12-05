@@ -338,7 +338,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     const firstRoom = trajectory.sessions.length === 0;
     const retry = !isBoss && trajectory.sessions.some((session) => session.tier === tier && session.drillId === (drill?.id ?? null) && !session.passed);
     const rules = isBoss ? 'No coaching. Zero red flags.' : `Every move stands. Win every signal, score ${rubric.core_gate_pass_min}%.`;
-    const intelBullets = situation
+    const intelBullets = scene?.arc.seat && scene.arc.account.intel ? scene.arc.account.intel : situation
       .split(/(?<=[.;])\s+/)
       .map((s) => s.trim().replace(/[.;]+$/, ''))
       .filter(Boolean)
@@ -369,7 +369,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         <div className="room-grid flex-1 py-6">
           <div className="flex min-w-0 flex-col gap-5">
             <TableStrip
-              seats={payload.personas.map((persona) => ({ key: persona.role, name: persona.role, role: persona.role }))}
+              seats={committeeSeats(scene, payload.personas, [])}
               state={setup.state}
               spoken={[]}
               preview

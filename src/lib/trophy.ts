@@ -1,3 +1,4 @@
+import { loadCompetition, seatById } from './competition';
 import type { Curriculum } from './curriculum/load';
 import { forecastFor } from './forecast';
 import { tierUnlocked, type Trajectory } from './store';
@@ -43,7 +44,8 @@ export function deriveDealTrophy(
   const vertical = curriculum.verticals[trajectory.verticalId];
   const scenarioKey = `${trajectory.clusterId}__${trajectory.verticalId}`;
   const scenario = curriculum.scenarios[scenarioKey];
-  const vendorName = trajectory.seatId ?? cluster?.display_name ?? trajectory.clusterId;
+  // The company's display name (Mistral), never its id (mistral).
+  const vendorName = seatById(loadCompetition(), trajectory.clusterId, trajectory.seatId ?? undefined)?.name ?? cluster?.display_name ?? trajectory.clusterId;
   const verticalName = vertical?.display_name ?? trajectory.verticalId;
   const stackLayer = cluster?.display_name ?? trajectory.clusterId;
   const displacedRival = 'Status Quo';

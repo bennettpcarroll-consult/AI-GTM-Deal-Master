@@ -6120,6 +6120,108 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "foundation_models__banking_fsi__mistral": {
+      "1": {
+        "speaker": "Siobhan Kelly, Chief Information Security Officer",
+        "line": "Our tenancy with the US lab renews next year, and every desk uses it daily. Legal says customer data in prompts never leaves Australia. I cannot prove that today.",
+        "catch": "I cannot prove that today.",
+        "moves": {
+          "elite": "Then that gap is the case. Which workloads put customer data in prompts, and would running those on your own compute close it?",
+          "weak": "Most providers offer data residency options now, so the incumbent can probably fix that at renewal.",
+          "trap": "Then move everything to us before renewal. Shall we scope a full replacement of the assistant now?"
+        },
+        "replies": {
+          "elite": "Credit and collections. Both sit with model risk, and our own compute would close it.",
+          "weak": "Probably is not something I can put in front of APRA.",
+          "trap": "Rip out a tool the whole bank uses? Not on that timeline."
+        },
+        "heard": {
+          "elite": "They want the workloads, not a rip and replace.",
+          "weak": "They handed the fix back to the incumbent.",
+          "trap": "A replacement pitch before anyone sized the gap."
+        },
+        "why": "Turn the residency gap into a bounded workload, not a fight for every seat.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "premature_close"
+        }
+      },
+      "2": {
+        "speaker": "Rohan Mehta, Head of Digital Banking",
+        "line": "The US lab just offered their newest model at no extra cost inside our current deal. My team loved the demo. Why would we pay a second provider?",
+        "catch": "The US lab just offered their newest model at no extra cost inside our current deal.",
+        "moves": {
+          "elite": "Free inside the seat deal, yes. Does it run on your compute, and will model risk sign off each version change it brings?",
+          "weak": "Our models score well on public benchmarks, so quality should hold up against their new release.",
+          "trap": "We can match that. Would you take our models free for a year if you sign the platform deal now?"
+        },
+        "replies": {
+          "elite": "No, it runs in their cloud. Ewan has to re-approve every version.",
+          "weak": "Public benchmarks are not our credit memos.",
+          "trap": "Free for a year means a price shock in year two."
+        },
+        "heard": {
+          "elite": "They tied free to our version veto.",
+          "weak": "Benchmarks again. Not our work.",
+          "trap": "They gave the product away for a signature."
+        },
+        "why": "Free seats do not clear model risk. Price the control, not the tokens.",
+        "failures": {
+          "weak": "benchmark",
+          "trap": "discount_before_value"
+        }
+      },
+      "3": {
+        "speaker": "Malcolm Hayes, Head of Data Centre Operations",
+        "line": "Fraud models have first call on the new GPU cluster until June. You would get the overnight window at best. My team has not sized your workload.",
+        "catch": "You would get the overnight window at best.",
+        "moves": {
+          "elite": "Then let's size it with you. How many memos must finish by morning, and does the overnight window cover that load?",
+          "weak": "Our models are efficient, so won't they fit in whatever capacity is left after the fraud models run?",
+          "trap": "Then run the proof in our cloud instead, and we move it onto your cluster once June comes."
+        },
+        "replies": {
+          "elite": "About three hundred a night. The window covers that if we batch them.",
+          "weak": "Hoping it fits is not a capacity plan.",
+          "trap": "Then the proof tells us nothing about our own stack."
+        },
+        "heard": {
+          "elite": "They sized the load before asking for GPUs.",
+          "weak": "No numbers, just hope.",
+          "trap": "A proof in their cloud. Wrong test."
+        },
+        "why": "Size the workload against the real window, so the proof runs where production will.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "4": {
+        "speaker": "Anouk Visser, Chief Audit Executive",
+        "line": "Board risk will ask one thing in February. If you fail us, how do we exit inside our CPS 230 plan? The last vendor answered with a slide.",
+        "catch": "If you fail us, how do we exit inside our CPS 230 plan?",
+        "moves": {
+          "elite": "Fair. The weights run on your compute, so the exit is already in your hands. Shall we write an exit test into the contract?",
+          "weak": "We are well funded with strong backers, so us failing is not a realistic risk for the bank.",
+          "trap": "We will cover any exit costs ourselves. Can we keep that side letter out of the board pack?"
+        },
+        "replies": {
+          "elite": "A tested exit in the contract. That I can show the board.",
+          "weak": "Every vendor says that until they fail.",
+          "trap": "Nothing stays out of the board pack."
+        },
+        "heard": {
+          "elite": "An exit written into the contract, and tested.",
+          "weak": "Funding is not an exit plan.",
+          "trap": "They want terms hidden from the board."
+        },
+        "why": "Make exit a tested contract term. Weights on the bank's own compute make it real.",
+        "failures": {
+          "weak": "dodge_governance",
+          "trap": "go_around"
+        }
+      }
     }
   }
 }

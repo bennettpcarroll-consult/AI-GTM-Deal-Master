@@ -5,7 +5,15 @@
   "seat": "mistral",
   "account": {
     "name": "Harbourline",
-    "summary": "A Tier-1 Australian bank with a US lab's assistant on every desk, its own AI compute coming online, and credit memos stuck in pilot."
+    "summary": "A Tier-1 Australian bank with a US lab's assistant on every desk, its own AI compute coming online, and credit memos stuck in pilot.",
+    "intel": [
+      "A US lab's assistant runs on every desk, up for renewal next year",
+      "Its own GPU cluster comes online this year, shared with fraud models",
+      "6,000 credit memos a month, still written by hand",
+      "Model risk must re-approve every model version change"
+    ],
+    "veto": "owen",
+    "badge": "ANZ case"
   },
   "pillars": [
     {

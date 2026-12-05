@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { briefSectionOpen } from '../../src/lib/brief';
 import { loadCompetition, seatsFor, seatVerticals, type Player } from '../../src/lib/competition';
-import { clusterForSeat, loadCurriculum, pathVertical, scenarioFor, seatDealFor } from '../../src/lib/curriculum/load';
+import { clusterForSeat, dealAccount, loadCurriculum, pathVertical, scenarioFor, seatDealFor } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '../../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, firstPickScore, missedSkillIds, roomDone, sameObjection, setUpRoom } from '../../src/lib/deal-room';
 import { loadFieldSignals } from '../../src/lib/field-signals';
@@ -112,7 +112,10 @@ describe('QA theme: shared lines never take a company’s side [A-016, A-018, A-
     expect(seatVerticals(factory)).not.toContain('insurance');
     const start = read('src/app/start/page.tsx');
     expect(start).toContain('seatVerticals(seat).map');
-    expect(start).toContain('scenarioFor(curriculum, clusterId, id, seatId ?? undefined).deal.veto_holder.role');
+    // dealAccount: the layer scenario's veto holder, or the named veto of a company's own arc (Harbourline: model risk).
+    expect(start).toContain('dealAccount(curriculum, clusterId, id, seatId ?? undefined).veto.role');
+    expect(dealAccount(curriculum, 'foundation_models', 'banking_fsi', 'mistral').veto).toEqual({ name: 'Ewan MacLeod', role: 'Head of Model Risk' });
+    expect(dealAccount(curriculum, 'foundation_models', 'banking_fsi', 'openai').veto.name).toBeNull();
     // The role named on the card must be a person the learner meets in that deal.
     for (const scenario of Object.values(curriculum.scenarios)) {
       {

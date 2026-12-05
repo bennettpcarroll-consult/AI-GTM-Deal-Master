@@ -88,7 +88,8 @@ export function TableStrip({
                   title={seat.role && seat.role !== seat.name ? `${seat.name}, ${seat.role}` : seat.name}
                   className="line-clamp-2 t-chip leading-snug text-slate"
                 >
-                  {seat.role && seat.role !== seat.name ? `${seat.name}, ${seat.role}` : seat.name}
+                  {/* The first name sits above, so the line under it is the role alone. */}
+                  {seat.role || seat.name}
                 </span>
                 {mood !== 'open' && (
                   <span className={`mt-0.5 t-chip font-medium ${postureTone}`}>

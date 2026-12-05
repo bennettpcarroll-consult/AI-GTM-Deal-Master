@@ -507,7 +507,7 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   }
   if (!interruptPack) issues.push('missing interrupts.json');
   for (const [id, pillars] of Object.entries(interruptPack ?? {})) {
-    if (!scenarios[id]) issues.push(`interrupts.json: unknown trajectory "${id}"`);
+    if (!scenarios[id] && !arcs[id]) issues.push(`interrupts.json: unknown trajectory "${id}"`);
     for (const [tier, interrupt] of Object.entries(pillars)) {
       for (const mode of Object.values(interrupt.failures)) if (!failureIds.has(mode)) issues.push(`interrupts.json: ${id} tier ${tier} names unknown failure mode "${mode}"`);
       const sentences = interrupt.line.split(/(?<=[.?])\s+/);
@@ -637,6 +637,22 @@ export function arcFor(curriculum: Curriculum, clusterId: ClusterId, verticalId:
   const arc = (seatId ? curriculum.arcs[`${id}__${seatId}`] : undefined) ?? curriculum.arcs[id];
   if (!arc) return null;
   return scenarioFor(curriculum, clusterId, verticalId, seatId).id === id ? arc : null;
+}
+
+/** The account a path plays: a company's own arc carries its own name, intel and veto, else the layer scenario's. */
+export function dealAccount(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, seatId?: string) {
+  const scenario = scenarioFor(curriculum, clusterId, verticalId, seatId);
+  const arc = arcFor(curriculum, clusterId, verticalId, seatId);
+  const own = arc?.seat ? arc : null;
+  const vetoMember = own?.account.veto ? own.pillars[0]?.cast.find((member) => member.id === own.account.veto) : undefined;
+  return {
+    name: own?.account.name ?? null,
+    summary: own?.account.summary ?? null,
+    badge: own?.account.badge ?? null,
+    intel: own?.account.intel ?? null,
+    veto: vetoMember ? { name: vetoMember.name, role: vetoMember.role } : { name: null, role: scenario.deal.veto_holder.role },
+    scenario
+  };
 }
 
 export function sharedDealName(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, seatId?: string): string {

@@ -677,7 +677,16 @@ export const arcSchema = z.object({
   vertical: z.enum(VERTICAL_IDS),
   /** A company's own arc (<cluster>__<vertical>__<seat>): plays only on that company's path, which keeps the layer's account. */
   seat: z.string().regex(/^[a-z_]+$/).optional(),
-  account: z.object({ name: nonEmpty, summary: nonEmpty }),
+  account: z.object({
+    name: nonEmpty,
+    summary: nonEmpty,
+    /** Account intel shown before every room of this arc, in place of the layer scenario's situation. */
+    intel: z.array(nonEmpty).min(2).max(4).optional(),
+    /** The cast id (pillar 1) of the person who holds the veto, shown on the path and at setup. */
+    veto: z.string().optional(),
+    /** A short label for the case this arc plays (e.g. "ANZ case"), shown on its industry at setup and on the path. */
+    badge: z.string().max(16).optional()
+  }),
   pillars: z
     .array(
       z.object({

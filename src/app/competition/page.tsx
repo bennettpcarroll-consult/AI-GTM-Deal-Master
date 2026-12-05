@@ -2,12 +2,15 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Check, Copy, Lock, Zap } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Lock, Zap } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
+import { CaseBanner } from '@/components/case-banner';
+import { FieldSignalCard } from '@/components/field-signal';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading, StatusPill, VendorBadge } from '@/components/ui';
 import { briefSectionOpen, unlockTierOf, type BriefSectionId } from '@/lib/brief';
-import { loadCompetition, pickSeat, rivalsFor, seatById, seatsFor } from '@/lib/competition';
+import { loadCompetition, pickSeat, rivalsFor, seatById, seatsFor, type CompetitionFact } from '@/lib/competition';
+import { loadFieldSignals, newestFirst } from '@/lib/field-signals';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId } from '@/lib/curriculum/schema';
 import { setSeat } from '@/lib/store';
@@ -37,6 +40,14 @@ export default function CompetitionPage() {
   const rivals = (seat ? rivalsFor(competition, clusterId, seat) : []).sort(
     (a, b) => Number(b.rival.id === dealRival) - Number(a.rival.id === dealRival)
   );
+
+  // Field wins: the company's own newest cited customer proof, path industry first (battle-card evidence, 2026-12-05).
+  const fieldWins = seat?.vendor
+    ? loadFieldSignals()
+        .signals.filter((signal) => signal.vendor === seat.vendor && signal.cluster === clusterId)
+        .sort((a, b) => Number(b.vertical === trajectory?.verticalId) - Number(a.vertical === trajectory?.verticalId) || newestFirst(a, b))
+        .slice(0, 3)
+    : [];
 
   const activeEntry = rivals.find((r) => r.rival.id === selectedRivalId) ?? rivals[0] ?? null;
 
@@ -80,6 +91,26 @@ export default function CompetitionPage() {
             ) : undefined
           }
         />
+
+        <CaseBanner seatId={seat?.id} seatName={seat?.name} />
+
+        {fieldWins.length > 0 && (
+          <section aria-label="Field wins" className="flex flex-col gap-3">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="t-label">{seat!.name} field wins</h2>
+              <Link href="/signals" className="t-chip font-medium text-slate hover:text-ink hover:underline">
+                All field signals →
+              </Link>
+            </div>
+            <ul className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+              {fieldWins.map((signal) => (
+                <li key={signal.id}>
+                  <FieldSignalCard signal={signal} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Interactive Rival Selector Strip */}
         {rivals.length > 0 && (
@@ -230,6 +261,12 @@ export default function CompetitionPage() {
               </div>
             </div>
 
+            {/* Band D: the evidence behind both sides, every line dated and linked to its source. */}
+            <div className="grid grid-cols-1 divide-y divide-hairline border-t border-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
+              <EvidenceList title={`${seat.name} evidence`} facts={seat.facts} />
+              <EvidenceList title={`${activeEntry.rival.name} evidence`} facts={activeEntry.rival.facts} />
+            </div>
+
             {/* Band C: Drop-In Room Counter */}
             {activeEntry.rival.ask && (
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline bg-deep/50 px-6 py-4 lg:px-6">
@@ -260,5 +297,35 @@ export default function CompetitionPage() {
         )}
       </WorkspacePage>
     </AppShell>
+  );
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function EvidenceList({ title, facts }: { title: string; facts: CompetitionFact[] }) {
+  const newest = [...facts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  return (
+    <div className="flex flex-col gap-3 bg-paper p-6">
+      <p className="t-label">{title}</p>
+      {newest.length === 0 ? (
+        <p className="t-small text-slate">No cited facts yet.</p>
+      ) : (
+        <ul className="flex flex-col gap-3">
+          {newest.map((fact) => (
+            <li key={fact.text} className="flex flex-col gap-0.5">
+              <span className="t-chip font-medium text-slate">
+                {MONTHS[Number(fact.date.slice(5, 7)) - 1]} {fact.date.slice(0, 4)}
+              </span>
+              <span className="t-small text-charcoal">{fact.text}</span>
+              <a href={fact.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 t-chip font-medium text-ink hover:underline">
+                {fact.source.name}
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
