@@ -131,6 +131,9 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
   const result: Record<string, ArchetypeAssignment & { firstName: string }> = {};
 
   const orderedSeats = [...seats].sort((a, b) => (a.role || a.key).localeCompare(b.role || b.key));
+  const firstWord = (name: string) => name.split(/[ ,]/)[0];
+  // Portrait names an authored cast claims; drawn seats never take them first.
+  const claimed = new Set(seats.map((seat) => firstWord(seat.name)).filter((name) => CANONICAL_PORTRAITS.some((portrait) => portrait.firstName === name)));
   for (const seat of orderedSeats) {
     const label = `${seat.role} ${seat.name}`.trim();
     const archetype = archetypeForRole(label);
@@ -145,10 +148,14 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
     }
     used.add(variant);
 
-    let idx = hashString(`${accountSeed}::${seat.key || seat.role}`) % CANONICAL_PORTRAITS.length;
+    // An authored arc names its people (Mistral ANZ, 2026-12-05): a buyer whose first name is a portrait's keeps that
+    // portrait, so the face, the name on the table strip and the name other buyers use in their lines all agree.
+    const named = CANONICAL_PORTRAITS.findIndex((portrait) => portrait.firstName === firstWord(seat.name) && !usedNames.has(portrait.firstName));
+    let idx = named >= 0 ? named : hashString(`${accountSeed}::${seat.key || seat.role}`) % CANONICAL_PORTRAITS.length;
     let attempts = 0;
     while (
-      (usedNames.has(CANONICAL_PORTRAITS[idx]!.firstName) ||
+      ((named < 0 && claimed.has(CANONICAL_PORTRAITS[idx]!.firstName)) ||
+        usedNames.has(CANONICAL_PORTRAITS[idx]!.firstName) ||
         usedAvatars.has(Number(CANONICAL_PORTRAITS[idx]!.id.replace('cast-', '')) || idx + 13)) &&
       attempts < CANONICAL_PORTRAITS.length
     ) {

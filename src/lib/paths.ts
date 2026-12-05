@@ -21,6 +21,11 @@ export function allPaths(curriculum: Curriculum): PathKey[] {
     seatId: seat.seat_id,
     where: `${seat.cluster_id} x ${seat.vertical_id} as ${seat.seat_id}`
   }));
+  // A company's own authored arc is a path of its own too (Mistral ANZ, 2026-12-05).
+  const arcs: PathKey[] = Object.values(curriculum.arcs)
+    .filter((arc) => arc.seat && !Object.prototype.hasOwnProperty.call(curriculum.seatDeals, arc.id))
+    .map((arc) => ({ clusterId: arc.cluster, verticalId: arc.vertical, seatId: arc.seat, where: `${arc.cluster} x ${arc.vertical} as ${arc.seat}` }));
+  seats.push(...arcs);
   // Each company that plays a play scenario (the account its company really sells to) is a path of its own too.
   const written = new Set(seats.map((path) => `${path.clusterId}__${path.verticalId}__${path.seatId}`));
   const plays: PathKey[] = Object.values(curriculum.scenarios).flatMap((scenario) => {

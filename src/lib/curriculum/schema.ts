@@ -675,6 +675,8 @@ export const arcSchema = z.object({
   id: nonEmpty,
   cluster: z.enum(CLUSTER_IDS),
   vertical: z.enum(VERTICAL_IDS),
+  /** A company's own arc (<cluster>__<vertical>__<seat>): plays only on that company's path, which keeps the layer's account. */
+  seat: z.string().regex(/^[a-z_]+$/).optional(),
   account: z.object({ name: nonEmpty, summary: nonEmpty }),
   pillars: z
     .array(
