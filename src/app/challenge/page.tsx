@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Swords } from 'lucide-react';
 import { FocusScreen, Loading } from '@/components/ui';
 import { loadCompetition, playerById } from '@/lib/competition';
-import { loadCurriculum } from '@/lib/curriculum/load';
+import { dealAccount, loadCurriculum } from '@/lib/curriculum/load';
 import { readChallenge, type Challenge } from '@/lib/challenge';
 import { addOrActivateTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -26,7 +26,9 @@ export default function ChallengePage() {
   if (!state || !challenge) return <Loading />;
   const curriculum = loadCurriculum();
   const seat = playerById(loadCompetition(), challenge.clusterId, challenge.seatId);
-  const deal = [seat?.name, curriculum.verticals[challenge.verticalId].display_name].filter(Boolean).join(' · ');
+  // A company's own case names its account (Harbourline), so the link says exactly which deal it opens.
+  const account = dealAccount(curriculum, challenge.clusterId, challenge.verticalId, challenge.seatId);
+  const deal = [seat?.name, account.name ?? curriculum.verticals[challenge.verticalId].display_name].filter(Boolean).join(' · ');
   const accept = () => {
     update((current) => addOrActivateTrajectory(current, challenge.clusterId, challenge.verticalId, [], undefined, challenge.seatId));
     router.push(`/room/${challenge.tier}/drill-1`);
@@ -50,6 +52,7 @@ export default function ChallengePage() {
           </span>
           <p className="t-label">A colleague sent you a deal</p>
           <h1 className="t-title">{deal}</h1>
+          {account.summary && <p className="t-body text-charcoal">{account.summary}</p>}
           <p className="t-body text-charcoal">
             Pillar 0{challenge.tier}, drill 1. {challenge.firstTime !== undefined ? `They passed ${challenge.firstTime} of 3 drills first time.` : 'Pass it first time.'}
           </p>

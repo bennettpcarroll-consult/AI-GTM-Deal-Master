@@ -26,7 +26,8 @@ export function readChallenge(curriculum: Curriculum, search: string): Challenge
   if (!clusterId || !CLUSTER_IDS.includes(clusterId) || !verticalId || !VERTICAL_IDS.includes(verticalId) || !TIERS.includes(tier)) return null;
   // Only a path the app really plays: an edited link never opens a hidden or made-up deal.
   if (!allPaths(curriculum).some((path) => path.clusterId === clusterId && path.verticalId === verticalId && path.seatId === seatId)) return null;
-  const firstTime = Number(query.get('f'));
+  // No score on the link means none was sent: Number(null) would read as 0 of 3.
+  const firstTime = query.get('f') === null ? NaN : Number(query.get('f'));
   return { clusterId, verticalId, ...(seatId ? { seatId } : {}), tier, ...(Number.isInteger(firstTime) && firstTime >= 0 && firstTime <= 3 ? { firstTime } : {}) };
 }
 

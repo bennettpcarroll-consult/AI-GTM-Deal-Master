@@ -1,0 +1,136 @@
+{
+  "id": "cases",
+  "note": "Case files: a company's bespoke deals, each built from cited public facts. Fictional accounts say what they are modelled on; their people are invented.",
+  "cases": [
+    {
+      "id": "harbourline",
+      "seat": "mistral",
+      "cluster": "foundation_models",
+      "vertical": "banking_fsi",
+      "region": "ANZ",
+      "label": "Bank",
+      "title": "Harbourline",
+      "subtitle": "Tier-1 Australian bank",
+      "status": "live",
+      "modelled_on": "Modelled on Commonwealth Bank of Australia from public facts only. Harbourline and its people are fictional.",
+      "situation": "A US lab's assistant is on every desk. The bank's own AI compute is coming online. Credit memos are stuck in pilot, and model risk must re-approve every model version change.",
+      "play": "Don't fight for seats. Win the credit memo workload that can't leave the bank, on the bank's own compute, with model risk's veto built into the proof.",
+      "moves": [
+        "Qualify the wedge: 6,000 credit memos a month, nine lost loans a quarter",
+        "Reframe before price: free seats don't clear a version-change veto",
+        "Prove it on 400 past memos, then ramp from 40% of volume",
+        "Close multi-year with a tested exit inside the CPS 230 plan"
+      ],
+      "facts": [
+        {
+          "text": "CBA rolled out ChatGPT Enterprise to nearly 50,000 staff, then planned agents for service, fraud and scams.",
+          "date": "2025-12-09",
+          "source": { "name": "OpenAI", "url": "https://openai.com/index/commonwealth-bank-of-australia" },
+          "checked": "2026-12-05"
+        },
+        {
+          "text": "CBA is investing in its own computing power for AI.",
+          "date": "2026-11-19",
+          "source": { "name": "Bloomberg via MarketScreener", "url": "https://www.marketscreener.com/news/commonwealth-bank-of-australia-investing-in-its-own-digital-infrastructure-for-ai-ce785eddde8af124" },
+          "checked": "2026-12-05"
+        },
+        {
+          "text": "APRA's CPS 230 operational risk standard took effect, covering material service providers.",
+          "date": "2025-07-01",
+          "source": { "name": "APRA", "url": "https://www.apra.gov.au/news-and-publications/apra-finalises-new-prudential-standard-operational-risk" },
+          "checked": "2026-12-05"
+        },
+        {
+          "text": "HSBC signed a multi-year deal for Mistral models, including self-hosted models on its own systems.",
+          "date": "2025-12-01",
+          "source": { "name": "HSBC", "url": "https://www.hsbc.com/news-and-views/news/media-releases/2025/hsbc-and-mistral-ai-join-forces-to-accelerate-ai-adoption-across-global-bank" },
+          "checked": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "federal",
+      "seat": "mistral",
+      "cluster": "foundation_models",
+      "region": "ANZ",
+      "label": "Federal",
+      "title": "Federal agency",
+      "subtitle": "Sovereign AI under the new policy",
+      "status": "next",
+      "modelled_on": "An archetype built from the federal AI policy and Mistral's public government wins. No real agency or official.",
+      "situation": "Every in-scope AI use case now needs an accountable owner, an impact assessment before deployment and a place on the agency register, phased in through December 2026.",
+      "play": "Sell control the agency can evidence: models on its own or disconnected infrastructure, with the register entry and impact assessment written into the pilot.",
+      "moves": [
+        "Find the use case blocked by the impact assessment, not by budget",
+        "Name the accountable owner before the first demo",
+        "Run disconnected through the cloud or partner the agency already buys",
+        "Grow from one registered use case to the next"
+      ],
+      "facts": [
+        {
+          "text": "The updated federal policy for responsible AI took effect, with requirements phased through December 2026.",
+          "date": "2025-12-15",
+          "source": { "name": "Digital Transformation Agency", "url": "https://www.dta.gov.au/articles/ai-policy-update-strengthening-responsible-use-across-government" },
+          "checked": "2026-12-05"
+        },
+        {
+          "text": "Mistral launched Forge; Singapore's HTX is among the first named customers.",
+          "date": "2026-03-17",
+          "source": { "name": "Mistral AI", "url": "https://mistral.ai/news/forge" },
+          "checked": "2026-12-05"
+        },
+        {
+          "text": "Microsoft Foundry runs Mistral models in cloud or fully disconnected environments.",
+          "date": "2026-07-21",
+          "source": { "name": "Microsoft", "url": "https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/" },
+          "checked": "2026-12-05"
+        },
+        {
+          "text": "Mistral opened its Asia-Pacific headquarters in Singapore, aimed at government and industry.",
+          "date": "2026-11-20",
+          "source": { "name": "Startup Fortune", "url": "https://startupfortune.com/mistral-opens-asia-pacific-headquarters-in-singapore-to-sell-sovereign-ai/" },
+          "checked": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "defence",
+      "seat": "mistral",
+      "cluster": "foundation_models",
+      "region": "ANZ",
+      "label": "Defence",
+      "title": "Defence",
+      "subtitle": "Models that run air-gapped",
+      "status": "next",
+      "modelled_on": "An archetype built from Mistral's public defence wins. No real department or official.",
+      "situation": "The work cannot touch the internet, every model change goes through accreditation, and the buyer already trusts a few primes and integrators.",
+      "play": "Sell weights that run air-gapped, tuned on the customer's own knowledge, delivered through a partner the department already accredits.",
+      "moves": [
+        "Start with one air-gapped workload and its accreditation path",
+        "Bring the prime or integrator in before procurement does",
+        "Prove on the department's own documents, inside its own enclave",
+        "Land a framework so the next team buys without a new tender"
+      ],
+      "facts": [
+        {
+          "text": "France's armed forces ministry awarded Mistral a framework agreement.",
+          "date": "2026-01-08",
+          "source": { "name": "Reuters via The Star", "url": "https://www.thestar.com.my/tech/tech-news/2026/01/08/france039s-armed-forces-ministry-awards-mistral-ai-framework-agreement" },
+          "checked": "2026-12-05"
+        },
+        {
+          "text": "Singapore's DSO National Laboratories is a named Forge customer.",
+          "date": "2026-03-17",
+          "source": { "name": "Mistral AI", "url": "https://mistral.ai/news/forge" },
+          "checked": "2026-12-05"
+        },
+        {
+          "text": "Cloudera and Mistral partnered to run Mistral on-premises and air-gapped.",
+          "date": "2026-09-11",
+          "source": { "name": "IT Brief Australia", "url": "https://itbrief.com.au/story/cloudera-mistral-partner-on-sovereign-enterprise-ai" },
+          "checked": "2026-12-05"
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Check, ChevronDown, ChevronRight, Lock } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
+import { CaseBanner } from '@/components/case-banner';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
@@ -12,7 +13,7 @@ import { RolePortrait } from '@/components/reveal/role-portrait';
 import { SeatStrip } from '@/components/seat-strip';
 import { Loading, VendorBadge } from '@/components/ui';
 import { loadCompetition, seatById } from '@/lib/competition';
-import { loadCurriculum } from '@/lib/curriculum/load';
+import { arcFor, dealAccount, loadCurriculum } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
 import { pathFor, progressBeat, type PathNode, type PillarPath, type ProgressBeat } from '@/lib/path';
 import { DealTrophyPlaque } from '@/components/trophy/deal-trophy-plaque';
@@ -76,7 +77,10 @@ export default function PathPage() {
   }
 
   const allNodes = pathFor(curriculum, state, trajectory);
-  const scenario = curriculum.scenarios[`${trajectory.clusterId}__${trajectory.verticalId}`];
+  // The account this path plays: a company's own arc (Harbourline for Mistral) names its account and veto.
+  const account = dealAccount(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined);
+  const scenario = account.scenario;
+  const ownArc = account.name ? arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined) : null;
   const cluster = curriculum.clusters[trajectory.clusterId];
   const vertical = curriculum.verticals[trajectory.verticalId];
   const comp = loadCompetition();
@@ -106,6 +110,7 @@ export default function PathPage() {
 
         <div className="path-grid">
           <div className="flex min-w-0 flex-col gap-4">
+            <CaseBanner seatId={trajectory.seatId} seatName={activeSeat?.name} />
             <div className="xl:hidden">
               <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />
             </div>
@@ -231,24 +236,25 @@ export default function PathPage() {
             <section className="overflow-hidden rounded-card border border-hairline bg-paper divide-y divide-hairline shadow-sm" aria-label="Account overview">
               <div className="px-4 py-3">
                 <p className="t-label text-slate">Account</p>
-                <p className="mt-1 t-small font-medium text-ink">{vertical.display_name}</p>
+                <p className="mt-1 t-small font-medium text-ink">{account.name ? `${account.name} · ${vertical.short_name}` : vertical.display_name}</p>
+                {account.summary && <p className="mt-1 t-chip text-slate">{account.summary}</p>}
                 <p className="mt-1 flex items-center gap-1.5 t-chip text-slate">
                   <span className="h-1.5 w-1.5 rounded-full bg-scale-ink" aria-hidden="true" />
                   {cluster.display_name}
                 </p>
               </div>
 
-              {scenario?.deal?.veto_holder?.role && (() => {
-                const vetoRole = scenario.deal.veto_holder.role;
-                const committee = (scenario.deal.buying_committee ?? []).map((m) => ({
-                  key: m.role,
-                  name: m.role,
-                  role: m.role
-                }));
-                if (!committee.some((m) => m.role === vetoRole)) {
-                  committee.push({ key: vetoRole, name: vetoRole, role: vetoRole });
+              {account.veto.role && (() => {
+                const vetoRole = account.veto.role;
+                // An own arc seats its named cast, the same seats and seed the room draws, so the face matches the room.
+                const committee = ownArc
+                  ? ownArc.pillars[0]!.cast.map((m) => ({ key: `${m.name}, ${m.role}`, name: m.name, role: m.role }))
+                  : (scenario.deal.buying_committee ?? []).map((m) => ({ key: m.role, name: m.role, role: m.role }));
+                const vetoKey = account.veto.name ? `${account.veto.name}, ${vetoRole}` : vetoRole;
+                if (!committee.some((m) => m.key === vetoKey)) {
+                  committee.push({ key: vetoKey, name: vetoRole, role: vetoRole });
                 }
-                const assigned = assignRoomArchetypes(committee, scenario.id)[vetoRole];
+                const assigned = assignRoomArchetypes(committee, ownArc ? `${trajectory.clusterId}__${trajectory.verticalId}` : scenario.id)[vetoKey];
                 const portrait = assigned ?? assignmentForRole(vetoRole);
                 const vetoName = assigned?.firstName ?? firstNameForRole(scenario.id, vetoRole);
                 return (
@@ -353,7 +359,7 @@ function PathButton({ node, fresh, beat }: { node: PathNode; fresh: boolean; bea
   return (
     <span className={`relative flex scroll-mb-nav scroll-mt-20 items-center ${beat === 'next' ? 'animate-rise' : ''}`} data-current="true">
       <Link href={node.href} aria-label={label} className={`group block ${size}`}>
-        <span className={`grid h-full w-full place-items-center bg-scale-ink text-white shadow-sm transition group-hover:opacity-95 ${size}`}>
+        <span className={`next-ring grid h-full w-full place-items-center bg-scale-ink text-white shadow-sm transition group-hover:opacity-95 ${size}`}>
           {glyph}
         </span>
       </Link>

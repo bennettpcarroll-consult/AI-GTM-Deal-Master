@@ -8,7 +8,7 @@ import { Glyph } from '@/components/glyph';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
-import { loadCurriculum, scenarioFor, sharedDealName } from '@/lib/curriculum/load';
+import { dealAccount, loadCurriculum, sharedDealName } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
 import { addOrActivateTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -46,7 +46,8 @@ export default function StartPage() {
   const rivalId = (clusterId && verticalId && seatId ? curriculum.seatDeals[`${clusterId}__${verticalId}__${seatId}`]?.rival : undefined) ?? seat?.rival;
   const rival = clusterId ? playerById(competition, clusterId, rivalId) : undefined;
   // Industries where the company's own deal is written: objections, lines and traps all theirs.
-  const tailored = (id: VerticalId) => Boolean(clusterId && seatId && curriculum.seatDeals[`${clusterId}__${id}__${seatId}`]);
+  const tailored = (id: VerticalId) =>
+    Boolean(clusterId && seatId && (curriculum.seatDeals[`${clusterId}__${id}__${seatId}`] || curriculum.arcs[`${clusterId}__${id}__${seatId}`]));
   // One tap on steps 1 and 2: the pick shows its tick for a beat, then the next step slides in. No Continue button.
   const pickCluster = (id: ClusterId) => {
     if (id !== clusterId) setSeatId(null);
@@ -183,15 +184,21 @@ export default function StartPage() {
                       </ChoiceTile>
                       <span className="flex items-center gap-2">
                         {tailored(id) && (
-                          <span className="t-chip rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>
+                          <span className="t-chip rounded-full bg-profit-soft px-3 py-1 text-profit-ink">
+                            {(clusterId && dealAccount(curriculum, clusterId, id, seatId ?? undefined).badge) || 'Tailored'}
+                          </span>
                         )}
                         <Tick pressed={pressed} />
                       </span>
                     </span>
                     <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
                       <span className="t-heading text-ink">{item.short_name}</span>
+                      {(() => {
+                        const own = clusterId ? dealAccount(curriculum, clusterId, id, seatId ?? undefined) : null;
+                        return own?.name ? <span className="t-small font-medium text-ink">{own.name}: {own.summary}</span> : null;
+                      })()}
                       {/* The veto holder of this layer's deal in the industry, who really sits in the room (QA 2026-11-30, A-004, A-005). */}
-                      <span className="t-small">{clusterId ? scenarioFor(curriculum, clusterId, id, seatId ?? undefined).deal.veto_holder.role : item.veto_holder.role} holds the veto</span>
+                      <span className="t-small">{clusterId ? dealAccount(curriculum, clusterId, id, seatId ?? undefined).veto.role : item.veto_holder.role} holds the veto</span>
                     </span>
                   </button>
                 );

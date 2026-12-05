@@ -1148,7 +1148,9 @@ function chooseArcMove(rc: RoomContext, scene: ArcScene, rs: RoomState, beat: Be
 export function interruptFor(curriculum: Curriculum, input: Omit<RoomInput, 'beatIds' | 'fastTrack'>): Interrupt | null {
   if (input.mode !== 'drill' || input.drillIndex !== INTERRUPT_DRILL) return null;
   // The interrupt belongs to the account the path plays, so a company on a play scenario meets that account's people.
-  const id = scenarioFor(curriculum, input.clusterId, input.verticalId, input.seatId).id;
+  // A company's own arc brings its own interrupts: the people who cut in belong to that account.
+  const arc = arcFor(curriculum, input.clusterId, input.verticalId, input.seatId);
+  const id = arc?.seat && curriculum.interrupts[arc.id] ? arc.id : scenarioFor(curriculum, input.clusterId, input.verticalId, input.seatId).id;
   return curriculum.interrupts[id]?.[String(input.tier) as '1' | '2' | '3' | '4'] ?? null;
 }
 
