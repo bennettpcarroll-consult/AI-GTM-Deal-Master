@@ -18,7 +18,7 @@ export function CaseBanner({ seatId, verticalId }: { seatId?: string | null; ver
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="flex items-center gap-1.5 t-label text-profit-ink">
           {lead.status === 'live' && <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />}
-          Your case file
+          Your case file · {lead.tag}
         </p>
         <p className="t-small text-charcoal">
           <span className="font-medium text-ink">{lead.title}</span> · {lead.subtitle}. The play, the evidence and who is in the room.

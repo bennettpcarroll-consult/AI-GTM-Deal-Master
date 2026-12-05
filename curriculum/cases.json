@@ -58,7 +58,8 @@
           },
           "checked": "2026-12-05"
         }
-      ]
+      ],
+      "tag": "CBA case"
     },
     {
       "id": "federal",
@@ -116,7 +117,8 @@
           "checked": "2026-12-05"
         }
       ],
-      "track": "Public Sector"
+      "track": "Public Sector",
+      "tag": "Federal agency case"
     },
     {
       "id": "defence",
@@ -165,7 +167,8 @@
           "checked": "2026-12-05"
         }
       ],
-      "track": "Public Sector"
+      "track": "Public Sector",
+      "tag": "Defence case"
     }
   ]
 }

@@ -2,11 +2,12 @@
 
 import { useRouter } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Landmark } from 'lucide-react';
 import { CompanyLogo } from '@/components/company-logo';
 import { Glyph } from '@/components/glyph';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
+import { casesFor, upcomingTracks } from '@/lib/cases';
 import { loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
 import { dealAccount, loadCurriculum, sharedDealName } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
@@ -45,9 +46,13 @@ export default function StartPage() {
   // The rival this deal is played against: the company's deal for the picked industry, else its usual rival.
   const rivalId = (clusterId && verticalId && seatId ? curriculum.seatDeals[`${clusterId}__${verticalId}__${seatId}`]?.rival : undefined) ?? seat?.rival;
   const rival = clusterId ? playerById(competition, clusterId, rivalId) : undefined;
-  // Industries where the company's own deal is written: objections, lines and traps all theirs.
-  const tailored = (id: VerticalId) =>
+  // Industries where the company's own deal is written (lines and traps theirs), else the layer's shared deal.
+  const ownDeal = (id: VerticalId) =>
     Boolean(clusterId && seatId && (curriculum.seatDeals[`${clusterId}__${id}__${seatId}`] || curriculum.arcs[`${clusterId}__${id}__${seatId}`]));
+  // "Tailored" means a bespoke case built for this company in this industry (Harbourline), never a reworded shared deal
+  // (Benney, 2026-12-06: Insurance is not tailored).
+  const tailored = (id: VerticalId) => casesFor(seatId, id).length > 0;
+  const upcoming = upcomingTracks(seatId);
   // One tap on steps 1 and 2: the pick shows its tick for a beat, then the next step slides in. No Continue button.
   const pickCluster = (id: ClusterId) => {
     if (id !== clusterId) setSeatId(null);
@@ -107,7 +112,7 @@ export default function StartPage() {
               <span className="t-label text-ink">Your seat · {seat.name}</span>
               <p className="t-item">{seat.value}</p>
               {rival && <span className="t-small">Main rival: {rival.name}</span>}
-              {verticalId && clusterId && !tailored(verticalId) && <span className="t-small">Shared {sharedDealName(curriculum, clusterId, verticalId, seat.id)} deal</span>}
+              {verticalId && clusterId && !ownDeal(verticalId) && <span className="t-small">Shared {sharedDealName(curriculum, clusterId, verticalId, seat.id)} deal</span>}
             </div>
           )}
 
@@ -166,7 +171,7 @@ export default function StartPage() {
               })}
             </div>
           ) : (
-            <div className="choice-board mt-6" role="group" aria-label="Industries" data-count={seatVerticals(seat).length}>
+            <div className="choice-board mt-6" role="group" aria-label="Industries" data-count={seatVerticals(seat).length + upcoming.length}>
               {seatVerticals(seat).map((id) => {
                 const item = curriculum.verticals[id];
                 const pressed = verticalId === id;
@@ -174,7 +179,8 @@ export default function StartPage() {
                   <button
                     key={id}
                     type="button"
-                    className="choice"
+                    className={`choice ${tailored(id) ? 'order-first' : 'order-2'}`}
+                    data-tailored={tailored(id) ? 'true' : undefined}
                     aria-pressed={pressed}
                     onClick={() => setVerticalId(id)}
                   >
@@ -192,16 +198,31 @@ export default function StartPage() {
                     <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
                       <span className="t-heading text-ink">{item.short_name}</span>
                       {/* A company's own case names its account in one short line; the full story waits on the path. */}
-                      {(() => {
-                        const own = clusterId ? dealAccount(curriculum, clusterId, id, seatId ?? undefined) : null;
-                        return own?.name ? <span className="t-small font-medium text-profit-ink">{own.name} case</span> : null;
-                      })()}
+                      {casesFor(seatId, id).map((item) => (
+                        <span key={item.id} className="t-small font-medium text-profit-ink">{item.tag}</span>
+                      ))}
                       {/* The veto holder of this layer's deal in the industry, who really sits in the room (QA 2026-11-30, A-004, A-005). */}
                       <span className="t-small">{clusterId ? dealAccount(curriculum, clusterId, id, seatId ?? undefined).veto.role : item.veto_holder.role} holds the veto</span>
                     </span>
                   </button>
                 );
               })}
+              {/* Tracks built for this company that open next (Mistral: Public Sector): shown right after its live case, tagged, not yet playable. Tailored first, so the bespoke cases lead the board. */}
+              {upcoming.map(({ track, cases }) => (
+                <div key={track} className="choice order-1" data-tailored="true" aria-disabled="true">
+                  <span className="flex w-full items-start justify-between gap-3">
+                    <ChoiceTile>
+                      <Landmark className="h-6 w-6" strokeWidth={1.5} />
+                    </ChoiceTile>
+                    <span className="t-chip whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>
+                  </span>
+                  <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
+                    <span className="t-heading text-ink">{track}</span>
+                    <span className="t-small font-medium text-profit-ink">{cases.map((item) => item.tag).join(', ')}</span>
+                    <span className="t-small">Opens next</span>
+                  </span>
+                </div>
+              ))}
             </div>
           )}
         </div>
