@@ -92,9 +92,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // One cited proof point before a drill, tied to the skills it practices. Never inside the room itself.
   const fieldSignal = useMemo(() => {
     if (isBoss) return undefined;
-    const plan = planForPath(loadFieldSignals().signals, curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatVendor: seatVendor(cluster.id, seatId) });
+    const signals = loadFieldSignals().signals;
+    // A case pins its own peer proof on a scene (CBA x Mistral: HSBC), so the briefing and the case file cite the same deal.
+    const pinned = scene?.proof ? signals.find((signal) => signal.id === scene.proof) : undefined;
+    if (pinned) return pinned;
+    const plan = planForPath(signals, curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatVendor: seatVendor(cluster.id, seatId) });
     return plan.drills[signalKey(tier, drillIndex)];
-  }, [isBoss, curriculum, cluster.id, vertical.id, seatId, tier, drillIndex]);
+  }, [isBoss, curriculum, cluster.id, vertical.id, seatId, tier, drillIndex, scene?.proof]);
   const skills = skillIds.map((id) => curriculum.skills.find((skill) => skill.id === id)).filter((skill): skill is Skill => Boolean(skill));
   const signalLabel = (signal: SignalId) => signals.find((definition) => definition.id === signal)?.label ?? signal;
 
@@ -395,6 +399,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     </li>
                   ))}
                 </ul>
+                {scene?.arc.account.disclosure && <p className="mt-3 t-chip text-slate">{scene.arc.account.disclosure}</p>}
                 {fieldSignal && (
                   <div className="mt-3 border-t border-hairline pt-3">
                     <FieldSignalCard signal={fieldSignal} />

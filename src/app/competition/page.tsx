@@ -2,12 +2,12 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowUpRight, Check, ChevronDown, Copy, Lock, Zap } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, Copy, Zap } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
+import { casesFor } from '@/lib/cases';
 import { FieldSignalCard } from '@/components/field-signal';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading, StatusPill, VendorBadge } from '@/components/ui';
-import { briefSectionOpen, unlockTierOf, type BriefSectionId } from '@/lib/brief';
 import { loadCompetition, pickSeat, rivalsFor, seatById, seatsFor, type CompetitionFact } from '@/lib/competition';
 import { loadFieldSignals, newestFirst } from '@/lib/field-signals';
 import { loadCurriculum } from '@/lib/curriculum/load';
@@ -35,7 +35,6 @@ export default function CompetitionPage() {
     locked && trajectory
       ? (curriculum.seatDeals[`${trajectory.clusterId}__${trajectory.verticalId}__${locked.id}`]?.rival ?? locked.rival)
       : undefined;
-  const open = (id: BriefSectionId) => !locked || briefSectionOpen(trajectory, id, state.reviewer);
   const rivals = (seat ? rivalsFor(competition, clusterId, seat) : []).sort(
     (a, b) => Number(b.rival.id === dealRival) - Number(a.rival.id === dealRival)
   );
@@ -47,6 +46,9 @@ export default function CompetitionPage() {
         .sort((a, b) => Number(b.vertical === trajectory?.verticalId) - Number(a.vertical === trajectory?.verticalId) || newestFirst(a, b))
         .slice(0, 2)
     : [];
+
+  // The path's own case can re-aim the company's positioning for this buyer (a case's narrative and counters).
+  const pathCase = locked && trajectory ? casesFor(locked.id, trajectory.verticalId)[0] : undefined;
 
   const activeEntry = rivals.find((r) => r.rival.id === selectedRivalId) ?? rivals[0] ?? null;
 
@@ -167,7 +169,7 @@ export default function CompetitionPage() {
 
               <div className="mt-5">
                 <p className="t-label text-profit-ink">Own the narrative</p>
-                <p className="mt-1 t-heading font-medium text-ink">{seat.narrative}</p>
+                <p className="mt-1 t-heading font-medium text-ink">{pathCase?.narrative ?? seat.narrative}</p>
               </div>
             </div>
 
@@ -178,11 +180,10 @@ export default function CompetitionPage() {
                   <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
                   Where you win
                 </p>
-                {open('win') ? (
-                  <ul className="flex flex-col gap-2">
-                    {activeEntry.counter && (
+                <ul className="flex flex-col gap-2">
+                    {(pathCase?.counters?.[activeEntry.rival.id] ?? activeEntry.counter) && (
                       <li className="t-small font-medium leading-relaxed text-ink">
-                        • {activeEntry.counter}
+                        • {pathCase?.counters?.[activeEntry.rival.id] ?? activeEntry.counter}
                       </li>
                     )}
                     {seat.wins
@@ -196,12 +197,6 @@ export default function CompetitionPage() {
                         </li>
                       ))}
                   </ul>
-                ) : (
-                  <p className="flex items-center gap-2 t-small text-slate">
-                    <Lock className="h-4 w-4" aria-hidden="true" />
-                    Unlocks in Pillar 0{unlockTierOf('win')}
-                  </p>
-                )}
               </div>
 
               <div className="bg-paper p-6">
@@ -209,8 +204,7 @@ export default function CompetitionPage() {
                   <Zap className="h-3.5 w-3.5" aria-hidden="true" />
                   Where they’ll hit you
                 </p>
-                {open('rivals') ? (
-                  <ul className="flex flex-col gap-2">
+                <ul className="flex flex-col gap-2">
                     {activeEntry.rival.wins
                       .split(/(?<=[.;])\s+/)
                       .map((s) => s.trim())
@@ -232,12 +226,6 @@ export default function CompetitionPage() {
                         </li>
                       ))}
                   </ul>
-                ) : (
-                  <p className="flex items-center gap-2 t-small text-slate">
-                    <Lock className="h-4 w-4" aria-hidden="true" />
-                    Unlocks in Pillar 0{unlockTierOf('rivals')}
-                  </p>
-                )}
               </div>
             </div>
 
@@ -246,17 +234,9 @@ export default function CompetitionPage() {
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline bg-deep/50 px-6 py-4 lg:px-6">
                 <div className="min-w-0 flex-1">
                   <p className="t-label">Trap question to ask</p>
-                  {open('questions') ? (
-                    <p className="mt-1 t-small font-medium text-ink">“{activeEntry.rival.ask}”</p>
-                  ) : (
-                    <p className="mt-1 flex items-center gap-1.5 t-small text-slate">
-                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                      Unlocks in Pillar 0{unlockTierOf('questions')}
-                    </p>
-                  )}
+                  <p className="mt-1 t-small font-medium text-ink">“{activeEntry.rival.ask}”</p>
                 </div>
-                {open('questions') && (
-                  <button
+                <button
                     type="button"
                     onClick={() => copyQuestion(activeEntry.rival.ask)}
                     className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-ink transition hover:bg-deep"
@@ -264,7 +244,6 @@ export default function CompetitionPage() {
                     {copied ? <Check className="h-3.5 w-3.5 text-profit-ink" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5 text-slate" aria-hidden="true" />}
                     {copied ? 'Copied' : 'Copy'}
                   </button>
-                )}
               </div>
             )}
             {/* Band D: the evidence behind both sides, one tap away so the matchup stays calm. Every line dated and sourced. */}

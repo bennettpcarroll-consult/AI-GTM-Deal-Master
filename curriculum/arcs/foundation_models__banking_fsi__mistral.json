@@ -4,27 +4,28 @@
   "vertical": "banking_fsi",
   "seat": "mistral",
   "account": {
-    "name": "Harbourline",
-    "summary": "A Tier-1 Australian bank with a US lab's assistant on every desk, its own AI compute coming online, and credit memos stuck in pilot.",
+    "name": "Commonwealth Bank",
+    "summary": "Australia's largest bank: ChatGPT Enterprise on 50,000 desks, its own AI compute coming online, and credit memos stuck in pilot.",
     "intel": [
-      "A US lab's assistant runs on every desk, up for renewal next year",
-      "Its own GPU cluster comes online this year, shared with fraud models",
-      "6,000 credit memos a month, still written by hand",
-      "Model risk must re-approve every model version change"
+      "ChatGPT Enterprise across 50,000 staff, and an investor in Anthropic",
+      "Its own AI compute coming online, beside an AI Factory on AWS",
+      "Simulated: 6,000 credit memos a month, still drafted by hand",
+      "Simulated: model risk re-approves every model version change"
     ],
     "veto": "owen",
-    "badge": "ANZ case"
+    "badge": "ANZ case",
+    "disclosure": "Simulation. Public facts are cited; the people, internal numbers and dialogue are invented."
   },
   "pillars": [
     {
       "tier": 1,
       "stage": "Qualify the wedge",
-      "problem": "The bank already pays a US lab for an assistant every banker uses. Is there a deal here, or a platform team's curiosity about hosted weights?",
+      "problem": "The bank already pays OpenAI for an assistant every banker uses. Is there a deal here, or a platform team's curiosity about hosted weights?",
       "concept": {
         "title": "Don't replace the incumbent. Find the work it can't do.",
-        "body": "A bank that just rolled out a US lab's assistant will not rip it out for you. Qualify the workload that has to stay inside its walls, then get its cost, its signer and its path to signature in the buyer's own words.",
-        "weak": "Our models match your current assistant at a lower seat price.",
-        "strong": "Which credit work is still a pilot because the model has to stay inside your walls?"
+        "body": "A bank that just gave every desk ChatGPT Enterprise will not rip it out for you. Qualify the workload that has to stay inside its walls, then get its cost, its signer and its path to signature in the buyer's own words.",
+        "weak": "Let's run a pilot across a few teams and see where it lands.",
+        "strong": "Which work can't leave your own infrastructure, and what is keeping it in pilot costing you?"
       },
       "cast": [
         {
@@ -53,32 +54,61 @@
           "id": "d1",
           "title": "Find the workload and the number",
           "glyph": "chart-line",
-          "setting": "First meeting in Sydney. Nadia asked for it after her team tested hosted weights on credit memos. Ewan from model risk joins for twenty minutes.",
+          "setting": "First meeting in Sydney. Nadia asked for it after her team tested Mistral weights on old credit memos. Ewan from model risk joins for twenty minutes.",
           "beats": [
             {
               "id": "hb-t1-d1-1",
               "speaker": "nadia",
-              "line": "You'll know we already gave every banker a US lab's assistant. So why are you here?",
+              "line": "We gave fifty thousand staff ChatGPT Enterprise, we hold a stake in Anthropic, and we run an AI Factory on AWS. Why a fourth model vendor?",
               "skill": "account_research",
               "goal": "Show you did the research",
               "why": "A specific hypothesis about the work the incumbent can't reach earns the right to ask harder questions, and a correction teaches you more than a blank question.",
               "options": [
                 {
                   "kind": "elite",
-                  "text": "Because that assistant covers drafting, not credit. My guess is memo drafting is stuck because the model has to stay inside your walls. Close?",
+                  "text": "Because none of those runs credit work on your own cluster. My guess is memo drafting is stuck because the model has to stay inside your walls. Close?",
                   "reply": "Close. Credit memos never left the pilot, because model risk won't sign a model that can change under us."
                 },
                 {
                   "kind": "weak",
-                  "text": "I've read your results and the rollout announcement, but not much on credit yet. Could you walk me through where AI sits in lending today?",
-                  "reply": "That's the press version. I hoped you'd bring a view on lending. Ewan?",
-                  "failure": "hand_over_control"
+                  "text": "European ownership. Mistral keeps the bank free of US providers' terms, so you're never locked into OpenAI or Anthropic. Doesn't that matter?",
+                  "reply": "APRA gives no credit for a Paris address, and we invest in Anthropic. That's not a reason.",
+                  "failure": "generic_value"
                 },
                 {
                   "kind": "trap",
-                  "text": "Our models match the assistant you rolled out, at a lower seat price. Would you consider moving some staff across?",
-                  "reply": "We're not ripping out a rollout the board just applauded.",
+                  "text": "Our models match ChatGPT Enterprise at a lower seat price. Would you consider moving some of your staff across?",
+                  "reply": "We're not splitting fifty thousand staff across two assistants to save a few dollars a seat.",
                   "failure": "early_pitch"
+                }
+              ]
+            },
+            {
+              "id": "hb-t1-d1-ow",
+              "speaker": "nadia",
+              "line": "Our own GPUs come online this year, and we have ten thousand technologists. Why not host open weights for credit ourselves?",
+              "skill": "competition",
+              "goal": "Answer the build-it-yourself option",
+              "why": "Respect the bank's engineers, then move the question to the person who owns the real gate. A benchmark fight with free weights is one you lose.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "You could run them. What usually breaks is support, indemnity and a version model risk can pin. Ewan, is that where self-hosting stalls for you?",
+                  "reply": "It's where everything stalls for me.",
+                  "reply_by": "owen"
+                },
+                {
+                  "kind": "weak",
+                  "text": "On financial reasoning and long documents, our large model beats the open-weight models by a clear margin. Quality should settle it.",
+                  "reply": "Benchmarks move every six weeks. If that's the moat, we'll wait for the next open release.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then let's settle it with a free thirty-day bake-off against Llama on your cluster. Shall I set it up this week?",
+                  "reply": "Nothing touches borrower data in a free bake-off without a validation plan on my desk.",
+                  "reply_by": "owen",
+                  "failure": "unbounded_pilot"
                 }
               ]
             },
@@ -239,7 +269,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "proof": "hsbc-mistral-ai"
         },
         {
           "id": "d2",

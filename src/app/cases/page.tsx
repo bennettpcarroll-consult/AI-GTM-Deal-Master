@@ -72,7 +72,14 @@ function CaseCard({ item, onPlay }: { item: CaseFile; onPlay: () => void }) {
   const curriculum = loadCurriculum();
   const arc = item.status === 'live' && item.vertical ? arcFor(curriculum, item.cluster, item.vertical, item.seat) : null;
   // Everyone the learner meets across the four pillars, with the faces the room draws.
-  const cast = arc ? [...new Map(arc.pillars.flatMap((pillar) => pillar.cast).map((member) => [member.name, member])).values()] : [];
+  // Everyone the learner meets: each pillar's cast, then the people who cut in (the interrupts), with the room's faces.
+  const interrupters = arc
+    ? Object.values(curriculum.interrupts[arc.id] ?? {}).map((cut) => {
+        const [name, ...role] = cut.speaker.split(', ');
+        return { id: name!, name: name!, role: role.join(', ') || name! };
+      })
+    : [];
+  const cast = arc ? [...new Map([...arc.pillars.flatMap((pillar) => pillar.cast), ...interrupters].map((member) => [member.name, member])).values()] : [];
   const seats = cast.map((member) => ({ key: `${member.name}, ${member.role}`, name: member.name, role: member.role }));
   const faces = arc ? assignRoomArchetypes(seats, `${item.cluster}__${item.vertical}`) : {};
   const veto = arc?.account.veto ? arc.pillars[0]?.cast.find((member) => member.id === arc.account.veto) : undefined;

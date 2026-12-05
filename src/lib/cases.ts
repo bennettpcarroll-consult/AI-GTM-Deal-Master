@@ -28,6 +28,10 @@ export const caseSchema = z
     situation: z.string().min(1),
     play: z.string().min(1),
     moves: z.array(z.string().min(1)).min(3).max(4),
+    /** On this path the company's narrative for this buyer replaces its global one (Mistral in Sydney sells CPS 230, not Europe). */
+    narrative: z.string().min(1).optional(),
+    /** Rival counters for this buyer, by rival id, replacing the company's global counter on this path. */
+    counters: z.record(z.string().min(1)).optional(),
     facts: z.array(competitionFactSchema).min(3).max(5)
   })
   .strict();
@@ -47,7 +51,7 @@ export function loadCases(): CaseFile[] {
   return cached;
 }
 
-/** The cases on one path: this company, this industry. Banking shows Harbourline, never the federal or defence cases. */
+/** The cases on one path: this company, this industry. Banking shows the CBA case, never the federal or defence cases. */
 export function casesFor(seatId?: string | null, verticalId?: string | null): CaseFile[] {
   return seatId && verticalId ? loadCases().filter((item) => item.seat === seatId && item.vertical === verticalId) : [];
 }

@@ -668,6 +668,8 @@ const arcSceneSchema = z.object({
   /** The scene's topic icon on the path. Falls back to the glyph of the first skill it plays. */
   glyph: z.enum(GLYPH_IDS).optional(),
   setting: nonEmpty,
+  /** A field signal id to show before this scene, in place of the planner's pick (the case's own peer proof). */
+  proof: z.string().optional(),
   beats: z.array(arcBeatSchema).min(3)
 });
 
@@ -685,7 +687,9 @@ export const arcSchema = z.object({
     /** The cast id (pillar 1) of the person who holds the veto, shown on the path and at setup. */
     veto: z.string().optional(),
     /** A short label for the case this arc plays (e.g. "ANZ case"), shown on its industry at setup and on the path. */
-    badge: z.string().max(16).optional()
+    badge: z.string().max(16).optional(),
+    /** A real company played as a simulation says so wherever the account appears (Benney, 2026-12-06: name CBA, people simulated). */
+    disclosure: z.string().optional()
   }),
   pillars: z
     .array(

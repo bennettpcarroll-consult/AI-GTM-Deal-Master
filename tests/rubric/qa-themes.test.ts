@@ -112,7 +112,7 @@ describe('QA theme: shared lines never take a company’s side [A-016, A-018, A-
     expect(seatVerticals(factory)).not.toContain('insurance');
     const start = read('src/app/start/page.tsx');
     expect(start).toContain('seatVerticals(seat).map');
-    // dealAccount: the layer scenario's veto holder, or the named veto of a company's own arc (Harbourline: model risk).
+    // dealAccount: the layer scenario's veto holder, or the named veto of a company's own arc (the CBA case: model risk).
     expect(start).toContain('dealAccount(curriculum, clusterId, id, seatId ?? undefined).veto.role');
     expect(dealAccount(curriculum, 'foundation_models', 'banking_fsi', 'mistral').veto).toEqual({ name: 'Ewan MacLeod', role: 'Head of Model Risk' });
     expect(dealAccount(curriculum, 'foundation_models', 'banking_fsi', 'openai').veto.name).toBeNull();
@@ -242,7 +242,7 @@ describe('QA theme: grades and badges mean what they say [A-040, A-041, B-009]',
 });
 
 describe('QA theme: the brief is earned, not given away [A-059, B-011]', () => {
-  it('opens Competition’s counters, questions and wins only when the brief section is unlocked', () => {
+  it('earns the brief section by section on /brief, and keeps Competition open as pre-meeting prep', () => {
     const fresh = { id: 'x', clusterId: 'foundation_models', verticalId: 'insurance', seatId: 'openai', createdAt: '', sessions: [], drills: {}, boss: {} } as Trajectory;
     expect(briefSectionOpen(fresh, 'pitch')).toBe(true);
     expect(briefSectionOpen(fresh, 'win')).toBe(false);
@@ -250,8 +250,11 @@ describe('QA theme: the brief is earned, not given away [A-059, B-011]', () => {
     expect(briefSectionOpen(fresh, 'questions')).toBe(false);
     expect(briefSectionOpen({ ...fresh, boss: { '2': { passed: true, bestScore: 90 } } }, 'rivals')).toBe(true);
     expect(briefSectionOpen(fresh, 'questions', true)).toBe(true);
+    // Competition is pre-meeting prep and reads in full before Drill 1 (Benney, 2026-12-06, after the outside audit):
+    // the brief's pillar unlocks stay on /brief, never on the Competition matchup.
     const page = read('src/app/competition/page.tsx');
-    for (const id of ['win', 'rivals', 'questions']) expect(page).toContain(`open('${id}')`);
+    expect(page).not.toContain('Unlocks in Pillar');
+    expect(page).not.toContain('briefSectionOpen');
   });
 });
 

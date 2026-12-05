@@ -649,6 +649,7 @@ export function dealAccount(curriculum: Curriculum, clusterId: ClusterId, vertic
     name: own?.account.name ?? null,
     summary: own?.account.summary ?? null,
     badge: own?.account.badge ?? null,
+    disclosure: own?.account.disclosure ?? null,
     intel: own?.account.intel ?? null,
     veto: vetoMember ? { name: vetoMember.name, role: vetoMember.role } : { name: null, role: scenario.deal.veto_holder.role },
     scenario

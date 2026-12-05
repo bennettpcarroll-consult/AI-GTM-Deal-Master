@@ -136,6 +136,8 @@ export interface ArcScene {
   title: string;
   setting: string;
   curveball: string | null;
+  /** The scene's own peer proof (a field signal id), shown in the briefing in place of the planner's pick. */
+  proof?: string;
   beats: ArcBeat[];
   cast: Record<string, CastMember>;
   /** Goal labels show in tier 1 and 2 drills only. The scaffold fades as the learner climbs. */
@@ -938,7 +940,7 @@ function arcSceneFor(curriculum: Curriculum, input: RoomInput): ArcScene | null 
   if (input.mode === 'drill') {
     const drill = pillar.drills[input.drillIndex];
     if (!drill) throw new Error(`Arc ${arc.id} tier ${input.tier} has no drill ${input.drillIndex + 1}`);
-    return { arc, pillar, kind: 'drill', variant: 'full', title: drill.title, setting: drill.setting, curveball: null, beats: drill.beats, cast, scaffold: pillar.tier <= 2 };
+    return { arc, pillar, kind: 'drill', variant: 'full', title: drill.title, setting: drill.setting, curveball: null, ...(drill.proof ? { proof: drill.proof } : {}), beats: drill.beats, cast, scaffold: pillar.tier <= 2 };
   }
   const all = pillar.capstone.beats;
   const variant: ArcScene['variant'] = input.beatIds?.length ? 'retry' : input.fastTrack ? 'fast' : 'full';
