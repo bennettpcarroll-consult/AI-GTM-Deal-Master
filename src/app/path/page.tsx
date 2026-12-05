@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Check, ChevronDown, ChevronRight, Lock } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
+import { AddIndustry } from '@/components/add-industry';
 import { CaseBanner } from '@/components/case-banner';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
@@ -110,7 +111,7 @@ export default function PathPage() {
 
         <div className="path-grid">
           <div className="flex min-w-0 flex-col gap-4">
-            <CaseBanner seatId={trajectory.seatId} seatName={activeSeat?.name} />
+            <CaseBanner seatId={trajectory.seatId} verticalId={trajectory.verticalId} />
             <div className="xl:hidden">
               <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />
             </div>
@@ -229,6 +230,9 @@ export default function PathPage() {
               trophy={deriveDealTrophy(curriculum, trajectory)}
               seller={loadSellerProfile()}
             />
+            <div className="xl:hidden">
+              <AddIndustry state={state} trajectory={trajectory} update={update} />
+            </div>
           </div>
 
           <aside aria-label="Deal context" className="hidden xl:sticky xl:top-6 xl:flex xl:flex-col xl:gap-3">
@@ -291,6 +295,9 @@ export default function PathPage() {
                 );
               })()}
             </section>
+            <div className="rounded-card border border-hairline bg-paper px-4 py-3 shadow-sm empty:hidden">
+              <AddIndustry state={state} trajectory={trajectory} update={update} />
+            </div>
           </aside>
         </div>
       </WorkspacePage>

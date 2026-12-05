@@ -99,7 +99,7 @@ export default function StartPage() {
         <div className="flex flex-col rounded-card border border-hairline bg-paper p-6 shadow-sm lg:p-10">
           <div key={step} data-measure="" className="flex animate-rise flex-col gap-2">
             <h1 className="t-title max-w-column">{TITLES[step]}</h1>
-            {step === 'seat' && <p className="t-small max-w-column text-slate">Sets your rival and buying committee.</p>}
+            <p className="t-small max-w-column text-slate">{SUBTITLES[step]}</p>
           </div>
 
           {step === 'vertical' && seat && (
@@ -184,18 +184,17 @@ export default function StartPage() {
                       </ChoiceTile>
                       <span className="flex items-center gap-2">
                         {tailored(id) && (
-                          <span className="t-chip rounded-full bg-profit-soft px-3 py-1 text-profit-ink">
-                            {(clusterId && dealAccount(curriculum, clusterId, id, seatId ?? undefined).badge) || 'Tailored'}
-                          </span>
+                          <span className="t-chip whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>
                         )}
                         <Tick pressed={pressed} />
                       </span>
                     </span>
                     <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
                       <span className="t-heading text-ink">{item.short_name}</span>
+                      {/* A company's own case names its account in one short line; the full story waits on the path. */}
                       {(() => {
                         const own = clusterId ? dealAccount(curriculum, clusterId, id, seatId ?? undefined) : null;
-                        return own?.name ? <span className="t-small font-medium text-ink">{own.name}: {own.summary}</span> : null;
+                        return own?.name ? <span className="t-small font-medium text-profit-ink">{own.name} case</span> : null;
                       })()}
                       {/* The veto holder of this layer's deal in the industry, who really sits in the room (QA 2026-11-30, A-004, A-005). */}
                       <span className="t-small">{clusterId ? dealAccount(curriculum, clusterId, id, seatId ?? undefined).veto.role : item.veto_holder.role} holds the veto</span>
@@ -210,6 +209,13 @@ export default function StartPage() {
     </FocusScreen>
   );
 }
+
+/** One line under every title, so the three steps read as one flow. */
+const SUBTITLES: Record<Step, string> = {
+  cluster: 'Pick the layer of the AI stack you sell.',
+  seat: 'Sets your rival and buying committee.',
+  vertical: 'Start with one. Add more industries any time from your path.'
+};
 
 const TITLES: Record<Step, string> = {
   cluster: 'What are you selling?',

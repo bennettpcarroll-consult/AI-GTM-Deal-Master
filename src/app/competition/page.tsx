@@ -2,9 +2,8 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Lock, Zap } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, Copy, Lock, Zap } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { CaseBanner } from '@/components/case-banner';
 import { FieldSignalCard } from '@/components/field-signal';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading, StatusPill, VendorBadge } from '@/components/ui';
@@ -46,7 +45,7 @@ export default function CompetitionPage() {
     ? loadFieldSignals()
         .signals.filter((signal) => signal.vendor === seat.vendor && signal.cluster === clusterId)
         .sort((a, b) => Number(b.vertical === trajectory?.verticalId) - Number(a.vertical === trajectory?.verticalId) || newestFirst(a, b))
-        .slice(0, 3)
+        .slice(0, 2)
     : [];
 
   const activeEntry = rivals.find((r) => r.rival.id === selectedRivalId) ?? rivals[0] ?? null;
@@ -92,26 +91,6 @@ export default function CompetitionPage() {
           }
         />
 
-        <CaseBanner seatId={seat?.id} seatName={seat?.name} />
-
-        {fieldWins.length > 0 && (
-          <section aria-label="Field wins" className="flex flex-col gap-3">
-            <div className="flex items-baseline justify-between gap-3">
-              <h2 className="t-label">{seat!.name} field wins</h2>
-              <Link href="/signals" className="t-chip font-medium text-slate hover:text-ink hover:underline">
-                All field signals →
-              </Link>
-            </div>
-            <ul className="grid grid-cols-1 gap-3 lg:grid-cols-3">
-              {fieldWins.map((signal) => (
-                <li key={signal.id}>
-                  <FieldSignalCard signal={signal} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
         {/* Interactive Rival Selector Strip */}
         {rivals.length > 0 && (
           <div
@@ -132,7 +111,7 @@ export default function CompetitionPage() {
                     setCopied(false);
                     setSelectedRivalId(rival.id);
                   }}
-                  className={`flex flex-col gap-1.5 rounded-panel border p-3 text-left transition ${
+                  className={`flex min-h-12 flex-col justify-center gap-1.5 rounded-panel border px-3 py-2 text-left transition ${
                     active
                       ? 'border-ink bg-paper shadow-sm'
                       : 'border-hairline bg-paper/60 opacity-80 hover:bg-paper hover:opacity-100'
@@ -145,9 +124,6 @@ export default function CompetitionPage() {
                     </div>
                     {inDeal && <StatusPill variant="risk">In deal</StatusPill>}
                   </div>
-                  <p className="t-chip leading-snug text-slate">
-                    {rival.usp}
-                  </p>
                 </button>
               );
             })}
@@ -184,6 +160,10 @@ export default function CompetitionPage() {
                   Field signals →
                 </Link>
               </div>
+
+              <p className="mt-3 t-small text-slate">
+                <span className="font-medium text-charcoal">{activeEntry.rival.name}:</span> {activeEntry.rival.usp}
+              </p>
 
               <div className="mt-5">
                 <p className="t-label text-profit-ink">Own the narrative</p>
@@ -261,12 +241,6 @@ export default function CompetitionPage() {
               </div>
             </div>
 
-            {/* Band D: the evidence behind both sides, every line dated and linked to its source. */}
-            <div className="grid grid-cols-1 divide-y divide-hairline border-t border-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
-              <EvidenceList title={`${seat.name} evidence`} facts={seat.facts} />
-              <EvidenceList title={`${activeEntry.rival.name} evidence`} facts={activeEntry.rival.facts} />
-            </div>
-
             {/* Band C: Drop-In Room Counter */}
             {activeEntry.rival.ask && (
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline bg-deep/50 px-6 py-4 lg:px-6">
@@ -293,6 +267,31 @@ export default function CompetitionPage() {
                 )}
               </div>
             )}
+            {/* Band D: the evidence behind both sides, one tap away so the matchup stays calm. Every line dated and sourced. */}
+            <details className="group border-t border-hairline">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-6 py-4 t-small font-medium text-ink hover:bg-deep/40 [&::-webkit-details-marker]:hidden">
+                <span>
+                  The evidence
+                  <span className="ml-2 font-normal text-slate">
+                    {fieldWins.length + Math.min(3, seat.facts.length) + Math.min(3, activeEntry.rival.facts.length)} cited sources
+                  </span>
+                </span>
+                <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              {fieldWins.length > 0 && (
+                <ul className="grid grid-cols-1 gap-3 border-t border-hairline p-6 md:grid-cols-2">
+                  {fieldWins.map((signal) => (
+                    <li key={signal.id}>
+                      <FieldSignalCard signal={signal} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="grid grid-cols-1 divide-y divide-hairline border-t border-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
+                <EvidenceList title={seat.name} facts={seat.facts} />
+                <EvidenceList title={activeEntry.rival.name} facts={activeEntry.rival.facts} />
+              </div>
+            </details>
           </section>
         )}
       </WorkspacePage>

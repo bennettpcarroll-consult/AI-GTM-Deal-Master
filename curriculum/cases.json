@@ -25,25 +25,37 @@
         {
           "text": "CBA rolled out ChatGPT Enterprise to nearly 50,000 staff, then planned agents for service, fraud and scams.",
           "date": "2025-12-09",
-          "source": { "name": "OpenAI", "url": "https://openai.com/index/commonwealth-bank-of-australia" },
+          "source": {
+            "name": "OpenAI",
+            "url": "https://openai.com/index/commonwealth-bank-of-australia"
+          },
           "checked": "2026-12-05"
         },
         {
           "text": "CBA is investing in its own computing power for AI.",
           "date": "2026-11-19",
-          "source": { "name": "Bloomberg via MarketScreener", "url": "https://www.marketscreener.com/news/commonwealth-bank-of-australia-investing-in-its-own-digital-infrastructure-for-ai-ce785eddde8af124" },
+          "source": {
+            "name": "Bloomberg via MarketScreener",
+            "url": "https://www.marketscreener.com/news/commonwealth-bank-of-australia-investing-in-its-own-digital-infrastructure-for-ai-ce785eddde8af124"
+          },
           "checked": "2026-12-05"
         },
         {
           "text": "APRA's CPS 230 operational risk standard took effect, covering material service providers.",
           "date": "2025-07-01",
-          "source": { "name": "APRA", "url": "https://www.apra.gov.au/news-and-publications/apra-finalises-new-prudential-standard-operational-risk" },
+          "source": {
+            "name": "APRA",
+            "url": "https://www.apra.gov.au/news-and-publications/apra-finalises-new-prudential-standard-operational-risk"
+          },
           "checked": "2026-12-05"
         },
         {
           "text": "HSBC signed a multi-year deal for Mistral models, including self-hosted models on its own systems.",
           "date": "2025-12-01",
-          "source": { "name": "HSBC", "url": "https://www.hsbc.com/news-and-views/news/media-releases/2025/hsbc-and-mistral-ai-join-forces-to-accelerate-ai-adoption-across-global-bank" },
+          "source": {
+            "name": "HSBC",
+            "url": "https://www.hsbc.com/news-and-views/news/media-releases/2025/hsbc-and-mistral-ai-join-forces-to-accelerate-ai-adoption-across-global-bank"
+          },
           "checked": "2026-12-05"
         }
       ]
@@ -70,28 +82,41 @@
         {
           "text": "The updated federal policy for responsible AI took effect, with requirements phased through December 2026.",
           "date": "2025-12-15",
-          "source": { "name": "Digital Transformation Agency", "url": "https://www.dta.gov.au/articles/ai-policy-update-strengthening-responsible-use-across-government" },
+          "source": {
+            "name": "Digital Transformation Agency",
+            "url": "https://www.dta.gov.au/articles/ai-policy-update-strengthening-responsible-use-across-government"
+          },
           "checked": "2026-12-05"
         },
         {
           "text": "Mistral launched Forge; Singapore's HTX is among the first named customers.",
           "date": "2026-03-17",
-          "source": { "name": "Mistral AI", "url": "https://mistral.ai/news/forge" },
+          "source": {
+            "name": "Mistral AI",
+            "url": "https://mistral.ai/news/forge"
+          },
           "checked": "2026-12-05"
         },
         {
           "text": "Microsoft Foundry runs Mistral models in cloud or fully disconnected environments.",
           "date": "2026-07-21",
-          "source": { "name": "Microsoft", "url": "https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/" },
+          "source": {
+            "name": "Microsoft",
+            "url": "https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/"
+          },
           "checked": "2026-12-05"
         },
         {
           "text": "Mistral opened its Asia-Pacific headquarters in Singapore, aimed at government and industry.",
           "date": "2026-11-20",
-          "source": { "name": "Startup Fortune", "url": "https://startupfortune.com/mistral-opens-asia-pacific-headquarters-in-singapore-to-sell-sovereign-ai/" },
+          "source": {
+            "name": "Startup Fortune",
+            "url": "https://startupfortune.com/mistral-opens-asia-pacific-headquarters-in-singapore-to-sell-sovereign-ai/"
+          },
           "checked": "2026-12-05"
         }
-      ]
+      ],
+      "track": "Public Sector"
     },
     {
       "id": "defence",
@@ -115,22 +140,32 @@
         {
           "text": "France's armed forces ministry awarded Mistral a framework agreement.",
           "date": "2026-01-08",
-          "source": { "name": "Reuters via The Star", "url": "https://www.thestar.com.my/tech/tech-news/2026/01/08/france039s-armed-forces-ministry-awards-mistral-ai-framework-agreement" },
+          "source": {
+            "name": "Reuters via The Star",
+            "url": "https://www.thestar.com.my/tech/tech-news/2026/01/08/france039s-armed-forces-ministry-awards-mistral-ai-framework-agreement"
+          },
           "checked": "2026-12-05"
         },
         {
           "text": "Singapore's DSO National Laboratories is a named Forge customer.",
           "date": "2026-03-17",
-          "source": { "name": "Mistral AI", "url": "https://mistral.ai/news/forge" },
+          "source": {
+            "name": "Mistral AI",
+            "url": "https://mistral.ai/news/forge"
+          },
           "checked": "2026-12-05"
         },
         {
           "text": "Cloudera and Mistral partnered to run Mistral on-premises and air-gapped.",
           "date": "2026-09-11",
-          "source": { "name": "IT Brief Australia", "url": "https://itbrief.com.au/story/cloudera-mistral-partner-on-sovereign-enterprise-ai" },
+          "source": {
+            "name": "IT Brief Australia",
+            "url": "https://itbrief.com.au/story/cloudera-mistral-partner-on-sovereign-enterprise-ai"
+          },
           "checked": "2026-12-05"
         }
-      ]
+      ],
+      "track": "Public Sector"
     }
   ]
 }

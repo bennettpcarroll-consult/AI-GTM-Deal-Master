@@ -13,8 +13,10 @@ export const caseSchema = z
     id: z.string().regex(/^[a-z0-9_]+$/),
     seat: z.string().regex(/^[a-z0-9_]+$/),
     cluster: z.enum(CLUSTER_IDS),
-    /** Live cases only: the industry whose path plays this case's own arc. */
+    /** The industry this case belongs to. A case shows only on that company × industry path, never on another. */
     vertical: z.enum(VERTICAL_IDS).optional(),
+    /** A case for an industry the app does not offer yet (Public Sector): teased as a track to add, never mixed into a path. */
+    track: z.string().min(1).optional(),
     region: z.string().min(1),
     label: z.string().min(1).max(16),
     title: z.string().min(1),
@@ -29,7 +31,13 @@ export const caseSchema = z
   .strict();
 export type CaseFile = z.infer<typeof caseSchema>;
 
-export const casesSchema = z.object({ id: z.literal('cases'), note: z.string(), cases: z.array(caseSchema) }).strict();
+export const casesSchema = z
+  .object({ id: z.literal('cases'), note: z.string(), cases: z.array(caseSchema) })
+  .strict()
+  .superRefine((file, ctx) => {
+    // Every case sits on exactly one path or one named upcoming track, so no view can show it out of scope.
+    for (const item of file.cases) if (Boolean(item.vertical) === Boolean(item.track)) ctx.addIssue({ code: 'custom', message: `${item.id}: give either vertical or track` });
+  });
 
 let cached: CaseFile[] | null = null;
 export function loadCases(): CaseFile[] {
@@ -37,8 +45,15 @@ export function loadCases(): CaseFile[] {
   return cached;
 }
 
-export function casesFor(seatId?: string | null): CaseFile[] {
-  return seatId ? loadCases().filter((item) => item.seat === seatId) : [];
+/** The cases on one path: this company, this industry. Banking shows Harbourline, never the federal or defence cases. */
+export function casesFor(seatId?: string | null, verticalId?: string | null): CaseFile[] {
+  return seatId && verticalId ? loadCases().filter((item) => item.seat === seatId && item.vertical === verticalId) : [];
+}
+
+/** Tracks a company has cases for that no path offers yet, e.g. Mistral's Public Sector (federal, defence). */
+export function upcomingTracks(seatId?: string | null): { track: string; cases: CaseFile[] }[] {
+  const pending = seatId ? loadCases().filter((item) => item.seat === seatId && !item.vertical && item.track) : [];
+  return [...new Set(pending.map((item) => item.track!))].map((track) => ({ track, cases: pending.filter((item) => item.track === track) }));
 }
 
 /** Rules facts are re-checked by: a stale or future source fails the curriculum check, like a competition fact. */
