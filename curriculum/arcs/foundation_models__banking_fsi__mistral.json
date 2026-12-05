@@ -14,7 +14,11 @@
     ],
     "veto": "owen",
     "badge": "ANZ case",
-    "disclosure": "Simulation. Public facts are cited; the people, internal numbers and dialogue are invented."
+    "disclosure": "Simulation. Public facts are cited; the people, internal numbers and dialogue are invented.",
+    "value": {
+      "amount": "About A$1M a year",
+      "basis": "Simulated: about $14 a memo at full volume, licence plus the bank's own GPUs."
+    }
   },
   "pillars": [
     {

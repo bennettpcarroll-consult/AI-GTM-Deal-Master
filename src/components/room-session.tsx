@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Building2, Check, ChevronDown, Crown, MessageSquareWarning, Repeat, RotateCcw, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
+import { ArrowRight, Building2, Check, ChevronDown, Crown, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, RotateCcw, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND, categoryStyle } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
@@ -140,6 +140,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; room: RoomState; before: Forecast; after: Forecast; firstPass: boolean } | null>(null);
   const { state: appState } = useAppState();
   const soundOn = appState?.sound !== false;
+  // Coach hints: the goal pill and the SE's ping before a pick. Off makes every room play like a capstone; the feedback after a pick stays.
+  const hints = !isBoss && appState?.coach !== false;
   const [muted, setMuted] = useState(!soundOn);
   useEffect(() => {
     setMuted(!soundOn);
@@ -174,7 +176,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const seats = [...new Set(view.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))].map((role) => ({ role, posture: postureFor(view, role) }));
   const stage = isBoss ? undefined : forecastFor(curriculum, trajectory).label;
   const skillLabel = (id: string) => curriculum.skills.find((skill) => skill.id === id)?.label ?? '';
-  const goalFor = (candidate: Beat | null) => coachingGoal(candidate, signalLabel, skillLabel, !isBoss);
+  const goalFor = (candidate: Beat | null) => coachingGoal(candidate, signalLabel, skillLabel, hints);
 
   const continueReaction = () => {
     if (!reaction) return;
@@ -518,7 +520,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         ? `${promptSpeaker.name} steps in`
         : promptSpeaker.name
       : null;
-  const goal = beat ? coachingGoal(beat, signalLabel, skillLabel, !isBoss) : null;
+  const goal = beat ? coachingGoal(beat, signalLabel, skillLabel, hints) : null;
   const revealState = reaction ? (done ? 'ready' : 'sheet') : 'ready';
 
   return (
@@ -560,6 +562,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     className="rounded-full border border-hairline bg-paper px-2 py-1 t-chip font-medium tabular-nums text-slate transition hover:border-rule-strong hover:text-ink"
                   >
                     {speed}×
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => update((current) => ({ ...current, coach: current.coach === false }))}
+                    aria-label={hints ? 'Coach hints: On' : 'Coach hints: Off'}
+                    title={hints ? 'Coach hints: On' : 'Coach hints: Off'}
+                    aria-pressed={hints}
+                    className={`grid h-8 w-8 place-items-center rounded-full border border-hairline transition hover:border-rule-strong hover:text-ink ${hints ? 'bg-paper text-ink' : 'bg-paper text-slate'}`}
+                  >
+                    {hints ? <Lightbulb className="h-4 w-4" aria-hidden="true" /> : <LightbulbOff className="h-4 w-4" aria-hidden="true" />}
                   </button>
                   <button
                     type="button"
@@ -794,7 +806,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               carryQuote={carry?.quote ?? null}
               pulsingSignal={reaction?.upgraded?.signal ?? null}
               accent={{ ink: color, tint }}
-              whisper={beat?.whisper ?? null}
+              whisper={hints ? (beat?.whisper ?? null) : null}
             />
           </div>
         </div>

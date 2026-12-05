@@ -120,6 +120,8 @@ export interface AppState {
   reviewer?: boolean;
   /** Sound and haptic cues in the deal room. On unless the learner turns them off. */
   sound?: boolean;
+  /** Coach hints before a pick (the move's goal and the SE's private ping). On unless the learner turns them off; feedback after a pick always shows. */
+  coach?: boolean;
   /** The company the learner sells for on the Competition tab, per layer. */
   seats?: Partial<Record<ClusterId, string>>;
 }
