@@ -98,7 +98,7 @@ describe('P1: one selection grammar and one icon tile in setup', () => {
     expect(start).not.toMatch(/style=\{pressed/);
     expect(start.match(/<ChoiceTile>/g)?.length).toBe(4); // plus the upcoming-track tile (Public Sector), same tile
     // One selectable card primitive (.choice) on all three steps.
-    expect(start.match(/className="choice"/g)?.length).toBe(3);
+    expect(start.match(/className=(?:"choice"|\{`choice )/g)?.length).toBe(3); // industries add an order class (tailored first)
     expect(read('src/app/globals.css')).toContain(".choice[aria-pressed='true'] { @apply border-ink bg-paper; }");
   });
 

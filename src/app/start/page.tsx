@@ -179,7 +179,8 @@ export default function StartPage() {
                   <button
                     key={id}
                     type="button"
-                    className="choice"
+                    className={`choice ${tailored(id) ? 'order-first' : 'order-2'}`}
+                    data-tailored={tailored(id) ? 'true' : undefined}
                     aria-pressed={pressed}
                     onClick={() => setVerticalId(id)}
                   >
@@ -206,9 +207,9 @@ export default function StartPage() {
                   </button>
                 );
               })}
-              {/* Tracks built for this company that open next (Mistral: Public Sector). Shown, tagged, not yet playable. */}
+              {/* Tracks built for this company that open next (Mistral: Public Sector): shown right after its live case, tagged, not yet playable. Tailored first, so the bespoke cases lead the board. */}
               {upcoming.map(({ track, cases }) => (
-                <div key={track} className="choice opacity-70" aria-disabled="true">
+                <div key={track} className="choice order-1" data-tailored="true" aria-disabled="true">
                   <span className="flex w-full items-start justify-between gap-3">
                     <ChoiceTile>
                       <Landmark className="h-6 w-6" strokeWidth={1.5} />
