@@ -316,3 +316,12 @@ export function planReveal(input: RevealInput): RevealPlan {
     spots
   };
 }
+
+/**
+ * Enter on a focused disclosure (a summary, or a button with aria-expanded): toggle it when the keyboard put focus
+ * there, advance the room when a pointer click did. A click leaves focus on the disclosure, and the room's
+ * "Press Enter" hint then did nothing (audit 2026-12-05, P0).
+ */
+export function enterAdvances(disclosure: object, pointerPressed: object | null): boolean {
+  return pointerPressed !== null && pointerPressed === disclosure;
+}

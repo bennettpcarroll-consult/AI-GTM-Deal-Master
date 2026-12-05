@@ -26,9 +26,15 @@ describe('onboarding choice board', () => {
     expect(css).not.toContain('repeat(5,');
   });
 
-  it('keeps the neutral company mark on Step 2 and distinct category colours on Step 1 (U10)', () => {
-    expect(start).toContain('<CompanyLogo id={player.id} name={player.name} />');
-    expect(start).toContain('categoryStyle(item.stack_order)');
+  it('draws every setup symbol in one tile and marks every pick the same way (U10, audit 2026-12-05)', () => {
+    // Category glyphs, company marks and industry glyphs share ChoiceTile; selection is ink on every step,
+    // never a category tint or a teal tick on one step and a black one on the next.
+    expect(start).toContain('<CompanyLogo id={player.id} name={player.name} size="tile" />');
+    expect(start.match(/<ChoiceTile>/g)?.length).toBe(3);
+    expect(start).not.toContain('categoryStyle');
+    expect(start).not.toContain('IconTile');
+    expect(start).not.toContain('accent');
+    expect(start).not.toMatch(/style=\{pressed/);
   });
 
   it('shows SegmentedProgressBar (no redundant 1-of-3 counter) and puts no buttons before choices (U7)', () => {

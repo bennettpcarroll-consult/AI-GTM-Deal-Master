@@ -9,7 +9,7 @@ import { forecastFor } from '@/lib/forecast';
 import { currentEngagement } from '@/lib/engagement';
 import { setActiveTrajectory, type AppState, type Trajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
-import { Mark } from '@/components/logo';
+import { BRAND_NAME, BrandMark, Mark } from '@/components/logo';
 import { categoryStyle } from '@/lib/brand';
 import { trajectoryLabel } from '@/lib/views';
 import { COLOR } from '@/lib/tokens';
@@ -127,7 +127,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                   </span>
                 </button>
               ) : (
-                <span className="t-brand">Deal Master</span>
+                <span className="t-brand">{BRAND_NAME}</span>
               )}
             </div>
             <div className="flex shrink-0 items-center gap-1">
@@ -204,9 +204,8 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
             aria-label="Workspace navigation"
             className="hidden lg:sticky lg:top-0 lg:flex lg:flex-col lg:gap-5 lg:self-start lg:py-6"
           >
-            <Link href="/" aria-label="Deal Master home" className="flex items-center gap-3 rounded-panel px-2 py-1 hover:bg-paper">
-              <Mark className="h-8 w-8 shrink-0" />
-              <span className="t-brand text-ink">Deal Master</span>
+            <Link href="/" aria-label="Deal Master home" className="flex items-center rounded-panel px-2 py-1 hover:bg-paper">
+              <BrandMark />
             </Link>
 
             {trajectory && (

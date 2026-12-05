@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { UserRound } from 'lucide-react';
+import { publicAsset } from '@/lib/logos';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
 
 export function RolePortrait({
@@ -22,14 +24,17 @@ export function RolePortrait({
       : posture === 'guarded'
         ? 'portrait-guarded'
         : '';
-  const src = assignment.src ?? `/avatars/cast-${String(assignment.avatarIndex).padStart(2, '0')}.webp`;
+  // Base-path aware, so the QA build under a sub-path finds the same files (audit 2026-12-05, P0: blank portraits).
+  const src = publicAsset(assignment.src ?? `/avatars/cast-${String(assignment.avatarIndex).padStart(2, '0')}.webp`);
   const [imgError, setImgError] = useState(false);
+  const img = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    setImgError(false);
+    // A prerendered image can fail before React hydrates and attaches onError; catch that here so the frame
+    // never stays empty.
+    const node = img.current;
+    setImgError(Boolean(node && node.complete && node.naturalWidth === 0));
   }, [src]);
-
-  const initials = (assignment.archetype || '?').slice(0, 2).toUpperCase();
 
   return (
     <span
@@ -38,9 +43,10 @@ export function RolePortrait({
       aria-hidden="true"
     >
       {imgError ? (
-        <span className="t-chip font-medium tracking-wide text-ink">{initials}</span>
+        <UserRound className="h-1/2 w-1/2 text-slate" strokeWidth={1.5} />
       ) : (
         <img
+          ref={img}
           src={src}
           alt=""
           className={`h-full w-full object-cover ${frameClass}`}

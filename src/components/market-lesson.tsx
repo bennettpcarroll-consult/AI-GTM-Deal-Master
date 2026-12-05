@@ -46,10 +46,8 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = 
             <p className="t-label mb-3">What shows up on the invoice</p>
             <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               {cluster.pricing_unit.units.map((unit) => (
-                <li key={unit} className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-4 sm:flex-col sm:items-start">
-                  <IconTile tint={style.tint} color={style.ink} size="sm">
-                    <Receipt className="h-4 w-4" strokeWidth={2} />
-                  </IconTile>
+                // No icon per line: the same receipt glyph on every card added noise, not meaning (audit 2026-12-05).
+                <li key={unit} className="flex items-center rounded-panel border border-hairline bg-paper p-4">
                   <span className="t-body font-medium leading-snug">{unit}</span>
                 </li>
               ))}

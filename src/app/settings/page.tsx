@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Check, Plus } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading, StatusPill, VendorBadge } from '@/components/ui';
@@ -28,15 +28,6 @@ export default function SettingsPage() {
       <WorkspacePage>
         <PageShellHeader
           title="Settings"
-          actions={
-            <Link
-              href="/start"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-ink px-4 py-2 t-small font-medium text-white transition hover:bg-charcoal"
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              Add path
-            </Link>
-          }
         />
 
         {/* Full-Width Deal Paths Grid */}
@@ -98,15 +89,14 @@ export default function SettingsPage() {
               </button>
             );
           })}
-          {state.trajectories.length % 2 === 1 && (
-            <Link
-              href="/start"
-              className="flex flex-col items-center justify-center gap-2 rounded-panel border border-dashed border-rule-strong bg-paper/50 p-5 text-center transition hover:border-ink hover:bg-paper"
-            >
-              <span className="t-body font-medium text-ink">+ Add path</span>
-              <span className="t-small text-slate">Start a new AI stack or vertical</span>
-            </Link>
-          )}
+          {/* The one way to add a path on this screen (a second, black header button said it twice). */}
+          <Link
+            href="/start"
+            className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-card border border-dashed border-rule-strong bg-paper/50 p-5 text-center transition hover:border-ink hover:bg-paper"
+          >
+            <span className="t-body font-medium text-ink">+ Add path</span>
+            <span className="t-small text-slate">Start a new AI stack or vertical</span>
+          </Link>
         </div>
 
         {/* Seller Identity (Trophy Engraving) */}
@@ -128,7 +118,7 @@ export default function SettingsPage() {
                   setSeller(next);
                   saveSellerProfile(next);
                 }}
-                className="min-h-10 rounded-panel border border-hairline bg-deep/40 px-3 py-2 t-small text-ink focus:border-ink focus:outline-none"
+                className="min-h-10 rounded-field border border-hairline bg-paper px-3 py-2 t-small text-ink focus:border-ink focus:outline-none"
               />
             </label>
             <label className="flex flex-col gap-1">
@@ -141,7 +131,7 @@ export default function SettingsPage() {
                   setSeller(next);
                   saveSellerProfile(next);
                 }}
-                className="min-h-10 rounded-panel border border-hairline bg-deep/40 px-3 py-2 t-small text-ink focus:border-ink focus:outline-none"
+                className="min-h-10 rounded-field border border-hairline bg-paper px-3 py-2 t-small text-ink focus:border-ink focus:outline-none"
               />
             </label>
           </div>

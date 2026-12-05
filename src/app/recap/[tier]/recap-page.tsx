@@ -218,7 +218,7 @@ export function RecapPage() {
               )}
               <Link
                 href={nextHref}
-                className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal sm:w-auto"
+                className="btn-lit sm:w-auto sm:px-10"
               >
                 {last ? 'Take the final review' : `Start Pillar 0${tier + 1}`} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>

@@ -3,20 +3,12 @@
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Posture, RoomState } from '@/lib/deal-room';
 import { presencePosture } from '@/lib/presence';
-import { assignRoomArchetypes } from '@/lib/role-archetypes';
+import { assignRoomArchetypes, seatMatchesSpeaker } from '@/lib/role-archetypes';
 import { COLOR } from '@/lib/tokens';
 import type { TableSeat } from './deal-sheet';
 import { RolePortrait } from './role-portrait';
 
-function matchesSpeaker(seat: TableSeat, speaker?: string | null): boolean {
-  if (!speaker) return false;
-  return (
-    seat.key === speaker ||
-    speaker === seat.role ||
-    Boolean(seat.role && speaker.endsWith(`, ${seat.role}`)) ||
-    Boolean(seat.name && speaker.startsWith(`${seat.name},`))
-  );
-}
+const matchesSpeaker = (seat: TableSeat, speaker?: string | null) => seatMatchesSpeaker(seat, speaker);
 
 /**
  * Calm, single-row desktop AT THE TABLE strip above the active Deal Room stage (U9).
@@ -60,9 +52,7 @@ export function TableStrip({
             ? 'ring-2 ring-leak'
             : mood === 'leaning_in' && !preview
               ? 'ring-2 ring-profit'
-              : lit
-                ? 'ring-2 ring-ink'
-                : 'ring-1 ring-rule-strong';
+              : 'ring-1 ring-rule-strong'; // the lit seat's card border marks the speaker; a second ink ring on the face read as a double frame
           const postureTone = guarded
             ? 'text-leak-ink'
             : pulsed

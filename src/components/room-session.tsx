@@ -9,7 +9,7 @@ import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/l
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
 import { carryFrom, chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
-import { addedTurns, coachingGoal, splitSpeaker, verdictWord } from '@/lib/reveal';
+import { addedTurns, coachingGoal, enterAdvances, splitSpeaker, verdictWord } from '@/lib/reveal';
 import { MOTION } from '@/lib/tokens';
 import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
 import { DealSheet } from './reveal/deal-sheet';
@@ -18,7 +18,7 @@ import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RampSliderBeat, StanceTargetBeat } from './reveal/tactile-beats';
 import { AudioDirector } from '@/lib/audio-director';
-import { assignRoomArchetypes, assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
+import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, type Forecast } from '@/lib/forecast';
@@ -261,23 +261,36 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     window.scrollTo({ top: 0 });
   };
 
+  // The control the pointer last pressed, so Enter can tell a clicked disclosure from one reached with Tab.
+  const pointerFocus = useRef<Element | null>(null);
+  useEffect(() => {
+    const onPointer = (event: PointerEvent) => {
+      pointerFocus.current = event.target instanceof Element ? event.target.closest('summary, button') : null;
+    };
+    const onKeyFocus = (event: KeyboardEvent) => {
+      if (event.key === 'Tab') pointerFocus.current = null;
+    };
+    window.addEventListener('pointerdown', onPointer, true);
+    window.addEventListener('keydown', onKeyFocus, true);
+    return () => {
+      window.removeEventListener('pointerdown', onPointer, true);
+      window.removeEventListener('keydown', onKeyFocus, true);
+    };
+  }, []);
+
   // 1, 2, 3 play a move on State A (Prompt). Enter / Space advance Brief, Reaction, and failed Debrief Rewind.
   useEffect(() => {
     if (leaving) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT' ||
-          target.tagName === 'SUMMARY' ||
-          target.isContentEditable ||
-          target.closest('button[aria-expanded]'))
-      ) {
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
         return;
       }
+      // A disclosure ("See the elite move", earlier turns) keeps Enter when the keyboard brought focus there.
+      // A mouse click leaves focus on it too, and then the "Press Enter" hint went dead (audit 2026-12-05, P0).
+      const disclosure = target?.closest('summary, button[aria-expanded]');
+      if (disclosure && !enterAdvances(disclosure, pointerFocus.current)) return;
       if (document.querySelector('[role="dialog"]')) return;
 
       const isAdvanceKey = event.key === 'Enter' || event.key === ' ';
@@ -396,7 +409,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               </p>
               <button
                 type="button"
-                className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal sm:w-auto"
+                className="btn-lit sm:w-auto sm:px-10"
                 onClick={() => setPhase('room')}
               >
                 Enter the room
@@ -438,6 +451,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         color={color}
         onRetake={onRetake}
         scene={scene}
+        personas={payload.personas}
+        accountSeed={`${trajectory.clusterId}__${trajectory.verticalId}`}
         onRetry={onRetry}
         onRewind={
           !debrief.grade.passed
@@ -907,7 +922,7 @@ function ReactionCard({
           <button
             type="button"
             onClick={onContinue}
-            className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal sm:w-auto"
+            className="btn-lit sm:w-auto sm:px-10"
             autoFocus
           >
             Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -1100,12 +1115,14 @@ function QuoteDock({ turns }: { turns: Turn[] }) {
       key={flight.key}
       aria-hidden="true"
       className="pointer-events-none fixed z-40 max-w-bubble truncate rounded-full bg-profit-soft px-3 py-1 t-small font-medium text-profit-ink shadow-float transition-all duration-dock ease-out"
+      // It lands on the pill's right edge and fades out as it lands (audit 2026-12-05, P0): a ghost left at 20%
+      // opacity over the row read as text overlapping the signal's icon and label.
       style={{
-        left: landed ? to.left : from.left + 16,
-        top: landed ? to.top : from.top + 8,
-        opacity: landed ? 0.2 : 1,
-        transform: landed ? 'scale(0.6)' : 'scale(1)',
-        transformOrigin: 'left center'
+        left: landed ? to.right : from.left + 16,
+        top: landed ? to.top + to.height / 2 : from.top + 8,
+        opacity: landed ? 0 : 1,
+        transform: landed ? 'translate(-100%, -50%) scale(0.6)' : 'scale(1)',
+        transformOrigin: 'right center'
       }}
     >
       {flight.text}
@@ -1179,6 +1196,8 @@ function Debrief({
   color,
   onRetake,
   scene,
+  personas,
+  accountSeed,
   onRetry,
   onRewind
 }: {
@@ -1199,10 +1218,18 @@ function Debrief({
   color: string;
   onRetake: () => void;
   scene: ArcScene | null;
+  personas: { role: string }[];
+  accountSeed: string;
   onRetry?: (beatIds: string[]) => void;
   onRewind?: () => void;
 }) {
   const curriculum = loadCurriculum();
+  // The same seats and seed the room's table strip drew, so every buyer keeps their name and face here.
+  const castOf = castLookup(
+    committeeSeats(scene, personas, room.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole)),
+    accountSeed
+  );
+  const nameOf = (speaker: string) => castOf(speaker)?.firstName ?? splitSpeaker(speaker).name;
   const missedBeats = [...new Set((record.misses ?? []).map((miss) => miss.beatId))];
   const canRetry = Boolean(scene && isBoss && !grade.passed && missedBeats.length > 0 && onRetry && !room.walkedOut);
   const consumption = Object.values(grade.skillEvidence);
@@ -1346,13 +1373,7 @@ function Debrief({
           </div>
 
           {/* Band B: Room Outcome Strip */}
-          {roomSpeakers.length > 0 && (() => {
-            const accountSeed = trajectory ? `${trajectory.clusterId}__${trajectory.verticalId}` : 'default';
-            const roomCast = assignRoomArchetypes(
-              roomSpeakers.map((r) => ({ key: r, name: r, role: r })),
-              accountSeed
-            );
-            return (
+          {roomSpeakers.length > 0 && (
               <div className="border-t border-hairline px-6 py-4 lg:px-8">
                 <p className="t-label mb-3">How you left the room</p>
                 <ul className="flex flex-wrap items-center gap-4">
@@ -1361,13 +1382,10 @@ function Debrief({
                     const postureLabel = posture === 'guarded' ? 'Guarded' : posture === 'leaning_in' ? 'Leaning in' : 'Warm';
                     const postureTone = posture === 'guarded' ? 'text-leak-ink' : posture === 'leaning_in' ? 'text-profit-ink' : 'text-slate';
                     const portraitPosture = posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture;
-                    const member = roomCast[role];
                     return (
                       <li key={role} className="flex items-center gap-2">
-                        <RolePortrait assignment={member ?? assignmentForRole(role)} size="sm" posture={portraitPosture} />
-                        <span className="t-small font-medium text-ink">
-                          {member?.firstName ?? firstNameForRole(accountSeed, role)}
-                        </span>
+                        <RolePortrait assignment={castOf(role) ?? assignmentForRole(role)} size="sm" posture={portraitPosture} />
+                        <span className="t-small font-medium text-ink">{nameOf(role)}</span>
                         <span className={`t-chip font-medium ${postureTone}`}>
                           · {postureLabel}
                         </span>
@@ -1376,8 +1394,7 @@ function Debrief({
                   })}
                 </ul>
               </div>
-            );
-          })()}
+          )}
 
           {/* Band C: Anchored Action Footer */}
           <div className="flex flex-col gap-3 border-t border-hairline bg-deep/50 px-6 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-8">
@@ -1406,14 +1423,14 @@ function Debrief({
                 <button
                   type="button"
                   onClick={() => onRetry?.(missedBeats)}
-                  className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal sm:w-auto"
+                  className="btn-lit sm:w-auto sm:px-10"
                 >
                   <Repeat className="h-4 w-4" aria-hidden="true" /> Retry {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
                 </button>
               ) : grade.passed ? (
                 <Link
                   href={continueHref}
-                  className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal sm:w-auto"
+                  className="btn-lit sm:w-auto sm:px-10"
                 >
                   Continue <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -1424,20 +1441,16 @@ function Debrief({
                       type="button"
                       data-rewind-btn
                       onClick={onRewind}
-                      className="inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 t-body font-medium text-white transition hover:bg-charcoal sm:w-auto"
+                      className="btn-lit sm:w-auto sm:px-10"
                     >
                       <RotateCcw className="h-4 w-4" aria-hidden="true" /> Rewind to missed beat
-                      <span className="ml-1 hidden rounded bg-white/15 px-1.5 py-0.5 t-chip font-medium text-white/90 lg:inline">Press Enter</span>
+                      <span className="ml-1 hidden rounded-xs bg-white/15 px-1.5 py-0.5 t-chip font-medium text-white/90 lg:inline">Press Enter</span>
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={onRetake}
-                    className={`inline-flex min-h-tap w-full items-center justify-center gap-2 rounded-full px-6 py-3 t-body font-medium transition sm:w-auto ${
-                      onRewind && misses.length > 0
-                        ? 'border border-hairline bg-paper text-charcoal hover:bg-deep'
-                        : 'bg-ink text-white hover:bg-charcoal'
-                    }`}
+                    className={onRewind && misses.length > 0 ? 'btn-quiet w-full sm:w-auto' : 'btn-lit sm:w-auto sm:px-10'}
                   >
                     <Repeat className="h-4 w-4" aria-hidden="true" /> Try again
                   </button>
@@ -1489,7 +1502,7 @@ function Debrief({
                       <span className="mt-0.5 flex flex-col gap-0.5 border-l-2 pl-3" style={{ borderColor: BRAND.profit }}>
                         <span className="t-small text-charcoal">“{row.proof.content}”</span>
                         <span className="t-chip text-slate">
-                          {firstNameForRole(trajectory ? `${trajectory.clusterId}__${trajectory.verticalId}` : 'default', row.proof.speakerRole)} · {row.proof.speakerRole}
+                          {nameOf(row.proof.speakerRole)} · {splitSpeaker(row.proof.speakerRole).role || row.proof.speakerRole}
                         </span>
                       </span>
                     )}
