@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ExternalLink } from 'lucide-react';
+import { AddIndustry } from '@/components/add-industry';
 import { AppShell } from '@/components/app-shell';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { RolePortrait } from '@/components/reveal/role-portrait';
@@ -27,32 +28,24 @@ export default function CasesPage() {
   if (!state) return <Loading />;
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
   const seat = trajectory?.seatId ? seatById(loadCompetition(), trajectory.clusterId, trajectory.seatId) : undefined;
-  const cases = casesFor(seat?.id);
+  // Only this path's cases: the company the learner sells for, in the industry they picked.
+  const cases = casesFor(seat?.id, trajectory?.verticalId);
+  const vertical = trajectory ? loadCurriculum().verticals[trajectory.verticalId] : undefined;
 
   return (
     <AppShell state={state} trajectory={trajectory}>
       <WorkspacePage>
-        <PageShellHeader title="Case files" context={seat ? `${seat.name} · ${cases[0]?.region ?? 'all regions'}` : undefined} />
+        <PageShellHeader title="Case files" context={seat && vertical ? `${seat.name} × ${vertical.short_name}` : undefined} />
         {cases.length === 0 ? (
           <section className="rounded-card border border-hairline bg-paper p-6 shadow-sm">
-            <p className="t-body text-charcoal">No case files for {seat?.name ?? 'this path'} yet. Its deals are on the path, and its rivals on Competition.</p>
+            <p className="t-body text-charcoal">No case file for {seat?.name ?? 'this path'} in {vertical?.short_name ?? 'this industry'} yet. Its deals are on the path, and its rivals on Competition.</p>
             <Link href="/competition" className="mt-3 inline-block t-small font-medium text-ink hover:underline">
               Open Competition →
             </Link>
           </section>
         ) : (
           <>
-            <p className="t-lede text-charcoal">
-              Deals built for {seat!.name}, each from cited public facts. Accounts and people are simulated; every fact links to its source.
-            </p>
-            <nav aria-label="Cases" className="flex flex-wrap gap-2">
-              {cases.map((item) => (
-                <a key={item.id} href={`#${item.id}`} className="inline-flex items-center gap-2 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-ink hover:bg-deep">
-                  {item.status === 'live' && <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />}
-                  {item.title}
-                </a>
-              ))}
-            </nav>
+            <p className="t-small text-slate">Built from cited public facts. The account and its people are simulated; every fact links to its source.</p>
             {cases.map((item) => (
               <CaseCard
                 key={item.id}
@@ -63,6 +56,11 @@ export default function CasesPage() {
                 }}
               />
             ))}
+            {trajectory && (
+              <div className="rounded-card border border-hairline bg-paper px-6 py-4 shadow-sm empty:hidden">
+                <AddIndustry state={state} trajectory={trajectory} update={update} />
+              </div>
+            )}
           </>
         )}
       </WorkspacePage>

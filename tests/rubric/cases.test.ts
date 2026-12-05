@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadCases, staleCaseFacts } from '../../src/lib/cases';
+import { casesFor, loadCases, staleCaseFacts, upcomingTracks } from '../../src/lib/cases';
 import { loadCompetition, seatById } from '../../src/lib/competition';
 import { arcFor, loadCurriculum } from '../../src/lib/curriculum/load';
 
@@ -18,6 +18,14 @@ describe('case files: bespoke deals up front, every claim cited (Benney, 2026-12
       expect(arc?.seat, `${item.id}: no company arc to play`).toBe(item.seat);
       expect(arc?.account.name, item.id).toBe(item.title);
     }
+  });
+
+  it('shows a path only its own company × industry cases, and other tracks only as a track to add (Benney, 2026-12-06)', () => {
+    expect(casesFor('mistral', 'banking_fsi').map((item) => item.id)).toEqual(['harbourline']);
+    expect(casesFor('mistral', 'insurance')).toEqual([]);
+    expect(casesFor('openai', 'banking_fsi')).toEqual([]);
+    expect(upcomingTracks('mistral')).toEqual([{ track: 'Public Sector', cases: cases.filter((item) => item.track === 'Public Sector') }]);
+    for (const item of cases) expect(Boolean(item.vertical) !== Boolean(item.track), `${item.id}: vertical or track, not both`).toBe(true);
   });
 
   it('says what a case is modelled on and that its people are not real', () => {

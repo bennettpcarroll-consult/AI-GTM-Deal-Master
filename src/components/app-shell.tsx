@@ -8,6 +8,7 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import { forecastFor } from '@/lib/forecast';
 import { currentEngagement } from '@/lib/engagement';
 import { setActiveTrajectory, type AppState, type Trajectory } from '@/lib/store';
+import { AddIndustry } from './add-industry';
 import { useAppState } from '@/lib/use-app-state';
 import { BRAND_NAME, BrandMark, Mark } from '@/components/logo';
 import { categoryStyle } from '@/lib/brand';
@@ -93,6 +94,11 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
           </button>
         );
       })}
+      {trajectory && (
+        <div className="mt-1 border-t border-rule px-3 py-3 empty:hidden">
+          <AddIndustry state={state} trajectory={trajectory} update={update} onDone={() => setOpen(null)} />
+        </div>
+      )}
       <Link href="/start" role="menuitem" className="mt-1 flex min-h-12 items-center gap-3 rounded-tile border-t border-rule px-3 t-body font-medium text-ink hover:bg-deep">
         <Plus className="h-4 w-4" aria-hidden="true" /> Add a path
       </Link>
