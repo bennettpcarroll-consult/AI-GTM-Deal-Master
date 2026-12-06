@@ -56,7 +56,7 @@ const HERO_MOVES: HeroMove[] = [
     text: 'Our layer blocks every unsafe agent action automatically.',
     optimal: false,
     speaker: CISO,
-    cooled: [CISO],
+    cooled: [CISO, SYSTEMS],
     reply: () => 'Every vendor says automatically. Which of the four would it have stopped?',
     hears: () => `${nameOf(CISO)} goes Guarded. A promise, not a control.`
   },
@@ -65,7 +65,7 @@ const HERO_MOVES: HeroMove[] = [
     text: 'Let’s fast-track the sales agent and govern the rest later.',
     optimal: false,
     speaker: CISO,
-    cooled: [CISO, CIO],
+    cooled: [CISO, CIO, SYSTEMS],
     reply: () => 'So the fifth unapproved agent gets a fast lane.',
     hears: () => `${nameOf(CISO)} holds the veto. ${nameOf(CIO)} sides with security.`
   },
@@ -74,9 +74,9 @@ const HERO_MOVES: HeroMove[] = [
     text: 'Who owns each one, and what can it write to?',
     optimal: true,
     speaker: CISO,
-    cooled: [],
+    cooled: [SYSTEMS],
     reply: () => `Two have no owner. One edits renewal prices. Close that and ${nameOf(CRO)} gets the sales agent.`,
-    hears: () => `${nameOf(CISO)} names the veto’s price. ${nameOf(CRO)} leans in.`
+    hears: () => `${nameOf(CISO)} names the veto’s price. ${nameOf(CRO)} leans in. ${nameOf(SYSTEMS)} stays Guarded.`
   }
 ];
 
@@ -118,13 +118,14 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
     () => ({
       ...baseRoom,
       mood: { ...baseRoom.mood, trust: verified ? 80 : guarded ? 50 : 70, risk: guarded ? 45 : 25 },
-      cold: move ? move.cooled : [CISO]
+      cold: move ? move.cooled : [CISO, SYSTEMS]
     }),
     [baseRoom, move, verified, guarded]
   );
 
-  // The CRO has spoken (the set-up line); the CISO cut in. A strong move brings both forward.
-  const spokenRoles = useMemo(() => (verified ? [CRO, CISO, SYSTEMS] : [CRO]), [verified]);
+  // The CRO has spoken (the set-up line); the CISO cut in. A strong move brings both forward, while VP Business
+  // Systems (on call for every agent at quarter close) stays Guarded: a taste of the people the full room makes you win.
+  const spokenRoles = useMemo(() => (verified ? [CRO, CISO] : [CRO]), [verified]);
 
   return (
     <div className="mx-auto mt-10 max-w-architect px-4">
