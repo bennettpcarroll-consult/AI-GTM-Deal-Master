@@ -6,18 +6,15 @@ import { useRouter } from 'next/navigation';
 import { ArrowRight, CheckCircle2, Crown, ShieldAlert } from 'lucide-react';
 import { Loading } from '@/components/ui';
 import { useAppState } from '@/lib/use-app-state';
-import { HeroSandbox } from '@/components/home/hero-sandbox';
+import { HERO_CLUSTER, HERO_SEAT, HERO_VERTICAL, HeroSandbox, heroCast } from '@/components/home/hero-sandbox';
 import { Glyph, IconTile } from '@/components/glyph';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import { BrandMark } from '@/components/logo';
-import { CAST_BY_ID } from '@/data/cast/cast-registry';
 import { categoryStyle } from '@/lib/brand';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
 import { forecastFor } from '@/lib/forecast';
-import type { ArchetypeAssignment } from '@/lib/role-archetypes';
 import { addOrActivateTrajectory } from '@/lib/store';
-import { MINERAL_WASH } from '@/lib/tokens';
 import { trajectoryLabel } from '@/lib/views';
 
 interface StackLayerSpec {
@@ -106,52 +103,36 @@ const VERTICALS: VerticalSpec[] = [
   }
 ];
 
+// The hero room's people (2026-12-06), so the stance card shows the faces and names the visitor just met.
 const STANCE_DEMO = [
   {
     id: 'guarded' as const,
     label: 'Guarded',
-    name: 'Tariq · CDO',
-    castId: 'cast-24',
-    archetype: 'risk' as const,
+    role: 'Chief Information Security Officer',
     ring: 'ring-2 ring-leak grayscale',
     bar: 'w-1/3 bg-leak',
     tone: 'text-leak-ink',
-    monologue: '“CDO holds back until KYC data residency and egress controls are proven.”'
+    monologue: '“Holds the veto until every agent has an owner and its own scoped access.”'
   },
   {
     id: 'open' as const,
     label: 'Warming',
-    name: 'Kavita · Architect',
-    castId: 'cast-35',
-    archetype: 'tech' as const,
+    role: 'VP Business Systems',
     ring: 'ring-2 ring-work',
     bar: 'w-2/3 bg-work',
     tone: 'text-work-ink',
-    monologue: '“Testing whether your connector roadmap survives legacy warehouse reality.”'
+    monologue: '“Testing whether thirty service accounts can become one governed layer.”'
   },
   {
     id: 'leaning_in' as const,
     label: 'Leaning in',
-    name: 'Grace · Data Eng',
-    castId: 'cast-33',
-    archetype: 'tech' as const,
+    role: 'Chief Revenue Officer',
     ring: 'ring-2 ring-profit',
     bar: 'w-full bg-profit',
     tone: 'text-profit-ink',
-    monologue: '“Day-one blockers isolated — ready to co-author the 30-day exit gates.”'
+    monologue: '“Owners named. Wants the sales agent live before quarter close.”'
   }
 ];
-
-function demoPortrait(castId: string, archetype: ArchetypeAssignment['archetype']): ArchetypeAssignment {
-  const member = CAST_BY_ID[castId];
-  return {
-    archetype,
-    wash: MINERAL_WASH[archetype],
-    variant: 0,
-    avatarIndex: Number(castId.replace('cast-', '')) || 24,
-    src: member?.src
-  };
-}
 
 export default function FrontDoor() {
   const router = useRouter();
@@ -182,7 +163,7 @@ export default function FrontDoor() {
       router.push('/path');
       return;
     }
-    launchPath('data_context', 'banking_fsi', 'databricks');
+    launchPath(HERO_CLUSTER, HERO_VERTICAL, HERO_SEAT);
   };
 
   return (
@@ -252,7 +233,7 @@ export default function FrontDoor() {
                         }`}
                       >
                         <RolePortrait
-                          assignment={demoPortrait(item.castId, item.archetype)}
+                          assignment={heroCast(item.role)!}
                           size="md"
                           posture={item.id}
                           ringClass={item.ring}
@@ -265,7 +246,7 @@ export default function FrontDoor() {
 
                 <div className="mt-3">
                   <div className="mb-1.5 flex items-center justify-between gap-2">
-                    <span className="t-chip font-medium text-ink">{activeStance.name}</span>
+                    <span className="t-chip font-medium text-ink">{heroCast(activeStance.role)?.firstName} · {activeStance.role}</span>
                     <span className={`font-mono t-chip font-medium ${activeStance.tone}`}>{activeStance.label}</span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-deep">
@@ -278,7 +259,7 @@ export default function FrontDoor() {
               <div>
                 <h3 className="t-heading text-ink">Read the room live.</h3>
                 <p className="mt-2 t-small text-slate">
-                  Spot the exact moment a CDO pulls back or an architect leans in—before your quarter is on the line.
+                  Spot the exact moment a CISO pulls back or a CRO leans in—before your quarter is on the line.
                 </p>
               </div>
             </article>
@@ -329,8 +310,8 @@ export default function FrontDoor() {
                   <Crown className="h-4 w-4 text-profit-ink" aria-hidden="true" />
                 </div>
 
-                <p className="mt-3 t-item text-ink">Data &amp; Context × Banking &amp; FSI</p>
-                <p className="mt-1 t-chip text-slate">Displaced legacy warehouse · Veto cleared</p>
+                <p className="mt-3 t-item text-ink">Agentic Harness × Software &amp; Tech</p>
+                <p className="mt-1 t-chip text-slate">30 agents governed · Veto cleared</p>
 
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-profit/20 pt-3 font-mono t-chip tabular-nums text-profit-ink">
                   <span className="inline-flex items-center gap-1">
