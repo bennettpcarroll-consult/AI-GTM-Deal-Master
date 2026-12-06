@@ -23,6 +23,16 @@ export default function ChallengePage() {
   useEffect(() => {
     if (challenge === null) router.replace('/start');
   }, [challenge, router]);
+  // `to=brief` opens the deal on its Brief (account, play, cited evidence) instead of the first meeting, so a
+  // reader gets the context before the room. Used by the hiring-manager page.
+  const toBrief = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('to') === 'brief';
+  useEffect(() => {
+    if (!state || !challenge || !toBrief) return;
+    update((current) => addOrActivateTrajectory(current, challenge.clusterId, challenge.verticalId, [], undefined, challenge.seatId));
+    router.replace('/brief/');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [Boolean(state), challenge, toBrief]);
+  if (toBrief) return <Loading />;
   if (!state || !challenge) return <Loading />;
   const curriculum = loadCurriculum();
   const seat = playerById(loadCompetition(), challenge.clusterId, challenge.seatId);
