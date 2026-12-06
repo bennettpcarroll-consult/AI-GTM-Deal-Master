@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Wait for the Vercel deploy of this commit
+        # A manual run checks whatever is live now.
+        if: ${{ github.event_name == 'push' }}
         run: |
           for i in $(seq 1 30); do
             id=$(curl -fsS "https://dealmaster.tech/version.json?t=$(date +%s)" | sed -n 's/.*"id": *"\([^"]*\)".*/\1/p' || true)
@@ -43,9 +45,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Phone-size room check
+      - name: Install Playwright
         run: |
           npm i --no-save --no-package-lock playwright@1.49.1
           npx playwright install --with-deps chromium
+      # Fresh start (Benney, 2026-12-06): Clear all data lands home, and home always opens setup, on the live site.
+      - name: Fresh-start check
+        run: node scripts/fresh-start-check.cjs https://dealmaster.tech
+      - name: Phone-size room check
+        if: ${{ !cancelled() }}
+        run: |
           node scripts/phone-check.cjs https://dealmaster.tech
           node scripts/viewport-check.cjs https://dealmaster.tech
