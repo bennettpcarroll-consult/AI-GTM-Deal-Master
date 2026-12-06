@@ -23,12 +23,12 @@ export default function ChallengePage() {
   useEffect(() => {
     if (challenge === null) router.replace('/start');
   }, [challenge, router]);
-  // A case link (to=brief) is the pick itself: it opens that deal's Brief, with the first meeting one tap on.
-  const toBrief = Boolean(state && challenge?.open === 'brief');
+  // A case link (to=path or to=brief) is the pick itself: it opens that deal's home or its Brief, no setup screens.
+  const toBrief = Boolean(state && challenge?.open);
   useEffect(() => {
     if (!toBrief || !challenge) return;
     update((current) => addOrActivateTrajectory(current, challenge.clusterId, challenge.verticalId, [], undefined, challenge.seatId));
-    router.replace(`/brief?meeting=${challenge.tier}`);
+    router.replace(challenge.open === 'path' ? '/path' : `/brief?meeting=${challenge.tier}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [toBrief]);
   if (!state || !challenge || toBrief) return <Loading />;
