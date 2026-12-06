@@ -1,6 +1,8 @@
 'use client';
 
+import { useRef } from 'react';
 import { Circle, CircleCheck, CircleDot, Lock } from 'lucide-react';
+import { DealTrack } from '@/components/deal-track';
 import { SignalIcon } from '@/components/glyph';
 import type { SignalId } from '@/lib/curriculum/schema';
 import type { RoomState } from '@/lib/deal-room';
@@ -27,7 +29,8 @@ export function DealSheet({
   carryQuote,
   pulsingSignal,
   accent,
-  whisper
+  whisper,
+  track
 }: {
   signals: SignalId[];
   bindings: RoomState['sim']['bindings'];
@@ -38,7 +41,12 @@ export function DealSheet({
   pulsingSignal?: SignalId | null;
   accent?: { ink: string; tint: string };
   whisper?: string | null;
+  /** The path's deal canvas as this meeting moves it. */
+  track?: { known: Set<SignalId>; fresh: Set<SignalId> };
 }) {
+  // The stage the meeting opened on. When a verified signal lifts the forecast mid-meeting, the pill turns green.
+  const opened = useRef(stage);
+  const lifted = Boolean(stage && opened.current && stage !== opened.current);
   const verifiedCount = signals.filter((signal) => bindings[signal].bars === 4).length;
 
   return (
@@ -47,11 +55,16 @@ export function DealSheet({
         <div className="flex items-center justify-between gap-2 px-4 py-3">
           <span className="t-label">Deal ledger</span>
           {stage && (
-            <span className="rounded-full bg-deep px-3 py-0.5 t-chip font-medium text-ink">
+            <span
+              key={stage}
+              aria-live="polite"
+              className={`rounded-full px-3 py-0.5 t-chip font-medium ${lifted ? 'animate-pop bg-profit-soft text-profit-ink' : 'bg-deep text-ink'}`}
+            >
               {stage}
             </span>
           )}
         </div>
+        {track && <DealTrack known={track.known} fresh={track.fresh} targets={signals} signalLabel={signalLabel} className="px-4 pb-4" />}
 
         {signals.length > 0 && (
           <section aria-label="Signals to win" className="border-t border-hairline p-4">

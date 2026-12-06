@@ -1,6 +1,6 @@
 import type { Curriculum } from './curriculum/load';
 import { TIERS } from './curriculum/schema';
-import type { Trajectory } from './store';
+import type { SessionRecord, Trajectory } from './store';
 
 /**
  * The deal's forecast category, in the language every AE and manager already uses.
@@ -21,10 +21,12 @@ export function proofSlots(curriculum: Curriculum): string[] {
   return [...new Set(TIERS.flatMap((tier) => curriculum.rubrics[tier].drills.flatMap((drill) => drill.target_signals.map((signal) => `${tier}:${signal}`))))];
 }
 
-export function forecastFor(curriculum: Curriculum, trajectory: Trajectory): Forecast {
+/** `live` is a drill still in progress: the room's ledger moves the forecast the moment a buyer verifies, not at the debrief. */
+export function forecastFor(curriculum: Curriculum, trajectory: Pick<Trajectory, 'sessions' | 'finalReview'>, live?: Pick<SessionRecord, 'tier' | 'bindings'>): Forecast {
   const slots = proofSlots(curriculum);
+  const played: Pick<SessionRecord, 'tier' | 'bindings' | 'mode'>[] = live ? [...trajectory.sessions, { ...live, mode: 'drill' }] : trajectory.sessions;
   const filled = new Set(
-    trajectory.sessions
+    played
       .filter((session) => session.mode === 'drill')
       .flatMap((session) =>
         Object.entries(session.bindings)

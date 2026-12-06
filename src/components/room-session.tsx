@@ -19,9 +19,10 @@ import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RampSliderBeat, StanceTargetBeat } from './reveal/tactile-beats';
 import { AudioDirector } from '@/lib/audio-director';
 import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
-import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, type Forecast } from '@/lib/forecast';
+import { canvasMove } from '@/lib/canvas';
+import { DealTrack } from './deal-track';
 import { play } from './sound';
 import { dayKey, recordActivity } from '@/lib/engagement';
 import { queueMisses } from '@/lib/sharpen';
@@ -174,7 +175,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   // The ledger behind the mobile signals pill: everyone met so far, each with their posture, and where the deal stands.
   const seats = [...new Set(view.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))].map((role) => ({ role, posture: postureFor(view, role) }));
-  const stage = isBoss ? undefined : forecastFor(curriculum, trajectory).label;
+  // The forecast and the deal canvas move live: a buyer's verified words lift them mid-meeting, not at the debrief.
+  const stage = isBoss ? undefined : forecastFor(curriculum, trajectory, phase === 'room' ? { tier, bindings: view.sim.bindings } : undefined).label;
+  const track = useMemo(
+    () => (isBoss ? undefined : canvasMove(trajectory.sessions, phase === 'room' ? { tier, bindings: view.sim.bindings, transcript: view.sim.turns } : null)),
+    [isBoss, trajectory.sessions, phase, tier, view.sim.bindings, view.sim.turns]
+  );
   const skillLabel = (id: string) => curriculum.skills.find((skill) => skill.id === id)?.label ?? '';
   const goalFor = (candidate: Beat | null) => coachingGoal(candidate, signalLabel, skillLabel, hints);
 
@@ -431,6 +437,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             signalLabel={signalLabel}
             stage={stage}
             carryQuote={carry?.quote ?? null}
+            track={track}
             accent={{ ink: color, tint }}
           />
         </div>
@@ -510,7 +517,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     : promptTurn?.speaker === 'buyer'
       ? promptTurn.speakerRole
       : undefined;
-  const youLit = !reaction && !catching && !done;
   const roomSignals = isBoss ? [...SIGNAL_IDS] : view.sim.targetSignals;
   const prevBuyerRole = [...priorTurns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole ?? null;
   const promptSpeaker = promptTurn?.speaker === 'buyer' ? splitSpeaker(promptTurn.speakerRole) : null;
@@ -530,7 +536,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         layout="stage"
         top={
           // Pinned and edge-aligned with the two-column workspace below. Desktop stays a single 56px utility bar;
-          // mobile/tablet includes the compact horizontal Presences strip underneath.
+          // mobile/tablet carries the same focused cast strip underneath: the speaker, who is in play, and one stack.
           <div data-room-header className="sticky top-0 z-30 -mx-5 -mt-4 border-b border-hairline bg-paper px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:bg-deep lg:px-0">
             <div className="flow-bar">
               <div className="flow-bar-left">
@@ -599,16 +605,20 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     signalLabel={signalLabel}
                     signalShort={signalShort}
                     named={!isBoss}
+                    track={track}
                   />
                 </div>
               </div>
             </div>
-            <Presences
+            <TableStrip
               seats={table}
               active={activeSpeaker}
-              youLit={youLit}
               state={view}
               spoken={spoken}
+              pulsedSpeaker={reaction?.postureUp ?? null}
+              accountSeed={`${trajectory.clusterId}__${trajectory.verticalId}`}
+              className="pb-3 lg:hidden"
+              compact
             />
           </div>
         }
@@ -805,6 +815,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               stage={stage}
               carryQuote={carry?.quote ?? null}
               pulsingSignal={reaction?.upgraded?.signal ?? null}
+              track={track}
               accent={{ ink: color, tint }}
               whisper={hints ? (beat?.whisper ?? null) : null}
             />
@@ -987,8 +998,10 @@ function SignalTracker({
   signalShort,
   named = false,
   seats = [],
-  stage
+  stage,
+  track
 }: {
+  track?: { known: Set<SignalId>; fresh: Set<SignalId> };
   /** The ledger (QA round 5, LU-03): everyone met so far with their posture, and the deal's stage. */
   seats?: { role: string; posture: Posture }[];
   stage?: string;
@@ -1051,6 +1064,7 @@ function SignalTracker({
       {open && (
         <div className="absolute right-0 top-12 z-30 w-popover-lg animate-rise rounded-panel border border-hairline bg-paper p-2 shadow-float">
           {stage && <p className="px-3 pt-2 t-label">Deal · {stage}</p>}
+          {track && <DealTrack known={track.known} fresh={track.fresh} targets={signals} signalLabel={signalLabel} className="px-3 pb-2 pt-2" />}
           {seats.length > 0 && (
             <ul className="flex flex-col gap-1 border-b border-hairline px-3 py-2" aria-label="In the room">
               {seats.map((seat) => (
@@ -1265,6 +1279,11 @@ function Debrief({
     () => (grade.passed && !isBoss && trajectory ? whoIsNext(curriculum, { clusterId: trajectory.clusterId, verticalId: trajectory.verticalId, ...(trajectory.seatId ? { seatId: trajectory.seatId } : {}), tier, mode: 'drill', drillIndex }) : null),
     [grade.passed, isBoss, trajectory, curriculum, tier, drillIndex]
   );
+  // The path's deal canvas, with what this meeting added filling in place.
+  const canvas = useMemo(
+    () => (isBoss || !trajectory ? null : canvasMove(trajectory.sessions.filter((session) => session.id !== record.id), record)),
+    [isBoss, trajectory, record]
+  );
   const proofTurn = (id: string | null | undefined) => (id ? record.transcript.find((turn) => turn.id === id && turn.speaker === 'buyer') : undefined);
 
   const roomSpeakers = [
@@ -1347,6 +1366,15 @@ function Debrief({
                 </div>
               ))}
             </dl>
+
+            {canvas && (
+              <div className="mt-4 flex items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2">
+                <span className="t-chip font-medium text-slate">
+                  Deal canvas <span className="tabular-nums">{canvas.known.size}/{SIGNAL_IDS.length}</span>
+                </span>
+                <DealTrack known={canvas.known} fresh={canvas.fresh} signalLabel={signalLabel} fill={false} />
+              </div>
+            )}
 
             {room.picks.length > 0 && (
               <div className="mt-4 flex items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2">

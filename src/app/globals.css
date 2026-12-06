@@ -50,9 +50,8 @@
     .room-grid { grid-template-columns: minmax(0, 1fr) 18rem; column-gap: 2rem; }
   }
   /* Single-row desktop AT THE TABLE strip above the active Deal Room stage (U9). */
-  .table-strip {
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  }
+  /* At the table: the speaker's card, the people in play, then one stack. One row at every width, never a scroll. */
+  .cast-strip { @apply flex min-w-0 items-center gap-3 lg:gap-4; }
   /* Desktop hub shell: 240px left nav rail (WIDTH.nav) + main workspace from lg up. */
   .hub-grid { @apply grid grid-cols-1; }
   @media (min-width: 1024px) {
@@ -86,11 +85,6 @@
       max-width: 26rem;
       @apply rounded-full border border-rule-strong bg-paper px-4 py-2 shadow-sm;
     }
-  }
-  .seat-row { @apply flex items-start gap-2; }
-  .floor-pointer { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid theme('colors.ink'); }
-  @media (min-width: 1024px) {
-    .seat-row { gap: 1.5rem; }
   }
   /* Choice board (U4): content dictates columns. 1-up on phone, 2-up on tablet, 3-up (3/5/6) or 2-up (2/4) from lg up.
      Never squeezes 5 cards into a cramped 5-across ribbon; every card owns 100% of its inner text width. */
@@ -312,6 +306,27 @@
 @media (prefers-reduced-motion: no-preference) {
   .next-ring { animation: next-ring 2.4s ease-out infinite; }
   .live-dot { animation: live-dot 2s ease-in-out infinite; }
+}
+
+/* The deal moving (Benney, 2026-12-06): a cell this meeting won fills in place, one after another. Motion only when allowed. */
+@keyframes track-fill {
+  0% { background-color: rgb(244 245 247); color: rgb(94 102 114); transform: scale(0.9); box-shadow: 0 0 0 0 rgb(11 159 110 / 0); }
+  55% { transform: scale(1.08); box-shadow: 0 0 0 4px rgb(11 159 110 / 0.18); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgb(11 159 110 / 0); }
+}
+@keyframes icon-fill {
+  0% { color: rgb(94 102 114); transform: scale(0.85); }
+  55% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+@keyframes canvas-lit {
+  0%, 35% { background-color: rgb(221 245 236); }
+  100% { background-color: rgb(221 245 236 / 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track-fill { animation: track-fill 560ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both; }
+  .canvas-fresh { animation: canvas-lit 1600ms ease-out var(--d, 0ms) both; }
+  .canvas-fresh svg { animation: icon-fill 560ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both; }
 }
 
 @keyframes draw { to { stroke-dashoffset: 0; } }

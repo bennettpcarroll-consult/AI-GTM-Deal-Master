@@ -11,20 +11,26 @@ import type { SignalId } from '@/lib/curriculum/schema';
  * A row fills only from a buyer's verified words; the quote sits behind a tap. Shows nothing
  * until the first signal is verified, so a fresh path never opens on an empty board.
  */
-export function DealCanvas({ canvas, signalLabel }: { canvas: Canvas; signalLabel: (signal: SignalId) => string }) {
+export function DealCanvas({ canvas, signalLabel, fresh }: { canvas: Canvas; signalLabel: (signal: SignalId) => string; fresh?: Set<SignalId> }) {
+  const order = canvas.rows.filter((row) => fresh?.has(row.signal)).map((row) => row.signal);
   if (canvas.known === 0) return null;
   return (
     <section aria-label="Deal canvas" className="rounded-card border border-hairline bg-paper shadow-sm">
       <div className="flex items-center justify-between gap-2 px-4 py-3">
         <span className="t-label">Deal canvas</span>
-        <span className="t-chip font-medium tabular-nums text-slate">
+        <span key={canvas.known} className={`t-chip font-medium tabular-nums ${fresh?.size ? 'animate-pop text-profit-ink' : 'text-slate'}`}>
           {canvas.known}/{canvas.rows.length}
         </span>
       </div>
       <ul className="flex flex-col border-t border-hairline px-4 py-2">
         {canvas.rows.map((row) =>
           row.quote ? (
-            <li key={row.signal}>
+            <li
+              key={row.signal}
+              data-canvas-fresh={fresh?.has(row.signal) ? 'true' : undefined}
+              className={fresh?.has(row.signal) ? 'canvas-fresh -mx-2 rounded-tile px-2' : undefined}
+              style={fresh?.has(row.signal) ? ({ '--d': `${order.indexOf(row.signal) * 120}ms` } as React.CSSProperties) : undefined}
+            >
               <details className="group">
                 <summary className="flex cursor-pointer list-none items-center gap-2 py-1.5 [&::-webkit-details-marker]:hidden">
                   <SignalIcon signal={row.signal} className="h-4 w-4 shrink-0 text-profit-ink" />

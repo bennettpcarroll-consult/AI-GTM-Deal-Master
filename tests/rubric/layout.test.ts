@@ -36,7 +36,7 @@ describe('layout: frame and measures', () => {
   it('names the room, seat and choice compositions in globals.css', () => {
     const css = read('src/app/globals.css');
     expect(css).toContain('.room-grid');
-    expect(css).toContain('.seat-row');
+    expect(css).toContain('.cast-strip');
     expect(css).toContain('.choice-board');
     expect(css).not.toMatch(/font-size\s*:/);
   });

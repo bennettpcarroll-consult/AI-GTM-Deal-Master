@@ -31,3 +31,15 @@ export function dealCanvas(sessions: Pick<SessionRecord, 'tier' | 'bindings' | '
   });
   return { rows, known: rows.filter((row) => row.quote).length };
 }
+
+type CanvasSession = Pick<SessionRecord, 'tier' | 'bindings' | 'transcript'>;
+
+/**
+ * The canvas as one meeting moves it: what the path already knew, and what this meeting adds. The room's ledger,
+ * the debrief and the path's progress beat all light the same rows, so the deal reads as one deal everywhere.
+ */
+export function canvasMove(before: CanvasSession[], meeting: CanvasSession | null): { known: Set<SignalId>; fresh: Set<SignalId> } {
+  const had = new Set(dealCanvas(before).rows.filter((row) => row.quote).map((row) => row.signal));
+  const known = new Set(dealCanvas(meeting ? [...before, meeting] : before).rows.filter((row) => row.quote).map((row) => row.signal));
+  return { known, fresh: new Set([...known].filter((signal) => !had.has(signal))) };
+}
