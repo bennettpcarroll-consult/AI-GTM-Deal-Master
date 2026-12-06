@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Wait for the Vercel deploy of this commit
+        # A manual run checks whatever is live now.
+        if: ${{ github.event_name == 'push' }}
         run: |
           for i in $(seq 1 30); do
             id=$(curl -fsS "https://dealmaster.tech/version.json?t=$(date +%s)" | sed -n 's/.*"id": *"\([^"]*\)".*/\1/p' || true)
