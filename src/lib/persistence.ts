@@ -1,4 +1,4 @@
-import { CHANGE_EVENT, STORAGE_KEY } from './constants';
+import { CHANGE_EVENT, SELLER_PROFILE_KEY, STORAGE_KEY } from './constants';
 import { emptyAppState, type AppState } from './store';
 
 function isAppState(value: unknown): value is AppState {
@@ -24,7 +24,7 @@ export function loadAppState(): AppState {
  * The meeting in progress: which room, and the move picked at each step. It lives in sessionStorage, so a refresh
  * resumes the same turn in the same tab (QA 2026-11-30, A-048), and closing the tab forgets it.
  */
-const MEETING_KEY = 'deal-master:meeting';
+export const MEETING_KEY = 'deal-master:meeting';
 export interface SavedMeeting {
   key: string;
   moves: number[];
@@ -52,7 +52,7 @@ export function saveMeeting(meeting: SavedMeeting | null): void {
 }
 
 /** Reveal analytics. A capped log, local only, so the room can be studied without a vendor. */
-const TRACK_KEY = 'dm-track';
+export const TRACK_KEY = 'dm-track';
 
 export function loadTrackLog(): unknown {
   if (typeof window === 'undefined') return [];
@@ -76,5 +76,24 @@ export function saveTrackLog(value: unknown): void {
 export function saveAppState(state: AppState): void {
   if (typeof window === 'undefined') return;
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+/** Every key "Clear all data" removes, so a cleared browser is a brand-new learner. */
+export const LOCAL_KEYS = [STORAGE_KEY, SELLER_PROFILE_KEY, TRACK_KEY] as const;
+export const SESSION_KEYS = [MEETING_KEY] as const;
+
+/**
+ * Wipes every trace of the learner: paths, progress, seller profile, analytics and the meeting in progress.
+ * The caller then sends the learner home, where the first tap opens setup (Benney, 2026-12-06).
+ */
+export function clearAllData(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    for (const key of LOCAL_KEYS) window.localStorage.removeItem(key);
+    for (const key of SESSION_KEYS) window.sessionStorage.removeItem(key);
+  } catch {
+    // Storage blocked: nothing was saved to clear.
+  }
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }

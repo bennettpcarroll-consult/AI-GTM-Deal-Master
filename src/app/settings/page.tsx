@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
@@ -8,12 +9,14 @@ import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-pa
 import { Loading, StatusPill, VendorBadge } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { forecastFor } from '@/lib/forecast';
-import { emptyAppState, resetTrajectory, setActiveTrajectory } from '@/lib/store';
+import { clearAllData } from '@/lib/persistence';
+import { resetTrajectory, setActiveTrajectory } from '@/lib/store';
 import { loadSellerProfile, saveSellerProfile } from '@/lib/trophy';
 import { useAppState } from '@/lib/use-app-state';
 import { trajectoryLabel } from '@/lib/views';
 
 export default function SettingsPage() {
+  const router = useRouter();
   const { state, update } = useAppState();
   const [confirmAction, setConfirmAction] = useState<'reset' | 'clear' | null>(null);
   const [seller, setSeller] = useState(() => loadSellerProfile());
@@ -243,8 +246,10 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    update(() => emptyAppState());
+                    // A clean slate: wipe every key, then go home so the next tap starts setup.
+                    clearAllData();
                     setConfirmAction(null);
+                    router.replace('/');
                   }}
                   className="rounded-full bg-leak px-4 py-1.5 t-chip font-medium text-white hover:opacity-90"
                 >

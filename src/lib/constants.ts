@@ -5,3 +5,6 @@ export const DRILL_IDS = ['d1', 'd2', 'd3'] as const;
 export const STAGES = ['LAGGING', 'EXPERIMENTING', 'PILOT PURGATORY', 'IN PRODUCTION', 'PROFIT'] as const;
 
 export type Stage = (typeof STAGES)[number];
+
+/** The seller's display name and role on the trophy. Cleared with everything else by "Clear all data". */
+export const SELLER_PROFILE_KEY = 'dealmaster.sellerProfile';
