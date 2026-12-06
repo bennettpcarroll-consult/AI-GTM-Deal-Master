@@ -12,7 +12,7 @@ import { castLookup } from '@/lib/role-archetypes';
 
 /**
  * The landing page's one live room (2026-12-06, take 2): agent sprawl at a public software company.
- * The CRO wants the sales agent live; the CISO holds the veto and cuts in with the cited Replit incident.
+ * The CRO wants the sales agent live; the CISO holds the veto and cuts in with a cited, unnamed agent incident.
  * One move has to serve both. Same seats and seed as the real Agentic Harness x Software & Tech path
  * (MuleSoft seat), so the people keep their names and faces when the visitor steps in. People simulated.
  */
@@ -34,7 +34,7 @@ export const heroCast = castLookup(SEATS, ACCOUNT_SEED);
 const nameOf = (role: string) => heroCast(role)?.firstName ?? SHORT[role] ?? role;
 
 const SET_UP_LINE = 'My sellers’ agent has waited four months on IT.';
-const HERO_LINE = 'Replit’s agent wiped a live database during a code freeze. We just found four agents here nobody approved.';
+const HERO_LINE = 'An AI agent wiped a live database during a code freeze. We just found four agents here nobody approved.';
 const HERO_SOURCE = {
   name: 'Fortune · Jul 2025',
   url: 'https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/'
