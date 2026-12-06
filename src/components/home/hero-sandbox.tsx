@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import { TableStrip } from '@/components/reveal/table-strip';
@@ -12,7 +11,7 @@ import { castLookup } from '@/lib/role-archetypes';
 
 /**
  * The landing page's one live room (2026-12-06, take 2): agent sprawl at a public software company.
- * The CRO wants the sales agent live; the CISO holds the veto and cuts in with a cited, unnamed agent incident.
+ * The CRO wants the sales agent live; the CISO holds the veto and cuts in: four unapproved agents already in production.
  * One move has to serve both. Same seats and seed as the real Agentic Harness x Software & Tech path
  * (MuleSoft seat), so the people keep their names and faces when the visitor steps in. People simulated.
  */
@@ -34,11 +33,7 @@ export const heroCast = castLookup(SEATS, ACCOUNT_SEED);
 const nameOf = (role: string) => heroCast(role)?.firstName ?? SHORT[role] ?? role;
 
 const SET_UP_LINE = 'My sellers’ agent has waited four months on IT.';
-const HERO_LINE = 'An AI agent wiped a live database during a code freeze. We just found four agents here nobody approved.';
-const HERO_SOURCE = {
-  name: 'Fortune · Jul 2025',
-  url: 'https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/'
-};
+const HERO_LINE = 'We just found four agents in production nobody approved. I’m not signing off on a fifth.';
 
 type HeroMove = {
   key: string;
@@ -188,19 +183,12 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
                 <span className="t-small text-slate">{nameOf(CISO)} · CISO · holds the veto</span>
               </div>
               <blockquote className="t-stage text-ink">“{HERO_LINE}”</blockquote>
-              <a
-                href={HERO_SOURCE.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 self-start t-chip text-slate hover:text-ink"
-              >
-                {HERO_SOURCE.name}
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
             </div>
 
             <div className="flex flex-col gap-3">
+              <p className="pt-2 t-body font-medium text-ink">
+                <span className="text-slate">You’re the seller.</span> How would you respond?
+              </p>
               {HERO_MOVES.map((m, idx) => {
                 const selected = picked === idx;
                 const stateClasses = selected
@@ -262,9 +250,12 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
               </div>
             </div>
             <p className="t-small text-slate">
-              Simulated buyers. Press <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">1</span>{' '}
-              <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">2</span> or{' '}
-              <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">3</span>.
+              Simulated buyers.
+              <span className="hidden sm:inline">
+                {' '}Press <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">1</span>{' '}
+                <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">2</span> or{' '}
+                <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">3</span> to play.
+              </span>
             </p>
           </aside>
         </div>
