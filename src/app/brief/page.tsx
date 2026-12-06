@@ -23,7 +23,7 @@ import { useAppState } from '@/lib/use-app-state';
 export default function BriefAccountPage() {
   const { state, update } = useAppState();
   const curriculum = loadCurriculum();
-  // Opened from a case link (/challenge?o=brief): the context comes first, then one tap into that meeting.
+  // Opened from a case link (/challenge?to=brief): the context comes first, then one tap into that meeting.
   const [meeting, setMeeting] = useState<number | null>(null);
   useEffect(() => {
     const tier = Number(new URLSearchParams(window.location.search).get('meeting'));

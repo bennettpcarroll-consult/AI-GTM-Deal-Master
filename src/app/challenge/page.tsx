@@ -23,7 +23,7 @@ export default function ChallengePage() {
   useEffect(() => {
     if (challenge === null) router.replace('/start');
   }, [challenge, router]);
-  // A case link (o=brief) is the pick itself: it opens that deal's Brief, with the first meeting one tap on.
+  // A case link (to=brief) is the pick itself: it opens that deal's Brief, with the first meeting one tap on.
   const toBrief = Boolean(state && challenge?.open === 'brief');
   useEffect(() => {
     if (!toBrief || !challenge) return;

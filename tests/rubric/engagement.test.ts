@@ -238,10 +238,10 @@ describe('LU-20 challenge links (QA round 5)', () => {
     const path = paths.find((candidate) => candidate.seatId)!;
     const href = challengeHref({ clusterId: path.clusterId, verticalId: path.verticalId, seatId: path.seatId!, tier: 2, firstTime: 3 });
     expect(readChallenge(curriculum, href.split('?')[1]!)).toEqual({ clusterId: path.clusterId, verticalId: path.verticalId, seatId: path.seatId, tier: 2, firstTime: 3 });
-    // A case link opens the Brief first (Benney, 2026-12-06): o=brief survives the round trip, anything else is dropped.
+    // A case link opens the Brief first (Benney, 2026-12-06): to=brief survives the round trip, anything else is dropped.
     const caseHref = challengeHref({ clusterId: path.clusterId, verticalId: path.verticalId, seatId: path.seatId!, tier: 1, open: 'brief' });
     expect(readChallenge(curriculum, caseHref.split('?')[1]!)).toMatchObject({ open: 'brief', tier: 1 });
-    expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=${path.seatId}&t=1&o=room`)).not.toHaveProperty('open');
+    expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=${path.seatId}&t=1&to=room`)).not.toHaveProperty('open');
     expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=made_up&t=1`)).toBeNull();
     expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=${path.seatId}&t=9`)).toBeNull();
     expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=${path.seatId}&t=1&f=7`)).not.toHaveProperty('firstTime');

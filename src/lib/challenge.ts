@@ -16,7 +16,7 @@ export interface Challenge {
 }
 
 export function challengeHref(challenge: Challenge): string {
-  const query = new URLSearchParams({ c: challenge.clusterId, v: challenge.verticalId, t: String(challenge.tier), ...(challenge.seatId ? { s: challenge.seatId } : {}), ...(challenge.firstTime !== undefined ? { f: String(challenge.firstTime) } : {}), ...(challenge.open ? { o: challenge.open } : {}) });
+  const query = new URLSearchParams({ c: challenge.clusterId, v: challenge.verticalId, t: String(challenge.tier), ...(challenge.seatId ? { s: challenge.seatId } : {}), ...(challenge.firstTime !== undefined ? { f: String(challenge.firstTime) } : {}), ...(challenge.open ? { to: challenge.open } : {}) });
   return `/challenge/?${query.toString()}`;
 }
 
@@ -31,6 +31,6 @@ export function readChallenge(curriculum: Curriculum, search: string): Challenge
   if (!allPaths(curriculum).some((path) => path.clusterId === clusterId && path.verticalId === verticalId && path.seatId === seatId)) return null;
   // No score on the link means none was sent: Number(null) would read as 0 of 3.
   const firstTime = query.get('f') === null ? NaN : Number(query.get('f'));
-  return { clusterId, verticalId, ...(seatId ? { seatId } : {}), tier, ...(Number.isInteger(firstTime) && firstTime >= 0 && firstTime <= 3 ? { firstTime } : {}), ...(query.get('o') === 'brief' ? { open: 'brief' as const } : {}) };
+  return { clusterId, verticalId, ...(seatId ? { seatId } : {}), tier, ...(Number.isInteger(firstTime) && firstTime >= 0 && firstTime <= 3 ? { firstTime } : {}), ...(query.get('to') === 'brief' ? { open: 'brief' as const } : {}) };
 }
 
