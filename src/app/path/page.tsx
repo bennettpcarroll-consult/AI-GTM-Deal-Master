@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Check, ChevronDown, ChevronRight, Lock } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { AddIndustry } from '@/components/add-industry';
-import { CaseBanner } from '@/components/case-banner';
+import { BriefCard } from '@/components/brief/brief-card';
 import { DealCanvas } from '@/components/deal-canvas';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
@@ -118,9 +118,9 @@ export default function PathPage() {
 
         <div className="path-grid">
           <div className="flex min-w-0 flex-col gap-4">
-            <CaseBanner seatId={trajectory.seatId} verticalId={trajectory.verticalId} />
-            <div className="xl:hidden">
-              <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />
+            <div className="flex flex-col gap-4 xl:hidden">
+              <SeatStrip trajectory={trajectory} update={update} />
+              <BriefCard curriculum={curriculum} trajectory={trajectory} />
             </div>
             {allNodes.map(({ tier, pillar, nodes }) => {
               const rubric = curriculum.rubrics[tier];
@@ -244,71 +244,8 @@ export default function PathPage() {
           </div>
 
           <aside aria-label="Deal context" className="hidden xl:sticky xl:top-6 xl:flex xl:flex-col xl:gap-3">
-            <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />
-            <section className="overflow-hidden rounded-card border border-hairline bg-paper divide-y divide-hairline shadow-sm" aria-label="Account overview">
-              <div className="px-4 py-3">
-                <p className="t-label text-slate">Account</p>
-                <p className="mt-1 t-small font-medium text-ink">{account.name ? (account.name.toLowerCase().includes(vertical.short_name.toLowerCase()) ? account.name : `${account.name} · ${vertical.short_name}`) : vertical.display_name}</p>
-                {account.summary && <p className="mt-1 t-chip text-slate">{account.summary}</p>}
-                {account.disclosure && <p className="mt-1 t-chip italic text-slate">{account.disclosure}</p>}
-                {account.value && (
-                  <p className="mt-2 t-chip text-slate" title={account.value.basis}>
-                    <span className="font-medium text-ink">{account.value.amount}</span> · deal value
-                  </p>
-                )}
-                <p className="mt-1 flex items-center gap-1.5 t-chip text-slate">
-                  <span className="h-1.5 w-1.5 rounded-full bg-scale-ink" aria-hidden="true" />
-                  {cluster.display_name}
-                </p>
-              </div>
-
-              {account.veto.role && (() => {
-                const vetoRole = account.veto.role;
-                // An own arc seats its named cast, the same seats and seed the room draws, so the face matches the room.
-                const committee = ownArc
-                  ? ownArc.pillars[0]!.cast.map((m) => ({ key: `${m.name}, ${m.role}`, name: m.name, role: m.role }))
-                  : (scenario.deal.buying_committee ?? []).map((m) => ({ key: m.role, name: m.role, role: m.role }));
-                const vetoKey = account.veto.name ? `${account.veto.name}, ${vetoRole}` : vetoRole;
-                if (!committee.some((m) => m.key === vetoKey)) {
-                  committee.push({ key: vetoKey, name: vetoRole, role: vetoRole });
-                }
-                const assigned = assignRoomArchetypes(committee, ownArc ? `${trajectory.clusterId}__${trajectory.verticalId}` : scenario.id)[vetoKey];
-                const portrait = assigned ?? assignmentForRole(vetoRole);
-                const vetoName = assigned?.firstName ?? firstNameForRole(scenario.id, vetoRole);
-                return (
-                  <div className="px-4 py-3">
-                    <p className="mb-2 t-label text-slate">Veto</p>
-                    <div className="flex items-center gap-2">
-                      <RolePortrait assignment={portrait} size="sm" />
-                      <div className="min-w-0">
-                        <p className="t-small font-medium text-ink">{vetoName}</p>
-                        <p className="t-chip text-slate">{vetoRole}</p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })()}
-
-              {(() => {
-                const rivalId = activeSeat
-                  ? (curriculum.seatDeals[`${trajectory.clusterId}__${trajectory.verticalId}__${activeSeat.id}`]?.rival ?? activeSeat.rival)
-                  : undefined;
-                const rival = rivalId ? comp.layers[trajectory.clusterId]?.find((p) => p.id === rivalId) : undefined;
-                if (!rival) return null;
-                return (
-                  <Link
-                    href="/competition"
-                    className="flex items-center justify-between gap-2 px-4 py-3 transition hover:bg-deep/40"
-                  >
-                    <span className="flex min-w-0 items-center gap-2">
-                      <VendorBadge id={rival.id} alt={rival.name} size="sm" />
-                      <span className="truncate t-small font-medium text-ink">{rival.name}</span>
-                    </span>
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate" aria-hidden="true" />
-                  </Link>
-                );
-              })()}
-            </section>
+            <SeatStrip trajectory={trajectory} update={update} />
+            <BriefCard curriculum={curriculum} trajectory={trajectory} />
             {canvasCard}
             <div className="rounded-card border border-hairline bg-paper px-4 py-3 shadow-sm empty:hidden">
               <AddIndustry state={state} trajectory={trajectory} update={update} />

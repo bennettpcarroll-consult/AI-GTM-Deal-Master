@@ -4,13 +4,11 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Check, ChevronDown, Circle, Lock, Share2, Trophy } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { FactLink } from '@/components/fact-link';
-import { FieldSignalCard } from '@/components/field-signal';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
-import { Loading, VendorBadge } from '@/components/ui';
-import { briefFor, type BriefSection, type CompanyBrief } from '@/lib/brief';
+import { Loading } from '@/components/ui';
+import { briefFor } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type Skill } from '@/lib/curriculum/schema';
 import { dayKey } from '@/lib/engagement';
@@ -18,7 +16,7 @@ import { forecastFor } from '@/lib/forecast';
 import { resolvePresidentsClubLadder } from '@/lib/role-archetypes';
 import { dueSharpen } from '@/lib/sharpen';
 import { masteryMap, whereTaught } from '@/lib/skills';
-import { tierUnlocked, type Trajectory } from '@/lib/store';
+import { tierUnlocked } from '@/lib/store';
 import type { AiVerticalSlug } from '@/lib/tokens';
 import { useAppState } from '@/lib/use-app-state';
 import { selectWonTerritories } from '@/state/masterySelectors';
@@ -41,7 +39,6 @@ const SLUG_DOT_CLASS: Record<AiVerticalSlug, string> = {
 
 export default function SkillsPage() {
   const { state } = useAppState();
-  const [tab, setTab] = useState<'cabinet' | 'brief'>('cabinet');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const curriculum = loadCurriculum();
 
@@ -51,7 +48,7 @@ export default function SkillsPage() {
   const mastery = masteryMap(curriculum, state, trajectory);
   const repsOpen = state.trajectories.some((candidate) => candidate.sessions.length > 0);
   const due = trajectory ? dueSharpen(state, trajectory.id, dayKey()).length : 0;
-  const brief = trajectory ? briefFor(curriculum, trajectory, undefined, state.reviewer) : null;
+  const brief = trajectory ? briefFor(curriculum, trajectory) : null;
   const pathLabel = trajectory
     ? `${brief?.seat.name ?? curriculum.clusters[trajectory.clusterId]?.display_name ?? ''} × ${curriculum.verticals[trajectory.verticalId]?.short_name ?? ''}`
     : undefined;
@@ -102,33 +99,6 @@ export default function SkillsPage() {
           context={pathLabel}
           actions={
             <div className="flex flex-wrap items-center gap-2">
-              {brief && (
-                <div className="inline-flex rounded-tile border border-hairline bg-paper p-0.5" role="tablist" aria-label="Skills view">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={tab === 'cabinet'}
-                    onClick={() => setTab('cabinet')}
-                    className={`rounded-sm px-3 py-1 t-chip font-medium transition ${
-                      tab === 'cabinet' ? 'bg-ink text-white' : 'text-slate hover:text-ink'
-                    }`}
-                  >
-                    Cabinet
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={tab === 'brief'}
-                    onClick={() => setTab('brief')}
-                    className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1 t-chip font-medium tabular-nums transition ${
-                      tab === 'brief' ? 'bg-ink text-white' : 'text-slate hover:text-ink'
-                    }`}
-                  >
-                    {brief.seat.name} Brief ({brief.unlocked}/{brief.sections.length})
-                  </button>
-                </div>
-              )}
-
               {repsOpen ? (
                 <Link
                   href="/reps"
@@ -146,10 +116,7 @@ export default function SkillsPage() {
           }
         />
 
-        {tab === 'brief' && brief && trajectory ? (
-          <IntegratedBriefView brief={brief} trajectory={trajectory} />
-        ) : (
-          <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
             {/* Apex Band: President's Club */}
             <section
               aria-label="President's Club"
@@ -306,134 +273,7 @@ export default function SkillsPage() {
               })}
             </section>
           </div>
-        )}
       </WorkspacePage>
     </AppShell>
-  );
-}
-
-function pillarQuote(trajectory: Trajectory, tier: number): { content: string; speakerRole: string } | undefined {
-  const turns = trajectory.sessions
-    .filter((session) => session.tier === tier && session.mode === 'drill' && session.passed)
-    .flatMap((session) => session.transcript.filter((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim'));
-  return (
-    turns.find((turn) =>
-      /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand|million|percent)\b/i.test(turn.content)
-    ) ?? turns[0]
-  );
-}
-
-function IntegratedBriefView({ brief, trajectory }: { brief: CompanyBrief; trajectory: Trajectory }) {
-  const pitchSection = brief.sections.find((s) => s.id === 'pitch');
-  const chapters = brief.sections.filter((s) => s.id !== 'pitch');
-
-  return (
-    <div className="flex flex-col gap-4">
-      {pitchSection && (
-        <section className="rounded-card border border-hairline bg-paper p-6 shadow-sm" aria-label="Your pitch">
-          <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2">
-              <VendorBadge id={brief.seat.id} alt={brief.seat.name} size="sm" />
-              <span className="t-label text-slate">Your pitch</span>
-            </span>
-            <span className="t-chip tabular-nums text-slate">
-              {brief.unlocked}/{brief.sections.length} unlocked
-            </span>
-          </div>
-          <p className="mt-3 t-heading font-medium text-ink">{brief.seat.value}</p>
-          <div className="mt-4 rounded-tile border-l-2 border-l-scale-ink bg-deep/50 px-4 py-3">
-            <p className="t-label text-scale-ink">Own the narrative</p>
-            <p className="mt-1 t-body font-normal text-charcoal">{brief.seat.narrative}</p>
-          </div>
-        </section>
-      )}
-
-      <section className="divide-y divide-hairline overflow-hidden rounded-card border border-hairline bg-paper shadow-sm" aria-label="Brief chapters">
-        {chapters.map((section) => {
-          const won = section.unlockTier > 0 ? pillarQuote(trajectory, section.unlockTier) : undefined;
-          if (!section.unlocked) {
-            return (
-              <div key={section.id} className="flex h-14 items-center justify-between gap-4 px-5">
-                <div className="flex items-center gap-3">
-                  <Lock className="h-3.5 w-3.5 shrink-0 text-slate/60" strokeWidth={1.5} aria-hidden="true" />
-                  <span className="t-small font-medium text-charcoal">{section.title}</span>
-                </div>
-                <span className="rounded-sm bg-deep px-2 py-0.5 t-chip font-medium text-slate">
-                  Pillar 0{section.unlockTier}
-                </span>
-              </div>
-            );
-          }
-
-          return (
-            <div key={section.id} className="flex flex-col gap-3 p-5">
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="t-label text-slate">{section.title}</h2>
-                <span className="t-chip font-medium text-profit-ink">Unlocked</span>
-              </div>
-              {won && (
-                <p className="flex flex-col gap-0.5 border-l-2 border-l-scale-ink pl-3">
-                  <span className="t-body italic text-ink">“{won.content}”</span>
-                  <span className="t-chip text-slate">{won.speakerRole}</span>
-                </p>
-              )}
-              <BriefChapterBody id={section.id} brief={brief} />
-            </div>
-          );
-        })}
-      </section>
-    </div>
-  );
-}
-
-function BriefChapterBody({ id, brief }: { id: BriefSection['id']; brief: CompanyBrief }) {
-  const { seat } = brief;
-  if (id === 'win') {
-    return (
-      <dl className="grid gap-3 t-body">
-        <div>
-          <dt className="t-label text-profit-ink">Where you win</dt>
-          <dd className="mt-1 text-charcoal">{seat.wins}</dd>
-        </div>
-        <div>
-          <dt className="t-label text-leak-ink">Where they&apos;ll hit you</dt>
-          <dd className="mt-1 text-charcoal">{seat.exposed}</dd>
-        </div>
-      </dl>
-    );
-  }
-  if (id === 'rivals') {
-    return (
-      <ul className="flex flex-col gap-3">
-        {brief.rivals.map(({ rival, counter }) => (
-          <li key={rival.id} className="flex flex-col gap-0.5">
-            <span className="t-small font-medium text-ink">{rival.name}</span>
-            <span className="t-body text-charcoal">{counter}</span>
-          </li>
-        ))}
-      </ul>
-    );
-  }
-  if (id === 'proof') {
-    return (
-      <div className="flex flex-col gap-3">
-        {brief.facts.map((fact) => (
-          <FactLink key={fact.text} fact={fact} />
-        ))}
-        {brief.proof.map((signal) => (
-          <FieldSignalCard key={signal.id} signal={signal} />
-        ))}
-      </div>
-    );
-  }
-  return (
-    <ul className="flex flex-col gap-3">
-      {brief.rivals.map(({ rival }) => (
-        <li key={rival.id} className="flex flex-col gap-0.5">
-          <span className="t-label text-slate">vs {rival.name}</span>
-          <span className="t-body italic text-ink">“{rival.ask}”</span>
-        </li>
-      ))}
-    </ul>
   );
 }

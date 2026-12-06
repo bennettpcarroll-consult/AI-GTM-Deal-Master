@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { BarChart3, Check, ChevronDown, Flame, Home, Plus, Settings, Swords, TrendingUp } from 'lucide-react';
+import { BarChart3, Check, ChevronDown, Flame, Home, FileText, Plus, Settings, TrendingUp } from 'lucide-react';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { forecastFor } from '@/lib/forecast';
 import { currentEngagement } from '@/lib/engagement';
@@ -17,9 +17,10 @@ import { COLOR } from '@/lib/tokens';
 
 const NAV = [
   { href: '/path', label: 'Path', icon: Home, also: [] },
-  // Daily reps sit under Skills, field signals and case files under Competition, so their tab stays lit.
+  // The Brief hub (Benney, 2026-12-06): Account, Pitch and Rivals in one place, with field signals and case files
+  // under it, so every prep page lights one tab. Daily reps sit under Skills.
+  { href: '/brief', label: 'Brief', icon: FileText, also: ['/competition', '/signals', '/cases'] },
   { href: '/skills', label: 'Skills', icon: BarChart3, also: ['/reps'] },
-  { href: '/competition', label: 'Competition', icon: Swords, also: ['/signals', '/cases'] },
   { href: '/settings', label: 'Settings', icon: Settings, also: [] }
 ] as const;
 

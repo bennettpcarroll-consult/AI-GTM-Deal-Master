@@ -1,193 +1,153 @@
 'use client';
 
 import Link from 'next/link';
-import { Award, Lock } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { FactLink } from '@/components/fact-link';
-import { FieldSignalCard } from '@/components/field-signal';
+import { BriefTabs } from '@/components/brief/brief-tabs';
+import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
-import { Loading, VendorBadge } from '@/components/ui';
-import { briefFor, type BriefSection, type CompanyBrief } from '@/lib/brief';
+import { SeatStrip } from '@/components/seat-strip';
+import { Loading } from '@/components/ui';
+import { dealBrief, type DealBrief } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import type { Trajectory } from '@/lib/store';
+import { signalMonth } from '@/lib/field-signals';
+import { nextHref } from '@/lib/path';
 import { useAppState } from '@/lib/use-app-state';
 
 /**
- * The company brief: what the learner would bring into an interview at the company they sell for.
- * The pitch is open from the start; each finished pillar unlocks one section; the final review completes it.
+ * Brief › Account: the pre-call read on every path, open from day one (Benney, 2026-12-06). Who the account is, the
+ * situation, the veto and why, who is in the first meeting, and on a case path the play and its cited evidence.
+ * One action: back into the deal at the next step.
  */
-export default function BriefPage() {
-  const { state } = useAppState();
+export default function BriefAccountPage() {
+  const { state, update } = useAppState();
   const curriculum = loadCurriculum();
   if (!state) return <Loading />;
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
-  const brief = trajectory ? briefFor(curriculum, trajectory, undefined, state.reviewer) : null;
 
-  if (!trajectory || !brief) {
+  if (!trajectory) {
     return (
-      <AppShell state={state} trajectory={trajectory}>
-        <div className="card mt-6 flex flex-col items-start gap-3 p-6">
-          <h1 className="t-heading font-medium">Pick your company</h1>
-          <Link href={trajectory ? '/path' : '/start'} className="btn-lit mt-2">
-            {trajectory ? 'Back to path' : 'Get started'}
+      <AppShell state={state}>
+        <WorkspacePage>
+          <PageShellHeader title="Brief" />
+          <Link href="/start" className="btn-lit sm:w-auto sm:self-start sm:px-8">
+            Get started
           </Link>
-        </div>
+        </WorkspacePage>
       </AppShell>
     );
   }
 
-  const pitchSection = brief.sections.find((s) => s.id === 'pitch');
-  const chapters = brief.sections.filter((s) => s.id !== 'pitch');
-  const verticalName = curriculum.verticals[trajectory.verticalId]?.short_name ?? '';
+  const brief = dealBrief(curriculum, trajectory);
+  const faces = briefFaces(curriculum, trajectory, brief);
+  const veto = brief.people.find((person) => person.veto);
+  // Say it once: a veto holder with a stated reason gets its own row, so the meeting list skips them.
+  const first = brief.people.filter((person) => person.pillar === 1 && !(person.veto && brief.veto.reason));
+  const later = brief.people.filter((person) => person.pillar > 1);
 
   return (
     <AppShell state={state} trajectory={trajectory}>
       <WorkspacePage>
-        <PageShellHeader
-          title={`${brief.seat.name} Brief`}
-          context={verticalName}
-          actions={
-            <span className="rounded-sm bg-deep px-3 py-1 t-chip font-medium tabular-nums text-ink">
-              {brief.unlocked}/{brief.sections.length} unlocked
-            </span>
-          }
-        />
+        <PageShellHeader title="Brief" context={`${brief.company?.seat.name ?? brief.account.layer} × ${brief.account.industry}`} />
+        <BriefTabs active="account" />
+        {!brief.company && <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />}
 
-        {brief.complete ? (
-          <p className="flex items-center gap-2 t-small font-medium text-profit-ink">
-            <Award className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Interview ready
-          </p>
-        ) : (
-          brief.unlocked === brief.sections.length && (
-            <Link href="/review" className="flex items-center gap-2 t-small font-medium text-ink underline underline-offset-2">
-              <Award className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Pass the final review to finish
-            </Link>
-          )
-        )}
+        <section aria-label="Account" className="overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
+          <div className="flex flex-col gap-3 border-b border-hairline p-6">
+            <p className="t-label text-slate">Account · {brief.account.layer}</p>
+            <h2 className="t-title">{brief.account.name}</h2>
+            <p className="t-body text-charcoal">{brief.account.situation}</p>
+            {brief.account.intel.length > 0 && (
+              <ul className="flex flex-col gap-1.5">
+                {brief.account.intel.map((line) => (
+                  <li key={line} className="flex gap-2 t-small text-charcoal">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate" aria-hidden="true" />
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {brief.account.value && (
+              <p className="t-small text-slate" title={brief.account.value.basis}>
+                <span className="font-medium text-ink">{brief.account.value.amount}</span> · deal value
+              </p>
+            )}
+            {brief.account.disclosure && <p className="t-chip italic text-slate">{brief.account.disclosure}</p>}
+          </div>
 
-        <div className="flex flex-col gap-4">
-          {pitchSection && (
-            <section className="rounded-card border border-hairline bg-paper p-6 shadow-sm" aria-label="Your pitch">
-              <div className="flex items-center gap-2">
-                <VendorBadge id={brief.seat.id} alt={brief.seat.name} size="sm" />
-                <span className="t-label text-slate">Your pitch</span>
-              </div>
-              <p className="mt-3 t-heading font-medium text-ink">{brief.seat.value}</p>
-              <div className="mt-4 rounded-tile border-l-2 border-l-scale-ink bg-deep/50 px-4 py-3">
-                <p className="t-label text-scale-ink">Own the narrative</p>
-                <p className="mt-1 t-body font-normal text-charcoal">{brief.seat.narrative}</p>
-              </div>
-            </section>
+          {veto && brief.veto.reason && (
+            <div className="flex flex-col gap-3 border-b border-hairline p-6">
+              <p className="t-label text-slate">Who can stop it</p>
+              <ul>
+                <PersonRow person={veto} face={faces[veto.name]} />
+              </ul>
+              <p className="t-body text-charcoal">{brief.veto.reason}</p>
+            </div>
           )}
 
-          <section className="divide-y divide-hairline overflow-hidden rounded-card border border-hairline bg-paper shadow-sm" aria-label="Brief chapters">
-            {chapters.map((section) => {
-              const won = section.unlockTier > 0 ? pillarQuote(trajectory, section.unlockTier) : undefined;
-              if (!section.unlocked) {
-                return (
-                  <div
-                    key={section.id}
-                    className="flex h-14 items-center justify-between gap-4 px-5"
-                    aria-label={`${section.title}, unlocks after Pillar 0${section.unlockTier}`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <Lock className="h-3.5 w-3.5 shrink-0 text-slate/60" strokeWidth={1.5} aria-hidden="true" />
-                      <span className="t-small font-medium text-charcoal">{section.title}</span>
-                    </div>
-                    <span className="rounded-sm bg-deep px-2 py-0.5 t-chip font-medium text-slate">
-                      Pillar 0{section.unlockTier}
-                    </span>
-                  </div>
-                );
-              }
+          <div className="flex flex-col gap-3 p-6">
+            <p className="t-label text-slate">In the first meeting</p>
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {first.map((person) => (
+                <PersonRow key={person.name} person={person} face={faces[person.name]} detail />
+              ))}
+            </ul>
+            {later.length > 0 && (
+              <details className="group mt-2">
+                <summary className="cursor-pointer list-none t-small font-medium text-ink hover:underline [&::-webkit-details-marker]:hidden">
+                  Later in the deal ({later.length})
+                </summary>
+                <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {later.map((person) => (
+                    <PersonRow key={person.name} person={person} face={faces[person.name]} />
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
+        </section>
 
-              return (
-                <div key={section.id} className="flex flex-col gap-3 p-5" aria-labelledby={`brief-${section.id}`}>
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 id={`brief-${section.id}`} className="t-label text-slate">
-                      {section.title}
-                    </h2>
-                    <span className="t-chip font-medium text-profit-ink">Unlocked</span>
-                  </div>
-                  {won && (
-                    <p className="flex flex-col gap-0.5 border-l-2 border-l-scale-ink pl-3">
-                      <span className="t-body italic text-ink">“{won.content}”</span>
-                      <span className="t-chip text-slate">{won.speakerRole}</span>
-                    </p>
-                  )}
-                  <Body id={section.id} brief={brief} />
-                </div>
-              );
-            })}
-          </section>
-        </div>
+        {brief.case && <CasePlay play={brief.case} />}
+
+        <Link href={nextHref(curriculum, state)} className="btn-lit sm:w-auto sm:self-start sm:px-8">
+          Continue the deal
+        </Link>
       </WorkspacePage>
     </AppShell>
   );
 }
 
-function pillarQuote(trajectory: Trajectory, tier: number): { content: string; speakerRole: string } | undefined {
-  const turns = trajectory.sessions
-    .filter((session) => session.tier === tier && session.mode === 'drill' && session.passed)
-    .flatMap((session) => session.transcript.filter((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim'));
+function CasePlay({ play }: { play: NonNullable<DealBrief['case']> }) {
   return (
-    turns.find((turn) =>
-      /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand|million|percent)\b/i.test(turn.content)
-    ) ?? turns[0]
-  );
-}
-
-function Body({ id, brief }: { id: BriefSection['id']; brief: CompanyBrief }) {
-  const { seat } = brief;
-  if (id === 'win') {
-    return (
-      <dl className="grid gap-3 t-body">
-        <div>
-          <dt className="t-label text-profit-ink">Where you win</dt>
-          <dd className="mt-1 text-charcoal">{seat.wins}</dd>
-        </div>
-        <div>
-          <dt className="t-label text-leak-ink">Where they&apos;ll hit you</dt>
-          <dd className="mt-1 text-charcoal">{seat.exposed}</dd>
-        </div>
-      </dl>
-    );
-  }
-  if (id === 'rivals') {
-    return (
-      <ul className="flex flex-col gap-3">
-        {brief.rivals.map(({ rival, counter }) => (
-          <li key={rival.id} className="flex flex-col gap-0.5">
-            <span className="t-small font-medium text-ink">
-              {rival.name}
-              {rival.id === brief.rival?.id && <span className="t-chip text-slate"> · main rival</span>}
-            </span>
-            <span className="t-body text-charcoal">{counter}</span>
-          </li>
-        ))}
-      </ul>
-    );
-  }
-  if (id === 'proof') {
-    return (
-      <div className="flex flex-col gap-3">
-        {brief.facts.map((fact) => (
-          <FactLink key={fact.text} fact={fact} />
-        ))}
-        {brief.proof.map((signal) => (
-          <FieldSignalCard key={signal.id} signal={signal} />
-        ))}
+    <section aria-label="The play" className="grid grid-cols-1 divide-y divide-hairline overflow-hidden rounded-card border border-hairline bg-paper shadow-sm md:grid-cols-2 md:divide-x md:divide-y-0">
+      <div className="flex flex-col gap-3 p-6">
+        <p className="t-label text-profit-ink">The play</p>
+        <p className="t-heading font-medium text-ink">{play.play}</p>
+        <ol className="flex flex-col gap-2">
+          {play.moves.map((move, index) => (
+            <li key={move} className="flex items-start gap-3 t-small text-charcoal">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-hairline t-chip font-medium text-ink">{index + 1}</span>
+              <span className="pt-0.5">{move}</span>
+            </li>
+          ))}
+        </ol>
       </div>
-    );
-  }
-  return (
-    <ul className="flex flex-col gap-3">
-      {brief.rivals.map(({ rival }) => (
-        <li key={rival.id} className="flex flex-col gap-0.5">
-          <span className="t-label text-slate">vs {rival.name}</span>
-          <span className="t-body italic text-ink">“{rival.ask}”</span>
-        </li>
-      ))}
-    </ul>
+      <div className="flex flex-col gap-3 p-6">
+        <p className="t-label">The evidence</p>
+        <ul className="flex flex-col gap-3">
+          {play.evidence.map((fact) => (
+            <li key={fact.text} className="flex flex-col gap-0.5">
+              <span className="t-chip font-medium text-slate">{signalMonth(fact.date)}</span>
+              <span className="t-small text-charcoal">{fact.text}</span>
+              <a href={fact.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 t-chip font-medium text-ink hover:underline">
+                {fact.source.name}
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="t-chip italic text-slate">{play.modelled_on}</p>
+      </div>
+    </section>
   );
 }

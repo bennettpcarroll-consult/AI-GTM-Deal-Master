@@ -69,7 +69,7 @@
   .flow-bar { @apply flex h-14 items-center gap-3; }
   .flow-bar-left { @apply flex min-w-0 shrink-0 items-center gap-2; }
   .flow-bar-center { @apply flex min-w-0 flex-1 items-center justify-center; }
-  .flow-bar-right { @apply flex shrink-0 items-center justify-end; }
+  .flow-bar-right { @apply flex shrink-0 items-center justify-end gap-2; }
   .flow-progress { @apply flex w-full min-w-16 max-w-progress items-center gap-3; }
   @media (min-width: 1024px) {
     .flow-bar {

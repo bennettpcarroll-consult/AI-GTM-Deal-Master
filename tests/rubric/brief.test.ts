@@ -1,0 +1,97 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { BRIEF_TABS, dealBrief } from '../../src/lib/brief';
+import { loadCompetition } from '../../src/lib/competition';
+import { loadCurriculum } from '../../src/lib/curriculum/load';
+import { allPaths } from '../../src/lib/paths';
+import { addOrActivateTrajectory, emptyAppState } from '../../src/lib/store';
+import { deriveDealTrophy } from '../../src/lib/trophy';
+
+/**
+ * The Brief (Benney, 2026-12-06, after an outside VP-of-sales walkthrough: "we want to enable our sellers to know the
+ * brief and deeply understand the strategic priorities up front. This is what a good salesperson does."). One hub,
+ * open from day one on every path, one source for every surface that shows deal intel, and one set of components.
+ */
+const curriculum = loadCurriculum();
+const competition = loadCompetition();
+const read = (file: string) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+const pathState = (clusterId: string, verticalId: string, seatId?: string) =>
+  addOrActivateTrajectory(emptyAppState(), clusterId as never, verticalId as never, [], undefined, seatId).trajectories[0]!;
+
+describe('brief: open from day one on every path', () => {
+  it('gives every path a full pre-call brief before its first step: account, situation, veto and the first meeting', () => {
+    for (const { clusterId, verticalId, seatId, where } of allPaths(curriculum)) {
+      const brief = dealBrief(curriculum, pathState(clusterId, verticalId, seatId), competition);
+      expect(brief.account.name, where).toBeTruthy();
+      expect(brief.account.situation.length, where).toBeGreaterThan(40);
+      expect(brief.people.filter((person) => person.veto), `${where}: one veto holder`).toHaveLength(1);
+      expect(brief.people.some((person) => person.pillar === 1), where).toBe(true);
+      if (seatId) {
+        // A company path's battlecards are all readable on a fresh path, the deal's rival first.
+        expect(brief.company, where).not.toBeNull();
+        expect(brief.company!.proven, where).toBe(0);
+        expect(brief.company!.rivals.length, where).toBeGreaterThanOrEqual(2);
+        if (brief.company!.rival) expect(brief.company!.rivals[0]!.rival.id, where).toBe(brief.company!.rival.id);
+        for (const card of brief.company!.rivals) expect(card.counter && card.ask, `${where} vs ${card.rival.id}`).toBeTruthy();
+      }
+    }
+  });
+
+  it('sorts a case file’s evidence newest first', () => {
+    const brief = dealBrief(curriculum, pathState('foundation_models', 'banking_fsi', 'mistral'), competition);
+    const dates = brief.case!.evidence.map((fact) => fact.date);
+    expect(dates).toEqual([...dates].sort().reverse());
+  });
+
+  it('asks rivals from the seller’s side: a seat sharing a rival’s lane never argues the rival’s case', () => {
+    // Outside audit 2026-12-06: Cohere's own question ("which could run on a frontier API?") read as a Mistral seller's trap.
+    const brief = dealBrief(curriculum, pathState('foundation_models', 'banking_fsi', 'mistral'), competition);
+    const cohere = brief.company!.rivals.find((card) => card.rival.id === 'cohere')!;
+    expect(cohere.ask).not.toMatch(/frontier API/i);
+  });
+});
+
+describe('brief: one hub, one source, one set of components', () => {
+  it('navigates Path · Brief · Skills · Settings, with Account, Pitch and Rivals as the Brief tabs', () => {
+    const shell = read('src/components/app-shell.tsx');
+    const labels = [...shell.matchAll(/label: '([A-Za-z]+)', icon/g)].map((match) => match[1]);
+    expect(labels).toEqual(['Path', 'Brief', 'Skills', 'Settings']);
+    expect(shell).toMatch(/also: \['\/competition', '\/signals', '\/cases'\]/);
+    expect(BRIEF_TABS.map((tab) => tab.label)).toEqual(['Account', 'Pitch', 'Rivals']);
+    for (const page of ['src/app/brief/page.tsx', 'src/app/brief/pitch/page.tsx', 'src/app/competition/page.tsx']) expect(read(page), page).toContain('<BriefTabs');
+    expect(read('src/app/signals/page.tsx')).toContain('href="/competition"');
+  });
+
+  it('keeps the brief out of Skills and retires the case page into the Brief', () => {
+    const skills = read('src/app/skills/page.tsx');
+    expect(skills).not.toMatch(/IntegratedBriefView|BriefChapterBody|setTab\('brief'\)/);
+    expect(read('src/app/cases/page.tsx')).toContain("router.replace('/brief')");
+  });
+
+  it('draws every deal-intel surface from dealBrief: Brief, the Path card and the room sheet', () => {
+    for (const file of ['src/app/brief/page.tsx', 'src/components/brief/brief-card.tsx', 'src/components/brief/brief-sheet.tsx']) expect(read(file), file).toContain('dealBrief(');
+    expect(read('src/app/path/page.tsx')).toContain('<BriefCard');
+    expect(read('src/components/room-session.tsx')).toContain('<BriefSheet');
+    // The room sheet holds the room's keys while open, so reading never plays a move.
+    expect(read('src/components/brief/brief-sheet.tsx')).toContain('stopImmediatePropagation');
+  });
+
+  it('marks the veto with the one VetoBadge, and status pills never wrap', () => {
+    expect(read('src/components/brief/brief-people.tsx')).toContain('<VetoBadge');
+    for (const file of ['src/app/path/page.tsx', 'src/app/brief/page.tsx']) expect(read(file), file).not.toMatch(/text-leak-ink">Veto|t-label text-slate">Veto/);
+    expect(read('src/components/veto-badge.tsx')).toContain('whitespace-nowrap');
+    expect(read('src/components/ui.tsx')).toMatch(/export function StatusPill[\s\S]*?whitespace-nowrap/);
+  });
+
+  it('builds each battlecard from that rival’s own lines: no seat-wide line repeats inside the card', () => {
+    const page = read('src/app/competition/page.tsx');
+    expect(page).not.toMatch(/seat\.wins|seat\.exposed/);
+    // The narrative is the same against every rival, so it shows once, outside the tab panel.
+    expect(page.indexOf('Own the narrative')).toBeLessThan(page.indexOf('role="tabpanel"'));
+  });
+
+  it('names each trophy plate as its pillar is named on the path', () => {
+    const trophy = deriveDealTrophy(curriculum, pathState('foundation_models', 'banking_fsi', 'mistral'));
+    expect(trophy.plates.map((plate) => plate.pillarTitle)).toEqual(([1, 2, 3, 4] as const).map((tier) => curriculum.rubrics[tier].role_title));
+  });
+});

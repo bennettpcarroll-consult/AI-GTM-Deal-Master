@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { Search } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
@@ -32,6 +33,9 @@ export default function SignalsPage() {
     <AppShell state={state} trajectory={trajectory}>
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-3 rounded-card bg-paper lg:border lg:border-hairline lg:p-6 lg:shadow-sm">
+          <Link href="/competition" className="self-start t-small font-medium text-slate hover:text-ink hover:underline">
+            ← Rivals
+          </Link>
           <div className="flex flex-col gap-2">
             <p className="t-label">Field signals</p>
             <h1 className="t-title">Proof from the market.</h1>

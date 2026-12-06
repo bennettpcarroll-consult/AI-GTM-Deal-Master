@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { BRIEF_SECTIONS, briefFor, sectionUnlockedBy } from '../../src/lib/brief';
+import { BRIEF_SECTIONS, briefFor, sectionProvenBy } from '../../src/lib/brief';
 import { loadCompetition, seatsFor, seatVendor, seatVerticals } from '../../src/lib/competition';
 import { trajectoryId } from '../../src/lib/composer';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
@@ -86,23 +86,23 @@ describe('company path: authored arc', () => {
 });
 
 describe('company path: brief', () => {
-  it('opens the pitch from day one, unlocks one section per finished pillar and completes on the final review', () => {
+  it('opens the whole brief from day one, stamps a section proven per finished pillar and completes on the final review', () => {
     let state = addOrActivateTrajectory(emptyAppState(), 'vertical_agents', 'law_firms', [], undefined, 'harvey');
     const trajectory = state.trajectories[0]!;
     const fresh = briefFor(curriculum, trajectory, competition)!;
-    expect(fresh.unlocked).toBe(1);
-    expect(fresh.sections[0]!.id).toBe('pitch');
+    expect(fresh.proven).toBe(0);
+    expect(fresh.rivals.every((card) => card.counter && card.ask)).toBe(true);
     expect(fresh.complete).toBe(false);
     const passed = { ...trajectory, boss: { '1': { passed: true, bestScore: 90 }, '2': { passed: true, bestScore: 90 } } };
-    expect(briefFor(curriculum, passed, competition)!.unlocked).toBe(3);
+    expect(briefFor(curriculum, passed, competition)!.proven).toBe(2);
     expect(briefFor(curriculum, { ...passed, finalReview: { passed: true, bestScore: 90 } } as typeof passed, competition)!.complete).toBe(true);
-    expect(briefFor(curriculum, trajectory, competition, true)!.unlocked).toBe(BRIEF_SECTIONS.length);
     state = addOrActivateTrajectory(state, 'vertical_agents', 'law_firms', []);
     expect(briefFor(curriculum, state.trajectories[1]!, competition)).toBeNull();
   });
 
-  it('names the section each pillar recap earns, one per pillar', () => {
-    expect(TIERS.map((tier) => sectionUnlockedBy(tier)?.id)).toEqual(['win', 'rivals', 'proof', 'questions']);
+  it('names the section each pillar recap proves, one per pillar, each on a Brief tab', () => {
+    expect(TIERS.map((tier) => sectionProvenBy(tier)?.id)).toEqual(['win', 'counters', 'proof', 'questions']);
+    expect(BRIEF_SECTIONS.map((section) => section.tab)).toEqual(['pitch', 'rivals', 'pitch', 'rivals']);
   });
 
   it('builds a brief for every company in every layer, its main rival first among the counters', () => {
@@ -153,6 +153,6 @@ describe('company path: field signals and Competition follow the company', () =>
   it('locks Competition to the path’s company and puts the deal’s rival first', () => {
     const page = read('app/competition/page.tsx');
     expect(page).toContain('trajectory?.seatId');
-    expect(page).toContain('In deal');
+    expect(page).toContain('In this deal');
   });
 });

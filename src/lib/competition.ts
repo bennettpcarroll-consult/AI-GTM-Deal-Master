@@ -69,7 +69,13 @@ export const playerSchema = z
     ask: z.string().min(1),
     facts: z.array(competitionFactSchema),
     /** Seats only: how this seat wins against each rival it meets, keyed by rival id. */
-    counters: z.record(z.string()).optional()
+    counters: z.record(z.string()).optional(),
+    /**
+     * Seats only: the question that exposes a rival, asked from this seat, where the rival's own `ask` would backfire
+     * because the seat shares its lane (outside audit 2026-12-06: Cohere's "which could run on a frontier API?" argued
+     * against Mistral's own self-hosted pitch). Keyed by rival id; the rival's `ask` covers every other seat.
+     */
+    asks: z.record(z.string()).optional()
   })
   .strict();
 export type Player = z.infer<typeof playerSchema>;

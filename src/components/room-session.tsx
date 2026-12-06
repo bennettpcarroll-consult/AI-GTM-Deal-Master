@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Building2, Check, ChevronDown, Crown, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, RotateCcw, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
+import { ArrowRight, Building2, Check, ChevronDown, Crown, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, RotateCcw, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND, categoryStyle } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
@@ -13,6 +13,7 @@ import { addedTurns, coachingGoal, enterAdvances, splitSpeaker, verdictWord } fr
 import { MOTION } from '@/lib/tokens';
 import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
 import { DealSheet } from './reveal/deal-sheet';
+import { BriefSheet, openBrief } from './brief/brief-sheet';
 import { DealTableBoard, type BoardLaneDelta } from './reveal/deal-table-board';
 import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
@@ -544,6 +545,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   </button>
                 )}
                 <p className="t-label hidden shrink-0 sm:block">{kicker}</p>
+                <BriefSheet trajectory={trajectory} />
               </div>
               <div className="flow-bar-center">
                 <ProgressBar
@@ -1051,6 +1053,16 @@ function SignalTracker({
       {open && (
         <div className="absolute right-0 top-12 z-30 w-popover-lg animate-rise rounded-panel border border-hairline bg-paper p-2 shadow-float">
           {stage && <p className="px-3 pt-2 t-label">Deal · {stage}</p>}
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              openBrief();
+            }}
+            className="flex min-h-tap w-full items-center gap-2 rounded-tile px-3 t-small font-medium text-ink hover:bg-deep sm:hidden"
+          >
+            <FileText className="h-4 w-4 text-slate" strokeWidth={1.75} aria-hidden="true" /> Brief
+          </button>
           {seats.length > 0 && (
             <ul className="flex flex-col gap-1 border-b border-hairline px-3 py-2" aria-label="In the room">
               {seats.map((seat) => (
