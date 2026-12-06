@@ -57,6 +57,8 @@ async function readLayout(page) {
     const pad = style ? parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) : 0;
     const content = frame ? frame.clientWidth - pad : 0;
     const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    // The width the frame can fill: the body keeps a stable scrollbar gutter (globals.css), so at 1440 it is 1425, not 1440.
+    const available = frame?.parentElement ? frame.parentElement.clientWidth : window.innerWidth;
     const header = document.querySelector('[data-room-header], header');
     const footer = document.querySelector('[data-room-footer]');
     const sticky = (header?.getBoundingClientRect().height ?? 0) + (footer?.getBoundingClientRect().height ?? 0);
@@ -74,7 +76,7 @@ async function readLayout(page) {
         }
       }
     }
-    return { layout, content, overflow, sticky, stageSize, clipped: clipped.slice(0, 8) };
+    return { layout, content, available, overflow, sticky, stageSize, clipped: clipped.slice(0, 8) };
   });
 }
 
@@ -198,7 +200,8 @@ function noteFrame(problems, log, where, screen, width, reading) {
     if (reading.content < width * 0.7) problems.push(`${where} ${screen} T23 letterbox: content ${Math.round(reading.content)}px is under 70% of ${width}`);
   }
   if (width === 1440 || width === 1920) {
-    // 1440 frame minus the 64px gutters on each side.
-    if (reading.content < 1312 - 2) problems.push(`${where} ${screen} T23 letterbox: content ${Math.round(reading.content)}px is under the 1312 frame`);
+    // The 1440 frame (or all the width there is, less the scrollbar gutter) minus the 64px gutters on each side.
+    const frame = Math.min(1440, reading.available) - 128;
+    if (reading.content < frame - 2) problems.push(`${where} ${screen} T23 letterbox: content ${Math.round(reading.content)}px is under the ${frame} frame`);
   }
 }
