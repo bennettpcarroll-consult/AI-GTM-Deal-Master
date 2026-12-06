@@ -103,3 +103,18 @@ describe('a new learner always goes through setup', () => {
     expect(callers).toEqual([...allowed].sort());
   });
 });
+
+describe('an open tab picks up a new deploy', () => {
+  it('checks the build on every page change and on window focus, not only on tab switch', () => {
+    // A tab kept open across PR 194 ran the old home page for hours: switching apps fires no visibilitychange.
+    const fresh = read('src/components/fresh-build.tsx');
+    expect(fresh).toMatch(/usePathname\(\)/);
+    expect(fresh).toMatch(/\}, \[pathname\]\);/);
+    expect(fresh).toMatch(/addEventListener\('focus'/);
+  });
+
+  it('the live site runs the fresh-start flow after every deploy', () => {
+    const live = read('.github/workflows/live-check.yml');
+    expect(live).toContain('node scripts/fresh-start-check.cjs https://dealmaster.tech');
+  });
+});
