@@ -7,6 +7,7 @@ import { AppShell } from '@/components/app-shell';
 import { AddIndustry } from '@/components/add-industry';
 import { CaseBanner } from '@/components/case-banner';
 import { DealCanvas } from '@/components/deal-canvas';
+import { canvasMove } from '@/lib/canvas';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
@@ -89,10 +90,13 @@ export default function PathPage() {
   const comp = loadCompetition();
   const activeSeat = trajectory.seatId ? seatById(comp, trajectory.clusterId, trajectory.seatId) : undefined;
   // What the buyers have told you on this path so far, across pillars.
-  const canvas = dealCanvas(trajectory.sessions);
+  // A drill's progress beat lights the rows that meeting won: before the beat they still read open, then they fill.
+  const roomBeat = Boolean(beat?.node.href.startsWith('/room/')) && trajectory.sessions.length > 0;
+  const canvas = dealCanvas(roomBeat && !revealed ? trajectory.sessions.slice(0, -1) : trajectory.sessions);
+  const canvasFresh = roomBeat && revealed ? canvasMove(trajectory.sessions.slice(0, -1), trajectory.sessions.at(-1) ?? null).fresh : undefined;
   const signalDefs = signalDefinitions(curriculum);
   const signalLabel = (id: string) => signalDefs.find((definition) => definition.id === id)?.label ?? id;
-  const canvasCard = <DealCanvas canvas={canvas} signalLabel={signalLabel} />;
+  const canvasCard = <DealCanvas canvas={canvas} signalLabel={signalLabel} fresh={canvasFresh} />;
   const headerContext = `${activeSeat?.name ?? cluster.display_name} × ${vertical.short_name}`;
 
   // Before the beat plays, the finished step still looks open and the next step still looks locked.

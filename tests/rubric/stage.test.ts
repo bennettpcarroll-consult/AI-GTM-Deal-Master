@@ -7,7 +7,6 @@ const stage = readFileSync(join(root, 'src/components/reveal/thinking-bubble.tsx
 const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8');
 const sheet = readFileSync(join(root, 'src/components/reveal/deal-sheet.tsx'), 'utf8');
 const strip = readFileSync(join(root, 'src/components/reveal/table-strip.tsx'), 'utf8');
-const presences = readFileSync(join(root, 'src/components/reveal/presences.tsx'), 'utf8');
 const css = readFileSync(join(root, 'src/app/globals.css'), 'utf8');
 
 describe('deal room conversation workspace (U1–U9 Iteration 2)', () => {
@@ -32,7 +31,8 @@ describe('deal room conversation workspace (U1–U9 Iteration 2)', () => {
     expect(room).toContain('data-anchor="options"');
     expect(stage).toContain('data-anchor="read"');
     expect(stage).toMatch(/data-anchor="read"[^>]*mt-2/);
-    expect(presences).toContain('lg:hidden');
+    // One cast strip at every width: the phone header carries the same focused strip as the desktop stage.
+    expect(room).toContain('className="pb-3 lg:hidden"');
   });
 
   it('promotes AT THE TABLE above the desktop stage and keeps right rail focused on Deal Ledger + Signals to Win (U9)', () => {
@@ -49,7 +49,7 @@ describe('deal room conversation workspace (U1–U9 Iteration 2)', () => {
     expect(sheet).not.toContain('aria-label="At the table"');
     expect(sheet).toContain('data-signal-pill={signal}');
     expect(sheet).toContain('signal-settled');
-    expect(css).toContain('.table-strip');
+    expect(css).toContain('.cast-strip');
     expect(css).toContain('.signal-settled');
     expect(css).toContain('grid-template-columns: minmax(0, 1fr) 18rem');
     expect(css).not.toMatch(/\.room-grid\s*\{[^}]*items-start/);
@@ -64,8 +64,6 @@ describe('deal room conversation workspace (U1–U9 Iteration 2)', () => {
     const reactionBranch = room.slice(room.indexOf('{reaction ? ('), room.lastIndexOf('<DealSheet'));
     expect(reactionBranch).toContain('<ReactionCard');
     expect(reactionBranch).toContain('aria-label="Your move"');
-    // Calm colour system: baseline Leaning in stays neutral slate (not persistent profit green)
-    expect(presences).not.toContain("leaning_in: 'ring-2 ring-profit'");
   });
 
   it('still commits with 1, 2, 3 and advances with Enter', () => {
