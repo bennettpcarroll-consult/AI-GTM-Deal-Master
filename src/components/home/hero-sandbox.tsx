@@ -7,44 +7,62 @@ import { TableStrip } from '@/components/reveal/table-strip';
 import type { TableSeat } from '@/components/reveal/deal-sheet';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { setUpRoom, type RoomState } from '@/lib/deal-room';
-import { assignRoomArchetypes } from '@/lib/role-archetypes';
+import { assignRoomArchetypes, castLookup } from '@/lib/role-archetypes';
+import { ArrowUpRight } from 'lucide-react';
+
+/**
+ * The landing page's one live room (2026-12-06): a customer-service agent sold to a consumer brand's CFO,
+ * who opens with the Klarna story every buyer knows. Same seats and seed as the real path, so the people
+ * here keep their names and faces when the visitor steps in. People simulated; the Klarna facts are cited.
+ */
+export const HERO_CLUSTER = 'vertical_agents' as const;
+export const HERO_VERTICAL = 'consumer_brands' as const;
+export const HERO_SEAT = 'sierra';
+const ACCOUNT_SEED = `${HERO_CLUSTER}__${HERO_VERTICAL}`;
+
+const CFO = 'CFO';
+const CARE = 'Head of Customer Care';
+
+const HERO_LINE = 'Klarna said its AI did the work of 700 agents. Then it hired humans back.';
+const HERO_SOURCE = {
+  name: 'Klarna via Entrepreneur · Feb 2024, May 2025',
+  url: 'https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396'
+};
 
 const HERO_MOVES = [
   {
     key: '1',
-    text: 'Let’s migrate all of your data into our platform first.',
+    text: 'Our agent resolves 70% of chats from day one.',
     optimal: false,
-    cooledRole: 'Chief Data Officer',
-    reply: 'Regulated KYC data cannot leave our boundary for a pilot.',
-    hears: 'Tariq (CDO) pulls back — regulated KYC data egress boundary violated.'
+    speaker: CFO,
+    cooledRole: CFO,
+    reply: 'Klarna had a number like that too.',
+    hears: (name: (role: string) => string) => `${name(CFO)} goes Guarded. A claim, not a plan.`
   },
   {
     key: '2',
-    text: 'We have connectors for most systems—we’ll cover gaps later.',
+    text: 'Let’s run a free pilot and prove it to you.',
     optimal: false,
-    cooledRole: 'Enterprise Architect',
-    reply: '“Later” is where our last two integration projects stalled.',
-    hears: 'Kavita (Architect) goes Guarded — hand-waving integration risk.'
+    speaker: CARE,
+    cooledRole: CARE,
+    reply: 'We ran three pilots last year. None reached the P&L.',
+    hears: (name: (role: string) => string) => `${name(CARE)} goes Guarded. Another pilot.`
   },
   {
     key: '3',
-    text: 'Which sources hold that half—and which break day one?',
+    text: 'Which conversations should never leave a human?',
     optimal: true,
+    speaker: CARE,
     cooledRole: null,
-    reply: 'Two of them really matter. The rest is nice to have.',
-    hears: 'Kavita leans in — Decision process verified.'
+    reply: 'Refunds outside policy, and anyone who asks twice. Price the rest per resolution.',
+    hears: (name: (role: string) => string) => `${name(CARE)} leans in. Decision criteria verified.`
   }
 ] as const;
 
-const ACCOUNT_SEED = 'data_context__banking_fsi';
+const SEATS: TableSeat[] = [CFO, CARE, 'CMO', 'Head of Returns Operations'].map((role) => ({ key: role, name: role, role }));
 
-const SEATS: TableSeat[] = [
-  { key: 'Chief Data Officer', name: 'Chief Data Officer', role: 'Chief Data Officer' },
-  { key: 'Head of Financial Crime Technology', name: 'Head of Financial Crime Technology', role: 'Head of Financial Crime Technology' },
-  { key: 'Data Governance Lead', name: 'Data Governance Lead', role: 'Data Governance Lead' },
-  { key: 'Enterprise Architect', name: 'Enterprise Architect', role: 'Enterprise Architect' },
-  { key: 'Head of Data Engineering', name: 'Head of Data Engineering', role: 'Head of Data Engineering' }
-];
+/** The hero room's cast, for other landing cards that show the same people. */
+export const heroCast = castLookup(SEATS, ACCOUNT_SEED);
 
 export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void }) {
   const [picked, setPicked] = useState<number | null>(null);
@@ -67,9 +85,9 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
   const baseRoom = useMemo(() => {
     const curriculum = loadCurriculum();
     return setUpRoom(curriculum, {
-      clusterId: 'data_context',
-      verticalId: 'banking_fsi',
-      seatId: 'databricks',
+      clusterId: HERO_CLUSTER,
+      verticalId: HERO_VERTICAL,
+      seatId: HERO_SEAT,
       tier: 1,
       mode: 'drill',
       drillIndex: 1
@@ -81,8 +99,7 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
   const guarded = Boolean(move && !move.optimal);
 
   const liveRoomState: RoomState = useMemo(() => {
-    const cold: string[] = ['Chief Data Officer'];
-    if (picked === 1) cold.push('Enterprise Architect');
+    const cold: string[] = move?.cooledRole ? [move.cooledRole] : [];
     return {
       ...baseRoom,
       mood: {
@@ -92,19 +109,18 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
       },
       cold
     };
-  }, [baseRoom, picked, verified, guarded]);
+  }, [baseRoom, move, verified, guarded]);
 
   const spokenRoles = useMemo(() => {
-    const base = [
-      'Head of Financial Crime Technology',
-      'Data Governance Lead',
-      'Head of Data Engineering'
-    ];
-    if (verified) base.push('Enterprise Architect');
+    const base: string[] = [CFO];
+    if (verified) base.push(CARE);
     return base;
   }, [verified]);
 
   const mobileArchetypes = useMemo(() => assignRoomArchetypes(SEATS, ACCOUNT_SEED), []);
+  // One cast (ux audit 2026-12-05): every name on this card comes from the same lookup the real room uses.
+  const nameOf = (role: string) => heroCast(role)?.firstName ?? role;
+  const speaker = move ? move.speaker : CFO;
 
   return (
     <div className="mx-auto mt-10 max-w-architect px-4">
@@ -112,7 +128,7 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
         {/* Cockpit Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline bg-coolPaper px-6 py-4">
           <span className="t-label text-slate">
-            PILLAR 01 · DATA &amp; CONTEXT × BANKING &amp; FSI
+            VERTICAL AGENTS × CONSUMER BRANDS
           </span>
           <div className="flex flex-wrap items-center gap-4">
             <SegmentedProgressBar
@@ -123,15 +139,15 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
             />
             {verified ? (
               <span className="signal-settled rounded-full border border-profit bg-profit-soft px-3 py-1 t-chip text-profit-ink">
-                Decision process · Verified ✓
+                Decision criteria · Verified ✓
               </span>
             ) : guarded ? (
               <span className="animate-guarded-shake rounded-full border border-leak bg-leak-soft px-3 py-1 t-chip text-leak-ink">
-                Committee pulled back
+                {nameOf(move!.cooledRole ?? CFO)} pulled back
               </span>
             ) : (
               <span className="rounded-full border border-hairline bg-deep px-3 py-1 t-chip text-slate">
-                Decision process · Open
+                Decision criteria · Open
               </span>
             )}
           </div>
@@ -141,13 +157,13 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
         <div className="border-b border-hairline bg-paper px-6 py-5">
           <TableStrip
             seats={SEATS}
-            active="Head of Data Engineering"
+            active={speaker}
             state={liveRoomState}
             spoken={spokenRoles}
-            pulsedSpeaker={verified ? 'Enterprise Architect' : null}
+            pulsedSpeaker={verified ? CARE : null}
             accountSeed={ACCOUNT_SEED}
           />
-          <ul className="grid grid-cols-5 gap-2 lg:hidden" aria-label="At the table">
+          <ul className="grid grid-cols-4 gap-2 lg:hidden" aria-label="At the table">
             {SEATS.map((seat) => {
               const info = mobileArchetypes[seat.key]!;
               const isGuarded = (liveRoomState.cold ?? []).includes(seat.key);
@@ -171,12 +187,22 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
               <span className="rounded-sm bg-work-soft px-2 py-0.5 t-chip text-work-ink">
                 Hold the deal
               </span>
-              <span className="t-small text-slate">Grace · Head of Data Engineering</span>
+              <span className="t-small text-slate">{nameOf(CFO)} · {CFO}</span>
             </div>
 
-            <blockquote className="t-stage text-ink">
-              “Half our KYC data sits in systems you can’t read yet. The other half is already in our warehouse.”
-            </blockquote>
+            <div className="flex flex-col gap-2">
+              <blockquote className="t-stage text-ink">“{HERO_LINE}”</blockquote>
+              <a
+                href={HERO_SOURCE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 self-start t-chip text-slate hover:text-ink"
+              >
+                {HERO_SOURCE.name}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </div>
 
             <div className="flex flex-col gap-3">
               {HERO_MOVES.map((m, idx) => {
@@ -212,7 +238,7 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <p className="t-body font-medium text-ink">“{move.reply}”</p>
-                  <p className="t-small text-charcoal">{move.hears}</p>
+                  <p className="t-small text-charcoal">{move.hears(nameOf)}</p>
                 </div>
                 {verified ? (
                   <button
@@ -220,7 +246,7 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
                     onClick={onLaunchDefault}
                     className="btn-lit btn-small w-auto shrink-0 px-5"
                   >
-                    Continue Drill →
+                    Take the next turn →
                   </button>
                 ) : (
                   <button
@@ -248,7 +274,7 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
 
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between rounded-tile border border-profit bg-provenPaper px-4 py-3">
-                  <span className="t-small font-medium text-ink">Decision criteria</span>
+                  <span className="t-small font-medium text-ink">Metrics</span>
                   <span className="t-chip text-profit-ink">✓ Verified</span>
                 </div>
 
@@ -260,7 +286,7 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
                       : 'border-hairline bg-paper'
                   }`}
                 >
-                  <span className="t-small font-medium text-ink">Decision process</span>
+                  <span className="t-small font-medium text-ink">Decision criteria</span>
                   <span className={`t-chip ${verified ? 'text-profit-ink' : 'text-slate'}`}>
                     {verified ? '✓ Verified' : 'Open'}
                   </span>
@@ -269,7 +295,7 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
             </div>
 
             <p className="t-small text-slate">
-              Press <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">1</span>{' '}
+              Simulated buyers. Press <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">1</span>{' '}
               <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">2</span> or{' '}
               <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">3</span> to test the room.
             </p>
