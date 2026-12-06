@@ -6324,6 +6324,108 @@
           "trap": "deferral"
         }
       }
+    },
+    "foundation_models__defence__mistral": {
+      "1": {
+        "speaker": "Thiago Costa, Chief Information Security Officer",
+        "line": "Nothing reaches that network except on approved media through our transfer process. I can't tell you today how a model update gets in, or how one gets rolled back.",
+        "catch": "I can't tell you today how a model update gets in, or how one gets rolled back.",
+        "moves": {
+          "elite": "Then that's the first thing to design. How often can your transfer process take a new version, and would a version you pin and update on your schedule fit?",
+          "weak": "Most suppliers offer an offline bundle now, so the integrator can probably sort that out at the next platform release.",
+          "trap": "Then connect the enclave to our cloud for updates. Shall we scope a secure link for the trial this quarter?"
+        },
+        "replies": {
+          "elite": "Twice a year, and only versions accreditation has seen. A pinned version fits that.",
+          "weak": "Probably isn't something I can brief the deputy secretary on.",
+          "trap": "Connect an air-gapped network for a trial? No."
+        },
+        "heard": {
+          "elite": "They designed for our transfer process, not around it.",
+          "weak": "They handed the problem back to the integrator.",
+          "trap": "They want a link into an air-gapped network."
+        },
+        "why": "Design the update path around the customer's transfer process. On an air-gapped network, version control is the product.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "premature_close"
+        }
+      },
+      "2": {
+        "speaker": "Chidinma Eze, Head of Engineering Systems",
+        "line": "Say the integrator adds a newer open model to its platform at no cost to us. My engineers loved that demo. Why pay a second provider?",
+        "catch": "Say the integrator adds a newer open model to its platform at no cost to us.",
+        "moves": {
+          "elite": "Free on their platform, yes. Who freezes its version, and will Anders re-accredit each time the integrator upgrades it?",
+          "weak": "Our models score well on public leaderboards, so quality should hold up against any newer open model.",
+          "trap": "We can match free. Would you take our models at no cost for a year if you sign a three-year deal now?"
+        },
+        "replies": {
+          "elite": "The integrator does, on its own schedule. Anders re-accredits every upgrade.",
+          "weak": "Leaderboards are not our manuals.",
+          "trap": "Free for a year means a budget hole in year two."
+        },
+        "heard": {
+          "elite": "They tied free to our accreditation gate.",
+          "weak": "Leaderboards again. Not our work.",
+          "trap": "They gave the product away for a signature."
+        },
+        "why": "A free model someone else upgrades still re-opens accreditation. Price the control, not the tokens.",
+        "failures": {
+          "weak": "benchmark",
+          "trap": "discount_before_value"
+        }
+      },
+      "3": {
+        "speaker": "Tunde Adeyemi, Head of Enclave Operations",
+        "line": "Predictive maintenance has first call on the enclave GPUs until June. You'd get the overnight window at best. My team hasn't sized your workload.",
+        "catch": "You'd get the overnight window at best.",
+        "moves": {
+          "elite": "Then let's size it with you. How many drafts must be ready by morning, and does the overnight window cover that load?",
+          "weak": "Our models are efficient, so won't they fit into whatever capacity is left after predictive maintenance runs?",
+          "trap": "Then run the trial in our cloud instead, and we move it onto your enclave once June comes round."
+        },
+        "replies": {
+          "elite": "About four hundred a night. The window covers that if we batch them.",
+          "weak": "Hoping it fits isn't a capacity plan.",
+          "trap": "Technical data doesn't go to your cloud for a trial."
+        },
+        "heard": {
+          "elite": "They sized the load before asking for GPUs.",
+          "weak": "No numbers, only hope.",
+          "trap": "A trial off our network. Wrong test."
+        },
+        "why": "Size the workload against the real window, so the trial runs where production will.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "4": {
+        "speaker": "Keiko Sato, Chief Audit Executive",
+        "line": "The audit and risk committee will ask one thing in May. If you fail us, how do defects keep closing? The last supplier answered with a slide.",
+        "catch": "If you fail us, how do defects keep closing?",
+        "moves": {
+          "elite": "With a test, not a slide. The weights and the pinned version sit on your network. Shall we run the exit test before May?",
+          "weak": "We're a well-funded company with strong backing, so the chance of us failing you is very low.",
+          "trap": "Could we leave the exit plan to the second year, once the contract has bedded down?"
+        },
+        "replies": {
+          "elite": "A test before May. Then the committee has evidence, not a promise.",
+          "weak": "Funding isn't an exit plan.",
+          "trap": "Then the committee says no in May."
+        },
+        "heard": {
+          "elite": "They offered evidence before we asked twice.",
+          "weak": "They answered with their balance sheet.",
+          "trap": "They pushed the exit past the vote."
+        },
+        "why": "Weights on the customer's own network are the easiest exit to prove. Offer the test before the committee asks.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "deferral"
+        }
+      }
     }
   }
 }

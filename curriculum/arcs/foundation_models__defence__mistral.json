@@ -1,0 +1,3091 @@
+{
+  "id": "foundation_models__defence__mistral",
+  "cluster": "foundation_models",
+  "vertical": "defence",
+  "seat": "mistral",
+  "account": {
+    "name": "Defence sustainment group",
+    "summary": "A defence sustainment group: engineers search thousands of manual pages on an air-gapped network, defect reports close late, and every model change goes back through accreditation.",
+    "intel": [
+      "AI is one of six priorities in the 2026 Defence Innovation, Science and Technology Strategy",
+      "Mistral models run on-premises and air-gapped, including through Cloudera",
+      "Simulated: 9,000 defect reports a month, drafted by hand on an air-gapped network",
+      "Simulated: every model change goes back through ICT accreditation"
+    ],
+    "veto": "owen",
+    "badge": "Defence case",
+    "disclosure": "Simulation. Public facts are cited; the group, its people, internal numbers and dialogue are invented.",
+    "value": {
+      "amount": "About A$1.2M a year",
+      "basis": "Simulated: about $11 a defect report at full volume, licence plus integrator support."
+    }
+  },
+  "pillars": [
+    {
+      "tier": 1,
+      "stage": "Qualify the wedge",
+      "problem": "The systems integrator already offers an assistant on open weights, and the engineers can download weights themselves. Is there a deal here, or one enclave team's curiosity?",
+      "concept": {
+        "title": "Don't sell a model. Find the workload accreditation is blocking.",
+        "body": "A defence buyer with an integrator it trusts will not add a supplier for a better chatbot. Qualify the work that must stay on the air-gapped network, then get its cost, its signer and its path through accreditation in the buyer's own words.",
+        "weak": "Let's put our models in front of a few engineering teams and see what sticks.",
+        "strong": "Which work can't leave the air-gapped network, and what are the late defect reports costing you?"
+      },
+      "cast": [
+        {
+          "id": "nadia",
+          "name": "Meera Kapoor",
+          "role": "Director, Sustainment Digital"
+        },
+        {
+          "id": "owen",
+          "name": "Anders Holm",
+          "role": "Head of ICT Accreditation"
+        },
+        {
+          "id": "lena",
+          "name": "Linh Nguyen",
+          "role": "Chief Counsel, Commercial"
+        },
+        {
+          "id": "callum",
+          "name": "Rafael Ortega",
+          "role": "Chief Information Officer"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Find the workload and the number",
+          "glyph": "chart-line",
+          "setting": "First meeting in Canberra. Meera asked for it after her enclave team ran Mistral weights on old maintenance manuals. Anders from ICT accreditation joins for twenty minutes.",
+          "beats": [
+            {
+              "id": "da-t1-d1-1",
+              "speaker": "nadia",
+              "line": "Our integrator already offers us an assistant built on open weights. Why would we bring in a model company directly?",
+              "skill": "account_research",
+              "goal": "Show you did the research",
+              "why": "A specific guess about the work the integrator's assistant can't reach earns harder questions, and a correction teaches you more than a blank question.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Because a general assistant isn't the hard part. My guess is defect reports are stuck because any model on that network must stay accredited. Close?",
+                  "reply": "Close. Drafted defect reports never left the enclave trial, because Anders won't accredit a model that can change under us."
+                },
+                {
+                  "kind": "weak",
+                  "text": "European ownership. Mistral keeps you clear of US providers' terms, so you're never tied to one American lab. Doesn't sovereignty matter in defence?",
+                  "reply": "Sovereignty here means our network and our data, not a head office in Paris.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our models beat open weights on reasoning, and the integrator's assistant is a year old. Would you consider swapping theirs out for ours across the group?",
+                  "reply": "The integrator runs half our systems. We are not swapping them out.",
+                  "failure": "early_pitch"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d1-ow",
+              "speaker": "nadia",
+              "line": "My enclave team can download open weights for nothing and run them on the GPUs we already have. Why not do that?",
+              "skill": "competition",
+              "goal": "Answer the build-it-yourself option",
+              "why": "Respect the team's engineers, then hand the question to the person who owns the real gate. A benchmark fight with free weights is one you lose.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "They could. Where it usually breaks is support, an indemnity and a version Anders can pin. Anders, is that where self-hosting stalls?",
+                  "reply": "That's where every accreditation I've signed has stalled.",
+                  "reply_by": "owen"
+                },
+                {
+                  "kind": "weak",
+                  "text": "On long technical manuals and reasoning, our large model is well ahead of the open-weight releases your team would download. Quality should settle it.",
+                  "reply": "Rankings move every month. If that's the edge, we'll wait for the next free release.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then let's settle it with a free thirty-day bake-off against Llama in your enclave. Shall I book it this week?",
+                  "reply": "No technical data goes near a free bake-off until an accreditation plan is on my desk.",
+                  "reply_by": "owen",
+                  "failure": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d1-2",
+              "speaker": "owen",
+              "line": "From where I sit, every model change is a new accreditation and a new media transfer onto the network.",
+              "skill": "discovery_questioning",
+              "goal": "Map how the work runs today",
+              "why": "Ask how the gate really runs before you offer anything. The answer is the cost you will price later.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Walk me through what happens when a supplier replaces a model version you've already accredited.",
+                  "reply": "We rebuild the test set, rerun five hundred defects by hand, and the transfer team schedules a new media load. Twelve weeks."
+                },
+                {
+                  "kind": "weak",
+                  "text": "So it's mainly a documentation step, then? We publish a model card with every release that your team could reuse.",
+                  "reply": "The model card is the easy part. You're skipping ahead.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Plenty of defence customers accept the supplier's release notes as their evidence. Would that work here?",
+                  "reply": "Release notes are not accreditation evidence on this network.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d1-3",
+              "speaker": "nadia",
+              "line": "Meanwhile the fleet managers keep asking me why drafted defect reports are still a trial.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the pain",
+              "whisper": "The pain sits with the fleet managers, not with Meera. Get the volume first, then what the wait costs them.",
+              "why": "Ask for the volume and the cost of waiting together, so the pain arrives with a number the buyer can check.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How many defect reports a month would it draft, and what does another quarter of waiting cost the engineers writing them by hand?",
+                  "reply": "About nine thousand a month. The cost is fuzzy. The fleet managers just escalate it to me.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Is it really a skills gap? If the group recruited more engineers, the reports might close faster than any model could manage.",
+                  "reply": "We've recruited. The reports still close late.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Customers like you cut drafting time by about seventy percent. Would that be worth a look here?",
+                  "reply": "Every supplier brings seventy percent.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d1-4",
+              "speaker": "nadia",
+              "line": "Last month's availability report was the worst I've seen.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Pin the cost",
+              "why": "Ask for the measured consequence in the buyer's own terms. A number the group already reports beats any estimate of yours.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What did the report show, in open defects or days, that the fleet managers could trace back to slow reports?",
+                  "reply": "Two thousand four hundred defects open, eleven days to close against our three-day standard. Drafting is the slowest step.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Availability dips hit every fleet at some point. Shall we look at how a trial could help the next time it spikes?",
+                  "reply": "Next time isn't the point. This dip is costing us now.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "So the report is mostly about spare parts shortages, I assume?",
+                  "reply": "I didn't mention parts. Let me give you the real number.",
+                  "failure": "leading_question"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d1-5",
+              "speaker": "owen",
+              "line": "If this ever gets accredited, I'll need to know what working means.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the success measure",
+              "why": "Let the gatekeeper define accurate. His definition is the only one that will be tested.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would accreditation need to see in a drafted report before you'd call it accurate enough?",
+                  "reply": "Nothing the manual doesn't say. Every step traced to a page in the current revision, proven on past defects.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would drafting speed be the right yardstick? Most engineering teams count minutes saved per report.",
+                  "reply": "Speed is the fleet managers' number. Mine is accuracy.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our largest model leads most public reasoning leaderboards, with long context and function calling.",
+                  "reply": "Leaderboards don't get a system accredited.",
+                  "failure": "feature_dump"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d1-6",
+              "speaker": "nadia",
+              "line": "Anders's bar and the fleet managers' bar aren't the same thing, though.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin both bars in one number",
+              "whisper": "Two owners, two numbers. Get both in one sentence and the trial has a finish line.",
+              "why": "Write both bars into one measure so neither side can call the trial a failure later.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then let's write both down. What turnaround do the fleet managers need, and on how many past defects would Anders test accuracy?",
+                  "reply": "A drafted report inside ten minutes, and nothing outside the manual on five hundred past defects. Both, or it doesn't ship.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Wouldn't a faster draft be enough for the fleet managers, as long as an engineer checks every step?",
+                  "reply": "An engineer checking every step is what we do today.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's not over-engineer it. We can agree measures once the trial is up and running.",
+                  "reply": "That's exactly how the last trial stalled.",
+                  "failure": "accept_vague"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Coach or champion",
+          "glyph": "user-check",
+          "setting": "Second call. Meera has shared your notes with the fleet managers and wants to know how a model on the air-gapped network would get past accreditation.",
+          "beats": [
+            {
+              "id": "da-t1-d2-1",
+              "speaker": "nadia",
+              "line": "I liked the first call, but I'm not sure how this gets past accreditation.",
+              "skill": "listening_summarizing",
+              "goal": "Play back what you heard",
+              "why": "A summary in the buyer's numbers proves you listened and invites the correction that tells you what accreditation will really ask.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Let me play back what I heard: nine thousand reports, eleven days against three, and a model that can't change under Anders. Did I miss anything?",
+                  "reply": "One thing. The deputy secretary wants no single supplier holding a sustainment system hostage."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Great. Shall I send our standard security pack across so accreditation can get started?",
+                  "reply": "You missed the part about accreditation.",
+                  "failure": "not_listening"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our weights are open, so accreditation teams usually clear them quickly. It should be fast.",
+                  "reply": "Nothing on that network clears quickly.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d2-2",
+              "speaker": "nadia",
+              "line": "I can push this internally, but I've pushed things before that went nowhere.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Test for a champion",
+              "whisper": "Liking you is coaching. A champion shows you the route that worked last time.",
+              "why": "Asking how a past win got approved tests access with evidence, instead of assuming enthusiasm means power.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "When something you pushed did get approved, who did you take it to, and what did they need to see?",
+                  "reply": "The predictive maintenance models. I took them to the CIO with Anders's accreditation plan already signed. That's what worked.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Great. I'll write the whole business case myself and send it over, so you can carry it forward from there.",
+                  "reply": "Then it's your paper with my name on top. That's one voice.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Perfect, so you're our champion. Can you get this approved before the end of the quarter?",
+                  "reply": "Liking your demo doesn't mean I can approve it.",
+                  "failure": "coach_as_champion",
+                  "flag": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d2-3",
+              "speaker": "nadia",
+              "line": "The CIO trusts Anders's view more than mine on anything that touches the air-gapped network.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Get the champion to commit",
+              "why": "Ask the champion to carry the gatekeeper's evidence and put her own name to it. That is the test of a real champion.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would you take Anders's accreditation plan to the CIO with you, and put your own name on the recommendation?",
+                  "reply": "Yes. If Anders signs the plan, I'll present it to Rafael myself and own the recommendation.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Makes sense. Keep me posted on how the conversation with the CIO goes.",
+                  "reply": "Then you'll be waiting a while.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then perhaps I should go straight to the CIO and save you the trouble?",
+                  "reply": "Do that and you lose me, and Anders with me.",
+                  "failure": "go_around"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d2-4",
+              "speaker": "nadia",
+              "line": "Budget is the other question. Most of this year's digital money went on the predictive maintenance rollout.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Find who signs",
+              "why": "Ask who signs and from which budget. A model on the group's own network is rarely paid from the same line as last year's rollout.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who signs for a model that runs on your own network, and is that the same budget as the predictive maintenance rollout?",
+                  "reply": "Not the same. The enclave sits with ICT, licences with my digital budget, and the CIO owns both above a cap.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "As Director of Sustainment Digital, you'll be signing this off yourself, I'm assuming?",
+                  "reply": "Not at this size.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Since the predictive maintenance rollout is already funded, could our licence ride on that same arrangement and save time?",
+                  "reply": "Different supplier, different contract. Procurement doesn't work like that.",
+                  "failure": "assumed_authority"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d2-5",
+              "speaker": "nadia",
+              "line": "The cap is where it gets political.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the signer and the condition",
+              "whisper": "A cap is a number. Get it, then what Rafael needs to see above it.",
+              "why": "Get the exact cap and what the next signer needs attached. That condition is your real close plan.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Where exactly is the cap, and what does the CIO need to see before he signs above it?",
+                  "reply": "I sign up to six hundred thousand. Above that, Rafael signs, and only with Anders's accreditation plan attached.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then let's keep it under your cap for now, and deal with the CIO later on.",
+                  "reply": "Under my cap, it never reaches a whole fleet.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we split it into two smaller orders, so it never needs the CIO's signature at all?",
+                  "reply": "Anders would see that coming. So would audit.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Map the path to signature",
+          "glyph": "signature",
+          "setting": "Meera brings in Linh Nguyen, Chief Counsel, Commercial, who owns every contract variation with the integrator and every supplier touching the air-gapped network.",
+          "beats": [
+            {
+              "id": "da-t1-d3-1",
+              "speaker": "nadia",
+              "line": "If Anders and the CIO say yes, there are still steps after that.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the decision process",
+              "why": "Ask for each step and its owner. A yes from the CIO is the middle of the path, not the end.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which steps come after the CIO, and who owns each one?",
+                  "reply": "The enclave change board, then the capability investment board, then a variation to the integrator's contract. Linh runs the last one.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sounds manageable. Shall we get going and work it out along the way?",
+                  "reply": "That's how proposals die in our change queue.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "If the CIO signs, could we raise the order this month and run the boards alongside it?",
+                  "reply": "Not before the change board. Not on that network.",
+                  "failure": "premature_close"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d3-2",
+              "speaker": "lena",
+              "line": "Any new supplier on the air-gapped network comes through the integrator's contract as a variation, with supply chain checks on you. That isn't optional.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the steps and the time",
+              "whisper": "The integrator's contract is the route in. Ask what it needs and how long, then work through it.",
+              "why": "Accept the route and ask what it needs from you, in order, with a time. The integrator's contract is your fastest path, not an obstacle.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Understood. What does the variation need from us, in what order, and how long does it usually take?",
+                  "reply": "Anders's accreditation, then the change board, then the capability board, then the variation. Fourteen weeks if the papers are ready.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We already supply European armed forces. Do you really need the full supply chain checks for a supplier like us?",
+                  "reply": "Yes. Every supplier goes through them.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's get through the trial first and bring the integrator's contract in once we know it works.",
+                  "reply": "Then the trial can't touch a single manual.",
+                  "failure": "sequential_paper"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d3-3",
+              "speaker": "lena",
+              "line": "Incident terms are where I start with any supplier on that network.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the paper process",
+              "why": "Ask what the contract needs that a hosted provider usually can't give. Her first clause tells you what legal will fight for.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would your team need in the contract that a hosted model provider usually can't give you?",
+                  "reply": "Notice within hours of any incident in your supply chain, and an exit plan we can actually test.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our standard terms already cover what most defence customers need. Would you start from those?",
+                  "reply": "Most defence customers aren't us. We start from ours.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's settle commercials first and pass the contract to legal at the end. It usually saves time.",
+                  "reply": "It usually costs a quarter.",
+                  "failure": "sequential_paper",
+                  "flag": "paper_process_ignored"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d3-4",
+              "speaker": "lena",
+              "line": "The exit plan is the part suppliers hate.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the exit test",
+              "whisper": "Weights on their own network make exit easy to prove. Offer the test before she asks twice.",
+              "why": "Offer to start the exit test now. A model on the group's own network is the easiest exit to prove.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then let's start it now. If the model runs on your network, what would your exit test need to show?",
+                  "reply": "That we keep running the pinned model if you vanish tomorrow, and you tell us within twenty-four hours of any incident. In writing, starting with the trial.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Fair point. Could we come back to the exit plan once there's a contract on the table to work from?",
+                  "reply": "Then there won't be a contract.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "You'll never need an exit plan with us. We're not going anywhere.",
+                  "reply": "Every supplier says that. Write the plan.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "da-t1-d3-5",
+              "speaker": "nadia",
+              "line": "So, what happens next?",
+              "skill": "next_step_control",
+              "goal": "Lock the next step",
+              "why": "Name owners, dates and the meeting. A next step without a date is a hope.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Anders drafts the accreditation plan by Friday, Linh sends the variation template, and we meet Rafael on the twentieth. Does that work?",
+                  "reply": "It works. I'll book Rafael and bring in Anders and Linh."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's check in again in a couple of weeks and see where everyone has landed.",
+                  "reply": "In two weeks nobody remembers this meeting.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we get a verbal yes today, so I can forecast this for the quarter?",
+                  "reply": "Nobody here gives a verbal yes.",
+                  "failure": "premature_close"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The CIO walks in",
+        "setting": "The monthly sustainment digital review. Rafael Ortega, Chief Information Officer, sits in for the last fifteen minutes.",
+        "curveball": "The CIO joins unannounced and asks why the group needs a model company when the integrator already offers an assistant.",
+        "beats": [
+          {
+            "id": "da-t1-capstone-1",
+            "speaker": "callum",
+            "line": "The integrator already gives us an assistant. Why is a model company on my agenda?",
+            "skill": "economic_buyer",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "Answer with the workload in one line, then confirm the signer the champion named. Authority is checked, never assumed.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Because defect reports can't run on a model that changes under Anders. Above Meera's cap, is this yours to sign?",
+                "reply": "It's mine. Above six hundred thousand, with Anders's accreditation plan attached, I sign.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Meera knows the background far better than I do, so it may land better coming from her. Meera, will you take this one?",
+                "reply": "I asked you, not Meera.",
+                "failure": "hand_over_control"
+              },
+              {
+                "kind": "trap",
+                "text": "Meera has already agreed to go ahead, so this is really a formality for you.",
+                "reply": "Nothing on my agenda is a formality.",
+                "failure": "assumed_authority"
+              }
+            ]
+          },
+          {
+            "id": "da-t1-capstone-2",
+            "speaker": "callum",
+            "line": "What's the real cost of not doing it?",
+            "skill": "identify_pain",
+            "signal": "identify_pain",
+            "core": true,
+            "why": "Give the buyer's own number back and check it. A cost the CIO already hears beats any estimate of yours.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Two thousand four hundred defects open at eleven days, against a three-day standard. Does that match what you hear?",
+                "reply": "It matches. The deputy secretary asks me about fleet availability every week.",
+                "evidence": {
+                  "key": "identify_pain",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Groups that automate defect drafting usually halve their turnaround. Is that the figure you need?",
+                "reply": "I asked about our cost, not other groups'.",
+                "failure": "benchmark"
+              },
+              {
+                "kind": "trap",
+                "text": "Our models run on your own air-gapped network, read long manuals and can be tuned on your own technical data, too.",
+                "reply": "That's a feature list, not a cost.",
+                "failure": "feature_dump"
+              }
+            ]
+          },
+          {
+            "id": "da-t1-capstone-3",
+            "speaker": "callum",
+            "line": "Who here is actually putting their name to this?",
+            "skill": "champion",
+            "signal": "champion",
+            "core": true,
+            "why": "Name the champion and let her confirm it in her own words. A champion who speaks for herself is the proof.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Meera will present it with Anders's accreditation plan. Meera, is that still your call?",
+                "reply": "It is. My name, Anders's plan, on your desk by the twentieth.",
+                "reply_by": "nadia",
+                "evidence": {
+                  "key": "champion",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Everyone in sustainment digital has been very positive about it so far. Isn't that a good sign?",
+                "reply": "Positive isn't a name.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "Meera has backed us from day one, so you can take it she's sponsoring it.",
+                "reply": "I'd rather hear that from Meera.",
+                "failure": "coach_as_champion",
+                "flag": "coach_as_champion"
+              }
+            ]
+          },
+          {
+            "id": "da-t1-capstone-4",
+            "speaker": "callum",
+            "line": "And after I sign, how long until an engineer sees a drafted report?",
+            "skill": "decision_process",
+            "signal": "decision_process",
+            "why": "Give the date from the buyer's own steps and run the trial alongside them. A date built from their process is one they can hold you to.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Accreditation and the boards take fourteen weeks, the trial runs alongside, so engineers see drafts in week fifteen. Fair?",
+                "reply": "Week fifteen. Hold the change board to that and I'll sign.",
+                "evidence": {
+                  "key": "decision_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "It depends on a lot of moving parts, so it's hard to give you a firm date today.",
+                "reply": "Then come back when you can.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "If you sign today, could we skip the change board for the trial?",
+                "reply": "Nobody skips the change board.",
+                "failure": "premature_close"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 2,
+      "stage": "Reframe before price",
+      "problem": "Procurement sees Mistral as one more open-weight model the integrator could host for free, and the integrator offers to tune its own assistant inside the support contract.",
+      "concept": {
+        "title": "Sell who controls the version, not the price.",
+        "body": "On an air-gapped network, every forced model change costs an accreditation and a media transfer. Teach that cost with the group's own numbers, tailor it to each executive, and keep the integrator inside the deal rather than against it.",
+        "weak": "Our licence is competitive, and we can sharpen it if the integrator's offer is cheaper.",
+        "strong": "Who decides when your accredited version changes, and what did the last forced change cost you?"
+      },
+      "cast": [
+        {
+          "id": "fiona",
+          "name": "Katrin Bauer",
+          "role": "Chief Risk Officer"
+        },
+        {
+          "id": "raj",
+          "name": "Vikram Bhatia",
+          "role": "Head of Procurement"
+        },
+        {
+          "id": "callum",
+          "name": "Rafael Ortega",
+          "role": "Chief Information Officer"
+        },
+        {
+          "id": "nadia",
+          "name": "Meera Kapoor",
+          "role": "Director, Sustainment Digital"
+        },
+        {
+          "id": "hugh",
+          "name": "Marco Conti",
+          "role": "Deputy Chief Financial Officer"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Teach the insight",
+          "glyph": "presentation",
+          "setting": "Katrin Bauer, Chief Risk Officer, gives you twenty minutes before her risk committee.",
+          "beats": [
+            {
+              "id": "da-t2-d1-1",
+              "speaker": "fiona",
+              "line": "I've sat through a dozen AI pitches this year. Tell me something I don't know.",
+              "skill": "commercial_insight",
+              "goal": "Lead with an insight",
+              "why": "Teach a cost the buyer hasn't priced, then ask if they have. An insight beats a catalogue.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "On a model someone else maintains, they set the retirement date for the version you accredited. Few defence teams have priced that. Have you?",
+                  "reply": "No. We've treated model changes as an ICT matter, not a risk cost."
+                },
+                {
+                  "kind": "weak",
+                  "text": "We offer a whole model family, small to frontier size, with long context, function calling, vision and tuning on your own technical data.",
+                  "reply": "That's a catalogue. I asked for an insight.",
+                  "failure": "feature_dump"
+                },
+                {
+                  "kind": "trap",
+                  "text": "What would you most like to know about where AI rules for defence suppliers are heading?",
+                  "reply": "I was hoping you'd tell me.",
+                  "failure": "hand_over_control"
+                }
+              ]
+            },
+            {
+              "id": "da-t2-d1-2",
+              "speaker": "fiona",
+              "line": "Model changes do come up at my committee. Usually as a surprise.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the pain",
+              "why": "Ask how often it happened and what one cost. Counted surprises become a risk line the committee can price.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How many forced model changes did accreditation absorb last year, and what did one cost in weeks?",
+                  "reply": "Two on tools we already run. Anders says each one paused a system for about twelve weeks.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Is it one supplier's release cycle that's causing those surprises?",
+                  "reply": "It's every supplier. Don't make it about one.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "One unaccredited change could land the group in front of a parliamentary inquiry. Isn't that a worrying thought?",
+                  "reply": "Scare stories don't move my committee. Numbers do.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "da-t2-d1-3",
+              "speaker": "fiona",
+              "line": "Twelve weeks sounds like a nuisance, not an executive issue.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Price the pain",
+              "whisper": "Move the twelve weeks onto the fleet's open defects. That's a number her committee already sees.",
+              "why": "Put the pause on the workload the executive already reports. The cost lands when it moves her own number.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "If one of those twelve-week pauses landed on defect reports, what would happen to the open defects?",
+                  "reply": "The fleet managers' own estimate: about two thousand more open defects per pause. That reaches the availability report.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Industry studies put the cost of AI downtime at around two percent of operating budget. Would that be fair here?",
+                  "reply": "Industry studies aren't our fleets.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Ministers are watching defence AI closely. A failure there could put the group on the front page.",
+                  "reply": "You're still guessing at the cost.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "da-t2-d1-4",
+              "speaker": "fiona",
+              "line": "So what would I measure if we fixed it?",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the measure",
+              "why": "Offer a measure the committee can track and let her adopt it. Her words make it hers.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would forced re-accreditations per year be the measure your committee tracks, next to days to close a defect?",
+                  "reply": "Forced re-accreditations, yes. My committee would track that next to days to close.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "You'd never need to re-accredit again, so the measure is simply zero risk.",
+                  "reply": "Nothing in risk is ever zero.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would weekly active engineers and model accuracy scores be the right numbers for your risk committee to report?",
+                  "reply": "Usage isn't a risk measure.",
+                  "failure": "vanity_metric"
+                }
+              ]
+            },
+            {
+              "id": "da-t2-d1-5",
+              "speaker": "fiona",
+              "line": "Give me a target I can hold you to.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the target",
+              "whisper": "Use her measure and the fleet managers' bar. Ask whether the committee signs it.",
+              "why": "Propose a target built from her measure and ask if the committee would sign. A target she signs is one you can be held to.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What if the target were zero forced re-accreditations and drafts under ten minutes? Would your committee sign that?",
+                  "reply": "Zero forced changes and ten-minute drafts. Put that in the paper and my committee will sign it.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we see what the trial shows before we commit to any targets for your committee?",
+                  "reply": "Then I have nothing to take to committee.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'll guarantee every drafted step is a hundred percent accurate from day one, and we'll put it in the contract.",
+                  "reply": "Nobody can guarantee that. Now I doubt the rest.",
+                  "failure": "over_promise"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Tailor value to the executive",
+          "glyph": "users",
+          "setting": "Katrin invites Rafael to her committee prep. Each wants a different answer from the same deal, and new GPUs are going into the enclave.",
+          "beats": [
+            {
+              "id": "da-t2-d2-1",
+              "speaker": "callum",
+              "line": "Katrin hears risk. I hear one more thing my team has to run on that network.",
+              "skill": "value_messaging",
+              "goal": "Tailor value to the CIO",
+              "why": "Answer the CIO's own worry in his terms, then check it. One serving stack beats any vision statement.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "For your team, it runs on the GPUs going into the enclave, in one serving stack beside your other models. Is the worry running two?",
+                  "reply": "That's the worry. Two serving stacks on one air-gapped network."
+                },
+                {
+                  "kind": "weak",
+                  "text": "It's a powerful, flexible platform that drives innovation right across the group.",
+                  "reply": "Every platform says that.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would it help to know it's close to zero effort for your team once it's installed?",
+                  "reply": "Nothing my team runs on that network is zero effort.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "da-t2-d2-2",
+              "speaker": "fiona",
+              "line": "Rafael signs ICT. But fleet sustainment money is a separate pot.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the economic buyer",
+              "whisper": "If the fleets win, ask if the fleets pay. That's a second signature.",
+              "why": "Ask whether the business that wins also pays. Co-funding is a second signer you need to know about now.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "If this closes defects faster, does any of it come from the fleets' budget, or is it all Rafael's?",
+                  "reply": "The enclave is Rafael's. If it closes defects faster, the fleets would co-fund the licences.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "So Rafael is the final signer, and you're only advising on this one?",
+                  "reply": "I'm not only anything. Ask properly.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we fund it through the fleets, so it skips the ICT investment review?",
+                  "reply": "Rafael would find out within a week.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "da-t2-d2-3",
+              "speaker": "fiona",
+              "line": "Co-funding means two signatures, and that slows things down.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the signers",
+              "why": "Ask the order and the threshold. Knowing who signs alone tells you how to size the first order.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then whose signature comes first, and is there a threshold where one of you signs alone?",
+                  "reply": "Rafael signs first. Under one and a half million he signs alone. Above that, the Deputy Secretary co-signs, and the CFO sees it.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "No problem at all. Shall we just work around whatever approvals you need as they come up?",
+                  "reply": "That isn't an answer.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Two signatures is fine. We usually get both inside a week.",
+                  "reply": "Not here, you won't.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "da-t2-d2-4",
+              "speaker": "callum",
+              "line": "Before any of that, I'll have to choose a model, and I'll be choosing against the integrator's.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Open the criteria",
+              "why": "Ask how he will score you against what he already has. His order of criteria is the order you prove things in.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How will you score it against the integrator's: accuracy on your manuals, control of the version, cost per report, or something else?",
+                  "reply": "Accuracy on our manuals first. Then whether we control the version. Then cost.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sounds sensible. We'll fit whatever criteria you settle on, in whichever order they come.",
+                  "reply": "You'll fit them? You don't know them yet.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should procurement set the criteria, since they ran the last software selection?",
+                  "reply": "Procurement doesn't pick models. I do.",
+                  "failure": "wrong_person"
+                }
+              ]
+            },
+            {
+              "id": "da-t2-d2-5",
+              "speaker": "fiona",
+              "line": "Risk will add its own criterion to Rafael's list.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Pin the deal-breaker",
+              "whisper": "Ask what rules a model out at any price. That's the criterion you must own.",
+              "why": "Ask what rules a model out regardless of score. The deal-breaker is the one criterion you must win.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would rule a model out for risk, even if it won on accuracy and cost?",
+                  "reply": "Any model whose version we can't freeze for the life of an accreditation. That rules it out at any price.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our models already pass reviews at European defence ministries. Do you really need another criterion?",
+                  "reply": "Yes. This is our network, not theirs.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our weights are open, so your team can inspect every layer. That covers risk, surely.",
+                  "reply": "Inspecting layers isn't a criterion.",
+                  "failure": "feature_dump"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Hold the cost of inaction",
+          "glyph": "hourglass",
+          "setting": "Vikram Bhatia, Head of Procurement, has news from the integrator before the next committee.",
+          "beats": [
+            {
+              "id": "da-t2-d3-1",
+              "speaker": "raj",
+              "line": "The integrator will tune an open-weight model for us inside the existing support contract, at no extra licence cost.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Open the competition",
+              "why": "Respect the offer and the integrator, then ask the one question it may not answer: who freezes the version.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Strong offer, and the integrator should stay in this deal. Does their tuned model let Anders freeze the version?",
+                  "reply": "I didn't ask. Anders's team is checking that now.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Integrator-tuned models are usually a science project. I wouldn't let one anywhere near a defect report.",
+                  "reply": "Careful. They run half our systems.",
+                  "failure": "trash_competitor"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We can match that. Would forty percent off our licence keep us in the running against their free offer?",
+                  "reply": "So your price was never real?",
+                  "failure": "discount_before_value",
+                  "flag": "discount_before_pbo"
+                }
+              ]
+            },
+            {
+              "id": "da-t2-d3-2",
+              "speaker": "callum",
+              "line": "Anders came back. The integrator retunes when it upgrades the platform, on its schedule.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Pin the comparison",
+              "whisper": "Free tuning still forces a re-accreditation each retune. Let Rafael say it.",
+              "why": "Restate the comparison in the buyer's terms and let him confirm it. Free tuning with forced re-accreditation is the real price.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "So free tuning still means a re-accreditation each time they retune. Is that how you'd compare the two?",
+                  "reply": "That's the comparison. Free tuning plus forced re-accreditations, against your licence on a version we freeze, delivered by the integrator.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "On our own tests we score higher on long technical manuals than any tuned open model. Would that settle it for you?",
+                  "reply": "Your tests aren't Anders's.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Honestly, integrators always retune on whatever schedule suits their own margins best.",
+                  "reply": "I don't need you running our integrator down.",
+                  "failure": "trash_competitor"
+                }
+              ]
+            },
+            {
+              "id": "da-t2-d3-3",
+              "speaker": "raj",
+              "line": "Even so, free beats paid in my world.",
+              "skill": "objection_handling",
+              "goal": "Handle the price objection",
+              "why": "Agree, then put the hidden cost next to the free price in his own units. Never discount against free.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Fair. If free costs twelve weeks of re-accreditation every retune, is it still free?",
+                  "reply": "Not if Anders's numbers hold. I'll put re-accreditation cost next to their price."
+                },
+                {
+                  "kind": "weak",
+                  "text": "We're not really competing on price here. Why does procurement always start the conversation there?",
+                  "reply": "Because price is my job.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would a twenty percent discount make the difference for you?",
+                  "reply": "Now you're bidding against yourself.",
+                  "failure": "discount_before_value",
+                  "flag": "discount_before_pbo"
+                }
+              ]
+            },
+            {
+              "id": "da-t2-d3-4",
+              "speaker": "nadia",
+              "line": "I need to take this comparison to the committee, and I'm not a risk person.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Arm the champion",
+              "whisper": "Risk hears assurance. Offer Anders beside her, not your slides.",
+              "why": "Give the champion a co-presenter the committee trusts. Assurance numbers land harder from assurance.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would it help if Anders co-presents the re-accreditation numbers, so risk hears it from accreditation?",
+                  "reply": "Yes. With Anders beside me, Katrin listens.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll prepare all the slides, and you can present them to the committee exactly as they're written for you.",
+                  "reply": "Your slides, my name. The committee will notice.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "You know the committee better than anyone. Can you take it from here?",
+                  "reply": "Alone? That's how the last one died.",
+                  "failure": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "da-t2-d3-5",
+              "speaker": "nadia",
+              "line": "Anders will do it if it's his analysis, not yours.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Commit the champion",
+              "why": "Make it his analysis and ask what he needs. A gatekeeper who presents his own numbers is a second champion.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then it's his analysis. What would he need from us to run it on your own past model changes?",
+                  "reply": "Our two forced changes, his cost per re-accreditation, and your pinning terms. Then he presents it as his.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Great, then we'll wait to hear how the committee goes for Anders.",
+                  "reply": "That's not championing. That's waiting.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We have a standard ROI template that defence customers really like. Shall I send it over for Anders to fill in?",
+                  "reply": "Anders fills in nobody's template.",
+                  "failure": "vendor_template"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The deputy CFO's question",
+        "setting": "Committee day. Marco Conti, Deputy Chief Financial Officer, joins and opens with the integrator's free offer.",
+        "curveball": "Finance asks why the group should pay a model company when the integrator will tune open weights inside the existing contract.",
+        "beats": [
+          {
+            "id": "da-t2-capstone-1",
+            "speaker": "hugh",
+            "line": "The integrator's tuning is free. Yours isn't. Make that make sense.",
+            "skill": "metrics",
+            "signal": "metrics",
+            "core": true,
+            "why": "Anchor on the target the risk committee already signed. Finance trusts a number another executive owns.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Katrin's committee set the target: zero forced re-accreditations and ten-minute drafts. Is that the measure finance would use too?",
+                "reply": "If risk signed that target, finance will use it. Zero forced changes, ten-minute drafts.",
+                "evidence": {
+                  "key": "metrics",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "We could look at bringing our licence fee down a little, if that would help finance get comfortable.",
+                "reply": "You're negotiating with yourself.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "trap",
+                "text": "Would twenty-five percent off the first year close the gap for finance?",
+                "reply": "It closes nothing. It tells me you're overpriced.",
+                "failure": "discount_before_value",
+                "flag": "discount_before_pbo"
+              }
+            ]
+          },
+          {
+            "id": "da-t2-capstone-2",
+            "speaker": "hugh",
+            "line": "And against the free option, specifically?",
+            "skill": "competition",
+            "signal": "competition",
+            "core": true,
+            "why": "Name the hidden cost with the buyer's own count and offer the gatekeeper's figure. Numbers, not slogans.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Free tuning brings a forced re-accreditation every retune, and there were two last year. Want Anders's cost on that?",
+                "reply": "Anders's cost, yes. Two pauses at twelve weeks each is not free.",
+                "evidence": {
+                  "key": "competition",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Doesn't our value go well beyond anything an integrator's add-on could ever offer you?",
+                "reply": "Value isn't a number.",
+                "failure": "generic_value"
+              },
+              {
+                "kind": "trap",
+                "text": "Integrators bolt models on as an afterthought. Ours are built for defence customers from the ground up, end to end.",
+                "reply": "That's a slogan. Give me numbers.",
+                "failure": "trash_competitor"
+              }
+            ]
+          },
+          {
+            "id": "da-t2-capstone-3",
+            "speaker": "hugh",
+            "line": "Assume I'm convinced. Who signs?",
+            "skill": "economic_buyer",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "Recite the signing path the buyers gave you and check where finance sits. Never assume the person in front of you signs.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Rafael signs first. Above one and a half million the Deputy Secretary co-signs, then the CFO. Do you see it first?",
+                "reply": "I see it first, then the CFO. Bring both signatures and I'll take it to him.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Meera will handle the approvals on her side of the group, so you won't need to be involved.",
+                "reply": "Meera can't sign this.",
+                "failure": "single_threading"
+              },
+              {
+                "kind": "trap",
+                "text": "You can sign this off yourself today, can't you, as the Deputy CFO, without waiting for anyone else's signature?",
+                "reply": "Not above one and a half million. Know who signs.",
+                "failure": "assumed_authority"
+              }
+            ]
+          },
+          {
+            "id": "da-t2-capstone-4",
+            "speaker": "hugh",
+            "line": "Last thing. Why now, and not once the new enclave GPUs are fully installed?",
+            "skill": "identify_pain",
+            "signal": "identify_pain",
+            "why": "Tie urgency to the buyer's own cost and offer to pace the trial to what exists. Your calendar is never the reason.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Two thousand four hundred defects are open at eleven days today. Shall we pace the trial to the GPUs you already have?",
+                "reply": "Eleven days against three. Pace it to the GPUs we have, then.",
+                "evidence": {
+                  "key": "identify_pain",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Would it be easier to wait until the new GPUs are fully installed?",
+                "reply": "Then why should I fund it now?",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "Our pricing changes at the end of the month, so signing now locks the rate.",
+                "reply": "Your calendar isn't my reason.",
+                "failure": "fake_urgency"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 3,
+      "stage": "Bound the proof, price the ramp",
+      "problem": "The committee approved a trial in the enclave. Without exit gates it runs forever, and without a forecast ICT finance can't fund production.",
+      "concept": {
+        "title": "Gates and a forecast turn a trial into a purchase.",
+        "body": "Agree a date, a test set and pass marks with the accreditor before the first run. Then build the forecast from the group's own volumes, price it in defect reports, and ramp from what the forecast supports.",
+        "weak": "Let's run the trial for a while and see how the engineers feel about it.",
+        "strong": "Thirty days, five hundred past defects, gates Anders signs today, and a forecast built from your own volumes."
+      },
+      "cast": [
+        {
+          "id": "ben",
+          "name": "Luca Moretti",
+          "role": "Enclave Engineering Lead"
+        },
+        {
+          "id": "tara",
+          "name": "Jisoo Park",
+          "role": "Director, ICT Finance"
+        },
+        {
+          "id": "owen",
+          "name": "Anders Holm",
+          "role": "Head of ICT Accreditation"
+        },
+        {
+          "id": "fiona",
+          "name": "Katrin Bauer",
+          "role": "Chief Risk Officer"
+        },
+        {
+          "id": "nadia",
+          "name": "Meera Kapoor",
+          "role": "Director, Sustainment Digital"
+        },
+        {
+          "id": "lena",
+          "name": "Linh Nguyen",
+          "role": "Chief Counsel, Commercial"
+        },
+        {
+          "id": "amara",
+          "name": "Yasmin Haddad",
+          "role": "Supply Chain Assurance Lead"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Set the exit gates",
+          "glyph": "milestone",
+          "setting": "Trial kickoff. Luca Moretti, Enclave Engineering Lead, runs the GPUs. Anders owns the gates.",
+          "beats": [
+            {
+              "id": "da-t3-d1-1",
+              "speaker": "ben",
+              "line": "The weights are loaded in the enclave. How long do you want to test for?",
+              "skill": "bounded_pov",
+              "goal": "Bound the pilot",
+              "why": "A date, a test set and gates agreed before the first run make the trial end in a decision.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Thirty days, five hundred past defects, gates agreed with Anders before the first run. Does day 30 work for your team?",
+                  "reply": "Thirty days works if Anders agrees the gates today."
+                },
+                {
+                  "kind": "weak",
+                  "text": "As long as the team needs. Shall we see how it feels after a few weeks?",
+                  "reply": "Feelings don't close a trial.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "While the weights are loaded, we could also try translation, code help and agents for a few of your other teams at no cost.",
+                  "reply": "One workload. Defect reports.",
+                  "failure": "feature_dump"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Why not keep it open-ended until everyone is comfortable? There's no charge while we trial.",
+                  "reply": "Free and open-ended is how trials never end.",
+                  "failure": "unbounded_pilot",
+                  "flag": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d1-2",
+              "speaker": "owen",
+              "line": "I'll agree gates. They'll be strict.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Open the criteria",
+              "why": "Ask what each gate tests and on what data. The accreditor's test set is the only one that counts.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would each gate test, and on which past defects?",
+                  "reply": "Steps outside the manual, accuracy on part numbers and intervals, and version stability. Five hundred past defects, picked by the fleets.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would accuracy on a sample of fifty defects be enough to get started?",
+                  "reply": "Fifty proves nothing on this network.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Shouldn't the main gate be how many engineers try it each week?",
+                  "reply": "Usage isn't a gate.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we skip a formal test set and let the engineers judge the drafts as they go?",
+                  "reply": "No test set, no accreditation.",
+                  "failure": "lower_the_bar",
+                  "flag": "no_eval_harness"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d1-3",
+              "speaker": "owen",
+              "line": "And the pass mark?",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Pin the pass marks",
+              "whisper": "Ask which gate is pass or fail. That's the one that ends the trial early.",
+              "why": "Get the number for each gate and the one that is pass or fail. A gate without a mark is an opinion.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What pass mark on each gate, and which one is pass or fail no matter what?",
+                  "reply": "Zero steps outside the manual is pass or fail. Ninety-eight percent on part numbers and intervals. No version change for thirty days.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's set the marks once we've seen the first results come through.",
+                  "reply": "Marks set after results aren't marks.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll score a hundred percent on everything, so the pass mark won't really matter.",
+                  "reply": "Then you won't mind me setting it.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would our published leaderboard scores work as the pass mark?",
+                  "reply": "Our manuals are the benchmark.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d1-4",
+              "speaker": "ben",
+              "line": "Say we pass. Then what?",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the process after the pilot",
+              "why": "Ask for the steps between a passed gate and a signature, and who owns each. Assuming a pass means a contract skips three steps.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What happens between a passed gate and a signed variation, and who is involved at each step?",
+                  "reply": "Anders signs the gate report, then Meera takes it to Rafael. Linh needs the variation drafted too.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then we sign. Shall I send the order paperwork ahead so it's ready to go?",
+                  "reply": "That's three steps early.",
+                  "failure": "premature_close"
+                },
+                {
+                  "kind": "weak",
+                  "text": "You tell me. What would you like to happen next?",
+                  "reply": "I'm asking you.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we agree now that a pass means a contract this quarter? Our pricing only holds until then.",
+                  "reply": "Pressure won't move Anders.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d1-5",
+              "speaker": "owen",
+              "line": "My gate report isn't the last word, by the way.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the dates",
+              "whisper": "Ask for the board's meeting day. Your close date is that day, not the trial's end.",
+              "why": "Ask who reads the report next and how long each step takes, so the forecast date comes from the buyer.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who reads your report after Rafael, and how many days does each step take?",
+                  "reply": "Rafael, then the capability investment board on the first Wednesday of each month. Day 30 pass, board on day 45.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Got it. We'll work out the rest once your report is done.",
+                  "reply": "Then you'll miss the board.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then I'll work only with Luca's team until your report is ready.",
+                  "reply": "Luca doesn't sign anything.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we take your report straight to signature and skip the board this time?",
+                  "reply": "Nobody skips the board.",
+                  "failure": "premature_close"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Forecast and price production",
+          "glyph": "gauge",
+          "setting": "The trial is scoped. Jisoo Park, Director of ICT Finance, wants a forecast before she will fund production.",
+          "beats": [
+            {
+              "id": "da-t3-d2-1",
+              "speaker": "tara",
+              "line": "I need production cost, not trial cost.",
+              "skill": "usage_forecast",
+              "goal": "Open the forecast",
+              "why": "Build the forecast from the buyer's own volumes and unit. A forecast she helped build is one she will fund.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Let's build it from your volumes. Nine thousand reports a month: how many manual pages go into one draft?",
+                  "reply": "About forty pages in, one page out. Volume spikes when a fleet goes into heavy maintenance.",
+                  "evidence": {
+                    "key": "usage_forecast",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our list prices are public. Shall I send you the full rate card today?",
+                  "reply": "A rate card isn't a forecast.",
+                  "failure": "rate_card"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Groups your size usually spend a few hundred thousand a year with us. That's a safe estimate.",
+                  "reply": "We aren't most groups.",
+                  "failure": "average_customer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "The simplest route is a three-year licence at the top tier, so you never have to build a forecast for this again.",
+                  "reply": "Simplest for you, biggest for me.",
+                  "failure": "max_commit"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d2-2",
+              "speaker": "tara",
+              "line": "Forty pages in, spikes in heavy maintenance. So what's the number?",
+              "skill": "pricing_unit_fluency",
+              "goal": "Price it in their unit",
+              "why": "Give one number in her unit and ask her to check it against engineer time. Precision she can test beats a range.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "At full volume, licence plus integrator support is about eleven dollars a report. Can you check that against engineer time?",
+                  "reply": "Eleven dollars against about ninety of engineer time. I can model that: about one point two million a year at full volume.",
+                  "evidence": {
+                    "key": "usage_forecast",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Honestly, it depends on context length, GPU type, batching and utilisation. Could I send you a full cost model next week instead?",
+                  "reply": "I need a number for committee.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "It's very cost-effective compared with the value it creates for the fleets.",
+                  "reply": "Compared with what?",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "With a licence you pay once and it's yours, so cost really shouldn't be a worry.",
+                  "reply": "Cost is my whole job.",
+                  "failure": "over_promise"
+                }
+              ],
+              "whisper": "Price it per defect report and invite her to check it. Her unit, her maths."
+            },
+            {
+              "id": "da-t3-d2-3",
+              "speaker": "tara",
+              "line": "One more thing. Anything on that network gets bought as a variation to the integrator's contract.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the buying route",
+              "why": "Ask who raises the variation and whether the signer stays the same. The route decides your close date.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then who raises the variation, and does it still need Rafael's signature?",
+                  "reply": "I raise it. Rafael still signs anything that lands on the air-gapped network.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sure, we can sort out the buying route later, once the trial is done.",
+                  "reply": "Later is too late for my budget.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll just work through you on the commercials, then, if that's easier.",
+                  "reply": "I don't sign network systems.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we order it as a small software buy so it skips Rafael's signature entirely?",
+                  "reply": "Rafael would see it in my report.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d2-4",
+              "speaker": "fiona",
+              "line": "Jisoo tells me the money is sorted. I'm not sure it is.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the co-signer",
+              "why": "Ask the co-signer what she needs to see. Her condition is the last document in your close plan.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would you need to see before co-signing above one and a half million?",
+                  "reply": "Anders's gate report and Jisoo's forecast on one page. Then I co-sign above one and a half million.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Jisoo has already signed off the money, so it should be fine.",
+                  "reply": "Jisoo isn't me.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would it help if we brought the price down so you don't need to co-sign?",
+                  "reply": "Cutting price to dodge me isn't clever.",
+                  "failure": "negotiate_against_self"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Jisoo's approval covers it, so your signature is really a formality, isn't it?",
+                  "reply": "Nothing I sign is a formality.",
+                  "failure": "assumed_authority"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d2-5",
+              "speaker": "ben",
+              "line": "Honestly, my team could run a free open-weight model on the same GPUs.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Open the real alternative",
+              "why": "Take the alternative seriously and ask what production would need. The gaps he names are your value.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "You could. What would your team need to run it in production: tuning on your manuals, support, a contract accreditation accepts?",
+                  "reply": "Tuning and support. Nobody here can tune it on our manuals, and Anders wants a contract.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Free models come with no support and real licensing risk. I'd steer well clear of them.",
+                  "reply": "That's a sales line, not an argument.",
+                  "failure": "trash_competitor"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would twenty percent off make our licence cheaper than doing it yourselves?",
+                  "reply": "Cheaper than free? Unlikely.",
+                  "failure": "discount_before_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Why not run both for another three months and see which does better?",
+                  "reply": "Three more months isn't in the plan.",
+                  "failure": "unbounded_pilot",
+                  "flag": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d2-6",
+              "speaker": "ben",
+              "line": "Tuning is the gap. Our data scientists are flat out on predictive maintenance.",
+              "skill": "cost_to_serve",
+              "signal": "competition",
+              "goal": "Price the alternative",
+              "whisper": "Count the engineer-months it would take from predictive maintenance. That's the price of free.",
+              "why": "Put the build option's real cost in his own people. Free weights stop being free when you count engineer-months.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "So it's free weights plus your team's time to tune and support them. How many engineer-months, taken from predictive maintenance?",
+                  "reply": "Three data scientists for six months, pulled off predictive maintenance. Free weights aren't free at that price.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our models beat the free ones on most public leaderboards anyway, so tuning matters less.",
+                  "reply": "Leaderboards again.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Fair enough. You know your own team, and its workload, far better than I do.",
+                  "reply": "Then you've just lost the argument.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Predictive maintenance can wait a quarter, surely, if open defects are the bigger prize?",
+                  "reply": "Predictive maintenance never waits. Don't go there.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Ramp and residency",
+          "glyph": "trending-up",
+          "setting": "Day 30 is close. Meera wants the ramp agreed, and Linh wants to know where the weights live and who can touch them.",
+          "beats": [
+            {
+              "id": "da-t3-d3-1",
+              "speaker": "nadia",
+              "line": "The trial looks good. The fleets want to know what production will deliver.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the business metric",
+              "why": "Ask what the business already measures that the trial should move. Their metric, not yours, carries production.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What do the fleets measure today that the trial should move: days to close, steps outside the manual, reports per engineer?",
+                  "reply": "Days to close and steps outside the manual. Reports per engineer is the one the deputy secretary watches.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would counting drafts generated each week show the fleets the progress?",
+                  "reply": "Drafts generated isn't value.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's just say it will make a very big difference for the fleets.",
+                  "reply": "Big isn't a number.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'll double reports per engineer in production, across every fleet. You can quote me on that.",
+                  "reply": "Don't promise the fleets' numbers for them.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d3-2",
+              "speaker": "owen",
+              "line": "My report will carry whatever number you agree with the fleets.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the production number",
+              "why": "Get the exact production number and the test behind it. That sentence goes into the board paper.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then what number, on what test, should your report carry for production?",
+                  "reply": "Zero steps outside the manual on five hundred defects, drafts under ten minutes, one frozen version for twelve months.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Wouldn't ninety-five percent accuracy be a fair number for production?",
+                  "reply": "That's your number, not ours.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "weak",
+                  "text": "There are a lot of variables, so maybe we define it once production begins.",
+                  "reply": "Then my report says nothing.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we accept a few small errors if the drafts come through quickly enough?",
+                  "reply": "One invented step in a defect report fails the whole gate.",
+                  "failure": "lower_the_bar"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d3-3",
+              "speaker": "tara",
+              "line": "So what do you want us to commit to?",
+              "skill": "ramp_commit",
+              "goal": "Open the ramp",
+              "whisper": "Start where the trial proved it. Offer the share the forecast supports, then a review.",
+              "why": "Commit only what the forecast supports, starting where the pain is proven. A small honest commit beats a big guess.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Only what the forecast supports. The transport fleet first, about forty percent of volume in year one, then a review. Would that fit?",
+                  "reply": "Forty percent in year one fits. The rest stays on demand until usage proves it.",
+                  "evidence": {
+                    "key": "ramp_commit",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "The full three-year licence across every fleet gets you the best price.",
+                  "reply": "And the biggest risk.",
+                  "failure": "max_commit"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Shall I send over the volume tiers so you can pick the one that fits?",
+                  "reply": "Picking a tier isn't a plan.",
+                  "failure": "rate_card"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we agree a five-million commitment now and fill in the details later?",
+                  "reply": "No forecast, no commitment.",
+                  "failure": "commit_without_forecast",
+                  "flag": "commit_without_forecast"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d3-4",
+              "speaker": "tara",
+              "line": "Forty percent. And if usage runs ahead?",
+              "skill": "ramp_commit",
+              "goal": "Pin the true-up",
+              "why": "Agree how overage is billed and when the next step happens. A clean true-up stops surprise invoices.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then a quarterly true-up at the committed rate, and a second-year step to every fleet if the gates hold. Can you write that in?",
+                  "reply": "A quarterly true-up at the committed rate. I can write that in, and finance will accept it.",
+                  "evidence": {
+                    "key": "ramp_commit",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll work it out together if and when usage actually runs ahead.",
+                  "reply": "That's how surprise invoices happen.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would it help if extra usage came at a lower rate than the commitment?",
+                  "reply": "You're cutting your own price unasked.",
+                  "failure": "negotiate_against_self"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Isn't it safer to commit to more now, given that rates rise next year?",
+                  "reply": "Next year's rates aren't my problem today.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d3-5",
+              "speaker": "lena",
+              "line": "Before production, I need to know where the weights live and who can reach them.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open residency and access",
+              "whisper": "Weights in the enclave is the easy part. Ask what she must record about support.",
+              "why": "State where everything sits, then ask what the contract must record. Access is the question behind residency.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Everything stays on your network, weights included, and updates arrive on approved media. What must the contract record about support?",
+                  "reply": "Whether anyone outside the group can reach the system. That decides what we tell the minister.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our support model is the same for every customer. Is that likely to be a problem here?",
+                  "reply": "It might be. Don't wave it away.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's sort out the residency and access questions once production has started.",
+                  "reply": "Then production doesn't start.",
+                  "failure": "sequential_paper"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Since the weights sit on your network, we can skip the security review, can't we?",
+                  "reply": "Everything goes through security review.",
+                  "failure": "dodge_governance"
+                }
+              ]
+            },
+            {
+              "id": "da-t3-d3-6",
+              "speaker": "lena",
+              "line": "Support access is the part that worries me.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the clause",
+              "why": "Write the control into a clause and give legal a start date. A control in writing beats any reassurance.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then we write it in: support only through the integrator's cleared staff, on site, logged. Can legal start that clause this week?",
+                  "reply": "Cleared, on site, logged. Legal can start this week, so it's ready for board day.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our support team is very reliable and very experienced, so I really wouldn't worry about it.",
+                  "reply": "Reliable isn't a control.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll never need to touch your systems at all, so there's nothing to write.",
+                  "reply": "Never is a promise you can't keep.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could legal look at the support terms after the capability board signs?",
+                  "reply": "Then the board won't sign.",
+                  "failure": "sequential_paper"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "Accreditation holds the line",
+        "setting": "Day 30 review. Anders's report shows part numbers and intervals at 97 percent, and Yasmin Haddad, Supply Chain Assurance Lead, has joined.",
+        "curveball": "A trial gate misses by a point, and a supply chain question nobody briefed lands on the table.",
+        "beats": [
+          {
+            "id": "da-t3-capstone-1",
+            "speaker": "owen",
+            "line": "Part numbers and intervals came in at 97. The gate was 98. I can't sign.",
+            "skill": "bounded_pov",
+            "signal": "decision_criteria",
+            "core": true,
+            "why": "Respect the gate, find the failures and ask for a rerun date. Never ask the accreditor to lower his bar.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "The gate stands. Which defects failed, and if we fix them by day 40, will you rerun the full gate then?",
+                "reply": "Eleven defects, all on superseded manual revisions. Fix them and I'll rerun the gate on day 40.",
+                "evidence": {
+                  "key": "decision_criteria",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Ninety-seven is very close to the gate. Could we call it a pass for now and fix the remainder in production?",
+                "reply": "Close isn't a pass.",
+                "failure": "lower_the_bar"
+              },
+              {
+                "kind": "weak",
+                "text": "Are you sure those part numbers were labelled correctly by the fleets?",
+                "reply": "The fleets labelled them. Don't go there.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "trap",
+                "text": "Why not extend the trial another ninety days and aim higher?",
+                "reply": "Ninety days was never agreed.",
+                "failure": "unbounded_pilot",
+                "flag": "unbounded_pilot"
+              }
+            ]
+          },
+          {
+            "id": "da-t3-capstone-2",
+            "speaker": "amara",
+            "line": "Tuning on our manuals means a foreign supplier's model learning controlled technical data. Nobody briefed supply chain assurance.",
+            "skill": "paper_process",
+            "signal": "paper_process",
+            "core": true,
+            "why": "Own the miss, say where tuning runs, and ask what her review needs. A late gatekeeper is still a gatekeeper.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "You should have heard it first. Tuning runs in your enclave, on data you approve. What does your review need from us?",
+                "reply": "The data list, who touches it, and where the tuned weights live. Then I can clear it before board day.",
+                "evidence": {
+                  "key": "paper_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "We've run this exact kind of tuning for other defence customers without any supply chain issue. Is a full review really needed?",
+                "reply": "It is. Other customers aren't our fleets.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "weak",
+                "text": "Let's finish the gate rerun first and bring supply chain in once that's passed.",
+                "reply": "Then nothing trains until I clear it.",
+                "failure": "sequential_paper"
+              },
+              {
+                "kind": "trap",
+                "text": "The data never leaves your enclave, so supply chain assurance doesn't really apply here.",
+                "reply": "It applies to every supplier on that network.",
+                "failure": "dodge_governance"
+              }
+            ]
+          },
+          {
+            "id": "da-t3-capstone-3",
+            "speaker": "nadia",
+            "line": "Does this push us past board day?",
+            "skill": "decision_process",
+            "signal": "decision_process",
+            "core": true,
+            "why": "Rebuild the date from the two fixes and confirm it with the owners. A slip you plan is not a slip.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Not if both land by day 40: Anders reruns the gate, Yasmin clears it, we keep day 45. Shall I confirm with both?",
+                "reply": "Confirm it. Gate on day 40, Yasmin's clearance, board on day 45.",
+                "evidence": {
+                  "key": "decision_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Hopefully not. Let's see how the rerun goes first and take it from there.",
+                "reply": "Hope isn't a date.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "weak",
+                "text": "What do you think we should do from here, given the slip on part numbers?",
+                "reply": "I was asking you.",
+                "failure": "hand_over_control"
+              },
+              {
+                "kind": "trap",
+                "text": "Can we ask the board to approve now, subject to the rerun?",
+                "reply": "The board doesn't approve subject to anything.",
+                "failure": "premature_close"
+              }
+            ]
+          },
+          {
+            "id": "da-t3-capstone-4",
+            "speaker": "tara",
+            "line": "Does the slip change my forecast?",
+            "skill": "usage_forecast",
+            "why": "Change only what moved and put it in writing today. A forecast that holds through a slip builds trust.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Only the start date. Same forty percent, same rate, the first month moves by ten days. Do you need it in writing today?",
+                "reply": "Yes, today. Same volume and rate, start date moved."
+              },
+              {
+                "kind": "weak",
+                "text": "There are a few moving parts. Can I come back to you next week?",
+                "reply": "Next week is after the board.",
+                "failure": "bury_the_answer"
+              },
+              {
+                "kind": "weak",
+                "text": "Would a discount on the first month make up for the ten-day delay?",
+                "reply": "I didn't ask for one.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "trap",
+                "text": "Should we lock in a bigger commitment now, to make up for lost time?",
+                "reply": "No new forecast, no new commitment.",
+                "failure": "commit_without_forecast",
+                "flag": "commit_without_forecast"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 4,
+      "stage": "Close the multi-year platform",
+      "problem": "The trial passed. Now the investment committee must commit for three years, finance must audit the case, and the audit and risk committee needs an exit plan it can test.",
+      "concept": {
+        "title": "Executives buy the answer, then the way out.",
+        "body": "Lead every executive meeting with the ask in one sentence. Build the money case from the group's own numbers, plan adoption with a named owner, and settle the hardest clause, rights to the tuned model, before the committee asks.",
+        "weak": "Let me take you through the background, the trial design and how the gates were set.",
+        "strong": "Three years, the transport fleet first, ten-minute drafts and a version only Defence can change. Here's the way out."
+      },
+      "cast": [
+        {
+          "id": "kate",
+          "name": "Valeria Mendoza",
+          "role": "Deputy Secretary, Sustainment"
+        },
+        {
+          "id": "martin",
+          "name": "Hiroshi Fujimoto",
+          "role": "Chief Finance Officer"
+        },
+        {
+          "id": "zoe",
+          "name": "Elena Marino",
+          "role": "Deputy Chief Counsel"
+        },
+        {
+          "id": "tara",
+          "name": "Jisoo Park",
+          "role": "Director, ICT Finance"
+        },
+        {
+          "id": "nadia",
+          "name": "Meera Kapoor",
+          "role": "Director, Sustainment Digital"
+        },
+        {
+          "id": "fiona",
+          "name": "Katrin Bauer",
+          "role": "Chief Risk Officer"
+        },
+        {
+          "id": "liam",
+          "name": "Tane Kahu",
+          "role": "Head of Maritime Sustainment"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Answer first to the deputy secretary",
+          "glyph": "message-square-text",
+          "setting": "Valeria Mendoza, Deputy Secretary, Sustainment, gives you ten minutes between briefings for the minister.",
+          "beats": [
+            {
+              "id": "da-t4-d1-1",
+              "speaker": "kate",
+              "line": "I've read the trial summary. Ten minutes. What are you asking for?",
+              "skill": "answer_first",
+              "goal": "Answer first",
+              "why": "Give the ask in one breath: term, scope, outcome, control. Background is for questions.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Three years, the transport fleet first. Drafts in ten minutes, nothing outside the manual, and a version only Defence can change.",
+                  "reply": "That's clear. Transport first. Why that order?"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let me start with some background on the trial, and how Anders's three gates were set and passed.",
+                  "reply": "I said ten minutes.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Before I start, what would you most like to hear about first in the time we have?",
+                  "reply": "You asked for the meeting.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our model family spans small to frontier size, with long context, vision, tuning on your own data and fully air-gapped deployment options.",
+                  "reply": "I didn't ask for a catalogue.",
+                  "failure": "feature_dump",
+                  "flag": "buries_financial_thesis"
+                }
+              ]
+            },
+            {
+              "id": "da-t4-d1-2",
+              "speaker": "kate",
+              "line": "Why the transport fleet first?",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the executive pain",
+              "whisper": "Connect the order to what the minister's office asks her about. Then let her confirm.",
+              "why": "Tie the order to the pain she already hears about, then check it. Her pain, her words.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Because that's where most of the open defects sit. Is that the availability gap the minister's office raises with you?",
+                  "reply": "It is. Every week, and twice at Senate Estimates.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Because it delivers the most value fastest across the whole group.",
+                  "reply": "Most value is a slogan.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Isn't transport where most of your availability complaints are coming from?",
+                  "reply": "That's not your call to make.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Because if it isn't fixed soon, the group could lose the minister's confidence.",
+                  "reply": "Give me a number, not a fear.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "da-t4-d1-3",
+              "speaker": "kate",
+              "line": "Every week, yes. The office says it's hurting us.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Pin the executive number",
+              "why": "Ask which figure the office uses and where it is reported. A tabled number anchors the whole case.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What figure does the office use, and does it show up anywhere in your own reporting?",
+                  "reply": "Eleven days to close against our three-day standard. It's in the quarterly availability report the minister sees.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We can work out the exact figure together later on.",
+                  "reply": "I'm asking now.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll clear every open defect in the first year, easily.",
+                  "reply": "Easily? Nothing about this has been easy.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Most fleets close defects in a week or so, from what we see. Does that sound about right to you?",
+                  "reply": "I don't run most fleets.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "da-t4-d1-4",
+              "speaker": "kate",
+              "line": "Three years is an investment committee decision, not Rafael's.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the multi-year signer",
+              "whisper": "Three years changes the signer. Ask who sponsors and who signs.",
+              "why": "Ask who sponsors it at the committee and who signs the multi-year part. A new term means a new signer.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who takes it to the investment committee, and does the CFO sign the multi-year part?",
+                  "reply": "I sponsor it. Hiroshi signs anything over three years or three million.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "So you can approve the three years yourself, then?",
+                  "reply": "Not alone.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll keep working through Rafael, then, as before.",
+                  "reply": "Rafael can't commit three years.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we sign one year now and renew it quietly each year, without going to the committee?",
+                  "reply": "Nothing renews quietly in Defence.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "da-t4-d1-5",
+              "speaker": "kate",
+              "line": "Hiroshi will want his own look.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the CFO's condition",
+              "why": "Ask what the CFO needs and by which date. His condition becomes your next deliverable.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What will Hiroshi need to see before he signs, and by which committee date?",
+                  "reply": "A case he can audit from our own numbers. March investment committee, papers by the first.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Of course. Whenever he's ready to look at it.",
+                  "reply": "He's never ready unprompted.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "There are several financial models we could show him. Which one would he like?",
+                  "reply": "The one built from our numbers.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "If it slips past March, could we lose the current pricing?",
+                  "reply": "That's your problem, not Hiroshi's.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Build the CFO business case",
+          "glyph": "calculator",
+          "setting": "Hiroshi Fujimoto, Chief Finance Officer, has the trial data and Jisoo's forecast open.",
+          "beats": [
+            {
+              "id": "da-t4-d2-1",
+              "speaker": "martin",
+              "line": "Walk me through the money.",
+              "skill": "business_case",
+              "goal": "Lead with the financial thesis",
+              "why": "Open with cost and capacity in one sentence. The CFO wants the thesis before the method.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "About one point two million a year, licence and support, freeing around eighty thousand engineer hours for open defects.",
+                  "reply": "One point two million against eighty thousand hours. Now show me the part I can audit."
+                },
+                {
+                  "kind": "weak",
+                  "text": "First let me explain how the trial was designed and how the gates worked.",
+                  "reply": "I asked about money.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "It drives efficiency, accuracy and innovation right across sustainment.",
+                  "reply": "Those aren't numbers.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Engineers loved it. Ninety percent of the trial group used it every week.",
+                  "reply": "Usage isn't a return.",
+                  "failure": "vanity_metric",
+                  "flag": "buries_financial_thesis"
+                }
+              ]
+            },
+            {
+              "id": "da-t4-d2-2",
+              "speaker": "martin",
+              "line": "Which part of those hours would finance actually count?",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the auditable share",
+              "why": "Ask which share his rules count. A smaller number he signs beats a bigger one he rejects.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which share of the hours would your team count, under your own rules on non-cashable savings?",
+                  "reply": "None of it is cashable. Finance would count half the hours, about forty thousand.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "All of them, realistically. Faster drafts free every engineer.",
+                  "reply": "Nothing frees every engineer.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Groups like yours usually bank about half of the time saved.",
+                  "reply": "Usually isn't audit.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Wouldn't it be fair to count all eighty thousand hours as the upside in the business case you take forward?",
+                  "reply": "Not if I'm signing it.",
+                  "failure": "leading_question"
+                }
+              ]
+            },
+            {
+              "id": "da-t4-d2-3",
+              "speaker": "martin",
+              "line": "Hours aren't dollars in a budget paper, though.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the return",
+              "whisper": "Get his loaded hourly cost. Then the return is his figure, not yours.",
+              "why": "Ask for his loaded rate and do the maths with his numbers. His rate, his return.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What does an engineer hour cost you fully loaded, so we turn those hours into a figure you'd sign?",
+                  "reply": "About ninety-five dollars loaded. So roughly three point eight million a year of capacity, against one point two million in cost.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's not get too precise yet. The direction is clearly positive.",
+                  "reply": "Precision is my job.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Are dollars really the point here? Fleet availability alone justifies the spend, doesn't it, on its own?",
+                  "reply": "Everything is the point to me.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "So that's an eight-million return on a one-point-two-million spend, then?",
+                  "reply": "Hours aren't returns. Try again.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "da-t4-d2-4",
+              "speaker": "martin",
+              "line": "If the numbers hold, I'll take it to the investment committee.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the approval path",
+              "why": "Ask what happens at the committee and after it. The step after approval is where suppliers get surprised.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What happens at the investment committee, and what comes after it before a contract is signed?",
+                  "reply": "The committee approves the spend. Then audit and risk sees any system on that network with a foreign supplier.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Great. Could we send the variation out for signature straight after the committee approves it, the same day?",
+                  "reply": "Not straight after. There's more.",
+                  "failure": "premature_close"
+                },
+                {
+                  "kind": "weak",
+                  "text": "What would you suggest as the right next step from here, given all that?",
+                  "reply": "That's your job.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our price only holds until month-end, so could the committee meet sooner?",
+                  "reply": "The committee doesn't move for suppliers.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "da-t4-d2-5",
+              "speaker": "martin",
+              "line": "Audit and risk is the one that surprises suppliers.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the committee step",
+              "whisper": "Ask when it meets and what it needs that legal doesn't already hold.",
+              "why": "Get the meeting date and what it needs beyond what legal already holds. Then the contract date writes itself.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "When does audit and risk meet, and what does it need from us that Linh's file doesn't already hold?",
+                  "reply": "May. It needs the tested exit plan and Katrin's sign-off. Committee in March, audit and risk in May, variation in June.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll prepare whatever audit and risk needs when we get to that stage of the process.",
+                  "reply": "You'll get there too late.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll leave audit and risk to Linh and keep my own focus on you and the committee.",
+                  "reply": "Then you'll be surprised too.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we wait for the new financial year and start the whole thing then, with fresh budget right behind it?",
+                  "reply": "Then the fleets lose a year.",
+                  "failure": "deferral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Adoption and the paper path",
+          "glyph": "route",
+          "setting": "Valeria wants engineers using it in week one. Elena Marino, Deputy Chief Counsel, owns the variation.",
+          "beats": [
+            {
+              "id": "da-t4-d3-1",
+              "speaker": "kate",
+              "line": "The last tool we bought, engineers ignored for six months.",
+              "skill": "adoption_plan",
+              "goal": "Plan adoption",
+              "why": "Name a small first group, where the tool lives and who leads. Adoption is a plan with an owner.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Start with the forty engineers on the oldest transport defects, drafts inside their maintenance system, a weekly review. Who leads it?",
+                  "reply": "The transport fleet's chief engineer. She wants it, so she'll lead it."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Once engineers see the drafts, adoption usually takes care of itself.",
+                  "reply": "It didn't last time.",
+                  "failure": "skip_adoption"
+                },
+                {
+                  "kind": "weak",
+                  "text": "It's an intuitive tool, and engineers usually pick it up within days.",
+                  "reply": "Usually isn't a plan.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could your change team run the rollout while we focus on the model?",
+                  "reply": "Our change team is booked for a year.",
+                  "failure": "hand_over_control",
+                  "flag": "ignores_change_management"
+                }
+              ]
+            },
+            {
+              "id": "da-t4-d3-2",
+              "speaker": "nadia",
+              "line": "I'll keep pushing, but I'm stretched across six projects.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Widen the champion",
+              "whisper": "Meera can't carry rollout alone. Ask who in the fleet could.",
+              "why": "Ask who in the business could own rollout day to day. A stretched champion needs a second one.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who in the fleet could own rollout day to day, so you can stay on the platform?",
+                  "reply": "The same chief engineer. Nobody in the fleet has more to win than her.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "That's fine, I'll keep working directly with you on everything.",
+                  "reply": "That's how I become the bottleneck.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "weak",
+                  "text": "No worries at all, we'll make it work somehow.",
+                  "reply": "That's not a plan.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "You're our champion, so the rollout is really yours to carry from here, isn't it, Meera?",
+                  "reply": "Not alone, it isn't.",
+                  "failure": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "da-t4-d3-3",
+              "speaker": "kate",
+              "line": "She'll do it if I ask her, not a supplier.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Commit the sponsor",
+              "why": "Ask the sponsor to make the ask this week and tie it to a target. A target in an agreement makes adoption real.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would you ask her this week, and put her days-to-close target in her performance agreement?",
+                  "reply": "I'll ask her Thursday, and the target goes in her performance agreement.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sounds good. Let me know how it goes when you talk to her.",
+                  "reply": "You should be asking for more.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Once she sees the drafts, she'll champion it for sure.",
+                  "reply": "Don't promise her for me.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should I just reach out to her directly this week, and save you the time of having to ask her?",
+                  "reply": "Not if you want me on side.",
+                  "failure": "go_around"
+                }
+              ]
+            },
+            {
+              "id": "da-t4-d3-4",
+              "speaker": "zoe",
+              "line": "Three years with a foreign supplier on that network means a contract audit and risk can read.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the contract terms",
+              "whisper": "Ask which clause they read first. Settle that one before committee day.",
+              "why": "Ask which terms they read first. The order tells you which clause to settle before the meeting.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which terms will they read first: the exit plan, rights to the model tuned on your manuals, or support access?",
+                  "reply": "All three, exit first. They'll want to know we keep the tuned model if we leave.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our standard terms already serve large defence customers. Will those do?",
+                  "reply": "Large customers negotiate. So will we.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's settle the price first, and then legal can review the terms.",
+                  "reply": "Then the terms will cost you a quarter.",
+                  "failure": "sequential_paper"
+                },
+                {
+                  "kind": "trap",
+                  "text": "You'll own everything outright, forever, with no conditions at all. Legal won't have a single thing to worry about.",
+                  "reply": "Everything has conditions. Show me.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "da-t4-d3-5",
+              "speaker": "zoe",
+              "line": "Who owns the model tuned on our technical data is where this gets hard.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the hardest clause",
+              "why": "Settle the hardest clause first with a concrete position and a redline date. Hard clauses only get harder near the committee.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Settle it first: the tuned model stays on your network, licensed in perpetuity for the pinned version. Redline by the fifteenth?",
+                  "reply": "On our network, perpetual for the pinned version. We'll redline by the fifteenth, in time for the committee papers.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We can work out the ownership details later, once the price is agreed.",
+                  "reply": "Later is committee day.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "What would you like the ownership clause to say, in your own words?",
+                  "reply": "You're the one selling.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we leave model ownership out of the contract, since it rarely comes up?",
+                  "reply": "It always comes up. The committee asks first.",
+                  "failure": "dodge_governance"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The investment committee",
+        "setting": "Investment committee. Tane Kahu, Head of Maritime Sustainment, sits in, and procurement has sent a discount request.",
+        "curveball": "A fleet the deal never touched asks why it goes second, and procurement wants twelve percent off.",
+        "beats": [
+          {
+            "id": "da-t4-capstone-1",
+            "speaker": "martin",
+            "line": "Give the committee the answer in one breath.",
+            "skill": "answer_first",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "One sentence: term, scope, cost against capacity, sponsor and signer. The committee decides on that sentence.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Three years, transport first, one point two million a year against three point eight million in capacity. Valeria sponsors, you sign.",
+                "reply": "That's the paper. Valeria sponsors, I sign the three years.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "To give the committee some context, let me first cover the trial design and the gate results.",
+                "reply": "One breath. That wasn't it.",
+                "failure": "bury_the_answer"
+              },
+              {
+                "kind": "weak",
+                "text": "It's a transformational platform for the group's whole AI future. Shouldn't that be the headline?",
+                "reply": "Transformational isn't a number.",
+                "failure": "generic_value"
+              },
+              {
+                "kind": "trap",
+                "text": "Our models run anywhere, from public cloud to fully air-gapped sites, and tune on your own data with full control of every single version.",
+                "reply": "That's a brochure, not an answer.",
+                "failure": "feature_dump",
+                "flag": "buries_financial_thesis"
+              }
+            ]
+          },
+          {
+            "id": "da-t4-capstone-2",
+            "speaker": "liam",
+            "line": "Why do maritime defects go second? Ours have waited longer.",
+            "skill": "adoption_plan",
+            "signal": "champion",
+            "core": true,
+            "why": "Explain the order by the gates, then offer him the same gates and a date. A new sponsor needs a seat, not a defence.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Because transport proved the gates first. Would your team want the same gates, with a date for your first draft?",
+                "reply": "Same gates, and a date. Put us in the second wave and I'll back it at the committee.",
+                "evidence": {
+                  "key": "champion",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Transport was simply the better trial. That's how it worked out.",
+                "reply": "That's not an answer to me.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "weak",
+                "text": "We can roll out to maritime at the same time, if you'd like.",
+                "reply": "And break the gates? No.",
+                "failure": "over_promise"
+              },
+              {
+                "kind": "trap",
+                "text": "Could your engineers just start using it now, without a formal rollout?",
+                "reply": "Without a plan? Never.",
+                "failure": "skip_adoption",
+                "flag": "ignores_change_management"
+              }
+            ]
+          },
+          {
+            "id": "da-t4-capstone-3",
+            "speaker": "fiona",
+            "line": "Procurement wants twelve percent off. Risk wants to know that doesn't cost us support.",
+            "skill": "cost_to_serve",
+            "signal": "metrics",
+            "core": true,
+            "why": "Trade the discount for term, and protect support and exit. Never give value away to get a signature.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Then trade it: twelve percent for the three-year term, with support and exit terms unchanged. Does that keep your numbers whole?",
+                "reply": "Support and exit unchanged, zero forced re-accreditations still the target. That keeps my numbers whole.",
+                "evidence": {
+                  "key": "metrics",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "We could probably find twelve percent somewhere without much trouble.",
+                "reply": "Then your price was padded.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "weak",
+                "text": "Twelve percent is unreasonable for a contract like this, isn't it?",
+                "reply": "It's procurement's job to ask.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "trap",
+                "text": "Should we just accept the twelve percent so the contract is signed today?",
+                "reply": "Give away value and I'll wonder what else goes.",
+                "failure": "discount_before_value"
+              }
+            ]
+          },
+          {
+            "id": "da-t4-capstone-4",
+            "speaker": "kate",
+            "line": "Last question. What does week one look like?",
+            "skill": "adoption_plan",
+            "why": "Describe week one in names and routines. A concrete first week is the last proof of adoption.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Forty engineers in their maintenance system, a weekly review led by the chief engineer, Anders checking the version monthly. Right?",
+                "reply": "That's week one. Put it in the paper."
+              },
+              {
+                "kind": "weak",
+                "text": "Week one is mostly setup and access, and adoption should follow naturally from there.",
+                "reply": "Naturally didn't work last time.",
+                "failure": "skip_adoption"
+              },
+              {
+                "kind": "weak",
+                "text": "We'll decide what week one looks like together, once the contract is signed and filed.",
+                "reply": "Then I'm not signing.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "Should your team plan week one, so ours can stay focused on the model itself?",
+                "reply": "That's how the last tool died.",
+                "failure": "hand_over_control",
+                "flag": "ignores_change_management"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

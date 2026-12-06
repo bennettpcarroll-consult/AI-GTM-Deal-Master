@@ -1,0 +1,57 @@
+{
+  "id": "defence",
+  "display_name": "Defence",
+  "short_name": "Defence",
+  "glyph": "shield",
+  "regulatory_and_risk_profile": [
+    "Systems on classified or air-gapped networks need ICT security accreditation",
+    "Every model version change re-opens accreditation",
+    "Supply chain assurance on every supplier, foreign-owned suppliers included",
+    "Controlled technical data stays on the network it was classified for"
+  ],
+  "paper_process_blockers": [
+    "New suppliers usually arrive as a variation to an existing integrator contract",
+    "Supply chain assurance must clear the supplier before data is touched",
+    "Legal needs incident notice and a tested exit plan in the contract"
+  ],
+  "dominant_friction": "Every model change means a new accreditation and a new media transfer, so a model nobody can pin never leaves the enclave trial.",
+  "value_frame": "Lead with control the department can accredit: weights on its own air-gapped network, a pinned version, and delivery through the integrator it already trusts.",
+  "buying_committee": [
+    {
+      "role": "Director, Sustainment Digital",
+      "kpis": [
+        "Systems in production",
+        "Time to accreditation"
+      ],
+      "primary_fear": "A trial that never clears accreditation."
+    },
+    {
+      "role": "Head of ICT Accreditation",
+      "kpis": [
+        "Accreditations completed",
+        "Re-accreditations per year"
+      ],
+      "primary_fear": "A supplier changes the model and the accreditation no longer holds."
+    },
+    {
+      "role": "Chief Information Officer",
+      "kpis": [
+        "Systems run on the network",
+        "Cost per service"
+      ],
+      "primary_fear": "Another stack the team has to run on an air-gapped network."
+    },
+    {
+      "role": "Chief Counsel, Commercial",
+      "kpis": [
+        "Supplier checks complete",
+        "Variation cycle time"
+      ],
+      "primary_fear": "A supply chain incident the department hears about late."
+    }
+  ],
+  "veto_holder": {
+    "role": "Head of ICT Accreditation",
+    "reason": "No model touches the air-gapped network until accreditation holds, and a model change re-opens it."
+  }
+}

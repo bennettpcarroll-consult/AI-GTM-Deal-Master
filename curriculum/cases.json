@@ -150,11 +150,11 @@
       "cluster": "foundation_models",
       "region": "ANZ",
       "label": "Defence",
-      "title": "Defence",
-      "subtitle": "Models that run air-gapped",
-      "status": "next",
-      "modelled_on": "An archetype built from Mistral's public defence wins. No real department or official.",
-      "situation": "The work cannot touch the internet, every model change goes through accreditation, and the buyer already trusts a few primes and integrators.",
+      "title": "Defence sustainment group",
+      "subtitle": "Defect reports on an air-gapped network",
+      "status": "live",
+      "modelled_on": "An archetype built from Defence's public strategy and Mistral's public defence wins. The group, its people, internal numbers and dialogue are simulated.",
+      "situation": "Engineers draft defect reports by hand from manuals on an air-gapped network. The integrator offers to tune open weights, but every model change re-opens accreditation, so the trial never ends.",
       "play": "Sell weights that run air-gapped, tuned on the customer's own knowledge, delivered through a partner the department already accredits.",
       "moves": [
         "Start with one air-gapped workload and its accreditation path",
@@ -163,6 +163,15 @@
         "Land a framework so the next team buys without a new tender"
       ],
       "facts": [
+        {
+          "text": "AI is one of six capability priorities in Defence's 2026 innovation, science and technology strategy.",
+          "date": "2026-08-04",
+          "source": {
+            "name": "Minister for Defence Industry",
+            "url": "https://www.minister.defence.gov.au/media-releases/2026-08-04/launch-2026-defence-innovation-science-technology-strategy"
+          },
+          "checked": "2026-12-06"
+        },
         {
           "text": "France's armed forces ministry awarded Mistral a framework agreement.",
           "date": "2026-01-08",
@@ -189,10 +198,20 @@
             "url": "https://itbrief.com.au/story/cloudera-mistral-partner-on-sovereign-enterprise-ai"
           },
           "checked": "2026-12-05"
+        },
+        {
+          "text": "Airbus partnered with Mistral, including defence uses on highly secure on-premise deployments.",
+          "date": "2026-05-28",
+          "source": {
+            "name": "Airbus",
+            "url": "https://www.airbus.com/en/newsroom/press-releases/2026-05-airbus-partners-with-mistral-ai-to-strengthen-the-use-of-artificial-intelligence-in-sovereign"
+          },
+          "checked": "2026-12-06"
         }
       ],
       "track": "Public Sector",
-      "tag": "Defence case"
+      "tag": "Defence case",
+      "vertical": "defence"
     }
   ]
 }

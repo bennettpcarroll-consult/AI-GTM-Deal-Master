@@ -1,0 +1,164 @@
+{
+  "id": "foundation_models__defence",
+  "cluster_id": "foundation_models",
+  "vertical_id": "defence",
+  "situation": "A defence sustainment group wants a model on its own air-gapped network to draft defect reports from maintenance manuals that an engineer signs.",
+  "workload": "drafted defect reports from maintenance manuals for a defence sustainment group",
+  "consumption_profile": {
+    "unit": "defect reports",
+    "current_volume": "9,000 defect reports a month",
+    "growth": "about 8 percent a year",
+    "seasonality": "it spikes when a fleet goes into heavy maintenance",
+    "reveals": {
+      "forecast": {
+        "speaker": "Director, Sustainment Digital",
+        "partial": "Defect volume keeps climbing, but I would need the exact numbers from the fleets.",
+        "verbatim": "We draft 9,000 defect reports a month, growing about 8 percent a year, and it spikes in heavy maintenance."
+      },
+      "ramp": {
+        "speaker": "Director, ICT Finance",
+        "partial": "We will not commit every fleet before we see real usage.",
+        "verbatim": "We can commit to 40 percent of that volume in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "private_models"
+    ],
+    "pricing": "licence",
+    "deploy": "on_prem",
+    "anchors": [
+      "french-armed-forces-mistral"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Director, Sustainment Digital",
+        "kpis": [
+          "Systems in production",
+          "Time to accreditation"
+        ],
+        "primary_fear": "Defect reports stay a trial for another year."
+      },
+      {
+        "role": "Head of ICT Accreditation",
+        "kpis": [
+          "Accreditations completed",
+          "Re-accreditations per year"
+        ],
+        "primary_fear": "A supplier changes the model and the accreditation no longer holds."
+      },
+      {
+        "role": "Chief Information Officer",
+        "kpis": [
+          "Systems run on the network",
+          "Cost per service"
+        ],
+        "primary_fear": "Another stack the team has to run on an air-gapped network."
+      },
+      {
+        "role": "Chief Counsel, Commercial",
+        "kpis": [
+          "Supplier checks complete",
+          "Variation cycle time"
+        ],
+        "primary_fear": "A supply chain incident the department hears about late."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of ICT Accreditation",
+      "reason": "No model touches the air-gapped network until accreditation holds, and a model change re-opens it."
+    },
+    "signature_objections": [
+      "If a drafted step isn't in the manual, who answers to the engineering authority?",
+      "Your next release will retire the version we accredited. Who pays to re-accredit?",
+      "The integrator will tune open weights inside our support contract. Why pay for yours?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Director, Sustainment Digital",
+        "setup": "Engineers spend hours finding the right manual page before they can write a defect up.",
+        "partial": "Speed is the headline. But a fast draft with one invented step is worse than a slow one.",
+        "verbatim": "A drafted report inside ten minutes, with nothing outside the manual on five hundred past defects."
+      },
+      "economic_buyer": {
+        "speaker": "Director, Sustainment Digital",
+        "setup": "Licences come out of my digital budget, the enclave out of ICT.",
+        "partial": "I sign up to a cap. Anything above it goes to the CIO.",
+        "verbatim": "Up to six hundred thousand, I sign. Above that, the CIO signs, with the accreditation plan attached."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Information Officer",
+        "setup": "We score every model on our own manuals: accuracy, control of the version, then cost.",
+        "partial": "Accuracy on our manuals is pass or fail. Version control and cost we weigh after that.",
+        "verbatim": "Any step outside the manual on five hundred past defects rules a model out, and so does a version we can't freeze."
+      },
+      "decision_process": {
+        "speaker": "Head of ICT Accreditation",
+        "setup": "If the tests hold, accreditation comes next, and it is not quick.",
+        "partial": "I accredit the model, the prompts and the data together. Then the change board and the capability board.",
+        "verbatim": "Accreditation, then the change board, then the capability board, then the integrator variation. Fourteen weeks if the papers are ready."
+      },
+      "paper_process": {
+        "speaker": "Chief Counsel, Commercial",
+        "setup": "Legal reviews every supplier before anything lands on that network.",
+        "partial": "Legal can start early. We need incident notice and an exit plan in writing.",
+        "verbatim": "Notice within twenty-four hours of any incident and a tested exit plan. Start them with the trial."
+      },
+      "identify_pain": {
+        "speaker": "Director, Sustainment Digital",
+        "setup": "Engineers spend most of a defect hunting through manuals instead of fixing it.",
+        "partial": "Hours we can count. What hurts more is fleet availability.",
+        "verbatim": "Two thousand four hundred defects open, eleven days to close against a three-day standard."
+      },
+      "champion": {
+        "speaker": "Director, Sustainment Digital",
+        "setup": "The capability board will have to approve this, and it is cautious.",
+        "partial": "I will push it. I need the accreditation plan signed before I take it to the CIO.",
+        "verbatim": "I'll present it to the CIO myself, with the accreditation plan signed, and put my name on it."
+      },
+      "competition": {
+        "speaker": "Chief Information Officer",
+        "setup": "The integrator offers an assistant on open weights, and we could host weights ourselves.",
+        "partial": "The integrator's assistant isn't tuned on our manuals. Open weights are real, but we can't tune or support them.",
+        "verbatim": "The integrator would tune open weights inside our support contract. Beat that on support and control, or we take it."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What would a good drafted defect report need to show before an engineer trusts it?",
+        "pin": "What turnaround and what accuracy, on how many past defects?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for a model on your own network, and up to what amount?",
+        "pin": "Above your cap, who signs, and what do they need attached?"
+      },
+      "decision_criteria": {
+        "open": "How will you score models on your own manuals: accuracy, version control and cost?",
+        "pin": "What would rule a model out, whatever it costs?"
+      },
+      "decision_process": {
+        "open": "After the tests, what happens on day one of accreditation?",
+        "pin": "What are the steps after accreditation, and how long does each take?"
+      },
+      "paper_process": {
+        "open": "Can legal start on the supplier terms alongside the trial?",
+        "pin": "What must the contract say about incidents and exit?"
+      },
+      "identify_pain": {
+        "open": "What does hunting through manuals cost your engineers on each defect?",
+        "pin": "What happens to fleet availability if nothing changes this year?"
+      },
+      "champion": {
+        "open": "How would you take this to the capability board without me in the room?",
+        "pin": "Would you present it to the CIO yourself, with the accreditation plan signed?"
+      },
+      "competition": {
+        "open": "What happens if the integrator tunes open weights, or you host them yourselves?",
+        "pin": "What are you comparing us against on cost: the integrator's offer, or open weights?"
+      }
+    }
+  }
+}
