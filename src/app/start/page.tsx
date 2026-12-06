@@ -7,7 +7,7 @@ import { CompanyLogo } from '@/components/company-logo';
 import { Glyph } from '@/components/glyph';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
-import { casesFor, upcomingTracks } from '@/lib/cases';
+import { caseTracks, casesFor } from '@/lib/cases';
 import { loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
 import { dealAccount, loadCurriculum, sharedDealName } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
@@ -52,7 +52,7 @@ export default function StartPage() {
   // "Tailored" means a bespoke case built for this company in this industry (the CBA case), never a reworded shared deal
   // (Benney, 2026-12-06: Insurance is not tailored).
   const tailored = (id: VerticalId) => casesFor(seatId, id).length > 0;
-  const upcoming = upcomingTracks(seatId);
+  const tracks = caseTracks(seatId);
   // One tap on steps 1 and 2: the pick shows its tick for a beat, then the next step slides in. No Continue button.
   const pickCluster = (id: ClusterId) => {
     if (id !== clusterId) setSeatId(null);
@@ -171,7 +171,7 @@ export default function StartPage() {
               })}
             </div>
           ) : (
-            <div className="choice-board mt-6" role="group" aria-label="Industries" data-count={seatVerticals(seat).length + upcoming.length}>
+            <div className="choice-board mt-6" role="group" aria-label="Industries" data-count={seatVerticals(seat).length + tracks.length}>
               {seatVerticals(seat).map((id) => {
                 const item = curriculum.verticals[id];
                 const pressed = verticalId === id;
@@ -207,22 +207,46 @@ export default function StartPage() {
                   </button>
                 );
               })}
-              {/* Tracks built for this company that open next (Mistral: Public Sector): shown right after its live case, tagged, not yet playable. Tailored first, so the bespoke cases lead the board. */}
-              {upcoming.map(({ track, cases }) => (
-                <div key={track} className="choice order-1" data-tailored="true" aria-disabled="true">
-                  <span className="flex w-full items-start justify-between gap-3">
-                    <ChoiceTile>
-                      <Landmark className="h-6 w-6" strokeWidth={1.5} />
-                    </ChoiceTile>
-                    <span className="t-chip whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>
-                  </span>
-                  <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
-                    <span className="t-heading text-ink">{track}</span>
-                    <span className="t-small font-medium text-profit-ink">{cases.map((item) => item.tag).join(', ')}</span>
-                    <span className="t-small">Opens next</span>
-                  </span>
-                </div>
-              ))}
+              {/* A company's case track (Mistral: Public Sector), right after its live case and tagged: each live case is a one-tap
+                  pick that opens its own path; a case still in build says it opens next. Tailored first, so bespoke cases lead. */}
+              {tracks.map(({ track, cases }) => {
+                const inTrack = cases.some((item) => item.vertical === verticalId);
+                return (
+                  <div key={track} className="choice order-1" data-tailored="true" role="group" aria-label={track} data-pressed={inTrack ? 'true' : undefined}>
+                    <span className="flex w-full items-start justify-between gap-3">
+                      <ChoiceTile>
+                        <Landmark className="h-6 w-6" strokeWidth={1.5} />
+                      </ChoiceTile>
+                      <span className="t-chip whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>
+                    </span>
+                    <span className="flex w-full min-w-0 flex-1 flex-col gap-2">
+                      <span className="t-heading text-ink">{track}</span>
+                      {cases.map((item) =>
+                        item.status === 'live' && item.vertical ? (
+                          <button
+                            key={item.id}
+                            type="button"
+                            aria-pressed={verticalId === item.vertical}
+                            onClick={() => setVerticalId(item.vertical!)}
+                            className={`flex min-h-tap w-full items-center justify-between gap-2 rounded-panel border bg-paper px-3 py-2 text-left transition hover:border-ink ${verticalId === item.vertical ? 'border-ink' : 'border-hairline'}`}
+                          >
+                            <span className="flex min-w-0 flex-col">
+                              <span className="t-small font-medium text-profit-ink">{item.label}</span>
+                              <span className="t-chip text-slate">{dealAccount(curriculum, item.cluster, item.vertical, item.seat).veto.role} holds the veto</span>
+                            </span>
+                            <Tick pressed={verticalId === item.vertical} />
+                          </button>
+                        ) : (
+                          <span key={item.id} className="flex min-h-tap items-center justify-between gap-2 rounded-panel border border-dashed border-rule-strong px-3 py-2">
+                            <span className="t-small font-medium text-slate">{item.label}</span>
+                            <span className="t-chip text-slate">Opens next</span>
+                          </span>
+                        )
+                      )}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>

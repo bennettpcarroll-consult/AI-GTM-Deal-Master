@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import registry from '../../curriculum/cases.json';
 import { competitionFactSchema } from './competition';
-import { CLUSTER_IDS, VERTICAL_IDS } from './curriculum/schema';
+import { ALL_VERTICAL_IDS, CLUSTER_IDS } from './curriculum/schema';
 
 /**
  * Case files (Benney, 2026-12-05): a company's bespoke deals, shown up front so a reviewer sees in one glance what was
@@ -14,8 +14,11 @@ export const caseSchema = z
     seat: z.string().regex(/^[a-z0-9_]+$/),
     cluster: z.enum(CLUSTER_IDS),
     /** The industry this case belongs to. A case shows only on that company × industry path, never on another. */
-    vertical: z.enum(VERTICAL_IDS).optional(),
-    /** A case for an industry the app does not offer yet (Public Sector): teased as a track to add, never mixed into a path. */
+    vertical: z.enum(ALL_VERTICAL_IDS).optional(),
+    /**
+     * The group a case industry belongs to (Public Sector: Federal, Defence). A track case is never a market industry:
+     * setup and "Add an industry" offer it under its track, and a case still in build is teased there as "Opens next".
+     */
     track: z.string().min(1).optional(),
     region: z.string().min(1),
     label: z.string().min(1).max(16),
@@ -41,8 +44,11 @@ export const casesSchema = z
   .object({ id: z.literal('cases'), note: z.string(), cases: z.array(caseSchema) })
   .strict()
   .superRefine((file, ctx) => {
-    // Every case sits on exactly one path or one named upcoming track, so no view can show it out of scope.
-    for (const item of file.cases) if (Boolean(item.vertical) === Boolean(item.track)) ctx.addIssue({ code: 'custom', message: `${item.id}: give either vertical or track` });
+    // A live case sits on exactly one path; a case still in build sits on a named track, so no view can show it out of scope.
+    for (const item of file.cases) {
+      if (item.status === 'live' && !item.vertical) ctx.addIssue({ code: 'custom', message: `${item.id}: a live case names its industry` });
+      if (item.status === 'next' && (item.vertical || !item.track)) ctx.addIssue({ code: 'custom', message: `${item.id}: a case in build sits on a track, not an industry` });
+    }
   });
 
 let cached: CaseFile[] | null = null;
@@ -56,10 +62,13 @@ export function casesFor(seatId?: string | null, verticalId?: string | null): Ca
   return seatId && verticalId ? loadCases().filter((item) => item.seat === seatId && item.vertical === verticalId) : [];
 }
 
-/** Tracks a company has cases for that no path offers yet, e.g. Mistral's Public Sector (federal, defence). */
-export function upcomingTracks(seatId?: string | null): { track: string; cases: CaseFile[] }[] {
-  const pending = seatId ? loadCases().filter((item) => item.seat === seatId && !item.vertical && item.track) : [];
-  return [...new Set(pending.map((item) => item.track!))].map((track) => ({ track, cases: pending.filter((item) => item.track === track) }));
+/**
+ * A company's case tracks (Mistral: Public Sector, holding Federal and Defence). Each case industry plays under its
+ * track, never as a market industry; a live case opens its own path and a case still in build is teased as next.
+ */
+export function caseTracks(seatId?: string | null): { track: string; cases: CaseFile[] }[] {
+  const tracked = seatId ? loadCases().filter((item) => item.seat === seatId && item.track) : [];
+  return [...new Set(tracked.map((item) => item.track!))].map((track) => ({ track, cases: tracked.filter((item) => item.track === track) }));
 }
 
 /** Rules facts are re-checked by: a stale or future source fails the curriculum check, like a competition fact. */

@@ -248,7 +248,7 @@ export default function PathPage() {
             <section className="overflow-hidden rounded-card border border-hairline bg-paper divide-y divide-hairline shadow-sm" aria-label="Account overview">
               <div className="px-4 py-3">
                 <p className="t-label text-slate">Account</p>
-                <p className="mt-1 t-small font-medium text-ink">{account.name ? `${account.name} · ${vertical.short_name}` : vertical.display_name}</p>
+                <p className="mt-1 t-small font-medium text-ink">{account.name ? (account.name.toLowerCase().includes(vertical.short_name.toLowerCase()) ? account.name : `${account.name} · ${vertical.short_name}`) : vertical.display_name}</p>
                 {account.summary && <p className="mt-1 t-chip text-slate">{account.summary}</p>}
                 {account.disclosure && <p className="mt-1 t-chip italic text-slate">{account.disclosure}</p>}
                 {account.value && (

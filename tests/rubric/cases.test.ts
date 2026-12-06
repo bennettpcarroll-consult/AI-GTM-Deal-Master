@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { casesFor, loadCases, staleCaseFacts, upcomingTracks } from '../../src/lib/cases';
+import { caseTracks, casesFor, loadCases, staleCaseFacts } from '../../src/lib/cases';
 import { loadCompetition, seatById } from '../../src/lib/competition';
 import { arcFor, loadCurriculum } from '../../src/lib/curriculum/load';
+import { CASE_VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { loadFieldSignals } from '../../src/lib/field-signals';
 
 const curriculum = loadCurriculum();
@@ -21,12 +22,19 @@ describe('case files: bespoke deals up front, every claim cited (Benney, 2026-12
     }
   });
 
-  it('shows a path only its own company × industry cases, and other tracks only as a track to add (Benney, 2026-12-06)', () => {
+  it('shows a path only its own company × industry cases, and case industries only under their track (Benney, 2026-12-06)', () => {
     expect(casesFor('mistral', 'banking_fsi').map((item) => item.id)).toEqual(['cba']);
+    expect(casesFor('mistral', 'government').map((item) => item.id)).toEqual(['federal']);
     expect(casesFor('mistral', 'insurance')).toEqual([]);
     expect(casesFor('openai', 'banking_fsi')).toEqual([]);
-    expect(upcomingTracks('mistral')).toEqual([{ track: 'Public Sector', cases: cases.filter((item) => item.track === 'Public Sector') }]);
-    for (const item of cases) expect(Boolean(item.vertical) !== Boolean(item.track), `${item.id}: vertical or track, not both`).toBe(true);
+    expect(caseTracks('mistral')).toEqual([{ track: 'Public Sector', cases: cases.filter((item) => item.track === 'Public Sector') }]);
+    for (const item of cases) {
+      // A live case sits on one industry; a case still in build sits only on its track.
+      if (item.status === 'live') expect(item.vertical, item.id).toBeDefined();
+      else expect(Boolean(item.track) && !item.vertical, item.id).toBe(true);
+      // A case industry is never a market industry: it plays only under its track.
+      if (item.vertical && (CASE_VERTICAL_IDS as readonly string[]).includes(item.vertical)) expect(item.track, item.id).toBeDefined();
+    }
   });
 
   it('pins only real field signals as a scene’s peer proof, and counters only rivals the company meets', () => {

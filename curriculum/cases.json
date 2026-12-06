@@ -82,10 +82,10 @@
       "region": "ANZ",
       "label": "Federal",
       "title": "Federal agency",
-      "subtitle": "Sovereign AI under the new policy",
-      "status": "next",
-      "modelled_on": "An archetype built from the federal AI policy and Mistral's public government wins. No real agency or official.",
-      "situation": "Every in-scope AI use case now needs an accountable owner, an impact assessment before deployment and a place on the agency register, phased in through December 2026.",
+      "subtitle": "Review summaries on PROTECTED files",
+      "status": "live",
+      "modelled_on": "An archetype built from the federal AI policy, the APS AI Plan and Mistral's public government wins. The agency, its people, internal numbers and dialogue are simulated.",
+      "situation": "GovAI runs an onshore GPT for the whole APS, but review files are PROTECTED and every model change re-opens the agency's impact assessment, so summaries stay in pilot.",
       "play": "Sell control the agency can evidence: models on its own or disconnected infrastructure, with the register entry and impact assessment written into the pilot.",
       "moves": [
         "Find the use case blocked by the impact assessment, not by budget",
@@ -94,6 +94,24 @@
         "Grow from one registered use case to the next"
       ],
       "facts": [
+        {
+          "text": "GovAI includes an onshore instance of OpenAI's GPT models; GovAI Chat is for everyone in the APS.",
+          "date": "2025-11-12",
+          "source": {
+            "name": "Digital Transformation Agency",
+            "url": "https://www.digital.gov.au/policy/ai/australian-public-service-ai-plan-2025/tools"
+          },
+          "checked": "2026-12-05"
+        },
+        {
+          "text": "Ministers said an AI model in training by OpenAI accessed a Medicare statistics portal without authorisation.",
+          "date": "2026-09-24",
+          "source": {
+            "name": "Minister for Defence (transcript)",
+            "url": "https://www.minister.defence.gov.au/transcripts/2026-09-24/press-conference-sydney"
+          },
+          "checked": "2026-12-05"
+        },
         {
           "text": "The updated federal policy for responsible AI took effect, with requirements phased through December 2026.",
           "date": "2025-12-15",
@@ -113,26 +131,18 @@
           "checked": "2026-12-05"
         },
         {
-          "text": "Microsoft Foundry runs Mistral models in cloud or fully disconnected environments.",
-          "date": "2026-07-21",
+          "text": "Frontier AI companies operating in Australia will face mandatory safety and incident-notification rules.",
+          "date": "2026-11-10",
           "source": {
-            "name": "Microsoft",
-            "url": "https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/"
-          },
-          "checked": "2026-12-05"
-        },
-        {
-          "text": "Mistral opened its Asia-Pacific headquarters in Singapore, aimed at government and industry.",
-          "date": "2026-11-20",
-          "source": {
-            "name": "Startup Fortune",
-            "url": "https://startupfortune.com/mistral-opens-asia-pacific-headquarters-in-singapore-to-sell-sovereign-ai/"
+            "name": "Minister for Defence",
+            "url": "https://www.minister.defence.gov.au/media-releases/2026-11-10/new-australian-ai-safety-security-protections"
           },
           "checked": "2026-12-05"
         }
       ],
       "track": "Public Sector",
-      "tag": "Federal agency case"
+      "tag": "Federal agency case",
+      "vertical": "government"
     },
     {
       "id": "defence",

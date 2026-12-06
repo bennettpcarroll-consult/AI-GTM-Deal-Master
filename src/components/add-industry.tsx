@@ -1,15 +1,15 @@
 'use client';
 
 import { Plus } from 'lucide-react';
-import { upcomingTracks } from '@/lib/cases';
+import { caseTracks } from '@/lib/cases';
 import { loadCompetition, seatById, seatVerticals } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { addOrActivateTrajectory, type AppState, type Trajectory } from '@/lib/store';
 
 /**
  * Add an industry without setup again (Benney, 2026-12-06): the same company, a new set of buyers, one tap. Progress on
- * the current path stays. Tracks with cases but no path yet (Mistral's Public Sector) show as coming next, so the
- * learner sees them without the path filling up with content from another industry.
+ * the current path stays. Case industries join under their track (Mistral's Public Sector: Federal live, Defence next),
+ * so the learner sees them without the path filling up with content from another industry.
  */
 export function AddIndustry({
   state,
@@ -29,14 +29,18 @@ export function AddIndustry({
     state.trajectories.filter((candidate) => candidate.clusterId === trajectory.clusterId && candidate.seatId === seat.id).map((candidate) => candidate.verticalId)
   );
   const open = seatVerticals(seat).filter((id) => !have.has(id));
-  const upcoming = upcomingTracks(seat.id);
-  if (open.length === 0 && upcoming.length === 0) return null;
+  // Case industries (Public Sector: Federal, Defence) join under their track: live ones open in one tap, the rest show as next.
+  const tracks = caseTracks(seat.id);
+  const caseOpen = tracks.flatMap(({ cases }) => cases.filter((item) => item.status === 'live' && item.vertical && !have.has(item.vertical)));
+  const caseNext = tracks.flatMap(({ track, cases }) => cases.filter((item) => item.status === 'next').map((item) => ({ track, item })));
+  const add = [...open, ...caseOpen.map((item) => item.vertical!)];
+  if (add.length === 0 && caseNext.length === 0) return null;
 
   return (
     <section aria-label="Add an industry" className="flex flex-col gap-2">
       <p className="t-label text-slate">Add an industry for {seat.name}</p>
       <ul className="flex flex-wrap gap-2">
-        {open.map((id) => (
+        {add.map((id) => (
           <li key={id}>
             <button
               type="button"
@@ -51,13 +55,13 @@ export function AddIndustry({
             </button>
           </li>
         ))}
-        {upcoming.map(({ track, cases }) => (
-          <li key={track}>
+        {caseNext.map(({ track, item }) => (
+          <li key={item.id}>
             <span
-              title={cases.map((item) => item.title).join(', ')}
+              title={`${track}: ${item.title}`}
               className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-dashed border-rule-strong px-3 t-chip font-medium text-slate"
             >
-              {track} · coming next
+              {item.label} · coming next
             </span>
           </li>
         ))}
