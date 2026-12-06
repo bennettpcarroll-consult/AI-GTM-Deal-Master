@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { BriefTabs } from '@/components/brief/brief-tabs';
@@ -22,6 +23,12 @@ import { useAppState } from '@/lib/use-app-state';
 export default function BriefAccountPage() {
   const { state, update } = useAppState();
   const curriculum = loadCurriculum();
+  // Opened from a case link (/challenge?to=brief): the context comes first, then one tap into that meeting.
+  const [meeting, setMeeting] = useState<number | null>(null);
+  useEffect(() => {
+    const tier = Number(new URLSearchParams(window.location.search).get('meeting'));
+    if ([1, 2, 3, 4].includes(tier)) setMeeting(tier);
+  }, []);
   if (!state) return <Loading />;
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
 
@@ -109,8 +116,8 @@ export default function BriefAccountPage() {
 
         {brief.case && <CasePlay play={brief.case} />}
 
-        <Link href={nextHref(curriculum, state)} className="btn-lit sm:w-auto sm:self-start sm:px-8">
-          Continue the deal
+        <Link href={meeting ? `/room/${meeting}/drill-1` : nextHref(curriculum, state)} className="btn-lit sm:w-auto sm:self-start sm:px-8">
+          {meeting ? (meeting === 1 ? 'Start the first meeting' : `Start pillar 0${meeting}`) : 'Continue the deal'}
         </Link>
       </WorkspacePage>
     </AppShell>

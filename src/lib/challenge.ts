@@ -10,10 +10,15 @@ export interface Challenge {
   tier: Tier;
   /** The sender's first-time passes on that pillar, out of 3. Spoiler-free: no moves, no answers. */
   firstTime?: number;
+  /** Where a case link lands instead of drill 1 (Benney, 2026-12-06: a hiring manager needs the overall view first):
+   * 'path' opens the deal's home (pillars, brief card, veto), 'brief' its Brief. Left out, the link opens drill 1. */
+  open?: 'brief' | 'path';
 }
 
+const OPEN_TARGETS = ['brief', 'path'] as const;
+
 export function challengeHref(challenge: Challenge): string {
-  const query = new URLSearchParams({ c: challenge.clusterId, v: challenge.verticalId, t: String(challenge.tier), ...(challenge.seatId ? { s: challenge.seatId } : {}), ...(challenge.firstTime !== undefined ? { f: String(challenge.firstTime) } : {}) });
+  const query = new URLSearchParams({ c: challenge.clusterId, v: challenge.verticalId, t: String(challenge.tier), ...(challenge.seatId ? { s: challenge.seatId } : {}), ...(challenge.firstTime !== undefined ? { f: String(challenge.firstTime) } : {}), ...(challenge.open ? { to: challenge.open } : {}) });
   return `/challenge/?${query.toString()}`;
 }
 
@@ -28,6 +33,6 @@ export function readChallenge(curriculum: Curriculum, search: string): Challenge
   if (!allPaths(curriculum).some((path) => path.clusterId === clusterId && path.verticalId === verticalId && path.seatId === seatId)) return null;
   // No score on the link means none was sent: Number(null) would read as 0 of 3.
   const firstTime = query.get('f') === null ? NaN : Number(query.get('f'));
-  return { clusterId, verticalId, ...(seatId ? { seatId } : {}), tier, ...(Number.isInteger(firstTime) && firstTime >= 0 && firstTime <= 3 ? { firstTime } : {}) };
+  return { clusterId, verticalId, ...(seatId ? { seatId } : {}), tier, ...(Number.isInteger(firstTime) && firstTime >= 0 && firstTime <= 3 ? { firstTime } : {}), ...(OPEN_TARGETS.includes(query.get('to') as never) ? { open: query.get('to') as 'brief' | 'path' } : {}) };
 }
 
