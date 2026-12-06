@@ -4,6 +4,8 @@ import { loadCompetition, seatById } from '../../src/lib/competition';
 import { arcFor, loadCurriculum } from '../../src/lib/curriculum/load';
 import { CASE_VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { loadFieldSignals } from '../../src/lib/field-signals';
+import { PORTRAIT_MANIFEST } from '../../src/data/cast/cast-registry';
+import interrupts from '../../curriculum/interrupts.json';
 
 const curriculum = loadCurriculum();
 const competition = loadCompetition();
@@ -25,6 +27,7 @@ describe('case files: bespoke deals up front, every claim cited (Benney, 2026-12
   it('shows a path only its own company × industry cases, and case industries only under their track (Benney, 2026-12-06)', () => {
     expect(casesFor('mistral', 'banking_fsi').map((item) => item.id)).toEqual(['cba']);
     expect(casesFor('mistral', 'government').map((item) => item.id)).toEqual(['federal']);
+    expect(casesFor('mistral', 'defence').map((item) => item.id)).toEqual(['defence']);
     expect(casesFor('mistral', 'insurance')).toEqual([]);
     expect(casesFor('openai', 'banking_fsi')).toEqual([]);
     expect(caseTracks('mistral')).toEqual([{ track: 'Public Sector', cases: cases.filter((item) => item.track === 'Public Sector') }]);
@@ -44,6 +47,15 @@ describe('case files: bespoke deals up front, every claim cited (Benney, 2026-12
     for (const item of cases) {
       const seat = seatById(competition, item.cluster, item.seat)!;
       for (const rival of Object.keys(item.counters ?? {})) expect(Object.keys(seat.counters ?? {}), `${item.id}: ${rival}`).toContain(rival);
+    }
+  });
+
+  it('names every company-arc person after a portrait, so face, name strip and lines agree', () => {
+    const portraits = new Set(PORTRAIT_MANIFEST.map((portrait) => portrait.firstName));
+    const paths = (interrupts as { paths: Record<string, Record<string, { speaker: string }>> }).paths;
+    for (const arc of Object.values(curriculum.arcs).filter((item) => item.seat)) {
+      for (const pillar of arc.pillars) for (const person of pillar.cast) expect(portraits.has(person.name.split(' ')[0]), `${arc.id}: ${person.name}`).toBe(true);
+      for (const interrupt of Object.values(paths[arc.id] ?? {})) expect(portraits.has(interrupt.speaker.split(' ')[0]), `${arc.id}: ${interrupt.speaker}`).toBe(true);
     }
   });
 
