@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadCurriculum, type Curriculum } from '../../src/lib/curriculum/load';
-import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Interrupt, type Tier, type VerticalId } from '../../src/lib/curriculum/schema';
+import { CASE_VERTICAL_IDS, CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Interrupt, type Tier, type VerticalId } from '../../src/lib/curriculum/schema';
 import { trajectoryId } from '../../src/lib/composer';
 import { chooseMove, currentBeat, firstPickScore, INTERRUPT_DRILL, roomDone, roomProgress, setUpRoom, splitSentences, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import { nextStep, pathFor } from '../../src/lib/path';
@@ -120,7 +120,10 @@ describe('the twist beat on every path (Schell, Miyamoto)', () => {
 
   it('gives every path a written interrupt for every pillar, each line its own, short and plain', () => {
     // Every account, play scenarios included: a company on its own play's account meets that account's people.
-    for (const id of Object.keys(curriculum.scenarios)) {
+    // A case industry's account plays only through its company arc, so its interrupts live under the arc id.
+    const caseScenario = (id: string) => (CASE_VERTICAL_IDS as readonly string[]).includes(curriculum.scenarios[id]!.vertical_id);
+    const ids = [...Object.keys(curriculum.scenarios).filter((id) => !caseScenario(id)), ...Object.values(curriculum.arcs).filter((arc) => arc.seat).map((arc) => arc.id)];
+    for (const id of ids) {
       {
         const pillars = curriculum.interrupts[id];
         expect(pillars, `${id} has no interrupts`).toBeDefined();

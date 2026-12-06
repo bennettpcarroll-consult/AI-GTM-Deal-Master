@@ -6222,6 +6222,108 @@
           "trap": "go_around"
         }
       }
+    },
+    "foundation_models__government__mistral": {
+      "1": {
+        "speaker": "Haruka Mori, Chief Information Security Officer",
+        "line": "Ministers have said an AI model in training reached a Medicare statistics portal without authorisation. I'll be asked which outside agents can touch our systems. For review files I cannot answer that today.",
+        "catch": "For review files I cannot answer that today.",
+        "moves": {
+          "elite": "Then that gap is the case. Which workloads put claimant files in prompts, and would running those on your own hardware close it?",
+          "weak": "Most providers offer onshore hosting now, so GovAI can probably sort that out at the next platform release.",
+          "trap": "Then move everything to us. Shall we scope a full replacement of GovAI Chat for the agency this quarter?"
+        },
+        "replies": {
+          "elite": "Reviews and objections. Both sit with Marcus, and our own hardware would close it.",
+          "weak": "Probably is not something I can brief the secretary on.",
+          "trap": "Replace a tool the whole APS uses? Not on that timeline."
+        },
+        "heard": {
+          "elite": "They want the workloads, not a replacement.",
+          "weak": "They handed the fix back to the shared platform.",
+          "trap": "A replacement pitch before anyone sized the gap."
+        },
+        "why": "Turn the security question into a bounded workload on the agency's own hardware, not a fight with the shared platform.",
+        "failures": {
+          "weak": "deferral",
+          "trap": "premature_close"
+        }
+      },
+      "2": {
+        "speaker": "Karim Nasser, Head of Digital Services",
+        "line": "Say Finance adds a newer model to GovAI at no cost to us. My team loved that demo. Why would we pay a second provider?",
+        "catch": "Say Finance adds a newer model to GovAI at no cost to us.",
+        "moves": {
+          "elite": "Free on the shared platform, yes. Does it run in your own environment, and will Marcus reassess each version change it brings?",
+          "weak": "Our models score well on public leaderboards, so quality should hold up against any newer model.",
+          "trap": "We can match free. Would you take our models at no cost for a year if you sign a platform deal now?"
+        },
+        "replies": {
+          "elite": "No, it runs on the shared platform. Marcus reassesses every version.",
+          "weak": "Leaderboards are not our review files.",
+          "trap": "Free for a year means a budget shock in year two."
+        },
+        "heard": {
+          "elite": "They tied free to our assessment gate.",
+          "weak": "Leaderboards again. Not our work.",
+          "trap": "They gave the product away for a signature."
+        },
+        "why": "A free model on a shared platform still re-opens the impact assessment. Price the control, not the tokens.",
+        "failures": {
+          "weak": "benchmark",
+          "trap": "discount_before_value"
+        }
+      },
+      "3": {
+        "speaker": "Henrik Dahl, Head of Data Centre Operations",
+        "line": "Payment integrity models have first call on the new GPUs until June. You would get the overnight window at best. My team has not sized your workload.",
+        "catch": "You would get the overnight window at best.",
+        "moves": {
+          "elite": "Then let's size it with you. How many summaries must be ready by morning, and does the overnight window cover that load?",
+          "weak": "Our models are efficient, so won't they fit into whatever capacity is left after payment integrity runs?",
+          "trap": "Then run the proof in our cloud instead, and we move it onto your GPUs once June comes round."
+        },
+        "replies": {
+          "elite": "About five hundred a night. The window covers that if we batch them.",
+          "weak": "Hoping it fits is not a capacity plan.",
+          "trap": "PROTECTED files don't go to your cloud for a proof."
+        },
+        "heard": {
+          "elite": "They sized the load before asking for GPUs.",
+          "weak": "No numbers, just hope.",
+          "trap": "A proof outside our environment. Wrong test."
+        },
+        "why": "Size the workload against the real window, so the proof runs where production will.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "4": {
+        "speaker": "Denise Clarke, Chief Audit Executive",
+        "line": "The audit and risk committee will ask one thing in May. If you fail us, how do reviews keep running? The last supplier answered with a slide.",
+        "catch": "If you fail us, how do reviews keep running?",
+        "moves": {
+          "elite": "With a test, not a slide. The weights and the pinned version sit on your hardware. Shall we run the exit test before May?",
+          "weak": "We're a well-funded company, so the chance of us failing you is very low.",
+          "trap": "Could we leave the exit plan to the second year, once the contract is bedded down?"
+        },
+        "replies": {
+          "elite": "A test before May. Then the committee has evidence, not a promise.",
+          "weak": "Funding isn't an exit plan.",
+          "trap": "Then the committee says no in May."
+        },
+        "heard": {
+          "elite": "They offered evidence before we asked twice.",
+          "weak": "They answered with their balance sheet.",
+          "trap": "They pushed the exit past the vote."
+        },
+        "why": "A model the agency hosts is the easiest exit to prove. Offer the test before the committee asks for it.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "deferral"
+        }
+      }
     }
   }
 }

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import registry from '../../curriculum/field_signals.json';
 import type { Curriculum } from './curriculum/load';
-import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Tier, type VerticalId } from './curriculum/schema';
+import { ALL_VERTICAL_IDS, CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Tier, type VerticalId } from './curriculum/schema';
 import { pathDrillSkillIds } from './skills';
 
 /**
@@ -34,7 +34,7 @@ export const fieldSignalSchema = z
     kind: z.enum(SIGNAL_KINDS),
     cluster: z.enum(CLUSTER_IDS),
     /** Omit when the proof is cross-industry. */
-    vertical: z.enum(VERTICAL_IDS).optional(),
+    vertical: z.enum(ALL_VERTICAL_IDS).optional(),
     /** Skills whose drills this proof sharpens. Drives the tier 1 and tier 3 matches. */
     skills: z.array(z.string()).default([]),
     customer: z.string().min(1),

@@ -1,0 +1,57 @@
+{
+  "id": "government",
+  "display_name": "Federal Government",
+  "short_name": "Federal",
+  "glyph": "briefcase",
+  "regulatory_and_risk_profile": [
+    "Federal policy for the responsible use of AI in government",
+    "An accountable owner and an impact assessment for each in-scope AI use case",
+    "PROTECTED information stays in assessed environments",
+    "Privacy Act obligations on personal information"
+  ],
+  "paper_process_blockers": [
+    "The AI use case must be on the agency's register before the pilot touches real files",
+    "Commonwealth Procurement Rules and the buying platform set the route",
+    "Legal needs incident notice and a tested exit plan in the contract"
+  ],
+  "dominant_friction": "Every model change re-opens the impact assessment, so a model the agency cannot pin never leaves the pilot.",
+  "value_frame": "Lead with control the agency can evidence: weights in its own environment, a pinned version, and the register entry written into the pilot.",
+  "buying_committee": [
+    {
+      "role": "Chief AI Officer",
+      "kpis": [
+        "Use cases in production",
+        "Time to assessment"
+      ],
+      "primary_fear": "A pilot that never clears governance."
+    },
+    {
+      "role": "Head of AI Assurance",
+      "kpis": [
+        "Impact assessments completed",
+        "Reassessments per year"
+      ],
+      "primary_fear": "A provider changes the model and the assessment no longer holds."
+    },
+    {
+      "role": "Chief Information Officer",
+      "kpis": [
+        "Platforms run",
+        "Cost per service"
+      ],
+      "primary_fear": "Another platform the team has to run for years."
+    },
+    {
+      "role": "General Counsel",
+      "kpis": [
+        "Register complete",
+        "Contract cycle time"
+      ],
+      "primary_fear": "A supplier incident the agency hears about late."
+    }
+  ],
+  "veto_holder": {
+    "role": "Head of AI Assurance",
+    "reason": "No model touches a review file until the impact assessment holds, and a model change re-opens it."
+  }
+}

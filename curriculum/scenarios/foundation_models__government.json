@@ -1,0 +1,164 @@
+{
+  "id": "foundation_models__government",
+  "cluster_id": "foundation_models",
+  "vertical_id": "government",
+  "situation": "A federal service-delivery agency wants a model it hosts itself to summarise PROTECTED review files and draft decision letters a delegate signs.",
+  "workload": "review summaries and draft decision letters for a federal agency",
+  "consumption_profile": {
+    "unit": "reviews",
+    "current_volume": "12,000 reviews a month",
+    "growth": "about 10 percent a year",
+    "seasonality": "it doubles after a policy change",
+    "reveals": {
+      "forecast": {
+        "speaker": "Chief AI Officer",
+        "partial": "Review volume keeps climbing, but I would need to pull the exact numbers from service delivery.",
+        "verbatim": "We run 12,000 reviews a month, growing about 10 percent a year, and it doubles after a policy change."
+      },
+      "ramp": {
+        "speaker": "Director, ICT Finance",
+        "partial": "We will not commit to the whole agency before we see real usage.",
+        "verbatim": "We can commit to 40 percent of that volume in year one and run the rest on demand until usage proves out."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "private_models"
+    ],
+    "pricing": "licence",
+    "deploy": "on_prem",
+    "anchors": [
+      "htx-mistral-forge"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Chief AI Officer",
+        "kpis": [
+          "Use cases in production",
+          "Time to assessment"
+        ],
+        "primary_fear": "Review summaries stay a pilot for another year."
+      },
+      {
+        "role": "Head of AI Assurance",
+        "kpis": [
+          "Impact assessments completed",
+          "Reassessments per year"
+        ],
+        "primary_fear": "A provider changes the model and the assessment no longer holds."
+      },
+      {
+        "role": "Chief Information Officer",
+        "kpis": [
+          "Platforms run",
+          "Cost per service"
+        ],
+        "primary_fear": "A second serving stack the team has to run for years."
+      },
+      {
+        "role": "General Counsel",
+        "kpis": [
+          "Register complete",
+          "Contract cycle time"
+        ],
+        "primary_fear": "A supplier incident the agency hears about late."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of AI Assurance",
+      "reason": "No model touches a review file until the impact assessment holds, and a model change re-opens it."
+    },
+    "signature_objections": [
+      "If a summary states something the file doesn't, who answers to the delegate and the Ombudsman?",
+      "Your next release will retire the version we assessed. Who pays for the reassessment?",
+      "Open weights on our own GPUs cost nothing. Why pay for yours?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Chief AI Officer",
+        "setup": "Reviews wait months, and officers rebuild the case history by hand for every one.",
+        "partial": "Speed is the headline. But a fast summary with one wrong fact is worse than a slow one.",
+        "verbatim": "A summary inside fifteen minutes, with nothing outside the file on five hundred past reviews."
+      },
+      "economic_buyer": {
+        "speaker": "Chief AI Officer",
+        "setup": "Licences come out of my AI budget, hosting out of ICT.",
+        "partial": "I sign up to a cap. Anything above it goes to the CIO.",
+        "verbatim": "Up to five hundred thousand, I sign. Above that, the CIO signs, with the impact assessment attached."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Information Officer",
+        "setup": "We score every model on our own files: accuracy, control of the version, then cost.",
+        "partial": "Accuracy on our files is pass or fail. Version control and cost we weigh after that.",
+        "verbatim": "Any fact outside the file on five hundred past reviews rules a model out, and so does a version we can't freeze."
+      },
+      "decision_process": {
+        "speaker": "Head of AI Assurance",
+        "setup": "If the tests hold, the impact assessment comes next, and it is not quick.",
+        "partial": "I assess the model, the prompts and the data together. Then the register entry and the governance board.",
+        "verbatim": "Assessment, then the register, then the governance board, then procurement. Twelve weeks if the papers are ready."
+      },
+      "paper_process": {
+        "speaker": "General Counsel",
+        "setup": "Legal reviews every AI supplier before a single real file is used.",
+        "partial": "Legal can start early. We need incident notice and an exit plan in writing.",
+        "verbatim": "Notice within twenty-four hours of any incident and a tested exit plan. Start them with the pilot."
+      },
+      "identify_pain": {
+        "speaker": "Chief AI Officer",
+        "setup": "Officers spend most of a review rebuilding the case history instead of deciding it.",
+        "partial": "Hours we can count. What hurts more is the backlog the minister's office asks about.",
+        "verbatim": "Thirty-eight thousand reviews waiting, ninety-two days on average against a thirty-day standard."
+      },
+      "champion": {
+        "speaker": "Chief AI Officer",
+        "setup": "The governance board will have to approve this, and it is cautious.",
+        "partial": "I will push it. I need the assessment signed before I take it to the CIO.",
+        "verbatim": "I'll present it to the CIO myself, with the assessment plan signed, and put my name on it."
+      },
+      "competition": {
+        "speaker": "Chief Information Officer",
+        "setup": "GovAI already gives officers an onshore model, and we could host open weights ourselves.",
+        "partial": "The shared platform isn't built for our PROTECTED files. Open weights are real, but we can't tune or support them.",
+        "verbatim": "Open weights on our own GPUs are the benchmark on cost. Beat that on support and control, or we build it."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What would a good review summary need to show before an officer trusts it?",
+        "pin": "What turnaround and what accuracy, on how many past reviews?"
+      },
+      "economic_buyer": {
+        "open": "Who signs for a model the agency hosts itself, and up to what amount?",
+        "pin": "Above your cap, who signs, and what do they need attached?"
+      },
+      "decision_criteria": {
+        "open": "How will you score models on your own files: accuracy, version control and cost?",
+        "pin": "What would rule a model out, whatever it costs?"
+      },
+      "decision_process": {
+        "open": "After the tests, what happens on day one of the impact assessment?",
+        "pin": "What are the steps after the assessment, and how long does each take?"
+      },
+      "paper_process": {
+        "open": "Can legal start on the supplier terms alongside the pilot?",
+        "pin": "What must the contract say about incidents and exit?"
+      },
+      "identify_pain": {
+        "open": "What does rebuilding the case history cost your officers on each review?",
+        "pin": "What happens to the backlog if nothing changes this year?"
+      },
+      "champion": {
+        "open": "How would you take this to the governance board without me in the room?",
+        "pin": "Would you present it to the CIO yourself, with the assessment plan signed?"
+      },
+      "competition": {
+        "open": "What happens if you host open weights yourselves, or keep using the shared platform?",
+        "pin": "What are you comparing us against on cost: open weights, or the shared platform?"
+      }
+    }
+  }
+}

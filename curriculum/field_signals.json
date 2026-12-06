@@ -7100,6 +7100,46 @@
         "url": "https://www.coreweave.com/news/flow-traders-selects-coreweave-to-power-foundation-model-training-for-ai-driven-quantitative-trading"
       },
       "checked": "2026-12-01"
+    },
+    {
+      "id": "htx-mistral-forge",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "government",
+      "skills": [
+        "account_research",
+        "bounded_pov",
+        "discovery_questioning"
+      ],
+      "customer": "HTX (Singapore Home Team)",
+      "vendor": "Mistral AI",
+      "headline": "Singapore's HTX is among Forge's first named customers",
+      "date": "2026-03-17",
+      "source": {
+        "name": "Mistral AI",
+        "url": "https://mistral.ai/news/forge"
+      },
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "french-armed-forces-mistral",
+      "kind": "win",
+      "cluster": "foundation_models",
+      "vertical": "defence",
+      "skills": [
+        "account_research",
+        "paper_process",
+        "decision_process"
+      ],
+      "customer": "France's Ministry of the Armed Forces",
+      "vendor": "Mistral AI",
+      "headline": "France's armed forces ministry awards Mistral a framework agreement",
+      "date": "2026-01-08",
+      "source": {
+        "name": "Reuters via The Star",
+        "url": "https://www.thestar.com.my/tech/tech-news/2026/01/08/france039s-armed-forces-ministry-awards-mistral-ai-framework-agreement"
+      },
+      "checked": "2026-12-05"
     }
   ]
 }

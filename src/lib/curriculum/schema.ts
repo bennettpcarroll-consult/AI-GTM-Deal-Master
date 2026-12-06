@@ -1,7 +1,14 @@
 import { z } from 'zod';
 
 export const CLUSTER_IDS = ['compute_infra', 'foundation_models', 'data_context', 'agentic_harness', 'vertical_agents'] as const;
+/** The market industries: every layer and company plays each of these, and every gate iterates them. */
 export const VERTICAL_IDS = ['banking_fsi', 'insurance', 'law_firms', 'consumer_brands', 'healthcare', 'software_tech'] as const;
+/**
+ * Case industries: played only where a company has its own case and arc (Mistral ANZ Public Sector, 2026-12-06).
+ * They never show as a market industry; a case track opens them. Every gate reaches them through allPaths.
+ */
+export const CASE_VERTICAL_IDS = ['government', 'defence'] as const;
+export const ALL_VERTICAL_IDS = [...VERTICAL_IDS, ...CASE_VERTICAL_IDS] as const;
 export const SIGNAL_IDS = ['metrics', 'economic_buyer', 'decision_criteria', 'decision_process', 'paper_process', 'identify_pain', 'champion', 'competition'] as const;
 export const TIERS = [1, 2, 3, 4] as const;
 export const ICON_IDS = ['target', 'node-graph', 'users', 'layers'] as const;
@@ -25,7 +32,8 @@ export const FAMILY_IDS = ['fundamentals', 'meddpicc', 'consumption', 'executive
 export const SCENARIO_REVEAL_IDS = ['forecast', 'ramp'] as const;
 
 export type ClusterId = (typeof CLUSTER_IDS)[number];
-export type VerticalId = (typeof VERTICAL_IDS)[number];
+export type VerticalId = (typeof ALL_VERTICAL_IDS)[number];
+export type MarketVerticalId = (typeof VERTICAL_IDS)[number];
 export type SignalId = (typeof SIGNAL_IDS)[number];
 export type Tier = (typeof TIERS)[number];
 export type IconId = (typeof ICON_IDS)[number];
@@ -103,7 +111,7 @@ const ladderSchema = z.object({ open: nonEmpty, pin: nonEmpty });
 const talkTracksShape = Object.fromEntries(SIGNAL_IDS.map((id) => [id, ladderSchema])) as Record<SignalId, typeof ladderSchema>;
 
 export const verticalSchema = z.object({
-  id: z.enum(VERTICAL_IDS),
+  id: z.enum(ALL_VERTICAL_IDS),
   display_name: nonEmpty,
   short_name: nonEmpty,
   glyph: z.enum(GLYPH_IDS),
@@ -409,7 +417,7 @@ export const seatPlaySchema = z
     /** Where its product runs for enterprise buyers, the one it leads with first. */
     deploys: z.array(z.enum(DEPLOYS)).min(1),
     /** Industries it does not credibly sell into. Onboarding hides them. Every other industry is playable. */
-    industries: z.record(z.enum(VERTICAL_IDS), z.literal('none')).optional(),
+    industries: z.record(z.enum(ALL_VERTICAL_IDS), z.literal('none')).optional(),
     /** Fields the outside desk audit must confirm from primary sources. */
     verify: z.array(z.enum(['plays', 'pricing', 'deploys', 'industries'])).optional(),
     /**
@@ -447,7 +455,7 @@ export type PlaysFile = z.infer<typeof playsFileSchema>;
 export const scenarioSchema = z.object({
   id: z.string().regex(/^[a-z_]+__[a-z_]+(__[a-z_]+)?$/),
   cluster_id: z.enum(CLUSTER_IDS),
-  vertical_id: z.enum(VERTICAL_IDS),
+  vertical_id: z.enum(ALL_VERTICAL_IDS),
   situation: nonEmpty,
   workload: nonEmpty,
   consumption_profile: z.object({
@@ -676,7 +684,7 @@ const arcSceneSchema = z.object({
 export const arcSchema = z.object({
   id: nonEmpty,
   cluster: z.enum(CLUSTER_IDS),
-  vertical: z.enum(VERTICAL_IDS),
+  vertical: z.enum(ALL_VERTICAL_IDS),
   /** A company's own arc (<cluster>__<vertical>__<seat>): plays only on that company's path, which keeps the layer's account. */
   seat: z.string().regex(/^[a-z_]+$/).optional(),
   account: z.object({

@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { buildCurriculum, CurriculumError, CURRICULUM_SOURCES, loadCurriculum, pathVertical } from '../../src/lib/curriculum/load';
-import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
+import { CASE_VERTICAL_IDS, CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { composeScenario, interleave, trajectoryId } from '../../src/lib/composer';
 
 const curriculum = loadCurriculum();
 
 describe('curriculum packs', () => {
-  it('loads 5 clusters, 6 verticals, 5 frameworks, and 4 tier rubrics', () => {
+  it('loads 5 clusters, 6 market verticals plus case verticals, 5 frameworks, and 4 tier rubrics', () => {
     expect(Object.keys(curriculum.clusters)).toHaveLength(5);
-    expect(Object.keys(curriculum.verticals)).toHaveLength(6);
+    // Six market industries every layer plays; anything else is a case industry played only under its track.
+    expect(Object.keys(curriculum.verticals).filter((id) => (VERTICAL_IDS as readonly string[]).includes(id))).toHaveLength(6);
+    for (const id of Object.keys(curriculum.verticals)) expect([...VERTICAL_IDS, ...CASE_VERTICAL_IDS] as string[]).toContain(id);
     expect(Object.keys(curriculum.frameworks)).toHaveLength(5);
     expect(Object.keys(curriculum.rubrics)).toHaveLength(4);
   });
