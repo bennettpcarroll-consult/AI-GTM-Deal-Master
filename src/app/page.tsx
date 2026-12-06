@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowRight, CheckCircle2, Crown, ShieldAlert } from 'lucide-react';
 import { Loading } from '@/components/ui';
 import { useAppState } from '@/lib/use-app-state';
-import { HERO_CLUSTER, HERO_SEAT, HERO_VERTICAL, HeroSandbox, heroCast } from '@/components/home/hero-sandbox';
+import { HeroSandbox, heroCast } from '@/components/home/hero-sandbox';
 import { Glyph, IconTile } from '@/components/glyph';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import { BrandMark } from '@/components/logo';
@@ -14,7 +14,6 @@ import { categoryStyle } from '@/lib/brand';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
 import { forecastFor } from '@/lib/forecast';
-import { addOrActivateTrajectory } from '@/lib/store';
 import { trajectoryLabel } from '@/lib/views';
 
 interface StackLayerSpec {
@@ -136,7 +135,7 @@ const STANCE_DEMO = [
 
 export default function FrontDoor() {
   const router = useRouter();
-  const { state, update } = useAppState();
+  const { state } = useAppState();
   const [stanceIdx, setStanceIdx] = useState<number>(2);
   const [selectedClusterId, setSelectedClusterId] = useState<ClusterId>('data_context');
   const [selectedVerticalId, setSelectedVerticalId] = useState<VerticalId>('banking_fsi');
@@ -153,18 +152,9 @@ export default function FrontDoor() {
   const selectedVertical = VERTICALS.find((v) => v.id === selectedVerticalId) ?? VERTICALS[0]!;
   const activeStance = STANCE_DEMO[stanceIdx] ?? STANCE_DEMO[2]!;
 
-  const launchPath = (clusterId: ClusterId, verticalId: VerticalId, defaultSeat?: string) => {
-    update((current) => addOrActivateTrajectory(current, clusterId, verticalId, [], undefined, defaultSeat));
-    router.push('/path');
-  };
-
-  const handlePrimaryHeroEntry = () => {
-    if (active) {
-      router.push('/path');
-      return;
-    }
-    launchPath(HERO_CLUSTER, HERO_VERTICAL, HERO_SEAT);
-  };
+  // A returning learner resumes their path. A new learner (or one who cleared their data) always goes through
+  // setup: the hero room is a demo and never picks a path for them (Benney, 2026-12-06).
+  const handlePrimaryHeroEntry = () => router.push(active ? '/path' : '/start');
 
   return (
     <div className="min-h-dvh bg-coolPaper text-ink">

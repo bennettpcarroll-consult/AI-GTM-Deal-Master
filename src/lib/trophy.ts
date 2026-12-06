@@ -1,10 +1,10 @@
 import { loadCompetition, seatById } from './competition';
+import { SELLER_PROFILE_KEY } from './constants';
 import type { Curriculum } from './curriculum/load';
 import { forecastFor } from './forecast';
 import { tierUnlocked, type Trajectory } from './store';
 import type { DealTrophy, SellerProfile, TrophyPlate } from '@/types/trophy';
 
-const SELLER_PROFILE_KEY = 'dealmaster.sellerProfile';
 
 export const DEFAULT_SELLER_PROFILE: SellerProfile = {
   displayName: 'Enterprise Seller',
