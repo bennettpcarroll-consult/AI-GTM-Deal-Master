@@ -1,68 +1,84 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import { TableStrip } from '@/components/reveal/table-strip';
 import type { TableSeat } from '@/components/reveal/deal-sheet';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { setUpRoom, type RoomState } from '@/lib/deal-room';
-import { assignRoomArchetypes, castLookup } from '@/lib/role-archetypes';
-import { ArrowUpRight } from 'lucide-react';
+import { castLookup } from '@/lib/role-archetypes';
 
 /**
- * The landing page's one live room (2026-12-06): a customer-service agent sold to a consumer brand's CFO,
- * who opens with the Klarna story every buyer knows. Same seats and seed as the real path, so the people
- * here keep their names and faces when the visitor steps in. People simulated; the Klarna facts are cited.
+ * The landing page's one live room (2026-12-06, take 2): agent sprawl at a public software company.
+ * The CRO wants the sales agent live; the CISO holds the veto and cuts in with the cited Replit incident.
+ * One move has to serve both. Same seats and seed as the real Agentic Harness x Software & Tech path
+ * (MuleSoft seat), so the people keep their names and faces when the visitor steps in. People simulated.
  */
-export const HERO_CLUSTER = 'vertical_agents' as const;
-export const HERO_VERTICAL = 'consumer_brands' as const;
-export const HERO_SEAT = 'sierra';
+export const HERO_CLUSTER = 'agentic_harness' as const;
+export const HERO_VERTICAL = 'software_tech' as const;
+export const HERO_SEAT = 'mulesoft';
 const ACCOUNT_SEED = `${HERO_CLUSTER}__${HERO_VERTICAL}`;
 
-const CFO = 'CFO';
-const CARE = 'Head of Customer Care';
+const CIO = 'Chief Information Officer';
+const SYSTEMS = 'VP Business Systems';
+const CISO = 'Chief Information Security Officer';
+const CRO = 'Chief Revenue Officer';
+const SHORT: Record<string, string> = { [CIO]: 'CIO', [SYSTEMS]: 'VP Systems', [CISO]: 'CISO', [CRO]: 'CRO' };
 
-const HERO_LINE = 'Klarna said its AI did the work of 700 agents. Then it hired humans back.';
-const HERO_SOURCE = {
-  name: 'Klarna via Entrepreneur · Feb 2024, May 2025',
-  url: 'https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396'
-};
-
-const HERO_MOVES = [
-  {
-    key: '1',
-    text: 'Our agent resolves 70% of chats from day one.',
-    optimal: false,
-    speaker: CFO,
-    cooledRole: CFO,
-    reply: 'Klarna had a number like that too.',
-    hears: (name: (role: string) => string) => `${name(CFO)} goes Guarded. A claim, not a plan.`
-  },
-  {
-    key: '2',
-    text: 'Let’s run a free pilot and prove it to you.',
-    optimal: false,
-    speaker: CARE,
-    cooledRole: CARE,
-    reply: 'We ran three pilots last year. None reached the P&L.',
-    hears: (name: (role: string) => string) => `${name(CARE)} goes Guarded. Another pilot.`
-  },
-  {
-    key: '3',
-    text: 'Which conversations should never leave a human?',
-    optimal: true,
-    speaker: CARE,
-    cooledRole: null,
-    reply: 'Refunds outside policy, and anyone who asks twice. Price the rest per resolution.',
-    hears: (name: (role: string) => string) => `${name(CARE)} leans in. Decision criteria verified.`
-  }
-] as const;
-
-const SEATS: TableSeat[] = [CFO, CARE, 'CMO', 'Head of Returns Operations'].map((role) => ({ key: role, name: role, role }));
+const SEATS: TableSeat[] = [CIO, SYSTEMS, CISO, CRO].map((role) => ({ key: role, name: role, role }));
 
 /** The hero room's cast, for other landing cards that show the same people. */
 export const heroCast = castLookup(SEATS, ACCOUNT_SEED);
+const nameOf = (role: string) => heroCast(role)?.firstName ?? SHORT[role] ?? role;
+
+const SET_UP_LINE = 'My sellers’ agent has waited four months on IT.';
+const HERO_LINE = 'Replit’s agent wiped a live database during a code freeze. We just found four agents here nobody approved.';
+const HERO_SOURCE = {
+  name: 'Fortune · Jul 2025',
+  url: 'https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/'
+};
+
+type HeroMove = {
+  key: string;
+  text: string;
+  optimal: boolean;
+  speaker: string;
+  cooled: string[];
+  reply: () => string;
+  hears: () => string;
+};
+
+const HERO_MOVES: HeroMove[] = [
+  {
+    key: '1',
+    text: 'Our layer blocks every unsafe agent action automatically.',
+    optimal: false,
+    speaker: CISO,
+    cooled: [CISO],
+    reply: () => 'Every vendor says automatically. Which of the four would it have stopped?',
+    hears: () => `${nameOf(CISO)} goes Guarded. A promise, not a control.`
+  },
+  {
+    key: '2',
+    text: 'Let’s fast-track the sales agent and govern the rest later.',
+    optimal: false,
+    speaker: CISO,
+    cooled: [CISO, CIO],
+    reply: () => 'So the fifth unapproved agent gets a fast lane.',
+    hears: () => `${nameOf(CISO)} holds the veto. ${nameOf(CIO)} sides with security.`
+  },
+  {
+    key: '3',
+    text: 'Who owns each one, and what can it write to?',
+    optimal: true,
+    speaker: CISO,
+    cooled: [],
+    reply: () => `Two have no owner. One edits renewal prices. Close that and ${nameOf(CRO)} gets the sales agent.`,
+    hears: () => `${nameOf(CISO)} names the veto’s price. ${nameOf(CRO)} leans in.`
+  }
+];
 
 export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void }) {
   const [picked, setPicked] = useState<number | null>(null);
@@ -94,103 +110,82 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
     }).state;
   }, []);
 
-  const move = picked !== null ? HERO_MOVES[picked] : null;
+  const move = picked !== null ? HERO_MOVES[picked]! : null;
   const verified = Boolean(move?.optimal);
   const guarded = Boolean(move && !move.optimal);
 
-  const liveRoomState: RoomState = useMemo(() => {
-    const cold: string[] = move?.cooledRole ? [move.cooledRole] : [];
-    return {
+  const liveRoomState: RoomState = useMemo(
+    () => ({
       ...baseRoom,
-      mood: {
-        ...baseRoom.mood,
-        trust: verified ? 80 : guarded ? 50 : 75,
-        risk: guarded ? 45 : 20
-      },
-      cold
-    };
-  }, [baseRoom, move, verified, guarded]);
+      mood: { ...baseRoom.mood, trust: verified ? 80 : guarded ? 50 : 70, risk: guarded ? 45 : 25 },
+      cold: move ? move.cooled : [CISO]
+    }),
+    [baseRoom, move, verified, guarded]
+  );
 
-  const spokenRoles = useMemo(() => {
-    const base: string[] = [CFO];
-    if (verified) base.push(CARE);
-    return base;
-  }, [verified]);
-
-  const mobileArchetypes = useMemo(() => assignRoomArchetypes(SEATS, ACCOUNT_SEED), []);
-  // One cast (ux audit 2026-12-05): every name on this card comes from the same lookup the real room uses.
-  const nameOf = (role: string) => heroCast(role)?.firstName ?? role;
-  const speaker = move ? move.speaker : CFO;
+  // The CRO has spoken (the set-up line); the CISO cut in. A strong move brings both forward.
+  const spokenRoles = useMemo(() => (verified ? [CRO, CISO, SYSTEMS] : [CRO]), [verified]);
 
   return (
     <div className="mx-auto mt-10 max-w-architect px-4">
       <div className="v6-cockpit-stage overflow-hidden rounded-card border border-hairline bg-paper text-left shadow-card">
-        {/* Cockpit Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline bg-coolPaper px-6 py-4">
-          <span className="t-label text-slate">
-            VERTICAL AGENTS × CONSUMER BRANDS
-          </span>
+          <span className="t-label text-slate">AGENTIC HARNESS × SOFTWARE &amp; TECH</span>
           <div className="flex flex-wrap items-center gap-4">
-            <SegmentedProgressBar
-              total={5}
-              completed={verified ? 4 : 3}
-              variant="green"
-              className="w-24"
-            />
+            <SegmentedProgressBar total={5} completed={verified ? 4 : 3} variant="green" className="w-24" />
             {verified ? (
               <span className="signal-settled rounded-full border border-profit bg-profit-soft px-3 py-1 t-chip text-profit-ink">
-                Decision criteria · Verified ✓
+                Veto · Path agreed ✓
               </span>
             ) : guarded ? (
               <span className="animate-guarded-shake rounded-full border border-leak bg-leak-soft px-3 py-1 t-chip text-leak-ink">
-                {nameOf(move!.cooledRole ?? CFO)} pulled back
+                Veto · Holding
               </span>
             ) : (
               <span className="rounded-full border border-hairline bg-deep px-3 py-1 t-chip text-slate">
-                Decision criteria · Open
+                Veto · {SHORT[CISO]}
               </span>
             )}
           </div>
         </div>
 
-        {/* Committee Strip */}
         <div className="border-b border-hairline bg-paper px-6 py-5">
           <TableStrip
             seats={SEATS}
-            active={speaker}
+            active={CISO}
             state={liveRoomState}
             spoken={spokenRoles}
-            pulsedSpeaker={verified ? CARE : null}
+            pulsedSpeaker={verified ? CRO : null}
             accountSeed={ACCOUNT_SEED}
           />
           <ul className="grid grid-cols-4 gap-2 lg:hidden" aria-label="At the table">
             {SEATS.map((seat) => {
-              const info = mobileArchetypes[seat.key]!;
+              const info = heroCast(seat.role)!;
               const isGuarded = (liveRoomState.cold ?? []).includes(seat.key);
               const isLeaning = !isGuarded && spokenRoles.includes(seat.key);
               const posture = isGuarded ? 'guarded' : isLeaning ? 'leaning_in' : 'open';
               return (
                 <li key={seat.key} className="flex flex-col items-center gap-1 text-center">
                   <RolePortrait assignment={info} size="md" posture={posture} />
-                  <span className="truncate t-chip text-ink">{info.firstName}</span>
+                  <span className="w-full truncate t-chip text-ink">{info.firstName}</span>
+                  <span className="w-full truncate t-chip text-slate">{SHORT[seat.role]}</span>
                 </li>
               );
             })}
           </ul>
         </div>
 
-        {/* Interactive Split Body */}
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Column */}
           <div className="flex flex-col gap-6 p-6 lg:col-span-8 lg:p-8">
-            <div className="flex items-center gap-2">
-              <span className="rounded-sm bg-work-soft px-2 py-0.5 t-chip text-work-ink">
-                Hold the deal
-              </span>
-              <span className="t-small text-slate">{nameOf(CFO)} · {CFO}</span>
-            </div>
+            <p className="t-small text-slate">
+              <span className="font-medium text-charcoal">{nameOf(CRO)} · CRO</span> “{SET_UP_LINE}”
+            </p>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <span className="rounded-sm bg-leak-soft px-2 py-0.5 t-chip text-leak-ink">Cuts in</span>
+                <span className="t-small text-slate">{nameOf(CISO)} · CISO · holds the veto</span>
+              </div>
               <blockquote className="t-stage text-ink">“{HERO_LINE}”</blockquote>
               <a
                 href={HERO_SOURCE.url}
@@ -212,7 +207,6 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
                     ? 'border-profit bg-provenPaper'
                     : 'border-leak bg-leak-soft'
                   : 'border-rule bg-paper hover:border-rule-strong hover:shadow-lift';
-
                 return (
                   <button
                     key={m.key}
@@ -221,9 +215,7 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
                     onClick={() => setPicked(idx)}
                     className={`flex min-h-tap w-full items-start gap-3 rounded-panel border p-4 text-left transition-all duration-quick ${stateClasses}`}
                   >
-                    <span className="v6-keycap grid h-6 w-6 shrink-0 place-items-center t-chip text-charcoal">
-                      {m.key}
-                    </span>
+                    <span className="v6-keycap grid h-6 w-6 shrink-0 place-items-center t-chip text-charcoal">{m.key}</span>
                     <span className="t-body text-ink">{m.text}</span>
                   </button>
                 );
@@ -237,23 +229,15 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
                 }`}
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <p className="t-body font-medium text-ink">“{move.reply}”</p>
-                  <p className="t-small text-charcoal">{move.hears(nameOf)}</p>
+                  <p className="t-body font-medium text-ink">“{move.reply()}”</p>
+                  <p className="t-small text-charcoal">{move.hears()}</p>
                 </div>
                 {verified ? (
-                  <button
-                    type="button"
-                    onClick={onLaunchDefault}
-                    className="btn-lit btn-small w-auto shrink-0 px-5"
-                  >
+                  <button type="button" onClick={onLaunchDefault} className="btn-lit btn-small w-auto shrink-0 px-5">
                     Take the next turn →
                   </button>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => setPicked(null)}
-                    className="btn-quiet btn-small shrink-0"
-                  >
+                  <button type="button" onClick={() => setPicked(null)} className="btn-quiet btn-small shrink-0">
                     Try Another Move
                   </button>
                 )}
@@ -261,7 +245,6 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
             )}
           </div>
 
-          {/* Right Column — Deal Ledger */}
           <aside
             aria-label="Deal ledger"
             className="flex flex-col justify-between gap-6 border-t border-hairline bg-coolPaper p-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:p-8"
@@ -271,37 +254,33 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
                 <span className="t-label text-slate">DEAL LEDGER</span>
                 <span className="t-chip text-slate">{verified ? 'Best case' : 'Pipeline'}</span>
               </div>
-
               <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between rounded-tile border border-profit bg-provenPaper px-4 py-3">
-                  <span className="t-small font-medium text-ink">Metrics</span>
-                  <span className="t-chip text-profit-ink">✓ Verified</span>
-                </div>
-
-                <div
-                  key={verified ? 'verified' : 'open'}
-                  className={`flex items-center justify-between rounded-tile border px-4 py-3 transition-colors duration-quick ${
-                    verified
-                      ? 'signal-settled border-profit bg-provenPaper'
-                      : 'border-hairline bg-paper'
-                  }`}
-                >
-                  <span className="t-small font-medium text-ink">Decision criteria</span>
-                  <span className={`t-chip ${verified ? 'text-profit-ink' : 'text-slate'}`}>
-                    {verified ? '✓ Verified' : 'Open'}
-                  </span>
-                </div>
+                <LedgerRow label="Metrics" note="30 agents live" done />
+                <LedgerRow label="Champion" note={nameOf(CRO)} done />
+                <LedgerRow key={verified ? 'v' : 'o'} label="Decision criteria" note={verified ? 'Owner + scoped writes' : 'Open'} done={verified} />
               </div>
             </div>
-
             <p className="t-small text-slate">
               Simulated buyers. Press <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">1</span>{' '}
               <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">2</span> or{' '}
-              <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">3</span> to test the room.
+              <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">3</span>.
             </p>
           </aside>
         </div>
       </div>
+    </div>
+  );
+}
+
+function LedgerRow({ label, note, done }: { label: string; note: string; done: boolean }) {
+  return (
+    <div
+      className={`flex items-center justify-between gap-3 rounded-tile border px-4 py-3 transition-colors duration-quick ${
+        done ? 'signal-settled border-profit bg-provenPaper' : 'border-hairline bg-paper'
+      }`}
+    >
+      <span className="t-small font-medium text-ink">{label}</span>
+      <span className={`truncate t-chip ${done ? 'text-profit-ink' : 'text-slate'}`}>{done ? `✓ ${note}` : note}</span>
     </div>
   );
 }

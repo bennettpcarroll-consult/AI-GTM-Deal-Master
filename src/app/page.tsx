@@ -108,29 +108,29 @@ const STANCE_DEMO = [
   {
     id: 'guarded' as const,
     label: 'Guarded',
-    role: 'CFO',
+    role: 'Chief Information Security Officer',
     ring: 'ring-2 ring-leak grayscale',
     bar: 'w-1/3 bg-leak',
     tone: 'text-leak-ink',
-    monologue: '“Holds the veto until every refund stays inside the returns policy.”'
+    monologue: '“Holds the veto until every agent has an owner and its own scoped access.”'
   },
   {
     id: 'open' as const,
     label: 'Warming',
-    role: 'CMO',
+    role: 'VP Business Systems',
     ring: 'ring-2 ring-work',
     bar: 'w-2/3 bg-work',
     tone: 'text-work-ink',
-    monologue: '“Testing whether one bad reply could become a viral screenshot.”'
+    monologue: '“Testing whether thirty service accounts can become one governed layer.”'
   },
   {
     id: 'leaning_in' as const,
     label: 'Leaning in',
-    role: 'Head of Customer Care',
+    role: 'Chief Revenue Officer',
     ring: 'ring-2 ring-profit',
     bar: 'w-full bg-profit',
     tone: 'text-profit-ink',
-    monologue: '“Handoff rules agreed. Ready to price the rest per resolution.”'
+    monologue: '“Owners named. Wants the sales agent live before quarter close.”'
   }
 ];
 
@@ -259,7 +259,7 @@ export default function FrontDoor() {
               <div>
                 <h3 className="t-heading text-ink">Read the room live.</h3>
                 <p className="mt-2 t-small text-slate">
-                  Spot the exact moment a CFO pulls back or a buyer leans in—before your quarter is on the line.
+                  Spot the exact moment a CISO pulls back or a CRO leans in—before your quarter is on the line.
                 </p>
               </div>
             </article>
@@ -310,8 +310,8 @@ export default function FrontDoor() {
                   <Crown className="h-4 w-4 text-profit-ink" aria-hidden="true" />
                 </div>
 
-                <p className="mt-3 t-item text-ink">Vertical Agents × Consumer Brands</p>
-                <p className="mt-1 t-chip text-slate">Replaced holiday BPO · Veto cleared</p>
+                <p className="mt-3 t-item text-ink">Agentic Harness × Software &amp; Tech</p>
+                <p className="mt-1 t-chip text-slate">30 agents governed · Veto cleared</p>
 
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-profit/20 pt-3 font-mono t-chip tabular-nums text-profit-ink">
                   <span className="inline-flex items-center gap-1">
