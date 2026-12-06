@@ -92,6 +92,9 @@
           "mistral": "Don't fight sovereignty with slides. Route EU data through regional cloud endpoints and compete on task accuracy in a bounded test.",
           "cohere": "Cohere sells private and cheap to run. Ask which workflow fails today on accuracy; that is where Claude earns its rate.",
           "open_weights": "Self-hosting looks free until agents fail. Bind the test to a task the buyer measures, with the cost of each error priced in."
+        },
+        "asks": {
+          "openai": "Which workload do you grade on output quality, and how did ChatGPT score on it?"
         }
       },
       {
@@ -137,6 +140,9 @@
           "mistral": "Match residency with Google Cloud's EU regions, then win on long video and document workloads at volume.",
           "cohere": "Cohere's edge is private deployment. Offer Gemini on Google Distributed Cloud for air-gapped sites, then compete on breadth.",
           "open_weights": "Google ships Gemma open models too. Keep small tasks on Gemma and frontier work on Gemini, with one vendor for both."
+        },
+        "asks": {
+          "openai": "How many ChatGPT seats duplicate licences you already pay for in Workspace?"
         }
       },
       {
@@ -214,6 +220,10 @@
           "google": "Google bundles; Mistral frees. Position against lock-in: portable weights the customer can move between clouds or on-prem.",
           "cohere": "Both sell private deployment. Win on open weights, European ownership and coding models like Codestral.",
           "open_weights": "Mistral is open weights with a company behind it: support, fine-tuning and an enterprise contract."
+        },
+        "asks": {
+          "cohere": "Can you fine-tune and keep running Cohere's weights if its licence terms change?",
+          "open_weights": "When a flaw lands in a community checkpoint, who patches it and carries the liability?"
         }
       },
       {
@@ -264,6 +274,11 @@
           "google": "Google wants the whole stack. Cohere fits any cloud or on-prem, so the buyer avoids a second platform migration.",
           "mistral": "Mistral sells sovereignty too. Win on retrieval: Embed and Rerank tuned for enterprise search across the customer's documents.",
           "open_weights": "A raw open model has no agents, connectors or retrieval. North ships all three, ready for the security review."
+        },
+        "asks": {
+          "anthropic": "Which documents can never leave your walls, and how would Claude reach them there?",
+          "mistral": "Which enterprise search across your own documents has Mistral run in production?",
+          "open_weights": "Which connectors, retrieval and agent tooling will your team build around a raw model?"
         }
       },
       {
@@ -321,6 +336,9 @@
           "google_cloud": "TPUs are cheap but Google-only. Show Trainium savings inside the AWS estate, with no data migration or new contract.",
           "coreweave": "CoreWeave wins raw GPU hours. Win the full workload: data, security, inference and support under one commit.",
           "nvidia": "NVIDIA wants a direct relationship. Offer the same GPUs on AWS, plus Trainium for cost, inside the existing contract."
+        },
+        "asks": {
+          "google_cloud": "Which regions will host this workload, and does Google Cloud have TPU capacity there?"
         }
       },
       {
@@ -393,6 +411,9 @@
           "azure": "Azure's pull is OpenAI. Put Gemini and Claude side by side on Vertex AI and let the buyer's own evals decide.",
           "coreweave": "CoreWeave rents GPUs. Google brings TPUs, managed models and the data platform, so cost per task falls, not just per hour.",
           "nvidia": "Offer both: NVIDIA GPUs on Google Cloud for portability, TPUs where the buyer's workload runs cheaper."
+        },
+        "asks": {
+          "aws": "Which models does your team want first-party, beyond the ones Bedrock resells?"
         }
       },
       {
@@ -504,6 +525,9 @@
           "palantir": "Palantir brings an ontology and its own engineers. Snowflake keeps the data model, team and cost in the customer's hands.",
           "pinecone": "A separate vector database is another copy of the data to secure. Cortex Search runs inside the governed account.",
           "native_vector": "A database's vector add-on handles search, not AI apps. Cortex adds models, agents and governance on the same data."
+        },
+        "asks": {
+          "native_vector": "Which governance policies follow your data into the vector store you run yourselves?"
         }
       },
       {
@@ -550,6 +574,9 @@
           "palantir": "Palantir sells a closed ontology with forward deployed engineers. Databricks builds on open formats the customer's team owns.",
           "pinecone": "Vector Search lives in Unity Catalog with the source data, so permissions follow every chunk; Pinecone governs a copy.",
           "native_vector": "Postgres vectors work at small scale. Show retrieval, evals and governance across billions of rows, with Lakebase alongside."
+        },
+        "asks": {
+          "native_vector": "Who governs lineage and access once embeddings sit outside your lakehouse?"
         }
       },
       {

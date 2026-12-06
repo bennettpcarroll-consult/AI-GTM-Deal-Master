@@ -78,6 +78,11 @@ describe('competition registry', () => {
         expect(wordCount(player.ask), `${at} ask`).toBeLessThanOrEqual(CAPS.ask);
         if (player.narrative) expect(wordCount(player.narrative), `${at} narrative`).toBeLessThanOrEqual(CAPS.narrative);
         for (const [rival, line] of Object.entries(player.counters ?? {})) expect(wordCount(line), `${at} vs ${rival}`).toBeLessThanOrEqual(CAPS.counter);
+        for (const [rival, line] of Object.entries(player.asks ?? {})) {
+          expect(wordCount(line), `${at} asks ${rival}`).toBeLessThanOrEqual(CAPS.ask);
+          // A seat-side question is only for a rival this seat meets.
+          expect(player.counters?.[rival], `${at} asks ${rival} without a counter`).toBeTruthy();
+        }
         for (const fact of player.facts) expect(wordCount(fact.text), `${at} fact`).toBeLessThanOrEqual(CAPS.fact);
       }
     }
@@ -88,7 +93,8 @@ describe('competition registry', () => {
     const lines = Object.entries(competition.layers).flatMap(([clusterId, players]) =>
       (players ?? []).flatMap((player) => [
         ...[player.usp, player.wins, player.exposed, player.ask, player.narrative ?? '', player.value ?? ''].filter(Boolean).map((text) => ({ at: `${clusterId}/${player.id}`, text })),
-        ...Object.entries(player.counters ?? {}).map(([rival, text]) => ({ at: `${clusterId}/${player.id} vs ${rival}`, text }))
+        ...Object.entries(player.counters ?? {}).map(([rival, text]) => ({ at: `${clusterId}/${player.id} vs ${rival}`, text })),
+        ...Object.entries(player.asks ?? {}).map(([rival, text]) => ({ at: `${clusterId}/${player.id} asks ${rival}`, text }))
       ])
     );
     const clashes: string[] = [];
@@ -135,9 +141,10 @@ describe('competition tab', () => {
     expect(pickSeat(competition, 'foundation_models', 'open_weights')?.id).toBe(seatsFor(competition, 'foundation_models')[0]!.id);
   });
 
-  it('replaces Reps in the tab bar; daily reps live on Skills and field signals on Competition', () => {
+  it('lives in the Brief tab as Rivals; daily reps live on Skills and field signals under Rivals', () => {
     const shell = read('src/components/app-shell.tsx');
-    expect(shell).toContain("label: 'Competition'");
+    expect(shell).toContain("label: 'Brief'");
+    expect(shell).not.toContain("label: 'Competition'");
     expect(shell).not.toContain("label: 'Reps'");
     const skills = read('src/app/skills/page.tsx');
     expect(skills).toContain('href="/reps"');

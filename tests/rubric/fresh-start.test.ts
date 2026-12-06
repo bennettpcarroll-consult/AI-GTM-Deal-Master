@@ -93,8 +93,9 @@ describe('a new learner always goes through setup', () => {
     expect(read('src/components/home/hero-sandbox.tsx')).not.toMatch(/addOrActivateTrajectory|update\(/);
   });
 
-  it('only an explicit pick creates a path: setup, a case, an added industry or an accepted challenge', () => {
-    const allowed = ['src/app/start/page.tsx', 'src/app/cases/page.tsx', 'src/components/add-industry.tsx', 'src/app/challenge/page.tsx'];
+  it('only an explicit pick creates a path: setup, an added industry or an accepted challenge', () => {
+    // /cases forwards to Brief › Account (2026-12-06), so a case file no longer creates a path.
+    const allowed = ['src/app/start/page.tsx', 'src/components/add-industry.tsx', 'src/app/challenge/page.tsx'];
     const callers = execSync("grep -rl 'addOrActivateTrajectory(' src --include=*.tsx", { cwd: new URL('../../', import.meta.url) })
       .toString()
       .trim()

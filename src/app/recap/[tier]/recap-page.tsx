@@ -8,12 +8,13 @@ import { challengeHref } from '@/lib/challenge';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import { FocusScreen, Loading, ProgressBar } from '@/components/ui';
 import { BRAND, categoryStyle } from '@/lib/brand';
-import { briefFor, sectionUnlockedBy } from '@/lib/brief';
+import { BRIEF_TABS, briefFor, dealBrief, sectionProvenBy } from '@/lib/brief';
+import { briefFaces } from '@/components/brief/brief-people';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, TIERS, type Tier } from '@/lib/curriculum/schema';
 import { arcPillar } from '@/lib/deal-room';
 import { beatHref } from '@/lib/path';
-import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
+import { assignmentForRole } from '@/lib/role-archetypes';
 import { queuedSharpen } from '@/lib/sharpen';
 import { completePillar, drillsPassed, type SessionRecord } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -79,9 +80,9 @@ export function RecapPage() {
   const nextRubric = last ? null : curriculum.rubrics[nextTier];
   // Start means start: an authored pillar opens on its big idea, so the learner does not land on the path and tap again.
   // The next pillar opens on the path with a progress beat: this pillar closes and its first step lights up.
-  // On a company path the recap names the brief section this pillar just earned.
-  const brief = briefFor(curriculum, trajectory, undefined, state.reviewer);
-  const earned = brief ? sectionUnlockedBy(tier) : undefined;
+  // On a company path the recap names the brief section this pillar just proved (the brief itself is open from day one).
+  const brief = briefFor(curriculum, trajectory);
+  const earned = brief ? sectionProvenBy(tier) : undefined;
   const nextHref = last ? '/review' : beatHref(`/recap/${tier}`);
   // A colleague gets the same deal on this pillar's first drill, with your first-time count and nothing else (LU-20).
   const challenge = async () => {
@@ -96,6 +97,12 @@ export function RecapPage() {
     }
   };
 
+  const standingFaces = briefFaces(curriculum, trajectory, dealBrief(curriculum, trajectory));
+  // A buyer's name and role as the room shows them: an arc speaker is "Name, Role"; a generated one is seated by role.
+  const speaker = (speakerRole: string) => {
+    const [named, ...rest] = speakerRole.split(', ');
+    return rest.length > 0 ? { name: named!.split(' ')[0]!, role: rest.join(', ') } : { name: standingFaces[speakerRole]?.firstName ?? speakerRole, role: speakerRole };
+  };
   const standingRoles = [...new Set(quotes.map((q) => q.speakerRole).filter(Boolean))].slice(0, 4);
   const visibleQuotes = showAllQuotes ? quotes : quotes.slice(0, 3);
 
@@ -157,14 +164,14 @@ export function RecapPage() {
             )}
           </div>
 
-          {/* Band B: Continuity Strip (Unlocked Brief + Room Standing) */}
+          {/* Band B: Continuity Strip (Proven brief section + Room Standing) */}
           {(Boolean(brief && earned) || standingRoles.length > 0) && (
             <div className="flex flex-col gap-4 border-t border-hairline px-6 py-4 lg:px-8">
               {brief && earned && (
                 <div>
-                  <p className="t-label mb-2">Unlocked</p>
-                  <Link href="/brief" className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-3 transition hover:border-rule-strong">
-                    <span className="t-chip shrink-0 rounded-full bg-profit px-3 py-1 text-white">Brief +1</span>
+                  <p className="t-label mb-2">Proven</p>
+                  <Link href={BRIEF_TABS.find((tab) => tab.id === earned.tab)!.href} className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-3 transition hover:border-rule-strong">
+                    <span className="t-chip shrink-0 whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 font-medium text-profit-ink">Pillar 0{tier}</span>
                     <span className="flex min-w-0 flex-1 flex-col leading-tight">
                       <span className="t-chip font-medium text-slate">{brief.seat.name}</span>
                       <span className="t-small font-medium text-ink">{earned.title}</span>
@@ -178,12 +185,17 @@ export function RecapPage() {
                 <div>
                   <p className="t-label mb-2">Room standing</p>
                   <ul className="flex flex-wrap items-center gap-4">
-                    {standingRoles.map((role) => (
-                      <li key={role} className="flex items-center gap-2">
-                        <RolePortrait assignment={assignmentForRole(role)} size="sm" />
-                        <span className="t-small font-medium text-ink">{firstNameForRole('default', role)}</span>
-                      </li>
-                    ))}
+                    {standingRoles.map((role) => {
+                      // The same face and name the brief and the room give this buyer (an arc speaker is "Name, Role").
+                      const named = role.split(', ')[0]!;
+                      const face = standingFaces[named] ?? standingFaces[role];
+                      return (
+                        <li key={role} className="flex items-center gap-2">
+                          <RolePortrait assignment={face ?? assignmentForRole(role)} size="sm" />
+                          <span className="t-small font-medium text-ink">{speaker(role).name}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               )}
@@ -241,7 +253,7 @@ export function RecapPage() {
                   <li key={`${turn.id}-${turn.content}`} className="flex flex-col gap-0.5 border-l-2 pl-3" style={{ borderColor: BRAND.profit }}>
                     <span className="t-small text-charcoal">“{turn.content}”</span>
                     <span className="t-chip text-slate">
-                      {firstNameForRole('default', turn.speakerRole)} · {turn.speakerRole}
+                      {speaker(turn.speakerRole).name} · {speaker(turn.speakerRole).role}
                     </span>
                   </li>
                 ))}

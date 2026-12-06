@@ -1,58 +1,103 @@
 import { latestProofs, loadCompetition, playerById, rivalsFor, seatById, type Competition, type CompetitionFact, type Player } from './competition';
-import type { Curriculum } from './curriculum/load';
+import { casesFor, type CaseFile } from './cases';
+import { arcFor, dealAccount, type Curriculum } from './curriculum/load';
 import type { FieldSignal } from './field-signals';
 import type { Trajectory } from './store';
 
 /**
- * The company brief (Benney, 2026-11-30: "the value should be immediately clear and reinforced with gamified
- * reassurance"; a future learner preparing to interview at the company). One page the learner keeps: the
- * company's pitch, how it wins, a counter for each rival, real proof and the questions that expose rivals.
- * The pitch is open from day one; each finished pillar unlocks one more section, and the final review
- * marks the brief complete. Nothing here is new copy: it is the cited Competition registry, earned in order.
+ * The deal brief (Benney, 2026-12-06: "enable our sellers to know the brief and deeply understand the strategic
+ * priorities up front. This is what a good salesperson does."). Everything a rep preps with is open from day one,
+ * on every path: the account, the people and the veto, the company's pitch, and a battlecard per rival. Nothing is
+ * locked. Progress adds proof instead: a finished pillar stamps the section it tested "Proven in Pillar 0N" with
+ * the buyer quote the learner won there, and the final review marks the brief complete.
+ *
+ * It replaces the 2026-11-30 brief that unlocked one section per pillar (it gated Day-1 intel behind the drills
+ * that test it, while Competition showed the same intel open).
  */
-export type BriefSectionId = 'pitch' | 'win' | 'rivals' | 'proof' | 'questions';
+
+/** The three tabs of the Brief hub, in the order a rep preps: who, what you sell, who you beat. */
+export const BRIEF_TABS = [
+  { id: 'account', label: 'Account', href: '/brief' },
+  { id: 'pitch', label: 'Pitch', href: '/brief/pitch' },
+  { id: 'rivals', label: 'Rivals', href: '/competition' }
+] as const;
+export type BriefTabId = (typeof BRIEF_TABS)[number]['id'];
+
+export type BriefSectionId = 'win' | 'counters' | 'proof' | 'questions';
+
+/** Each section a pillar tests, and the tab it lives on. All are open from the start. */
+export const BRIEF_SECTIONS: { id: BriefSectionId; title: string; provenTier: 1 | 2 | 3 | 4; tab: BriefTabId }[] = [
+  { id: 'win', title: 'Where you win', provenTier: 1, tab: 'pitch' },
+  { id: 'counters', title: 'Your counters', provenTier: 2, tab: 'rivals' },
+  { id: 'proof', title: 'Your proof', provenTier: 3, tab: 'pitch' },
+  { id: 'questions', title: 'Questions that expose rivals', provenTier: 4, tab: 'rivals' }
+];
 
 export interface BriefSection {
   id: BriefSectionId;
   title: string;
-  /** The pillar whose recap unlocks it. 0: open from the start. */
-  unlockTier: 0 | 1 | 2 | 3 | 4;
-  unlocked: boolean;
+  provenTier: 1 | 2 | 3 | 4;
+  tab: BriefTabId;
+  /** The pillar that tests it is passed on this path. */
+  proven: boolean;
 }
 
-export const BRIEF_SECTIONS: { id: BriefSectionId; title: string; unlockTier: BriefSection['unlockTier'] }[] = [
-  { id: 'pitch', title: 'Your pitch', unlockTier: 0 },
-  { id: 'win', title: 'Where you win', unlockTier: 1 },
-  { id: 'rivals', title: 'Your counters', unlockTier: 2 },
-  { id: 'proof', title: 'Your proof', unlockTier: 3 },
-  { id: 'questions', title: 'Questions that expose rivals', unlockTier: 4 }
-];
+export interface RivalCard {
+  rival: Player;
+  /** How you win against them, this path's case first. */
+  counter: string;
+  /** The question that exposes them, asked from your seat. */
+  ask: string;
+}
 
 export interface CompanyBrief {
   seat: Player;
   sections: BriefSection[];
-  unlocked: number;
+  /** Sections proven so far. */
+  proven: number;
   complete: boolean;
-  /** The rival this path's deal is played against: first among the counters. */
+  /** The frame to own on this path: the case's narrative for this buyer, else the company's. */
+  narrative: string;
+  /** The rival this path's deal is played against: first among the rivals. */
   rival?: Player;
-  rivals: { rival: Player; counter: string }[];
+  rivals: RivalCard[];
   facts: CompetitionFact[];
   proof: FieldSignal[];
 }
 
-/** The brief for a path with a company, or null for a path made before the company pick. */
-export function briefFor(curriculum: Curriculum, trajectory: Trajectory, competition: Competition = loadCompetition(), reviewer = false): CompanyBrief | null {
+/** A section is proven once the pillar that tests it is passed. Nothing gates reading it. */
+export function sectionProven(trajectory: Trajectory, id: BriefSectionId): boolean {
+  const section = BRIEF_SECTIONS.find((candidate) => candidate.id === id)!;
+  return trajectory.boss[String(section.provenTier)]?.passed === true;
+}
+
+/** The section a finished pillar just proved, for the recap's "Proven" line. */
+export function sectionProvenBy(tier: number): (typeof BRIEF_SECTIONS)[number] | undefined {
+  return BRIEF_SECTIONS.find((section) => section.provenTier === tier);
+}
+
+/** The question that exposes a rival, from the seller's side: a seat in the same lane asks its own (Mistral vs Cohere). */
+export function askFor(seat: Player, rival: Player): string {
+  return seat.asks?.[rival.id] ?? rival.ask;
+}
+
+/** The company brief for a path with a company, or null for a path made before the company pick. */
+export function briefFor(curriculum: Curriculum, trajectory: Trajectory, competition: Competition = loadCompetition()): CompanyBrief | null {
   const seat = seatById(competition, trajectory.clusterId, trajectory.seatId);
   if (!seat) return null;
+  const pathCase = casesFor(seat.id, trajectory.verticalId)[0];
   const rivalId = curriculum.seatDeals[`${trajectory.clusterId}__${trajectory.verticalId}__${seat.id}`]?.rival ?? seat.rival;
   const rival = playerById(competition, trajectory.clusterId, rivalId);
-  const rivals = rivalsFor(competition, trajectory.clusterId, seat).sort((a, b) => Number(b.rival.id === rivalId) - Number(a.rival.id === rivalId));
-  const sections = BRIEF_SECTIONS.map((section) => ({ ...section, unlocked: briefSectionOpen(trajectory, section.id, reviewer) }));
+  const rivals = rivalsFor(competition, trajectory.clusterId, seat)
+    .sort((a, b) => Number(b.rival.id === rivalId) - Number(a.rival.id === rivalId))
+    .map(({ rival: player, counter }) => ({ rival: player, counter: pathCase?.counters?.[player.id] ?? counter, ask: askFor(seat, player) }));
+  const sections = BRIEF_SECTIONS.map((section) => ({ ...section, proven: sectionProven(trajectory, section.id) }));
   return {
     seat,
     sections,
-    unlocked: sections.filter((section) => section.unlocked).length,
+    proven: sections.filter((section) => section.proven).length,
     complete: trajectory.finalReview?.passed === true,
+    narrative: pathCase?.narrative ?? seat.narrative ?? seat.value ?? seat.usp,
     ...(rival ? { rival } : {}),
     rivals,
     facts: seat.facts,
@@ -60,22 +105,86 @@ export function briefFor(curriculum: Curriculum, trajectory: Trajectory, competi
   };
 }
 
-/**
- * Whether a brief section is earned on this path. Competition reads the same rule, so it never shows a counter or a
- * question before the brief unlocks it (QA 2026-11-30, A-059, B-011). A path without a company has no brief to earn.
- */
-export function briefSectionOpen(trajectory: Trajectory | undefined, id: BriefSectionId, reviewer = false): boolean {
-  if (!trajectory?.seatId || reviewer) return true;
-  const section = BRIEF_SECTIONS.find((candidate) => candidate.id === id)!;
-  return section.unlockTier === 0 || trajectory.boss[String(section.unlockTier)]?.passed === true;
+export interface BriefPerson {
+  name: string;
+  role: string;
+  /** The pillar they first sit in. 1: in the first meeting. */
+  pillar: number;
+  veto: boolean;
+  /** A generated deal's committee carries what each person is measured on and fears. */
+  kpis?: string[];
+  fear?: string;
 }
 
-/** The pillar that unlocks a section, for a locked row's label. */
-export function unlockTierOf(id: BriefSectionId): number {
-  return BRIEF_SECTIONS.find((section) => section.id === id)!.unlockTier;
+export interface DealBrief {
+  account: {
+    /** The named account (Commonwealth Bank), or the industry for a generated deal. */
+    name: string;
+    summary: string | null;
+    disclosure: string | null;
+    value: { amount: string; basis: string } | null;
+    layer: string;
+    industry: string;
+    situation: string;
+    intel: string[];
+  };
+  veto: { name: string | null; role: string; reason: string | null };
+  people: BriefPerson[];
+  /** A case file's play, its moves and the cited facts behind it, newest first. */
+  case: (Pick<CaseFile, 'id' | 'play' | 'moves' | 'modelled_on' | 'title' | 'subtitle'> & { evidence: CompetitionFact[] }) | null;
+  company: CompanyBrief | null;
 }
 
-/** The section a finished pillar just unlocked, for the recap's "Brief +1" line. */
-export function sectionUnlockedBy(tier: number): (typeof BRIEF_SECTIONS)[number] | undefined {
-  return BRIEF_SECTIONS.find((section) => section.unlockTier === tier);
+export const newestFact = (a: CompetitionFact, b: CompetitionFact) => b.date.localeCompare(a.date);
+
+/** The whole pre-call brief for a path: one source for the Brief hub, the path's brief card and the room's brief sheet. */
+export function dealBrief(curriculum: Curriculum, trajectory: Trajectory, competition: Competition = loadCompetition()): DealBrief {
+  const seatId = trajectory.seatId ?? undefined;
+  const account = dealAccount(curriculum, trajectory.clusterId, trajectory.verticalId, seatId);
+  const arc = account.name ? arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, seatId) : null;
+  const vertical = curriculum.verticals[trajectory.verticalId]!;
+  const scenario = account.scenario;
+  const pathCase = casesFor(seatId, trajectory.verticalId)[0];
+
+  const people: BriefPerson[] = [];
+  if (arc) {
+    arc.pillars.forEach((pillar, index) => {
+      for (const member of pillar.cast) {
+        if (people.some((person) => person.name === member.name)) continue;
+        people.push({ name: member.name, role: member.role, pillar: index + 1, veto: member.name === account.veto.name });
+      }
+    });
+  } else {
+    for (const member of scenario.deal.buying_committee ?? []) {
+      people.push({ name: member.role, role: member.role, pillar: 1, veto: member.role === account.veto.role, kpis: member.kpis, fear: member.primary_fear });
+    }
+    if (!people.some((person) => person.veto)) people.push({ name: account.veto.role, role: account.veto.role, pillar: 1, veto: true });
+  }
+
+  return {
+    account: {
+      name: account.name ?? vertical.display_name,
+      summary: account.summary,
+      disclosure: account.disclosure,
+      value: account.value ?? null,
+      layer: curriculum.clusters[trajectory.clusterId]!.display_name,
+      industry: vertical.short_name,
+      situation: pathCase?.situation ?? scenario.situation,
+      intel: account.intel ?? []
+    },
+    veto: { name: account.veto.name, role: account.veto.role, reason: arc ? null : (scenario.deal.veto_holder.reason ?? null) },
+    people,
+    case: pathCase
+      ? {
+          id: pathCase.id,
+          title: pathCase.title,
+          subtitle: pathCase.subtitle,
+          play: pathCase.play,
+          moves: pathCase.moves,
+          modelled_on: pathCase.modelled_on,
+          evidence: [...pathCase.facts].sort(newestFact)
+        }
+      : null,
+    company: briefFor(curriculum, trajectory, competition)
+  };
 }

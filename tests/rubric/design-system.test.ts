@@ -219,18 +219,23 @@ describe('design system: colour', () => {
     const rogueChrome = offenders((token) => /^(ring-blue-|border-blue-|bg-(blue|pink|orange|rose)-50|bg-fuchsia-)/.test(token));
     expect(rogueChrome).toEqual([]);
 
-    // 5. Header & Logo Normalization across all 4 hubs + single Hero CTA
+    // 5. Header & Logo Normalization across every hub (Path, the Brief's three tabs, Skills, Settings) + single Hero CTA
     const hubPaths = [
       'src/app/path/page.tsx',
-      'src/app/skills/page.tsx',
+      'src/app/brief/page.tsx',
+      'src/app/brief/pitch/page.tsx',
       'src/app/competition/page.tsx',
+      'src/app/skills/page.tsx',
       'src/app/settings/page.tsx'
     ];
     for (const hub of hubPaths) {
       const text = components.find(({ path }) => path === hub)!.text;
       expect(text, `${hub} should render PageShellHeader`).toContain('PageShellHeader');
-      expect(text, `${hub} should normalize logos with VendorBadge`).toContain('VendorBadge');
       expect(text, `${hub} should not render raw CompanyLogo`).not.toContain('<CompanyLogo');
+    }
+    // Hubs that show a company draw it with VendorBadge.
+    for (const hub of ['src/app/brief/pitch/page.tsx', 'src/app/competition/page.tsx', 'src/components/brief/brief-card.tsx']) {
+      expect(components.find(({ path }) => path === hub)!.text, `${hub} should normalize logos with VendorBadge`).toContain('VendorBadge');
     }
 
     const homePage = components.find(({ path }) => path === 'src/app/page.tsx')!.text;

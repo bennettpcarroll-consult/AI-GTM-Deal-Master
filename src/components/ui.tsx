@@ -408,7 +408,7 @@ export function StatusPill({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-medium ${STATUS_PILL_STYLES[variant]}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 t-chip font-medium ${STATUS_PILL_STYLES[variant]}`}
     >
       {children}
     </span>

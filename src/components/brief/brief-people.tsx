@@ -1,0 +1,51 @@
+import { RolePortrait } from '@/components/reveal/role-portrait';
+import { VetoBadge } from '@/components/veto-badge';
+import type { BriefPerson, DealBrief } from '@/lib/brief';
+import { arcFor, dealAccount, type Curriculum } from '@/lib/curriculum/load';
+import { assignRoomArchetypes, type ArchetypeAssignment } from '@/lib/role-archetypes';
+import type { Trajectory } from '@/lib/store';
+
+type Face = ArchetypeAssignment & { firstName: string };
+
+/**
+ * Faces for the brief's people, drawn over the same seats and seed the room uses, so a buyer keeps one face from the
+ * brief into the room: an authored arc seats each pillar's named cast; a generated deal seats its committee by role.
+ */
+export function briefFaces(curriculum: Curriculum, trajectory: Trajectory, brief: DealBrief): Record<string, Face> {
+  const seatId = trajectory.seatId ?? undefined;
+  const account = dealAccount(curriculum, trajectory.clusterId, trajectory.verticalId, seatId);
+  const arc = account.name ? arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, seatId) : null;
+  const faces: Record<string, Face> = {};
+  if (arc) {
+    for (const pillar of arc.pillars) {
+      const seats = pillar.cast.map((member) => ({ key: `${member.name}, ${member.role}`, name: member.name, role: member.role }));
+      const assigned = assignRoomArchetypes(seats, `${trajectory.clusterId}__${trajectory.verticalId}`);
+      for (const member of pillar.cast) faces[member.name] ??= assigned[`${member.name}, ${member.role}`]!;
+    }
+    return faces;
+  }
+  const seats = brief.people.map((person) => ({ key: person.role, name: person.role, role: person.role }));
+  const assigned = assignRoomArchetypes(seats, account.scenario.id);
+  for (const person of brief.people) faces[person.name] = assigned[person.role]!;
+  return faces;
+}
+
+/** One person: face, name, full role (never truncated), the veto badge, and for a generated deal what they are measured on. */
+export function PersonRow({ person, face, detail = false }: { person: BriefPerson; face?: Face; detail?: boolean }) {
+  // A generated committee is seated by role, so the face's first name is the person's name.
+  const name = person.name === person.role ? (face?.firstName ?? person.role) : person.name;
+  return (
+    <li className="flex items-start gap-3">
+      {face && <RolePortrait assignment={face} size="md" />}
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="flex flex-wrap items-center gap-2 t-small font-medium text-ink">
+          {name}
+          {person.veto && <VetoBadge />}
+        </span>
+        <span className="t-chip text-slate">{person.role}</span>
+        {detail && person.kpis && person.kpis.length > 0 && <span className="t-chip text-charcoal">Measured on {person.kpis.join(', ').toLowerCase()}</span>}
+        {detail && person.fear && <span className="t-chip italic text-charcoal">“{person.fear}”</span>}
+      </span>
+    </li>
+  );
+}

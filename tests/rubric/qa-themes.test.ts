@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { briefSectionOpen } from '../../src/lib/brief';
+import { BRIEF_SECTIONS, sectionProven } from '../../src/lib/brief';
 import { loadCompetition, seatsFor, seatVerticals, type Player } from '../../src/lib/competition';
 import { clusterForSeat, dealAccount, loadCurriculum, pathVertical, scenarioFor, seatDealFor } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '../../src/lib/curriculum/schema';
@@ -241,20 +241,17 @@ describe('QA theme: grades and badges mean what they say [A-040, A-041, B-009]',
   });
 });
 
-describe('QA theme: the brief is earned, not given away [A-059, B-011]', () => {
-  it('earns the brief section by section on /brief, and keeps Competition open as pre-meeting prep', () => {
+describe('QA theme: the brief is open from day one, never earned [A-059, B-011, superseded 2026-12-06]', () => {
+  it('reads every brief section on a fresh path; a pillar only stamps it proven', () => {
+    // Benney, 2026-12-06 (outside VP sales audit): a good rep knows the brief before the first call, so nothing is
+    // locked behind the drills that test it. Competition and the brief no longer disagree about what is open.
     const fresh = { id: 'x', clusterId: 'foundation_models', verticalId: 'insurance', seatId: 'openai', createdAt: '', sessions: [], drills: {}, boss: {} } as Trajectory;
-    expect(briefSectionOpen(fresh, 'pitch')).toBe(true);
-    expect(briefSectionOpen(fresh, 'win')).toBe(false);
-    expect(briefSectionOpen(fresh, 'rivals')).toBe(false);
-    expect(briefSectionOpen(fresh, 'questions')).toBe(false);
-    expect(briefSectionOpen({ ...fresh, boss: { '2': { passed: true, bestScore: 90 } } }, 'rivals')).toBe(true);
-    expect(briefSectionOpen(fresh, 'questions', true)).toBe(true);
-    // Competition is pre-meeting prep and reads in full before Drill 1 (Benney, 2026-12-06, after the outside audit):
-    // the brief's pillar unlocks stay on /brief, never on the Competition matchup.
-    const page = read('src/app/competition/page.tsx');
-    expect(page).not.toContain('Unlocks in Pillar');
-    expect(page).not.toContain('briefSectionOpen');
+    for (const section of BRIEF_SECTIONS) expect(sectionProven(fresh, section.id)).toBe(false);
+    expect(sectionProven({ ...fresh, boss: { '2': { passed: true, bestScore: 90 } } }, 'counters')).toBe(true);
+    for (const page of ['src/app/brief/page.tsx', 'src/app/brief/pitch/page.tsx', 'src/app/competition/page.tsx']) {
+      const text = read(page);
+      expect(text, page).not.toMatch(/\bLock\b|unlocked|Unlocks in Pillar/);
+    }
   });
 });
 

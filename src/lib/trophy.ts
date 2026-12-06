@@ -51,6 +51,9 @@ export function deriveDealTrophy(
   const displacedRival = 'Status Quo';
   const vetoHolderLabel = scenario?.deal?.veto_holder?.role ?? 'Executive Sponsor';
 
+  // One name per pillar: the plate reads the rubric's role title, the same one the path shows (outside audit 2026-12-06:
+  // Pillar 02 was "Value Challenger" on the path and "Value Architect" on its plate).
+  const pillarTitle = (tier: 1 | 2 | 3 | 4) => curriculum.rubrics[tier].role_title;
   const t1 = tierUnlocked(trajectory, 2);
   const t2 = tierUnlocked(trajectory, 3);
   const t3 = tierUnlocked(trajectory, 4);
@@ -59,28 +62,28 @@ export function deriveDealTrophy(
   const plates: [TrophyPlate, TrophyPlate, TrophyPlate, TrophyPlate] = [
     {
       pillarIndex: 1,
-      pillarTitle: 'Deal Inspector',
+      pillarTitle: pillarTitle(1),
       label: '01 Veto Mapped',
       proofSummary: vetoHolderLabel,
       unlocked: t1
     },
     {
       pillarIndex: 2,
-      pillarTitle: 'Value Architect',
+      pillarTitle: pillarTitle(2),
       label: '02 Rival Displaced',
       proofSummary: `Displaced ${displacedRival}`,
       unlocked: t2
     },
     {
       pillarIndex: 3,
-      pillarTitle: 'Consumption Architect',
+      pillarTitle: pillarTitle(3),
       label: '03 Production Cleared',
       proofSummary: 'Exit gates & ramp signed',
       unlocked: t3
     },
     {
       pillarIndex: 4,
-      pillarTitle: 'Executive Closer',
+      pillarTitle: pillarTitle(4),
       label: '04 Closed Won',
       proofSummary: 'Board case & paper closed',
       unlocked: t4

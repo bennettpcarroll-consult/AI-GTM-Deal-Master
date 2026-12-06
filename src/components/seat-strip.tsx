@@ -1,71 +1,34 @@
 'use client';
 
-import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
-import { VendorBadge } from '@/components/ui';
-import { briefFor } from '@/lib/brief';
-import { loadCompetition, seatsFor } from '@/lib/competition';
+import { loadCompetition, seatById, seatsFor } from '@/lib/competition';
 import type { Curriculum } from '@/lib/curriculum/load';
 import { assignSeat, type AppState, type Trajectory } from '@/lib/store';
 import type { UpdateAppState } from '@/lib/use-app-state';
 
 /**
- * The company strip at the top of the path. With a company: who you sell for, its value line and how much of
- * the company brief you have earned, one tap from the brief. A path made before the company pick shows the
- * layer's companies instead: one tap gives the path its company and keeps every bit of progress.
+ * The company pick for a path made before onboarding asked it: one tap gives the path its company and keeps every bit
+ * of progress. A path with a company shows nothing here; its brief is one tap away on the Brief card.
  */
-export function SeatStrip({ curriculum, state, trajectory, update }: { curriculum: Curriculum; state: AppState; trajectory: Trajectory; update: UpdateAppState }) {
+export function SeatStrip({ trajectory, update }: { curriculum?: Curriculum; state?: AppState; trajectory: Trajectory; update: UpdateAppState }) {
   const competition = loadCompetition();
-  const brief = briefFor(curriculum, trajectory, competition, state.reviewer);
-
-  if (!brief) {
-    return (
-      <section className="card flex flex-col gap-3 p-4" aria-labelledby="seat-pick">
-        <h2 id="seat-pick" className="t-item">
-          Who do you sell for?
-        </h2>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Companies">
-          {seatsFor(competition, trajectory.clusterId).map((player) => (
-            <button
-              key={player.id}
-              type="button"
-              className="t-chip min-h-10 rounded-full border border-hairline bg-paper px-4 text-charcoal transition hover:border-rule-strong"
-              onClick={() => update((current) => assignSeat(current, trajectory.id, player.id))}
-            >
-              {player.name}
-            </button>
-          ))}
-        </div>
-      </section>
-    );
-  }
-
-  const pct = brief.sections.length > 0 ? Math.round((brief.unlocked / brief.sections.length) * 100) : 0;
-
+  if (seatById(competition, trajectory.clusterId, trajectory.seatId)) return null;
   return (
-    <Link
-      href="/brief"
-      className="card flex flex-col gap-2 p-4 transition hover:border-rule-strong"
-      aria-label={`${brief.seat.name} brief, ${brief.unlocked} of ${brief.sections.length} sections`}
-    >
-      <div className="flex items-center justify-between gap-2">
-        <span className="flex min-w-0 items-center gap-2">
-          <VendorBadge id={brief.seat.id} alt={brief.seat.name} size="sm" />
-          <span className="truncate t-small font-medium text-ink" data-allow-truncate>
-            {brief.seat.name} Brief
-          </span>
-        </span>
-        <span className="inline-flex shrink-0 items-center gap-1.5">
-          <span className="t-chip tabular-nums text-slate">
-            {brief.unlocked}/{brief.sections.length}
-          </span>
-          <ChevronRight className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
-        </span>
+    <section className="card flex flex-col gap-3 p-4" aria-labelledby="seat-pick">
+      <h2 id="seat-pick" className="t-item">
+        Who do you sell for?
+      </h2>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Companies">
+        {seatsFor(competition, trajectory.clusterId).map((player) => (
+          <button
+            key={player.id}
+            type="button"
+            className="t-chip min-h-10 rounded-full border border-hairline bg-paper px-4 text-charcoal transition hover:border-rule-strong"
+            onClick={() => update((current) => assignSeat(current, trajectory.id, player.id))}
+          >
+            {player.name}
+          </button>
+        ))}
       </div>
-      <span className="line-clamp-2 t-chip text-slate">{brief.seat.value}</span>
-      <span className="h-1 w-full overflow-hidden rounded-full bg-deep" aria-hidden="true">
-        <span className="block h-full rounded-full bg-scale-ink transition-all duration-rise" style={{ width: `${pct}%` }} />
-      </span>
-    </Link>
+    </section>
   );
 }
