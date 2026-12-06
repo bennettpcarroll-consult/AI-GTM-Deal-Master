@@ -23,7 +23,15 @@ export default function ChallengePage() {
   useEffect(() => {
     if (challenge === null) router.replace('/start');
   }, [challenge, router]);
-  if (!state || !challenge) return <Loading />;
+  // A case link (o=brief) is the pick itself: it opens that deal's Brief, with the first meeting one tap on.
+  const toBrief = Boolean(state && challenge?.open === 'brief');
+  useEffect(() => {
+    if (!toBrief || !challenge) return;
+    update((current) => addOrActivateTrajectory(current, challenge.clusterId, challenge.verticalId, [], undefined, challenge.seatId));
+    router.replace(`/brief?meeting=${challenge.tier}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [toBrief]);
+  if (!state || !challenge || toBrief) return <Loading />;
   const curriculum = loadCurriculum();
   const seat = playerById(loadCompetition(), challenge.clusterId, challenge.seatId);
   // A company's own case names its account (Commonwealth Bank), so the link says exactly which deal it opens.
