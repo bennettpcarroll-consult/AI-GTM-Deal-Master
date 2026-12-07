@@ -10,6 +10,7 @@ import consumerBrands from '../../../curriculum/verticals/consumer_brands.json';
 import healthcare from '../../../curriculum/verticals/healthcare.json';
 import softwareTech from '../../../curriculum/verticals/software_tech.json';
 import government from '../../../curriculum/verticals/government.json';
+import retail from '../../../curriculum/verticals/retail.json';
 import defence from '../../../curriculum/verticals/defence.json';
 import meddpicc from '../../../curriculum/frameworks/meddpicc.json';
 import commandOfTheMessage from '../../../curriculum/frameworks/command_of_the_message.json';
@@ -34,6 +35,7 @@ import arcAgenticharnessBankingfsi from '../../../curriculum/arcs/agentic_harnes
 import arcFoundationmodelsBankingfsiMistral from '../../../curriculum/arcs/foundation_models__banking_fsi__mistral.json';
 import arcFoundationmodelsGovernmentMistral from '../../../curriculum/arcs/foundation_models__government__mistral.json';
 import arcFoundationmodelsDefenceMistral from '../../../curriculum/arcs/foundation_models__defence__mistral.json';
+import arcVerticalagentsRetailHilbert from '../../../curriculum/arcs/vertical_agents__retail__hilbert.json';
 import scnComputeinfraBankingfsi from '../../../curriculum/scenarios/compute_infra__banking_fsi.json';
 import scnComputeinfraInsurance from '../../../curriculum/scenarios/compute_infra__insurance.json';
 import scnComputeinfraLawfirms from '../../../curriculum/scenarios/compute_infra__law_firms.json';
@@ -41,6 +43,7 @@ import scnComputeinfraConsumerbrands from '../../../curriculum/scenarios/compute
 import scnFoundationmodelsBankingfsi from '../../../curriculum/scenarios/foundation_models__banking_fsi.json';
 import scnFoundationmodelsGovernment from '../../../curriculum/scenarios/foundation_models__government.json';
 import scnFoundationmodelsDefence from '../../../curriculum/scenarios/foundation_models__defence.json';
+import scnVerticalagentsRetail from '../../../curriculum/scenarios/vertical_agents__retail.json';
 import scnFoundationmodelsInsurance from '../../../curriculum/scenarios/foundation_models__insurance.json';
 import scnFoundationmodelsLawfirms from '../../../curriculum/scenarios/foundation_models__law_firms.json';
 import scnFoundationmodelsConsumerbrands from '../../../curriculum/scenarios/foundation_models__consumer_brands.json';
@@ -183,6 +186,7 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'verticals/healthcare.json', data: healthcare },
   { file: 'verticals/software_tech.json', data: softwareTech },
   { file: 'verticals/government.json', data: government },
+  { file: 'verticals/retail.json', data: retail },
   { file: 'verticals/defence.json', data: defence },
   { file: 'frameworks/meddpicc.json', data: meddpicc },
   { file: 'frameworks/command_of_the_message.json', data: commandOfTheMessage },
@@ -206,6 +210,7 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'arcs/foundation_models__banking_fsi__mistral.json', data: arcFoundationmodelsBankingfsiMistral },
   { file: 'arcs/foundation_models__government__mistral.json', data: arcFoundationmodelsGovernmentMistral },
   { file: 'arcs/foundation_models__defence__mistral.json', data: arcFoundationmodelsDefenceMistral },
+  { file: 'arcs/vertical_agents__retail__hilbert.json', data: arcVerticalagentsRetailHilbert },
   { file: 'scenarios/compute_infra__banking_fsi.json', data: scnComputeinfraBankingfsi },
   { file: 'scenarios/compute_infra__insurance.json', data: scnComputeinfraInsurance },
   { file: 'scenarios/compute_infra__law_firms.json', data: scnComputeinfraLawfirms },
@@ -213,6 +218,7 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'scenarios/foundation_models__banking_fsi.json', data: scnFoundationmodelsBankingfsi },
   { file: 'scenarios/foundation_models__government.json', data: scnFoundationmodelsGovernment },
   { file: 'scenarios/foundation_models__defence.json', data: scnFoundationmodelsDefence },
+  { file: 'scenarios/vertical_agents__retail.json', data: scnVerticalagentsRetail },
   { file: 'scenarios/foundation_models__insurance.json', data: scnFoundationmodelsInsurance },
   { file: 'scenarios/foundation_models__law_firms.json', data: scnFoundationmodelsLawfirms },
   { file: 'scenarios/foundation_models__consumer_brands.json', data: scnFoundationmodelsConsumerbrands },

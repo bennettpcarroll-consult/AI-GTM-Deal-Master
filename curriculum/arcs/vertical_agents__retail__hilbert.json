@@ -1,0 +1,3091 @@
+{
+  "id": "vertical_agents__retail__hilbert",
+  "cluster": "vertical_agents",
+  "vertical": "retail",
+  "seat": "hilbert",
+  "account": {
+    "name": "Super Retail Group",
+    "summary": "Four brands and 13.1 million active club members who drive 85.5% of sales. Member offers go out every week, and nobody can say which ones earned their discount.",
+    "intel": [
+      "13.1M active club members drive 85.5% of sales (FY26)",
+      "rebel's margin rose on promotional discipline; Macpac's fell 30 bps on clearance",
+      "Simulated: about A$40M a year in rebel member discounts",
+      "Simulated: privacy reviews every new use of member data"
+    ],
+    "veto": "owen",
+    "badge": "ANZ case",
+    "disclosure": "Simulation. Public facts are cited; the people, internal numbers and dialogue are invented.",
+    "value": {
+      "amount": "About A$0.6M a year",
+      "basis": "Simulated: an annual platform fee sized by members modelled and data volume."
+    }
+  },
+  "pillars": [
+    {
+      "tier": 1,
+      "stage": "Qualify the wedge",
+      "problem": "The club sends offers every week through a CRM that already personalises them. Is there a deal here, or one loyalty team curious about AI labels?",
+      "concept": {
+        "title": "Don't replace the CRM. Find the decision it can't make.",
+        "body": "A retailer that already sends personalised offers won't buy a second sender. Qualify the decision nobody owns end to end, how deep each offer goes against margin, then get its cost, its signer and its path through privacy in the buyer's own words.",
+        "weak": "Let's connect your data and see what the agents find.",
+        "strong": "Which offer decision costs you the most margin, and who can explain it today?"
+      },
+      "cast": [
+        {
+          "id": "nadia",
+          "name": "Chloe Barker",
+          "role": "Head of Loyalty and CRM"
+        },
+        {
+          "id": "owen",
+          "name": "Omar Siddiqui",
+          "role": "Head of Privacy and Data Governance"
+        },
+        {
+          "id": "lena",
+          "name": "Lucia Moretti",
+          "role": "General Counsel"
+        },
+        {
+          "id": "callum",
+          "name": "Mateo Ruiz",
+          "role": "Chief Customer Officer"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Find the decision and the number",
+          "glyph": "chart-line",
+          "setting": "First meeting in Brisbane. Chloe asked for it after a demo of discount-sensitivity labels. Omar from privacy joins for twenty minutes.",
+          "beats": [
+            {
+              "id": "sr-t1-d1-1",
+              "speaker": "nadia",
+              "line": "Thirteen million club members, and they drive eighty-five percent of our sales. We already send them offers every week. Why would we need you?",
+              "skill": "account_research",
+              "goal": "Show you did the research",
+              "why": "A specific guess about the decision nobody owns earns harder questions, and a correction teaches you more than a blank question.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "At eighty-five percent, a member offer is your price. My guess: the same offer reaches members who'd pay full price anyway. Close?",
+                  "reply": "Close. Every rebel member gets the same event offer, and nobody can say who would have bought anyway."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Walmart and FreshDirect run on Hilbert, and a16z led our Series A. Isn't that the kind of proof a retailer your size looks for first?",
+                  "reply": "Their customers aren't our members. Logos don't tell me anything about our club.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our agents could run every offer for all four brands from next month. Shall we scope the whole club now?",
+                  "reply": "All four brands at once? We can't even agree one offer calendar.",
+                  "failure": "early_pitch"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d1-ow",
+              "speaker": "nadia",
+              "line": "Our data science team says it can build a propensity model in a quarter. Why not let them?",
+              "skill": "competition",
+              "goal": "Answer the build-it-yourself option",
+              "why": "Respect the buyer's own team, then hand the question to the person who owns the real gate. An accuracy fight with a model nobody has built yet is one you lose.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "They could build it. Where it tends to break is upkeep, and explaining each offer to a member. Omar, is that where your last home-built model stalled?",
+                  "reply": "That's exactly where it stalled. Nobody could tell me why one member got twenty percent off and another didn't.",
+                  "reply_by": "owen"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our models are calibrated and deterministic, so they'll beat anything a team builds in a quarter. Doesn't accuracy settle it?",
+                  "reply": "Their model doesn't exist yet. You can't beat it on paper.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then let's settle it with a free bake-off, our labels against theirs on the whole club for a quarter. Shall I book it?",
+                  "reply": "No member data goes into a free bake-off before I've reviewed it.",
+                  "reply_by": "owen",
+                  "failure": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d1-2",
+              "speaker": "owen",
+              "line": "From the tenth of December, our privacy policy has to say where a program makes decisions about people. Offers might count.",
+              "skill": "discovery_questioning",
+              "goal": "Map how the work runs today",
+              "why": "Ask how the gate really runs before you offer anything. The answer is the cost you will price later.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Walk me through how you'd decide today whether a personalised offer is a decision you have to disclose.",
+                  "reply": "Legal and I review each use, write the purpose down and update the policy. Six weeks per use, at least."
+                },
+                {
+                  "kind": "weak",
+                  "text": "So it's mainly a wording change, then? We could send you sample disclosure text that other retailers have reused.",
+                  "reply": "The wording is the last step. You're skipping the review.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Plenty of retailers treat offers as marketing, not decisions. Would that view do here?",
+                  "reply": "Not after the regulator's guidance. I won't bet the brand on it.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d1-3",
+              "speaker": "nadia",
+              "line": "Meanwhile finance keeps asking me what our member offers actually earn.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the pain",
+              "whisper": "The pain sits with finance, not with Chloe. Get the spend first, then how much of it was wasted.",
+              "why": "Ask for the spend and the waste together, so the pain arrives with a number the buyer can check.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How much goes on member offers a year, and how much of it do you think lands on members who'd have bought anyway?",
+                  "reply": "About forty million in rebel member discounts. How much is wasted, nobody knows. Finance just keeps asking.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Is it really an offer problem? If store traffic picked up again, wouldn't the margin come back on its own over the season?",
+                  "reply": "Traffic is fine. The discounts are the leak.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Retailers using growth AI usually cut discount spend by a third. Would that be worth a look here?",
+                  "reply": "Every vendor walks in with a third.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d1-4",
+              "speaker": "nadia",
+              "line": "Last season's trading review was the hardest one I've sat through.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Pin the cost",
+              "why": "Ask for the measured consequence in the buyer's own terms. A number finance already reports beats any estimate of yours.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What did the review show, in margin or members, that finance traced back to the offers?",
+                  "reply": "Forty million in member discounts, and finance traced a third of it to members who'd bought at full price the month before.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Every retailer has a tough season. Shall we look at how this could help when the next one comes?",
+                  "reply": "Next season isn't the point. This one cost us.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "So the margin hit came mostly from Macpac's clearance, I'm assuming?",
+                  "reply": "I didn't mention Macpac. Let me give you rebel's number.",
+                  "failure": "leading_question"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d1-5",
+              "speaker": "owen",
+              "line": "If this ever goes ahead, I'll need to know what working means for our members.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the success measure",
+              "why": "Let the gatekeeper define fair. His definition is the only one that will be tested.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would you need to see behind each offer decision before you'd call it fair to members?",
+                  "reply": "Every offer traced to a reason we can explain to a member, and nobody priced on anything sensitive. Proven on past events.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would open rates be the right yardstick? Most CRM teams count clicks per send.",
+                  "reply": "Clicks are Chloe's number. Mine is whether we can explain it.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Hilbert has forty-plus integrations, deterministic models, SOC 2 Type II and agents that write labels into your tools.",
+                  "reply": "A feature list doesn't answer a member's complaint.",
+                  "failure": "feature_dump"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d1-6",
+              "speaker": "nadia",
+              "line": "Omar's bar and finance's bar aren't the same thing, though.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin both bars in one number",
+              "whisper": "Two owners, two numbers. Get both in one sentence and the pilot has a finish line.",
+              "why": "Write both bars into one measure so neither side can call the pilot a failure later.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Let's write both down. What gross profit per member does finance need, and how many past events would Omar check?",
+                  "reply": "More gross profit per member than a holdout on today's offers, and every offer explainable on two past events. Both, or it doesn't ship.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Wouldn't more revenue per send be enough for finance, as long as Omar signs off the wording?",
+                  "reply": "Revenue per send is how we got here.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's not over-engineer it at this stage. We can agree the measures together once the agents are live and learning.",
+                  "reply": "That's how our last personalisation pilot died.",
+                  "failure": "accept_vague"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Coach or champion",
+          "glyph": "user-check",
+          "setting": "Second call. Chloe has shared your notes with finance and wants to know how this gets past data governance.",
+          "beats": [
+            {
+              "id": "sr-t1-d2-1",
+              "speaker": "nadia",
+              "line": "I liked the first call, but I'm not sure how this gets past data governance.",
+              "skill": "listening_summarizing",
+              "goal": "Play back what you heard",
+              "why": "A summary in the buyer's numbers proves you listened and invites the correction that tells you what governance will really ask.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Playing it back: forty million in discounts, a third to full-price buyers, every offer explainable to Omar. Did I miss anything?",
+                  "reply": "One thing. The board wants all four brands on one customer view by next year."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Great. Shall I send our SOC 2 Type II report over today, so your governance team can get started on it?",
+                  "reply": "That's a security file. I said governance.",
+                  "failure": "not_listening"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our labels are deterministic, so governance teams tend to sign them off quickly. It should be easy.",
+                  "reply": "Nothing that touches member data is quick here.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d2-2",
+              "speaker": "nadia",
+              "line": "I can push this internally, but I've pushed things before that died in governance.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Test for a champion",
+              "whisper": "Liking you is coaching. A champion shows you the route that worked last time.",
+              "why": "Asking how a past win got approved tests access with evidence, instead of assuming enthusiasm means power.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Think of one that did get through. Who did you take it to, and what did they need in hand?",
+                  "reply": "The new member tiers last year. I took them to Mateo with finance's model already signed. That's what worked.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Great. I'll write the whole business case myself and send it to you to take forward.",
+                  "reply": "A vendor's case with my name on top won't get past Mateo.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Perfect, so you're our champion here. Can you get this signed off before the end of the half?",
+                  "reply": "Wanting it isn't the same as signing it.",
+                  "failure": "coach_as_champion",
+                  "flag": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d2-3",
+              "speaker": "nadia",
+              "line": "Mateo listens to Omar more than me on anything with member data.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Get the champion to commit",
+              "why": "Ask the champion to carry the gatekeeper's evidence and put her own name to it. That is the test of a real champion.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would you take Omar's review plan to Mateo yourself, and put your own name on the recommendation?",
+                  "reply": "Yes. If Omar signs the review plan, I'll take it to Mateo myself and own the recommendation.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Makes sense. Let me know how your next catch-up with Mateo goes, and I'll follow up after that.",
+                  "reply": "Then you'll hear nothing for a month.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then maybe I should go straight to Mateo and save you the trouble?",
+                  "reply": "Go around me and you lose me, and Omar with me.",
+                  "failure": "go_around"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d2-4",
+              "speaker": "nadia",
+              "line": "Budget is the other question. Most of this year's money went on the loyalty rebuild.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Find who signs",
+              "why": "Ask who signs for this kind of purchase before you assume it rides on money already spent.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who signs for a growth platform like this, and is it the same budget as the loyalty rebuild?",
+                  "reply": "Not the same. The rebuild was capital. This would be operating spend in my budget, and Mateo owns it above a cap.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "As head of loyalty, you'll be signing this off yourself, I'm assuming?",
+                  "reply": "Not at this size, no.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Since the loyalty rebuild is funded, could our fee ride on that same program and save everyone time?",
+                  "reply": "That program has closed. Finance won't reopen it for a new vendor.",
+                  "failure": "assumed_authority"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d2-5",
+              "speaker": "nadia",
+              "line": "The cap is where it gets political.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the signer and the condition",
+              "whisper": "Ask for the cap and what unlocks it. The condition is usually Omar.",
+              "why": "Get the number and the condition together. A cap without the condition only tells you who can say no.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What's the exact cap, and what does Mateo want on the table before he signs above it?",
+                  "reply": "I sign up to two hundred thousand. Above that, Mateo signs, and only with Omar's privacy review attached.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then let's keep it under your cap for now, and bring Mateo in later.",
+                  "reply": "Under my cap, it never gets past one brand.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we split it into two smaller orders, so it never needs Mateo's signature at all?",
+                  "reply": "Omar would spot that. So would internal audit.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Map the path to signature",
+          "glyph": "signature",
+          "setting": "Chloe brings in Lucia Moretti, General Counsel, who owns the privacy policy and every contract that touches member data.",
+          "beats": [
+            {
+              "id": "sr-t1-d3-1",
+              "speaker": "nadia",
+              "line": "If Omar and Mateo say yes, there are still steps after that.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the decision process",
+              "why": "Asking for each step and its owner maps the path before you forecast a close date.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which steps come after Mateo, and who owns each one?",
+                  "reply": "The privacy impact assessment, then the technology risk review, then procurement. Lucia owns the first.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sounds manageable. Shall we just get going and sort the steps out as they come?",
+                  "reply": "That's how vendors stall in our risk review.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "If Mateo signs, could we raise the order this month and run the rest alongside?",
+                  "reply": "Not before the impact assessment. Not with member data.",
+                  "failure": "premature_close"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d3-2",
+              "speaker": "lena",
+              "line": "From the tenth, our privacy policy must say where programs make decisions that significantly affect people. Personalised offers may be caught.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the steps and the time",
+              "whisper": "The regulator's guidance says personalised pricing or offers may be in scope. Treat Lucia as a gate, not a formality.",
+              "why": "The person who runs a gate knows its order and length. Asking her directly turns a formality into a dated step.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Clear. What does your assessment need from us, in what order, and how long does it usually take?",
+                  "reply": "The data list and how each label is made, then the risk review, then the contract. Ten weeks if your papers are ready on day one.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Walmart already runs on Hilbert. Do you really need a full assessment for a supplier with customers like that?",
+                  "reply": "Yes. Walmart's shoppers aren't our members.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's get through the pilot first and bring the assessment in once we know it works.",
+                  "reply": "Then the pilot can't touch a single member record.",
+                  "failure": "sequential_paper"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d3-3",
+              "speaker": "lena",
+              "line": "Where member data gets processed is where I start. Some suppliers process it offshore.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the paper process",
+              "why": "Ask what the contract must contain that suppliers struggle to give. That is the clause that decides the timeline.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would your team need in the contract that a growth platform supplier usually can't give you?",
+                  "reply": "Every place our data is processed, named, and no raw names or emails leaving our systems.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our standard terms already cover what most retailers ask for. Would you be happy to start from those?",
+                  "reply": "Most retailers aren't us. We start from ours.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's settle commercials first and pass the contract to legal at the end. It usually saves time.",
+                  "reply": "In my experience it adds a quarter.",
+                  "failure": "sequential_paper",
+                  "flag": "paper_process_ignored"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d3-4",
+              "speaker": "lena",
+              "line": "The data flow is the part suppliers hate writing down.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the data-flow clause",
+              "whisper": "Hashed member IDs, never names. Lead with what never leaves their systems.",
+              "why": "Offer to write the hardest clause now and ask what it must show. Modelling on hashed member IDs makes this one winnable.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Let's write it now. If we model on hashed member IDs only, what must your data-flow clause show?",
+                  "reply": "Hashed IDs only, every processing location named, and deletion when we leave. In writing, and legal starts with the pilot.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Fair. Could we come back to the data flow once there's a contract on the table?",
+                  "reply": "Then there won't be a contract.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Your member data is completely safe with us. We're SOC 2 Type II certified, so you won't need a separate clause.",
+                  "reply": "A certificate isn't a clause. Write it down.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "sr-t1-d3-5",
+              "speaker": "nadia",
+              "line": "So, what happens next?",
+              "skill": "next_step_control",
+              "goal": "Lock the next step",
+              "why": "Name each owner, each deliverable and a date, then ask for agreement. A vague follow-up loses the momentum the meeting built.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Omar drafts the review plan by Friday, Lucia sends her template, we meet Mateo on the twentieth. Does that work?",
+                  "reply": "It works. I'll book Mateo and bring Omar and Lucia."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's touch base in a couple of weeks and see where everyone has landed on it by then.",
+                  "reply": "In a fortnight nobody will remember this meeting.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we get a verbal yes today, so I can forecast this for the quarter?",
+                  "reply": "Nobody here gives a verbal yes on member data.",
+                  "failure": "premature_close"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The Chief Customer Officer walks in",
+        "setting": "The monthly loyalty review. Mateo Ruiz, Chief Customer Officer, sits in for the last fifteen minutes.",
+        "curveball": "The Chief Customer Officer joins unannounced and asks why the club needs another AI vendor when the CRM already personalises offers.",
+        "beats": [
+          {
+            "id": "sr-t1-capstone-1",
+            "speaker": "callum",
+            "line": "Our CRM already personalises offers. Why is another vendor on my agenda?",
+            "skill": "economic_buyer",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "Answer with the decision in one line, then confirm the signer the champion named. Authority is checked, never assumed.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Because a third of member discounts reach full-price buyers, and nobody can explain why. Above Chloe's cap, is this yours to sign?",
+                "reply": "It's mine. Above two hundred thousand, with Omar's review attached, I sign.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "What would you like to know about us first, before we get into it?",
+                "reply": "Why you're on my agenda. I just asked.",
+                "failure": "hand_over_control"
+              },
+              {
+                "kind": "trap",
+                "text": "Chloe has approved the budget, so this is really a formality for you, isn't it?",
+                "reply": "Nothing above her cap is a formality.",
+                "failure": "assumed_authority"
+              }
+            ]
+          },
+          {
+            "id": "sr-t1-capstone-2",
+            "speaker": "callum",
+            "line": "And why is that worth my time this half?",
+            "skill": "identify_pain",
+            "signal": "identify_pain",
+            "core": true,
+            "why": "Give the pain in finance's own figure and check it's the one the executive hears.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Forty million in rebel member discounts, a third traced to full-price buyers. Is that the figure finance raises with you?",
+                "reply": "That's the figure. Finance raises it every month.",
+                "evidence": {
+                  "key": "identify_pain",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Retailers using growth AI see real gains. Wouldn't that be worth your time?",
+                "reply": "Real gains isn't a figure.",
+                "failure": "benchmark"
+              },
+              {
+                "kind": "trap",
+                "text": "Our agents detect shifts, diagnose them, act inside your tools and learn from every result.",
+                "reply": "That's a loop diagram. What's it worth?",
+                "failure": "feature_dump"
+              }
+            ]
+          },
+          {
+            "id": "sr-t1-capstone-3",
+            "speaker": "callum",
+            "line": "Who here is actually carrying this?",
+            "skill": "champion",
+            "signal": "champion",
+            "core": true,
+            "why": "Name the champion and let her commit in front of the signer. A champion who says it herself is worth more than your word.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Chloe, with Omar's review plan. Chloe, would you put your name to it in front of Mateo?",
+                "reply": "I will. Omar's plan signed, and my name on the recommendation.",
+                "reply_by": "nadia",
+                "evidence": {
+                  "key": "champion",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Shouldn't we keep everyone across it as it moves along?",
+                "reply": "That's not an owner.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "Chloe's really excited about it, so she's our champion.",
+                "reply": "Excited isn't carrying it.",
+                "failure": "coach_as_champion",
+                "flag": "coach_as_champion"
+              }
+            ]
+          },
+          {
+            "id": "sr-t1-capstone-4",
+            "speaker": "callum",
+            "line": "What's the path after me?",
+            "skill": "decision_process",
+            "signal": "decision_process",
+            "why": "Play back the path the buyers gave you, with its length, and check it. A path you invent is a forecast you miss.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Lucia's assessment, the risk review, then procurement. Ten weeks if papers are ready. Does that match?",
+                "reply": "It matches. Ten weeks, and Lucia goes first.",
+                "evidence": {
+                  "key": "decision_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Fairly standard, I'd imagine. We'll work the rest of it out as we go along.",
+                "reply": "Imagining isn't a plan.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "Could you sign today and let the assessment run alongside?",
+                "reply": "Not with member data. Lucia goes first.",
+                "failure": "premature_close"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 2,
+      "stage": "Reframe before price",
+      "problem": "Procurement sees Hilbert as one more AI tool, and the CRM vendor is putting its own AI decisioning into the renewal.",
+      "concept": {
+        "title": "Sell the margin decision, not the channel.",
+        "body": "A decisioning add-on optimises the channel it sits in. Teach what the club hasn't priced: when members drive 85.5% of sales, an offer is the price, and a tool that only sees clicks is setting it. Count the cost, tailor it to each executive, then hold it against the bundle.",
+        "weak": "We're cheaper than the decisioning module in your renewal.",
+        "strong": "What did last year's member offers give away to people who'd have paid full price?"
+      },
+      "cast": [
+        {
+          "id": "fiona",
+          "name": "Freja Lund",
+          "role": "General Manager, Pricing and Promotions"
+        },
+        {
+          "id": "raj",
+          "name": "Ren Takahashi",
+          "role": "Head of Procurement"
+        },
+        {
+          "id": "callum",
+          "name": "Mateo Ruiz",
+          "role": "Chief Customer Officer"
+        },
+        {
+          "id": "nadia",
+          "name": "Chloe Barker",
+          "role": "Head of Loyalty and CRM"
+        },
+        {
+          "id": "hugh",
+          "name": "Moana Ngata",
+          "role": "Managing Director, rebel"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Teach the insight",
+          "glyph": "presentation",
+          "setting": "Freja Lund, General Manager of Pricing and Promotions, gives you twenty minutes before the weekly trading meeting.",
+          "beats": [
+            {
+              "id": "sr-t2-d1-1",
+              "speaker": "fiona",
+              "line": "Every vendor this year has pitched me AI personalisation. Tell me something I don't know.",
+              "skill": "commercial_insight",
+              "goal": "Lead with an insight",
+              "why": "An insight the buyer hasn't priced earns a second meeting. A product tour or a question back hands the meeting away.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "When members drive 85.5% of sales, a member offer isn't a promotion, it's your price. Few retailers price it that way. Do you?",
+                  "reply": "No. Offers sit with marketing. Pricing never sees them."
+                },
+                {
+                  "kind": "weak",
+                  "text": "We model churn risk, lifetime value, discount sensitivity and next purchase for every member, then write labels into forty-plus tools.",
+                  "reply": "That's a product tour. I asked what I'm missing.",
+                  "failure": "feature_dump"
+                },
+                {
+                  "kind": "trap",
+                  "text": "What would you most like to know about where AI in retail pricing is heading?",
+                  "reply": "You're asking me? I gave you twenty minutes to tell me.",
+                  "failure": "hand_over_control"
+                }
+              ]
+            },
+            {
+              "id": "sr-t2-d1-2",
+              "speaker": "fiona",
+              "line": "Offers do reach my margin report. Usually after the event.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the pain",
+              "why": "Asking how often and how much turns a vague leak into a count the buyer can check with her own team.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How many member events ran last year, and how much margin did a typical one give away?",
+                  "reply": "Eight on rebel alone. Each one gives up about two points of margin on the member basket.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Is one brand's event calendar causing most of that?",
+                  "reply": "It's every brand. Don't make it about one.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Training members to wait for offers could quietly wreck full-price trading. Isn't that worrying?",
+                  "reply": "Fear doesn't move my trading meeting. Numbers do.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "sr-t2-d1-3",
+              "speaker": "fiona",
+              "line": "Two points sounds like the cost of doing business.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Price the pain",
+              "whisper": "A point of margin is abstract. Members who'd have paid full price are a line finance already tracks.",
+              "why": "Put the leak on members who'd have paid anyway, and let the buyer give the number.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "If a third of those offers went to members who'd have paid full price, what is that worth in a year?",
+                  "reply": "Finance put it at about thirteen million of the forty. That's a number the board would ask about.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Industry studies say discounting costs retailers about three percent of sales. Would that be fair here?",
+                  "reply": "Industry studies aren't our members.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Investors watch retail margins closely. A miss there could hit the share price.",
+                  "reply": "You're still guessing at the cost.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "sr-t2-d1-4",
+              "speaker": "fiona",
+              "line": "So what would I measure if we fixed it?",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the measure",
+              "why": "Offer a measure the trading meeting can count and check it sits next to the one pricing already tracks.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would gross profit per member against a holdout be the measure, next to full-price sell-through?",
+                  "reply": "Gross profit per member, yes. I'd track it next to full-price sell-through.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "You'd never give margin away again, so the measure is simply zero waste.",
+                  "reply": "Nothing in trading is ever zero.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would open rates and redemptions per event be the right numbers to bring to your trading meeting?",
+                  "reply": "Redemptions are the problem, not the measure.",
+                  "failure": "vanity_metric"
+                }
+              ]
+            },
+            {
+              "id": "sr-t2-d1-5",
+              "speaker": "fiona",
+              "line": "Give me a target I can hold you to.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the target",
+              "whisper": "Use her measure and finance's in one target. Two owners, one paper.",
+              "why": "Propose the target in the buyer's own measures and ask if she would sign it. A target she signs becomes her paper.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Say the target is more gross profit per member than the holdout, repeat rate held. Would you sign that?",
+                  "reply": "Gross profit above the holdout, repeat rate held. Put that in the paper and I'll sign it.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we see what the pilot shows before we commit to any targets?",
+                  "reply": "Then I've nothing for the trading meeting.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'll guarantee a fifteen percent lift in revenue from day one, written into the contract.",
+                  "reply": "Nobody guarantees that. Now I doubt the rest.",
+                  "failure": "over_promise"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Tailor value to the executive",
+          "glyph": "users",
+          "setting": "Freja invites Mateo to her trading prep. Each wants a different answer from the same deal, and the CRM renewal is due.",
+          "beats": [
+            {
+              "id": "sr-t2-d2-1",
+              "speaker": "callum",
+              "line": "Freja hears margin. I hear one more system my team has to feed.",
+              "skill": "value_messaging",
+              "goal": "Tailor value to the Chief Customer Officer",
+              "why": "The Chief Customer Officer buys effort, not margin. Name his concern in his terms and check it before you answer it.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Labels land in the CRM your team already runs, so no new screen. Is the worry another tool to feed?",
+                  "reply": "That's the worry. Another tool my team feeds by hand."
+                },
+                {
+                  "kind": "weak",
+                  "text": "It's a powerful platform that drives growth right across the club, and your team will love working with it.",
+                  "reply": "Every vendor drives growth. Say what changes for my team.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would it help to know it's zero effort for your team once it's connected?",
+                  "reply": "Nothing my team touches is zero effort.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "sr-t2-d2-2",
+              "speaker": "fiona",
+              "line": "Mateo signs customer spend. Margin sits with me.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the economic buyer",
+              "whisper": "Two budgets means two signatures. Find out which comes first before you write the paper.",
+              "why": "When value lands in two budgets, ask how the money splits before you assume a single signer.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "If this wins back margin, does any of the cost come from your budget, or is it all Mateo's?",
+                  "reply": "Platform spend is Mateo's. If it wins back margin, pricing would co-fund the second year.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "So Mateo is the final signer, and you're advising on this one?",
+                  "reply": "I'm not just advising. Ask properly.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we fund it from the pricing budget instead, so it skips Mateo's investment review?",
+                  "reply": "Mateo would hear about it within a week.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "sr-t2-d2-3",
+              "speaker": "fiona",
+              "line": "Co-funding means two signatures, and that slows things down.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the signers",
+              "why": "Ask for the order of signatures and the threshold. That is the route the paper will take.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then whose signature comes first, and is there a threshold where one of you signs alone?",
+                  "reply": "Mateo signs first. Under a million he signs alone. Above that, the CFO co-signs.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "No problem. Shall we just work around the approvals as they come up?",
+                  "reply": "That's not an answer.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Two signatures is fine. We usually get both inside a week.",
+                  "reply": "Not here, you won't.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "sr-t2-d2-4",
+              "speaker": "callum",
+              "line": "Before any of that, I'll choose against what our CRM renewal already includes.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Open the criteria",
+              "why": "Ask how he will score you against what he already has. His order of criteria is the order you sell in.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How will you score it against the renewal: margin per member, effort for your team, cost, or something else?",
+                  "reply": "Margin per member first. Then effort for my team. Then cost.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sounds sensible. We'll fit whatever criteria you settle on, in whatever order your team decides is right.",
+                  "reply": "You'll fit them? You haven't heard them.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should procurement set the criteria, since they're running the CRM renewal?",
+                  "reply": "Procurement doesn't decide how we treat members. I do.",
+                  "failure": "wrong_person"
+                }
+              ]
+            },
+            {
+              "id": "sr-t2-d2-5",
+              "speaker": "fiona",
+              "line": "Pricing will add its own criterion to Mateo's list.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Pin the deal-breaker",
+              "whisper": "Her deal-breaker is the one the bundle fails. Let her say it.",
+              "why": "Ask for the criterion that rules a tool out at any price. That is the one the bundle can't meet.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would rule a tool out for pricing, even if it won on effort and cost?",
+                  "reply": "Any tool that sets offer depth without seeing product margin and returns. That rules it out at any price.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Walmart and FreshDirect already trust our models. Do you really need another criterion?",
+                  "reply": "Yes. This is our margin, not theirs.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Deterministic models give you the same score every run. That covers pricing, surely?",
+                  "reply": "The same score every run isn't a criterion.",
+                  "failure": "feature_dump"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Hold the cost of inaction",
+          "glyph": "hourglass",
+          "setting": "Ren Takahashi, Head of Procurement, has news from the CRM vendor before the renewal meeting.",
+          "beats": [
+            {
+              "id": "sr-t2-d3-1",
+              "speaker": "raj",
+              "line": "Our CRM vendor will add its AI decisioning to the renewal at no extra charge.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Open the competition",
+              "why": "Respect the rival's offer, then ask the question its design can't answer. Attacking the incumbent or matching price loses the room.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "That's a strong offer. Does its decisioning see product margin and returns, or only what happens inside the CRM?",
+                  "reply": "I didn't ask. Mateo's team is checking now.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Their decisioning just chases clicks. I wouldn't let it anywhere near your offers.",
+                  "reply": "Careful. They run our whole member channel.",
+                  "failure": "trash_competitor"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We can match that. Would forty percent off our fee keep us in the running against their free offer this year?",
+                  "reply": "So your price was never real?",
+                  "failure": "discount_before_value",
+                  "flag": "discount_before_pbo"
+                }
+              ]
+            },
+            {
+              "id": "sr-t2-d3-2",
+              "speaker": "callum",
+              "line": "My team came back. Their decisioning learns from sends and clicks inside the CRM.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Pin the comparison",
+              "whisper": "Never attack the incumbent. Let what it can't see make the case.",
+              "why": "Restate the rival's offer with what it can't see, in the buyer's own terms, and let the buyer draw the comparison.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "So it optimises conversion without seeing margin or returns. Is that how you'd compare the two?",
+                  "reply": "That's the comparison. Free decisioning on clicks, against yours on margin per member.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "On our own tests we beat their lift numbers. Would that settle it for you?",
+                  "reply": "Your tests aren't our members.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Honestly, AI bundled by a CRM vendor is always an afterthought.",
+                  "reply": "I don't need you running them down.",
+                  "failure": "trash_competitor"
+                }
+              ]
+            },
+            {
+              "id": "sr-t2-d3-3",
+              "speaker": "raj",
+              "line": "Even so, free beats paid in my world.",
+              "skill": "objection_handling",
+              "goal": "Handle the price objection",
+              "why": "Agree with the instinct, then put the hidden cost next to the price. A discount answers a question nobody asked.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Fair. If free keeps giving a third of offers to full-price buyers, is it still free?",
+                  "reply": "Not if Freja's numbers hold. I'll put that next to their price."
+                },
+                {
+                  "kind": "weak",
+                  "text": "We don't really compete on price. Why does procurement always want to start the conversation there?",
+                  "reply": "Because price is my job.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would a twenty percent discount make the difference for you?",
+                  "reply": "Now you're bidding against yourself.",
+                  "failure": "discount_before_value",
+                  "flag": "discount_before_pbo"
+                }
+              ]
+            },
+            {
+              "id": "sr-t2-d3-4",
+              "speaker": "nadia",
+              "line": "I need to take this to the trading meeting, and I'm not a margin person.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Arm the champion",
+              "whisper": "Trading listens to pricing. Put Freja next to Chloe, not your slides.",
+              "why": "A stretched champion needs a credible co-presenter, not slides. Offer the person the room already trusts.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would it help if Freja co-presents the margin numbers, so trading hears it from pricing?",
+                  "reply": "Yes. With Freja beside me, trading listens.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll prepare all the slides for you, and you can present them to trading exactly as they're written.",
+                  "reply": "Your slides with my name on them. They'll notice.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "You know the trading meeting better than anyone. Can you take it from here?",
+                  "reply": "Alone? That's how the last proposal died.",
+                  "failure": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "sr-t2-d3-5",
+              "speaker": "nadia",
+              "line": "Freja will do it if it's her analysis, not yours.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Commit the champion",
+              "why": "Make it her analysis and ask what she needs. Ownership is what turns a helper into a champion.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then it's hers. What would she need from us to run it on your last two member events?",
+                  "reply": "Both events' offer files, her margin by category and your holdout design. Then she presents it as hers.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Great, then we'll wait to hear how trading goes for Freja.",
+                  "reply": "That's not championing. That's waiting.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We have a standard ROI template retailers like. Shall I send it over for Freja to fill in?",
+                  "reply": "Freja fills in nobody's template.",
+                  "failure": "vendor_template"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The brand MD's question",
+        "setting": "Trading meeting. Moana Ngata, Managing Director of rebel, joins and opens with the CRM vendor's free offer.",
+        "curveball": "The brand MD asks why rebel should pay for a second system when the CRM renewal bundles decisioning for free.",
+        "beats": [
+          {
+            "id": "sr-t2-capstone-1",
+            "speaker": "hugh",
+            "line": "The CRM offer is free. Yours isn't. Make that make sense.",
+            "skill": "metrics",
+            "signal": "metrics",
+            "core": true,
+            "why": "Hold the value the buyers agreed before any price talk. Discounting first tells the room the number was soft.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Freja set the target: gross profit per member above a holdout. Would rebel use that measure too?",
+                "reply": "If pricing signed that target, rebel will use it.",
+                "evidence": {
+                  "key": "metrics",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "We could look at bringing our fee down, if that helps rebel.",
+                "reply": "You're negotiating with yourself.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "trap",
+                "text": "Would twenty-five percent off the first year close the gap for rebel?",
+                "reply": "It closes nothing. It tells me you're overpriced.",
+                "failure": "discount_before_value",
+                "flag": "discount_before_pbo"
+              }
+            ]
+          },
+          {
+            "id": "sr-t2-capstone-2",
+            "speaker": "hugh",
+            "line": "And against the free option, specifically?",
+            "skill": "competition",
+            "signal": "competition",
+            "core": true,
+            "why": "Put the rival's blind spot in the buyer's numbers and offer the analyst's figure. Slogans don't survive a trading meeting.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Free decisioning learns from clicks, so it keeps discounting full-price buyers. Want Freja's thirteen million on that?",
+                "reply": "Freja's figure, yes. Thirteen million a year isn't free.",
+                "evidence": {
+                  "key": "competition",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Doesn't our value go well beyond anything a bundled add-on could offer?",
+                "reply": "Value isn't a number.",
+                "failure": "generic_value"
+              },
+              {
+                "kind": "trap",
+                "text": "Bundled add-ons are always an afterthought. Ours is built for growth.",
+                "reply": "That's a slogan. Give me numbers.",
+                "failure": "trash_competitor"
+              }
+            ]
+          },
+          {
+            "id": "sr-t2-capstone-3",
+            "speaker": "hugh",
+            "line": "Assume I'm convinced. Who signs?",
+            "skill": "economic_buyer",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "Name the signers and their order as the buyers gave it, then ask where this executive sits. Never assume the person in the room signs.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Mateo signs first. Above a million the CFO co-signs. Where does rebel sit in that?",
+                "reply": "I sign off rebel's trading plan. Bring Mateo's signature and I'll back it with the CFO.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Chloe will handle the approvals on her side of the business.",
+                "reply": "Chloe can't sign this.",
+                "failure": "single_threading"
+              },
+              {
+                "kind": "trap",
+                "text": "You can sign this off yourself today, can't you, as managing director?",
+                "reply": "Not platform spend. Know who signs.",
+                "failure": "assumed_authority"
+              }
+            ]
+          },
+          {
+            "id": "sr-t2-capstone-4",
+            "speaker": "hugh",
+            "line": "Last thing. Why now, and not after peak trading?",
+            "skill": "identify_pain",
+            "signal": "identify_pain",
+            "why": "Answer why now with the buyer's own leak, then pace the plan to the trading calendar. Fake deadlines lose the room.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Thirteen million a year reaches full-price buyers. Shall we start the pilot after Boxing Day?",
+                "reply": "Thirteen million. Start it after Boxing Day, then.",
+                "evidence": {
+                  "key": "identify_pain",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Would it be easier for rebel to wait until the next financial year?",
+                "reply": "Then why should I fund it now?",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "Our pricing changes at the end of the month, so signing now locks the rate.",
+                "reply": "Your calendar isn't my reason.",
+                "failure": "fake_urgency"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 3,
+      "stage": "Bound the proof, price the ramp",
+      "problem": "Trading approved a proof on rebel's club. Without a holdout it proves nothing, and without a forecast finance can't fund the platform.",
+      "concept": {
+        "title": "A holdout and a forecast turn a pilot into a purchase.",
+        "body": "A pilot without a holdout proves nothing finance will sign. Agree the gates, the holdout and who signs before a single label is written. Then build the forecast from the club's own numbers, so the commitment covers only what the proof showed.",
+        "weak": "Let's give the agents a few months on the club and see.",
+        "strong": "If treated members beat the holdout on gross profit by week ten, do we go to committee in week twelve?"
+      },
+      "cast": [
+        {
+          "id": "ben",
+          "name": "Arjun Mehta",
+          "role": "Head of Data Science"
+        },
+        {
+          "id": "tara",
+          "name": "Siti Rahman",
+          "role": "Finance Director, Customer"
+        },
+        {
+          "id": "owen",
+          "name": "Omar Siddiqui",
+          "role": "Head of Privacy and Data Governance"
+        },
+        {
+          "id": "fiona",
+          "name": "Freja Lund",
+          "role": "General Manager, Pricing and Promotions"
+        },
+        {
+          "id": "nadia",
+          "name": "Chloe Barker",
+          "role": "Head of Loyalty and CRM"
+        },
+        {
+          "id": "lena",
+          "name": "Lucia Moretti",
+          "role": "General Counsel"
+        },
+        {
+          "id": "amara",
+          "name": "Marisol Vega",
+          "role": "Chief Risk Officer"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Set the exit gates",
+          "glyph": "milestone",
+          "setting": "Pilot kickoff. Arjun Mehta, Head of Data Science, owns the warehouse feeds. Omar owns the gates.",
+          "beats": [
+            {
+              "id": "sr-t3-d1-1",
+              "speaker": "ben",
+              "line": "The feeds are mapped into your schema. How long do you want to test for?",
+              "skill": "bounded_pov",
+              "goal": "Bound the pilot",
+              "why": "A date, a holdout and gates agreed before the first label make the pilot end in a decision.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Ten weeks, two member events, a twenty percent holdout agreed with Omar before the first label. Does week ten work?",
+                  "reply": "Week ten works if Omar agrees the gates today."
+                },
+                {
+                  "kind": "weak",
+                  "text": "As long as the team needs. Shall we see how it feels after a few events?",
+                  "reply": "A feeling isn't a result finance can sign.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "While the data is in, we could also label churn risk, lifetime value and next purchase for every brand, at no cost.",
+                  "reply": "One brand. One decision. Offer depth.",
+                  "failure": "feature_dump"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Why not keep it open-ended until everyone's comfortable? There's no charge while we pilot.",
+                  "reply": "Free with no end date is how pilots become shelfware.",
+                  "failure": "unbounded_pilot",
+                  "flag": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d1-2",
+              "speaker": "owen",
+              "line": "I'll agree gates. They'll be strict.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Open the criteria",
+              "why": "Ask what each gate tests and on which members. The gatekeeper's test is the only one that counts.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would each gate test, and on which members?",
+                  "reply": "No sensitive data in any label, every offer explainable, and the holdout untouched. On the four hundred thousand members in the test.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would a sample of five thousand members be enough to get started?",
+                  "reply": "Five thousand proves nothing on a club this size.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Shouldn't the main gate be how many offers the agents send each week?",
+                  "reply": "Volume isn't a gate.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we skip the holdout and judge the offers on results as we go?",
+                  "reply": "No holdout, no proof.",
+                  "failure": "lower_the_bar",
+                  "flag": "no_eval_harness"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d1-3",
+              "speaker": "owen",
+              "line": "And the pass mark?",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Pin the pass marks",
+              "whisper": "Ask which gate is pass or fail. That's the one that ends the pilot early.",
+              "why": "Get the mark for each gate and the one that is pass or fail. A gate without a mark is an opinion.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which mark does each gate need, and which one fails the pilot whatever the others show?",
+                  "reply": "A sensitive attribute in any label fails it outright. Every offer explainable in one line. The holdout can't be touched for ten weeks.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's set the marks once we've seen how the first event goes.",
+                  "reply": "Marks set after the results aren't marks.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our models are deterministic, so we'll pass everything. The marks won't really matter.",
+                  "reply": "Then you won't mind me setting them.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would Walmart's published results with Hilbert work as the pass mark here?",
+                  "reply": "Our members are the benchmark.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d1-4",
+              "speaker": "ben",
+              "line": "Say we pass. Then what?",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the process after the pilot",
+              "why": "Ask for the steps between a passed gate and a signature, and who owns each. Assuming a pass means a contract skips three steps.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Between a passed gate and a signature, what happens, and who is in each step?",
+                  "reply": "Omar signs the gate report, then Chloe takes it to Mateo. Lucia needs the assessment closed too.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then we sign. Shall I send the order form ahead so it's ready?",
+                  "reply": "That's three steps too early.",
+                  "failure": "premature_close"
+                },
+                {
+                  "kind": "weak",
+                  "text": "You tell me. What would you like to happen next?",
+                  "reply": "I asked you.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we agree now that a pass means a contract this half? Our pricing only holds until then.",
+                  "reply": "Pressure won't move Omar.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d1-5",
+              "speaker": "owen",
+              "line": "My gate report isn't the last word, by the way.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the dates",
+              "whisper": "Ask for the committee's meeting day. Your close date is that day, not the pilot's end.",
+              "why": "Ask who reads the report next and how long each step takes, so the forecast date comes from the buyer.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who reads your report after Mateo, and how many days does each step take?",
+                  "reply": "Mateo, then the technology risk committee on the first Monday of each month. Week ten pass, committee in week twelve.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll work out the rest once your report is done.",
+                  "reply": "Then you'll miss the committee.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then I'll work only with Arjun's team until your report is ready.",
+                  "reply": "Arjun doesn't sign anything.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we take your report straight to signature and skip the committee this time?",
+                  "reply": "Nobody skips the committee.",
+                  "failure": "premature_close"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Forecast and price the platform",
+          "glyph": "gauge",
+          "setting": "The pilot is scoped. Siti Rahman, Finance Director for Customer, wants a forecast before she funds the platform.",
+          "beats": [
+            {
+              "id": "sr-t3-d2-1",
+              "speaker": "tara",
+              "line": "I need the platform cost, not the pilot cost.",
+              "skill": "usage_forecast",
+              "goal": "Open the forecast",
+              "why": "Build the forecast from the club's own numbers. A price list or a peer average makes it your number.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Let's build it from your numbers. How many members across the four clubs would we model, and how many events a year?",
+                  "reply": "Thirteen million active members, about thirty events a year across the brands. rebel is four million of that.",
+                  "evidence": {
+                    "key": "usage_forecast",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our pricing is standard. Shall I send the price list over today?",
+                  "reply": "A price list isn't a forecast.",
+                  "failure": "rate_card"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Retailers your size usually spend a few hundred thousand a year with us. That's a safe estimate.",
+                  "reply": "We aren't most retailers.",
+                  "failure": "average_customer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "The simplest route is a three-year licence covering all four brands, so you never have to forecast this again.",
+                  "reply": "Simplest for you, biggest for me.",
+                  "failure": "max_commit"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d2-2",
+              "speaker": "tara",
+              "line": "Thirteen million members, thirty events. So what's the number?",
+              "skill": "pricing_unit_fluency",
+              "goal": "Price it in their unit",
+              "why": "Turn the forecast into one annual figure in the unit finance buys, and set it against the leak finance already counts.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "The fee scales with members and data volume. rebel's club is about six hundred thousand a year. Check it against the leak?",
+                  "reply": "Six hundred thousand against thirteen million in misplaced discounts. I can model that, if the holdout holds.",
+                  "evidence": {
+                    "key": "usage_forecast",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Honestly, it depends on members, data volume, integrations and events. Could I send a full model next week?",
+                  "reply": "I need a number for Friday.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "It's very cost-effective when you compare it with all the margin it wins back.",
+                  "reply": "Compared with what?",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "It pays for itself in the first event, so cost really shouldn't worry you.",
+                  "reply": "Cost is my whole job.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d2-3",
+              "speaker": "tara",
+              "line": "One more thing. Anything above a pilot goes through our vendor panel.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the buying route",
+              "whisper": "A vendor panel changes the paperwork, not the signer. Check Mateo still signs.",
+              "why": "Ask who raises it on the buying route and whether the real signer still signs. The route decides the timeline, not the signer.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then who raises it through the panel, and does it still need Mateo's signature?",
+                  "reply": "I raise it. Mateo still signs anything that touches member data.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sure, we can sort the panel out later, once the pilot's done.",
+                  "reply": "Later is too late for my budget.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll just work through you on the commercials, then, if that's easier.",
+                  "reply": "I don't sign member platforms.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we order it as a small marketing buy instead, so it skips Mateo entirely?",
+                  "reply": "Mateo would see it in my report.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d2-4",
+              "speaker": "fiona",
+              "line": "Siti tells me the money is sorted. I'm not sure it is.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the co-funder",
+              "why": "Ask the co-funder what she needs to see. A signer who is told her signature is a formality becomes a no.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would you need to see before pricing co-funds the second year?",
+                  "reply": "Omar's gate report and Siti's forecast on one page. Then pricing co-funds year two.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Siti has already signed off the money, so it should be fine.",
+                  "reply": "Siti isn't me.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would it help if we cut the price, so you don't need to co-fund?",
+                  "reply": "Cutting price to dodge me isn't clever.",
+                  "failure": "negotiate_against_self"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Siti's approval covers it, so your sign-off is really a formality, isn't it?",
+                  "reply": "Nothing I sign is a formality.",
+                  "failure": "assumed_authority"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d2-5",
+              "speaker": "ben",
+              "line": "Honestly, my team could build this on our warehouse now we've seen the schema.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Open the real alternative",
+              "why": "Agree they could, then ask what production would need. The honest gaps are upkeep, write-back and a contract privacy accepts.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "You could. What would production need: upkeep as the data changes, labels in every tool, a contract Omar accepts?",
+                  "reply": "Upkeep and the write-back. Nobody here maintains models across four brands, and Omar wants a contract.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Home-built models drift and nobody maintains them. I'd steer well clear.",
+                  "reply": "That's a sales line, not an argument.",
+                  "failure": "trash_competitor"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would twenty percent off make us cheaper than building it yourselves?",
+                  "reply": "Cheaper than my own team? Unlikely.",
+                  "failure": "discount_before_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Why not run both for another three months and see which does better?",
+                  "reply": "Three more months isn't in the plan.",
+                  "failure": "unbounded_pilot",
+                  "flag": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d2-6",
+              "speaker": "ben",
+              "line": "Upkeep is the gap. My team is flat out on the supply chain forecast.",
+              "skill": "cost_to_serve",
+              "signal": "competition",
+              "goal": "Price the alternative",
+              "whisper": "A home-built model costs data-scientist months. Ask how many, and from which priority.",
+              "why": "Price the build in the team's own time. Data-scientist months taken from another priority are the real cost of building it.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "So it's your build plus your team's time to keep it current. How many data-scientist months, taken from supply chain?",
+                  "reply": "Three data scientists for two quarters, then one for good, pulled off supply chain. Building it isn't free at that price.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our models beat home-built ones on most accuracy tests, so upkeep matters less.",
+                  "reply": "Accuracy tests again.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Fair enough. You know your team's workload far better than I do.",
+                  "reply": "Then you've just lost the argument.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Supply chain can wait a quarter, surely, if margin is the bigger prize?",
+                  "reply": "Supply chain never waits. Don't go there.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Ramp and the data flow",
+          "glyph": "trending-up",
+          "setting": "Week ten is close. Chloe wants the ramp agreed, and Lucia wants the data flow in writing.",
+          "beats": [
+            {
+              "id": "sr-t3-d3-1",
+              "speaker": "nadia",
+              "line": "The pilot looks good. Trading wants to know what the platform will deliver.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the business metric",
+              "why": "Ask what trading already measures. A count of labels is activity, not value.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What does trading measure today that the pilot should move: gross profit per member, full-price sell-through, repeat rate?",
+                  "reply": "Gross profit per member and repeat rate. Full-price sell-through is the one Moana watches.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would counting labels written each week show trading the progress?",
+                  "reply": "Labels written isn't value.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's just say it will make a very big difference for trading.",
+                  "reply": "Big isn't a number.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'll double repeat rate across every brand. You can quote me on that.",
+                  "reply": "Don't promise trading's numbers for them.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d3-2",
+              "speaker": "owen",
+              "line": "My report will carry whatever number you agree with trading.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the platform number",
+              "why": "Let the gatekeeper name the number his report carries. Lowering the bar loses him for good.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then which number, on which test, should your report carry for the platform?",
+                  "reply": "Treated members beat the holdout by a dollar ninety of gross profit each, nothing sensitive in any label, every offer explainable.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Wouldn't a ten percent revenue lift be a fair number for your report to carry?",
+                  "reply": "That's your number, not ours.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "weak",
+                  "text": "There are lots of variables, so maybe we define it once the platform's live.",
+                  "reply": "Then my report says nothing.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we accept a few unexplained offers if the margin is good enough?",
+                  "reply": "One offer we can't explain fails the gate.",
+                  "failure": "lower_the_bar"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d3-3",
+              "speaker": "tara",
+              "line": "So what do you want us to commit to?",
+              "skill": "ramp_commit",
+              "goal": "Open the ramp",
+              "whisper": "Start with the club the holdout proved. Other brands join when their own holdout does.",
+              "why": "Commit only what the proof supports, starting where the holdout was won, then review.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Only what the proof supports: rebel's club in year one, other brands on their own holdout. Would that fit?",
+                  "reply": "rebel in year one fits. Each other brand earns its place with its own holdout.",
+                  "evidence": {
+                    "key": "ramp_commit",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "All four brands for three years gets you the best price per member.",
+                  "reply": "And the biggest risk.",
+                  "failure": "max_commit"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Shall I send the member tiers over, so you can pick one?",
+                  "reply": "Picking a tier isn't a plan.",
+                  "failure": "rate_card"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we agree a three-million commitment now and fill in the details later?",
+                  "reply": "No forecast, no commitment.",
+                  "failure": "commit_without_forecast",
+                  "flag": "commit_without_forecast"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d3-4",
+              "speaker": "tara",
+              "line": "rebel first. And if BCF wants in early?",
+              "skill": "ramp_commit",
+              "goal": "Pin the next brand",
+              "why": "Agree how growth is paid for before it happens. Each brand on its own proof, at the committed rate, protects both sides.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "BCF runs its own holdout at the same rate per member, and joins in year two if it passes. Can you write that in?",
+                  "reply": "Same rate per member, its own holdout, year two. I can write that in, and finance will accept it.",
+                  "evidence": {
+                    "key": "ramp_commit",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll work it out together if and when BCF actually asks.",
+                  "reply": "That's how surprise invoices happen.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would it help if extra brands came at a lower rate than rebel?",
+                  "reply": "You're cutting your own price unasked.",
+                  "failure": "negotiate_against_self"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Isn't it safer to add every brand now, given rates rise next year?",
+                  "reply": "Next year's rates aren't my problem today.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d3-5",
+              "speaker": "lena",
+              "line": "Before the platform, I need to know where member data is processed.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the data flow",
+              "whisper": "Don't guess a hosting region. Name what never leaves, and put the locations in writing.",
+              "why": "Say what you know and what you will confirm in writing. Guessing a hosting answer to legal ends the deal.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "We model on hashed member IDs, never names or emails, and name every location in writing. What must your assessment record?",
+                  "reply": "Every processing location, and whether any of it is offshore. That decides what our privacy policy says.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our data handling is the same for every customer. Is that likely to be a problem?",
+                  "reply": "It might be. Don't wave it away.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's sort out the processing questions once the platform is live and working.",
+                  "reply": "Then it doesn't go live.",
+                  "failure": "sequential_paper"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We only use hashed IDs, so privacy law doesn't really apply, does it?",
+                  "reply": "Hashed data about our members can still be personal information.",
+                  "failure": "dodge_governance"
+                }
+              ]
+            },
+            {
+              "id": "sr-t3-d3-6",
+              "speaker": "lena",
+              "line": "Offshore processing is the part that worries me.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the clause",
+              "why": "Offer the control in contract words and ask legal to start now, so the clause is ready before committee.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then we write it in: named locations, no change without your notice, deletion when you leave. Can legal start that clause this week?",
+                  "reply": "Named locations, notice of any change, deletion at exit. Legal can start this week, so it's ready for committee.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our team is very experienced with retail data, so I really wouldn't worry about it.",
+                  "reply": "Experience isn't a control.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Nothing will ever leave the country, so there's nothing to write down.",
+                  "reply": "Ever is a promise you can't keep.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could legal review the processing terms after the committee signs?",
+                  "reply": "Then the committee won't sign.",
+                  "failure": "sequential_paper"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "Privacy holds the line",
+        "setting": "Week ten review. Omar's report shows one label built partly on postcode, and Marisol Vega, Chief Risk Officer, has joined.",
+        "curveball": "A gate fails on one label, and a disclosure question nobody briefed lands on the table.",
+        "beats": [
+          {
+            "id": "sr-t3-capstone-1",
+            "speaker": "owen",
+            "line": "Treated members beat the holdout. But one label leaned on postcode, which tracks income. I can't sign.",
+            "skill": "bounded_pov",
+            "signal": "decision_criteria",
+            "core": true,
+            "why": "Hold the gate you agreed, then ask exactly what failed and when to rerun. The gatekeeper stays on your side.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "The gate stands. Which offers used it, and if we rebuild it without postcode, will you rerun in week twelve?",
+                "reply": "Eleven thousand offers on one event. Rebuild it and I'll rerun the gate in week twelve.",
+                "evidence": {
+                  "key": "decision_criteria",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Postcode is used across retail. Could we call it a pass and fix the label after?",
+                "reply": "Common isn't a pass.",
+                "failure": "lower_the_bar"
+              },
+              {
+                "kind": "weak",
+                "text": "Are you sure postcode really counts as sensitive here?",
+                "reply": "I set the rule. Don't relitigate it.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "trap",
+                "text": "Why not extend the pilot another quarter and aim higher?",
+                "reply": "A quarter was never agreed.",
+                "failure": "unbounded_pilot",
+                "flag": "unbounded_pilot"
+              }
+            ]
+          },
+          {
+            "id": "sr-t3-capstone-2",
+            "speaker": "amara",
+            "line": "From the tenth, personalised offers may need disclosing in our privacy policy. Nobody briefed me.",
+            "skill": "paper_process",
+            "signal": "paper_process",
+            "core": true,
+            "why": "Own the miss, then ask what her committee needs. Arguing the rule does not apply ends the deal.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "You should have heard it first. We can draft the disclosure from the pilot's own records. What does your committee need from us?",
+                "reply": "What the offers decide, the data behind them and who can override. Then I can sign before committee.",
+                "evidence": {
+                  "key": "paper_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Other retailers run offer models without disclosing them. Is a full review really needed here?",
+                "reply": "It is. Other retailers don't answer to our members.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "weak",
+                "text": "Let's finish the gate rerun first and bring risk in once that's passed.",
+                "reply": "Then nothing goes live until I sign.",
+                "failure": "sequential_paper"
+              },
+              {
+                "kind": "trap",
+                "text": "Offers aren't decisions about people, so the new rule doesn't really apply.",
+                "reply": "The regulator says they may be. I won't bet the brand.",
+                "failure": "dodge_governance"
+              }
+            ]
+          },
+          {
+            "id": "sr-t3-capstone-3",
+            "speaker": "nadia",
+            "line": "Does this push us past committee?",
+            "skill": "decision_process",
+            "signal": "decision_process",
+            "core": true,
+            "why": "Give the dated recovery plan with each owner and ask to confirm it. Hope is not a date.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Not if both land by week twelve: Omar reruns the gate, Marisol signs, committee holds. Shall I confirm with both?",
+                "reply": "Confirm it. Gate in week twelve, Marisol's sign-off, committee as planned.",
+                "evidence": {
+                  "key": "decision_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Hopefully not. Let's see how the rerun goes first and take it from there.",
+                "reply": "Hope isn't a date.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "weak",
+                "text": "What do you think we should do from here, given the slip?",
+                "reply": "I was asking you.",
+                "failure": "hand_over_control"
+              },
+              {
+                "kind": "trap",
+                "text": "Can we ask the committee to approve now, subject to the rerun?",
+                "reply": "The committee doesn't approve subject to anything.",
+                "failure": "premature_close"
+              }
+            ]
+          },
+          {
+            "id": "sr-t3-capstone-4",
+            "speaker": "tara",
+            "line": "Does the slip change my forecast?",
+            "skill": "usage_forecast",
+            "why": "Say exactly what moves and what doesn't, and offer it in writing. A vague answer or a discount reopens the forecast.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Only the start date. Same scope, same rate, first month moves two weeks. Do you need it in writing today?",
+                "reply": "Yes, today. Same scope and rate, start date moved."
+              },
+              {
+                "kind": "weak",
+                "text": "There are a few moving parts. Can I come back to you next week?",
+                "reply": "Next week is after committee.",
+                "failure": "bury_the_answer"
+              },
+              {
+                "kind": "weak",
+                "text": "Would a discount on the first month make up for the delay?",
+                "reply": "I didn't ask for one.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "trap",
+                "text": "Should we lock in all four brands now, to make up the lost time?",
+                "reply": "No new forecast, no new commitment.",
+                "failure": "commit_without_forecast",
+                "flag": "commit_without_forecast"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 4,
+      "stage": "Close and expand across brands",
+      "problem": "The proof passed. Now the executive team must commit to the platform, finance must audit the case, and merchandising wants to know if a marketing tool will touch its prices.",
+      "concept": {
+        "title": "Executives buy the answer, then the next brand.",
+        "body": "A platform commitment is approved by people who never saw the pilot. Open with the recommendation and the money, build the case from finance's own numbers with a haircut, and bring merchandising in on its own terms: signals it approves, never prices set for it.",
+        "weak": "Let me walk you through the pilot, event by event.",
+        "strong": "My recommendation: rebel's club now, BCF next on its own holdout, on finance's numbers."
+      },
+      "cast": [
+        {
+          "id": "kate",
+          "name": "Camila Reyes",
+          "role": "Group Chief Executive"
+        },
+        {
+          "id": "martin",
+          "name": "Andre Laurent",
+          "role": "Chief Financial Officer"
+        },
+        {
+          "id": "zoe",
+          "name": "Zara Khan",
+          "role": "Deputy General Counsel"
+        },
+        {
+          "id": "tara",
+          "name": "Siti Rahman",
+          "role": "Finance Director, Customer"
+        },
+        {
+          "id": "nadia",
+          "name": "Chloe Barker",
+          "role": "Head of Loyalty and CRM"
+        },
+        {
+          "id": "fiona",
+          "name": "Freja Lund",
+          "role": "General Manager, Pricing and Promotions"
+        },
+        {
+          "id": "liam",
+          "name": "Siddharth Nair",
+          "role": "Group Head of Merchandising"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Answer first to the CEO",
+          "glyph": "message-square-text",
+          "setting": "Camila Reyes, Group Chief Executive, gives you ten minutes before the half-year results briefing.",
+          "beats": [
+            {
+              "id": "sr-t4-d1-1",
+              "speaker": "kate",
+              "line": "I've read the pilot summary. Ten minutes. What are you asking for?",
+              "skill": "answer_first",
+              "goal": "Answer first",
+              "why": "Executives decide in the first sentence. Lead with the ask and the outcome; background buries it.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Three years, rebel's club first. Members beat the holdout on gross profit, every offer explainable, BCF next on its own holdout.",
+                  "reply": "That's clear. rebel first. Why that order?"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let me start with some background on the pilot, and how Omar's gates were set and passed.",
+                  "reply": "I said ten minutes.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Before I start, what would you most like to hear about first in the time we have?",
+                  "reply": "You asked for the meeting.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Hilbert maps your business into a canonical schema, scores every member, and agents write labels into forty-plus tools.",
+                  "reply": "I didn't ask how it works.",
+                  "failure": "feature_dump",
+                  "flag": "buries_financial_thesis"
+                }
+              ]
+            },
+            {
+              "id": "sr-t4-d1-2",
+              "speaker": "kate",
+              "line": "Why rebel first?",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the executive pain",
+              "whisper": "Camila hears about promotional margin from analysts. Let her say it.",
+              "why": "Answer with the cost the executive has already heard, and check it is the one she carries.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Because that's where member discounts run deepest. Is that the margin question analysts raise with you?",
+                  "reply": "It is. On every results call, someone asks about promotional discipline.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Because it delivers the most value fastest across the group.",
+                  "reply": "Most value is a slogan.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Isn't rebel where most of your margin trouble is coming from?",
+                  "reply": "That's not your call to make.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Because if margin slips again this year, the share price could suffer and the board will ask why.",
+                  "reply": "Give me a number, not a fear.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "sr-t4-d1-3",
+              "speaker": "kate",
+              "line": "Every call, yes. They want to see it hold.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Pin the executive number",
+              "why": "Ask for the figure in the executive's own reporting. Her number is the one the executive team will read.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What figure do analysts track, and does it show up in your own reporting?",
+                  "reply": "Group gross margin. It was 45.7 percent this year, and they want it to hold through peak.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We can work out the exact figure together later on.",
+                  "reply": "I'm asking now.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll add two points of group margin in year one, easily.",
+                  "reply": "Easily? Nothing about retail margin is easy.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Most retailers run at about forty percent margin. Does that sound right to you?",
+                  "reply": "I don't run most retailers.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "sr-t4-d1-4",
+              "speaker": "kate",
+              "line": "Three years across brands is an executive team decision, not Mateo's.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the multi-year signer",
+              "whisper": "A multi-year term moves the signature up. Ask who carries it and who signs.",
+              "why": "Ask who sponsors at the executive team and who signs the multi-year part. Three years changes the signer.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who takes it to the executive team, and does the CFO sign the multi-year part?",
+                  "reply": "Mateo sponsors it. Andre signs anything over three years or two million.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "So you can approve the three years yourself, then?",
+                  "reply": "Not alone.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll keep working through Mateo, then, as before.",
+                  "reply": "Mateo can't commit three years.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we sign one year now and renew it quietly each year, without the executive team?",
+                  "reply": "Nothing renews quietly here.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "sr-t4-d1-5",
+              "speaker": "kate",
+              "line": "Andre will want his own look.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the CFO's condition",
+              "why": "Ask what the CFO needs and by which meeting. The executive calendar sets the deadline, not your quarter.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What will Andre need to see before he signs, and by which executive meeting?",
+                  "reply": "A case he can audit from finance's own numbers. February executive meeting, papers by the first.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Of course. Whenever he's ready to look at it.",
+                  "reply": "He's never ready unprompted.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "There are several financial models we could show him. Which one would he like?",
+                  "reply": "The one built from our numbers.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "If it slips past February, could we lose the current pricing?",
+                  "reply": "That's your problem, not Andre's.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Build the CFO business case",
+          "glyph": "calculator",
+          "setting": "Andre Laurent, Chief Financial Officer, has the pilot results and Siti's forecast open.",
+          "beats": [
+            {
+              "id": "sr-t4-d2-1",
+              "speaker": "martin",
+              "line": "Walk me through the money.",
+              "skill": "business_case",
+              "goal": "Lead with the financial thesis",
+              "why": "Cost against proven gross profit, in one breath. Redemptions and adjectives aren't a return.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "About six hundred thousand a year, against a dollar ninety more gross profit per treated member, proven against a holdout.",
+                  "reply": "Six hundred thousand against a dollar ninety a member. Now show me the part I can audit."
+                },
+                {
+                  "kind": "weak",
+                  "text": "First, let me explain how the holdout was designed and randomised.",
+                  "reply": "I asked about money.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "It drives growth, loyalty and smarter offers right across the club.",
+                  "reply": "Those aren't numbers.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Members loved it. Redemptions rose eighteen percent during the pilot.",
+                  "reply": "Redemptions are a cost, not a return.",
+                  "failure": "vanity_metric",
+                  "flag": "buries_financial_thesis"
+                }
+              ]
+            },
+            {
+              "id": "sr-t4-d2-2",
+              "speaker": "martin",
+              "line": "Which part of that would finance actually count?",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the auditable share",
+              "why": "Ask which share the buyer's own rules would count. A CFO signs his team's number, not yours.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which share of the pilot lift would your team count at scale, under your own rules?",
+                  "reply": "Pilot lifts fade at scale. Finance would count half, and only on rebel members.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "All of it, realistically. Members behave the same at scale.",
+                  "reply": "No two members behave the same.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Retailers like yours usually bank about half of the pilot lift.",
+                  "reply": "Usually isn't audit.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Wouldn't it be fair to count the whole pilot lift across all thirteen million club members?",
+                  "reply": "Not if I'm signing it.",
+                  "failure": "leading_question"
+                }
+              ]
+            },
+            {
+              "id": "sr-t4-d2-3",
+              "speaker": "martin",
+              "line": "Half the lift still isn't a figure in my budget paper.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the return",
+              "whisper": "Haircut first, then scale by the members finance counts. His number, not yours.",
+              "why": "Haircut first, then scale by the members finance counts, so the return is a figure the CFO would sign.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "At half the lift, how many rebel members and events would you count a year, so we turn it into a figure you'd sign?",
+                  "reply": "Three million treated members, two events a year, half the lift. About five point seven million against six hundred thousand.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's not get too precise yet. The direction is clearly positive.",
+                  "reply": "Precision is my job.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Are dollars really the point? Margin discipline alone justifies it, doesn't it?",
+                  "reply": "Dollars are always the point to me.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "So that's about fifty million across all four brands, then?",
+                  "reply": "That's not a forecast. Try again.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "sr-t4-d2-4",
+              "speaker": "martin",
+              "line": "If the numbers hold, I'll take it to the executive team.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the approval path",
+              "why": "Ask what happens at the executive meeting and after it. The step after approval is the one that surprises vendors.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What happens at the executive meeting, and what comes after it before a contract is signed?",
+                  "reply": "The executive team approves the spend. Then the board risk committee sees anything using member data at scale.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Great. Could we send the contract for signature straight after the executive team approves?",
+                  "reply": "Not straight after. There's more.",
+                  "failure": "premature_close"
+                },
+                {
+                  "kind": "weak",
+                  "text": "What would you suggest as the next step from here?",
+                  "reply": "That's your job.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our price only holds until the end of the month, so could the executive team meet a little sooner?",
+                  "reply": "The executive team doesn't move for suppliers.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "sr-t4-d2-5",
+              "speaker": "martin",
+              "line": "The board risk committee is the one that surprises suppliers.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the committee step",
+              "whisper": "The risk committee reads the privacy disclosure first. Have it signed before April.",
+              "why": "Ask when it meets and what it needs that the assessment doesn't already hold, so the contract date is real.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "When does the risk committee meet, and what does it need that Lucia's assessment doesn't already hold?",
+                  "reply": "April. It needs the disclosure Marisol signed and the data-flow clause. Executive team in February, risk in April, contract in May.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll prepare whatever the committee needs when we get to that stage.",
+                  "reply": "You'll get there too late.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll leave the committee to Lucia and keep my own focus on you.",
+                  "reply": "Then you'll be surprised too.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we wait for the new financial year and start the whole thing then, with fresh budget right behind it?",
+                  "reply": "Then you lose a year of margin.",
+                  "failure": "deferral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Adoption and the paper path",
+          "glyph": "route",
+          "setting": "Camila wants rebel using it from week one. Zara Khan, Deputy General Counsel, owns the contract.",
+          "beats": [
+            {
+              "id": "sr-t4-d3-1",
+              "speaker": "kate",
+              "line": "The last tool marketing bought sat unused for six months.",
+              "skill": "adoption_plan",
+              "goal": "Plan adoption",
+              "why": "Name the first users, the workflow and who runs the review. Adoption is a plan with an owner, not a hope.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "rebel's CRM team on the next two events, labels in their CRM, a weekly review. Who leads it?",
+                  "reply": "rebel's CRM lead. She asked for this, so she'll lead it."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Once the team sees the labels, adoption usually takes care of itself.",
+                  "reply": "It didn't last time.",
+                  "failure": "skip_adoption"
+                },
+                {
+                  "kind": "weak",
+                  "text": "It's intuitive, and teams usually pick it up within a few days.",
+                  "reply": "Usually isn't a plan.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could your change team run the rollout while we focus on the models?",
+                  "reply": "Our change team is booked for a year.",
+                  "failure": "hand_over_control",
+                  "flag": "ignores_change_management"
+                }
+              ]
+            },
+            {
+              "id": "sr-t4-d3-2",
+              "speaker": "nadia",
+              "line": "I'll keep pushing, but I'm stretched across four brands.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Widen the champion",
+              "whisper": "Chloe carried the pilot. Each brand needs an owner too.",
+              "why": "A stretched champion needs a business owner beside her, not more work. Ask who that is.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who in rebel could own it day to day, so you can stay on the whole club?",
+                  "reply": "rebel's CRM lead. Nobody has more to win from it than she does.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "That's fine. I'll keep working directly with you on everything.",
+                  "reply": "That's how I become the bottleneck.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "weak",
+                  "text": "No worries at all, we'll make it work somehow.",
+                  "reply": "That's not a plan.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "You're our champion, so the rollout is really yours to carry, isn't it, Chloe?",
+                  "reply": "Not alone, it isn't.",
+                  "failure": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "sr-t4-d3-3",
+              "speaker": "kate",
+              "line": "She'll do it if Moana asks her, not a supplier.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Commit the sponsor",
+              "why": "Ask the executive to make the ask and to put the target where it is measured. That is sponsorship.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would you ask Moana to ask her this week, and put the gross profit target in rebel's trading plan?",
+                  "reply": "I'll ask Moana on Thursday, and the target goes in rebel's trading plan.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sounds good. Let me know how it goes when Moana talks to her.",
+                  "reply": "You should be asking for more.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Once she sees the labels, she'll champion it for sure.",
+                  "reply": "Don't promise her for me.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should I just reach out to her directly, and save you the ask?",
+                  "reply": "Not if you want me on side.",
+                  "failure": "go_around"
+                }
+              ]
+            },
+            {
+              "id": "sr-t4-d3-4",
+              "speaker": "zoe",
+              "line": "Three years with member data means a contract the risk committee can read.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the contract terms",
+              "whisper": "Data flow, label ownership and exit. Ask which comes first.",
+              "why": "Ask which terms the committee reads first. The order tells you which clause to settle before price.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which terms will they read first: the data flow, who owns the labels, or exit?",
+                  "reply": "All three, exit first. They'll want our labels and history back if we leave.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our standard terms already serve large retailers. Will those do?",
+                  "reply": "Large retailers negotiate. So will we.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's settle the price first, and then legal can review the terms.",
+                  "reply": "Then the terms will cost you a quarter.",
+                  "failure": "sequential_paper"
+                },
+                {
+                  "kind": "trap",
+                  "text": "You'll own everything outright, forever, with no conditions. Legal won't have a thing to worry about.",
+                  "reply": "Everything has conditions. Show me.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "sr-t4-d3-5",
+              "speaker": "zoe",
+              "line": "Who owns labels built from our members is where this gets hard.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the hardest clause",
+              "why": "Settle the hardest clause first, in words legal can redline, with a date tied to the committee.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Settle it first: labels are yours, exported on exit, member data deleted in thirty days. Redline by the fifteenth?",
+                  "reply": "Ours, exported on exit, deleted in thirty days. We'll redline by the fifteenth, in time for the committee papers.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We can sort out ownership later on, once the price has been agreed.",
+                  "reply": "Later is committee day.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "What would you like the ownership clause to say, in your own words?",
+                  "reply": "You're the one selling.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we leave label ownership out of the contract, since it rarely comes up?",
+                  "reply": "It always comes up. The committee asks first.",
+                  "failure": "dodge_governance"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The executive meeting",
+        "setting": "Executive meeting. Siddharth Nair, Group Head of Merchandising, sits in, and procurement has sent a discount request.",
+        "curveball": "Merchandising asks whether a marketing tool will start setting its prices, and procurement wants twelve percent off.",
+        "beats": [
+          {
+            "id": "sr-t4-capstone-1",
+            "speaker": "martin",
+            "line": "Give the executive team the answer in one breath.",
+            "skill": "answer_first",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "One breath: term, scope, cost against the return finance counts, sponsor and signer. Then check it is the paper.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Three years, rebel first, six hundred thousand a year against five point seven million. Mateo sponsors, you sign. The paper?",
+                "reply": "That's the paper. Mateo sponsors, I sign the three years.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "For context, let me first cover the pilot design, the holdout and the gate results.",
+                "reply": "One breath. That wasn't it.",
+                "failure": "bury_the_answer"
+              },
+              {
+                "kind": "weak",
+                "text": "It's a transformational growth platform for the whole group, isn't it, Andre?",
+                "reply": "Transformational isn't a number.",
+                "failure": "generic_value"
+              },
+              {
+                "kind": "trap",
+                "text": "Hilbert detects, diagnoses, acts and learns, with deterministic models, a canonical schema and forty-plus integrations.",
+                "reply": "That's a brochure, not an answer.",
+                "failure": "feature_dump",
+                "flag": "buries_financial_thesis"
+              }
+            ]
+          },
+          {
+            "id": "sr-t4-capstone-2",
+            "speaker": "liam",
+            "line": "Will a marketing tool start setting my markdowns?",
+            "skill": "adoption_plan",
+            "signal": "champion",
+            "core": true,
+            "why": "Give merchandising control and a date. A business head who keeps the decision becomes the next champion.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "No. Merchandising would get slow-mover signals to approve or ignore, starting with Macpac's clearance. Want that, with a date?",
+                "reply": "Signals I approve, starting with Macpac, and a date. Put us in the second wave and I'll back it.",
+                "evidence": {
+                  "key": "champion",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "It's a marketing project, so merchandising doesn't really come into it.",
+                "reply": "Offers touch my margin. It comes into it.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "weak",
+                "text": "We can automate all your markdowns at the same time, if you'd like.",
+                "reply": "Automate my prices? No.",
+                "failure": "over_promise"
+              },
+              {
+                "kind": "trap",
+                "text": "Could your team just start using the labels now, without a formal plan?",
+                "reply": "Without a plan? Never.",
+                "failure": "skip_adoption",
+                "flag": "ignores_change_management"
+              }
+            ]
+          },
+          {
+            "id": "sr-t4-capstone-3",
+            "speaker": "fiona",
+            "line": "Procurement wants twelve percent off. Pricing wants to know that doesn't cost us the holdout.",
+            "skill": "cost_to_serve",
+            "signal": "metrics",
+            "core": true,
+            "why": "Trade the discount for the term, and keep the holdout and support whole. Giving it away tells the room your price was padded.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Then trade it: twelve percent for the three-year term, holdout and support unchanged. Does that keep your numbers whole?",
+                "reply": "Holdout and support unchanged, gross profit per member still the target. That keeps my numbers whole.",
+                "evidence": {
+                  "key": "metrics",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "We could probably find twelve percent somewhere without much trouble.",
+                "reply": "Then your price was padded.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "weak",
+                "text": "Twelve percent is unreasonable for a contract like this, isn't it?",
+                "reply": "It's procurement's job to ask.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "trap",
+                "text": "Should we just accept the twelve percent so the contract is signed today?",
+                "reply": "Give away value and I'll wonder what else goes.",
+                "failure": "discount_before_value"
+              }
+            ]
+          },
+          {
+            "id": "sr-t4-capstone-4",
+            "speaker": "kate",
+            "line": "Last question. What does week one look like?",
+            "skill": "adoption_plan",
+            "why": "Name the users, the workflow, the review and who checks the labels. Week one is where adoption lives or dies.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "rebel's CRM team on the next event, a weekly review run by their lead, Omar checking labels monthly. Right?",
+                "reply": "That's week one. Put it in the paper."
+              },
+              {
+                "kind": "weak",
+                "text": "Week one is mainly setup, and adoption should follow on naturally from there.",
+                "reply": "Naturally didn't work last time.",
+                "failure": "skip_adoption"
+              },
+              {
+                "kind": "weak",
+                "text": "We'll decide week one together once the contract is signed.",
+                "reply": "Then I'm not signing.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "Should your team plan week one, so ours can stay focused on the models?",
+                "reply": "That's how the last tool died.",
+                "failure": "hand_over_control",
+                "flag": "ignores_change_management"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

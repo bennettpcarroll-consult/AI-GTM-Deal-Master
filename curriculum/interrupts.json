@@ -6426,6 +6426,108 @@
           "trap": "deferral"
         }
       }
+    },
+    "vertical_agents__retail__hilbert": {
+      "1": {
+        "speaker": "Budi Santoso, Head of Store Operations",
+        "line": "Most rebel members still buy in store. Store sales reach the warehouse two days late. Last event, members got a discount email for shoes they had bought the day before.",
+        "catch": "Store sales reach the warehouse two days late.",
+        "moves": {
+          "elite": "Then that lag sets the rules. Which offers fire on online behaviour alone, and would a two-day cool-down on those fix it?",
+          "weak": "The models should learn their way around a delay like that over time, so it shouldn't matter much to members.",
+          "trap": "Then let's stream store sales in real time first. Shall we scope that rebuild with your team this quarter?"
+        },
+        "replies": {
+          "elite": "Cart and browse offers. A two-day cool-down would fix most of it.",
+          "weak": "Should isn't something I can tell store managers.",
+          "trap": "Rebuild our store systems for a pilot? Not this year."
+        },
+        "heard": {
+          "elite": "They fit the offers to our data.",
+          "weak": "They hoped the models would fix our data.",
+          "trap": "A systems rebuild before any proof."
+        },
+        "why": "Fit the offer rules to the data's real lag. A rebuild before any proof stalls the deal.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "unbounded_pilot"
+        }
+      },
+      "2": {
+        "speaker": "Devon Walsh, CRM Platform Lead",
+        "line": "Our CRM vendor says its decisioning learns from every send. My team loved the demo. Why would we run two systems?",
+        "catch": "Our CRM vendor says its decisioning learns from every send.",
+        "moves": {
+          "elite": "It learns from sends, yes. Does it see product margin and store returns, or only what happens inside the CRM?",
+          "weak": "Our models are calibrated and deterministic, so they would beat its lift on any fair test you set.",
+          "trap": "We can match free. Would you take our labels at no cost for a year if you sign the platform now?"
+        },
+        "replies": {
+          "elite": "Only what's in the CRM. Margin and returns never reach it.",
+          "weak": "A test you design isn't a fair one.",
+          "trap": "Free now means a fight with finance in year two."
+        },
+        "heard": {
+          "elite": "They tied it to what our CRM can't see.",
+          "weak": "Another vendor sure it would win.",
+          "trap": "They gave it away for a signature."
+        },
+        "why": "Free decisioning inside one channel still can't see margin. Sell what it misses, not the price.",
+        "failures": {
+          "weak": "benchmark",
+          "trap": "discount_before_value"
+        }
+      },
+      "3": {
+        "speaker": "Rohan Pillai, Head of Trading",
+        "line": "The end-of-season sale is two weeks out and rebel is behind its weekly target. I want the holdout switched off for that event. Every member should get the offer.",
+        "catch": "I want the holdout switched off for that event.",
+        "moves": {
+          "elite": "Then let's protect the target and the proof. Could the holdout drop to ten percent for that one week, with finance signing off?",
+          "weak": "Isn't the holdout only a fifth of members? It really shouldn't hurt your weekly target very much.",
+          "trap": "Then switch it off for the sale, and we can restart the proof from scratch in the new year."
+        },
+        "replies": {
+          "elite": "Ten percent for one week, if finance signs. I can live with that.",
+          "weak": "Shouldn't won't help me on Monday.",
+          "trap": "And lose six weeks of results? Finance would kill it."
+        },
+        "heard": {
+          "elite": "They kept both the target and the proof.",
+          "weak": "They waved my target away.",
+          "trap": "They'd throw the proof away."
+        },
+        "why": "Keep the proof intact under trading pressure. A smaller holdout for one week beats no holdout.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "4": {
+        "speaker": "Diego Fernandez, Chief Audit Executive",
+        "line": "Internal audit reviews every new use of member data in its first year. Our last vendor couldn't show who changed an offer rule. I'll want that history from day one.",
+        "catch": "I'll want that history from day one.",
+        "moves": {
+          "elite": "Then build it in. Every label and offer rule with who changed it and when, sent to your team monthly. Would that cover it?",
+          "weak": "Our platform is SOC 2 Type II certified, so your audit team should already feel comfortable with it.",
+          "trap": "Could audit start its review after the first year, once there's more history to look at?"
+        },
+        "replies": {
+          "elite": "Monthly, with who and when. That covers it.",
+          "weak": "A certificate isn't our history.",
+          "trap": "Audit starts on day one. That isn't negotiable."
+        },
+        "heard": {
+          "elite": "Change history, built in from day one.",
+          "weak": "A badge instead of an answer.",
+          "trap": "They want audit to wait a year."
+        },
+        "why": "Give audit the change history it needs from day one. A certificate is not the customer's own record.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }

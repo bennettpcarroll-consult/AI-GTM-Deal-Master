@@ -1,0 +1,164 @@
+{
+  "id": "vertical_agents__retail",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "retail",
+  "situation": "A specialty retailer's club drives most of its sales, and every member gets the same event offer. A growth agent would set offer depth member by member and write it into the CRM the team already runs.",
+  "workload": "member offer decisions for a specialty retail club",
+  "consumption_profile": {
+    "unit": "members modelled",
+    "current_volume": "13 million active club members",
+    "growth": "about 5 percent a year",
+    "seasonality": "offer volume peaks around Black Friday and Boxing Day",
+    "reveals": {
+      "forecast": {
+        "speaker": "Finance Director, Customer",
+        "partial": "Membership keeps growing, but I would need the event calendar from each brand before I could size it.",
+        "verbatim": "Thirteen million active members, about thirty offer events a year across the brands, and rebel is four million of them."
+      },
+      "ramp": {
+        "speaker": "Finance Director, Customer",
+        "partial": "We will not fund every brand before one of them has proved it.",
+        "verbatim": "rebel's club in year one. Each other brand joins at the same rate once its own holdout passes."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "growth_agents"
+    ],
+    "pricing": "subscription",
+    "deploy": "saas",
+    "anchors": [
+      "walmart-hilbert"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Head of Loyalty and CRM",
+        "kpis": [
+          "Repeat rate",
+          "Member share of sales"
+        ],
+        "primary_fear": "The pilot stalls before finance believes a number."
+      },
+      {
+        "role": "Head of Privacy and Data Governance",
+        "kpis": [
+          "Privacy reviews closed",
+          "Member complaints"
+        ],
+        "primary_fear": "An offer nobody can explain to the member who got it."
+      },
+      {
+        "role": "Chief Customer Officer",
+        "kpis": [
+          "Gross profit per member",
+          "Team effort per campaign"
+        ],
+        "primary_fear": "One more system the CRM team feeds by hand."
+      },
+      {
+        "role": "General Counsel",
+        "kpis": [
+          "Disclosures current",
+          "Contract cycle time"
+        ],
+        "primary_fear": "Member data processed somewhere nobody named."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Privacy and Data Governance",
+      "reason": "No member data feeds an offer engine until the privacy review holds, and every offer must be explainable to the member who got it."
+    },
+    "signature_objections": [
+      "Our CRM vendor will put its own decisioning in the renewal for nothing. Why pay for yours?",
+      "If a member asks why a neighbour got twenty percent off and they got nothing, who explains it?",
+      "My data scientists could build a propensity model on our warehouse. Why buy one?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Loyalty and CRM",
+        "setup": "Finance only believes a result measured against members who kept getting the old offers.",
+        "partial": "Gross profit is what finance counts. Pricing also wants to see whether members still pay full price.",
+        "verbatim": "More gross profit per member than a holdout on today's offers, with repeat rate held, on two events."
+      },
+      "economic_buyer": {
+        "speaker": "Head of Loyalty and CRM",
+        "setup": "This would come out of operating spend, not the loyalty rebuild.",
+        "partial": "I sign small amounts myself. The Chief Customer Officer owns anything bigger.",
+        "verbatim": "Up to two hundred thousand, I sign. Above that, the Chief Customer Officer signs, with the privacy review attached."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Customer Officer",
+        "setup": "We will score this against the decisioning our CRM vendor is bundling into the renewal.",
+        "partial": "Margin per member comes first. Effort for my team and cost come after it.",
+        "verbatim": "Any tool that sets offer depth without seeing product margin and returns is ruled out, whatever it costs."
+      },
+      "decision_process": {
+        "speaker": "Head of Privacy and Data Governance",
+        "setup": "If the pilot passes, there are reviews before anyone signs a contract.",
+        "partial": "Privacy first, then the risk review. Procurement comes last.",
+        "verbatim": "Privacy impact assessment, then the technology risk committee, then procurement. Ten weeks if the papers are ready."
+      },
+      "paper_process": {
+        "speaker": "General Counsel",
+        "setup": "Legal reviews where member data is processed before any of it moves.",
+        "partial": "We can start early. We need the data flow in writing first.",
+        "verbatim": "Hashed member IDs only, every processing location named, and deletion at exit. Legal starts with the pilot."
+      },
+      "identify_pain": {
+        "speaker": "Head of Loyalty and CRM",
+        "setup": "Every member gets the same event offer, and finance keeps asking what the discounts earn.",
+        "partial": "The discount bill is large. Nobody can say how much of it was wasted.",
+        "verbatim": "About forty million a year in member discounts, and finance traced a third to members who had just paid full price."
+      },
+      "champion": {
+        "speaker": "Head of Loyalty and CRM",
+        "setup": "The Chief Customer Officer listens to privacy more than to me on member data.",
+        "partial": "I will back it. I need the privacy plan signed before I take it upstairs.",
+        "verbatim": "I'll take the privacy plan to the Chief Customer Officer myself and put my name on the recommendation."
+      },
+      "competition": {
+        "speaker": "Chief Customer Officer",
+        "setup": "Our CRM vendor offers its AI decisioning in the renewal, and my data scientists say they could build a model.",
+        "partial": "The bundled decisioning learns from sends and clicks. A home-built model would need a team to keep it current.",
+        "verbatim": "Free decisioning on clicks is the comparison. Beat it on margin per member, or we keep the bundle."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What would finance accept as proof that an offer earned its discount?",
+        "pin": "Against which holdout, on how many events, and which number decides it?"
+      },
+      "economic_buyer": {
+        "open": "Whose budget does this come from, and up to what amount do you sign?",
+        "pin": "Above your cap, who signs, and what must be attached?"
+      },
+      "decision_criteria": {
+        "open": "How will you score this against the decisioning in your renewal?",
+        "pin": "What would rule a tool out, whatever it costs?"
+      },
+      "decision_process": {
+        "open": "If the pilot passes, which reviews come before a contract?",
+        "pin": "In what order, and how many weeks does each one take?"
+      },
+      "paper_process": {
+        "open": "Can legal start on the data flow alongside the pilot?",
+        "pin": "What must the contract say about where member data is processed?"
+      },
+      "identify_pain": {
+        "open": "How much goes on member discounts a year, and how much of it is wasted?",
+        "pin": "What did finance trace to members who would have paid full price?"
+      },
+      "champion": {
+        "open": "How would you take this to the Chief Customer Officer without me there?",
+        "pin": "Once privacy signs the plan, would you put your own name on it upstairs?"
+      },
+      "competition": {
+        "open": "What happens if you take the bundled decisioning, or build a model yourselves?",
+        "pin": "Which one are you really comparing us against?"
+      }
+    }
+  }
+}

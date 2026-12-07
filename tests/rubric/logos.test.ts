@@ -28,11 +28,16 @@ const LOCKUP = ['aws', 'arize', 'cohere', 'coreweave', 'google-cloud', 'mulesoft
 const RASTER_ONLY = ['anthropic', 'braintrust', 'wonderful'];
 
 const seats = CLUSTER_IDS.flatMap((clusterId) => seatsFor(loadCompetition(), clusterId));
+/**
+ * Companies whose official mark is not in the pack yet: they show the neutral initial tile until it is added
+ * (Hilbert, 2026-12-07: the mark could not be fetched from hilberts.ai in the build environment).
+ */
+const AWAITING_MARK = ['hilbert'];
 
 describe('company logos', () => {
   it('maps every company on "Who do you sell for?" by seat id and by display name', () => {
-    expect(seats).toHaveLength(23);
-    expect(Object.keys(logos)).toHaveLength(23);
+    expect(seats).toHaveLength(24);
+    expect(Object.keys(logos)).toHaveLength(seats.length - AWAITING_MARK.length);
     const unmapped: string[] = [];
     for (const seat of seats) {
       const byId = logoFor(seat.id);
@@ -45,7 +50,7 @@ describe('company logos', () => {
         expect(logosById[seat.id]).toBe(byId);
       }
     }
-    expect(unmapped).toEqual([]);
+    expect(unmapped).toEqual(seats.filter((seat) => AWAITING_MARK.includes(seat.id)).map((seat) => `${seat.id} ${seat.name}`));
   });
 
   it('prefers the symbol SVG and uses the padded PNG for lockups and raster-only marks', () => {

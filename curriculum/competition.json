@@ -1018,6 +1018,52 @@
         }
       },
       {
+        "id": "hilbert",
+        "name": "Hilbert",
+        "tagline": "Growth decisions, proven",
+        "value": "Offer depth set per customer, proven against a holdout.",
+        "rival": "ai_decisioning",
+        "room_line": "Our CRM vendor is adding its AI decisioning to the renewal at no extra charge.",
+        "products": [
+          "Hilbert"
+        ],
+        "never": [
+          "per resolution",
+          "per-resolution",
+          "per seat"
+        ],
+        "vendor": "Hilbert",
+        "usp": "Models how a consumer business grows; agents write labels into the tools teams use.",
+        "wins": "Consumer brands and retailers with large customer bases, Walmart and FreshDirect among them.",
+        "exposed": "A young company; buyers ask for local references and where customer data is processed.",
+        "narrative": "Sell the margin decision: offer depth set per customer, written into the team's own tools, proven against a holdout on finance's numbers.",
+        "ask": "Which offer decisions can your current tool explain to a member, and to finance?",
+        "facts": [
+          {
+            "text": "Hilbert raised a $28M Series A led by Andreessen Horowitz.",
+            "date": "2026-04-15",
+            "source": {
+              "name": "Axios",
+              "url": "https://axios.com/2026/04/15/exclusive-a16z-backed-hilbert-raises-28-million"
+            },
+            "checked": "2026-12-07"
+          },
+          {
+            "text": "Walmart uses Hilbert to understand shopper needs and decide how to respond.",
+            "date": "2026-04-15",
+            "source": {
+              "name": "Axios",
+              "url": "https://axios.com/2026/04/15/exclusive-a16z-backed-hilbert-raises-28-million"
+            },
+            "checked": "2026-12-07"
+          }
+        ],
+        "counters": {
+          "ai_decisioning": "Bundled decisioning learns from sends and clicks in its own channel. Win on margin per member, with returns and product margin in the model.",
+          "growth_build": "Respect the data team. Their build costs data-scientist months and upkeep forever; make them the reviewers of Hilbert's labels instead."
+        }
+      },
+      {
         "id": "copilot",
         "name": "GitHub Copilot",
         "usp": "Already in the Microsoft and GitHub contract; its coding agent takes assigned issues.",
@@ -1061,6 +1107,43 @@
         "wins": "Firms that want AI inside the research subscription they already pay for.",
         "exposed": "Strongest on their own content; weaker on drafting from the firm's documents.",
         "ask": "Beyond searching your database, what drafting or review has it done on our documents?",
+        "facts": []
+      },
+      {
+        "id": "ai_decisioning",
+        "name": "AI decisioning add-ons",
+        "usp": "CRM and data-activation vendors add AI that picks each customer's next offer.",
+        "wins": "Teams that want decisioning inside the CRM or warehouse tools they already pay for.",
+        "exposed": "Learns inside its own channel; product margin and store returns often sit outside it.",
+        "ask": "When it picks an offer, does it see margin and returns, or only clicks?",
+        "facts": [
+          {
+            "text": "Braze completed its acquisition of AI decisioning company OfferFit.",
+            "date": "2025-06-02",
+            "source": {
+              "name": "Braze",
+              "url": "https://www.braze.com/press-releases/braze-completes-acquisition-of-offerfit"
+            },
+            "checked": "2026-12-07"
+          },
+          {
+            "text": "Hightouch launched AI Decisioning as a native Snowflake app.",
+            "date": "2024-08-27",
+            "source": {
+              "name": "MarTech",
+              "url": "https://martech.org/hightouch-launches-ai-decisioning/"
+            },
+            "checked": "2026-12-07"
+          }
+        ]
+      },
+      {
+        "id": "growth_build",
+        "name": "Home-built models",
+        "usp": "The retailer's own data scientists build propensity models on its warehouse.",
+        "wins": "Large retailers with strong data teams and their own analytics function.",
+        "exposed": "Upkeep, write-back and explaining each offer fall on a team with other priorities.",
+        "ask": "Who keeps the model current when the data changes, and what work does that displace?",
         "facts": []
       }
     ]

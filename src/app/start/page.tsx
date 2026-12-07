@@ -215,7 +215,11 @@ export default function StartPage() {
                   <div key={track} className="choice order-1" data-tailored="true" role="group" aria-label={track} data-pressed={inTrack ? 'true' : undefined}>
                     <span className="flex w-full items-start justify-between gap-3">
                       <ChoiceTile>
-                        <Landmark className="h-6 w-6" strokeWidth={1.5} />
+                        {cases[0]?.track_glyph ? (
+                          <Glyph name={cases[0].track_glyph} className="h-6 w-6" strokeWidth={1.5} />
+                        ) : (
+                          <Landmark className="h-6 w-6" strokeWidth={1.5} />
+                        )}
                       </ChoiceTile>
                       <span className="t-chip whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>
                     </span>
