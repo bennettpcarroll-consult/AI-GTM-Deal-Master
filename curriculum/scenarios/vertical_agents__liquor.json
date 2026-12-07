@@ -1,0 +1,162 @@
+{
+  "id": "vertical_agents__liquor",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "liquor",
+  "situation": "A liquor retailer cut shelf prices to lead on price, and its own engine already personalises member offers. A growth agent would set each member's offer depth so it never rises with volume, and feed it to that engine.",
+  "workload": "member offer depth for a liquor retailer",
+  "consumption_profile": {
+    "unit": "members modelled",
+    "current_volume": "about 2.5 million members on personalised offers",
+    "growth": "online sales growing about a third a year",
+    "seasonality": "offer volume peaks before Christmas and in late summer",
+    "reveals": {
+      "forecast": {
+        "speaker": "Finance Director, Retail",
+        "partial": "Personalised members grow with the app, but I would need the event calendar before I could size it.",
+        "verbatim": "About two and a half million members get personalised offers, across thirty events a year, most of them in the app."
+      },
+      "ramp": {
+        "speaker": "Finance Director, Retail",
+        "partial": "We will not fund both banners before one has proved it.",
+        "verbatim": "The Dan Murphy's app in year one. BWS joins in year two at the same rate once its own holdout passes."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "growth_agents"
+    ],
+    "pricing": "subscription",
+    "deploy": "saas",
+    "anchors": []
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Head of My Dan's and Personalisation",
+        "kpis": [
+          "Member engagement",
+          "Offer redemption"
+        ],
+        "primary_fear": "Offers that cost margin nobody can trace."
+      },
+      {
+        "role": "Head of Responsible Service",
+        "kpis": [
+          "Offers reviewed on time",
+          "Harm complaints"
+        ],
+        "primary_fear": "An offer that rewards a member for drinking more."
+      },
+      {
+        "role": "Chief Customer and Digital Officer",
+        "kpis": [
+          "Gross profit per member",
+          "Engine roadmap delivered"
+        ],
+        "primary_fear": "A second engine next to the one his team built."
+      },
+      {
+        "role": "General Counsel, Retail",
+        "kpis": [
+          "Licence conditions met",
+          "Contract cycle time"
+        ],
+        "primary_fear": "Member data processed somewhere nobody named."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Responsible Service",
+      "reason": "No personalised depth ships if it rises with how much a member buys, reaches a flagged member, or cannot be explained."
+    },
+    "signature_objections": [
+      "Our own engine already personalises every member offer. What would a vendor add?",
+      "If your label gives our heaviest buyers the deepest discount, who answers for it?",
+      "We cut shelf prices to lead on price. Why would we spend more on member offers?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of My Dan's and Personalisation",
+        "setup": "Finance only counts margin measured against members who kept the usual offers.",
+        "partial": "Margin matters most to finance. Responsible service watches volume.",
+        "verbatim": "More gross profit per member than a holdout, with volume per member flat, on two events."
+      },
+      "economic_buyer": {
+        "speaker": "Head of My Dan's and Personalisation",
+        "setup": "This is operating spend, separate from the shelf price investment.",
+        "partial": "I sign smaller amounts. The digital chief signs anything bigger.",
+        "verbatim": "A hundred and fifty thousand is my limit. Above it the Chief Customer and Digital Officer signs, with responsible service's review attached."
+      },
+      "decision_criteria": {
+        "speaker": "Chief Customer and Digital Officer",
+        "setup": "I will judge this against extending our own engine.",
+        "partial": "Margin comes first. Harm checks are pass or fail.",
+        "verbatim": "Any depth that rises with how much a member buys, or reaches a flagged member, rules a tool out."
+      },
+      "decision_process": {
+        "speaker": "Head of Responsible Service",
+        "setup": "A passed pilot still faces reviews before any contract.",
+        "partial": "My report first, then risk, then the supplier panel.",
+        "verbatim": "My harm report, the Chief Risk Officer, then the monthly supplier panel. Two weeks if the report is clean."
+      },
+      "paper_process": {
+        "speaker": "General Counsel, Retail",
+        "setup": "Licensing and privacy both apply before member data feeds any model.",
+        "partial": "Legal can start during the pilot once the data flow is written.",
+        "verbatim": "Hashed member IDs only, excluded members never sent, each processing location named, deletion at exit."
+      },
+      "identify_pain": {
+        "speaker": "Head of My Dan's and Personalisation",
+        "setup": "Shelf prices came down, and finance asks what the member offers earn on top.",
+        "partial": "The offer bill is large. Nobody can prove how much of it was wasted.",
+        "verbatim": "About sixty million a year in member-only offers, and finance traced a quarter to members who had just paid shelf price."
+      },
+      "champion": {
+        "speaker": "Head of My Dan's and Personalisation",
+        "setup": "The digital chief will not move on member offers without responsible service.",
+        "partial": "I'll support it once responsible service signs the review plan.",
+        "verbatim": "Once responsible service signs the plan, I'll present it to the digital chief and own the recommendation."
+      },
+      "competition": {
+        "speaker": "Chief Customer and Digital Officer",
+        "setup": "Our own engine already personalises offers, and the team says it can add a depth model next year.",
+        "partial": "It learns from what members buy most often, so the deepest offers go to the biggest buyers.",
+        "verbatim": "The comparison is our engine next year. Beat it on margin with volume flat, and be the benchmark it has to match."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "What would finance count as margin earned by an offer, with volume held flat?",
+        "pin": "Against which holdout, over how many events, on which number?"
+      },
+      "economic_buyer": {
+        "open": "Which budget funds this, and up to what amount can you sign?",
+        "pin": "Above your limit, who signs, and what goes with it?"
+      },
+      "decision_criteria": {
+        "open": "How will you judge this against extending your own engine?",
+        "pin": "Which harm check would rule any tool out?"
+      },
+      "decision_process": {
+        "open": "Once the pilot passes, which reviews come before a contract?",
+        "pin": "Who reads the harm report next, and how many days does each step take?"
+      },
+      "paper_process": {
+        "open": "Could legal review licensing and the data flow during the pilot?",
+        "pin": "What must the contract say about excluded members and where data is processed?"
+      },
+      "identify_pain": {
+        "open": "What do member offers cost a year now shelf prices are lower?",
+        "pin": "Which share did finance trace to members who had just paid shelf price?"
+      },
+      "champion": {
+        "open": "How would you put this to the digital chief yourself?",
+        "pin": "With responsible service's plan signed, would you own the recommendation?"
+      },
+      "competition": {
+        "open": "If your engine adds a depth model, when does it land and what does it learn from?",
+        "pin": "What do the months before it lands cost, in margin and in harm risk?"
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "liquor",
+  "display_name": "Liquor Retail",
+  "short_name": "Liquor",
+  "glyph": "receipt",
+  "regulatory_and_risk_profile": [
+    "State liquor licensing conditions on promotions and responsible service",
+    "Responsible alcohol marketing codes that bar encouraging excessive consumption",
+    "Privacy Act duties on member data, and extra rules on online delivery in some states"
+  ],
+  "paper_process_blockers": [
+    "Responsible service reviews every personalised offer before it runs",
+    "Members flagged at risk or excluded must never receive personalised offers",
+    "Legal reviews licensing and privacy before member data feeds any model"
+  ],
+  "dominant_friction": "Lower shelf prices thinned the margin under every member offer, and any model that deepens offers for the biggest buyers stalls in responsible service.",
+  "value_frame": "Lead with safe depth: offer depth set member by member, never rising with volume, proven against a holdout on finance's numbers.",
+  "buying_committee": [
+    {
+      "role": "Head of My Dan's and Personalisation",
+      "kpis": [
+        "Member engagement",
+        "Offer redemption"
+      ],
+      "primary_fear": "A depth model finance never believes."
+    },
+    {
+      "role": "Head of Responsible Service",
+      "kpis": [
+        "Offers reviewed on time",
+        "Harm complaints"
+      ],
+      "primary_fear": "An offer that rewards a member for drinking more."
+    },
+    {
+      "role": "Chief Customer and Digital Officer",
+      "kpis": [
+        "Gross profit per member",
+        "Engine roadmap delivered"
+      ],
+      "primary_fear": "A second engine next to the one his team built."
+    },
+    {
+      "role": "General Counsel, Retail",
+      "kpis": [
+        "Licence conditions met",
+        "Contract cycle time"
+      ],
+      "primary_fear": "Member data processed somewhere nobody named."
+    }
+  ],
+  "veto_holder": {
+    "role": "Head of Responsible Service",
+    "reason": "No personalised depth ships if it rises with how much a member buys, reaches a flagged member, or cannot be explained."
+  }
+}
