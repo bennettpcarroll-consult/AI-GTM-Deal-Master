@@ -6630,6 +6630,108 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "vertical_agents__liquor__hilbert": {
+      "1": {
+        "speaker": "Farah Al-Mansoor, Head of Store Operations",
+        "line": "Store staff refuse service every night. Last month, a member we'd refused got an app offer for a slab of beer the next morning.",
+        "catch": "Last month, a member we'd refused got an app offer for a slab of beer the next morning.",
+        "moves": {
+          "elite": "Then refusals set the rules. Could a refusal flag pause every personalised offer to that member until your team clears it?",
+          "weak": "The models should learn to steer around cases like that over time, so it shouldn't happen often.",
+          "trap": "Then let's connect every store's refusal log in real time first. Shall we scope that this quarter?"
+        },
+        "replies": {
+          "elite": "A pause until we clear it. That would have stopped it.",
+          "weak": "Shouldn't isn't something I can tell my staff.",
+          "trap": "Every store's log for a pilot? Not this year."
+        },
+        "heard": {
+          "elite": "They let our refusals set the rules.",
+          "weak": "They hoped the models would sort it.",
+          "trap": "An integration before any proof."
+        },
+        "why": "Let the store's own harm signals switch offers off. A rebuild before any proof stalls the deal.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "unbounded_pilot"
+        }
+      },
+      "2": {
+        "speaker": "Karim Zayed, Engine Platform Lead",
+        "line": "My team runs the offer engine. If your labels feed it, they ship through our release process and our rollback, like any model.",
+        "catch": "If your labels feed it, they ship through our release process and our rollback, like any model.",
+        "moves": {
+          "elite": "Agreed. Would your team approve each label release, with rollback, so the engine only uses versions you passed?",
+          "weak": "Our labels are deterministic, so they shouldn't really need your release process or rollback at all.",
+          "trap": "Could we push offers to the app directly instead, and leave the engine out of it?"
+        },
+        "replies": {
+          "elite": "Every release through us, with rollback. We can live with that.",
+          "weak": "Everything ships through us.",
+          "trap": "Skip the engine and you skip my team."
+        },
+        "heard": {
+          "elite": "They fit how my team ships.",
+          "weak": "They think deterministic means exempt.",
+          "trap": "They wanted to go around my team."
+        },
+        "why": "Put the labels through the in-house team's own release controls. The rival engine becomes the reviewer.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "go_around"
+        }
+      },
+      "3": {
+        "speaker": "Valeria Mendoza, Head of Trading",
+        "line": "Christmas trading starts in three weeks and we're behind on wine. Switch the holdout off for December. Every member gets the offer.",
+        "catch": "Switch the holdout off for December.",
+        "moves": {
+          "elite": "Could the holdout stay on every category except the Christmas wine lines, so your target is safe in December?",
+          "weak": "Isn't the holdout only a fifth of members? It shouldn't hurt your December target all that much.",
+          "trap": "Then switch it off for December, and we can restart the proof from scratch in January."
+        },
+        "replies": {
+          "elite": "Wine lines out, holdout on the rest. I can live with that.",
+          "weak": "Shouldn't won't help me at the Monday trading call.",
+          "trap": "And lose the results so far? Jisoo would kill it."
+        },
+        "heard": {
+          "elite": "They kept the target and the proof.",
+          "weak": "They waved my target away.",
+          "trap": "They'd throw the proof away."
+        },
+        "why": "Keep the proof intact under trading pressure. Carve out the lines at stake, not the holdout.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "4": {
+        "speaker": "Vikram Bhatia, Chief Audit Executive",
+        "line": "Audit will test this in its first year. For every personalised offer, I want proof the member wasn't flagged when it went out.",
+        "catch": "For every personalised offer, I want proof the member wasn't flagged when it went out.",
+        "moves": {
+          "elite": "Then each offer logs the member's flag status at send time, with the label version. Would audit sample it monthly?",
+          "weak": "Our platform is SOC 2 Type II certified, which should already cover most of what audit needs.",
+          "trap": "Could audit hold off testing until year two, once the platform has properly settled in?"
+        },
+        "replies": {
+          "elite": "Flag status and version on every send, sampled monthly. That works.",
+          "weak": "SOC 2 isn't our proof.",
+          "trap": "Audit doesn't wait a year."
+        },
+        "heard": {
+          "elite": "Proof at the moment of send.",
+          "weak": "A certificate instead of proof.",
+          "trap": "They want audit to wait."
+        },
+        "why": "Give audit proof at the moment each offer went out. A certificate is not the customer's own record.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }

@@ -364,6 +364,83 @@
         "growth_build": "Don't fight the build. Price the quarters of flat depth before it lands, and make the pilot the benchmark it must beat.",
         "ai_decisioning": "A CRM add-on picks within its own channel. Coles' models already pick offers; the open question is how deep each should go."
       }
+    },
+    {
+      "id": "dan_murphys",
+      "seat": "hilbert",
+      "cluster": "vertical_agents",
+      "vertical": "liquor",
+      "track": "Commerce",
+      "track_glyph": "shopping-bag",
+      "region": "ANZ",
+      "label": "Dan Murphy's",
+      "tag": "Dan Murphy's case",
+      "title": "Dan Murphy's",
+      "subtitle": "Safe offer depth after a price reset",
+      "status": "live",
+      "rival": "growth_build",
+      "room_line": "Our own engine already personalises every member offer, and the team says it can add depth next year.",
+      "modelled_on": "Built on Endeavour Group's public results. The people, internal numbers and dialogue are simulated.",
+      "situation": "Lower shelf prices cost 86 bps of retail margin, and Dan Murphy's own engine already personalises member offers. In this simulation, finance traces a quarter of offer spend to members who would have bought anyway.",
+      "play": "Don't fight the engine. Feed it depth set member by member that never rises with volume, proven against a holdout and passed by responsible service, and become the benchmark its next model must beat.",
+      "moves": [
+        "Qualify the decision: offer depth after the price reset, and who calls it safe",
+        "Reframe before price: an engine that learns from frequency rewards the biggest buyers",
+        "Prove it on two app events with a 20% holdout and zero-tolerance harm gates",
+        "Close three years on finance's haircut, with BWS next on its own holdout"
+      ],
+      "facts": [
+        {
+          "text": "Retail gross margin fell 86 bps on investment in lower shelf prices.",
+          "date": "2026-08-24",
+          "source": {
+            "name": "Endeavour FY26 investor presentation",
+            "url": "https://www.endeavourgroup.com.au/wp-content/uploads/2026/08/Endeavour-FY26-InvestorPresentation-24-August-2026.pdf"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Competitive promotional activity remains elevated, particularly online.",
+          "date": "2026-08-24",
+          "source": {
+            "name": "Endeavour FY26 investor presentation",
+            "url": "https://www.endeavourgroup.com.au/wp-content/uploads/2026/08/Endeavour-FY26-InvestorPresentation-24-August-2026.pdf"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Online sales rose 34.8% to $1.1 billion, 11.6% of retail sales.",
+          "date": "2026-08-24",
+          "source": {
+            "name": "Motley Fool",
+            "url": "https://fool.com.au/2026/08/24/endeavour-group-fy26-profit-tumbles-despite-sales-growth/"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Dan Murphy's credited tailored app promotions with a 29% sales boost.",
+          "date": "2024-08-27",
+          "source": {
+            "name": "B&T",
+            "url": "https://www.bandt.com.au/how-targeted-ai-marketing-led-dan-murhpys-to-a-29-sales-boost/"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "FARE and VicHealth say alcohol marketers profile people to predict heavy use.",
+          "date": "2025-11-27",
+          "source": {
+            "name": "FARE via Medianet",
+            "url": "https://newshub.medianet.com.au/2025/11/tracked-profiled-and-targeted-new-report-reveals-companies-harvest-intimate-personal-data-on-industrial-scale-to-target-marketing-for-harmful-and-addictive-products/130806/"
+          },
+          "checked": "2026-12-07"
+        }
+      ],
+      "narrative": "Sell safe depth after the price reset: offer depth set member by member, never rising with volume, fed to Dan Murphy's own engine and proven against a holdout.",
+      "counters": {
+        "growth_build": "Don't fight the engine. It learns from frequency, so its deepest offers reach the biggest buyers; price that gap and be its benchmark.",
+        "ai_decisioning": "A CRM add-on optimises clicks in one channel. Here the open question is safe depth per member, which clicks can't answer."
+      }
     }
   ]
 }
