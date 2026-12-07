@@ -6936,6 +6936,108 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "vertical_agents__insurance__wonderful": {
+      "1": {
+        "speaker": "Haruka Watanabe, Chief Medical Officer",
+        "line": "Members don't only ask about cover. They ask whether they should have the operation at all.",
+        "catch": "They ask whether they should have the operation at all.",
+        "moves": {
+          "elite": "Then the agent never gives clinical advice. Would it hand those questions to your nurse line, with the caller's details passed across?",
+          "weak": "Members trust a patient, consistent voice, so couldn't the agent give some general guidance on treatment options?",
+          "trap": "Should the agent just answer from your published health content, so members aren't left without an answer?"
+        },
+        "replies": {
+          "elite": "Cover only, and the nurse line for the rest. That I can support.",
+          "weak": "General guidance is still advice.",
+          "trap": "Published content isn't advice for this member."
+        },
+        "heard": {
+          "elite": "They kept the agent off clinical ground.",
+          "weak": "They'd let a bot guide treatment.",
+          "trap": "They'd answer clinical questions from web pages."
+        },
+        "why": "Draw the line the medical officer draws: cover answers only, and every clinical question handed to a clinician.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "2": {
+        "speaker": "Tunde Adeyemi, Head of Claims Platform",
+        "line": "Some item numbers have no clinical category in our claims system. Consultants work those out by hand.",
+        "catch": "Some item numbers have no clinical category in our claims system.",
+        "moves": {
+          "elite": "Then the agent never answers those. Each one goes to an assessor with the record made. Could your team list the item numbers?",
+          "weak": "Couldn't your team categorise every item number first, so the agent can answer all of them cleanly?",
+          "trap": "Can the agent take its best guess on uncategorised items, and have an assessor correct it later if needed?"
+        },
+        "replies": {
+          "elite": "Never answered, always handed over. I'll send the list this week.",
+          "weak": "That's a year of work you've just given my team.",
+          "trap": "A guess on those items is how the judgment happened."
+        },
+        "heard": {
+          "elite": "They routed the gaps to an assessor.",
+          "weak": "They made our backlog their plan.",
+          "trap": "They'd guess where we got fined."
+        },
+        "why": "Work inside the claims system as it is: answer only what the rules cover, and send every gap to a person with the record ready.",
+        "failures": {
+          "weak": "generic_value",
+          "trap": "dodge_governance"
+        }
+      },
+      "3": {
+        "speaker": "Chidinma Eze, Head of Hospital Partnerships",
+        "line": "Hospitals want a yes or no in seconds. If the agent keeps handing them to an assessor, they'll stop calling it.",
+        "catch": "If the agent keeps handing them to an assessor, they'll stop calling it.",
+        "moves": {
+          "elite": "Could the agent confirm clear cases on the call, and book an assessor's callback within the hour for the rest?",
+          "weak": "Isn't accuracy what hospitals really care about, so won't they accept the wait once they understand why?",
+          "trap": "Then the agent gives its best answer on unclear cases too, and we correct the few it gets wrong later."
+        },
+        "replies": {
+          "elite": "A yes in seconds, and an hour for the rest. Hospitals can live with that.",
+          "weak": "They've waited two days for years. They won't wait more.",
+          "trap": "Corrections after admission are what we were fined for."
+        },
+        "heard": {
+          "elite": "They kept hospitals and the gate both happy.",
+          "weak": "They told hospitals to be patient.",
+          "trap": "They'd guess to keep hospitals calling."
+        },
+        "why": "Protect the gate and the caller together: answer what is clear, and put a time on everything that is not.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "4": {
+        "speaker": "Tomasz Nowak, General Manager, Internal Audit",
+        "line": "Audit will test cover answers in year one. For every answer, I want the policy version and the rule the agent used.",
+        "catch": "For every answer, I want the policy version and the rule the agent used.",
+        "moves": {
+          "elite": "Then each answer logs the policy version, the rule and any handover to an assessor. Would a monthly sample suit you?",
+          "weak": "Couldn't a quarterly summary of answer accuracy give audit what it needs without every call?",
+          "trap": "Can audit rely on the phone platform's call logs, since they already keep recordings for everything?"
+        },
+        "replies": {
+          "elite": "Version, rule and handover on every answer. That's testable.",
+          "weak": "A summary can't show a single wrong answer.",
+          "trap": "Recordings don't show which rule was used."
+        },
+        "heard": {
+          "elite": "They made every cover answer testable.",
+          "weak": "They offered a summary instead of evidence.",
+          "trap": "They'd lean on recordings without the rule."
+        },
+        "why": "Give audit evidence per answer: the policy version, the rule and the handover, so a single wrong answer would show up.",
+        "failures": {
+          "weak": "generic_value",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }
