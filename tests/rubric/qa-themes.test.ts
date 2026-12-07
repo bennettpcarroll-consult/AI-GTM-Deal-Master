@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BRIEF_SECTIONS, sectionProven } from '../../src/lib/brief';
 import { loadCompetition, seatsFor, seatVerticals, type Player } from '../../src/lib/competition';
-import { clusterForSeat, dealAccount, loadCurriculum, pathVertical, scenarioFor, seatDealFor } from '../../src/lib/curriculum/load';
+import { clusterForSeat, dealAccount, loadCurriculum, pathVertical, scenarioFor, seatDealFor, seatRoomLine } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type VerticalId } from '../../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, firstPickScore, missedSkillIds, roomDone, sameObjection, setUpRoom } from '../../src/lib/deal-room';
 import { loadFieldSignals } from '../../src/lib/field-signals';
@@ -144,7 +144,9 @@ describe('QA theme: the room plays the deal the Competition tab shows [R2/A-206]
           if (deal && deal.rival !== seat.rival) problems.push(`${deal.id}: plays against ${deal.rival}, but its room line names ${rival.name}`);
           for (const tier of [1, 2, 3, 4]) {
             const competitionBeat = pathVertical(curriculum, clusterId, verticalId, tier, undefined, seat.id).buyer_reveals.competition;
-            if (competitionBeat && !competitionBeat.setup.startsWith(seat.room_line)) problems.push(`${clusterId} x ${verticalId} as ${seat.name}, pillar ${tier}: the buyer never names the rival`);
+            // A case's own line wins where the company has a case in this industry (Westpac: the outsourcer, 2026-12-07).
+            const line = seatRoomLine(clusterId, seat.id, verticalId) ?? seat.room_line;
+            if (competitionBeat && !competitionBeat.setup.startsWith(line)) problems.push(`${clusterId} x ${verticalId} as ${seat.name}, pillar ${tier}: the buyer never names the rival`);
           }
         }
       }

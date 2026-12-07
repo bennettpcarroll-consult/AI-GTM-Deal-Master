@@ -518,6 +518,72 @@
         "crm_agents": "Keep Agentforce on Salesforce work. Take the voice calls that need the billing system, write every outcome back, and be its benchmark.",
         "ccaas": "The contact-centre suite routes the call. Wonderful finishes it: the billing change made on the call, with compliance's gates built into the procedure."
       }
+    },
+    {
+      "id": "westpac",
+      "seat": "wonderful",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "region": "ANZ",
+      "label": "Westpac",
+      "tag": "Westpac case",
+      "title": "Westpac",
+      "subtitle": "Early-arrears calls the outsourcer can't reach in time",
+      "status": "live",
+      "rival": "outsourcers",
+      "room_line": "Our collections outsourcer just quoted us its own AI dialler, at a discount.",
+      "modelled_on": "Built on Westpac's public record and Wonderful's cited wins overseas; Wonderful names no Australian customer yet. The people, internal numbers and dialogue are simulated.",
+      "situation": "A court fined Westpac $26M for leaving online hardship requests unanswered. In this simulation, about 1.1 million early-arrears calls a year run through an outsourcer that reaches one customer in four by day 30.",
+      "play": "Don't sell cheaper dialling. Take days one to thirty on cards, reach the customer early, check the hardship register before every call, log hardship on the call, and prove it against a control group.",
+      "moves": [
+        "Qualify the calls: early arrears the outsourcer misses, and who can clear them through customer assistance",
+        "Reframe before price: losses on accounts that roll past 90 days, not cost per call",
+        "Prove it on cards in one state, with a control group and a hardship check before every dial",
+        "Close on the credit committee's numbers, with the outsourcer keeping later stages"
+      ],
+      "facts": [
+        {
+          "text": "A court ordered Westpac to pay $26M for not answering over 200 online hardship requests in time.",
+          "date": "2026-05-27",
+          "source": {
+            "name": "ASIC",
+            "url": "https://asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-107mr-federal-court-orders-westpac-to-pay-26-million-penalty-for-hardship-failures/"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "The court found the failures arose from inadequate systems and operational failures, over nearly six years.",
+          "date": "2026-05-27",
+          "source": {
+            "name": "ASIC",
+            "url": "https://asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-107mr-federal-court-orders-westpac-to-pay-26-million-penalty-for-hardship-failures/"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Westpac Consumer expects AI in its app from about Q1 FY27; digital service costs 65% less to serve.",
+          "date": "2026-06-11",
+          "source": {
+            "name": "iTnews",
+            "url": "https://www.itnews.com.au/news/westpac-is-embedding-ai-across-its-core-flows-626563"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Banco Caja Social's Wonderful collections agent went live in 19 days; 65% promised to pay, against 45%.",
+          "date": "2026-11",
+          "source": {
+            "name": "Wonderful",
+            "url": "https://www.wonderful.ai/blog-articles/banco-caja-social"
+          },
+          "checked": "2026-12-07"
+        }
+      ],
+      "narrative": "Sell the early reach: customers called in the first thirty days, hardship checked before every dial and logged on the call, measured against a control group.",
+      "counters": {
+        "outsourcers": "The outsourcer bills by the hour and keeps later stages. Wonderful takes days one to thirty, checks hardship first, and proves it against control.",
+        "ccaas": "The dialler places the call. Wonderful finishes it: the hardship check, the arrangement made on the call, and the outcome logged."
+      }
     }
   ]
 }
