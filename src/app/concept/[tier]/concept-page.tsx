@@ -95,14 +95,14 @@ export function ConceptPage() {
         />
       }
       footer={
-        <div className="mx-auto flex w-full max-w-options sm:justify-end">
+        <div className="mx-auto flex w-full max-w-card sm:justify-end">
           <button type="button" className="btn-lit sm:w-auto sm:px-10" onClick={() => setStep('check')}>
             Check the idea <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
       }
     >
-      <div className="mx-auto flex w-full max-w-options flex-1 flex-col py-6">
+      <div className="mx-auto flex w-full max-w-card flex-1 flex-col py-6">
         <div className="flex flex-col gap-6 rounded-card bg-paper lg:my-auto lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
           <div className="flex animate-rise flex-col gap-3">
             <IconTile tint={tint} color={color} size="lg">
@@ -111,8 +111,8 @@ export function ConceptPage() {
             <p className="t-label mt-1" style={{ color }}>
               Pillar {rubric.pillar} · {pillar.stage}
             </p>
-            <h1 className="t-title max-w-column">{concept.title}</h1>
-            <p className="t-body max-w-column text-charcoal">{concept.body}</p>
+            <h1 className="t-title">{concept.title}</h1>
+            <p className="t-body text-charcoal">{concept.body}</p>
           </div>
           <section className="grid grid-cols-1 gap-4 lg:grid-cols-2" aria-label="Worked example">
             <div className="rounded-panel bg-leak-soft p-5">
