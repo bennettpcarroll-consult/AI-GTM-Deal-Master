@@ -1,0 +1,56 @@
+{
+  "id": "grocery",
+  "display_name": "Grocery",
+  "short_name": "Grocery",
+  "glyph": "sprout",
+  "regulatory_and_risk_profile": [
+    "Mandatory Food and Grocery Code since 1 April 2025, enforced by the ACCC",
+    "A ban on supermarket price gouging under the Code from 1 July 2026",
+    "Australian Consumer Law on pricing, specials and loyalty offers"
+  ],
+  "paper_process_blockers": [
+    "Pricing compliance samples every targeted campaign before it runs",
+    "Supplier-funded offers must stay within what each supplier agreed to fund",
+    "Loyalty data is shared under partner terms, so legal reviews every new use"
+  ],
+  "dominant_friction": "Targeted offers are getting deeper, but nobody can say how deep each should go per member, so every new depth model stalls in pricing compliance.",
+  "value_frame": "Lead with the depth decision: how deep each targeted offer goes for each member, measured against a holdout on finance's numbers and defensible to pricing compliance.",
+  "buying_committee": [
+    {
+      "role": "Head of Personalisation",
+      "kpis": [
+        "Offer redemption",
+        "Member engagement"
+      ],
+      "primary_fear": "A depth model finance never believes."
+    },
+    {
+      "role": "Head of Pricing Compliance",
+      "kpis": [
+        "Campaigns checked on time",
+        "Pricing complaints"
+      ],
+      "primary_fear": "A targeted offer nobody can defend to a regulator."
+    },
+    {
+      "role": "Chief Customer Officer",
+      "kpis": [
+        "Gross profit per member",
+        "Data science roadmap delivered"
+      ],
+      "primary_fear": "A vendor competing with his own data science team."
+    },
+    {
+      "role": "General Counsel, Commercial",
+      "kpis": [
+        "Partner terms honoured",
+        "Contract cycle time"
+      ],
+      "primary_fear": "Loyalty data processed somewhere nobody named."
+    }
+  ],
+  "veto_holder": {
+    "role": "Head of Pricing Compliance",
+    "reason": "No targeted depth ships unless every offer sits below shelf price, has a reason on file, and stays within what the supplier agreed to fund."
+  }
+}

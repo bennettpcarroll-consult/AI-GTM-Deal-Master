@@ -86,7 +86,7 @@ export function briefFor(curriculum: Curriculum, trajectory: Trajectory, competi
   const seat = seatById(competition, trajectory.clusterId, trajectory.seatId);
   if (!seat) return null;
   const pathCase = casesFor(seat.id, trajectory.verticalId)[0];
-  const rivalId = curriculum.seatDeals[`${trajectory.clusterId}__${trajectory.verticalId}__${seat.id}`]?.rival ?? seat.rival;
+  const rivalId = pathCase?.rival ?? curriculum.seatDeals[`${trajectory.clusterId}__${trajectory.verticalId}__${seat.id}`]?.rival ?? seat.rival;
   const rival = playerById(competition, trajectory.clusterId, rivalId);
   const rivals = rivalsFor(competition, trajectory.clusterId, seat)
     .sort((a, b) => Number(b.rival.id === rivalId) - Number(a.rival.id === rivalId))

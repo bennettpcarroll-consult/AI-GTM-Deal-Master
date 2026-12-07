@@ -43,8 +43,8 @@ export default function StartPage() {
   const index = STEPS.indexOf(step);
   const seats = clusterId ? seatsFor(competition, clusterId) : [];
   const seat = seats.find((player) => player.id === seatId);
-  // The rival this deal is played against: the company's deal for the picked industry, else its usual rival.
-  const rivalId = (clusterId && verticalId && seatId ? curriculum.seatDeals[`${clusterId}__${verticalId}__${seatId}`]?.rival : undefined) ?? seat?.rival;
+  // The rival this deal is played against: the picked case's, else the company's deal for the industry, else its usual rival.
+  const rivalId = (verticalId ? casesFor(seatId, verticalId)[0]?.rival : undefined) ?? (clusterId && verticalId && seatId ? curriculum.seatDeals[`${clusterId}__${verticalId}__${seatId}`]?.rival : undefined) ?? seat?.rival;
   const rival = clusterId ? playerById(competition, clusterId, rivalId) : undefined;
   // Industries where the company's own deal is written (lines and traps theirs), else the layer's shared deal.
   const ownDeal = (id: VerticalId) =>

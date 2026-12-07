@@ -287,6 +287,83 @@
         "ai_decisioning": "The CRM's decisioning learns from sends and clicks. Win on what it can't see: product margin, returns and full-price buyers.",
         "growth_build": "Respect the data science team. Their build pulls data scientists off supply chain; make them the reviewers of the labels instead."
       }
+    },
+    {
+      "id": "coles",
+      "seat": "hilbert",
+      "cluster": "vertical_agents",
+      "vertical": "grocery",
+      "track": "Commerce",
+      "track_glyph": "shopping-bag",
+      "region": "ANZ",
+      "label": "Coles",
+      "tag": "Coles case",
+      "title": "Coles Supermarkets",
+      "subtitle": "Offer depth for 10M+ Flybuys members",
+      "status": "live",
+      "rival": "growth_build",
+      "room_line": "Our data science team says it can add offer depth to its own models next half.",
+      "modelled_on": "Built on Coles Group's public results. The people, internal numbers and dialogue are simulated.",
+      "situation": "Coles is moving to fewer, deeper, more targeted promotions and already scales its own AI offers. In this simulation, depth is one number per campaign, and finance traces a third of it to members who would have bought anyway.",
+      "play": "Don't fight the in-house models. Feed them the depth decision, member by member, proven against a holdout and defensible to pricing compliance, and become the benchmark the build is measured against.",
+      "moves": [
+        "Qualify the decision: how deep each targeted offer goes, and who can defend it",
+        "Reframe before price: deeper offers raise the cost of every wrong depth",
+        "Prove it on the Easter campaigns online with a 20% holdout and zero-tolerance gates",
+        "Close three years on finance's haircut, with Coles 360 on the same gates"
+      ],
+      "facts": [
+        {
+          "text": "Flybuys passed 10 million active members, up 6.2% in the half.",
+          "date": "2026-02",
+          "source": {
+            "name": "Coles Group 1H26 transcript",
+            "url": "https://www.colesgroup.com.au/FormBuilder/_Resource/_module/ir5sKeTxxEOndzdh00hWJw/file/Coles-Group-1H26-Transcript.pdf"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Coles targets fewer, deeper, more targeted promotions.",
+          "date": "2026-02",
+          "source": {
+            "name": "Coles Group 1H26 transcript",
+            "url": "https://www.colesgroup.com.au/FormBuilder/_Resource/_module/ir5sKeTxxEOndzdh00hWJw/file/Coles-Group-1H26-Transcript.pdf"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Coles says it is already scaling AI to make offers more relevant.",
+          "date": "2026-02",
+          "source": {
+            "name": "Coles Group 1H26 transcript",
+            "url": "https://www.colesgroup.com.au/FormBuilder/_Resource/_module/ir5sKeTxxEOndzdh00hWJw/file/Coles-Group-1H26-Transcript.pdf"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Supermarket online sales rose 26.4% to $5.6 billion in FY26.",
+          "date": "2026-08-25",
+          "source": {
+            "name": "Inside Retail",
+            "url": "https://insideretail.com.au/business/coles-fy26-profit-climbs-as-liquor-falters-and-job-cuts-loom-202608"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "A supermarket price-gouging ban under the Grocery Code starts 1 July 2026.",
+          "date": "2025-12-14",
+          "source": {
+            "name": "Treasury",
+            "url": "https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/banning-supermarket-price-gouging-protect-Australian"
+          },
+          "checked": "2026-12-07"
+        }
+      ],
+      "narrative": "Sell the depth decision: how deep each targeted offer goes, member by member, fed to Coles' own models and proven against a holdout.",
+      "counters": {
+        "growth_build": "Don't fight the build. Price the quarters of flat depth before it lands, and make the pilot the benchmark it must beat.",
+        "ai_decisioning": "A CRM add-on picks within its own channel. Coles' models already pick offers; the open question is how deep each should go."
+      }
     }
   ]
 }

@@ -35,6 +35,12 @@ export const caseSchema = z
     moves: z.array(z.string().min(1)).min(3).max(4),
     /** On this path the company's narrative for this buyer replaces its global one (Mistral in Sydney sells CPS 230, not Europe). */
     narrative: z.string().min(1).optional(),
+    /**
+     * The rival this buyer weighs, when it is not the company's usual one (Coles builds its own models; Super Retail is
+     * offered its CRM vendor's add-on), with the buyer's line that names it at the top of the Competition beat.
+     */
+    rival: z.string().regex(/^[a-z0-9_]+$/).optional(),
+    room_line: z.string().min(1).optional(),
     /** Rival counters for this buyer, by rival id, replacing the company's global counter on this path. */
     counters: z.record(z.string().min(1)).optional(),
     facts: z.array(competitionFactSchema).min(3).max(5)

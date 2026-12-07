@@ -47,6 +47,11 @@ describe('case files: bespoke deals up front, every claim cited (Benney, 2026-12
     for (const item of cases) {
       const seat = seatById(competition, item.cluster, item.seat)!;
       for (const rival of Object.keys(item.counters ?? {})) expect(Object.keys(seat.counters ?? {}), `${item.id}: ${rival}`).toContain(rival);
+      // A case's own rival (Coles weighs its own build) is one the company meets, and the buyer names it in the room.
+      if (item.rival) {
+        expect(Object.keys(item.counters ?? {}), `${item.id}: counter for ${item.rival}`).toContain(item.rival);
+        expect(item.room_line, `${item.id}: room line naming ${item.rival}`).toBeTruthy();
+      }
     }
   });
 
