@@ -44,6 +44,7 @@ import arcVerticalagentsGroceryHilbert from '../../../curriculum/arcs/vertical_a
 import arcVerticalagentsLiquorHilbert from '../../../curriculum/arcs/vertical_agents__liquor__hilbert.json';
 import arcVerticalagentsTelcoWonderful from '../../../curriculum/arcs/vertical_agents__telco__wonderful.json';
 import arcVerticalagentsBankingfsiWonderful from '../../../curriculum/arcs/vertical_agents__banking_fsi__wonderful.json';
+import arcVerticalagentsInsuranceWonderful from '../../../curriculum/arcs/vertical_agents__insurance__wonderful.json';
 import scnComputeinfraBankingfsi from '../../../curriculum/scenarios/compute_infra__banking_fsi.json';
 import scnComputeinfraInsurance from '../../../curriculum/scenarios/compute_infra__insurance.json';
 import scnComputeinfraLawfirms from '../../../curriculum/scenarios/compute_infra__law_firms.json';
@@ -229,6 +230,7 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'arcs/vertical_agents__liquor__hilbert.json', data: arcVerticalagentsLiquorHilbert },
   { file: 'arcs/vertical_agents__telco__wonderful.json', data: arcVerticalagentsTelcoWonderful },
   { file: 'arcs/vertical_agents__banking_fsi__wonderful.json', data: arcVerticalagentsBankingfsiWonderful },
+  { file: 'arcs/vertical_agents__insurance__wonderful.json', data: arcVerticalagentsInsuranceWonderful },
   { file: 'scenarios/compute_infra__banking_fsi.json', data: scnComputeinfraBankingfsi },
   { file: 'scenarios/compute_infra__insurance.json', data: scnComputeinfraInsurance },
   { file: 'scenarios/compute_infra__law_firms.json', data: scnComputeinfraLawfirms },

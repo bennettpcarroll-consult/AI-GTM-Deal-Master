@@ -1,0 +1,3091 @@
+{
+  "id": "vertical_agents__insurance__wonderful",
+  "cluster": "vertical_agents",
+  "vertical": "insurance",
+  "seat": "wonderful",
+  "account": {
+    "name": "Bupa",
+    "summary": "A court fined Bupa $35M for telling members they weren't covered when they partly were. Cover questions from members and hospitals still go to consultants, and many end with a written answer days later. Any agent must get the answer right, every time.",
+    "intel": [
+      "$35M penalty for wrong benefit answers on partly covered claims (Dec 2025)",
+      "Data chief: no agentic AI in health care itself for now (Sep 2026)",
+      "Rival fund HBF launched an Agentforce member agent (Jun 2026)",
+      "Simulated: about 1.6M cover calls a year from members and hospitals"
+    ],
+    "veto": "owen",
+    "badge": "ANZ case",
+    "disclosure": "Simulation. Public facts are cited; the people, internal numbers and dialogue are invented.",
+    "value": {
+      "amount": "About A$0.9M a year",
+      "basis": "Simulated: an annual platform fee plus a rate per minute the agent handles."
+    }
+  },
+  "pillars": [
+    {
+      "tier": 1,
+      "stage": "Qualify the wedge",
+      "problem": "Bupa answers cover questions from members and hospitals by phone, and a court has just fined it over wrong benefit answers. Is there a deal here, or one service leader curious about voice?",
+      "concept": {
+        "title": "Don't sell a chatbot for cover questions. Sell the right answer, on the call, with the rule behind it.",
+        "body": "An insurer fined for telling members they weren't covered won't buy an agent that answers faster. Qualify the cover calls that wait days for a written answer, and the answers that must never be wrong. Then get their cost, their signer and their path through benefits integrity in the buyer's words.",
+        "weak": "Let's put a Wonderful agent on the member line and see how many calls it takes.",
+        "strong": "Of the cover questions you get by phone, how many get a final answer on that first call?"
+      },
+      "cast": [
+        {
+          "id": "nadia",
+          "name": "Elena Marino",
+          "role": "Head of Member Services"
+        },
+        {
+          "id": "owen",
+          "name": "Valeria Mendoza",
+          "role": "Head of Benefits Integrity"
+        },
+        {
+          "id": "lena",
+          "name": "Wei Zhou",
+          "role": "General Counsel, Health Insurance"
+        },
+        {
+          "id": "callum",
+          "name": "Darius Cole",
+          "role": "Managing Director, Health Insurance"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Find the calls and the number",
+          "glyph": "chart-line",
+          "setting": "First meeting at Bupa's Melbourne office. Elena asked for it after reading about a Colombian insurer's authorisation agent. Valeria from benefits integrity joins for twenty minutes.",
+          "beats": [
+            {
+              "id": "bp-t1-d1-1",
+              "speaker": "nadia",
+              "line": "Digital is our priority this year, not the phones. Why would I talk to a voice agent company?",
+              "skill": "account_research",
+              "goal": "Show you did the research",
+              "why": "A specific guess about the calls that wait for an answer earns a correction, and a correction teaches you more than a blank question.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Because cover questions still come by phone. My guess: most callers wait days for a written answer. Close?",
+                  "reply": "Close. Hospitals call before every admission, and plenty of them still wait two days for confirmation."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Maccabi and a Colombian insurer both run agents on Wonderful in production. Isn't that the proof a fund like Bupa needs?",
+                  "reply": "Their members aren't ours. Logos tell me nothing about our calls.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our agents could take every member call from next quarter, cover, claims and complaints. Shall we scope that now?",
+                  "reply": "Every call? After that judgment? Not a chance.",
+                  "failure": "early_pitch"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d1-ow",
+              "speaker": "nadia",
+              "line": "Our contact-centre platform will offer its own AI agent at renewal. Why not let it do this?",
+              "skill": "competition",
+              "goal": "Answer the build-it-yourself option",
+              "why": "Respect the platform already in the deal, then hand the question to the person who owns the real gate.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "It might. The hard part tends to be a cover answer that's right for that policy. Is Valeria the one who checks that?",
+                  "reply": "I check every answer we give about benefits. Partly covered claims are where we went wrong.",
+                  "reply_by": "owen"
+                },
+                {
+                  "kind": "weak",
+                  "text": "A platform add-on is just a smarter menu, really. Shouldn't the number of calls it handles decide who takes them on?",
+                  "reply": "Handled how? You haven't seen their offer.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then let's run a free bake-off, our agent against the platform's on every cover call. Shall I book it?",
+                  "reply": "No member hears an untested answer about cover before I've reviewed it.",
+                  "reply_by": "owen",
+                  "failure": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d1-2",
+              "speaker": "owen",
+              "line": "Any agent on a cover call has to give the answer the policy gives, and never a flat no.",
+              "skill": "discovery_questioning",
+              "goal": "Map how the work runs today",
+              "why": "Ask how the check runs today before you offer anything. The answer is the cost you will price later.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Walk me through what happens today when a hospital asks whether a procedure is covered.",
+                  "reply": "A consultant checks the policy, and anything unusual goes to an assessor. The hospital waits, and sometimes calls back twice."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Isn't that mostly a training problem for the consultants? We could share what other insurers use for this.",
+                  "reply": "Training was never the problem. Partly covered claims were.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Most funds treat assessment as a back-office job, not the phone team's. Would that view work here?",
+                  "reply": "That view is how the wrong answers happened.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d1-3",
+              "speaker": "nadia",
+              "line": "Meanwhile the hospitals keep complaining that we're slow to confirm cover.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the pain",
+              "whisper": "The pain sits with hospitals and members, not with Elena. Get the volume first, then how many wait.",
+              "why": "Ask for the volume and the wait together, so the pain arrives with a number the buyer can check.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How many cover calls come in a year, and how many end without a final answer?",
+                  "reply": "About one point six million. Roughly a third end with 'we'll confirm in writing', and many of those call back.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Is it really a calls problem? If the website explained cover better, wouldn't the calls ease off on their own?",
+                  "reply": "The website isn't my lever. Calls are.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Insurers using AI agents usually cut call volume by half. Would that be worth exploring here?",
+                  "reply": "Every vendor walks in with half.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d1-4",
+              "speaker": "nadia",
+              "line": "The last member experience review was not a fun meeting.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Pin the cost",
+              "why": "Ask for the measured consequence in the buyer's own terms. A number finance already reports beats any estimate of yours.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What did it show, in cost or in complaints, that finance traced back to those cover calls?",
+                  "reply": "Repeat calls and written confirmations cost about fourteen million a year, and cover disputes top our complaints.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Every fund has a rough review now and then. Shall we look at how this helps before the next one?",
+                  "reply": "The next one isn't the point. This one cost us.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "I'm guessing it came mostly from extras, given how many dental claims you process?",
+                  "reply": "I didn't mention extras. Let me give you the hospital number.",
+                  "failure": "leading_question"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d1-5",
+              "speaker": "owen",
+              "line": "If this goes ahead, I decide what safe looks like on a cover call.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the success measure",
+              "why": "Let the gatekeeper define safe. Her definition is the only one that will be tested.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would you need to see on every call before you'd call it safe for members?",
+                  "reply": "Every answer tied to the policy rule, no 'not covered' from the agent ever, and the caller told it's an AI agent.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would complaint numbers be the right yardstick? Most service teams track them per thousand calls already.",
+                  "reply": "Complaints are a lagging number. Mine is whether we told someone the wrong thing.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Wonderful brings SOC 2, ISO 27001, PCI DSS and zero data retention.",
+                  "reply": "A certificate list doesn't get a cover answer right.",
+                  "failure": "feature_dump"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d1-6",
+              "speaker": "nadia",
+              "line": "Valeria's bar and the service team's bar aren't the same thing, though.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin both bars in one number",
+              "whisper": "Service wants calls finished, Valeria wants zero wrong answers. One sentence with both is the finish line.",
+              "why": "Write both bars into one measure so neither side can call the pilot a failure later.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Let's write both down. What share answered on the call would service need, and how many recordings would Valeria check?",
+                  "reply": "Final answers on the first call above the human control queue, fewer callbacks, and zero wrong answers on five hundred recordings. Both, or it stops.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Wouldn't more calls handled be enough for service, as long as Valeria is comfortable with the script?",
+                  "reply": "More calls handled is what the platform sells.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's not over-engineer it this early. We can agree the measures together once the agent is live on real calls.",
+                  "reply": "Measures set after launch are excuses.",
+                  "failure": "accept_vague"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Coach or champion",
+          "glyph": "user-check",
+          "setting": "Second call. Elena has shared your notes with the health insurance leadership team and wants to know how this survives benefits integrity.",
+          "beats": [
+            {
+              "id": "bp-t1-d2-1",
+              "speaker": "nadia",
+              "line": "Good first call. I'm just not sure how this gets past benefits integrity.",
+              "skill": "listening_summarizing",
+              "goal": "Play back what you heard",
+              "why": "A summary in the buyer's numbers proves you listened and invites the correction that tells you what integrity will ask.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Playing it back: a third of calls end without an answer, fourteen million in repeat work, and Valeria's three rules. What did I miss?",
+                  "reply": "One thing. Hospital pre-admission calls are the worst, and the board wants those first."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Shall I send our PCI DSS certificate across today, so Valeria's team can make a start on the review?",
+                  "reply": "That's a payments file. Valeria checks answers.",
+                  "failure": "not_listening"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our procedures are deterministic, so integrity teams usually approve them quickly. It should be easy.",
+                  "reply": "Nothing near benefits is quick here. Not after that judgment.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d2-2",
+              "speaker": "nadia",
+              "line": "I can push this, but I've pushed things that died in benefits integrity.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Test for a champion",
+              "whisper": "Enthusiasm isn't access. Ask for the path a past win took.",
+              "why": "Asking how a past win got approved tests access with evidence, instead of assuming enthusiasm means power.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which project of yours made it past Valeria, and what did you bring, to whom?",
+                  "reply": "Claim status texts last year. I took them to Darius with Valeria's review already done. That worked.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Leave it with me. I'll draft the business case for Darius, and you can forward it under your own name.",
+                  "reply": "A vendor's draft under my name won't survive Darius.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Perfect, so you're our sponsor here. Can you get it approved before the half closes?",
+                  "reply": "I can back it. I can't approve it.",
+                  "failure": "coach_as_champion",
+                  "flag": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d2-3",
+              "speaker": "nadia",
+              "line": "Darius listens to Valeria more than me on anything near benefits.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Get the champion to commit",
+              "why": "Ask the champion to carry the gatekeeper's evidence and put her own name to it. That is the test of a real champion.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would you take Valeria's review plan to Darius yourself, with your name on the recommendation?",
+                  "reply": "Yes. If Valeria signs the review plan, I'll take it to Darius and own it.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Makes sense. Let me know how your next catch-up with Darius goes, and I'll follow up with you after that one.",
+                  "reply": "He moves catch-ups. You'd be waiting a quarter.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then maybe I should go to Darius directly and spare you the effort?",
+                  "reply": "Go around me and you lose me. Valeria too.",
+                  "failure": "go_around"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d2-4",
+              "speaker": "nadia",
+              "line": "Budget's the other problem. Most of this year's money went into the app.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Find who signs",
+              "why": "Ask who signs for this kind of purchase before you assume it rides on money already spent.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who signs for a member service agent like this, and is it the same budget as the app program?",
+                  "reply": "Different budget. The app is a technology program. This is service operating spend, and Darius owns it above a cap.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "As head of member services, you'd approve this yourself, I'm assuming?",
+                  "reply": "Not at this size.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Since the app program is already funded, could our fee sit inside it and save everyone the paperwork?",
+                  "reply": "The app budget can't pay for service calls. Audit would ask.",
+                  "failure": "assumed_authority"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d2-5",
+              "speaker": "nadia",
+              "line": "The cap is where it gets political for me.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the signer and the condition",
+              "whisper": "Get the limit and what unlocks it. Here, the key is Valeria's review.",
+              "why": "Get the number and the condition together. A cap without the condition only tells you who can say no.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What can you approve on your own, and what does Darius need in front of him before he goes higher?",
+                  "reply": "Two hundred and fifty thousand. Above it, Darius signs, with Valeria's review attached.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then let's keep it under your limit for now, and bring Darius in once the numbers are in.",
+                  "reply": "Under my limit it covers one call type in one state.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we split it into one order per call type, so none of them ever needs Darius's signature at all?",
+                  "reply": "Three orders for one agent? Audit would see it.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Map the path to signature",
+          "glyph": "signature",
+          "setting": "Elena brings in Wei Zhou, General Counsel for Health Insurance, who owns every contract that touches what members are told about cover.",
+          "beats": [
+            {
+              "id": "bp-t1-d3-1",
+              "speaker": "nadia",
+              "line": "Even with Valeria and Darius on side, it isn't finished.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the decision process",
+              "why": "Asking for each step and its owner maps the path before you forecast a close date.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which steps come after Darius, and who owns each?",
+                  "reply": "Wei's legal review, then technology risk, then procurement. Wei goes first.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sounds fine. Shall we just start, and sort out each of those steps as it comes up along the way?",
+                  "reply": "Vendors who say that stall in technology risk.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "If Darius signs, could we raise the order this month and run the reviews alongside?",
+                  "reply": "Not before Wei's review. Not on cover answers.",
+                  "failure": "premature_close"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d3-2",
+              "speaker": "lena",
+              "line": "Cover answers are regulated statements. Anything that gives them gets my review first.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the steps and the time",
+              "whisper": "What a fund tells members about cover falls under consumer law and privacy, so Wei is a gate with a date. Ask for it.",
+              "why": "The person who runs a gate knows its order and length. Asking him directly turns a formality into a dated step.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What should we bring on day one, and how many weeks until your review clears?",
+                  "reply": "Every answer the agent can give, every model that hears a call, and how it hands over. Then risk, then the contract. Eight weeks if it's complete.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "A Colombian insurer already runs authorisations on Wonderful. Does a supplier like that really need the full review here?",
+                  "reply": "Yes. Colombian insurance law isn't ours.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could the pilot go first, with your review after we've shown it works?",
+                  "reply": "Then the pilot can't answer a single caller.",
+                  "failure": "sequential_paper"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d3-3",
+              "speaker": "lena",
+              "line": "Health information is my first question. Some vendors process recordings offshore.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the paper process",
+              "why": "Ask what the contract must contain that vendors struggle to give. That is the clause that decides the timeline.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What will the contract need that a service vendor usually struggles to give?",
+                  "reply": "Every model provider named, recordings kept onshore, and no answer changed without benefits integrity signing it.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our standard terms already cover what most large insurers ask for. Would you be happy to start from those?",
+                  "reply": "Large insurers aren't us. We start from ours.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's agree the commercials first and pass the contract to legal at the end. It saves time.",
+                  "reply": "It never does. Legal last costs a quarter.",
+                  "failure": "sequential_paper",
+                  "flag": "paper_process_ignored"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d3-4",
+              "speaker": "lena",
+              "line": "Vendors go quiet when I ask who approves a change to what the agent says.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the data-flow clause",
+              "whisper": "Offer the change rule in writing before he asks. No answer changes without benefits integrity.",
+              "why": "Offer to settle the hardest clause now. A signed change rule makes this one winnable.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then we'll write it with you: no procedure or answer change without Valeria's sign-off. Sign it before the pilot?",
+                  "reply": "Write that, and I'll sign it before the pilot starts. Every change signed.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'd rather keep the answers flexible for now, so the agent can keep improving itself as it learns from each call.",
+                  "reply": "Flexible is the word I strike.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could operations approve answer changes instead, so legal and Valeria needn't be involved?",
+                  "reply": "Operations runs the calls. Valeria owns the answers.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "bp-t1-d3-5",
+              "speaker": "nadia",
+              "line": "So what happens next week?",
+              "skill": "next_step_control",
+              "goal": "Lock the next step",
+              "why": "Close every meeting on a dated step that moves the gate, with the champion doing the booking.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Valeria drafts the review plan this week. Could you get Darius for half an hour on Thursday, with her there?",
+                  "reply": "I'll get Darius for Thursday and ask Valeria to come."
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll send a recap with a few options for times. Shall we pick this back up in a couple of weeks or so, then?",
+                  "reply": "A couple of weeks is the end of the half.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could you send a month of cover call recordings so we can start building?",
+                  "reply": "Not before Wei's review.",
+                  "failure": "premature_close"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The managing director walks in",
+        "setting": "The monthly member experience review. Darius Cole, Managing Director of Health Insurance, sits in for the last fifteen minutes.",
+        "curveball": "The Managing Director joins unannounced and asks why Bupa should let AI answer cover questions a year after a benefits penalty.",
+        "beats": [
+          {
+            "id": "bp-t1-capstone-1",
+            "speaker": "callum",
+            "line": "We paid thirty-five million over benefit answers. Why would I let AI answer cover questions?",
+            "skill": "economic_buyer",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "Answer the executive with the risk he lives with, not the product. The rule behind each answer is where the penalty came from.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Because the penalty came from answers no rule backed. The agent ties every answer to the policy, and never says no. Worth a pilot?",
+                "reply": "If it can't say no on its own, maybe. Keep going.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Because our agent answers faster than any consultant on the floor. Shall I play you some recordings now?",
+                "reply": "I've heard recordings.",
+                "failure": "hand_over_control"
+              },
+              {
+                "kind": "trap",
+                "text": "Because AI moves fast, and you don't want the other funds getting there first, do you?",
+                "reply": "The other funds aren't my case.",
+                "failure": "assumed_authority"
+              }
+            ]
+          },
+          {
+            "id": "bp-t1-capstone-2",
+            "speaker": "callum",
+            "line": "Put a number on it.",
+            "skill": "identify_pain",
+            "signal": "identify_pain",
+            "core": true,
+            "why": "Give the executive the number the business already owns. A vendor estimate is noise.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "A third of cover calls end unanswered, and repeat work costs fourteen million a year. Win back part of that.",
+                "reply": "Fourteen million. That's a number I know.",
+                "evidence": {
+                  "key": "identify_pain",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Our customers tend to see big drops in call volume, so it's worth a lot to Bupa, honestly, whatever the exact figure.",
+                "reply": "A lot isn't a number.",
+                "failure": "benchmark"
+              },
+              {
+                "kind": "trap",
+                "text": "Hard to say before the pilot. Could we agree the value later on, once we know more?",
+                "reply": "Then why am I in the room?",
+                "failure": "feature_dump"
+              }
+            ]
+          },
+          {
+            "id": "bp-t1-capstone-3",
+            "speaker": "callum",
+            "line": "Where's Valeria on this?",
+            "skill": "champion",
+            "signal": "champion",
+            "core": true,
+            "why": "Name the gatekeeper's condition honestly. Overclaiming her support ends the meeting.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "She'll back it if five hundred recordings show zero wrong answers. Her review plan is on its way.",
+                "reply": "If Valeria's on side, Darius, it's worth the pilot.",
+                "reply_by": "nadia",
+                "evidence": {
+                  "key": "champion",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Valeria is fully on board, with no concerns from her side at all.",
+                "reply": "Valeria always has concerns.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "I haven't actually spoken with Valeria yet, to be honest, but I'm confident she'll come round once she sees it.",
+                "reply": "Then speak to her first.",
+                "failure": "coach_as_champion",
+                "flag": "coach_as_champion"
+              }
+            ]
+          },
+          {
+            "id": "bp-t1-capstone-4",
+            "speaker": "callum",
+            "line": "And after I approve it?",
+            "skill": "decision_process",
+            "signal": "decision_process",
+            "why": "Show you already know the path and its length. It tells the executive the deal is real.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Wei's review, technology risk, then procurement. Eight weeks if our papers land on day one.",
+                "reply": "Eight weeks. Then don't waste the first.",
+                "evidence": {
+                  "key": "decision_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Just your approval, really, and then we can start building the agent next week.",
+                "reply": "You haven't met Wei.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "We'll work out the rest of the path together once you've approved it, if that's alright with you and the team?",
+                "reply": "That's not how it works here.",
+                "failure": "premature_close"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 2,
+      "stage": "Reframe before price",
+      "problem": "Procurement sees a new AI vendor beside a contact-centre platform that has already offered its own AI agent at a lower rate per call.",
+      "concept": {
+        "title": "Sell the question answered once, not the call handled.",
+        "body": "A platform prices calls handled. Teach what nobody has priced: a cover call that ends with 'we'll confirm in writing' is paid for three times. Count what unanswered calls cost in repeat work, tailor it to each executive, then hold it against the platform's offer.",
+        "weak": "We're cheaper per call than your platform's agent.",
+        "strong": "Of the cover calls that ended with 'we'll confirm in writing', how many called back before the letter arrived?"
+      },
+      "cast": [
+        {
+          "id": "fiona",
+          "name": "Anouk de Vries",
+          "role": "Head of Claims and Assessment"
+        },
+        {
+          "id": "raj",
+          "name": "Luca Moretti",
+          "role": "Head of Procurement"
+        },
+        {
+          "id": "callum",
+          "name": "Darius Cole",
+          "role": "Managing Director, Health Insurance"
+        },
+        {
+          "id": "nadia",
+          "name": "Elena Marino",
+          "role": "Head of Member Services"
+        },
+        {
+          "id": "hugh",
+          "name": "Vikram Bhatia",
+          "role": "Chief Operating Officer"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Teach the insight",
+          "glyph": "presentation",
+          "setting": "Anouk de Vries, Head of Claims and Assessment, gives you twenty minutes before the monthly claims review.",
+          "beats": [
+            {
+              "id": "bp-t2-d1-1",
+              "speaker": "fiona",
+              "line": "Every AI vendor in Melbourne has pitched me on cover questions this year. What do you know that they don't?",
+              "skill": "commercial_insight",
+              "goal": "Lead with an insight",
+              "why": "Lead with a reframe the buyer can test against her own costs. Architecture is not an insight.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "An unanswered cover call is paid three times: the call, the letter, the callback. Do you count callbacks?",
+                  "reply": "No. We count calls handled and claims paid, not how often the same question comes back."
+                },
+                {
+                  "kind": "weak",
+                  "text": "We run versioned procedures, voice in any language, a decision ledger and a full API. Isn't that exactly the platform an insurer needs?",
+                  "reply": "That's architecture. I asked what I don't know.",
+                  "failure": "feature_dump"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Agentic AI is the future of member service. Have you looked at what the other funds are doing?",
+                  "reply": "I run Bupa's claims. Tell me about ours.",
+                  "failure": "hand_over_control"
+                }
+              ]
+            },
+            {
+              "id": "bp-t2-d1-2",
+              "speaker": "fiona",
+              "line": "Callback reports reach me monthly. By then the members have rung three times.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the pain",
+              "why": "Ask for the volume and the cost of one unit. Together they size the pain.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How many cover calls ended without a final answer last year, and what did a typical one cost by the end?",
+                  "reply": "About half a million. With the letter, the assessor and the callback, a typical one cost about twenty-eight dollars.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Monthly reporting is normal for most insurers. Is the timing of the report really the problem you need solved?",
+                  "reply": "I didn't say timing was the problem.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could our agent take over claims assessment too, and cut out the assessors completely?",
+                  "reply": "Assessment isn't on the table.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "bp-t2-d1-3",
+              "speaker": "fiona",
+              "line": "Twenty-eight dollars a call sounds like the price of service.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Price the pain",
+              "whisper": "Turn her twenty-eight dollars into a total with the calls that never got a final answer. Then it stops sounding normal.",
+              "why": "Turn her unit cost into a total using the share that ended unanswered. Then it stops sounding normal.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "If half a million calls end that way, what's that across a year?",
+                  "reply": "About fourteen million, on questions the policy already answers. That's not the price of service.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Most funds spend about the same per call, so you're roughly average there, aren't you?",
+                  "reply": "Average doesn't lower my costs.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Maybe the answer is simpler policies, rather than better answers on the phone?",
+                  "reply": "Product is set. Answers are what's left.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "bp-t2-d1-4",
+              "speaker": "fiona",
+              "line": "Say we fix it. What would I measure?",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the measure",
+              "why": "Offer a measure that charges the agent for every caller who rings back. Calls handled alone rewards deflection.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Final answers on the first call and callbacks within a week, against a human control queue, next to wrong answers?",
+                  "reply": "First-call answers, callbacks, against a control queue. Claims would accept that.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Calls handled per day. If the agent takes more calls, it's working, isn't it?",
+                  "reply": "Handling more is what the platform sells.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Average handling time per call, since that's the number service teams usually get judged on in the end anyway.",
+                  "reply": "Short calls hide the callers who ring back.",
+                  "failure": "vanity_metric"
+                }
+              ]
+            },
+            {
+              "id": "bp-t2-d1-5",
+              "speaker": "fiona",
+              "line": "Give me a target I can hold you to at the next review.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the target",
+              "whisper": "Her measure, her control queue, a fixed window. Make the target hers before the pilot starts.",
+              "why": "Her measure, her control queue, a fixed window. A target set afterwards is not a target.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "First-call answers above the human control queue, fewer callbacks, and zero wrong answers, over ten weeks?",
+                  "reply": "Above the control queue, fewer callbacks, zero wrong, over ten weeks. I'll hold you to it.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We usually see double-digit lifts quickly, so shall we say thirty percent fewer calls reaching consultants in month one?",
+                  "reply": "Fewer calls reached consultants last year too. Callbacks didn't drop.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we set the target together after the pilot, once we've seen the calls?",
+                  "reply": "A target set afterwards is a report.",
+                  "failure": "over_promise"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Tailor value to the executive",
+          "glyph": "users",
+          "setting": "Anouk invites Darius to her claims prep. Each wants a different answer, and the platform renewal is on the table.",
+          "beats": [
+            {
+              "id": "bp-t2-d2-1",
+              "speaker": "callum",
+              "line": "Anouk hears repeat work. I hear a second vendor beside the platform we're about to renew.",
+              "skill": "value_messaging",
+              "goal": "Tailor value to the Managing Director",
+              "why": "Answer the executive's fear in their terms. Finishing the cover call is not replacing the platform.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "The platform keeps routing every call. The agent finishes the cover questions and writes each answer to your member system. Does that change it?",
+                  "reply": "If the platform still routes and you only finish cover calls, that's different."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Your platform is solid, but our agent answers more questions. Shouldn't the better agent win?",
+                  "reply": "Better on whose calls?",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'll stay out of the platform's way entirely and only work with Anouk's team. Would that make it easier for you?",
+                  "reply": "Nothing reaches a member without my team.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "bp-t2-d2-2",
+              "speaker": "fiona",
+              "line": "Darius signs service spend. Assessor time sits with me.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the economic buyer",
+              "whisper": "The saving is partly Anouk's and the budget is Darius's. Ask whether the winner pays.",
+              "why": "The money and the saving sit in different budgets. Ask who gains, then who pays.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "When assessors get fewer manual referrals, does claims share the fee, or does it all land on Darius?",
+                  "reply": "Fewer referrals help my numbers. I'd share year two, not the pilot.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then the whole fee sits with Darius, and claims stays right out of it?",
+                  "reply": "Not if it frees my assessors.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we invoice claims directly and leave the service budget out of it?",
+                  "reply": "Darius would call that going around him.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "bp-t2-d2-3",
+              "speaker": "fiona",
+              "line": "Two budgets means two approvals, and that always drags.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the signers",
+              "why": "Map the order of approvals and the amount where one is enough.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who approves first, and below what amount can one of you approve alone?",
+                  "reply": "Darius first. Under two hundred and fifty thousand, Elena approves alone. Over a million, the CFO joins.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Two approvals is normal. Shall we send the order to you both at once, then?",
+                  "reply": "At once means nobody owns it.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we keep each order under the limit for now and add more later?",
+                  "reply": "Then it stays one call type forever.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "bp-t2-d2-4",
+              "speaker": "callum",
+              "line": "Whatever happens, I'll score this against what the platform offered.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Open the criteria",
+              "why": "Ask how the buyer will score the choice. His criteria decide it, not your claims.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How will you score them: questions answered once, cost per call, or how fast it's live?",
+                  "reply": "Questions answered once first, cost second. Speed only counts if both hold.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We're faster, cheaper and better than any platform's add-on. Isn't that clear enough from what you've seen?",
+                  "reply": "Clear to you. Show me.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would you share the platform's offer with us so we can beat it?",
+                  "reply": "Their offer stays with me.",
+                  "failure": "wrong_person"
+                }
+              ]
+            },
+            {
+              "id": "bp-t2-d2-5",
+              "speaker": "fiona",
+              "line": "Valeria will add her own line to Darius's list.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Pin the deal-breaker",
+              "whisper": "Valeria never weights a vendor. She removes one. Ask what removes it.",
+              "why": "A veto is not a weight. Find the line that rules a vendor out.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would rule a vendor out for benefits integrity, even one that won on answers and cost?",
+                  "reply": "Any answer it can't trace to the policy, or any 'not covered' it gives on its own. Either one rules it out.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Integrity usually comes last. Can we take her line after the scoring?",
+                  "reply": "Valeria never comes last. Not after that judgment.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could Valeria's line be weighted below cost, since cost is the business case?",
+                  "reply": "Valeria isn't a weighting. She's a veto.",
+                  "failure": "feature_dump"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Hold the cost of inaction",
+          "glyph": "hourglass",
+          "setting": "Luca Moretti, Head of Procurement, has the platform's AI offer before the vendor panel.",
+          "beats": [
+            {
+              "id": "bp-t2-d3-1",
+              "speaker": "raj",
+              "line": "The platform will add an AI agent for less per call than you'll charge. No new vendor needed.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Open the competition",
+              "why": "Respect the partner, then ask what its offer must include. The gap shows itself.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "It might. Will their agent check the policy rules and hand anything unclear to an assessor, with the record already made?",
+                  "reply": "Their offer covers FAQs and call routing. Reading the policy rules isn't in it.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Platform add-ons are just a fancier menu bolted on. Haven't you seen that kind of thing go wrong already?",
+                  "reply": "We've run that platform for years. Careful.",
+                  "failure": "trash_competitor"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then let's discount enough that their offer stops making any sense.",
+                  "reply": "Price doesn't decide this.",
+                  "failure": "discount_before_value",
+                  "flag": "discount_before_pbo"
+                }
+              ]
+            },
+            {
+              "id": "bp-t2-d3-2",
+              "speaker": "callum",
+              "line": "I checked. Their agent can't read our benefit rules until next year.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Pin the comparison",
+              "whisper": "The offer is real but incomplete. The cost is the year of cover calls it cannot answer.",
+              "why": "Don't fight the platform. Price the gap until its agent can read the rules.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then the open question is the next year of cover calls. What do unanswered calls cost you until then?",
+                  "reply": "A year at today's rate. Around five million in repeat work. That's the cost of waiting.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Next year usually means the year after. Isn't that the real date, honestly?",
+                  "reply": "They deliver what they offer. Careful.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we tell the panel the platform can't do cover calls at all, to speed this up?",
+                  "reply": "I won't misstate a partner's offer.",
+                  "failure": "trash_competitor"
+                }
+              ]
+            },
+            {
+              "id": "bp-t2-d3-3",
+              "speaker": "raj",
+              "line": "My job is to stop us paying two vendors for the same calls.",
+              "skill": "objection_handling",
+              "goal": "Handle the price objection",
+              "why": "Reframe the split as two jobs, not two vendors for one job. Then it is one decision.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Fair. The platform routes every call, and we finish the cover questions it can't answer. Still two for one job?",
+                  "reply": "Routing and answering, not two vendors on one call. That I can defend at the panel."
+                },
+                {
+                  "kind": "weak",
+                  "text": "We're a fraction of what the platform costs each year, so honestly, isn't that a small price on top?",
+                  "reply": "That renewal is already budgeted.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we discount the pilot so it doesn't feel like paying twice?",
+                  "reply": "Half price for overlap is still overlap.",
+                  "failure": "discount_before_value",
+                  "flag": "discount_before_pbo"
+                }
+              ]
+            },
+            {
+              "id": "bp-t2-d3-4",
+              "speaker": "nadia",
+              "line": "I need to take this to the claims review, and claims costs aren't my area.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Arm the champion",
+              "whisper": "The claims review trusts Anouk, not you. Let her carry the numbers.",
+              "why": "Arm the champion with a voice the room already trusts.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Could Anouk put the repeat-work numbers to that room herself? They'd trust her over us.",
+                  "reply": "They would. Anouk presenting it changes the room.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "I could come along and present the whole case to them myself, if you think that would help the room?",
+                  "reply": "A vendor presenting to claims? No.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's send them our deck beforehand and see how it lands.",
+                  "reply": "Decks die in that room.",
+                  "failure": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "bp-t2-d3-5",
+              "speaker": "nadia",
+              "line": "Anouk will only present numbers her own team pulled.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Commit the champion",
+              "why": "Make it hers, and ask what she needs. Ownership is what makes a champion speak.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then they're hers. What would her team need from us to run it on last year's cover calls?",
+                  "reply": "Call reasons and callback dates for one year. Her team will run it.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We can write the analysis and put her team's name on it, if that's easier for everyone involved?",
+                  "reply": "She'd spot our template in a minute.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could she use our sample insurer data instead, to save pulling her own?",
+                  "reply": "Sample data won't move claims.",
+                  "failure": "vendor_template"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The operations chief's question",
+        "setting": "Claims review. Vikram Bhatia, Chief Operating Officer, joins and opens with the platform's offer.",
+        "curveball": "The Chief Operating Officer asks why Bupa should pay a new vendor when its contact-centre platform will add an AI agent for less per call.",
+        "beats": [
+          {
+            "id": "bp-t2-capstone-1",
+            "speaker": "hugh",
+            "line": "The platform will add AI for less per call. Why pay you?",
+            "skill": "metrics",
+            "signal": "metrics",
+            "core": true,
+            "why": "Put the offer and the platform on the same test. The buyer set it, so it is fair.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Anouk set the target: questions answered once, against a control queue. Would the platform's agent face the same test?",
+                "reply": "It should. Same test for both.",
+                "evidence": {
+                  "key": "metrics",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Because our agent is better than any platform's add-on, and the recordings prove it. Want to hear the demo now?",
+                "reply": "Every vendor's agent is better.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "trap",
+                "text": "Because specialists simply move faster than platforms, don't they?",
+                "reply": "Not always.",
+                "failure": "discount_before_value",
+                "flag": "discount_before_pbo"
+              }
+            ]
+          },
+          {
+            "id": "bp-t2-capstone-2",
+            "speaker": "hugh",
+            "line": "And against the platform, specifically?",
+            "skill": "competition",
+            "signal": "competition",
+            "core": true,
+            "why": "Price the delay, then give the platform a role. It keeps routing every call.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Their agent can't read your benefit rules until next year. Until then, repeat work costs about five million. They keep routing.",
+                "reply": "Five million, and they keep routing. Specific enough.",
+                "evidence": {
+                  "key": "competition",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "We do far more than any platform across every channel and every language, and our agents finish the work. Isn't that the difference?",
+                "reply": "More isn't the question.",
+                "failure": "generic_value"
+              },
+              {
+                "kind": "trap",
+                "text": "Platform add-ons tend to be shallow, so it's not much of a contest, is it?",
+                "reply": "We've run that platform for years. Careful.",
+                "failure": "trash_competitor"
+              }
+            ]
+          },
+          {
+            "id": "bp-t2-capstone-3",
+            "speaker": "hugh",
+            "line": "Suppose I agree. Whose signature is it?",
+            "skill": "economic_buyer",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "Name the signers in order and ask where the executive fits. It shows the path and invites him in.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Darius signs first, and above a million the CFO co-signs. Where does operations fit?",
+                "reply": "Operations co-funds year two if Anouk's numbers hold. Write that in.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Yours, if you're convinced. Can we get it signed today?",
+                "reply": "Not my budget alone.",
+                "failure": "single_threading"
+              },
+              {
+                "kind": "trap",
+                "text": "Whoever holds the budget. That's Darius, I'd assume, isn't it?",
+                "reply": "You should know by now.",
+                "failure": "assumed_authority"
+              }
+            ]
+          },
+          {
+            "id": "bp-t2-capstone-4",
+            "speaker": "hugh",
+            "line": "Why now and not after the half closes?",
+            "skill": "identify_pain",
+            "signal": "identify_pain",
+            "why": "Tie the urgency to his own calendar and his own cost. Pressure tactics lose an operations chief.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Every quarter of unanswered calls costs about a million and a quarter. Shall we start before the April premium change?",
+                "reply": "April is when the calls spike. Let's see the plan.",
+                "evidence": {
+                  "key": "identify_pain",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Our pricing rises in the new year, so signing before Christmas locks in a better rate for all three years. Are you interested?",
+                "reply": "Pressure tactics don't work on me.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "No real rush, honestly. After the half works fine too, doesn't it?",
+                "reply": "Then why am I here?",
+                "failure": "fake_urgency"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 3,
+      "stage": "Bound the proof, price the ramp",
+      "problem": "Operations approved a proof on hospital cover checks. Without a control queue it proves nothing, and without a forecast finance cannot fund the platform.",
+      "concept": {
+        "title": "Agree the gates before the first caller hears the agent.",
+        "body": "A pilot with no control queue gives claims nothing to sign. Agree the gates, the control queue and the signer before the agent answers anyone. Then build the forecast from Bupa's own call volumes, so the commitment covers only what the proof showed.",
+        "weak": "Let's give the agent a quarter on the whole member line and see.",
+        "strong": "If first-call answers beat the control queue with zero wrong answers by week ten, do we go to committee in week twelve?"
+      },
+      "cast": [
+        {
+          "id": "ben",
+          "name": "Marco Conti",
+          "role": "Head of Contact Centre Technology"
+        },
+        {
+          "id": "tara",
+          "name": "Nadia Khoury",
+          "role": "Finance Director, Health Insurance"
+        },
+        {
+          "id": "owen",
+          "name": "Valeria Mendoza",
+          "role": "Head of Benefits Integrity"
+        },
+        {
+          "id": "fiona",
+          "name": "Anouk de Vries",
+          "role": "Head of Claims and Assessment"
+        },
+        {
+          "id": "nadia",
+          "name": "Elena Marino",
+          "role": "Head of Member Services"
+        },
+        {
+          "id": "lena",
+          "name": "Wei Zhou",
+          "role": "General Counsel, Health Insurance"
+        },
+        {
+          "id": "amara",
+          "name": "Amara Okafor",
+          "role": "Chief Risk Officer"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Set the exit gates",
+          "glyph": "milestone",
+          "setting": "Pilot kickoff. Marco Conti, Head of Contact Centre Technology, owns the phone platform and the member system. Valeria owns the gates.",
+          "beats": [
+            {
+              "id": "bp-t3-d1-1",
+              "speaker": "ben",
+              "line": "The phone platform and the member system are connected in staging. How long do you want to test?",
+              "skill": "bounded_pov",
+              "goal": "Bound the pilot",
+              "why": "Bound the pilot in time, scope and control queue before anyone gets attached to a result.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Ten weeks on hospital pre-admission checks, Victoria only, with a twenty percent control queue. Enough?",
+                  "reply": "Ten weeks, hospital checks, one state, a control queue. Clean, and Valeria will like it."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Six months across every member call type and state, so the agent has plenty of time to learn from your members. Fair?",
+                  "reply": "Six months is a program.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's leave the end date open and stop when the numbers look strong enough.",
+                  "reply": "Open-ended pilots never end here.",
+                  "failure": "feature_dump"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Two weeks should be plenty. Telefonica's billing agent went live in three weeks, after all.",
+                  "reply": "Two weeks barely covers one admission cycle. No read.",
+                  "failure": "unbounded_pilot",
+                  "flag": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d1-2",
+              "speaker": "owen",
+              "line": "I'll set the gates, and none of them bend.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Open the criteria",
+              "why": "Ask what each gate tests and on which calls. A gate you understand is a gate you can pass.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would each gate test, and on which calls?",
+                  "reply": "One: every answer traced to the policy rule. Two: the agent never says 'not covered'; anything unclear goes to an assessor. Three: the caller told it's AI. Every call.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Strict is fine. Would one overall quality score cover all three of those gates?",
+                  "reply": "One score hides the wrong answer I'm looking for.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we set the gates once the first calls have come in?",
+                  "reply": "Gates come before the first call.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our ISO 27001 certificate should cover most of your gates, shouldn't it?",
+                  "reply": "ISO doesn't read a policy.",
+                  "failure": "lower_the_bar",
+                  "flag": "no_eval_harness"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d1-3",
+              "speaker": "owen",
+              "line": "Now the pass marks.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Pin the pass marks",
+              "whisper": "Two of Valeria's gates allow no misses. Find which before you promise anything.",
+              "why": "Find which gates allow no misses before you promise anything.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What's the mark per gate, and does any one gate fail the pilot whatever it answers?",
+                  "reply": "Ninety-nine percent told it's AI, zero untraced answers, zero refusals from the agent. Either zero breaks, it fails.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would ninety percent across all three gates be a fair overall pass mark?",
+                  "reply": "Averages hide the wrong answer.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could strong first-call answers outweigh a near-miss on one gate?",
+                  "reply": "No volume buys a wrong answer.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we leave the marks to your judgment once the results are in?",
+                  "reply": "Then you can't plan to pass.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d1-4",
+              "speaker": "ben",
+              "line": "Say we pass. What then?",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the process after the pilot",
+              "why": "Map what happens between a passed gate and a signature, with an owner on each step.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Once Valeria's gates pass, what sits between the pilot and a contract, and whose step is each?",
+                  "reply": "Valeria's report, Darius's sign-off, then the vendor panel. Nadia funds it if the forecast holds.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then we sign the platform contract that same week, I take it, right?",
+                  "reply": "You've skipped three people.",
+                  "failure": "premature_close"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then your team hands the cover queues over for us to run end to end, I assume, while you focus on the app?",
+                  "reply": "We don't hand queues over.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then we roll the agent out to every call type straight away, surely?",
+                  "reply": "One step at a time.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d1-5",
+              "speaker": "owen",
+              "line": "My report is one stop of several.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the dates",
+              "whisper": "Valeria's report feeds risk and the panel. Get each reader and their days.",
+              "why": "Gates feed a chain. Get every reader and their days.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who reads it after Darius, and how many days does each step take?",
+                  "reply": "Amara in risk, then the vendor panel. Two weeks together if it's clean.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Isn't your report the one that really counts, in the end?",
+                  "reply": "Not for a contract this size.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Can your report go straight to procurement to save everyone some time?",
+                  "reply": "Not past risk.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we skip risk if your report comes back clean?",
+                  "reply": "Clean reports still go to risk.",
+                  "failure": "premature_close"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Forecast and price the platform",
+          "glyph": "gauge",
+          "setting": "The pilot is scoped. Nadia Khoury, Finance Director for Health Insurance, wants a forecast before she funds the platform.",
+          "beats": [
+            {
+              "id": "bp-t3-d2-1",
+              "speaker": "tara",
+              "line": "I need the platform cost, not the pilot cost.",
+              "skill": "usage_forecast",
+              "goal": "Open the forecast",
+              "why": "Build the forecast from the buyer's own volumes. A number she supplied is one she can defend.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Let's build it from your numbers. How many cover calls would the agent take a year, and how long does each run?",
+                  "reply": "About four hundred and eighty thousand, at around five minutes each.",
+                  "evidence": {
+                    "key": "usage_forecast",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our pricing is on AWS Marketplace, so working out the platform cost should be easy enough from there, shouldn't it?",
+                  "reply": "A marketplace listing isn't what I pay.",
+                  "failure": "rate_card"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we agree the platform price after the pilot results come in?",
+                  "reply": "Then I can't fund it.",
+                  "failure": "average_customer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "It's roughly the cost of twelve consultants a year. Does that help?",
+                  "reply": "Not a number I can audit.",
+                  "failure": "max_commit"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d2-2",
+              "speaker": "tara",
+              "line": "So nearly half a million calls, five minutes each. What's the number?",
+              "skill": "pricing_unit_fluency",
+              "goal": "Price it in their unit",
+              "why": "Price in the units the buyer counts, and set it against the repeat work she will measure.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "An annual platform fee plus a rate per minute the agent handles. On that volume, about nine hundred thousand a year. Work for you?",
+                  "reply": "Nine hundred thousand against the repeat work avoided. That I can fund.",
+                  "evidence": {
+                    "key": "usage_forecast",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "It depends on quite a few factors. Can we come back to it after the pilot?",
+                  "reply": "No. I need it now.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our marketplace listing says two and a half million a year, but for Bupa we could probably do a great deal better than that. Shall we?",
+                  "reply": "Then the listing was never the price.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would you prefer it per call, per minute or per member? We're flexible.",
+                  "reply": "You tell me. It's your price.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d2-3",
+              "speaker": "tara",
+              "line": "Past the pilot, it's the vendor panel's call.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the buying route",
+              "whisper": "The panel meets once a month. Learn who tables it and what they bring.",
+              "why": "The panel has a rhythm. Learn who tables it and when it meets.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who tables it at the panel, and does it still need Darius's signature?",
+                  "reply": "Elena tables it, Darius signs, and I attach the forecast. The panel meets monthly.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Can we skip the panel this time, given the pilot has already been approved?",
+                  "reply": "No one skips the panel.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "How long does the panel take? Could it run alongside the pilot?",
+                  "reply": "Not before the gates.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should we just let procurement take it to the panel without us?",
+                  "reply": "Then nobody argues your case.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d2-4",
+              "speaker": "fiona",
+              "line": "Nadia says the money's sorted. I'm not sure it is.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the co-funder",
+              "why": "Ask the co-funder what she needs. Assuming her budget loses it.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would you need to see before claims co-funds year two?",
+                  "reply": "Fewer manual referrals to my assessors over two months, in my report, not yours.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Isn't year two really Nadia's call rather than yours?",
+                  "reply": "Year two is my money.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we price year two lower so claims needn't co-fund it at all?",
+                  "reply": "Cheaper isn't the point.",
+                  "failure": "negotiate_against_self"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Shall we assume claims is in and move on?",
+                  "reply": "Assume, and you lose me.",
+                  "failure": "assumed_authority"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d2-5",
+              "speaker": "ben",
+              "line": "Honestly, now I've seen the integration, my team could build this on our own data platform.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Open the real alternative",
+              "why": "Agree, then list what production needs. The buyer sees the gap himself.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "You could. What would production need: live voice on cover calls, answers traced to policy rules, and a record Valeria can audit?",
+                  "reply": "All three. Live voice is the part we haven't staffed.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Your data platform is built for analytics, not live calls, isn't it? You'd be starting from nothing.",
+                  "reply": "Careful.",
+                  "failure": "trash_competitor"
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'd happily license you our procedures so your team can build on them.",
+                  "reply": "That's not on your price list.",
+                  "failure": "discount_before_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Building it yourselves would take years and pull engineers off the app. Why would you even want to try that?",
+                  "reply": "We've built harder.",
+                  "failure": "unbounded_pilot",
+                  "flag": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d2-6",
+              "speaker": "ben",
+              "line": "Voice is the gap. My team is flat out on the app program.",
+              "skill": "cost_to_serve",
+              "signal": "competition",
+              "goal": "Price the alternative",
+              "whisper": "The build costs engineers and months. Put both next to the fee.",
+              "why": "Price the build honestly: people, time and delay.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then the real alternative is your build plus your team's time to run it. How many people, for how long?",
+                  "reply": "Four engineers for a year, then two to run it. More than your fee, before the delay.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then you should simply hire more engineers for it, shouldn't you?",
+                  "reply": "Hiring takes two quarters.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would it be easier to pause the app program for now, then?",
+                  "reply": "The app is the board's.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We could run it for you as a separate managed service. Interested?",
+                  "reply": "Not on top of the platform.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Ramp and the data flow",
+          "glyph": "trending-up",
+          "setting": "Week ten is close. Elena wants the ramp agreed, and Wei wants the change rules in writing.",
+          "beats": [
+            {
+              "id": "bp-t3-d3-1",
+              "speaker": "nadia",
+              "line": "The pilot looks good. Member services wants to know what the platform will deliver.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the business metric",
+              "why": "Ask which number the business already tracks. The platform should move that, nothing new.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What does member services track today that the pilot should move: callbacks, or calls handled?",
+                  "reply": "Callbacks within seven days. Cost follows them.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "It'll deliver far more than the pilot did, I'd expect.",
+                  "reply": "Expect isn't a number.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we report everything the agent does, not just callbacks?",
+                  "reply": "Everything isn't a metric.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should the agent just pick its own success metric as it learns from each of the calls it takes?",
+                  "reply": "Member services picks the metric.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d3-2",
+              "speaker": "owen",
+              "line": "My report will carry whatever number you agree with member services.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the platform number",
+              "why": "Put the platform number in the gatekeeper's report. It is the one finance will trust.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What figure and what test should sit in your report for the platform decision?",
+                  "reply": "Callbacks against the control queue, plus my three gates on every call.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could your report just say the pilot passed, without the figures?",
+                  "reply": "Passed what, by how much?",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Should we leave the number out of your report altogether?",
+                  "reply": "Then it's an opinion.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would a projection do instead of a measured result?",
+                  "reply": "I report what's measured.",
+                  "failure": "lower_the_bar"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d3-3",
+              "speaker": "tara",
+              "line": "What do you want us to commit to?",
+              "skill": "ramp_commit",
+              "goal": "Open the ramp",
+              "whisper": "The proof covers hospital checks. Commit those, and give extras their own control queue.",
+              "why": "Commit only what the proof covers. Ramp the rest on its own control queue.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Only what's proven: hospital checks nationally in year one, extras in year two on their own control queue. Fair?",
+                  "reply": "Hospital in year one, extras on their own control. That I'd fund.",
+                  "evidence": {
+                    "key": "ramp_commit",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "The full three-year platform across every call type and state, starting next month, so the savings start straight away.",
+                  "reply": "The proof doesn't cover that.",
+                  "failure": "max_commit"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Whatever finance is comfortable committing, honestly, is fine by us at this stage.",
+                  "reply": "Then you've no plan.",
+                  "failure": "rate_card"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we commit the whole three-year budget now and work out the ramp later?",
+                  "reply": "Commit what's proven.",
+                  "failure": "commit_without_forecast",
+                  "flag": "commit_without_forecast"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d3-4",
+              "speaker": "tara",
+              "line": "And if the extras team wants in early?",
+              "skill": "ramp_commit",
+              "goal": "Pin the next brand",
+              "why": "Give the next call type a fair entry: same rate, its own proof.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Extras runs its own control queue at the same rate per minute and joins in year two. Would that work?",
+                  "reply": "Same rate, own control queue, year two. Yes.",
+                  "evidence": {
+                    "key": "ramp_commit",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then let's bring extras in now and skip their control queue.",
+                  "reply": "Skip it and Valeria stops it.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "The extras team can just wait until year three, can't they?",
+                  "reply": "They won't wait.",
+                  "failure": "negotiate_against_self"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would extras need a separate contract and price altogether?",
+                  "reply": "Two contracts is twice the work.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d3-5",
+              "speaker": "lena",
+              "line": "Before the platform, I need to know who can change what the agent says.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the data flow",
+              "whisper": "Name who approves each change, and log every version. Put it in a schedule.",
+              "why": "Offer the schedule before he asks. Named approvers, logged versions.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Every answer and procedure change signed by Valeria, versioned and logged. Want it as a schedule?",
+                  "reply": "As a schedule, yes. Every change signed.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our engineers handle all of that, so it shouldn't be an issue.",
+                  "reply": "Then name who signs.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we tell you how changes work after the contract is signed?",
+                  "reply": "Not a chance.",
+                  "failure": "sequential_paper"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Does it really matter who approves each change, if every single call is recorded and kept for audit anyway?",
+                  "reply": "It always matters who.",
+                  "failure": "dodge_governance"
+                }
+              ]
+            },
+            {
+              "id": "bp-t3-d3-6",
+              "speaker": "lena",
+              "line": "Silent changes are my worry. Vendors tune agents without telling anyone.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the clause",
+              "why": "Write the worry into the contract in his words. A clause settles it, a promise does not.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then we write it in: no change goes live unsigned, every version logged, recordings onshore. Does that settle it?",
+                  "reply": "Nothing unsigned, everything logged. I can sign that.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'd rather not fix approvals in the contract itself, so the agent can keep improving itself between your reviews.",
+                  "reply": "Then we can't sign.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Faster changes improve results, and we'd pass the gains on to you.",
+                  "reply": "Gains don't fix the clause.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could your operations team approve changes instead of Valeria?",
+                  "reply": "It's her clause, not theirs.",
+                  "failure": "sequential_paper"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "Benefits integrity holds the line",
+        "setting": "Week ten review. Valeria's report shows the agent confirmed hospital cover for a member still inside a waiting period after an upgrade. Amara Okafor, Chief Risk Officer, has joined.",
+        "curveball": "A zero-wrong-answers gate fails on a waiting period the agent never saw, and a question about the waiting-period record that nobody briefed lands on the table.",
+        "beats": [
+          {
+            "id": "bp-t3-capstone-1",
+            "speaker": "owen",
+            "line": "Callbacks beat the control queue. But the agent confirmed hospital cover for a member still in a waiting period. That gate fails.",
+            "skill": "bounded_pov",
+            "signal": "decision_criteria",
+            "core": true,
+            "why": "Let the gate stand and ask what a rerun needs. Arguing with a zero-wrong-answers gate ends the deal.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "The gate stands. Which calls did it touch, and what does a rerun need, with waiting periods checked first?",
+                "reply": "Six calls. Check waiting periods and upgrades before each answer, rerun on the same calls, and I'll recheck in two weeks.",
+                "evidence": {
+                  "key": "decision_criteria",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "It's one member in thousands. Can we treat it as a near-miss this time?",
+                "reply": "Zero means zero.",
+                "failure": "lower_the_bar"
+              },
+              {
+                "kind": "weak",
+                "text": "Callbacks were strong overall, so surely the gate can flex once?",
+                "reply": "Volume doesn't buy a wrong answer.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "trap",
+                "text": "Isn't it really the hospital's own job to check every member's waiting periods before they admit anyone for surgery?",
+                "reply": "That's what the penalty was about.",
+                "failure": "unbounded_pilot",
+                "flag": "unbounded_pilot"
+              }
+            ]
+          },
+          {
+            "id": "bp-t3-capstone-2",
+            "speaker": "amara",
+            "line": "The waiting-period record sits in a separate system. Nobody briefed risk on this.",
+            "skill": "paper_process",
+            "signal": "paper_process",
+            "core": true,
+            "why": "Own the miss, then give risk a fix it controls. Excuses make the Chief Risk Officer a second veto.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "You should have heard first. The waiting-period check becomes a fixed step before every answer, and Valeria reviews the rerun. Will that do?",
+                "reply": "A fixed step, reviewed by Valeria. That will do.",
+                "evidence": {
+                  "key": "paper_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "It was only a pilot, so briefing risk didn't seem needed at that stage.",
+                "reply": "Cover answers are always worth a brief.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "weak",
+                "text": "Valeria's team was managing it, so we assumed risk already knew all of it.",
+                "reply": "Assumed is the problem.",
+                "failure": "sequential_paper"
+              },
+              {
+                "kind": "trap",
+                "text": "Could we leave members with a recent upgrade out of the pilot and carry on?",
+                "reply": "Then the pilot proves nothing.",
+                "failure": "dodge_governance"
+              }
+            ]
+          },
+          {
+            "id": "bp-t3-capstone-3",
+            "speaker": "nadia",
+            "line": "Does this push us past committee?",
+            "skill": "decision_process",
+            "signal": "decision_process",
+            "core": true,
+            "why": "Name what must land and by when. A slip with a plan keeps the champion.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Not if both land by week twelve: Valeria reruns the gate, Amara signs, Nadia's forecast holds. Can you hold the date?",
+                "reply": "If Valeria and Amara both land by twelve, I'll hold it.",
+                "evidence": {
+                  "key": "decision_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Probably, yes. Shall we just aim for the following committee instead?",
+                "reply": "That's a quarter.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "weak",
+                "text": "Committee timing doesn't really matter that much either way, does it? The pilot results will carry it whenever it finally goes.",
+                "reply": "It matters to me.",
+                "failure": "hand_over_control"
+              },
+              {
+                "kind": "trap",
+                "text": "Could we still go to committee as planned and fix the gate later?",
+                "reply": "Not with a failed gate.",
+                "failure": "premature_close"
+              }
+            ]
+          },
+          {
+            "id": "bp-t3-capstone-4",
+            "speaker": "tara",
+            "line": "Does the slip change my forecast?",
+            "skill": "usage_forecast",
+            "why": "Change only what moved, and offer the update fast. A stable forecast keeps finance.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "The start moves a fortnight. Volume and rate stay. Want the revised sheet this afternoon?",
+                "reply": "This afternoon. Same rate, a fortnight later."
+              },
+              {
+                "kind": "weak",
+                "text": "We'll need to raise the fee to cover the rerun, I'm afraid.",
+                "reply": "Then it goes back to the panel.",
+                "failure": "bury_the_answer"
+              },
+              {
+                "kind": "weak",
+                "text": "It shouldn't change anything, so there's no need to redo it.",
+                "reply": "Everything changes a forecast.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "trap",
+                "text": "Could we hold the forecast until after the rerun?",
+                "reply": "Committee needs it now.",
+                "failure": "commit_without_forecast",
+                "flag": "commit_without_forecast"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 4,
+      "stage": "Close and expand across cover types",
+      "problem": "The proof passed. Now the executive team must commit to the platform, finance must audit the case, and the dental and optical side wants the same agent.",
+      "concept": {
+        "title": "Executives buy the answer, then the next cover type.",
+        "body": "A platform commitment is approved by people who never heard a pilot call. Open with the recommendation and the money, build the case from finance's numbers with a haircut, and bring the next cover type in on its own terms: the same gates and its own control queue.",
+        "weak": "Let me play you some pilot calls first.",
+        "strong": "My recommendation: hospital checks nationally now, extras next on their own control queue, on finance's numbers."
+      },
+      "cast": [
+        {
+          "id": "kate",
+          "name": "Sofia Castillo",
+          "role": "Chief Executive, Australia"
+        },
+        {
+          "id": "martin",
+          "name": "Nigel Harrington",
+          "role": "Chief Financial Officer"
+        },
+        {
+          "id": "zoe",
+          "name": "Linh Nguyen",
+          "role": "Deputy General Counsel"
+        },
+        {
+          "id": "tara",
+          "name": "Nadia Khoury",
+          "role": "Finance Director, Health Insurance"
+        },
+        {
+          "id": "nadia",
+          "name": "Elena Marino",
+          "role": "Head of Member Services"
+        },
+        {
+          "id": "fiona",
+          "name": "Anouk de Vries",
+          "role": "Head of Claims and Assessment"
+        },
+        {
+          "id": "liam",
+          "name": "Lachlan Reid",
+          "role": "General Manager, Dental and Optical"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Answer first to the executive",
+          "glyph": "message-square-text",
+          "setting": "Sofia Castillo, Chief Executive for Australia, gives you ten minutes before the half-year results briefing.",
+          "beats": [
+            {
+              "id": "bp-t4-d1-1",
+              "speaker": "kate",
+              "line": "I've read Valeria's report. You have ten minutes. What's the ask?",
+              "skill": "answer_first",
+              "goal": "Answer first",
+              "why": "Answer first: term, scope, proof and price in one breath.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Three years, hospital checks first. Callbacks fell against control, every gate passed on rerun. Nine hundred thousand a year.",
+                  "reply": "Hospital first, gates passed, nine hundred a year. Go on."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Can I start with some background on Wonderful and how our AI OS works?",
+                  "reply": "Ten minutes. No.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Honestly, it's a transformational opportunity for the whole of Bupa, and for how every member is served from here on.",
+                  "reply": "Transformational isn't an ask.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "What would you like to hear first, the pilot results or the design?",
+                  "reply": "What you're asking for.",
+                  "failure": "feature_dump",
+                  "flag": "buries_financial_thesis"
+                }
+              ]
+            },
+            {
+              "id": "bp-t4-d1-2",
+              "speaker": "kate",
+              "line": "Why hospital checks first?",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the executive pain",
+              "whisper": "Hospital calls cost most when they go wrong, and the board watches cost and conduct together after the judgment. Tie your answer to both.",
+              "why": "Tie the answer to what the executive is already asked about.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Hospital answers cost most when wrong, and every one is traced to a rule. Is that what the board asks about since the judgment?",
+                  "reply": "Cost and conduct together. The board asks every month.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Because that's where the pilot happened to run, more than anything else, really.",
+                  "reply": "That's not a reason.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Hospital checks are the simplest calls for us technically. Isn't that reason enough?",
+                  "reply": "Simple for you isn't my reason.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should we start with extras instead, if you'd prefer? They're the bigger volume, and we could easily switch the agent over.",
+                  "reply": "I asked why, not what.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "bp-t4-d1-3",
+              "speaker": "kate",
+              "line": "They ask every month. They want to see it hold.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Pin the executive number",
+              "why": "Find the figure the executive already reports. Your result should land in it.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which figures does the board watch, and are they ones you already report?",
+                  "reply": "Cost to serve and benefit complaints. We report both.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then let's put the pilot results in front of investors at your next briefing.",
+                  "reply": "Never before it's in the accounts.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Investors like AI stories. Should we lean on that?",
+                  "reply": "Not on my briefing.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we create a new metric just for this platform?",
+                  "reply": "New metrics invite questions.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "bp-t4-d1-4",
+              "speaker": "kate",
+              "line": "Three years is longer than I usually sign.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the multi-year signer",
+              "whisper": "Above a million, the CFO co-signs. Ask what he needs on paper.",
+              "why": "A multi-year term brings in a second signer. Find out who and what they need.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who co-signs a three-year term, and what do they need on paper?",
+                  "reply": "Nigel co-signs above a million, and only on an audited case.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Three years is standard for us, so it shouldn't be a problem.",
+                  "reply": "It's a problem here.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we sign one year and decide the rest later?",
+                  "reply": "Then price it as one.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "If three is too long, would five with a bigger discount suit you?",
+                  "reply": "Longer isn't the answer.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "bp-t4-d1-5",
+              "speaker": "kate",
+              "line": "Nigel will want more than the pilot.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the CFO's condition",
+              "why": "Ask what the CFO needs beyond the result. A haircut he set is one he trusts.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What does he need beyond the pilot: a haircut on the repeat work avoided, or the build cost beside it?",
+                  "reply": "Both. Half the repeat work avoided, and the build cost next to it.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "The pilot is strong enough for Nigel on its own, isn't it? The numbers were checked by Anouk's team already.",
+                  "reply": "Not for Nigel.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could you sign it yourself, before Nigel needs to see it?",
+                  "reply": "Not a three-year term.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'll send Nigel our standard ROI calculator to fill in.",
+                  "reply": "He builds his own.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Build the CFO business case",
+          "glyph": "calculator",
+          "setting": "Nigel Harrington, Chief Financial Officer, has the pilot results and Nadia's forecast open.",
+          "beats": [
+            {
+              "id": "bp-t4-d2-1",
+              "speaker": "martin",
+              "line": "I've read the pilot and Nadia's forecast. Convince me.",
+              "skill": "business_case",
+              "goal": "Lead with the financial thesis",
+              "why": "Lead with the thesis on finance's numbers, haircut included.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Half the pilot result across hospital checks is about three and a half million a year, against fees of nine hundred thousand.",
+                  "reply": "Half the result. Good. Show me the half."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our customers usually see a tenfold return within the first year. Shall I share a few examples from other insurers with you?",
+                  "reply": "Not theirs. Mine.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "The pilot speaks for itself, so the numbers should be clear enough.",
+                  "reply": "Numbers never speak for themselves.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could I walk you through the platform first, and then the numbers?",
+                  "reply": "Answer first. Then the platform.",
+                  "failure": "vanity_metric",
+                  "flag": "buries_financial_thesis"
+                }
+              ]
+            },
+            {
+              "id": "bp-t4-d2-2",
+              "speaker": "martin",
+              "line": "Which part of that would audit accept?",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the auditable share",
+              "why": "Offer the part measured by the buyer's own teams, then the haircut.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "The control-queue result, measured by Anouk's team. Is the haircut on top enough for audit?",
+                  "reply": "Control queue plus half. Audit can live with that.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "All of it, honestly. The pilot was clean from start to finish.",
+                  "reply": "Nothing is all of it.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Wouldn't audit accept vendor numbers if they're signed off?",
+                  "reply": "Not here.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We could have an independent third party certify the full figure for your audit team, if that's needed.",
+                  "reply": "Third parties cost more than the gap.",
+                  "failure": "leading_question"
+                }
+              ]
+            },
+            {
+              "id": "bp-t4-d2-3",
+              "speaker": "martin",
+              "line": "What's the payback?",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the return",
+              "whisper": "Fees of nine hundred thousand against three and a half million on half the result. Show the month, not the multiple.",
+              "why": "Use finance's half, not the full result. Payback on a haircut is the one he trusts.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "On half the result, the year's fees pay back in the fourth month. Want it month by month?",
+                  "reply": "Month by month. And the build cost beside it.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Payback is immediate, basically from day one of the contract.",
+                  "reply": "Nothing is immediate.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Other insurers tend to see payback within weeks. Shall I share some of their numbers with you now?",
+                  "reply": "Their numbers, not mine.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "It depends on adoption. Could we look at it after year one?",
+                  "reply": "Then I can't sign.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "bp-t4-d2-4",
+              "speaker": "martin",
+              "line": "Say I agree. What happens next?",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the approval path",
+              "why": "Ask who else reviews a multi-year commitment before committee.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who else reviews a three-year commitment before it reaches committee?",
+                  "reply": "Group finance checks the commitment, then the investment committee. It meets monthly.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then we sign and get the agent live.",
+                  "reply": "Not that fast.",
+                  "failure": "premature_close"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we skip committee, since you're the CFO?",
+                  "reply": "Committee isn't optional.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'll leave the approvals to Elena to manage, if that's alright?",
+                  "reply": "Elena doesn't sit on committee.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "bp-t4-d2-5",
+              "speaker": "martin",
+              "line": "Committee meets on the twenty-first.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the committee step",
+              "whisper": "Committee is the twenty-first. Papers a week before, with one owner.",
+              "why": "Work back from the committee date. Name the papers and the owner.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Papers in by the fourteenth: Valeria's report, the halved case and the terms. Can Nadia own them?",
+                  "reply": "Nadia owns them. Fourteenth.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Plenty of time. Shall we aim for next month's committee to be safe?",
+                  "reply": "That's a month of callbacks.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could the committee papers go in on the day of the meeting itself?",
+                  "reply": "Never.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "What usually goes into committee papers here, and who normally prepares them ahead of each meeting, generally speaking?",
+                  "reply": "You'd know if you'd asked Nadia.",
+                  "failure": "deferral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Adoption and the paper path",
+          "glyph": "route",
+          "setting": "Sofia wants hospital checks on the agent from week one. Linh Nguyen, Deputy General Counsel, owns the contract.",
+          "beats": [
+            {
+              "id": "bp-t4-d3-1",
+              "speaker": "kate",
+              "line": "I want hospital checks on the agent from week one, not week ten.",
+              "skill": "adoption_plan",
+              "goal": "Plan adoption",
+              "why": "Name the users, the workflow and the review. Adoption is planned, not hoped for.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Week one is Victorian hospital checks, assessors taking every handover, and Elena's weekly review. Will you open it?",
+                  "reply": "I'll open the first review myself."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Adoption tends to follow naturally once consultants see the results start coming through, so we wouldn't plan much for it.",
+                  "reply": "It never has.",
+                  "failure": "skip_adoption"
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll run training for every consultant in the first month or so.",
+                  "reply": "Training isn't adoption.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could your consultants go live whenever they feel ready for it?",
+                  "reply": "They'll never feel ready.",
+                  "failure": "hand_over_control",
+                  "flag": "ignores_change_management"
+                }
+              ]
+            },
+            {
+              "id": "bp-t4-d3-2",
+              "speaker": "nadia",
+              "line": "The extras team is already asking when they get it.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Widen the champion",
+              "whisper": "Extras are year two. Bring their lead into the review now.",
+              "why": "The next cover type's champion starts in this one's review.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would you bring their lead into the weekly review now, so year two starts with a believer?",
+                  "reply": "I'll invite him this week.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Tell them they'll have to wait until year two.",
+                  "reply": "They'll hate that.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could they start using it now, unofficially, on a few calls?",
+                  "reply": "Not past Valeria.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should we pitch the extras team directly ourselves, to speed things up a little?",
+                  "reply": "Not around me.",
+                  "failure": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "bp-t4-d3-3",
+              "speaker": "kate",
+              "line": "Who's accountable on our side?",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Commit the sponsor",
+              "why": "Name the owner and the sponsor, and ask the executive to say it out loud.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Elena owns it day to day, with Darius as sponsor. Will you name Darius in the kickoff note?",
+                  "reply": "Darius sponsors. I'll name him.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll be accountable for everything, so there's no need to name anyone.",
+                  "reply": "Then nobody here owns it.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Should contact centre technology own it day to day, since they run the phones?",
+                  "reply": "They didn't buy it.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could a working group across teams own it, instead of one person?",
+                  "reply": "Groups don't own things.",
+                  "failure": "go_around"
+                }
+              ]
+            },
+            {
+              "id": "bp-t4-d3-4",
+              "speaker": "zoe",
+              "line": "I have three issues with your paper.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the contract terms",
+              "whisper": "Three issues, one decides the date. Ask which.",
+              "why": "Ask which issue decides the date. Settle that one first.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which three, and which one decides whether we sign this month?",
+                  "reply": "Change approvals, ownership of the procedures, exit. Exit first.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our terms are standard for large insurers. Will those work?",
+                  "reply": "We negotiate.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we agree commercials before your team reads the terms?",
+                  "reply": "That adds a quarter, every time.",
+                  "failure": "sequential_paper"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Nothing in our paper is unusual, so could you sign it as it stands?",
+                  "reply": "Everyone says that.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "bp-t4-d3-5",
+              "speaker": "zoe",
+              "line": "Exit is where vendors get difficult.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the hardest clause",
+              "why": "Settle the hardest clause first, in words legal can redline, with a date tied to the committee.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Settle it now: agents, procedures and logs are yours, exported on exit, recordings deleted in thirty days. Redline by the seventh?",
+                  "reply": "Ours, exported, deleted in thirty days. Redline by the seventh, before the committee papers.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Exit rarely comes up in practice, so can we handle it after signing?",
+                  "reply": "It always comes up.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "What would you like the exit clause to say, ideally, in your words?",
+                  "reply": "You're the vendor.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we keep the procedures on exit, since our engineers built them?",
+                  "reply": "Built on our members. No.",
+                  "failure": "dodge_governance"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The executive meeting",
+        "setting": "Executive meeting. Lachlan Reid, General Manager of Dental and Optical, sits in, and procurement has sent a discount request.",
+        "curveball": "Dental and optical ask for the agent now, and procurement wants fifteen percent off.",
+        "beats": [
+          {
+            "id": "bp-t4-capstone-1",
+            "speaker": "martin",
+            "line": "Give the executive team the answer in one breath.",
+            "skill": "answer_first",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "One breath: term, scope, cost against the return finance counts, sponsor and signer. Then check it is the paper.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Three years, hospital first, nine hundred thousand a year against three and a half million on half the result. Darius sponsors. The paper?",
+                "reply": "That's the paper. Darius sponsors, I sign.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "For context, let me first walk through the pilot design and the control queue.",
+                "reply": "One breath.",
+                "failure": "bury_the_answer"
+              },
+              {
+                "kind": "weak",
+                "text": "It's the future of how Bupa answers its members, really, isn't it, Nigel?",
+                "reply": "The future doesn't have a number.",
+                "failure": "generic_value"
+              },
+              {
+                "kind": "trap",
+                "text": "We've got versioned procedures, computer use, an AI gateway and a decision ledger, all running live on your own cover calls already.",
+                "reply": "Features. I asked for the answer.",
+                "failure": "feature_dump",
+                "flag": "buries_financial_thesis"
+              }
+            ]
+          },
+          {
+            "id": "bp-t4-capstone-2",
+            "speaker": "liam",
+            "line": "Can dental and optical get this agent now?",
+            "skill": "adoption_plan",
+            "signal": "champion",
+            "core": true,
+            "why": "Give the next cover type a path on the same gates. A business head who keeps control becomes the next champion.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Next, on your terms: the same gates, your own control queue, the same rate per minute. Plan it for year two?",
+                "reply": "Same gates, own control queue, year two. I'll back that.",
+                "evidence": {
+                  "key": "champion",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Yes, straight away. Your members would benefit, and it's the same member system underneath anyway.",
+                "reply": "Straight away? Valeria would stop it.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "weak",
+                "text": "Dental and optical aren't really part of this particular deal, are they?",
+                "reply": "Their members ring the same line.",
+                "failure": "over_promise"
+              },
+              {
+                "kind": "trap",
+                "text": "Could dental just use the hospital agent exactly as it is?",
+                "reply": "Extras rules aren't hospital rules.",
+                "failure": "skip_adoption",
+                "flag": "ignores_change_management"
+              }
+            ]
+          },
+          {
+            "id": "bp-t4-capstone-3",
+            "speaker": "fiona",
+            "line": "Procurement wants fifteen percent off. I need to know that doesn't cost us the control queue.",
+            "skill": "cost_to_serve",
+            "signal": "metrics",
+            "core": true,
+            "why": "Trade the discount for the term, and keep the control queue and engineers whole. Giving it away tells the room your price was padded.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Fifteen percent only against the full three-year term. The control queue and engineers stay as piloted. Your numbers hold?",
+                "reply": "Control queue and engineers as piloted. My numbers hold.",
+                "evidence": {
+                  "key": "metrics",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Fifteen is fine by us. We had a bit of room in the price anyway.",
+                "reply": "Then what else is padded?",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "weak",
+                "text": "Procurement always asks for that. Shall we just ignore the request?",
+                "reply": "Ignore procurement and lose the panel.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "trap",
+                "text": "Could we drop the control queue after year one to help fund the fifteen percent, since the proof will be done by then anyway?",
+                "reply": "The control queue is my proof. No.",
+                "failure": "discount_before_value"
+              }
+            ]
+          },
+          {
+            "id": "bp-t4-capstone-4",
+            "speaker": "kate",
+            "line": "Before I sign off: what happens in week one?",
+            "skill": "adoption_plan",
+            "why": "Name the users, the workflow, the review and who checks the gates. Week one is where adoption lives or dies.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Victorian hospital checks go live, assessors take every handover, Elena reviews weekly, Valeria samples monthly. Agreed?",
+                "reply": "Agreed. Put week one in the paper."
+              },
+              {
+                "kind": "weak",
+                "text": "Week one is mostly setup, and adoption should follow from there.",
+                "reply": "It didn't last time.",
+                "failure": "skip_adoption"
+              },
+              {
+                "kind": "weak",
+                "text": "We'll work out week one together once the contract is signed, if that's okay? It's easier when everyone knows the final scope.",
+                "reply": "Then I'm not signing.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "Could your team plan week one on its own, so ours can focus on the app?",
+                "reply": "That's how tools die here.",
+                "failure": "hand_over_control",
+                "flag": "ignores_change_management"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

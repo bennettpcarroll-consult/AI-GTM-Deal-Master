@@ -584,6 +584,81 @@
         "outsourcers": "The outsourcer bills by the hour and keeps later stages. Wonderful takes days one to thirty, checks hardship first, and proves it against control.",
         "ccaas": "The dialler places the call. Wonderful finishes it: the hardship check, the arrangement made on the call, and the outcome logged."
       }
+    },
+    {
+      "id": "bupa",
+      "seat": "wonderful",
+      "cluster": "vertical_agents",
+      "vertical": "insurance",
+      "region": "ANZ",
+      "label": "Bupa",
+      "tag": "Bupa case",
+      "title": "Bupa",
+      "subtitle": "Cover questions that wait days for a written answer",
+      "status": "live",
+      "rival": "ccaas",
+      "room_line": "Our contact-centre platform will offer its own AI agent at renewal, for less per call.",
+      "modelled_on": "Built on Bupa's public record and Wonderful's cited wins overseas; Wonderful names no Australian customer yet. The people, internal numbers and dialogue are simulated.",
+      "situation": "A court fined Bupa $35M for telling members they weren't covered when they partly were. In this simulation, about 1.6 million cover calls a year reach consultants, and a third end with a written answer days later.",
+      "play": "Don't sell faster answers. Take the hospital cover checks, trace every answer to the policy rule, never let the agent say no, hand anything unclear to an assessor with the record made, and prove it against a control queue.",
+      "moves": [
+        "Qualify the calls: cover questions that wait for a written answer, and who can clear them through benefits integrity",
+        "Reframe before price: an unanswered cover call is paid three times, not once",
+        "Prove it on hospital checks in one state, with a control queue and zero wrong answers",
+        "Close on finance's haircut, with dental and optical next on the same gates"
+      ],
+      "facts": [
+        {
+          "text": "A court ordered Bupa to pay $35M for misleading members about benefits on partly covered claims.",
+          "date": "2025-12-11",
+          "source": {
+            "name": "ACCC",
+            "url": "https://www.accc.gov.au/media-release/bupa-ordered-to-pay-35-million-for-unconscionable-conduct-and-making-misleading-representations-about-members-health-insurance-entitlements"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Bupa has remediated more than 4,100 claims, paying back over $14.3M.",
+          "date": "2025-12-11",
+          "source": {
+            "name": "ACCC",
+            "url": "https://www.accc.gov.au/media-release/bupa-ordered-to-pay-35-million-for-unconscionable-conduct-and-making-misleading-representations-about-members-health-insurance-entitlements"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Bupa's chief data officer said it won't use agentic AI in health care itself at this point.",
+          "date": "2026-09-28",
+          "source": {
+            "name": "iTnews",
+            "url": "https://www.itnews.com.au/news/bupa-builds-single-customer-view-to-personalise-healthcare-629211"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "HBF launched a member service agent on Agentforce, with voice planned later.",
+          "date": "2026-06-02",
+          "source": {
+            "name": "Cyber Daily",
+            "url": "https://www.cyberdaily.au/security/13684-hbf-insurance-deploys-its-first-ai-agent-to-members"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "A Colombian insurer's Wonderful agent resolves about 30% of medical authorisation calls without an advisor.",
+          "date": "2026-11",
+          "source": {
+            "name": "Wonderful",
+            "url": "https://wonderful.ai/customers/colombian-insurer-medical-authorizations"
+          },
+          "checked": "2026-12-07"
+        }
+      ],
+      "narrative": "Sell the right answer on the first call: every cover answer traced to the policy rule, no refusal from the agent, unclear cases handed to an assessor, measured against a control queue.",
+      "counters": {
+        "ccaas": "The platform routes the call. Wonderful finishes the cover question: the answer traced to the policy rule, and unclear cases handed to an assessor.",
+        "crm_agents": "A CRM agent answers from member records. Wonderful works the policy rules on the call, and never refuses cover on its own."
+      }
     }
   ]
 }
