@@ -1,0 +1,56 @@
+{
+  "id": "retail",
+  "display_name": "Specialty Retail",
+  "short_name": "Retail",
+  "glyph": "shopping-bag",
+  "regulatory_and_risk_profile": [
+    "Privacy Act: privacy policies must disclose automated decisions that significantly affect people, from 10 December 2026",
+    "Cross-border disclosure rules when member data is processed offshore",
+    "Australian Consumer Law on pricing and promotions"
+  ],
+  "paper_process_blockers": [
+    "A privacy impact assessment before any member data feeds an offer engine",
+    "A technology risk review of every new supplier that touches member data",
+    "Legal needs every processing location named and deletion at exit"
+  ],
+  "dominant_friction": "Member offers go out every week, but nobody can explain which ones earned their discount, so a new decision engine stalls in privacy review.",
+  "value_frame": "Lead with margin the club can prove: offer depth set member by member, measured against a holdout on finance's own numbers.",
+  "buying_committee": [
+    {
+      "role": "Head of Loyalty and CRM",
+      "kpis": [
+        "Repeat rate",
+        "Member share of sales"
+      ],
+      "primary_fear": "Another personalisation pilot that finance never believes."
+    },
+    {
+      "role": "Head of Privacy and Data Governance",
+      "kpis": [
+        "Privacy reviews closed",
+        "Member complaints"
+      ],
+      "primary_fear": "An offer the business cannot explain to the member who got it."
+    },
+    {
+      "role": "Chief Customer Officer",
+      "kpis": [
+        "Gross profit per member",
+        "Team effort per campaign"
+      ],
+      "primary_fear": "One more system the CRM team feeds by hand."
+    },
+    {
+      "role": "General Counsel",
+      "kpis": [
+        "Disclosures current",
+        "Contract cycle time"
+      ],
+      "primary_fear": "Member data processed somewhere nobody named."
+    }
+  ],
+  "veto_holder": {
+    "role": "Head of Privacy and Data Governance",
+    "reason": "No member data feeds an offer engine until the privacy review holds, and every offer must be explainable to the member who got it."
+  }
+}

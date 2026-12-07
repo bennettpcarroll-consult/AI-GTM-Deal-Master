@@ -212,6 +212,81 @@
       "track": "Public Sector",
       "tag": "Defence case",
       "vertical": "defence"
+    },
+    {
+      "id": "srg",
+      "seat": "hilbert",
+      "cluster": "vertical_agents",
+      "vertical": "retail",
+      "track": "Commerce",
+      "track_glyph": "shopping-bag",
+      "region": "ANZ",
+      "label": "Super Retail",
+      "tag": "Super Retail case",
+      "title": "Super Retail Group",
+      "subtitle": "Offer depth across a 13.1M-member club",
+      "status": "live",
+      "modelled_on": "Built on Super Retail Group's public results. The people, internal numbers and dialogue are simulated.",
+      "situation": "Club members drive 85.5% of sales across four brands. In this simulation, every rebel member gets the same event offer, and finance traces a third of the discount to members who had just paid full price.",
+      "play": "Don't replace the CRM. Win the offer-depth decision it can't see, member by member, proven against a holdout on finance's numbers and explainable under the new disclosure rule.",
+      "moves": [
+        "Qualify the decision: which offers earn their discount, and who can explain them",
+        "Reframe before price: free decisioning in the renewal can't see margin or returns",
+        "Prove it on two events with a 20% holdout, then ramp one brand at a time",
+        "Close three years on finance's haircut, with merchandising on signals it approves"
+      ],
+      "facts": [
+        {
+          "text": "Active club members reached 13.1 million.",
+          "date": "2026-08-20",
+          "source": {
+            "name": "Super Retail Group (ASX)",
+            "url": "https://announcements.asx.com.au/asxpdf/20260820/pdf/072yplg79132k2.pdf"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Sales from active club members were 85.5% of the total.",
+          "date": "2026-08-20",
+          "source": {
+            "name": "Super Retail Group (ASX)",
+            "url": "https://announcements.asx.com.au/asxpdf/20260820/pdf/072yplg79132k2.pdf"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Macpac gross margin fell 30 bps, mainly from Q1 clearance activity.",
+          "date": "2026-08-20",
+          "source": {
+            "name": "Super Retail Group (ASX)",
+            "url": "https://announcements.asx.com.au/asxpdf/20260820/pdf/072yplg79132k2.pdf"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Privacy policies must disclose significant automated decisions from 10 December 2026.",
+          "date": "2026-10",
+          "source": {
+            "name": "Allens",
+            "url": "https://www.allens.com.au/insights-news/insights/2026/10/mandatory-automated-decision-making-disclosure-requirements-are-coming-key-takeaways-from-the-oaic-guidance/"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Walmart uses Hilbert to understand shopper needs and decide how to respond.",
+          "date": "2026-04-15",
+          "source": {
+            "name": "Axios",
+            "url": "https://axios.com/2026/04/15/exclusive-a16z-backed-hilbert-raises-28-million"
+          },
+          "checked": "2026-12-07"
+        }
+      ],
+      "narrative": "Sell the margin decision the club can explain: offer depth set member by member, proven against a holdout, with the disclosure written from the pilot's own records.",
+      "counters": {
+        "ai_decisioning": "The CRM's decisioning learns from sends and clicks. Win on what it can't see: product margin, returns and full-price buyers.",
+        "growth_build": "Respect the data science team. Their build pulls data scientists off supply chain; make them the reviewers of the labels instead."
+      }
     }
   ]
 }

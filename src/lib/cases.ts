@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import registry from '../../curriculum/cases.json';
 import { competitionFactSchema } from './competition';
-import { ALL_VERTICAL_IDS, CLUSTER_IDS } from './curriculum/schema';
+import { ALL_VERTICAL_IDS, CLUSTER_IDS, GLYPH_IDS } from './curriculum/schema';
 
 /**
  * Case files (Benney, 2026-12-05): a company's bespoke deals, shown up front so a reviewer sees in one glance what was
@@ -20,6 +20,8 @@ export const caseSchema = z
      * setup and "Add an industry" offer it under its track, and a case still in build is teased there as "Opens next".
      */
     track: z.string().min(1).optional(),
+    /** The track's symbol at setup (Commerce: a shopping bag); a track without one shows the Public Sector landmark. */
+    track_glyph: z.enum(GLYPH_IDS).optional(),
     region: z.string().min(1),
     label: z.string().min(1).max(16),
     /** The case's name at setup, by what it is modelled on ("CBA case"), so the learner knows the deal at a glance. */

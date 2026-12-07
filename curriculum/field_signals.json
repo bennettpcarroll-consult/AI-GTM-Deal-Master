@@ -7140,6 +7140,26 @@
         "url": "https://www.thestar.com.my/tech/tech-news/2026/01/08/france039s-armed-forces-ministry-awards-mistral-ai-framework-agreement"
       },
       "checked": "2026-12-05"
+    },
+    {
+      "id": "walmart-hilbert",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "retail",
+      "skills": [
+        "account_research",
+        "commercial_insight",
+        "business_case"
+      ],
+      "customer": "Walmart",
+      "vendor": "Hilbert",
+      "headline": "Walmart uses Hilbert to read shopper needs and decide responses",
+      "date": "2026-04-15",
+      "source": {
+        "name": "Axios",
+        "url": "https://axios.com/2026/04/15/exclusive-a16z-backed-hilbert-raises-28-million"
+      },
+      "checked": "2026-12-07"
     }
   ]
 }

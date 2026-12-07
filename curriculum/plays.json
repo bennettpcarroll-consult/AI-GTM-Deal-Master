@@ -209,6 +209,22 @@
         "repair estimate",
         "claims document"
       ]
+    },
+    "growth_agents": {
+      "cluster": "vertical_agents",
+      "label": "growth agent",
+      "job": "Model each customer's value and offer sensitivity, then act on it in the tools growth teams already use.",
+      "buyer": "Chief Customer Officer or head of loyalty and CRM",
+      "replaces": [
+        "blanket offers set by rules",
+        "analyst ticket queues",
+        "single-channel decisioning add-ons"
+      ],
+      "lexicon": [
+        "offer depth",
+        "discount sensitivity",
+        "holdout"
+      ]
     }
   },
   "seats": {
@@ -681,6 +697,25 @@
       "deploys": [
         "saas"
       ]
+    },
+    "hilbert": {
+      "plays": [
+        "growth_agents"
+      ],
+      "pricing": [
+        "subscription"
+      ],
+      "deploys": [
+        "saas"
+      ],
+      "industries": {
+        "banking_fsi": "none",
+        "insurance": "none",
+        "law_firms": "none",
+        "consumer_brands": "none",
+        "healthcare": "none",
+        "software_tech": "none"
+      }
     }
   }
 }
