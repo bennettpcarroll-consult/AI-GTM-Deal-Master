@@ -43,6 +43,7 @@ import arcVerticalagentsRetailHilbert from '../../../curriculum/arcs/vertical_ag
 import arcVerticalagentsGroceryHilbert from '../../../curriculum/arcs/vertical_agents__grocery__hilbert.json';
 import arcVerticalagentsLiquorHilbert from '../../../curriculum/arcs/vertical_agents__liquor__hilbert.json';
 import arcVerticalagentsTelcoWonderful from '../../../curriculum/arcs/vertical_agents__telco__wonderful.json';
+import arcVerticalagentsBankingfsiWonderful from '../../../curriculum/arcs/vertical_agents__banking_fsi__wonderful.json';
 import scnComputeinfraBankingfsi from '../../../curriculum/scenarios/compute_infra__banking_fsi.json';
 import scnComputeinfraInsurance from '../../../curriculum/scenarios/compute_infra__insurance.json';
 import scnComputeinfraLawfirms from '../../../curriculum/scenarios/compute_infra__law_firms.json';
@@ -227,6 +228,7 @@ export const CURRICULUM_SOURCES: CurriculumSource[] = [
   { file: 'arcs/vertical_agents__grocery__hilbert.json', data: arcVerticalagentsGroceryHilbert },
   { file: 'arcs/vertical_agents__liquor__hilbert.json', data: arcVerticalagentsLiquorHilbert },
   { file: 'arcs/vertical_agents__telco__wonderful.json', data: arcVerticalagentsTelcoWonderful },
+  { file: 'arcs/vertical_agents__banking_fsi__wonderful.json', data: arcVerticalagentsBankingfsiWonderful },
   { file: 'scenarios/compute_infra__banking_fsi.json', data: scnComputeinfraBankingfsi },
   { file: 'scenarios/compute_infra__insurance.json', data: scnComputeinfraInsurance },
   { file: 'scenarios/compute_infra__law_firms.json', data: scnComputeinfraLawfirms },
@@ -528,7 +530,7 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
   for (const arc of Object.values(arcs)) {
     if (!arc.seat) continue;
     if (!playsPack?.seats[arc.seat]) issues.push(`arc ${arc.id}: seat "${arc.seat}" is not a company in plays.json`);
-    else if (pickScenario(scenarios, playsPack, arc.cluster, arc.vertical, arc.seat).id !== `${arc.cluster}__${arc.vertical}`) issues.push(`arc ${arc.id}: ${arc.seat} does not sell this path's account, so its arc would never play`);
+    else if (!seatArcPlays(playsPack, pickScenario(scenarios, playsPack, arc.cluster, arc.vertical, arc.seat).id, `${arc.cluster}__${arc.vertical}`, arc.seat)) issues.push(`arc ${arc.id}: ${arc.seat} does not sell this path's account, so its arc would never play`);
   }
 
   if (!playsPack) issues.push('missing plays.json');
@@ -674,9 +676,18 @@ export function scenarioFor(curriculum: Curriculum, clusterId: ClusterId, vertic
  */
 export function arcFor(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, seatId?: string): Arc | null {
   const id = `${clusterId}__${verticalId}`;
-  const arc = (seatId ? curriculum.arcs[`${id}__${seatId}`] : undefined) ?? curriculum.arcs[id];
-  if (!arc) return null;
-  return scenarioFor(curriculum, clusterId, verticalId, seatId).id === id ? arc : null;
+  const own = seatId ? curriculum.arcs[`${id}__${seatId}`] : undefined;
+  const scenario = scenarioFor(curriculum, clusterId, verticalId, seatId);
+  // A company's own arc plays on its play's account too (Wonderful x Westpac sits on the customer-agents account).
+  if (own && seatArcPlays(curriculum.plays, scenario.id, id, seatId)) return own;
+  const arc = curriculum.arcs[id];
+  return arc && scenario.id === id ? arc : null;
+}
+
+/** A company arc plays on the layer's account, or on the account of a play the company sells. */
+function seatArcPlays(plays: PlaysFile | null, scenarioId: string, pathId: string, seatId?: string): boolean {
+  if (scenarioId === pathId) return true;
+  return (plays?.seats[seatId ?? '']?.plays ?? []).some((play) => scenarioId === `${pathId}__${play}`);
 }
 
 /** The account a path plays: a company's own arc carries its own name, intel and veto, else the layer scenario's. */

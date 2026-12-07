@@ -6834,6 +6834,108 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "vertical_agents__banking_fsi__wonderful": {
+      "1": {
+        "speaker": "Ren Kobayashi, Head of Scams Prevention",
+        "line": "Scammers pose as our collections team every week. If a bank voice calls about a debt, customers are told to hang up.",
+        "catch": "If a bank voice calls about a debt, customers are told to hang up.",
+        "moves": {
+          "elite": "Then the agent never asks for card details or a payment on the call. Would offering a callback through the number on their card work?",
+          "weak": "Customers trust a calm, consistent voice more than a rushed consultant, so won't they stay on the line?",
+          "trap": "Then let's have the agent take card details on the call, so the customer can pay before they hang up?"
+        },
+        "replies": {
+          "elite": "No card details, and a callback on the card's number. That fits our scam advice.",
+          "weak": "Calm is exactly how scammers sound.",
+          "trap": "That's the script scammers use."
+        },
+        "heard": {
+          "elite": "They kept the agent inside our scam advice.",
+          "weak": "They think a nice voice beats a scam warning.",
+          "trap": "They'd take card details on a cold call."
+        },
+        "why": "Make the agent pass the bank's own scam test: no card details, no payment on the call, and a callback the customer can verify.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "2": {
+        "speaker": "Andre Campbell, Head of Core Banking Platforms",
+        "line": "The cards system has no API for hardship flags. Consultants key them on green screens, and that won't change this year.",
+        "catch": "Consultants key them on green screens, and that won't change this year.",
+        "moves": {
+          "elite": "Then the agent follows the same fixed screen steps a consultant does, and each one is logged. Can your team approve those steps?",
+          "weak": "Couldn't your team build a hardship API first, so the agent writes the flag directly and cleanly?",
+          "trap": "Can we skip the flag on the call and have a consultant key it in a batch at the end of each week?"
+        },
+        "replies": {
+          "elite": "The same steps, logged and approved by us. That I can sign.",
+          "weak": "Not this year, I said.",
+          "trap": "A week's lag is how the fine happened."
+        },
+        "heard": {
+          "elite": "They worked with the screens we have.",
+          "weak": "They waited for an API we won't build.",
+          "trap": "They'd batch hardship flags weekly."
+        },
+        "why": "Work inside the bank's real systems: fixed, logged screen steps it approves, not a project to build an API first.",
+        "failures": {
+          "weak": "generic_value",
+          "trap": "dodge_governance"
+        }
+      },
+      "3": {
+        "speaker": "Farah Al-Mansoor, Head of Collections Operations",
+        "line": "End of quarter is when arrears spike. Switch the control group off for those two weeks so every customer gets the agent.",
+        "catch": "Switch the control group off for those two weeks so every customer gets the agent.",
+        "moves": {
+          "elite": "Could the control group shrink to ten percent for those weeks, so your queue gets relief and the result still holds?",
+          "weak": "Isn't the control group a formality anyway, since the agent already beat it in the first month?",
+          "trap": "Fine, switch it off for those two weeks, and we'll show the results from the rest of the quarter instead."
+        },
+        "replies": {
+          "elite": "Ten percent for two weeks, and the result still stands. Done.",
+          "weak": "One month isn't proof to the credit committee.",
+          "trap": "Then the committee sees a gap exactly where it matters."
+        },
+        "heard": {
+          "elite": "They protected the proof and my queue.",
+          "weak": "They called the control group a formality.",
+          "trap": "They'd drop the proof in the busiest weeks."
+        },
+        "why": "Keep the proof intact under pressure. Shrink the control group rather than drop it, so the result survives the committee.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "4": {
+        "speaker": "Kenji Takahashi, General Manager, Internal Audit",
+        "line": "Audit will test hardship handling in year one. For every call, I want the recording, the hardship cue and when the request was logged.",
+        "catch": "For every call, I want the recording, the hardship cue and when the request was logged.",
+        "moves": {
+          "elite": "Then each call stores the recording, the cue the agent heard and the time it logged the request. Would a monthly sample suit you?",
+          "weak": "Couldn't a quarterly summary of hardship numbers give audit what it needs without every call?",
+          "trap": "Can audit rely on the outsourcer's existing call logs, since they already keep recordings for everything?"
+        },
+        "replies": {
+          "elite": "Recording, cue and time on every call. That's testable.",
+          "weak": "A summary can't show a single missed request.",
+          "trap": "Their logs missed requests before."
+        },
+        "heard": {
+          "elite": "They made every hardship call testable.",
+          "weak": "They offered a summary instead of evidence.",
+          "trap": "They'd lean on logs that failed before."
+        },
+        "why": "Give audit evidence per call: the recording, the cue and the logged time, so a single missed request would show up.",
+        "failures": {
+          "weak": "generic_value",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }
