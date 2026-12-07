@@ -873,7 +873,7 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
   const cluster = curriculum.clusters[input.clusterId];
   const scenario = scenarioFor(curriculum, input.clusterId, input.verticalId, input.seatId);
   const seat = seatDealFor(curriculum, input.clusterId, input.verticalId, input.seatId);
-  const vertical = dealVertical(curriculum.verticals[input.verticalId], scenario, input.tier, input.mode === 'drill' ? input.drillIndex : undefined, seat, seatRoomLine(input.clusterId, input.seatId));
+  const vertical = dealVertical(curriculum.verticals[input.verticalId], scenario, input.tier, input.mode === 'drill' ? input.drillIndex : undefined, seat, seatRoomLine(input.clusterId, input.seatId, input.verticalId));
   const rubric = curriculum.rubrics[input.tier];
   const payload = composeScenario({ cluster, vertical, rubric, mode: input.mode, drillIndex: input.drillIndex, ...(seat ? { seat } : {}) });
   const signals = signalDefinitions(curriculum);

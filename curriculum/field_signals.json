@@ -7160,6 +7160,25 @@
         "url": "https://axios.com/2026/04/15/exclusive-a16z-backed-hilbert-raises-28-million"
       },
       "checked": "2026-12-07"
+    },
+    {
+      "id": "freshdirect-hilbert",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "grocery",
+      "skills": [
+        "account_research",
+        "commercial_insight"
+      ],
+      "customer": "FreshDirect",
+      "vendor": "Hilbert",
+      "headline": "Online grocer FreshDirect's analytics lead is a named Hilbert customer",
+      "date": "2026-12",
+      "source": {
+        "name": "Hilbert",
+        "url": "https://www.hilberts.ai/"
+      },
+      "checked": "2026-12-07"
     }
   ]
 }

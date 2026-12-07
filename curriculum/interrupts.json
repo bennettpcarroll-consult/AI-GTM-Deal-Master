@@ -6528,6 +6528,108 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "vertical_agents__grocery__hilbert": {
+      "1": {
+        "speaker": "Daniel Lin, Head of Online Operations",
+        "line": "Online orders are picked hours before delivery. Last Easter, members got a deeper offer on lamb that had already sold out at their store.",
+        "catch": "Last Easter, members got a deeper offer on lamb that had already sold out at their store.",
+        "moves": {
+          "elite": "Then stock sets the rules. Could depth apply only to products in stock at the member's store, checked before each send?",
+          "weak": "The models should learn to avoid sold-out products over time, so it shouldn't matter much to members.",
+          "trap": "Then let's connect live inventory from every store first. Shall we scope that integration this quarter?"
+        },
+        "replies": {
+          "elite": "Checked before each send. That would have saved Easter.",
+          "weak": "Should isn't something I can tell a member.",
+          "trap": "Every store's inventory for a pilot? Not this year."
+        },
+        "heard": {
+          "elite": "They fit the offers to our stock.",
+          "weak": "They hoped the models would fix our stock.",
+          "trap": "An integration before any proof."
+        },
+        "why": "Fit the offer rules to the stock the store really has. A rebuild before any proof stalls the deal.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "unbounded_pilot"
+        }
+      },
+      "2": {
+        "speaker": "Kenji Takahashi, Head of Data Engineering",
+        "line": "My team owns the Flybuys feature store. If your labels land there, they need our model registry and versioning like everything else.",
+        "catch": "If your labels land there, they need our model registry and versioning like everything else.",
+        "moves": {
+          "elite": "Agreed. Would your registry review each label release, so your models only use a version you approved?",
+          "weak": "Our labels are deterministic, so versioning shouldn't really be needed on your side of things at all.",
+          "trap": "Could we write straight into the offer engine instead, and skip the feature store altogether?"
+        },
+        "replies": {
+          "elite": "Every release through the registry. My team can live with that.",
+          "weak": "Everything gets versioned here.",
+          "trap": "Skip my store and you skip my team."
+        },
+        "heard": {
+          "elite": "They fit how my team ships models.",
+          "weak": "They think deterministic means exempt.",
+          "trap": "They wanted to go around my team."
+        },
+        "why": "Put the labels through the in-house team's own controls. The rival build becomes the reviewer.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "go_around"
+        }
+      },
+      "3": {
+        "speaker": "Marco Conti, Head of Trading",
+        "line": "Easter is our biggest week for chocolate and lamb, and online is behind target. Switch the holdout off for Easter week. Everyone gets the deeper offer.",
+        "catch": "Switch the holdout off for Easter week.",
+        "moves": {
+          "elite": "Could the holdout stay on every category except Easter's chocolate and lamb, so your target is safe that week?",
+          "weak": "Isn't the holdout only a fifth of members? It really shouldn't hurt your Easter target very much.",
+          "trap": "Then switch it off for Easter, and we can restart the proof from scratch after the holidays."
+        },
+        "replies": {
+          "elite": "Deep offers on Easter lines, holdout on the rest. I can live with that.",
+          "weak": "Shouldn't won't help me at the Monday trading call.",
+          "trap": "And lose six weeks of results? Deepa would kill it."
+        },
+        "heard": {
+          "elite": "They kept the target and the proof.",
+          "weak": "They waved my target away.",
+          "trap": "They'd throw the proof away."
+        },
+        "why": "Keep the proof intact under trading pressure. Carve out the lines at stake, not the holdout.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "4": {
+        "speaker": "Wei Zhou, Group Head of Internal Audit",
+        "line": "Audit will test this in its first year. I want every depth decision traceable to the label version that set it, from day one.",
+        "catch": "I want every depth decision traceable to the label version that set it, from day one.",
+        "moves": {
+          "elite": "Then the trace ships with it: each offer logs its label version and reason. Would audit sample it quarterly?",
+          "weak": "Our platform is SOC 2 Type II certified, which should cover most of what your audit team needs to test.",
+          "trap": "Could audit hold off testing until year two, once the platform has settled down a little?"
+        },
+        "replies": {
+          "elite": "Version and reason on every offer, sampled quarterly. That works.",
+          "weak": "SOC 2 isn't our trace.",
+          "trap": "Audit doesn't wait a year."
+        },
+        "heard": {
+          "elite": "Traceability built in from day one.",
+          "weak": "A certificate instead of a trace.",
+          "trap": "They want audit to wait."
+        },
+        "why": "Give audit a trace from each offer to the label version behind it. A certificate is not the customer's own record.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }
