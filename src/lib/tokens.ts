@@ -189,6 +189,8 @@ export const WIDTH = {
   stage: '46rem',
   /** The widest an option card grows. About 100 characters a line, so most moves sit on one line at 1440. */
   options: '56rem',
+  /** A reading card (the pillar concept): title, body and worked examples share one edge, about 72 characters a line. */
+  card: '44rem',
   /** The Minutes rail beside the stage. */
   rail: '18rem',
   /** The Deal Sheet right rail beside the conversation table on xl+ desktops. */

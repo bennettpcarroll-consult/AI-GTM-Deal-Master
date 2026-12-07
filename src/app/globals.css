@@ -35,6 +35,11 @@
   .t-chip { @apply text-chip font-medium; }
   .t-brand { @apply font-sans text-wordmark font-medium; }
 
+  /* Line breaks. Headings balance their lines, so no title ends on a lone word; running copy avoids a one-word last
+     line. One rule for every screen, never a manual <br> or a per-component max width to fix a wrap. */
+  .t-display, .t-stat, .t-title, .t-heading, .t-figure { text-wrap: balance; }
+  .t-quote, .t-stage, .t-lede, .t-item, .t-body, .t-small { text-wrap: pretty; }
+
   /* Rails. The front door keeps its own gutters. The app frame is max-w-page from lg; below lg the screen is the 560 column. */
   .page { @apply relative isolate mx-auto flex min-h-dvh w-full max-w-page flex-col px-6 pb-16 pt-4 sm:px-10 lg:px-16; }
   .column { @apply mx-auto w-full max-w-column; }
