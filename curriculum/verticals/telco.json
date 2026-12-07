@@ -1,0 +1,56 @@
+{
+  "id": "telco",
+  "display_name": "Telecommunications",
+  "short_name": "Telco",
+  "glyph": "phone",
+  "regulatory_and_risk_profile": [
+    "Telecommunications (Financial Hardship) Industry Standard: telcos must identify customers in hardship before disconnection",
+    "Customer Service Guarantee timeframes and compensation for fixed-line repairs",
+    "Privacy Act and ID checks before any change to a customer's account"
+  ],
+  "paper_process_blockers": [
+    "Consumer compliance samples call recordings before any new script or agent goes live",
+    "Legal reviews every model provider that hears a customer call",
+    "Technology risk reviews any vendor that writes into the billing system"
+  ],
+  "dominant_friction": "Bots can explain a bill, but the calls that need a change in the billing system still go to a consultant, so containment reports look good while the cost stays.",
+  "value_frame": "Lead with the finished call: billing changes made on the call, measured against a control queue, with every hardship cue handed to a person.",
+  "buying_committee": [
+    {
+      "role": "Head of Consumer Contact Centres",
+      "kpis": [
+        "Cost per billing call",
+        "Repeat calls within seven days"
+      ],
+      "primary_fear": "Another bot that hands the hard calls back to her consultants."
+    },
+    {
+      "role": "Head of Consumer Compliance",
+      "kpis": [
+        "Hardship breaches",
+        "Recordings sampled on time"
+      ],
+      "primary_fear": "An agent that keeps a customer in hardship on a payment plan."
+    },
+    {
+      "role": "Executive Director, Customer Service",
+      "kpis": [
+        "Cost to serve per customer",
+        "Platform roadmap delivered"
+      ],
+      "primary_fear": "A second agent platform beside the one he just rolled out."
+    },
+    {
+      "role": "General Counsel, Consumer",
+      "kpis": [
+        "Privacy complaints",
+        "Contract cycle time"
+      ],
+      "primary_fear": "A model provider nobody named hearing customer calls."
+    }
+  ],
+  "veto_holder": {
+    "role": "Head of Consumer Compliance",
+    "reason": "No agent changes an account before ID passes, and every hardship cue goes to a person on the same call."
+  }
+}

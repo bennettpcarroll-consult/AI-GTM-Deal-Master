@@ -7179,6 +7179,45 @@
         "url": "https://www.hilberts.ai/"
       },
       "checked": "2026-12-07"
+    },
+    {
+      "id": "a-large-telco-wonderful",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "telco",
+      "skills": [
+        "commercial_insight",
+        "identify_pain",
+        "value_messaging"
+      ],
+      "customer": "A large telco",
+      "vendor": "Wonderful",
+      "headline": "A large telco lifts agent containment from the mid-20s to 70%",
+      "date": "2026-12-03",
+      "source": {
+        "name": "Wonderful",
+        "url": "https://www.wonderful.ai/blog-articles/no-api-no-problem-ai-agents-that-finish-work-on-legacy-systems"
+      },
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "a1-group-wonderful",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "telco",
+      "skills": [
+        "account_research",
+        "adoption_plan"
+      ],
+      "customer": "A1 Group",
+      "vendor": "Wonderful",
+      "headline": "A1 Group partners with Wonderful to bring AI into business operations",
+      "date": "2026-10-01",
+      "source": {
+        "name": "TelecomTV",
+        "url": "https://www.telecomtv.com/content/ai/a1-group-and-wonderful-partner-to-bring-enterprise-ai-into-business-operations-56448"
+      },
+      "checked": "2026-12-07"
     }
   ]
 }
