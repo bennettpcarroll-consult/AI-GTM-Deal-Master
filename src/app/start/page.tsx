@@ -10,7 +10,7 @@ import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { caseTracks, casesFor } from '@/lib/cases';
 import { loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
 import { dealAccount, loadCurriculum, sharedDealName } from '@/lib/curriculum/load';
-import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
+import { CLUSTER_IDS, type ClusterId, type GlyphId, type VerticalId } from '@/lib/curriculum/schema';
 import { addOrActivateTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
@@ -174,43 +174,40 @@ export default function StartPage() {
             <div className="choice-board mt-6" role="group" aria-label="Industries" data-count={seatVerticals(seat).length + tracks.length}>
               {seatVerticals(seat).map((id) => {
                 const item = curriculum.verticals[id];
-                const pressed = verticalId === id;
                 return (
-                  <button
+                  <IndustryChoice
                     key={id}
-                    type="button"
-                    className={`choice ${tailored(id) ? 'order-first' : 'order-2'}`}
-                    data-tailored={tailored(id) ? 'true' : undefined}
-                    aria-pressed={pressed}
-                    onClick={() => setVerticalId(id)}
-                  >
-                    <span className="flex w-full items-start justify-between gap-3">
-                      <ChoiceTile>
-                        <Glyph name={item.glyph} className="h-6 w-6" strokeWidth={1.5} />
-                      </ChoiceTile>
-                      <span className="flex items-center gap-2">
-                        {tailored(id) && (
-                          <span className="t-chip whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>
-                        )}
-                        <Tick pressed={pressed} />
-                      </span>
-                    </span>
-                    <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
-                      <span className="t-heading text-ink">{item.short_name}</span>
-                      {/* A company's own case names its account in one short line; the full story waits on the path. */}
-                      {casesFor(seatId, id).map((item) => (
-                        <span key={item.id} className="t-small font-medium text-profit-ink">{item.tag}</span>
-                      ))}
-                      {/* The veto holder of this layer's deal in the industry, who really sits in the room (QA 2026-11-30, A-004, A-005). */}
-                      <span className="t-small">{clusterId ? dealAccount(curriculum, clusterId, id, seatId ?? undefined).veto.role : item.veto_holder.role} holds the veto</span>
-                    </span>
-                  </button>
+                    glyph={item.glyph}
+                    title={item.short_name}
+                    tags={casesFor(seatId, id).map((own) => own.tag)}
+                    veto={clusterId ? dealAccount(curriculum, clusterId, id, seatId ?? undefined).veto.role : item.veto_holder.role}
+                    tailored={tailored(id)}
+                    pressed={verticalId === id}
+                    onPick={() => setVerticalId(id)}
+                  />
                 );
               })}
               {/* A company's case track (Mistral: Public Sector), right after its live case and tagged: each live case is a one-tap
                   pick that opens its own path; a case still in build says it opens next. Tailored first, so bespoke cases lead. */}
               {tracks.map(({ track, cases }) => {
                 const inTrack = cases.some((item) => item.vertical === verticalId);
+                // A track holding one live case (Wonderful: Telco, Telstra) is one industry: it gets the same tile as Banking or
+                // Insurance, not a nested card (Benney, 2026-12-07: "formatting is buggy on telco").
+                const solo = cases.length === 1 && cases[0]!.status === 'live' && cases[0]!.vertical ? cases[0]! : null;
+                if (solo) {
+                  return (
+                    <IndustryChoice
+                      key={track}
+                      glyph={solo.track_glyph}
+                      title={track}
+                      tags={[solo.tag]}
+                      veto={dealAccount(curriculum, solo.cluster, solo.vertical!, solo.seat).veto.role}
+                      tailored
+                      pressed={inTrack}
+                      onPick={() => setVerticalId(solo.vertical!)}
+                    />
+                  );
+                }
                 return (
                   <div key={track} className="choice order-1" data-tailored="true" role="group" aria-label={track} data-pressed={inTrack ? 'true' : undefined}>
                     <span className="flex w-full items-start justify-between gap-3">
@@ -293,5 +290,53 @@ function ChoiceTile({ children }: { children: ReactNode }) {
     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-tile border border-hairline bg-deep text-ink" aria-hidden="true">
       {children}
     </span>
+  );
+}
+
+/** One industry tile on the setup board: a layer industry, or a case track with a single live case. */
+function IndustryChoice({
+  glyph,
+  title,
+  tags,
+  veto,
+  tailored,
+  pressed,
+  onPick
+}: {
+  glyph?: GlyphId;
+  title: string;
+  tags: string[];
+  veto: string;
+  tailored: boolean;
+  pressed: boolean;
+  onPick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className={`choice ${tailored ? 'order-first' : 'order-2'}`}
+      data-tailored={tailored ? 'true' : undefined}
+      aria-pressed={pressed}
+      onClick={onPick}
+    >
+      <span className="flex w-full items-start justify-between gap-3">
+        <ChoiceTile>
+          {glyph ? <Glyph name={glyph} className="h-6 w-6" strokeWidth={1.5} /> : <Landmark className="h-6 w-6" strokeWidth={1.5} />}
+        </ChoiceTile>
+        <span className="flex items-center gap-2">
+          {tailored && <span className="t-chip whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>}
+          <Tick pressed={pressed} />
+        </span>
+      </span>
+      <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
+        <span className="t-heading text-ink">{title}</span>
+        {/* A company's own case names its account in one short line; the full story waits on the path. */}
+        {tags.map((tag) => (
+          <span key={tag} className="t-small font-medium text-profit-ink">{tag}</span>
+        ))}
+        {/* The veto holder of this layer's deal in the industry, who really sits in the room (QA 2026-11-30, A-004, A-005). */}
+        <span className="t-small">{veto} holds the veto</span>
+      </span>
+    </button>
   );
 }
