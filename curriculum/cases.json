@@ -441,6 +441,83 @@
         "growth_build": "Don't fight the engine. It learns from frequency, so its deepest offers reach the biggest buyers; price that gap and be its benchmark.",
         "ai_decisioning": "A CRM add-on optimises clicks in one channel. Here the open question is safe depth per member, which clicks can't answer."
       }
+    },
+    {
+      "id": "telstra",
+      "seat": "wonderful",
+      "cluster": "vertical_agents",
+      "vertical": "telco",
+      "track": "Telco",
+      "track_glyph": "phone",
+      "region": "ANZ",
+      "label": "Telstra",
+      "tag": "Telstra case",
+      "title": "Telstra",
+      "subtitle": "Billing calls that Agentforce hands to a consultant",
+      "status": "live",
+      "rival": "crm_agents",
+      "room_line": "Agentforce is already live in our contact centre, and billing is next on its roadmap.",
+      "modelled_on": "Built on Telstra's public statements and Wonderful's cited wins overseas; Wonderful names no Australian customer yet. The people, internal numbers and dialogue are simulated.",
+      "situation": "Agentforce supports more than a thousand consultants, and most consumer service is now digital. In this simulation, about 2.4 million billing calls a year still reach a consultant, and two in three need a change in the billing system.",
+      "play": "Don't fight the platform Telstra just chose. Take the voice billing calls it hands to a consultant, make the change on the call, write every outcome back to Salesforce, and pass consumer compliance's hardship and ID gates.",
+      "moves": [
+        "Qualify the calls: billing changes that still need a consultant, and who can pass them through compliance",
+        "Reframe before price: a transfer is cost moved, not cut, and the release is the benchmark",
+        "Prove it on payment extensions in one state, with a control queue and zero-miss gates",
+        "Close three years on finance's haircut, with small business next on the same gates"
+      ],
+      "facts": [
+        {
+          "text": "Telstra uses Salesforce Agentforce in its contact centre; billing and payments agents are next on its roadmap.",
+          "date": "2026-09-22",
+          "source": {
+            "name": "Salesforce",
+            "url": "https://salesforce.com/au/news/press-releases/2026/09/22/telstra-uses-salesforce-agentforce-to-improve-customer-experience"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Agentforce supports Telstra's 1,000-plus contact centre staff, starting with Customer Service Guarantee compliance.",
+          "date": "2026-09-23",
+          "source": {
+            "name": "iTnews",
+            "url": "https://www.itnews.com.au/news/telstra-deploys-ai-agent-to-help-it-meet-customer-service-guarantee-629105"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "86% of Telstra's consumer service interactions are now completed through digital self service.",
+          "date": "2026-02-20",
+          "source": {
+            "name": "CFOtech",
+            "url": "https://cfotech.com.au/story/telstra-profit-climbs-as-ai-rollout-deepens-job-cuts"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Under ACMA's hardship standard, telcos must proactively identify customers experiencing financial hardship.",
+          "date": "2024-02",
+          "source": {
+            "name": "ACMA",
+            "url": "https://www.acma.gov.au/articles/2024-02/new-protections-telco-customers-experiencing-hardship"
+          },
+          "checked": "2026-12-07"
+        },
+        {
+          "text": "Telefónica's Wonderful billing agent reached 91.5% containment on eligible interactions, live in three weeks.",
+          "date": "2026-04-29",
+          "source": {
+            "name": "Wonderful",
+            "url": "https://www.wonderful.ai/blog-articles/telefonica"
+          },
+          "checked": "2026-12-07"
+        }
+      ],
+      "narrative": "Sell the finished call: billing changes made on the call, written back to Salesforce, measured against a control queue and cleared by consumer compliance.",
+      "counters": {
+        "crm_agents": "Keep Agentforce on Salesforce work. Take the voice calls that need the billing system, write every outcome back, and be its benchmark.",
+        "ccaas": "The contact-centre suite routes the call. Wonderful finishes it: the billing change made on the call, with compliance's gates built into the procedure."
+      }
     }
   ]
 }

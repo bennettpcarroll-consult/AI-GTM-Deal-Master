@@ -1,0 +1,165 @@
+{
+  "id": "vertical_agents__telco",
+  "cluster_id": "vertical_agents",
+  "vertical_id": "telco",
+  "situation": "A telco runs its CRM vendor's agents in the contact centre. Billing calls that need a change in the billing system still reach a consultant; a voice agent would make the change on the call and write the outcome back to the CRM.",
+  "workload": "billing and payment calls for a national telco",
+  "consumption_profile": {
+    "unit": "voice minutes handled",
+    "current_volume": "about 1.6 million eligible billing calls a year",
+    "growth": "flat volume, rising cost per call",
+    "seasonality": "bill-shock calls peak in January and after price changes",
+    "reveals": {
+      "forecast": {
+        "speaker": "Finance Director, Consumer",
+        "partial": "Billing calls hold steady, but I would need the call reasons before I could size it.",
+        "verbatim": "About one point six million eligible billing calls a year, at around four minutes each."
+      },
+      "ramp": {
+        "speaker": "Finance Director, Consumer",
+        "partial": "We will not fund every queue before one has proved it.",
+        "verbatim": "Extensions and bill explanations in year one. Plan changes join in year two once their own control queue passes."
+      }
+    }
+  },
+  "fit": {
+    "plays": [
+      "customer_agents"
+    ],
+    "pricing": "usage",
+    "deploy": "saas",
+    "anchors": [
+      "a-large-telco-wonderful",
+      "a1-group-wonderful"
+    ]
+  },
+  "deal": {
+    "buying_committee": [
+      {
+        "role": "Head of Consumer Contact Centres",
+        "kpis": [
+          "Cost per billing call",
+          "Repeat calls within seven days"
+        ],
+        "primary_fear": "Another bot that hands the hard calls back to her consultants."
+      },
+      {
+        "role": "Head of Consumer Compliance",
+        "kpis": [
+          "Hardship breaches",
+          "Recordings sampled on time"
+        ],
+        "primary_fear": "An agent that keeps a customer in hardship on a payment plan."
+      },
+      {
+        "role": "Executive Director, Customer Service",
+        "kpis": [
+          "Cost to serve per customer",
+          "Platform roadmap delivered"
+        ],
+        "primary_fear": "A second agent platform beside the one he just rolled out."
+      },
+      {
+        "role": "General Counsel, Consumer",
+        "kpis": [
+          "Privacy complaints",
+          "Contract cycle time"
+        ],
+        "primary_fear": "A model provider nobody named hearing customer calls."
+      }
+    ],
+    "veto_holder": {
+      "role": "Head of Consumer Compliance",
+      "reason": "No agent changes an account before ID passes, and every hardship cue goes to a person on the same call."
+    },
+    "signature_objections": [
+      "Agentforce gets a billing agent next year. Why buy a second platform now?",
+      "If a caller in hardship gets a payment plan from your agent, who answers to the regulator?",
+      "Our bots already contain most billing calls. Why would finance need a control queue to believe it?"
+    ],
+    "buyer_reveals": {
+      "metrics": {
+        "speaker": "Head of Consumer Contact Centres",
+        "setup": "Finance will only count calls the agent finished, measured against callers who stayed with consultants.",
+        "partial": "Calls finished matter most to finance. Compliance also wants zero breaches.",
+        "verbatim": "Sixty percent of eligible billing calls finished with no consultant, against a control queue, and zero breaches on five hundred recordings."
+      },
+      "economic_buyer": {
+        "speaker": "Head of Consumer Contact Centres",
+        "setup": "This is operating spend, separate from the CRM rollout.",
+        "partial": "Small amounts I approve. The Executive Director takes anything larger.",
+        "verbatim": "Three hundred thousand is my limit. Above that the Executive Director signs, with compliance's review attached."
+      },
+      "decision_criteria": {
+        "speaker": "Executive Director, Customer Service",
+        "setup": "I will score this against the CRM vendor's own billing release.",
+        "partial": "Calls finished come first, then consultant time.",
+        "verbatim": "Any change made before ID passes, or any hardship caller kept by the agent, rules a vendor out, whatever it saves."
+      },
+      "decision_process": {
+        "speaker": "Head of Consumer Compliance",
+        "setup": "A passed pilot still has reviews ahead of it.",
+        "partial": "My report first, then risk, then the vendor panel.",
+        "verbatim": "My gate report, the Chief Risk Officer, then the monthly vendor panel. Two weeks if the report is clean."
+      },
+      "paper_process": {
+        "speaker": "General Counsel, Consumer",
+        "setup": "Call recordings carry payment and personal details, so legal reviews every model provider that hears them.",
+        "partial": "We can review alongside the pilot if the model providers are listed first.",
+        "verbatim": "Every provider named, zero retention, recordings deleted within thirty days of exit."
+      },
+      "identify_pain": {
+        "speaker": "Head of Consumer Contact Centres",
+        "setup": "Most service is digital now, and finance asks why the billing calls left cost more each year.",
+        "partial": "Billing calls cost a lot. How many need the billing system, nobody has counted exactly.",
+        "verbatim": "About two point four million billing calls a year at eleven dollars each, and two in three need a change in the billing system."
+      },
+      "champion": {
+        "speaker": "Head of Consumer Contact Centres",
+        "setup": "On anything touching a bill, the Executive Director listens to compliance first.",
+        "partial": "I will push it once compliance has signed a sampling plan.",
+        "verbatim": "With compliance's sampling plan signed, I'll take it to the Executive Director and own the recommendation."
+      },
+      "competition": {
+        "speaker": "Executive Director, Customer Service",
+        "setup": "Our CRM vendor's agents are live, and its billing release is on the roadmap.",
+        "partial": "The release is real, but voice changes in billing aren't scoped yet.",
+        "verbatim": "The comparison is the CRM vendor's billing release in the second half. Beat the transfers until then, and write everything back."
+      }
+    },
+    "talk_tracks": {
+      "metrics": {
+        "open": "Which result would finance count as a call the agent really finished?",
+        "pin": "Against which control queue, over how many weeks, and on which number?"
+      },
+      "economic_buyer": {
+        "open": "Which budget pays for this, and how much can you approve yourself?",
+        "pin": "Past your limit, who signs, and with what attached?"
+      },
+      "decision_criteria": {
+        "open": "How will you score this against the CRM vendor's own billing release?",
+        "pin": "Which single failure would rule any vendor out?"
+      },
+      "decision_process": {
+        "open": "Once the pilot passes, who reviews it before a contract?",
+        "pin": "Who reads each report next, and how many days does each take?"
+      },
+      "paper_process": {
+        "open": "Could legal review the model providers during the pilot?",
+        "pin": "Which terms must the contract hold for call recordings?"
+      },
+      "identify_pain": {
+        "open": "How many billing calls reach a consultant a year, and how many need the billing system?",
+        "pin": "What does each of those calls cost you?"
+      },
+      "champion": {
+        "open": "How would you put this to the Executive Director yourself?",
+        "pin": "With compliance's plan signed, would you own the recommendation?"
+      },
+      "competition": {
+        "open": "If the CRM vendor's billing release lands, when does it cover voice?",
+        "pin": "What do the transfers cost you until it lands?"
+      }
+    }
+  }
+}

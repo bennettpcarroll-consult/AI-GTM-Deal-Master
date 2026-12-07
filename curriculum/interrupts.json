@@ -6732,6 +6732,108 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "vertical_agents__telco__wonderful": {
+      "1": {
+        "speaker": "Omar Farooq, Head of Fraud and Identity",
+        "line": "Phone is where account takeovers start. Last year a caller with the right birthday talked a consultant into a SIM swap.",
+        "catch": "Last year a caller with the right birthday talked a consultant into a SIM swap.",
+        "moves": {
+          "elite": "Then the agent never relies on what a caller knows. Would a one-time code to the account's phone come before any change?",
+          "weak": "A voice agent is more consistent than a consultant, so isn't social engineering less of a risk overall?",
+          "trap": "Then let's leave ID checks to your consultants and have the agent pass every caller straight through."
+        },
+        "replies": {
+          "elite": "A code before any change. That would have stopped it.",
+          "weak": "Consistent isn't the same as hard to fool.",
+          "trap": "Straight through is how takeovers happen."
+        },
+        "heard": {
+          "elite": "They made the code the gate.",
+          "weak": "They assumed a bot can't be fooled.",
+          "trap": "They'd wave every caller through."
+        },
+        "why": "Make the strongest ID check a fixed step before any account change. Trusting what a caller knows is how takeovers start.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "2": {
+        "speaker": "Rohan Kulkarni, Head of Salesforce Platform",
+        "line": "My team owns the consultant desktop. If your agent writes to Salesforce, it goes through our integration standards and release calendar like everything else.",
+        "catch": "If your agent writes to Salesforce, it goes through our integration standards and release calendar like everything else.",
+        "moves": {
+          "elite": "Agreed. Would your team review each write-back release, so only changes you approved reach the desktop?",
+          "weak": "Our API is fully documented, so your release calendar shouldn't really apply to our write-back at all.",
+          "trap": "Could we write straight into the billing system instead, and skip Salesforce altogether?"
+        },
+        "replies": {
+          "elite": "Every release through my calendar. My team can live with that.",
+          "weak": "Everything here goes through the calendar.",
+          "trap": "Skip Salesforce and consultants lose the record."
+        },
+        "heard": {
+          "elite": "They fit how my team ships.",
+          "weak": "They think documented means exempt.",
+          "trap": "They wanted to go around my platform."
+        },
+        "why": "Put the write-back through the platform team's own controls. The incumbent's owner becomes the reviewer.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "go_around"
+        }
+      },
+      "3": {
+        "speaker": "Diego Morales, Head of Billing Operations",
+        "line": "January is bill shock and we're short of consultants. Switch the control queue off that month. Every caller gets the agent.",
+        "catch": "Switch the control queue off that month.",
+        "moves": {
+          "elite": "Could the control queue stay on everywhere except bill-shock calls in January, so your queue is safe that month?",
+          "weak": "Isn't the control queue only fifteen percent of callers? It really shouldn't hurt your January numbers much.",
+          "trap": "Then switch it off for January, and we restart the proof from scratch in February."
+        },
+        "replies": {
+          "elite": "Agent on bill shock, control queue on the rest. I can live with that.",
+          "weak": "Shouldn't won't help me at the Monday ops call.",
+          "trap": "And lose six weeks of results? Lucia would kill it."
+        },
+        "heard": {
+          "elite": "They kept my queue and the proof.",
+          "weak": "They waved my January away.",
+          "trap": "They'd throw the proof away."
+        },
+        "why": "Keep the proof intact under queue pressure. Carve out the calls at stake, not the control queue.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "lower_the_bar"
+        }
+      },
+      "4": {
+        "speaker": "Siddharth Rao, Chief Audit Executive",
+        "line": "Audit will test this in its first year. For every account change the agent makes, I want the procedure version and the ID result on record.",
+        "catch": "For every account change the agent makes, I want the procedure version and the ID result on record.",
+        "moves": {
+          "elite": "Then each change logs the procedure version, the ID result and any override in the decision ledger. Would audit sample it quarterly?",
+          "weak": "Wonderful is SOC 2 and ISO 27001 certified, which should cover most of what audit needs to test.",
+          "trap": "Could audit hold off testing until year two, once the agent has properly settled in?"
+        },
+        "replies": {
+          "elite": "Version, ID result and overrides on every change, sampled quarterly. That works.",
+          "weak": "Certificates aren't our record.",
+          "trap": "Audit doesn't wait a year."
+        },
+        "heard": {
+          "elite": "A record behind every change.",
+          "weak": "A certificate instead of a record.",
+          "trap": "They want audit to wait."
+        },
+        "why": "Give audit a record behind every change the agent made. A certificate is not the customer's own evidence.",
+        "failures": {
+          "weak": "defensive",
+          "trap": "dodge_governance"
+        }
+      }
     }
   }
 }

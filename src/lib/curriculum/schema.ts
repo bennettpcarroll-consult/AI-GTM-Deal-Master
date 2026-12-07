@@ -7,7 +7,7 @@ export const VERTICAL_IDS = ['banking_fsi', 'insurance', 'law_firms', 'consumer_
  * Case industries: played only where a company has its own case and arc (Mistral ANZ Public Sector, 2026-12-06).
  * They never show as a market industry; a case track opens them. Every gate reaches them through allPaths.
  */
-export const CASE_VERTICAL_IDS = ['government', 'defence', 'retail', 'grocery', 'liquor'] as const;
+export const CASE_VERTICAL_IDS = ['government', 'defence', 'retail', 'grocery', 'liquor', 'telco'] as const;
 export const ALL_VERTICAL_IDS = [...VERTICAL_IDS, ...CASE_VERTICAL_IDS] as const;
 export const SIGNAL_IDS = ['metrics', 'economic_buyer', 'decision_criteria', 'decision_process', 'paper_process', 'identify_pain', 'champion', 'competition'] as const;
 export const TIERS = [1, 2, 3, 4] as const;
@@ -18,7 +18,7 @@ export const ICON_IDS = ['target', 'node-graph', 'users', 'layers'] as const;
  */
 export const GLYPH_IDS = [
   // Markets, verticals and skill families
-  'cpu', 'sparkles', 'database', 'workflow', 'bot', 'landmark', 'shopping-bag', 'umbrella', 'scale', 'stethoscope', 'code', 'compass', 'target', 'gauge', 'briefcase',
+  'cpu', 'sparkles', 'database', 'workflow', 'bot', 'landmark', 'shopping-bag', 'phone', 'umbrella', 'scale', 'stethoscope', 'code', 'compass', 'target', 'gauge', 'briefcase',
   // Skills and drill topics
   'chart-line', 'wallet', 'list-checks', 'route', 'pen-line', 'signature', 'flame', 'user-check', 'swords',
   'search', 'message-circle-question', 'ear', 'handshake', 'shield', 'shield-check', 'calendar-check',
