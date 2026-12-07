@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { loadCases } from '../../src/lib/cases';
 import { loadCompetition, seatsFor, seatVerticals } from '../../src/lib/competition';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS } from '../../src/lib/curriculum/schema';
@@ -44,13 +45,17 @@ describe('T11 product fit', () => {
     expect(problems).toEqual([]);
   });
 
-  it('anchors a scenario only on real cited wins from its own layer and industry', () => {
+  it('anchors a scenario only on real cited wins from its own layer and industry, or its case track', () => {
+    // A case industry may rest on the company's win in another industry of the same track (Benney, 2026-12-07: Dan
+    // Murphy's sells the same offer-depth decision as Super Retail and Coles, and Hilbert names no drinks retailer).
+    const trackOf = new Map<string, string>(loadCases().filter((item) => item.vertical && item.track).map((item) => [item.vertical!, item.track!]));
+    const sameTrack = (a?: string, b?: string) => !!a && !!b && trackOf.has(a) && trackOf.get(a) === trackOf.get(b);
     const problems: string[] = [];
     for (const scenario of Object.values(curriculum.scenarios)) {
       for (const id of scenario.fit.anchors) {
         const signal = byId.get(id);
         if (!signal) problems.push(`${scenario.id}: anchor ${id} is not in field_signals.json`);
-        else if (signal.vertical !== scenario.vertical_id || signal.cluster !== scenario.cluster_id) problems.push(`${scenario.id}: anchor ${id} is ${signal.cluster} x ${signal.vertical ?? 'any industry'}`);
+        else if ((signal.vertical !== scenario.vertical_id && !sameTrack(signal.vertical, scenario.vertical_id)) || signal.cluster !== scenario.cluster_id) problems.push(`${scenario.id}: anchor ${id} is ${signal.cluster} x ${signal.vertical ?? 'any industry'}`);
       }
     }
     expect(problems).toEqual([]);

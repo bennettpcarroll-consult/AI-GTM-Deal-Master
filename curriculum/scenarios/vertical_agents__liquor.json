@@ -28,7 +28,10 @@
     ],
     "pricing": "subscription",
     "deploy": "saas",
-    "anchors": []
+    "anchors": [
+      "walmart-hilbert",
+      "freshdirect-hilbert"
+    ]
   },
   "deal": {
     "buying_committee": [
