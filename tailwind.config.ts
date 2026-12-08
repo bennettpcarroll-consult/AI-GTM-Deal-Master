@@ -57,6 +57,7 @@ const config: Config = {
         dock: `${MOTION.dur.dock}ms`,
         bar: `${MOTION.dur.bar}ms`
       },
+      scale: { press: String(MOTION.choreo.press) },
       transitionTimingFunction: {
         settle: MOTION.ease.settle
       },
@@ -66,18 +67,45 @@ const config: Config = {
         pop: { '0%': { transform: 'scale(0.9)' }, '60%': { transform: 'scale(1.04)' }, '100%': { transform: 'scale(1)' } },
         'settle-out': { from: { opacity: '1' }, to: { opacity: '0' } },
         /** A verified quote settling into its record row. Same 320ms as a posture change. */
-        'dock-settle': { from: { opacity: '0', transform: 'translateY(8px)' }, to: { opacity: '1', transform: 'translateY(0)' } }
+        'dock-settle': { from: { opacity: '0', transform: 'translateY(8px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+        /**
+         * A screen arriving: the one page transition (AppShell). Opacity only: a transform on <main> would become the
+         * containing block for every fixed action rail and sheet inside it.
+         */
+        enter: { from: { opacity: '0' }, to: { opacity: '1' } },
+        /** A right answer lands: a slight lift for a full-width row (pop is for small pills). */
+        land: { '0%, 100%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.015)' } },
+        /** A wrong answer: a small no. Same shape as the guarded buyer. */
+        nudge: { '0%, 100%': { transform: 'translateX(0)' }, '25%': { transform: 'translateX(-3px)' }, '75%': { transform: 'translateX(3px)' } }
       },
       animation: {
         rise: `rise ${MOTION.dur.rise}ms ${MOTION.ease.settle} both`,
         drop: `drop ${MOTION.dur.quick}ms ${MOTION.ease.out} both`,
         pop: `pop ${MOTION.dur.pop}ms ${MOTION.ease.out} both`,
         'settle-out': `settle-out ${MOTION.dur.quick}ms ${MOTION.ease.out} both`,
-        'dock-settle': `dock-settle ${MOTION.dur.pop}ms ${MOTION.ease.settle} both`
+        'dock-settle': `dock-settle ${MOTION.dur.pop}ms ${MOTION.ease.settle} both`,
+        enter: `enter ${MOTION.dur.rise}ms ${MOTION.ease.out} backwards`,
+        land: `land ${MOTION.dur.pop}ms ${MOTION.ease.settle}`,
+        nudge: `nudge ${MOTION.dur.quick}ms ${MOTION.ease.out}`
       }
     }
   },
-  plugins: []
+  plugins: [
+    /**
+     * `.cascade`: the children of a list arrive one after another, `beat.stagger` apart, capped at `choreo.cascadeMax`.
+     * Built from tokens so the timing has one source. Fill is `backwards`, so no transform stays on an item once it lands (a fixed sheet inside keeps its anchor). Reduced motion drops the delay (globals.css).
+     */
+    ({ addComponents }: { addComponents: (components: Record<string, Record<string, string>>) => void }) => {
+      const steps: Record<string, Record<string, string>> = {
+        '.cascade > *': { animation: `rise ${MOTION.dur.rise}ms ${MOTION.ease.settle} backwards` }
+      };
+      for (let i = 2; i <= MOTION.choreo.cascadeMax; i += 1) {
+        steps[`.cascade > *:nth-child(${i})`] = { animationDelay: `${(i - 1) * MOTION.beat.stagger}ms` };
+      }
+      steps[`.cascade > *:nth-child(n + ${MOTION.choreo.cascadeMax + 1})`] = { animationDelay: `${MOTION.choreo.cascadeMax * MOTION.beat.stagger}ms` };
+      addComponents(steps);
+    }
+  ]
 };
 
 export default config;

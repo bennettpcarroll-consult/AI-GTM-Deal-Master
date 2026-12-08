@@ -104,7 +104,21 @@ One easing, one duration scale, in `MOTION` inside `src/lib/tokens.ts`. Tailwind
 | `dur.bar` | 500ms | Meeting and course bars |
 | `beat.*` | See `tokens.ts` | The deal room's reveal. Dwells scale so a turn stays under 3,500ms |
 
-`prefers-reduced-motion: reduce` already collapses every animation and transition to 1ms. The reveal keeps the same order and halves the dwells. Nothing in the product uses a timer, a gauge or confetti as a game mechanic.
+### Choreography (motion pass, 2026-12-08)
+
+One vocabulary outside the room, all CSS, built from `MOTION.choreo` and `MOTION.beat.stagger`. `tests/rubric/motion.test.ts` gates it.
+
+| Move | How | Where |
+| --- | --- | --- |
+| A screen fades in | `animate-enter` on AppShell's `<main key={pathname}>`, opacity only (a transform there would re-anchor every fixed action rail) | Every hub screen |
+| A list cascades | `cascade` on the parent: children rise one `beat.stagger` apart, capped at `choreo.cascadeMax` | Briefing cards, Brief, Rivals, signals, debrief and recap bands, metric strip, room temperature |
+| A press gives | `scale-press` (`choreo.press`) at `dur.instant` on every `.btn-*` and `.choice` | Everywhere |
+| A number is a key | `.keycap` inside a `.choice`: hover inks it, a pick fills it ink | Room moves, quiz checks |
+| An answer lands | `.choice[data-state=right]` lifts (`animate-land`), `wrong` says a small no (`animate-nudge`), the key fills green or red | Every quiz on every path |
+
+Rules: CSS only, no animation library; opacity and transform only; no hand-written delay; never more `transition-all`.
+
+`prefers-reduced-motion: reduce` collapses every animation and transition to 1ms, drops every delay and the press. The reveal keeps the same order and halves the dwells. Nothing in the product uses a timer, a gauge or confetti as a game mechanic.
 
 ## How to change it
 

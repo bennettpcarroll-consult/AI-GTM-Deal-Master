@@ -295,7 +295,8 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
             )}
           </aside>
 
-          <main className="min-w-0 flex-1 px-5 pb-nav pt-5 lg:px-0 lg:py-6">{children}</main>
+          {/* Keyed by route so each screen fades in once on arrival (motion pass, 2026-12-08); opacity only, never a transform. */}
+          <main key={pathname} className="min-w-0 flex-1 animate-enter px-5 pb-nav pt-5 lg:px-0 lg:py-6">{children}</main>
         </div>
 
         {/* Mobile & tablet fixed bottom tab bar (hidden on desktop) */}

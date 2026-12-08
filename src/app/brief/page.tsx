@@ -94,7 +94,7 @@ export default function BriefAccountPage() {
 
           <div className="flex flex-col gap-3 p-6">
             <p className="t-label text-slate">In the first meeting</p>
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ul className="cascade grid grid-cols-1 gap-4 sm:grid-cols-2">
               {first.map((person) => (
                 <PersonRow key={person.name} person={person} face={faces[person.name]} detail />
               ))}
@@ -130,7 +130,7 @@ function CasePlay({ play }: { play: NonNullable<DealBrief['case']> }) {
       <div className="flex flex-col gap-3 p-6">
         <p className="t-label text-profit-ink">The play</p>
         <p className="t-heading font-medium text-ink">{play.play}</p>
-        <ol className="flex flex-col gap-2">
+        <ol className="cascade flex flex-col gap-2">
           {play.moves.map((move, index) => (
             <li key={move} className="flex items-start gap-3 t-small text-charcoal">
               <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-hairline t-chip font-medium text-ink">{index + 1}</span>
@@ -141,7 +141,7 @@ function CasePlay({ play }: { play: NonNullable<DealBrief['case']> }) {
       </div>
       <div className="flex flex-col gap-3 p-6">
         <p className="t-label">The evidence</p>
-        <ul className="flex flex-col gap-3">
+        <ul className="cascade flex flex-col gap-3">
           {play.evidence.map((fact) => (
             <li key={fact.text} className="flex flex-col gap-0.5">
               <span className="t-chip font-medium text-slate">{signalMonth(fact.date)}</span>
