@@ -214,7 +214,7 @@ export default function RivalsPage() {
                 <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
               </summary>
               {fieldWins.length > 0 && (
-                <ul className="grid grid-cols-1 gap-3 border-t border-hairline p-6 md:grid-cols-2">
+                <ul className="cascade grid grid-cols-1 gap-3 border-t border-hairline p-6 md:grid-cols-2">
                   {fieldWins.map((signal) => (
                     <li key={signal.id}>
                       <FieldSignalCard signal={signal} />
@@ -242,7 +242,7 @@ function EvidenceList({ title, facts }: { title: string; facts: CompetitionFact[
       {newest.length === 0 ? (
         <p className="t-small text-slate">No cited facts yet.</p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="cascade flex flex-col gap-3">
           {newest.map((fact) => (
             <li key={fact.text} className="flex flex-col gap-0.5">
               <span className="t-chip font-medium text-slate">{signalMonth(fact.date)}</span>

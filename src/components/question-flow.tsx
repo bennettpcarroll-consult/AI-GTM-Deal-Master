@@ -206,7 +206,7 @@ export function QuestionFlow({
                   disabled={checked}
                   onClick={() => setPicked(optionIndex)}
                 >
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-medium text-slate" aria-hidden="true">
+                  <span className="keycap" aria-hidden="true">
                     {optionIndex + 1}
                   </span>
                   <span className="t-body">{option}</span>

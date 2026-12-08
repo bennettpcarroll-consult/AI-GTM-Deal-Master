@@ -778,7 +778,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                           commit(index, event.currentTarget);
                         }}
                       >
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-medium text-slate" aria-hidden="true">
+                        <span className="keycap" aria-hidden="true">
                           {index + 1}
                         </span>
                         <span className="t-body">{move.text}</span>
@@ -1315,10 +1315,10 @@ function Debrief({
       }
     >
       <div className="room-grid flex-1 items-start py-6">
-        <div className="min-w-0 overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
+        <div className="cascade min-w-0 overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
           {/* Band A: Headline + Unified 3-Column Metric Strip */}
           <div className="p-6 lg:p-8">
-            <div className="flex animate-rise flex-wrap items-baseline gap-4">
+            <div className="flex flex-wrap items-baseline gap-4">
               <h1 className="t-display">{grade.passed ? (isBoss ? (scene ? 'Capstone cleared.' : 'Boss defeated.') : 'Drill passed.') : 'Not yet.'}</h1>
               <p className="t-stat animate-pop" style={{ color: grade.passed ? BRAND.profitInk : color }}>
                 {grade.score}%
@@ -1327,7 +1327,7 @@ function Debrief({
             {isBoss && grade.passed && tier < 4 && <p className="mt-2 t-item text-profit-ink">Pillar 0{tier + 1} unlocked</p>}
             {!grade.passed && !room.walkedOut && <p className="mt-2 t-small text-charcoal">{failReason(grade)}</p>}
 
-            <dl className="mt-6 grid grid-cols-3 divide-x divide-hairline rounded-panel border border-hairline bg-deep/60 py-4">
+            <dl className="cascade mt-6 grid grid-cols-3 divide-x divide-hairline rounded-panel border border-hairline bg-deep/60 py-4">
               {[
                 {
                   label: 'Deal stage',
@@ -1363,7 +1363,7 @@ function Debrief({
             {room.picks.length > 0 && (
               <div className="mt-4 flex items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2">
                 <span className="t-chip font-medium text-slate">Room temperature</span>
-                <div className="flex items-center gap-1.5" aria-label="Beat-by-beat momentum">
+                <div className="cascade flex items-center gap-1.5" aria-label="Beat-by-beat momentum">
                   {room.picks.map((pick, idx) => (
                     <span
                       key={`${pick.beatId}-${idx}`}

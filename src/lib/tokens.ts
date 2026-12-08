@@ -288,6 +288,16 @@ export const MOTION = {
     /** Applied after three skips in a row, and to dwells when the learner prefers reduced motion. */
     brisk: 0.5,
     briskAfter: 3
+  },
+  /**
+   * Choreography outside the room (motion pass, 2026-12-08). One vocabulary for every screen:
+   * a screen fades in, a list cascades, a press gives, an answer lands. Opacity and transform only, so nothing shifts layout.
+   */
+  choreo: {
+    /** A tapped button or choice gives this much, then springs back. */
+    press: 0.985,
+    /** A list cascades one item per `beat.stagger`, up to this many; the rest arrive with the last. */
+    cascadeMax: 8
   }
 } as const;
 

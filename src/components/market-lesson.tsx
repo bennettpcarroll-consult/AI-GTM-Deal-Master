@@ -44,7 +44,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = 
           <p className="t-lede text-ink">{card.body}</p>
           <div>
             <p className="t-label mb-3">What shows up on the invoice</p>
-            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <ul className="cascade grid grid-cols-1 gap-2 sm:grid-cols-3">
               {cluster.pricing_unit.units.map((unit) => (
                 // No icon per line: the same receipt glyph on every card added noise, not meaning (audit 2026-12-05).
                 <li key={unit} className="flex items-center rounded-panel border border-hairline bg-paper p-4">
@@ -68,7 +68,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = 
 
       {index === 3 && (
         <>
-          <ul className="flex flex-col gap-3">
+          <ul className="cascade flex flex-col gap-3">
             {cluster.core_competitive_threats.map((threat) => (
               <li key={threat} className="flex items-center gap-3 rounded-panel bg-leak-soft p-4">
                 <IconTile tint={COLOR.paper} color={COLOR.leak.ink} size="sm">
@@ -80,7 +80,7 @@ export function MarketLessonCard({ curriculum, cluster, index, eyebrow, proof = 
           </ul>
           <div className="flex flex-col gap-3">
             <p className="t-label">Your edge: the skills that win here</p>
-            <ul className="flex flex-col gap-2">
+            <ul className="cascade flex flex-col gap-2">
               {cluster.priority_skills.map((id) => {
                 const skill = curriculum.skills.find((candidate) => candidate.id === id);
                 const familyId = familyOf(curriculum, id);
@@ -112,7 +112,7 @@ function ValueChain({ curriculum, cluster, body }: { curriculum: Curriculum; clu
         <figcaption className="t-label flex justify-between">
           <span>Closer to the customer</span>
         </figcaption>
-        <ol className="flex flex-col gap-1.5">
+        <ol className="cascade flex flex-col gap-1.5">
           {layers.map((layer) => {
             const here = layer.id === cluster.id;
             const style = LAYER_STYLE[layer.stack_order] ?? LAYER_STYLE[1]!;

@@ -131,10 +131,10 @@ export function RecapPage() {
       }
     >
       <div className="room-grid flex-1 items-start py-6">
-        <div className="min-w-0 overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
+        <div className="cascade min-w-0 overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
           {/* Band A: Headline + Unified 3-Column Metric Strip */}
           <div className="p-6 lg:p-8">
-            <div className="flex animate-rise items-center gap-3">
+            <div className="flex items-center gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-tile" style={{ background: tint, color }} aria-hidden="true">
                 <Flag className="h-5 w-5" strokeWidth={2} />
               </span>
@@ -238,7 +238,7 @@ export function RecapPage() {
           </div>
         </div>
 
-        <aside aria-label="Pillar deal memo" className="flex flex-col gap-4">
+        <aside aria-label="Pillar deal memo" className="cascade flex flex-col gap-4">
           {quotes.length > 0 && (
             <section className="print-memo flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Deal memo">
               <div className="flex items-center justify-between gap-3">
@@ -248,7 +248,7 @@ export function RecapPage() {
               <p className="hidden t-small print:block">
                 {curriculum.clusters[trajectory.clusterId].display_name} · {curriculum.verticals[trajectory.verticalId].display_name} · Pillar 0{tier} · Deal Master
               </p>
-              <ul className="flex flex-col gap-3">
+              <ul className="cascade flex flex-col gap-3">
                 {visibleQuotes.map((turn) => (
                   <li key={`${turn.id}-${turn.content}`} className="flex flex-col gap-0.5 border-l-2 pl-3" style={{ borderColor: BRAND.profit }}>
                     <span className="t-small text-charcoal">“{turn.content}”</span>

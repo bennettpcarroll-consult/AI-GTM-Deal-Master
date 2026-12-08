@@ -71,7 +71,7 @@ export default function SignalsPage() {
           <p className="t-small">
             {shown.length} {shown.length === 1 ? 'signal' : 'signals'}
           </p>
-          <ul className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+          <ul className="cascade grid grid-cols-1 gap-3 xl:grid-cols-2">
             {shown.map((signal) => (
               <li key={signal.id}>
                 <FieldSignalCard signal={signal} />
