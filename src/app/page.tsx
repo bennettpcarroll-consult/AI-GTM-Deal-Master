@@ -18,7 +18,7 @@ import {
 } from '@/components/home/hero-script';
 import { loadCompetition, seatsFor } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { CLUSTER_IDS, TIERS } from '@/lib/curriculum/schema';
+import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '@/lib/curriculum/schema';
 import { castLookup } from '@/lib/role-archetypes';
 import { COLOR } from '@/lib/tokens';
 import { PLATE_LABELS } from '@/lib/trophy';
@@ -76,37 +76,55 @@ export default function FrontDoor() {
           <Link href="/" aria-label="Deal Master home">
             <BrandMark />
           </Link>
-          <ResumeLink />
+          <nav className="flex items-center gap-6" aria-label="Home">
+            <a href="#ladder" className="hidden t-small text-slate hover:text-ink md:inline">How it works</a>
+            <a href="#rooms" className="hidden t-small text-slate hover:text-ink md:inline">AI stack</a>
+            <ResumeLink />
+          </nav>
         </div>
       </header>
 
       <main>
-        <section className="mx-auto grid w-full max-w-page grid-cols-1 gap-4 px-4 pb-12 pt-4 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-8 lg:py-12">
-          <div className="flex min-w-0 flex-col gap-3 lg:col-span-5 lg:gap-6 lg:pt-24">
+        <section className="mx-auto grid w-full max-w-page grid-cols-1 gap-4 px-4 pb-12 pt-4 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8 lg:px-8 lg:py-12">
+          <div className="flex min-w-0 flex-col gap-3 lg:col-span-5 lg:row-start-1 lg:gap-6 lg:self-end">
             <h1 className="t-display text-ink">Be the seller who knows how AI gets bought.</h1>
-            <p className="t-lede max-w-stage">Pick your line. The buyer answers. You’re graded on what they actually say back.</p>
+            <p className="t-lede max-w-stage">Face CIO, CISO and CRO buying committees. You’re graded on what they actually say back.</p>
           </div>
-          <div className="min-w-0 lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center">
             <HeroSandbox {...room} />
+          </div>
+          <div className="flex min-w-0 flex-col gap-6 pt-2 lg:col-span-5 lg:row-start-2 lg:self-start lg:pt-0">
+            <Link href="/start" className="btn-lit lg:w-auto lg:self-start lg:px-8">
+              Start a live deal →
+            </Link>
+            <dl className="grid grid-cols-3 gap-4 border-t border-hairline pt-4">
+              {PROOF.map((item) => (
+                <div key={item.value} className="flex flex-col gap-1">
+                  <dt className="t-small font-medium text-ink">{item.value}</dt>
+                  <dd className="t-chip font-normal text-slate">{item.label}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        <section className="border-t border-hairline bg-paper">
+        <section id="ladder" className="scroll-mt-16 border-t border-hairline bg-paper">
           <div className="mx-auto w-full max-w-page px-4 py-12 lg:px-8 lg:py-16">
-            <h2 className="t-title text-ink">Four rungs. One deal record.</h2>
-            <p className="mt-2 t-lede">Your deal memo: every buyer quote you earned, by pillar.</p>
-            <ol className="cascade mt-8 grid gap-3 lg:grid-cols-4 lg:items-end">
+            <h2 className="t-title text-ink">Four gates to a {rubric(4).acv_band.replace(/ multi-year$/, '')} AI close.</h2>
+            <p className="mt-2 t-lede">Each rung stamps the buyer quotes you earned into your deal memo.</p>
+            <ol className="cascade mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
               {TIERS.map((tier, idx) => {
                 const r = rubric(tier);
                 return (
-                  <li
-                    key={tier}
-                    className={`flex flex-col justify-between gap-6 rounded-panel border border-hairline border-t-4 bg-coolPaper p-4 lg:p-6 ${RUNG[idx]}`}
-                  >
-                    <span className={`t-label ${PILLAR_INK[idx]}`}>{PLATE_LABELS[idx]}</span>
+                  <li key={tier} className={`flex flex-col gap-4 rounded-panel border border-hairline border-t-4 bg-coolPaper p-4 lg:p-6 ${RUNG[idx]}`}>
+                    <span className="flex items-center justify-between gap-2">
+                      <span className={`t-label ${PILLAR_INK[idx]}`}>{PLATE_LABELS[idx]}</span>
+                      <span className="shrink-0 rounded-full border border-hairline bg-paper px-2 t-chip text-ink">{r.acv_band}</span>
+                    </span>
                     <span className="flex flex-col gap-1">
                       <span className="t-heading text-ink">{r.role_title}</span>
-                      <span className="t-small text-slate">{r.pillar_theme} · {r.acv_band}</span>
+                      <span className="t-small font-medium text-charcoal">{r.transition_banner.title}</span>
+                      <span className="t-small text-slate">{r.transition_banner.body}</span>
                     </span>
                   </li>
                 );
@@ -115,26 +133,30 @@ export default function FrontDoor() {
           </div>
         </section>
 
-        <section className="border-t border-hairline">
+        <section id="rooms" className="scroll-mt-16 border-t border-hairline">
           <div className="mx-auto w-full max-w-page px-4 py-12 lg:px-8 lg:py-16">
             <h2 className="t-title text-ink">Which room is yours?</h2>
-            <p className="mt-2 t-lede">Five layers of the AI stack. Six industries. Free, no login.</p>
+            <p className="mt-2 t-lede">Pick your layer of the AI stack. Every layer has its own deal in {VERTICAL_COUNT} industries.</p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {CLUSTER_IDS.map((id) => {
                 const layer = curriculum.clusters[id];
                 const sellers = seatsFor(competition, id).slice(0, 3).map((seat) => seat.name);
                 return (
                   <li key={id}>
-                    <Link
-                      href={`/start?cluster=${id}`}
-                      className="choice h-full lg:flex-col lg:items-start lg:p-6"
-                    >
-                      <IconTile tint={COLOR.deep} color={COLOR.ink}>
-                        <Glyph name={layer.glyph} className="h-6 w-6" />
-                      </IconTile>
-                      <span className="flex min-w-0 flex-col gap-1">
+                    <Link href={`/start?cluster=${id}`} className="choice group h-full flex-col items-stretch gap-4 p-4 lg:p-6">
+                      <span className="flex items-start justify-between gap-2">
+                        <IconTile tint={COLOR.deep} color={COLOR.ink}>
+                          <Glyph name={layer.glyph} className="h-6 w-6" />
+                        </IconTile>
+                        <span className="rounded-full bg-deep px-2 t-chip text-slate">{VERTICAL_COUNT} industries</span>
+                      </span>
+                      <span className="flex flex-1 flex-col gap-1">
                         <span className="t-item text-ink">{layer.display_name}</span>
-                        <span className="t-small text-slate">{sellers.join(' · ')}</span>
+                        <span className="t-small text-slate">Up against: {lowerFirst(layer.core_competitive_threats[0]!)}</span>
+                      </span>
+                      <span className="flex items-center justify-between gap-2 border-t border-hairline pt-3">
+                        <span className="t-chip font-normal text-slate">{sellers.join(' · ')}</span>
+                        <span aria-hidden="true" className="t-small text-ink">→</span>
                       </span>
                     </Link>
                   </li>
@@ -155,6 +177,16 @@ export default function FrontDoor() {
   );
 }
 
-/** Pillar colours are identity only: each rung's top edge and plate label. The rungs climb on desktop. */
-const RUNG = ['border-t-value lg:min-h-40', 'border-t-work lg:min-h-48', 'border-t-people lg:min-h-56', 'border-t-scale lg:min-h-64'];
+const VERTICAL_COUNT = VERTICAL_IDS.length;
+const PATH_COUNT = CLUSTER_IDS.length * VERTICAL_IDS.length;
+/** The proof strip under the hero CTA: what it costs, how much there is, how it grades. All counted, never claimed. */
+const PROOF = [
+  { value: 'Free', label: 'No login' },
+  { value: `${PATH_COUNT} deal rooms`, label: `${CLUSTER_IDS.length} layers × ${VERTICAL_COUNT} industries` },
+  { value: 'MEDDPICC', label: 'Graded on buyer evidence' }
+];
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
+/** Pillar colours are identity only: each rung's top edge and plate label. */
+const RUNG = ['border-t-value', 'border-t-work', 'border-t-people', 'border-t-scale'];
 const PILLAR_INK = ['text-value-ink', 'text-work-ink', 'text-people-ink', 'text-scale-ink'];

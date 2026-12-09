@@ -36,3 +36,23 @@ Benney: "the front door into the platform... a pretty basic and uninspiring intr
 ## Rejected
 
 - Onboarding prompts "Whose badge are you wearing?" / "Walk in →": cute, less clear than the current questions.
+
+## Round 2: homepage redesign spec (2026-12-10)
+
+Benney sent a build spec (P0 to P2) after PR 216. Checked against the live page and the gates.
+
+Adopted
+- Hero action and proof strip: "Start a live deal →" (`.btn-lit`, the one gradient) under the headline on desktop and under the room on phones, so the moves stay above the 390 fold; strip "Free / No login", "30 deal rooms / 5 layers × 6 industries", "MEDDPICC / Graded on buyer evidence" (all counted from the curriculum). The in-room button after a strong move went, so the view keeps one gradient.
+- Subhead names the committee: "Face CIO, CISO and CRO buying committees. You're graded on what they actually say back."
+- Meera's posture showed as transparent text: every seat now reads its posture word, "Open" in slate.
+- Veto pill in leak tokens with the existing `live-dot` (reduced-motion safe); the CISO's line carries a leak left rule.
+- Key hint moved above the moves ("Press 1 2 3", desktop), the footer duplicate removed.
+- Ladder: equal-height cards, ACV pill, and each pillar's own lesson (`transition_banner` title and body); headline "Four gates to a $1M+ AI close." (from the rubric's ACV band).
+- Layer cards: "6 industries", the layer's main threat ("Up against: …" from `core_competitive_threats`), companies and an arrow. Header anchors "How it works" and "AI stack"; header link reads "Start a deal" / "Resume my deal →".
+
+Rejected
+- Framer Motion, springs, `layoutId`, scroll stagger: no animation libraries (PR 209); the CSS choreography covers it.
+- Raw hex, a 1280 page width, a darker `coolPaper`, new shadows: tokens.ts is the single source; a system-wide token change is not a homepage change.
+- Solid ink CTAs: `.btn-lit` / `.btn-quiet` only (ux-audit gate; Benney rejected black CTAs).
+- Invented memo quotes ("If latency stays under 400ms…") presented as earned proof: memo proof must be verbatim buyer lines, so the cards use the curriculum's own pillar lessons.
+- Red tint on the active speaker (ink marks selection), italic dialogue, amber ledger dot (no token), hover slide and trailing arrows on moves (transition-all ratchet), "Try the CISO veto" (the room is beside it), footer CTA band (the layer tiles are the close), eyebrow pill (the proof strip says it), "3-minute" claim (unmeasured), header pillar badge (needs the store on the front door).

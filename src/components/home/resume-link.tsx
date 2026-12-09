@@ -14,7 +14,7 @@ export function ResumeLink() {
   useEffect(() => setSaved(hasSavedPath()), []);
   return (
     <Link href={saved ? '/path' : '/start'} className="btn-quiet btn-small">
-      {saved ? 'Resume my deal →' : 'Build my deal'}
+      {saved ? 'Resume my deal →' : 'Start a deal'}
     </Link>
   );
 }
