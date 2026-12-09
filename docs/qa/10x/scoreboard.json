@@ -1,0 +1,4 @@
+{
+  "note": "One entry per 10x run, written by pnpm qa:intake --score. adoptRate = adopted, adapted or queued rows over all rows (void included). Targets: adoptRate 60 or more, voidRate 10 or less. A reviewer under target gets a narrower brief next run.",
+  "runs": []
+}

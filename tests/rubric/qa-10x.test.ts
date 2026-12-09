@@ -1,0 +1,118 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { checkReport, findingSchema, renderLedger, reportSchema, scoreLedger, tripwires, type Report } from '../../src/lib/qa-10x';
+import { appRoutes, BRIEFS, EXAMPLE, loadGuardrails, renderBlocks } from '../../scripts/qa-10x-briefs';
+
+/**
+ * 10x audit loop (docs/qa-method.md, section 6). The briefs, the guardrails and the intake share one source, so an
+ * outside run returns rows Claude can verify, and the patterns rejected last time are caught on intake, not in review.
+ */
+const ROOT = process.cwd();
+const guardrails = loadGuardrails(ROOT);
+const routes = appRoutes(ROOT).filter((r) => !r.forwards).map((r) => r.route);
+const pack = new Set(['390-room-1-drill-1-after-move.png', '1440-path.png']);
+const base = EXAMPLE.findings[0] as Record<string, unknown>;
+const row = (patch: Record<string, unknown>) => ({ ...base, ...patch });
+const run = (findings: unknown[], reviewer: 'A' | 'B' = 'B'): ReturnType<typeof checkReport> =>
+  checkReport({ ...EXAMPLE, reviewer, findings } as Report, { routes, pack, guardrails });
+
+describe('10x briefs', () => {
+  it('every generated block is up to date (run pnpm qa:briefs)', () => {
+    for (const file of BRIEFS) {
+      const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+      expect(renderBlocks(text, ROOT), file).toBe(text);
+    }
+  });
+
+  it('both briefs carry the whole framework and every guardrail', () => {
+    for (const file of BRIEFS.slice(1)) {
+      const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+      for (const g of guardrails) expect(text, `${file} ${g.id}`).toContain(`| ${g.id} |`);
+      expect(text).toContain('Challenge lane');
+      expect(text).toContain('"id": "R6-A-001"');
+    }
+  });
+
+  it('guardrails are numbered in order, sourced, and their tripwires compile', () => {
+    guardrails.forEach((g, i) => {
+      expect(g.id).toBe(`G${String(i + 1).padStart(2, '0')}`);
+      expect(g.decided.length).toBeGreaterThan(20);
+      expect(g.source).toBeTruthy();
+      expect(g.tripwires.length).toBeGreaterThan(0);
+      for (const t of g.tripwires) expect(() => new RegExp(t, 'i')).not.toThrow();
+    });
+  });
+
+  it('the schema example passes intake clean', () => {
+    const report = reportSchema.parse(EXAMPLE);
+    for (const finding of report.findings) expect(findingSchema.safeParse(finding).success).toBe(true);
+    const { rows, invalid } = run(report.findings, 'A');
+    expect(invalid).toEqual([]);
+    expect(rows.map((r) => [r.void, r.trips])).toEqual([[undefined, []]]);
+  });
+});
+
+describe('10x intake catches what was rejected before', () => {
+  it('voids rows that cite code the reviewer cannot see', () => {
+    const { rows } = run([row({ id: 'R6-B-001', proposed: 'Wrap the hero in src/components/hero-room.tsx with a new stage.' })]);
+    expect(rows[0].void).toMatch(/names code/);
+  });
+
+  it('voids rows on pages that do not exist', () => {
+    const { rows } = run([row({ id: 'R6-B-002', surface: '/arena' })]);
+    expect(rows[0].void).toMatch(/no such route/);
+  });
+
+  it('voids rows with no checkable evidence', () => {
+    const { rows } = run([row({ id: 'R6-B-003', evidence: [{ type: 'screenshot', ref: 'my notes' }] })]);
+    expect(rows[0].void).toMatch(/evidence/);
+  });
+
+  it('flags re-proposed decisions by guardrail', () => {
+    const cases: [string, string][] = [
+      ['Use framer-motion springs for the option entry.', 'G01'],
+      ['Swap the gradient for a solid black CTA.', 'G02'],
+      ['Add a countdown timer to each beat.', 'G07'],
+      ['Add a tooltip explaining each signal.', 'G06'],
+      ['Let the learner type a free-text reply.', 'G08']
+    ];
+    for (const [proposed, id] of cases) expect(tripwires(proposed, guardrails), proposed).toContain(id);
+  });
+
+  it('a challenge needs its guardrail id and its case, and then is not flagged', () => {
+    const bare = run([row({ id: 'R6-A-004', kind: 'challenge', proposed: 'Add a countdown timer to each beat.' })], 'A');
+    expect(bare.rows[0].void).toMatch(/challenge/);
+    const argued = run([row({ id: 'R6-A-005', kind: 'challenge', guardrail: 'challenge:G07', challenge_case: 'Measured: 40% skip reading; Duolingo timed practice; trial on one path.', proposed: 'Add a countdown timer to each beat.' })], 'A');
+    expect(argued.rows[0].void).toBeUndefined();
+    expect(argued.rows[0].trips).not.toContain('G07');
+  });
+
+  it('rejects malformed rows at the schema, with a reason', () => {
+    const { invalid } = run([{ id: 'R6-B-009', surface: '/path' }]);
+    expect(invalid[0].reason).toMatch(/persona|dimension/);
+  });
+});
+
+describe('10x ledger and scoreboard', () => {
+  it('clusters the same finding from both reviewers and scores the filled ledger', () => {
+    const a = run([row({ id: 'R6-A-001' })], 'A');
+    const b = run([row({ id: 'R6-B-001' }), row({ id: 'R6-B-002', surface: '/arena' }), row({ id: 'R6-B-003', dimension: 'D3', title: 'Path header repeats the seat name', proposed: 'Drop the seat suffix from the header; the switcher names it.' })]);
+    const reports = [{ ...EXAMPLE, reviewer: 'A' as const }, { ...EXAMPLE, reviewer: 'B' as const, findings: [{}, {}, {}] }];
+    const ledger = renderLedger({ round: 6, date: '2026-12-10', reports, rows: [...a.rows, ...b.rows], invalid: [], guardrails });
+    expect(ledger).toMatch(/\| C01 \| R6-A-001 R6-B-001 \|.*\| both \|/);
+    const filled = ledger
+      .replace(/(\| C01 \|.*\| both \|) +\| +\|/, '$1 adopt | PR 999 |')
+      .replace(/(\| C02 \|.*\|) +\| +\| +\|$/m, '$1  | reject: G13 |  |');
+    const score = scoreLedger(filled, 6, '2026-12-10');
+    expect(score.reviewers.A).toMatchObject({ rows: 1, adopted: 1, adoptRate: 100 });
+    expect(score.reviewers.B).toMatchObject({ rows: 3, adopted: 1, rejected: 1, guardrailRejects: 1, void: 1, adoptRate: 33, voidRate: 33 });
+  });
+
+  it('the scoreboard holds one valid entry per run', () => {
+    const board = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'qa', '10x', 'scoreboard.json'), 'utf8')) as { runs: { round: number; reviewers: Record<string, { adoptRate: number }> }[] };
+    const rounds = board.runs.map((r) => r.round);
+    expect(new Set(rounds).size).toBe(rounds.length);
+    for (const runEntry of board.runs) for (const s of Object.values(runEntry.reviewers)) expect(s.adoptRate).toBeGreaterThanOrEqual(0);
+  });
+});

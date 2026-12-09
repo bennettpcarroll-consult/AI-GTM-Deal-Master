@@ -1,0 +1,12 @@
+{
+  "note": "Gzip JS each route ships on first load, in KB, from node scripts/perf-probe.cjs on the static export. Ratchet: lower a number in the PR that makes the route lighter; raise one only with the reason in the PR. Baseline 2026-12-09: one 621 KB chunk (curriculum data) ships on every app route.",
+  "jsGzipKb": {
+    "/": 870,
+    "/connect/": 175,
+    "/start/": 850,
+    "/path/": 880,
+    "/brief/": 870,
+    "/skills/": 865,
+    "/room/1/drill-1/": 865
+  }
+}
