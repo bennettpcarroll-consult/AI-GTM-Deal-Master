@@ -205,10 +205,12 @@ describe('design system: colour', () => {
     const heavyWeights = offenders((token) => /^font-(semibold|bold|extrabold|black)$/.test(token));
     expect(heavyWeights).toEqual([]);
 
-    // 2. No Fantasy Raster Trophies on Skills
+    // 2. No fantasy raster trophies on Skills: its art comes only from the editorial ink-and-wash set in
+    //    src/lib/awards.ts (2026-12-09, tests/rubric/awards.test.ts), never a hard-coded path or the old badges.
     const skillsText = components.find(({ path }) => path === 'src/app/skills/page.tsx')!.text;
     expect(skillsText).not.toMatch(/\/awards\/|\.webp/);
     expect(skillsText).not.toContain('resolveVerticalAwardAsset');
+    expect(skillsText).toContain("from '@/lib/awards'");
 
     // 3. Silent Skills Rows & No Drawer
     expect(skillsText).not.toContain('role="dialog"');
