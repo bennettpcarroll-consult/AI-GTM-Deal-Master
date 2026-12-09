@@ -27,7 +27,6 @@ export default function BriefPitchPage() {
   if (!state) return <Loading />;
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
   const brief = trajectory ? briefFor(curriculum, trajectory) : null;
-  const industry = trajectory ? curriculum.verticals[trajectory.verticalId]?.short_name : undefined;
   const facts = brief ? [...brief.facts].sort(newestFact) : [];
 
   return (
@@ -35,7 +34,6 @@ export default function BriefPitchPage() {
       <WorkspacePage>
         <PageShellHeader
           title="Brief"
-          context={brief && industry ? `${brief.seat.name} × ${industry}` : industry}
           actions={
             brief?.complete ? (
               <span className="flex items-center gap-2 t-small font-medium text-profit-ink">

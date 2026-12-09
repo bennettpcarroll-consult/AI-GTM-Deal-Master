@@ -62,7 +62,7 @@ export default function BriefAccountPage() {
   return (
     <AppShell state={state} trajectory={trajectory}>
       <WorkspacePage>
-        <PageShellHeader title="Brief" context={`${brief.company?.seat.name ?? brief.account.layer} × ${brief.account.industry}`} />
+        <PageShellHeader title="Brief" />
         <BriefTabs active="account" />
         {!brief.company && <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />}
 
