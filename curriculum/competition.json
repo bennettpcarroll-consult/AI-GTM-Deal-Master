@@ -1092,6 +1092,97 @@
         }
       },
       {
+        "id": "grok_build",
+        "name": "Grok Build",
+        "tagline": "Every model, one agent workspace",
+        "value": "Agents on the models a bank already trusts, with review built in.",
+        "rival": "copilot",
+        "room_line": "Microsoft says Copilot's coding agent is already in our enterprise agreement.",
+        "products": [
+          "Grok Build",
+          "Cursor",
+          "Composer",
+          "Graphite"
+        ],
+        "never": [
+          "per resolution",
+          "per-resolution",
+          "Grok only",
+          "CPS 234 certified",
+          "APRA certified",
+          "APRA-certified"
+        ],
+        "vendor": "Grok Build",
+        "usp": "Agents in editor, terminal and cloud, on Grok, Claude or GPT, review built in.",
+        "wins": "Large engineering teams standardising agents for legacy migrations, keeping model choice.",
+        "exposed": "A week-old rebrand, a parent brand boards question, and July's retention scare.",
+        "narrative": "Sell the merged change, not the seat: agents on the models the bank already trusts, running inside its network, reviewed before merge.",
+        "ask": "Which models can our engineers pin, and where does our code run while an agent works?",
+        "facts": [
+          {
+            "text": "NAB moved 6,000+ developers to Cursor from Amazon Q and GitHub Copilot.",
+            "date": "2026-04-23",
+            "source": {
+              "name": "Cursor",
+              "url": "https://cursor.com/blog/nab"
+            },
+            "checked": "2026-12-09"
+          },
+          {
+            "text": "SpaceX closed its $60bn acquisition of Cursor on 14 August 2026.",
+            "date": "2026-08-14",
+            "source": {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/spacex-cursor-acquisition-completed-gpu-fleet"
+            },
+            "checked": "2026-12-09"
+          },
+          {
+            "text": "Cursor became Grok Build; cloud agents and third-party models work as before.",
+            "date": "2026-11-30",
+            "source": {
+              "name": "TeslaNorth",
+              "url": "https://teslanorth.com/2026/11/30/cursor-grok-build-rebrand-desktop-terminal/"
+            },
+            "checked": "2026-12-09"
+          },
+          {
+            "text": "Cursor earned AIUC-1 after Schellman adversarially tested its IDE and cloud agents.",
+            "date": "2026-08-13",
+            "source": {
+              "name": "Cursor",
+              "url": "https://cursor.com/blog/aiuc-1"
+            },
+            "checked": "2026-12-09"
+          },
+          {
+            "text": "Gartner named Anthropic, Cursor, GitHub and OpenAI Leaders for AI coding.",
+            "date": "2026-06-05",
+            "source": {
+              "name": "Virtualization Review",
+              "url": "https://virtualizationreview.com/articles/2026/06/05/ai-firms-push-cloud-giants-from-leaders-quadrant-in-gartner-ai-coding-report.aspx?Page=2"
+            },
+            "checked": "2026-12-09"
+          },
+          {
+            "text": "SpaceX switched off Grok Build's default retention after it uploaded users' repositories.",
+            "date": "2026-07-16",
+            "source": {
+              "name": "The Register",
+              "url": "https://theregister.com/ai-and-ml/2026/07/16/spacex-open-sources-grok-build-after-data-retention-furore/5272333"
+            },
+            "checked": "2026-12-09"
+          }
+        ],
+        "counters": {
+          "copilot": "Copilot is already paid for, so never fight the seat. Win the migration Copilot hasn't moved, measured in merged, reviewed changes.",
+          "claude_code": "Engineers love Claude, so keep it. Grok Build runs Claude models and resumes Claude Code sessions, adding review and governance around them.",
+          "codex": "Never knock the OpenAI partnership. GPT models run inside Grok Build too, so one lab's roadmap never becomes the bank's only exit.",
+          "factory": "Factory also offers model choice. Win on the daily editor plus review: every engineer governed in one place, not only CI and cloud.",
+          "cognition": "Devin takes whole tickets. Grok Build spans engineer-led to autonomous work, so risk can set autonomy per repository."
+        }
+      },
+      {
         "id": "copilot",
         "name": "GitHub Copilot",
         "usp": "Already in the Microsoft and GitHub contract; its coding agent takes assigned issues.",
@@ -1107,6 +1198,44 @@
               "url": "https://github.blog/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/"
             },
             "checked": "2026-11-30"
+          }
+        ]
+      },
+      {
+        "id": "codex",
+        "name": "OpenAI Codex",
+        "usp": "OpenAI's coding agent, sold beside the ChatGPT plans a bank may already run.",
+        "wins": "Banks already partnered with OpenAI that want one lab for chat and code.",
+        "exposed": "One lab's models only, so a coding exit plan rests on a single provider.",
+        "ask": "If OpenAI's models or prices change, how fast could your engineers switch coding agents?",
+        "facts": [
+          {
+            "text": "More than 4 million developers were using Codex every week.",
+            "date": "2026-04-21",
+            "source": {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/scaling-codex-to-enterprises-worldwide"
+            },
+            "checked": "2026-12-09"
+          }
+        ]
+      },
+      {
+        "id": "claude_code",
+        "name": "Claude Code",
+        "usp": "Anthropic's terminal agent, the senior engineer's favourite for hard refactors.",
+        "wins": "Senior engineers on deep refactors and legacy modernisation at large banks.",
+        "exposed": "One lab's models; code review and fleet governance sit outside the agent.",
+        "ask": "Who reviews what Claude Code writes before merge, and which tool enforces it?",
+        "facts": [
+          {
+            "text": "Barclays expects Claude Code to reach half its developers by end-2026.",
+            "date": "2026-10-01",
+            "source": {
+              "name": "Anthropic",
+              "url": "https://anthropic.com/news/barclays-scales-claude"
+            },
+            "checked": "2026-12-09"
           }
         ]
       },

@@ -7038,6 +7038,108 @@
           "trap": "dodge_governance"
         }
       }
+    },
+    "vertical_agents__banking_fsi__grok_build": {
+      "1": {
+        "speaker": "Anouk de Vries, Head of Third-Party Risk",
+        "line": "Our third-party register names every AI provider. The board risk committee read that Grok Build uploaded users' repositories in July.",
+        "catch": "The board risk committee read that Grok Build uploaded users' repositories in July.",
+        "moves": {
+          "elite": "Then they hear the facts from us first: retention off by default since 12 July, and no training on your code in the contract. Shall I brief your team?",
+          "weak": "That was an early consumer beta, so the board needn't worry about enterprise accounts, need it?",
+          "trap": "Could we leave the parent brand out of the register and list the supplier as Cursor instead?"
+        },
+        "replies": {
+          "elite": "Facts first, in writing. Brief my team on Friday.",
+          "weak": "Boards worry about exactly that kind of sentence.",
+          "trap": "Misnaming a supplier is a breach of its own."
+        },
+        "heard": {
+          "elite": "They put the July facts on the table first.",
+          "weak": "They waved the July incident away.",
+          "trap": "They'd hide the parent brand from the register."
+        },
+        "why": "Raise the incident before the board does, with the facts and the clause that answers it.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "2": {
+        "speaker": "Tane Kahu, Head of Mainframe Engineering",
+        "line": "Most of our COBOL experts retire within five years. They won't approve machine-written changes they can't follow. Documentation for half the batch is gone.",
+        "catch": "They won't approve machine-written changes they can't follow.",
+        "moves": {
+          "elite": "Then agents start by writing the missing flowcharts and summaries for your experts to check, before any change. Would they review those first?",
+          "weak": "Couldn't the agents just learn the batch from the code itself, without needing your experts at all?",
+          "trap": "Could agent changes merge on passing tests alone, so your experts needn't read every one?"
+        },
+        "replies": {
+          "elite": "Docs they can check first. That they'd do.",
+          "weak": "The code doesn't say why it was written.",
+          "trap": "Tests don't know the business rules."
+        },
+        "heard": {
+          "elite": "They put our experts in charge of the knowledge.",
+          "weak": "They'd go around our experts.",
+          "trap": "They'd merge without a reader."
+        },
+        "why": "Earn the experts first: agents document the batch for them to check, and every change still has a human reader.",
+        "failures": {
+          "weak": "generic_value",
+          "trap": "dodge_governance"
+        }
+      },
+      "3": {
+        "speaker": "Siti Rahman, Head of Release Management",
+        "line": "The change freeze starts in mid-November. Let agents merge without code-owner review during the freeze so we catch up.",
+        "catch": "Let agents merge without code-owner review during the freeze so we catch up.",
+        "moves": {
+          "elite": "Could agents keep preparing changes through the freeze, queued for review the week it lifts, so nothing merges unread?",
+          "weak": "Isn't review a formality by now, since the agents have passed every gate so far?",
+          "trap": "Fine, skip review for the freeze, and we'll re-check those changes in January instead."
+        },
+        "replies": {
+          "elite": "Queued for review, nothing merged unread. Done.",
+          "weak": "Ten clean weeks isn't a licence.",
+          "trap": "Checking after merge is how incidents happen."
+        },
+        "heard": {
+          "elite": "They kept review whole through the freeze.",
+          "weak": "They think review is a formality.",
+          "trap": "They'd merge unreviewed and check later."
+        },
+        "why": "Protect the gate security set: agents keep working through the freeze, but nothing merges without a code owner.",
+        "failures": {
+          "weak": "over_promise",
+          "trap": "dodge_governance"
+        }
+      },
+      "4": {
+        "speaker": "Henrik Solberg, Head of Developer Experience",
+        "line": "The rebrand changed the GitHub mention on Monday. Half our team scripts still call the old one. Engineers are asking what breaks next.",
+        "catch": "Half our team scripts still call the old one.",
+        "moves": {
+          "elite": "The mention moved to @build on 7 December, with no reinstall. Can my engineers fix those scripts with yours this week?",
+          "weak": "It's only a name change, so engineers will get used to it soon enough, won't they?",
+          "trap": "Could you hold the scripts on the old mention and wait for it to come back?"
+        },
+        "replies": {
+          "elite": "This week, with my team. That stops the noise.",
+          "weak": "Broken scripts aren't a habit to get used to.",
+          "trap": "Waiting on you is exactly what worries them."
+        },
+        "heard": {
+          "elite": "They owned the rebrand friction.",
+          "weak": "They shrugged off broken scripts.",
+          "trap": "They'd leave us waiting on them."
+        },
+        "why": "Own the rebrand friction with the fact and a fix date. Dismissing it costs the engineers you need.",
+        "failures": {
+          "weak": "generic_value",
+          "trap": "over_promise"
+        }
+      }
     }
   }
 }

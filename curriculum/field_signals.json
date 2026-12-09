@@ -7218,6 +7218,63 @@
         "url": "https://www.telecomtv.com/content/ai/a1-group-and-wonderful-partner-to-bring-enterprise-ai-into-business-operations-56448"
       },
       "checked": "2026-12-07"
+    },
+    {
+      "id": "nab-grok-build",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "skills": [
+        "account_research",
+        "competition"
+      ],
+      "customer": "NAB",
+      "vendor": "Grok Build",
+      "headline": "NAB standardises 6,000+ developers on Cursor, now Grok Build",
+      "date": "2026-04-23",
+      "source": {
+        "name": "Cursor",
+        "url": "https://cursor.com/blog/nab"
+      },
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "money-forward-grok-build",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "skills": [
+        "paper_process",
+        "bounded_pov"
+      ],
+      "customer": "Money Forward",
+      "vendor": "Grok Build",
+      "headline": "Money Forward runs Cursor cloud agents on its own infrastructure",
+      "date": "2026-03-25",
+      "source": {
+        "name": "Cursor",
+        "url": "https://cursor.com/blog/self-hosted-cloud-agents"
+      },
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "brex-grok-build",
+      "kind": "win",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "skills": [
+        "usage_forecast",
+        "adoption_plan"
+      ],
+      "customer": "Brex",
+      "vendor": "Grok Build",
+      "headline": "Brex gives self-hosted Cursor agents its own test infrastructure",
+      "date": "2026-03-25",
+      "source": {
+        "name": "Cursor",
+        "url": "https://cursor.com/blog/self-hosted-cloud-agents"
+      },
+      "checked": "2026-12-09"
     }
   ]
 }
