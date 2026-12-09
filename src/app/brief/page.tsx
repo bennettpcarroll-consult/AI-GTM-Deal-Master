@@ -2,13 +2,13 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ChevronRight, ExternalLink } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { BriefTabs } from '@/components/brief/brief-tabs';
 import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { SeatStrip } from '@/components/seat-strip';
-import { Loading } from '@/components/ui';
+import { Loading, VendorBadge } from '@/components/ui';
 import { dealBrief, type DealBrief } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { signalMonth } from '@/lib/field-signals';
@@ -48,9 +48,16 @@ export default function BriefAccountPage() {
   const brief = dealBrief(curriculum, trajectory);
   const faces = briefFaces(curriculum, trajectory, brief);
   const veto = brief.people.find((person) => person.veto);
-  // Say it once: a veto holder with a stated reason gets its own row, so the meeting list skips them.
-  const first = brief.people.filter((person) => person.pillar === 1 && !(person.veto && brief.veto.reason));
+  const rival = brief.company?.rival;
+  const first = brief.people.filter((person) => person.pillar === 1);
   const later = brief.people.filter((person) => person.pillar > 1);
+  // The four things a seller needs before the call lead the page: the thesis, the size, who can stop it, who else is in it.
+  const glance: GlanceCell[] = ([
+    brief.account.value && { label: 'Deal value', value: brief.account.value.amount, sub: brief.account.value.basis },
+    // One cast: a committee seated by role is named by its face, exactly as the meeting list and the room name them.
+    veto && { label: 'Who can stop it', value: veto.name === veto.role ? (faces[veto.name]?.firstName ?? veto.role) : veto.name, sub: veto.role },
+    rival && { label: 'Main rival', value: rival.name, sub: 'Battlecard', href: '/brief/rivals', badge: rival.id }
+  ] as (GlanceCell | null | undefined | false | '')[]).filter((cell): cell is GlanceCell => Boolean(cell));
 
   return (
     <AppShell state={state} trajectory={trajectory}>
@@ -60,7 +67,7 @@ export default function BriefAccountPage() {
         {!brief.company && <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />}
 
         <section aria-label="Account" className="overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
-          <div className="flex flex-col gap-3 border-b border-hairline p-6">
+          <div className="flex flex-col gap-3 p-6">
             <p className="t-label text-slate">Account · {brief.account.layer}</p>
             <h2 className="t-title">{brief.account.name}</h2>
             <p className="t-body text-charcoal">{brief.account.situation}</p>
@@ -74,47 +81,45 @@ export default function BriefAccountPage() {
                 ))}
               </ul>
             )}
-            {brief.account.value && (
-              <p className="t-small text-slate" title={brief.account.value.basis}>
-                <span className="font-medium text-ink">{brief.account.value.amount}</span> · deal value
-              </p>
-            )}
-            {brief.account.disclosure && <p className="t-chip italic text-slate">{brief.account.disclosure}</p>}
           </div>
-
-          {veto && brief.veto.reason && (
-            <div className="flex flex-col gap-3 border-b border-hairline p-6">
-              <p className="t-label text-slate">Who can stop it</p>
-              <ul>
-                <PersonRow person={veto} face={faces[veto.name]} />
-              </ul>
-              <p className="t-body text-charcoal">{brief.veto.reason}</p>
-            </div>
-          )}
-
-          <div className="flex flex-col gap-3 p-6">
-            <p className="t-label text-slate">In the first meeting</p>
-            <ul className="cascade grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {first.map((person) => (
-                <PersonRow key={person.name} person={person} face={faces[person.name]} detail />
+          {glance.length > 0 && (
+            <dl className="grid grid-cols-1 divide-y divide-hairline border-t border-hairline sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0">
+              {glance.map((cell) => (
+                <Glance key={cell.label} cell={cell} />
               ))}
-            </ul>
-            {later.length > 0 && (
-              <details className="group mt-2">
-                <summary className="cursor-pointer list-none t-small font-medium text-ink hover:underline [&::-webkit-details-marker]:hidden">
-                  Later in the deal ({later.length})
-                </summary>
-                <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {later.map((person) => (
-                    <PersonRow key={person.name} person={person} face={faces[person.name]} />
-                  ))}
-                </ul>
-              </details>
-            )}
-          </div>
+            </dl>
+          )}
+          {veto && brief.veto.reason && (
+            <p className="border-t border-hairline px-6 py-4 t-small text-charcoal">
+              <span className="font-medium text-ink">Why they can stop it: </span>
+              {brief.veto.reason}
+            </p>
+          )}
+          {brief.account.disclosure && <p className="border-t border-hairline px-6 py-3 t-chip italic text-slate">{brief.account.disclosure}</p>}
         </section>
 
-        {brief.case && <CasePlay play={brief.case} />}
+        {brief.case && <CasePlay play={brief.case} disclosed={Boolean(brief.account.disclosure)} />}
+
+        <section aria-label="The people" className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-6 shadow-sm">
+          <p className="t-label text-slate">In the first meeting</p>
+          <ul className="cascade grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {first.map((person) => (
+              <PersonRow key={person.name} person={person} face={faces[person.name]} detail />
+            ))}
+          </ul>
+          {later.length > 0 && (
+            <details className="group mt-2">
+              <summary className="cursor-pointer list-none t-small font-medium text-ink hover:underline [&::-webkit-details-marker]:hidden">
+                Later in the deal ({later.length})
+              </summary>
+              <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {later.map((person) => (
+                  <PersonRow key={person.name} person={person} face={faces[person.name]} />
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
 
         <Link href={meeting ? `/room/${meeting}/drill-1` : nextHref(curriculum, state)} className="btn-lit sm:w-auto sm:self-start sm:px-8">
           {meeting ? (meeting === 1 ? 'Start the first meeting' : `Start pillar 0${meeting}`) : 'Continue the deal'}
@@ -124,9 +129,37 @@ export default function BriefAccountPage() {
   );
 }
 
-function CasePlay({ play }: { play: NonNullable<DealBrief['case']> }) {
+type GlanceCell = { label: string; value: string; sub?: string; href?: string; badge?: string };
+
+function Glance({ cell }: { cell: GlanceCell }) {
+  const inner = (
+    <>
+      <dt className="t-label text-slate">{cell.label}</dt>
+      <dd className="flex items-center gap-2 t-heading font-medium text-ink">
+        {cell.badge && <VendorBadge id={cell.badge} alt={cell.value} size="sm" />}
+        {cell.value}
+      </dd>
+      {cell.sub && (
+        <dd className={`flex items-center gap-0.5 t-chip ${cell.href ? 'font-medium text-ink group-hover:underline' : 'text-slate'}`}>
+          {cell.sub}
+          {cell.href && <ChevronRight className="h-3 w-3" aria-hidden="true" />}
+        </dd>
+      )}
+    </>
+  );
+  return cell.href ? (
+    <Link href={cell.href} className="group flex flex-col gap-1 px-6 py-4 hover:bg-deep">
+      {inner}
+    </Link>
+  ) : (
+    <div className="flex flex-col gap-1 px-6 py-4">{inner}</div>
+  );
+}
+
+/** The play leads; the dated, cited evidence behind it folds away until asked for. The disclaimer is said once per page. */
+function CasePlay({ play, disclosed }: { play: NonNullable<DealBrief['case']>; disclosed: boolean }) {
   return (
-    <section aria-label="The play" className="grid grid-cols-1 divide-y divide-hairline overflow-hidden rounded-card border border-hairline bg-paper shadow-sm md:grid-cols-2 md:divide-x md:divide-y-0">
+    <section aria-label="The play" className="flex flex-col divide-y divide-hairline overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
       <div className="flex flex-col gap-3 p-6">
         <p className="t-label text-profit-ink">The play</p>
         <p className="t-heading font-medium text-ink">{play.play}</p>
@@ -139,9 +172,11 @@ function CasePlay({ play }: { play: NonNullable<DealBrief['case']> }) {
           ))}
         </ol>
       </div>
-      <div className="flex flex-col gap-3 p-6">
-        <p className="t-label">The evidence</p>
-        <ul className="cascade flex flex-col gap-3">
+      <details className="group px-6 py-4">
+        <summary className="cursor-pointer list-none t-small font-medium text-ink hover:underline [&::-webkit-details-marker]:hidden">
+          The evidence · {play.evidence.length} {play.evidence.length === 1 ? 'source' : 'sources'}
+        </summary>
+        <ul className="mt-4 flex flex-col gap-3">
           {play.evidence.map((fact) => (
             <li key={fact.text} className="flex flex-col gap-0.5">
               <span className="t-chip font-medium text-slate">{signalMonth(fact.date)}</span>
@@ -153,8 +188,8 @@ function CasePlay({ play }: { play: NonNullable<DealBrief['case']> }) {
             </li>
           ))}
         </ul>
-        <p className="t-chip italic text-slate">{play.modelled_on}</p>
-      </div>
+        {!disclosed && <p className="mt-4 t-chip italic text-slate">{play.modelled_on}</p>}
+      </details>
     </section>
   );
 }
