@@ -1,0 +1,36 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+/**
+ * Gates from the outside end-to-end UX blueprint (2026-12-09, ledger docs/qa/2026-12-09-ux-blueprint.md):
+ * the fixes it found that were real, held so they cannot drift back.
+ */
+const read = (file: string) => readFileSync(join(__dirname, '../..', file), 'utf8');
+
+describe('UX blueprint fixes', () => {
+  it('keeps the room neutral: a layer colour is never a room accent', () => {
+    const room = read('src/components/room-session.tsx');
+    expect(room).not.toContain('categoryStyle');
+    expect(room).toMatch(/const color = COLOR\.ink;/);
+  });
+
+  it('keeps one top bar from the setup to the last turn', () => {
+    const room = read('src/components/room-session.tsx');
+    expect(room.match(/\{roomControls\}/g)?.length).toBe(2);
+    expect(room.match(/<BriefSheet trajectory=\{trajectory\} \/>/g)?.length).toBe(2);
+    expect(room).not.toMatch(/<p className="t-label" style=\{\{ color \}\}>\s*\{kicker\}/);
+  });
+
+  it('draws one bar segment per pillar step, so the bar agrees with its count', () => {
+    const path = read('src/app/path/page.tsx');
+    expect(path).toContain('<StepSegments nodes={nodes}');
+    expect(path).not.toContain('CourseSegments');
+  });
+
+  it('shows every skill in a family, reached or not', () => {
+    const skills = read('src/app/skills/page.tsx');
+    expect(skills).not.toMatch(/\.filter\(\(s\) => isUnlocked\(s\)\)/);
+    expect(skills).toContain('border-dashed');
+  });
+});

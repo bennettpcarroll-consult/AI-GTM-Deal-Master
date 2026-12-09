@@ -226,7 +226,7 @@ describe('design system: colour', () => {
       'src/app/path/page.tsx',
       'src/app/brief/page.tsx',
       'src/app/brief/pitch/page.tsx',
-      'src/app/competition/page.tsx',
+      'src/app/brief/rivals/page.tsx',
       'src/app/skills/page.tsx',
       'src/app/settings/page.tsx'
     ];
@@ -236,7 +236,7 @@ describe('design system: colour', () => {
       expect(text, `${hub} should not render raw CompanyLogo`).not.toContain('<CompanyLogo');
     }
     // Hubs that show a company draw it with VendorBadge.
-    for (const hub of ['src/app/brief/pitch/page.tsx', 'src/app/competition/page.tsx', 'src/components/brief/brief-card.tsx']) {
+    for (const hub of ['src/app/brief/pitch/page.tsx', 'src/app/brief/rivals/page.tsx', 'src/components/brief/brief-card.tsx']) {
       expect(components.find(({ path }) => path === hub)!.text, `${hub} should normalize logos with VendorBadge`).toContain('VendorBadge');
     }
 

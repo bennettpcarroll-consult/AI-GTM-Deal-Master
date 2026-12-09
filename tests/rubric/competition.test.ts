@@ -149,11 +149,11 @@ describe('competition tab', () => {
     const skills = read('src/app/skills/page.tsx');
     expect(skills).toContain('href="/reps"');
     expect(skills).not.toContain('href="/signals"');
-    expect(read('src/app/competition/page.tsx')).toContain('href="/signals"');
+    expect(read('src/app/brief/rivals/page.tsx')).toContain('href="/signals"');
   });
 
   it('keeps vendor names out of the component', () => {
-    const page = read('src/app/competition/page.tsx');
+    const page = read('src/app/brief/rivals/page.tsx');
     for (const name of ['OpenAI', 'Anthropic', 'Mistral', 'Cohere', 'Snowflake', 'Wonderful']) expect(page).not.toContain(name);
   });
 });

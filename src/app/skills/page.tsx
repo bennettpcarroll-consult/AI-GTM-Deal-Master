@@ -251,10 +251,11 @@ export default function SkillsPage() {
                           }`}
                         />
                         <div className="flex min-w-0 flex-1 flex-col gap-2">
+                        {/* Every skill shows (blueprint audit 2026-12-09): what is left to earn is visible, a skill not yet reached is a dashed ring. */}
                         {family.skills
-                          .filter((s) => isUnlocked(s))
                           .map((skill) => {
                             const proven = (mastery[skill.id] ?? 1) >= 3;
+                            const reached = isUnlocked(skill);
                             const firstUnlocked = whereTaught(curriculum, skill.id, trajectory).find(
                               ({ tier }) => trajectory && tierUnlocked(trajectory, tier, state.reviewer)
                             );
@@ -263,10 +264,12 @@ export default function SkillsPage() {
                                 <div className="flex items-center gap-2">
                                   {proven ? (
                                     <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={1.75} aria-hidden="true" />
-                                  ) : (
+                                  ) : reached ? (
                                     <Circle className="h-3.5 w-3.5 shrink-0 text-slate/60" strokeWidth={1.5} aria-hidden="true" />
+                                  ) : (
+                                    <span className="h-3.5 w-3.5 shrink-0 rounded-full border border-dashed border-slate/60" aria-hidden="true" />
                                   )}
-                                  <span className={`t-small ${proven ? 'font-normal text-charcoal' : 'font-normal text-ink'}`}>
+                                  <span className={`t-small font-normal ${proven ? 'text-charcoal' : reached ? 'text-ink' : 'text-slate'}`}>
                                     {skill.label}
                                   </span>
                                 </div>

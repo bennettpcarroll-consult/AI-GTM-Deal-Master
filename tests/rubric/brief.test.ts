@@ -58,8 +58,10 @@ describe('brief: one hub, one source, one set of components', () => {
     expect(labels).toEqual(['Path', 'Brief', 'Skills', 'Settings']);
     expect(shell).toMatch(/also: \['\/competition', '\/signals', '\/cases'\]/);
     expect(BRIEF_TABS.map((tab) => tab.label)).toEqual(['Account', 'Pitch', 'Rivals']);
-    for (const page of ['src/app/brief/page.tsx', 'src/app/brief/pitch/page.tsx', 'src/app/competition/page.tsx']) expect(read(page), page).toContain('<BriefTabs');
-    expect(read('src/app/signals/page.tsx')).toContain('href="/competition"');
+    for (const page of ['src/app/brief/page.tsx', 'src/app/brief/pitch/page.tsx', 'src/app/brief/rivals/page.tsx']) expect(read(page), page).toContain('<BriefTabs');
+    expect(read('src/app/signals/page.tsx')).toContain('href="/brief/rivals"');
+    // The old route only forwards, so bookmarks keep working (blueprint audit 2026-12-09).
+    expect(read('src/app/competition/page.tsx')).toMatch(/router\.replace\('\/brief\/rivals'\)/);
   });
 
   it('keeps the brief out of Skills and retires the case page into the Brief', () => {
@@ -84,10 +86,11 @@ describe('brief: one hub, one source, one set of components', () => {
   });
 
   it('builds each battlecard from that rival’s own lines: no seat-wide line repeats inside the card', () => {
-    const page = read('src/app/competition/page.tsx');
+    const page = read('src/app/brief/rivals/page.tsx');
     expect(page).not.toMatch(/seat\.wins|seat\.exposed/);
-    // The narrative is the same against every rival, so it shows once, outside the tab panel.
-    expect(page.indexOf('Own the narrative')).toBeLessThan(page.indexOf('role="tabpanel"'));
+    // The narrative is said once across the Brief: on Pitch, never again on Rivals (blueprint audit 2026-12-09).
+    expect(page).not.toContain('Own the narrative');
+    expect(read('src/app/brief/pitch/page.tsx')).toContain('Own the narrative');
   });
 
   it('names each trophy plate as its pillar is named on the path', () => {

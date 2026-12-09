@@ -4,13 +4,13 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Building2, Check, ChevronDown, Crown, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, RotateCcw, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
-import { BRAND, categoryStyle } from '@/lib/brand';
+import { BRAND } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
 import { carryFrom, chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
 import { addedTurns, coachingGoal, enterAdvances, splitSpeaker, verdictWord } from '@/lib/reveal';
-import { MOTION } from '@/lib/tokens';
+import { COLOR, MOTION } from '@/lib/tokens';
 import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
 import { DealSheet } from './reveal/deal-sheet';
 import { BriefSheet, openBrief } from './brief/brief-sheet';
@@ -68,9 +68,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const rubric = curriculum.rubrics[tier];
   const signals = signalDefinitions(curriculum);
   const isBoss = mode === 'boss';
-  const catStyle = categoryStyle(cluster.stack_order);
-  const color = catStyle.ink;
-  const tint = catStyle.tint;
+  // The room is neutral (blueprint audit, 2026-12-09): a layer's colour is identity on the briefing and Competition,
+  // never a UI accent here, where it read as a stray purple kicker, goal pill and fail score. Ink on deep instead.
+  const color = COLOR.ink;
+  const tint = COLOR.deep;
 
   // Objections the path's buyers already raised, read once as the room opens, so saving this meeting never reshapes it.
   const [heardObjections] = useState(() => objectionsHeard(trajectory.sessions));
@@ -341,6 +342,45 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  // One top bar from the setup to the last turn (blueprint audit, 2026-12-09): the same kicker, Brief and controls
+  // sit in the same slots, so entering the room changes nothing but the progress.
+  const roomControls = (
+    <div className="hidden items-center gap-1.5 lg:flex">
+      <button
+        type="button"
+        onClick={() => setSpeed((s) => (s === 1 ? 1.25 : 1))}
+        aria-label={`Playback speed ${speed}x`}
+        className="rounded-full border border-hairline bg-paper px-2 py-1 t-chip font-medium tabular-nums text-slate transition hover:border-rule-strong hover:text-ink"
+      >
+        {speed}×
+      </button>
+      <button
+        type="button"
+        onClick={() => update((current) => ({ ...current, coach: current.coach === false }))}
+        aria-label={hints ? 'Coach hints: On' : 'Coach hints: Off'}
+        title={hints ? 'Coach hints: On' : 'Coach hints: Off'}
+        aria-pressed={hints}
+        className={`grid h-8 w-8 place-items-center rounded-full border border-hairline transition hover:border-rule-strong hover:text-ink ${hints ? 'bg-paper text-ink' : 'bg-paper text-slate'}`}
+      >
+        {hints ? <Lightbulb className="h-4 w-4" aria-hidden="true" /> : <LightbulbOff className="h-4 w-4" aria-hidden="true" />}
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          const nextSound = muted;
+          setMuted(!nextSound);
+          update((current) => ({ ...current, sound: nextSound }));
+        }}
+        aria-label={muted ? 'Sound effects: Off' : 'Sound effects: On'}
+        title={muted ? 'Sound effects: Off' : 'Sound effects: On'}
+        aria-pressed={muted}
+        className="grid h-8 w-8 place-items-center rounded-full border border-hairline bg-paper text-slate transition hover:border-rule-strong hover:text-ink"
+      >
+        {muted ? <VolumeX className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
+      </button>
+    </div>
+  );
+
   if (phase === 'brief') {
     const firstRoom = trajectory.sessions.length === 0;
     const retry = !isBoss && trajectory.sessions.some((session) => session.tier === tier && session.drillId === (drill?.id ?? null) && !session.passed);
@@ -360,15 +400,15 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               <Link href="/path" aria-label="Close" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
                 <X className="h-6 w-6" aria-hidden="true" />
               </Link>
-              <p className="t-label" style={{ color }}>
-                {kicker}
-              </p>
+              <p className="t-label hidden shrink-0 sm:block">{kicker}</p>
+              <BriefSheet trajectory={trajectory} />
             </div>
             <div className="flow-bar-center">
               <ProgressBar value={0} max={progress.max} label="Drill progress" caption={`0 of ${progress.max}`} />
             </div>
             <div className="flow-bar-right">
-              <span className="t-chip font-medium text-slate">Deal setup</span>
+              {roomControls}
+              <span className="t-chip font-medium text-slate lg:hidden">Deal setup</span>
             </div>
           </div>
         }
@@ -556,40 +596,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 />
               </div>
               <div className="flow-bar-right">
-                <div className="hidden items-center gap-1.5 lg:flex">
-                  <button
-                    type="button"
-                    onClick={() => setSpeed((s) => (s === 1 ? 1.25 : 1))}
-                    aria-label={`Playback speed ${speed}x`}
-                    className="rounded-full border border-hairline bg-paper px-2 py-1 t-chip font-medium tabular-nums text-slate transition hover:border-rule-strong hover:text-ink"
-                  >
-                    {speed}×
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => update((current) => ({ ...current, coach: current.coach === false }))}
-                    aria-label={hints ? 'Coach hints: On' : 'Coach hints: Off'}
-                    title={hints ? 'Coach hints: On' : 'Coach hints: Off'}
-                    aria-pressed={hints}
-                    className={`grid h-8 w-8 place-items-center rounded-full border border-hairline transition hover:border-rule-strong hover:text-ink ${hints ? 'bg-paper text-ink' : 'bg-paper text-slate'}`}
-                  >
-                    {hints ? <Lightbulb className="h-4 w-4" aria-hidden="true" /> : <LightbulbOff className="h-4 w-4" aria-hidden="true" />}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const nextSound = muted;
-                      setMuted(!nextSound);
-                      update((current) => ({ ...current, sound: nextSound }));
-                    }}
-                    aria-label={muted ? 'Sound effects: Off' : 'Sound effects: On'}
-                    title={muted ? 'Sound effects: Off' : 'Sound effects: On'}
-                    aria-pressed={muted}
-                    className="grid h-8 w-8 place-items-center rounded-full border border-hairline bg-paper text-slate transition hover:border-rule-strong hover:text-ink"
-                  >
-                    {muted ? <VolumeX className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
-                  </button>
-                </div>
+                {roomControls}
                 <div className="lg:hidden">
                   <SignalTracker
                     seats={seats}
