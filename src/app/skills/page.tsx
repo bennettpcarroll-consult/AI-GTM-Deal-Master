@@ -2,17 +2,19 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Check, ChevronDown, Circle, Lock, Share2, Trophy } from 'lucide-react';
+import { Check, ChevronDown, Circle, Lock, Share2 } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { Loading } from '@/components/ui';
+import { AWARD_STATE_CLASS, FAMILY_PLATE, PRESIDENTS_CLUB_CUP, STACK_TROPHY, awardState } from '@/lib/awards';
 import { briefFor } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type Skill } from '@/lib/curriculum/schema';
 import { dayKey } from '@/lib/engagement';
 import { forecastFor } from '@/lib/forecast';
+import { publicAsset } from '@/lib/logos';
 import { resolvePresidentsClubLadder } from '@/lib/role-archetypes';
 import { dueSharpen } from '@/lib/sharpen';
 import { masteryMap, whereTaught } from '@/lib/skills';
@@ -22,7 +24,7 @@ import { useAppState } from '@/lib/use-app-state';
 import { selectWonTerritories } from '@/state/masterySelectors';
 
 const CLUSTER_TO_SLUG: Record<string, AiVerticalSlug> = {
-  compute_cloud: 'compute-cloud',
+  compute_infra: 'compute-cloud',
   foundation_models: 'foundation-models',
   data_context: 'data-context',
   agentic_harness: 'agentic-harness',
@@ -123,9 +125,11 @@ export default function SkillsPage() {
               className="vault-parchment-wash print-memo flex flex-wrap items-center justify-between gap-4 rounded-card border border-award-vault-gold-soft px-5 py-4"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-award-vault-edge text-award-vault-gold">
-                  <Trophy className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                </div>
+                <img
+                  src={publicAsset(PRESIDENTS_CLUB_CUP)}
+                  alt=""
+                  className={`h-16 w-16 shrink-0 object-contain mix-blend-multiply transition duration-bar ease-settle ${AWARD_STATE_CLASS[awardState(ladder.filledSegments, ladder.qualified)]}`}
+                />
                 <div>
                   <p className="t-small font-medium text-ink">President&apos;s Club</p>
                   <p className="t-chip font-normal text-award-vault-gold">{ladder.statusLine}</p>
@@ -156,36 +160,38 @@ export default function SkillsPage() {
             </section>
 
             {/* Symmetrical Trophy Shelf (5 AI Verticals) */}
-            <section aria-label="Vertical trophies" className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-              {verticalTrophies.map((t) => (
-                <div
-                  key={t.clusterId}
-                  className={`relative flex flex-col items-center justify-center overflow-hidden rounded-panel px-3 py-4 text-center ${
-                    t.won
-                      ? 'border border-hairline bg-paper shadow-sm'
-                      : 'border border-dashed border-hairline bg-deep/30'
-                  }`}
-                >
+            <section aria-label="Vertical trophies" className="cascade grid grid-cols-2 gap-3 sm:grid-cols-5">
+              {verticalTrophies.map((t) => {
+                const state = awardState(t.progressPct, t.won);
+                return (
                   <div
-                    className={`flex h-9 w-9 items-center justify-center rounded-full ${
-                      t.won ? 'bg-profit-soft text-scale-ink' : 'text-slate/50'
+                    key={t.clusterId}
+                    className={`group relative flex flex-col items-center justify-center overflow-hidden rounded-panel bg-paper px-3 pb-4 pt-3 text-center ${
+                      t.won ? 'border border-hairline shadow-sm' : 'border border-dashed border-hairline'
                     }`}
                   >
-                    <Trophy className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                  </div>
-                  <div className="mt-2 flex items-center justify-center gap-1.5">
-                    <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${SLUG_DOT_CLASS[t.slug]}`} aria-hidden="true" />
-                    <span className={`line-clamp-1 t-chip ${t.won ? 'font-medium text-ink' : 'font-normal text-slate'}`}>
-                      {t.shortLabel}
-                    </span>
-                  </div>
-                  {!t.won && t.progressPct > 0 && (
-                    <div className="absolute inset-x-3 bottom-0 h-0.5 overflow-hidden rounded-full bg-deep">
-                      <div className="h-full bg-scale-ink" style={{ width: `${t.progressPct}%` }} />
+                    <img
+                      src={publicAsset(STACK_TROPHY[t.clusterId])}
+                      alt=""
+                      className={`h-16 w-16 object-contain mix-blend-multiply sm:h-24 sm:w-24 transition duration-bar ease-settle ${AWARD_STATE_CLASS[state]} ${
+                        t.won ? '' : 'group-hover:opacity-100'
+                      }`}
+                    />
+                    <div className="mt-2 flex items-center justify-center gap-1.5">
+                      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${SLUG_DOT_CLASS[t.slug]}`} aria-hidden="true" />
+                      <span className={`line-clamp-1 t-chip ${t.won ? 'font-medium text-ink' : 'font-normal text-slate'}`}>
+                        {t.shortLabel}
+                      </span>
                     </div>
-                  )}
-                </div>
-              ))}
+                    <span className="sr-only">{t.won ? 'Won' : state === 'in_progress' ? `${t.progressPct}% verified` : 'Not started'}</span>
+                    {!t.won && t.progressPct > 0 && (
+                      <div className="absolute inset-x-3 bottom-0 h-0.5 overflow-hidden rounded-full bg-deep">
+                        <div className="h-full bg-scale-ink transition-[width] duration-bar ease-out" style={{ width: `${t.progressPct}%` }} />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </section>
 
             {/* Silent Skills Accordion (Inline Dropdown — Zero Right-Side Text, Zero Drawer) */}
@@ -235,7 +241,16 @@ export default function SkillsPage() {
                     </button>
 
                     {isOpen && !locked && (
-                      <div className="space-y-2 border-t border-hairline bg-deep/30 px-5 py-3">
+                      <div className="flex animate-rise items-start gap-4 border-t border-hairline px-5 py-3">
+                        {/* The family's plate: a sketch until every skill in it is proven (2026-12-09). Too fine to read at row size, so it lives here. */}
+                        <img
+                          src={publicAsset(FAMILY_PLATE[family.id])}
+                          alt=""
+                          className={`h-20 w-20 shrink-0 object-contain mix-blend-multiply transition duration-bar ease-settle ${
+                            AWARD_STATE_CLASS[awardState(1, total > 0 && done === total)]
+                          }`}
+                        />
+                        <div className="flex min-w-0 flex-1 flex-col gap-2">
                         {family.skills
                           .filter((s) => isUnlocked(s))
                           .map((skill) => {
@@ -266,6 +281,7 @@ export default function SkillsPage() {
                               </div>
                             );
                           })}
+                        </div>
                       </div>
                     )}
                   </div>
