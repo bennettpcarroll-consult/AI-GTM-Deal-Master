@@ -716,6 +716,26 @@
         "healthcare": "none",
         "software_tech": "none"
       }
+    },
+    "grok_build": {
+      "plays": [
+        "coding_agents"
+      ],
+      "pricing": [
+        "seat",
+        "usage"
+      ],
+      "deploys": [
+        "saas",
+        "vpc"
+      ],
+      "industries": {
+        "insurance": "none",
+        "law_firms": "none",
+        "consumer_brands": "none",
+        "healthcare": "none",
+        "software_tech": "none"
+      }
     }
   }
 }

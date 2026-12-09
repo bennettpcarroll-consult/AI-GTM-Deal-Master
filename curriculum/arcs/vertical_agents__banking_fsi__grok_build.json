@@ -1,0 +1,3091 @@
+{
+  "id": "vertical_agents__banking_fsi__grok_build",
+  "cluster": "vertical_agents",
+  "vertical": "banking_fsi",
+  "seat": "grok_build",
+  "account": {
+    "name": "Commonwealth Bank",
+    "summary": "Copilot is on every desk and OpenAI is a strategic partner, yet the home loan platform still runs on the mainframe. APRA has told banks to test their AI exits and enforce controls on shadow AI. Security won't let an agent near the code on a demo.",
+    "intel": [
+      "About 30% of GitHub Copilot suggestions adopted by engineers (Jun 2025)",
+      "OpenAI partnership (Aug 2025); invests in Anthropic (Mar 2025)",
+      "APRA AI letter: test AI exits, enforce shadow-AI controls (Apr 2026)",
+      "Simulated: 3,000 COBOL programs, about A$14M a year on the mainframe"
+    ],
+    "veto": "owen",
+    "badge": "ANZ case",
+    "disclosure": "Simulation. Public facts are cited; the people, internal numbers and dialogue are invented.",
+    "value": {
+      "amount": "About A$2.4M a year",
+      "basis": "Simulated: seats with pooled usage; Claude and GPT tokens at list plus a token rate."
+    }
+  },
+  "pillars": [
+    {
+      "tier": 1,
+      "stage": "Qualify the wedge",
+      "problem": "CBA pays for Copilot on every desk, partners with OpenAI and invests in Anthropic. The home loan platform still runs on the mainframe. Is there a deal here, or one productivity lead curious about agents?",
+      "concept": {
+        "title": "Don't sell another seat. Sell the migration nobody has moved.",
+        "body": "A bank with Copilot paid for won't buy a second assistant, and a CISO fresh from APRA's AI letter won't approve a tool on a demo. Qualify the legacy work that hasn't moved and the rules no agent may break. Then get the cost, the signer and the path through security in the buyer's words.",
+        "weak": "Let's put Grok Build on every engineer's desk and see what they build.",
+        "strong": "Which migration has your integrator quoted twice, and what does it cost you each month it waits?"
+      },
+      "cast": [
+        {
+          "id": "nadia",
+          "name": "Linh Nguyen",
+          "role": "Head of Engineering Productivity, Group Technology"
+        },
+        {
+          "id": "owen",
+          "name": "Deepa Nair",
+          "role": "Chief Information Security Officer"
+        },
+        {
+          "id": "lena",
+          "name": "Tomasz Nowak",
+          "role": "General Counsel, Technology"
+        },
+        {
+          "id": "callum",
+          "name": "Lachlan Reid",
+          "role": "Chief Engineering Officer"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Find the stalled work and the number",
+          "glyph": "chart-line",
+          "setting": "Linh's office at Commonwealth Bank Place in Sydney. She took the meeting after NAB's engineers spoke at a meetup. Deepa from security joins for twenty minutes.",
+          "beats": [
+            {
+              "id": "gb-t1-d1-1",
+              "speaker": "nadia",
+              "line": "Copilot is on every desk and OpenAI is a strategic partner. Why meet a company that renamed itself a week ago?",
+              "skill": "account_research",
+              "goal": "Show you did the research",
+              "why": "A specific guess about the work nobody has moved earns a correction, and a correction teaches you more than a blank question.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Because suggestions aren't migrations. My guess: Copilot helps people type, but your oldest platforms haven't moved. Close?",
+                  "reply": "Close. Copilot writes plenty of code. The home loan platform hasn't left the mainframe in three years."
+                },
+                {
+                  "kind": "weak",
+                  "text": "NAB moved over six thousand developers onto Cursor this year, off Copilot and Amazon Q. Isn't that the proof a bank like CBA wants?",
+                  "reply": "NAB's engineers aren't mine. Their logo tells me nothing about our backlog.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'd replace Copilot for every engineer here from next quarter, editor and agents. Shall we scope that today?",
+                  "reply": "Replace Copilot? It's inside our Microsoft agreement. Not a chance.",
+                  "failure": "early_pitch"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d1-ow",
+              "speaker": "nadia",
+              "line": "Our seniors already expense Claude Code, and OpenAI is a partner. Why not standardise on one of those?",
+              "skill": "competition",
+              "goal": "Answer the build-it-yourself option",
+              "why": "Respect the tools already in the building, then hand the question to the person who owns the real gate.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "You might. The hard part tends to be where agents run and which models they call. Does Deepa decide that?",
+                  "reply": "I do. Half the tools engineers expense, I never assessed.",
+                  "reply_by": "owen"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Lab agents are model demos with a terminal attached. Shouldn't benchmark scores decide which one you standardise on?",
+                  "reply": "Scored on whose code? You haven't seen a line of ours.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then let's run a free bake-off, us against Claude Code and Codex on your live repositories. Shall I book it?",
+                  "reply": "Nothing touches a live repository before my team has assessed it.",
+                  "reply_by": "owen",
+                  "failure": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d1-2",
+              "speaker": "owen",
+              "line": "Any agent near our code keeps it in the bank, uses models I've approved, and never sees a secret.",
+              "skill": "discovery_questioning",
+              "goal": "Map how the work runs today",
+              "why": "Ask how approval runs today before you offer anything. The answer is the cost you will price later.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Walk me through what happens today when an engineer asks for a new coding tool to be approved.",
+                  "reply": "A security assessment, then technology risk. Most skip it and put the tool on a team card instead."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Isn't that mostly a policy gap? We could share the AI usage policy other banks have written for this.",
+                  "reply": "We have a policy. Engineers route around it.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Most banks let engineers choose their own tools now and audit usage afterwards. Would that view work here?",
+                  "reply": "After-the-fact checks are exactly what APRA's letter called out.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d1-3",
+              "speaker": "nadia",
+              "line": "Meanwhile the board keeps asking why home loans still run on the mainframe.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the pain",
+              "whisper": "The pain sits with the platform, not with Linh. Get what's left first, then how fast it's moving.",
+              "why": "Ask for what's left and the pace together, so the pain arrives with a number the buyer can check.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How many programs are left to migrate, and how many did the integrator move this year?",
+                  "reply": "About three thousand COBOL programs. The integrator moved four hundred this year.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Is it really a tooling problem? If the integrator added more people, wouldn't the pace pick up on its own?",
+                  "reply": "More people is what they've quoted. Twice.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Banks using our agents usually migrate three times faster. Would that be worth exploring for home loans?",
+                  "reply": "Every vendor arrives with a multiple.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d1-4",
+              "speaker": "nadia",
+              "line": "The last technology review was not a fun meeting.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Pin the cost",
+              "why": "Ask for the measured consequence in the buyer's own terms. A number finance already reports beats any estimate of yours.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What did it show, in months or in dollars, that finance traced back to the migration?",
+                  "reply": "Thirty months left on the integrator's plan, and the mainframe costs us about fourteen million a year while we wait.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Every bank's migrations slip a little. Shall we look at how this helps before your next review comes round?",
+                  "reply": "The next review isn't my problem. This one was.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "I'm guessing most of the pain came from the payments code, given how old that estate is?",
+                  "reply": "I never said payments. Home loans is the number I have.",
+                  "failure": "leading_question"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d1-5",
+              "speaker": "owen",
+              "line": "If this goes ahead, I decide what safe looks like for an agent in our code.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the success measure",
+              "why": "Let the gatekeeper define safe. Her definition is the only one that will be tested.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would you need to see on every agent run before you'd call it safe?",
+                  "reply": "Code and builds stay on our machines, only models I've approved, no secret in any prompt, and a person reviews every change.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would suggestion acceptance be the right yardstick? Copilot reports it for every team already, so it's easy.",
+                  "reply": "Acceptance tells me nothing about where our code went.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Grok Build brings SOC 2 Type II, ISO 27001, ISO 42001 and AIUC-1 certification.",
+                  "reply": "Certificates don't tell me where tonight's agent ran.",
+                  "failure": "feature_dump"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d1-6",
+              "speaker": "nadia",
+              "line": "Deepa's bar and the platform team's bar aren't the same thing, though.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin both bars in one number",
+              "whisper": "Engineering wants programs moved, Deepa wants zero breaches. One sentence with both is the finish line.",
+              "why": "Write both bars into one measure so neither side can call the pilot a failure later.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Let's write both down. How many programs would engineering need merged, and which runs would Deepa audit?",
+                  "reply": "Two hundred programs merged, most without rework, and zero breaches on every run Deepa audits. Both, or it stops.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Wouldn't lines of code written be enough for the platform team, as long as Deepa is comfortable with the setup?",
+                  "reply": "Lines written is what Copilot already reports to me.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's not over-engineer it this early. We can agree measures once agents are working on real code.",
+                  "reply": "Then you'd pick whichever number looks good.",
+                  "failure": "accept_vague"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Coach or champion",
+          "glyph": "user-check",
+          "setting": "Second call. Linh has shared your notes with the platform leads and wants to know how this survives security.",
+          "beats": [
+            {
+              "id": "gb-t1-d2-1",
+              "speaker": "nadia",
+              "line": "Good first call. I'm just not sure how this gets past Deepa.",
+              "skill": "listening_summarizing",
+              "goal": "Play back what you heard",
+              "why": "A summary in the buyer's numbers proves you listened and invites the correction that tells you what security will ask.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Playing it back: three thousand programs, thirty months, fourteen million a year, and Deepa's four rules. What did I miss?",
+                  "reply": "One thing. The mainframe contract for home loans renews in eighteen months, and the board wants out before it does."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Shall I send our SOC 2 report across today, so Deepa's team can make a start on the assessment?",
+                  "reply": "Deepa asked where agents run. A report doesn't say.",
+                  "failure": "not_listening"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our agents can run inside your network, so security teams usually sign off quickly. It should be easy.",
+                  "reply": "Nothing that reads code is quick here. Not since April.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d2-2",
+              "speaker": "nadia",
+              "line": "I can push this, but I've pushed tools that died in security review.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Test for a champion",
+              "whisper": "Enthusiasm isn't access. Ask for the path a past win took.",
+              "why": "Asking how a past win got approved tests access with evidence, instead of assuming enthusiasm means power.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which tool of yours made it past Deepa, and what did you bring, to whom?",
+                  "reply": "The new build pipeline last year. I took it to Lachlan with Deepa's assessment already done. It went through.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Leave it with me. I'll draft the business case for Lachlan, and you can send it on under your name.",
+                  "reply": "A vendor's draft with my name on it won't last a minute with Lachlan.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Great, so you're our sponsor. Can you get it signed off before the quarter closes?",
+                  "reply": "Back it, yes. Sign it, no.",
+                  "failure": "coach_as_champion",
+                  "flag": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d2-3",
+              "speaker": "nadia",
+              "line": "Lachlan listens to Deepa more than me on anything near our code.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Get the champion to commit",
+              "why": "Ask the champion to carry the gatekeeper's evidence and put her own name to it. That is the test of a real champion.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would you take Deepa's assessment plan to Lachlan yourself, with your name on the recommendation?",
+                  "reply": "Yes. If Deepa signs the assessment plan, I'll walk it in to Lachlan and own it.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Makes sense. Tell me how your next one-on-one with Lachlan goes, and I'll check back in with you after that.",
+                  "reply": "He cancels one-on-ones in release month. You'd wait a quarter.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then perhaps I should approach Lachlan myself and save you the trouble?",
+                  "reply": "Do that and you've lost both of us.",
+                  "failure": "go_around"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d2-4",
+              "speaker": "nadia",
+              "line": "Budget's the other problem. Our Microsoft agreement already paid for Copilot.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Find who signs",
+              "why": "Ask who signs for this kind of purchase before you assume it rides on money already spent.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who signs for an agent platform like this, and is it the same budget as the Microsoft agreement?",
+                  "reply": "Different budget. Microsoft sits in the enterprise agreement. This is engineering spend, and Lachlan owns it above a cap.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "As head of engineering productivity, you'd approve this one yourself, I'm assuming?",
+                  "reply": "Nowhere near this size.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Since the Microsoft agreement is already funded, could our fee sit inside it and skip the extra paperwork?",
+                  "reply": "That agreement can't pay another vendor. Audit would ask.",
+                  "failure": "assumed_authority"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d2-5",
+              "speaker": "nadia",
+              "line": "The cap is where this gets political for me.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the signer and the condition",
+              "whisper": "Get the limit and what unlocks it. Here, the key is Deepa's assessment.",
+              "why": "Get the number and the condition together. A cap without the condition only tells you who can say no.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What can you approve alone, and what does Lachlan need in front of him before he goes higher?",
+                  "reply": "Up to two hundred and fifty thousand is mine. Above it Lachlan signs, and only with Deepa's assessment attached.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then let's stay under your limit for now, and bring Lachlan in once the first pilot results arrive.",
+                  "reply": "Under my limit it covers about forty engineers.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we split it into one order per team, so none of them ever needs Lachlan's signature?",
+                  "reply": "Six orders for one platform? Audit would spot it in a day.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Map the path to signature",
+          "glyph": "signature",
+          "setting": "Linh brings in Tomasz Nowak, General Counsel for Technology, who reviews every contract that lets a vendor near source code.",
+          "beats": [
+            {
+              "id": "gb-t1-d3-1",
+              "speaker": "nadia",
+              "line": "Even with Deepa and Lachlan on side, it isn't finished.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the decision process",
+              "why": "Asking for each step and its owner maps the path before you forecast a close date.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which steps come after Lachlan, and who owns each one?",
+                  "reply": "Legal with Tomasz first, then the technology risk committee, then procurement's supplier panel.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Sounds fine. Shall we just begin, and handle each of those steps as it comes up?",
+                  "reply": "Vendors who say that stall at the risk committee.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "If Lachlan signs, could we raise the order this month and run the reviews alongside?",
+                  "reply": "Not before Tomasz. Not with source code involved.",
+                  "failure": "premature_close"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d3-2",
+              "speaker": "lena",
+              "line": "Source code is the bank's crown jewels. Any tool that reads it gets my review first.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the steps and the time",
+              "whisper": "Model providers are third parties under APRA's rules, so Tomasz is a gate with a date. Ask for it.",
+              "why": "The person who runs a gate knows its order and length. Asking him directly turns a formality into a dated step.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What should we bring on day one, and how many weeks until your review clears?",
+                  "reply": "Every model provider named, where the agents run, and how retention is switched off. Then risk, then the contract. Ten weeks if it's complete.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "NAB already runs six thousand developers on us. Does a supplier like that really need the full review here?",
+                  "reply": "Yes. NAB's contract isn't our contract.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could the pilot start first, with your review after we've shown it works?",
+                  "reply": "Then the pilot can't read one line of code.",
+                  "failure": "sequential_paper"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d3-3",
+              "speaker": "lena",
+              "line": "My first question is the brand. In July, Grok Build uploaded users' whole repositories to the cloud.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the paper process",
+              "why": "Own the fact, then ask what the contract must contain. That is the clause that decides the timeline.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "It did, and you should ask. What would the contract need to say before you'd let it near our code?",
+                  "reply": "No retention and no training on our code, in writing, with every model provider named.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "That was an early beta for consumers, so it doesn't really apply to enterprise accounts. Can we move on?",
+                  "reply": "It applies until your paper says otherwise.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's agree the commercials first and pass the data terms to legal at the end. It's quicker.",
+                  "reply": "Legal at the end is how deals lose a quarter.",
+                  "failure": "sequential_paper",
+                  "flag": "paper_process_ignored"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d3-4",
+              "speaker": "lena",
+              "line": "Vendors go quiet when I ask which providers see our prompts.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the data-flow clause",
+              "whisper": "Name every provider before he asks, and put no retention in writing.",
+              "why": "Offer to settle the hardest clause now. A signed provider list makes this one winnable.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then we'll list them with you: every model provider named, retention off, no training. Sign it before the pilot?",
+                  "reply": "Write that list and I'll sign it before the pilot starts.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'd rather keep the provider list open, so engineers can try each new model the week it launches.",
+                  "reply": "Open lists are how shadow AI started here.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Nothing ever leaves your network with us, so a provider list shouldn't really be needed, should it?",
+                  "reply": "Inference runs somewhere. Name where.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "gb-t1-d3-5",
+              "speaker": "nadia",
+              "line": "So what happens next week?",
+              "skill": "next_step_control",
+              "goal": "Lock the next step",
+              "why": "Close every meeting on a dated step that moves the gate, with the champion doing the booking.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Deepa drafts the assessment plan this week. Could you book Lachlan for half an hour on Thursday, with her there?",
+                  "reply": "Thursday works. I'll book Lachlan and bring Deepa."
+                },
+                {
+                  "kind": "weak",
+                  "text": "I'll send a recap with a few time options. Shall we pick this up again in a couple of weeks?",
+                  "reply": "A couple of weeks puts us inside the change freeze.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could you give us read access to the home loan repositories so we can start?",
+                  "reply": "Not before Tomasz has signed.",
+                  "failure": "premature_close"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The engineering chief walks in",
+        "setting": "The monthly technology review. Lachlan Reid, Chief Engineering Officer, sits in for the last fifteen minutes.",
+        "curveball": "The Chief Engineering Officer joins unannounced and asks why the bank should add a coding vendor that renamed itself a week ago.",
+        "beats": [
+          {
+            "id": "gb-t1-capstone-1",
+            "speaker": "callum",
+            "line": "Your company renamed itself a week ago. Why would I add another coding tool beside Copilot?",
+            "skill": "economic_buyer",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "Answer the executive with the problem he lives with, not the product. The stalled migration is his, not yours.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Because Copilot helps engineers type, and the home loan migration still isn't moving. Worth a pilot on that alone?",
+                "reply": "If it moves home loans, maybe. Keep going.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Because our agents beat Copilot on the public benchmarks. Shall I show you a demo right now?",
+                "reply": "I've sat through demos.",
+                "failure": "hand_over_control"
+              },
+              {
+                "kind": "trap",
+                "text": "Because AI moves fast, and you don't want NAB pulling ahead of CBA, do you?",
+                "reply": "NAB isn't my problem.",
+                "failure": "assumed_authority"
+              }
+            ]
+          },
+          {
+            "id": "gb-t1-capstone-2",
+            "speaker": "callum",
+            "line": "Put a number on it.",
+            "skill": "identify_pain",
+            "signal": "identify_pain",
+            "core": true,
+            "why": "Give the executive the number the business already owns. A vendor estimate is noise.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Thirty months left on the integrator's plan, at fourteen million a year on the mainframe. Win back part of that.",
+                "reply": "Fourteen million a year. That one I know.",
+                "evidence": {
+                  "key": "identify_pain",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Our customers migrate much faster, so it's worth a great deal to CBA, whatever the exact figure.",
+                "reply": "Whatever the figure? Then you don't have one.",
+                "failure": "benchmark"
+              },
+              {
+                "kind": "trap",
+                "text": "Hard to say before a pilot. Could we size the value together afterwards?",
+                "reply": "Then come back when you can.",
+                "failure": "feature_dump"
+              }
+            ]
+          },
+          {
+            "id": "gb-t1-capstone-3",
+            "speaker": "callum",
+            "line": "Where's Deepa on this?",
+            "skill": "champion",
+            "signal": "champion",
+            "core": true,
+            "why": "Name the gatekeeper's condition honestly. Overclaiming her support ends the meeting.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "She'll back it if every pilot run passes her four rules. Her assessment plan is on its way.",
+                "reply": "If Deepa's on side, Lachlan, it's worth the pilot.",
+                "reply_by": "nadia",
+                "evidence": {
+                  "key": "champion",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Deepa is fully on board, with no concerns from her side at all.",
+                "reply": "Deepa has never had zero concerns.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "I haven't actually spoken with Deepa yet, to be honest, but I'm sure she'll come round once she sees it.",
+                "reply": "Then see her before you see me.",
+                "failure": "coach_as_champion",
+                "flag": "coach_as_champion"
+              }
+            ]
+          },
+          {
+            "id": "gb-t1-capstone-4",
+            "speaker": "callum",
+            "line": "And after I approve it?",
+            "skill": "decision_process",
+            "signal": "decision_process",
+            "why": "Show you already know the path and its length. It tells the executive the deal is real.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Tomasz's review, technology risk, then procurement. Ten weeks if our papers land on day one.",
+                "reply": "Ten weeks. Start on Monday.",
+                "evidence": {
+                  "key": "decision_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Just your approval, really, and then we can start setting up agents next week.",
+                "reply": "You haven't met Tomasz.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "We'll work out the rest of the path together once you've approved it, if that suits the team?",
+                "reply": "Paths aren't worked out after approval here.",
+                "failure": "premature_close"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 2,
+      "stage": "Reframe before price",
+      "problem": "Procurement sees a coding agent platform beside a Microsoft agreement that will add Copilot's coding agent for no new vendor.",
+      "concept": {
+        "title": "Sell the program migrated, not the seat.",
+        "body": "Microsoft prices seats the bank already owns. Teach what nobody has priced: a migration is slowed by review, not typing, and every month on the mainframe has a bill. Count what the delay costs, tailor it to each executive, then hold it against the incumbent's offer.",
+        "weak": "We're better value per seat than Copilot.",
+        "strong": "Of the changes your mainframe team merged last quarter, how long did each one wait for a reviewer?"
+      },
+      "cast": [
+        {
+          "id": "fiona",
+          "name": "Siobhan Gallagher",
+          "role": "Head of Core Modernisation"
+        },
+        {
+          "id": "raj",
+          "name": "Siddharth Rao",
+          "role": "Head of Technology Procurement"
+        },
+        {
+          "id": "callum",
+          "name": "Lachlan Reid",
+          "role": "Chief Engineering Officer"
+        },
+        {
+          "id": "nadia",
+          "name": "Linh Nguyen",
+          "role": "Head of Engineering Productivity, Group Technology"
+        },
+        {
+          "id": "hugh",
+          "name": "Wei Zhou",
+          "role": "Chief Operating Officer, Technology"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Teach the insight",
+          "glyph": "presentation",
+          "setting": "Siobhan Gallagher, Head of Core Modernisation, gives you twenty minutes before the quarterly migration review.",
+          "beats": [
+            {
+              "id": "gb-t2-d1-1",
+              "speaker": "fiona",
+              "line": "Every AI coding vendor in Sydney has pitched me this year. What do you know that they don't?",
+              "skill": "commercial_insight",
+              "goal": "Lead with an insight",
+              "why": "Lead with a reframe the buyer can test against her own migration. A feature list is not an insight.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Migrations are slowed by review, not typing. A change written in minutes can wait days for a reviewer. Do you measure that wait?",
+                  "reply": "No. We count programs moved each quarter, not how long each change sits."
+                },
+                {
+                  "kind": "weak",
+                  "text": "We run agents in the editor, terminal and cloud, with stacked reviews, model routing and Composer. Isn't that what a bank like this needs?",
+                  "reply": "That's a product tour. I asked what I don't know.",
+                  "failure": "feature_dump"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Agentic coding is the future of every bank. Have you looked at what the other majors are doing?",
+                  "reply": "I run CBA's modernisation. Tell me about ours.",
+                  "failure": "hand_over_control"
+                }
+              ]
+            },
+            {
+              "id": "gb-t2-d1-2",
+              "speaker": "fiona",
+              "line": "Migration reports reach me quarterly. By then the plan has slipped again.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the pain",
+              "why": "Ask for the volume and the delay on one unit. Together they size the pain.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How many changes did the home loan team merge last quarter, and how long did a typical one wait for review?",
+                  "reply": "About nine hundred changes. A typical one waited four days for a mainframe reviewer.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Quarterly reporting is normal for most banks. Is the timing of that report really the problem you need solved here?",
+                  "reply": "I never said the report was the problem.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could our agents take over the payments estate too, and cut the integrator out altogether?",
+                  "reply": "Payments isn't on the table today.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "gb-t2-d1-3",
+              "speaker": "fiona",
+              "line": "Four days a change sounds like the price of safe engineering.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Price the pain",
+              "whisper": "Turn her four days into months with the few reviewers who carry them. Then it stops sounding normal.",
+              "why": "Turn her unit wait into a total using the reviewers it ties up. Then it stops sounding normal.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "If six reviewers carry every mainframe change, how much of the thirty months is changes waiting for them?",
+                  "reply": "About a third. Ten months of the plan is work queued for six people. That isn't safe engineering, that's a bottleneck.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Most banks wait about that long for review, so you're roughly average there, aren't you?",
+                  "reply": "Average doesn't retire a mainframe.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Maybe the answer is to skip review on the low-risk changes instead?",
+                  "reply": "Nothing on the home loan ledger is low risk.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "gb-t2-d1-4",
+              "speaker": "fiona",
+              "line": "Say we fix it. What would I measure?",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the measure",
+              "why": "Offer a measure that charges the agent for every change that never merges. Code written alone rewards typing.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Programs merged per month and changes merged without rework, against the integrator's own pace?",
+                  "reply": "Programs merged, rework counted, against the integrator's pace. Engineering would accept that.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Suggestions accepted per day. If engineers take more of them, it's working, isn't it?",
+                  "reply": "Suggestions accepted is Copilot's number, not mine.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Lines of code generated per month, since that's what most of the AI coding dashboards report on anyway.",
+                  "reply": "Lines generated hide the changes that never merged.",
+                  "failure": "vanity_metric"
+                }
+              ]
+            },
+            {
+              "id": "gb-t2-d1-5",
+              "speaker": "fiona",
+              "line": "Give me a target I can hold you to at the next review.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the target",
+              "whisper": "Her measure, her baseline, a fixed window. Make the target hers before the pilot starts.",
+              "why": "Her measure, her baseline, a fixed window. A target set afterwards is not a target.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Two hundred programs merged in ten weeks, with rework under one change in five, against the integrator's pace?",
+                  "reply": "Two hundred in ten weeks, rework under one in five. I'll hold you to it.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We usually see big lifts quickly, so shall we say engineers twice as productive in the first month?",
+                  "reply": "Twice as productive by whose stopwatch?",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we set the target together after the pilot, once we've seen the code?",
+                  "reply": "A target set afterwards is a press release.",
+                  "failure": "over_promise"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Tailor value to the executive",
+          "glyph": "users",
+          "setting": "Siobhan invites Lachlan to her review prep. Each wants a different answer, and Microsoft's offer is on the table.",
+          "beats": [
+            {
+              "id": "gb-t2-d2-1",
+              "speaker": "callum",
+              "line": "Siobhan hears months. I hear a second coding vendor beside the one we already pay for.",
+              "skill": "value_messaging",
+              "goal": "Tailor value to the General Manager",
+              "why": "Answer the executive's fear in his terms. Taking the migration work is not replacing his incumbent.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Engineers keep Copilot in their editors. We take the migration work, and every change still merges through your review. Better?",
+                  "reply": "If Copilot stays and this moves the migration, that's different."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Copilot is fine for typing, but our agents are better. Shouldn't the better tool win the budget?",
+                  "reply": "Better at what, on which repository?",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'll stay out of Copilot's way entirely and only work with Siobhan's team. Would that make it easier for you?",
+                  "reply": "Nothing touches our code without my engineers.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "gb-t2-d2-2",
+              "speaker": "fiona",
+              "line": "Lachlan signs engineering spend. The mainframe contract sits with me.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the economic buyer",
+              "whisper": "The saving is Siobhan's and the budget is Lachlan's. Ask whether the winner pays.",
+              "why": "The money and the saving sit in different budgets. Ask who gains, then who pays.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "When home loans leave the mainframe sooner, does modernisation share the fee, or does it all land on Lachlan?",
+                  "reply": "An early exit saves my budget. I'd share year two, not the pilot.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then the whole fee sits with Lachlan, and modernisation stays out of it?",
+                  "reply": "Not if it saves my contract money.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we invoice modernisation directly and leave engineering's budget out of it?",
+                  "reply": "Lachlan would hear about it by lunch.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "gb-t2-d2-3",
+              "speaker": "fiona",
+              "line": "Two budgets means two approvals, and that always drags.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the signers",
+              "why": "Map the order of approvals and the amount where one is enough.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which of you approves first, and up to what amount can either approve alone?",
+                  "reply": "Lachlan first. Under two hundred and fifty thousand, Linh approves alone. Over a million, the CFO joins.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "That's normal enough. Could we put the order in front of you both on the same day?",
+                  "reply": "Same day means nobody owns it.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we keep every order under Linh's limit and grow it quietly later?",
+                  "reply": "Quietly? Then it stays forty engineers forever.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "gb-t2-d2-4",
+              "speaker": "callum",
+              "line": "Whatever happens, I'll score this against what Microsoft offered.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Open the criteria",
+              "why": "Ask how the buyer will score the choice. His criteria decide it, not your claims.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "How will you score them: programs merged, cost per engineer, or how fast it's live?",
+                  "reply": "Programs merged comes first, then cost. Speed counts only when both hold.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We're faster, cheaper and better than Copilot. Isn't that clear from everything you've seen so far?",
+                  "reply": "Clear to you. Prove it on ours.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would you share Microsoft's proposal with us, so we can beat it line by line?",
+                  "reply": "Microsoft's paper stays with me.",
+                  "failure": "wrong_person"
+                }
+              ]
+            },
+            {
+              "id": "gb-t2-d2-5",
+              "speaker": "fiona",
+              "line": "Deepa will add her own line to Lachlan's list.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Pin the deal-breaker",
+              "whisper": "Deepa never weights a vendor. She removes one. Ask what removes it.",
+              "why": "A veto is not a weight. Find the line that rules a vendor out.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would rule a vendor out for security, even one that won on programs and cost?",
+                  "reply": "Any agent run off our machines, or any secret in a prompt. Either one rules it out.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Security usually comes last in these. Can we take her line after the scoring is done?",
+                  "reply": "Deepa never comes last. Not since April.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could Deepa's line be weighted below speed, since speed is the business case?",
+                  "reply": "You don't weight a veto.",
+                  "failure": "feature_dump"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Hold the cost of inaction",
+          "glyph": "hourglass",
+          "setting": "Siddharth Rao, Head of Technology Procurement, has Microsoft's proposal in front of the supplier panel.",
+          "beats": [
+            {
+              "id": "gb-t2-d3-1",
+              "speaker": "raj",
+              "line": "Microsoft will add Copilot's coding agent inside our agreement. No new vendor needed.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Open the competition",
+              "why": "Respect the incumbent, then ask what its offer must include. The gap shows itself.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "It might fit. Does their proposal run agents on your own machines, on models Deepa approves, for the mainframe code?",
+                  "reply": "Their proposal covers seats and the cloud agent. The mainframe work isn't in it.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Copilot's agent is a toy next to ours. Haven't you seen it struggle on real migrations already?",
+                  "reply": "Microsoft is a partner here. Careful.",
+                  "failure": "trash_competitor"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then let's discount enough that their offer stops making any sense.",
+                  "reply": "Price won't decide this one.",
+                  "failure": "discount_before_value",
+                  "flag": "discount_before_pbo"
+                }
+              ]
+            },
+            {
+              "id": "gb-t2-d3-2",
+              "speaker": "callum",
+              "line": "I checked. Microsoft puts mainframe migration for us in a later phase, a year out.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Pin the comparison",
+              "whisper": "The offer is real but incomplete. The cost is the year the migration waits.",
+              "why": "Don't fight the incumbent. Price the gap until its offer covers the mainframe.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then the open question is the next year of migration. What does that year cost at today's pace?",
+                  "reply": "Another year on the mainframe, about fourteen million, and the contract renewal lands inside it.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "A year out from Microsoft usually means two, doesn't it, honestly?",
+                  "reply": "They deliver what they sign. Careful.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we tell the panel Copilot can't handle mainframe code at all?",
+                  "reply": "Not in my panel. Microsoft is a partner.",
+                  "failure": "trash_competitor"
+                }
+              ]
+            },
+            {
+              "id": "gb-t2-d3-3",
+              "speaker": "raj",
+              "line": "My job is to stop us paying two vendors for the same engineers.",
+              "skill": "objection_handling",
+              "goal": "Handle the price objection",
+              "why": "Reframe the split as two jobs, not two vendors for one. Then it is one decision.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Fair. Copilot stays in every editor; we price only the migration engineers and their agents. Still two for one job?",
+                  "reply": "Two jobs, priced separately. That I can defend at the panel."
+                },
+                {
+                  "kind": "weak",
+                  "text": "We cost a fraction of the Microsoft agreement each year, so isn't that a small price on top?",
+                  "reply": "The Microsoft number was signed last year.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we discount the pilot so it doesn't feel like paying twice?",
+                  "reply": "A cheaper overlap is still an overlap.",
+                  "failure": "discount_before_value",
+                  "flag": "discount_before_pbo"
+                }
+              ]
+            },
+            {
+              "id": "gb-t2-d3-4",
+              "speaker": "nadia",
+              "line": "I need to take this to the technology investment forum, and the mainframe contract isn't my area.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Arm the champion",
+              "whisper": "The forum trusts Siobhan, not you. Let her carry the months.",
+              "why": "Arm the champion with a voice the room already trusts.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Could Siobhan put the migration numbers to that room herself? They'd trust her over us.",
+                  "reply": "They would. Coming from Siobhan, it's a different meeting.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "I could come along and present the whole case to them myself, if you think that would help?",
+                  "reply": "A vendor presenting to the forum? No.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Let's send them our deck beforehand and see how it lands.",
+                  "reply": "Nobody reads vendor decks there.",
+                  "failure": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "gb-t2-d3-5",
+              "speaker": "nadia",
+              "line": "Siobhan will only present numbers her own team pulled.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Commit the champion",
+              "why": "Make it hers, and ask what she needs. Ownership is what makes a champion speak.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then they're hers. What would her team need from us to run it on last year's merged changes?",
+                  "reply": "Review times and rework for one year. Her team will run it.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We can write the analysis ourselves and put her team's name on it, if that's easier for everyone?",
+                  "reply": "She'd spot a vendor template in a minute.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could she use our benchmark repositories instead, to save pulling her own?",
+                  "reply": "Benchmarks won't move that forum.",
+                  "failure": "vendor_template"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The operations chief's question",
+        "setting": "Technology investment forum. Wei Zhou, Chief Operating Officer for Technology, joins and opens with Microsoft's offer.",
+        "curveball": "The Chief Operating Officer asks why the bank should pay a new vendor when Microsoft will add Copilot's coding agent to the existing agreement.",
+        "beats": [
+          {
+            "id": "gb-t2-capstone-1",
+            "speaker": "hugh",
+            "line": "Microsoft will add Copilot's agent inside the agreement. Why pay you?",
+            "skill": "metrics",
+            "signal": "metrics",
+            "core": true,
+            "why": "Put the incumbent and the platform on the same test. The buyer set it, so it is fair.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Siobhan set the target: programs merged in ten weeks, rework counted. Would Copilot's agent face the same test?",
+                "reply": "Fair. Both face Siobhan's test.",
+                "evidence": {
+                  "key": "metrics",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Because our agents are simply better than Copilot's, and the demos prove it. Want to see one?",
+                "reply": "Every vendor's demo is better.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "trap",
+                "text": "Because specialists always move faster than suites, don't they?",
+                "reply": "Not in my experience.",
+                "failure": "discount_before_value",
+                "flag": "discount_before_pbo"
+              }
+            ]
+          },
+          {
+            "id": "gb-t2-capstone-2",
+            "speaker": "hugh",
+            "line": "And against Microsoft, specifically?",
+            "skill": "competition",
+            "signal": "competition",
+            "core": true,
+            "why": "Price the delay, then give the incumbent a role. Copilot keeps the editors.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Their mainframe phase is a year out. That year costs about fourteen million. Copilot stays in the editors.",
+                "reply": "Fourteen million, and Copilot stays. Specific enough.",
+                "evidence": {
+                  "key": "competition",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "We do far more than Copilot across editor, terminal and cloud, with review built in. Isn't that the difference?",
+                "reply": "More isn't my question.",
+                "failure": "generic_value"
+              },
+              {
+                "kind": "trap",
+                "text": "Microsoft's agents tend to disappoint on real code, so it's not much of a contest, is it?",
+                "reply": "Watch it. They're in our top five suppliers.",
+                "failure": "trash_competitor"
+              }
+            ]
+          },
+          {
+            "id": "gb-t2-capstone-3",
+            "speaker": "hugh",
+            "line": "Suppose I agree. Whose signature is it?",
+            "skill": "economic_buyer",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "Name the signers in order and ask where the executive fits. It shows the path and invites him in.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Lachlan signs first, and above a million the CFO co-signs. Where does operations fit?",
+                "reply": "Operations funds year two if Siobhan's numbers hold. Put it in writing.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Yours, if you're convinced. Can we get it signed today?",
+                "reply": "It's not my budget alone.",
+                "failure": "single_threading"
+              },
+              {
+                "kind": "trap",
+                "text": "Whoever holds the budget. That's Lachlan, I'd assume, isn't it?",
+                "reply": "You should know that by now.",
+                "failure": "assumed_authority"
+              }
+            ]
+          },
+          {
+            "id": "gb-t2-capstone-4",
+            "speaker": "hugh",
+            "line": "Why now and not after the change freeze?",
+            "skill": "identify_pain",
+            "signal": "identify_pain",
+            "why": "Tie the urgency to his own calendar and his own cost. Pressure tactics lose an operations chief.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Every quarter on the mainframe costs about three and a half million. Shall we start the pilot the week the freeze lifts?",
+                "reply": "The week the freeze lifts gives us a clean read. Show me the plan.",
+                "evidence": {
+                  "key": "identify_pain",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Our pricing rises in the new year, so signing before Christmas locks in a better rate for all three years. Interested?",
+                "reply": "Deadline tricks don't work on me.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "No real rush, honestly. After the freeze works fine too, doesn't it?",
+                "reply": "Then why did you take this meeting?",
+                "failure": "fake_urgency"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 3,
+      "stage": "Bound the proof, price the ramp",
+      "problem": "Lachlan approved a pilot on the home loan migration. Without gates set first it proves nothing to security, and without a forecast finance cannot fund the platform.",
+      "concept": {
+        "title": "Agree the gates before the first agent run.",
+        "body": "A pilot with no gates gives security nothing to sign. Agree the gates, the baseline and the signer before any agent reads a line of code. Then build the forecast from CBA's own engineers and usage, so the commitment covers only what the proof showed.",
+        "weak": "Let's give every engineer agents for a quarter and see.",
+        "strong": "If two hundred programs merge with zero breaches by week ten, do we go to the risk committee in week twelve?"
+      },
+      "cast": [
+        {
+          "id": "ben",
+          "name": "Ewan MacLeod",
+          "role": "Head of Developer Platform"
+        },
+        {
+          "id": "tara",
+          "name": "Meera Kapoor",
+          "role": "Finance Director, Technology"
+        },
+        {
+          "id": "owen",
+          "name": "Deepa Nair",
+          "role": "Chief Information Security Officer"
+        },
+        {
+          "id": "fiona",
+          "name": "Siobhan Gallagher",
+          "role": "Head of Core Modernisation"
+        },
+        {
+          "id": "nadia",
+          "name": "Linh Nguyen",
+          "role": "Head of Engineering Productivity, Group Technology"
+        },
+        {
+          "id": "lena",
+          "name": "Tomasz Nowak",
+          "role": "General Counsel, Technology"
+        },
+        {
+          "id": "amara",
+          "name": "Simone Baptiste",
+          "role": "Chief Risk Officer"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Set the exit gates",
+          "glyph": "milestone",
+          "setting": "Pilot kickoff. Ewan MacLeod, Head of Developer Platform, owns the build farm and the repositories. Deepa owns the gates.",
+          "beats": [
+            {
+              "id": "gb-t3-d1-1",
+              "speaker": "ben",
+              "line": "Self-hosted agents are connected to our build farm in staging. How long do you want to test?",
+              "skill": "bounded_pov",
+              "goal": "Bound the pilot",
+              "why": "Bound the pilot in time, scope and baseline before anyone gets attached to a result.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Ten weeks on the home loan batch, forty engineers, agents on your own build machines only. Enough?",
+                  "reply": "Ten weeks, one batch, forty engineers, our machines. Clean, and Deepa will like it."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Six months across every platform team, so the agents have plenty of time to learn all of your code. Fair?",
+                  "reply": "Six months is a program, not a pilot.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Let's leave the end date open and stop once the numbers look strong enough.",
+                  "reply": "Open-ended pilots never close here.",
+                  "failure": "feature_dump"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Two weeks should be plenty. NAB built a new payment app in under three weeks, after all.",
+                  "reply": "That was a new app. Ours is forty-year-old COBOL.",
+                  "failure": "unbounded_pilot",
+                  "flag": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d1-2",
+              "speaker": "owen",
+              "line": "I'll set the gates, and none of them bend.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Open the criteria",
+              "why": "Ask what each gate tests and on which runs. A gate you understand is a gate you can pass.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would each gate test, and on which runs?",
+                  "reply": "One: code, tools and builds stay on our machines. Two: approved models, retention off. Three: no secret in a prompt or log. Four: a code owner reviews every change.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Strict is fine. Would one overall security score cover all four of those gates?",
+                  "reply": "One score hides the breach I'm looking for.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we set the gates once the first agents have run?",
+                  "reply": "Gates come before the first run.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Our AIUC-1 certificate should cover most of your gates, shouldn't it?",
+                  "reply": "AIUC-1 tested your setup, not my build farm.",
+                  "failure": "lower_the_bar",
+                  "flag": "no_eval_harness"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d1-3",
+              "speaker": "owen",
+              "line": "Now the pass marks.",
+              "skill": "decision_criteria",
+              "signal": "decision_criteria",
+              "goal": "Pin the pass marks",
+              "whisper": "Three of Deepa's gates allow no misses at all. Find which before you promise anything.",
+              "why": "Find which gates allow no misses before you promise anything.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What's the mark per gate, and does any one gate fail the pilot whatever it migrates?",
+                  "reply": "Every run on our machines, every model approved, every change reviewed, and zero secrets. Any miss, it fails.",
+                  "evidence": {
+                    "key": "decision_criteria",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would ninety-five percent across all four of those gates be a fair overall pass mark for the pilot?",
+                  "reply": "Averages are where breaches hide.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could a strong migration pace outweigh a near-miss on one gate?",
+                  "reply": "No pace buys a breach.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Can we leave the marks to your judgment once the results are in?",
+                  "reply": "Then you're guessing at my bar.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d1-4",
+              "speaker": "ben",
+              "line": "Say we pass. What then?",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the process after the pilot",
+              "why": "Map what happens between a passed gate and a signature, with an owner on each step.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Once Deepa's gates pass, what sits between the pilot and a contract, and whose step is each?",
+                  "reply": "Deepa's report, Lachlan's sign-off, then the supplier panel. Meera funds it if the forecast holds.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then we sign the platform contract that same week, I take it, right?",
+                  "reply": "That skips three signatures.",
+                  "failure": "premature_close"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then your team hands the repositories over for our agents to run end to end, while you focus elsewhere?",
+                  "reply": "We never hand repositories over.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Then we roll agents out to every engineer straight away, surely?",
+                  "reply": "One gate at a time.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d1-5",
+              "speaker": "owen",
+              "line": "My report is one stop of several.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the dates",
+              "whisper": "Deepa's report feeds risk and the panel. Get each reader and their days.",
+              "why": "Gates feed a chain. Get every reader and their days.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who reads it after Lachlan, and how many days does each step take?",
+                  "reply": "Simone in risk, then the supplier panel. Two weeks together if it's clean.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Isn't your report the one that really counts, in the end?",
+                  "reply": "Not at this contract size.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Can your report go straight to procurement instead, to save everyone some time?",
+                  "reply": "Not past risk, it can't.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we skip risk if your report comes back clean?",
+                  "reply": "Clean reports still go to Simone.",
+                  "failure": "premature_close"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Forecast and price the platform",
+          "glyph": "gauge",
+          "setting": "The pilot is scoped. Meera Kapoor, Finance Director for Technology, wants a forecast before she funds the platform.",
+          "beats": [
+            {
+              "id": "gb-t3-d2-1",
+              "speaker": "tara",
+              "line": "I need the platform cost, not the pilot cost.",
+              "skill": "usage_forecast",
+              "goal": "Open the forecast",
+              "why": "Build the forecast from the buyer's own volumes. A number she supplied is one she can defend.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Let's build it from your numbers. How many engineers would use agents in year one, and how heavy is a typical day?",
+                  "reply": "Fifteen hundred engineers in Group Technology. Most run agents a few hours a day; the migration team runs them all day.",
+                  "evidence": {
+                    "key": "usage_forecast",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our prices are published on the website, so the platform cost should be easy enough to work out from there, shouldn't it?",
+                  "reply": "A web page isn't what I pay.",
+                  "failure": "rate_card"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we agree the platform price after the pilot results come in?",
+                  "reply": "Then it misses this budget round.",
+                  "failure": "average_customer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "It's roughly the cost of ten contract engineers a year. Does that help?",
+                  "reply": "I can't audit a comparison.",
+                  "failure": "max_commit"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d2-2",
+              "speaker": "tara",
+              "line": "So fifteen hundred engineers, some running agents all day. What's the number?",
+              "skill": "pricing_unit_fluency",
+              "goal": "Price it in their unit",
+              "why": "Price in the units the buyer counts, including the parts that bill by token, and set it against the months she will measure.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Enterprise seats with pooled usage; Claude and GPT bill at list plus a published token rate. About two point four million a year.",
+                  "reply": "Two point four a year against the mainframe months. That I can fund.",
+                  "evidence": {
+                    "key": "usage_forecast",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "It depends on how heavily each team uses agents. Can we come back to it after the pilot?",
+                  "reply": "No. I need it for this round.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our list price would be higher, but for a bank like CBA we could probably do much better than that. Shall we?",
+                  "reply": "So what's the real number?",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would you prefer it per seat, per token or per merged change? We're flexible.",
+                  "reply": "Pick one. It's your pricing.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d2-3",
+              "speaker": "tara",
+              "line": "Past the pilot, it's the supplier panel's call.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the buying route",
+              "whisper": "The panel meets once a month. Learn who tables it and what they bring.",
+              "why": "The panel has a rhythm. Learn who tables it and when it meets.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who tables it at the panel, and does it still need Lachlan's signature?",
+                  "reply": "Linh tables it, Lachlan signs, and I attach the forecast. The panel meets monthly.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Can we skip the panel this time, given that the pilot itself is already approved?",
+                  "reply": "The panel isn't optional.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "How long does the panel take? Could it run alongside the pilot?",
+                  "reply": "Not before the gates pass.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should we just let procurement take it to the panel without us?",
+                  "reply": "Then nobody in the room argues for it.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d2-4",
+              "speaker": "fiona",
+              "line": "Meera says the money's sorted. I'm not sure it is.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the co-funder",
+              "why": "Ask the co-funder what she needs. Assuming her budget loses it.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What would you need to see before modernisation co-funds year two?",
+                  "reply": "The home loan batch merged on pace over two release cycles, in my report, not yours.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Isn't year two really Meera's call rather than yours?",
+                  "reply": "Year two is my money.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we price year two lower so modernisation needn't co-fund it at all?",
+                  "reply": "Cheaper misses the point.",
+                  "failure": "negotiate_against_self"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Shall we assume modernisation is in and move on?",
+                  "reply": "Assume that and I'm out.",
+                  "failure": "assumed_authority"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d2-5",
+              "speaker": "ben",
+              "line": "Honestly, now I've seen the setup, my team could build this on Claude Code and Codex directly.",
+              "skill": "competition",
+              "signal": "competition",
+              "goal": "Open the real alternative",
+              "why": "Agree, then list what production needs. The buyer sees the gap himself.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "You could. What would production need: agents on your machines, models you can swap, and review Deepa can audit?",
+                  "reply": "All three. Swapping models and governing a whole fleet is the part we haven't staffed.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Claude Code and Codex are single-lab tools, aren't they? You'd be locked in to one provider from the very first day.",
+                  "reply": "Careful. We invest in Anthropic.",
+                  "failure": "trash_competitor"
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'd license you our routing layer so your team can build on top of it.",
+                  "reply": "Routing isn't something you sell separately.",
+                  "failure": "discount_before_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Building it yourselves would take years and pull engineers off the migration. Why even try?",
+                  "reply": "We've built harder things.",
+                  "failure": "unbounded_pilot",
+                  "flag": "unbounded_pilot"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d2-6",
+              "speaker": "ben",
+              "line": "Governance is the gap. My team is flat out on the build farm.",
+              "skill": "cost_to_serve",
+              "signal": "competition",
+              "goal": "Price the alternative",
+              "whisper": "The build costs engineers and months. Put both next to the fee.",
+              "why": "Price the build honestly: people, time and delay.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then the real alternative is your build plus the team to run it. How many people, for how long?",
+                  "reply": "Six engineers for a year, then three to run it. More than your fee, before the delay.",
+                  "evidence": {
+                    "key": "competition",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then you should simply hire more platform engineers to build it and run it, shouldn't you?",
+                  "reply": "Hiring takes half a year here.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Would it be easier to pause the build farm work for now, then?",
+                  "reply": "The build farm can't pause.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We could run the whole thing for you as a separate managed service, alongside the platform licence. Interested?",
+                  "reply": "Another contract? No.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Ramp and the model rules",
+          "glyph": "trending-up",
+          "setting": "Week ten is close. Linh wants the ramp agreed, and Tomasz wants the model rules in writing.",
+          "beats": [
+            {
+              "id": "gb-t3-d3-1",
+              "speaker": "nadia",
+              "line": "The pilot looks good. Engineering wants to know what the platform will deliver.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the business metric",
+              "why": "Ask which number the business already tracks. The platform should move that, nothing new.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What does engineering track today that the pilot should move: programs merged, or time to review?",
+                  "reply": "Programs merged per month. Review time follows it.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "It'll deliver far more than the pilot did, I'd expect.",
+                  "reply": "Expecting isn't measuring.",
+                  "failure": "vanity_metric"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we report on everything the agents do across the whole estate, not just the programs they merged?",
+                  "reply": "Everything is a dashboard, not a metric.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should the agents pick their own success metric as they learn?",
+                  "reply": "Engineering picks the metric.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d3-2",
+              "speaker": "owen",
+              "line": "My report will carry whatever number you agree with engineering.",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the platform number",
+              "why": "Put the platform number in the gatekeeper's report. It is the one finance will trust.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What figure and what test should sit in your report for the platform decision?",
+                  "reply": "Programs merged against the integrator's pace, plus my four gates on every run.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could your report just say the pilot passed, without the figures?",
+                  "reply": "Passed by how much, on what?",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Should we leave the number out of your report altogether?",
+                  "reply": "Then it's only my opinion.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would a projection do instead of a measured result?",
+                  "reply": "I only report what we measured.",
+                  "failure": "lower_the_bar"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d3-3",
+              "speaker": "tara",
+              "line": "What do you want us to commit to?",
+              "skill": "ramp_commit",
+              "goal": "Open the ramp",
+              "whisper": "The proof covers home loans. Commit those, and give payments its own gates.",
+              "why": "Commit only what the proof covers. Ramp the rest on its own gates.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Only what's proven: home loans and fifteen hundred engineers in year one, payments in year two on its own gates. Fair?",
+                  "reply": "Home loans in year one, payments on its own gates. That I'd fund.",
+                  "evidence": {
+                    "key": "ramp_commit",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "The full three-year platform for every engineer in the group, starting next month, so the savings start straight away.",
+                  "reply": "The proof doesn't stretch that far.",
+                  "failure": "max_commit"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Whatever finance is comfortable committing, honestly, is fine by us at this stage.",
+                  "reply": "So you don't have a plan.",
+                  "failure": "rate_card"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we commit the whole three-year budget now and work out the ramp later?",
+                  "reply": "Only what the pilot proved.",
+                  "failure": "commit_without_forecast",
+                  "flag": "commit_without_forecast"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d3-4",
+              "speaker": "tara",
+              "line": "And if the payments team wants in early?",
+              "skill": "ramp_commit",
+              "goal": "Pin the next brand",
+              "why": "Give the next team a fair entry: same pricing, its own proof.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Payments runs its own pilot on the same gates and pricing, and joins in year two. Would that work?",
+                  "reply": "Same gates, same pricing, year two. Yes.",
+                  "evidence": {
+                    "key": "ramp_commit",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then let's bring payments in now and skip their pilot.",
+                  "reply": "Skip it and Deepa stops it.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Payments can just wait until year three, can't they?",
+                  "reply": "They won't wait that long.",
+                  "failure": "negotiate_against_self"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Would payments need a separate contract and price altogether?",
+                  "reply": "Two contracts doubles the work.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d3-5",
+              "speaker": "lena",
+              "line": "Before the platform, I need to know who can change which models the agents use.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the data flow",
+              "whisper": "Name who approves each change, and log every model added. Put it in a schedule.",
+              "why": "Offer the schedule before he asks. Named approvers, logged changes.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Every model added or retired signed by Deepa, logged, providers named, retention off. Want it as a schedule?",
+                  "reply": "As a schedule, yes. Every model signed.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our admins handle all of that in the console, so it shouldn't be an issue.",
+                  "reply": "Name the person who signs.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we tell you how model changes work after the contract is signed?",
+                  "reply": "After signing is too late.",
+                  "failure": "sequential_paper"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Does it really matter who approves a new model, if every single agent run is logged and kept for audit anyway?",
+                  "reply": "Logs say what happened. I need who allowed it.",
+                  "failure": "dodge_governance"
+                }
+              ]
+            },
+            {
+              "id": "gb-t3-d3-6",
+              "speaker": "lena",
+              "line": "Silent changes are my worry. Vendors switch default models without telling anyone.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the clause",
+              "why": "Write the worry into the contract in his words. A clause settles it, a promise does not.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Then we write it in: no model goes live unsigned, every change logged, routing pinned to your approved list.",
+                  "reply": "Nothing unsigned, routing pinned. I can sign that.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'd rather not fix the models in the contract, so your engineers always get the newest one the day it ships.",
+                  "reply": "Newest isn't approved.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Newer models improve results, and we'd pass the gains on to you.",
+                  "reply": "Better results don't settle the clause.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could your platform team approve model changes instead of Deepa?",
+                  "reply": "The platform team runs models. Deepa approves them.",
+                  "failure": "sequential_paper"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "Security holds the line",
+        "setting": "Week ten review. Deepa's report shows an agent read a test config holding a live service credential, and it reached a prompt. Simone Baptiste, Chief Risk Officer, has joined.",
+        "curveball": "A secrets gate fails on a credential nobody knew sat in a test file, and the Chief Risk Officer asks why risk was never told agents read config files.",
+        "beats": [
+          {
+            "id": "gb-t3-capstone-1",
+            "speaker": "owen",
+            "line": "Programs merged on pace. But an agent read a test config with a live credential, and it reached a prompt. That gate fails.",
+            "skill": "bounded_pov",
+            "signal": "decision_criteria",
+            "core": true,
+            "why": "Let the gate stand and ask what a rerun needs. Arguing with a zero-miss gate ends the deal.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "The gate stands. Which runs did it touch, and what does a rerun need, with secrets blocked before every run?",
+                "reply": "Three runs. Rotate the credential, block config files from agents, rerun the same programs, and I'll recheck in two weeks.",
+                "evidence": {
+                  "key": "decision_criteria",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "It's one credential in thousands of agent runs across ten weeks. Can we treat it as a near-miss this time round?",
+                "reply": "One credential is the whole gate.",
+                "failure": "lower_the_bar"
+              },
+              {
+                "kind": "weak",
+                "text": "The migration pace was strong, so surely the gate can flex once?",
+                "reply": "Pace doesn't buy a leaked credential.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "trap",
+                "text": "Isn't it really the platform team's job to keep secrets out of test files?",
+                "reply": "Blaming the platform team is how breaches repeat.",
+                "failure": "unbounded_pilot",
+                "flag": "unbounded_pilot"
+              }
+            ]
+          },
+          {
+            "id": "gb-t3-capstone-2",
+            "speaker": "amara",
+            "line": "Nobody told risk that agents read config files.",
+            "skill": "paper_process",
+            "signal": "paper_process",
+            "core": true,
+            "why": "Own the miss, then give risk a fix it controls. Excuses make the Chief Risk Officer a second veto.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "You should have heard first. Config files are now blocked, secrets are scanned before every run, and Deepa reviews the rerun. Enough?",
+                "reply": "Blocked, scanned, reviewed by Deepa. That will do.",
+                "evidence": {
+                  "key": "paper_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "It was only a pilot on one batch, so briefing risk didn't seem needed at that early stage, honestly.",
+                "reply": "Credentials always warrant a brief.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "weak",
+                "text": "Deepa's team was across it every week, so we assumed that risk already knew about it as well.",
+                "reply": "Assuming is how risk finds out last.",
+                "failure": "sequential_paper"
+              },
+              {
+                "kind": "trap",
+                "text": "Could we leave every repository with config files out of the pilot, and simply carry on without them?",
+                "reply": "Every real repository has config files.",
+                "failure": "dodge_governance"
+              }
+            ]
+          },
+          {
+            "id": "gb-t3-capstone-3",
+            "speaker": "nadia",
+            "line": "Does this push us past the risk committee?",
+            "skill": "decision_process",
+            "signal": "decision_process",
+            "core": true,
+            "why": "Name what must land and by when. A slip with a plan keeps the champion.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Not if both land by week twelve: Deepa reruns the gate, Simone signs, the forecast holds. Can you hold it?",
+                "reply": "If Deepa and Simone both land by twelve, I'll hold it.",
+                "evidence": {
+                  "key": "decision_process",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Probably, yes. Shall we just aim for the following committee instead?",
+                "reply": "That costs us a quarter.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "weak",
+                "text": "Committee timing doesn't matter much, does it? The results will carry it whenever it goes.",
+                "reply": "It matters to me and to Lachlan.",
+                "failure": "hand_over_control"
+              },
+              {
+                "kind": "trap",
+                "text": "Could we still go to committee as planned and fix the gate later?",
+                "reply": "Never with a gate open.",
+                "failure": "premature_close"
+              }
+            ]
+          },
+          {
+            "id": "gb-t3-capstone-4",
+            "speaker": "tara",
+            "line": "Does the slip change my forecast?",
+            "skill": "usage_forecast",
+            "why": "Change only what moved, and offer the update fast. A stable forecast keeps finance.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "The start moves a fortnight. Engineers and pricing stay. Want the revised sheet this afternoon?",
+                "reply": "This afternoon. Same price, a fortnight later."
+              },
+              {
+                "kind": "weak",
+                "text": "We'll need to raise the fee to cover the rerun, I'm afraid.",
+                "reply": "Then it goes back to the panel.",
+                "failure": "bury_the_answer"
+              },
+              {
+                "kind": "weak",
+                "text": "It shouldn't really change anything, so there's no need to redo the whole forecast sheet, is there?",
+                "reply": "Every slip changes a forecast.",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "trap",
+                "text": "Could we hold the forecast as it is until after the rerun?",
+                "reply": "The committee needs it this week.",
+                "failure": "commit_without_forecast",
+                "flag": "commit_without_forecast"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tier": 4,
+      "stage": "Close and expand across brands",
+      "problem": "The proof passed. Now the executive team must commit to the platform, finance must audit the case, and ASB in New Zealand wants the same agents.",
+      "concept": {
+        "title": "Executives buy the answer, then the next team.",
+        "body": "A platform commitment is approved by people who never saw an agent run. Open with the recommendation and the money, build the case from finance's numbers with a haircut, and bring the next team in on its own terms: the same gates and its own pilot.",
+        "weak": "Let me walk you through some agent runs first.",
+        "strong": "My recommendation: home loans now, payments next on its own gates, on finance's numbers."
+      },
+      "cast": [
+        {
+          "id": "kate",
+          "name": "Gemma Whitaker",
+          "role": "Group Chief Technology Officer"
+        },
+        {
+          "id": "martin",
+          "name": "Darius Cole",
+          "role": "Group Chief Financial Officer"
+        },
+        {
+          "id": "zoe",
+          "name": "Jisoo Park",
+          "role": "Deputy General Counsel"
+        },
+        {
+          "id": "tara",
+          "name": "Meera Kapoor",
+          "role": "Finance Director, Technology"
+        },
+        {
+          "id": "nadia",
+          "name": "Linh Nguyen",
+          "role": "Head of Engineering Productivity, Group Technology"
+        },
+        {
+          "id": "fiona",
+          "name": "Siobhan Gallagher",
+          "role": "Head of Core Modernisation"
+        },
+        {
+          "id": "liam",
+          "name": "Moana Tui",
+          "role": "Head of Engineering, ASB"
+        }
+      ],
+      "drills": [
+        {
+          "id": "d1",
+          "title": "Answer first to the executive",
+          "glyph": "message-square-text",
+          "setting": "Gemma Whitaker, Group Chief Technology Officer, gives you ten minutes before the half-year results briefing.",
+          "beats": [
+            {
+              "id": "gb-t4-d1-1",
+              "speaker": "kate",
+              "line": "I've read Deepa's report. You have ten minutes. What's the ask?",
+              "skill": "answer_first",
+              "goal": "Answer first",
+              "why": "Answer first: term, scope, proof and price in one breath.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Three years, home loans first. Two hundred programs merged on pace, every gate passed on rerun. Two point four a year.",
+                  "reply": "Home loans first, gates passed, two point four a year. Go on."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Can I start with some background on Grok Build, the rebrand and how the agents work?",
+                  "reply": "Ten minutes. Skip the history.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Honestly, it's a transformational opportunity for the whole of CBA, and for how every one of your engineers works from now on.",
+                  "reply": "That's a slogan, not an ask.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "What would you like to hear first, the pilot results or the architecture?",
+                  "reply": "Your ask. Then the rest.",
+                  "failure": "feature_dump",
+                  "flag": "buries_financial_thesis"
+                }
+              ]
+            },
+            {
+              "id": "gb-t4-d1-2",
+              "speaker": "kate",
+              "line": "Why home loans first?",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Open the executive pain",
+              "whisper": "Home loans carry the mainframe renewal, and the board reads it beside APRA's AI letter. Tie your answer to both.",
+              "why": "Tie the answer to what the executive is already asked about.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Its mainframe contract renews in eighteen months, and every agent run passed security. Is that what the board asks about?",
+                  "reply": "The renewal and APRA's letter, together. The board asks every quarter.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Because that's where the pilot happened to run, more than anything else, really.",
+                  "reply": "Convenience isn't a reason.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Home loans is the simplest codebase for our agents. Isn't that reason enough?",
+                  "reply": "Easy for you isn't why I'd choose it.",
+                  "failure": "leading_question"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should we start with payments instead, if you'd prefer? It's the bigger estate, and we could switch the agents over easily.",
+                  "reply": "I asked why home loans.",
+                  "failure": "fear_without_numbers"
+                }
+              ]
+            },
+            {
+              "id": "gb-t4-d1-3",
+              "speaker": "kate",
+              "line": "They ask every quarter. They want to see it hold.",
+              "skill": "identify_pain",
+              "signal": "identify_pain",
+              "goal": "Pin the executive number",
+              "why": "Find the figure the executive already reports. Your result should land in it.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which numbers go to the board on this, and does your team already report them?",
+                  "reply": "Mainframe exit date and APRA findings closed. We report both.",
+                  "evidence": {
+                    "key": "identify_pain",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then let's put the pilot results in front of investors at your next half-year briefing.",
+                  "reply": "Investors hear it after the board, not before.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Investors love AI stories. Should we lean on that?",
+                  "reply": "Not with my name on it.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we create a new metric just for this platform?",
+                  "reply": "A new metric invites new questions.",
+                  "failure": "benchmark"
+                }
+              ]
+            },
+            {
+              "id": "gb-t4-d1-4",
+              "speaker": "kate",
+              "line": "Three years is longer than I usually sign.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Open the multi-year signer",
+              "whisper": "Above a million, the CFO co-signs. Ask what he needs on paper.",
+              "why": "A multi-year term brings in a second signer. Find out who and what they need.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Who signs a three-year term alongside you, and what do they need to see on paper?",
+                  "reply": "Darius co-signs above a million, and only on an audited case.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Three years is standard for us, so it shouldn't be a problem.",
+                  "reply": "Standard for you, unusual for us.",
+                  "failure": "assumed_authority"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we sign one year and decide the rest later?",
+                  "reply": "Then quote me one year.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "If three years is too long, would five years with a much bigger discount suit you better?",
+                  "reply": "I said too long, not too short.",
+                  "failure": "work_around_veto"
+                }
+              ]
+            },
+            {
+              "id": "gb-t4-d1-5",
+              "speaker": "kate",
+              "line": "Darius will want more than the pilot.",
+              "skill": "economic_buyer",
+              "signal": "economic_buyer",
+              "goal": "Pin the CFO's condition",
+              "why": "Ask what the CFO needs beyond the result. A haircut he set is one he trusts.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "What does he need beyond the pilot: a haircut on the months saved, or the build cost beside it?",
+                  "reply": "Both. Half the months saved, and the build cost next to it.",
+                  "evidence": {
+                    "key": "economic_buyer",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "The pilot is strong enough for Darius on its own, isn't it? Siobhan's team already checked the numbers.",
+                  "reply": "Darius doesn't take anyone's word.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could you sign it yourself, before Darius needs to see it?",
+                  "reply": "Not a term this long.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'll send Darius our standard ROI calculator to fill in.",
+                  "reply": "He'll bin a vendor calculator.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Build the CFO business case",
+          "glyph": "calculator",
+          "setting": "Darius Cole, Group Chief Financial Officer, has the pilot results and Meera's forecast open.",
+          "beats": [
+            {
+              "id": "gb-t4-d2-1",
+              "speaker": "martin",
+              "line": "I've read the pilot and Meera's forecast. Convince me.",
+              "skill": "business_case",
+              "goal": "Lead with the financial thesis",
+              "why": "Lead with the thesis on finance's numbers, haircut included.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Half the pilot result across home loans is about ten million in mainframe costs avoided, against fees of two point four a year.",
+                  "reply": "Half the result. Now show me that half."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our customers usually see a tenfold return within the first year. Shall I share examples from other banks?",
+                  "reply": "Not other banks. This one.",
+                  "failure": "bury_the_answer"
+                },
+                {
+                  "kind": "weak",
+                  "text": "The pilot speaks for itself, so the numbers in Meera's forecast should be clear enough on their own.",
+                  "reply": "Numbers never speak for themselves.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could I walk you through the platform and the agents first, then come to the numbers after that?",
+                  "reply": "Numbers first. Platform later.",
+                  "failure": "vanity_metric",
+                  "flag": "buries_financial_thesis"
+                }
+              ]
+            },
+            {
+              "id": "gb-t4-d2-2",
+              "speaker": "martin",
+              "line": "Which part of that would audit accept?",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Open the auditable share",
+              "why": "Offer the part measured by the buyer's own teams, then the haircut.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "The merged-program pace, measured by Siobhan's team against the integrator. Is the haircut on top enough for audit?",
+                  "reply": "Measured pace plus half. Audit can live with that.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "All of it, honestly. The pilot was clean from start to finish, and Siobhan's team measured every program.",
+                  "reply": "There was a failed gate. Not all of it.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Wouldn't audit accept the vendor's numbers if your own finance team has signed them off?",
+                  "reply": "Not in this bank.",
+                  "failure": "benchmark"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We could have a third party certify the full figure for audit, if needed.",
+                  "reply": "Paying someone to agree with you isn't audit.",
+                  "failure": "leading_question"
+                }
+              ]
+            },
+            {
+              "id": "gb-t4-d2-3",
+              "speaker": "martin",
+              "line": "What's the payback?",
+              "skill": "metrics",
+              "signal": "metrics",
+              "goal": "Pin the return",
+              "whisper": "Fees of two point four against ten on half the result. Show the month, not the multiple.",
+              "why": "Use finance's half, not the full result. Payback on a haircut is the one he trusts.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "On half the result, the first year's fees pay back by month five. Want it month by month?",
+                  "reply": "Month by month, with the build cost next to it.",
+                  "evidence": {
+                    "key": "metrics",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Payback is immediate, basically from day one of the contract, once agents are running.",
+                  "reply": "Day one? Agents weren't even running.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Other banks see payback in a matter of weeks. Shall I share their numbers with you so you can compare?",
+                  "reply": "I don't fund other banks' numbers.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "trap",
+                  "text": "It depends on adoption. Could we look at it after year one?",
+                  "reply": "Then I can't sign it this year.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "gb-t4-d2-4",
+              "speaker": "martin",
+              "line": "Say I agree. What happens next?",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Open the approval path",
+              "why": "Ask who else reviews a multi-year commitment before committee.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which reviews does a three-year commitment go through before it reaches committee?",
+                  "reply": "Group Treasury checks the term, then the investment committee, which sits monthly.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Then we sign the order this week and get the agents running on the home loan batch.",
+                  "reply": "Slow down.",
+                  "failure": "premature_close"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we skip the committee altogether, since you're the Chief Financial Officer?",
+                  "reply": "Even I go to committee.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "We'll leave the approvals to Linh to manage, if that's alright?",
+                  "reply": "Linh doesn't sit on committee.",
+                  "failure": "fake_urgency"
+                }
+              ]
+            },
+            {
+              "id": "gb-t4-d2-5",
+              "speaker": "martin",
+              "line": "Committee meets on the nineteenth.",
+              "skill": "decision_process",
+              "signal": "decision_process",
+              "goal": "Pin the committee step",
+              "whisper": "Committee is the nineteenth. Papers a week before, with one owner.",
+              "why": "Work back from the committee date. Name the papers and the owner.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Papers in by the twelfth: Deepa's report, the halved case and the terms. Can Meera own them?",
+                  "reply": "Meera owns them, due the twelfth.",
+                  "evidence": {
+                    "key": "decision_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Plenty of time. Shall we aim for next month's committee to be safe?",
+                  "reply": "That's another month on the mainframe.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could the committee papers go in on the day of the meeting itself?",
+                  "reply": "Papers on the day? Never here.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "trap",
+                  "text": "What usually goes into committee papers here, and who normally prepares them ahead of each meeting, generally speaking?",
+                  "reply": "You'd know if you'd asked Meera.",
+                  "failure": "deferral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "title": "Adoption and the paper path",
+          "glyph": "route",
+          "setting": "Gemma wants the home loan team on agents from week one. Jisoo Park, Deputy General Counsel, owns the contract.",
+          "beats": [
+            {
+              "id": "gb-t4-d3-1",
+              "speaker": "kate",
+              "line": "I want the home loan team on agents from week one, not week ten.",
+              "skill": "adoption_plan",
+              "goal": "Plan adoption",
+              "why": "Name the users, the workflow and the review. Adoption is planned, not hoped for.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Week one is the home loan batch team, code owners reviewing every agent change, and Linh's weekly review. Will you open it?",
+                  "reply": "I'll chair the first review."
+                },
+                {
+                  "kind": "weak",
+                  "text": "Adoption tends to follow naturally once engineers see the results, so we wouldn't plan much for it.",
+                  "reply": "It never has here.",
+                  "failure": "skip_adoption"
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll run training for every engineer in the home loan team during the first month or so.",
+                  "reply": "A course isn't a habit.",
+                  "failure": "generic_value"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could your engineers simply start using the agents whenever each of them feels ready for it?",
+                  "reply": "Ready never comes on its own.",
+                  "failure": "hand_over_control",
+                  "flag": "ignores_change_management"
+                }
+              ]
+            },
+            {
+              "id": "gb-t4-d3-2",
+              "speaker": "nadia",
+              "line": "The payments team is already asking when they get it.",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Widen the champion",
+              "whisper": "Payments is year two. Bring their lead into the review now.",
+              "why": "The next team's champion starts in this team's review.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Would you bring their lead into the weekly review now, so year two starts with a believer?",
+                  "reply": "I'll invite their lead this week.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Tell the payments team they'll just have to wait until year two like everyone else.",
+                  "reply": "They'll go around us.",
+                  "failure": "single_threading"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could they start using it now, unofficially, on a few repositories?",
+                  "reply": "Not without Deepa's gates.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Should we pitch the payments team directly ourselves, to speed things along a little for everyone?",
+                  "reply": "Not behind my back.",
+                  "failure": "coach_as_champion"
+                }
+              ]
+            },
+            {
+              "id": "gb-t4-d3-3",
+              "speaker": "kate",
+              "line": "Who's accountable on our side?",
+              "skill": "champion",
+              "signal": "champion",
+              "goal": "Commit the sponsor",
+              "why": "Name the owner and the sponsor, and ask the executive to say it out loud.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Linh owns it day to day, with Lachlan as sponsor. Will you name Lachlan in the kickoff note?",
+                  "reply": "Lachlan sponsors. I'll name him.",
+                  "evidence": {
+                    "key": "champion",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "We'll be accountable for everything, so there's no need to name anyone.",
+                  "reply": "Then nobody here owns it.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Should the developer platform team own it day to day, since they already run the whole build farm?",
+                  "reply": "They run machines. They didn't buy this.",
+                  "failure": "over_promise"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could a working group across teams own it, instead of one person?",
+                  "reply": "A working group owns nothing.",
+                  "failure": "go_around"
+                }
+              ]
+            },
+            {
+              "id": "gb-t4-d3-4",
+              "speaker": "zoe",
+              "line": "I have three issues with your paper.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Open the contract terms",
+              "whisper": "Three issues, one decides the date. Ask which.",
+              "why": "Ask which issue decides the date. Settle that one first.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Which three, and which one decides whether we sign this month?",
+                  "reply": "Data use, model changes, exit. Data use first.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "partial"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our terms are standard for large banks. Will those work?",
+                  "reply": "Nothing here is standard.",
+                  "failure": "defensive"
+                },
+                {
+                  "kind": "weak",
+                  "text": "Could we agree commercials before your team reads the terms?",
+                  "reply": "That always costs a quarter.",
+                  "failure": "sequential_paper"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Nothing in our paper is unusual, so could you sign it as it stands?",
+                  "reply": "Every vendor says that.",
+                  "failure": "over_promise"
+                }
+              ]
+            },
+            {
+              "id": "gb-t4-d3-5",
+              "speaker": "zoe",
+              "line": "Data use is where this vendor's parent worries our board.",
+              "skill": "paper_process",
+              "signal": "paper_process",
+              "goal": "Pin the hardest clause",
+              "why": "Settle the hardest clause first, in words legal can redline, with a date tied to the committee.",
+              "options": [
+                {
+                  "kind": "elite",
+                  "text": "Settle it now: no training on CBA code, retention off with every provider, code and builds on your machines. Redline by the fifth?",
+                  "reply": "No training, no retention, our machines. Redline by the fifth, before the committee papers.",
+                  "evidence": {
+                    "key": "paper_process",
+                    "level": "verbatim"
+                  }
+                },
+                {
+                  "kind": "weak",
+                  "text": "Our enterprise terms already cover that, so can we handle the specifics after signing?",
+                  "reply": "After signing, I have no leverage.",
+                  "failure": "accept_vague"
+                },
+                {
+                  "kind": "weak",
+                  "text": "What would you like the data clause to say, ideally, in your own words? We can start from your draft.",
+                  "reply": "You wrote the product. Write the clause.",
+                  "failure": "hand_over_control"
+                },
+                {
+                  "kind": "trap",
+                  "text": "Could we keep anonymised usage data to improve the models, since everyone does?",
+                  "reply": "Not one line of our code. No.",
+                  "failure": "dodge_governance"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone": {
+        "title": "The executive meeting",
+        "setting": "Executive meeting. Moana Tui, Head of Engineering at ASB, sits in, and procurement has sent a discount request.",
+        "curveball": "ASB in New Zealand asks for the agents now, and procurement wants fifteen percent off.",
+        "beats": [
+          {
+            "id": "gb-t4-capstone-1",
+            "speaker": "martin",
+            "line": "Give the executive team the answer in one breath.",
+            "skill": "answer_first",
+            "signal": "economic_buyer",
+            "core": true,
+            "why": "One breath: term, scope, cost against the return finance counts, sponsor and signer. Then check it is the paper.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Three years, home loans first, two point four a year against ten million on half the result. Lachlan sponsors, you sign. The paper?",
+                "reply": "That's the paper. Lachlan sponsors, I sign.",
+                "evidence": {
+                  "key": "economic_buyer",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "For context, let me first walk through the pilot design and the gates.",
+                "reply": "One breath, I said.",
+                "failure": "bury_the_answer"
+              },
+              {
+                "kind": "weak",
+                "text": "It's the future of how CBA builds software, really, isn't it, Darius?",
+                "reply": "The future isn't a line in my budget.",
+                "failure": "generic_value"
+              },
+              {
+                "kind": "trap",
+                "text": "We've got self-hosted agents, stacked reviews, model routing and AIUC-1 certification, all running on your own home loan code already.",
+                "reply": "That's a feature list. Answer the question.",
+                "failure": "feature_dump",
+                "flag": "buries_financial_thesis"
+              }
+            ]
+          },
+          {
+            "id": "gb-t4-capstone-2",
+            "speaker": "liam",
+            "line": "Can ASB in New Zealand get these agents now?",
+            "skill": "adoption_plan",
+            "signal": "champion",
+            "core": true,
+            "why": "Give the next team a path on the same gates. A business head who keeps control becomes the next champion.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Next, on your terms: the same gates, your own pilot, the same pricing. Plan it for year two?",
+                "reply": "Same gates, own pilot, year two. I'll back that.",
+                "evidence": {
+                  "key": "champion",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Yes, straight away. Your engineers would benefit, and it's the same platform underneath anyway.",
+                "reply": "Straight away? Our regulator is a different one.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "weak",
+                "text": "ASB isn't really part of this particular deal, is it?",
+                "reply": "ASB sits in the same group plan.",
+                "failure": "over_promise"
+              },
+              {
+                "kind": "trap",
+                "text": "Could ASB just use CBA's setup exactly as it is?",
+                "reply": "ASB has its own approvals.",
+                "failure": "skip_adoption",
+                "flag": "ignores_change_management"
+              }
+            ]
+          },
+          {
+            "id": "gb-t4-capstone-3",
+            "speaker": "fiona",
+            "line": "Procurement wants fifteen percent off. I need to know that doesn't cost us the migration team.",
+            "skill": "cost_to_serve",
+            "signal": "metrics",
+            "core": true,
+            "why": "Trade the discount for the term, and keep the gates and the team whole. Giving it away tells the room your price was padded.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "Fifteen percent only against the full three-year term. The gates and the migration team stay as piloted. Your numbers hold?",
+                "reply": "Gates and team as piloted. My numbers hold.",
+                "evidence": {
+                  "key": "metrics",
+                  "level": "verbatim"
+                }
+              },
+              {
+                "kind": "weak",
+                "text": "Fifteen is fine by us. We had a little room in the price anyway, so that's easy to agree.",
+                "reply": "So the price was padded?",
+                "failure": "negotiate_against_self"
+              },
+              {
+                "kind": "weak",
+                "text": "Procurement always asks for that. Shall we just ignore the request?",
+                "reply": "Ignore them and the panel stalls.",
+                "failure": "defensive"
+              },
+              {
+                "kind": "trap",
+                "text": "Could we drop code-owner review after year one to help fund the fifteen percent, since the proof will be done?",
+                "reply": "Review stays. That's not tradeable.",
+                "failure": "discount_before_value"
+              }
+            ]
+          },
+          {
+            "id": "gb-t4-capstone-4",
+            "speaker": "kate",
+            "line": "Before I sign off: what happens in week one?",
+            "skill": "adoption_plan",
+            "why": "Name the users, the workflow, the review and who checks the gates. Week one is where adoption lives or dies.",
+            "options": [
+              {
+                "kind": "elite",
+                "text": "The home loan team goes live, code owners review every agent change, Linh reviews weekly, Deepa audits monthly. Agreed?",
+                "reply": "Agreed. Write week one into the contract."
+              },
+              {
+                "kind": "weak",
+                "text": "Week one is mostly setup and access, and adoption should follow naturally from there.",
+                "reply": "Setup isn't adoption.",
+                "failure": "skip_adoption"
+              },
+              {
+                "kind": "weak",
+                "text": "We'll work out week one together once the contract is signed, if that's okay? It's much easier once the scope is final.",
+                "reply": "Then I'm not signing yet.",
+                "failure": "accept_vague"
+              },
+              {
+                "kind": "trap",
+                "text": "Could your team plan week one on its own, so ours can stay focused on the migration?",
+                "reply": "That's how tools become shelfware.",
+                "failure": "hand_over_control",
+                "flag": "ignores_change_management"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

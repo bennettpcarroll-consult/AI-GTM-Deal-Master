@@ -32,7 +32,8 @@
       "itau-devin",
       "nubank-devin",
       "fiserv-cognition",
-      "blackstone-factory-ai"
+      "blackstone-factory-ai",
+      "nab-grok-build"
     ]
   },
   "deal": {

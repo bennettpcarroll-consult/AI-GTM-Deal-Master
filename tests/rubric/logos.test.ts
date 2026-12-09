@@ -30,13 +30,13 @@ const RASTER_ONLY = ['anthropic', 'braintrust', 'wonderful'];
 const seats = CLUSTER_IDS.flatMap((clusterId) => seatsFor(loadCompetition(), clusterId));
 /**
  * Companies whose official mark is not in the pack yet: they show the neutral initial tile until it is added
- * (Hilbert, 2026-12-07: the mark could not be fetched from hilberts.ai in the build environment).
+ * (Hilbert, 2026-12-07: hilberts.ai blocked in the build environment; Grok Build, 2026-12-09: cursor.com blocked, it keeps the Cursor mark).
  */
-const AWAITING_MARK = ['hilbert'];
+const AWAITING_MARK = ['hilbert', 'grok_build'];
 
 describe('company logos', () => {
   it('maps every company on "Who do you sell for?" by seat id and by display name', () => {
-    expect(seats).toHaveLength(24);
+    expect(seats).toHaveLength(25);
     expect(Object.keys(logos)).toHaveLength(seats.length - AWAITING_MARK.length);
     const unmapped: string[] = [];
     for (const seat of seats) {

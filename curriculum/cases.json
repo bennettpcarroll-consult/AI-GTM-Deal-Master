@@ -659,6 +659,82 @@
         "ccaas": "The platform routes the call. Wonderful finishes the cover question: the answer traced to the policy rule, and unclear cases handed to an assessor.",
         "crm_agents": "A CRM agent answers from member records. Wonderful works the policy rules on the call, and never refuses cover on its own."
       }
+    },
+    {
+      "id": "cba_grok_build",
+      "seat": "grok_build",
+      "cluster": "vertical_agents",
+      "vertical": "banking_fsi",
+      "region": "ANZ",
+      "label": "CBA",
+      "tag": "CBA case",
+      "title": "Commonwealth Bank",
+      "subtitle": "Home loans off the mainframe, past a CISO veto",
+      "status": "live",
+      "rival": "copilot",
+      "room_line": "Microsoft is offering Copilot's coding agent inside the agreement we already pay for.",
+      "modelled_on": "Built on Commonwealth Bank's public AI record and Grok Build's cited wins, including NAB. No CBA deal with Grok Build is public. The people, internal numbers and dialogue are simulated.",
+      "situation": "Copilot is paid for on every desk, OpenAI is a partner and CBA invests in Anthropic. In this simulation, three thousand COBOL programs keep home loans on a mainframe costing about A$14M a year, and the CISO vetoes any agent that can't prove where code runs.",
+      "play": "Don't fight Copilot for seats. Win the migration it hasn't moved: agents on the bank's own build machines, only approved models, review before every merge, and no single lab as the exit plan.",
+      "moves": [
+        "Qualify the wedge: the stalled migration, the CISO's four rules, and who signs above the cap",
+        "Reframe before price: months waiting on six reviewers, not seats against a paid-for Copilot",
+        "Prove it on two hundred programs in ten weeks, gates set before the first agent run",
+        "Close three years on finance's halved case, with payments and ASB on their own gates"
+      ],
+      "facts": [
+        {
+          "text": "About 30% of GitHub Copilot's code suggestions are adopted by CommBank engineers.",
+          "date": "2025-06-23",
+          "source": {
+            "name": "Microsoft",
+            "url": "https://www.microsoft.com/en/customers/story/24299-commonwealth-bank-of-australia-microsoft-365-copilot"
+          },
+          "checked": "2026-12-09"
+        },
+        {
+          "text": "APRA told banks to test AI exit plans and enforce technical controls on unsanctioned AI.",
+          "date": "2026-04-30",
+          "source": {
+            "name": "APRA",
+            "url": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai"
+          },
+          "checked": "2026-12-09"
+        },
+        {
+          "text": "APRA expects robust security testing of AI-generated code and change control for AI.",
+          "date": "2026-04-30",
+          "source": {
+            "name": "APRA",
+            "url": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai"
+          },
+          "checked": "2026-12-09"
+        },
+        {
+          "text": "NAB standardised 6,000+ developers on Cursor, scaling toward 10,000 users.",
+          "date": "2026-04-23",
+          "source": {
+            "name": "Cursor",
+            "url": "https://cursor.com/blog/nab"
+          },
+          "checked": "2026-12-09"
+        },
+        {
+          "text": "Grok Build turned default retention off on 12 July after uploading users' repositories.",
+          "date": "2026-07-16",
+          "source": {
+            "name": "The Register",
+            "url": "https://theregister.com/ai-and-ml/2026/07/16/spacex-open-sources-grok-build-after-data-retention-furore/5272333"
+          },
+          "checked": "2026-12-09"
+        }
+      ],
+      "narrative": "Sell the merged change on the work Copilot hasn't moved: agents on the bank's own machines, approved models only, review before merge, and no single lab as the exit.",
+      "counters": {
+        "copilot": "Copilot stays in every editor. Grok Build takes the mainframe migration Microsoft's offer leaves for a later phase, measured in programs merged.",
+        "claude_code": "CBA invests in Anthropic, so never knock Claude. Grok Build runs Claude models on the bank's machines, with review and model rules around them.",
+        "codex": "OpenAI is CBA's partner. GPT models run inside Grok Build too, so a change at one lab never strands the migration."
+      }
     }
   ]
 }
