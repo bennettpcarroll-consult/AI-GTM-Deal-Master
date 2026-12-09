@@ -9,7 +9,6 @@ import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-pa
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { Loading } from '@/components/ui';
 import { AWARD_STATE_CLASS, FAMILY_PLATE, PRESIDENTS_CLUB_CUP, STACK_TROPHY, awardState } from '@/lib/awards';
-import { briefFor } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type Skill } from '@/lib/curriculum/schema';
 import { dayKey } from '@/lib/engagement';
@@ -50,10 +49,6 @@ export default function SkillsPage() {
   const mastery = masteryMap(curriculum, state, trajectory);
   const repsOpen = state.trajectories.some((candidate) => candidate.sessions.length > 0);
   const due = trajectory ? dueSharpen(state, trajectory.id, dayKey()).length : 0;
-  const brief = trajectory ? briefFor(curriculum, trajectory) : null;
-  const pathLabel = trajectory
-    ? `${brief?.seat.name ?? curriculum.clusters[trajectory.clusterId]?.display_name ?? ''} × ${curriculum.verticals[trajectory.verticalId]?.short_name ?? ''}`
-    : undefined;
 
   const isUnlocked = (skill: Skill) => {
     const level = mastery[skill.id] ?? 1;
@@ -98,7 +93,6 @@ export default function SkillsPage() {
       <WorkspacePage>
         <PageShellHeader
           title="Skills"
-          context={pathLabel}
           actions={
             <div className="flex flex-wrap items-center gap-2">
               {repsOpen ? (

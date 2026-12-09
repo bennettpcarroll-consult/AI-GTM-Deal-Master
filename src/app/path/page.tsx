@@ -14,7 +14,6 @@ import { PillarIcon } from '@/components/pillar-icon';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import { SeatStrip } from '@/components/seat-strip';
 import { Loading, VendorBadge } from '@/components/ui';
-import { loadCompetition, seatById } from '@/lib/competition';
 import { dealCanvas } from '@/lib/canvas';
 import { arcFor, dealAccount, loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
@@ -84,16 +83,11 @@ export default function PathPage() {
   const account = dealAccount(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined);
   const scenario = account.scenario;
   const ownArc = account.name ? arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined) : null;
-  const cluster = curriculum.clusters[trajectory.clusterId];
-  const vertical = curriculum.verticals[trajectory.verticalId];
-  const comp = loadCompetition();
-  const activeSeat = trajectory.seatId ? seatById(comp, trajectory.clusterId, trajectory.seatId) : undefined;
   // What the buyers have told you on this path so far, across pillars.
   const canvas = dealCanvas(trajectory.sessions);
   const signalDefs = signalDefinitions(curriculum);
   const signalLabel = (id: string) => signalDefs.find((definition) => definition.id === id)?.label ?? id;
   const canvasCard = <DealCanvas canvas={canvas} signalLabel={signalLabel} />;
-  const headerContext = `${activeSeat?.name ?? cluster.display_name} × ${vertical.short_name}`;
 
   // Before the beat plays, the finished step still looks open and the next step still looks locked.
   const held = Boolean(beat) && !revealed;
@@ -105,7 +99,7 @@ export default function PathPage() {
   return (
     <AppShell state={state} trajectory={trajectory}>
       <WorkspacePage>
-        <PageShellHeader title="Path" context={headerContext} />
+        <PageShellHeader title="Path" />
 
         {state.reviewer && (
           <p className="t-small flex items-center justify-between gap-3 rounded-full bg-deep px-4 py-2 font-medium text-ink lg:border lg:border-hairline lg:bg-paper">

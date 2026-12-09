@@ -56,7 +56,6 @@ export default function RivalsPage() {
     : [];
 
   const active = cards.find((card) => card.rival.id === selectedRivalId) ?? cards[0] ?? null;
-  const industry = trajectory ? curriculum.verticals[trajectory.verticalId]?.short_name : undefined;
 
   const copyQuestion = async (text: string) => {
     try {
@@ -73,7 +72,6 @@ export default function RivalsPage() {
       <WorkspacePage>
         <PageShellHeader
           title="Brief"
-          context={seat ? `${seat.name} × ${industry ?? cluster.display_name}` : cluster.display_name}
           actions={
             !locked && seat ? (
               <div className="flex flex-wrap gap-1.5" role="group" aria-label="You sell for">
