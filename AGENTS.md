@@ -86,6 +86,7 @@ Every CI run feeds the next change:
 
 ## Lessons from CI
 
+- 2026-12-09 (Brief tab): dedupe copy by meaning but keep figures: a line that repeats the words around it and adds no number is dropped (`newIntel` in src/lib/brief.ts); a line with a new number is the fact, so it stays.
 - 2026-12-09 (UX blueprint): a layer's category colour leaked into the room as a UI accent (kicker, goal pill, fail score) and the top bar changed shape on Enter the room. Identity colour stays on identity surfaces; the room is ink on deep, with one bar from setup to the last turn (`blueprint.test.ts`). Try art at its real size before adopting it: the trophies failed at 44px.
 - 2026-12-09 (trophy cabinet): art goes where it can be read. Ink-and-wash plates lost their detail at 40px row size, so rows keep glyphs and plates show at 80px on expand. Award art is keyed by repo ids in `src/lib/awards.ts` (a label-keyed map had silently sent Compute to the Harness slot); `awards.test.ts` gates files, size and blending.
 - 2026-12-08 (outside motion spec): most "10x" motion asks already shipped under other names; an inventory against the repo cut a 5-PR spec to one. Motion outside the room has one CSS vocabulary from `MOTION.choreo` (screen fade, `cascade`, press, keycap, answer landing; `motion.test.ts`): no animation library, opacity and transform only, never a transform on `<main>` (it re-anchors fixed action rails).

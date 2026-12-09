@@ -14,6 +14,9 @@ import { briefFor, newestFact } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { useAppState } from '@/lib/use-app-state';
 
+/** Customer proof leads; the newest dated facts follow, and the rest fold under "More proof". */
+const PROOF_SHOWN = 3;
+
 /**
  * Brief › Pitch: what you sell and why you win, open from day one on every company path. A passed pillar stamps the
  * section it tested with the buyer's own words; the final review marks the brief interview ready.
@@ -25,6 +28,7 @@ export default function BriefPitchPage() {
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
   const brief = trajectory ? briefFor(curriculum, trajectory) : null;
   const industry = trajectory ? curriculum.verticals[trajectory.verticalId]?.short_name : undefined;
+  const facts = brief ? [...brief.facts].sort(newestFact) : [];
 
   return (
     <AppShell state={state} trajectory={trajectory}>
@@ -72,7 +76,7 @@ export default function BriefPitchPage() {
                   <p className="mt-1 t-body text-charcoal">{brief.seat.wins}</p>
                 </div>
                 <div>
-                  <p className="t-label text-leak-ink">They&apos;ll hit you on</p>
+                  <p className="t-label text-leak-ink">Where you&apos;re exposed</p>
                   <p className="mt-1 t-body text-charcoal">{brief.seat.exposed}</p>
                 </div>
               </div>
@@ -83,17 +87,29 @@ export default function BriefPitchPage() {
               <h2 id="brief-proof" className="t-label text-slate">
                 Your proof
               </h2>
-              <div className="flex flex-col gap-3">
-                {[...brief.facts].sort(newestFact).map((fact) => (
-                  <FactLink key={fact.text} fact={fact} />
-                ))}
-              </div>
               {brief.proof.length > 0 && (
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {brief.proof.map((signal) => (
                     <FieldSignalCard key={signal.id} signal={signal} />
                   ))}
                 </div>
+              )}
+              <div className="flex flex-col gap-3">
+                {facts.slice(0, PROOF_SHOWN).map((fact) => (
+                  <FactLink key={fact.text} fact={fact} />
+                ))}
+              </div>
+              {facts.length > PROOF_SHOWN && (
+                <details className="group">
+                  <summary className="cursor-pointer list-none t-small font-medium text-ink hover:underline [&::-webkit-details-marker]:hidden">
+                    More proof ({facts.length - PROOF_SHOWN})
+                  </summary>
+                  <div className="mt-3 flex flex-col gap-3">
+                    {facts.slice(PROOF_SHOWN).map((fact) => (
+                      <FactLink key={fact.text} fact={fact} />
+                    ))}
+                  </div>
+                </details>
               )}
               <ProvenStamp trajectory={trajectory} tier={3} />
             </section>

@@ -3,6 +3,7 @@ import { casesFor, type CaseFile } from './cases';
 import { arcFor, dealAccount, type Curriculum } from './curriculum/load';
 import type { FieldSignal } from './field-signals';
 import type { Trajectory } from './store';
+import { contentWords } from './curriculum/similarity';
 
 /**
  * The deal brief (Benney, 2026-12-06: "enable our sellers to know the brief and deeply understand the strategic
@@ -135,6 +136,27 @@ export interface DealBrief {
   company: CompanyBrief | null;
 }
 
+/** Share of an intel line's content words (matched on a 5-letter stem) that the situation already says. */
+export function repeats(situation: string, line: string): number {
+  const stem = (word: string) => word.slice(0, 5);
+  const said = new Set([...contentWords(situation)].map(stem));
+  const words = [...contentWords(line)].map(stem);
+  return words.length ? words.filter((word) => said.has(word)).length / words.length : 0;
+}
+
+/** The figures a line states (6,000 · 2.4M · 85.5%), leaving out dates in brackets such as (FY26) or (May 2026). */
+const figures = (text: string) => (text.replace(/\([^)]*\)/g, ' ').match(/\d[\d,.]*\d|\d/g) ?? []).map((n) => n.replace(/,/g, ''));
+
+/**
+ * Say it once: an intel line the situation already makes is dropped, so the brief adds facts instead of echoing them.
+ * A line that carries a figure the situation leaves out is kept: the number is the fact.
+ */
+export const REPEATED_INTEL = 0.6;
+export function newIntel(situation: string, intel: string[]): string[] {
+  const said = new Set(figures(situation));
+  return intel.filter((line) => repeats(situation, line) < REPEATED_INTEL || figures(line).some((n) => !said.has(n)));
+}
+
 export const newestFact = (a: CompetitionFact, b: CompetitionFact) => b.date.localeCompare(a.date);
 
 /** The whole pre-call brief for a path: one source for the Brief hub, the path's brief card and the room's brief sheet. */
@@ -170,7 +192,7 @@ export function dealBrief(curriculum: Curriculum, trajectory: Trajectory, compet
       layer: curriculum.clusters[trajectory.clusterId]!.display_name,
       industry: vertical.short_name,
       situation: pathCase?.situation ?? scenario.situation,
-      intel: account.intel ?? []
+      intel: newIntel(pathCase?.situation ?? scenario.situation, account.intel ?? [])
     },
     veto: { name: account.veto.name, role: account.veto.role, reason: arc ? null : (scenario.deal.veto_holder.reason ?? null) },
     people,

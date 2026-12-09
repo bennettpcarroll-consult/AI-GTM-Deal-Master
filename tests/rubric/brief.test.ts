@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { BRIEF_TABS, dealBrief } from '../../src/lib/brief';
+import { BRIEF_TABS, dealBrief, repeats, REPEATED_INTEL } from '../../src/lib/brief';
 import { loadCompetition } from '../../src/lib/competition';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { allPaths } from '../../src/lib/paths';
@@ -91,6 +91,39 @@ describe('brief: one hub, one source, one set of components', () => {
     // The narrative is said once across the Brief: on Pitch, never again on Rivals (blueprint audit 2026-12-09).
     expect(page).not.toContain('Own the narrative');
     expect(read('src/app/brief/pitch/page.tsx')).toContain('Own the narrative');
+  });
+
+  /**
+   * Brief tab pass (Benney, 2026-12-09: "yes" to reordering Account). The account leads with the thesis and an at-a-glance
+   * row (deal value, who can stop it, main rival), the play comes next with its evidence folded, and nothing is said twice.
+   */
+  it('says each account fact once: no intel line repeats the situation unless it adds a figure', () => {
+    for (const { clusterId, verticalId, seatId, where } of allPaths(curriculum)) {
+      const { account } = dealBrief(curriculum, pathState(clusterId, verticalId, seatId), competition);
+      for (const line of account.intel) {
+        if (repeats(account.situation, line) < REPEATED_INTEL) continue;
+        expect(line, `${where}: intel repeats the situation without a new figure`).toMatch(/\d/);
+      }
+    }
+  });
+
+  it('leads Account with the glance row, then the play, then the people; the disclaimer once', () => {
+    const page = read('src/app/brief/page.tsx');
+    for (const label of ["'Deal value'", "'Who can stop it'", "'Main rival'"]) expect(page).toContain(label);
+    const order = ['aria-label="Account"', '<CasePlay', 'aria-label="The people"'].map((marker) => page.indexOf(marker));
+    expect(order.every((at) => at > 0)).toBe(true);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    // The evidence folds behind the play, and modelled_on only shows when the account carries no disclosure.
+    expect(page).toMatch(/<details[\s\S]*The evidence/);
+    expect(page).toContain('{!disclosed && ');
+  });
+
+  it('leads Pitch proof with customer stories, three newest facts, the rest folded; exposure is not the rival label', () => {
+    const page = read('src/app/brief/pitch/page.tsx');
+    expect(page.indexOf('<FieldSignalCard')).toBeLessThan(page.indexOf('<FactLink'));
+    expect(page).toContain('const PROOF_SHOWN = 3');
+    expect(page).toContain('More proof (');
+    expect(page).not.toContain('hit you on');
   });
 
   it('names each trophy plate as its pillar is named on the path', () => {
