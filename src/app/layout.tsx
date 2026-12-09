@@ -10,11 +10,11 @@ import { COLOR } from '@/lib/tokens';
 
 const DESCRIPTION =
   'Enterprise AI sales practice, graded on verbatim buyer evidence. Build MEDDPICC, consumption and executive selling skills a few minutes at a time.';
-const SHARE_TITLE = 'Deal Master: Own GTM in the AI era';
+const SHARE_TITLE = 'Deal Master: Be the seller who knows how AI gets bought';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Deal Master: Own GTM in the AI era', template: '%s · Deal Master' },
+  title: { default: SHARE_TITLE, template: '%s · Deal Master' },
   description: DESCRIPTION,
   alternates: { canonical: '/' },
   openGraph: { type: 'website', url: '/', siteName: 'Deal Master', title: SHARE_TITLE, description: DESCRIPTION },

@@ -86,7 +86,8 @@ describe('a new learner always goes through setup', () => {
   it('the home page never creates a path on its own', () => {
     const home = read('src/app/page.tsx');
     expect(home).not.toMatch(/addOrActivateTrajectory/);
-    expect(home).toMatch(/router\.push\(active \? '\/path' : '\/start'\)/);
+    // A returning learner resumes; a new one builds a deal through setup (front door rebuild, 2026-12-09).
+    expect(read('src/components/home/resume-link.tsx')).toMatch(/href=\{saved \? '\/path' : '\/start'\}/);
   });
 
   it('the hero demo room never creates a path', () => {

@@ -1,82 +1,52 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { RolePortrait } from '@/components/reveal/role-portrait';
-import { TableStrip } from '@/components/reveal/table-strip';
-import type { TableSeat } from '@/components/reveal/deal-sheet';
-import { loadCurriculum } from '@/lib/curriculum/load';
-import { setUpRoom, type RoomState } from '@/lib/deal-room';
-import { castLookup } from '@/lib/role-archetypes';
+import type { ArchetypeAssignment } from '@/lib/role-archetypes';
 
 /**
- * The landing page's one live room (2026-12-06, take 2): agent sprawl at a public software company.
- * The CRO wants the sales agent live; the CISO holds the veto and cuts in: four unapproved agents already in production.
- * One move has to serve both. Same seats and seed as the real Agentic Harness x Software & Tech path
- * (MuleSoft seat), so the people keep their names and faces when the visitor steps in. People simulated.
+ * The front door's live room (rebuild 2026-12-09, from the Grok homepage teardown). The room is the hero: the
+ * CISO's line and all three moves sit above the fold at 390 and 1440, the line lands a beat after paint (the
+ * `.cascade` vocabulary, so reduced motion drops it), and the first strong move lights the first rung of the
+ * career ladder before any setup. Everything arrives as plain props from the page, resolved at build time:
+ * this island ships no curriculum, so the page paints without a "Loading…" frame.
  */
-export const HERO_CLUSTER = 'agentic_harness' as const;
-export const HERO_VERTICAL = 'software_tech' as const;
-export const HERO_SEAT = 'mulesoft';
-const ACCOUNT_SEED = `${HERO_CLUSTER}__${HERO_VERTICAL}`;
+export interface HeroSeat {
+  role: string;
+  short: string;
+  firstName: string;
+  assignment: ArchetypeAssignment;
+}
 
-const CIO = 'Chief Information Officer';
-const SYSTEMS = 'VP Business Systems';
-const CISO = 'Chief Information Security Officer';
-const CRO = 'Chief Revenue Officer';
-const SHORT: Record<string, string> = { [CIO]: 'CIO', [SYSTEMS]: 'VP Systems', [CISO]: 'CISO', [CRO]: 'CRO' };
-
-const SEATS: TableSeat[] = [CIO, SYSTEMS, CISO, CRO].map((role) => ({ key: role, name: role, role }));
-
-/** The hero room's cast, for other landing cards that show the same people. */
-export const heroCast = castLookup(SEATS, ACCOUNT_SEED);
-const nameOf = (role: string) => heroCast(role)?.firstName ?? SHORT[role] ?? role;
-
-const SET_UP_LINE = 'My sellers’ agent has waited four months on IT.';
-const HERO_LINE = 'We just found four agents in production nobody approved. I’m not signing off on a fifth.';
-
-type HeroMove = {
-  key: string;
+export interface HeroMove {
   text: string;
   optimal: boolean;
-  speaker: string;
   cooled: string[];
-  reply: () => string;
-  hears: () => string;
-};
+  reply: string;
+  hears: string;
+}
 
-const HERO_MOVES: HeroMove[] = [
-  {
-    key: '1',
-    text: 'Our layer blocks every unsafe agent action automatically.',
-    optimal: false,
-    speaker: CISO,
-    cooled: [CISO, SYSTEMS],
-    reply: () => 'Every vendor says automatically. Which of the four would it have stopped?',
-    hears: () => `${nameOf(CISO)} goes Guarded. A promise, not a control.`
-  },
-  {
-    key: '2',
-    text: 'Let’s fast-track the sales agent and govern the rest later.',
-    optimal: false,
-    speaker: CISO,
-    cooled: [CISO, CIO, SYSTEMS],
-    reply: () => 'So the fifth unapproved agent gets a fast lane.',
-    hears: () => `${nameOf(CISO)} holds the veto. ${nameOf(CIO)} sides with security.`
-  },
-  {
-    key: '3',
-    text: 'Who owns each one, and what can it write to?',
-    optimal: true,
-    speaker: CISO,
-    cooled: [SYSTEMS],
-    reply: () => `Two have no owner. One edits renewal prices. Close that and ${nameOf(CRO)} gets the sales agent.`,
-    hears: () => `${nameOf(CISO)} names the veto’s price. ${nameOf(CRO)} leans in. ${nameOf(SYSTEMS)} stays Guarded.`
-  }
-];
+export interface HeroRoomProps {
+  label: string;
+  seats: HeroSeat[];
+  speaker: string;
+  setUp: { role: string; line: string };
+  line: string;
+  moves: HeroMove[];
+  posture: { open: string; guarded: string; leaning_in: string };
+  /** The first plate and its role title, then the rung after it (rubrics + trophy plates). */
+  plate: { label: string; title: string; next: string };
+  /** The deal ledger: MEDDPICC rows before and after the strong move, and the forecast stage it moves to. */
+  ledger: { label: string; before: string; after: string; done: boolean }[];
+  forecast: { before: string; after: string };
+}
 
-export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void }) {
+type Posture = 'open' | 'guarded' | 'leaning_in';
+
+export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture, plate, ledger, forecast }: HeroRoomProps) {
   const [picked, setPicked] = useState<number | null>(null);
+  const result = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -84,195 +54,153 @@ export function HeroSandbox({ onLaunchDefault }: { onLaunchDefault?: () => void 
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
       const n = Number(event.key);
-      if (n >= 1 && n <= HERO_MOVES.length) {
+      if (n >= 1 && n <= moves.length) {
         event.preventDefault();
         setPicked(n - 1);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [moves.length]);
 
-  const baseRoom = useMemo(() => {
-    const curriculum = loadCurriculum();
-    return setUpRoom(curriculum, {
-      clusterId: HERO_CLUSTER,
-      verticalId: HERO_VERTICAL,
-      seatId: HERO_SEAT,
-      tier: 1,
-      mode: 'drill',
-      drillIndex: 1
-    }).state;
-  }, []);
+  // On a phone the buyer's reply lands under the moves: bring it into view, never past the room.
+  useEffect(() => {
+    if (picked !== null) result.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [picked]);
 
-  const move = picked !== null ? HERO_MOVES[picked]! : null;
+  const move = picked !== null ? moves[picked]! : null;
   const verified = Boolean(move?.optimal);
-  const guarded = Boolean(move && !move.optimal);
-
-  const liveRoomState: RoomState = useMemo(
-    () => ({
-      ...baseRoom,
-      mood: { ...baseRoom.mood, trust: verified ? 80 : guarded ? 50 : 70, risk: guarded ? 45 : 25 },
-      cold: move ? move.cooled : [CISO, SYSTEMS]
-    }),
-    [baseRoom, move, verified, guarded]
-  );
-
+  const cold = move ? move.cooled : [speaker, seats[1]?.role ?? ''];
   // The CRO has spoken (the set-up line); the CISO cut in. A strong move brings both forward, while VP Business
   // Systems (on call for every agent at quarter close) stays Guarded: a taste of the people the full room makes you win.
-  const spokenRoles = useMemo(() => (verified ? [CRO, CISO] : [CRO]), [verified]);
+  const spoken = verified ? [setUp.role, speaker] : [setUp.role];
+  const postureOf = (role: string): Posture => (cold.includes(role) ? 'guarded' : spoken.includes(role) ? 'leaning_in' : 'open');
+  const nameOf = (role: string) => seats.find((seat) => seat.role === role);
+  const cisoSeat = nameOf(speaker);
+  const setUpSeat = nameOf(setUp.role);
 
   return (
-    <div className="mx-auto mt-10 max-w-architect px-4">
-      <div className="v6-cockpit-stage overflow-hidden rounded-card border border-hairline bg-paper text-left shadow-card">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline bg-coolPaper px-6 py-4">
-          <span className="t-label text-slate">AGENTIC HARNESS × SOFTWARE &amp; TECH</span>
-          <div className="flex flex-wrap items-center gap-4">
-            <SegmentedProgressBar total={5} completed={verified ? 4 : 3} variant="green" className="w-24" />
-            {verified ? (
-              <span className="signal-settled rounded-full border border-profit bg-profit-soft px-3 py-1 t-chip text-profit-ink">
-                Veto · Path agreed ✓
+    <div className="overflow-hidden rounded-card border border-hairline bg-paper text-left shadow-card">
+      <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-3 lg:px-6">
+        <span className="truncate t-label text-slate">{label}</span>
+        {verified ? (
+          <span className="signal-settled shrink-0 rounded-full border border-profit bg-profit-soft px-3 py-1 t-chip text-profit-ink">Veto · path agreed ✓</span>
+        ) : move ? (
+          <span className="animate-guarded-shake shrink-0 rounded-full border border-leak bg-leak-soft px-3 py-1 t-chip text-leak-ink">Veto · holding</span>
+        ) : (
+          <span className="shrink-0 rounded-full border border-hairline bg-deep px-3 py-1 t-chip text-slate">Veto · {cisoSeat?.short}</span>
+        )}
+      </div>
+
+      <ul className="grid grid-cols-4 gap-1 border-b border-hairline px-2 py-2 lg:gap-3 lg:px-6 lg:py-3" aria-label="At the table">
+        {seats.map((seat) => {
+          const mood = postureOf(seat.role);
+          const lit = seat.role === speaker;
+          const ring = mood === 'guarded' ? 'ring-2 ring-leak' : mood === 'leaning_in' ? 'ring-2 ring-profit' : 'ring-1 ring-rule-strong';
+          return (
+            <li
+              key={seat.role}
+              className={`flex min-w-0 flex-col items-center gap-1 rounded-panel border px-1 py-2 text-center lg:p-2 transition-colors duration-rise lg:flex-row lg:items-center lg:gap-3 lg:text-left ${
+                lit ? 'border-ink bg-warmPaper' : 'border-transparent'
+              }`}
+            >
+              <RolePortrait assignment={seat.assignment} size="md" posture={mood} ringClass={ring} />
+              <span className="flex w-full min-w-0 flex-col">
+                <span className="truncate t-chip text-ink">{seat.firstName}</span>
+                <span className="hidden truncate t-chip font-normal text-slate lg:block">{seat.short}</span>
+                <span className={`truncate t-chip ${mood === 'guarded' ? 'text-leak-ink' : mood === 'leaning_in' ? 'text-profit-ink' : 'text-transparent'}`}>
+                  {mood === 'open' ? posture.open : posture[mood]}
+                </span>
               </span>
-            ) : guarded ? (
-              <span className="animate-guarded-shake rounded-full border border-leak bg-leak-soft px-3 py-1 t-chip text-leak-ink">
-                Veto · Holding
-              </span>
-            ) : (
-              <span className="rounded-full border border-hairline bg-deep px-3 py-1 t-chip text-slate">
-                Veto · {SHORT[CISO]}
-              </span>
-            )}
-          </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="cascade flex flex-col gap-3 px-4 py-4 lg:gap-4 lg:px-6 lg:py-6">
+        <p className="t-small text-slate">
+          <span className="font-medium text-charcoal">{setUpSeat?.firstName} · {setUpSeat?.short}</span> “{setUp.line}”
+        </p>
+
+        <div className="flex flex-col gap-2">
+          <p className="flex flex-wrap items-center gap-2 t-small text-slate">
+            <span className="rounded-sm bg-leak-soft px-2 t-chip text-leak-ink">Cuts in</span>
+            {cisoSeat?.firstName} · {cisoSeat?.short} · holds the veto
+          </p>
+          <blockquote className="t-stage text-ink">“{line}”</blockquote>
         </div>
 
-        <div className="border-b border-hairline bg-paper px-6 py-5">
-          <TableStrip
-            seats={SEATS}
-            active={CISO}
-            state={liveRoomState}
-            spoken={spokenRoles}
-            pulsedSpeaker={verified ? CRO : null}
-            accountSeed={ACCOUNT_SEED}
-          />
-          <ul className="grid grid-cols-4 gap-2 lg:hidden" aria-label="At the table">
-            {SEATS.map((seat) => {
-              const info = heroCast(seat.role)!;
-              const isGuarded = (liveRoomState.cold ?? []).includes(seat.key);
-              const isLeaning = !isGuarded && spokenRoles.includes(seat.key);
-              const posture = isGuarded ? 'guarded' : isLeaning ? 'leaning_in' : 'open';
-              return (
-                <li key={seat.key} className="flex flex-col items-center gap-1 text-center">
-                  <RolePortrait assignment={info} size="md" posture={posture} />
-                  <span className="w-full truncate t-chip text-ink">{info.firstName}</span>
-                  <span className="w-full truncate t-chip text-slate">{SHORT[seat.role]}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <p className="t-small font-medium text-ink">
+          <span className="font-normal text-slate">You’re the seller.</span> Your move?
+        </p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="flex flex-col gap-6 p-6 lg:col-span-8 lg:p-8">
-            <p className="t-small text-slate">
-              <span className="font-medium text-charcoal">{nameOf(CRO)} · CRO</span> “{SET_UP_LINE}”
-            </p>
-
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <span className="rounded-sm bg-leak-soft px-2 py-0.5 t-chip text-leak-ink">Cuts in</span>
-                <span className="t-small text-slate">{nameOf(CISO)} · CISO · holds the veto</span>
-              </div>
-              <blockquote className="t-stage text-ink">“{HERO_LINE}”</blockquote>
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <p className="pt-2 t-body font-medium text-ink">
-                <span className="text-slate">You’re the seller.</span> How would you respond?
-              </p>
-              {HERO_MOVES.map((m, idx) => {
-                const selected = picked === idx;
-                const stateClasses = selected
-                  ? m.optimal
-                    ? 'border-profit bg-provenPaper'
-                    : 'border-leak bg-leak-soft'
-                  : 'border-rule bg-paper hover:border-rule-strong hover:shadow-lift';
-                return (
-                  <button
-                    key={m.key}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setPicked(idx)}
-                    className={`flex min-h-tap w-full items-start gap-3 rounded-panel border p-4 text-left transition-all duration-quick ${stateClasses}`}
-                  >
-                    <span className="v6-keycap grid h-6 w-6 shrink-0 place-items-center t-chip text-charcoal">{m.key}</span>
-                    <span className="t-body text-ink">{m.text}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {move && (
-              <div
-                className={`flex animate-rise flex-wrap items-center justify-between gap-4 rounded-panel border p-4 ${
-                  verified ? 'border-profit bg-provenPaper' : 'border-leak bg-leak-soft'
-                }`}
+        <div className="flex flex-col gap-2">
+          {moves.map((m, idx) => {
+            const selected = picked === idx;
+            return (
+              <button
+                key={m.text}
+                type="button"
+                aria-pressed={selected}
+                data-state={selected ? (m.optimal ? 'right' : 'wrong') : undefined}
+                onClick={() => setPicked(idx)}
+                className="choice min-h-tap py-2 lg:py-3"
               >
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <p className="t-body font-medium text-ink">“{move.reply()}”</p>
-                  <p className="t-small text-charcoal">{move.hears()}</p>
-                </div>
-                {verified ? (
-                  <button type="button" onClick={onLaunchDefault} className="btn-lit btn-small w-auto shrink-0 px-5">
-                    Take the next turn →
-                  </button>
-                ) : (
-                  <button type="button" onClick={() => setPicked(null)} className="btn-quiet btn-small shrink-0">
-                    Try Another Move
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-
-          <aside
-            aria-label="Deal ledger"
-            className="flex flex-col justify-between gap-6 border-t border-hairline bg-coolPaper p-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:p-8"
-          >
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center justify-between">
-                <span className="t-label text-slate">DEAL LEDGER</span>
-                <span className="t-chip text-slate">{verified ? 'Best case' : 'Pipeline'}</span>
-              </div>
-              <div className="flex flex-col gap-3">
-                <LedgerRow label="Metrics" note="30 agents live" done />
-                <LedgerRow label="Champion" note={nameOf(CRO)} done />
-                <LedgerRow key={verified ? 'v' : 'o'} label="Decision criteria" note={verified ? 'Owner + scoped writes' : 'Open'} done={verified} />
-              </div>
-            </div>
-            <p className="t-small text-slate">
-              Simulated buyers.
-              <span className="hidden sm:inline">
-                {' '}Press <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">1</span>{' '}
-                <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">2</span> or{' '}
-                <span className="v6-keycap inline-block px-1.5 py-0.5 t-chip text-charcoal">3</span> to play.
-              </span>
-            </p>
-          </aside>
+                <span className="keycap">{idx + 1}</span>
+                <span className="t-body text-ink">{m.text}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
-    </div>
-  );
-}
 
-function LedgerRow({ label, note, done }: { label: string; note: string; done: boolean }) {
-  return (
-    <div
-      className={`flex items-center justify-between gap-3 rounded-tile border px-4 py-3 transition-colors duration-quick ${
-        done ? 'signal-settled border-profit bg-provenPaper' : 'border-hairline bg-paper'
-      }`}
-    >
-      <span className="t-small font-medium text-ink">{label}</span>
-      <span className={`truncate t-chip ${done ? 'text-profit-ink' : 'text-slate'}`}>{done ? `✓ ${note}` : note}</span>
+      <div ref={result} aria-live="polite">
+        {move && (
+          <div
+            key={picked}
+            className={`flex animate-rise flex-col gap-3 border-t px-4 py-4 lg:px-6 lg:py-5 ${verified ? 'border-profit bg-provenPaper' : 'border-leak bg-leak-soft'}`}
+          >
+            <p className="t-body font-medium text-ink">
+              <span className="font-normal text-slate">{cisoSeat?.firstName}:</span> “{move.reply}”
+            </p>
+            <p className="t-small text-charcoal">{move.hears}</p>
+            {verified ? (
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="animate-pop grid h-9 w-9 shrink-0 place-items-center rounded-full bg-profit t-small text-white" aria-hidden="true">✓</span>
+                  <span className="flex flex-col">
+                    <span className="t-small font-medium text-ink">{plate.label} · {plate.title}</span>
+                    <span className="t-chip font-normal text-slate">Next rung: {plate.next}</span>
+                  </span>
+                </div>
+                <Link href="/start" className="btn-lit lg:w-auto lg:px-8">
+                  Build my deal →
+                </Link>
+              </div>
+            ) : (
+              <button type="button" onClick={() => setPicked(null)} className="btn-quiet btn-small self-start">
+                Try another move
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 border-t border-hairline bg-coolPaper px-4 py-3 lg:px-6" aria-label="Deal ledger">
+        <span className="t-label text-slate">{verified ? forecast.after : forecast.before}</span>
+        {ledger.map((row) => {
+          const done = row.done || verified;
+          return (
+            <span
+              key={`${row.label}-${done}`}
+              className={`rounded-full border px-3 py-1 t-chip ${done ? 'signal-settled border-profit bg-provenPaper text-profit-ink' : 'border-hairline bg-paper text-slate'}`}
+            >
+              {row.label} · {done ? `✓ ${verified ? row.after : row.before}` : row.before}
+            </span>
+          );
+        })}
+        <span className="ml-auto hidden t-chip font-normal text-slate lg:inline">Simulated buyers · keys 1 2 3</span>
+      </div>
     </div>
   );
 }
