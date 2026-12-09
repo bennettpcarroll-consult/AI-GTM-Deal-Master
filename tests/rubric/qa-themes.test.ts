@@ -250,7 +250,7 @@ describe('QA theme: the brief is open from day one, never earned [A-059, B-011, 
     const fresh = { id: 'x', clusterId: 'foundation_models', verticalId: 'insurance', seatId: 'openai', createdAt: '', sessions: [], drills: {}, boss: {} } as Trajectory;
     for (const section of BRIEF_SECTIONS) expect(sectionProven(fresh, section.id)).toBe(false);
     expect(sectionProven({ ...fresh, boss: { '2': { passed: true, bestScore: 90 } } }, 'counters')).toBe(true);
-    for (const page of ['src/app/brief/page.tsx', 'src/app/brief/pitch/page.tsx', 'src/app/competition/page.tsx']) {
+    for (const page of ['src/app/brief/page.tsx', 'src/app/brief/pitch/page.tsx', 'src/app/brief/rivals/page.tsx']) {
       const text = read(page);
       expect(text, page).not.toMatch(/\bLock\b|unlocked|Unlocks in Pillar/);
     }

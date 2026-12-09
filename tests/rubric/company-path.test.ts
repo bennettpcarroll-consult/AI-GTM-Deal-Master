@@ -151,7 +151,7 @@ describe('company path: field signals and Competition follow the company', () =>
   });
 
   it('locks Competition to the path’s company and puts the deal’s rival first', () => {
-    const page = read('app/competition/page.tsx');
+    const page = read('app/brief/rivals/page.tsx');
     expect(page).toContain('trajectory?.seatId');
     expect(page).toContain('In this deal');
   });

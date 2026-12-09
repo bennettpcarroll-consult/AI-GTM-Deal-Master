@@ -33,7 +33,7 @@ export default function SignalsPage() {
     <AppShell state={state} trajectory={trajectory}>
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-3 rounded-card bg-paper lg:border lg:border-hairline lg:p-6 lg:shadow-sm">
-          <Link href="/competition" className="self-start t-small font-medium text-slate hover:text-ink hover:underline">
+          <Link href="/brief/rivals" className="self-start t-small font-medium text-slate hover:text-ink hover:underline">
             ← Rivals
           </Link>
           <div className="flex flex-col gap-2">

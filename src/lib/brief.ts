@@ -19,7 +19,7 @@ import type { Trajectory } from './store';
 export const BRIEF_TABS = [
   { id: 'account', label: 'Account', href: '/brief' },
   { id: 'pitch', label: 'Pitch', href: '/brief/pitch' },
-  { id: 'rivals', label: 'Rivals', href: '/competition' }
+  { id: 'rivals', label: 'Rivals', href: '/brief/rivals' }
 ] as const;
 export type BriefTabId = (typeof BRIEF_TABS)[number]['id'];
 

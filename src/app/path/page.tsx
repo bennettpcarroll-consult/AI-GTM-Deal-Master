@@ -18,7 +18,7 @@ import { loadCompetition, seatById } from '@/lib/competition';
 import { dealCanvas } from '@/lib/canvas';
 import { arcFor, dealAccount, loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
-import { pathFor, progressBeat, type PathNode, type PillarPath, type ProgressBeat } from '@/lib/path';
+import { pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
 import { DealTrophyPlaque } from '@/components/trophy/deal-trophy-plaque';
 import { deriveDealTrophy, loadSellerProfile } from '@/lib/trophy';
 import { assignRoomArchetypes, assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
@@ -226,7 +226,7 @@ export default function PathPage() {
                         <PillarIcon name={rubric.icon} className="h-4 w-4" />
                       </span>
                     </div>
-                    <CourseSegments pillars={allNodes} held={held && beat ? { tier: beat.tier, value: beat.before } : undefined} />
+                    <StepSegments nodes={nodes} done={held && beat?.tier === tier ? beat.before : passedSteps} />
                   </header>
                   {trail}
                 </section>
@@ -257,29 +257,22 @@ export default function PathPage() {
   );
 }
 
-/** Course progress inside the unit header: one segment per pillar, filled by the steps done. */
-function CourseSegments({ pillars, held }: { pillars: PillarPath[]; held?: { tier: Tier; value: number } }) {
+/**
+ * Pillar progress inside the unit header: one segment per step, so the bar and its "2/5" always agree
+ * (blueprint audit 2026-12-09: four pillar segments beside a step count read as broken maths). The progress beat
+ * holds the old count, then the newly done segment fills.
+ */
+function StepSegments({ nodes, done }: { nodes: PathNode[]; done: number }) {
   return (
-    <div className="mt-4 flex gap-1.5">
-      {pillars.map(({ tier, nodes }) => {
-        const done = held?.tier === tier ? held.value : nodes.filter((node) => node.state === 'done').length;
-        return (
+    <div className="mt-4 flex gap-1.5" role="progressbar" aria-label="Pillar steps" aria-valuenow={done} aria-valuemin={0} aria-valuemax={nodes.length}>
+      {nodes.map((node, index) => (
+        <span key={`${node.key}-${index}`} className="block h-1.5 flex-1 overflow-hidden rounded-full bg-deep">
           <span
-            key={tier}
-            className="block h-1.5 flex-1 overflow-hidden rounded-full bg-deep"
-            role="progressbar"
-            aria-label={`Pillar 0${tier}`}
-            aria-valuenow={done}
-            aria-valuemin={0}
-            aria-valuemax={nodes.length}
-          >
-            <span
-              className="block h-full rounded-full bg-scale-ink transition-[width] duration-bar ease-out"
-              style={{ width: `${Math.round((done / nodes.length) * 100)}%` }}
-            />
-          </span>
-        );
-      })}
+            className="block h-full rounded-full bg-scale-ink transition-[width] duration-bar ease-out"
+            style={{ width: index < done ? '100%' : '0%' }}
+          />
+        </span>
+      ))}
     </div>
   );
 }
