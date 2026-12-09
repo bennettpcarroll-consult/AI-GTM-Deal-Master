@@ -88,3 +88,27 @@ Before sending the briefs again:
 - Add every fixed finding to the regression list (part 6B of the brief), so the next round re-checks it.
 - Keep one overlap run that both reviewers play the same way, to compare their judgement on identical content.
 - Change the slices so each round covers new companies and industries.
+
+## 6. 10x runs (from round 6, 2026-12-09)
+
+Rounds 1 to 5 hunted defects. A 10x run hunts the gap to world class, across nine dimensions (speed, interaction craft, information design, learning design, visual system, flow, trust, access, and polish, which every reviewer scores on every surface with a twelve-point stress test run as a principal product designer) with named benchmark products and expert personas. Benney (2026-12-09) wanted Gemini's specs to stop dying on intake: most rows of PRs 209 to 214 re-proposed settled decisions or described pages and files that don't exist. Everything lives in `docs/qa/10x/`.
+
+| File | Job |
+| --- | --- |
+| `framework.md` | The shared bar: dimensions and 1/3/5 anchors, personas, guardrails, challenge lane, real routes, measured baseline, return schema, system vocabulary |
+| `guardrails.json` | "Decided, don't re-propose" (G01 to G17), each with its source and tripwire phrases. One source for the briefs and intake |
+| `grok-brief.md` | Reviewer A, the live run: measures (PageSpeed), plays two paths, keyboard, zoom and refresh. D1, D4, D6, D7, D8 |
+| `gemini-brief.md` | Reviewer B, the benchmark teardown from the screen pack: D2, D3, D5 and D4 as designed. Both score the same three surfaces (A0/B0) |
+| `scoreboard.json` | Adopt rate and void rate per reviewer per run |
+
+**Before a run.** Run `pnpm qa:briefs` (rewrites the generated blocks; `qa-10x.test.ts` fails if they are stale), update the baseline in `framework.md` section 7 from `pnpm perf:probe --browser <url>`, and shoot the screen pack: `pnpm qa:pack <live or local url> <dir>`. Copy the briefs and the pack to the project files under `qa/round-<n>-10x/`. Each brief is one self-contained paste.
+
+**Intake.**
+
+1. `pnpm qa:intake --round <n> --pack <dir> <A report> <B report>` parses each report's single `json` block. Schema failures and void rows (no such route, names code, no checkable evidence, a challenge without its case) are listed with the reason and never triaged. Rows that trip a guardrail are flagged with its id. Rows on the same surface and dimension whose title and proposal share half their content words become one cluster; clusters both reviewers raised are marked `both` and sorted first. The draft lands in `docs/qa/<date>-round-<n>-10x.md`.
+2. Claude reproduces every cluster on the built app (`perf:probe` for speed claims, Playwright for the rest) and writes a verdict: `adopt`, `adapt` (say what changed), `queue` (debt, with a ratchet), `reject: <reason>` (cite the guardrail id where one applies), or `ask` for a valid challenge.
+3. Challenges go to Benney as one decision card, at most three, ranked by impact. Nothing in the challenge lane is built without his yes.
+4. Build the adopted clusters on every path, gate each recurring theme (a theme code in section 3, or a new test), and lower any ratchet the work improves, including `tests/rubric/perf-budget.json` (gzip JS per key route, checked in CI by `perf-probe.cjs --check`).
+5. `pnpm qa:intake --score <ledger>` writes each reviewer's adopt and void rate to the scoreboard. Targets: 60% adopted or queued, under 10% void.
+
+**Compounding.** A proposal rejected twice becomes a guardrail with tripwires. Every void reason becomes a line in the next brief. A reviewer under target gets a narrower brief. An adopted challenge retires its guardrail. Then regenerate the briefs.

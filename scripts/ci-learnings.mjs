@@ -10,6 +10,7 @@ const CHECKS = [
   { id: 'curriculum', label: 'Curriculum packs', command: 'pnpm curriculum:validate', pattern: /error|invalid|unknown|missing|expected/i },
   { id: 'rubric', label: 'Rubric regression tests', command: 'pnpm test:rubric', pattern: /FAIL|✗|×|AssertionError|Expected|Received/ },
   { id: 'build', label: 'Build', command: 'pnpm build', pattern: /Error|Failed to compile|Type error/ },
+  { id: 'perf', label: 'Perf budget', command: 'node scripts/perf-probe.cjs --check', pattern: /Over budget/ },
 ];
 
 // What each failure usually means in this repo, so the next agent starts from the cause.
@@ -17,6 +18,7 @@ const HINTS = {
   typecheck: 'Schema or prop types drifted. Change src/lib/curriculum/schema.ts first, then callers.',
   curriculum: 'A JSON pack broke a cross-check in src/lib/curriculum/load.ts (unknown skill, missing scenario, signal without a skill).',
   rubric: 'Grading behaviour changed. Never weaken a test: verbatim evidence must still cite a buyer turn.',
+  perf: 'A route ships more gzip JS than tests/rubric/perf-budget.json allows. Usually curriculum data or a new dependency landed in the shared client bundle: load it per route instead. Raise a budget only with the reason in the PR.',
   build: 'Usually a client/server boundary or an unused import that only the production build catches.',
 };
 

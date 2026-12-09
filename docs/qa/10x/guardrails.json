@@ -1,0 +1,220 @@
+{
+  "note": "Decided, don't re-propose. One source for both 10x briefs (pnpm qa:briefs writes the block between the guardrail markers) and for the intake tripwires (scripts/qa-intake.ts). A tripwire only flags a row for Claude to read; it is not a verdict. To reverse a decision a reviewer files a challenge row (framework.md, section 5). Add a guardrail when the same proposal is rejected twice.",
+  "guardrails": [
+    {
+      "id": "G01",
+      "decided": "Motion is one CSS vocabulary built from MOTION tokens (screen fade, cascade, press, keycap, answer landing). No animation library (framer-motion, GSAP, Lottie, react-spring), no layoutId glides, opacity and transform only.",
+      "source": "PR 209, PR 212, docs/design-system.md section 7",
+      "tripwires": [
+        "framer",
+        "motion\\.div",
+        "gsap",
+        "lottie",
+        "react-spring",
+        "layoutid",
+        "spring (physics|preset)"
+      ]
+    },
+    {
+      "id": "G02",
+      "decided": "The action gradient (.btn-lit) is the one primary action per view. Secondary is .btn-quiet. No solid black or ink CTAs.",
+      "source": "PR 184, PR 212",
+      "tripwires": [
+        "black (cta|button)",
+        "#111827",
+        "(solid|ink|dark) (cta|button|pill)",
+        "replace the gradient"
+      ]
+    },
+    {
+      "id": "G03",
+      "decided": "One palette and one type system, both in tokens.ts: Bricolage Grotesque for display, Geist for the rest, one fluid capped ramp, 4px grid, light mode only, and a 400/500 weight ceiling in the app. No second palette, no new fonts, no arbitrary sizes.",
+      "source": "PRs 60, 183, 209, 212; docs/design-system.md",
+      "tripwires": [
+        "champagne",
+        "\\bgold\\b",
+        "alabaster",
+        "obsidian",
+        "mono(space)? (font|type)",
+        "new (palette|font|typeface)",
+        "dark (mode|theme)",
+        "font-weight: ?(600|700|800|900)",
+        "(semi)?bold headings?"
+      ]
+    },
+    {
+      "id": "G04",
+      "decided": "The logo is the Quota mark (two ink bars and a gradient arrow bar), rendered only by <Mark> at 16, 32, 48 or 64px. No letter monograms, no redraws.",
+      "source": "PR 59, docs/brand.md",
+      "tripwires": [
+        "monogram",
+        "new logo",
+        "logo (redesign|refresh)",
+        "rebrand"
+      ]
+    },
+    {
+      "id": "G05",
+      "decided": "The landing's message and structure are Benney's picks: the headline, the three numbered reasons, one gradient CTA, and the playable hero room under it. Propose craft (speed, motion, alignment) freely; no hero rewrite, new headline, value strips, bento grids, testimonials, logo walls or footer.",
+      "source": "PRs 39-43, 53-55, 166-178, 193",
+      "tripwires": [
+        "hero (rewrite|redesign)",
+        "new headline",
+        "bento",
+        "value strip",
+        "testimonial",
+        "logo wall",
+        "landing footer",
+        "above the fold section"
+      ]
+    },
+    {
+      "id": "G06",
+      "decided": "Brevity: no explanatory sentences on screen. Labels and values only; detail nests in a disclosure. Every word has to earn its place, and a fix removes words before it adds any.",
+      "source": "AGENTS.md rule 4, PR 15, PR 40",
+      "tripwires": [
+        "(add|show) (a |an )?(tooltip|helper text|explainer|caption|intro paragraph|description line)",
+        "onboarding tour",
+        "coach ?marks?",
+        "contextual (label|copy)",
+        "\"checking"
+      ]
+    },
+    {
+      "id": "G07",
+      "decided": "Performance gamification only: the weekday streak, the deal forecast and verified buyer proof. No gauges, timers, countdowns, combos, strike bars, lifelines, XP, points deltas, confetti or mascots.",
+      "source": "docs/game-design-rubric.md, PR 31, AGENTS.md rule 4",
+      "tripwires": [
+        "gauge",
+        "timer",
+        "countdown",
+        "confetti",
+        "mascot",
+        "\\bxp\\b",
+        "combo",
+        "lifeline",
+        "strike bar",
+        "\\+\\d+ points",
+        "waveform"
+      ]
+    },
+    {
+      "id": "G08",
+      "decided": "Zero typing: every learner action is a tap or a key. No free text, chat input, voice input or LLM-graded answers in this phase.",
+      "source": "AGENTS.md rule 5",
+      "tripwires": [
+        "free[- ]?text",
+        "type (your|a|the) (answer|reply|response)",
+        "text (box|input|field) for",
+        "voice (input|mode|answer)",
+        "llm (judge|grad)",
+        "open[- ]ended answer"
+      ]
+    },
+    {
+      "id": "G09",
+      "decided": "The app is a static export on Vercel (dealmaster.tech) and GitHub Pages (QA). No server, API routes, database or accounts in this phase; progress lives in the browser.",
+      "source": "AGENTS.md Commands, PRs 49-52",
+      "tripwires": [
+        "api route",
+        "server action",
+        "database",
+        "user accounts?",
+        "sign[- ]?up flow",
+        "log ?in wall",
+        "backend"
+      ]
+    },
+    {
+      "id": "G10",
+      "decided": "People in rooms are roles, never real named executives. Real companies appear only on their cited public posture, with a disclosure that people and numbers are simulated.",
+      "source": "AGENTS.md rule 6, PR 185",
+      "tripwires": [
+        "real (exec|executive|ceo|cfo|cio|ciso)",
+        "named executive",
+        "linkedin photo",
+        "actual (ceo|cfo|cio)"
+      ]
+    },
+    {
+      "id": "G11",
+      "decided": "Cited facts only. Every company, customer or market claim is dated and sourced and passes the freshness gate. No illustrative or placeholder numbers presented as fact.",
+      "source": "AGENTS.md rules 7 and 8, docs/field-signals.md",
+      "tripwires": [
+        "illustrative (figure|number|stat)",
+        "placeholder (data|number)",
+        "industry average",
+        "made[- ]up"
+      ]
+    },
+    {
+      "id": "G12",
+      "decided": "One decision per screen. Flows are FocusScreen with one footer action; hubs are AppShell with four tabs: Path, Brief, Skills, Settings. The Brief is open from day one and nothing gates reading.",
+      "source": "AGENTS.md rules 4 and 11, PR 198",
+      "tripwires": [
+        "dashboard (tab|page|home)",
+        "fifth tab",
+        "new (nav|tab) item",
+        "lock the brief",
+        "gate the brief"
+      ]
+    },
+    {
+      "id": "G13",
+      "decided": "Say it once. Each fact has one source and one home (dealBrief, castLookup); a buyer quote shows once; secondary state is a collapsed pill, never a permanent row.",
+      "source": "AGENTS.md rule 4, PRs 198, 213",
+      "tripwires": [
+        "(also|repeat( it)?) (show|shown) (on|in)",
+        "summary strip",
+        "dossier strip",
+        "always[- ]visible (tracker|meddpicc|panel)",
+        "persistent (tracker|panel)"
+      ]
+    },
+    {
+      "id": "G14",
+      "decided": "Never repeat questions. A pillar is three drills, a one-screen recap, then the next pillar. No end-of-pillar replay, boss or capstone; one final review closes the course.",
+      "source": "AGENTS.md rule 6",
+      "tripwires": [
+        "boss (fight|level|room)",
+        "capstone",
+        "replay (the|all) (drill|question)",
+        "gauntlet",
+        "end[- ]of[- ]pillar (quiz|test)"
+      ]
+    },
+    {
+      "id": "G15",
+      "decided": "The room is neutral: ink on deep, no layer or pillar colour as a UI accent. Pillar colours mark identity only; violet is never a UI accent.",
+      "source": "PR 212, AGENTS.md rule 4",
+      "tripwires": [
+        "colou?r[- ]code (the room|turns|speakers)",
+        "accent colou?r",
+        "layer colou?r in the room",
+        "tint the room"
+      ]
+    },
+    {
+      "id": "G16",
+      "decided": "Art is never fabricated and goes only where it reads at its real size (64px and up). Portraits and awards come from supplied assets; no AI-generated or stock imagery.",
+      "source": "PRs 209, 210, 212",
+      "tripwires": [
+        "generate (portraits|illustrations|icons|art)",
+        "ai[- ]generated (art|image)",
+        "stock (photo|image)",
+        "3d (render|illustration)",
+        "lottie"
+      ]
+    },
+    {
+      "id": "G17",
+      "decided": "Every fix applies to every path (base and company paths) and every surface of its kind. No one-flagship pilots.",
+      "source": "Product owner rule, 2026-11-26",
+      "tripwires": [
+        "flagship",
+        "just (this|one) path",
+        "pilot (it )?on one"
+      ]
+    }
+  ]
+}

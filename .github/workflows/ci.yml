@@ -41,7 +41,16 @@ jobs:
       - name: Build
         id: build
         if: ${{ !cancelled() }}
+        # The static export is what Vercel and Pages serve, so CI builds the same thing and can weigh it.
+        env:
+          STATIC_EXPORT: '1'
         run: pnpm build 2>&1 | tee ci-logs/build.log
+      # Speed budget (docs/qa-method.md, section 6): gzip JS each key route ships on first load.
+      # tests/rubric/perf-budget.json is a ratchet: lower it when a route gets lighter.
+      - name: Perf budget
+        id: perf
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/perf-probe.cjs --check 2>&1 | tee ci-logs/perf.log | tee -a "$GITHUB_STEP_SUMMARY"
       # How company-specific each company path is (own vs sibling-shared lines), written to the job summary.
       - name: Seat audit
         if: ${{ !cancelled() }}
@@ -65,6 +74,7 @@ jobs:
           OUTCOME_CURRICULUM: ${{ steps.curriculum.outcome }}
           OUTCOME_RUBRIC: ${{ steps.rubric.outcome }}
           OUTCOME_BUILD: ${{ steps.build.outcome }}
+          OUTCOME_PERF: ${{ steps.perf.outcome }}
         run: node scripts/ci-learnings.mjs
       - name: Upload learnings
         if: ${{ !cancelled() }}
