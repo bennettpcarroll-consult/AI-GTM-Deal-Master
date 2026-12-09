@@ -15,7 +15,8 @@ const expect = (ok, message) => {
 const path = (page) => new URL(page.url()).pathname.replace(/\/$/, '') || '/';
 const saved = (page) => page.evaluate((key) => localStorage.getItem(key), KEY);
 const storageSize = (page) => page.evaluate(() => localStorage.length + sessionStorage.length);
-const heroCta = (page) => page.locator('main button.btn-lit').first();
+// The header's quiet way in (front door rebuild, 2026-12-09): "Build my deal" for a new visitor, "Resume my deal" for a learner.
+const heroCta = (page) => page.getByRole('link', { name: 'Build my deal', exact: true });
 
 async function settle(page, wanted) {
   await page.waitForURL((url) => (url.pathname.replace(/\/$/, '') || '/') === wanted, { timeout: 10000 }).catch(() => {});
@@ -56,21 +57,21 @@ async function clearFromSettings(page) {
     await page.close();
   }
 
-  // 2. A new visitor who plays the hero room and takes the next turn also goes to setup.
+  // 2. A new visitor who plays the hero room and wins the move also goes to setup through "Build my deal →".
   {
     const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
     await page.goto(`${base}/`);
     for (let key = 1; key <= 4; key += 1) {
       await page.keyboard.press(String(key));
       await page.waitForTimeout(200);
-      const next = page.getByRole('button', { name: /Take the next turn/ });
+      const next = page.locator('main').getByRole('link', { name: /Build my deal →/ });
       if (await next.count()) {
         await next.click();
         break;
       }
     }
     await settle(page, '/start');
-    expect(path(page) === '/start', `hero room: "Take the next turn" opens setup (got ${path(page)})`);
+    expect(path(page) === '/start', `hero room: "Build my deal →" opens setup (got ${path(page)})`);
     expect((await saved(page)) === null, 'hero room: no path saved before setup');
     await page.close();
   }
