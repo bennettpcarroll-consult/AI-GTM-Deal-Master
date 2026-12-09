@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, Check, Landmark } from 'lucide-react';
 import { CompanyLogo } from '@/components/company-logo';
 import { Glyph } from '@/components/glyph';
@@ -37,6 +37,16 @@ export default function StartPage() {
   const [seatId, setSeatId] = useState<string | null>(null);
   const [verticalId, setVerticalId] = useState<VerticalId | null>(null);
   const competition = loadCompetition();
+
+  // A layer tapped on the front door ("Which room is yours?") arrives picked, so setup opens on the company step
+  // (Grok teardown HT-018). Back still returns to the layer step.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('cluster');
+    if (id && (CLUSTER_IDS as readonly string[]).includes(id)) {
+      setClusterId(id as ClusterId);
+      setStep('seat');
+    }
+  }, []);
 
   if (!state) return <Loading />;
   const isCluster = step === 'cluster';

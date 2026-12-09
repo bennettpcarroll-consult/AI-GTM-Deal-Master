@@ -21,6 +21,20 @@ export function loadAppState(): AppState {
 }
 
 /**
+ * Whether this browser already holds a path, read without building the app state, so the front door can offer
+ * "Resume" without loading the store.
+ */
+export function hasSavedPath(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? 'null');
+    return isAppState(parsed) && parsed.trajectories.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * The meeting in progress: which room, and the move picked at each step. It lives in sessionStorage, so a refresh
  * resumes the same turn in the same tab (QA 2026-11-30, A-048), and closing the tab forgets it.
  */

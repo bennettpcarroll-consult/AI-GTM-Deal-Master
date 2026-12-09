@@ -228,62 +228,6 @@
   /* Live Signal Dock settle highlight (320ms, reduced-motion safe via media rule below). */
   .signal-settled { animation: signal-pulse 320ms ease-out both; }
 
-  /* v6 Grandmaster Edition Front-Door Architectural Primitives */
-  .v6-rails {
-    border-left: 1px solid rgb(15 23 42 / 0.06);
-    border-right: 1px solid rgb(15 23 42 / 0.06);
-  }
-  .v6-divider {
-    position: relative;
-    border-top: 1px solid rgb(15 23 42 / 0.06);
-  }
-  .v6-divider::before,
-  .v6-divider::after {
-    content: '+';
-    position: absolute;
-    top: -9px;
-    color: rgb(15 23 42 / 0.24);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    pointer-events: none;
-  }
-  .v6-divider::before { left: -4px; }
-  .v6-divider::after { right: -4px; }
-  .v6-hero-dots {
-    background-image: radial-gradient(rgb(15 23 42 / 0.08) 1px, transparent 1px);
-    background-size: 24px 24px;
-    mask-image: radial-gradient(ellipse 65% 50% at 50% 0%, black 40%, transparent 100%);
-  }
-  .v6-cockpit-stage {
-    box-shadow:
-      0 1px 2px rgb(15 23 42 / 0.04),
-      0 12px 32px -4px rgb(15 23 42 / 0.07),
-      0 32px 64px -12px rgb(15 23 42 / 0.08),
-      0 0 0 1px rgb(15 23 42 / 0.08);
-  }
-  .v6-keycap {
-    background-color: theme('colors.paper');
-    border: 1px solid rgb(15 23 42 / 0.14);
-    border-bottom-width: 2.5px;
-    border-radius: 6px;
-    box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  }
-  /* Restrained executive highlight — high-contrast 2-stop deep indigo to teal (zero rainbow/consumer tones) */
-  .v6-hero-accent {
-    background: linear-gradient(95deg, theme('colors.work.ink') 0%, theme('colors.scale.ink') 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* Secondary section punch — crisp, restrained executive indigo-to-teal accent */
-  .v6-section-accent {
-    background: linear-gradient(95deg, theme('colors.work.ink') 0%, theme('colors.scale.ink') 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
   .award-illustration {
     mix-blend-mode: multiply;
     user-select: none;
@@ -297,11 +241,6 @@
       theme('colors.award.vault-bg') 62%,
       theme('colors.paper') 100%
     );
-  }
-  .v6-obsidian-ledger {
-    background-image: linear-gradient(155deg, theme('colors.charcoal') 0%, theme('colors.crestInk') 100%);
-    border: 1px solid rgb(212 168 83 / 0.35);
-    box-shadow: inset 0 1px 0 rgb(212 168 83 / 0.22), 0 16px 36px -12px rgb(14 17 22 / 0.32);
   }
 }
 

@@ -6,6 +6,9 @@ import { tierUnlocked, type Trajectory } from './store';
 import type { DealTrophy, SellerProfile, TrophyPlate } from '@/types/trophy';
 
 
+/** The four trophy plates, one per pillar, in order. The front door shows them as the career ladder. */
+export const PLATE_LABELS = ['01 Veto Mapped', '02 Rival Displaced', '03 Production Cleared', '04 Closed Won'] as const;
+
 export const DEFAULT_SELLER_PROFILE: SellerProfile = {
   displayName: 'Enterprise Seller',
   roleTitle: 'Account Executive'
@@ -63,28 +66,28 @@ export function deriveDealTrophy(
     {
       pillarIndex: 1,
       pillarTitle: pillarTitle(1),
-      label: '01 Veto Mapped',
+      label: PLATE_LABELS[0],
       proofSummary: vetoHolderLabel,
       unlocked: t1
     },
     {
       pillarIndex: 2,
       pillarTitle: pillarTitle(2),
-      label: '02 Rival Displaced',
+      label: PLATE_LABELS[1],
       proofSummary: `Displaced ${displacedRival}`,
       unlocked: t2
     },
     {
       pillarIndex: 3,
       pillarTitle: pillarTitle(3),
-      label: '03 Production Cleared',
+      label: PLATE_LABELS[2],
       proofSummary: 'Exit gates & ramp signed',
       unlocked: t3
     },
     {
       pillarIndex: 4,
       pillarTitle: pillarTitle(4),
-      label: '04 Closed Won',
+      label: PLATE_LABELS[3],
       proofSummary: 'Board case & paper closed',
       unlocked: t4
     }

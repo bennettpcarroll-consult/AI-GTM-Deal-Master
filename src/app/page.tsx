@@ -1,420 +1,160 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { ArrowRight, CheckCircle2, Crown, ShieldAlert } from 'lucide-react';
-import { Loading } from '@/components/ui';
-import { useAppState } from '@/lib/use-app-state';
-import { HeroSandbox, heroCast } from '@/components/home/hero-sandbox';
-import { Glyph, IconTile } from '@/components/glyph';
-import { RolePortrait } from '@/components/reveal/role-portrait';
 import { BrandMark } from '@/components/logo';
-import { categoryStyle } from '@/lib/brand';
+import { Glyph, IconTile } from '@/components/glyph';
+import { HeroSandbox, type HeroRoomProps } from '@/components/home/hero-sandbox';
+import { ResumeLink } from '@/components/home/resume-link';
+import {
+  CISO,
+  CRO,
+  HERO_ACCOUNT_SEED,
+  HERO_CLUSTER,
+  HERO_LEDGER,
+  HERO_LINE,
+  HERO_MOVES,
+  HERO_SEATS,
+  HERO_VERTICAL,
+  SET_UP_LINE,
+  SHORT
+} from '@/components/home/hero-script';
+import { loadCompetition, seatsFor } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
-import { forecastFor } from '@/lib/forecast';
-import { trajectoryLabel } from '@/lib/views';
+import { CLUSTER_IDS, TIERS } from '@/lib/curriculum/schema';
+import { castLookup } from '@/lib/role-archetypes';
+import { COLOR } from '@/lib/tokens';
+import { PLATE_LABELS } from '@/lib/trophy';
 
-interface StackLayerSpec {
-  id: ClusterId;
-  name: string;
-  vendors: string;
-  pricing: string;
-}
-
-const STACK_LAYERS: StackLayerSpec[] = [
-  {
-    id: 'compute_infra',
-    name: 'Compute & Cloud Infra',
-    vendors: 'AWS Bedrock, Vertex, CoreWeave',
-    pricing: 'EDP / GPU commits'
-  },
-  {
-    id: 'foundation_models',
-    name: 'Foundation Models',
-    vendors: 'Anthropic, OpenAI, Mistral',
-    pricing: 'Tokens + seats'
-  },
-  {
-    id: 'data_context',
-    name: 'Data, Context & Memory',
-    vendors: 'Databricks, Snowflake, Palantir',
-    pricing: 'DBUs / credits'
-  },
-  {
-    id: 'agentic_harness',
-    name: 'Agentic Harness',
-    vendors: 'LangChain, Arize, Braintrust',
-    pricing: 'Seats + traces'
-  },
-  {
-    id: 'vertical_agents',
-    name: 'Vertical Agents',
-    vendors: 'Factory AI, Cognition, Sierra, Harvey',
-    pricing: 'Outcome / ACUs'
-  }
-];
-
-interface VerticalSpec {
-  id: VerticalId;
-  name: string;
-  veto: string;
-  committee: string[];
-}
-
-const VERTICALS: VerticalSpec[] = [
-  {
-    id: 'banking_fsi',
-    name: 'Banking & FSI',
-    veto: 'Model Risk (SR 11-7) & KYC/AML data egress',
-    committee: ['CDO', 'FinCrime Tech', 'Data Gov', 'Ent. Architect', 'Data Eng']
-  },
-  {
-    id: 'insurance',
-    name: 'Insurance',
-    veto: 'Combined-ratio proof & claims explainability',
-    committee: ['CUO', 'CISO', 'Claims Ops', 'Chief Actuary', 'ML Platform']
-  },
-  {
-    id: 'law_firms',
-    name: 'Law Firms',
-    veto: 'Client privilege walls & partner realization',
-    committee: ['Mng. Partner', 'Gen. Counsel', 'CKO', 'IT Security', 'M&A Chair']
-  },
-  {
-    id: 'software_tech',
-    name: 'Software & Tech',
-    veto: 'DIY build ego, latency budgets & eval rigor',
-    committee: ['CTO', 'VP Eng', 'Platform AI', 'CFO', 'SecOps']
-  },
-  {
-    id: 'healthcare',
-    name: 'Healthcare',
-    veto: 'HIPAA boundaries & clinical safety sign-off',
-    committee: ['CMIO', 'CISO', 'CIO', 'Clinical Ops', 'Data Eng']
-  },
-  {
-    id: 'consumer_brands',
-    name: 'Consumer Brands',
-    veto: 'Brand safety guardrails & outcome predictability',
-    committee: ['CFO', 'VP CX', 'Brand Safety', 'Eng Dir', 'Support Ops']
-  }
-];
-
-// The hero room's people (2026-12-06), so the stance card shows the faces and names the visitor just met.
-const STANCE_DEMO = [
-  {
-    id: 'guarded' as const,
-    label: 'Guarded',
-    role: 'Chief Information Security Officer',
-    ring: 'ring-2 ring-leak grayscale',
-    bar: 'w-1/3 bg-leak',
-    tone: 'text-leak-ink',
-    monologue: '“Holds the veto until every agent has an owner and its own scoped access.”'
-  },
-  {
-    id: 'open' as const,
-    label: 'Warming',
-    role: 'VP Business Systems',
-    ring: 'ring-2 ring-work',
-    bar: 'w-2/3 bg-work',
-    tone: 'text-work-ink',
-    monologue: '“Testing whether thirty service accounts can become one governed layer.”'
-  },
-  {
-    id: 'leaning_in' as const,
-    label: 'Leaning in',
-    role: 'Chief Revenue Officer',
-    ring: 'ring-2 ring-profit',
-    bar: 'w-full bg-profit',
-    tone: 'text-profit-ink',
-    monologue: '“Owners named. Wants the sales agent live before quarter close.”'
-  }
-];
-
+/**
+ * The front door (rebuild 2026-12-09, Benney: "a pretty basic and uninspiring introduction to what the platform
+ * actually does"; synthesis of the Grok homepage teardown, ledger docs/qa/2026-12-09-homepage-teardown.md).
+ *
+ * A server component: names, faces, the ladder and the rooms are resolved from the curriculum at build time, so the
+ * page is static HTML that paints at once, with no "Loading…" frame and no curriculum chunk. Only the room and the
+ * header link hydrate. Three beats, each with one job:
+ *   1. The room is the hero: promise and mechanism on the left, the CISO's veto and three moves above the fold.
+ *   2. The ladder: four rungs, from the first plate to Closed Won. Who you become.
+ *   3. Which room is yours? Five layers, each opening setup on that layer. The close is the choice, not a second CTA.
+ */
 export default function FrontDoor() {
-  const router = useRouter();
-  const { state } = useAppState();
-  const [stanceIdx, setStanceIdx] = useState<number>(2);
-  const [selectedClusterId, setSelectedClusterId] = useState<ClusterId>('data_context');
-  const [selectedVerticalId, setSelectedVerticalId] = useState<VerticalId>('banking_fsi');
-
-  if (!state) return <Loading />;
-
   const curriculum = loadCurriculum();
-  const active = state.trajectories.find((t) => t.id === state.activeTrajectoryId) ?? state.trajectories[0];
-  const forecast = active ? forecastFor(curriculum, active) : null;
-  const verifiedSignals = forecast?.verified ?? 0;
-  const showReturningPill = Boolean(active && verifiedSignals > 0);
+  const competition = loadCompetition();
 
-  const selectedStack = STACK_LAYERS.find((s) => s.id === selectedClusterId) ?? STACK_LAYERS[2]!;
-  const selectedVertical = VERTICALS.find((v) => v.id === selectedVerticalId) ?? VERTICALS[0]!;
-  const activeStance = STANCE_DEMO[stanceIdx] ?? STANCE_DEMO[2]!;
+  const cast = castLookup(HERO_SEATS, HERO_ACCOUNT_SEED);
+  const nameOf = (role: string) => cast(role)?.firstName ?? SHORT[role] ?? role;
+  const rubric = (tier: (typeof TIERS)[number]) => curriculum.rubrics[tier];
+  const [, stage1, stage2] = ['', ...curriculum.room.forecast.stages];
 
-  // A returning learner resumes their path. A new learner (or one who cleared their data) always goes through
-  // setup: the hero room is a demo and never picks a path for them (Benney, 2026-12-06).
-  const handlePrimaryHeroEntry = () => router.push(active ? '/path' : '/start');
+  const room: HeroRoomProps = {
+    label: `${curriculum.clusters[HERO_CLUSTER].display_name} × ${curriculum.verticals[HERO_VERTICAL].display_name}`,
+    seats: HERO_SEATS.map((seat) => {
+      const assignment = cast(seat.role)!;
+      return { role: seat.role, short: SHORT[seat.role]!, firstName: assignment.firstName, assignment };
+    }),
+    speaker: CISO,
+    setUp: { role: CRO, line: SET_UP_LINE },
+    line: HERO_LINE,
+    moves: HERO_MOVES.map((move) => ({
+      text: move.text,
+      optimal: move.optimal,
+      cooled: move.cooled,
+      reply: move.reply(nameOf),
+      hears: move.hears(nameOf)
+    })),
+    posture: curriculum.room.posture,
+    plate: { label: PLATE_LABELS[0], title: rubric(1).role_title, next: rubric(2).role_title },
+    ledger: HERO_LEDGER.map((row) => ({
+      ...row,
+      before: SHORT[row.before] ? nameOf(row.before) : row.before,
+      after: SHORT[row.after] ? nameOf(row.after) : row.after
+    })),
+    forecast: { before: stage1!, after: stage2! }
+  };
 
   return (
     <div className="min-h-dvh bg-coolPaper text-ink">
-      {/* Sticky Light-Mode Header */}
       <header className="sticky top-0 z-30 border-b border-hairline bg-paper">
-        <div className="mx-auto flex h-14 w-full max-w-architect items-center justify-between gap-4 px-4 sm:px-8">
+        <div className="mx-auto flex h-14 w-full max-w-page items-center justify-between gap-4 px-4 lg:px-8">
           <Link href="/" aria-label="Deal Master home">
             <BrandMark />
           </Link>
+          <ResumeLink />
         </div>
       </header>
 
-      {/* Main Frame */}
-      <main className="mx-auto w-full max-w-architect">
-        {/* BEAT 1: Monumental Hero + Interactive Living Table Cockpit */}
-        <section className="border-b border-hairline bg-coolPaper py-12 lg:py-16">
-          <div className="mx-auto flex w-full max-w-options flex-col items-center gap-4 px-4 text-center">
-
-            <h1 className="max-w-none t-display text-ink">
-              <span className="v6-hero-accent">Own the room</span> in the AI era.
-            </h1>
-
-            <HeroValueStrip />
-
-            <div className="mt-2 flex items-center justify-center">
-              <button
-                type="button"
-                onClick={handlePrimaryHeroEntry}
-                className="btn-lit min-h-tap w-auto px-6"
-              >
-                {showReturningPill && active
-                  ? `Resume ${trajectoryLabel(active)} →`
-                  : 'Step Into a Live Room →'}
-              </button>
-            </div>
+      <main>
+        <section className="mx-auto grid w-full max-w-page grid-cols-1 gap-4 px-4 pb-12 pt-4 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-8 lg:py-12">
+          <div className="flex min-w-0 flex-col gap-3 lg:col-span-5 lg:gap-6 lg:pt-24">
+            <h1 className="t-display text-ink">Be the seller who knows how AI gets bought.</h1>
+            <p className="t-lede max-w-stage">Pick your line. The buyer answers. You’re graded on what they actually say back.</p>
           </div>
-
-          <HeroSandbox onLaunchDefault={handlePrimaryHeroEntry} />
-        </section>
-
-        {/* BEAT 2: Crafted Proof Bento */}
-        <section id="why" className="border-t border-hairline bg-coolPaper px-4 py-16 sm:px-8 lg:py-20">
-          <SectionHeader
-            eyebrow="BUILT FOR YOUR NEXT CAREER LEAP"
-            title="Train for the room you want to lead."
-            subtitle="Build real committee instincts, clear procurement vetoes, and earn verifiable proof."
-          />
-
-          {/* Each card is two rows of one shared subgrid, so the previews match in height and every heading sits on one line (audit 2026-12-05). */}
-          <div className="grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-3">
-            {/* Card 1: Interactive Stance-Shift Telemetry */}
-            <article className="row-span-2 grid grid-rows-subgrid gap-6 rounded-card border border-hairline bg-paper p-6 shadow-sm">
-              <div className="rounded-panel border border-hairline bg-coolPaper p-4">
-                <div className="grid grid-cols-3 gap-2" role="group" aria-label="Interactive buyer stance selector">
-                  {STANCE_DEMO.map((item, idx) => {
-                    const selected = stanceIdx === idx;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setStanceIdx(idx)}
-                        className={`flex flex-col items-center gap-1.5 rounded-tile border p-2 text-center transition-all duration-morph ${
-                          selected
-                            ? 'border-ink bg-paper shadow-sm'
-                            : 'border-transparent opacity-70 hover:opacity-100'
-                        }`}
-                      >
-                        <RolePortrait
-                          assignment={heroCast(item.role)!}
-                          size="md"
-                          posture={item.id}
-                          ringClass={item.ring}
-                        />
-                        <span className={`t-chip font-medium ${item.tone}`}>{item.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-3">
-                  <div className="mb-1.5 flex items-center justify-between gap-2">
-                    <span className="t-chip font-medium text-ink">{heroCast(activeStance.role)?.firstName} · {activeStance.role}</span>
-                    <span className={`font-mono t-chip font-medium ${activeStance.tone}`}>{activeStance.label}</span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-deep">
-                    <div className={`h-full rounded-full transition-all duration-morph ${activeStance.bar}`} />
-                  </div>
-                  <p className="mt-3 t-chip italic text-charcoal">{activeStance.monologue}</p>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="t-heading text-ink">Read the room live.</h3>
-                <p className="mt-2 t-small text-slate">
-                  Spot the exact moment a CISO pulls back or a CRO leans in—before your quarter is on the line.
-                </p>
-              </div>
-            </article>
-
-            {/* Card 2: Enterprise Compliance & Production Risk Monitor */}
-            <article className="row-span-2 grid grid-rows-subgrid gap-6 rounded-card border border-hairline bg-paper p-6 shadow-sm">
-              <div className="flex flex-col gap-2 rounded-panel border border-hairline bg-coolPaper p-4">
-                <div className="mb-1 flex items-center justify-between">
-                  <span className="font-mono t-label text-slate">ARCHITECTURE GATE</span>
-                  <span className="font-mono t-chip text-slate">3 CHECKS</span>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 rounded-tile border border-hairline bg-paper px-3 py-2">
-                  <span className="t-chip font-medium text-ink">VPC &amp; Data Egress</span>
-                  <span className="rounded-full bg-profit-soft px-2 py-0.5 font-mono t-chip font-medium text-profit-ink">
-                    Owned
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 rounded-tile border border-hairline bg-paper px-3 py-2">
-                  <span className="t-chip font-medium text-ink">Model Risk (SR 11-7)</span>
-                  <span className="rounded-full bg-work-soft px-2 py-0.5 font-mono t-chip font-medium text-work-ink">
-                    Review
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 rounded-tile border border-leak/30 bg-leak-soft/40 px-3 py-2">
-                  <span className="t-chip font-medium text-ink">2am P1 Escalation</span>
-                  <span className="rounded-full bg-leak-soft px-2 py-0.5 font-mono t-chip font-medium text-leak-ink">
-                    Unclear
-                  </span>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="t-heading text-ink">Clear real AI vetoes.</h3>
-                <p className="mt-2 t-small text-slate">
-                  Rehearse data egress, model risk, and 2am ops—not recycled SaaS discovery scripts.
-                </p>
-              </div>
-            </article>
-
-            {/* Card 3: Light-Mode Closed-Won Ledger Card */}
-            <article className="row-span-2 grid grid-rows-subgrid gap-6 rounded-card border border-hairline bg-paper p-6 shadow-sm">
-              <div className="rounded-panel border border-profit/40 bg-provenPaper p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono t-label text-profit-ink">CLOSED-WON LEDGER</span>
-                  <Crown className="h-4 w-4 text-profit-ink" aria-hidden="true" />
-                </div>
-
-                <p className="mt-3 t-item text-ink">Agentic Harness × Software &amp; Tech</p>
-                <p className="mt-1 t-chip text-slate">30 agents governed · Veto cleared</p>
-
-                <div className="mt-4 flex items-center justify-between gap-2 border-t border-profit/20 pt-3 font-mono t-chip tabular-nums text-profit-ink">
-                  <span className="inline-flex items-center gap-1">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-profit" aria-hidden="true" />
-                    22 / 22 SIGNALS
-                  </span>
-                  <span>4 / 4 PILLARS</span>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="t-heading text-ink">Prove your judgment.</h3>
-                <p className="mt-2 t-small text-slate">
-                  Close all 4 pillars to engrave a verifiable Closed-Won record. Zero HR certificates.
-                </p>
-              </div>
-            </article>
+          <div className="min-w-0 lg:col-span-7">
+            <HeroSandbox {...room} />
           </div>
         </section>
 
-        {/* BEAT 3: Abstracted 5-Layer Strip */}
-        <section id="configurator" className="border-t border-hairline bg-coolPaper py-16 lg:py-20">
-          <div className="mx-auto flex w-full max-w-architect flex-col items-center px-4 text-center">
-            <SectionHeader
-              eyebrow="CHOOSE YOUR ARENA"
-              title={
-                <>
-                  Five AI stack layers.{' '}
-                  <span className="v6-section-accent">Six enterprise verticals.</span>
-                </>
-              }
-              subtitle="Pick your layer of the stack and step into a live room—free, no login."
-            />
-
-            <div className="mt-8 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {CLUSTER_IDS.map((id) => {
-                const item = curriculum.clusters[id];
-                const style = categoryStyle(item.stack_order);
+        <section className="border-t border-hairline bg-paper">
+          <div className="mx-auto w-full max-w-page px-4 py-12 lg:px-8 lg:py-16">
+            <h2 className="t-title text-ink">Four rungs. One deal record.</h2>
+            <p className="mt-2 t-lede">Your deal memo: every buyer quote you earned, by pillar.</p>
+            <ol className="cascade mt-8 grid gap-3 lg:grid-cols-4 lg:items-end">
+              {TIERS.map((tier, idx) => {
+                const r = rubric(tier);
                 return (
-                  <Link
-                    key={id}
-                    href={`/start?cluster=${id}`}
-                    className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-4 text-left shadow-sm transition-all duration-quick hover:border-rule-strong hover:shadow-lift lg:flex-col lg:items-start lg:gap-4 lg:p-5"
+                  <li
+                    key={tier}
+                    className={`flex flex-col justify-between gap-6 rounded-panel border border-hairline border-t-4 bg-coolPaper p-4 lg:p-6 ${RUNG[idx]}`}
                   >
-                    <IconTile tint={style.tint} color={style.ink}>
-                      <Glyph name={item.glyph} className="h-6 w-6" />
-                    </IconTile>
-                    <span className="w-full t-item text-ink">
-                      {item.display_name}
+                    <span className={`t-label ${PILLAR_INK[idx]}`}>{PLATE_LABELS[idx]}</span>
+                    <span className="flex flex-col gap-1">
+                      <span className="t-heading text-ink">{r.role_title}</span>
+                      <span className="t-small text-slate">{r.pillar_theme} · {r.acv_band}</span>
                     </span>
-                  </Link>
+                  </li>
                 );
               })}
-            </div>
+            </ol>
+          </div>
+        </section>
 
-            <Link href="/start" className="btn-lit mt-8 min-h-tap w-auto px-8">
-              Choose Your Path →
-            </Link>
+        <section className="border-t border-hairline">
+          <div className="mx-auto w-full max-w-page px-4 py-12 lg:px-8 lg:py-16">
+            <h2 className="t-title text-ink">Which room is yours?</h2>
+            <p className="mt-2 t-lede">Five layers of the AI stack. Six industries. Free, no login.</p>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {CLUSTER_IDS.map((id) => {
+                const layer = curriculum.clusters[id];
+                const sellers = seatsFor(competition, id).slice(0, 3).map((seat) => seat.name);
+                return (
+                  <li key={id}>
+                    <Link
+                      href={`/start?cluster=${id}`}
+                      className="choice h-full lg:flex-col lg:items-start lg:p-6"
+                    >
+                      <IconTile tint={COLOR.deep} color={COLOR.ink}>
+                        <Glyph name={layer.glyph} className="h-6 w-6" />
+                      </IconTile>
+                      <span className="flex min-w-0 flex-col gap-1">
+                        <span className="t-item text-ink">{layer.display_name}</span>
+                        <span className="t-small text-slate">{sellers.join(' · ')}</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-hairline">
+        <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-3 px-4 py-6 lg:px-8">
+          <BrandMark />
+          <span className="t-small text-slate">Simulated buyers. Real companies, cited sources.</span>
+        </div>
+      </footer>
     </div>
   );
 }
 
-function SectionHeader({
-  eyebrow,
-  title,
-  subtitle,
-}: {
-  eyebrow: string;
-  title: React.ReactNode;
-  subtitle: string;
-}) {
-  return (
-    <div className="mx-auto mb-10 flex w-full max-w-options flex-col items-center gap-2 text-center">
-      <span className="t-label text-slate">{eyebrow}</span>
-      <h2 className="t-title text-ink max-w-none">{title}</h2>
-      <p className="t-lede text-slate max-w-stage mt-1">{subtitle}</p>
-    </div>
-  );
-}
-
-const VALUE_PROPS = [
-  { id: '01', label: 'Rehearse live enterprise AI buying rooms' },
-  { id: '02', label: 'Clear compliance vetoes' },
-  { id: '03', label: 'Build the instincts that win the next decade' },
-] as const;
-
-function HeroValueStrip() {
-  return (
-    <ul
-      aria-label="Core value propositions"
-      className="mt-6 mb-8 flex flex-col items-start gap-2 sm:items-center lg:flex-row lg:items-center lg:justify-center lg:gap-6"
-    >
-      {VALUE_PROPS.map((item, idx) => (
-        <li key={item.id} className="flex items-center lg:gap-6">
-          <div className="flex items-center gap-2 whitespace-nowrap">
-            <span className="t-body font-medium tabular-nums text-scale-ink">
-              {item.id}
-            </span>
-            <span className="t-body font-medium tracking-tight text-charcoal">
-              {item.label}
-            </span>
-          </div>
-          {idx < VALUE_PROPS.length - 1 && (
-            <span
-              aria-hidden="true"
-              className="hidden h-4 w-px bg-hairline lg:block"
-            />
-          )}
-        </li>
-      ))}
-    </ul>
-  );
-}
+/** Pillar colours are identity only: each rung's top edge and plate label. The rungs climb on desktop. */
+const RUNG = ['border-t-value lg:min-h-40', 'border-t-work lg:min-h-48', 'border-t-people lg:min-h-56', 'border-t-scale lg:min-h-64'];
+const PILLAR_INK = ['text-value-ink', 'text-work-ink', 'text-people-ink', 'text-scale-ink'];
