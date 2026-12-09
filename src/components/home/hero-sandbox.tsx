@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
 
@@ -9,7 +8,7 @@ import type { ArchetypeAssignment } from '@/lib/role-archetypes';
  * The front door's live room (rebuild 2026-12-09, from the Grok homepage teardown). The room is the hero: the
  * CISO's line and all three moves sit above the fold at 390 and 1440, the line lands a beat after paint (the
  * `.cascade` vocabulary, so reduced motion drops it), and the first strong move lights the first rung of the
- * career ladder before any setup. Everything arrives as plain props from the page, resolved at build time:
+ * career ladder before any setup. The one gradient, "Start a live deal →", sits beside the room on the page. Everything arrives as plain props from the page, resolved at build time:
  * this island ships no curriculum, so the page paints without a "Loading…" frame.
  */
 export interface HeroSeat {
@@ -88,7 +87,10 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
         ) : move ? (
           <span className="animate-guarded-shake shrink-0 rounded-full border border-leak bg-leak-soft px-3 py-1 t-chip text-leak-ink">Veto · holding</span>
         ) : (
-          <span className="shrink-0 rounded-full border border-hairline bg-deep px-3 py-1 t-chip text-slate">Veto · {cisoSeat?.short}</span>
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-leak bg-leak-soft px-3 py-1 t-chip text-leak-ink">
+            <span className="live-dot h-2 w-2 rounded-full bg-leak" aria-hidden="true" />
+            Veto · {cisoSeat?.short}
+          </span>
         )}
       </div>
 
@@ -108,8 +110,8 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
               <span className="flex w-full min-w-0 flex-col">
                 <span className="truncate t-chip text-ink">{seat.firstName}</span>
                 <span className="hidden truncate t-chip font-normal text-slate lg:block">{seat.short}</span>
-                <span className={`truncate t-chip ${mood === 'guarded' ? 'text-leak-ink' : mood === 'leaning_in' ? 'text-profit-ink' : 'text-transparent'}`}>
-                  {mood === 'open' ? posture.open : posture[mood]}
+                <span className={`truncate t-chip ${mood === 'guarded' ? 'text-leak-ink' : mood === 'leaning_in' ? 'text-profit-ink' : 'font-normal text-slate'}`}>
+                  {posture[mood]}
                 </span>
               </span>
             </li>
@@ -127,11 +129,16 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
             <span className="rounded-sm bg-leak-soft px-2 t-chip text-leak-ink">Cuts in</span>
             {cisoSeat?.firstName} · {cisoSeat?.short} · holds the veto
           </p>
-          <blockquote className="t-stage text-ink">“{line}”</blockquote>
+          <blockquote className="border-l-2 border-leak pl-4 t-stage text-ink">“{line}”</blockquote>
         </div>
 
-        <p className="t-small font-medium text-ink">
-          <span className="font-normal text-slate">You’re the seller.</span> Your move?
+        <p className="flex items-center justify-between gap-2 t-small font-medium text-ink">
+          <span>
+            <span className="font-normal text-slate">You’re the seller.</span> Your move?
+          </span>
+          <span className="hidden items-center gap-1 t-chip font-normal text-slate lg:inline-flex">
+            Press <span className="keycap h-6 w-6">1</span><span className="keycap h-6 w-6">2</span><span className="keycap h-6 w-6">3</span>
+          </span>
         </p>
 
         <div className="flex flex-col gap-2">
@@ -165,17 +172,12 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
             </p>
             <p className="t-small text-charcoal">{move.hears}</p>
             {verified ? (
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="animate-pop grid h-9 w-9 shrink-0 place-items-center rounded-full bg-profit t-small text-white" aria-hidden="true">✓</span>
-                  <span className="flex flex-col">
-                    <span className="t-small font-medium text-ink">{plate.label} · {plate.title}</span>
-                    <span className="t-chip font-normal text-slate">Next rung: {plate.next}</span>
-                  </span>
-                </div>
-                <Link href="/start" className="btn-lit lg:w-auto lg:px-8">
-                  Build my deal →
-                </Link>
+              <div className="flex items-center gap-3">
+                <span className="animate-pop grid h-9 w-9 shrink-0 place-items-center rounded-full bg-profit t-small text-white" aria-hidden="true">✓</span>
+                <span className="flex flex-col">
+                  <span className="t-small font-medium text-ink">{plate.label} · {plate.title}</span>
+                  <span className="t-chip font-normal text-slate">Next rung: {plate.next}</span>
+                </span>
               </div>
             ) : (
               <button type="button" onClick={() => setPicked(null)} className="btn-quiet btn-small self-start">
@@ -199,7 +201,6 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
             </span>
           );
         })}
-        <span className="ml-auto hidden t-chip font-normal text-slate lg:inline">Simulated buyers · keys 1 2 3</span>
       </div>
     </div>
   );
