@@ -15,7 +15,8 @@ export const DIMENSIONS = {
   D5: 'Visual system',
   D6: 'Intuitive flow',
   D7: 'Trust and sourcing',
-  D8: 'Access and resilience'
+  D8: 'Access and resilience',
+  D9: 'Polish and finish'
 } as const;
 
 export const PERSONAS = {
@@ -24,7 +25,8 @@ export const PERSONAS = {
   P3: 'Learning designer',
   P4: 'Information designer',
   P5: 'SaaS product leader',
-  P6: 'Enterprise AE (the learner)'
+  P6: 'Enterprise AE (the learner)',
+  P7: 'Principal product designer'
 } as const;
 
 const dimension = z.enum(Object.keys(DIMENSIONS) as [keyof typeof DIMENSIONS, ...(keyof typeof DIMENSIONS)[]]);

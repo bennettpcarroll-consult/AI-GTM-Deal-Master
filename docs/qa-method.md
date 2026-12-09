@@ -91,7 +91,7 @@ Before sending the briefs again:
 
 ## 6. 10x runs (from round 6, 2026-12-09)
 
-Rounds 1 to 5 hunted defects. A 10x run hunts the gap to world class, across eight dimensions (speed, interaction craft, information design, learning design, visual system, flow, trust, access) with named benchmark products and expert personas. Benney (2026-12-09) wanted Gemini's specs to stop dying on intake: most rows of PRs 209 to 214 re-proposed settled decisions or described pages and files that don't exist. Everything lives in `docs/qa/10x/`.
+Rounds 1 to 5 hunted defects. A 10x run hunts the gap to world class, across nine dimensions (speed, interaction craft, information design, learning design, visual system, flow, trust, access, and polish, which every reviewer scores on every surface with a twelve-point stress test run as a principal product designer) with named benchmark products and expert personas. Benney (2026-12-09) wanted Gemini's specs to stop dying on intake: most rows of PRs 209 to 214 re-proposed settled decisions or described pages and files that don't exist. Everything lives in `docs/qa/10x/`.
 
 | File | Job |
 | --- | --- |

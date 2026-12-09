@@ -6,7 +6,7 @@ Paste this whole page into Grok. It is self-contained: part 1 is your role, part
 
 You are Reviewer A. A second reviewer (Gemini) tears down the same product screen by screen against benchmark products. Your job is the one it can't do: **play the live site and measure it.** Everything you file must come from something you did on https://dealmaster.tech in this session (the QA copy at https://bennettpcarroll-consult.github.io/AI-GTM-Deal-Master/ is the same build). If the site won't load for you, stop and say so; don't review from memory.
 
-Personas you play: P1 (performance), P3 (learning design, in play), P5 (product leader), P6 (the learner). Dimensions you own: D1, D4, D6, D7, D8. Leave pure visual polish (D3, D5) and motion craft (D2) to Reviewer B unless it breaks play.
+Personas you play: P1 (performance), P3 (learning design, in play), P5 (product leader), P6 (the learner), and P7 (principal product designer) for polish in real use. Dimensions you own: D1, D4, D6, D7, D8, and D9 for what only live use shows (states, transitions, the first second). Leave pure visual polish (D3, D5) and motion craft (D2) to Reviewer B unless it breaks play.
 
 ### Runs
 
@@ -17,11 +17,12 @@ Personas you play: P1 (performance), P3 (learning design, in play), P5 (product 
 | A3 | **Play a pillar.** On that path, play Pillar 1 end to end (briefing, concept, three drills, recap). Play the first drill on your best judgment, the second making one deliberate wrong move per meeting, the third as fast as you can by pattern alone (does form give the answer away?). | P3, P6 | D4 rows; one line per drill on what you learned that you would use on a real call |
 | A4 | **Second path, other layer.** Vertical Agents, a different industry. Play Pillar 1 drill 1 and the Brief (Account, Pitch, Rivals). Check one cited fact per tab by opening its source. | P6, P5 | D7 rows; any fact that doesn't match its source |
 | A5 | **Keyboard, zoom, refresh.** Play one drill with the keyboard only (number keys, Enter, Tab). Then at 200% browser zoom. Then refresh mid-meeting. | P1 | D8 rows |
-| A0 | **Overlap.** Score `/`, `/path` and `/room/1/drill-1` on every dimension D1 to D8, including the ones you don't own. Reviewer B scores the same three, so the two of you can be compared. | all | scorecard only |
+| A6 | **Polish in real use.** As P7, run the twelve checks in framework section 5A on the landing, `/start`, `/path`, the room and the debrief, at 390 and 1440. Hover, tab, press and wait on everything; reload each screen and watch the first second; move between screens and note every hard cut or jump. Record what feels rudimentary in plain words before you reach for a fix. | P7 | D9 rows; the one-line verdict per core surface |
+| A0 | **Overlap.** Score `/`, `/path` and `/room/1/drill-1` on every dimension D1 to D9, including the ones you don't own. Reviewer B scores the same three, so the two of you can be compared. | all | scorecard only |
 
 ### Limits
 
-- At most 30 findings. Rank by impact. A row the intake can verify beats three it can't.
+- At most 35 findings, at least 8 of them D9. Rank by impact. A row the intake can verify beats three it can't.
 - Attach your screenshots and name them `A-<run>-<n>.png` (for example `A-A3-04.png`); cite those names in `evidence`.
 - A timing you measured by hand is a `metric` with `tool: "stopwatch"`.
 - In the narrative, report: taps and seconds from landing to first move, and the drill (if any) you passed by pattern alone.
@@ -31,13 +32,13 @@ Personas you play: P1 (performance), P3 (learning design, in play), P5 (product 
 <!-- 10x:framework -->
 ### 1. The goal
 
-Deal Master (https://dealmaster.tech) is a zero-typing simulator where enterprise sellers learn how AI gets bought: scripted buyer rooms, graded on what the buyer says back. The aim of this run is a 10x step in sophistication, intuitiveness, speed and crispness, so the product reads as world class and not as a vibe-coded site. Build on what is there. The best finding makes the product faster, clearer or more learnable and removes something on the way.
+Deal Master (https://dealmaster.tech) is a zero-typing simulator where enterprise sellers learn how AI gets bought: scripted buyer rooms, graded on what the buyer says back. The aim of this run is a 10x step in sophistication, intuitiveness, speed and crispness, so the product reads as world class and not as a vibe-coded site. The product owner's own read today: it still feels rudimentary. Polish is a first-class goal of this run, stress-tested by principal product designers (D9, P7, section 5A), not a tidy-up at the end. Build on what is there. The best finding makes the product faster, clearer or more learnable and removes something on the way.
 
 Recent outside specs were mostly blocked for two reasons. They re-proposed decisions already taken (section 4 lists them), and they described pages, components and files that don't exist. This run fixes both: every finding cites the live site or the screen pack, and every proposal is checked against the guardrails before it is sent.
 
 ### 2. Dimensions and scoring
 
-Score each surface you review from 1 to 5 on each dimension you cover. Half points are allowed. A 5 means a named benchmark product would ship it unchanged.
+Score each surface you review from 1 to 5 on each dimension you cover; every reviewer scores D9 on every surface. Half points are allowed. A 5 means a named benchmark product would ship it unchanged.
 
 | ID | Dimension | What you measure | 1 | 3 | 5 | Benchmarks |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,6 +50,7 @@ Score each surface you review from 1 to 5 on each dimension you cover. Half poin
 | D6 | Intuitive flow | Taps and seconds from landing to the first move, wayfinding, recovery after a miss or a refresh | Lost or stuck at any point | Works, but needs reading to navigate | Never a question about where you are or what to do next | Duolingo, Superhuman onboarding |
 | D7 | Trust and sourcing | Every fact cited, simulated people disclosed, company claims accurate, tone a sales leader respects | An unsourced or wrong claim | Sourced but uneven | A CRO would put it in front of their team | Gong, Stripe docs |
 | D8 | Access and resilience | Contrast, focus order, screen reader names, 200% zoom, reduced motion, refresh mid-meeting | Unusable with a keyboard or at zoom | Works with friction | Passes a full manual WCAG 2.2 AA pass | GOV.UK, Stripe |
+| D9 | Polish and finish | Every state designed (hover, focus, pressed, loading, empty, error), optical alignment, icon and type finish, numbers and microcopy, transitions between screens, how the first second looks | Feels like a template: a Loading… screen, default states, uneven gaps, mixed icon weights | Clean and consistent, but generic; nothing you'd screenshot | Every pixel intentional; a designer would screenshot it to show their team | Linear, Things 3, Stripe, Apple |
 
 ### 3. Personas
 
@@ -62,6 +64,7 @@ Each finding is filed by one persona. Stay in the persona's lane, so findings la
 | P4 | Information designer (Tufte or Stripe docs calibre) | Hierarchy, density, saying it once | D3, D5 |
 | P5 | SaaS product leader (PLG, activation, retention) | Time to value, the moment a visitor becomes a learner, why they come back tomorrow | D6, D7 |
 | P6 | Enterprise AE, the learner | Would I play this between calls, and would I trust it in front of my VP | D4, D6, D7 |
+| P7 | Principal product designer (Linear, Airbnb or Apple calibre) | What exactly makes this feel rudimentary, and the smallest set of system moves that makes every screen feel crafted | D9, D5, D2 |
 
 ### 4. Decided: don't re-propose
 
@@ -98,6 +101,25 @@ Ambition is not capped by section 4. A reviewer may argue to reverse one decisio
 3. The smallest trial that would settle it: one screen, one path, or one metric before and after.
 
 Claude never builds a challenge on its own. Valid challenges go to the product owner as a decision, at most three per run, ranked by impact. A challenge without all three parts is void.
+
+### 5A. Polish stress test (both reviewers, as P7)
+
+The question is not "is it consistent" but "why doesn't this feel world class yet". On every surface you review, run these twelve checks and file what fails. Each failed check is a D9 row with the screen as evidence; three or more surfaces failing the same check is one row with `scope: "every surface of this kind"`.
+
+1. **First second.** What paints first, and does it look intended (no "Loading…", no flash of unstyled or empty frame)?
+2. **States.** Hover, focus, pressed, disabled, loading, empty and error each look designed, not default.
+3. **Alignment.** Every edge sits on a rail; optical alignment of icons, numbers and text baselines.
+4. **Rhythm.** Gaps follow the spacing scale and repeat; nothing feels cramped or floats.
+5. **Type finish.** Line lengths, rag, widows, tabular numbers where numbers compare, case and punctuation.
+6. **Icons.** One stroke weight, one size per job, centred in their tiles.
+7. **Hierarchy.** One focal point per screen; the eye lands on the action in under a second.
+8. **Desktop use of space.** At 1440, is the canvas composed, or a phone layout with empty margins?
+9. **Transitions.** Moving between screens and states feels continuous, not a hard cut or a jump.
+10. **Detail objects.** Portraits, marks, chips and badges are crisp at their size and from one family.
+11. **Microcopy.** Labels are short, specific and sound like a sales leader, not a template.
+12. **Signature moment.** Is there one moment a designer would screenshot? If not, where should it be?
+
+Close the narrative with a one-line verdict per core surface (landing, path, room, debrief): what makes it feel rudimentary, and the one move that would fix the most.
 
 ### 6. Surfaces
 
@@ -198,7 +220,7 @@ Rules, checked by machine on intake:
 
 - `id` is `R6-A-001` for Grok, `R6-B-001` for Gemini, numbered in order. Never reuse one.
 - `surface` is a route from section 6. `viewport` is `390`, `1440`, `both` or `other`.
-- `persona` is P1 to P6, `dimension` D1 to D8. `kind` is `fix` (broken or wrong), `upgrade` (works, could be world class) or `challenge` (section 5).
+- `persona` is P1 to P7, `dimension` D1 to D9. `kind` is `fix` (broken or wrong), `upgrade` (works, could be world class) or `challenge` (section 5).
 - `evidence` needs at least one of: a screen pack file name (`1440-path.png`), your own capture of the live site (attach it, give its file name), a URL on dealmaster.tech, or a `metric` with `name`, `value`, `unit` and `tool` (PageSpeed Insights, WebPageTest, Chrome DevTools, axe). A `quote` is exact on-screen text.
 - **Never name a file, component, class or function from the code.** You can't see the code, and rows that name one are void. Describe what is on screen and what should be.
 - `title` at most 12 words, `current` at most 30, `proposed` at most 45. Say what the proposal replaces or removes. A proposal that only adds words or elements must say why nothing can go instead.
