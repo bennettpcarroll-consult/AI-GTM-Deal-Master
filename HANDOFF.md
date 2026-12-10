@@ -2,6 +2,10 @@
 
 Written 2026-12-10, when work moved between agents (Claude Code to Google Antigravity). Read `AGENTS.md` first: it holds the rules and gates. This file says where the work stands, so nobody duplicates, contradicts or patches over it. Update the "Recently shipped" and "Open" lists in the PR that changes them.
 
+## Branch protection on `main` (Benney sets this once in GitHub)
+
+Until this is on, GitHub lets any agent merge a red PR or push straight to `main`. Settings, Branches, Add classic branch protection rule, pattern `main`, then tick: Require a pull request before merging (approvals 0); Require status checks to pass, and add the check `verify`; Do not allow bypassing the above settings. Leave force pushes and deletions off. Antigravity's merges then wait for the same CI as Claude's.
+
 ## Recently shipped (on `main`)
 
 | PR | What | Where it lives |

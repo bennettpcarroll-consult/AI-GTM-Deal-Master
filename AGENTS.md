@@ -34,7 +34,7 @@ This file is the single source of truth for every coding agent on this repo: Cla
 1. Branch from the latest `main` (`<agent>/<topic>`, for example `antigravity/brief-polish`).
 2. Run the pre-PR checks in order: `pnpm typecheck`, `pnpm curriculum:validate`, `pnpm test:rubric`, `STATIC_EXPORT=1 pnpm build` (or `pnpm ci:local` for all of them plus the learnings entry).
 3. Open a PR that says what changed, which paths it touches, and which gate guards it. A new rule ships with a new test in `tests/rubric/`, and a row in the gate table below.
-4. Merge only when the `verify` check (`.github/workflows/ci.yml`) is green. `main` is protected: it needs a PR and a green `verify`, for admins too.
+4. Merge only when the `verify` check (`.github/workflows/ci.yml`) is green. Branch protection on `main` requires a PR and a green `verify`, admins included (setup in `HANDOFF.md`). Even where GitHub would let you, never merge a PR whose `verify` is red or pending.
 5. After merge, `.github/workflows/pages.yml` deploys the QA site and Vercel deploys production; `.github/workflows/live-check.yml` then checks https://dealmaster.tech serves the merged commit. A red live check is a bug to fix next.
 6. If CI fails, read the `bmad-ci-learnings` artifact (or `pnpm ci:local`) and fix from the stated cause. Re-run only the failing check while fixing.
 
