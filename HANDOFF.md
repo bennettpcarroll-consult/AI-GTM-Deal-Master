@@ -1,0 +1,75 @@
+# HANDOFF.md
+
+Written 2026-12-10, when work moved between agents (Claude Code to Google Antigravity). Read `AGENTS.md` first: it holds the rules and gates. This file says where the work stands, so nobody duplicates, contradicts or patches over it. Update the "Recently shipped" and "Open" lists in the PR that changes them.
+
+## Branch protection on `main` (Benney sets this once in GitHub)
+
+Until this is on, GitHub lets any agent merge a red PR or push straight to `main`. Settings, Branches, Add classic branch protection rule, pattern `main`, then tick: Require a pull request before merging (approvals 0); Require status checks to pass, and add the check `verify`; Do not allow bypassing the above settings. Leave force pushes and deletions off. Antigravity's merges then wait for the same CI as Claude's.
+
+## Recently shipped (on `main`)
+
+| PR | What | Where it lives |
+| --- | --- | --- |
+| 209 | Motion system: one CSS choreography (screen fade, cascade, press, keycap, answer landing) | `MOTION` in `src/lib/tokens.ts`, `src/app/globals.css`, `tests/rubric/motion.test.ts` |
+| 210 | Trophy cabinet on Skills: editorial ink-and-wash awards, gated on real wins | `src/lib/awards.ts`, `src/lib/trophy.ts`, `src/components/trophy/`, `tests/rubric/awards.test.ts` |
+| 211 | Grok Build seat and Commonwealth Bank room (home loan COBOL wedge, CISO veto) | `curriculum/arcs/vertical_agents__banking_fsi__grok_build.json`, `curriculum/cases.json` |
+| 212 | UX blueprint fixes: neutral room, one top bar, step bar matches count, Rivals at `/brief/rivals` | `docs/qa/2026-12-09-ux-blueprint.md`, `tests/rubric/blueprint.test.ts` |
+| 213 | Brief Account leads with thesis, deal value, veto and rival; the rest folds | `src/lib/brief.ts`, `src/components/brief/` |
+| 214 | Page headers: title only, one type style; the path switcher names the path | `src/components/masthead.tsx` |
+| 215 | 10x dual-agent audit kit: framework, 17 guardrails, Grok and Gemini briefs, intake, perf budget | `docs/qa/10x/`, `scripts/qa-intake.ts`, `scripts/perf-probe.cjs`, `tests/rubric/perf-budget.json` |
+| 216 | Front door rebuild: static server page, the room is the hero, career ladder, "Which room is yours?" | `src/app/page.tsx`, `src/components/home/`, `docs/qa/2026-12-09-homepage-teardown.md` |
+| 217 | Live fresh-start check follows the new front door | `scripts/fresh-start-check.cjs`, `.github/workflows/live-check.yml` |
+| 218 | Front door round 2: hero CTA "Start a live deal →", counted proof strip, live veto, every posture shown | `src/components/home/hero-sandbox.tsx`, `src/components/home/hero-script.ts` |
+| 219 | Headline and default title: "Own the room where AI gets bought." | `src/app/page.tsx`, `src/lib/site.ts` |
+
+Earlier milestones are in `git log` and the ledgers in `docs/qa/`.
+
+## Open or waiting (do not start these without Benney)
+
+- **Deal progress and cast strip, PR 195 (open, not merged, from 2026-12-06).** A focused cast strip (speaker plus two faces plus a `+N` stack) and a live MEDDPICC track in the ledger and debrief. Benney never gave the merge OK, and `main` has moved a long way since, so it needs a rebase onto `main` and a fresh green CI before it can merge. Rebase this PR; do not rebuild the cast strip or deal track from scratch.
+- **Grok Build (PR 211 shipped).** Grok Build's logo is missing (the build machine could not download it): it is listed in `AWAITING_MARK` in `tests/rubric/logos.test.ts` until Benney supplies the file. A Xero room was offered but not approved; Xero's accuracy and training claims did not verify, and a ResMed room fails product fit (no public healthcare win).
+- **Hilbert AI (PRs 201 to 203 shipped: Super Retail Group, Coles, Dan Murphy's on the Commerce track).** Hilbert's logo is missing too (also in `AWAITING_MARK`). Dan Murphy's anchors on Hilbert's other Commerce wins (`sameTrack` in `tests/rubric/product-fit.test.ts`); do not loosen the unanchored ratchet without Benney's yes.
+- **Company seats.** Phase 1 and 2a shipped (onboarding is category, company, industry; `curriculum/seat_deals/`; seat gates). Writing every remaining company in every layer was planned one layer per PR. Wait for Benney to pick the next layer before you start one.
+- **Front door queue (from the homepage teardown):** the first drill opens on small talk, too many taps to the first move, onboarding that assembles the room, a founder footnote (needs Benney's own wording; never invent titles).
+- **Speed:** every app route paints "Loading…" until a ~621 KB gzip curriculum chunk runs (LCP about 8s on a mid phone). Splitting it is the biggest speed lever. Lower `tests/rubric/perf-budget.json` as routes get lighter; never raise it.
+- **Desktop app layout** (side nav, wider column instead of the 560 column on large screens): an idea, not approved.
+
+## Do not rebuild (extend these)
+
+| System | Extend here | Gate |
+| --- | --- | --- |
+| Design tokens (sizes, colours, radii, spacing, motion) | `src/lib/tokens.ts`, `tailwind.config.ts`, `docs/design-system.md` | `tests/rubric/design-system.test.ts`, `tests/rubric/motion.test.ts` |
+| UI primitives (`FocusScreen`, `ListGroup`, `MasteryBadge`, buttons) | `src/components/ui.tsx`, `src/components/glyph.tsx`, `src/components/app-shell.tsx` | `tests/rubric/ux-audit.test.ts` |
+| Logo and brand assets | `src/components/logo.tsx`, `scripts/brand-assets.cjs`, `docs/brand.md` | `tests/rubric/brand.test.ts` |
+| Cast (faces, names, roles) | `src/data/cast/cast-registry.ts`, `src/lib/role-archetypes.ts` (`castLookup`), `src/components/seat-strip.tsx` | `tests/rubric/cast-parity.test.ts`, `pnpm validate:cast` |
+| Company logos | `src/lib/logos.ts` (`publicAsset`) | `tests/rubric/logos.test.ts` |
+| Curriculum format and validation | `curriculum/`, `src/lib/curriculum/schema.ts`, `src/lib/curriculum/load.ts`, `src/lib/curriculum/similarity.ts` | `tests/rubric/curriculum.test.ts`, `pnpm curriculum:validate` |
+| Deal room engine and buyer simulator | `src/lib/deal-room.ts`, `src/lib/simulator.ts`, `src/components/room-session.tsx`, `src/lib/reveal.ts` | `tests/rubric/deal-room.test.ts`, `tests/rubric/dialogue.test.ts`, `tests/rubric/live-deal.test.ts` |
+| Grading and the forecast | `src/lib/grader.ts`, `src/lib/forecast.ts` | `tests/rubric/grader.test.ts`, `tests/rubric/live-deal.test.ts` |
+| Authored arcs (company rooms) | `curriculum/arcs/`, `curriculum/interrupts.json`, `curriculum/cases.json` | `tests/rubric/arc-quality.test.ts`, `tests/rubric/cases.test.ts` |
+| Paths, progress beat, locks, recap, review | `src/lib/path.ts`, `src/lib/paths.ts` (`allPaths`), `src/lib/review.ts` | `tests/rubric/path.test.ts` |
+| Company seats | `curriculum/seat_deals/`, `curriculum/competition.json`, `curriculum/plays.json` | `tests/rubric/seat-specificity.test.ts`, `tests/rubric/product-fit.test.ts` |
+| Brief hub (Account, Pitch, Rivals) | `src/lib/brief.ts` (`dealBrief`), `src/components/brief/` | `tests/rubric/brief.test.ts` |
+| Competition and battlecards | `curriculum/competition.json`, `src/lib/competition.ts` | `tests/rubric/competition.test.ts` |
+| Field signals | `curriculum/field_signals.json`, `src/lib/field-signals.ts` | `tests/rubric/field-signals.test.ts` |
+| Deal canvas | `src/components/deal-canvas.tsx`, `src/lib/canvas.ts` | `tests/rubric/canvas.test.ts` |
+| Trophy cabinet | `src/lib/awards.ts`, `src/lib/trophy.ts`, `src/components/trophy/` | `tests/rubric/awards.test.ts` |
+| Sound | `src/components/sound.ts` | `tests/rubric/live-deal.test.ts` |
+| Persistence (only module that touches `localStorage`) | `src/lib/persistence.ts`, `src/lib/store.ts` | `tests/rubric/store.test.ts` |
+| Front door | `src/app/page.tsx`, `src/components/home/` | `tests/rubric/fresh-start.test.ts`, `scripts/fresh-start-check.cjs` |
+| Shared challenge links | `src/lib/challenge.ts` | `tests/rubric/company-path.test.ts` |
+| Outside QA loop | `docs/qa-method.md`, `docs/qa/10x/`, `scripts/qa-intake.ts`, `scripts/qa-briefs.ts` | `tests/rubric/qa-themes.test.ts`, `tests/rubric/qa-10x.test.ts` |
+| CI learnings (BMAD) | `scripts/ci-learnings.mjs`, `scripts/ci-local.sh` | the `bmad-ci-learnings` artifact |
+
+## Decisions already made (rejected ideas stay rejected)
+
+- Framer Motion and any animation library: rejected (CSS choreography instead).
+- Raw hex, new accent colours, ink-filled primary buttons, gradient headline text, a second CTA on a screen: rejected.
+- Daily goals, placement checks, end-of-pillar replay or capstone gauntlets, points: removed.
+- Gauges, timers, combos, strike bars, lifelines, confetti, mascots: rejected.
+- Free-text answers in the deal room: rejected (zero typing).
+- Invented quotes, metrics, executives or customer wins in rooms or on the front door: never.
+- Real executives as personas: never; roles only, and simulated people say so (`account.disclosure`).
+- A Klarna-style single-buyer hero room: rejected as too niche; the hero shows committee depth and a veto.
+
+Past ledgers in `docs/qa/` list every finding that was adopted or rejected, and why. Check them before proposing a fix that sounds new.
