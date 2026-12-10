@@ -1,0 +1,351 @@
+{
+  "version": "1.0",
+  "cards": [
+    {
+      "id": "reg_apra_cps230",
+      "domain": "regulatory",
+      "clusters": ["foundation_models", "agentic_harness", "vertical_agents"],
+      "verticals": ["banking_fsi", "insurance"],
+      "prompt": "An Australian bank's risk lead cites APRA CPS 230 during your AI security review. What is their primary contractual demand?",
+      "options": [
+        "Auditable operational resilience, fourth-party visibility, and defined recovery tolerances for material service providers.",
+        "Exclusive on-premise GPU hosting inside an Australian sovereign data centre with zero external API calls.",
+        "Annual penetration testing certificates and a standard SOC 2 Type II report from the primary vendor."
+      ],
+      "answer": 0,
+      "why": "CPS 230 (effective July 2025) mandates material service provider management, fourth-party transparency, and tolerance levels for disruption—far beyond a standard SOC 2 check.",
+      "source": {
+        "name": "APRA CPS 230 Operational Risk Management",
+        "url": "https://www.apra.gov.au/operational-risk-management",
+        "date": "2025-07-01"
+      }
+    },
+    {
+      "id": "reg_eu_ai_act_high_risk",
+      "domain": "regulatory",
+      "clusters": ["foundation_models", "vertical_agents"],
+      "verticals": ["banking_fsi", "insurance", "healthcare"],
+      "prompt": "Under the EU AI Act, credit scoring and health-insurance underwriting agents are classified as high-risk. What does this trigger for procurement?",
+      "options": [
+        "Mandatory human oversight, traceable logging, documented risk management, and data governance before production sign-off.",
+        "A blanket prohibition on deploying third-party commercial models in any regulated European customer workflow.",
+        "Self-attestation by the vendor's sales engineer that the model avoids protected demographic attributes."
+      ],
+      "answer": 0,
+      "why": "High-risk AI systems under the EU AI Act require verifiable human-in-the-loop controls, audit logs, and conformity documentation before Legal will clear production.",
+      "source": {
+        "name": "EU AI Act (Regulation 2024/1689)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+        "date": "2024-08-01"
+      }
+    },
+    {
+      "id": "reg_hipaa_baa_zero_retention",
+      "domain": "regulatory",
+      "clusters": ["foundation_models", "data_context", "vertical_agents"],
+      "verticals": ["healthcare"],
+      "prompt": "A healthcare CISO says a signed BAA alone is insufficient for clinical AI. What architectural guarantee do they actually need?",
+      "options": [
+        "Zero-data-retention inference endpoints with contractual guarantees that PHI is never logged or used for model training.",
+        "Quarterly HIPAA awareness training certificates for the vendor's customer success and implementation teams.",
+        "Role-based access controls on the admin dashboard with single sign-on through their identity provider."
+      ],
+      "answer": 0,
+      "why": "A BAA assigns legal liability, but CISOs require zero-retention inference and no-training guarantees to prevent PHI leakage into vendor logs or weights."
+    },
+    {
+      "id": "reg_pricing_compliance_retail",
+      "domain": "regulatory",
+      "clusters": ["vertical_agents", "data_context"],
+      "verticals": ["retail", "grocery", "liquor", "consumer_brands"],
+      "prompt": "In grocery and retail pricing AI, why can Pricing Compliance veto an automated promotional-depth agent late in the deal?",
+      "options": [
+        "Unexplained dynamic discounts can breach consumer-law rules on misleading 'was/now' anchor prices and supplier funding terms.",
+        "Store managers generally prefer setting weekly catalogue discounts manually in regional spreadsheets.",
+        "Loyalty platforms cannot ingest more than one promotional price update per member per quarter."
+      ],
+      "answer": 0,
+      "why": "Pricing Compliance owns statutory exposure under consumer-protection law; an AI agent must enforce hard guardrails and produce auditable pricing rationale."
+    },
+    {
+      "id": "reg_ip_indemnity_scope",
+      "domain": "regulatory",
+      "clusters": ["foundation_models", "vertical_agents"],
+      "verticals": ["law_firms", "software_tech", "consumer_brands"],
+      "prompt": "General Counsel pushes back on your standard AI IP indemnity clause. Which narrow concession actually closes Legal without uncapped exposure?",
+      "options": [
+        "Indemnify unmodified outputs when the customer uses your built-in guardrails and does not intentionally prompt for copyrighted material.",
+        "Offer unlimited financial liability for any copyright claim arising from customer-supplied prompts and fine-tuning data.",
+        "Remove IP indemnification entirely and offer a 10% first-year subscription credit instead."
+      ],
+      "answer": 0,
+      "why": "Enterprise GC teams accept conditioned output indemnity tied to guardrail usage; uncapped liability stalls your own CFO, while removing it kills the deal."
+    },
+    {
+      "id": "reg_data_residency_vs_sovereignty",
+      "domain": "regulatory",
+      "clusters": ["compute_infra", "foundation_models", "data_context"],
+      "verticals": ["government", "defence", "banking_fsi"],
+      "prompt": "A public-sector CTO asks for 'sovereign AI' rather than 'in-region hosting.' What is the critical commercial distinction?",
+      "options": [
+        "Sovereign AI requires local legal jurisdiction, domestic operator control, and zero foreign-law access—not just a local server region.",
+        "Sovereign AI simply means storing encrypted backups in a domestic cloud availability zone.",
+        "Sovereign AI requires the government agency to train its own frontier foundation model from scratch."
+      ],
+      "answer": 0,
+      "why": "Hosting in a local region still leaves foreign-headquartered vendors exposed to extraterritorial data laws; sovereign deals hinge on legal and operational control."
+    },
+    {
+      "id": "pnl_bank_cost_to_income",
+      "domain": "industry_pnl",
+      "clusters": ["agentic_harness", "vertical_agents", "foundation_models"],
+      "verticals": ["banking_fsi"],
+      "prompt": "When pitching a retail bank CFO, why does framing AI around 'hours saved per analyst' usually fail to unlock budget?",
+      "options": [
+        "Soft time savings rarely move the bank's cost-to-income ratio unless tied to headcount avoidance, faster loan funding, or lower remediation cost.",
+        "Bank CFOs only fund technology initiatives that directly increase branch foot traffic and deposit balances.",
+        "Analysts in retail banking are typically billed to external clients on an hourly basis."
+      ],
+      "answer": 0,
+      "why": "Bank CFOs manage cost-to-income ratio and net interest margin; uncaptured minutes vanish unless linked to hard P&L capacity or faster credit conversion."
+    },
+    {
+      "id": "pnl_grocery_promo_leakage",
+      "domain": "industry_pnl",
+      "clusters": ["vertical_agents", "data_context"],
+      "verticals": ["grocery", "retail", "liquor", "consumer_brands"],
+      "prompt": "In thin-margin grocery retail, why is a 100-basis-point reduction in wasted promotional depth worth more than a 10% IT cost cut?",
+      "options": [
+        "Promotional spend is a massive share of revenue, so stopping unnecessary discounts flows almost directly to EBIT.",
+        "IT budgets in grocery chains are already fixed under ten-year hardware leases that cannot be reduced.",
+        "Suppliers automatically reimburse retailers for any software purchased to manage promotional calendars."
+      ],
+      "answer": 0,
+      "why": "In 2–4% net-margin grocery, even tiny improvements in promotional ROI drop straight to operating profit, dwarfing typical software or IT savings."
+    },
+    {
+      "id": "pnl_insurer_combined_ratio",
+      "domain": "industry_pnl",
+      "clusters": ["vertical_agents", "agentic_harness", "data_context"],
+      "verticals": ["insurance"],
+      "prompt": "An insurer's COO says their combined ratio crept above 100%. Which AI business case gets immediate executive sponsorship?",
+      "options": [
+        "Reducing claims leakage and loss-adjustment expense by catching subrogation and coverage errors early in the claim lifecycle.",
+        "Deploying an internal HR chatbot to answer employee benefits questions during open enrollment.",
+        "Generating more social media marketing copy to increase top-of-funnel policy quotes."
+      ],
+      "answer": 0,
+      "why": "A combined ratio over 100% means underwriting is losing money; cutting claims leakage and LAE directly restores underwriting profitability."
+    },
+    {
+      "id": "pnl_law_firm_realization",
+      "domain": "industry_pnl",
+      "clusters": ["vertical_agents", "foundation_models"],
+      "verticals": ["law_firms"],
+      "prompt": "Why do managing partners at billable-hour law firms resist AI pitched as 'cutting associate drafting time in half'?",
+      "options": [
+        "Faster hourly work shrinks billable revenue unless reframed around fixed-fee margin, write-off reduction, and higher realization.",
+        "Associates are legally barred from using any digital drafting tools on client matters.",
+        "Law firms do not track time spent on document review or contract redlining."
+      ],
+      "answer": 0,
+      "why": "Partners care about profits per equity partner (PEP): anchor AI on reducing unbilled write-offs and winning fixed-fee mandates at higher margin."
+    },
+    {
+      "id": "pnl_saas_inference_margin",
+      "domain": "industry_pnl",
+      "clusters": ["compute_infra", "foundation_models", "agentic_harness"],
+      "verticals": ["software_tech"],
+      "prompt": "A SaaS VP of Engineering says AI features are eroding their 80% gross margin. What commercial lever solves this?",
+      "options": [
+        "Tiered model routing, prompt caching, and usage-aligned packaging so heavy inference workloads fund their own COGS.",
+        "Absorbing all frontier-model token costs inside existing flat-rate seat tiers to maximize adoption.",
+        "Moving all customer inference requests onto overnight batch queues regardless of user latency."
+      ],
+      "answer": 0,
+      "why": "Unchecked frontier-model calls turn SaaS into a lower-margin business; routing simple tasks to smaller models and aligning pricing to usage protects gross margin."
+    },
+    {
+      "id": "pnl_telco_cost_to_serve",
+      "domain": "industry_pnl",
+      "clusters": ["vertical_agents", "agentic_harness"],
+      "verticals": ["telco", "consumer_brands"],
+      "prompt": "In telecom customer operations, why is 'first-contact resolution' a stronger AI metric than 'average handle time'?",
+      "options": [
+        "Shorter calls that fail to fix the issue trigger repeat contacts, higher churn, and worse total cost-to-serve.",
+        "Regulators fine telecom carriers whenever average call duration drops below three minutes.",
+        "Contact-centre agents are compensated strictly on the number of transfers they complete per shift."
+      ],
+      "answer": 0,
+      "why": "Deflecting or rushing calls without resolving the root billing or network issue inflates repeat volume and subscriber churn."
+    },
+    {
+      "id": "mkt_rag_vs_finetuning",
+      "domain": "market_context",
+      "clusters": ["data_context", "foundation_models"],
+      "verticals": [],
+      "prompt": "A CTO insists they need to fine-tune a foundation model on their internal policy docs. When should you challenge that assumption?",
+      "options": [
+        "When policies change frequently and require cited, permission-aware answers—where governed retrieval (RAG) beats fine-tuning on accuracy and cost.",
+        "Whenever the customer has fewer than one million PDF documents stored in their data warehouse.",
+        "Always, because fine-tuning can never improve structured output formatting or domain style."
+      ],
+      "answer": 0,
+      "why": "Fine-tuning bakes static patterns into weights and cannot enforce real-time document permissions or citations; governed RAG solves fast-changing enterprise knowledge."
+    },
+    {
+      "id": "mkt_eval_bottleneck",
+      "domain": "market_context",
+      "clusters": ["agentic_harness", "foundation_models", "vertical_agents"],
+      "verticals": [],
+      "prompt": "Why do most enterprise AI pilots stall between a promising demo and full production rollout?",
+      "options": [
+        "Teams lack deterministic evaluation suites, edge-case guardrails, and clear accountability for production accuracy drift.",
+        "Frontier foundation models are still too slow to generate text in under ten seconds.",
+        "Enterprise buyers cannot get internal approval to connect any SaaS application to single sign-on."
+      ],
+      "answer": 0,
+      "why": "Demos succeed on happy-path prompts; production requires repeatable evals, auditability, and fallback controls so risk owners can sign off."
+    },
+    {
+      "id": "mkt_consumption_budget_owner",
+      "domain": "market_context",
+      "clusters": ["compute_infra", "foundation_models", "data_context"],
+      "verticals": [],
+      "prompt": "When selling consumption-based AI infrastructure, why does CFO approval often stall even after Engineering loves the benchmark?",
+      "options": [
+        "Unbounded usage creates unpredictable quarterly opex, so Finance demands spend caps, unit-cost forecasts, and committed ramp milestones.",
+        "CFOs refuse to sign any software contract that does not charge a flat per-employee seat license.",
+        "Engineering teams are not permitted to run benchmarks on production-like datasets."
+      ],
+      "answer": 0,
+      "why": "Finance fears runaway token or GPU bills; pairing consumption pricing with hard guardrails, ramp tiers, and unit-economics modelling unblocks signature."
+    },
+    {
+      "id": "mkt_vpc_deployment_trigger",
+      "domain": "market_context",
+      "clusters": ["compute_infra", "foundation_models", "data_context"],
+      "verticals": ["banking_fsi", "healthcare", "government", "defence"],
+      "prompt": "What is the strongest commercial reason a regulated enterprise asks for VPC or private-cloud deployment over multi-tenant SaaS?",
+      "options": [
+        "Sensitive data stays inside their existing network perimeter and key-management boundary, slashing InfoSec review time.",
+        "VPC deployments always cost 50% less in cloud infrastructure than multi-tenant SaaS.",
+        "Multi-tenant SaaS platforms cannot support HTTPS encryption in transit."
+      ],
+      "answer": 0,
+      "why": "Keeping data inside the customer's VPC and KMS boundary removes the biggest InfoSec blocker, even when the customer bears the underlying compute cost."
+    },
+    {
+      "id": "mkt_agentic_harness_value",
+      "domain": "market_context",
+      "clusters": ["agentic_harness", "vertical_agents"],
+      "verticals": [],
+      "prompt": "Why are enterprise buyers shifting budget from standalone chat copilots to workflow-embedded agentic harnesses?",
+      "options": [
+        "Copilots rely on individual habit and yield uneven ROI, whereas governed workflow agents execute end-to-end steps with measurable throughput.",
+        "Standalone chat interfaces are being deprecated by every major cloud provider this year.",
+        "Employees refuse to use chat tools unless they are bundled with a hardware workstation."
+      ],
+      "answer": 0,
+      "why": "Chat copilots suffer from adoption decay; embedding agents directly into core systems of record with audit trails produces board-level ROI."
+    },
+    {
+      "id": "mkt_inference_unit_economics",
+      "domain": "market_context",
+      "clusters": ["compute_infra", "foundation_models"],
+      "verticals": [],
+      "prompt": "A buyer compares two models strictly on list price per million tokens. What hidden factor flips total cost of ownership?",
+      "options": [
+        "Retry rates, context-window bloat, reasoning-token overhead, and prompt-caching hit rates on real production workflows.",
+        "The number of programming languages supported by the vendor's documentation portal.",
+        "Whether the model's API returns JSON keys in alphabetical order."
+      ],
+      "answer": 0,
+      "why": "A cheaper model that requires retries or bloated prompts often costs more per completed task than a higher-precision model with caching."
+    },
+    {
+      "id": "comp_build_vs_buy_inertia",
+      "domain": "competitor_dynamics",
+      "clusters": ["vertical_agents", "agentic_harness", "data_context"],
+      "verticals": [],
+      "prompt": "Your main rival is the customer's internal Data Science team building in-house. What is the strongest executive reframe?",
+      "options": [
+        "Position your platform to handle the undifferentiated plumbing and governance so their team focuses on proprietary IP and faster time-to-value.",
+        "Tell the CIO that internal data science teams rarely ship production software on schedule.",
+        "Offer to replace the internal data science team entirely with your professional services engineers."
+      ],
+      "answer": 0,
+      "why": "Attacking the internal team creates an instant enemy; framing your product as force-multiplying their scarce talent turns them into allies."
+    },
+    {
+      "id": "comp_hyperscaler_commit",
+      "domain": "competitor_dynamics",
+      "clusters": ["compute_infra", "foundation_models", "data_context", "agentic_harness"],
+      "verticals": [],
+      "prompt": "Procurement says they must buy a hyperscaler's native AI tool to burn down their annual cloud commit. How do you neutralize this?",
+      "options": [
+        "Transact through the hyperscaler's cloud marketplace so your contract draws down their commit while delivering superior domain depth.",
+        "Discount your software by 40% to offset the unused portion of their cloud commitment.",
+        "Ask procurement to renegotiate their multi-year cloud contract before evaluating your product."
+      ],
+      "answer": 0,
+      "why": "Cloud marketplace private offers let customers retire their hyperscaler commit with your spend, removing Procurement's biggest structural objection."
+    },
+    {
+      "id": "comp_incumbent_good_enough",
+      "domain": "competitor_dynamics",
+      "clusters": ["vertical_agents", "agentic_harness"],
+      "verticals": [],
+      "prompt": "An incumbent ERP/CRM vendor promises an 'included AI add-on' next quarter. What question exposes the gap without trash-talking?",
+      "options": [
+        "Ask what accuracy and cross-system workflow depth it delivers today on their real edge cases, and what waiting two quarters costs.",
+        "Ask whether the incumbent's sales rep has personally built a production neural network.",
+        "Tell the buyer that legacy ERP vendors never deliver features on their published roadmaps."
+      ],
+      "answer": 0,
+      "why": "Quantifying the cost of delay and testing cross-system edge cases exposes 'checkbox AI' without triggering buyer defensiveness."
+    },
+    {
+      "id": "comp_open_weights_tco",
+      "domain": "competitor_dynamics",
+      "clusters": ["foundation_models", "compute_infra"],
+      "verticals": [],
+      "prompt": "Engineering argues that self-hosting an open-weights model is 'free' compared to your commercial license. What is the real TCO counter?",
+      "options": [
+        "Dedicated GPU reservation, MLOps headcount, latency tuning, security patching, and ongoing eval maintenance typically dwarf API or license fees.",
+        "Open-weights models are prohibited from commercial use in enterprise production environments.",
+        "Self-hosted models cannot be called through standard REST APIs."
+      ],
+      "answer": 0,
+      "why": "Zero license fee is not zero cost; dedicated inference clusters and scarce ML infrastructure engineers make self-hosting expensive unless scale is massive."
+    },
+    {
+      "id": "comp_si_shadow_rival",
+      "domain": "competitor_dynamics",
+      "clusters": ["agentic_harness", "vertical_agents", "data_context"],
+      "verticals": ["banking_fsi", "insurance", "government", "telco"],
+      "prompt": "A global systems integrator (SI) is pitching a bespoke 12-month AI build alongside your product. How do you protect the deal?",
+      "options": [
+        "Give the SI the high-margin change-management and integration scope while anchoring your product as the proven, maintained core.",
+        "Exclude the SI from discovery meetings so they cannot influence the steering committee.",
+        "Match the SI's 12-month timeline by adding custom one-off features to your product roadmap."
+      ],
+      "answer": 0,
+      "why": "SIs protect billable services, not software maintenance; co-opting them on integration and rollout turns a dangerous blocker into a channel champion."
+    },
+    {
+      "id": "comp_point_vs_platform",
+      "domain": "competitor_dynamics",
+      "clusters": ["data_context", "agentic_harness", "vertical_agents"],
+      "verticals": [],
+      "prompt": "A CIO wants to consolidate onto one AI platform and views your specialised product as 'another point tool.' What wins the room?",
+      "options": [
+        "Prove you solve a high-value workflow the platform cannot reach today while integrating cleanly into their existing identity, data, and audit plane.",
+        "Claim your product will replace their entire cloud data warehouse and identity stack within six months.",
+        "Lower your price below the discretionary spending limit so the CIO never has to review the purchase."
+      ],
+      "answer": 0,
+      "why": "CIOs fear ungoverned sprawl, not specialised value; proving clean governance integration plus unmistakable P&L impact earns an exception."
+    }
+  ]
+}

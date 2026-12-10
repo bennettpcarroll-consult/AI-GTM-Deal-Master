@@ -45,6 +45,7 @@ This file is the single source of truth for every coding agent on this repo: Cla
 ### Gate index (CI step "Rubric regression tests" runs every file; `tests/rubric/agent-docs.test.ts` fails if a file named in this file or `HANDOFF.md` is missing, or a gate is not listed)
 | Gate | Guards |
 | --- | --- |
+| `tests/rubric/acumen.test.ts` | Commercial acumen daily reps: 4 enterprise domains, 35-word cap, option-length parity, path-weighted shuffling |
 | `tests/rubric/agent-docs.test.ts` | Agent docs stay true: every path named in `AGENTS.md`, `HANDOFF.md`, `GEMINI.md` and the rules files exists; every gate and doc is indexed; pointers lead here |
 | `tests/rubric/arc-quality.test.ts` | Authored arcs: no repeated line, option lengths within 2x, new speakers per pillar, elite path scores 100 |
 | `tests/rubric/audit.test.ts` | CRO audit: realistic distractors, no cross-vertical facts, Pillar 03 new situations, reps never replay a room line |

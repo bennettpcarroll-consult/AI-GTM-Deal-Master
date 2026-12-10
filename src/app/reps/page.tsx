@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { Dumbbell, Flame } from 'lucide-react';
 import { QuestionFlow } from '@/components/question-flow';
 import { FocusScreen, Loading } from '@/components/ui';
+import { acumenToQuestion, loadAcumen, pickAcumenCards } from '@/lib/acumen';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { currentEngagement, dayKey, recordActivity } from '@/lib/engagement';
 import { nextHref } from '@/lib/path';
@@ -16,6 +17,7 @@ import { useAppState } from '@/lib/use-app-state';
 export default function RepsPage() {
   const { state, update } = useAppState();
   const curriculum = loadCurriculum();
+  const acumen = loadAcumen();
   const [round, setRound] = useState(0);
   const [result, setResult] = useState<{ correct: number; total: number; trust: number } | null>(null);
 
@@ -24,6 +26,7 @@ export default function RepsPage() {
     if (!state) return [];
     const mastery = masteryMap(curriculum, state, trajectory);
     const day = dayKey();
+    const seed = `${day}-${round}`;
     // Missed deal-room moves that are due come first (spaced retrieval), capped so a set stays short and mixed.
     const due = trajectory && round === 0 ? dueSharpen(state, trajectory.id, day) : [];
     const sharpen = due.flatMap((item) => {
@@ -32,13 +35,18 @@ export default function RepsPage() {
       const skill = curriculum.skills.find((candidate) => candidate.id === item.skillId);
       return item.replay ? [replayQuestion(item.beatId, item.replay, day, skill)] : [];
     });
-    const reps = dailyReps(curriculum, mastery, `${day}-${round}`, 5 - sharpen.length).map((rep) =>
+    const remaining = Math.max(0, 5 - sharpen.length);
+    const acumenCount = Math.min(2, remaining);
+    const acumenQuestions = pickAcumenCards(acumen, trajectory, seed, acumenCount).map((card) => acumenToQuestion(card, seed));
+    const reps = dailyReps(curriculum, mastery, seed, Math.max(0, remaining - acumenQuestions.length)).map((rep) =>
       repToQuestion(rep, curriculum.families.find((family) => family.id === familyOf(curriculum, rep.skill.id))?.display_name ?? '')
     );
-    // Interleave: a missed move, then a skill rep, so the set never runs the same kind of question back to back.
+    // Interleave: missed deal move, commercial acumen flash, then skill curveball.
     const mixed = [];
-    for (let i = 0; i < Math.max(sharpen.length, reps.length); i += 1) {
+    const maxLen = Math.max(sharpen.length, acumenQuestions.length, reps.length);
+    for (let i = 0; i < maxLen; i += 1) {
       if (sharpen[i]) mixed.push(sharpen[i]!);
+      if (acumenQuestions[i]) mixed.push(acumenQuestions[i]!);
       if (reps[i]) mixed.push(reps[i]!);
     }
     return mixed;
@@ -135,7 +143,7 @@ export default function RepsPage() {
         // A missed move answered right counts as a recall of its skill, like a skill rep (QA round 5, LU-11).
         const beatSkill = new Map<string, string>((state.sharpen ?? []).map((item) => [`beat:${item.beatId}`, item.skillId] as const));
         const correctSkills = Object.entries(answers)
-          .filter(([, value]) => value)
+          .filter(([id, value]) => value && !id.startsWith('acumen:'))
           .map(([id]) => (id.startsWith('beat:') ? beatSkill.get(id) : id))
           .filter((skill): skill is string => Boolean(skill));
         const correct = Object.values(answers).filter(Boolean).length;
