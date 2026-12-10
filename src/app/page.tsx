@@ -87,7 +87,7 @@ export default function FrontDoor() {
       <main>
         <section className="mx-auto grid w-full max-w-page grid-cols-1 gap-4 px-4 pb-12 pt-4 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8 lg:px-8 lg:py-12">
           <div className="flex min-w-0 flex-col gap-3 lg:col-span-5 lg:row-start-1 lg:gap-6 lg:self-end">
-            <h1 className="t-display text-ink">Be the seller who knows how AI gets bought.</h1>
+            <h1 className="t-display text-ink">Own the room where AI gets bought.</h1>
             <p className="t-lede max-w-stage">Face CIO, CISO and CRO buying committees. You’re graded on what they actually say back.</p>
           </div>
           <div className="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center">

@@ -56,3 +56,7 @@ Rejected
 - Solid ink CTAs: `.btn-lit` / `.btn-quiet` only (ux-audit gate; Benney rejected black CTAs).
 - Invented memo quotes ("If latency stays under 400ms…") presented as earned proof: memo proof must be verbatim buyer lines, so the cards use the curriculum's own pillar lessons.
 - Red tint on the active speaker (ink marks selection), italic dialogue, amber ledger dot (no token), hover slide and trailing arrows on moves (transition-all ratchet), "Try the CISO veto" (the room is beside it), footer CTA band (the layer tiles are the close), eyebrow pill (the proof strip says it), "3-minute" claim (unmeasured), header pillar badge (needs the store on the front door).
+
+## 2026-12-10: headline
+
+Benney replaced the passive headline with "Own the room where AI gets bought." (H1, tab and share title).
