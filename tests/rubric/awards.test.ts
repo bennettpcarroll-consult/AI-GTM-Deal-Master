@@ -59,4 +59,12 @@ describe('trophy cabinet art', () => {
       expect(img).toContain('alt=""');
     }
   });
+
+  it('keeps the Skills trophy cabinet interactive with mastery badges and talk-track disclosures', () => {
+    const skills = readFileSync(join(ROOT, 'src/app/skills/page.tsx'), 'utf8');
+    expect(skills).toContain('aria-pressed={isSelected}');
+    expect(skills).toContain('MasteryBadge');
+    expect(skills).toContain('skill.talk_track.strong');
+    expect(skills).toContain('btn-lit');
+  });
 });
