@@ -1,3 +1,5 @@
+> **Historical (added 2026-12-04, PR 168, since applied).** This was a one-off handoff spec. It is superseded by `AGENTS.md` and `docs/design-system.md`; do not execute it.
+
 # DealMaster UX/UI Polish Spec — Antigravity Handoff
 
 ## Context & Guardrails

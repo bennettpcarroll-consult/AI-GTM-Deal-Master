@@ -1,5 +1,111 @@
 # AGENTS.md: AI GTM: Deal Master
 
+This file is the single source of truth for every coding agent on this repo: Claude Code, Google Antigravity (Gemini), Grok or anything else. `GEMINI.md`, `.agent/rules/` and `.agents/rules/` only point here. If another document in the repo disagrees with this file, this file wins. Read `HANDOFF.md` next: it lists what shipped recently, what is open, and the systems you must extend instead of rebuilding.
+
+## 0. Start here (any agent)
+
+### Read order
+1. This file, sections 0 to 13.
+2. `HANDOFF.md` (recent work, open threads, do-not-rebuild list).
+3. The doc for the area you touch (index below), then the gate that guards it.
+
+### Hard rules (Benney's standing decisions; never re-litigate them)
+- Never repeat a question. A missed move stands, the meeting moves on. No end-of-pillar replay or capstone gauntlet: a pillar ends on a crisp one-screen recap; one bigger review closes the course.
+- Zero typing. Learners never write free text; the deal room is multiple choice.
+- Apply every fix to all trajectories (every path in `allPaths`, company paths included), never one path.
+- Brevity over words: no explanatory sentences on screen, crisp labels, detail behind a disclosure. Elite EdTech simplicity, no clutter, enterprise tone (no confetti, mascots, timers, lifelines).
+- Design system: every size, colour, radius and spacing comes from `src/lib/tokens.ts`. No arbitrary Tailwind values, no raw hex, no new accent colour. Buttons are `.btn-lit` (the one gradient action per view) or `.btn-quiet`. Selection is ink. The logo renders only through `<Mark>` / `<BrandMark>` in `src/components/logo.tsx`.
+- Motion is CSS only, from the one choreography in `src/lib/tokens.ts` (`MOTION`) and `docs/design-system.md` section 7. No Framer Motion, GSAP or any animation library.
+- One cast: faces and names come from `castLookup` (`src/lib/role-archetypes.ts`) and `src/data/cast/cast-registry.ts`; never index portraits by array position. Assets load through `publicAsset` in `src/lib/logos.ts`.
+- Dialogue follows `docs/dialogue-style.md`: a reply answers the exact last line, comes from the person addressed, is never generic or reused; the buyer raises a fact before the seller asks about it.
+- Facts are real or labelled simulated. Never invent quotes, metrics, executives' names, titles or customer wins. Every field signal, competitor fact and case claim is dated, sourced and verified against its primary page (`docs/field-signals.md`). Real companies appear by role, never with real executives as personas.
+- Curriculum as code: domain copy lives in `curriculum/*.json`, never in components (section 1).
+- Outside feedback (Gemini, Grok, consultants) is input, not a spec. Triage it with `docs/qa-method.md` and `docs/qa/10x/guardrails.json`; adopt what is evidenced, reject what reverses a decision above.
+- Static export only: no API routes, server actions or server `redirect()` (section "Commands").
+
+### Never do this
+- Never loosen, skip, delete or `.skip` a gate to get green, and never raise a ratchet (`tests/rubric/*-ratchet.json`, `tests/rubric/perf-budget.json`). Ratchets only go down. Write content to pass the gate. Changing a gate needs Benney's explicit yes in writing.
+- Never push to `main`. Never merge with a red or pending CI. Never force-push someone else's branch.
+- Never add a dependency for something the repo already does (animation, icons, state, charts).
+- Never rebuild a system listed in `HANDOFF.md` "Do not rebuild"; extend it.
+- Never start a parallel design system, component library, token file, cast registry or curriculum format.
+
+### PR workflow
+1. Branch from the latest `main` (`<agent>/<topic>`, for example `antigravity/brief-polish`).
+2. Run the pre-PR checks in order: `pnpm typecheck`, `pnpm curriculum:validate`, `pnpm test:rubric`, `STATIC_EXPORT=1 pnpm build` (or `pnpm ci:local` for all of them plus the learnings entry).
+3. Open a PR that says what changed, which paths it touches, and which gate guards it. A new rule ships with a new test in `tests/rubric/`, and a row in the gate table below.
+4. Merge only when the `verify` check (`.github/workflows/ci.yml`) is green. `main` is protected: it needs a PR and a green `verify`, for admins too.
+5. After merge, `.github/workflows/pages.yml` deploys the QA site and Vercel deploys production; `.github/workflows/live-check.yml` then checks https://dealmaster.tech serves the merged commit. A red live check is a bug to fix next.
+6. If CI fails, read the `bmad-ci-learnings` artifact (or `pnpm ci:local`) and fix from the stated cause. Re-run only the failing check while fixing.
+
+### Hosting
+- Production: https://dealmaster.tech on Vercel, static export (`vercel.json`, framework null, output `out`). Absolute URLs come only from `SITE_URL` in `src/lib/site.ts`.
+- QA: https://bennettpcarroll-consult.github.io/AI-GTM-Deal-Master/ from `.github/workflows/pages.yml`. Benney does not run code locally; he reviews on these sites.
+
+### Gate index (CI step "Rubric regression tests" runs every file; `tests/rubric/agent-docs.test.ts` fails if a file named in this file or `HANDOFF.md` is missing, or a gate is not listed)
+| Gate | Guards |
+| --- | --- |
+| `tests/rubric/agent-docs.test.ts` | Agent docs stay true: every path named in `AGENTS.md`, `HANDOFF.md`, `GEMINI.md` and the rules files exists; every gate and doc is indexed; pointers lead here |
+| `tests/rubric/arc-quality.test.ts` | Authored arcs: no repeated line, option lengths within 2x, new speakers per pillar, elite path scores 100 |
+| `tests/rubric/audit.test.ts` | CRO audit: realistic distractors, no cross-vertical facts, Pillar 03 new situations, reps never replay a room line |
+| `tests/rubric/awards.test.ts` | Trophy cabinet: one editorial ink-and-wash award set, gated on real wins |
+| `tests/rubric/blueprint.test.ts` | Outside UX blueprint fixes (neutral room, one top bar, step bar matches count, Rivals route) |
+| `tests/rubric/brand.test.ts` | Quota logo geometry, sizes, favicons and tab titles |
+| `tests/rubric/brief.test.ts` | Brief hub (Account, Pitch, Rivals) open from day one on every path, rival-only battlecards, proven stamps |
+| `tests/rubric/canvas.test.ts` | Deal canvas: what the buyer told you, across pillars |
+| `tests/rubric/cases.test.ts` | Case files: cited facts, `modelled_on`, case industries only under their track |
+| `tests/rubric/cast-parity.test.ts` | Same face and name for a person on path, room and debrief |
+| `tests/rubric/choice-board.test.ts` | Onboarding choice board: balanced tiles, ink selection |
+| `tests/rubric/company-path.test.ts` | Company path end to end: category, company, industry; own brief, signals and rivals |
+| `tests/rubric/competition.test.ts` | Competition registry: coverage, word caps, near-duplicates, citations, freshness |
+| `tests/rubric/curriculum.test.ts` | Curriculum packs: schema, six market industries, scenario per pair |
+| `tests/rubric/deal-room.test.ts` | Zero-typing room plays every path without loops; grader binding |
+| `tests/rubric/design-system.test.ts` | Tokens only: type ramp, spacing grid, radii, colours, no arbitrary values |
+| `tests/rubric/dialogue.test.ts` | Every room reads as one dialogue (`docs/dialogue-style.md`) |
+| `tests/rubric/engagement.test.ts` | Text load, sameness, tells (cheat bots in `tests/rubric/tell-bots.ts`), misses return in reps |
+| `tests/rubric/field-signals.test.ts` | Field signals short, sourced, verified, fresh; no repeats per path |
+| `tests/rubric/fresh-start.test.ts` | Clear data leaves a brand-new learner; home never creates a path by itself |
+| `tests/rubric/game-design.test.ts` | Ten game-design lenses: twist beat, catch the line, no form tells, no cross-pillar repeats |
+| `tests/rubric/grader.test.ts` | Deterministic grader and evidence invariant |
+| `tests/rubric/layer-specificity.test.ts` | Each stack layer's deal is its own; no copied or lightly reworded lines across layers |
+| `tests/rubric/layout.test.ts` | Desktop 1440 frame, 560 reading measure |
+| `tests/rubric/live-deal.test.ts` | Every move stands, posture, heard lines, forecast moves only on buyer proof, 35-word cap |
+| `tests/rubric/logos.test.ts` | Every company maps to a logo (or is listed as awaiting one) |
+| `tests/rubric/motion.test.ts` | One CSS choreography, reduced-motion respected, no animation libraries |
+| `tests/rubric/path.test.ts` | No pillar replay, recap then next pillar, progress beat, locks, one final review |
+| `tests/rubric/presence.test.ts` | Cast presences in the room |
+| `tests/rubric/product-fit.test.ts` | Every company plays an account it really sells to, on a cited win (ratchet `tests/rubric/fit-ratchet.json`) |
+| `tests/rubric/qa-10x.test.ts` | 10x audit briefs, guardrails and intake stay in step |
+| `tests/rubric/qa-themes.test.ts` | Recurring outside-QA themes (company-neutral shared lines, no contradictions, no repeats, honest grades) on every path (ratchet `tests/rubric/qa-ratchet.json`) |
+| `tests/rubric/record.test.ts` | Exchange record of the meeting |
+| `tests/rubric/reveal.test.ts` | Beat reveal order, skip, dwell, scroll |
+| `tests/rubric/seat-specificity.test.ts` | Company lines are their own: no fallback, no sibling duplicates, rival integrity |
+| `tests/rubric/simulator.test.ts` | Buyer simulator and evidence binding |
+| `tests/rubric/skills.test.ts` | Skill model, consumption evidence, mastery and reps |
+| `tests/rubric/stage.test.ts` | Room conversation workspace layout |
+| `tests/rubric/store.test.ts` | State store and trajectory isolation |
+| `tests/rubric/ux-audit.test.ts` | Outside UX/UI audit: one cast, `.btn-lit`/`.btn-quiet`, ink selection, rounded fields, `BrandMark`, `publicAsset` |
+
+Other CI steps: Typecheck, `pnpm curriculum:validate`, `STATIC_EXPORT=1 pnpm build` (runs `pnpm validate:cast` first), perf budget (`scripts/perf-probe.cjs --check` against `tests/rubric/perf-budget.json`), seat audit and QA probe (reports), BMAD learnings (`scripts/ci-learnings.mjs`). After merge: `.github/workflows/live-check.yml` (`scripts/fresh-start-check.cjs`, `scripts/phone-check.cjs`).
+
+### Docs index
+| Doc | Read before you touch |
+| --- | --- |
+| `HANDOFF.md` | Anything: recent work, open threads, do-not-rebuild list |
+| `docs/design-system.md` | Any UI: frame, type ramp, spacing, radii, colour jobs, motion (section 7) |
+| `docs/brand.md` | The logo, favicons, share image, tab titles |
+| `docs/dialogue-style.md` | Any buyer or seller line |
+| `docs/game-design-rubric.md` | Room mechanics, twists, catch the line |
+| `docs/field-signals.md` | Customer proof cards and their sources |
+| `docs/competition.md` | Rivals, seats, counters |
+| `docs/product-fit.md` | Which account a company may sell to, pricing, deployment |
+| `docs/qa-method.md` | Any outside review: triage, ledger, findings to gates |
+| `docs/qa/10x/framework.md` | 10x audit dimensions, personas, return format |
+| `docs/qa/10x/guardrails.json` | Decisions an outside proposal may not reverse (G01 to G17) |
+| `docs/qa/` | Ledgers of every past review: check before re-proposing a fix |
+
+`docs/ux-polish-spec.md` and `ANTIGRAVITY_CAST_INTEGRATION.md` are historical handoffs that have already been applied. Do not execute them.
+
 This repo follows the spec in the PRD. Read the PRD section that matches your change before you start.
 
 ## Non-negotiable architecture rules
@@ -75,7 +181,7 @@ This repo follows the spec in the PRD. Read the PRD section that matches your ch
 
 ## BMAD and CI learnings
 
-BMAD Method is installed for Claude Code as project skills in `.claude/skills/` (modules `core-tools` and `method`, pinned in `skills-lock.json`), with its project config in `_bmad/`. Update it with `npx skills update -p -y`, then ask the `bmad` skill to check the install.
+BMAD Method is installed as project skills in `.claude/skills/` (plain `SKILL.md` files: Claude Code loads them as skills, and any other agent can read and follow them, for example `.claude/skills/bmad-code-review/SKILL.md` before a PR) (modules `core-tools` and `method`, pinned in `skills-lock.json`), with its project config in `_bmad/`. Update it with `npx skills update -p -y`, then ask the `bmad` skill to check the install.
 
 Every CI run feeds the next change:
 
