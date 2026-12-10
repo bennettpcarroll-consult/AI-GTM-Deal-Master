@@ -41,11 +41,12 @@ export default function RivalsPage() {
   const seat = locked ?? pickSeat(competition, clusterId, state.seats?.[clusterId]);
   const dealRival = brief?.rival?.id;
   // On a company path the brief carries this path's counters and seat-side questions; browsing a layer reads the registry.
-  const cards = brief
+  const rawCards = brief
     ? brief.rivals
     : seat
       ? rivalsFor(competition, clusterId, seat).map(({ rival, counter }) => ({ rival, counter, ask: askFor(seat, rival) }))
       : [];
+  const cards = [...rawCards].sort((a, b) => Number(b.rival.id === dealRival) - Number(a.rival.id === dealRival));
 
   // The company's own newest cited customer proof, path industry first.
   const fieldWins = seat?.vendor
@@ -84,7 +85,7 @@ export default function RivalsPage() {
                       setSelectedRivalId(null);
                       update((current) => setSeat(current, clusterId, candidate.id));
                     }}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-medium transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-medium transition duration-quick ease-settle active:scale-press ${
                       candidate.id === seat.id ? 'border-ink bg-paper text-ink' : 'border-hairline bg-paper/60 text-slate hover:bg-paper'
                     }`}
                   >
@@ -111,8 +112,8 @@ export default function RivalsPage() {
                     setCopied(false);
                     setSelectedRivalId(rival.id);
                   }}
-                  className={`flex min-h-12 flex-col justify-center gap-1 rounded-panel border px-3 py-2 text-left transition ${
-                    selected ? 'border-ink bg-paper shadow-sm' : 'border-hairline bg-paper/60 opacity-80 hover:bg-paper hover:opacity-100'
+                  className={`flex min-h-12 flex-col justify-center gap-1 rounded-panel border px-3 py-2 text-left transition duration-quick ease-settle active:scale-press ${
+                    selected ? 'border-ink bg-paper shadow-sm' : 'border-hairline bg-paper/60 opacity-80 hover:border-rule-strong hover:bg-paper hover:opacity-100'
                   }`}
                 >
                   <span className="flex min-w-0 items-center gap-2">
@@ -156,11 +157,11 @@ export default function RivalsPage() {
 
             {/* Their attack, your pivot: the two sides of one exchange sit in one row. */}
             <div className="grid grid-cols-1 divide-y divide-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
-              <div className="p-6">
+              <div className="bg-leak-soft/30 p-6">
                 <p className="t-label text-leak-ink">They&apos;ll hit you on</p>
                 <p className="mt-2 t-body text-charcoal">{active.rival.wins}</p>
               </div>
-              <div className="flex flex-col gap-3 p-6">
+              <div className="flex flex-col gap-3 bg-profit-soft/30 p-6">
                 <div>
                   <p className="t-label text-profit-ink">Your pivot</p>
                   <p className="mt-2 t-body font-medium text-ink">{active.counter}</p>
@@ -184,13 +185,20 @@ export default function RivalsPage() {
                   <button
                     type="button"
                     onClick={() => copyQuestion(active.ask)}
-                    className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-ink transition hover:bg-deep"
+                    className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-ink transition duration-quick ease-settle hover:bg-deep active:scale-press"
                   >
                     {copied ? <Check className="h-3.5 w-3.5 text-profit-ink" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5 text-slate" aria-hidden="true" />}
                     {copied ? 'Copied' : 'Copy'}
                   </button>
                 </div>
-                <ProvenStamp trajectory={brief ? trajectory : undefined} tier={4} />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <ProvenStamp trajectory={brief ? trajectory : undefined} tier={4} />
+                  {trajectory && (
+                    <Link href="/path" className="t-chip font-medium text-scale-ink hover:underline">
+                      Practice in deal →
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
 

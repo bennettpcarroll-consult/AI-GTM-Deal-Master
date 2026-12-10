@@ -124,16 +124,24 @@ export default function PathPage() {
               const stage = pillar?.stage ?? rubric.transition_banner.title;
 
               const trail = (
-                <ol className="relative mt-6 flex flex-col gap-5 pl-2">
+                <ol className="relative mt-6 flex flex-col gap-4 pl-2">
                   {nodes.map((node, index) => {
                     const sNode = staged(node);
                     const isLast = index === nodes.length - 1;
+                    const isCurrent = sNode.state === 'current';
                     return (
-                      <li key={node.key} className="relative flex items-center gap-4">
-                        {!isLast && (
+                      <li
+                        key={node.key}
+                        className={`relative flex items-center gap-4 ${
+                          isCurrent
+                            ? '-mx-2 rounded-panel border border-hairline bg-deep/30 px-3 py-3 transition duration-quick ease-settle hover:border-ink'
+                            : 'py-1'
+                        }`}
+                      >
+                        {!isLast && !isCurrent && (
                           <span
                             aria-hidden="true"
-                            className="absolute left-5 top-12 -bottom-5 w-px bg-hairline"
+                            className="absolute left-5 top-12 -bottom-4 w-px bg-hairline"
                           />
                         )}
                         <PathButton
@@ -142,7 +150,7 @@ export default function PathPage() {
                           beat={beat?.node.key === node.key && beat.tier === tier ? 'done' : node.state === 'current' && beat ? 'next' : undefined}
                         />
                         <div className="flex min-w-0 flex-1 flex-col">
-                          {sNode.state === 'current' && (
+                          {isCurrent && (
                             <span className="t-label text-scale-ink">
                               {fresh ? 'Start' : 'Up next'}
                             </span>
@@ -154,12 +162,23 @@ export default function PathPage() {
                               href={node.href}
                               tabIndex={-1}
                               aria-hidden="true"
-                              className={`t-body leading-snug ${sNode.state === 'current' ? 'font-medium text-ink' : 'font-normal text-charcoal hover:text-ink'}`}
+                              className={`t-body leading-snug ${isCurrent ? 'font-medium text-ink' : 'font-normal text-charcoal hover:text-ink'}`}
                             >
                               {node.title}
                             </Link>
                           )}
                         </div>
+                        {isCurrent && (
+                          <Link
+                            href={node.href}
+                            tabIndex={-1}
+                            aria-hidden="true"
+                            className="inline-flex shrink-0 items-center gap-1 t-chip font-medium text-ink"
+                          >
+                            {fresh ? 'Start' : 'Continue'}
+                            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Link>
+                        )}
                       </li>
                     );
                   })}
@@ -170,7 +189,7 @@ export default function PathPage() {
                 return (
                   <details key={tier} className="group">
                     <summary
-                      className="flex cursor-pointer list-none items-center gap-4 rounded-panel border border-hairline bg-paper p-4 shadow-sm [&::-webkit-details-marker]:hidden"
+                      className="flex cursor-pointer list-none items-center gap-4 rounded-panel border border-hairline bg-paper p-4 shadow-sm transition-colors duration-quick ease-settle hover:bg-deep/40 [&::-webkit-details-marker]:hidden"
                       aria-label={`Pillar ${rubric.pillar}, ${rubric.role_title}, ${complete ? 'complete' : 'locked'}`}
                     >
                       <span
@@ -186,11 +205,14 @@ export default function PathPage() {
                           </span>
                         )}
                       </span>
-                      <span className="flex flex-1 flex-col leading-tight">
-                        <span className="t-label text-slate">Pillar {rubric.pillar}</span>
-                        <span className="t-body font-medium text-ink">{rubric.role_title}</span>
+                      <span className="flex min-w-0 flex-1 flex-col leading-tight">
+                        <span className="t-label text-slate">Pillar {rubric.pillar} · {rubric.role_title}</span>
+                        <span className="truncate t-body font-medium text-ink">{stage}</span>
                       </span>
-                      <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
+                      <span className="shrink-0 t-chip tabular-nums text-slate">
+                        {passedSteps}/{nodes.length}
+                      </span>
+                      <ChevronDown className="h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
                     </summary>
                     <div className="px-4 pb-4">{trail}</div>
                   </details>
@@ -287,7 +309,7 @@ function PathButton({ node, fresh, beat }: { node: PathNode; fresh: boolean; bea
   if (node.state === 'done') {
     return (
       <Link href={node.href} aria-label={`${label}, practice again`} className={`group block ${size} ${beat === 'done' ? 'animate-pop' : ''}`}>
-        <span className={`relative grid h-full w-full place-items-center border border-profit bg-paper text-profit-ink transition group-hover:bg-profit-soft/40 ${size}`}>
+        <span className={`relative grid h-full w-full place-items-center border border-profit bg-paper text-profit-ink transition duration-quick ease-settle group-hover:bg-profit-soft/40 active:scale-press ${size}`}>
           <Check className="h-5 w-5" strokeWidth={2} />
         </span>
       </Link>
@@ -296,7 +318,7 @@ function PathButton({ node, fresh, beat }: { node: PathNode; fresh: boolean; bea
   if (node.state === 'open') {
     return (
       <Link href={node.href} aria-label={label} className={`group block ${size}`}>
-        <span className={`grid h-full w-full place-items-center border border-rule-strong bg-paper text-slate transition group-hover:border-ink group-hover:text-ink ${size}`}>
+        <span className={`grid h-full w-full place-items-center border border-rule-strong bg-paper text-slate transition duration-quick ease-settle group-hover:border-ink group-hover:text-ink active:scale-press ${size}`}>
           {glyph}
         </span>
       </Link>
@@ -305,7 +327,7 @@ function PathButton({ node, fresh, beat }: { node: PathNode; fresh: boolean; bea
   return (
     <span className={`relative flex scroll-mb-nav scroll-mt-20 items-center ${beat === 'next' ? 'animate-rise' : ''}`} data-current="true">
       <Link href={node.href} aria-label={label} className={`group block ${size}`}>
-        <span className={`next-ring grid h-full w-full place-items-center bg-scale-ink text-white shadow-sm transition group-hover:opacity-95 ${size}`}>
+        <span className={`action-lit next-ring grid h-full w-full place-items-center text-white shadow-sm transition duration-quick ease-settle group-hover:brightness-105 active:scale-press ${size}`}>
           {glyph}
         </span>
       </Link>

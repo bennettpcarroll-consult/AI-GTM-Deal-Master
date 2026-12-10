@@ -2,17 +2,19 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ChevronRight, ExternalLink } from 'lucide-react';
+import { Check, ChevronRight, ExternalLink } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { BriefTabs } from '@/components/brief/brief-tabs';
 import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
+import { RolePortrait } from '@/components/reveal/role-portrait';
 import { SeatStrip } from '@/components/seat-strip';
 import { Loading, VendorBadge } from '@/components/ui';
 import { dealBrief, type DealBrief } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { signalMonth } from '@/lib/field-signals';
-import { nextHref } from '@/lib/path';
+import { nextHref, pathFor } from '@/lib/path';
+import type { ArchetypeAssignment } from '@/lib/role-archetypes';
 import { useAppState } from '@/lib/use-app-state';
 
 /**
@@ -51,11 +53,21 @@ export default function BriefAccountPage() {
   const rival = brief.company?.rival;
   const first = brief.people.filter((person) => person.pillar === 1);
   const later = brief.people.filter((person) => person.pillar > 1);
+  const pillarStates = pathFor(curriculum, state, trajectory).map(({ nodes }) => {
+    const done = nodes.every((node) => node.state === 'done');
+    const active = nodes.some((node) => node.state === 'current');
+    return done ? 'done' : active ? 'active' : 'upcoming';
+  });
   // The four things a seller needs before the call lead the page: the thesis, the size, who can stop it, who else is in it.
   const glance: GlanceCell[] = ([
     brief.account.value && { label: 'Deal value', value: brief.account.value.amount, sub: brief.account.value.basis },
     // One cast: a committee seated by role is named by its face, exactly as the meeting list and the room name them.
-    veto && { label: 'Who can stop it', value: veto.name === veto.role ? (faces[veto.name]?.firstName ?? veto.role) : veto.name, sub: veto.role },
+    veto && {
+      label: 'Who can stop it',
+      value: veto.name === veto.role ? (faces[veto.name]?.firstName ?? veto.role) : veto.name,
+      sub: veto.role,
+      face: faces[veto.name]
+    },
     rival && { label: 'Main rival', value: rival.name, sub: 'Battlecard', href: '/brief/rivals', badge: rival.id }
   ] as (GlanceCell | null | undefined | false | '')[]).filter((cell): cell is GlanceCell => Boolean(cell));
 
@@ -98,7 +110,7 @@ export default function BriefAccountPage() {
           {brief.account.disclosure && <p className="border-t border-hairline px-6 py-3 t-chip italic text-slate">{brief.account.disclosure}</p>}
         </section>
 
-        {brief.case && <CasePlay play={brief.case} disclosed={Boolean(brief.account.disclosure)} />}
+        {brief.case && <CasePlay play={brief.case} disclosed={Boolean(brief.account.disclosure)} pillarStates={pillarStates} />}
 
         <section aria-label="The people" className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-6 shadow-sm">
           <p className="t-label text-slate">In the first meeting</p>
@@ -129,7 +141,14 @@ export default function BriefAccountPage() {
   );
 }
 
-type GlanceCell = { label: string; value: string; sub?: string; href?: string; badge?: string };
+type GlanceCell = {
+  label: string;
+  value: string;
+  sub?: string;
+  href?: string;
+  badge?: string;
+  face?: ArchetypeAssignment;
+};
 
 function Glance({ cell }: { cell: GlanceCell }) {
   const inner = (
@@ -137,6 +156,7 @@ function Glance({ cell }: { cell: GlanceCell }) {
       <dt className="t-label text-slate">{cell.label}</dt>
       <dd className="flex items-center gap-2 t-heading font-medium text-ink">
         {cell.badge && <VendorBadge id={cell.badge} alt={cell.value} size="sm" />}
+        {cell.face && <RolePortrait assignment={cell.face} size="sm" />}
         {cell.value}
       </dd>
       {cell.sub && (
@@ -148,7 +168,7 @@ function Glance({ cell }: { cell: GlanceCell }) {
     </>
   );
   return cell.href ? (
-    <Link href={cell.href} className="group flex flex-col gap-1 px-6 py-4 hover:bg-deep">
+    <Link href={cell.href} className="group flex flex-col gap-1 px-6 py-4 transition-colors duration-quick ease-settle hover:bg-deep/40">
       {inner}
     </Link>
   ) : (
@@ -157,19 +177,47 @@ function Glance({ cell }: { cell: GlanceCell }) {
 }
 
 /** The play leads; the dated, cited evidence behind it folds away until asked for. The disclaimer is said once per page. */
-function CasePlay({ play, disclosed }: { play: NonNullable<DealBrief['case']>; disclosed: boolean }) {
+function CasePlay({
+  play,
+  disclosed,
+  pillarStates
+}: {
+  play: NonNullable<DealBrief['case']>;
+  disclosed: boolean;
+  pillarStates: ('done' | 'active' | 'upcoming')[];
+}) {
   return (
     <section aria-label="The play" className="flex flex-col divide-y divide-hairline overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
       <div className="flex flex-col gap-3 p-6">
         <p className="t-label text-profit-ink">The play</p>
         <p className="t-heading font-medium text-ink">{play.play}</p>
         <ol className="cascade flex flex-col gap-2">
-          {play.moves.map((move, index) => (
-            <li key={move} className="flex items-start gap-3 t-small text-charcoal">
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-hairline t-chip font-medium text-ink">{index + 1}</span>
-              <span className="pt-0.5">{move}</span>
-            </li>
-          ))}
+          {play.moves.map((move, index) => {
+            const status = pillarStates[index] ?? 'upcoming';
+            return (
+              <li key={move} className="flex items-start justify-between gap-3 t-small text-charcoal">
+                <span className="flex items-start gap-3">
+                  <span
+                    className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border t-chip font-medium ${
+                      status === 'done'
+                        ? 'border-profit bg-profit-soft text-profit-ink'
+                        : status === 'active'
+                          ? 'border-ink bg-ink text-white'
+                          : 'border-hairline text-ink'
+                    }`}
+                  >
+                    {status === 'done' ? <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> : index + 1}
+                  </span>
+                  <span className={`pt-0.5 ${status === 'active' ? 'font-medium text-ink' : ''}`}>{move}</span>
+                </span>
+                {status === 'active' && (
+                  <Link href="/path" className="shrink-0 pt-0.5 t-chip font-medium text-scale-ink hover:underline">
+                    Play →
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </div>
       <details className="group px-6 py-4">
