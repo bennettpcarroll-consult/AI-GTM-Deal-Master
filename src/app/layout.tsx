@@ -10,7 +10,7 @@ import { COLOR } from '@/lib/tokens';
 
 const DESCRIPTION =
   'Enterprise AI sales practice, graded on verbatim buyer evidence. Build MEDDPICC, consumption and executive selling skills a few minutes at a time.';
-const SHARE_TITLE = 'Deal Master: Be the seller who knows how AI gets bought';
+const SHARE_TITLE = 'Deal Master: Own the room where AI gets bought';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
