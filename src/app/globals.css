@@ -61,7 +61,7 @@
   /* Path workspace: active pillar trail + sticky seat/account rail from xl up. */
   .path-grid { @apply grid grid-cols-1 items-start gap-6; }
   @media (min-width: 1280px) {
-    .path-grid { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: 2rem; }
+    .path-grid { grid-template-columns: minmax(0, 1fr) 19.25rem; column-gap: 1.5rem; }
   }
   /* Flow bar (U5): dead-center progress across every focused flow (onboarding, briefing, concept, reps, review,
      Deal Room). Mobile stays a compact flex row; from lg up a strict 3-column grid (1fr auto 1fr) keeps the
@@ -312,6 +312,25 @@
 }
 .animate-guarded-shake {
   animation: guarded-shake 180ms ease-in-out;
+}
+
+@keyframes node-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.node-pulse-ring {
+  animation: node-pulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 /* The deal memo prints alone, as one page (QA round 5, LU-10). */

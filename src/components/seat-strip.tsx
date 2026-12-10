@@ -40,12 +40,10 @@ export function SeatStrip({ curriculum, state, trajectory, update }: { curriculu
     );
   }
 
-  const pct = brief.sections.length > 0 ? Math.round((brief.unlocked / brief.sections.length) * 100) : 0;
-
   return (
     <Link
       href="/brief"
-      className="card flex flex-col gap-2 p-4 transition hover:border-rule-strong"
+      className="card flex flex-col p-5 transition hover:border-rule-strong"
       aria-label={`${brief.seat.name} brief, ${brief.unlocked} of ${brief.sections.length} sections`}
     >
       <div className="flex items-center justify-between gap-2">
@@ -59,12 +57,17 @@ export function SeatStrip({ curriculum, state, trajectory, update }: { curriculu
           <span className="t-chip tabular-nums text-slate">
             {brief.unlocked}/{brief.sections.length}
           </span>
-          <ChevronRight className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
+          <ChevronRight className="h-3.5 w-3.5 text-slate" strokeWidth={1.5} aria-hidden="true" />
         </span>
       </div>
-      <span className="truncate t-chip text-slate" data-allow-truncate>{brief.seat.value}</span>
-      <span className="h-1 w-full overflow-hidden rounded-full bg-deep" aria-hidden="true">
-        <span className="block h-full rounded-full bg-scale-ink transition-all duration-rise" style={{ width: `${pct}%` }} />
+      <span className="mt-3 t-small font-normal leading-relaxed text-slate">{brief.seat.value}</span>
+      <span className="mt-4 grid grid-cols-5 gap-1.5" aria-hidden="true">
+        {brief.sections.map((sec, idx) => (
+          <span
+            key={sec.id}
+            className={`h-1 rounded-full ${idx < brief.unlocked ? 'bg-ink' : 'bg-deep'}`}
+          />
+        ))}
       </span>
     </Link>
   );

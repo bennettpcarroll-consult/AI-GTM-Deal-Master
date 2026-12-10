@@ -215,7 +215,15 @@ describe('design system: colour', () => {
     expect(skillsText).not.toMatch(/left\s*·/i);
     expect(skillsText).not.toMatch(/Unlocks in later pillars/i);
 
-    // 4. Focus & Border Uniformity (no ring-blue-*, border-blue-*, or ad-hoc pastel pills)
+    // 4. Path Progression & Rail Parity
+    const pathText = components.find(({ path }) => path === 'src/app/path/page.tsx')!.text;
+    expect(pathText).toContain('node-pulse-ring');
+    expect(pathText).not.toMatch(/Up next|UP NEXT/);
+    expect(pathText).toContain('>ACCOUNT<');
+    expect(pathText).toContain('>VETO<');
+    expect(pathText).toContain('>COMPETITOR<');
+
+    // 5. Focus & Border Uniformity (no ring-blue-*, border-blue-*, or ad-hoc pastel pills)
     const rogueChrome = offenders((token) => /^(ring-blue-|border-blue-|bg-(blue|pink|orange|rose)-50|bg-fuchsia-)/.test(token));
     expect(rogueChrome).toEqual([]);
 
