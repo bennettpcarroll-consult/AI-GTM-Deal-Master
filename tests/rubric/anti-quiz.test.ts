@@ -130,10 +130,13 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
     expect(pushback!.acvConcessionPct).toBe(0.15);
   });
 
-  it('wires BackchannelThread, always-visible ACV floor strip, and At risk badges into DealSheet', () => {
+  it('wires BackchannelThread, live ACV floor, ProofChipBar, Cut-Ins, and HoldTheLineInline with zero countdown clock (G07)', () => {
     const root = join(__dirname, '../..');
     const sheet = readFileSync(join(root, 'src/components/reveal/deal-sheet.tsx'), 'utf8');
     const thread = readFileSync(join(root, 'src/components/reveal/backchannel-thread.tsx'), 'utf8');
+    const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8');
+    const chips = readFileSync(join(root, 'src/components/reveal/proof-chip-bar.tsx'), 'utf8');
+    const hold = readFileSync(join(root, 'src/components/reveal/hold-the-line.tsx'), 'utf8');
 
     expect(sheet).toContain('aria-label="ACV floor"');
     expect(sheet).toContain('% floor');
@@ -141,5 +144,11 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
     expect(sheet).toContain('<BackchannelThread');
     expect(thread).toContain('#call-backchannel');
     expect(thread).toContain('2 online');
+    expect(room).toContain('<ProofChipBar');
+    expect(room).toContain('<HoldTheLineInline');
+    expect(room).toContain('activeCutIn');
+    expect(chips).toContain('Pin 2 proofs');
+    expect(hold).toContain('Hold the line');
+    expect(room).not.toMatch(/setInterval|countdown|Hard stop/i);
   });
 });
