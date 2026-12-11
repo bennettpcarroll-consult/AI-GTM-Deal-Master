@@ -19,7 +19,13 @@ import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RampSliderBeat, RedlineClauseBeat, StanceTargetBeat } from './reveal/tactile-beats';
 import { AudioDirector } from '@/lib/audio-director';
-import { acvProtectedPct, deriveDealDebts } from '@/lib/deal-debt';
+import {
+  deriveBackchannelThread,
+  deriveDealValueLabel,
+  deriveLiveFloorPct,
+  deriveSignalLedgerStatuses
+} from '@/lib/anti-quiz';
+import { deriveDealDebts } from '@/lib/deal-debt';
 import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
@@ -88,7 +94,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     [curriculum, cluster.id, vertical.id, seatId, tier, mode, drillIndex, fastTrack, beatIds?.join(','), heardObjections, attempt, carry, difficulty]
   );
   const debts = useMemo(() => deriveDealDebts(curriculum, trajectory.sessions, tier), [curriculum, trajectory.sessions, tier]);
-  const acvPct = useMemo(() => acvProtectedPct(debts, difficulty), [debts, difficulty]);
+  const dealValueLabel = useMemo(() => deriveDealValueLabel(curriculum, trajectory), [curriculum, trajectory]);
   const { payload, rc } = setup;
   const scene = rc.arc;
   const skillIds = useMemo(
@@ -812,20 +818,38 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           </div>
 
           <div className="hidden lg:block">
-            <DealSheet
-              signals={roomSignals}
-              bindings={view.sim.bindings}
-              turns={view.sim.turns}
-              signalLabel={signalLabel}
-              stage={stage}
-              carryQuote={carry?.quote ?? null}
-              pulsingSignal={reaction?.upgraded?.signal ?? null}
-              accent={{ ink: color, tint }}
-              whisper={hints ? (beat?.whisper ?? null) : null}
-              debts={debts}
-              acvProtectedPct={acvPct}
-              difficulty={difficulty}
-            />
+            {(() => {
+              const liveFloorPct = deriveLiveFloorPct(debts, view.picks, difficulty);
+              const signalStatuses = deriveSignalLedgerStatuses(roomSignals, view.sim.bindings, view.picks, debts);
+              const allMessages = deriveBackchannelThread({
+                picks: view.picks,
+                beat,
+                debts,
+                signalStatuses,
+                signalLabel,
+                skillLabel,
+                tier
+              });
+              const visibleMessages = hints ? allMessages : allMessages.filter((m) => m.severity !== 'coach');
+              return (
+                <DealSheet
+                  signals={roomSignals}
+                  bindings={view.sim.bindings}
+                  turns={view.sim.turns}
+                  signalLabel={signalLabel}
+                  stage={stage}
+                  carryQuote={carry?.quote ?? null}
+                  pulsingSignal={reaction?.upgraded?.signal ?? null}
+                  accent={{ ink: color, tint }}
+                  debts={debts}
+                  acvProtectedPct={liveFloorPct}
+                  dealValueLabel={dealValueLabel}
+                  signalStatuses={signalStatuses}
+                  backchannel={visibleMessages}
+                  difficulty={difficulty}
+                />
+              );
+            })()}
           </div>
         </div>
       </FocusScreen>

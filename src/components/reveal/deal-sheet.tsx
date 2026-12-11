@@ -1,11 +1,13 @@
 'use client';
 
-import { AlertTriangle, Circle, CircleCheck, CircleDot, Lock } from 'lucide-react';
+import { AlertTriangle, Circle, CircleCheck, CircleDot } from 'lucide-react';
 import { SignalIcon } from '@/components/glyph';
+import type { BackchannelMessage, SignalLedgerStatus } from '@/lib/anti-quiz';
 import type { SignalId } from '@/lib/curriculum/schema';
 import type { DealDebt, DifficultyMode } from '@/lib/deal-debt';
 import type { RoomState } from '@/lib/deal-room';
 import type { Turn } from '@/lib/simulator';
+import { BackchannelThread } from './backchannel-thread';
 
 export interface TableSeat {
   key: string;
@@ -15,9 +17,8 @@ export interface TableSeat {
 
 /**
  * The Live Deal Ledger: sticky right rail (288px) in the desktop Deal Room (U9).
- * Focused strictly on Deal Forecast + SIGNALS TO WIN (plus Deal Debt exposure & Carried in if present),
- * with AT THE TABLE promoted above the active stage to eliminate split attention.
- * Colour system: neutral slate (Open), ink (Opened), profit green (Verified), leak (Detonated debt).
+ * Renders live ACV + floor % strip from Turn 1, reversible Signals to Win (`Verified`, `Opened`,
+ * `At risk`, `Blocked`), active Deal Debt chips, and the live `#call-backchannel` SE thread.
  */
 export function DealSheet({
   signals,
@@ -28,9 +29,11 @@ export function DealSheet({
   carryQuote,
   pulsingSignal,
   accent,
-  whisper,
   debts = [],
-  acvProtectedPct,
+  acvProtectedPct = 100,
+  dealValueLabel,
+  signalStatuses,
+  backchannel = [],
   difficulty = 'standard'
 }: {
   signals: SignalId[];
@@ -44,11 +47,13 @@ export function DealSheet({
   whisper?: string | null;
   debts?: DealDebt[];
   acvProtectedPct?: number;
+  dealValueLabel?: string;
+  signalStatuses?: Record<SignalId, SignalLedgerStatus>;
+  backchannel?: BackchannelMessage[];
   difficulty?: DifficultyMode;
 }) {
   const verifiedCount = signals.filter((signal) => bindings[signal].bars === 4).length;
   const openDebts = debts.filter((debt) => !debt.resolved);
-  const showExposure = openDebts.length > 0 || difficulty === 'hostile_board';
 
   return (
     <aside aria-label="Deal sheet" className="flex flex-col gap-4 lg:sticky lg:top-20">
@@ -69,6 +74,27 @@ export function DealSheet({
           </div>
         </div>
 
+        {/* Always-visible live ACV & floor% commercial scoreboard */}
+        <div
+          aria-label="ACV floor"
+          className="flex items-center justify-between gap-2 border-t border-hairline bg-deep/30 px-4 py-2"
+        >
+          <span className="truncate t-small font-medium tabular-nums text-ink">
+            {dealValueLabel ?? 'ACV protected'}
+          </span>
+          <span
+            className={`shrink-0 rounded-full px-2 py-0.5 t-chip font-medium tabular-nums ${
+              acvProtectedPct < 85
+                ? 'bg-leak-soft text-leak-ink'
+                : acvProtectedPct === 100
+                  ? 'bg-profit-soft text-profit-ink'
+                  : 'bg-deep text-ink'
+            }`}
+          >
+            {acvProtectedPct}% floor
+          </span>
+        </div>
+
         {signals.length > 0 && (
           <section aria-label="Signals to win" className="border-t border-hairline p-4">
             <div className="flex items-center justify-between gap-2 pb-3">
@@ -80,14 +106,28 @@ export function DealSheet({
             <ul className="flex flex-col gap-2">
               {signals.map((signal) => {
                 const binding = bindings[signal];
-                const verified = binding.bars === 4;
-                const partial = binding.bars === 3;
+                const ledgerStatus: SignalLedgerStatus =
+                  signalStatuses?.[signal] ??
+                  (binding.bars === 4 ? 'verified' : binding.bars === 3 ? 'opened' : 'pending');
+                const verified = ledgerStatus === 'verified';
+                const atRisk = ledgerStatus === 'at_risk';
+                const blocked = ledgerStatus === 'blocked';
+                const partial = ledgerStatus === 'opened';
                 const pulsing = pulsingSignal === signal;
                 const quoteTurn =
                   binding.bars >= 3
-                    ? turns.find((turn) => turn.signal === signal && turn.reveal === (verified ? 'verbatim' : 'partial'))
+                    ? turns.find((turn) => turn.signal === signal && turn.reveal === (binding.bars === 4 ? 'verbatim' : 'partial'))
                     : undefined;
-                const StatusIcon = verified ? CircleCheck : partial ? CircleDot : Circle;
+                const StatusIcon = atRisk || blocked ? AlertTriangle : verified ? CircleCheck : partial ? CircleDot : Circle;
+                const statusBadge = atRisk
+                  ? { label: 'At risk', cls: 'bg-leak-soft text-leak-ink' }
+                  : blocked
+                    ? { label: 'Blocked', cls: 'bg-leak-soft text-leak-ink' }
+                    : verified
+                      ? { label: 'Verified', cls: 'bg-profit-soft text-profit-ink' }
+                      : partial
+                        ? { label: 'Opened', cls: 'bg-deep text-slate' }
+                        : null;
 
                 if (!quoteTurn) {
                   return (
@@ -102,22 +142,26 @@ export function DealSheet({
                         <SignalIcon
                           signal={signal}
                           className={`h-4 w-4 shrink-0 ${
-                            verified ? 'text-profit-ink' : partial ? 'text-ink' : 'text-slate'
+                            atRisk || blocked
+                              ? 'text-leak-ink'
+                              : verified
+                                ? 'text-profit-ink'
+                                : partial
+                                  ? 'text-ink'
+                                  : 'text-slate'
                           }`}
                         />
                       </span>
-                      <span className={`flex-1 t-small ${verified || partial ? 'font-medium text-ink' : 'text-slate'}`}>
+                      <span className={`flex-1 t-small ${verified || partial || atRisk ? 'font-medium text-ink' : 'text-slate'}`}>
                         {signalLabel(signal)}
                       </span>
-                      {(verified || partial) && (
+                      {statusBadge && (
                         <span
-                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-medium ${
-                            verified ? 'bg-profit-soft text-profit-ink' : 'bg-deep text-slate'
-                          }`}
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-medium ${statusBadge.cls}`}
                           style={partial && accent ? { background: accent.tint, color: accent.ink } : undefined}
                         >
                           <StatusIcon className="h-3 w-3" strokeWidth={2.25} aria-hidden="true" />
-                          {verified ? 'Verified' : 'Opened'}
+                          {statusBadge.label}
                         </span>
                       )}
                     </li>
@@ -135,25 +179,31 @@ export function DealSheet({
                         <span style={partial && accent ? { color: accent.ink } : undefined}>
                           <SignalIcon
                             signal={signal}
-                            className={`h-4 w-4 shrink-0 ${verified ? 'text-profit-ink' : 'text-ink'}`}
+                            className={`h-4 w-4 shrink-0 ${
+                              atRisk ? 'text-leak-ink' : verified ? 'text-profit-ink' : 'text-ink'
+                            }`}
                           />
                         </span>
                         <span className="flex-1 t-small font-medium text-ink">
                           {signalLabel(signal)}
                         </span>
-                        <span
-                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-medium ${
-                            verified ? 'bg-profit-soft text-profit-ink' : 'bg-deep text-slate'
-                          }`}
-                          style={partial && accent ? { background: accent.tint, color: accent.ink } : undefined}
-                        >
-                          <StatusIcon className="h-3 w-3" strokeWidth={2.25} aria-hidden="true" />
-                          {verified ? 'Verified' : 'Opened'}
-                        </span>
+                        {statusBadge && (
+                          <span
+                            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-medium ${statusBadge.cls}`}
+                            style={partial && accent ? { background: accent.tint, color: accent.ink } : undefined}
+                          >
+                            <StatusIcon className="h-3 w-3" strokeWidth={2.25} aria-hidden="true" />
+                            {statusBadge.label}
+                          </span>
+                        )}
                       </summary>
                       <blockquote
                         className={`mt-1.5 rounded-sm border-l-2 px-3 py-2 t-chip leading-relaxed text-charcoal ${
-                          verified ? 'border-profit bg-profit-soft/50' : 'border-ink bg-deep'
+                          atRisk
+                            ? 'border-leak bg-leak-soft/40'
+                            : verified
+                              ? 'border-profit bg-profit-soft/50'
+                              : 'border-ink bg-deep'
                         }`}
                         style={partial && accent ? { borderLeftColor: accent.ink, background: accent.tint } : undefined}
                       >
@@ -167,56 +217,37 @@ export function DealSheet({
           </section>
         )}
 
-        {showExposure && (
+        {openDebts.length > 0 && (
           <section aria-label="Deal exposure" className="border-t border-hairline p-4">
             <div className="flex items-center justify-between gap-2 pb-2">
-              <h2 className="t-label">ACV protected</h2>
-              {acvProtectedPct !== undefined && (
-                <span
-                  className={`t-chip font-medium tabular-nums ${
-                    acvProtectedPct < 85 ? 'text-leak-ink' : acvProtectedPct === 100 ? 'text-profit-ink' : 'text-ink'
+              <h2 className="t-label">Active deal debt</h2>
+              <span className="t-chip font-medium tabular-nums text-leak-ink">
+                {openDebts.length} open
+              </span>
+            </div>
+            <ul className="flex flex-col gap-1.5">
+              {openDebts.map((debt) => (
+                <li
+                  key={debt.id}
+                  className={`flex items-center justify-between gap-2 rounded-sm px-2 py-1.5 t-chip ${
+                    debt.detonated ? 'bg-leak-soft/60 text-leak-ink' : 'bg-deep/60 text-charcoal'
                   }`}
                 >
-                  {acvProtectedPct}%
-                </span>
-              )}
-            </div>
-            {openDebts.length > 0 && (
-              <ul className="flex flex-col gap-1.5">
-                {openDebts.map((debt) => (
-                  <li
-                    key={debt.id}
-                    className={`flex items-center justify-between gap-2 rounded-sm px-2 py-1.5 t-chip ${
-                      debt.detonated ? 'bg-leak-soft/60 text-leak-ink' : 'bg-deep/60 text-charcoal'
-                    }`}
-                  >
-                    <span className="flex min-w-0 items-center gap-1.5">
-                      <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      <span className="truncate font-medium">{debt.label}</span>
-                    </span>
-                    <span className="shrink-0 tabular-nums">
-                      {debt.detonated ? `-${Math.round(debt.acvPenaltyPct * 100)}%` : `P0${debt.detonatesAtTier}`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span className="truncate font-medium">{debt.label}</span>
+                  </span>
+                  <span className="shrink-0 tabular-nums">
+                    {debt.detonated ? `-${Math.round(debt.acvPenaltyPct * 100)}%` : `P0${debt.detonatesAtTier}`}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
       </div>
 
-      {whisper && (
-        <section
-          aria-label="Private ping from your SE"
-          className="rounded-panel border border-hairline bg-deep/70 px-4 py-3"
-        >
-          <p className="mb-1 flex items-center gap-1.5 t-chip font-medium text-ink">
-            <Lock className="h-3 w-3 text-slate" aria-hidden="true" />
-            Private ping · Your SE
-          </p>
-          <p className="t-small leading-relaxed text-charcoal">{whisper}</p>
-        </section>
-      )}
+      <BackchannelThread messages={backchannel} />
 
       {carryQuote && (
         <details className="group rounded-panel bg-deep/80 px-4 py-3" aria-label="Carried from last meeting">
