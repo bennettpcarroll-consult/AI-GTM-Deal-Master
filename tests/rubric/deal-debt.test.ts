@@ -211,11 +211,15 @@ describe('deal debt, delayed detonation, pressure & forensics engine', () => {
     const tactile = readFileSync(join(root, 'src/components/reveal/tactile-beats.tsx'), 'utf8');
     const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8');
     const sound = readFileSync(join(root, 'src/components/sound.ts'), 'utf8');
+    const skills = readFileSync(join(root, 'src/app/skills/page.tsx'), 'utf8');
 
     expect(dealSheet).toContain('ACV protected');
     expect(briefSheet).toContain('Comms (');
     expect(tactile).toContain('export function RedlineClauseBeat');
     expect(room).toContain('<RedlineClauseBeat');
     expect(sound).toContain('HAPTIC_PATTERN');
+    expect(skills).toContain('<DealEquityChart');
+    expect(skills).toContain('<SixAxisDiagnostic');
+    expect(skills).toContain('<ProofDossier');
   });
 });

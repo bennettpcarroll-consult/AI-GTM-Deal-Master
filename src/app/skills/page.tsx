@@ -8,19 +8,26 @@ import { AppShell } from '@/components/app-shell';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
+import { DealEquityChart } from '@/components/skills/deal-equity-chart';
+import { SixAxisDiagnostic } from '@/components/skills/six-axis-diagnostic';
+import { ProofDossier } from '@/components/trophy/proof-dossier';
 import { Loading, MasteryBadge } from '@/components/ui';
 import { AWARD_STATE_CLASS, FAMILY_PLATE, PRESIDENTS_CLUB_CUP, STACK_TROPHY, awardState } from '@/lib/awards';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type Skill } from '@/lib/curriculum/schema';
+import { acvProtectedPct, deriveDealDebts } from '@/lib/deal-debt';
 import { dayKey } from '@/lib/engagement';
 import { forecastFor } from '@/lib/forecast';
+import { buildDealCurve, computeSixAxis, dossierDigest } from '@/lib/forensics';
 import { publicAsset } from '@/lib/logos';
 import { resolvePresidentsClubLadder } from '@/lib/role-archetypes';
 import { dueSharpen } from '@/lib/sharpen';
 import { masteryMap, whereTaught } from '@/lib/skills';
 import { tierUnlocked, type Trajectory } from '@/lib/store';
 import type { AiVerticalSlug } from '@/lib/tokens';
+import { loadSellerProfile } from '@/lib/trophy';
 import { useAppState } from '@/lib/use-app-state';
+import { trajectoryLabel } from '@/lib/views';
 import { selectWonTerritories } from '@/state/masterySelectors';
 
 const CLUSTER_TO_SLUG: Record<string, AiVerticalSlug> = {
@@ -124,6 +131,15 @@ export default function SkillsPage() {
     ? verticalTrophies.find((t) => t.clusterId === selectedClusterId) ?? null
     : null;
 
+  const difficulty = state.difficulty ?? 'standard';
+  const dealCurve = trajectory ? buildDealCurve(curriculum, trajectory, difficulty) : [];
+  const ghost = trajectory ? state.personalBests?.[trajectory.id] : undefined;
+  const sixAxis = computeSixAxis(curriculum, state, trajectory);
+  const activeDebts = trajectory ? deriveDealDebts(curriculum, trajectory.sessions, 4) : [];
+  const activeAcvPct = acvProtectedPct(activeDebts, difficulty);
+  const digest = dossierDigest(state);
+  const seller = loadSellerProfile();
+
   const openPath = (pathId: string) => {
     update((current) => ({ ...current, activeTrajectoryId: pathId }));
     router.push('/path');
@@ -161,7 +177,7 @@ export default function SkillsPage() {
           {/* Apex Band: President's Club */}
           <section
             aria-label="President's Club"
-            className="vault-parchment-wash print-memo flex flex-wrap items-center justify-between gap-4 rounded-card border border-award-vault-gold-soft px-5 py-4"
+            className="vault-parchment-wash flex flex-wrap items-center justify-between gap-4 rounded-card border border-award-vault-gold-soft px-5 py-4"
           >
             <div className="flex items-center gap-3">
               <img
@@ -427,6 +443,27 @@ export default function SkillsPage() {
               );
             })}
           </section>
+
+          {trajectory && dealCurve.length > 0 && (
+            <DealEquityChart
+              curve={dealCurve}
+              ghost={ghost}
+              pathLabel={trajectoryLabel(trajectory)}
+            />
+          )}
+
+          <SixAxisDiagnostic summary={sixAxis} hasActivity={repsOpen} />
+
+          <ProofDossier
+            seller={seller}
+            digest={digest}
+            wonCount={wonClusterSet.size}
+            totalClusters={CLUSTER_IDS.length}
+            presidentsStatus={ladder.statusLine}
+            sixAxis={sixAxis}
+            acvProtectedPct={activeAcvPct}
+            soundOn={state.sound !== false}
+          />
         </div>
       </WorkspacePage>
     </AppShell>
