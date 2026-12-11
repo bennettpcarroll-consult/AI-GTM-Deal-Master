@@ -20,7 +20,16 @@ import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RampSliderBeat, RedlineClauseBeat, StanceTargetBeat } from './reveal/tactile-beats';
 import { HoldTheLineInline } from './reveal/hold-the-line';
 import { ProofChipBar } from './reveal/proof-chip-bar';
+import { DealPodCard } from './reveal/deal-pod-card';
+import { PreCallPlaySelector } from './reveal/pre-call-play-selector';
+import { StrategyBreakout } from './reveal/strategy-breakout';
 import { AudioDirector } from '@/lib/audio-director';
+import {
+  allocateAccountPod,
+  computePodAlignment,
+  deriveDelegationOptions,
+  derivePreCallPlays
+} from '@/lib/account-pod';
 import {
   cutInForBeat,
   deriveBackchannelThread,
@@ -45,7 +54,16 @@ import { FieldSignalCard } from './field-signal';
 import { beatHref, drillGlyph, nextStep, pathFor } from '@/lib/path';
 import type { Turn } from '@/lib/simulator';
 import { pathDrillSkillIds, pathTierSkillIds, proofCount, skillMastery } from '@/lib/skills';
-import { drillKey, recordSession, type SessionMiss, type SessionRecord, type Trajectory } from '@/lib/store';
+import {
+  adjustPodAlignment,
+  drillKey,
+  recordSession,
+  setPodDelegatedAsset,
+  setPodPreCallPlay,
+  type SessionMiss,
+  type SessionRecord,
+  type Trajectory
+} from '@/lib/store';
 import { loadAppState, loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
 import { FocusScreen, MasteryBadge, PeopleGrid, ProgressBar, SignalState } from './ui';
@@ -67,7 +85,7 @@ interface RoomSessionProps {
   onFullCapstone?: () => void;
 }
 
-type Phase = 'brief' | 'room' | 'debrief';
+type Phase = 'breakout' | 'brief' | 'room' | 'debrief';
 
 
 export function RoomSession({ trajectory, tier, mode, drillIndex, update, onRetake, beatIds, fastTrack, onRetry, onFullCapstone }: RoomSessionProps) {
@@ -120,7 +138,64 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const skills = skillIds.map((id) => curriculum.skills.find((skill) => skill.id === id)).filter((skill): skill is Skill => Boolean(skill));
   const signalLabel = (signal: SignalId) => signals.find((definition) => definition.id === signal)?.label ?? signal;
 
-  const [phase, setPhase] = useState<Phase>('brief');
+  const accountSeed = `${trajectory.clusterId}__${trajectory.verticalId}`;
+  const slotKey = `${tier}:${drillIndex}`;
+  const briefSeats = useMemo(() => committeeSeats(scene, payload.personas, []), [scene, payload.personas]);
+  const arcCast = useMemo(
+    () => scene?.arc.pillars.flatMap((pillar) => pillar.cast),
+    [scene?.arc.pillars]
+  );
+  const pod = useMemo(
+    () =>
+      allocateAccountPod({
+        accountSeed,
+        buyerSeats: briefSeats,
+        arcCast,
+        tier
+      }),
+    [accountSeed, briefSeats, arcCast, tier]
+  );
+  const preCallPlays = useMemo(
+    () =>
+      derivePreCallPlays({
+        signals: setup.state.sim.targetSignals,
+        dealValueLabel,
+        tier,
+        seName: pod.members.se.shortName,
+        rvpName: pod.members.rvp.shortName
+      }),
+    [setup.state.sim.targetSignals, dealValueLabel, tier, pod.members.se.shortName, pod.members.rvp.shortName]
+  );
+  const delegationOptions = useMemo(
+    () =>
+      deriveDelegationOptions({
+        nextSignals: setup.state.sim.targetSignals,
+        dealValueLabel,
+        tier,
+        nextDrillNumber: drillIndex + 1
+      }),
+    [setup.state.sim.targetSignals, dealValueLabel, tier, drillIndex]
+  );
+  const savedPlayId = trajectory.pod?.selectedPlays?.[slotKey];
+  const [selectedPlayId, setSelectedPlayId] = useState<string>(
+    () => (savedPlayId && preCallPlays.some((p) => p.id === savedPlayId) ? savedPlayId : preCallPlays[0].id)
+  );
+  const selectedPlay = preCallPlays.find((p) => p.id === selectedPlayId) ?? preCallPlays[0];
+  const savedDelegationId = trajectory.pod?.delegatedAssets?.[slotKey];
+  const [selectedDelegationId, setSelectedDelegationId] = useState<string>(
+    () =>
+      savedDelegationId && delegationOptions.some((d) => d.id === savedDelegationId)
+        ? savedDelegationId
+        : delegationOptions[0].id
+  );
+  const [breakoutConfirmed, setBreakoutConfirmed] = useState(() => Boolean(savedDelegationId));
+  const activeDelegatedOption =
+    !isBoss && drillIndex > 0 && breakoutConfirmed
+      ? (delegationOptions.find((d) => d.id === selectedDelegationId) ?? delegationOptions[0])
+      : null;
+
+  const shouldOpenBreakout = !isBoss && drillIndex > 0 && !savedDelegationId;
+  const [phase, setPhase] = useState<Phase>(() => (shouldOpenBreakout ? 'breakout' : 'brief'));
   const [room, setRoom] = useState<RoomState>(setup.state);
   // A refresh mid-meeting resumes at the same turn: every move stands, so replaying the picks rebuilds the room exactly.
   const meetingKey = `${trajectory.id}:${tier}:${mode}:${drillIndex}:${fastTrack ? 'fast' : ''}:${beatIds?.join(',') ?? ''}:${attempt}`;
@@ -202,12 +277,28 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const skillLabel = (id: string) => curriculum.skills.find((skill) => skill.id === id)?.label ?? '';
   const goalFor = (candidate: Beat | null) => coachingGoal(candidate, signalLabel, skillLabel, hints);
 
+  const selectPreCallPlay = (playId: string) => {
+    setSelectedPlayId(playId);
+    play('tick', effectiveSound);
+    update((current) => setPodPreCallPlay(current, trajectory.id, slotKey, playId));
+  };
+
+  const confirmBreakout = () => {
+    setBreakoutConfirmed(true);
+    play('tick', effectiveSound);
+    update((current) => setPodDelegatedAsset(current, trajectory.id, slotKey, selectedDelegationId));
+    setPhase('brief');
+  };
+
   const activeProofChips = useMemo(
     () =>
       !catching && beat && beat.skillId !== 'C4' && beat.skillId !== 'C3' && beat.skillId !== 'C5' && beat.skillId !== 'E3' && !(tier === 4 && beat.signal === 'paper_process')
-        ? proofChipsForBeat(beat, meetingKey)
+        ? proofChipsForBeat(beat, meetingKey, {
+            delegatedOption: activeDelegatedOption,
+            playKeywords: selectedPlay.chipKeywords
+          })
         : null,
-    [beat, catching, meetingKey, tier]
+    [beat, catching, meetingKey, tier, activeDelegatedOption, selectedPlay.chipKeywords]
   );
   const activeCutIn = useMemo(() => (!catching && beat ? cutInForBeat(beat, tier) : null), [beat, catching, tier]);
   const proofStatus: 'aligned' | 'off_target' | null =
@@ -238,8 +329,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     if (decision === 'conceded') {
       setConcessionPct((prev) => prev + reaction.pushback!.acvConcessionPct);
       play('tension', effectiveSound);
+      update((current) => adjustPodAlignment(current, trajectory.id, -5));
     } else {
       play('bell', effectiveSound);
+      update((current) => adjustPodAlignment(current, trajectory.id, 3));
     }
   };
 
@@ -376,8 +469,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       if (document.querySelector('[role="dialog"]')) return;
 
       const isAdvanceKey = event.key === 'Enter' || event.key === ' ';
+      if (phase === 'breakout') {
+        if (isAdvanceKey && !(target instanceof HTMLButtonElement)) {
+          event.preventDefault();
+          confirmBreakout();
+        }
+        return;
+      }
+
       if (phase === 'brief') {
-        if (isAdvanceKey) {
+        if (isAdvanceKey && !(target instanceof HTMLButtonElement)) {
           event.preventDefault();
           setPhase('room');
         }
@@ -456,6 +557,55 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     </div>
   );
 
+  if (phase === 'breakout') {
+    const prevDrillId = rubric.drills[drillIndex - 1]?.id ?? null;
+    const prevSession = [...trajectory.sessions]
+      .reverse()
+      .find((session) => session.tier === tier && session.mode === 'drill' && session.drillId === prevDrillId);
+    const verifiedPrev = prevSession
+      ? Object.entries(prevSession.bindings)
+          .filter(([, b]) => b.bars === 4)
+          .map(([id]) => signalLabel(id as SignalId))
+      : [];
+    const missedPrev = prevSession?.misses?.length ?? 0;
+    const debriefSummary =
+      verifiedPrev.length > 0
+        ? `Locked ${verifiedPrev.slice(0, 2).join(' and ')} in Drill ${drillIndex}${missedPrev > 0 ? ` (${missedPrev} move${missedPrev === 1 ? '' : 's'} left friction)` : ''}. Assign ${pod.members.se.shortName} one asset to carry into Drill ${drillIndex + 1}.`
+        : `Your buying committee tightens in Drill ${drillIndex + 1}. Assign ${pod.members.se.shortName} one proof asset to carry into the room.`;
+    const alignment = computePodAlignment(trajectory.sessions, trajectory.pod?.alignmentBonus ?? 0);
+    const breakoutFloor = deriveLiveFloorPct(debts, [], difficulty);
+    const breakoutStatuses = deriveSignalLedgerStatuses(sim.targetSignals, setup.state.sim.bindings, [], debts);
+
+    return (
+      <StrategyBreakout
+        trajectory={trajectory}
+        nextDrillNumber={drillIndex + 1}
+        progressMax={progress.max}
+        pod={pod}
+        alignment={alignment}
+        debriefSummary={debriefSummary}
+        options={delegationOptions}
+        selectedId={selectedDelegationId}
+        onSelect={(optionId) => {
+          setSelectedDelegationId(optionId);
+          play('tick', effectiveSound);
+        }}
+        onEnterDrill={confirmBreakout}
+        signals={sim.targetSignals}
+        bindings={setup.state.sim.bindings}
+        turns={setup.state.sim.turns}
+        signalLabel={signalLabel}
+        stage={stage}
+        carryQuote={carry?.quote ?? null}
+        debts={debts}
+        acvProtectedPct={breakoutFloor}
+        dealValueLabel={dealValueLabel}
+        signalStatuses={breakoutStatuses}
+        difficulty={difficulty}
+      />
+    );
+  }
+
   if (phase === 'brief') {
     const firstRoom = trajectory.sessions.length === 0;
     const retry = !isBoss && trajectory.sessions.some((session) => session.tier === tier && session.drillId === (drill?.id ?? null) && !session.passed);
@@ -465,6 +615,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       .map((s) => s.trim().replace(/[.;]+$/, ''))
       .filter(Boolean)
       .slice(0, 3);
+    const briefFloor = deriveLiveFloorPct(debts, [], difficulty);
+    const briefStatuses = deriveSignalLedgerStatuses(sim.targetSignals, setup.state.sim.bindings, [], debts);
 
     return (
       <FocusScreen
@@ -491,11 +643,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         <div className="room-grid flex-1 py-6">
           <div className="flex min-w-0 flex-col gap-5">
             <TableStrip
-              seats={committeeSeats(scene, payload.personas, [])}
+              seats={briefSeats}
               state={setup.state}
               spoken={[]}
               preview
-              accountSeed={`${trajectory.clusterId}__${trajectory.verticalId}`}
+              accountSeed={accountSeed}
             />
 
             <div className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-6 shadow-sm">
@@ -517,6 +669,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     </li>
                   ))}
                 </ul>
+                {activeDelegatedOption && (
+                  <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-scale-soft px-3 py-1 t-chip font-medium text-scale-ink">
+                    Pod carrying: {activeDelegatedOption.title}
+                  </p>
+                )}
                 {scene?.arc.account.disclosure && <p className="mt-3 t-chip text-slate">{scene.arc.account.disclosure}</p>}
                 {fieldSignal && (
                   <div className="mt-3 border-t border-hairline pt-3">
@@ -524,6 +681,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   </div>
                 )}
               </div>
+
+              {!isBoss && (
+                <PreCallPlaySelector
+                  plays={preCallPlays}
+                  selectedId={selectedPlay.id}
+                  onSelect={selectPreCallPlay}
+                />
+              )}
             </div>
 
             <div className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper px-6 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
@@ -548,6 +713,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             stage={stage}
             carryQuote={carry?.quote ?? null}
             accent={{ ink: color, tint }}
+            debts={debts}
+            acvProtectedPct={briefFloor}
+            dealValueLabel={dealValueLabel}
+            signalStatuses={briefStatuses}
+            difficulty={difficulty}
+            railSlot={<DealPodCard pod={pod} activePlay={selectedPlay} />}
           />
         </div>
       </FocusScreen>
@@ -620,7 +791,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     : allTurns;
   const spoken = spokenTurns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole);
   const table = committeeSeats(scene, payload.personas, spoken);
-  const accountSeed = `${trajectory.clusterId}__${trajectory.verticalId}`;
   const cutInCast = activeCutIn
     ? castLookup(
         table.some((seat) => seat.role === activeCutIn.role)
@@ -930,7 +1100,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 tier,
                 cutIn: reaction ? null : activeCutIn,
                 proofStatus: reaction ? null : proofStatus,
-                pushbackOutcome: pushbackChoice
+                pushbackOutcome: pushbackChoice,
+                pod,
+                selectedPlay,
+                delegatedOption: activeDelegatedOption
               });
               const visibleMessages = hints ? allMessages : allMessages.filter((m) => m.severity !== 'coach');
               return (
@@ -948,6 +1121,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   dealValueLabel={dealValueLabel}
                   signalStatuses={signalStatuses}
                   backchannel={visibleMessages}
+                  onlineCount={pod.activeCount + 1}
                   difficulty={difficulty}
                 />
               );

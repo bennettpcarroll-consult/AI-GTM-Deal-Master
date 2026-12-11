@@ -86,6 +86,15 @@ export function ProofChipBar({
                 {HOTKEYS[idx]}
               </span>
               <span>{chip.label}</span>
+              {chip.delegated && (
+                <span
+                  className={`rounded-full px-1.5 py-0.5 t-chip ${
+                    selected ? 'bg-paper/20 text-white' : 'bg-scale-soft text-scale-ink'
+                  }`}
+                >
+                  Pod
+                </span>
+              )}
             </button>
           );
         })}
