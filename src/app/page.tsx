@@ -72,7 +72,7 @@ export default function FrontDoor() {
   return (
     <div className="min-h-dvh bg-coolPaper text-ink">
       <header className="sticky top-0 z-30 border-b border-hairline bg-paper">
-        <div className="mx-auto flex h-14 w-full max-w-page items-center justify-between gap-4 px-4 lg:px-8">
+        <div className="mx-auto flex h-14 w-full max-w-page items-center justify-between gap-4 px-4 lg:h-16 lg:px-8">
           <Link href="/" aria-label="Deal Master home">
             <BrandMark />
           </Link>
