@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Award } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { BriefTabs } from '@/components/brief/brief-tabs';
+import { BriefRailNav, BriefTabs } from '@/components/brief/brief-tabs';
 import { ProvenStamp } from '@/components/brief/proven-stamp';
 import { FactLink } from '@/components/fact-link';
 import { FieldSignalCard } from '@/components/field-signal';
@@ -29,19 +29,20 @@ export default function BriefPitchPage() {
   const brief = trajectory ? briefFor(curriculum, trajectory) : null;
   const facts = brief ? [...brief.facts].sort(newestFact) : [];
 
+  const readyBadge = brief?.complete ? (
+    <span className="flex items-center gap-2 t-small font-medium text-profit-ink">
+      <Award className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Interview ready
+    </span>
+  ) : undefined;
+
   return (
-    <AppShell state={state} trajectory={trajectory}>
+    <AppShell
+      state={state}
+      trajectory={trajectory}
+      railExtra={<BriefRailNav active="pitch" extra={readyBadge} />}
+    >
       <WorkspacePage>
-        <PageShellHeader
-          title="Brief"
-          actions={
-            brief?.complete ? (
-              <span className="flex items-center gap-2 t-small font-medium text-profit-ink">
-                <Award className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Interview ready
-              </span>
-            ) : undefined
-          }
-        />
+        <PageShellHeader title="Brief" />
         <BriefTabs active="pitch" />
 
         {!trajectory ? (

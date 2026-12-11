@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowUpRight, Check, ChevronDown, Copy } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { BriefTabs } from '@/components/brief/brief-tabs';
+import { BriefRailNav, BriefTabs } from '@/components/brief/brief-tabs';
 import { ProvenStamp } from '@/components/brief/proven-stamp';
 import { FieldSignalCard } from '@/components/field-signal';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
@@ -68,34 +68,39 @@ export default function RivalsPage() {
     }
   };
 
+  const seatSelector =
+    !locked && seat ? (
+      <div className="flex flex-col gap-2">
+        <p className="t-label">You sell for</p>
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="You sell for">
+          {seats.map((candidate) => (
+            <button
+              key={candidate.id}
+              type="button"
+              aria-pressed={candidate.id === seat.id}
+              onClick={() => {
+                setSelectedRivalId(null);
+                update((current) => setSeat(current, clusterId, candidate.id));
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-medium transition duration-quick ease-settle active:scale-press ${
+                candidate.id === seat.id ? 'border-ink bg-paper text-ink' : 'border-hairline bg-paper/60 text-slate hover:bg-paper'
+              }`}
+            >
+              {candidate.name}
+            </button>
+          ))}
+        </div>
+      </div>
+    ) : undefined;
+
   return (
-    <AppShell state={state} trajectory={trajectory}>
+    <AppShell
+      state={state}
+      trajectory={trajectory}
+      railExtra={<BriefRailNav active="rivals" extra={seatSelector} />}
+    >
       <WorkspacePage>
-        <PageShellHeader
-          title="Brief"
-          actions={
-            !locked && seat ? (
-              <div className="flex flex-wrap gap-1.5" role="group" aria-label="You sell for">
-                {seats.map((candidate) => (
-                  <button
-                    key={candidate.id}
-                    type="button"
-                    aria-pressed={candidate.id === seat.id}
-                    onClick={() => {
-                      setSelectedRivalId(null);
-                      update((current) => setSeat(current, clusterId, candidate.id));
-                    }}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-medium transition duration-quick ease-settle active:scale-press ${
-                      candidate.id === seat.id ? 'border-ink bg-paper text-ink' : 'border-hairline bg-paper/60 text-slate hover:bg-paper'
-                    }`}
-                  >
-                    {candidate.name}
-                  </button>
-                ))}
-              </div>
-            ) : undefined
-          }
-        />
+        <PageShellHeader title="Brief" />
         <BriefTabs active="rivals" />
 
         {cards.length > 0 && (

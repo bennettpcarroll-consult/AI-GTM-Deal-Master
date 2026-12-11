@@ -96,8 +96,54 @@ export default function PathPage() {
   // "Start" only before the first step is played. After that the marker says "Up next".
   const fresh = !allNodes.some(({ nodes }) => nodes.some((node) => node.state === 'done'));
 
+  const dealArcCard = (
+    <section
+      aria-label="Deal arc"
+      className="flex flex-col overflow-hidden rounded-panel border border-hairline bg-paper shadow-sm"
+    >
+      <p className="t-label px-4 pb-2 pt-4">Deal arc</p>
+      <nav aria-label="Deal arc pillars" className="flex flex-col pb-2">
+        {allNodes.map(({ tier, pillar, nodes }) => {
+          const rubric = curriculum.rubrics[tier];
+          const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
+          const passedSteps = nodes.filter((node) => node.state === 'done').length;
+          const complete = passedSteps === nodes.length;
+          const isCurrent = unlocked && !complete;
+          const stage = pillar?.stage ?? rubric.transition_banner.title;
+          return (
+            <a
+              key={tier}
+              href={`#arc-pillar-${tier}`}
+              className={`flex items-center gap-2 border-l-2 px-4 py-2 transition ${
+                isCurrent
+                  ? 'border-profit bg-deep/60 text-ink'
+                  : 'border-transparent text-slate hover:bg-deep/40 hover:text-ink'
+              }`}
+            >
+              <span className="shrink-0 t-chip font-medium tabular-nums text-slate">
+                P{rubric.pillar}
+              </span>
+              <span className={`min-w-0 flex-1 truncate t-small ${isCurrent ? 'font-medium text-ink' : 'font-normal'}`}>
+                {stage}
+              </span>
+              {complete ? (
+                <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={2.25} aria-hidden="true" />
+              ) : !unlocked ? (
+                <Lock className="h-3 w-3 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <span className="shrink-0 t-chip tabular-nums text-scale-ink">
+                  {passedSteps}/{nodes.length}
+                </span>
+              )}
+            </a>
+          );
+        })}
+      </nav>
+    </section>
+  );
+
   return (
-    <AppShell state={state} trajectory={trajectory}>
+    <AppShell state={state} trajectory={trajectory} railExtra={dealArcCard}>
       <WorkspacePage>
         <PageShellHeader title="Path" />
 
@@ -187,7 +233,7 @@ export default function PathPage() {
 
               if (!unlocked || complete) {
                 return (
-                  <details key={tier} className="group">
+                  <details key={tier} id={`arc-pillar-${tier}`} className="group scroll-mt-20">
                     <summary
                       className="flex cursor-pointer list-none items-center gap-4 rounded-panel border border-hairline bg-paper p-4 shadow-sm transition-colors duration-quick ease-settle hover:bg-deep/40 [&::-webkit-details-marker]:hidden"
                       aria-label={`Pillar ${rubric.pillar}, ${rubric.role_title}, ${complete ? 'complete' : 'locked'}`}
@@ -222,7 +268,8 @@ export default function PathPage() {
               return (
                 <section
                   key={tier}
-                  className="rounded-card border border-hairline bg-paper p-6 shadow-sm"
+                  id={`arc-pillar-${tier}`}
+                  className="scroll-mt-20 rounded-card border border-hairline bg-paper p-6 shadow-sm"
                   aria-labelledby={`pillar-${tier}`}
                 >
                   <header className="rounded-panel border border-hairline border-l-4 border-l-scale-ink bg-paper p-5">

@@ -145,33 +145,40 @@ export default function SkillsPage() {
     router.push('/path');
   };
 
+  const dailyRepsCard = (
+    <section
+      aria-label="Daily reps"
+      className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-4 shadow-sm"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <p className="t-label">Daily reps</p>
+        {repsOpen && due > 0 && (
+          <span className="rounded-full bg-profit-soft px-2 py-0.5 t-chip font-medium tabular-nums text-profit-ink">
+            {due} due
+          </span>
+        )}
+      </div>
+      {repsOpen ? (
+        <Link
+          href="/reps"
+          className={due > 0 ? 'btn-lit btn-small w-full justify-center' : 'btn-quiet btn-small w-full justify-center'}
+        >
+          Daily reps{due > 0 ? ` (${due})` : ''}
+        </Link>
+      ) : (
+        <span className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-hairline bg-deep/40 px-4 t-small font-normal text-slate">
+          <Lock className="h-3.5 w-3.5 stroke-1" aria-hidden="true" />
+          Daily reps
+        </span>
+      )}
+    </section>
+  );
+
   return (
-    <AppShell state={state} trajectory={trajectory}>
+    <AppShell state={state} trajectory={trajectory} railExtra={dailyRepsCard}>
       <WorkspacePage>
-        <PageShellHeader
-          title="Skills"
-          actions={
-            <div className="flex flex-wrap items-center gap-2">
-              {repsOpen ? (
-                <Link
-                  href="/reps"
-                  className={
-                    due > 0
-                      ? 'btn-lit btn-small w-auto'
-                      : 'btn-quiet btn-small'
-                  }
-                >
-                  Daily reps{due > 0 ? ` (${due})` : ''}
-                </Link>
-              ) : (
-                <span className="inline-flex h-10 items-center gap-1.5 rounded-full border border-hairline bg-deep/40 px-4 t-small font-normal text-slate">
-                  <Lock className="h-3.5 w-3.5 stroke-1" aria-hidden="true" />
-                  Daily reps
-                </span>
-              )}
-            </div>
-          }
-        />
+        <PageShellHeader title="Skills" />
+        <div className="lg:hidden">{dailyRepsCard}</div>
 
         <div className="flex flex-col gap-4">
           {/* Apex Band: President's Club */}

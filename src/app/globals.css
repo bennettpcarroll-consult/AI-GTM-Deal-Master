@@ -58,18 +58,19 @@
   .table-strip {
     grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   }
-  /* Shared 3-column Grid-Lock shell (240px | minmax(0,1fr) | 300px, 24px gap) across header and workspace body. */
+  /* Mathematically centered 56px global header: BrandMark flush-left, fixed 480px capsule dead-center, track pill flush-right. */
   @media (min-width: 1024px) {
     .hub-header-grid {
       display: grid;
-      grid-template-columns: 15rem minmax(0, 1fr) 18.75rem;
-      column-gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      column-gap: 1rem;
       align-items: center;
     }
   }
-  /* Full-width Halogen Segmented Capsule in Header Col 2 (spans 100% of Col 2, flush with PILLAR 01). */
+  /* Fixed-width (480px) recessed Halogen Segmented Capsule dead-center in the global header. */
   .nav-capsule {
-    @apply relative grid h-10 w-full grid-cols-4 items-center rounded-full border border-hairline bg-deep p-1;
+    width: 30rem;
+    @apply relative grid h-10 grid-cols-4 items-center rounded-full border border-hairline bg-deep p-1;
   }
   .nav-halogen-pill {
     position: absolute;
@@ -79,11 +80,11 @@
     width: calc((100% - 8px) / 4);
     border-radius: 9999px;
     background: theme('colors.paper');
-    border: 1px solid rgb(212 168 83 / 0.45);
+    border: 1px solid rgb(16 185 129 / 0.22);
     box-shadow:
-      0 1px 3px rgb(15 23 42 / 0.08),
-      0 0 18px rgb(251 191 36 / 0.22),
-      inset 0 1px 0 rgb(255 255 255 / 0.95);
+      0 1px 2px rgb(15 23 42 / 0.06),
+      0 4px 16px rgb(16 185 129 / 0.16),
+      inset 0 1px 0 rgb(255 255 255 / 1);
     transition: transform theme('transitionDuration.pop') cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
   }
