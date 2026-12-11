@@ -143,7 +143,7 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
     expect(sheet).toContain('At risk');
     expect(sheet).toContain('<BackchannelThread');
     expect(thread).toContain('#call-backchannel');
-    expect(thread).toContain('2 online');
+    expect(thread).toContain('{onlineCount} online');
     expect(room).toContain('<ProofChipBar');
     expect(room).toContain('<HoldTheLineInline');
     expect(room).toContain('activeCutIn');

@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { AlertTriangle, Circle, CircleCheck, CircleDot } from 'lucide-react';
 import { SignalIcon } from '@/components/glyph';
 import type { BackchannelMessage, SignalLedgerStatus } from '@/lib/anti-quiz';
@@ -18,7 +19,8 @@ export interface TableSeat {
 /**
  * The Live Deal Ledger: sticky right rail (288px) in the desktop Deal Room (U9).
  * Renders live ACV + floor % strip from Turn 1, reversible Signals to Win (`Verified`, `Opened`,
- * `At risk`, `Blocked`), active Deal Debt chips, and the live `#call-backchannel` SE thread.
+ * `At risk`, `Blocked`), active Deal Debt chips, optional Account Pod / Alignment slot,
+ * and the live `#call-backchannel` multi-person thread.
  */
 export function DealSheet({
   signals,
@@ -34,6 +36,8 @@ export function DealSheet({
   dealValueLabel,
   signalStatuses,
   backchannel = [],
+  onlineCount = 3,
+  railSlot,
   difficulty = 'standard'
 }: {
   signals: SignalId[];
@@ -50,6 +54,8 @@ export function DealSheet({
   dealValueLabel?: string;
   signalStatuses?: Record<SignalId, SignalLedgerStatus>;
   backchannel?: BackchannelMessage[];
+  onlineCount?: number;
+  railSlot?: ReactNode;
   difficulty?: DifficultyMode;
 }) {
   const verifiedCount = signals.filter((signal) => bindings[signal].bars === 4).length;
@@ -247,7 +253,8 @@ export function DealSheet({
         )}
       </div>
 
-      <BackchannelThread messages={backchannel} />
+      {railSlot}
+      <BackchannelThread messages={backchannel} onlineCount={onlineCount} />
 
       {carryQuote && (
         <details className="group rounded-panel bg-deep/80 px-4 py-3" aria-label="Carried from last meeting">

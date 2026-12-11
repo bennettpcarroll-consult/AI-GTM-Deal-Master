@@ -1,19 +1,22 @@
+import type { AccountPod, DelegationOption, PodRole, PreCallPlay } from './account-pod';
 import { dealBrief } from './brief';
 import type { Curriculum } from './curriculum/load';
 import type { ClusterId, SignalId, Tier, VerticalId } from './curriculum/schema';
 import { acvProtectedPct, type DealDebt, type DifficultyMode } from './deal-debt';
 import type { Beat, Pick } from './deal-room';
+import type { ArchetypeAssignment } from './role-archetypes';
 import type { Binding } from './simulator';
 import type { Trajectory } from './store';
 
 /**
- * Anti-Quiz Deal Room Adapter (Steps 1–4 engine).
+ * Anti-Quiz Deal Room Adapter (Steps 1–4 + Account Pod engine).
  *
  * Pure deterministic enrichment layer sitting on top of existing paths, scenarios, and
  * authored arcs—zero root content rewrite. Drives:
  * 1. Live intra-session ACV floor & reversible signal ledger states (`at_risk` / `blocked`)
- * 2. Multi-turn `#call-backchannel` SE thread (replaces static `Private ping`)
- * 3. Deterministic 4-chip Proof Pinning sets, Stakeholder Cut-Ins, and Hold-the-Line pushbacks
+ * 2. Multi-person `#call-backchannel` Account Pod thread (SE, RVP, Deal Desk & Legal)
+ * 3. Deterministic 4-chip Proof Pinning sets (including delegated breakout assets),
+ *    Stakeholder Cut-Ins, and Hold-the-Line pushbacks
  */
 
 export type SignalLedgerStatus = 'pending' | 'opened' | 'verified' | 'at_risk' | 'blocked';
@@ -21,8 +24,11 @@ export type SignalLedgerStatus = 'pending' | 'opened' | 'verified' | 'at_risk' |
 export interface BackchannelMessage {
   id: string;
   turnIndex: number;
+  senderRole?: PodRole;
   senderName: string;
+  senderTag?: 'SE' | 'RVP' | 'Legal';
   senderInitials: string;
+  senderAssignment?: ArchetypeAssignment;
   timestampLabel: string;
   body: string;
   severity: 'coach' | 'warning' | 'critical';
@@ -34,6 +40,10 @@ export interface ProofChip {
   id: string;
   label: string;
   isTargetProof: boolean;
+  /** True when this chip was carried in via a Stage 3 Internal Strategy Breakout delegation. */
+  delegated?: boolean;
+  /** True when this chip matches the Stage 1 Pre-Call Play focus. */
+  playAligned?: boolean;
 }
 
 export interface StakeholderCutIn {
@@ -168,9 +178,9 @@ const SIGNAL_WHISPERS: Record<SignalId, string> = {
 };
 
 /**
- * Builds the live multi-turn `#call-backchannel` SE thread for the right rail.
- * Caps visible history cleanly (prior message dimmed + unread divider + active message)
- * so the right rail stays crisp on desktop without scrolling.
+ * Builds the live multi-person `#call-backchannel` Account Pod thread for the right rail.
+ * Routes commercial floor/discount guidance to the RVP, compliance/paper risk to Deal Desk & Legal,
+ * and architecture/proof coaching to the Principal SE. Caps visible history cleanly to the latest 2 messages.
  */
 export function deriveBackchannelThread({
   picks,
@@ -182,7 +192,10 @@ export function deriveBackchannelThread({
   tier,
   cutIn,
   proofStatus,
-  pushbackOutcome
+  pushbackOutcome,
+  pod,
+  selectedPlay,
+  delegatedOption
 }: {
   picks: Pick[];
   beat: Beat | null;
@@ -194,22 +207,61 @@ export function deriveBackchannelThread({
   cutIn?: StakeholderCutIn | null;
   proofStatus?: 'aligned' | 'off_target' | null;
   pushbackOutcome?: 'held' | 'conceded' | null;
+  pod?: AccountPod;
+  selectedPlay?: PreCallPlay | null;
+  delegatedOption?: DelegationOption | null;
 }): BackchannelMessage[] {
   const messages: BackchannelMessage[] = [];
+
+  const senderFor = (role: PodRole) => {
+    const member = pod?.members[role];
+    if (member) {
+      return {
+        senderRole: role,
+        senderName: member.shortName,
+        senderTag: member.roleTag,
+        senderInitials: member.roleTag.slice(0, 2).toUpperCase(),
+        senderAssignment: member.assignment
+      };
+    }
+    return {
+      senderRole: role,
+      senderName: role === 'rvp' ? 'Your RVP' : role === 'deal_desk' ? 'Deal Desk' : 'Your SE',
+      senderTag: (role === 'rvp' ? 'RVP' : role === 'deal_desk' ? 'Legal' : 'SE') as 'SE' | 'RVP' | 'Legal',
+      senderInitials: role === 'rvp' ? 'VP' : role === 'deal_desk' ? 'DD' : 'SE'
+    };
+  };
 
   // 1. Detonated cross-pillar Deal Debt surfaces immediately on entry into Pillars 03–04.
   const detonated = debts.filter((d) => !d.resolved && d.detonated);
   if (detonated.length > 0 && picks.length === 0) {
     const first = detonated[0]!;
+    const debtRole: PodRole =
+      first.category === 'security_gap' ? 'deal_desk' : first.category === 'single_threaded' ? 'rvp' : 'se';
     messages.push({
       id: `bc-debt-${first.id}`,
       turnIndex: 0,
-      senderName: 'Your SE',
-      senderInitials: 'SE',
+      ...senderFor(debtRole),
       timestampLabel: '2m ago',
       body: `Heads up: unresolved ${first.label.toLowerCase()} from Pillar 0${first.originTier} is active in this room (-${Math.round(first.acvPenaltyPct * 100)}% floor risk).`,
       severity: 'critical',
       tag: 'Deal Debt',
+      isUnread: false
+    });
+  } else if (picks.length === 0 && (delegatedOption || selectedPlay)) {
+    // Carry Stage 1 Pre-Call Play or Stage 3 Delegated Asset cleanly into Turn 1 backchannel.
+    const openingRole: PodRole =
+      selectedPlay?.focusTag === 'economic_buyer' && !delegatedOption ? 'rvp' : 'se';
+    messages.push({
+      id: `bc-opening-${delegatedOption?.id ?? selectedPlay?.id ?? 'start'}`,
+      turnIndex: 0,
+      ...senderFor(openingRole),
+      timestampLabel: '2m ago',
+      body: delegatedOption
+        ? `Carried in your ${delegatedOption.title} — look for the “${delegatedOption.unlocksProofChip.label}” chip when proof opens.`
+        : selectedPlay!.openingBackchannelHint,
+      severity: 'coach',
+      tag: delegatedOption ? 'Delegated asset' : 'Pre-call play',
       isUnread: false
     });
   }
@@ -222,11 +274,11 @@ export function deriveBackchannelThread({
     )?.[0];
 
     if (lastPick.kind === 'trap') {
+      const trapRole: PodRole = lastPick.signal === 'paper_process' ? 'deal_desk' : 'rvp';
       messages.push({
         id: `bc-pick-${picks.length}`,
         turnIndex: picks.length,
-        senderName: 'Your SE',
-        senderInitials: 'SE',
+        ...senderFor(trapRole),
         timestampLabel: beat ? '2m ago' : 'Just now',
         body: atRiskSignal
           ? `That trap shook buyer trust and put ${signalLabel(atRiskSignal)} at risk. Re-anchor on hard evidence next.`
@@ -236,11 +288,12 @@ export function deriveBackchannelThread({
         isUnread: !beat
       });
     } else if (lastPick.kind === 'weak') {
+      const weakRole: PodRole =
+        lastPick.signal === 'economic_buyer' || lastPick.signal === 'metrics' ? 'rvp' : 'se';
       messages.push({
         id: `bc-pick-${picks.length}`,
         turnIndex: picks.length,
-        senderName: 'Your SE',
-        senderInitials: 'SE',
+        ...senderFor(weakRole),
         timestampLabel: beat ? '2m ago' : 'Just now',
         body: 'Too passive—you left room for the buyer to stay vague. Ask for the concrete threshold next.',
         severity: 'warning',
@@ -248,11 +301,11 @@ export function deriveBackchannelThread({
       });
     } else {
       const earned = lastPick.signal ? signalLabel(lastPick.signal) : 'that beat';
+      const winRole: PodRole = lastPick.signal === 'economic_buyer' ? 'rvp' : 'se';
       messages.push({
         id: `bc-pick-${picks.length}`,
         turnIndex: picks.length,
-        senderName: 'Your SE',
-        senderInitials: 'SE',
+        ...senderFor(winRole),
         timestampLabel: beat ? '2m ago' : 'Just now',
         body: `Clean move on ${earned}. Momentum is with you—keep pushing for verbatim buyer proof.`,
         severity: 'coach',
@@ -270,11 +323,12 @@ export function deriveBackchannelThread({
         : `Pillar 0${tier}: keep the buyer talking about measurable impact before pitching features.`;
 
     if (cutIn) {
+      const cutInRole: PodRole =
+        cutIn.role === 'CISO' ? 'deal_desk' : cutIn.role === 'CFO' ? 'rvp' : 'se';
       messages.push({
         id: `bc-cutin-${beat.id}`,
         turnIndex: picks.length + 1,
-        senderName: 'Your SE',
-        senderInitials: 'SE',
+        ...senderFor(cutInRole),
         timestampLabel: 'Just now',
         body: cutIn.backchannelAlert,
         severity: 'warning',
@@ -282,11 +336,16 @@ export function deriveBackchannelThread({
         isUnread: true
       });
     } else {
+      const beatRole: PodRole =
+        beat.signal === 'paper_process' && tier >= 3
+          ? 'deal_desk'
+          : beat.signal === 'economic_buyer' && tier >= 2
+            ? 'rvp'
+            : 'se';
       messages.push({
         id: `bc-beat-${beat.id}`,
         turnIndex: picks.length + 1,
-        senderName: 'Your SE',
-        senderInitials: 'SE',
+        ...senderFor(beatRole),
         timestampLabel: 'Just now',
         body: beat.whisper ?? fallback,
         severity: beat.kind === 'interrupt' ? 'warning' : 'coach',
@@ -301,8 +360,7 @@ export function deriveBackchannelThread({
     messages.push({
       id: `bc-proof-ok-${beat?.id ?? picks.length}`,
       turnIndex: picks.length + 2,
-      senderName: 'Your SE',
-      senderInitials: 'SE',
+      ...senderFor('se'),
       timestampLabel: 'Just now',
       body: 'Both proofs aligned with the buyer blocker—your ACV floor is protected for this move.',
       severity: 'coach',
@@ -313,8 +371,7 @@ export function deriveBackchannelThread({
     messages.push({
       id: `bc-proof-off-${beat?.id ?? picks.length}`,
       turnIndex: picks.length + 2,
-      senderName: 'Your SE',
-      senderInitials: 'SE',
+      ...senderFor('se'),
       timestampLabel: 'Just now',
       body: 'Those proof chips miss what Finance and InfoSec are testing—watch for skepticism on your next move.',
       severity: 'warning',
@@ -327,8 +384,7 @@ export function deriveBackchannelThread({
     messages.push({
       id: `bc-hold-ok-${picks.length}`,
       turnIndex: picks.length + 3,
-      senderName: 'Your SE',
-      senderInitials: 'SE',
+      ...senderFor('rvp'),
       timestampLabel: 'Just now',
       body: 'Text-book conviction. Holding the floor kept the full Year-1 ACV intact.',
       severity: 'coach',
@@ -339,8 +395,7 @@ export function deriveBackchannelThread({
     messages.push({
       id: `bc-hold-drop-${picks.length}`,
       turnIndex: picks.length + 3,
-      senderName: 'Your SE',
-      senderInitials: 'SE',
+      ...senderFor('rvp'),
       timestampLabel: 'Just now',
       body: 'You gave up 15% of Year-1 ACV under pressure. Watch the floor drop in the Deal Ledger.',
       severity: 'critical',
@@ -365,8 +420,17 @@ function hashText(text: string): number {
 /**
  * Generates 4 concise Proof Chips (2 aligned targets + 2 plausible distractors) for high-stakes
  * open beats (`metrics`, `competition`, `paper_process`), deterministically shuffled.
+ * When a delegated asset from a prior Strategy Breakout is active, it replaces one default
+ * target chip as a tagged `delegated` proof chip.
  */
-export function proofChipsForBeat(beat: Beat | null, seed: string): ProofChip[] | null {
+export function proofChipsForBeat(
+  beat: Beat | null,
+  seed: string,
+  options?: {
+    delegatedOption?: DelegationOption | null;
+    playKeywords?: string[];
+  }
+): ProofChip[] | null {
   if (!beat || beat.kind !== 'open' || !beat.signal) return null;
   if (!['metrics', 'competition', 'paper_process'].includes(beat.signal)) return null;
 
@@ -391,8 +455,27 @@ export function proofChipsForBeat(beat: Beat | null, seed: string): ProofChip[] 
     ]
   };
 
-  const items = bank[beat.signal as 'metrics' | 'competition' | 'paper_process'];
-  return [...items].sort((a, b) => hashText(`${seed}:${beat.id}:${a.id}`) - hashText(`${seed}:${beat.id}:${b.id}`));
+  const base = bank[beat.signal as 'metrics' | 'competition' | 'paper_process'].map((chip) => ({ ...chip }));
+
+  if (options?.delegatedOption) {
+    base[0] = {
+      id: options.delegatedOption.unlocksProofChip.id,
+      label: options.delegatedOption.unlocksProofChip.label,
+      isTargetProof: true,
+      delegated: true
+    };
+  }
+
+  const keywords = (options?.playKeywords ?? []).map((kw) => kw.toLowerCase());
+  const annotated = base.map((chip) => ({
+    ...chip,
+    playAligned:
+      chip.isTargetProof &&
+      keywords.length > 0 &&
+      keywords.some((kw) => chip.label.toLowerCase().includes(kw))
+  }));
+
+  return [...annotated].sort((a, b) => hashText(`${seed}:${beat.id}:${a.id}`) - hashText(`${seed}:${beat.id}:${b.id}`));
 }
 
 /**

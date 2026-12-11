@@ -45,6 +45,7 @@ This file is the single source of truth for every coding agent on this repo: Cla
 ### Gate index (CI step "Rubric regression tests" runs every file; `tests/rubric/agent-docs.test.ts` fails if a file named in this file or `HANDOFF.md` is missing, or a gate is not listed)
 | Gate | Guards |
 | --- | --- |
+| `tests/rubric/account-pod.test.ts` | Account Pod (`SellerTeam`) system: collision-free canonical portraits on every path, Stage 1 Pre-Call Plays & `DealPodCard`, Stage 2 multi-person `#call-backchannel`, Stage 3 `StrategyBreakout` delegation & `PodAlignmentCard` |
 | `tests/rubric/acumen.test.ts` | Commercial acumen daily reps: 4 enterprise domains, 35-word cap, option-length parity, path-weighted shuffling |
 | `tests/rubric/agent-docs.test.ts` | Agent docs stay true: every path named in `AGENTS.md`, `HANDOFF.md`, `GEMINI.md` and the rules files exists; every gate and doc is indexed; pointers lead here |
 | `tests/rubric/anti-quiz.test.ts` | Anti-quiz deal room: live ACV floor strip, reversible signal ledger states, `#call-backchannel` multi-turn thread, proof chips, cut-ins, and Hold-the-Line pushbacks |

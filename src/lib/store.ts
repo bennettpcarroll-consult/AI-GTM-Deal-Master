@@ -80,6 +80,17 @@ export interface Trajectory {
   boss: Record<string, BossProgress>;
   /** The one bigger review at the end of the course. */
   finalReview?: BossProgress;
+  /** Persistent Account Pod selections (Pre-Call Plays, Delegated Breakout assets, alignment delta). */
+  pod?: TrajectoryPodState;
+}
+
+export interface TrajectoryPodState {
+  /** Selected Pre-Call Play id keyed by `${tier}:${drillIndex}`. */
+  selectedPlays?: Record<string, string>;
+  /** Delegated breakout option id keyed by `${tier}:${drillIndex}` (carries into that drill's ProofChipBar). */
+  delegatedAssets?: Record<string, string>;
+  /** Cumulative alignment bonus/penalty from Hold-the-Line and Strategy Breakouts. */
+  alignmentBonus?: number;
 }
 
 /** Result of the starting diagnostic: skill id to whether the learner picked the strongest reply. */
@@ -375,5 +386,74 @@ export function recordPersonalBest(
   return {
     ...state,
     personalBests: { ...state.personalBests, [snapshot.trajectoryId]: snapshot }
+  };
+}
+
+/** Saves the selected Pre-Call Play for a specific drill on one trajectory. */
+export function setPodPreCallPlay(
+  state: AppState,
+  trajectoryIdToUpdate: string,
+  slotKey: string,
+  playId: string
+): AppState {
+  return {
+    ...state,
+    trajectories: state.trajectories.map((trajectory) =>
+      trajectory.id === trajectoryIdToUpdate
+        ? {
+            ...trajectory,
+            pod: {
+              ...trajectory.pod,
+              selectedPlays: { ...trajectory.pod?.selectedPlays, [slotKey]: playId }
+            }
+          }
+        : trajectory
+    )
+  };
+}
+
+/** Saves a delegated breakout asset for an upcoming drill on one trajectory. */
+export function setPodDelegatedAsset(
+  state: AppState,
+  trajectoryIdToUpdate: string,
+  slotKey: string,
+  delegationId: string
+): AppState {
+  return {
+    ...state,
+    trajectories: state.trajectories.map((trajectory) =>
+      trajectory.id === trajectoryIdToUpdate
+        ? {
+            ...trajectory,
+            pod: {
+              ...trajectory.pod,
+              delegatedAssets: { ...trajectory.pod?.delegatedAssets, [slotKey]: delegationId },
+              alignmentBonus: (trajectory.pod?.alignmentBonus ?? 0) + 2
+            }
+          }
+        : trajectory
+    )
+  };
+}
+
+/** Applies a conviction bonus/penalty to a trajectory's Pod Alignment score. */
+export function adjustPodAlignment(
+  state: AppState,
+  trajectoryIdToUpdate: string,
+  delta: number
+): AppState {
+  return {
+    ...state,
+    trajectories: state.trajectories.map((trajectory) =>
+      trajectory.id === trajectoryIdToUpdate
+        ? {
+            ...trajectory,
+            pod: {
+              ...trajectory.pod,
+              alignmentBonus: Math.max(-25, Math.min(20, (trajectory.pod?.alignmentBonus ?? 0) + delta))
+            }
+          }
+        : trajectory
+    )
   };
 }
