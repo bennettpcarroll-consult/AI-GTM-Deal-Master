@@ -41,6 +41,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
   const forecast = trajectory ? forecastFor(curriculum, trajectory) : null;
   const [open, setOpen] = useState<Panel>(null);
   const mobileHeaderRef = useRef<HTMLElement>(null);
+  const desktopHeaderRef = useRef<HTMLElement>(null);
   const desktopRailRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -51,7 +52,11 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
         return;
       }
       const target = event.target as Node;
-      if (!mobileHeaderRef.current?.contains(target) && !desktopRailRef.current?.contains(target)) {
+      if (
+        !mobileHeaderRef.current?.contains(target) &&
+        !desktopHeaderRef.current?.contains(target) &&
+        !desktopRailRef.current?.contains(target)
+      ) {
         setOpen(null);
       }
     };
@@ -86,7 +91,7 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
             }`}
           >
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className={`t-small leading-snug text-ink ${active ? 'font-medium' : 'font-medium'}`}>
+              <span className="t-small font-medium leading-snug text-ink">
                 {trajectoryLabel(candidate)}
               </span>
               <span className="t-chip text-slate">{forecastFor(curriculum, candidate).label}</span>
@@ -103,6 +108,38 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
       <Link href="/start" role="menuitem" className="mt-1 flex min-h-12 items-center gap-3 rounded-tile border-t border-rule px-3 t-body font-medium text-ink hover:bg-deep">
         <Plus className="h-4 w-4" aria-hidden="true" /> Add a path
       </Link>
+    </div>
+  );
+
+  const statusPopover = (open === 'streak' || (open === 'forecast' && forecast)) && (
+    <div className="w-popover animate-drop rounded-panel border border-rule-strong bg-paper p-4 opacity-100 shadow-float" role="status">
+      {open === 'streak' ? (
+        <>
+          <p className="t-item flex items-center gap-2 text-ink">
+            <Flame className="h-4 w-4" aria-hidden="true" /> {engagement.streak}-day streak
+          </p>
+          <p className="t-small mt-1">Practice daily to keep it.</p>
+        </>
+      ) : (
+        forecast && (
+          <>
+            <p className="t-item flex items-center gap-2 text-profit-ink">
+              <TrendingUp className="h-4 w-4" aria-hidden="true" /> {forecast.label}
+            </p>
+            <ol className="mt-3 flex gap-1" aria-label="Forecast stages">
+              {curriculum.room.forecast.stages.map((stage, index) => (
+                <li key={stage} className="flex flex-1 flex-col gap-1.5">
+                  <span className={`h-1.5 rounded-full ${index <= forecast.stage ? 'bg-profit' : 'bg-deep'}`} aria-hidden="true" />
+                  <span className={`t-chip ${index === forecast.stage ? 'font-medium text-ink' : 'text-slate'}`}>{stage}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="t-small mt-3 tabular-nums">
+              {forecast.verified}/{forecast.slots} signals verified
+            </p>
+          </>
+        )
+      )}
     </div>
   );
 
@@ -171,73 +208,98 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
           {open === 'trajectory' && (
             <div className="absolute inset-x-4 top-full z-50 mt-2">{trajectoryMenu}</div>
           )}
-          {(open === 'streak' || (open === 'forecast' && forecast)) && (
-            <div className="absolute right-4 top-full z-50 mt-2 w-popover animate-drop rounded-panel border border-rule-strong bg-paper p-4 opacity-100 shadow-float" role="status">
-              {open === 'streak' ? (
-                <>
-                  <p className="t-item flex items-center gap-2 text-ink">
-                    <Flame className="h-4 w-4" aria-hidden="true" /> {engagement.streak}-day streak
-                  </p>
-                  <p className="t-small mt-1">Practice daily to keep it.</p>
-                </>
-              ) : (
-                forecast && (
-                  <>
-                    <p className="t-item flex items-center gap-2 text-profit-ink">
-                      <TrendingUp className="h-4 w-4" aria-hidden="true" /> {forecast.label}
-                    </p>
-                    <ol className="mt-3 flex gap-1" aria-label="Forecast stages">
-                      {curriculum.room.forecast.stages.map((stage, index) => (
-                        <li key={stage} className="flex flex-1 flex-col gap-1.5">
-                          <span className={`h-1.5 rounded-full ${index <= forecast.stage ? 'bg-profit' : 'bg-deep'}`} aria-hidden="true" />
-                          <span className={`t-chip ${index === forecast.stage ? 'font-medium text-ink' : 'text-slate'}`}>{stage}</span>
-                        </li>
-                      ))}
-                    </ol>
-                    <p className="t-small mt-3 tabular-nums">
-                      {forecast.verified}/{forecast.slots} signals verified
-                    </p>
-                  </>
-                )
-              )}
-            </div>
+          {statusPopover && (
+            <div className="absolute right-4 top-full z-50 mt-2">{statusPopover}</div>
           )}
         </header>
 
-        {/* Desktop 2-column hub workspace (left 240px nav rail + main canvas) */}
+        {/* Desktop unified full-width workspace header (h-16): BrandMark left, global workspace controls right */}
+        <header
+          ref={desktopHeaderRef}
+          aria-label="Workspace header"
+          className="sticky top-0 z-40 hidden h-16 items-center justify-between gap-6 border-b border-hairline bg-deep/95 backdrop-blur lg:flex"
+        >
+          <Link
+            href="/"
+            aria-label="Deal Master home"
+            className="inline-flex items-center rounded-panel py-1 transition hover:opacity-80"
+          >
+            <BrandMark />
+          </Link>
+
+          <div className="relative flex items-center gap-3">
+            {showStreak && (
+              <button
+                type="button"
+                onClick={() => toggle('streak')}
+                aria-expanded={open === 'streak'}
+                aria-label={`${engagement.streak} day streak`}
+                title="Day streak"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 t-small font-medium tabular-nums shadow-sm transition hover:border-rule-strong"
+                style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
+              >
+                <Flame
+                  className="h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                  fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'}
+                />
+                {engagement.streak}d
+              </button>
+            )}
+
+            {forecast && forecast.verified > 0 && (
+              <button
+                type="button"
+                onClick={() => toggle('forecast')}
+                aria-expanded={open === 'forecast'}
+                aria-label={`Deal forecast: ${forecast.label}`}
+                title="Deal forecast"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 t-small font-medium text-profit-ink shadow-sm transition hover:border-rule-strong"
+              >
+                <TrendingUp className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{forecast.label}</span>
+                <span className="t-chip tabular-nums text-slate">
+                  {forecast.verified}/{forecast.slots}
+                </span>
+              </button>
+            )}
+
+            {trajectory && (
+              <button
+                type="button"
+                onClick={() => toggle('trajectory')}
+                aria-expanded={open === 'trajectory'}
+                aria-haspopup="true"
+                className="inline-flex h-9 items-center gap-2 rounded-full border border-hairline bg-paper pl-3 pr-3 text-left shadow-sm transition hover:border-rule-strong"
+              >
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-scale-ink" aria-hidden="true" />
+                <span className="t-small font-medium text-ink">
+                  {trajectoryLabel(trajectory)}
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-slate transition ${open === 'trajectory' ? 'rotate-180' : ''}`}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+              </button>
+            )}
+
+            {open === 'trajectory' && (
+              <div className="absolute right-0 top-full z-50 mt-2 w-popover">{trajectoryMenu}</div>
+            )}
+            {statusPopover && (
+              <div className="absolute right-0 top-full z-50 mt-2">{statusPopover}</div>
+            )}
+          </div>
+        </header>
+
+        {/* Desktop 2-column hub workspace (left 240px nav rail + main canvas aligned on one top rhythm) */}
         <div className="hub-grid flex-1">
           <aside
             ref={desktopRailRef}
             aria-label="Workspace navigation"
-            className="hidden lg:sticky lg:top-0 lg:flex lg:flex-col lg:gap-5 lg:self-start lg:py-6"
+            className="hidden lg:sticky lg:top-16 lg:flex lg:flex-col lg:gap-4 lg:self-start lg:py-6"
           >
-            <Link href="/" aria-label="Deal Master home" className="flex items-center rounded-panel px-2 py-1 hover:bg-paper">
-              <BrandMark />
-            </Link>
-
-            {trajectory && (
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => toggle('trajectory')}
-                  aria-expanded={open === 'trajectory'}
-                  aria-haspopup="true"
-                  className="flex h-10 w-full items-center justify-between gap-2 rounded-panel border border-hairline bg-paper px-3 text-left shadow-sm transition hover:border-rule-strong"
-                >
-                  <span className="flex min-w-0 flex-1 items-center gap-2">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-scale-ink" aria-hidden="true" />
-                    <span className="truncate t-small font-medium text-ink" data-allow-truncate>
-                      {trajectoryLabel(trajectory)}
-                    </span>
-                  </span>
-                  <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition ${open === 'trajectory' ? 'rotate-180' : ''}`} strokeWidth={1.5} aria-hidden="true" />
-                </button>
-                {open === 'trajectory' && (
-                  <div className="absolute left-0 right-0 top-full z-50 mt-2">{trajectoryMenu}</div>
-                )}
-              </div>
-            )}
-
             <nav aria-label="Primary" className="flex flex-col gap-1">
               {NAV.map(({ href, label, icon: Icon, also }) => {
                 const active = [href, ...also].some((prefix) => pathname?.startsWith(prefix));
@@ -259,40 +321,6 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                 );
               })}
             </nav>
-
-            {(showStreak || (forecast && forecast.verified > 0)) && (
-              <div className="mt-auto flex flex-col gap-3 border-t border-hairline pt-4">
-                {showStreak && (
-                  <div className="px-2 py-1">
-                    <p
-                      className="flex items-center gap-2 t-small font-medium tabular-nums"
-                      style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
-                    >
-                      <Flame className="h-4 w-4 shrink-0" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
-                      {engagement.streak}-day streak
-                    </p>
-                  </div>
-                )}
-                {forecast && forecast.verified > 0 && (
-                  <div className="rounded-panel border border-hairline bg-paper p-4 shadow-sm">
-                    <p className="flex items-center gap-2 t-small font-medium text-profit-ink">
-                      <TrendingUp className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      {forecast.label}
-                    </p>
-                    <ol className="mt-3 flex gap-1" aria-label="Forecast stages">
-                      {curriculum.room.forecast.stages.map((stage, index) => (
-                        <li key={stage} className="flex flex-1 flex-col gap-1">
-                          <span className={`h-1.5 rounded-full ${index <= forecast.stage ? 'bg-scale-ink' : 'bg-deep'}`} aria-hidden="true" />
-                        </li>
-                      ))}
-                    </ol>
-                    <p className="t-chip mt-2 tabular-nums text-slate">
-                      {forecast.verified}/{forecast.slots} signals verified
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
           </aside>
 
           {/* Keyed by route so each screen fades in once on arrival (motion pass, 2026-12-08); opacity only, never a transform. */}
