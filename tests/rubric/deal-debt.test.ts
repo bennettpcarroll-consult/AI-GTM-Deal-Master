@@ -212,6 +212,8 @@ describe('deal debt, delayed detonation, pressure & forensics engine', () => {
     const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8');
     const sound = readFileSync(join(root, 'src/components/sound.ts'), 'utf8');
     const skills = readFileSync(join(root, 'src/app/skills/page.tsx'), 'utf8');
+    const settings = readFileSync(join(root, 'src/app/settings/page.tsx'), 'utf8');
+    const rivals = readFileSync(join(root, 'src/app/brief/rivals/page.tsx'), 'utf8');
 
     expect(dealSheet).toContain('ACV protected');
     expect(briefSheet).toContain('Comms (');
@@ -221,5 +223,9 @@ describe('deal debt, delayed detonation, pressure & forensics engine', () => {
     expect(skills).toContain('<DealEquityChart');
     expect(skills).toContain('<SixAxisDiagnostic');
     expect(skills).toContain('<ProofDossier');
+    expect(settings).toContain('Hostile Board');
+    expect(settings).toContain('importSaveBundle');
+    expect(settings).toContain('snapshotPersonalBest');
+    expect(rivals).toContain('Counter-FUD drill');
   });
 });

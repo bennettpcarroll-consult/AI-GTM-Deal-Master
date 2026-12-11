@@ -2,15 +2,25 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { Check } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Check, Download, Upload } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
+import { play } from '@/components/sound';
 import { Loading, StatusPill, VendorBadge } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
+import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
+import type { DifficultyMode } from '@/lib/deal-debt';
 import { forecastFor } from '@/lib/forecast';
-import { clearAllData } from '@/lib/persistence';
-import { resetTrajectory, setActiveTrajectory } from '@/lib/store';
+import { snapshotPersonalBest } from '@/lib/forensics';
+import { clearAllData, exportSaveBundle, importSaveBundle } from '@/lib/persistence';
+import {
+  recordPersonalBest,
+  resetTrajectory,
+  setActiveTrajectory,
+  setDifficulty,
+  setTargetFocus
+} from '@/lib/store';
 import { loadSellerProfile, saveSellerProfile } from '@/lib/trophy';
 import { useAppState } from '@/lib/use-app-state';
 import { trajectoryLabel } from '@/lib/views';
@@ -20,19 +30,51 @@ export default function SettingsPage() {
   const { state, update } = useAppState();
   const [confirmAction, setConfirmAction] = useState<'reset' | 'clear' | null>(null);
   const [seller, setSeller] = useState(() => loadSellerProfile());
+  const [importNote, setImportNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const curriculum = loadCurriculum();
   if (!state) return <Loading />;
 
   const active = state.trajectories.find((trajectory) => trajectory.id === state.activeTrajectoryId);
   const soundOn = state.sound !== false;
   const coachOn = state.coach !== false;
+  const difficulty: DifficultyMode = state.difficulty ?? 'standard';
+  const focusClusters = state.targetFocus?.clusters ?? [];
+  const focusVerticals = state.targetFocus?.verticals ?? [];
+
+  const toggleCluster = (clusterId: ClusterId) => {
+    const next = focusClusters.includes(clusterId)
+      ? focusClusters.filter((id) => id !== clusterId)
+      : [...focusClusters, clusterId];
+    update((current) => setTargetFocus(current, next, focusVerticals));
+  };
+
+  const toggleVertical = (verticalId: VerticalId) => {
+    const next = focusVerticals.includes(verticalId)
+      ? focusVerticals.filter((id) => id !== verticalId)
+      : [...focusVerticals, verticalId];
+    update((current) => setTargetFocus(current, focusClusters, next));
+  };
+
+  const handleImportFile = async (file: File | undefined) => {
+    if (!file) return;
+    const raw = await file.text();
+    const res = importSaveBundle(raw);
+    if (res.ok) {
+      setSeller(loadSellerProfile());
+      setImportNote({ ok: true, text: 'Save restored' });
+      play('bell', soundOn);
+    } else {
+      setImportNote({ ok: false, text: res.error });
+      play('miss', soundOn);
+    }
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
 
   return (
     <AppShell state={state} trajectory={active}>
       <WorkspacePage>
-        <PageShellHeader
-          title="Settings"
-        />
+        <PageShellHeader title="Settings" />
 
         {/* Full-Width Deal Paths Grid */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2" role="group" aria-label="Deal paths">
@@ -48,7 +90,7 @@ export default function SettingsPage() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => !isActive && update((current) => setActiveTrajectory(current, trajectory.id))}
-                className={`flex flex-col justify-between gap-4 rounded-card border p-5 text-left transition ${
+                className={`flex flex-col justify-between gap-4 rounded-card border p-5 text-left transition duration-quick ease-settle active:scale-press ${
                   isActive
                     ? 'border-ink bg-paper shadow-sm'
                     : 'border-hairline bg-paper/70 hover:border-rule-strong hover:bg-paper'
@@ -103,12 +145,91 @@ export default function SettingsPage() {
           </Link>
         </div>
 
+        {/* Simulation Pressure & Career Target Focus */}
+        <section aria-label="Simulation calibration" className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-col gap-0.5">
+              <p className="t-label text-slate">Simulation pressure</p>
+              <span className="t-chip text-slate">
+                {difficulty === 'hostile_board'
+                  ? 'Hostile Board · -15 opening trust, 1.5x debt compression'
+                  : 'Standard · baseline buyer trust and debt curve'}
+              </span>
+            </div>
+            <div className="inline-flex rounded-full border border-hairline bg-deep/50 p-1" role="group" aria-label="Simulation pressure mode">
+              {(['standard', 'hostile_board'] as const).map((mode) => {
+                const selected = difficulty === mode;
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => {
+                      update((current) => setDifficulty(current, mode));
+                      play('tick', soundOn);
+                    }}
+                    className={`rounded-full px-3 py-1 t-chip font-medium transition duration-quick ease-settle active:scale-press ${
+                      selected ? 'bg-ink text-white shadow-sm' : 'text-slate hover:text-ink'
+                    }`}
+                  >
+                    {mode === 'standard' ? 'Standard' : 'Hostile Board'}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2 border-t border-hairline pt-4">
+            <p className="t-label text-slate">Career target focus</p>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Target AI stack layers">
+              {CLUSTER_IDS.map((clusterId) => {
+                const selected = focusClusters.includes(clusterId);
+                return (
+                  <button
+                    key={clusterId}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => toggleCluster(clusterId)}
+                    className={`rounded-full border px-3 py-1 t-chip font-medium transition duration-quick ease-settle active:scale-press ${
+                      selected
+                        ? 'border-ink bg-ink text-white'
+                        : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'
+                    }`}
+                  >
+                    {curriculum.clusters[clusterId].display_name}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Target verticals">
+              {VERTICAL_IDS.map((verticalId) => {
+                const selected = focusVerticals.includes(verticalId);
+                return (
+                  <button
+                    key={verticalId}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => toggleVertical(verticalId)}
+                    className={`rounded-full border px-3 py-1 t-chip font-medium transition duration-quick ease-settle active:scale-press ${
+                      selected
+                        ? 'border-ink bg-ink text-white'
+                        : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'
+                    }`}
+                  >
+                    {curriculum.verticals[verticalId].short_name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* Seller Identity (Trophy Engraving) */}
-        <section aria-label="Seller identity" className="mb-6 rounded-card border border-hairline bg-paper p-5 shadow-sm">
+        <section aria-label="Seller identity" className="rounded-card border border-hairline bg-paper p-5 shadow-sm">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p className="t-label text-slate">Seller Identity (Trophy Engraving)</p>
             <span className="t-chip text-slate">
-              Engraved as: <strong className="text-ink">{seller.displayName}</strong> · {seller.roleTitle}
+              Engraved as: <strong className="font-medium text-ink">{seller.displayName}</strong> · {seller.roleTitle}
             </span>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -145,13 +266,17 @@ export default function SettingsPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-hairline bg-paper px-6 py-4 shadow-sm">
           <div className="flex flex-wrap items-center gap-6">
             <div className="flex items-center gap-3">
-              <span className="t-small font-medium text-ink">Sound effects</span>
+              <span className="t-small font-medium text-ink">Sound &amp; haptics</span>
               <button
                 type="button"
                 role="switch"
                 aria-checked={soundOn}
-                aria-label="Sound effects"
-                onClick={() => update((current) => ({ ...current, sound: current.sound === false }))}
+                aria-label="Sound and haptics"
+                onClick={() => {
+                  const turningOn = !soundOn;
+                  update((current) => ({ ...current, sound: current.sound === false }));
+                  if (turningOn) play('tick', true);
+                }}
                 className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
                   soundOn ? 'bg-ink' : 'bg-muted'
                 }`}
@@ -183,25 +308,47 @@ export default function SettingsPage() {
                 />
               </button>
             </div>
-
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => {
-                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const blob = new Blob([exportSaveBundle()], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
                 a.download = `dealmaster-backup-${new Date().toISOString().slice(0, 10)}.json`;
                 a.click();
                 URL.revokeObjectURL(url);
+                play('tick', soundOn);
               }}
-              className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-ink transition hover:bg-deep"
+              className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-ink transition duration-quick ease-settle hover:bg-deep active:scale-press"
             >
+              <Download className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
               Export JSON
             </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json"
+              className="sr-only"
+              aria-label="Import JSON save file"
+              onChange={(e) => void handleImportFile(e.target.files?.[0])}
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-ink transition duration-quick ease-settle hover:bg-deep active:scale-press"
+            >
+              <Upload className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
+              Import JSON
+            </button>
+            {importNote && (
+              <span className={`t-chip font-medium ${importNote.ok ? 'text-profit-ink' : 'text-leak-ink'}`}>
+                {importNote.text}
+              </span>
+            )}
             {active && (
               confirmAction === 'reset' ? (
                 <div className="flex items-center gap-2">
@@ -215,7 +362,16 @@ export default function SettingsPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      update((current) => resetTrajectory(current, active.id));
+                      update((current) => {
+                        const withGhost =
+                          active.sessions.length > 0
+                            ? recordPersonalBest(
+                                current,
+                                snapshotPersonalBest(curriculum, active, current.difficulty ?? 'standard')
+                              )
+                            : current;
+                        return resetTrajectory(withGhost, active.id);
+                      });
                       setConfirmAction(null);
                     }}
                     className="rounded-full bg-leak px-4 py-1.5 t-chip font-medium text-white hover:opacity-90"
