@@ -1,8 +1,9 @@
 'use client';
 
-import { Circle, CircleCheck, CircleDot, Lock } from 'lucide-react';
+import { AlertTriangle, Circle, CircleCheck, CircleDot, Lock } from 'lucide-react';
 import { SignalIcon } from '@/components/glyph';
 import type { SignalId } from '@/lib/curriculum/schema';
+import type { DealDebt, DifficultyMode } from '@/lib/deal-debt';
 import type { RoomState } from '@/lib/deal-room';
 import type { Turn } from '@/lib/simulator';
 
@@ -14,9 +15,9 @@ export interface TableSeat {
 
 /**
  * The Live Deal Ledger: sticky right rail (288px) in the desktop Deal Room (U9).
- * Focused strictly on Deal Forecast + SIGNALS TO WIN (plus Carried in if present),
+ * Focused strictly on Deal Forecast + SIGNALS TO WIN (plus Deal Debt exposure & Carried in if present),
  * with AT THE TABLE promoted above the active stage to eliminate split attention.
- * Colour system: neutral slate (Open), warm amber value (Opened), profit green (Verified).
+ * Colour system: neutral slate (Open), ink (Opened), profit green (Verified), leak (Detonated debt).
  */
 export function DealSheet({
   signals,
@@ -27,7 +28,10 @@ export function DealSheet({
   carryQuote,
   pulsingSignal,
   accent,
-  whisper
+  whisper,
+  debts = [],
+  acvProtectedPct,
+  difficulty = 'standard'
 }: {
   signals: SignalId[];
   bindings: RoomState['sim']['bindings'];
@@ -38,19 +42,31 @@ export function DealSheet({
   pulsingSignal?: SignalId | null;
   accent?: { ink: string; tint: string };
   whisper?: string | null;
+  debts?: DealDebt[];
+  acvProtectedPct?: number;
+  difficulty?: DifficultyMode;
 }) {
   const verifiedCount = signals.filter((signal) => bindings[signal].bars === 4).length;
+  const openDebts = debts.filter((debt) => !debt.resolved);
+  const showExposure = openDebts.length > 0 || difficulty === 'hostile_board';
 
   return (
     <aside aria-label="Deal sheet" className="flex flex-col gap-4 lg:sticky lg:top-20">
       <div className="rounded-panel border border-hairline bg-paper shadow-sm">
         <div className="flex items-center justify-between gap-2 px-4 py-3">
           <span className="t-label">Deal ledger</span>
-          {stage && (
-            <span className="rounded-full bg-deep px-3 py-0.5 t-chip font-medium text-ink">
-              {stage}
-            </span>
-          )}
+          <div className="flex items-center gap-1.5">
+            {difficulty === 'hostile_board' && (
+              <span className="rounded-full bg-leak-soft px-2 py-0.5 t-chip font-medium text-leak-ink">
+                Hostile
+              </span>
+            )}
+            {stage && (
+              <span className="rounded-full bg-deep px-3 py-0.5 t-chip font-medium text-ink">
+                {stage}
+              </span>
+            )}
+          </div>
         </div>
 
         {signals.length > 0 && (
@@ -148,6 +164,43 @@ export function DealSheet({
                 );
               })}
             </ul>
+          </section>
+        )}
+
+        {showExposure && (
+          <section aria-label="Deal exposure" className="border-t border-hairline p-4">
+            <div className="flex items-center justify-between gap-2 pb-2">
+              <h2 className="t-label">ACV protected</h2>
+              {acvProtectedPct !== undefined && (
+                <span
+                  className={`t-chip font-medium tabular-nums ${
+                    acvProtectedPct < 85 ? 'text-leak-ink' : acvProtectedPct === 100 ? 'text-profit-ink' : 'text-ink'
+                  }`}
+                >
+                  {acvProtectedPct}%
+                </span>
+              )}
+            </div>
+            {openDebts.length > 0 && (
+              <ul className="flex flex-col gap-1.5">
+                {openDebts.map((debt) => (
+                  <li
+                    key={debt.id}
+                    className={`flex items-center justify-between gap-2 rounded-sm px-2 py-1.5 t-chip ${
+                      debt.detonated ? 'bg-leak-soft/60 text-leak-ink' : 'bg-deep/60 text-charcoal'
+                    }`}
+                  >
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span className="truncate font-medium">{debt.label}</span>
+                    </span>
+                    <span className="shrink-0 tabular-nums">
+                      {debt.detonated ? `-${Math.round(debt.acvPenaltyPct * 100)}%` : `P0${debt.detonatesAtTier}`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         )}
       </div>

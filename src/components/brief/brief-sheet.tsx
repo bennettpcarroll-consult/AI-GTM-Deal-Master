@@ -1,17 +1,19 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { FileText, X } from 'lucide-react';
+import { FileText, MessageSquareWarning, X } from 'lucide-react';
 import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { VendorBadge } from '@/components/ui';
 import { dealBrief } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import type { Trajectory } from '@/lib/store';
+import { TIERS, type Tier } from '@/lib/curriculum/schema';
+import { buildWarRoomFeed, deriveDealDebts } from '@/lib/deal-debt';
+import { tierUnlocked, type Trajectory } from '@/lib/store';
 
 /**
- * The brief inside the room (outside audit 2026-12-06): a rep checks the account, the veto and the counter to the rival
- * in this deal mid-meeting without leaving it. Opens from the top bar or the B key; while it is open the room takes no
- * keys, so a number pressed while reading never plays a move. Nothing here grades or hints at a beat.
+ * The brief inside the room (outside audit 2026-12-06): a rep checks the account, the veto, rival counter,
+ * and internal committee Comms pings mid-meeting without leaving it. Opens from the top bar or the B key;
+ * while it is open the room takes no keys, so a number pressed while reading never plays a move.
  */
 /** Opens the room's brief sheet from elsewhere in the room (the phone's deal ledger). */
 export const OPEN_BRIEF = 'dm:open-brief';
@@ -19,6 +21,14 @@ export const openBrief = () => window.dispatchEvent(new Event(OPEN_BRIEF));
 
 export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
   const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState<'brief' | 'comms'>('brief');
+  const [seenCount, setSeenCount] = useState(0);
+
+  const curriculum = loadCurriculum();
+  const activeTier: Tier =
+    [...TIERS].reverse().find((tier) => tierUnlocked(trajectory, tier)) ?? 1;
+  const pings = buildWarRoomFeed(deriveDealDebts(curriculum, trajectory.sessions, activeTier), activeTier);
+  const unread = pings.length > seenCount;
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -44,26 +54,36 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
     };
   }, [open]);
 
-  const curriculum = loadCurriculum();
   const brief = dealBrief(curriculum, trajectory);
   const faces = briefFaces(curriculum, trajectory, brief);
   const veto = brief.people.find((person) => person.veto);
   const rival = brief.company?.rivals[0];
+
+  const openDrawer = () => {
+    setOpen(true);
+    if (unread) {
+      setTab('comms');
+      setSeenCount(pings.length);
+    }
+  };
 
   return (
     <>
       <button
         type="button"
         data-no-skip
-        onClick={() => setOpen(true)}
-        aria-label="Brief"
+        onClick={openDrawer}
+        aria-label={unread ? `Brief, ${pings.length} committee alerts` : 'Brief'}
         aria-expanded={open}
         aria-keyshortcuts="B"
-        title="Brief (B)"
-        className="ml-2 hidden min-h-tap shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 t-small font-medium text-ink transition hover:border-rule-strong sm:flex"
+        title="Brief & War Room Comms (B)"
+        className="relative ml-2 hidden min-h-tap shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 t-small font-medium text-ink transition duration-quick ease-settle hover:border-rule-strong active:scale-press sm:flex"
       >
         <FileText className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         <span className="hidden sm:inline">Brief</span>
+        {unread && (
+          <span className="h-2 w-2 rounded-full bg-leak" aria-hidden="true" />
+        )}
       </button>
       {open && (
         <div className="fixed inset-0 z-50 flex justify-end" data-no-skip>
@@ -83,36 +103,94 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <p className="t-small text-charcoal">{brief.account.situation}</p>
-            {veto && (
-              <section aria-label="Veto" className="flex flex-col gap-2 border-t border-hairline pt-4">
-                <ul>
-                  <PersonRow person={veto} face={faces[veto.name]} />
+
+            {pings.length > 0 && (
+              <div className="flex items-center gap-2 border-b border-hairline pb-3" role="tablist" aria-label="Brief views">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === 'brief'}
+                  onClick={() => setTab('brief')}
+                  className={`rounded-full px-3 py-1 t-chip font-medium transition duration-quick ease-settle ${
+                    tab === 'brief' ? 'bg-ink text-white' : 'bg-deep text-slate hover:text-ink'
+                  }`}
+                >
+                  Brief
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === 'comms'}
+                  onClick={() => {
+                    setTab('comms');
+                    setSeenCount(pings.length);
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-medium transition duration-quick ease-settle ${
+                    tab === 'comms' ? 'bg-ink text-white' : 'bg-deep text-slate hover:text-ink'
+                  }`}
+                >
+                  <MessageSquareWarning className="h-3.5 w-3.5" aria-hidden="true" />
+                  Comms ({pings.length})
+                </button>
+              </div>
+            )}
+
+            {tab === 'comms' && pings.length > 0 ? (
+              <section aria-label="Internal committee comms" className="flex flex-col gap-3">
+                <p className="t-label text-slate">Internal committee signals</p>
+                <ul className="cascade flex flex-col gap-3">
+                  {pings.map((ping) => (
+                    <li
+                      key={ping.id}
+                      className={`rounded-panel border-l-2 px-4 py-3 ${
+                        ping.severity === 'critical'
+                          ? 'border-l-leak bg-leak-soft/40'
+                          : 'border-l-rule-strong bg-deep/50'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="t-chip font-medium text-ink">{ping.fromRole}</span>
+                        <span className="t-chip text-slate">{ping.channel}</span>
+                      </div>
+                      <p className="mt-1 t-small text-charcoal">{ping.body}</p>
+                    </li>
+                  ))}
                 </ul>
-                {brief.veto.reason && <p className="t-small text-charcoal">{brief.veto.reason}</p>}
               </section>
-            )}
-            {brief.company && (
-              <section aria-label="Your narrative" className="flex flex-col gap-1 border-t border-hairline pt-4">
-                <p className="t-label text-profit-ink">Own the narrative</p>
-                <p className="t-small font-medium text-ink">{brief.company.narrative}</p>
-              </section>
-            )}
-            {rival && (
-              <section aria-label={`vs ${rival.rival.name}`} className="flex flex-col gap-3 border-t border-hairline pt-4">
-                <p className="flex items-center gap-2 t-small font-medium text-ink">
-                  <VendorBadge id={rival.rival.id} alt={rival.rival.name} size="sm" />
-                  vs {rival.rival.name}
-                </p>
-                <div>
-                  <p className="t-label text-profit-ink">Your pivot</p>
-                  <p className="mt-1 t-small text-charcoal">{rival.counter}</p>
-                </div>
-                <div>
-                  <p className="t-label">Ask</p>
-                  <p className="mt-1 t-small italic text-ink">“{rival.ask}”</p>
-                </div>
-              </section>
+            ) : (
+              <>
+                <p className="t-small text-charcoal">{brief.account.situation}</p>
+                {veto && (
+                  <section aria-label="Veto" className="flex flex-col gap-2 border-t border-hairline pt-4">
+                    <ul>
+                      <PersonRow person={veto} face={faces[veto.name]} />
+                    </ul>
+                    {brief.veto.reason && <p className="t-small text-charcoal">{brief.veto.reason}</p>}
+                  </section>
+                )}
+                {brief.company && (
+                  <section aria-label="Your narrative" className="flex flex-col gap-1 border-t border-hairline pt-4">
+                    <p className="t-label text-profit-ink">Own the narrative</p>
+                    <p className="t-small font-medium text-ink">{brief.company.narrative}</p>
+                  </section>
+                )}
+                {rival && (
+                  <section aria-label={`vs ${rival.rival.name}`} className="flex flex-col gap-3 border-t border-hairline pt-4">
+                    <p className="flex items-center gap-2 t-small font-medium text-ink">
+                      <VendorBadge id={rival.rival.id} alt={rival.rival.name} size="sm" />
+                      vs {rival.rival.name}
+                    </p>
+                    <div>
+                      <p className="t-label text-profit-ink">Your pivot</p>
+                      <p className="mt-1 t-small text-charcoal">{rival.counter}</p>
+                    </div>
+                    <div>
+                      <p className="t-label">Ask</p>
+                      <p className="mt-1 t-small italic text-ink">“{rival.ask}”</p>
+                    </div>
+                  </section>
+                )}
+              </>
             )}
           </aside>
         </div>
