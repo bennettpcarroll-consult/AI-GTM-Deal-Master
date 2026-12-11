@@ -61,10 +61,31 @@
   /* Shared 3-column Grid-Lock shell (240px | minmax(0,1fr) | 300px, 24px gap) across header and workspace body. */
   @media (min-width: 1024px) {
     .hub-header-grid {
+      display: grid;
       grid-template-columns: 15rem minmax(0, 1fr) 18.75rem;
       column-gap: 1.5rem;
-      align-items: stretch;
+      align-items: center;
     }
+  }
+  /* Full-width Halogen Segmented Capsule in Header Col 2 (spans 100% of Col 2, flush with PILLAR 01). */
+  .nav-capsule {
+    @apply relative grid h-10 w-full grid-cols-4 items-center rounded-full border border-hairline bg-deep p-1;
+  }
+  .nav-halogen-pill {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / 4);
+    border-radius: 9999px;
+    background: theme('colors.paper');
+    border: 1px solid rgb(212 168 83 / 0.45);
+    box-shadow:
+      0 1px 3px rgb(15 23 42 / 0.08),
+      0 0 18px rgb(251 191 36 / 0.22),
+      inset 0 1px 0 rgb(255 255 255 / 0.95);
+    transition: transform theme('transitionDuration.pop') cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
   }
   /* Desktop hub shell: 240px left telemetry rail (WIDTH.nav) + main workspace from lg up, locked to header Col 1 & Col 2. */
   .hub-grid { @apply grid grid-cols-1; }
