@@ -112,7 +112,7 @@ export default function PathPage() {
 
         <div className="path-grid">
           <div className="flex min-w-0 flex-col gap-4">
-            <div className="flex flex-col gap-4 xl:hidden">
+            <div className="flex flex-col gap-4 lg:hidden">
               <SeatStrip trajectory={trajectory} update={update} />
               <BriefCard curriculum={curriculum} trajectory={trajectory} />
             </div>
@@ -249,17 +249,17 @@ export default function PathPage() {
               );
             })}
 
-            <div className="xl:hidden empty:hidden">{canvasCard}</div>
+            <div className="lg:hidden empty:hidden">{canvasCard}</div>
             <DealTrophyPlaque
               trophy={deriveDealTrophy(curriculum, trajectory)}
               seller={loadSellerProfile()}
             />
-            <div className="xl:hidden">
+            <div className="lg:hidden">
               <AddIndustry state={state} trajectory={trajectory} update={update} />
             </div>
           </div>
 
-          <aside aria-label="Deal context" className="hidden xl:sticky xl:top-6 xl:flex xl:flex-col xl:gap-3">
+          <aside aria-label="Deal context" className="hidden lg:sticky lg:top-20 lg:flex lg:flex-col lg:gap-3">
             <SeatStrip trajectory={trajectory} update={update} />
             <BriefCard curriculum={curriculum} trajectory={trajectory} />
             {canvasCard}

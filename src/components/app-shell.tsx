@@ -213,67 +213,64 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
           )}
         </header>
 
-        {/* Desktop unified full-width workspace header (h-16): BrandMark left, global workspace controls right */}
+        {/* Desktop 3-column Grid-Lock header (240px | minmax(0,1fr) | 300px, 24px gap):
+            Col 1 = BrandMark flush-left with RUN TELEMETRY;
+            Col 2 = Primary tabs flush-left with center PILLAR 01 card (zero left padding, 2px active underline);
+            Col 3 = Active path switcher flush-right with BRIEF card. */}
         <header
           ref={desktopHeaderRef}
           aria-label="Workspace header"
-          className="sticky top-0 z-40 hidden h-16 items-center justify-between gap-6 border-b border-hairline bg-deep/95 backdrop-blur lg:flex"
+          className="hub-header-grid sticky top-0 z-40 hidden h-16 border-b border-hairline bg-deep/95 backdrop-blur lg:grid"
         >
-          <Link
-            href="/"
-            aria-label="Deal Master home"
-            className="inline-flex items-center rounded-panel py-1 transition hover:opacity-80"
-          >
-            <BrandMark />
-          </Link>
+          {/* Header Col 1 (240px): BrandMark flush-left */}
+          <div className="flex items-center">
+            <Link
+              href="/"
+              aria-label="Deal Master home"
+              className="inline-flex items-center whitespace-nowrap py-1 transition hover:opacity-80"
+            >
+              <BrandMark />
+            </Link>
+          </div>
 
-          <div className="relative flex items-center gap-3">
-            {showStreak && (
-              <button
-                type="button"
-                onClick={() => toggle('streak')}
-                aria-expanded={open === 'streak'}
-                aria-label={`${engagement.streak} day streak`}
-                title="Day streak"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 t-small font-medium tabular-nums shadow-sm transition hover:border-rule-strong"
-                style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
-              >
-                <Flame
-                  className="h-4 w-4 shrink-0"
-                  aria-hidden="true"
-                  fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'}
-                />
-                {engagement.streak}d
-              </button>
-            )}
+          {/* Header Col 2 (minmax(0, 1fr)): Top tabs aligned flush-left on exact X-axis of center card */}
+          <nav aria-label="Primary" className="flex h-full items-center gap-6">
+            {NAV.map(({ href, label, also }) => {
+              const active = [href, ...also].some((prefix) => pathname?.startsWith(prefix));
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  prefetch={true}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative flex h-full items-center px-0 t-small transition ${
+                    active ? 'font-medium text-ink' : 'font-normal text-slate hover:text-ink'
+                  }`}
+                >
+                  {label}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-0.5 bg-ink"
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
 
-            {forecast && forecast.verified > 0 && (
-              <button
-                type="button"
-                onClick={() => toggle('forecast')}
-                aria-expanded={open === 'forecast'}
-                aria-label={`Deal forecast: ${forecast.label}`}
-                title="Deal forecast"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 t-small font-medium text-profit-ink shadow-sm transition hover:border-rule-strong"
-              >
-                <TrendingUp className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{forecast.label}</span>
-                <span className="t-chip tabular-nums text-slate">
-                  {forecast.verified}/{forecast.slots}
-                </span>
-              </button>
-            )}
-
+          {/* Header Col 3 (300px): Path switcher pill flush-right with BRIEF card */}
+          <div className="relative flex h-full items-center justify-end gap-2">
             {trajectory && (
               <button
                 type="button"
                 onClick={() => toggle('trajectory')}
                 aria-expanded={open === 'trajectory'}
                 aria-haspopup="true"
-                className="inline-flex h-9 items-center gap-2 rounded-full border border-hairline bg-paper pl-3 pr-3 text-left shadow-sm transition hover:border-rule-strong"
+                className="inline-flex h-9 max-w-full items-center gap-2 rounded-full border border-hairline bg-paper px-3 text-left shadow-sm transition hover:border-rule-strong"
               >
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-scale-ink" aria-hidden="true" />
-                <span className="t-small font-medium text-ink">
+                <span data-allow-truncate="" className="truncate t-small font-medium text-ink">
                   {trajectoryLabel(trajectory)}
                 </span>
                 <ChevronDown
@@ -287,40 +284,82 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
             {open === 'trajectory' && (
               <div className="absolute right-0 top-full z-50 mt-2 w-popover">{trajectoryMenu}</div>
             )}
-            {statusPopover && (
-              <div className="absolute right-0 top-full z-50 mt-2">{statusPopover}</div>
-            )}
           </div>
         </header>
 
-        {/* Desktop 2-column hub workspace (left 240px nav rail + main canvas aligned on one top rhythm) */}
+        {/* Desktop 2-column hub workspace (240px RUN TELEMETRY rail + main canvas locked to Header Col 1 & Col 2) */}
         <div className="hub-grid flex-1">
           <aside
             ref={desktopRailRef}
-            aria-label="Workspace navigation"
+            aria-label="Run telemetry"
             className="hidden lg:sticky lg:top-16 lg:flex lg:flex-col lg:gap-4 lg:self-start lg:py-6"
           >
-            <nav aria-label="Primary" className="flex flex-col gap-1">
-              {NAV.map(({ href, label, icon: Icon, also }) => {
-                const active = [href, ...also].some((prefix) => pathname?.startsWith(prefix));
-                return (
-                  <Link
-                    key={href}
-                    href={href}
-                    prefetch={true}
-                    aria-current={active ? 'page' : undefined}
-                    className={`flex min-h-11 items-center gap-3 rounded-panel px-3 t-body transition ${
-                      active
-                        ? 'border border-hairline bg-paper font-medium text-ink shadow-sm'
-                        : 'border border-transparent font-normal text-slate hover:bg-paper hover:text-ink'
-                    }`}
+            <section
+              aria-label="Run telemetry summary"
+              className="flex flex-col gap-4 rounded-panel border border-hairline bg-paper p-4 shadow-sm"
+            >
+              <p className="t-label">Run telemetry</p>
+
+              {forecast && (
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 t-small font-medium text-ink">
+                      <TrendingUp
+                        className={`h-4 w-4 shrink-0 ${forecast.verified > 0 ? 'text-profit-ink' : 'text-slate'}`}
+                        aria-hidden="true"
+                      />
+                      {forecast.label}
+                    </span>
+                    <span className="t-chip tabular-nums text-slate">
+                      {forecast.verified}/{forecast.slots}
+                    </span>
+                  </div>
+                  <ol className="flex gap-1" aria-label="Forecast stages">
+                    {curriculum.room.forecast.stages.map((stage, index) => (
+                      <li key={stage} className="flex flex-1 flex-col gap-1">
+                        <span
+                          className={`h-1.5 rounded-full ${
+                            forecast.verified > 0 && index <= forecast.stage ? 'bg-scale-ink' : 'bg-deep'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+
+              {showStreak && (
+                <div className="flex items-center justify-between gap-2 border-t border-hairline pt-3">
+                  <span className="t-chip text-slate">Streak</span>
+                  <span
+                    className="inline-flex items-center gap-1.5 t-small font-medium tabular-nums"
+                    style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
                   >
-                    <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                    {label}
-                  </Link>
-                );
-              })}
-            </nav>
+                    <Flame
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                      fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'}
+                    />
+                    {engagement.streak}d
+                  </span>
+                </div>
+              )}
+
+              <div className="flex items-center justify-between gap-2 border-t border-hairline pt-3">
+                <span className="t-chip text-slate">Pressure</span>
+                <Link
+                  href="/settings"
+                  className={`rounded-full px-2 py-0.5 t-chip font-medium transition hover:opacity-80 ${
+                    state.difficulty === 'hostile_board'
+                      ? 'bg-leak-soft text-leak-ink'
+                      : 'bg-deep text-ink'
+                  }`}
+                >
+                  {state.difficulty === 'hostile_board' ? 'Hostile board' : 'Standard'}
+                </Link>
+              </div>
+            </section>
           </aside>
 
           {/* Keyed by route so each screen fades in once on arrival (motion pass, 2026-12-08); opacity only, never a transform. */}
