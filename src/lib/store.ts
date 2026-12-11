@@ -124,6 +124,12 @@ export interface AppState {
   coach?: boolean;
   /** The company the learner sells for on the Competition tab, per layer. */
   seats?: Partial<Record<ClusterId, string>>;
+  /** Solo simulation pressure mode: standard or hostile_board (veto holders start guarded, 1.5x Deal Debt compression). */
+  difficulty?: import('./deal-debt').DifficultyMode;
+  /** Learner's target AI stack layers and enterprise verticals for prioritizing paths and reps. */
+  targetFocus?: { clusters: ClusterId[]; verticals: VerticalId[] };
+  /** Personal best Ghost Run snapshots keyed by trajectory id. */
+  personalBests?: Record<string, import('./forensics').PersonalBestSnapshot>;
 }
 
 export function drillKey(tier: Tier, drillId: string): string {
@@ -341,5 +347,33 @@ export function recordFinalReview(state: AppState, trajectoryIdToUpdate: string,
         ? { ...trajectory, finalReview: { passed: (trajectory.finalReview?.passed ?? false) || passed, bestScore: Math.max(trajectory.finalReview?.bestScore ?? 0, score) } }
         : trajectory
     )
+  };
+}
+
+/** Switches solo simulation pressure mode without altering saved progress. */
+export function setDifficulty(state: AppState, difficulty: import('./deal-debt').DifficultyMode): AppState {
+  return (state.difficulty ?? 'standard') === difficulty ? state : { ...state, difficulty };
+}
+
+/** Saves the learner's target AI stack layers and enterprise verticals. */
+export function setTargetFocus(state: AppState, clusters: ClusterId[], verticals: VerticalId[]): AppState {
+  return { ...state, targetFocus: { clusters: [...new Set(clusters)], verticals: [...new Set(verticals)] } };
+}
+
+/** Stores a Personal Best Ghost Run snapshot when it improves verified signals or ACV protection. */
+export function recordPersonalBest(
+  state: AppState,
+  snapshot: import('./forensics').PersonalBestSnapshot
+): AppState {
+  const existing = state.personalBests?.[snapshot.trajectoryId];
+  const better =
+    !existing ||
+    snapshot.bestVerifiedSignals > existing.bestVerifiedSignals ||
+    (snapshot.bestVerifiedSignals === existing.bestVerifiedSignals &&
+      snapshot.bestAcvProtectedPct >= existing.bestAcvProtectedPct);
+  if (!better) return state;
+  return {
+    ...state,
+    personalBests: { ...state.personalBests, [snapshot.trajectoryId]: snapshot }
   };
 }

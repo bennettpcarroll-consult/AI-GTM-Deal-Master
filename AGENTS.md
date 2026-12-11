@@ -60,6 +60,7 @@ This file is the single source of truth for every coding agent on this repo: Cla
 | `tests/rubric/company-path.test.ts` | Company path end to end: category, company, industry; own brief, signals and rivals |
 | `tests/rubric/competition.test.ts` | Competition registry: coverage, word caps, near-duplicates, citations, freshness |
 | `tests/rubric/curriculum.test.ts` | Curriculum packs: schema, six market industries, scenario per pair |
+| `tests/rubric/deal-debt.test.ts` | Cross-pillar Deal Debt, delayed detonation, Hostile Board pressure, post-deal forensics, 6-axis diagnostic, and JSON save portability |
 | `tests/rubric/deal-room.test.ts` | Zero-typing room plays every path without loops; grader binding |
 | `tests/rubric/design-system.test.ts` | Tokens only: type ramp, spacing grid, radii, colours, no arbitrary values |
 | `tests/rubric/dialogue.test.ts` | Every room reads as one dialogue (`docs/dialogue-style.md`) |

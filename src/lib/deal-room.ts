@@ -3,6 +3,7 @@ import { SIGNAL_IDS, type Arc, type ArcBeat, type ArcPillar, type ClusterId, typ
 import { composeScenario, type ScenarioPayload, type SessionMode } from './composer';
 import { sendLearnerMessage, startSimulation, type SimContext, type SimState, type Turn } from './simulator';
 import { buildSkillProbes } from './skills';
+import { hostileInitialMood } from './deal-debt';
 
 /**
  * The zero-typing deal room. Each beat offers three moves: one elite, one weak and one trap.
@@ -778,6 +779,8 @@ export interface RoomInput {
   attempt?: number;
   /** What the last drill on this pillar left behind (QA round 4, selection 4: the next meeting remembers). */
   carry?: Carry;
+  /** Solo pressure mode: standard (default) or hostile_board (-15 opening trust, +10 risk). */
+  difficulty?: import('./deal-debt').DifficultyMode;
 }
 
 /** The last meeting's proof and the people it left cold. Drills 2 and 3 open on it. */
@@ -910,7 +913,12 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
   // A person the last drill left cold opens this one Guarded (QA round 4, selection 4).
   const carried = (state: RoomState): RoomState => {
     const cold = input.mode === 'drill' ? (input.carry?.cold ?? []).filter((role) => rc.roles.includes(role) || Object.values(rc.arc?.cast ?? {}).some((member) => member.role === role)) : [];
-    return cold.length ? { ...state, cold } : state;
+    const mood = hostileInitialMood(state.mood, input.difficulty);
+    return {
+      ...state,
+      mood,
+      ...(cold.length ? { cold } : {})
+    };
   };
   if (arcScene) return { payload, rc, state: carried(startArcRoom(rc, arcScene, input.mode)) };
   // The first beat's buyer line opens the meeting, so the generic simulator opener is dropped.

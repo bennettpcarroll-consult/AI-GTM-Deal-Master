@@ -111,3 +111,82 @@ export function clearAllData(): void {
   }
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
+
+/** Portable backup envelope so solo sellers never lose career telemetry across browsers. */
+export interface SaveBundle {
+  format: 'deal-master-save';
+  version: 1;
+  exportedAt: string;
+  state: AppState;
+  sellerProfile?: { displayName: string; roleTitle: string; targetTrack?: string };
+}
+
+/** Pure serializer for a SaveBundle (used by both browser export and unit tests). */
+export function serializeSaveBundle(
+  state: AppState,
+  sellerProfile?: SaveBundle['sellerProfile'],
+  now: string = new Date().toISOString()
+): string {
+  const bundle: SaveBundle = {
+    format: 'deal-master-save',
+    version: 1,
+    exportedAt: now,
+    state,
+    ...(sellerProfile ? { sellerProfile } : {})
+  };
+  return JSON.stringify(bundle, null, 2);
+}
+
+/** Pure parser/validator for an imported JSON save bundle. Returns null on invalid payloads. */
+export function parseSaveBundle(raw: string): SaveBundle | null {
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== 'object' || parsed === null) return null;
+    const candidate = parsed as Partial<SaveBundle>;
+    if (candidate.format !== 'deal-master-save' || candidate.version !== 1) return null;
+    if (!isAppState(candidate.state)) return null;
+    return {
+      format: 'deal-master-save',
+      version: 1,
+      exportedAt: typeof candidate.exportedAt === 'string' ? candidate.exportedAt : new Date().toISOString(),
+      state: candidate.state,
+      ...(candidate.sellerProfile && typeof candidate.sellerProfile.displayName === 'string'
+        ? { sellerProfile: candidate.sellerProfile }
+        : {})
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Exports the current browser's AppState and seller profile as a portable JSON string. */
+export function exportSaveBundle(): string {
+  const state = loadAppState();
+  let sellerProfile: SaveBundle['sellerProfile'];
+  if (typeof window !== 'undefined') {
+    try {
+      const raw = window.localStorage.getItem(SELLER_PROFILE_KEY);
+      if (raw) sellerProfile = JSON.parse(raw) as SaveBundle['sellerProfile'];
+    } catch {
+      // Ignore malformed profile
+    }
+  }
+  return serializeSaveBundle(state, sellerProfile);
+}
+
+/** Validates and imports a portable JSON save bundle into browser storage. */
+export function importSaveBundle(raw: string): { ok: true; state: AppState } | { ok: false; error: string } {
+  const bundle = parseSaveBundle(raw);
+  if (!bundle) return { ok: false, error: 'Invalid Deal Master save file.' };
+  if (typeof window !== 'undefined') {
+    saveAppState(bundle.state);
+    if (bundle.sellerProfile) {
+      try {
+        window.localStorage.setItem(SELLER_PROFILE_KEY, JSON.stringify(bundle.sellerProfile));
+      } catch {
+        // Ignore storage quota error
+      }
+    }
+  }
+  return { ok: true, state: bundle.state };
+}
