@@ -15,6 +15,8 @@ import { categoryStyle } from '@/lib/brand';
 import { trajectoryLabel } from '@/lib/views';
 import { COLOR } from '@/lib/tokens';
 
+export const WORKSPACE_FRAME = 'mx-auto w-full max-w-column lg:max-w-page lg:px-10 xl:px-16';
+
 const NAV = [
   { href: '/path', label: 'Path', icon: Home, also: [] },
   // The Brief hub (Benney, 2026-12-06): Account, Pitch and Rivals in one place, with field signals and case files
@@ -143,12 +145,100 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
     </div>
   );
 
+  const activeNavIndex = Math.max(
+    0,
+    NAV.findIndex(({ href, also }) => [href, ...also].some((prefix) => pathname?.startsWith(prefix)))
+  );
+
   return (
-    <div className="min-h-dvh w-full bg-paper lg:bg-deep">
+    <div className="flex min-h-dvh w-full flex-col bg-paper lg:bg-deep">
+      {/* Full-bleed desktop 56px sticky white top banner locked to the shared 3-column grid:
+          Col 1 (240px) = Deal Master BrandMark flush-left with RUN TELEMETRY;
+          Col 2 (minmax(0,1fr)) = Full-width Halogen Segmented Capsule flush with PILLAR 01;
+          Col 3 (300px) = Track switcher pill flush-right with BRIEF card. */}
+      <header
+        ref={desktopHeaderRef}
+        aria-label="Workspace header"
+        className="sticky top-0 z-30 hidden h-14 w-full border-b border-hairline bg-paper/95 backdrop-blur lg:block"
+      >
+        <div className={`hub-header-grid h-full ${WORKSPACE_FRAME}`}>
+          {/* Header Col 1 (240px): Deal Master logo mark + wordmark, flush-left */}
+          <div className="flex items-center justify-start">
+            <Link
+              href="/"
+              aria-label="Deal Master home"
+              className="inline-flex items-center whitespace-nowrap py-1 transition hover:opacity-80"
+            >
+              <BrandMark />
+            </Link>
+          </div>
+
+          {/* Header Col 2 (minmax(0, 1fr)): Full-width recessed Halogen Segmented Capsule */}
+          <nav aria-label="Primary" className="nav-capsule">
+            <span
+              aria-hidden="true"
+              data-halogen-capsule=""
+              className="nav-halogen-pill"
+              style={{ transform: `translateX(${activeNavIndex * 100}%)` }}
+            />
+            {NAV.map(({ href, label, also }, index) => {
+              const active = [href, ...also].some((prefix) => pathname?.startsWith(prefix));
+              const showLeftDivider = index > 0 && index !== activeNavIndex && index - 1 !== activeNavIndex;
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  prefetch={true}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative z-10 flex h-full w-full items-center justify-center rounded-full t-small font-medium transition-colors duration-quick ${
+                    active ? 'text-ink' : 'text-slate hover:text-ink'
+                  }`}
+                >
+                  {showLeftDivider && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-0 top-1/2 h-4 w-px -translate-y-1/2 bg-hairline"
+                    />
+                  )}
+                  {label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Header Col 3 (300px): Active track switcher pill, flush-right */}
+          <div className="relative flex h-full items-center justify-end">
+            {trajectory && (
+              <button
+                type="button"
+                onClick={() => toggle('trajectory')}
+                aria-expanded={open === 'trajectory'}
+                aria-haspopup="true"
+                className="inline-flex h-9 max-w-full items-center gap-2 rounded-full border border-hairline bg-paper px-3 text-left shadow-sm transition hover:border-rule-strong"
+              >
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-scale-ink" aria-hidden="true" />
+                <span data-allow-truncate="" className="truncate t-small font-medium text-ink">
+                  {trajectoryLabel(trajectory)}
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-slate transition ${open === 'trajectory' ? 'rotate-180' : ''}`}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+              </button>
+            )}
+
+            {open === 'trajectory' && (
+              <div className="absolute right-0 top-full z-50 mt-2 w-popover">{trajectoryMenu}</div>
+            )}
+          </div>
+        </div>
+      </header>
+
       <div
         data-frame=""
         data-layout="split"
-        className="mx-auto flex min-h-dvh w-full max-w-column flex-col lg:max-w-page lg:px-10 xl:px-16"
+        className={`flex flex-1 flex-col ${WORKSPACE_FRAME}`}
       >
         {/* Mobile & tablet sticky top bar */}
         <header ref={mobileHeaderRef} className="sticky top-0 z-40 border-b border-hairline bg-paper lg:hidden">
@@ -213,86 +303,12 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
           )}
         </header>
 
-        {/* Desktop 3-column Grid-Lock header (240px | minmax(0,1fr) | 300px, 24px gap):
-            Col 1 = BrandMark flush-left with RUN TELEMETRY;
-            Col 2 = Primary tabs flush-left with center PILLAR 01 card (zero left padding, 2px active underline);
-            Col 3 = Active path switcher flush-right with BRIEF card. */}
-        <header
-          ref={desktopHeaderRef}
-          aria-label="Workspace header"
-          className="hub-header-grid sticky top-0 z-40 hidden h-16 border-b border-hairline bg-deep/95 backdrop-blur lg:grid"
-        >
-          {/* Header Col 1 (240px): BrandMark flush-left */}
-          <div className="flex items-center">
-            <Link
-              href="/"
-              aria-label="Deal Master home"
-              className="inline-flex items-center whitespace-nowrap py-1 transition hover:opacity-80"
-            >
-              <BrandMark />
-            </Link>
-          </div>
-
-          {/* Header Col 2 (minmax(0, 1fr)): Top tabs aligned flush-left on exact X-axis of center card */}
-          <nav aria-label="Primary" className="flex h-full items-center gap-6">
-            {NAV.map(({ href, label, also }) => {
-              const active = [href, ...also].some((prefix) => pathname?.startsWith(prefix));
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  prefetch={true}
-                  aria-current={active ? 'page' : undefined}
-                  className={`relative flex h-full items-center px-0 t-small transition ${
-                    active ? 'font-medium text-ink' : 'font-normal text-slate hover:text-ink'
-                  }`}
-                >
-                  {label}
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-0.5 bg-ink"
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Header Col 3 (300px): Path switcher pill flush-right with BRIEF card */}
-          <div className="relative flex h-full items-center justify-end gap-2">
-            {trajectory && (
-              <button
-                type="button"
-                onClick={() => toggle('trajectory')}
-                aria-expanded={open === 'trajectory'}
-                aria-haspopup="true"
-                className="inline-flex h-9 max-w-full items-center gap-2 rounded-full border border-hairline bg-paper px-3 text-left shadow-sm transition hover:border-rule-strong"
-              >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-scale-ink" aria-hidden="true" />
-                <span data-allow-truncate="" className="truncate t-small font-medium text-ink">
-                  {trajectoryLabel(trajectory)}
-                </span>
-                <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-slate transition ${open === 'trajectory' ? 'rotate-180' : ''}`}
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-              </button>
-            )}
-
-            {open === 'trajectory' && (
-              <div className="absolute right-0 top-full z-50 mt-2 w-popover">{trajectoryMenu}</div>
-            )}
-          </div>
-        </header>
-
-        {/* Desktop 2-column hub workspace (240px RUN TELEMETRY rail + main canvas locked to Header Col 1 & Col 2) */}
-        <div className="hub-grid flex-1">
+        {/* Desktop 2-column hub workspace (240px RUN TELEMETRY rail + main canvas aligned at exact 0px top) */}
+        <div className="hub-grid flex-1 items-start">
           <aside
             ref={desktopRailRef}
             aria-label="Run telemetry"
-            className="hidden lg:sticky lg:top-16 lg:flex lg:flex-col lg:gap-4 lg:self-start lg:py-6"
+            className="hidden lg:sticky lg:top-20 lg:my-6 lg:flex lg:flex-col lg:gap-4 lg:self-start"
           >
             <section
               aria-label="Run telemetry summary"

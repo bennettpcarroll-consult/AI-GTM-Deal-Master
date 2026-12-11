@@ -9,8 +9,12 @@ import type { ReactNode } from 'react';
  */
 export function PageShellHeader({ title, actions }: { title: string; actions?: ReactNode }) {
   return (
-    <header className="flex min-h-11 items-center justify-between gap-4 border-b border-hairline pb-4 lg:border-b-0 lg:pb-0">
-      <h1 className="t-title">{title}</h1>
+    <header
+      className={`flex min-h-11 items-center justify-between gap-4 border-b border-hairline pb-4 lg:min-h-0 lg:border-b-0 lg:pb-0 ${
+        actions ? 'lg:justify-end' : 'lg:hidden'
+      }`}
+    >
+      <h1 className="t-title lg:hidden">{title}</h1>
       {actions && <div className="flex items-center gap-3">{actions}</div>}
     </header>
   );
