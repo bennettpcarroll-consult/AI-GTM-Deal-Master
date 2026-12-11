@@ -193,11 +193,19 @@ export default function RivalsPage() {
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <ProvenStamp trajectory={brief ? trajectory : undefined} tier={4} />
-                  {trajectory && (
-                    <Link href="/path" className="t-chip font-medium text-scale-ink hover:underline">
-                      Practice in deal →
+                  <div className="flex items-center gap-3">
+                    <Link
+                      href={`/reps?mode=rival&rival=${encodeURIComponent(active.rival.name)}`}
+                      className="t-chip font-medium text-ink hover:underline"
+                    >
+                      Counter-FUD drill →
                     </Link>
-                  )}
+                    {trajectory && (
+                      <Link href="/path" className="t-chip font-medium text-scale-ink hover:underline">
+                        Practice in deal →
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

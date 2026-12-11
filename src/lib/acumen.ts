@@ -67,10 +67,12 @@ export function pickAcumenCards(
   pack: AcumenPack,
   path: { clusterId?: ClusterId; verticalId?: VerticalId } | undefined,
   seed: string,
-  count: number
+  count: number,
+  focusDomain?: AcumenDomain
 ): AcumenCard[] {
   if (count <= 0) return [];
-  const scored = pack.cards.map((card) => {
+  const pool = focusDomain ? pack.cards.filter((card) => card.domain === focusDomain) : pack.cards;
+  const scored = pool.map((card) => {
     const clusterMatch = path?.clusterId ? card.clusters.includes(path.clusterId) : false;
     const verticalMatch = path?.verticalId ? card.verticals.includes(path.verticalId) : false;
     const universal = card.clusters.length === 0 && card.verticals.length === 0;
@@ -78,6 +80,8 @@ export function pickAcumenCards(
     return { card, relevance, tie: seedHash(`${seed}:${card.id}`) };
   });
   scored.sort((a, b) => b.relevance - a.relevance || a.tie - b.tie);
+
+  if (focusDomain) return scored.slice(0, count).map((entry) => entry.card);
 
   // Spread across domains so a single set never repeats the same domain back to back when possible.
   const picked: AcumenCard[] = [];

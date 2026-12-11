@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Dumbbell, Flame } from 'lucide-react';
 import { QuestionFlow } from '@/components/question-flow';
 import { FocusScreen, Loading } from '@/components/ui';
@@ -20,13 +20,34 @@ export default function RepsPage() {
   const acumen = loadAcumen();
   const [round, setRound] = useState(0);
   const [result, setResult] = useState<{ correct: number; total: number; trust: number } | null>(null);
+  const [rivalMode, setRivalMode] = useState<{ active: boolean; name?: string }>({ active: false });
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'rival') {
+      setRivalMode({ active: true, name: params.get('rival') ?? undefined });
+    }
+  }, []);
 
   const trajectory = state?.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
   const questions = useMemo(() => {
     if (!state) return [];
     const mastery = masteryMap(curriculum, state, trajectory);
     const day = dayKey();
-    const seed = `${day}-${round}`;
+    const seed = `${day}-${round}${rivalMode.name ? `-${rivalMode.name}` : ''}`;
+    const focusPath = trajectory ?? {
+      clusterId: state.targetFocus?.clusters[0],
+      verticalId: state.targetFocus?.verticals[0]
+    };
+
+    if (rivalMode.active) {
+      const counterCards = pickAcumenCards(acumen, focusPath, seed, 3, 'competitor_dynamics').map((card) => {
+        const q = acumenToQuestion(card, seed);
+        return rivalMode.name ? { ...q, kicker: `Counter-FUD · vs ${rivalMode.name}` } : q;
+      });
+      return counterCards;
+    }
+
     // Missed deal-room moves that are due come first (spaced retrieval), capped so a set stays short and mixed.
     const due = trajectory && round === 0 ? dueSharpen(state, trajectory.id, day) : [];
     const sharpen = due.flatMap((item) => {
@@ -37,7 +58,7 @@ export default function RepsPage() {
     });
     const remaining = Math.max(0, 5 - sharpen.length);
     const acumenCount = Math.min(2, remaining);
-    const acumenQuestions = pickAcumenCards(acumen, trajectory, seed, acumenCount).map((card) => acumenToQuestion(card, seed));
+    const acumenQuestions = pickAcumenCards(acumen, focusPath, seed, acumenCount).map((card) => acumenToQuestion(card, seed));
     const reps = dailyReps(curriculum, mastery, seed, Math.max(0, remaining - acumenQuestions.length)).map((rep) =>
       repToQuestion(rep, curriculum.families.find((family) => family.id === familyOf(curriculum, rep.skill.id))?.display_name ?? '')
     );
@@ -51,12 +72,12 @@ export default function RepsPage() {
     }
     return mixed;
     // Picked once per round, so the set does not reshuffle while the learner answers.
-  }, [Boolean(state), round]);
+  }, [Boolean(state), round, rivalMode.active, rivalMode.name]);
 
   if (!state) return <Loading />;
 
-  // Reps sharpen what the room taught, so they open after the first drill. Before that the tab points back to the path.
-  if (state.trajectories.every((candidate) => candidate.sessions.length === 0)) {
+  // Regular reps sharpen what the room taught, so they open after the first drill; Counter-FUD drills open directly from Brief > Rivals.
+  if (!rivalMode.active && state.trajectories.every((candidate) => candidate.sessions.length === 0)) {
     return (
       <FocusScreen
         layout="board"

@@ -21,6 +21,11 @@ Until this is on, GitHub lets any agent merge a red PR or push straight to `main
 | 217 | Live fresh-start check follows the new front door | `scripts/fresh-start-check.cjs`, `.github/workflows/live-check.yml` |
 | 218 | Front door round 2: hero CTA "Start a live deal →", counted proof strip, live veto, every posture shown | `src/components/home/hero-sandbox.tsx`, `src/components/home/hero-script.ts` |
 | 219 | Headline and default title: "Own the room where AI gets bought." | `src/app/page.tsx`, `src/lib/site.ts` |
+| 222 | Skills UX upgrade: interactive trophy cabinet, default-open family, `.btn-lit` due reps, talk-track disclosures | `src/app/skills/page.tsx`, `tests/rubric/awards.test.ts` |
+| 223 | Path, Brief Account, and Rivals UX: `.action-lit` current step, live Deal Context rail, veto portrait, threat/counter contrast | `src/app/path/page.tsx`, `src/components/brief/brief-card.tsx`, `src/app/brief/page.tsx`, `src/app/brief/rivals/page.tsx` |
+| 224 | Commercial acumen daily reps: 24 senior-grade cards across 4 enterprise domains, interleaved into `/reps` | `curriculum/acumen.json`, `src/lib/acumen.ts`, `src/app/reps/page.tsx`, `tests/rubric/acumen.test.ts` |
+| 225–227 | 10x Solo Upgrade (PRs A–C): Deal Debt & delayed detonation, War Room Comms in `BriefSheet`, `RedlineClauseBeat`, haptics, hairline SVG Forensics curve, 6-axis diagnostic, Proof-of-Work Dossier | `src/lib/deal-debt.ts`, `src/lib/forensics.ts`, `src/components/skills/deal-equity-chart.tsx`, `src/components/skills/six-axis-diagnostic.tsx`, `src/components/trophy/proof-dossier.tsx`, `tests/rubric/deal-debt.test.ts` |
+| 228 | 10x Solo Upgrade (PR D): Counter-FUD drill launch from Rivals, `Hostile Board` pressure mode, Career Target Focus, Ghost snapshot on reset, JSON Save Bundle import/export | `src/app/settings/page.tsx`, `src/app/brief/rivals/page.tsx`, `src/app/reps/page.tsx`, `src/lib/persistence.ts` |
 
 Earlier milestones are in `git log` and the ledgers in `docs/qa/`.
 
