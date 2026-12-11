@@ -35,11 +35,18 @@ function tone(ctx: AudioContext, frequency: number, start: number, length: numbe
   osc.stop(ctx.currentTime + start + length + 0.02);
 }
 
+const HAPTIC_PATTERN: Record<Cue, number | number[]> = {
+  tick: 8,
+  miss: [18, 24, 18],
+  bell: [12, 30, 24],
+  tension: 25
+};
+
 export function play(cue: Cue, enabled: boolean): void {
   if (!enabled) return;
-  if (cue === 'miss' && typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+  if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
     try {
-      navigator.vibrate(18);
+      navigator.vibrate(HAPTIC_PATTERN[cue]);
     } catch {
       // Some browsers refuse vibration without a gesture. The sound still plays.
     }

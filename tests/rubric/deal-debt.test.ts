@@ -201,4 +201,21 @@ describe('deal debt, delayed detonation, pressure & forensics engine', () => {
     expect(low.trust).toBe(25);
     expect(low.risk).toBe(80);
   });
+
+  it('wires Deal Debt exposure, War Room Comms, RedlineClauseBeat, and haptics in the Deal Room', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const root = join(__dirname, '../..');
+    const dealSheet = readFileSync(join(root, 'src/components/reveal/deal-sheet.tsx'), 'utf8');
+    const briefSheet = readFileSync(join(root, 'src/components/brief/brief-sheet.tsx'), 'utf8');
+    const tactile = readFileSync(join(root, 'src/components/reveal/tactile-beats.tsx'), 'utf8');
+    const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8');
+    const sound = readFileSync(join(root, 'src/components/sound.ts'), 'utf8');
+
+    expect(dealSheet).toContain('ACV protected');
+    expect(briefSheet).toContain('Comms (');
+    expect(tactile).toContain('export function RedlineClauseBeat');
+    expect(room).toContain('<RedlineClauseBeat');
+    expect(sound).toContain('HAPTIC_PATTERN');
+  });
 });

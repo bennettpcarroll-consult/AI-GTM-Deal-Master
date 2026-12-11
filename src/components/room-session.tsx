@@ -17,8 +17,9 @@ import { BriefSheet, openBrief } from './brief/brief-sheet';
 import { DealTableBoard, type BoardLaneDelta } from './reveal/deal-table-board';
 import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
-import { ProofPinDropBeat, RampSliderBeat, StanceTargetBeat } from './reveal/tactile-beats';
+import { ProofPinDropBeat, RampSliderBeat, RedlineClauseBeat, StanceTargetBeat } from './reveal/tactile-beats';
 import { AudioDirector } from '@/lib/audio-director';
+import { acvProtectedPct, deriveDealDebts } from '@/lib/deal-debt';
 import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
@@ -33,7 +34,7 @@ import { beatHref, drillGlyph, nextStep, pathFor } from '@/lib/path';
 import type { Turn } from '@/lib/simulator';
 import { pathDrillSkillIds, pathTierSkillIds, proofCount, skillMastery } from '@/lib/skills';
 import { drillKey, recordSession, type SessionMiss, type SessionRecord, type Trajectory } from '@/lib/store';
-import { loadMeeting, saveMeeting } from '@/lib/persistence';
+import { loadAppState, loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
 import { FocusScreen, MasteryBadge, PeopleGrid, ProgressBar, SignalState } from './ui';
 
@@ -80,11 +81,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // The next meeting remembers (QA round 4, selection 4): the last drill's proof opens this one, and anyone it left cold
   // walks in Guarded. Read once as the room opens, like the objections.
   const [carry] = useState(() => (mode === 'drill' ? carryFrom(trajectory.sessions, tier, rubric.drills.map((candidate) => candidate.id), drillIndex) : undefined));
+  const [difficulty] = useState(() => loadAppState().difficulty ?? 'standard');
   const setup = useMemo(
-    () => setUpRoom(curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatId, tier, mode, drillIndex, beatIds, fastTrack, heardObjections, attempt, carry }),
+    () => setUpRoom(curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatId, tier, mode, drillIndex, beatIds, fastTrack, heardObjections, attempt, carry, difficulty }),
     // beatIds is a fresh array per retry, so the memo keys on its contents.
-    [curriculum, cluster.id, vertical.id, seatId, tier, mode, drillIndex, fastTrack, beatIds?.join(','), heardObjections, attempt, carry]
+    [curriculum, cluster.id, vertical.id, seatId, tier, mode, drillIndex, fastTrack, beatIds?.join(','), heardObjections, attempt, carry, difficulty]
   );
+  const debts = useMemo(() => deriveDealDebts(curriculum, trajectory.sessions, tier), [curriculum, trajectory.sessions, tier]);
+  const acvPct = useMemo(() => acvProtectedPct(debts, difficulty), [debts, difficulty]);
   const { payload, rc } = setup;
   const scene = rc.arc;
   const skillIds = useMemo(
@@ -731,6 +735,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   <ProofPinDropBeat beat={beat} onCommit={(index) => commit(index)} />
                 ) : beat && !catching && beat.skillId === 'E3' && table.length > 0 ? (
                   <StanceTargetBeat beat={beat} seats={table} onCommit={(index) => commit(index)} />
+                ) : beat && !catching && tier === 4 && beat.signal === 'paper_process' ? (
+                  <RedlineClauseBeat beat={beat} onCommit={(index) => commit(index)} />
                 ) : beat && !catching && (
                   <div
                     ref={movesRef}
@@ -816,6 +822,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               pulsingSignal={reaction?.upgraded?.signal ?? null}
               accent={{ ink: color, tint }}
               whisper={hints ? (beat?.whisper ?? null) : null}
+              debts={debts}
+              acvProtectedPct={acvPct}
+              difficulty={difficulty}
             />
           </div>
         </div>
