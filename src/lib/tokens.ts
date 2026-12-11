@@ -107,7 +107,7 @@ export const TYPE = {
   quote: { min: 17, max: 18, leading: '1.35', tracking: '-0.01em' },
   /** The spotlight pull-quote only. 19 on a phone, 26 at 1440: large enough to be the line, still under the 40% growth rule. */
   stage: { min: 19, max: 26, leading: '1.25', tracking: '-0.02em' },
-  wordmark: { min: 18, max: 20, leading: '1', tracking: '-0.025em' },
+  wordmark: { min: 28, max: 32, leading: '1.08', tracking: '-0.03em' },
   heading: { min: 20, max: 22, leading: '1.2', tracking: '-0.02em' },
   figure: { min: 24, max: 24, leading: '1', tracking: '-0.02em' },
   title: { min: 28, max: 32, leading: '1.08', tracking: '-0.03em' },
