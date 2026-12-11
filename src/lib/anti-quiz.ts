@@ -179,7 +179,10 @@ export function deriveBackchannelThread({
   signalStatuses,
   signalLabel,
   skillLabel,
-  tier
+  tier,
+  cutIn,
+  proofStatus,
+  pushbackOutcome
 }: {
   picks: Pick[];
   beat: Beat | null;
@@ -188,6 +191,9 @@ export function deriveBackchannelThread({
   signalLabel: (signal: SignalId) => string;
   skillLabel: (skillId: string) => string;
   tier: Tier;
+  cutIn?: StakeholderCutIn | null;
+  proofStatus?: 'aligned' | 'off_target' | null;
+  pushbackOutcome?: 'held' | 'conceded' | null;
 }): BackchannelMessage[] {
   const messages: BackchannelMessage[] = [];
 
@@ -255,7 +261,7 @@ export function deriveBackchannelThread({
     }
   }
 
-  // 3. Active beat coaching whisper (authored `beat.whisper` first, else deterministic signal/skill whisper).
+  // 3. Active beat coaching whisper (Stakeholder Cut-In alert overrides generic whisper when present).
   if (beat) {
     const fallback = beat.signal
       ? SIGNAL_WHISPERS[beat.signal]
@@ -263,15 +269,82 @@ export function deriveBackchannelThread({
         ? `Focus on ${skillLabel(beat.skillId).toLowerCase()}—make the buyer quantify the consequence in their own words.`
         : `Pillar 0${tier}: keep the buyer talking about measurable impact before pitching features.`;
 
+    if (cutIn) {
+      messages.push({
+        id: `bc-cutin-${beat.id}`,
+        turnIndex: picks.length + 1,
+        senderName: 'Your SE',
+        senderInitials: 'SE',
+        timestampLabel: 'Just now',
+        body: cutIn.backchannelAlert,
+        severity: 'warning',
+        tag: `${cutIn.displayRole} joined`,
+        isUnread: true
+      });
+    } else {
+      messages.push({
+        id: `bc-beat-${beat.id}`,
+        turnIndex: picks.length + 1,
+        senderName: 'Your SE',
+        senderInitials: 'SE',
+        timestampLabel: 'Just now',
+        body: beat.whisper ?? fallback,
+        severity: beat.kind === 'interrupt' ? 'warning' : 'coach',
+        ...(beat.kind === 'interrupt' ? { tag: 'Curveball' } : {}),
+        isUnread: true
+      });
+    }
+  }
+
+  // 4. Live tactical feedback from Proof Pinning or Hold-the-Line resolution.
+  if (proofStatus === 'aligned') {
     messages.push({
-      id: `bc-beat-${beat.id}`,
-      turnIndex: picks.length + 1,
+      id: `bc-proof-ok-${beat?.id ?? picks.length}`,
+      turnIndex: picks.length + 2,
       senderName: 'Your SE',
       senderInitials: 'SE',
       timestampLabel: 'Just now',
-      body: beat.whisper ?? fallback,
-      severity: beat.kind === 'interrupt' ? 'warning' : 'coach',
-      ...(beat.kind === 'interrupt' ? { tag: 'Curveball' } : {}),
+      body: 'Both proofs aligned with the buyer blocker—your ACV floor is protected for this move.',
+      severity: 'coach',
+      tag: '+Proof aligned',
+      isUnread: true
+    });
+  } else if (proofStatus === 'off_target') {
+    messages.push({
+      id: `bc-proof-off-${beat?.id ?? picks.length}`,
+      turnIndex: picks.length + 2,
+      senderName: 'Your SE',
+      senderInitials: 'SE',
+      timestampLabel: 'Just now',
+      body: 'Those proof chips miss what Finance and InfoSec are testing—watch for skepticism on your next move.',
+      severity: 'warning',
+      tag: 'Off-target proof',
+      isUnread: true
+    });
+  }
+
+  if (pushbackOutcome === 'held') {
+    messages.push({
+      id: `bc-hold-ok-${picks.length}`,
+      turnIndex: picks.length + 3,
+      senderName: 'Your SE',
+      senderInitials: 'SE',
+      timestampLabel: 'Just now',
+      body: 'Text-book conviction. Holding the floor kept the full Year-1 ACV intact.',
+      severity: 'coach',
+      tag: '!! Brilliant',
+      isUnread: true
+    });
+  } else if (pushbackOutcome === 'conceded') {
+    messages.push({
+      id: `bc-hold-drop-${picks.length}`,
+      turnIndex: picks.length + 3,
+      senderName: 'Your SE',
+      senderInitials: 'SE',
+      timestampLabel: 'Just now',
+      body: 'You gave up 15% of Year-1 ACV under pressure. Watch the floor drop in the Deal Ledger.',
+      severity: 'critical',
+      tag: '-15% Floor',
       isUnread: true
     });
   }

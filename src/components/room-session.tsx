@@ -18,12 +18,18 @@ import { DealTableBoard, type BoardLaneDelta } from './reveal/deal-table-board';
 import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RampSliderBeat, RedlineClauseBeat, StanceTargetBeat } from './reveal/tactile-beats';
+import { HoldTheLineInline } from './reveal/hold-the-line';
+import { ProofChipBar } from './reveal/proof-chip-bar';
 import { AudioDirector } from '@/lib/audio-director';
 import {
+  cutInForBeat,
   deriveBackchannelThread,
   deriveDealValueLabel,
   deriveLiveFloorPct,
-  deriveSignalLedgerStatuses
+  deriveSignalLedgerStatuses,
+  proofChipsForBeat,
+  pushbackForBeat,
+  type PushbackBeat
 } from '@/lib/anti-quiz';
 import { deriveDealDebts } from '@/lib/deal-debt';
 import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
@@ -148,7 +154,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     prevRoom: RoomState;
     upgraded: { signal: SignalId; level: 'opened' | 'verified' } | null;
     postureUp: string | null;
+    pushback?: PushbackBeat | null;
   } | null>(null);
+  const [pinnedChips, setPinnedChips] = useState<string[]>([]);
+  const [proofPenaltyPct, setProofPenaltyPct] = useState(0);
+  const [concessionPct, setConcessionPct] = useState(0);
+  const [pushbackChoice, setPushbackChoice] = useState<'held' | 'conceded' | null>(null);
+  const [pushbackUsed, setPushbackUsed] = useState(false);
   const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; room: RoomState; before: Forecast; after: Forecast; firstPass: boolean } | null>(null);
   const { state: appState } = useAppState();
   const soundOn = appState?.sound !== false;
@@ -190,9 +202,53 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const skillLabel = (id: string) => curriculum.skills.find((skill) => skill.id === id)?.label ?? '';
   const goalFor = (candidate: Beat | null) => coachingGoal(candidate, signalLabel, skillLabel, hints);
 
+  const activeProofChips = useMemo(
+    () =>
+      !catching && beat && beat.skillId !== 'C4' && beat.skillId !== 'C3' && beat.skillId !== 'C5' && beat.skillId !== 'E3' && !(tier === 4 && beat.signal === 'paper_process')
+        ? proofChipsForBeat(beat, meetingKey)
+        : null,
+    [beat, catching, meetingKey, tier]
+  );
+  const activeCutIn = useMemo(() => (!catching && beat ? cutInForBeat(beat, tier) : null), [beat, catching, tier]);
+  const proofStatus: 'aligned' | 'off_target' | null =
+    activeProofChips && pinnedChips.length === 2
+      ? pinnedChips.every((id) => activeProofChips.find((c) => c.id === id)?.isTargetProof)
+        ? 'aligned'
+        : 'off_target'
+      : null;
+
+  const toggleProofChip = (chipId: string) => {
+    setPinnedChips((prev) => {
+      if (prev.includes(chipId)) return prev.filter((id) => id !== chipId);
+      if (prev.length >= 2) return [prev[1]!, chipId];
+      const next = [...prev, chipId];
+      if (next.length === 2 && activeProofChips) {
+        const aligned = next.every((id) => activeProofChips.find((c) => c.id === id)?.isTargetProof);
+        play(aligned ? 'tick' : 'miss', effectiveSound);
+      } else {
+        play('tick', effectiveSound);
+      }
+      return next;
+    });
+  };
+
+  const resolvePushback = (decision: 'held' | 'conceded') => {
+    if (!reaction?.pushback || pushbackChoice !== null) return;
+    setPushbackChoice(decision);
+    if (decision === 'conceded') {
+      setConcessionPct((prev) => prev + reaction.pushback!.acvConcessionPct);
+      play('tension', effectiveSound);
+    } else {
+      play('bell', effectiveSound);
+    }
+  };
+
   const continueReaction = () => {
     if (!reaction) return;
+    if (reaction.pushback && pushbackChoice === null) return;
     setReaction(null);
+    setPinnedChips([]);
+    setPushbackChoice(null);
     if (reveal.sheet) reveal.continueSheet();
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   };
@@ -205,6 +261,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       reveal.startCatch({ prev: room, goal: goalFor(beat), note: { good: index === beat.catchLine.risk, risk: beat.catchLine.sentences[beat.catchLine.risk] ?? '', why: beat.catchLine.why }, moves: beat.moves.length });
       reveal.skip();
       return;
+    }
+    if (proofStatus === 'off_target') {
+      setProofPenaltyPct((prev) => prev + 0.04);
     }
     const { state, outcome } = chooseMove(rc, room, index);
     played.current = [...played.current, index];
@@ -221,18 +280,23 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       replyRole && outcome.posture === 'leaning_in' && postureFor(room, replyRole) !== 'leaning_in'
         ? replyRole
         : null;
+    const maybePushback =
+      !pushbackUsed && !state.walkedOut && outcome.kind === 'elite' ? pushbackForBeat(beat, tier) : null;
+    if (maybePushback) setPushbackUsed(true);
     setSnapshots((prev) => (prev[beat.id] ? prev : { ...prev, [beat.id]: room }));
     if ((state.cold?.length ?? 0) > (room.cold?.length ?? 0)) {
       play('tension', effectiveSound);
     }
     setRoom(state);
+    setPushbackChoice(null);
     setReaction({
       learnerTurn: added.learner,
       replyTurns: added.replies,
       outcome,
       prevRoom: room,
       upgraded,
-      postureUp
+      postureUp,
+      pushback: maybePushback
     });
     reveal.start({ prev: room, next: state, outcome, goal: goalFor(nextBeat), moves: nextBeat?.moves.length ?? beat.moves.length });
     reveal.skip();
@@ -331,6 +395,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       if (phase !== 'room') return;
 
       if (reaction) {
+        if (reaction.pushback && pushbackChoice === null) return;
         if (isAdvanceKey) {
           event.preventDefault();
           if (done) finish();
@@ -555,6 +620,15 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     : allTurns;
   const spoken = spokenTurns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole);
   const table = committeeSeats(scene, payload.personas, spoken);
+  const accountSeed = `${trajectory.clusterId}__${trajectory.verticalId}`;
+  const cutInCast = activeCutIn
+    ? castLookup(
+        table.some((seat) => seat.role === activeCutIn.role)
+          ? table
+          : [...table, { key: activeCutIn.role, name: activeCutIn.displayRole, role: activeCutIn.role }],
+        accountSeed
+      )(activeCutIn.role)
+    : undefined;
   const signalShort = (signal: SignalId) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal);
   const activeSpeaker = reaction
     ? (reaction.replyTurns.at(-1)?.speakerRole ?? reaction.prevRoom.sim.turns.at(-1)?.speakerRole)
@@ -642,7 +716,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               state={view}
               spoken={spoken}
               pulsedSpeaker={reaction?.postureUp ?? null}
-              accountSeed={`${trajectory.clusterId}__${trajectory.verticalId}`}
+              accountSeed={accountSeed}
             />
 
             {carry?.quote && (
@@ -661,6 +735,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 reduced={reduced}
                 signalLabel={signalLabel}
                 accent={{ ink: color, tint }}
+                pushbackChoice={pushbackChoice}
+                onResolvePushback={resolvePushback}
                 onContinue={continueReaction}
                 onFinish={finish}
               />
@@ -671,13 +747,23 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     aria-label="Active statement"
                     className="rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6"
                   >
-                    {(handoffCue || goal) && (
+                    {(handoffCue || goal || activeCutIn) && (
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                        {handoffCue ? (
-                          <p className="t-small font-medium text-slate">{handoffCue}</p>
-                        ) : (
-                          <span />
-                        )}
+                        <div className="flex flex-wrap items-center gap-2">
+                          {handoffCue && (
+                            <p className="t-small font-medium text-slate">{handoffCue}</p>
+                          )}
+                          {activeCutIn && (
+                            <span className="inline-flex animate-rise items-center gap-1.5 rounded-full border border-hairline bg-deep/60 py-0.5 pl-1 pr-3 t-chip font-medium text-ink">
+                              <RolePortrait
+                                assignment={cutInCast ?? assignmentForRole(activeCutIn.role)}
+                                size="sm"
+                              />
+                              <span className="live-dot h-1.5 w-1.5 rounded-full bg-leak" aria-hidden="true" />
+                              + {cutInCast?.firstName ? `${cutInCast.firstName} · ` : ''}{activeCutIn.displayRole} joined
+                            </span>
+                          )}
+                        </div>
                         {goal && beat && (
                           <span
                             id="move-goal"
@@ -733,6 +819,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
                 {reveal.showCatch && reveal.catchNote && (
                   <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />
+                )}
+
+                {beat && !catching && activeProofChips && (
+                  <ProofChipBar
+                    chips={activeProofChips}
+                    pinnedIds={pinnedChips}
+                    onToggle={toggleProofChip}
+                  />
                 )}
 
                 {beat && !catching && beat.skillId === 'C4' ? (
@@ -819,7 +913,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
           <div className="hidden lg:block">
             {(() => {
-              const liveFloorPct = deriveLiveFloorPct(debts, view.picks, difficulty);
+              const liveFloorPct = deriveLiveFloorPct(
+                debts,
+                view.picks,
+                difficulty,
+                concessionPct + proofPenaltyPct
+              );
               const signalStatuses = deriveSignalLedgerStatuses(roomSignals, view.sim.bindings, view.picks, debts);
               const allMessages = deriveBackchannelThread({
                 picks: view.picks,
@@ -828,7 +927,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 signalStatuses,
                 signalLabel,
                 skillLabel,
-                tier
+                tier,
+                cutIn: reaction ? null : activeCutIn,
+                proofStatus: reaction ? null : proofStatus,
+                pushbackOutcome: pushbackChoice
               });
               const visibleMessages = hints ? allMessages : allMessages.filter((m) => m.severity !== 'coach');
               return (
@@ -860,7 +962,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 /**
  * State B — Inline Reaction Card (U9: Commit -> React -> Continue).
  * Replaces the 3 move options cleanly so the buyer's verbatim reply, HEARS coaching note, and any
- * live signal unlock register before the learner presses Continue (Enter) to advance.
+ * live signal unlock (plus optional 1-beat Hold-the-Line pushback) register before pressing Continue.
  */
 function ReactionCard({
   reaction,
@@ -869,6 +971,8 @@ function ReactionCard({
   reduced,
   signalLabel,
   accent,
+  pushbackChoice,
+  onResolvePushback,
   onContinue,
   onFinish
 }: {
@@ -877,22 +981,26 @@ function ReactionCard({
     replyTurns: Turn[];
     outcome: Outcome;
     upgraded: { signal: SignalId; level: 'opened' | 'verified' } | null;
+    pushback?: PushbackBeat | null;
   };
   done: boolean;
   walkedOut: boolean;
   reduced: boolean;
   signalLabel: (signal: SignalId) => string;
   accent: { ink: string; tint: string };
+  pushbackChoice: 'held' | 'conceded' | null;
+  onResolvePushback: (decision: 'held' | 'conceded') => void;
   onContinue: () => void;
   onFinish: () => void;
 }) {
-  const { learnerTurn, replyTurns, outcome, upgraded } = reaction;
+  const { learnerTurn, replyTurns, outcome, upgraded, pushback } = reaction;
   const good = outcome.kind === 'elite';
   const primaryReply = replyTurns.at(-1) ?? null;
   const earlierReplies = replyTurns.length > 1 ? replyTurns.slice(0, -1) : [];
   const headline = !good && outcome.failure ? outcome.failure.label : verdictWord(outcome.verdict);
   const heard = outcome.heard;
   const missLine = !good ? (outcome.failure?.lesson ?? outcome.why) : null;
+  const waitingPushback = Boolean(pushback && pushbackChoice === null);
 
   return (
     <div data-reaction-card className={`flex flex-col gap-4 ${reduced ? '' : 'animate-rise'}`}>
@@ -971,23 +1079,33 @@ function ReactionCard({
         )}
       </section>
 
-      <div className="flex items-center justify-end gap-3">
-        <span className="t-chip hidden text-slate lg:inline">Press Enter</span>
-        {done ? (
-          <button type="button" onClick={onFinish} className="btn-lit sm:w-auto sm:px-10" autoFocus>
-            {walkedOut ? 'See what went wrong' : 'See your debrief'}
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={onContinue}
-            className="btn-lit sm:w-auto sm:px-10"
-            autoFocus
-          >
-            Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </button>
-        )}
-      </div>
+      {pushback && (
+        <HoldTheLineInline
+          pushback={pushback}
+          choice={pushbackChoice}
+          onResolve={onResolvePushback}
+        />
+      )}
+
+      {!waitingPushback && (
+        <div className="flex items-center justify-end gap-3">
+          <span className="t-chip hidden text-slate lg:inline">Press Enter</span>
+          {done ? (
+            <button type="button" onClick={onFinish} className="btn-lit sm:w-auto sm:px-10" autoFocus>
+              {walkedOut ? 'See what went wrong' : 'See your debrief'}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onContinue}
+              className="btn-lit sm:w-auto sm:px-10"
+              autoFocus
+            >
+              Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

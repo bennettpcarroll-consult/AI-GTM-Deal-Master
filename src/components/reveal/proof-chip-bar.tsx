@@ -1,0 +1,95 @@
+'use client';
+
+import { useEffect } from 'react';
+import { Check, Pin } from 'lucide-react';
+import type { ProofChip } from '@/lib/anti-quiz';
+
+const HOTKEYS = ['Q', 'W', 'E', 'R'] as const;
+
+/**
+ * Interactive "Pin 2 Proof Chips" pre-answer mechanic (Anti-Quiz Step 3).
+ * Renders directly above `Keys 1–3` on high-stakes beats with zero layout shift.
+ * Supports click and Q/W/E/R keyboard shortcuts while keeping `Keys 1–3` focus intact.
+ */
+export function ProofChipBar({
+  chips,
+  pinnedIds,
+  onToggle
+}: {
+  chips: ProofChip[];
+  pinnedIds: string[];
+  onToggle: (chipId: string) => void;
+}) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+      const idx = HOTKEYS.indexOf(event.key.toUpperCase() as (typeof HOTKEYS)[number]);
+      if (idx >= 0 && chips[idx]) {
+        event.preventDefault();
+        onToggle(chips[idx]!.id);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [chips, onToggle]);
+
+  const count = pinnedIds.length;
+  const bothTargets =
+    count === 2 &&
+    pinnedIds.every((id) => chips.find((c) => c.id === id)?.isTargetProof);
+
+  return (
+    <div
+      aria-label="Pin 2 proof chips"
+      className="flex flex-col gap-2 rounded-panel border border-hairline bg-paper px-4 py-3 shadow-sm"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 t-chip font-medium text-ink">
+          <Pin className="h-3.5 w-3.5 text-slate" strokeWidth={1.75} aria-hidden="true" />
+          Pin 2 proofs ({count}/2)
+        </span>
+        {count === 2 ? (
+          <span
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 t-chip font-medium ${
+              bothTargets ? 'bg-profit-soft text-profit-ink' : 'bg-leak-soft text-leak-ink'
+            }`}
+          >
+            {bothTargets && <Check className="h-3 w-3" strokeWidth={2.25} aria-hidden="true" />}
+            {bothTargets ? '+Proof aligned' : 'Off-target proof'}
+          </span>
+        ) : (
+          <span className="t-chip hidden text-slate lg:inline">Keys Q–R</span>
+        )}
+      </div>
+
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Proof chips">
+        {chips.map((chip, idx) => {
+          const selected = pinnedIds.includes(chip.id);
+          return (
+            <button
+              key={chip.id}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => onToggle(chip.id)}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 t-chip font-medium transition duration-quick ease-settle active:scale-press ${
+                selected
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-hairline bg-paper text-charcoal hover:border-rule-strong hover:text-ink'
+              }`}
+            >
+              <span
+                className={`hidden t-chip lg:inline ${selected ? 'text-white/75' : 'text-slate'}`}
+                aria-hidden="true"
+              >
+                {HOTKEYS[idx]}
+              </span>
+              <span>{chip.label}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
