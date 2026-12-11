@@ -34,7 +34,17 @@ type Panel = 'trajectory' | 'streak' | 'forecast' | null;
  * Desktop (lg+): 1440px framed workspace on bg-deep with a sticky 240px left nav rail
  * (brand mark, path switcher, primary nav, and non-empty streak/forecast status).
  */
-export function AppShell({ state, trajectory, children }: { state: AppState; trajectory?: Trajectory; children: ReactNode }) {
+export function AppShell({
+  state,
+  trajectory,
+  railExtra,
+  children
+}: {
+  state: AppState;
+  trajectory?: Trajectory;
+  railExtra?: ReactNode;
+  children: ReactNode;
+}) {
   const pathname = usePathname();
   const { update } = useAppState();
   const engagement = currentEngagement(state);
@@ -152,18 +162,18 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
 
   return (
     <div className="flex min-h-dvh w-full flex-col bg-paper lg:bg-deep">
-      {/* Full-bleed desktop 56px sticky white top banner locked to the shared 3-column grid:
-          Col 1 (240px) = Deal Master BrandMark flush-left with RUN TELEMETRY;
-          Col 2 (minmax(0,1fr)) = Full-width Halogen Segmented Capsule flush with PILLAR 01;
-          Col 3 (300px) = Track switcher pill flush-right with BRIEF card. */}
+      {/* Mathematically centered 56px sticky white top banner (1fr auto 1fr):
+          Col 1 = BrandMark flush-left (justify-self-start);
+          Col 2 = Fixed 480px Emerald-Halogen capsule dead-center (justify-self-center);
+          Col 3 = Track switcher pill flush-right (justify-self-end). */}
       <header
         ref={desktopHeaderRef}
         aria-label="Workspace header"
         className="sticky top-0 z-30 hidden h-14 w-full border-b border-hairline bg-paper/95 backdrop-blur lg:block"
       >
         <div className={`hub-header-grid h-full ${WORKSPACE_FRAME}`}>
-          {/* Header Col 1 (240px): Deal Master logo mark + wordmark, flush-left */}
-          <div className="flex items-center justify-start">
+          {/* Header Col 1: Deal Master logo mark + wordmark, flush-left */}
+          <div className="flex items-center justify-self-start">
             <Link
               href="/"
               aria-label="Deal Master home"
@@ -173,8 +183,8 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
             </Link>
           </div>
 
-          {/* Header Col 2 (minmax(0, 1fr)): Full-width recessed Halogen Segmented Capsule */}
-          <nav aria-label="Primary" className="nav-capsule">
+          {/* Header Col 2: Fixed 480px Emerald-Halogen Segmented Capsule, dead-center */}
+          <nav aria-label="Primary" className="nav-capsule justify-self-center">
             <span
               aria-hidden="true"
               data-halogen-capsule=""
@@ -206,8 +216,8 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
             })}
           </nav>
 
-          {/* Header Col 3 (300px): Active track switcher pill, flush-right */}
-          <div className="relative flex h-full items-center justify-end">
+          {/* Header Col 3: Active track switcher pill, flush-right */}
+          <div className="relative flex h-full items-center justify-self-end">
             {trajectory && (
               <button
                 type="button"
@@ -376,6 +386,8 @@ export function AppShell({ state, trajectory, children }: { state: AppState; tra
                 </Link>
               </div>
             </section>
+
+            {railExtra}
           </aside>
 
           {/* Keyed by route so each screen fades in once on arrival (motion pass, 2026-12-08); opacity only, never a transform. */}
