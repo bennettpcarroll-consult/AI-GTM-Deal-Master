@@ -46,13 +46,15 @@ const config: Config = {
       borderWidth: { 3: '3px' },
       fontFamily: {
         display: ['"Geist Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['"Geist Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif']
+        sans: ['"Geist Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', '"Newsreader"', 'Georgia', 'ui-serif', 'serif']
       },
       transitionDuration: {
         instant: `${MOTION.dur.instant}ms`,
         quick: `${MOTION.dur.quick}ms`,
         morph: `${MOTION.dur.morph}ms`,
         rise: `${MOTION.dur.rise}ms`,
+        nudge: `${MOTION.dur.nudge}ms`,
         pop: `${MOTION.dur.pop}ms`,
         dock: `${MOTION.dur.dock}ms`,
         bar: `${MOTION.dur.bar}ms`

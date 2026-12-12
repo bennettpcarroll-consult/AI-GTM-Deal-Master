@@ -12,11 +12,12 @@ export function RolePortrait({
   ringClass = 'ring-1 ring-rule-strong'
 }: {
   assignment: ArchetypeAssignment;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   posture?: 'open' | 'leaning_in' | 'guarded';
   ringClass?: string;
 }) {
-  const sizeClass = size === 'lg' ? 'h-12 w-12' : size === 'md' ? 'h-9 w-9' : 'h-7 w-7';
+  const sizeClass =
+    size === 'lg' ? 'h-12 w-12' : size === 'md' ? 'h-9 w-9' : size === 'sm' ? 'h-7 w-7' : 'h-6 w-6';
   const frameClass = size === 'lg' ? 'rounded-t-full rounded-b-tile' : 'rounded-tile';
   const postureClass =
     posture === 'leaning_in'
@@ -30,14 +31,27 @@ export function RolePortrait({
   const img = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    // A prerendered image can fail before React hydrates and attaches onError; catch that here so the frame
-    // never stays empty, while ignoring newly-mounted client <img> nodes whose fetch has not started yet.
+    setImgError(false);
     const node = img.current;
-    if (!node) {
-      setImgError(false);
-      return;
+    if (!node) return;
+    // A prerendered image can fail before React hydrates and attaches onError; verify via decode()
+    // so newly mounted client <img> nodes are never unmounted before their network fetch begins.
+    let cancelled = false;
+    if (node.complete && node.naturalWidth === 0 && node.currentSrc) {
+      if (typeof node.decode === 'function') {
+        node.decode().then(
+          () => {
+            if (!cancelled) setImgError(false);
+          },
+          () => {
+            if (!cancelled && node.complete && node.naturalWidth === 0) setImgError(true);
+          }
+        );
+      }
     }
-    setImgError(Boolean(node.complete && node.naturalWidth === 0 && node.currentSrc));
+    return () => {
+      cancelled = true;
+    };
   }, [src]);
 
   return (

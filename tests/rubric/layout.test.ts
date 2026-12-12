@@ -27,7 +27,7 @@ describe('layout: frame and measures', () => {
   });
 
   it('adds t-stage for the spotlight line only, capped, and under the 40% growth rule', () => {
-    expect(TYPE.stage).toEqual({ min: 19, max: 26, leading: '1.25', tracking: '-0.02em' });
+    expect(TYPE.stage).toEqual({ min: 27, max: 36, leading: '1.15', tracking: '-0.015em' });
     expect(TYPE.stage.max / TYPE.stage.min).toBeLessThanOrEqual(1.4);
     expect(RAMP).not.toContain('stage');
     expect(read('src/app/globals.css')).toContain('.t-stage');

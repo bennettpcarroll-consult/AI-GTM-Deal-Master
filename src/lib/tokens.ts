@@ -20,6 +20,7 @@ export const COLOR = {
   tableBevel: '#ddd7ca',
   tableEdge: '#cdc6b8',
   tableHairline: '#e5e2dc',
+  tableInkBorder: '#181715',
   caution: '#b45309',
   crestInk: '#111318',
   crestGold: '#d4a853',
@@ -105,16 +106,19 @@ type Role = { min: number; max: number; leading: string; tracking?: string };
 
 /** Body roles first, then display roles. [min px at 375, max px at 1440]. */
 export const TYPE = {
+  micro: { min: 10, max: 10, leading: '1.2', tracking: '0.12em' },
   label: { min: 12, max: 12, leading: '1.2', tracking: '0.08em' },
   chip: { min: 12, max: 12, leading: '1.2' },
+  thought: { min: 12.5, max: 13, leading: '1.35' },
   small: { min: 13, max: 14, leading: '1.4' },
+  nudge: { min: 14, max: 14, leading: '1.45' },
   body: { min: 15, max: 16, leading: '1.5' },
   item: { min: 16, max: 17, leading: '1.3' },
   lede: { min: 16, max: 18, leading: '1.5' },
   button: { min: 17, max: 17, leading: '1.2' },
   quote: { min: 17, max: 18, leading: '1.35', tracking: '-0.01em' },
-  /** The spotlight pull-quote only. 19 on a phone, 26 at 1440: large enough to be the line, still under the 40% growth rule. */
-  stage: { min: 19, max: 26, leading: '1.25', tracking: '-0.02em' },
+  /** The spotlight pull-quote only. 27 on a phone, 36 at 1440 (34.6px at 1280): editorial serif italic, 1.33 <= 1.4 growth rule. */
+  stage: { min: 27, max: 36, leading: '1.15', tracking: '-0.015em' },
   wordmark: { min: 28, max: 32, leading: '1.08', tracking: '-0.03em' },
   heading: { min: 20, max: 22, leading: '1.2', tracking: '-0.02em' },
   figure: { min: 24, max: 24, leading: '1', tracking: '-0.02em' },
@@ -175,6 +179,8 @@ export const RADIUS = {
   /** Editable fields (text, search). Never a pill: a pill reads as a button or chip (audit 2026-12-05). */
   field: '8px',
   tile: '12px',
+  /** Side-nudge backchannel card radius. */
+  nudge: '14px',
   panel: '16px',
   bubble: '20px',
   card: '28px',
@@ -265,6 +271,8 @@ export const MOTION = {
     morph: 220,
     /** A bubble, a read or an option arriving. */
     rise: 240,
+    /** Side-nudge backchannel card slide-up/fade-in. */
+    nudge: 260,
     /** Posture and the signal pill ticking. */
     pop: 320,
     /** The quote flying to its pill. */
