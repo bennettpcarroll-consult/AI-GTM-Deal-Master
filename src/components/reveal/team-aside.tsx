@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronRight, Lock, Minus, X } from 'lucide-react';
 import type { BackchannelMessage } from '@/lib/anti-quiz';
 import { COLOR } from '@/lib/tokens';
@@ -168,7 +169,7 @@ export function TeamAsideDrawer({
 
   if (!open) return null;
 
-  return (
+  const drawer = (
     <div
       className="fixed inset-0 z-50 flex justify-end bg-ink/30 backdrop-blur-sm"
       role="dialog"
@@ -180,22 +181,29 @@ export function TeamAsideDrawer({
     >
       <div className="flex h-full w-full max-w-column flex-col border-l border-hairline bg-deep shadow-float sm:max-w-sheet">
         <div className="flex items-center justify-between gap-3 border-b border-hairline bg-paper px-4 py-3">
-          <div className="flex items-center gap-2">
-            <Lock className="h-4 w-4 text-slate" strokeWidth={1.75} aria-hidden="true" />
-            <span className="t-small font-medium text-ink">Deal ledger &amp; #call-backchannel</span>
-            <span className="t-chip text-slate">· {onlineCount} online</span>
+          <div className="flex min-w-0 items-center gap-2">
+            <Lock className="h-4 w-4 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
+            <span className="truncate t-small font-medium text-ink">Deal ledger &amp; #call-backchannel</span>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close drawer"
-            className="grid h-8 w-8 place-items-center rounded-full text-slate transition hover:bg-deep hover:text-ink"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap t-chip text-slate">
+              <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
+              {onlineCount} online
+            </span>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close drawer"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-slate transition hover:bg-deep hover:text-ink"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
         <div className="flex-1 overflow-y-auto p-4">{children}</div>
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(drawer, document.body) : drawer;
 }

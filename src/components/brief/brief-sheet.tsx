@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { FileText, MessageSquareWarning, X } from 'lucide-react';
 import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { VendorBadge } from '@/components/ui';
@@ -67,33 +68,15 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
     }
   };
 
-  return (
-    <>
-      <button
-        type="button"
-        data-no-skip
-        onClick={openDrawer}
-        aria-label={unread ? `Brief, ${pings.length} committee alerts` : 'Brief'}
-        aria-expanded={open}
-        aria-keyshortcuts="B"
-        title="Brief & War Room Comms (B)"
-        className="relative ml-2 hidden min-h-tap shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 t-small font-medium text-ink transition duration-quick ease-settle hover:border-rule-strong active:scale-press sm:flex"
+  const drawerContent = open ? (
+    <div className="fixed inset-0 z-50 flex justify-end" data-no-skip>
+      <button type="button" aria-label="Close the brief" className="absolute inset-0 z-40 bg-ink/25 backdrop-blur-sm" onClick={() => setOpen(false)} />
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Brief"
+        className="relative z-50 flex h-full w-full max-w-column flex-col gap-5 overflow-y-auto border-l border-hairline bg-paper p-6 shadow-float"
       >
-        <FileText className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-        <span className="hidden sm:inline">Brief</span>
-        {unread && (
-          <span className="h-2 w-2 rounded-full bg-leak" aria-hidden="true" />
-        )}
-      </button>
-      {open && (
-        <div className="fixed inset-0 z-50 flex justify-end" data-no-skip>
-          <button type="button" aria-label="Close the brief" className="absolute inset-0 bg-ink/20" onClick={() => setOpen(false)} />
-          <aside
-            role="dialog"
-            aria-modal="true"
-            aria-label="Brief"
-            className="relative flex h-full w-full max-w-column animate-rise flex-col gap-5 overflow-y-auto border-l border-hairline bg-paper p-6 shadow-float"
-          >
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 flex-col gap-1">
                 <p className="t-label text-slate">Brief · {brief.account.industry}</p>
@@ -192,9 +175,29 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
                 )}
               </>
             )}
-          </aside>
-        </div>
-      )}
+      </aside>
+    </div>
+  ) : null;
+
+  return (
+    <>
+      <button
+        type="button"
+        data-no-skip
+        onClick={openDrawer}
+        aria-label={unread ? `Brief, ${pings.length} committee alerts` : 'Brief'}
+        aria-expanded={open}
+        aria-keyshortcuts="B"
+        title="Brief & War Room Comms (B)"
+        className="relative ml-2 hidden min-h-tap shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 t-small font-medium text-ink transition duration-quick ease-settle hover:border-rule-strong active:scale-press sm:flex"
+      >
+        <FileText className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+        <span className="hidden sm:inline">Brief</span>
+        {unread && (
+          <span className="h-2 w-2 rounded-full bg-leak" aria-hidden="true" />
+        )}
+      </button>
+      {drawerContent && (typeof document !== 'undefined' ? createPortal(drawerContent, document.body) : drawerContent)}
     </>
   );
 }

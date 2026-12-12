@@ -75,7 +75,10 @@ export function DealTelemetryRibbon({
           >
             <span className="t-label text-slate">Deal ledger</span>
             <span className="t-chip font-medium tabular-nums text-ink">{dealValueLabel}</span>
-            <span className={`rounded-full px-2 py-0.5 t-chip font-medium tabular-nums ${floorTone}`}>
+            <span
+              key={`floor-${acvProtectedPct}`}
+              className={`animate-badge-pulse rounded-full px-2 py-0.5 t-chip font-medium tabular-nums ${floorTone}`}
+            >
               {acvProtectedPct}% floor
             </span>
           </button>

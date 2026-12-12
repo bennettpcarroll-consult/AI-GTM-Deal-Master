@@ -76,7 +76,7 @@ export function TableStrip({
             >
               <RolePortrait
                 assignment={archetypes[seat.key]!}
-                size="lg"
+                size={seats.length >= 5 ? 'md' : 'lg'}
                 posture={portraitPosture}
                 ringClass={ring}
               />
@@ -85,7 +85,6 @@ export function TableStrip({
                   {archetypes[seat.key]!.firstName}
                 </span>
                 <span
-                  title={seat.role && seat.role !== seat.name ? `${seat.name}, ${seat.role}` : seat.name}
                   className="line-clamp-2 t-chip leading-snug text-slate"
                 >
                   {/* The first name sits above, so the line under it is the role alone. */}

@@ -86,7 +86,7 @@ export function BackchannelThread({
           <Lock className="h-3 w-3 text-slate" strokeWidth={1.75} aria-hidden="true" />
           #call-backchannel
         </span>
-        <span className="inline-flex items-center gap-1.5 t-chip text-slate">
+        <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap t-chip text-slate">
           <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
           {onlineCount} online
         </span>
@@ -95,7 +95,7 @@ export function BackchannelThread({
       <div className="flex flex-col gap-3 p-3">
         {/* Prior message (capped at 1 to keep right rail compact) */}
         {prior && (
-          <div className="flex items-start gap-2 opacity-60">
+          <div className="flex items-start gap-2 opacity-75">
             {renderAvatar(prior, false)}
             <div className="min-w-0 flex-1">
               <p className="flex flex-wrap items-center gap-1 t-chip text-slate">
@@ -120,11 +120,11 @@ export function BackchannelThread({
           </div>
         )}
 
-        {/* Brief CSS-only typing indicator -> settles into latest active message */}
+        {/* Brief CSS-only typing indicator -> settles into latest active message (immediately visible at opacity 1, P0-6) */}
         {typingName ? (
           <div
             style={{ background: COLOR.warmPaper }}
-            className="animate-rise flex items-center gap-2 rounded-tile border border-hairline px-3 py-3"
+            className="flex items-center gap-2 rounded-tile border border-hairline px-3 py-3"
             aria-live="polite"
           >
             <span className="live-dot h-2 w-2 rounded-full bg-scale" aria-hidden="true" />
@@ -134,7 +134,7 @@ export function BackchannelThread({
           <div
             key={latest.id}
             style={!isAlert && !isWarning ? { background: COLOR.warmPaper } : undefined}
-            className={`animate-rise flex items-start gap-2 rounded-tile border p-3 ${
+            className={`flex items-start gap-2 rounded-tile border p-3 ${
               isAlert
                 ? 'border-leak/30 bg-leak-soft/50'
                 : isWarning
