@@ -76,12 +76,12 @@ export function TableStrip({
             >
               <RolePortrait
                 assignment={archetypes[seat.key]!}
-                size={seats.length >= 5 ? 'md' : 'lg'}
+                size={preview ? 'xl' : seats.length >= 5 ? 'md' : 'lg'}
                 posture={portraitPosture}
                 ringClass={ring}
               />
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className={`t-small leading-snug ${lit ? 'font-medium text-ink' : 'font-medium text-charcoal'}`}>
+                <span className={preview ? 'font-serif t-heading leading-tight text-ink' : `t-small leading-snug ${lit ? 'font-medium text-ink' : 'font-medium text-charcoal'}`}>
                   {archetypes[seat.key]!.firstName}
                 </span>
                 <span

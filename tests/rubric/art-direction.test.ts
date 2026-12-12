@@ -46,4 +46,15 @@ describe('art direction: ink and lamplight (docs/art-direction.md)', () => {
     expect(room).toContain('debrief-plate');
     expect(css).toMatch(/\.debrief-plate\[data-light='warm'\]/);
   });
+
+  it('carries the same art through the journey (wave C)', () => {
+    const path = read('src/app/path/page.tsx');
+    const brief = read('src/app/brief/page.tsx');
+    const strip = read('src/components/reveal/table-strip.tsx');
+    expect(path).toContain('path-node-lit');
+    expect(path).toContain('path-route');
+    expect(brief).toContain('paper-note');
+    expect(strip).toMatch(/size=\{preview \? 'xl'/);
+    expect(css).toMatch(/\.path-node-lit \{[^}]*colors\.lamp/);
+  });
 });
