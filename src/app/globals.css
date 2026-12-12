@@ -305,6 +305,20 @@
     }
   }
   /* Your move (UX-02): a choice lifts under the pointer, its key inks; the press and the pick come from .choice. */
+  /* The journey in the same art (wave C): the next step on the path sits in the lamp, the route between steps is drawn in ink. */
+  .path-node-lit {
+    background-color: theme('colors.lamp');
+    box-shadow: theme('boxShadow.lit');
+  }
+  .path-route {
+    width: 0;
+    border-left: 1.5px dashed theme('colors.grain');
+  }
+  /* Call notes are papers from each meeting: warm paper, a held-card shadow. */
+  .paper-note {
+    background-color: theme('colors.warmPaper');
+    box-shadow: 0 1px 0 theme('colors.tableHairline'), 0 8px 16px -12px rgb(60 44 16 / 0.28);
+  }
   /* The meeting's title card (art direction wave B): the room's paper under the lamp, before the table appears. */
   .meeting-title-card {
     background-color: theme('colors.canvasPaper');

@@ -33,11 +33,12 @@ people (our best art) as the stars. Enterprise comes from restraint: paper, ink 
 - **A (PR 254, merged): the room.** Lamplit stage, window wall and city line (`RoomBackdrop`), drawn table with edge, grain,
   inlay and a paper and glass at every place, the speaker's side lit, house-lights dim, 64px speaker portrait with a serif
   name, cooled silent faces, faces on the phone strip, cards in hand.
-- **B (this PR): the moments.** Each meeting opens on a title card (`MeetingTitleCard`: the kicker, the meeting in serif,
+- **B (PR 255, merged): the moments.** Each meeting opens on a title card (`MeetingTitleCard`: the kicker, the meeting in serif,
   the account, the faces in the room) under the lamp for `MOTION.beat.titleCard`, never blocking a tap and skipped under
   reduced motion. The debrief's "How you left the room" shows each buyer as a portrait plate in the light they ended in:
   warm if leaning in, even if open, cool if guarded.
-- **C: the journey.** The path as a drawn route between meetings, the brief as a dossier on the same table, the call notes
-  as papers from each meeting. One art language from first screen to last.
+- **C (this PR): the journey.** On the path the next step sits in the lamp (`.path-node-lit`) and the route between steps
+  is drawn as a dashed ink line (`.path-route`). Before each meeting the people you will meet are 64px portraits with serif
+  names (`TableStrip` preview). Call notes on the Brief are papers from each meeting (`.paper-note`).
 
 Gate: `tests/rubric/art-direction.test.ts`.

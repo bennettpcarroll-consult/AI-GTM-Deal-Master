@@ -269,9 +269,9 @@ function CallNotes({ trajectory, faces }: { trajectory: { sessions: Parameters<t
   return (
     <section data-call-notes="" aria-label={words.book} className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-6 shadow-sm">
       <p className="t-label text-slate">{words.book}</p>
-      <ol className="flex flex-col divide-y divide-hairline">
+      <ol className="flex flex-col gap-3">
         {entries.map((entry) => (
-          <li key={entry.key} className="flex flex-col gap-1.5 py-3 first:pt-0 last:pb-0">
+          <li key={entry.key} className="paper-note flex flex-col gap-1.5 rounded-panel border border-tableHairline px-4 py-3">
             <p className="t-chip font-medium text-slate">
               Pillar 0{entry.tier} · Meeting {entry.drillIndex + 1}
             </p>

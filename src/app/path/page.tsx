@@ -180,14 +180,14 @@ export default function PathPage() {
                         key={node.key}
                         className={`relative flex items-center gap-4 ${
                           isCurrent
-                            ? '-mx-2 rounded-panel border border-hairline bg-deep/30 px-3 py-3 transition duration-quick ease-settle hover:border-ink'
+                            ? 'path-node-lit -mx-2 rounded-panel border border-tableHairline px-3 py-3 transition duration-quick ease-settle hover:border-ink'
                             : 'py-1'
                         }`}
                       >
                         {!isLast && !isCurrent && (
                           <span
                             aria-hidden="true"
-                            className="absolute left-5 top-12 -bottom-4 w-px bg-hairline"
+                            className="path-route absolute left-5 top-12 -bottom-4"
                           />
                         )}
                         <PathButton
