@@ -221,3 +221,25 @@ Kept from this read that Antigravity did not raise: one posture vocabulary (T16)
 Benney's calls: agenda minutes readout; voices trial.
 
 IDs: this read's UX-15 to UX-31 stay stable. Antigravity's tickets are cited as AG-UX-nn and AG-L-nn.
+
+## J. Re-score after the build (2026-12-13)
+
+Built in PRs 248 to 252. Captures: project files `ux-teardown-r3/screen-pack/` (`r3_*`, the same drill and viewports as the baseline, built from the branch after PR 252).
+
+| Beat | Alive | Real | Useful | Focal | Cause → effect | What moved it |
+| --- | --- | --- | --- | --- | --- | --- |
+| Brief | 1.5 → 2.0 | 2.5 → 2.5 | 2.5 → 3.0 | 3.5 → 3.5 | n/a | Call notes in Brief › Account. Key seats (B7/B8, AG-UX-26) not built |
+| Your move | 2.0 → 3.0 | 2.5 → 3.5 | 2.0 → 2.5 | 4.0 → 4.0 | n/a | Agenda phase in the bar, evidence slips on the table, silence tell, coach docked off the table |
+| Reply → read | 2.0 → 3.5 | 3.0 → 3.5 | 3.0 → 3.0 | 4.0 → 4.0 | 4.0 → 4.5 | No spoiler flash, your line on the table, thinking dots, voices |
+| State | 2.5 → 3.5 | 2.0 → 3.0 | 3.0 → 3.0 | 3.5 → 4.0 | 4.0 → 4.5 | Listener reactions, Continue waits for the state beat, one posture vocabulary |
+| Last turn | 1.5 → 2.0 | 1.5 → 2.0 | 1.5 → 2.0 | 3.0 → 3.0 | 3.0 → 3.0 | Little: the climax (C10) was not rebuilt |
+| Debrief | 1.5 → 2.5 | 2.0 → 3.0 | 2.5 → 4.0 | 4.0 → 3.5 | 3.5 → 4.0 | Deal-first headline, call timeline, Monday follow-up, next meeting, "up from X%". Focal drops a little: more on the page |
+
+| Measure | Baseline | Target | After |
+| --- | --- | --- | --- |
+| Life events per turn | ~2 | ≥ 6 | ~5: you speak, the buyer thinks, replies (spoken), hears, 1 listener on about half the turns, a slip lands when a signal opens |
+| Dead air ≥ 600 ms | 1–2 per turn | 0 | ~1 per turn on a strong pick: your line holds under 450 ms, then reply to read is quiet unless a voice plays |
+| Realism anchors | 2 | ≥ 5 | 5: ledger, backchannel, agenda phase, evidence on the table, follow-up |
+| Takeaways after a drill | 1 | 3 | 4: moves to sharpen, Monday follow-up, next meeting, call notes |
+
+Still open, carried into Round 3: the climax (C10) and the phone climax (C12); the coach's red slab and stock "Careful—" line on a miss (C9; `anti-quiz.ts` critical messages); brief key seats (B7/B8); proofs in your hand (T15); signal holder at the head of the table (T17); one room surface and shadow budget (G10/G11 remainder); a path-specific deal board (authored lanes per interrupt); the agenda minutes readout and the interrupt window (held by Benney).
