@@ -111,6 +111,7 @@ Other CI steps: Typecheck, `pnpm curriculum:validate`, `STATIC_EXPORT=1 pnpm bui
 | `docs/qa/` | Ledgers of every past review: check before re-proposing a fix |
 | `docs/ux-teardown-r1.md` | The Round 1 UX/UI teardown prompt (drill flow: brief, turn, consequence, debrief) |
 | `docs/ux-teardown-r1-output.md` | Round 1 teardown output: scorecard, beat map, findings, attention system spec, tickets UX-01 to UX-14 |
+| `docs/ux-teardown-r2.md` | The Round 2 teardown prompt (bring the room to life: alive, real, useful) for the second reviewer |
 
 `docs/ux-polish-spec.md` and `ANTIGRAVITY_CAST_INTEGRATION.md` are historical handoffs that have already been applied. Do not execute them.
 
