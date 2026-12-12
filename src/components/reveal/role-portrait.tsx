@@ -12,13 +12,13 @@ export function RolePortrait({
   ringClass = 'ring-1 ring-rule-strong'
 }: {
   assignment: ArchetypeAssignment;
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   posture?: 'open' | 'leaning_in' | 'guarded';
   ringClass?: string;
 }) {
   const sizeClass =
-    size === 'lg' ? 'h-12 w-12' : size === 'md' ? 'h-9 w-9' : size === 'sm' ? 'h-7 w-7' : 'h-6 w-6';
-  const frameClass = size === 'lg' ? 'rounded-t-full rounded-b-tile' : 'rounded-tile';
+    size === 'xl' ? 'h-16 w-16' : size === 'lg' ? 'h-12 w-12' : size === 'md' ? 'h-9 w-9' : size === 'sm' ? 'h-7 w-7' : 'h-6 w-6';
+  const frameClass = size === 'lg' || size === 'xl' ? 'rounded-t-full rounded-b-tile' : 'rounded-tile';
   const postureClass =
     posture === 'leaning_in'
       ? 'portrait-leaning'

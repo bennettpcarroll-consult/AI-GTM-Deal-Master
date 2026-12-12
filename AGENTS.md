@@ -51,6 +51,7 @@ This file is the single source of truth for every coding agent on this repo: Cla
 | `tests/rubric/anti-quiz.test.ts` | Anti-quiz deal room: live ACV floor strip, reversible signal ledger states, `#call-backchannel` multi-turn thread, proof chips, cut-ins, and Hold-the-Line pushbacks |
 | `tests/rubric/arc-quality.test.ts` | Authored arcs: no repeated line, option lengths within 2x, new speakers per pillar, elite path scores 100 |
 | `tests/rubric/attention.test.ts` | Attention system (UX teardown R1): `ATTENTION` / `BEAT_ATTENTION` budget (≤ 1 L3, ≤ 2 L2 per beat), levels built once from tokens, the room plays the reveal's beats, verified-only signal count, no stock coach or thought lines |
+| `tests/rubric/art-direction.test.ts` | Art direction "Ink and lamplight": one key light from `COLOR.lamp`, a static drawn backdrop and table with props, scene dims detail not the wood, faces first (xl speaker portrait, portraits on phone) |
 | `tests/rubric/audit.test.ts` | CRO audit: realistic distractors, no cross-vertical facts, Pillar 03 new situations, reps never replay a room line |
 | `tests/rubric/awards.test.ts` | Trophy cabinet: one editorial ink-and-wash award set, gated on real wins |
 | `tests/rubric/blueprint.test.ts` | Outside UX blueprint fixes (neutral room, one top bar, step bar matches count, Rivals route) |
@@ -116,6 +117,7 @@ Other CI steps: Typecheck, `pnpm curriculum:validate`, `STATIC_EXPORT=1 pnpm bui
 | `docs/ux-teardown-r2-antigravity.md` | Round 2 second opinion from Antigravity, kept verbatim (its IDs are cited as AG-) |
 | `docs/ux-teardown-r3.md` | The Round 3 teardown prompt (run the deal, not the drill: coherent, continuous, premium, broad) for the second reviewer |
 | `docs/ux/flywheel.md` | The UX round loop: capture, prompt, sealed read, second opinion, synthesis, waves, re-score; `docs/ux/tools/capture.cjs` |
+| `docs/art-direction.md` | Art direction "Ink and lamplight": the room as a lit set drawn in ink, studio craft kept enterprise, rules and waves A-C |
 
 `docs/ux-polish-spec.md` and `ANTIGRAVITY_CAST_INTEGRATION.md` are historical handoffs that have already been applied. Do not execute them.
 
