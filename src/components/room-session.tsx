@@ -21,8 +21,11 @@ import { ProofPinDropBeat, RampSliderBeat, RedlineClauseBeat, StanceTargetBeat }
 import { HoldTheLineInline } from './reveal/hold-the-line';
 import { ProofChipBar } from './reveal/proof-chip-bar';
 import { DealPodCard } from './reveal/deal-pod-card';
+import { DealTelemetryRibbon } from './reveal/deal-telemetry-ribbon';
 import { PreCallPlaySelector } from './reveal/pre-call-play-selector';
 import { StrategyBreakout } from './reveal/strategy-breakout';
+import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
+import { WideTableStage } from './reveal/wide-table-stage';
 import { AudioDirector } from '@/lib/audio-director';
 import {
   allocateAccountPod,
@@ -236,6 +239,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [concessionPct, setConcessionPct] = useState(0);
   const [pushbackChoice, setPushbackChoice] = useState<'held' | 'conceded' | null>(null);
   const [pushbackUsed, setPushbackUsed] = useState(false);
+  const [asideMode, setAsideMode] = useState<TeamAsideMode>('ping');
+  useEffect(() => {
+    setAsideMode((current) => (current === 'drawer' ? 'drawer' : 'ping'));
+  }, [room.picks.length]);
   const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; room: RoomState; before: Forecast; after: Forecast; firstPass: boolean } | null>(null);
   const { state: appState } = useAppState();
   const soundOn = appState?.sound !== false;
@@ -817,6 +824,78 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       : null;
   const goal = beat ? coachingGoal(beat, signalLabel, skillLabel, hints) : null;
   const revealState = reaction ? (done ? 'ready' : 'sheet') : 'ready';
+  const liveFloorPct = deriveLiveFloorPct(
+    debts,
+    view.picks,
+    difficulty,
+    concessionPct + proofPenaltyPct
+  );
+  const signalStatuses = deriveSignalLedgerStatuses(roomSignals, view.sim.bindings, view.picks, debts);
+  const allMessages = deriveBackchannelThread({
+    picks: view.picks,
+    beat,
+    debts,
+    signalStatuses,
+    signalLabel,
+    skillLabel,
+    tier,
+    cutIn: reaction ? null : activeCutIn,
+    proofStatus: reaction ? null : proofStatus,
+    pushbackOutcome: pushbackChoice,
+    pod,
+    selectedPlay,
+    delegatedOption: activeDelegatedOption
+  });
+  const visibleMessages = hints ? allMessages : allMessages.filter((m) => m.severity !== 'coach');
+  const lastLearnerTurn = [...priorTurns].reverse().find((turn) => turn.speaker === 'learner');
+  const tableTurn = reaction ? (reaction.replyTurns.at(-1) ?? promptTurn) : promptTurn;
+  const tableSpeaker = tableTurn?.speaker === 'buyer' ? splitSpeaker(tableTurn.speakerRole) : null;
+  const tablePerspective = reaction
+    ? reaction.outcome.heard
+      ? `${reaction.outcome.heard.by}: “${reaction.outcome.heard.thought}”`
+      : reaction.outcome.verdict
+    : activeCutIn
+      ? activeCutIn.backchannelAlert
+      : beat?.signal
+        ? `${signalLabel(beat.signal)} is live on the table — earn verbatim buyer proof.`
+        : null;
+  const tablePerspectiveTone: 'neutral' | 'profit' | 'leak' = reaction
+    ? reaction.outcome.kind === 'elite'
+      ? 'profit'
+      : 'leak'
+    : activeCutIn
+      ? 'leak'
+      : 'neutral';
+
+  const cutInBadge = activeCutIn && !reaction ? (
+    <span className="inline-flex animate-rise items-center gap-1.5 rounded-full border border-hairline bg-deep/60 py-0.5 pl-1 pr-3 t-chip font-medium text-ink">
+      <RolePortrait
+        assignment={cutInCast ?? assignmentForRole(activeCutIn.role)}
+        size="sm"
+      />
+      <span className="live-dot h-1.5 w-1.5 rounded-full bg-leak" aria-hidden="true" />
+      + {cutInCast?.firstName ? `${cutInCast.firstName} · ` : ''}{activeCutIn.displayRole} joined
+    </span>
+  ) : null;
+
+  const goalBadge = goal && beat && !reaction ? (
+    <span
+      id="move-goal"
+      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-medium"
+      style={{ background: tint, color }}
+    >
+      {beat.kind === 'objection' ? (
+        <MessageSquareWarning className="h-3.5 w-3.5" aria-hidden="true" />
+      ) : beat.kind === 'interrupt' ? (
+        <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+      ) : beat.signal ? (
+        <SignalIcon signal={beat.signal} className="h-3.5 w-3.5" />
+      ) : (
+        <Target className="h-3.5 w-3.5" aria-hidden="true" />
+      )}
+      {goal}
+    </span>
+  ) : null;
 
   return (
     <div data-reveal={revealState} data-input={reaction ? 'locked' : 'live'}>
@@ -824,8 +903,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       <FocusScreen
         layout="stage"
         top={
-          // Pinned and edge-aligned with the two-column workspace below. Desktop stays a single 56px utility bar;
-          // mobile/tablet includes the compact horizontal Presences strip underneath.
+          // Spatial Spec v4: 56px top app chrome + 44px horizontal Deal Telemetry Ribbon (desktop)
+          // replacing the permanent right sidebar so Wide Table POV owns 100% of the stage width.
           <div data-room-header className="sticky top-0 z-30 -mx-5 -mt-4 border-b border-hairline bg-paper px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:bg-deep lg:px-0">
             <div className="flow-bar">
               <div className="flow-bar-left">
@@ -866,6 +945,20 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 </div>
               </div>
             </div>
+            <DealTelemetryRibbon
+              dealValueLabel={dealValueLabel}
+              acvProtectedPct={liveFloorPct}
+              signals={roomSignals}
+              bindings={view.sim.bindings}
+              signalStatuses={signalStatuses}
+              signalLabel={signalLabel}
+              debts={debts}
+              difficulty={difficulty}
+              carryQuote={carry?.quote ?? null}
+              unreadCount={visibleMessages.length}
+              onOpenLedger={() => setAsideMode('drawer')}
+              onOpenBackchannel={() => setAsideMode('drawer')}
+            />
             <Presences
               seats={table}
               active={activeSpeaker}
@@ -875,182 +968,162 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             />
           </div>
         }
-        footer={footer ? <div className="room-grid"><div className="min-w-0">{footer}</div></div> : undefined}
+        footer={footer ? <div className="min-w-0">{footer}</div> : undefined}
       >
-        <div className="room-grid flex-1 py-5 lg:py-6">
-          <div className="flex min-w-0 flex-col gap-4 self-start">
-            {!isBoss && <QuoteDock turns={view.sim.turns} />}
-            <TableStrip
-              seats={table}
-              active={activeSpeaker}
-              state={view}
-              spoken={spoken}
-              pulsedSpeaker={reaction?.postureUp ?? null}
-              accountSeed={accountSeed}
-            />
+        <div className="flex flex-1 flex-col gap-4 py-4 lg:py-5">
+          {!isBoss && <QuoteDock turns={view.sim.turns} />}
 
-            {carry?.quote && (
-              <div className="lg:hidden">
-                <LastMeeting quote={carry.quote} />
-              </div>
+          {carry?.quote && (
+            <div className="lg:hidden">
+              <LastMeeting quote={carry.quote} />
+            </div>
+          )}
+
+          <PriorWhisper turns={priorTurns} reads={reveal.reads} signalShort={signalShort} />
+
+          {/* Tier 1 Primary Focus: Full-width Wide Table POV Stage with 4 perimeter seats & Diegetic Team Aside */}
+          <WideTableStage
+            seats={table}
+            activeSpeaker={activeSpeaker}
+            state={view}
+            accountSeed={accountSeed}
+            priorEcho={lastLearnerTurn?.content ?? null}
+            activeSpeakerName={handoffCue ?? tableSpeaker?.name ?? null}
+            cutInBadge={cutInBadge}
+            goalBadge={goalBadge}
+            perspectiveNote={tablePerspective}
+            perspectiveTone={tablePerspectiveTone}
+            asideOverlay={
+              visibleMessages.length > 0 ? (
+                <TeamAside
+                  mode={asideMode}
+                  onModeChange={setAsideMode}
+                  messages={visibleMessages}
+                />
+              ) : undefined
+            }
+          >
+            {tableTurn && (
+              <section aria-label="Active statement" className="mx-auto max-w-stage">
+                <div className="[&_blockquote]:italic [&_figcaption]:text-center">
+                  <StageLine
+                    turn={tableTurn}
+                    reduced={reduced}
+                    anchor="reply"
+                    keep="reply"
+                  />
+                </div>
+              </section>
             )}
+          </WideTableStage>
 
-            <PriorWhisper turns={priorTurns} reads={reveal.reads} signalShort={signalShort} />
-
-            {reaction ? (
-              <ReactionCard
-                reaction={reaction}
-                done={done}
-                walkedOut={room.walkedOut}
-                reduced={reduced}
-                signalLabel={signalLabel}
-                accent={{ ink: color, tint }}
-                pushbackChoice={pushbackChoice}
-                onResolvePushback={resolvePushback}
-                onContinue={continueReaction}
-                onFinish={finish}
-              />
-            ) : (
-              <>
-                {promptTurn && (
-                  <section
-                    aria-label="Active statement"
-                    className="rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6"
-                  >
-                    {(handoffCue || goal || activeCutIn) && (
-                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-2">
-                          {handoffCue && (
-                            <p className="t-small font-medium text-slate">{handoffCue}</p>
-                          )}
-                          {activeCutIn && (
-                            <span className="inline-flex animate-rise items-center gap-1.5 rounded-full border border-hairline bg-deep/60 py-0.5 pl-1 pr-3 t-chip font-medium text-ink">
-                              <RolePortrait
-                                assignment={cutInCast ?? assignmentForRole(activeCutIn.role)}
-                                size="sm"
-                              />
-                              <span className="live-dot h-1.5 w-1.5 rounded-full bg-leak" aria-hidden="true" />
-                              + {cutInCast?.firstName ? `${cutInCast.firstName} · ` : ''}{activeCutIn.displayRole} joined
-                            </span>
-                          )}
-                        </div>
-                        {goal && beat && (
-                          <span
-                            id="move-goal"
-                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-medium"
-                            style={{ background: tint, color }}
-                          >
-                            {beat.kind === 'objection' ? (
-                              <MessageSquareWarning className="h-3.5 w-3.5" aria-hidden="true" />
-                            ) : beat.kind === 'interrupt' ? (
-                              <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-                            ) : beat.signal ? (
-                              <SignalIcon signal={beat.signal} className="h-3.5 w-3.5" />
-                            ) : (
-                              <Target className="h-3.5 w-3.5" aria-hidden="true" />
-                            )}
-                            {goal}
-                          </span>
-                        )}
-                      </div>
-                    )}
-                    <StageLine
-                      turn={promptTurn}
-                      reduced={reduced}
-                      anchor="reply"
-                      keep="reply"
-                    />
-                  </section>
-                )}
-
-                {beat?.catchLine && catching && (
-                  <div
-                    key={`catch-${beat.id}`}
-                    className={`flex flex-col gap-3 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6 ${reduced ? '' : 'animate-rise'}`}
-                    role="group"
-                    aria-label="Catch the line"
-                  >
-                    <div className="mb-1 flex flex-col gap-0.5">
-                      <p className="flex items-center gap-2 t-body font-medium" style={{ color }}>
-                        <span className="grid h-6 w-6 place-items-center rounded-sm" style={{ background: tint, color }} aria-hidden="true">
-                          <Zap className="h-3.5 w-3.5" />
-                        </span>
-                        Catch the line
-                      </p>
-                      <p className="t-small">Tap the sentence that puts the deal at risk.</p>
-                    </div>
+          {/* Tier 2 Decision & Reaction Dock: Full-width below the Wide Table POV */}
+          {reaction ? (
+            <ReactionCard
+              reaction={reaction}
+              done={done}
+              walkedOut={room.walkedOut}
+              reduced={reduced}
+              signalLabel={signalLabel}
+              accent={{ ink: color, tint }}
+              pushbackChoice={pushbackChoice}
+              onResolvePushback={resolvePushback}
+              onContinue={continueReaction}
+              onFinish={finish}
+            />
+          ) : (
+            <>
+              {beat?.catchLine && catching && (
+                <div
+                  key={`catch-${beat.id}`}
+                  className={`flex flex-col gap-3 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6 ${reduced ? '' : 'animate-rise'}`}
+                  role="group"
+                  aria-label="Catch the line"
+                >
+                  <div className="mb-1 flex flex-col gap-0.5">
+                    <p className="flex items-center gap-2 t-body font-medium" style={{ color }}>
+                      <span className="grid h-6 w-6 place-items-center rounded-sm" style={{ background: tint, color }} aria-hidden="true">
+                        <Zap className="h-3.5 w-3.5" />
+                      </span>
+                      Catch the line
+                    </p>
+                    <p className="t-small">Tap the sentence that puts the deal at risk.</p>
+                  </div>
+                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
                     {beat.catchLine.sentences.map((sentence, index) => (
-                      <button key={sentence} type="button" className="choice" onClick={(event) => commit(index, event.currentTarget)}>
+                      <button key={sentence} type="button" className="choice h-full items-start" onClick={(event) => commit(index, event.currentTarget)}>
                         <span className="t-body italic">“{sentence}”</span>
                       </button>
                     ))}
                   </div>
-                )}
+                </div>
+              )}
 
-                {reveal.showCatch && reveal.catchNote && (
-                  <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />
-                )}
+              {reveal.showCatch && reveal.catchNote && (
+                <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />
+              )}
 
-                {beat && !catching && activeProofChips && (
-                  <ProofChipBar
-                    chips={activeProofChips}
-                    pinnedIds={pinnedChips}
-                    onToggle={toggleProofChip}
-                  />
-                )}
+              {beat && !catching && activeProofChips && (
+                <ProofChipBar
+                  chips={activeProofChips}
+                  pinnedIds={pinnedChips}
+                  onToggle={toggleProofChip}
+                />
+              )}
 
-                {beat && !catching && beat.skillId === 'C4' ? (
-                  <RampSliderBeat beat={beat} onCommit={(index) => commit(index)} />
-                ) : beat && !catching && (beat.skillId === 'C3' || beat.skillId === 'C5') ? (
-                  <ProofPinDropBeat beat={beat} onCommit={(index) => commit(index)} />
-                ) : beat && !catching && beat.skillId === 'E3' && table.length > 0 ? (
-                  <StanceTargetBeat beat={beat} seats={table} onCommit={(index) => commit(index)} />
-                ) : beat && !catching && tier === 4 && beat.signal === 'paper_process' ? (
-                  <RedlineClauseBeat beat={beat} onCommit={(index) => commit(index)} />
-                ) : beat && !catching && (
-                  <div
-                    ref={movesRef}
-                    key={`${beat.id}-${room.attempts}`}
-                    data-anchor="options"
-                    className={`flex w-full flex-col gap-3 ${reduced ? '' : 'animate-rise'}`}
-                    role="group"
-                    aria-label="Your move"
-                    aria-describedby={goal ? 'move-goal' : undefined}
-                  >
-                    <div className="flex items-center justify-between gap-2 px-1">
-                      <p className="t-label">Your move</p>
-                      <span className="t-chip hidden text-slate lg:inline">Keys 1–{beat.moves.length}</span>
-                    </div>
-                    {beat.kind === 'interrupt' && (
-                      <DealTableBoard
-                        preview={
-                          hoveredMoveIndex !== null && beat.moves[hoveredMoveIndex]
-                            ? (beat.moves[hoveredMoveIndex]!.kind === 'elite'
+              {beat && !catching && beat.skillId === 'C4' ? (
+                <RampSliderBeat beat={beat} onCommit={(index) => commit(index)} />
+              ) : beat && !catching && (beat.skillId === 'C3' || beat.skillId === 'C5') ? (
+                <ProofPinDropBeat beat={beat} onCommit={(index) => commit(index)} />
+              ) : beat && !catching && beat.skillId === 'E3' && table.length > 0 ? (
+                <StanceTargetBeat beat={beat} seats={table} onCommit={(index) => commit(index)} />
+              ) : beat && !catching && tier === 4 && beat.signal === 'paper_process' ? (
+                <RedlineClauseBeat beat={beat} onCommit={(index) => commit(index)} />
+              ) : beat && !catching && (
+                <div
+                  ref={movesRef}
+                  key={`${beat.id}-${room.attempts}`}
+                  data-anchor="options"
+                  className={`flex w-full flex-col gap-3 rounded-card border border-hairline bg-paper p-4 shadow-sm ${reduced ? '' : 'animate-rise'}`}
+                  role="group"
+                  aria-label="Your move"
+                  aria-describedby={goal ? 'move-goal' : undefined}
+                >
+                  <div className="flex items-center justify-between gap-2 px-1">
+                    <p className="t-label">Your move</p>
+                    <span className="t-chip hidden text-slate lg:inline">Keys 1–{beat.moves.length}</span>
+                  </div>
+                  {beat.kind === 'interrupt' && (
+                    <DealTableBoard
+                      preview={
+                        hoveredMoveIndex !== null && beat.moves[hoveredMoveIndex]
+                          ? (beat.moves[hoveredMoveIndex]!.kind === 'elite'
+                              ? {
+                                  'data-plane': { owner: 'Customer VPC', status: 'aligned' },
+                                  patching: { owner: 'Joint Runbook', status: 'aligned' },
+                                  'p1-ops': { owner: '15-min P1 Escalation', status: 'aligned' }
+                                }
+                              : beat.moves[hoveredMoveIndex]!.kind === 'weak'
                                 ? {
-                                    'data-plane': { owner: 'Customer VPC', status: 'aligned' },
-                                    patching: { owner: 'Joint Runbook', status: 'aligned' },
-                                    'p1-ops': { owner: '15-min P1 Escalation', status: 'aligned' }
+                                    'data-plane': { owner: 'Customer VPC', status: 'risk' },
+                                    patching: { owner: 'Customer Ops', status: 'risk' },
+                                    'p1-ops': { owner: 'Best-effort', status: 'risk' }
                                   }
-                                : beat.moves[hoveredMoveIndex]!.kind === 'weak'
-                                  ? {
-                                      'data-plane': { owner: 'Customer VPC', status: 'risk' },
-                                      patching: { owner: 'Customer Ops', status: 'risk' },
-                                      'p1-ops': { owner: 'Best-effort', status: 'risk' }
-                                    }
-                                  : {
-                                      'data-plane': { owner: 'Vendor Cloud', status: 'blocked' },
-                                      patching: { owner: 'Unassigned', status: 'blocked' },
-                                      'p1-ops': { owner: 'No SLA', status: 'blocked' }
-                                    }) as Record<string, BoardLaneDelta>
-                            : null
-                        }
-                      />
-                    )}
+                                : {
+                                    'data-plane': { owner: 'Vendor Cloud', status: 'blocked' },
+                                    patching: { owner: 'Unassigned', status: 'blocked' },
+                                    'p1-ops': { owner: 'No SLA', status: 'blocked' }
+                                  }) as Record<string, BoardLaneDelta>
+                          : null
+                      }
+                    />
+                  )}
+                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
                     {beat.moves.map((move, index) => (
                       <button
                         key={move.text}
                         type="button"
-                        className="choice"
+                        className="choice h-full flex-col items-start justify-start gap-2"
                         style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
                         onMouseEnter={() => setHoveredMoveIndex(index)}
                         onMouseLeave={() => setHoveredMoveIndex(null)}
@@ -1064,69 +1137,47 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                         <span className="keycap" aria-hidden="true">
                           {index + 1}
                         </span>
-                        <span className="t-body">{move.text}</span>
+                        <span className="t-body leading-snug">{move.text}</span>
                       </button>
                     ))}
                   </div>
-                )}
+                </div>
+              )}
 
-                {done && !beat && (
-                  <div className="sm:flex sm:justify-end">
-                    <button type="button" onClick={finish} className="btn-lit sm:w-auto sm:px-10" autoFocus>
-                      {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
-                    </button>
-                  </div>
-                )}
-              </>
-            )}
-          </div>
+              {done && !beat && (
+                <div className="sm:flex sm:justify-end">
+                  <button type="button" onClick={finish} className="btn-lit sm:w-auto sm:px-10" autoFocus>
+                    {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
+                  </button>
+                </div>
+              )}
+            </>
+          )}
 
-          <div className="hidden lg:block">
-            {(() => {
-              const liveFloorPct = deriveLiveFloorPct(
-                debts,
-                view.picks,
-                difficulty,
-                concessionPct + proofPenaltyPct
-              );
-              const signalStatuses = deriveSignalLedgerStatuses(roomSignals, view.sim.bindings, view.picks, debts);
-              const allMessages = deriveBackchannelThread({
-                picks: view.picks,
-                beat,
-                debts,
-                signalStatuses,
-                signalLabel,
-                skillLabel,
-                tier,
-                cutIn: reaction ? null : activeCutIn,
-                proofStatus: reaction ? null : proofStatus,
-                pushbackOutcome: pushbackChoice,
-                pod,
-                selectedPlay,
-                delegatedOption: activeDelegatedOption
-              });
-              const visibleMessages = hints ? allMessages : allMessages.filter((m) => m.severity !== 'coach');
-              return (
-                <DealSheet
-                  signals={roomSignals}
-                  bindings={view.sim.bindings}
-                  turns={view.sim.turns}
-                  signalLabel={signalLabel}
-                  stage={stage}
-                  carryQuote={carry?.quote ?? null}
-                  pulsingSignal={reaction?.upgraded?.signal ?? null}
-                  accent={{ ink: color, tint }}
-                  debts={debts}
-                  acvProtectedPct={liveFloorPct}
-                  dealValueLabel={dealValueLabel}
-                  signalStatuses={signalStatuses}
-                  backchannel={visibleMessages}
-                  onlineCount={pod.activeCount + 1}
-                  difficulty={difficulty}
-                />
-              );
-            })()}
-          </div>
+          {/* State C: On-Demand Slide-Over Deal Ledger & #call-backchannel Drawer */}
+          <TeamAsideDrawer
+            open={asideMode === 'drawer'}
+            onClose={() => setAsideMode('pill')}
+            onlineCount={pod.activeCount + 1}
+          >
+            <DealSheet
+              signals={roomSignals}
+              bindings={view.sim.bindings}
+              turns={view.sim.turns}
+              signalLabel={signalLabel}
+              stage={stage}
+              carryQuote={carry?.quote ?? null}
+              pulsingSignal={reaction?.upgraded?.signal ?? null}
+              accent={{ ink: color, tint }}
+              debts={debts}
+              acvProtectedPct={liveFloorPct}
+              dealValueLabel={dealValueLabel}
+              signalStatuses={signalStatuses}
+              backchannel={visibleMessages}
+              onlineCount={pod.activeCount + 1}
+              difficulty={difficulty}
+            />
+          </TeamAsideDrawer>
         </div>
       </FocusScreen>
     </div>

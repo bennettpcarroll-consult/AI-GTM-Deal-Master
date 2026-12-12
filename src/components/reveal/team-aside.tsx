@@ -1,0 +1,184 @@
+'use client';
+
+import { useEffect } from 'react';
+import { ChevronRight, Lock, Minus, X } from 'lucide-react';
+import type { BackchannelMessage } from '@/lib/anti-quiz';
+import { COLOR } from '@/lib/tokens';
+import { RolePortrait } from './role-portrait';
+
+export type TeamAsideMode = 'ping' | 'pill' | 'drawer';
+
+/**
+ * Spatial Spec v4 — 3-State Diegetic Team Aside (`#call-backchannel`).
+ * - State A (`ping`): High-salience whisper card anchored at the bottom-right edge of the table stage.
+ * - State B (`pill`): Quiet collapsed pill with live dot and unread badge (zero overlap with dialogue).
+ */
+export function TeamAside({
+  mode,
+  onModeChange,
+  messages
+}: {
+  mode: TeamAsideMode;
+  onModeChange: (next: TeamAsideMode) => void;
+  messages: BackchannelMessage[];
+}) {
+  const latest = messages.at(-1);
+  if (!latest || mode === 'drawer') return null;
+
+  const isAlert = latest.severity === 'critical';
+
+  if (mode === 'pill') {
+    return (
+      <button
+        type="button"
+        onClick={() => onModeChange('ping')}
+        aria-label="Expand team whisper"
+        className="inline-flex items-center gap-2 rounded-full border border-hairline bg-paper px-3 py-2 t-chip font-medium text-ink shadow-sm transition hover:border-rule-strong"
+      >
+        <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
+        <span>
+          Team whisper · {latest.senderName}
+          {latest.senderTag ? ` (${latest.senderTag})` : ''}
+        </span>
+        <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 t-chip tabular-nums text-paper">
+          {messages.length}
+        </span>
+      </button>
+    );
+  }
+
+  return (
+    <aside
+      key={latest.id}
+      aria-label="Team aside whisper"
+      style={!isAlert ? { background: COLOR.paper } : undefined}
+      className={`team-aside-card animate-whisper-in rounded-card border p-3 shadow-float ${
+        isAlert ? 'border-leak bg-leak-soft/95' : 'border-ink/85 bg-paper/95'
+      }`}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+            <span
+              className={`animate-ping-soft absolute inline-flex h-full w-full rounded-full ${
+                isAlert ? 'bg-leak' : 'bg-profit'
+              }`}
+            />
+            <span
+              className={`relative inline-flex h-2 w-2 rounded-full ${
+                isAlert ? 'bg-leak' : 'bg-profit'
+              }`}
+            />
+          </span>
+          <span className="truncate t-chip font-medium text-ink">
+            Team aside · {latest.senderName}
+          </span>
+          {latest.senderTag && (
+            <span className="shrink-0 rounded-xs bg-scale-soft px-1.5 py-0.5 t-chip font-medium text-scale-ink">
+              {latest.senderTag}
+            </span>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => onModeChange('pill')}
+          aria-label="Collapse team whisper"
+          className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-slate transition hover:bg-deep hover:text-ink"
+        >
+          <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div className="mt-2 flex items-start gap-2">
+        {latest.senderAssignment && (
+          <div className="rounded-tile bg-scale-soft/50 p-0.5">
+            <RolePortrait
+              assignment={latest.senderAssignment}
+              size="sm"
+              ringClass="ring-1 ring-scale/40"
+            />
+          </div>
+        )}
+        <p className="min-w-0 flex-1 t-small font-medium leading-snug text-ink">
+          {latest.body}
+        </p>
+      </div>
+
+      <div className="mt-3 flex items-center justify-between gap-2 border-t border-hairline pt-2">
+        <span className="inline-flex items-center gap-1 t-chip text-slate">
+          <Lock className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+          #call-backchannel · {latest.timestampLabel}
+        </span>
+        <button
+          type="button"
+          onClick={() => onModeChange('drawer')}
+          className="inline-flex items-center gap-0.5 t-chip font-medium text-ink transition hover:opacity-75"
+        >
+          View thread ({messages.length})
+          <ChevronRight className="h-3 w-3" aria-hidden="true" />
+        </button>
+      </div>
+    </aside>
+  );
+}
+
+/**
+ * State C (`drawer`): Full on-demand slide-over drawer (Esc / backdrop closes) showing the
+ * live Deal Ledger, verified buyer quotes, active Deal Debt, and chronological `#call-backchannel` thread.
+ */
+export function TeamAsideDrawer({
+  open,
+  onClose,
+  onlineCount,
+  children
+}: {
+  open: boolean;
+  onClose: () => void;
+  onlineCount: number;
+  children: React.ReactNode;
+}) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-ink/30 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Deal ledger and backchannel drawer"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="flex h-full w-full max-w-column flex-col border-l border-hairline bg-deep shadow-float sm:max-w-sheet">
+        <div className="flex items-center justify-between gap-3 border-b border-hairline bg-paper px-4 py-3">
+          <div className="flex items-center gap-2">
+            <Lock className="h-4 w-4 text-slate" strokeWidth={1.75} aria-hidden="true" />
+            <span className="t-small font-medium text-ink">Deal ledger &amp; #call-backchannel</span>
+            <span className="t-chip text-slate">· {onlineCount} online</span>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close drawer"
+            className="grid h-8 w-8 place-items-center rounded-full text-slate transition hover:bg-deep hover:text-ink"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="flex-1 overflow-y-auto p-4">{children}</div>
+      </div>
+    </div>
+  );
+}
