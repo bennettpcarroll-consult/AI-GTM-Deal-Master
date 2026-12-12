@@ -3,7 +3,9 @@
 import { useState, type ReactNode } from 'react';
 import { assignRoomArchetypes, assignmentForRole, seatMatchesSpeaker, type CastSeat } from '@/lib/role-archetypes';
 import { postureFor, type Posture, type RoomState } from '@/lib/deal-room';
-import { COLOR } from '@/lib/tokens';
+import { COLOR, MOTION } from '@/lib/tokens';
+import { loadCurriculum } from '@/lib/curriculum/load';
+import type { ListenerCue } from '@/lib/listeners';
 import { RolePortrait } from './role-portrait';
 
 type SeatSlot = 'left-flank' | 'far-left' | 'far-center' | 'far-right' | 'right-flank';
@@ -27,30 +29,20 @@ const RIM_ANCHORS: Record<SeatSlot, { cx: number; cy: number; gx: string; gy: st
   'right-flank': { cx: 945.5, cy: 150, gx: '92%', gy: '50%' }
 };
 
+/** One posture vocabulary everywhere (R2, T16): the seat, the strip and the debrief all read `room.json` words. */
 function postureMeta(posture: Posture): {
-  label: 'Engaged' | 'Neutral' | 'Skeptical';
+  label: string;
   dotClass: string;
   portrait: 'open' | 'leaning_in' | 'guarded';
 } {
+  const label = loadCurriculum().room.posture[posture];
   if (posture === 'guarded' || posture === 'checking_out' || posture === 'gone') {
-    return {
-      label: 'Skeptical',
-      dotClass: 'bg-leak',
-      portrait: 'guarded'
-    };
+    return { label, dotClass: 'bg-leak', portrait: 'guarded' };
   }
   if (posture === 'leaning_in') {
-    return {
-      label: 'Engaged',
-      dotClass: 'bg-profit',
-      portrait: 'leaning_in'
-    };
+    return { label, dotClass: 'bg-profit', portrait: 'leaning_in' };
   }
-  return {
-    label: 'Neutral',
-    dotClass: 'bg-slate',
-    portrait: 'open'
-  };
+  return { label, dotClass: 'bg-slate', portrait: 'open' };
 }
 
 /**
@@ -109,6 +101,8 @@ export function WideTableStage({
   activeSpeakerEyebrow,
   cutInBadge,
   heard,
+  listening = [],
+  thinkingSpeaker = null,
   carriedIn,
   youLit = false,
   children,
@@ -129,6 +123,10 @@ export function WideTableStage({
   cutInBadge?: ReactNode;
   /** What the buyer really heard, on the `read` beat: the authored line, by first name. Null leaves the layer empty. */
   heard?: { by: string; thought: string } | null;
+  /** Silent seats that react to the move, once it settles (R2, T9): a quiet line on the seat, no badge. */
+  listening?: ListenerCue[];
+  /** The person you addressed, thinking while your line sits on the table (R2, AG-UX-15). */
+  thinkingSpeaker?: string | null;
   /** The quote this person gave last meeting (UX-11): shown on their seat, not in a tooltip on the HUD. */
   carriedIn?: { content: string; speakerRole: string } | null;
   youLit?: boolean;
@@ -196,6 +194,8 @@ export function WideTableStage({
     const displayRole = seat.role || seat.name;
     const carried = carriedIn && seatMatchesSpeaker(seat, carriedIn.speakerRole) ? carriedIn : null;
     const seatRole = carried ? 'Carried in' : shortRole(displayRole);
+    const cue = listening.find((item) => item.key === seat.key) ?? null;
+    const thinking = Boolean(thinkingSpeaker && seatMatchesSpeaker(seat, thinkingSpeaker));
 
     const vectorClass =
       slot === 'left-flank'
@@ -271,10 +271,14 @@ export function WideTableStage({
                 {displayRole}
                 {carried && <span className="text-charcoal"> · carried in</span>}
               </p>
-              <span className="mt-1 inline-flex items-center gap-1 t-chip font-medium text-charcoal">
-                <span className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`} aria-hidden="true" />
-                {meta.label}
-              </span>
+              {thinking ? (
+                <ThinkingDots />
+              ) : (
+                <span className="mt-1 inline-flex items-center gap-1 t-chip font-medium text-charcoal">
+                  <span className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`} aria-hidden="true" />
+                  {meta.label}
+                </span>
+              )}
             </div>
           </button>
         ) : (
@@ -299,7 +303,15 @@ export function WideTableStage({
                   aria-hidden="true"
                 />
               </div>
-              <p className="truncate t-chip font-normal leading-tight text-slate">{seatRole}</p>
+              {thinking ? (
+                <ThinkingDots />
+              ) : cue ? (
+                <p key={cue.cue} data-listener-cue={cue.tone} className="animate-rise truncate t-chip italic leading-tight text-charcoal">
+                  {cue.cue}
+                </p>
+              ) : (
+                <p className="truncate t-chip font-normal leading-tight text-slate">{seatRole}</p>
+              )}
             </div>
           </button>
         )}
@@ -485,5 +497,21 @@ export function WideTableStage({
         </div>
       )}
     </section>
+  );
+}
+
+/** Three dots that breathe on the seat of the person thinking (R2, AG-UX-15). Static under reduced motion. */
+function ThinkingDots() {
+  return (
+    <span data-thinking="" role="status" aria-label="Thinking" className="mt-1 inline-flex h-4 items-center gap-1">
+      {[0, 1, 2].map((dot) => (
+        <span
+          key={dot}
+          aria-hidden="true"
+          className="live-dot h-1.5 w-1.5 rounded-full bg-slate"
+          style={{ animationDelay: `${dot * MOTION.beat.stagger * 3}ms` }}
+        />
+      ))}
+    </span>
   );
 }
