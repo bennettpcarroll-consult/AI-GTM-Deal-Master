@@ -1,0 +1,52 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { REVEAL_BEATS } from '@/lib/reveal';
+import { ATTENTION, BEAT_ATTENTION } from '@/lib/tokens';
+
+/**
+ * Attention system (UX teardown R1, docs/ux-teardown-r1-output.md section E and I). One beat lights one thing:
+ * at most one act-now (L3) element and two active (L2) ones, levels come only from tokens, and the room plays the
+ * reveal's beats instead of landing every consequence in one frame.
+ */
+const ROOT = join(__dirname, '..', '..');
+const read = (path: string) => readFileSync(join(ROOT, path), 'utf8');
+
+describe('attention system', () => {
+  it('keeps the budget on every beat: one L3 at most, two L2 at most', () => {
+    for (const [beat, parts] of Object.entries(BEAT_ATTENTION)) {
+      const levels = Object.values(parts);
+      expect(levels.filter((level) => level === 3).length, `${beat}: L3`).toBeLessThanOrEqual(ATTENTION.budget.l3);
+      expect(levels.filter((level) => level === 2).length, `${beat}: L2`).toBeLessThanOrEqual(ATTENTION.budget.l2);
+    }
+  });
+
+  it('maps only real reveal beats, and the move tray is the one hot zone on Your move', () => {
+    for (const beat of Object.keys(BEAT_ATTENTION)) expect(REVEAL_BEATS as readonly string[]).toContain(beat);
+    expect(BEAT_ATTENTION.ready.dock).toBe(3);
+    expect(BEAT_ATTENTION.read.hears).toBe(3);
+    expect(BEAT_ATTENTION.state.dock).toBe(3);
+  });
+
+  it('builds the levels from tokens in one place, never per component', () => {
+    const config = read('tailwind.config.ts');
+    expect(config).toMatch(/\[data-attn='0'\]/);
+    expect(config).toMatch(/ATTENTION\.levels/);
+    const room = read('src/components/room-session.tsx');
+    expect(room).toMatch(/BEAT_ATTENTION\[attnBeat\]/);
+    expect(room).toMatch(/data-attn=\{attn\.dock\}/);
+  });
+
+  it('plays the reveal: a move never starts its reveal and skips it in the same breath', () => {
+    const room = read('src/components/room-session.tsx');
+    expect(room).not.toMatch(/reveal\.start\([^)]*\);\s*reveal\.skip\(\);/);
+  });
+
+  it('tells the truth: the ribbon counts verified signals only, and no stock coach or thought line remains', () => {
+    const ribbon = read('src/components/reveal/deal-telemetry-ribbon.tsx');
+    expect(ribbon).toMatch(/progressedCount = signals\.filter\(\(signal\) => signalStatuses\[signal\] === 'verified'\)/);
+    expect(read('src/lib/anti-quiz.ts')).not.toMatch(/Too passive|Focus on \$\{skillLabel/);
+    expect(read('src/components/reveal/wide-table-stage.tsx')).not.toMatch(/Waiting for hard proof|Measuring how this fits/);
+    expect(read('src/components/room-session.tsx')).not.toMatch(/'Committee aligned'/);
+  });
+});

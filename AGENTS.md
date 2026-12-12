@@ -50,6 +50,7 @@ This file is the single source of truth for every coding agent on this repo: Cla
 | `tests/rubric/agent-docs.test.ts` | Agent docs stay true: every path named in `AGENTS.md`, `HANDOFF.md`, `GEMINI.md` and the rules files exists; every gate and doc is indexed; pointers lead here |
 | `tests/rubric/anti-quiz.test.ts` | Anti-quiz deal room: live ACV floor strip, reversible signal ledger states, `#call-backchannel` multi-turn thread, proof chips, cut-ins, and Hold-the-Line pushbacks |
 | `tests/rubric/arc-quality.test.ts` | Authored arcs: no repeated line, option lengths within 2x, new speakers per pillar, elite path scores 100 |
+| `tests/rubric/attention.test.ts` | Attention system (UX teardown R1): `ATTENTION` / `BEAT_ATTENTION` budget (≤ 1 L3, ≤ 2 L2 per beat), levels built once from tokens, the room plays the reveal's beats, verified-only signal count, no stock coach or thought lines |
 | `tests/rubric/audit.test.ts` | CRO audit: realistic distractors, no cross-vertical facts, Pillar 03 new situations, reps never replay a room line |
 | `tests/rubric/awards.test.ts` | Trophy cabinet: one editorial ink-and-wash award set, gated on real wins |
 | `tests/rubric/blueprint.test.ts` | Outside UX blueprint fixes (neutral room, one top bar, step bar matches count, Rivals route) |

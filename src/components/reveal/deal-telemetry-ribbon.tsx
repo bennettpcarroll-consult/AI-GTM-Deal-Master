@@ -25,8 +25,11 @@ export function DealTelemetryRibbon({
   badgePulseKey = 0,
   trapShake = false,
   onOpenLedger,
-  onOpenBackchannel
+  onOpenBackchannel,
+  attn
 }: {
+  /** Attention level for this beat (tokens.ts BEAT_ATTENTION). */
+  attn?: number;
   dealValueLabel: string;
   acvProtectedPct: number;
   signals: SignalId[];
@@ -42,11 +45,9 @@ export function DealTelemetryRibbon({
   onOpenLedger: () => void;
   onOpenBackchannel: () => void;
 }) {
-  // Single derived source of truth for both inline signal dots and (opened/total) counter (D-07).
-  const progressedCount = signals.filter((signal) => {
-    const st = signalStatuses[signal];
-    return st === 'opened' || st === 'verified';
-  }).length;
+  // Single derived source of truth for both inline signal dots and the (verified/total) counter (D-07).
+  // Only verified signals count: the grader passes a drill on 4 bars, so an opened signal never reads as won (UX R1, C7).
+  const progressedCount = signals.filter((signal) => signalStatuses[signal] === 'verified').length;
   const openDebts = debts.filter((debt) => !debt.resolved);
   const floorTone =
     acvProtectedPct < 85
@@ -58,6 +59,7 @@ export function DealTelemetryRibbon({
   return (
     <div
       aria-label="Deal telemetry ribbon"
+      data-attn={attn}
       className="drill-row-telemetry hidden w-full lg:flex"
     >
       <div className="flex w-full items-center justify-between gap-3">
@@ -95,14 +97,15 @@ export function DealTelemetryRibbon({
           <button
             type="button"
             onClick={onOpenLedger}
-            aria-label={`Signals ${progressedCount} of ${signals.length}`}
+            aria-label={`Signals verified ${progressedCount} of ${signals.length}`}
             className="inline-flex min-w-0 items-center gap-2 rounded-full border border-tableHairline bg-paper px-3 py-1 transition hover:border-ink"
           >
             <span className="flex items-center gap-2">
               {signals.slice(0, 3).map((signal, idx) => {
                 const st = signalStatuses[signal] ?? 'pending';
                 const isRisk = st === 'at_risk' || st === 'blocked';
-                const isDone = st === 'verified' || st === 'opened';
+                const isDone = st === 'verified';
+                const isOpened = st === 'opened';
                 return (
                   <span
                     key={signal}
@@ -120,7 +123,9 @@ export function DealTelemetryRibbon({
                           ? 'bg-leak'
                           : isDone
                             ? 'bg-profit'
-                            : 'border border-rule-strong bg-transparent'
+                            : isOpened
+                              ? 'border-2 border-profit bg-transparent'
+                              : 'border border-rule-strong bg-transparent'
                       }`}
                     />
                   </span>

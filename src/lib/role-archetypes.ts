@@ -107,8 +107,19 @@ export function assignmentForRole(role: string): ArchetypeAssignment {
     archetype,
     wash: MINERAL_WASH[archetype],
     variant,
-    avatarIndex: portraitForGender(`avatar::${role}`, entry.gender)
+    ...guestPortrait(role, entry.gender)
   };
+}
+
+/**
+ * An unseated speaker (a cut-in, a dialled-in guest) draws from the one cast manifest, so no face comes from outside the
+ * cast registry (UX teardown R1, reconciled T7: legacy indices cast-01..12 sat outside PORTRAIT_MANIFEST).
+ */
+function guestPortrait(role: string, gender: GenderPresentation): { avatarIndex: number; src: string } {
+  const matching = CANONICAL_PORTRAITS.filter((portrait) => gender === 'neutral' || portrait.gender === gender);
+  const pool = matching.length > 0 ? matching : CANONICAL_PORTRAITS;
+  const member = pool[hashString(`avatar::${role}`) % pool.length]!;
+  return { avatarIndex: Number(member.id.replace('cast-', '')), src: member.src };
 }
 
 /** Deterministic first name for a stakeholder role scoped to an account/path seed. */
