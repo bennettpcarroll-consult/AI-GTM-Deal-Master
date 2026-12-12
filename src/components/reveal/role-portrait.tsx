@@ -31,9 +31,9 @@ export function RolePortrait({
 
   useEffect(() => {
     // A prerendered image can fail before React hydrates and attaches onError; catch that here so the frame
-    // never stays empty.
+    // never stays empty, while ignoring newly-mounted client <img> nodes whose fetch has not started yet.
     const node = img.current;
-    setImgError(Boolean(node && node.complete && node.naturalWidth === 0));
+    setImgError(Boolean(node && node.complete && node.naturalWidth === 0 && node.currentSrc));
   }, [src]);
 
   return (
@@ -51,6 +51,7 @@ export function RolePortrait({
           alt=""
           className={`h-full w-full object-cover ${frameClass}`}
           loading="eager"
+          onLoad={() => setImgError(false)}
           onError={() => setImgError(true)}
         />
       )}

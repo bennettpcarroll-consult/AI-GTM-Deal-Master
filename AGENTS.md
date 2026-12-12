@@ -89,6 +89,7 @@ This file is the single source of truth for every coding agent on this repo: Cla
 | `tests/rubric/stage.test.ts` | Room conversation workspace layout |
 | `tests/rubric/store.test.ts` | State store and trajectory isolation |
 | `tests/rubric/ux-audit.test.ts` | Outside UX/UI audit: one cast, `.btn-lit`/`.btn-quiet`, ink selection, rounded fields, `BrandMark`, `publicAsset` |
+| `tests/rubric/wide-table.test.ts` | Spatial Spec v4 Deal Room: 44px `DealTelemetryRibbon`, `WideTableStage` 4-corner seats & collision-safe thought bubbles, 3-state `TeamAside` / `TeamAsideDrawer`, 3-column Action Dock |
 
 Other CI steps: Typecheck, `pnpm curriculum:validate`, `STATIC_EXPORT=1 pnpm build` (runs `pnpm validate:cast` first), perf budget (`scripts/perf-probe.cjs --check` against `tests/rubric/perf-budget.json`), seat audit and QA probe (reports), BMAD learnings (`scripts/ci-learnings.mjs`). After merge: `.github/workflows/live-check.yml` (`scripts/fresh-start-check.cjs`, `scripts/phone-check.cjs`).
 

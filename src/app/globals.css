@@ -272,6 +272,70 @@
       theme('colors.paper') 100%
     );
   }
+
+  /* Spatial Spec v4: Wide Table POV stage & perimeter stakeholder choreography (CSS-only, tokens-only). */
+  .wide-table-stage {
+    @apply relative rounded-card border border-hairline bg-warmPaper shadow-sm;
+  }
+  @media (min-width: 1024px) {
+    .wide-table-stage {
+      min-height: 29rem;
+    }
+    .wide-table-svg {
+      max-width: 60rem;
+    }
+    .table-corner-left-flank { position: absolute; top: 36%; left: 1.5%; }
+    .table-corner-far-left { position: absolute; top: 3%; left: 22%; }
+    .table-corner-far-right { position: absolute; top: 3%; right: 22%; }
+    .table-corner-right-flank { position: absolute; top: 34%; right: 1.5%; }
+    .tabletop-dialogue {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46%;
+      max-width: 34rem;
+      z-index: 20;
+    }
+  }
+  .table-seat-active {
+    transform: translateY(-6px) scale(1.05);
+    opacity: 1;
+    filter: grayscale(0%);
+    z-index: 25;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease-out, filter 280ms ease-out;
+  }
+  .table-seat-receded {
+    transform: translateY(2px) scale(0.93);
+    opacity: 0.48;
+    filter: grayscale(100%);
+    z-index: 12;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease-out, filter 280ms ease-out;
+  }
+  .table-seat-receded:hover,
+  .table-seat-receded:focus-visible {
+    transform: translateY(-2px) scale(0.98);
+    opacity: 0.9;
+    filter: grayscale(15%);
+    z-index: 22;
+  }
+  .table-thought-bubble {
+    width: 15rem;
+    @apply pointer-events-none absolute z-30 rounded-panel bg-ink px-3 py-2 text-left text-paper shadow-float;
+  }
+  .team-aside-card {
+    width: 100%;
+    max-width: 19.5rem;
+  }
+  @media (min-width: 1024px) {
+    .team-aside-card {
+      width: 19.5rem;
+    }
+  }
+  .table-bubble-left-flank { left: 0; bottom: 108%; }
+  .table-bubble-far-left { right: 105%; top: 0; }
+  .table-bubble-far-right { left: 105%; top: 0; }
+  .table-bubble-right-flank { right: 0; bottom: 108%; }
 }
 
 .portrait-leaning {
@@ -299,9 +363,31 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
 }
+@keyframes seat-breathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2px) scaleY(1.01); }
+}
+@keyframes pop-bubble {
+  0% { opacity: 0; transform: translateY(6px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes whisper-slide-in {
+  0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.65; }
+  70% { transform: scale(1.75); opacity: 0; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .next-ring { animation: next-ring 2.4s ease-out infinite; }
   .live-dot { animation: live-dot 2s ease-in-out infinite; }
+  .seat-breathe-active { animation: seat-breathe 4s ease-in-out infinite; }
+  .seat-breathe-receded { animation: seat-breathe 5.4s ease-in-out infinite; }
+  .animate-pop-bubble { animation: pop-bubble 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-whisper-in { animation: whisper-slide-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-ping-soft { animation: ping-soft 2s ease-out infinite; }
 }
 
 @keyframes draw { to { stroke-dashoffset: 0; } }
