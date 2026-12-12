@@ -53,4 +53,17 @@ describe('attention system', () => {
   it('never repeats a question: the debrief has no rewind to a missed beat (Benney, 2026-12-12)', () => {
     expect(read('src/components/room-session.tsx')).not.toMatch(/Rewind to missed beat|onRewind|data-rewind-btn/);
   });
+
+  it('wave 2: one feedback stack, the delta at the eye, the hears layer, posture on the state beat, a climax', () => {
+    const room = read('src/components/room-session.tsx');
+    const stage = read('src/components/reveal/wide-table-stage.tsx');
+    expect(room).toMatch(/const floorDelta = reaction\s*\?\s*deriveLiveFloorPct\(/);
+    expect(room).toContain('data-feedback-stack');
+    expect(room).toContain('data-delta');
+    expect(room).toContain('state={shownRoom}');
+    expect(room).toContain('forecastWithMeeting(');
+    expect(room).not.toMatch(/hears: “\$\{/);
+    expect(stage).toContain('data-hears');
+    expect(stage).toMatch(/font-serif[^"]*italic/);
+  });
 });

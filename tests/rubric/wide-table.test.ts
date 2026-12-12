@@ -69,7 +69,7 @@ describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchanne
     expect(latestBlock).not.toContain('animate-rise');
   });
 
-  it('enforces human-paced persistent Side Nudge (650ms stagger, zero auto-dismiss, t-nudge, xs avatar) and New tip pill', () => {
+  it('enforces human-paced persistent Side Nudge (650ms stagger, zero auto-dismiss, t-nudge, xs avatar) and one CTA at the climax', () => {
     expect(ribbon).toContain('aria-label="Deal telemetry ribbon"');
     expect(ribbon).toContain('aria-keyshortcuts="L"');
     expect(ribbon).toContain('aria-keyshortcuts="C"');
@@ -78,7 +78,10 @@ describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchanne
     const reactionFn = room.slice(room.indexOf('function ReactionCard('), room.indexOf('function CatchVerdict('));
     expect(reactionFn).not.toContain('<StageLine');
     expect(reactionFn).toContain('btn-ink-cta');
-    expect(reactionFn).toContain('New tip from');
+    // UX-08 (teardown R1, 2026-12-12): one CTA at the climax. The coach stack carries tips, so no "New tip" pill in the dock;
+    // the last beat shows how the meeting ended instead.
+    expect(reactionFn).not.toContain('New tip from');
+    expect(reactionFn).toContain('data-drill-complete');
     expect(reactionFn).not.toContain('title={learnerTurn.content}');
     expect(aside).toContain('STAGGER_ENTRANCE_MS = 650');
     expect(aside).not.toContain('AUTO_COLLAPSE_MS');

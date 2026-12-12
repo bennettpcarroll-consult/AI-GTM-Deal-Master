@@ -98,8 +98,7 @@ export function WideTableStage({
   accountSeed,
   activeSpeakerEyebrow,
   cutInBadge,
-  reactionPill,
-  reactionTone = 'neutral',
+  heard,
   youLit = false,
   children,
   asideOverlay,
@@ -117,8 +116,8 @@ export function WideTableStage({
   accountSeed: string;
   activeSpeakerEyebrow?: string | null;
   cutInBadge?: ReactNode;
-  reactionPill?: string | null;
-  reactionTone?: 'neutral' | 'profit' | 'leak';
+  /** What the buyer really heard, on the `read` beat: the authored line, by first name. Null leaves the layer empty. */
+  heard?: { by: string; thought: string } | null;
   youLit?: boolean;
   children: ReactNode;
   asideOverlay?: ReactNode;
@@ -421,23 +420,20 @@ export function WideTableStage({
               <div
                 data-anchor="read"
                 className={`tabletop-hears-slot flex items-center justify-center transition-opacity duration-quick ${
-                  reactionPill ? 'opacity-100' : 'pointer-events-none opacity-0'
+                  heard ? 'opacity-100' : 'pointer-events-none opacity-0'
                 }`}
-                aria-hidden={!reactionPill}
+                aria-hidden={!heard}
               >
-                {reactionPill && (
-                  <p
+                {heard && (
+                  <figure
                     data-attn={hearsAttn}
-                    className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 t-chip ${
-                      reactionTone === 'profit'
-                        ? 'border-profit/25 bg-profit-soft text-profit-ink'
-                        : reactionTone === 'leak'
-                          ? 'border-leak/25 bg-leak-soft text-leak-ink'
-                          : 'border-tableHairline bg-paper text-charcoal'
-                    }`}
+                    data-hears=""
+                    className="flex max-w-stage animate-rise flex-col items-center gap-0.5 rounded-panel border border-tableHairline px-4 py-2 text-center"
+                    style={{ background: COLOR.warmPaper }}
                   >
-                    <span className="truncate">{reactionPill}</span>
-                  </p>
+                    <figcaption className="t-label text-slate">{heard.by} hears</figcaption>
+                    <blockquote className="t-heading font-serif font-normal italic leading-snug text-charcoal">“{heard.thought}”</blockquote>
+                  </figure>
                 )}
               </div>
             </div>

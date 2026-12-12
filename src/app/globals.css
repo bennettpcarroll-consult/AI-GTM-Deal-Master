@@ -286,6 +286,8 @@
     max-height: 112px;
     padding: 14px 16px;
   }
+  /* Your move (UX-02): a choice lifts under the pointer, its key inks; the press and the pick come from .choice. */
+  .room-choice-card:hover:not(:disabled) { @apply -translate-y-0.5 shadow-lift; }
   .room-reaction-bar {
     min-height: 52px;
   }

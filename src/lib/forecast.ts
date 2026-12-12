@@ -38,3 +38,17 @@ export function forecastFor(curriculum: Curriculum, trajectory: Trajectory): For
   const stage: Forecast['stage'] = trajectory.finalReview?.passed ? 3 : share >= commit_at ? 2 : share >= best_case_at ? 1 : 0;
   return { stage, label: stages[stage], verified, slots: slots.length };
 }
+
+/**
+ * The forecast as it would read with this meeting's proof on the books: the climax of a drill shows the stage
+ * before and after, so the deal visibly moves when it moves (UX teardown R1, opportunity 2). Same rule as forecastFor.
+ */
+export function forecastWithMeeting(
+  curriculum: Curriculum,
+  trajectory: Trajectory,
+  tier: Trajectory['sessions'][number]['tier'],
+  bindings: Trajectory['sessions'][number]['bindings']
+): Forecast {
+  const meeting = { mode: 'drill', tier, bindings } as Trajectory['sessions'][number];
+  return forecastFor(curriculum, { ...trajectory, sessions: [...trajectory.sessions, meeting] });
+}
