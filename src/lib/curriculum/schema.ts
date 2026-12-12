@@ -595,7 +595,7 @@ export const roomSchema = z.object({
   /** What the speaker does when you go quiet on your move (R2 silence tell): two lines, one per beat. */
   silence_tell: z.tuple([nonEmpty, nonEmpty]),
   /** The Monday follow-up's fixed words (R2, C14); every other line is the buyer's own, from bound turns. */
-  follow_up: z.object({ open: nonEmpty, none: nonEmpty, gaps: nonEmpty, next: nonEmpty, title: nonEmpty, copy: nonEmpty, copied: nonEmpty }),
+  follow_up: z.object({ open: nonEmpty, none: nonEmpty, gaps: nonEmpty, next: nonEmpty, title: nonEmpty, copy: nonEmpty, copied: nonEmpty, book: nonEmpty }),
   /** The debrief leads with the deal (R2, C13 / AG-UX-23): did the meeting earn the next one. */
   debrief_headline: z.object({ passed: nonEmpty, failed: nonEmpty }),
   /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */

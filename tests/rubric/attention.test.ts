@@ -7,7 +7,7 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import { shortRole } from '@/components/reveal/wide-table-stage';
 import { listenerCues } from '@/lib/listeners';
 import { agendaPhase } from '@/lib/agenda';
-import { compileFollowUp, followUpText } from '@/lib/follow-up';
+import { compileFollowUp, dealBook, followUpText } from '@/lib/follow-up';
 import type { Pick } from '@/lib/deal-room';
 
 /**
@@ -217,5 +217,27 @@ describe('attention system', () => {
     const text = followUpText(out, loadCurriculum().room.follow_up);
     expect(text).toContain('"Four hundred memos a week." (Gemma)');
     expect(text).not.toContain('So four hundred');
+  });
+
+  it('R2 wave 4b: the Deal Book keeps each meeting\'s notes, and a retry shows how far it moved', () => {
+    expect(read('src/app/brief/page.tsx')).toContain('<CallNotes');
+    expect(read('src/components/room-session.tsx')).toContain('data-improved');
+    const bindings = (bars: number, id: string | null) =>
+      ({ metrics: { bars, transcript_turn_id: id }, economic_buyer: { bars: 0, transcript_turn_id: null } }) as unknown as Parameters<typeof dealBook>[0][number]['bindings'];
+    const transcript = [{ id: 't1', speaker: 'buyer', speakerRole: 'Gemma, Chief Credit Officer', content: 'Four hundred memos a week.' }];
+    const book = dealBook(
+      [
+        { tier: 1, mode: 'drill', drillId: 'd1', createdAt: '2026-12-01', bindings: bindings(3, 't1'), transcript },
+        { tier: 1, mode: 'drill', drillId: 'd1', createdAt: '2026-12-02', bindings: bindings(4, 't1'), transcript },
+        { tier: 1, mode: 'boss', drillId: null, createdAt: '2026-12-03', bindings: bindings(4, 't1'), transcript }
+      ],
+      () => 0,
+      (signal) => signal,
+      (role) => role.split(',')[0]!
+    );
+    // The latest attempt per meeting only, drills only, the buyer's words verbatim.
+    expect(book).toHaveLength(1);
+    expect(book[0]!.confirmed[0]!.quote).toBe('Four hundred memos a week.');
+    expect(book[0]!.gaps).toEqual([]);
   });
 });

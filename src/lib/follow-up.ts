@@ -49,3 +49,46 @@ export function followUpText(followUp: FollowUp, words: { open: string; none: st
   if (followUp.next) lines.push(`${words.next} ${followUp.next}`);
   return lines.join('\n');
 }
+
+export interface DealBookEntry {
+  key: string;
+  tier: number;
+  drillIndex: number;
+  confirmed: FollowUp['confirmed'];
+  gaps: FollowUp['gaps'];
+}
+
+/**
+ * The Deal Book (R2, AG H2 + E1): every meeting's notes, from the sessions already saved on the path. The latest attempt
+ * of each drill, newest first. Confirmed lines are the buyer's words from bound turns only; opened signals are the gaps.
+ */
+export function dealBook(
+  sessions: Array<{
+    tier: number;
+    mode: string;
+    drillId: string | null;
+    createdAt: string;
+    bindings: Record<SignalId, { bars: number; transcript_turn_id: string | null }>;
+    transcript: FollowUpTurn[];
+  }>,
+  drillIndexOf: (tier: number, drillId: string) => number,
+  label: (signal: SignalId) => string,
+  nameOf: (speakerRole: string) => string
+): DealBookEntry[] {
+  const latest = new Map<string, (typeof sessions)[number]>();
+  for (const session of sessions) {
+    if (session.mode !== 'drill' || !session.drillId) continue;
+    const key = `${session.tier}:${session.drillId}`;
+    const seen = latest.get(key);
+    if (!seen || seen.createdAt <= session.createdAt) latest.set(key, session);
+  }
+  return [...latest.entries()]
+    .map(([key, session]) => {
+      const signals = (Object.keys(session.bindings) as SignalId[]).filter((signal) => session.bindings[signal].bars >= 3);
+      const notes = compileFollowUp({ signals, bindings: session.bindings, transcript: session.transcript, label, nameOf, next: null });
+      return { key, tier: session.tier, drillIndex: drillIndexOf(session.tier, session.drillId!), confirmed: notes.confirmed, gaps: notes.gaps, at: session.createdAt };
+    })
+    .filter((entry) => entry.confirmed.length > 0 || entry.gaps.length > 0)
+    .sort((a, b) => (a.at < b.at ? 1 : -1))
+    .map(({ at: _at, ...entry }) => entry);
+}
