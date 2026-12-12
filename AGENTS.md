@@ -112,6 +112,8 @@ Other CI steps: Typecheck, `pnpm curriculum:validate`, `STATIC_EXPORT=1 pnpm bui
 | `docs/ux-teardown-r1.md` | The Round 1 UX/UI teardown prompt (drill flow: brief, turn, consequence, debrief) |
 | `docs/ux-teardown-r1-output.md` | Round 1 teardown output: scorecard, beat map, findings, attention system spec, tickets UX-01 to UX-14 |
 | `docs/ux-teardown-r2.md` | The Round 2 teardown prompt (bring the room to life: alive, real, useful) for the second reviewer |
+| `docs/ux-teardown-r2-output.md` | Round 2 teardown: Claude's read, tickets UX-15 to UX-31, and section I, the merged plan with Antigravity |
+| `docs/ux-teardown-r2-antigravity.md` | Round 2 second opinion from Antigravity, kept verbatim (its IDs are cited as AG-) |
 
 `docs/ux-polish-spec.md` and `ANTIGRAVITY_CAST_INTEGRATION.md` are historical handoffs that have already been applied. Do not execute them.
 
