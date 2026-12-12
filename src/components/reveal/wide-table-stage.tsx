@@ -104,6 +104,7 @@ export function WideTableStage({
   listening = [],
   evidence = [],
   thinkingSpeaker = null,
+  silenceCue = null,
   carriedIn,
   youLit = false,
   children,
@@ -130,6 +131,8 @@ export function WideTableStage({
   evidence?: TableEvidence[];
   /** The person you addressed, thinking while your line sits on the table (R2, AG-UX-15). */
   thinkingSpeaker?: string | null;
+  /** The silence tell: one quiet line on the speaker's seat after a long pause on your move. */
+  silenceCue?: string | null;
   /** The quote this person gave last meeting (UX-11): shown on their seat, not in a tooltip on the HUD. */
   carriedIn?: { content: string; speakerRole: string } | null;
   youLit?: boolean;
@@ -276,6 +279,10 @@ export function WideTableStage({
               </p>
               {thinking ? (
                 <ThinkingDots />
+              ) : silenceCue ? (
+                <span data-silence-tell="" role="status" className="mt-1 inline-flex animate-rise t-chip italic text-charcoal">
+                  {silenceCue}
+                </span>
               ) : (
                 <span className="mt-1 inline-flex items-center gap-1 t-chip font-medium text-charcoal">
                   <span className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`} aria-hidden="true" />

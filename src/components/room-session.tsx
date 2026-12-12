@@ -46,6 +46,7 @@ import { deriveDealDebts } from '@/lib/deal-debt';
 import { assignmentForRole, castLookup, seatMatchesSpeaker } from '@/lib/role-archetypes';
 import { listenerCues } from '@/lib/listeners';
 import { agendaPhase } from '@/lib/agenda';
+import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, forecastWithMeeting, type Forecast } from '@/lib/forecast';
@@ -480,6 +481,28 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     }, MOTION.dur.scene);
     return () => window.clearTimeout(timer);
   }, [waitingBeatId]);
+
+  // The silence tell (Benney, 2026-12-13): a quiet move for 12 s and the speaker shows it, once per beat. No clock, no
+  // score, nothing under reduced motion. A pointer or key on the moves resets the wait and clears the line.
+  const [silent, setSilent] = useState(false);
+  const lastActivity = useRef(0);
+  useEffect(() => {
+    setSilent(false);
+    if (!waitingBeatId || reduced) return;
+    lastActivity.current = Date.now();
+    let timer = 0;
+    const check = () => {
+      const idle = Date.now() - lastActivity.current;
+      if (idle >= MOTION.beat.silence) setSilent(true);
+      else timer = window.setTimeout(check, MOTION.beat.silence - idle);
+    };
+    timer = window.setTimeout(check, MOTION.beat.silence);
+    return () => window.clearTimeout(timer);
+  }, [waitingBeatId, reduced]);
+  const stirred = () => {
+    lastActivity.current = Date.now();
+    if (silent) setSilent(false);
+  };
 
   // The control the pointer last pressed, so Enter can tell a clicked disclosure from one reached with Tab.
   const pointerFocus = useRef<Element | null>(null);
@@ -1068,6 +1091,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           listening={listening}
           evidence={tableEvidence}
           thinkingSpeaker={thinkingSpeaker}
+          silenceCue={silent && beat ? curriculum.room.silence_tell[beat.id.length % 2] : null}
           carriedIn={carry?.quote ?? null}
           youLit={youLit}
           sceneAttn={attn.scene}
@@ -1109,7 +1133,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         </WideTableStage>
 
         {/* Row 4: Flex-Aware Auto-Height Action Dock (zero internal scrollbars across all beats, P0-2 / P0-3) */}
-        <div data-dock="" data-attn={attn.dock} className="room-action-dock mt-3 p-3 sm:mt-4 sm:p-4 lg:mt-0 lg:px-5 lg:py-3">
+        <div
+          data-dock=""
+          data-attn={attn.dock}
+          onPointerMove={stirred}
+          onKeyDown={stirred}
+          className="room-action-dock mt-3 p-3 sm:mt-4 sm:p-4 lg:mt-0 lg:px-5 lg:py-3"
+        >
           {reaction ? (
             <ReactionCard
               reaction={reaction}
@@ -1802,6 +1832,19 @@ function Debrief({
     [grade.passed, isBoss, trajectory, curriculum, tier, drillIndex]
   );
   const proofTurn = (id: string | null | undefined) => (id ? record.transcript.find((turn) => turn.id === id && turn.speaker === 'buyer') : undefined);
+  const [openMove, setOpenMove] = useState<number | null>(null);
+  const nextSentence = next
+    ? `${nameOf(next.role)} ${next.joins ? 'joins the next meeting' : 'is waiting in the next meeting'}${next.signals.length > 0 ? ` · ${next.signals.map(signalShort).join(', ')}` : ''}`
+    : null;
+  // The Monday follow-up (R2, C14 / AG-UX-24): the buyer's own words from bound turns, the gaps, and who is next.
+  const followUp = compileFollowUp({
+    signals: grade.targetSignals,
+    bindings: grade.bindings,
+    transcript: record.transcript,
+    label: signalLabel,
+    nameOf,
+    next: nextSentence
+  });
 
   const debriefSeats = committeeSeats(
     scene,
@@ -1842,7 +1885,7 @@ function Debrief({
           {/* Band A: Headline + Unified 3-Column Metric Strip */}
           <div className="p-6 lg:p-8">
             <div className="flex flex-wrap items-baseline gap-4">
-              <h1 className="t-display">{grade.passed ? (isBoss ? (scene ? 'Capstone cleared.' : 'Boss defeated.') : 'Drill passed.') : 'Not yet.'}</h1>
+              <h1 className="t-display">{grade.passed ? (isBoss ? (scene ? 'Capstone cleared.' : 'Boss defeated.') : curriculum.room.debrief_headline.passed) : curriculum.room.debrief_headline.failed}</h1>
               <p className="t-stat animate-pop" style={{ color: grade.passed ? BRAND.profitInk : color }}>
                 {grade.score}%
               </p>
@@ -1899,16 +1942,26 @@ function Debrief({
                 </span>
                 <ol className="flex items-center gap-1.5" aria-label="Move by move">
                   {room.picks.map((pick, idx) => (
-                    <li
-                      key={`${pick.beatId}-${idx}`}
-                      aria-label={`Move ${idx + 1}: ${pick.kind === 'elite' ? 'strong' : 'missed'}`}
-                      className={`h-2.5 w-6 rounded-full ${
-                        pick.kind === 'elite' ? 'bg-profit' : 'bg-leak'
-                      }`}
-                    />
+                    <li key={`${pick.beatId}-${idx}`}>
+                      {/* The call timeline (R2, AG-UX-22): each move opens what was said. It inspects, it never replays. */}
+                      <button
+                        type="button"
+                        data-move-pill=""
+                        aria-pressed={openMove === idx}
+                        aria-label={`Move ${idx + 1}: ${pick.kind === 'elite' ? 'strong' : 'missed'}`}
+                        onClick={() => setOpenMove((current) => (current === idx ? null : idx))}
+                        className={`block h-3 w-7 rounded-full transition-transform hover:scale-y-125 ${pick.kind === 'elite' ? 'bg-profit' : 'bg-leak'} ${
+                          openMove === idx ? 'ring-2 ring-ink ring-offset-2' : ''
+                        }`}
+                      />
+                    </li>
                   ))}
                 </ol>
               </div>
+            )}
+
+            {openMove !== null && room.picks[openMove] && (
+              <CallMoment pick={room.picks[openMove]!} index={openMove} nameOf={nameOf} />
             )}
 
             {walkoutRole && (
@@ -2029,6 +2082,7 @@ function Debrief({
         </div>
 
         <aside aria-label="Session proof and skills" className="flex flex-col gap-4">
+          {!isBoss && <FollowUpCard followUp={followUp} />}
           <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Evidence">
             <p className="t-label">Buyer proof</p>
             <ul className="divide-y divide-rule">
@@ -2312,4 +2366,77 @@ function SpokenLine({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [director, id, enabled]);
   return null;
+}
+
+/** One move of the call, opened from the timeline: what the buyer said, what you said, and the stronger line if you missed. */
+function CallMoment({ pick, index, nameOf }: { pick: Pick; index: number; nameOf: (speaker: string) => string }) {
+  const strong = pick.kind === 'elite';
+  return (
+    <div data-call-moment="" className="mt-2 flex animate-rise flex-col gap-2 rounded-tile border border-hairline bg-paper px-4 py-3">
+      <p className="t-label text-slate">
+        Move {index + 1}
+        {pick.speaker ? ` · ${nameOf(pick.speaker)}` : ''}
+      </p>
+      <p className="t-small italic text-charcoal">“{pick.prompt}”</p>
+      <p className={`flex items-start gap-2 t-body ${strong ? 'text-profit-ink' : 'text-leak-ink'}`}>
+        {strong ? <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> : <X className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
+        <span>{pick.text}</span>
+      </p>
+      {!strong && (
+        <p className="flex items-start gap-2 t-body font-medium text-profit-ink">
+          <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{pick.elite}</span>
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The follow-up a seller sends after the call, ready to copy (zero typing). */
+function FollowUpCard({ followUp }: { followUp: FollowUp }) {
+  const words = loadCurriculum().room.follow_up;
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), MOTION.beat.cap / 2);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+  const copy = () => {
+    void navigator.clipboard?.writeText(followUpText(followUp, words)).then(() => setCopied(true));
+  };
+  return (
+    <section data-follow-up="" aria-label={words.title} className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm">
+      <div className="flex items-center justify-between gap-2">
+        <p className="t-label">{words.title}</p>
+        <button type="button" onClick={copy} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-hairline bg-paper px-3 py-1 t-chip font-medium text-ink transition hover:border-rule-strong" aria-live="polite">
+          {copied ? (
+            <>
+              <Check className="h-3.5 w-3.5" aria-hidden="true" /> {words.copied}
+            </>
+          ) : (
+            words.copy
+          )}
+        </button>
+      </div>
+      <div className="flex flex-col gap-1.5 t-small text-charcoal">
+        <p>{words.open}</p>
+        {followUp.confirmed.map((item) => (
+          <p key={item.signal} className="border-l-2 border-profit pl-3">
+            <span className="font-medium text-ink">{item.label}:</span> <span className="italic">“{item.quote}”</span> <span className="text-slate">({item.by})</span>
+          </p>
+        ))}
+        {followUp.confirmed.length === 0 && <p className="text-slate">{words.none}</p>}
+        {followUp.gaps.length > 0 && (
+          <p className="border-l-2 border-dashed border-rule-strong pl-3">
+            {words.gaps} {followUp.gaps.map((gap) => gap.label).join(', ')}.
+          </p>
+        )}
+        {followUp.next && (
+          <p>
+            {words.next} {followUp.next}
+          </p>
+        )}
+      </div>
+    </section>
+  );
 }
