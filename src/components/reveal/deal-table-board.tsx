@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { AlertTriangle, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, ShieldAlert } from 'lucide-react';
 
 export interface BoardLane {
   id: string;
@@ -28,40 +27,20 @@ const STATUS_STYLE: Record<BoardLaneDelta['status'], string> = {
 
 /**
  * Compact 3-lane Shared Responsibility Strip for high-stakes interrupt beats.
- * Hovering or focusing options 1-3 previews the operational boundary live on the table.
+ * It shows the baseline before the pick; outcomes land only after a commit.
  */
 export function DealTableBoard({
   lanes = DEFAULT_RESPONSIBILITY_LANES,
-  preview,
-  timeoutMs = 4000,
-  timeoutNudge = "Silence tells me we haven't solved 2am ops yet.",
-  locked = false
+  preview
 }: {
   lanes?: BoardLane[];
+  /** Lane outcomes after the pick. Never set before a commit: a preview keyed to the move's grade is an answer tell. */
   preview?: Record<string, BoardLaneDelta> | null;
-  timeoutMs?: number;
-  timeoutNudge?: string;
-  locked?: boolean;
 }) {
-  const [timedOut, setTimedOut] = useState(false);
-
-  useEffect(() => {
-    if (locked) return;
-    setTimedOut(false);
-    const id = window.setTimeout(() => setTimedOut(true), timeoutMs);
-    return () => window.clearTimeout(id);
-  }, [locked, timeoutMs]);
-
   return (
     <div className="mb-4 rounded-panel border border-hairline bg-deep/50 p-3">
       <div className="mb-2 flex items-center justify-between gap-2">
         <span className="t-label text-slate">Shared Responsibility Strip</span>
-        {timedOut && !locked && (
-          <span className="inline-flex items-center gap-1 t-chip font-medium text-leak-ink">
-            <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-            {timeoutNudge}
-          </span>
-        )}
       </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">

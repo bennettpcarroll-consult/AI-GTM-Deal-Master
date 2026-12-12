@@ -460,13 +460,11 @@
       z-index: 20;
       position: relative;
     }
+    /* The coach docks in flow under the table, one row wide: it never covers a seat or the table (R2, AG-UX-16). */
     .table-aside-slot {
-      position: absolute;
-      bottom: 16px;
-      right: 16px;
-      width: 356px;
-      max-width: 370px;
-      z-index: 30;
+      position: relative;
+      width: 100%;
+      margin-top: 8px;
     }
   }
   /* Hairline pointer connecting active seat edge directly to the table rim dot (14px exact span). */
@@ -551,11 +549,6 @@
     }
     .table-seat-receded {
       width: 150px;
-    }
-    .table-aside-slot {
-      width: 336px;
-      bottom: 16px;
-      right: 16px;
     }
   }
   /* Thought bubble anchored 8px above owning speaker card, clamped cleanly inside stage bounds. */

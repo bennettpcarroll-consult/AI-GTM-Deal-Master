@@ -14,10 +14,10 @@ import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens'
 import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
 import { DealSheet } from './reveal/deal-sheet';
 import { BriefSheet, openBrief } from './brief/brief-sheet';
-import { DealTableBoard, type BoardLaneDelta } from './reveal/deal-table-board';
+import { DealTableBoard } from './reveal/deal-table-board';
 import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
-import { ProofPinDropBeat, RampSliderBeat, RedlineClauseBeat, StanceTargetBeat } from './reveal/tactile-beats';
+import { ProofPinDropBeat, RedlineClauseBeat } from './reveal/tactile-beats';
 import { HoldTheLineInline } from './reveal/hold-the-line';
 import { ProofChipBar } from './reveal/proof-chip-bar';
 import { DealPodCard } from './reveal/deal-pod-card';
@@ -280,7 +280,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     setMuted(!soundOn);
   }, [soundOn]);
   const [speed, setSpeed] = useState<1 | 1.25>(1);
-  const [hoveredMoveIndex, setHoveredMoveIndex] = useState<number | null>(null);
   const effectiveSound = soundOn && !muted;
   const reduced = useReducedMotion();
   const reveal = useReveal({ coached: !isBoss, soundOn: effectiveSound, reduced });
@@ -850,8 +849,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       )(activeCutIn.role)
     : undefined;
   const signalShort = (signal: SignalId) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal);
+  const shown = (marker: RevealBeat) => !reaction || REVEAL_BEATS.indexOf(reveal.beat) >= REVEAL_BEATS.indexOf(marker);
   const activeSpeaker = reaction
-    ? (reaction.replyTurns.at(-1)?.speakerRole ?? reaction.prevRoom.sim.turns.at(-1)?.speakerRole)
+    ? ((shown('reply') ? reaction.replyTurns.at(-1)?.speakerRole : undefined) ?? reaction.prevRoom.sim.turns.at(-1)?.speakerRole)
     : promptTurn?.speaker === 'buyer'
       ? promptTurn.speakerRole
       : undefined;
@@ -869,7 +869,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const revealState = reaction ? (done ? 'ready' : 'sheet') : 'ready';
   // Attention system (UX teardown R1, section E): one beat lights one thing. A reaction plays the reveal's beats in
   // order; until `state` the old floor, signals and coach stay put, so every change lands on its own beat.
-  const shown = (marker: RevealBeat) => !reaction || REVEAL_BEATS.indexOf(reveal.beat) >= REVEAL_BEATS.indexOf(marker);
   const reactionSettled = shown('state');
   const attnBeat: AttentionBeat = !reaction
     ? 'ready'
@@ -909,7 +908,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     delegatedOption: activeDelegatedOption
   });
   const visibleMessages = hints ? allMessages : allMessages.filter((m) => m.severity !== 'coach');
-  const tableTurn = reaction && shown('reply') ? (reaction.replyTurns.at(-1) ?? promptTurn) : promptTurn;
+  // Until the reply beat the table holds the line you answered: the next turn's prompt never flashes early (R2, AG-UX-15).
+  const heldTurn = reaction ? (reaction.prevRoom.sim.turns.at(-1) ?? promptTurn) : promptTurn;
+  const tableTurn = reaction && shown('reply') ? (reaction.replyTurns.at(-1) ?? heldTurn) : heldTurn;
   const unreadCount = visibleMessages.filter((message) => !seenMessageIds.has(message.id)).length;
   visibleIdsRef.current = visibleMessages.map((message) => message.id);
   const tableSpeaker = tableTurn?.speaker === 'buyer' ? splitSpeaker(tableTurn.speakerRole) : null;
@@ -1126,12 +1127,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />
               )}
 
-              {beat && !catching && beat.skillId === 'C4' ? (
-                <RampSliderBeat beat={beat} onCommit={(index) => commit(index)} />
-              ) : beat && !catching && (beat.skillId === 'C3' || beat.skillId === 'C5') ? (
+              {/* The slider and stance mechanics were retired in R2: each mapped one fixed control to the elite move on every
+                  path, and the player committed a line they never read (docs/ux-teardown-r2-output.md, I.1). */}
+              {beat && !catching && (beat.skillId === 'C3' || beat.skillId === 'C5') ? (
                 <ProofPinDropBeat beat={beat} onCommit={(index) => commit(index)} />
-              ) : beat && !catching && beat.skillId === 'E3' && table.length > 0 ? (
-                <StanceTargetBeat beat={beat} seats={table} onCommit={(index) => commit(index)} />
               ) : beat && !catching && tier === 4 && beat.signal === 'paper_process' ? (
                 <RedlineClauseBeat beat={beat} onCommit={(index) => commit(index)} />
               ) : beat && !catching && (
@@ -1153,29 +1152,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   <TrayLabel label="Your move" count={beat.moves.length} />
                   {beat.kind === 'interrupt' && (
                     <div className="lg:hidden">
-                      <DealTableBoard
-                        preview={
-                          hoveredMoveIndex !== null && beat.moves[hoveredMoveIndex]
-                            ? (beat.moves[hoveredMoveIndex]!.kind === 'elite'
-                                ? {
-                                    'data-plane': { owner: 'Customer VPC', status: 'aligned' },
-                                    patching: { owner: 'Joint Runbook', status: 'aligned' },
-                                    'p1-ops': { owner: '15-min P1 Escalation', status: 'aligned' }
-                                  }
-                                : beat.moves[hoveredMoveIndex]!.kind === 'weak'
-                                  ? {
-                                      'data-plane': { owner: 'Customer VPC', status: 'risk' },
-                                      patching: { owner: 'Customer Ops', status: 'risk' },
-                                      'p1-ops': { owner: 'Best-effort', status: 'risk' }
-                                    }
-                                  : {
-                                      'data-plane': { owner: 'Vendor Cloud', status: 'blocked' },
-                                      patching: { owner: 'Unassigned', status: 'blocked' },
-                                      'p1-ops': { owner: 'No SLA', status: 'blocked' }
-                                    }) as Record<string, BoardLaneDelta>
-                            : null
-                        }
-                      />
+                      {/* No hover preview: it painted the elite move green before the pick, an answer tell (R2, I.1). */}
+                      <DealTableBoard />
                     </div>
                   )}
                   <div className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
@@ -1186,14 +1164,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                         data-choice-card=""
                         className="choice room-choice-card items-start gap-3"
                         style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
-                        onMouseEnter={() => setHoveredMoveIndex(index)}
-                        onMouseLeave={() => setHoveredMoveIndex(null)}
-                        onFocus={() => setHoveredMoveIndex(index)}
-                        onBlur={() => setHoveredMoveIndex(null)}
-                        onClick={(event) => {
-                          setHoveredMoveIndex(null);
-                          commit(index, event.currentTarget);
-                        }}
+                        onClick={(event) => commit(index, event.currentTarget)}
                       >
                         <span className="keycap" aria-hidden="true">
                           {index + 1}
@@ -1435,7 +1406,13 @@ function ReactionCard({
               )}
             </div>
           )}
-          {done ? (
+          {!settled ? (
+            // The consequence is still landing (AG-UX-17): no primary button yet, only a quiet skip. Enter and Space skip too.
+            <button type="button" data-skip="" onClick={onContinue} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 t-chip text-slate transition hover:text-ink">
+              Skip
+              <span className="hidden rounded-xs border border-rule-strong px-1 t-micro text-slate lg:inline">Enter</span>
+            </button>
+          ) : done ? (
             <button type="button" onClick={onFinish} className="btn-ink-cta">
               <span>{walkedOut ? 'See what went wrong' : 'See your debrief'}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1817,7 +1794,8 @@ function Debrief({
             <Link href="/path" aria-label="Back to path" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
               <X className="h-6 w-6" aria-hidden="true" />
             </Link>
-            <p className="t-label">{kicker}</p>
+            {/* Phone: the kicker folds away so the bar never collides (R2, C11). */}
+            <p className="t-label hidden shrink-0 sm:block">{kicker}</p>
           </div>
           <div className="flow-bar-center">
             <ProgressBar
@@ -1828,7 +1806,7 @@ function Debrief({
             />
           </div>
           <div className="flow-bar-right">
-            <span className="t-chip font-medium text-slate">Deal · {after.label}</span>
+            <span className="whitespace-nowrap t-chip font-medium text-slate">Deal · {after.label}</span>
           </div>
         </div>
       }
@@ -1980,9 +1958,20 @@ function Debrief({
             )}
 
             <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
-              {grade.passed && !canRetry && upNext && (
+              {grade.passed && !canRetry && next ? (
+                // The next meeting, by name (R2, AG-UX-23): whoIsNext was computed and never shown.
+                <span data-next-meeting="" className="inline-flex items-center gap-2 t-chip text-charcoal">
+                  {castOf(next.role) && <RolePortrait assignment={castOf(next.role)!} size="xs" />}
+                  <span>
+                    <span className="font-medium text-ink">{nameOf(next.role)}</span>
+                    {splitSpeaker(next.role).role ? ` (${shortRole(splitSpeaker(next.role).role)})` : ''}
+                    {next.joins ? ' joins the next meeting' : ' is waiting in the next meeting'}
+                    {next.signals.length > 0 ? ` · ${next.signals.map(signalShort).join(', ')}` : ''}
+                  </span>
+                </span>
+              ) : grade.passed && !canRetry && upNext ? (
                 <span className="t-chip text-slate">Up next: {upNext.title}</span>
-              )}
+              ) : null}
               {canRetry ? (
                 <button
                   type="button"

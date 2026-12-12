@@ -69,7 +69,7 @@ describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchanne
     expect(latestBlock).not.toContain('animate-rise');
   });
 
-  it('enforces human-paced persistent Side Nudge (650ms stagger, zero auto-dismiss, t-nudge, xs avatar) and one CTA at the climax', () => {
+  it('enforces a persistent Side Nudge (one-stagger entrance, zero auto-dismiss, t-nudge, xs avatar) and one CTA at the climax', () => {
     expect(ribbon).toContain('aria-label="Deal telemetry ribbon"');
     expect(ribbon).toContain('aria-keyshortcuts="L"');
     expect(ribbon).toContain('aria-keyshortcuts="C"');
@@ -83,7 +83,8 @@ describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchanne
     expect(reactionFn).not.toContain('New tip from');
     expect(reactionFn).toContain('data-drill-complete');
     expect(reactionFn).not.toContain('title={learnerTurn.content}');
-    expect(aside).toContain('STAGGER_ENTRANCE_MS = 650');
+    // R2 (AG-UX-16, Benney 2026-12-13): the coach follows the buyer by one stagger, not 650 ms of dead air.
+    expect(aside).toContain('STAGGER_ENTRANCE_MS = MOTION.beat.stagger');
     expect(aside).not.toContain('AUTO_COLLAPSE_MS');
     expect(aside).toContain('t-nudge');
     expect(aside).toContain('size="xs"');
