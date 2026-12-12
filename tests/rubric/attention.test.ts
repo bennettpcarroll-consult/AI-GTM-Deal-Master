@@ -90,4 +90,35 @@ describe('attention system', () => {
     expect(read('src/components/reveal/pre-call-play-selector.tsx')).not.toContain('bg-ink text-paper');
     expect(room).toContain('<FieldSignalLine');
   });
+
+  it('R2 wave 1: no spoiler, no early CTA, no answer tells, a flat coach that never covers the table', () => {
+    const room = read('src/components/room-session.tsx');
+    // The table holds the answered line until the reply beat: the next prompt never flashes (AG-UX-15).
+    expect(room).toContain('const heldTurn = reaction ?');
+    expect(room).not.toMatch(/shown\('reply'\) \? \(reaction\.replyTurns\.at\(-1\) \?\? promptTurn\) : promptTurn/);
+    // Continue waits for the state beat; a quiet skip stands in (AG-UX-17).
+    const card = room.slice(room.indexOf('function ReactionCard('), room.indexOf('function TrayLabel('));
+    expect(card).toMatch(/!settled \? \(/);
+    expect(card).toContain('data-skip');
+    // Mechanics that map one fixed control to the elite move are gone, and nothing previews a move's grade on hover.
+    const tactile = read('src/components/reveal/tactile-beats.tsx');
+    expect(tactile).not.toContain('StanceTargetBeat');
+    expect(tactile).not.toContain('RampSliderBeat');
+    expect(room).not.toContain('hoveredMoveIndex');
+    expect(read('src/components/reveal/deal-table-board.tsx')).not.toMatch(/setTimeout|timeoutNudge/);
+    // The coach: flat, no pillar colour, in flow on desktop.
+    const aside = read('src/components/reveal/team-aside.tsx');
+    expect(aside).not.toContain('shadow-lift');
+    expect(aside).not.toMatch(/ring-scale|bg-scale-soft/);
+    const css = read('src/app/globals.css');
+    const slot = css.slice(css.indexOf('.table-aside-slot {'), css.indexOf('}', css.indexOf('.table-aside-slot {')));
+    expect(slot).not.toContain('absolute');
+    // Craft: no ink unread pill, no 10px uppercase eyebrow on the table, no lifted active seat.
+    expect(read('src/components/reveal/deal-telemetry-ribbon.tsx')).not.toMatch(/bg-ink px-1 t-chip tabular-nums text-paper/);
+    const stage = read('src/components/reveal/wide-table-stage.tsx');
+    expect(stage).not.toMatch(/seat-card-active[^"]*shadow-float/);
+    expect(stage).not.toMatch(/t-micro font-medium uppercase text-slate sm:inline/);
+    // The debrief names who is in the next meeting.
+    expect(room).toContain('data-next-meeting');
+  });
 });

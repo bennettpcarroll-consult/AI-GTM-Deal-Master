@@ -4,19 +4,21 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronRight, Lock, Minus, X } from 'lucide-react';
 import type { BackchannelMessage } from '@/lib/anti-quiz';
-import { COLOR } from '@/lib/tokens';
+import { COLOR, MOTION } from '@/lib/tokens';
 import { RolePortrait } from './role-portrait';
 
 export type TeamAsideMode = 'ping' | 'pill' | 'drawer';
 
-const STAGGER_ENTRANCE_MS = 650;
+// The coach follows the buyer's line by one stagger, not 650 ms of dead air (R2, AG-UX-16).
+const STAGGER_ENTRANCE_MS = MOTION.beat.stagger;
 
 /**
  * Spatial Spec — Right-Sized `#call-backchannel` Side Nudge UX.
  * - Generous 330–370px card, 14px/16px padding, 14px radius, 1.5px border + 3px left accent stripe.
  * - 24px avatar moved into the header row alongside sender name + role badge so body owns 100% width.
  * - 14px body text (`t-nudge`, line-height 1.45, `COLOR.tableInkBorder`) for <2s scan legibility.
- * - Human-paced timing: 650ms staggered entrance after buyer quote renders, 260ms gentle slide-up/fade-in,
+ * - Timing: one stagger after the buyer's line, 260ms slide-up/fade-in. On desktop it docks in flow under the
+ *   table as one row, so it never covers a seat or the table (R2, AG-UX-16),
  *   and persistent until read (ZERO auto-dismiss while on that beat).
  */
 export function TeamAside({
@@ -37,7 +39,7 @@ export function TeamAside({
   const latestId = latest?.id ?? null;
   const [revealedId, setRevealedId] = useState<string | null>(null);
 
-  // Staggered entrance: delay by 650ms after buyer quote renders so player reads buyer first.
+  // Staggered entrance: one beat stagger after the buyer's line so the player reads the buyer first.
   useEffect(() => {
     if (mode !== 'ping' || !latestId) {
       setRevealedId(null);
@@ -97,21 +99,21 @@ export function TeamAside({
       aria-label="Team aside whisper"
       data-attn={attn}
       style={!isAlert ? { background: COLOR.paper } : undefined}
-      className={`team-aside-card animate-nudge-in rounded-nudge border-l-3 shadow-lift ${
+      className={`team-aside-card animate-nudge-in rounded-nudge border-l-3 lg:flex lg:items-center lg:gap-3 ${
         isAlert
           ? 'border-leak border-l-leak bg-leak-soft/95'
           : 'border-tableHairline border-l-profit bg-paper'
       }`}
     >
       {/* Header row with 24px avatar + sender name + role badge so body owns 100% width */}
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 lg:shrink-0">
         <div className="flex min-w-0 items-center gap-2">
           {latest.senderAssignment && (
             <div className="shrink-0">
               <RolePortrait
                 assignment={latest.senderAssignment}
                 size="xs"
-                ringClass="ring-1 ring-scale/40"
+                ringClass="ring-1 ring-tableHairline"
               />
             </div>
           )}
@@ -131,7 +133,7 @@ export function TeamAside({
             {latest.senderName}
           </span>
           {latest.senderTag && (
-            <span className="shrink-0 rounded-xs bg-scale-soft px-1.5 py-0.5 t-chip font-medium text-scale-ink">
+            <span className="shrink-0 rounded-xs bg-deep px-1.5 py-0.5 t-chip font-medium text-charcoal">
               {latest.senderTag}
             </span>
           )}
@@ -147,12 +149,12 @@ export function TeamAside({
       </div>
 
       {/* Full-width 14px high-contrast message body */}
-      <p data-nudge-body="" className="mt-1.5 w-full t-nudge text-tableInkBorder">
+      <p data-nudge-body="" className="mt-1.5 w-full t-nudge text-tableInkBorder lg:mt-0 lg:min-w-0 lg:flex-1">
         {latest.body}
       </p>
 
-      <div className="mt-2 flex items-center justify-between gap-2 border-t border-tableHairline pt-1.5">
-        <span className="inline-flex items-center gap-1 t-chip text-slate">
+      <div className="mt-2 flex items-center justify-between gap-2 border-t border-tableHairline pt-1.5 lg:mt-0 lg:shrink-0 lg:border-t-0 lg:pt-0">
+        <span className="inline-flex items-center gap-1 t-chip text-slate lg:hidden">
           <Lock className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
           #call-backchannel
         </span>

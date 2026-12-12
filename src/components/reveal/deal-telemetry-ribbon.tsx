@@ -169,7 +169,7 @@ export function DealTelemetryRibbon({
             {unreadCount > 0 && (
               <span
                 key={badgePulseKey}
-                className="animate-badge-pulse inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 t-chip tabular-nums text-paper"
+                className="animate-badge-pulse inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-hairline bg-paper px-1 t-chip tabular-nums text-charcoal"
               >
                 {unreadCount}
               </span>

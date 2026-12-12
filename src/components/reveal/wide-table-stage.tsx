@@ -258,7 +258,7 @@ export function WideTableStage({
             onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
             aria-pressed={isInspected}
             aria-label={`${displayName}, ${displayRole}, ${meta.label}${carried ? ', carried in from last meeting' : ''}, speaking`}
-            className="seat-card-active flex w-full items-center gap-3 rounded-panel bg-paper px-3 py-2 text-left shadow-float"
+            className="seat-card-active flex w-full items-center gap-3 rounded-panel bg-paper px-3 py-2 text-left"
           >
             <div className="shrink-0">
               <RolePortrait assignment={assignment} size="lg" posture={meta.portrait} />
@@ -427,7 +427,7 @@ export function WideTableStage({
               >
                 {cutInBadge}
                 {activeSpeakerEyebrow && (
-                  <span className="hidden whitespace-nowrap t-micro font-medium uppercase text-slate sm:inline">
+                  <span className="hidden whitespace-nowrap t-label text-slate sm:inline">
                     {activeSpeakerEyebrow}
                   </span>
                 )}
