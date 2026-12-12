@@ -88,6 +88,11 @@
       ]
     }
   },
+  "agenda": {
+    "opening": "Opening",
+    "value": "Value and risk",
+    "next": "Next step"
+  },
   "forecast": {
     "stages": [
       "Pipeline",

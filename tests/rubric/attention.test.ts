@@ -6,6 +6,7 @@ import { ATTENTION, BEAT_ATTENTION } from '@/lib/tokens';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { shortRole } from '@/components/reveal/wide-table-stage';
 import { listenerCues } from '@/lib/listeners';
+import { agendaPhase } from '@/lib/agenda';
 import type { Pick } from '@/lib/deal-room';
 
 /**
@@ -107,7 +108,9 @@ describe('attention system', () => {
     expect(tactile).not.toContain('StanceTargetBeat');
     expect(tactile).not.toContain('RampSliderBeat');
     expect(room).not.toContain('hoveredMoveIndex');
-    expect(read('src/components/reveal/deal-table-board.tsx')).not.toMatch(/setTimeout|timeoutNudge/);
+    // The shared-responsibility board showed the same three ops lanes after every interrupt (a CFO's budget, a team's job
+    // worries), with a grade-keyed hover preview: retired in R2 wave 3; the evidence slips are the table's artifacts.
+    expect(room).not.toContain('DealTableBoard');
     // The coach: flat, no pillar colour, in flow on desktop.
     const aside = read('src/components/reveal/team-aside.tsx');
     expect(aside).not.toContain('shadow-lift');
@@ -162,5 +165,19 @@ describe('attention system', () => {
     expect(up).toHaveLength(1);
     expect(up[0]!.key).toBe('Malcolm, Chief Procurement Officer');
     expect(listenerCues(cues, seats, undefined, { ...elite, signal: null } as unknown as Pick)).toEqual([]);
+  });
+
+  it('R2 wave 3: evidence lies on the table, the agenda names the part of the meeting, never a clock', () => {
+    const room = read('src/components/room-session.tsx');
+    const stage = read('src/components/reveal/wide-table-stage.tsx');
+    expect(stage).toContain('data-evidence');
+    expect(room).toContain('evidence={tableEvidence}');
+    // Slips come only from bound buyer turns (the evidence invariant), never from learner text.
+    expect(room).toContain('shownBindings[signal].transcript_turn_id');
+    expect(room).toMatch(/curriculum\.room\.agenda\[agendaPhase\(/);
+    expect(agendaPhase(0, 7)).toBe('opening');
+    expect(agendaPhase(3, 7)).toBe('value');
+    expect(agendaPhase(5, 7)).toBe('next');
+    expect(read('src/lib/agenda.ts')).not.toMatch(/setInterval|setTimeout|minute|Date\.now/);
   });
 });

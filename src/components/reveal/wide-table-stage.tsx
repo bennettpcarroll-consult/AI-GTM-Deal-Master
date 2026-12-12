@@ -102,6 +102,7 @@ export function WideTableStage({
   cutInBadge,
   heard,
   listening = [],
+  evidence = [],
   thinkingSpeaker = null,
   carriedIn,
   youLit = false,
@@ -125,6 +126,8 @@ export function WideTableStage({
   heard?: { by: string; thought: string } | null;
   /** Silent seats that react to the move, once it settles (R2, T9): a quiet line on the seat, no badge. */
   listening?: ListenerCue[];
+  /** What the buyer has put on the table (R2, T13): signal and their words, shown when no hears line holds the slot. */
+  evidence?: TableEvidence[];
   /** The person you addressed, thinking while your line sits on the table (R2, AG-UX-15). */
   thinkingSpeaker?: string | null;
   /** The quote this person gave last meeting (UX-11): shown on their seat, not in a tooltip on the HUD. */
@@ -450,10 +453,11 @@ export function WideTableStage({
               <div
                 data-anchor="read"
                 className={`tabletop-hears-slot flex items-center justify-center transition-opacity duration-quick ${
-                  heard ? 'opacity-100' : 'pointer-events-none opacity-0'
+                  heard || evidence.length > 0 ? 'opacity-100' : 'pointer-events-none opacity-0'
                 }`}
-                aria-hidden={!heard}
+                aria-hidden={!heard && evidence.length === 0}
               >
+                {!heard && evidence.length > 0 && <EvidenceSlips items={evidence} />}
                 {heard && (
                   <figure
                     data-attn={hearsAttn}
@@ -513,5 +517,48 @@ function ThinkingDots() {
         />
       ))}
     </span>
+  );
+}
+
+export interface TableEvidence {
+  signal: string;
+  label: string;
+  quote: string;
+  status: string;
+}
+
+/**
+ * Evidence on the table (R2, T13 / AG-UX-20): each signal the buyer opened or verified lies on the linen as a slip with
+ * their own words. Dashed while opened, solid once verified, leak dot when a later trap put it at risk. Tap for the quote.
+ */
+function EvidenceSlips({ items }: { items: TableEvidence[] }) {
+  const [open, setOpen] = useState<string | null>(null);
+  return (
+    <ul data-evidence="" aria-label="On the table" className="flex flex-wrap items-center justify-center gap-2">
+      {items.map((item) => {
+        const expanded = open === item.signal;
+        return (
+          <li key={item.signal} className="animate-rise">
+            <button
+              type="button"
+              data-slip={item.status}
+              aria-expanded={expanded}
+              onClick={() => setOpen(expanded ? null : item.signal)}
+              title={item.quote}
+              className={`inline-flex items-center gap-1.5 rounded-sm border bg-paper px-3 py-1 text-left t-chip text-charcoal transition-colors hover:border-rule-strong ${
+                item.status === 'opened' ? 'border-dashed border-rule-strong' : 'border-tableHairline'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-1.5 shrink-0 rounded-full ${item.status === 'verified' ? 'bg-profit' : item.status === 'at_risk' ? 'bg-leak' : 'bg-slate'}`}
+              />
+              <span className="font-medium text-ink">{item.label}</span>
+              <span className={`italic ${expanded ? 'max-w-stage' : 'max-w-label truncate'}`}>“{item.quote}”</span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

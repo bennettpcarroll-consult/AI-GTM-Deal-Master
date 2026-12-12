@@ -14,7 +14,6 @@ import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens'
 import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
 import { DealSheet } from './reveal/deal-sheet';
 import { BriefSheet, openBrief } from './brief/brief-sheet';
-import { DealTableBoard } from './reveal/deal-table-board';
 import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RedlineClauseBeat } from './reveal/tactile-beats';
@@ -46,6 +45,7 @@ import {
 import { deriveDealDebts } from '@/lib/deal-debt';
 import { assignmentForRole, castLookup, seatMatchesSpeaker } from '@/lib/role-archetypes';
 import { listenerCues } from '@/lib/listeners';
+import { agendaPhase } from '@/lib/agenda';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, forecastWithMeeting, type Forecast } from '@/lib/forecast';
@@ -908,6 +908,17 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const visibleMessages = hints ? allMessages : allMessages.filter((m) => m.severity !== 'coach');
   // Until the reply beat the table holds the line you answered: the next turn's prompt never flashes early (R2, AG-UX-15).
   const heldTurn = reaction ? (reaction.prevRoom.sim.turns.at(-1) ?? promptTurn) : promptTurn;
+  // The table as evidence board (R2, T13 / AG-UX-20): what the buyer has put on the table stays there, newest first, max 3.
+  const tableEvidence = roomSignals
+    .filter((signal) => ['verified', 'at_risk', 'opened'].includes(signalStatuses[signal]))
+    .map((signal) => {
+      const turnId = shownBindings[signal].transcript_turn_id;
+      const turn = turnId ? view.sim.turns.find((candidate) => candidate.id === turnId) : undefined;
+      return turn ? { signal, label: signalShort(signal), quote: turn.content, status: signalStatuses[signal], at: view.sim.turns.indexOf(turn) } : null;
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null)
+    .sort((a, b) => b.at - a.at)
+    .slice(0, 3);
   // You speak first (R2, T10 / AG-UX-15): on commit and thinking your line is on the table, then the reply replaces it.
   const tableTurn = reaction && shown('reply') ? (reaction.replyTurns.at(-1) ?? heldTurn) : (reaction?.learnerTurn ?? heldTurn);
   const replier = reaction?.replyTurns.at(-1)?.speakerRole;
@@ -988,7 +999,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   value={progress.value}
                   max={progress.max}
                   label="Meeting progress"
-                  caption={`${progress.value} of ${progress.max}`}
+                  caption={`${curriculum.room.agenda[agendaPhase(progress.value, progress.max)]} · ${progress.value} of ${progress.max}`}
                 />
               </div>
               <div className="flow-bar-right">
@@ -1055,6 +1066,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           cutInBadge={cutInBadge}
           heard={tableHeard}
           listening={listening}
+          evidence={tableEvidence}
           thinkingSpeaker={thinkingSpeaker}
           carriedIn={carry?.quote ?? null}
           youLit={youLit}
@@ -1170,12 +1182,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     />
                   )}
                   <TrayLabel label="Your move" count={beat.moves.length} />
-                  {beat.kind === 'interrupt' && (
-                    <div className="lg:hidden">
-                      {/* No hover preview: it painted the elite move green before the pick, an answer tell (R2, I.1). */}
-                      <DealTableBoard />
-                    </div>
-                  )}
                   <div className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
                     {beat.moves.map((move, index) => (
                       <button
