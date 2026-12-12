@@ -880,13 +880,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const trapTriggered = Boolean(reaction && reaction.outcome.kind !== 'elite');
 
   const cutInBadge = activeCutIn && !reaction ? (
-    <span className="inline-flex animate-rise items-center gap-1.5 rounded-full border border-tableHairline bg-paper py-0.5 pl-1 pr-3 t-chip font-medium text-ink">
+    <span className="inline-flex animate-rise items-center gap-1.5 whitespace-nowrap rounded-full border border-tableHairline bg-paper py-0.5 pl-1 pr-3 t-chip font-medium text-ink shadow-sm">
       <RolePortrait
         assignment={cutInCast ?? assignmentForRole(activeCutIn.role)}
         size="sm"
       />
       <span className="live-dot h-1.5 w-1.5 rounded-full bg-leak" aria-hidden="true" />
-      + {cutInCast?.firstName ? `${cutInCast.firstName} · ` : ''}{activeCutIn.displayRole} joined
+      <span>+ {cutInCast?.firstName ? `${cutInCast.firstName} · ` : ''}{activeCutIn.displayRole} joined</span>
     </span>
   ) : null;
 
@@ -898,7 +898,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         drillShell
         top={
           // Row 1: 48px/44px Utility Chrome (Exit, Kicker, Brief (B), 5-segment Progress, Controls)
-          <div data-room-header className="drill-row-chrome sticky top-0 z-30 -mx-5 -mt-4 border-b border-tableHairline bg-paper px-5 sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:mt-0 lg:border-b-0 lg:bg-transparent lg:px-0">
+          <div data-room-header className="drill-row-chrome sticky top-0 z-20 -mx-5 -mt-4 border-b border-tableHairline bg-paper px-5 sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:mt-0 lg:border-b-0 lg:bg-transparent lg:px-0">
             <div className="flow-bar">
               <div className="flow-bar-left">
                 {room.picks.length === 0 ? (
@@ -974,7 +974,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           </div>
         )}
 
-        {/* Row 3: Deterministic 3x3 Wide Table POV Stage (minmax(0, 1fr), zero clipping, zero collisions) */}
+        {/* Row 3: Boardroom Gravity Well Stage (flex-1, exact 24–28px orbital proximity, zero clipping) */}
         <WideTableStage
           seats={table}
           activeSpeaker={activeSpeaker}
@@ -984,6 +984,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           cutInBadge={cutInBadge}
           reactionPill={tableReactionPill}
           reactionTone={tableReactionTone}
+          youLit={youLit}
           asideOverlay={
             visibleMessages.length > 0 ? (
               <TeamAside
@@ -1008,11 +1009,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           )}
         </WideTableStage>
 
-        {/* Row 4: Fixed-Height Action Dock (184px at 1440px, 168px at 1280px, CLS = 0.000 across Decision <-> Reaction) */}
-        <div className="room-action-dock mt-4 p-4 lg:mt-0 lg:px-5 lg:py-3">
+        {/* Row 4: Flex-Aware Auto-Height Action Dock (zero internal scrollbars across all beats, P0-2 / P0-3) */}
+        <div data-dock="" className="room-action-dock mt-4 p-4 lg:mt-0 lg:px-5 lg:py-3">
           {reaction ? (
             <ReactionCard
               reaction={reaction}
+              speakerName={tableSpeaker?.name ?? null}
               done={done}
               walkedOut={room.walkedOut}
               reduced={reduced}
@@ -1023,11 +1025,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               onFinish={finish}
             />
           ) : (
-            <div className="flex h-full min-h-0 flex-col justify-center gap-2">
+            <div className="flex flex-col gap-2">
               {beat?.catchLine && catching && (
                 <div
                   key={`catch-${beat.id}`}
-                  className={`flex h-full min-h-0 flex-col gap-2 ${reduced ? '' : 'animate-rise'}`}
+                  className={`flex flex-col gap-2 ${reduced ? '' : 'animate-rise'}`}
                   role="group"
                   aria-label="Catch the line"
                 >
@@ -1036,11 +1038,21 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                       <Zap className="h-3.5 w-3.5" aria-hidden="true" />
                       Catch the line — tap the risky sentence
                     </p>
+                    <span className="t-chip hidden text-slate lg:inline">Keys 1–{beat.catchLine.sentences.length}</span>
                   </div>
-                  <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
                     {beat.catchLine.sentences.map((sentence, index) => (
-                      <button key={sentence} type="button" className="choice h-full items-start" onClick={(event) => commit(index, event.currentTarget)}>
-                        <span className="t-small italic">“{sentence}”</span>
+                      <button
+                        key={sentence}
+                        type="button"
+                        data-choice-card=""
+                        className="choice min-h-20 flex-col items-start justify-start gap-2 px-4 py-3"
+                        onClick={(event) => commit(index, event.currentTarget)}
+                      >
+                        <span className="keycap" aria-hidden="true">
+                          {index + 1}
+                        </span>
+                        <span className="t-small italic leading-snug text-ink">“{sentence}”</span>
                       </button>
                     ))}
                   </div>
@@ -1051,54 +1063,32 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />
               )}
 
-              {beat && !catching && activeProofChips && (
-                <div className="lg:hidden">
-                  <ProofChipBar
-                    chips={activeProofChips}
-                    pinnedIds={pinnedChips}
-                    onToggle={toggleProofChip}
-                  />
-                </div>
-              )}
-
               {beat && !catching && beat.skillId === 'C4' ? (
-                <div className="overflow-y-auto">
-                  <RampSliderBeat beat={beat} onCommit={(index) => commit(index)} />
-                </div>
+                <RampSliderBeat beat={beat} onCommit={(index) => commit(index)} />
               ) : beat && !catching && (beat.skillId === 'C3' || beat.skillId === 'C5') ? (
-                <div className="overflow-y-auto">
-                  <ProofPinDropBeat beat={beat} onCommit={(index) => commit(index)} />
-                </div>
+                <ProofPinDropBeat beat={beat} onCommit={(index) => commit(index)} />
               ) : beat && !catching && beat.skillId === 'E3' && table.length > 0 ? (
-                <div className="overflow-y-auto">
-                  <StanceTargetBeat beat={beat} seats={table} onCommit={(index) => commit(index)} />
-                </div>
+                <StanceTargetBeat beat={beat} seats={table} onCommit={(index) => commit(index)} />
               ) : beat && !catching && tier === 4 && beat.signal === 'paper_process' ? (
-                <div className="overflow-y-auto">
-                  <RedlineClauseBeat beat={beat} onCommit={(index) => commit(index)} />
-                </div>
+                <RedlineClauseBeat beat={beat} onCommit={(index) => commit(index)} />
               ) : beat && !catching && (
                 <div
                   ref={movesRef}
                   key={`${beat.id}-${room.attempts}`}
                   data-anchor="options"
-                  className={`flex h-full min-h-0 w-full flex-col gap-2 ${reduced ? '' : 'animate-rise'}`}
+                  className={`flex w-full flex-col gap-2 ${reduced ? '' : 'animate-rise'}`}
                   role="group"
                   aria-label="Your move"
                 >
-                  <div className="flex shrink-0 items-center justify-between gap-2 px-1">
-                    <div className="flex items-center gap-3">
-                      <p className="t-label text-slate">Your move</p>
-                      {activeProofChips && (
-                        <div className="hidden lg:block">
-                          <ProofChipBar
-                            chips={activeProofChips}
-                            pinnedIds={pinnedChips}
-                            onToggle={toggleProofChip}
-                          />
-                        </div>
-                      )}
-                    </div>
+                  {activeProofChips && (
+                    <ProofChipBar
+                      chips={activeProofChips}
+                      pinnedIds={pinnedChips}
+                      onToggle={toggleProofChip}
+                    />
+                  )}
+                  <div className="flex items-center justify-between gap-2 px-1">
+                    <p className="t-label text-slate">Your move</p>
                     <span className="t-chip hidden text-slate lg:inline">Keys 1–{beat.moves.length}</span>
                   </div>
                   {beat.kind === 'interrupt' && (
@@ -1128,12 +1118,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                       />
                     </div>
                   )}
-                  <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
                     {beat.moves.map((move, index) => (
                       <button
                         key={move.text}
                         type="button"
-                        className="choice h-full flex-col items-start justify-start gap-2 overflow-y-auto px-4 py-3"
+                        data-choice-card=""
+                        className="choice min-h-20 flex-col items-start justify-start gap-2 px-4 py-3"
                         style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
                         onMouseEnter={() => setHoveredMoveIndex(index)}
                         onMouseLeave={() => setHoveredMoveIndex(null)}
@@ -1155,7 +1146,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               )}
 
               {done && !beat && (
-                <div className="flex h-full items-center justify-end">
+                <div className="flex items-center justify-end py-2">
                   <button type="button" onClick={finish} className="btn-ink-cta">
                     {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1167,7 +1158,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           )}
         </div>
 
-        {/* Leaving confirmation modal overlay (fixed z-50 so Row 3/4 never shift) */}
+        {/* Leaving confirmation modal overlay (fixed z-50 so stage & dock never shift) */}
         {leaving && footer && (
           <div
             className="fixed inset-0 z-50 grid place-items-center bg-ink/30 p-4 backdrop-blur-sm"
@@ -1179,7 +1170,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           </div>
         )}
 
-        {/* State C: On-Demand Slide-Over Deal Ledger & #call-backchannel Drawer (z-50, never reflows Rows 1–4) */}
+        {/* State C: On-Demand Slide-Over Deal Ledger & #call-backchannel Drawer (portaled z-50, never reflows stage) */}
         <TeamAsideDrawer
           open={asideMode === 'drawer'}
           onClose={() => handleAsideModeChange('pill')}
@@ -1212,14 +1203,15 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 }
 
 /**
- * Spatial Spec v4.1 — Fixed Row 4 Reaction Dock (D-02 & D-04).
+ * Spatial Spec — Flex-Aware Row 4 Reaction Dock (P0-2, D-02, D-04, Lens 5).
  * Strict Non-Duplication: the buyer's spoken quote and inner-thought reaction live ONLY on the
  * tabletop above. Row 4 renders a clean 2-column horizontal split:
- *   Left:  `You:` turn receipt (max 2 lines) + Signal/Ledger impact badge (+ compact elite move drawer on miss)
- *   Right: Solid Editorial Ink `Continue → [Enter]` pill CTA (zero consumer rainbow gradient, zero external footer)
+ *   Left:  `You:` turn receipt (max 2 lines) + Signal/Ledger impact badge (+ Hold-the-Line consequence if resolved)
+ *   Right: Solid Editorial Ink `Continue → [Enter]` pill CTA (zero rainbow gradient, zero external footer)
  */
 function ReactionCard({
   reaction,
+  speakerName,
   done,
   walkedOut,
   reduced,
@@ -1236,6 +1228,7 @@ function ReactionCard({
     upgraded: { signal: SignalId; level: 'opened' | 'verified' } | null;
     pushback?: PushbackBeat | null;
   };
+  speakerName?: string | null;
   done: boolean;
   walkedOut: boolean;
   reduced: boolean;
@@ -1254,9 +1247,10 @@ function ReactionCard({
 
   if (waitingPushback && pushback) {
     return (
-      <div data-reaction-card className={`flex h-full min-h-0 flex-col justify-center overflow-y-auto ${reduced ? '' : 'animate-rise'}`}>
+      <div data-reaction-card className={`flex flex-col justify-center ${reduced ? '' : 'animate-rise'}`}>
         <HoldTheLineInline
           pushback={pushback}
+          speakerName={speakerName}
           choice={pushbackChoice}
           onResolve={onResolvePushback}
         />
@@ -1267,78 +1261,90 @@ function ReactionCard({
   return (
     <div
       data-reaction-card
-      className={`grid h-full min-h-0 grid-cols-1 items-center gap-4 lg:grid-cols-12 ${reduced ? '' : 'animate-rise'}`}
+      className={`flex flex-col gap-2 ${reduced ? '' : 'animate-rise'}`}
       aria-label="Buyer reaction"
     >
-      {/* Left column: Turn receipt & Signal / Ledger delta */}
-      <div className="flex min-w-0 flex-col justify-center gap-2 lg:col-span-9">
-        {learnerTurn && (
-          <p className="line-clamp-2 t-small text-charcoal" title={learnerTurn.content}>
-            <span className="font-medium text-slate">You:</span> “{learnerTurn.content}”
-          </p>
-        )}
+      {/* Lens 5: Explicit 1-line commercial consequence banner when Hold the Line just resolved */}
+      {pushback && pushbackChoice !== null && (
+        <HoldTheLineInline
+          pushback={pushback}
+          speakerName={speakerName}
+          choice={pushbackChoice}
+          onResolve={onResolvePushback}
+        />
+      )}
 
-        <div className="flex flex-wrap items-center gap-2">
-          {upgraded ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-profit-soft px-3 py-1 t-chip font-medium text-profit-ink">
-              <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-              {signalLabel(upgraded.signal)} {upgraded.level === 'verified' ? 'verified' : 'opened'}
-            </span>
-          ) : (
-            <span
-              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 t-chip font-medium ${
-                good ? 'bg-profit-soft text-profit-ink' : 'bg-leak-soft text-leak-ink'
-              }`}
-            >
-              {good ? (
+      <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
+        {/* Left column: Turn receipt & Signal / Ledger delta (zero native title tooltip, P0-9) */}
+        <div className="flex min-w-0 flex-col justify-center gap-2 lg:col-span-9">
+          {learnerTurn && (
+            <p className="line-clamp-2 t-small text-charcoal">
+              <span className="font-medium text-slate">You:</span> “{learnerTurn.content}”
+            </p>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2">
+            {upgraded ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-profit-soft px-3 py-1 t-chip font-medium text-profit-ink">
                 <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-              ) : (
-                <MessageSquareWarning className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-              {headline}
-            </span>
-          )}
+                {signalLabel(upgraded.signal)} {upgraded.level === 'verified' ? 'verified' : 'opened'}
+              </span>
+            ) : (
+              <span
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1 t-chip font-medium ${
+                  good ? 'bg-profit-soft text-profit-ink' : 'bg-leak-soft text-leak-ink'
+                }`}
+              >
+                {good ? (
+                  <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                ) : (
+                  <MessageSquareWarning className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                {headline}
+              </span>
+            )}
 
-          {missLine && (
-            <span className="min-w-0 flex-1 truncate t-chip text-slate" title={missLine}>
-              {missLine}
-            </span>
-          )}
+            {missLine && (
+              <span className="min-w-0 flex-1 truncate t-chip text-slate">
+                {missLine}
+              </span>
+            )}
 
-          {!good && (
-            <button
-              type="button"
-              onClick={() => setShowElite((open) => !open)}
-              aria-expanded={showElite}
-              className="shrink-0 rounded-full border border-tableHairline bg-paper px-3 py-1 t-chip font-medium text-ink transition hover:border-ink"
-            >
-              {showElite ? 'Hide elite move' : 'See elite move'}
-            </button>
+            {!good && (
+              <button
+                type="button"
+                onClick={() => setShowElite((open) => !open)}
+                aria-expanded={showElite}
+                className="shrink-0 rounded-full border border-tableHairline bg-paper px-3 py-1 t-chip font-medium text-ink transition hover:border-ink"
+              >
+                {showElite ? 'Hide elite move' : 'See elite move'}
+              </button>
+            )}
+          </div>
+
+          {!good && showElite && (
+            <p className="line-clamp-2 rounded-tile border border-tableHairline bg-paper px-3 py-1.5 t-chip text-charcoal">
+              <span className="font-medium text-profit-ink">Elite:</span> “{outcome.elite}”
+            </p>
           )}
         </div>
 
-        {!good && showElite && (
-          <p className="line-clamp-2 rounded-tile border border-tableHairline bg-paper px-3 py-1.5 t-chip text-charcoal">
-            <span className="font-medium text-profit-ink">Elite:</span> “{outcome.elite}”
-          </p>
-        )}
-      </div>
-
-      {/* Right column: Solid Editorial Ink Continue -> [Enter] CTA (D-04, zero rainbow gradient) */}
-      <div className="flex items-center justify-end lg:col-span-3">
-        {done ? (
-          <button type="button" onClick={onFinish} className="btn-ink-cta">
-            <span>{walkedOut ? 'See what went wrong' : 'See your debrief'}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-chip text-paper sm:inline">Enter</span>
-          </button>
-        ) : (
-          <button type="button" onClick={onContinue} className="btn-ink-cta">
-            <span>Continue</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-chip text-paper sm:inline">Enter</span>
-          </button>
-        )}
+        {/* Right column: Solid Editorial Ink Continue -> [Enter] CTA (zero rainbow gradient) */}
+        <div className="flex items-center justify-end lg:col-span-3">
+          {done ? (
+            <button type="button" onClick={onFinish} className="btn-ink-cta">
+              <span>{walkedOut ? 'See what went wrong' : 'See your debrief'}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-chip text-paper sm:inline">Enter</span>
+            </button>
+          ) : (
+            <button type="button" onClick={onContinue} className="btn-ink-cta">
+              <span>Continue</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-chip text-paper sm:inline">Enter</span>
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -1539,10 +1545,10 @@ function QuoteDock({ turns }: { turns: Turn[] }) {
       // It lands on the pill's right edge and fades out as it lands (audit 2026-12-05, P0): a ghost left at 20%
       // opacity over the row read as text overlapping the signal's icon and label.
       style={{
-        left: landed ? to.right : from.left + 16,
-        top: landed ? to.top + to.height / 2 : from.top + 8,
+        left: landed ? to.right : to.right + 24,
+        top: to.top + to.height / 2,
         opacity: landed ? 0 : 1,
-        transform: landed ? 'translate(-100%, -50%) scale(0.6)' : 'scale(1)',
+        transform: landed ? 'translate(-100%, -50%) scale(0.6)' : 'translate(-100%, -50%) scale(1)',
         transformOrigin: 'right center'
       }}
     >
@@ -1671,13 +1677,11 @@ function Debrief({
   );
   const proofTurn = (id: string | null | undefined) => (id ? record.transcript.find((turn) => turn.id === id && turn.speaker === 'buyer') : undefined);
 
-  const roomSpeakers = [
-    ...new Map(
-      record.transcript
-        .filter((t) => t.speaker === 'buyer' && t.speakerRole)
-        .map((t) => [t.speakerRole, t.speakerRole] as const)
-    ).values()
-  ].slice(0, 4);
+  const debriefSeats = committeeSeats(
+    scene,
+    personas,
+    record.transcript.filter((t) => t.speaker === 'buyer' && t.speakerRole).map((t) => t.speakerRole)
+  ).slice(0, 5);
 
   const continueHref = firstPass ? beatHref(`/room/${tier}/drill-${drillIndex + 1}`) : (upNext?.href ?? '/path');
 
@@ -1707,7 +1711,7 @@ function Debrief({
       }
     >
       <div className="room-grid flex-1 items-start py-6">
-        <div className="cascade min-w-0 overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
+        <div className="min-w-0 overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
           {/* Band A: Headline + Unified 3-Column Metric Strip */}
           <div className="p-6 lg:p-8">
             <div className="flex flex-wrap items-baseline gap-4">
@@ -1719,7 +1723,7 @@ function Debrief({
             {isBoss && grade.passed && tier < 4 && <p className="mt-2 t-item text-profit-ink">Pillar 0{tier + 1} unlocked</p>}
             {!grade.passed && !room.walkedOut && <p className="mt-2 t-small text-charcoal">{failReason(grade)}</p>}
 
-            <dl className="cascade mt-6 grid grid-cols-3 divide-x divide-hairline rounded-panel border border-hairline bg-deep/60 py-4">
+            <dl className="mt-6 grid grid-cols-3 divide-x divide-hairline rounded-panel border border-hairline bg-deep/60 py-4">
               {[
                 {
                   label: 'Deal stage',
@@ -1755,11 +1759,10 @@ function Debrief({
             {room.picks.length > 0 && (
               <div className="mt-4 flex items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2">
                 <span className="t-chip font-medium text-slate">Room temperature</span>
-                <div className="cascade flex items-center gap-1.5" aria-label="Beat-by-beat momentum">
+                <div className="flex items-center gap-1.5" aria-label="Beat-by-beat momentum">
                   {room.picks.map((pick, idx) => (
                     <span
                       key={`${pick.beatId}-${idx}`}
-                      title={`Beat ${idx + 1}: ${pick.kind === 'elite' ? 'Strong' : 'Miss'}`}
                       className={`h-2.5 w-6 rounded-full ${
                         pick.kind === 'elite' ? 'bg-profit' : 'bg-leak'
                       }`}
@@ -1793,44 +1796,48 @@ function Debrief({
             {misses.length > 0 && <MovesToSharpen misses={misses} />}
           </div>
 
-          {/* Band B: Room Outcome Strip */}
-          {roomSpeakers.length > 0 && (
-              <div className="border-t border-hairline px-6 py-4 lg:px-8">
-                <p className="t-label mb-3">How you left the room</p>
-                <ul className="flex flex-wrap items-center gap-4">
-                  {roomSpeakers.map((role) => {
-                    const posture = room.walkedOut && walkoutRole === role ? 'guarded' : postureFor(room, role);
-                    const postureLabel = posture === 'guarded' ? 'Guarded' : posture === 'leaning_in' ? 'Leaning in' : 'Warm';
-                    const postureTone = posture === 'guarded' ? 'text-leak-ink' : posture === 'leaning_in' ? 'text-profit-ink' : 'text-slate';
-                    const portraitPosture = posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture;
-                    return (
-                      <li key={role} className="flex items-center gap-2">
-                        <RolePortrait assignment={castOf(role) ?? assignmentForRole(role)} size="sm" posture={portraitPosture} />
-                        <span className="t-small font-medium text-ink">{nameOf(role)}</span>
-                        <span className={`t-chip font-medium ${postureTone}`}>
-                          · {postureLabel}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
+          {/* Band B: Symmetric Full-Committee Outcome Grid (P0-8: all seated buyers shown, never just 1) */}
+          {debriefSeats.length > 0 && (
+            <div className="border-t border-hairline px-6 py-4 lg:px-8">
+              <p className="t-label mb-3">How you left the room</p>
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {debriefSeats.map((seat) => {
+                  const posture = room.walkedOut && walkoutRole === seat.key ? 'guarded' : postureFor(room, seat.key);
+                  const postureLabel = posture === 'guarded' ? 'Guarded' : posture === 'leaning_in' ? 'Leaning in' : 'Warm';
+                  const postureTone = posture === 'guarded' ? 'text-leak-ink' : posture === 'leaning_in' ? 'text-profit-ink' : 'text-slate';
+                  const portraitPosture = posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture;
+                  const fullName = seat.role ? seat.name : nameOf(seat.key);
+                  return (
+                    <li
+                      key={seat.key}
+                      className="flex items-center gap-3 rounded-panel border border-tableHairline bg-stagePaper px-3 py-2"
+                    >
+                      <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size="sm" posture={portraitPosture} />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate t-small font-medium text-ink">{fullName}</p>
+                        <p className={`t-chip font-medium ${postureTone}`}>{postureLabel}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           )}
 
-          {/* Band C: Anchored Action Footer */}
+          {/* Band C: Anchored Action Footer (immediate opacity 1, crisp ink contrast, P0-8) */}
           <div className="flex flex-col gap-3 border-t border-hairline bg-deep/50 px-6 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-8">
             {grade.passed || canRetry ? (
               <button
                 type="button"
                 onClick={onRetake}
-                className="inline-flex min-h-10 items-center justify-center rounded-full border border-hairline bg-paper px-4 py-2 t-small font-medium text-charcoal transition hover:bg-deep"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-ink bg-paper px-5 py-2 t-small font-medium text-ink transition hover:bg-deep"
               >
                 {grade.passed ? 'Practice again' : 'Replay the whole capstone'}
               </button>
             ) : (
               <Link
                 href="/path"
-                className="inline-flex min-h-10 items-center justify-center rounded-full border border-hairline bg-paper px-4 py-2 t-small font-medium text-charcoal transition hover:bg-deep"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-ink bg-paper px-5 py-2 t-small font-medium text-ink transition hover:bg-deep"
               >
                 Back to my path
               </Link>
@@ -1844,14 +1851,14 @@ function Debrief({
                 <button
                   type="button"
                   onClick={() => onRetry?.(missedBeats)}
-                  className="btn-lit sm:w-auto sm:px-10"
+                  className="btn-ink-cta sm:w-auto sm:px-8"
                 >
                   <Repeat className="h-4 w-4" aria-hidden="true" /> Retry {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
                 </button>
               ) : grade.passed ? (
                 <Link
                   href={continueHref}
-                  className="btn-lit sm:w-auto sm:px-10"
+                  className="btn-ink-cta sm:w-auto sm:px-8"
                 >
                   Continue <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
