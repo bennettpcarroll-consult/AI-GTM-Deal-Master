@@ -7,6 +7,7 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import { shortRole } from '@/components/reveal/wide-table-stage';
 import { listenerCues } from '@/lib/listeners';
 import { agendaPhase } from '@/lib/agenda';
+import { compileFollowUp, followUpText } from '@/lib/follow-up';
 import type { Pick } from '@/lib/deal-room';
 
 /**
@@ -179,5 +180,42 @@ describe('attention system', () => {
     expect(agendaPhase(3, 7)).toBe('value');
     expect(agendaPhase(5, 7)).toBe('next');
     expect(read('src/lib/agenda.ts')).not.toMatch(/setInterval|setTimeout|minute|Date\.now/);
+  });
+
+  it('R2 wave 4: the debrief leads with the deal, the call opens move by move, the follow-up quotes only the buyer', () => {
+    const room = read('src/components/room-session.tsx');
+    expect(room).toContain('curriculum.room.debrief_headline.passed');
+    expect(room).toContain('data-move-pill');
+    expect(room).toContain('<CallMoment');
+    expect(room).toContain('<FollowUpCard');
+    // The silence tell: once per beat, from MOTION, off under reduced motion, and never drawn as a clock.
+    expect(room).toMatch(/if \(!waitingBeatId \|\| reduced\) return;/);
+    expect(room).toContain('MOTION.beat.silence');
+    expect(read('src/components/reveal/wide-table-stage.tsx')).toContain('data-silence-tell');
+
+    const transcript = [
+      { id: 't1', speaker: 'buyer', speakerRole: 'Gemma, Chief Credit Officer', content: 'Four hundred memos a week.' },
+      { id: 't2', speaker: 'learner', content: 'So four hundred memos a week.' }
+    ];
+    const bindings = {
+      metrics: { bars: 4, transcript_turn_id: 't1' },
+      economic_buyer: { bars: 4, transcript_turn_id: 't2' },
+      identify_pain: { bars: 3, transcript_turn_id: 't1' }
+    } as unknown as Parameters<typeof compileFollowUp>[0]['bindings'];
+    const out = compileFollowUp({
+      signals: ['metrics', 'economic_buyer', 'identify_pain'],
+      bindings,
+      transcript,
+      label: (signal) => signal,
+      nameOf: (role) => role.split(',')[0]!,
+      next: null
+    });
+    // A learner turn never becomes a confirmed quote, and an opened signal is a gap.
+    expect(out.confirmed.map((item) => item.signal)).toEqual(['metrics']);
+    expect(out.confirmed[0]!.by).toBe('Gemma');
+    expect(out.gaps.map((gap) => gap.signal)).toEqual(['economic_buyer', 'identify_pain']);
+    const text = followUpText(out, loadCurriculum().room.follow_up);
+    expect(text).toContain('"Four hundred memos a week." (Gemma)');
+    expect(text).not.toContain('So four hundred');
   });
 });

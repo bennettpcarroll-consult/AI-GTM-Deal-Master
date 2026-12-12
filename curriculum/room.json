@@ -93,6 +93,23 @@
     "value": "Value and risk",
     "next": "Next step"
   },
+  "silence_tell": [
+    "Glances at the clock",
+    "Waits for your answer"
+  ],
+  "follow_up": {
+    "open": "Thanks for the time today. What I heard:",
+    "none": "Nothing confirmed yet.",
+    "gaps": "Still to confirm:",
+    "next": "Next step:",
+    "title": "Your follow-up",
+    "copy": "Copy for Monday",
+    "copied": "Copied"
+  },
+  "debrief_headline": {
+    "passed": "Next meeting earned.",
+    "failed": "No next step yet."
+  },
   "forecast": {
     "stages": [
       "Pipeline",
