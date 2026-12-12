@@ -57,7 +57,8 @@ const config: Config = {
         nudge: `${MOTION.dur.nudge}ms`,
         pop: `${MOTION.dur.pop}ms`,
         dock: `${MOTION.dur.dock}ms`,
-        bar: `${MOTION.dur.bar}ms`
+        bar: `${MOTION.dur.bar}ms`,
+        scene: `${MOTION.dur.scene}ms`
       },
       scale: { press: String(MOTION.choreo.press) },
       transitionTimingFunction: {

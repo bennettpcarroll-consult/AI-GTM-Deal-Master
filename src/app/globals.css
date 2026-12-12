@@ -305,6 +305,19 @@
     }
   }
   /* Your move (UX-02): a choice lifts under the pointer, its key inks; the press and the pick come from .choice. */
+  /* The meeting's title card (art direction wave B): the room's paper under the lamp, before the table appears. */
+  .meeting-title-card {
+    background-color: theme('colors.canvasPaper');
+    background-image: radial-gradient(ellipse 50% 55% at 50% 42%, theme('colors.lamp') 0%, transparent 72%);
+  }
+  /* How you left the room (wave B): each buyer in the light they ended in. Warm if leaning in, cool if guarded. */
+  .debrief-plate[data-light='warm'] {
+    background-color: theme('colors.lamp');
+    box-shadow: theme('boxShadow.lit');
+  }
+  .debrief-plate[data-light='cool'] img {
+    filter: saturate(0.5);
+  }
   /* Cards in hand (art direction 2026-12-13): each move rests like a held card and lifts into the lamp under the pointer. */
   .room-choice-card {
     box-shadow: 0 1px 0 theme('colors.tableHairline'), 0 8px 16px -12px rgb(60 44 16 / 0.28);

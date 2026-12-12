@@ -43,7 +43,7 @@ import {
   type PushbackBeat
 } from '@/lib/anti-quiz';
 import { deriveDealDebts } from '@/lib/deal-debt';
-import { assignmentForRole, castLookup, seatMatchesSpeaker } from '@/lib/role-archetypes';
+import { assignmentForRole, castLookup, seatMatchesSpeaker, type ArchetypeAssignment } from '@/lib/role-archetypes';
 import { listenerCues } from '@/lib/listeners';
 import { agendaPhase } from '@/lib/agenda';
 import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
@@ -287,6 +287,22 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const reveal = useReveal({ coached: !isBoss, soundOn: effectiveSound, reduced });
   const finger = useRef<DOMRect | null>(null);
   const movesRef = useRef<HTMLDivElement>(null);
+
+  // The meeting opens on a title card (art direction wave B): the account and the faces in the room, then the table.
+  const [titleCard, setTitleCard] = useState<'in' | 'out' | null>(null);
+  const titleShown = useRef(false);
+  useEffect(() => {
+    if (phase !== 'room' || titleShown.current || reduced) return;
+    titleShown.current = true;
+    setTitleCard('in');
+    const out = window.setTimeout(() => setTitleCard('out'), MOTION.beat.titleCard - MOTION.dur.scene);
+    const done = window.setTimeout(() => setTitleCard(null), MOTION.beat.titleCard);
+    return () => {
+      window.clearTimeout(out);
+      window.clearTimeout(done);
+      setTitleCard(null);
+    };
+  }, [phase, reduced]);
 
   const [director] = useState<AudioDirector | null>(() => (typeof window === 'undefined' ? null : new AudioDirector()));
   useEffect(() => () => director?.stop(), [director]);
@@ -997,6 +1013,15 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   return (
     <div data-reveal={revealState} data-input={reaction ? 'locked' : 'live'} data-beat={attnBeat}>
       <RevealAnnouncer text={reveal.announcement} />
+      {titleCard && (
+        <MeetingTitleCard
+          leaving={titleCard === 'out'}
+          kicker={kicker}
+          title={title || null}
+          account={scene?.arc.account.name ?? null}
+          faces={table.map((seat) => castLookup(table, accountSeed)(seat.key)).filter((face): face is NonNullable<typeof face> => Boolean(face))}
+        />
+      )}
       <FocusScreen
         layout="stage"
         drillShell
@@ -2002,7 +2027,7 @@ function Debrief({
           {debriefSeats.length > 0 && (
             <div className="border-t border-hairline px-6 py-4 lg:px-8">
               <p className="t-label mb-3">How you left the room</p>
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {debriefSeats.map((seat) => {
                   const posture = room.walkedOut && walkoutRole === seat.key ? 'guarded' : postureFor(room, seat.key);
                   const postureLabel = curriculum.room.posture[posture];
@@ -2012,11 +2037,12 @@ function Debrief({
                   return (
                     <li
                       key={seat.key}
-                      className="flex items-center gap-3 rounded-panel border border-tableHairline bg-stagePaper px-3 py-2"
+                      data-light={posture === 'leaning_in' ? 'warm' : posture === 'open' ? 'even' : 'cool'}
+                      className="debrief-plate flex flex-col items-center gap-2 rounded-panel border border-tableHairline bg-stagePaper px-3 py-3 text-center"
                     >
-                      <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size="sm" posture={portraitPosture} />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate t-small font-medium text-ink">{fullName}</p>
+                      <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size="xl" posture={portraitPosture} />
+                      <div className="w-full min-w-0">
+                        <p className="truncate font-serif t-heading text-ink">{fullName}</p>
                         <p className="truncate t-chip text-slate">{shortRole(seat.role || seat.key)}</p>
                         <p className={`t-chip font-medium ${postureTone}`}>{postureLabel}</p>
                       </div>
@@ -2225,6 +2251,32 @@ function sessionMisses(picks: Pick[], scope: string | null): SessionMiss[] {
     misses.set(beatId, { beatId, skillId: pick.skillId, ...(pick.failure ? { failure: pick.failure } : {}), ...(replay ? { replay } : {}) });
   }
   return [...misses.values()];
+}
+
+/** The meeting's title card (art direction wave B): who you are meeting, in the lamp, before the table. Never blocks a tap. */
+function MeetingTitleCard({ leaving, kicker, title, account, faces }: { leaving: boolean; kicker: string; title: string | null; account: string | null; faces: ArchetypeAssignment[] }) {
+  return (
+    <div
+      data-title-card=""
+      aria-hidden="true"
+      className={`meeting-title-card pointer-events-none fixed inset-0 z-40 grid place-items-center px-6 transition-opacity duration-scene ease-settle ${leaving ? 'opacity-0' : 'animate-rise opacity-100'}`}
+    >
+      <div className="flex flex-col items-center gap-4 text-center">
+        <p className="t-label text-slate">{kicker}</p>
+        {title && <p className="max-w-stage font-serif t-display font-normal text-ink">{title}</p>}
+        {account && <p className="t-small text-slate">{account}</p>}
+        {faces.length > 0 && (
+          <ul className="flex items-center -space-x-2">
+            {faces.map((face, index) => (
+              <li key={`${face.avatarIndex}-${index}`}>
+                <RolePortrait assignment={face} size="lg" ringClass="ring-2 ring-paper" />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
 }
 
 /** The account story and who is in the room, in two short lines. */

@@ -35,4 +35,15 @@ describe('art direction: ink and lamplight (docs/art-direction.md)', () => {
     expect(stage).toContain('size="xl"');
     expect(presences).toContain('<RolePortrait');
   });
+
+  it('opens each meeting on a title card and ends it with the room in its final light (wave B)', () => {
+    const room = read('src/components/room-session.tsx');
+    expect(room).toContain('function MeetingTitleCard');
+    expect(room).toContain('MOTION.beat.titleCard');
+    expect(room).toMatch(/data-title-card=""[\s\S]{0,40}aria-hidden="true"/);
+    expect(room).toMatch(/meeting-title-card pointer-events-none/);
+    expect(room).toMatch(/if \(phase !== 'room' \|\| titleShown\.current \|\| reduced\) return;/);
+    expect(room).toContain('debrief-plate');
+    expect(css).toMatch(/\.debrief-plate\[data-light='warm'\]/);
+  });
 });
