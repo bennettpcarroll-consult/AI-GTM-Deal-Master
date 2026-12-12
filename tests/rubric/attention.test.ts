@@ -5,6 +5,8 @@ import { REVEAL_BEATS } from '@/lib/reveal';
 import { ATTENTION, BEAT_ATTENTION } from '@/lib/tokens';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { shortRole } from '@/components/reveal/wide-table-stage';
+import { listenerCues } from '@/lib/listeners';
+import type { Pick } from '@/lib/deal-room';
 
 /**
  * Attention system (UX teardown R1, docs/ux-teardown-r1-output.md section E and I). One beat lights one thing:
@@ -120,5 +122,45 @@ describe('attention system', () => {
     expect(stage).not.toMatch(/t-micro font-medium uppercase text-slate sm:inline/);
     // The debrief names who is in the next meeting.
     expect(room).toContain('data-next-meeting');
+  });
+
+  it('R2 wave 2: one posture vocabulary, you speak first, the table listens, voices on the sound switch', () => {
+    const room = read('src/components/room-session.tsx');
+    const stage = read('src/components/reveal/wide-table-stage.tsx');
+    // One vocabulary: seats and debrief read room.json, no second word list.
+    expect(stage).not.toMatch(/'Engaged'|'Skeptical'/);
+    expect(stage).toContain('loadCurriculum().room.posture[posture]');
+    expect(room).not.toMatch(/'Leaning in' : 'Warm'/);
+    // Your line on the table on commit and thinking, the addressed buyer thinking.
+    expect(room).toContain('reaction?.learnerTurn ?? heldTurn');
+    expect(read('src/components/reveal/thinking-bubble.tsx')).toContain('data-your-line');
+    expect(stage).toContain('data-thinking');
+    // Listeners: display only, from room.json words.
+    expect(stage).toContain('data-listener-cue');
+    expect(room).toContain('listenerCues(curriculum.room.listener_cues');
+    // Voices: spoken through the AudioDirector, gated on the room's sound switch.
+    expect(room).toMatch(/<SpokenLine[\s\S]*?enabled=\{effectiveSound\}/);
+  });
+
+  it('R2 wave 2: listener cues never come from the speaker, cap at two, and repeat the same way', () => {
+    const cues = loadCurriculum().room.listener_cues;
+    const seats = [
+      { key: 'Gemma, Chief Credit Officer', name: 'Gemma', role: 'Chief Credit Officer' },
+      { key: 'Farah, Head of Model Risk', name: 'Farah', role: 'Head of Model Risk' },
+      { key: 'Priya, Chief Risk Officer', name: 'Priya', role: 'Chief Risk Officer' },
+      { key: 'Ana, General Counsel', name: 'Ana', role: 'General Counsel' },
+      { key: 'Malcolm, Chief Procurement Officer', name: 'Malcolm', role: 'Chief Procurement Officer' }
+    ];
+    const trap = { beatId: 'b1', beatKind: 'open', skillId: null, signal: null, kind: 'trap', text: '', elite: '', prompt: '', failure: 'dodge_governance' } as unknown as Pick;
+    const out = listenerCues(cues, seats, 'Farah, Head of Model Risk', trap);
+    expect(out.length).toBe(2);
+    expect(out.map((cue) => cue.key)).not.toContain('Farah, Head of Model Risk');
+    expect(out.every((cue) => cue.tone === 'down')).toBe(true);
+    expect(listenerCues(cues, seats, 'Farah, Head of Model Risk', trap)).toEqual(out);
+    const elite = { ...trap, kind: 'elite', failure: undefined, signal: 'metrics' } as unknown as Pick;
+    const up = listenerCues(cues, seats, 'Gemma, Chief Credit Officer', elite);
+    expect(up).toHaveLength(1);
+    expect(up[0]!.key).toBe('Malcolm, Chief Procurement Officer');
+    expect(listenerCues(cues, seats, undefined, { ...elite, signal: null } as unknown as Pick)).toEqual([]);
   });
 });

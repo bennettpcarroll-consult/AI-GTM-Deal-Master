@@ -46,6 +46,48 @@
     "checking_out": "Checking out",
     "gone": "Gone"
   },
+  "listener_cues": {
+    "risk": {
+      "up": [
+        "Writes it down",
+        "Nods"
+      ],
+      "down": [
+        "Flags it",
+        "Frowns"
+      ]
+    },
+    "money": {
+      "up": [
+        "Does the maths",
+        "Writes it down"
+      ],
+      "down": [
+        "Unconvinced",
+        "Sits back"
+      ]
+    },
+    "tech": {
+      "up": [
+        "Leans forward",
+        "Nods"
+      ],
+      "down": [
+        "Arms folded",
+        "Looks sceptical"
+      ]
+    },
+    "business": {
+      "up": [
+        "Nods",
+        "Leans forward"
+      ],
+      "down": [
+        "Looks away",
+        "Checks phone"
+      ]
+    }
+  },
   "forecast": {
     "stages": [
       "Pipeline",

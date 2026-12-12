@@ -568,6 +568,8 @@ const effectSchema = z.object({ trust: z.number(), risk: z.number(), urgency: z.
 const moveKindRecord = <T extends z.ZodTypeAny>(item: T) => z.object({ elite: item, weak: item, trap: item });
 
 /** Deal-room rules: the hidden buyer state and the generic objection moves with their replies. */
+const listenerCue = z.object({ up: z.tuple([nonEmpty, nonEmpty]), down: z.tuple([nonEmpty, nonEmpty]) });
+
 export const roomSchema = z.object({
   id: z.literal('room'),
   mood: z.object({
@@ -586,6 +588,8 @@ export const roomSchema = z.object({
   walkout: nonEmpty,
   /** The buyer's posture in one word, read from the hidden state after every move. */
   posture: z.object({ leaning_in: nonEmpty, open: nonEmpty, guarded: nonEmpty, checking_out: nonEmpty, gone: nonEmpty }),
+  /** What a silent listener does when a move touches their job (UX teardown R2, T9): two cues per job and tone. */
+  listener_cues: z.object({ risk: listenerCue, money: listenerCue, tech: listenerCue, business: listenerCue }),
   /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */
   forecast: z.object({
     stages: z.tuple([nonEmpty, nonEmpty, nonEmpty, nonEmpty]),

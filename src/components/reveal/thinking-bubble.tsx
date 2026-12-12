@@ -178,9 +178,12 @@ export function StageLine({
   anchor,
   keep,
   reduced,
-  cast
+  cast,
+  onTable = false
 }: {
   turn: Turn;
+  /** On the tabletop your line sits centred, where the buyer's line will land (R2, T10). */
+  onTable?: boolean;
   /** The speaker as the table casts them (castLookup), so the phone caption shows the same face and first name. */
   cast?: (ArchetypeAssignment & { firstName: string }) | null;
   hasHistory?: boolean;
@@ -197,12 +200,19 @@ export function StageLine({
         data-anchor={anchor}
         data-keep={keep}
         data-turn-id={turn.id}
-        className={`flex justify-end ${reduced ? '' : 'animate-rise'}`}
+        className={`flex ${onTable ? 'justify-center' : 'justify-end'} ${reduced ? '' : 'animate-rise'}`}
       >
-        <div className="max-w-bubble rounded-panel bg-deep px-4 py-3">
-          <p className="t-chip font-medium text-slate">You</p>
-          <p className="mt-1 t-body text-ink">{turn.content}</p>
-        </div>
+        {onTable ? (
+          <div data-your-line="" className="max-w-stage border-l-2 border-ink pl-4 text-left">
+            <p className="t-label text-slate">You</p>
+            <p className="mt-1 t-item text-ink">{turn.content}</p>
+          </div>
+        ) : (
+          <div className="max-w-bubble rounded-panel bg-deep px-4 py-3">
+            <p className="t-chip font-medium text-slate">You</p>
+            <p className="mt-1 t-body text-ink">{turn.content}</p>
+          </div>
+        )}
       </div>
     );
   }

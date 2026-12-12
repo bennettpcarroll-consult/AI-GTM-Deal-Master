@@ -26,7 +26,7 @@ import { PreCallPlaySelector } from './reveal/pre-call-play-selector';
 import { StrategyBreakout } from './reveal/strategy-breakout';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
 import { WideTableStage, shortRole } from './reveal/wide-table-stage';
-import { AudioDirector } from '@/lib/audio-director';
+import { AudioDirector, CLIP_PATHS } from '@/lib/audio-director';
 import {
   allocateAccountPod,
   computePodAlignment,
@@ -44,7 +44,8 @@ import {
   type PushbackBeat
 } from '@/lib/anti-quiz';
 import { deriveDealDebts } from '@/lib/deal-debt';
-import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
+import { assignmentForRole, castLookup, seatMatchesSpeaker } from '@/lib/role-archetypes';
+import { listenerCues } from '@/lib/listeners';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, forecastWithMeeting, type Forecast } from '@/lib/forecast';
@@ -286,11 +287,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const finger = useRef<DOMRect | null>(null);
   const movesRef = useRef<HTMLDivElement>(null);
 
-  const directorRef = useRef<AudioDirector | null>(null);
-  useEffect(() => {
-    directorRef.current = new AudioDirector();
-    return () => directorRef.current?.stop();
-  }, []);
+  const [director] = useState<AudioDirector | null>(() => (typeof window === 'undefined' ? null : new AudioDirector()));
+  useEffect(() => () => director?.stop(), [director]);
 
   const view = room;
   const sim = room.sim;
@@ -910,7 +908,19 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const visibleMessages = hints ? allMessages : allMessages.filter((m) => m.severity !== 'coach');
   // Until the reply beat the table holds the line you answered: the next turn's prompt never flashes early (R2, AG-UX-15).
   const heldTurn = reaction ? (reaction.prevRoom.sim.turns.at(-1) ?? promptTurn) : promptTurn;
-  const tableTurn = reaction && shown('reply') ? (reaction.replyTurns.at(-1) ?? heldTurn) : heldTurn;
+  // You speak first (R2, T10 / AG-UX-15): on commit and thinking your line is on the table, then the reply replaces it.
+  const tableTurn = reaction && shown('reply') ? (reaction.replyTurns.at(-1) ?? heldTurn) : (reaction?.learnerTurn ?? heldTurn);
+  const replier = reaction?.replyTurns.at(-1)?.speakerRole;
+  // The person you addressed is thinking while your line sits on the table.
+  const thinkingSpeaker = reaction && !shown('reply') ? (replier ?? null) : null;
+  // The rest of the table listens (R2, T9 / AG-UX-21): up to two silent seats whose job the move touched react once settled.
+  const lastPick = view.picks.at(-1);
+  const listening =
+    reaction && reactionSettled && lastPick
+      ? listenerCues(curriculum.room.listener_cues, table, replier, lastPick).filter(
+          (cue) => !seatMatchesSpeaker(table.find((seat) => seat.key === cue.key)!, reaction.prevRoom.sim.turns.at(-1)?.speakerRole)
+        )
+      : [];
   const unreadCount = visibleMessages.filter((message) => !seenMessageIds.has(message.id)).length;
   visibleIdsRef.current = visibleMessages.map((message) => message.id);
   const tableSpeaker = tableTurn?.speaker === 'buyer' ? splitSpeaker(tableTurn.speakerRole) : null;
@@ -1044,6 +1054,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           activeSpeakerEyebrow={activeSpeakerEyebrow}
           cutInBadge={cutInBadge}
           heard={tableHeard}
+          listening={listening}
+          thinkingSpeaker={thinkingSpeaker}
           carriedIn={carry?.quote ?? null}
           youLit={youLit}
           sceneAttn={attn.scene}
@@ -1061,6 +1073,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             ) : undefined
           }
         >
+          <SpokenLine
+            director={director}
+            turn={tableTurn}
+            clip={!reaction && beat && tier === 1 && CLIP_PATHS.has(trajectory.id) ? { drillId: `d${drillIndex + 1}`, beatId: beat.id } : null}
+            enabled={effectiveSound}
+            speed={speed}
+          />
           {tableTurn && (
             <section aria-label="Active statement" className="mx-auto max-w-stage">
               <div className="[&_blockquote]:italic [&_figcaption]:text-center">
@@ -1069,6 +1088,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   reduced={reduced}
                   anchor="reply"
                   keep="reply"
+                  onTable
                   cast={tableTurn.speaker === 'buyer' ? castLookup(table, accountSeed)(tableTurn.speakerRole) : null}
                 />
               </div>
@@ -1317,7 +1337,7 @@ function ReactionCard({
 
       <div className="room-reaction-bar flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
-          {learnerTurn && (
+          {learnerTurn && settled && (
             <p className="line-clamp-2 t-small text-charcoal">
               <span className="font-medium text-slate">You:</span> “{learnerTurn.content}”
             </p>
@@ -1916,7 +1936,7 @@ function Debrief({
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {debriefSeats.map((seat) => {
                   const posture = room.walkedOut && walkoutRole === seat.key ? 'guarded' : postureFor(room, seat.key);
-                  const postureLabel = posture === 'guarded' ? 'Guarded' : posture === 'leaning_in' ? 'Leaning in' : 'Warm';
+                  const postureLabel = curriculum.room.posture[posture];
                   const postureTone = posture === 'guarded' ? 'text-leak-ink' : posture === 'leaning_in' ? 'text-profit-ink' : 'text-slate';
                   const portraitPosture = posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture;
                   const fullName = seat.role ? seat.name : nameOf(seat.key);
@@ -2244,4 +2264,46 @@ export function failReason(grade: { score: number; verifiedCount: number; target
   const open = grade.targetSignals.length - grade.verifiedCount;
   if (open > 0) return open === 1 ? '1 signal not verified. Every signal must be won to pass.' : `${open} signals not verified. Every signal must be won to pass.`;
   return grade.score < 75 ? 'Score 75% to pass.' : 'Score higher to pass.';
+}
+
+/**
+ * Voices (R2, E2): each buyer line that lands on the table is spoken, a recorded clip where one exists for the beat and
+ * the role's voice otherwise. Follows the room's sound switch; your own line and silence stop it.
+ */
+function SpokenLine({
+  director,
+  turn,
+  clip,
+  enabled,
+  speed
+}: {
+  director: AudioDirector | null;
+  turn: { id: string; speaker: string; speakerRole: string; content: string } | null;
+  clip: { drillId: string; beatId: string } | null;
+  enabled: boolean;
+  speed: 1 | 1.25;
+}) {
+  const spoken = useRef<string | null>(null);
+  const id = turn?.id ?? null;
+  useEffect(() => {
+    if (!director) return;
+    if (!enabled || !turn || turn.speaker !== 'buyer') {
+      director.stop();
+      spoken.current = null;
+      return;
+    }
+    if (spoken.current === turn.id) return;
+    spoken.current = turn.id;
+    void director.playTurn({
+      drillId: clip?.drillId ?? '',
+      beatId: clip?.beatId ?? turn.id,
+      text: turn.content,
+      speakerRole: turn.speakerRole,
+      enabled,
+      speed
+    });
+    // Speak each line once, when it lands; the speed and clip apply to the next line.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [director, id, enabled]);
+  return null;
 }

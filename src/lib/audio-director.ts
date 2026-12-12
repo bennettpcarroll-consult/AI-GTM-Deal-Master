@@ -26,6 +26,9 @@ export function voiceProfileForRole(role: string): VoiceProfile {
   return VOICE_PROFILE[archetypeForRole(role)];
 }
 
+/** Paths with recorded clips in `public/audio/d<n>/<beat id>.mp3` (tier 1). Every other path uses the role's voice. */
+export const CLIP_PATHS = new Set(['agentic_harness__banking_fsi']);
+
 export class AudioDirector {
   private audioEl: HTMLAudioElement | null = null;
   private onSpeakingChange?: (speaking: boolean) => void;
@@ -67,8 +70,8 @@ export class AudioDirector {
     const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
     const clipUrl = `${base}/audio/${drillId}/${beatId}.mp3`;
 
-    // Try pre-baked executive clip first; fall back to role-tuned Web Speech if not yet baked.
-    try {
+    // Try pre-baked executive clip first; fall back to role-tuned Web Speech if not yet baked. No clip: no lookup.
+    if (drillId) try {
       const res = await fetch(clipUrl, { method: 'HEAD' });
       if (res.ok) {
         const el = new Audio(clipUrl);
