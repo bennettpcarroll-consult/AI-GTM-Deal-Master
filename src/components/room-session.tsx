@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Building2, Check, ChevronDown, Crown, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, RotateCcw, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND } from '@/lib/brand';
@@ -241,6 +241,20 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [pushbackUsed, setPushbackUsed] = useState(false);
   const [asideMode, setAsideMode] = useState<TeamAsideMode>('ping');
   const [badgePulseKey, setBadgePulseKey] = useState(0);
+  const [activeNudgeSender, setActiveNudgeSender] = useState<string | null>(null);
+  const nudgeGuardUntilRef = useRef<number>(0);
+  const lastGuardedNudgeIdRef = useRef<string | null>(null);
+  const handleNudgeVisible = useCallback((visible: boolean, senderName?: string, messageId?: string) => {
+    if (visible && senderName) {
+      setActiveNudgeSender(senderName);
+      if (messageId && lastGuardedNudgeIdRef.current !== messageId) {
+        lastGuardedNudgeIdRef.current = messageId;
+        nudgeGuardUntilRef.current = Date.now() + 600;
+      }
+    } else {
+      setActiveNudgeSender(null);
+    }
+  }, []);
   const handleAsideModeChange = (next: TeamAsideMode) => {
     setAsideMode((current) => {
       if (current === 'ping' && next === 'pill') {
@@ -518,6 +532,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         if (reaction.pushback && pushbackChoice === null) return;
         if (isAdvanceKey) {
           event.preventDefault();
+          if (Date.now() < nudgeGuardUntilRef.current) return;
           if (done) finish();
           else continueReaction();
         }
@@ -991,6 +1006,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 mode={asideMode}
                 onModeChange={handleAsideModeChange}
                 messages={visibleMessages}
+                onNudgeVisible={handleNudgeVisible}
               />
             ) : undefined
           }
@@ -1015,6 +1031,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             <ReactionCard
               reaction={reaction}
               speakerName={tableSpeaker?.name ?? null}
+              newTipSender={asideMode === 'ping' ? activeNudgeSender : null}
               done={done}
               walkedOut={room.walkedOut}
               reduced={reduced}
@@ -1046,7 +1063,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                         key={sentence}
                         type="button"
                         data-choice-card=""
-                        className="choice min-h-20 flex-col items-start justify-start gap-2 px-4 py-3"
+                        className="choice room-choice-card flex-col items-start justify-center gap-2"
                         onClick={(event) => commit(index, event.currentTarget)}
                       >
                         <span className="keycap" aria-hidden="true">
@@ -1124,7 +1141,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                         key={move.text}
                         type="button"
                         data-choice-card=""
-                        className="choice min-h-20 flex-col items-start justify-start gap-2 px-4 py-3"
+                        className="choice room-choice-card flex-col items-start justify-center gap-2"
                         style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
                         onMouseEnter={() => setHoveredMoveIndex(index)}
                         onMouseLeave={() => setHoveredMoveIndex(null)}
@@ -1212,6 +1229,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 function ReactionCard({
   reaction,
   speakerName,
+  newTipSender,
   done,
   walkedOut,
   reduced,
@@ -1229,6 +1247,7 @@ function ReactionCard({
     pushback?: PushbackBeat | null;
   };
   speakerName?: string | null;
+  newTipSender?: string | null;
   done: boolean;
   walkedOut: boolean;
   reduced: boolean;
@@ -1274,9 +1293,9 @@ function ReactionCard({
         />
       )}
 
-      <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
+      <div className="room-reaction-bar flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         {/* Left column: Turn receipt & Signal / Ledger delta (zero native title tooltip, P0-9) */}
-        <div className="flex min-w-0 flex-col justify-center gap-2 lg:col-span-9">
+        <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
           {learnerTurn && (
             <p className="line-clamp-2 t-small text-charcoal">
               <span className="font-medium text-slate">You:</span> “{learnerTurn.content}”
@@ -1329,8 +1348,17 @@ function ReactionCard({
           )}
         </div>
 
-        {/* Right column: Solid Editorial Ink Continue -> [Enter] CTA (zero rainbow gradient) */}
-        <div className="flex items-center justify-end lg:col-span-3">
+        {/* Right column: New tip indicator + Solid Editorial Ink Continue -> [Enter] CTA */}
+        <div className="flex shrink-0 items-center justify-end gap-3">
+          {newTipSender && (
+            <span
+              data-new-tip-pill=""
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 t-chip font-medium text-profit-ink"
+            >
+              <span className="live-dot h-1.5 w-1.5 rounded-full bg-profit" aria-hidden="true" />
+              New tip from {newTipSender}
+            </span>
+          )}
           {done ? (
             <button type="button" onClick={onFinish} className="btn-ink-cta">
               <span>{walkedOut ? 'See what went wrong' : 'See your debrief'}</span>

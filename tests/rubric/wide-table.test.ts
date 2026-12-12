@@ -12,19 +12,21 @@ const backchannel = readFileSync(join(root, 'src/components/reveal/backchannel-t
 const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8');
 const css = readFileSync(join(root, 'src/app/globals.css'), 'utf8');
 
-describe('Principal Spatial UI Architecture: Boardroom Gravity Well & Zero-Overflow Deal Room', () => {
-  it('uses flex-aware 100dvh .drill-shell and .boardroom-cluster with 24–28px orbital proximity & opacity-1 seats', () => {
+describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchannel Deal Room', () => {
+  it('uses flex-aware 100dvh .drill-shell, Focus-Scale seats (opacity 0.78, 240ms ease), and zero-void boardroom cluster', () => {
     expect(css).toContain('.drill-shell');
     expect(css).toContain('flex-direction: column');
     expect(css).toContain('height: 100dvh');
     expect(css).toContain('.boardroom-cluster');
-    expect(css).toContain('column-gap: 28px');
-    expect(css).toContain('row-gap: 24px');
+    expect(css).toContain('.table-center-stage');
     expect(css).toContain('.room-action-dock');
+    expect(css).toContain('.room-choice-card');
+    expect(css).toContain('.room-reaction-bar');
     expect(css).toContain('.btn-ink-cta');
-    // Hard Invariant #4: Never dim inactive seat cards below 0.7 opacity
+    expect(css).toContain('240ms cubic-bezier(0.22, 1, 0.36, 1)');
+    // Focus-Scale: silent seats contract cleanly at 0.78 opacity (never washed out below 0.7)
     const recededBlock = css.slice(css.indexOf('.table-seat-receded {'), css.indexOf('.table-seat-receded:hover'));
-    expect(recededBlock).toContain('opacity: 1;');
+    expect(recededBlock).toContain('opacity: 0.78;');
     expect(recededBlock).not.toMatch(/opacity:\s*0\.[0-6]/);
     expect(room).toContain('drillShell');
     expect(room).toContain('<DealTelemetryRibbon');
@@ -32,15 +34,17 @@ describe('Principal Spatial UI Architecture: Boardroom Gravity Well & Zero-Overf
     expect(room).toContain('lg:grid-cols-3');
   });
 
-  it('enforces strict speaker parity (P0-1): unseated guests never highlight a bystander seat and 5-seat arc is supported', () => {
+  it('enforces strict speaker parity & Focus-Scale seating: unseated Remote / Dialed-In badge and 5-seat arc support', () => {
     expect(wideTable).toContain('isUnseatedGuest');
+    expect(wideTable).toContain('Remote / Dialed-In');
     expect(wideTable).toContain('isFiveSeatArc');
     expect(wideTable).toContain('table-top-row-arc');
     expect(wideTable).toContain('data-speaking={isSpeaker');
     expect(wideTable).toContain('data-table-header=');
     expect(wideTable).toContain('table-temp-wash');
     expect(wideTable).toContain('COLOR.tableSurface');
-    expect(wideTable).toContain('COLOR.tableBorder');
+    expect(wideTable).toContain('COLOR.tableInkBorder');
+    expect(wideTable).toContain('COLOR.tableEdge');
     expect(wideTable).toContain('COLOR.tableBevel');
     expect(wideTable).not.toContain('resolvedSpeakerIdx = activeSeatIdx >= 0 ? activeSeatIdx : 0');
   });
@@ -65,7 +69,7 @@ describe('Principal Spatial UI Architecture: Boardroom Gravity Well & Zero-Overf
     expect(latestBlock).not.toContain('animate-rise');
   });
 
-  it('derives telemetry signals from one selector, prevents duplicate quote in Row 4, and guards CSS-only zero-timer rules', () => {
+  it('enforces human-paced persistent Side Nudge (650ms stagger, zero auto-dismiss, t-nudge, xs avatar) and New tip pill', () => {
     expect(ribbon).toContain('aria-label="Deal telemetry ribbon"');
     expect(ribbon).toContain('aria-keyshortcuts="L"');
     expect(ribbon).toContain('aria-keyshortcuts="C"');
@@ -74,8 +78,12 @@ describe('Principal Spatial UI Architecture: Boardroom Gravity Well & Zero-Overf
     const reactionFn = room.slice(room.indexOf('function ReactionCard('), room.indexOf('function CatchVerdict('));
     expect(reactionFn).not.toContain('<StageLine');
     expect(reactionFn).toContain('btn-ink-cta');
+    expect(reactionFn).toContain('New tip from');
     expect(reactionFn).not.toContain('title={learnerTurn.content}');
-    expect(aside).toContain('AUTO_COLLAPSE_MS = 4500');
+    expect(aside).toContain('STAGGER_ENTRANCE_MS = 650');
+    expect(aside).not.toContain('AUTO_COLLAPSE_MS');
+    expect(aside).toContain('t-nudge');
+    expect(aside).toContain('size="xs"');
     for (const src of [ribbon, wideTable, aside, holdLine]) {
       expect(src).not.toMatch(/framer-motion|@rive-app|setInterval|countdown/i);
     }

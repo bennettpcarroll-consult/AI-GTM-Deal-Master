@@ -16,18 +16,27 @@ const SLOT_CLASS: Record<SeatSlot, string> = {
   'right-flank': 'table-corner-right-flank'
 };
 
+// SVG viewBox is 0 0 1000 308; trapezoid is points="105,4 895,4 996,294 4,294"
+// Left edge midpoint: ((105+4)/2, (4+294)/2) = (54.5, 149)
+// Right edge midpoint: ((895+996)/2, (4+294)/2) = (945.5, 149)
 const RIM_ANCHORS: Record<SeatSlot, { cx: number; cy: number; gx: string; gy: string }> = {
-  'left-flank': { cx: 66, cy: 220, gx: '12%', gy: '50%' },
-  'far-left': { cx: 290, cy: 14, gx: '32%', gy: '12%' },
-  'far-center': { cx: 480, cy: 14, gx: '50%', gy: '12%' },
-  'far-right': { cx: 670, cy: 14, gx: '68%', gy: '12%' },
-  'right-flank': { cx: 894, cy: 220, gx: '88%', gy: '50%' }
+  'left-flank': { cx: 54.5, cy: 150, gx: '8%', gy: '50%' },
+  'far-left': { cx: 310, cy: 4, gx: '31%', gy: '8%' },
+  'far-center': { cx: 500, cy: 4, gx: '50%', gy: '8%' },
+  'far-right': { cx: 690, cy: 4, gx: '69%', gy: '8%' },
+  'right-flank': { cx: 945.5, cy: 150, gx: '92%', gy: '50%' }
 };
 
-function postureMeta(posture: Posture): { label: string; thought: string; portrait: 'open' | 'leaning_in' | 'guarded' } {
+function postureMeta(posture: Posture): {
+  label: 'Engaged' | 'Neutral' | 'Skeptical';
+  dotClass: string;
+  thought: string;
+  portrait: 'open' | 'leaning_in' | 'guarded';
+} {
   if (posture === 'guarded' || posture === 'checking_out' || posture === 'gone') {
     return {
-      label: 'Guarded',
+      label: 'Skeptical',
+      dotClass: 'bg-leak',
       thought: 'Waiting for hard proof before committing political capital.',
       portrait: 'guarded'
     };
@@ -35,26 +44,56 @@ function postureMeta(posture: Posture): { label: string; thought: string; portra
   if (posture === 'leaning_in') {
     return {
       label: 'Engaged',
+      dotClass: 'bg-profit',
       thought: 'Listening closely—testing whether your proof holds up internally.',
       portrait: 'leaning_in'
     };
   }
   return {
-    label: 'Listening',
+    label: 'Neutral',
+    dotClass: 'bg-slate',
     thought: 'Measuring how this fits budget, risk gates, and timeline.',
     portrait: 'open'
   };
 }
 
+function abbreviateRole(role: string): string {
+  const map: Array<[RegExp, string]> = [
+    [/^Chief Technology Officer$/i, 'CTO'],
+    [/^Chief Risk Officer$/i, 'CRO'],
+    [/^Chief Financial Officer$/i, 'CFO'],
+    [/^Chief Information Security Officer$/i, 'CISO'],
+    [/^Chief Information Officer$/i, 'CIO'],
+    [/^Chief Executive Officer$/i, 'CEO'],
+    [/^Chief Operating Officer$/i, 'COO'],
+    [/^Chief Data Officer$/i, 'CDO'],
+    [/^Chief AI Officer$/i, 'CAIO'],
+    [/^General Counsel$/i, 'Gen. Counsel'],
+    [/^Head of Procurement$/i, 'Procurement'],
+    [/^Head of AI Platform$/i, 'AI Platform'],
+    [/^Head of /i, ''],
+    [/^VP of /i, 'VP '],
+    [/^Vice President of /i, 'VP '],
+    [/^SVP of /i, 'SVP '],
+    [/^Director of /i, 'Dir. ']
+  ];
+  for (const [pattern, replacement] of map) {
+    if (pattern.test(role)) return role.replace(pattern, replacement).trim();
+  }
+  return role;
+}
+
 /**
- * Principal Spatial UI Architecture — Boardroom Gravity Well Stage.
- * - Tight 24–28px orbital proximity between all seats and the warm linen trapezoid table.
- * - Supports both symmetric 4-seat horseshoe AND 5-seat arc (never drops a 5th buyer).
- * - Strict speaker parity (P0-1): unseated/cut-in speakers NEVER highlight a bystander seat;
- *   they render a clean Table-Top Guest Speaker Pill above the dialogue with no false rim pin.
- * - Legible hierarchy without opacity washout (opacity: 1 on all seats; ink elevation marks focus).
- * - Thought bubbles anchor strictly above their owning seat with centered 6px caret (zero overhang).
- * - Subtle emotional temperature wash (Lens 1) radiates from the active speaker's rim anchor.
+ * Principal Spatial UI Architecture — Deal Room Focus-Scale, Proximity & Backchannel Stage.
+ * - Dynamic Focus-Scale: active speaker zooms to 240–254px with 48px avatar & 1.5px COLOR.tableInkBorder border;
+ *   non-speaking stakeholders contract to sleek 150–160px × 44px pills (opacity 0.78, 28px avatar,
+ *   abbreviated role + status dot, hover/focus tooltip with zero layout shift).
+ * - Zero Floating Gap & Exact Symmetry: top seats 14px behind far edge, flank seats 14px off angled
+ *   trapezoid edges at identical y-coordinate, hairline pointer directly connecting seat to rim dot.
+ * - Strict Speaker-Seat Binding: off-table speakers render an explicit `Remote / Dialed-In` badge
+ *   on the far edge rather than highlighting any seated person.
+ * - Expanded Trapezoid: far edge 58–64% of stage, near edge 72–78% of stage, 270–310px height,
+ *   1.5px COLOR.tableInkBorder border, subtle inner hairline inlay, 12px near-edge bevel.
  */
 export function WideTableStage({
   seats,
@@ -87,7 +126,7 @@ export function WideTableStage({
   const isFiveSeatArc = visibleSeats.length === 5;
   const archetypes = assignRoomArchetypes(visibleSeats, accountSeed);
 
-  // Strict speaker parity (P0-1): never fall back to seats[0] when activeSpeaker is not in the seat ring.
+  // Strict speaker-seat binding assertion: never fall back to seats[0] when activeSpeaker is off-table.
   const activeSeatIdx = activeSpeaker
     ? visibleSeats.findIndex((seat) => seatMatchesSpeaker(seat, activeSpeaker))
     : -1;
@@ -120,11 +159,14 @@ export function WideTableStage({
       ? COLOR.leak.DEFAULT
       : activePosture === 'leaning_in'
         ? COLOR.profit.DEFAULT
-        : COLOR.ink;
+        : COLOR.tableInkBorder;
   const washOpacity =
     activePosture === 'leaning_in' || activePosture === 'guarded' || activePosture === 'checking_out'
-      ? 0.06
+      ? 0.055
       : 0.025;
+
+  const isTopSpeakerActive =
+    activeSlot === 'far-left' || activeSlot === 'far-center' || activeSlot === 'far-right';
 
   const renderSeat = (seat: CastSeat, idx: number) => {
     const slot = slotForIndex(idx);
@@ -133,13 +175,12 @@ export function WideTableStage({
 
     const isSpeaker = isSeatedSpeaker && idx === activeSeatIdx;
     const isInspected = inspectedKey === seat.key;
-    const isFocused = inspectedKey ? isInspected : isSpeaker;
     const posture = postureFor(state, seat.key);
     const meta = postureMeta(posture);
     const displayName = seat.role ? seat.name : assignment.firstName;
     const displayRole = seat.role || seat.name;
-    // Hide idle "Listening" pill on inactive seats; show elevated states (`Speaking`, `Inspecting`, `Engaged`, `Guarded`).
-    const showStatusPill = isSpeaker || isInspected || posture !== 'open';
+    const shortRole = abbreviateRole(displayRole);
+
     const vectorClass =
       slot === 'left-flank'
         ? 'seat-vector-left'
@@ -147,72 +188,107 @@ export function WideTableStage({
           ? 'seat-vector-right'
           : 'seat-vector-top';
 
+    const bubbleAlignClass =
+      slot === 'left-flank'
+        ? 'table-thought-bubble-left'
+        : slot === 'right-flank'
+          ? 'table-thought-bubble-right'
+          : 'table-thought-bubble-center';
+
     return (
       <div
         key={seat.key}
-        className={`${SLOT_CLASS[slot]} ${isFocused ? 'table-seat-active' : 'table-seat-receded'}`}
+        className={`${SLOT_CLASS[slot]} ${isSpeaker ? 'table-seat-active' : 'table-seat-receded group'}`}
         data-seat=""
         data-table-seat={seat.key}
         data-speaker-id={seat.key}
         data-speaking={isSpeaker ? 'true' : 'false'}
-        data-seat-focused={isFocused ? 'true' : undefined}
+        data-seat-focused={isSpeaker ? 'true' : undefined}
       >
-        {/* Thought bubble anchored strictly above owning seat with centered 6px downward caret */}
-        {isFocused && (
-          <div className="table-thought-bubble animate-pop-bubble" data-thought-bubble={seat.key}>
-            <p className="t-chip leading-snug text-paper">{meta.thought}</p>
+        {/* Active speaker thought bubble anchored 8px above card, clamped inside stage bounds */}
+        {isSpeaker && (
+          <div
+            className={`table-thought-bubble ${bubbleAlignClass} animate-pop-bubble`}
+            data-thought-bubble={seat.key}
+          >
+            <p className="t-thought text-paper">{meta.thought}</p>
           </div>
         )}
 
-        {/* Direct 1.5px speech vector bridge connecting active seat midpoint straight to the table rim */}
+        {/* Hover/focus reveal tooltip on contracted non-speaking seats (zero geometry shift) */}
+        {!isSpeaker && (
+          <div
+            role="tooltip"
+            className={`seat-hover-tooltip ${bubbleAlignClass} ${
+              isInspected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
+            }`}
+          >
+            <p className="t-chip font-medium text-paper">{displayName}</p>
+            <p className="mt-0.5 t-chip text-paper/80">{displayRole}</p>
+            <p className="mt-1 inline-flex items-center gap-1.5 t-chip text-paper/90">
+              <span className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`} aria-hidden="true" />
+              {meta.label}
+            </p>
+          </div>
+        )}
+
+        {/* Hairline pointer connecting active seat edge directly to table rim dot */}
         {isSpeaker && (
           <span
             aria-hidden="true"
             className={vectorClass}
-            style={{ backgroundColor: tensionColor, opacity: 0.7 }}
+            style={{ backgroundColor: tensionColor, opacity: 0.8 }}
           />
         )}
 
-        <button
-          type="button"
-          onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
-          aria-pressed={isInspected}
-          aria-label={`${displayName}, ${displayRole}, ${meta.label}${isSpeaker ? ', speaking' : ''}`}
-          className={`flex w-full items-center gap-3 rounded-panel border px-3 py-2 text-left transition-colors duration-quick ${
-            isFocused
-              ? 'border-ink bg-paper shadow-float ring-1 ring-ink/10'
-              : 'border-tableHairline bg-canvasPaper hover:border-rule-strong hover:bg-paper'
-          }`}
-        >
-          <div className="shrink-0">
-            <RolePortrait assignment={assignment} size="md" posture={meta.portrait} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p
-              data-seat-name=""
-              className={`t-small font-medium leading-tight ${isFocused ? 'text-ink' : 'text-charcoal'}`}
-            >
-              {displayName}
-            </p>
-            <p className="mt-0.5 line-clamp-2 t-chip leading-tight text-slate">{displayRole}</p>
-            {showStatusPill && (
-              <span
-                className={`mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 t-chip font-medium ${
-                  isSpeaker
-                    ? 'bg-ink text-paper'
-                    : isInspected
-                      ? 'bg-scale-soft text-scale-ink'
-                      : posture === 'leaning_in'
-                        ? 'bg-profit-soft text-profit-ink'
-                        : 'bg-leak-soft text-leak-ink'
-                }`}
-              >
-                {isSpeaker && <span className="live-dot h-1.5 w-1.5 rounded-full bg-profit" aria-hidden="true" />}
-                {isSpeaker ? 'Speaking' : isInspected ? 'Inspecting' : meta.label}
+        {isSpeaker ? (
+          <button
+            type="button"
+            onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
+            aria-pressed={isInspected}
+            aria-label={`${displayName}, ${displayRole}, ${meta.label}, speaking`}
+            className="seat-card-active flex w-full items-center gap-3 rounded-panel bg-paper px-3 py-2 text-left shadow-float"
+          >
+            <div className="shrink-0">
+              <RolePortrait assignment={assignment} size="lg" posture={meta.portrait} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p data-seat-name="" className="truncate t-small font-medium leading-tight text-tableInkBorder">
+                {displayName}
+              </p>
+              <p className="mt-0.5 line-clamp-2 t-chip leading-tight text-slate">{displayRole}</p>
+              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-tableInkBorder px-2 py-0.5 t-chip font-medium text-paper">
+                <span className="live-dot h-1.5 w-1.5 rounded-full bg-profit" aria-hidden="true" />
+                Speaking
               </span>
-            )}
-          </div>
-        </button>
+            </div>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
+            aria-pressed={isInspected}
+            aria-label={`${displayName}, ${displayRole}, ${meta.label}`}
+            className="seat-card-compact flex w-full items-center gap-2 rounded-panel border border-tableHairline bg-canvasPaper px-2 py-1.5 text-left transition-colors duration-rise hover:border-rule-strong hover:bg-paper"
+          >
+            <div className="shrink-0">
+              <RolePortrait assignment={assignment} size="sm" posture={meta.portrait} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1">
+                <p data-seat-name="" className="truncate t-chip font-medium leading-tight text-charcoal">
+                  {displayName}
+                </p>
+                <span
+                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${meta.dotClass}`}
+                  title={meta.label}
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="truncate t-micro leading-tight text-slate">{shortRole}</p>
+            </div>
+          </button>
+        )}
       </div>
     );
   };
@@ -224,11 +300,11 @@ export function WideTableStage({
   return (
     <section
       aria-label="Wide table deal room stage"
-      className="wide-table-stage px-4 py-5"
+      data-top-speaker={isTopSpeakerActive ? 'true' : 'false'}
+      className="wide-table-stage"
     >
-      {/* Centered Boardroom Gravity Well: exact 24–28px orbital proximity at 1280px & 1440px */}
-      <div className="boardroom-cluster w-full lg:w-auto">
-        {/* Top Row: 2 seats (symmetric horseshoe) or 3 seats (5-seat arc) */}
+      <div className="boardroom-cluster w-full">
+        {/* Top Row: anchored 14px behind the far table edge */}
         <div
           className={`${isFiveSeatArc ? 'table-top-row-arc' : 'table-top-row'} hidden lg:flex`}
           aria-label="Far side of the table"
@@ -236,136 +312,150 @@ export function WideTableStage({
           {topSeats.map((seat, idx) => renderSeat(seat, idx + 1))}
         </div>
 
-        {/* Mid-Left Flank Seat (vertically centered to tableMidY) */}
-        {leftFlank && (
-          <div className="hidden lg:contents" aria-label="Left flank seat">
-            {renderSeat(leftFlank, 0)}
-          </div>
-        )}
+        {/* Middle Row: Left-flank + Expanded Trapezoid Table + Right-flank (exact y-symmetry) */}
+        <div className="table-mid-row">
+          {leftFlank && (
+            <div className="hidden lg:block" aria-label="Left flank seat">
+              {renderSeat(leftFlank, 0)}
+            </div>
+          )}
 
-        {/* Mid-Right Flank Seat (vertically centered to tableMidY — mirrored with Left Flank) */}
-        {rightFlank && (
-          <div className="hidden lg:contents" aria-label="Right flank seat">
-            {renderSeat(rightFlank, isFiveSeatArc ? 4 : 3)}
-          </div>
-        )}
-
-        {/* Central Warm Linen Executive Conference Table + Fixed 3-Slot Focal Dialogue */}
-        <div className="table-center-stage" data-table-surface="">
-          <svg
-            viewBox="0 0 960 440"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
-            role="presentation"
-            aria-hidden="true"
-          >
-            <defs>
-              {rim && (
-                <radialGradient id="table-temp-wash" cx={rim.gx} cy={rim.gy} r="62%">
-                  <stop offset="0%" stopColor={tensionColor} stopOpacity={washOpacity} />
-                  <stop offset="100%" stopColor={tensionColor} stopOpacity="0" />
-                </radialGradient>
-              )}
-            </defs>
-
-            {/* Soft ambient floor shadow */}
-            <polygon
-              points="76,22 884,22 946,422 14,422"
-              fill={COLOR.ink}
-              opacity="0.035"
-            />
-
-            {/* Trapezoid executive tabletop surface (warm linen tableSurface, crisp 1px tableBorder) */}
-            <polygon
-              points="72,14 888,14 942,408 18,408"
-              fill={COLOR.tableSurface}
-              stroke={COLOR.tableBorder}
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-            />
-
-            {/* Lens 1: Subtle directional emotional temperature wash from active speaker */}
-            {rim && (
-              <polygon
-                points="72,14 888,14 942,408 18,408"
-                fill="url(#table-temp-wash)"
-              />
+          {/* Central Warm Linen Executive Conference Table + Fixed 3-Slot Focal Dialogue */}
+          <div className="table-center-stage" data-table-surface="">
+            {/* Off-table Remote / Dialed-In badge on the far edge when an unseated stakeholder speaks */}
+            {isUnseatedGuest && activeSpeakerEyebrow && (
+              <div
+                data-remote-speaker=""
+                className="table-remote-badge inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-tableInkBorder bg-paper py-0.5 pl-1 pr-3 t-chip font-medium text-tableInkBorder shadow-sm"
+              >
+                <RolePortrait assignment={assignmentForRole(activeSpeaker ?? activeSpeakerEyebrow)} size="xs" />
+                <span className="live-dot h-1.5 w-1.5 rounded-full bg-profit" aria-hidden="true" />
+                <span>Remote / Dialed-In · {activeSpeakerEyebrow}</span>
+              </div>
             )}
 
-            {/* Grounded 3px architectural bottom lip (tableBevel + tableEdge) */}
-            <polygon
-              points="18,408 942,408 942,418 18,418"
-              fill={COLOR.tableBevel}
-              stroke={COLOR.tableEdge}
-              strokeWidth="1"
-              strokeLinejoin="round"
-            />
-
-            {/* Subtle 6px table rim anchor dot (ONLY when a seated stakeholder is speaking, P0-1) */}
-            {rim && (
-              <>
-                <circle cx={rim.cx} cy={rim.cy} r="10" fill={tensionColor} opacity="0.14" />
-                <circle cx={rim.cx} cy={rim.cy} r="4.5" fill={tensionColor} />
-              </>
-            )}
-          </svg>
-
-          {/* Fixed 3-Slot Tabletop Stack: Slot A (Eyebrow / Guest Cut-In), Slot B (Italic Quote), Slot C (Reaction Pill) */}
-          <div className="tabletop-dialogue flex flex-col items-center justify-center gap-2 lg:grid">
-            {/* Slot A: Clean speaker eyebrow OR Table-Top Guest Speaker Pill (zero strikethrough, zero 2-line wrap collision) */}
-            <div
-              data-table-header=""
-              data-speaker-id={activeSpeakerId}
-              className="flex flex-col items-center justify-center gap-1"
+            <svg
+              viewBox="0 0 1000 308"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+              role="presentation"
+              aria-hidden="true"
             >
-              {isUnseatedGuest && activeSpeakerEyebrow ? (
-                <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-ink/20 bg-paper py-0.5 pl-1 pr-3 t-chip font-medium text-ink shadow-sm">
-                  <RolePortrait assignment={assignmentForRole(activeSpeaker ?? activeSpeakerEyebrow)} size="sm" />
-                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-profit" aria-hidden="true" />
-                  <span className="t-label text-ink">{activeSpeakerEyebrow} · Cut-in</span>
-                </span>
-              ) : (
+              <defs>
+                {rim && (
+                  <radialGradient id="table-temp-wash" cx={rim.gx} cy={rim.gy} r="58%">
+                    <stop offset="0%" stopColor={tensionColor} stopOpacity={washOpacity} />
+                    <stop offset="100%" stopColor={tensionColor} stopOpacity="0" />
+                  </radialGradient>
+                )}
+              </defs>
+
+              {/* Soft ambient floor shadow */}
+              <polygon
+                points="108,10 892,10 998,306 2,306"
+                fill={COLOR.tableInkBorder}
+                opacity="0.035"
+              />
+
+              {/* Expanded trapezoid tabletop surface (warm linen, crisp 1.5px COLOR.tableInkBorder border) */}
+              <polygon
+                data-table-trapezoid=""
+                points="105,4 895,4 996,294 4,294"
+                fill={COLOR.tableSurface}
+                stroke={COLOR.tableInkBorder}
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+
+              {/* Subtle inner hairline inlay */}
+              <polygon
+                points="116,14 884,14 980,282 20,282"
+                fill="none"
+                stroke={COLOR.tableEdge}
+                strokeWidth="1"
+                strokeLinejoin="round"
+                opacity="0.7"
+              />
+
+              {/* Subtle directional emotional temperature wash from active speaker */}
+              {rim && (
+                <polygon
+                  points="105,4 895,4 996,294 4,294"
+                  fill="url(#table-temp-wash)"
+                />
+              )}
+
+              {/* Grounded 12px near-edge architectural bevel */}
+              <polygon
+                points="4,294 996,294 996,306 4,306"
+                fill={COLOR.tableBevel}
+                stroke={COLOR.tableInkBorder}
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+
+              {/* Rim indicator dot directly opposite the active seated speaker */}
+              {rim && (
                 <>
-                  {cutInBadge}
-                  {activeSpeakerEyebrow && (
-                    <span className="whitespace-nowrap t-label text-slate">{activeSpeakerEyebrow}</span>
-                  )}
+                  <circle cx={rim.cx} cy={rim.cy} r="9" fill={tensionColor} opacity="0.14" />
+                  <circle cx={rim.cx} cy={rim.cy} r="4" fill={tensionColor} />
                 </>
               )}
-            </div>
+            </svg>
 
-            {/* Slot B: Hero spoken buyer quote (sole StageLine per turn) */}
-            <div className="flex w-full items-center justify-center">{children}</div>
+            {/* Fixed 3-Slot Tabletop Stack: 10px uppercase label -> serif italic quote -> hears pill */}
+            <div className="tabletop-dialogue flex flex-col items-center justify-center lg:grid">
+              <div
+                data-table-header=""
+                data-speaker-id={activeSpeakerId}
+                className="tabletop-speaker-label flex flex-col items-center justify-center gap-1"
+              >
+                {cutInBadge}
+                {activeSpeakerEyebrow && (
+                  <span className="whitespace-nowrap t-micro font-medium uppercase text-slate">
+                    {activeSpeakerEyebrow}
+                  </span>
+                )}
+              </div>
 
-            {/* Slot C: Single-line buyer reaction pill (strictly inside lower trapezoid edge, never on seats, P0-4) */}
-            <div
-              data-anchor="read"
-              className={`flex min-h-8 items-center justify-center transition-opacity duration-quick ${
-                reactionPill ? 'opacity-100' : 'pointer-events-none opacity-0'
-              }`}
-              aria-hidden={!reactionPill}
-            >
-              {reactionPill && (
-                <p
-                  className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 t-chip ${
-                    reactionTone === 'profit'
-                      ? 'border-profit/25 bg-profit-soft text-profit-ink'
-                      : reactionTone === 'leak'
-                        ? 'border-leak/25 bg-leak-soft text-leak-ink'
-                        : 'border-tableHairline bg-paper text-charcoal'
-                  }`}
-                >
-                  <span className="truncate">{reactionPill}</span>
-                </p>
-              )}
+              <div className="tabletop-quote-wrap flex w-full items-center justify-center">{children}</div>
+
+              <div
+                data-anchor="read"
+                className={`tabletop-hears-slot flex items-center justify-center transition-opacity duration-quick ${
+                  reactionPill ? 'opacity-100' : 'pointer-events-none opacity-0'
+                }`}
+                aria-hidden={!reactionPill}
+              >
+                {reactionPill && (
+                  <p
+                    className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 t-chip ${
+                      reactionTone === 'profit'
+                        ? 'border-profit/25 bg-profit-soft text-profit-ink'
+                        : reactionTone === 'leak'
+                          ? 'border-leak/25 bg-leak-soft text-leak-ink'
+                          : 'border-tableHairline bg-paper text-charcoal'
+                    }`}
+                  >
+                    <span className="truncate">{reactionPill}</span>
+                  </p>
+                )}
+              </div>
             </div>
           </div>
+
+          {rightFlank && (
+            <div className="hidden lg:block" aria-label="Right flank seat">
+              {renderSeat(rightFlank, isFiveSeatArc ? 4 : 3)}
+            </div>
+          )}
         </div>
 
-        {/* Foreground AE Anchor Pill (18px below table bottom lip, subtle upward caret when YOUR MOVE is active) */}
-        <div className="table-player-anchor mt-4 flex justify-center lg:mt-0">
+        {/* Foreground AE Anchor Pill (12px below near table edge, 24px above stage bottom border) */}
+        <div className="table-player-anchor mt-3 flex justify-center lg:mt-0">
           <span
-            className={`relative inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 t-chip font-medium text-paper shadow-sm ${
+            data-you-pill=""
+            className={`relative inline-flex items-center gap-2 rounded-full bg-tableInkBorder px-4 py-1.5 t-chip font-medium text-paper shadow-sm ${
               youLit ? 'you-pill-caret' : ''
             }`}
           >
@@ -375,7 +465,7 @@ export function WideTableStage({
         </div>
       </div>
 
-      {/* Floating #call-backchannel Mini-Card anchored bottom-right at z-30 with >= 24px gutter */}
+      {/* Floating #call-backchannel Side Nudge anchored bottom-right (bottom: 16px, right: 16px) */}
       {asideOverlay && (
         <div className="table-aside-slot mt-4 flex justify-end lg:mt-0">
           {asideOverlay}

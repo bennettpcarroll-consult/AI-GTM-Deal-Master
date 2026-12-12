@@ -26,12 +26,15 @@
   .t-heading { @apply font-sans text-heading font-medium; }
   .t-figure { @apply font-sans text-figure font-medium tabular-nums; }
   .t-quote { @apply font-sans text-quote font-normal italic; }
-  .t-stage { @apply font-sans text-stage font-normal; }
+  .t-stage { @apply font-serif text-stage font-normal; }
   .t-lede { @apply text-lede font-normal text-slate; }
   .t-item { @apply text-item font-medium; }
   .t-body { @apply text-body font-normal; }
+  .t-nudge { @apply text-nudge font-normal; }
   .t-small { @apply text-small font-normal text-slate; }
+  .t-thought { @apply text-thought font-normal; }
   .t-label { @apply text-label font-medium uppercase text-slate; }
+  .t-micro { @apply text-micro font-medium uppercase text-slate; }
   .t-chip { @apply text-chip font-medium; }
   .t-brand { @apply font-sans text-wordmark font-medium; }
 
@@ -278,12 +281,42 @@
     @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 t-small font-medium text-paper transition ease-settle hover:opacity-90 active:scale-press;
   }
 
-  /* Principal Spatial UI Spec: Flex-aware 100dvh Deal Room shell, strict z-index tiers, & Boardroom Gravity Well. */
+  /* Principal Spatial UI Spec: Focus-Scale, Proximity & Backchannel Deal Room Stage. */
   .wide-table-stage {
-    @apply relative rounded-card border border-tableHairline bg-stagePaper shadow-sm;
+    @apply relative rounded-card border border-tableHairline bg-stagePaper p-4 shadow-sm;
   }
   .room-action-dock {
     @apply flex w-full flex-col rounded-card border border-tableHairline bg-stagePaper shadow-sm;
+  }
+  .room-choice-card {
+    min-height: 84px;
+    max-height: 112px;
+    padding: 14px 16px;
+  }
+  .room-reaction-bar {
+    min-height: 52px;
+  }
+  .seat-card-active {
+    border: 1.5px solid theme('colors.tableInkBorder');
+  }
+  .seat-card-compact {
+    height: 44px;
+    min-height: 40px;
+    max-height: 46px;
+  }
+  .table-remote-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+  }
+  .tabletop-speaker-label {
+    margin-bottom: 10px;
+  }
+  .tabletop-hears-slot {
+    margin-top: 14px;
+    min-height: 28px;
   }
   @media (min-width: 1024px) {
     .drill-shell {
@@ -320,15 +353,18 @@
       min-height: 0;
     }
     .wide-table-stage {
-      flex: 1 1 0%;
-      min-height: 340px;
+      flex: 0 1 auto;
       z-index: 10;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 76px 24px 20px;
+      justify-content: flex-end;
+      padding: 20px 0 24px;
       overflow: hidden;
       position: relative;
+    }
+    .wide-table-stage[data-top-speaker='true'] {
+      padding-top: 62px;
     }
     .room-action-dock {
       flex: 0 0 auto;
@@ -337,67 +373,58 @@
       overflow: visible;
     }
     .boardroom-cluster {
-      display: grid;
-      grid-template-columns: 232px minmax(480px, 580px) 232px;
-      grid-template-rows: auto minmax(216px, 236px) auto;
-      column-gap: 28px;
-      row-gap: 24px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-items: center;
+      justify-content: flex-end;
+      width: 100%;
       position: relative;
     }
     .table-top-row {
-      grid-column: 2;
-      grid-row: 1;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-evenly;
-      gap: 24px;
-      width: 100%;
+      gap: 20px;
+      width: 60%;
+      margin-bottom: 10px;
       z-index: 20;
       min-width: 0;
     }
     .table-top-row-arc {
-      grid-column: 1 / -1;
-      grid-row: 1;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      gap: 20px;
-      width: 100%;
+      gap: 18px;
+      width: 64%;
+      margin-bottom: 10px;
       z-index: 20;
       min-width: 0;
     }
-    .table-corner-left-flank {
-      grid-column: 1;
-      grid-row: 2;
-      align-self: center;
-      justify-self: end;
+    .table-mid-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
       position: relative;
     }
-    .table-corner-right-flank {
-      grid-column: 3;
-      grid-row: 2;
-      align-self: center;
-      justify-self: start;
-      width: 100%;
+    .table-corner-left-flank {
       position: relative;
+      margin-right: -42px;
+    }
+    .table-corner-right-flank {
+      position: relative;
+      margin-left: -42px;
     }
     .table-corner-far-left,
     .table-corner-far-center,
     .table-corner-far-right {
       position: relative;
-      width: 14.25rem;
     }
     .table-center-stage {
-      grid-column: 2;
-      grid-row: 2;
-      align-self: stretch;
-      justify-self: stretch;
+      flex: 0 0 75%;
+      width: 75%;
+      height: 304px;
       position: relative;
-      width: 100%;
-      height: 100%;
       display: grid;
       place-items: center;
       z-index: 10;
@@ -405,22 +432,21 @@
     .tabletop-dialogue {
       position: relative;
       z-index: 20;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr) 32px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-items: center;
-      gap: 6px;
+      justify-content: space-between;
       width: 82%;
-      max-width: 31rem;
-      height: 82%;
+      height: 100%;
+      padding: 20px 12px 26px;
       text-align: center;
     }
+    .tabletop-quote-wrap {
+      flex: 1 1 auto;
+      max-width: 100%;
+    }
     .table-player-anchor {
-      grid-column: 2;
-      grid-row: 3;
-      align-self: start;
-      justify-self: center;
-      margin-top: -6px;
+      margin-top: 10px;
       z-index: 20;
       position: relative;
     }
@@ -428,10 +454,59 @@
       position: absolute;
       bottom: 16px;
       right: 16px;
-      width: 100%;
-      max-width: 256px;
+      width: 356px;
+      max-width: 370px;
       z-index: 30;
     }
+  }
+  /* Hairline pointer connecting active seat edge directly to the table rim dot (14px exact span). */
+  .seat-vector-left {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 14px;
+    height: 1.5px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 15;
+  }
+  .seat-vector-right {
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: 14px;
+    height: 1.5px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 15;
+  }
+  .seat-vector-top {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1.5px;
+    height: 14px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 15;
+  }
+  /* Dynamic Speaker Focus-Scale ("Zoom In / Contract Out") with 240ms cubic-bezier(0.22, 1, 0.36, 1). */
+  .table-seat-active {
+    width: 254px;
+    opacity: 1;
+    z-index: 25;
+    transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .table-seat-receded {
+    width: 160px;
+    opacity: 0.78;
+    z-index: 15;
+    transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .table-seat-receded:hover,
+  .table-seat-receded:focus-within {
+    opacity: 1;
+    z-index: 28;
   }
   @media (min-width: 1024px) and (max-width: 1320px), (min-width: 1024px) and (max-height: 820px) {
     .drill-shell {
@@ -445,92 +520,78 @@
       flex: 0 0 32px;
     }
     .wide-table-stage {
-      min-height: 300px;
-      padding: 68px 16px 16px;
+      padding: 18px 0 24px;
     }
-    .boardroom-cluster {
-      grid-template-columns: 224px minmax(460px, 540px) 224px;
-      grid-template-rows: auto minmax(208px, 224px) auto;
-      column-gap: 24px;
-      row-gap: 22px;
+    .wide-table-stage[data-top-speaker='true'] {
+      padding-top: 62px;
     }
-    .table-corner-far-left,
-    .table-corner-far-center,
-    .table-corner-far-right {
-      width: 13.75rem;
+    .table-center-stage {
+      flex: 0 0 73.5%;
+      width: 73.5%;
+      height: 294px;
+    }
+    .table-corner-left-flank {
+      margin-right: -37px;
+    }
+    .table-corner-right-flank {
+      margin-left: -37px;
+    }
+    .table-seat-active {
+      width: 240px;
+    }
+    .table-seat-receded {
+      width: 150px;
     }
     .table-aside-slot {
-      max-width: 240px;
-      bottom: 12px;
-      right: 12px;
+      width: 336px;
+      bottom: 16px;
+      right: 16px;
     }
   }
-  /* Speech vector bridge connecting active seat midpoint directly to the table rim (24-28px orbital span). */
-  .seat-vector-left {
-    position: absolute;
-    top: 50%;
-    left: 100%;
-    width: 28px;
-    height: 2px;
-    transform: translateY(-50%);
-    pointer-events: none;
-    z-index: 15;
-  }
-  .seat-vector-right {
-    position: absolute;
-    top: 50%;
-    right: 100%;
-    width: 28px;
-    height: 2px;
-    transform: translateY(-50%);
-    pointer-events: none;
-    z-index: 15;
-  }
-  .seat-vector-top {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    width: 2px;
-    height: 24px;
-    transform: translateX(-50%);
-    pointer-events: none;
-    z-index: 15;
-  }
-  /* Hard Invariant #4: Legible Hierarchy Without Opacity Washout (opacity 1 on all seats). */
-  .table-seat-active {
-    opacity: 1;
-    z-index: 25;
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease-out, border-color 220ms ease-out;
-  }
-  .table-seat-receded {
-    opacity: 1;
-    z-index: 15;
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease-out;
-  }
-  .table-seat-receded:hover,
-  .table-seat-receded:focus-visible {
-    z-index: 22;
-  }
-  /* Thought bubble strictly centered above owning seat with 6px downward caret (margin-left avoids transform override by pop-bubble). */
+  /* Thought bubble anchored 8px above owning speaker card, clamped cleanly inside stage bounds. */
   .table-thought-bubble {
     bottom: calc(100% + 8px);
+    width: max-content;
+    max-width: 260px;
+    @apply pointer-events-none absolute z-30 rounded-panel bg-tableInkBorder px-3 py-2 text-left text-paper shadow-float;
+  }
+  .table-thought-bubble-center {
     left: 50%;
-    margin-left: -7.25rem;
-    width: 14.5rem;
-    max-width: 236px;
-    @apply pointer-events-none absolute z-30 rounded-panel bg-ink px-3 py-2 text-left text-paper shadow-float;
+    transform: translateX(-50%);
+  }
+  .table-thought-bubble-left {
+    left: 0;
+  }
+  .table-thought-bubble-right {
+    right: 0;
   }
   .table-thought-bubble::after {
     content: '';
     position: absolute;
     top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
     border-left: 6px solid transparent;
     border-right: 6px solid transparent;
-    border-top: 6px solid theme('colors.ink');
+    border-top: 6px solid theme('colors.tableInkBorder');
   }
-  /* Subtle 4px upward caret on You pill when YOUR MOVE is live. */
+  .table-thought-bubble-center::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .table-thought-bubble-left::after {
+    left: 28px;
+  }
+  .table-thought-bubble-right::after {
+    right: 28px;
+  }
+  /* Hover/focus reveal tooltip on contracted seats (zero geometry shift). */
+  .seat-hover-tooltip {
+    bottom: calc(100% + 8px);
+    width: max-content;
+    max-width: 220px;
+    transition: opacity 160ms ease-out;
+    @apply pointer-events-none absolute z-30 rounded-tile bg-tableInkBorder px-3 py-2 text-left text-paper shadow-float;
+  }
+  /* Subtle upward caret on You pill when YOUR MOVE is live. */
   .you-pill-caret::before {
     content: '';
     position: absolute;
@@ -539,11 +600,14 @@
     transform: translateX(-50%);
     border-left: 5px solid transparent;
     border-right: 5px solid transparent;
-    border-bottom: 5px solid theme('colors.ink');
+    border-bottom: 5px solid theme('colors.tableInkBorder');
   }
   .team-aside-card {
     width: 100%;
-    max-width: 256px;
+    padding: 14px 16px;
+    border-width: 1.5px;
+    border-style: solid;
+    border-left-width: 3px;
   }
 }
 
@@ -577,8 +641,12 @@
   50% { transform: translateY(-2px) scaleY(1.01); }
 }
 @keyframes pop-bubble {
-  0% { opacity: 0; transform: translateY(4px) scale(0.97); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes nudge-slide-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 @keyframes whisper-slide-in {
   0% { opacity: 0; transform: translateY(8px); }
@@ -601,6 +669,7 @@
   .seat-breathe-receded { animation: seat-breathe 5.4s ease-in-out infinite; }
   .animate-pop-bubble { animation: pop-bubble 200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
   .animate-whisper-in { animation: whisper-slide-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-nudge-in { animation: nudge-slide-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
   .animate-ping-soft { animation: ping-soft 2s ease-out infinite; }
   .animate-badge-pulse { animation: badge-pulse 200ms ease-out both; }
 }

@@ -211,7 +211,7 @@ export function StageLine({
       data-turn-id={turn.id}
       className={reduced ? '' : 'animate-rise'}
     >
-      <blockquote className="t-stage max-w-stage font-normal italic text-ink">“{turn.content}”</blockquote>
+      <blockquote className="t-stage max-w-stage font-serif font-normal italic text-tableInkBorder">“{turn.content}”</blockquote>
       {read}
       <figcaption className="mt-3 flex items-center gap-2 t-small font-medium text-ink sm:hidden">
         <RolePortrait assignment={assignmentForRole(turn.speakerRole)} size="sm" ringClass="ring-1 ring-ink" />
