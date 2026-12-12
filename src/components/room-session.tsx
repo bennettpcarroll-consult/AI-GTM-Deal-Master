@@ -1833,6 +1833,11 @@ function Debrief({
   );
   const proofTurn = (id: string | null | undefined) => (id ? record.transcript.find((turn) => turn.id === id && turn.speaker === 'buyer') : undefined);
   const [openMove, setOpenMove] = useState<number | null>(null);
+  // Visible improvement (R2, E5): a retry says how far it moved from the last attempt at this meeting.
+  const lastAttempt = trajectory?.sessions
+    .filter((session) => session.id !== record.id && session.tier === record.tier && session.mode === record.mode && session.drillId === record.drillId)
+    .at(-1);
+  const improvedFrom = lastAttempt && grade.score > lastAttempt.score ? lastAttempt.score : null;
   const nextSentence = next
     ? `${nameOf(next.role)} ${next.joins ? 'joins the next meeting' : 'is waiting in the next meeting'}${next.signals.length > 0 ? ` · ${next.signals.map(signalShort).join(', ')}` : ''}`
     : null;
@@ -1890,6 +1895,11 @@ function Debrief({
                 {grade.score}%
               </p>
             </div>
+            {improvedFrom !== null && (
+              <p data-improved="" className="mt-1 t-small font-medium tabular-nums text-profit-ink">
+                ↑ Up from {improvedFrom}% last time
+              </p>
+            )}
             {isBoss && grade.passed && tier < 4 && <p className="mt-2 t-item text-profit-ink">Pillar 0{tier + 1} unlocked</p>}
             {!grade.passed && !room.walkedOut && <p className="mt-2 t-small text-charcoal">{failReason(grade)}</p>}
 

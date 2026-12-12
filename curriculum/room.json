@@ -104,7 +104,8 @@
     "next": "Next step:",
     "title": "Your follow-up",
     "copy": "Copy for Monday",
-    "copied": "Copied"
+    "copied": "Copied",
+    "book": "Call notes"
   },
   "debrief_headline": {
     "passed": "Next meeting earned.",

@@ -11,7 +11,9 @@ import { RolePortrait } from '@/components/reveal/role-portrait';
 import { SeatStrip } from '@/components/seat-strip';
 import { Loading, VendorBadge } from '@/components/ui';
 import { dealBrief, type DealBrief } from '@/lib/brief';
-import { loadCurriculum } from '@/lib/curriculum/load';
+import { dealBook } from '@/lib/follow-up';
+import { splitSpeaker } from '@/lib/reveal';
+import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import { signalMonth } from '@/lib/field-signals';
 import { nextHref, pathFor } from '@/lib/path';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
@@ -133,6 +135,8 @@ export default function BriefAccountPage() {
           )}
         </section>
 
+        <CallNotes trajectory={trajectory} faces={faces} />
+
         <Link href={meeting ? `/room/${meeting}/drill-1` : nextHref(curriculum, state)} className="btn-primary sm:w-auto sm:self-start sm:px-8">
           {meeting ? (meeting === 1 ? 'Start the first meeting' : `Start pillar 0${meeting}`) : 'Continue the deal'}
         </Link>
@@ -238,6 +242,53 @@ function CasePlay({
         </ul>
         {!disclosed && <p className="mt-4 t-chip italic text-slate">{play.modelled_on}</p>}
       </details>
+    </section>
+  );
+}
+
+/**
+ * Call notes (R2, the Deal Book): what each meeting put on the record, newest first, from the sessions the path already
+ * saved. The buyer's own words where a signal was verified, the gaps where it was only opened. Read only.
+ */
+function CallNotes({ trajectory, faces }: { trajectory: { sessions: Parameters<typeof dealBook>[0] }; faces: Record<string, { firstName: string } | undefined> }) {
+  const curriculum = loadCurriculum();
+  const definitions = signalDefinitions(curriculum);
+  const label = (signal: string) => definitions.find((definition) => definition.id === signal)?.label ?? signal;
+  const entries = dealBook(
+    trajectory.sessions,
+    (tier, drillId) => Math.max(0, curriculum.rubrics[tier as 1 | 2 | 3 | 4]?.drills.findIndex((drill) => drill.id === drillId) ?? 0),
+    label as Parameters<typeof dealBook>[2],
+    // One cast: a person is named as the room named them (arc cast by name, a generated committee by its face).
+    (role) => {
+      const split = splitSpeaker(role);
+      return split.role ? split.name : (faces[role]?.firstName ?? split.name);
+    }
+  );
+  if (entries.length === 0) return null;
+  const words = curriculum.room.follow_up;
+  return (
+    <section data-call-notes="" aria-label={words.book} className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-6 shadow-sm">
+      <p className="t-label text-slate">{words.book}</p>
+      <ol className="flex flex-col divide-y divide-hairline">
+        {entries.map((entry) => (
+          <li key={entry.key} className="flex flex-col gap-1.5 py-3 first:pt-0 last:pb-0">
+            <p className="t-chip font-medium text-slate">
+              Pillar 0{entry.tier} · Meeting {entry.drillIndex + 1}
+            </p>
+            {entry.confirmed.map((item) => (
+              <p key={item.signal} className="border-l-2 border-profit pl-3 t-small text-charcoal">
+                <span className="font-medium text-ink">{item.label}:</span> <span className="italic">“{item.quote}”</span>{' '}
+                <span className="text-slate">({item.by})</span>
+              </p>
+            ))}
+            {entry.gaps.length > 0 && (
+              <p className="border-l-2 border-dashed border-rule-strong pl-3 t-small text-charcoal">
+                {words.gaps} {entry.gaps.map((gap) => gap.label).join(', ')}.
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
