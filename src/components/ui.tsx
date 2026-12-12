@@ -426,3 +426,57 @@ export function StatusPill({
     </span>
   );
 }
+
+/**
+ * Unified Editorial Ink & Atelier primary CTA button or link (solid tableInkBorder fill, canvasPaper text).
+ * Pass `enterHint` when keyboard Enter advance is active on the screen.
+ */
+export function PrimaryInkButton({
+  href,
+  onClick,
+  disabled,
+  autoFocus,
+  enterHint = false,
+  size = 'md',
+  className = '',
+  children,
+}: {
+  href?: string;
+  onClick?: () => void;
+  disabled?: boolean;
+  autoFocus?: boolean;
+  enterHint?: boolean;
+  size?: 'md' | 'sm';
+  className?: string;
+  children: ReactNode;
+}) {
+  const classes = `btn-primary ${size === 'sm' ? 'btn-small' : ''} ${className}`.trim();
+  const content = (
+    <>
+      {children}
+      {enterHint && (
+        <span className="hidden rounded-xs bg-canvasPaper/15 px-1.5 py-0.5 t-chip text-canvasPaper sm:inline">
+          Enter
+        </span>
+      )}
+    </>
+  );
+  if (href) {
+    return (
+      <Link href={href} className={classes}>
+        {content}
+      </Link>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      autoFocus={autoFocus}
+      className={classes}
+    >
+      {content}
+    </button>
+  );
+}

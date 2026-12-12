@@ -208,30 +208,23 @@
   .card { @apply rounded-card border border-hairline bg-paper shadow-card; }
   .panel { @apply rounded-panel bg-deep; }
 
-  /* Actions. One lit CTA per view; everything else is quiet. Every primary action, from a CTA to the next
-     node on the path, wears the same brand gradient. Pillar colours are identity only, never an action. */
-  .btn-lit, .btn-profit, .btn-leak, .action-lit {
-    background-image: linear-gradient(90deg, theme('colors.brand.orange'), theme('colors.brand.pink'), theme('colors.brand.violet'), theme('colors.brand.teal'));
+  /* Actions. Unified Editorial Ink & Atelier primary CTA: solid tableInkBorder fill, canvasPaper ink, tableInkHover hover.
+     Zero multi-hue rainbow gradients on buttons or path nodes; pillar colours are identity only. */
+  .btn-primary {
+    @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-tableInkBorder px-6 text-button font-medium text-canvasPaper shadow-sm transition hover:bg-tableInkHover disabled:cursor-not-allowed disabled:bg-muted disabled:text-slate disabled:shadow-none;
   }
-  .action-lit { background-image: linear-gradient(135deg, theme('colors.brand.orange'), theme('colors.brand.pink') 45%, theme('colors.brand.violet')); }
-  .btn-lit {
-    @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full px-6 text-button font-medium text-white transition disabled:cursor-not-allowed disabled:opacity-40;
-    box-shadow: 0 10px 28px -10px rgb(214 51 108 / 0.55);
-  }
-  .btn-lit:disabled { background-image: none; background-color: theme('colors.muted'); color: theme('colors.slate'); box-shadow: none; opacity: 1; }
-  .btn-lit:hover:not(:disabled) { filter: brightness(1.06); }
-  .btn-lit:active:not(:disabled) { box-shadow: inset 0 2px 0 rgb(14 17 22 / 0.18); }
+  .btn-primary:active:not(:disabled) { box-shadow: inset 0 2px 0 rgb(14 17 22 / 0.18); }
   .btn-quiet {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-rule-strong bg-paper px-5 text-body font-medium text-ink transition hover:bg-deep disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-small { @apply min-h-10 px-4 text-small; }
-  /* A brand-logo link (LinkedIn, X): quiet ring, same 56px height as the lit CTA it sits beside. */
+  /* A brand-logo link (LinkedIn, X): quiet ring, same 56px height as the primary CTA it sits beside. */
   .btn-icon { @apply inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-rule-strong bg-paper transition hover:bg-deep; }
   .btn-profit {
-    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full px-6 text-button font-medium text-white transition hover:brightness-110;
+    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full bg-profit px-6 text-button font-medium text-paper transition hover:opacity-90;
   }
   .btn-leak {
-    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full px-6 text-button font-medium text-white transition hover:brightness-110;
+    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full bg-leak px-6 text-button font-medium text-paper transition hover:opacity-90;
   }
 
   /* Choice rows used for one-question-per-screen steps. */
@@ -248,8 +241,8 @@
    * Touch (motion pass, 2026-12-08): every action gives under the finger, and a choice's number reads as a key.
    * Hover inks the key; a pick fills it. An answer lands: right pops, wrong says a small no. Transform only, so nothing shifts.
    */
-  .btn-lit, .btn-quiet, .btn-icon, .btn-profit, .btn-leak, .choice { @apply ease-settle; transition-property: color, background-color, border-color, box-shadow, filter, opacity, transform; }
-  .btn-lit:active:not(:disabled), .btn-quiet:active:not(:disabled), .btn-icon:active, .btn-profit:active, .btn-leak:active, .choice:active:not(:disabled) { @apply scale-press duration-instant; }
+  .btn-primary, .btn-ink-cta, .btn-quiet, .btn-icon, .btn-profit, .btn-leak, .choice { @apply ease-settle; transition-property: color, background-color, border-color, box-shadow, filter, opacity, transform; }
+  .btn-primary:active:not(:disabled), .btn-ink-cta:active:not(:disabled), .btn-quiet:active:not(:disabled), .btn-icon:active, .btn-profit:active, .btn-leak:active, .choice:active:not(:disabled) { @apply scale-press duration-instant; }
   .keycap { @apply grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-medium text-slate transition-colors duration-quick; }
   .choice:not([aria-pressed='true']):hover:not(:disabled) .keycap, .choice:not([aria-pressed='true']):focus-visible .keycap { @apply border-ink text-ink; }
   .choice[aria-pressed='true'] .keycap { @apply border-ink bg-ink text-white; }
@@ -276,9 +269,9 @@
     );
   }
 
-  /* Solid Editorial Ink CTA for live Deal Room inline dock (zero consumer gradient). */
+  /* Compact Solid Editorial Ink CTA for live Deal Room inline dock (zero consumer gradient). */
   .btn-ink-cta {
-    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 t-small font-medium text-paper transition ease-settle hover:opacity-90 active:scale-press;
+    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-tableInkBorder px-5 t-small font-medium text-canvasPaper shadow-sm transition hover:bg-tableInkHover disabled:cursor-not-allowed disabled:bg-muted disabled:text-slate;
   }
 
   /* Principal Spatial UI Spec: Focus-Scale, Proximity & Backchannel Deal Room Stage. */
@@ -623,7 +616,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
   /* No give on press either: a reduced-motion learner gets colour changes only. */
-  .btn-lit, .btn-quiet, .btn-icon, .btn-profit, .btn-leak, .btn-ink-cta, .choice { transform: none !important; }
+  .btn-primary, .btn-quiet, .btn-icon, .btn-profit, .btn-leak, .btn-ink-cta, .choice { transform: none !important; }
 }
 
 /* Alive, not busy (Benney, 2026-12-05): one breathing ring on the step to play next, one dot on a live room. Motion only when allowed. */

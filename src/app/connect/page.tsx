@@ -76,7 +76,7 @@ export default function ConnectPage() {
             15 years selling into enterprise. AI changed how enterprises buy. Sellers have to catch up. Let&rsquo;s define the future of GTM together.
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/start" className="btn-lit sm:w-auto sm:px-8">
+            <Link href="/start" className="btn-primary sm:w-auto sm:px-8">
               Enter the deal room <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="Benney on LinkedIn" className="btn-icon">

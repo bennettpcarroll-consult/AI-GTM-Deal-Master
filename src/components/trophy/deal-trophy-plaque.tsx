@@ -193,7 +193,7 @@ export function DealTrophyPlaque({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="btn-lit btn-small w-auto"
+                className="btn-primary btn-small w-auto"
               >
                 Print / Save PDF
               </button>

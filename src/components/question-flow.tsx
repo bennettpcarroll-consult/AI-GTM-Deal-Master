@@ -153,7 +153,7 @@ export function QuestionFlow({
             </div>
           ) : (
             <div className="flex flex-col items-center gap-2 sm:flex-row-reverse sm:justify-between">
-              <button type="button" onClick={check} disabled={picked === null} className="btn-lit sm:w-auto sm:px-10">
+              <button type="button" onClick={check} disabled={picked === null} className="btn-primary sm:w-auto sm:px-10">
                 Check
               </button>
               {skip ? (

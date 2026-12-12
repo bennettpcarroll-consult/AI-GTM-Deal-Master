@@ -39,7 +39,7 @@ export default function BriefAccountPage() {
       <AppShell state={state}>
         <WorkspacePage>
           <PageShellHeader title="Brief" />
-          <Link href="/start" className="btn-lit sm:w-auto sm:self-start sm:px-8">
+          <Link href="/start" className="btn-primary sm:w-auto sm:self-start sm:px-8">
             Get started
           </Link>
         </WorkspacePage>
@@ -133,7 +133,7 @@ export default function BriefAccountPage() {
           )}
         </section>
 
-        <Link href={meeting ? `/room/${meeting}/drill-1` : nextHref(curriculum, state)} className="btn-lit sm:w-auto sm:self-start sm:px-8">
+        <Link href={meeting ? `/room/${meeting}/drill-1` : nextHref(curriculum, state)} className="btn-primary sm:w-auto sm:self-start sm:px-8">
           {meeting ? (meeting === 1 ? 'Start the first meeting' : `Start pillar 0${meeting}`) : 'Continue the deal'}
         </Link>
       </WorkspacePage>

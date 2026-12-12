@@ -94,7 +94,7 @@ export default function FrontDoor() {
             <HeroSandbox {...room} />
           </div>
           <div className="flex min-w-0 flex-col gap-6 pt-2 lg:col-span-5 lg:row-start-2 lg:self-start lg:pt-0">
-            <Link href="/start" className="btn-lit lg:w-auto lg:self-start lg:px-8">
+            <Link href="/start" className="btn-primary lg:w-auto lg:self-start lg:px-8">
               Start a live deal →
             </Link>
             <dl className="grid grid-cols-3 gap-4 border-t border-hairline pt-4">

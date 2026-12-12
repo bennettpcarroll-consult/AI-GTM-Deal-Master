@@ -21,6 +21,7 @@ export const COLOR = {
   tableEdge: '#cdc6b8',
   tableHairline: '#e5e2dc',
   tableInkBorder: '#181715',
+  tableInkHover: '#2a2825',
   caution: '#b45309',
   crestInk: '#111318',
   crestGold: '#d4a853',
@@ -39,7 +40,7 @@ export const COLOR = {
   scale: { DEFAULT: '#2ec4a6', soft: '#e2f8f3', ink: '#12806b' },
   profit: { DEFAULT: '#0b9f6e', soft: '#ddf5ec', ink: '#08734f' },
   leak: { DEFAULT: '#f03e3e', soft: '#ffe6e6', ink: '#c92a2a' },
-  /** The action gradient (.btn-lit, the current node, the mark's arrow), left to right. */
+  /** The Quota brand mark arrow stops, bottom to top. */
   brand: { orange: '#e8590c', pink: '#d6336c', violet: '#7950f2', teal: '#1098ad' },
   /** The deeper gradient for text and hand-drawn marks on white, where the action stops would be too light. */
   'brand-ink': { orange: '#d9480f', pink: '#c2255c', violet: '#7048e8' },

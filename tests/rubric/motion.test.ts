@@ -24,7 +24,7 @@ const css = readFileSync(join(ROOT, 'src/app/globals.css'), 'utf8');
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { dependencies?: Record<string, string>; devDependencies?: Record<string, string> };
 const keyframes = (config.theme?.extend as { keyframes: Record<string, Record<string, Record<string, string>>> }).keyframes;
 
-const ACTIONS = ['.btn-lit', '.btn-quiet', '.btn-icon', '.btn-profit', '.btn-leak', '.choice'];
+const ACTIONS = ['.btn-primary', '.btn-ink-cta', '.btn-quiet', '.btn-icon', '.btn-profit', '.btn-leak', '.choice'];
 
 describe('motion system', () => {
   it('stays CSS-only: no animation library weighs on the static export', () => {

@@ -81,7 +81,7 @@ describe('P0: "Press Enter" always advances', () => {
 });
 
 describe('P1: one primary action style', () => {
-  it('never draws an action as a solid ink pill; primary is .btn-lit, secondary is .btn-quiet', () => {
+  it('draws every primary action through .btn-primary / .btn-ink-cta and secondary through .btn-quiet, never ad-hoc bg-ink hover:bg-charcoal', () => {
     const bad = sources.filter(({ text }) => /bg-ink[^"'`]*hover:bg-charcoal|hover:bg-charcoal[^"'`]*bg-ink/.test(text)).map(({ path }) => path);
     expect(bad).toEqual([]);
   });

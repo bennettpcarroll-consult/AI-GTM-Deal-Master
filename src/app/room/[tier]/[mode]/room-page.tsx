@@ -49,7 +49,7 @@ export function RoomPage() {
 
 function Notice({ title, text, href = '/path', cta = 'Back to my path' }: { title: string; text: string; href?: string; cta?: string }) {
   return (
-    <FocusScreen top={<span />} footer={<Link href={href} className="btn-lit">{cta}</Link>}>
+    <FocusScreen top={<span />} footer={<Link href={href} className="btn-primary">{cta}</Link>}>
       <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
         <span className="grid h-16 w-16 place-items-center rounded-full bg-deep text-slate" aria-hidden="true">
           <Lock className="h-7 w-7" />

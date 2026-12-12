@@ -103,7 +103,7 @@ export default function StartPage() {
       footer={
         step !== 'vertical' ? undefined : (
           <div className="mx-auto w-full max-w-stage sm:flex sm:justify-end">
-            <button type="button" className="btn-lit sm:w-auto sm:px-10" disabled={!verticalId} onClick={finish}>
+            <button type="button" className="btn-primary sm:w-auto sm:px-10" disabled={!verticalId} onClick={finish}>
               Start my path <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>

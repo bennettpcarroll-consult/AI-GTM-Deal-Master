@@ -38,10 +38,7 @@ describe('brand mark', () => {
     expect(Math.max(...coords)).toBeLessThanOrEqual(64);
   });
 
-  it('uses the exact .btn-lit gradient and the ink token', () => {
-    // .btn-lit reads its four stops from the brand tokens; the mark must carry the same four, in order.
-    const lit = read('src/app/globals.css').match(/\.btn-lit, [^{]+\{\s*background-image: linear-gradient\(90deg, ([^;]+)\);/)![1];
-    expect(lit).toBe(['orange', 'pink', 'violet', 'teal'].map((stop) => `theme('colors.brand.${stop}')`).join(', '));
+  it('uses the four brand stops and the ink token in the Quota mark', () => {
     expect(MARK_STOPS.map(([, color]) => color)).toEqual([COLOR.brand.orange, COLOR.brand.pink, COLOR.brand.violet, COLOR.brand.teal]);
     expect(read('src/components/logo.tsx')).toContain(COLOR.ink);
   });

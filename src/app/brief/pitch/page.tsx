@@ -46,7 +46,7 @@ export default function BriefPitchPage() {
         <BriefTabs active="pitch" />
 
         {!trajectory ? (
-          <Link href="/start" className="btn-lit sm:w-auto sm:self-start sm:px-8">
+          <Link href="/start" className="btn-primary sm:w-auto sm:self-start sm:px-8">
             Get started
           </Link>
         ) : !brief ? (
@@ -114,7 +114,7 @@ export default function BriefPitchPage() {
             </section>
 
             {!brief.complete && brief.proven === brief.sections.length && (
-              <Link href="/review" className="btn-lit sm:w-auto sm:self-start sm:px-8">
+              <Link href="/review" className="btn-primary sm:w-auto sm:self-start sm:px-8">
                 Pass the final review
               </Link>
             )}

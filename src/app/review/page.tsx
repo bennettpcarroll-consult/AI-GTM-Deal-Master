@@ -30,7 +30,7 @@ export default function ReviewPage() {
         top={<span />}
         footer={
           <div className="mx-auto flex w-full max-w-options sm:justify-end">
-            <Link href="/path" className="btn-lit sm:w-auto sm:px-10">Back to my path</Link>
+            <Link href="/path" className="btn-primary sm:w-auto sm:px-10">Back to my path</Link>
           </div>
         }
       >
@@ -51,7 +51,7 @@ export default function ReviewPage() {
         top={<span />}
         footer={
           <div className="mx-auto flex w-full max-w-options flex-col gap-2 sm:flex-row-reverse sm:justify-between">
-            <Link href="/path" className="btn-lit sm:w-auto sm:px-10">
+            <Link href="/path" className="btn-primary sm:w-auto sm:px-10">
               {result.passed ? 'See your certificate' : 'Back to my path'}
             </Link>
             {!result.passed ? (
