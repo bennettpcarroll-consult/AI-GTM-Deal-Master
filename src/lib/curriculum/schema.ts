@@ -590,6 +590,8 @@ export const roomSchema = z.object({
   posture: z.object({ leaning_in: nonEmpty, open: nonEmpty, guarded: nonEmpty, checking_out: nonEmpty, gone: nonEmpty }),
   /** What a silent listener does when a move touches their job (UX teardown R2, T9): two cues per job and tone. */
   listener_cues: z.object({ risk: listenerCue, money: listenerCue, tech: listenerCue, business: listenerCue }),
+  /** The meeting's agenda, in three parts (R2, T14): what the top bar names as the meeting moves. Never a clock. */
+  agenda: z.object({ opening: nonEmpty, value: nonEmpty, next: nonEmpty }),
   /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */
   forecast: z.object({
     stages: z.tuple([nonEmpty, nonEmpty, nonEmpty, nonEmpty]),
