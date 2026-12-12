@@ -159,7 +159,8 @@ export function FocusScreen({
   children,
   footer,
   layout = 'column',
-  pinFooter = false
+  pinFooter = false,
+  drillShell = false
 }: {
   top: ReactNode;
   children: ReactNode;
@@ -167,21 +168,32 @@ export function FocusScreen({
   layout?: FrameLayout;
   /** Keep the action rail at the foot of the frame on desktop too, so it never moves between steps of uneven height. */
   pinFooter?: boolean;
+  /** Live Deal Room 100dvh 4-row desktop grid (zero vertical scroll, CLS = 0.000). */
+  drillShell?: boolean;
 }) {
   const adopted = layout !== 'column';
   return (
-    <div className={adopted ? 'min-h-dvh w-full bg-paper lg:bg-deep' : 'min-h-dvh w-full bg-paper'}>
+    <div className={drillShell ? 'min-h-dvh w-full bg-paper lg:bg-canvasPaper' : adopted ? 'min-h-dvh w-full bg-paper lg:bg-deep' : 'min-h-dvh w-full bg-paper'}>
       <div
         data-frame=""
         data-layout={layout}
         className={
-          adopted
-            ? 'mx-auto flex min-h-dvh w-full max-w-page flex-col px-5 pb-6 pt-4 sm:px-8 lg:px-10 xl:px-16'
-            : 'mx-auto flex min-h-dvh w-full max-w-column flex-col px-5 pb-6 pt-4'
+          drillShell
+            ? 'drill-shell mx-auto flex min-h-dvh w-full max-w-page flex-col px-5 pb-6 pt-4 sm:px-8'
+            : adopted
+              ? 'mx-auto flex min-h-dvh w-full max-w-page flex-col px-5 pb-6 pt-4 sm:px-8 lg:px-10 xl:px-16'
+              : 'mx-auto flex min-h-dvh w-full max-w-column flex-col px-5 pb-6 pt-4'
         }
       >
         {top}
-        <div className={`flex flex-1 flex-col ${footer ? (adopted ? (pinFooter ? 'pb-6 lg:pb-2' : 'pb-6 lg:flex-none lg:pb-2') : 'pb-6') : ''}`} {...(adopted ? {} : { 'data-measure': '' })}>
+        <div
+          className={
+            drillShell
+              ? 'drill-shell-body flex flex-1 flex-col'
+              : `flex flex-1 flex-col ${footer ? (adopted ? (pinFooter ? 'pb-6 lg:pb-2' : 'pb-6 lg:flex-none lg:pb-2') : 'pb-6') : ''}`
+          }
+          {...(adopted ? {} : { 'data-measure': '' })}
+        >
           {children}
         </div>
         {footer && (
