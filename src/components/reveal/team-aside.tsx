@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronRight, Lock, Minus, X } from 'lucide-react';
 import type { BackchannelMessage } from '@/lib/anti-quiz';
 import { COLOR } from '@/lib/tokens';
@@ -8,10 +8,14 @@ import { RolePortrait } from './role-portrait';
 
 export type TeamAsideMode = 'ping' | 'pill' | 'drawer';
 
+const AUTO_COLLAPSE_MS = 4500;
+
 /**
- * Spatial Spec v4 — 3-State Diegetic Team Aside (`#call-backchannel`).
- * - State A (`ping`): High-salience whisper card anchored at the bottom-right edge of the table stage.
- * - State B (`pill`): Quiet collapsed pill with live dot and unread badge (zero overlap with dialogue).
+ * Spatial Spec v4.1 — 3-State Diegetic Team Aside (`#call-backchannel`).
+ * - State A (`ping`): Transient whisper card confined strictly to Row 3 / Col 3 (`<= 248px`).
+ *   Auto-collapses after 4.5s (pauses on pointer hover) into Row 2's `#call-backchannel` resting pill.
+ * - State B (`pill`): Collapsed resting state — hidden on desktop (`lg+`) because Row 2's resting
+ *   pill owns the collapsed anchor; stays compact on mobile (`<lg`).
  */
 export function TeamAside({
   mode,
@@ -22,7 +26,18 @@ export function TeamAside({
   onModeChange: (next: TeamAsideMode) => void;
   messages: BackchannelMessage[];
 }) {
+  const [hovered, setHovered] = useState(false);
   const latest = messages.at(-1);
+
+  // Auto-collapse Whisper Ping after 4500ms unless pointer is hovering over it (D-03).
+  useEffect(() => {
+    if (mode !== 'ping' || hovered || !latest) return;
+    const handle = window.setTimeout(() => {
+      onModeChange('pill');
+    }, AUTO_COLLAPSE_MS);
+    return () => window.clearTimeout(handle);
+  }, [mode, hovered, latest, onModeChange]);
+
   if (!latest || mode === 'drawer') return null;
 
   const isAlert = latest.severity === 'critical';
@@ -33,7 +48,7 @@ export function TeamAside({
         type="button"
         onClick={() => onModeChange('ping')}
         aria-label="Expand team whisper"
-        className="inline-flex items-center gap-2 rounded-full border border-hairline bg-paper px-3 py-2 t-chip font-medium text-ink shadow-sm transition hover:border-rule-strong"
+        className="inline-flex items-center gap-2 rounded-full border border-tableHairline bg-paper px-3 py-2 t-chip font-medium text-ink shadow-sm transition hover:border-ink lg:hidden"
       >
         <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
         <span>
@@ -51,13 +66,15 @@ export function TeamAside({
     <aside
       key={latest.id}
       aria-label="Team aside whisper"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       style={!isAlert ? { background: COLOR.paper } : undefined}
       className={`team-aside-card animate-whisper-in rounded-card border p-3 shadow-float ${
         isAlert ? 'border-leak bg-leak-soft/95' : 'border-ink/85 bg-paper/95'
       }`}
     >
       <div className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-1.5">
           <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
             <span
               className={`animate-ping-soft absolute inline-flex h-full w-full rounded-full ${
@@ -71,7 +88,7 @@ export function TeamAside({
             />
           </span>
           <span className="truncate t-chip font-medium text-ink">
-            Team aside · {latest.senderName}
+            {latest.senderName}
           </span>
           {latest.senderTag && (
             <span className="shrink-0 rounded-xs bg-scale-soft px-1.5 py-0.5 t-chip font-medium text-scale-ink">
@@ -91,7 +108,7 @@ export function TeamAside({
 
       <div className="mt-2 flex items-start gap-2">
         {latest.senderAssignment && (
-          <div className="rounded-tile bg-scale-soft/50 p-0.5">
+          <div className="shrink-0 rounded-tile bg-scale-soft/50 p-0.5">
             <RolePortrait
               assignment={latest.senderAssignment}
               size="sm"
@@ -99,22 +116,22 @@ export function TeamAside({
             />
           </div>
         )}
-        <p className="min-w-0 flex-1 t-small font-medium leading-snug text-ink">
+        <p className="min-w-0 flex-1 t-chip leading-snug text-charcoal">
           {latest.body}
         </p>
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-2 border-t border-hairline pt-2">
+      <div className="mt-2 flex items-center justify-between gap-2 border-t border-tableHairline pt-2">
         <span className="inline-flex items-center gap-1 t-chip text-slate">
           <Lock className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
-          #call-backchannel · {latest.timestampLabel}
+          #call-backchannel
         </span>
         <button
           type="button"
           onClick={() => onModeChange('drawer')}
-          className="inline-flex items-center gap-0.5 t-chip font-medium text-ink transition hover:opacity-75"
+          className="inline-flex shrink-0 items-center gap-0.5 t-chip font-medium text-ink transition hover:opacity-75"
         >
-          View thread ({messages.length})
+          Thread ({messages.length})
           <ChevronRight className="h-3 w-3" aria-hidden="true" />
         </button>
       </div>
@@ -123,7 +140,7 @@ export function TeamAside({
 }
 
 /**
- * State C (`drawer`): Full on-demand slide-over drawer (Esc / backdrop closes) showing the
+ * State C (`drawer`): Full on-demand right-anchored overlay drawer (Esc / backdrop closes) showing the
  * live Deal Ledger, verified buyer quotes, active Deal Debt, and chronological `#call-backchannel` thread.
  */
 export function TeamAsideDrawer({
