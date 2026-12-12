@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype 1 · Your-move beat (UX teardown R1)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Throwaway prototype styles (UX teardown round 1). Values mirror src/lib/tokens.ts; nothing here ships. */
+:root{
+  --paper:#ffffff;--warm:#fffdf9;--canvas:#faf8f4;--stage:#fcfbf8;--table:#f3efe6;--table-border:#e2ddd2;--deep:#f4f5f7;
+  --ink:#0e1116;--table-ink:#181715;--charcoal:#1e2229;--slate:#5e6672;--rule:rgb(14 17 22/.08);--rule-strong:rgb(14 17 22/.18);
+  --profit:#0b9f6e;--profit-soft:#ddf5ec;--profit-ink:#08734f;--leak:#f03e3e;--leak-soft:#ffe6e6;--leak-ink:#c92a2a;--caution:#b45309;--caution-soft:#fdf1e4;
+  /* Attention system (proposal, section E) */
+  --ease:cubic-bezier(.2,.8,.2,1);--micro:120ms;--state:240ms;--scene:440ms;
+  --l0-opacity:.45;--l0-sat:.35;
+  --l2-shadow:0 1px 2px rgb(14 17 22/.06),0 8px 24px rgb(14 17 22/.10);
+  --l3-shadow:0 2px 4px rgb(14 17 22/.08),0 16px 40px rgb(14 17 22/.16);
+  --ring:0 0 0 2px var(--ink);
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Geist",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--canvas)}
+.serif{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-style:italic;letter-spacing:-.01em}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--rule-strong);border-radius:999px;padding:3px 10px;background:var(--paper);white-space:nowrap}
+.keycap{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:6px;border:1px solid var(--rule-strong);font-size:12px;font-weight:500;background:var(--paper);color:var(--ink);transition:background var(--micro) var(--ease),color var(--micro) var(--ease),border-color var(--micro) var(--ease)}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--table-ink);color:#faf8f4;font:500 17px/1.2 inherit;padding:14px 22px;cursor:pointer;transition:transform var(--micro) var(--ease),background var(--micro) var(--ease)}
+.btn-primary:hover{background:#2a2825}.btn-primary:active{transform:scale(.985)}
+.btn-primary .keycap{background:rgb(255 255 255/.12);border-color:rgb(255 255 255/.2);color:#faf8f4}
+.btn-quiet{border:0;background:none;color:var(--slate);font:500 13px/1.2 inherit;cursor:pointer;padding:6px 4px;display:inline-flex;gap:6px;align-items:center}
+.btn-quiet:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.proto-bar{position:fixed;right:12px;top:8px;z-index:99;display:flex;gap:6px;font-size:12px}
+.proto-bar a{padding:6px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--rule-strong);color:var(--ink);text-decoration:none}
+.proto-bar a[aria-current]{background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
+.rm *,.rm *::before,.rm *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+
+.shell{max-width:1392px;margin:0 auto;padding:12px 24px 24px;display:grid;gap:12px;height:100dvh;grid-template-rows:auto auto minmax(0,1fr) auto}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px}
+.top .crumb{font-size:12px;letter-spacing:.08em;color:var(--slate)}
+.bar{width:300px;height:8px;border-radius:99px;background:var(--deep);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--profit)}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.group{display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--slate)}
+.dot.on{background:var(--profit);border-color:var(--profit)}
+.stage{position:relative;border:1px solid var(--rule);border-radius:28px;background:var(--stage);overflow:hidden;transition:opacity var(--scene) var(--ease),filter var(--scene) var(--ease)}
+.table{position:absolute;left:18%;right:18%;top:22%;bottom:14%;background:var(--table);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);transition:opacity var(--scene) var(--ease),filter var(--scene) var(--ease)}
+.quote{position:absolute;left:24%;right:24%;top:36%;text-align:center;font-size:36px;line-height:1.2;transition:opacity var(--state) var(--ease),transform var(--scene) var(--ease)}
+.eyebrow{position:absolute;left:0;right:0;top:27%;text-align:center}
+.seat{position:absolute;display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:8px 12px;transition:opacity var(--state) var(--ease),transform var(--state) var(--ease),box-shadow var(--state) var(--ease),filter var(--state) var(--ease)}
+.seat img{width:36px;height:36px;border-radius:10px;object-fit:cover;background:var(--deep)}
+.seat b{font-weight:500;font-size:14px;display:block}.seat small{font-size:12px;color:var(--slate)}
+.seat.speaker img{width:56px;height:56px}
+.s-left{left:2.5%;top:40%}.s-t1{left:33%;top:5%}.s-t2{left:57%;top:5%}.s-right{right:2.5%;top:40%}
+.you{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:var(--table-ink);color:#faf8f4;font-size:12px;border-radius:999px;padding:6px 14px}
+.thought{position:absolute;max-width:280px;font-size:13px;line-height:1.35;border-radius:14px;padding:10px 14px;transition:opacity var(--scene) var(--ease),transform var(--scene) var(--ease)}
+.tray{border:1px solid var(--rule);border-radius:28px;background:var(--stage);padding:14px 20px 20px;transition:opacity var(--scene) var(--ease),transform var(--scene) var(--ease),box-shadow var(--scene) var(--ease)}
+.tray-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.choice{position:relative;text-align:left;border:1px solid var(--rule-strong);border-radius:20px;background:var(--paper);padding:16px 18px;font:400 15px/1.45 inherit;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:transform var(--micro) var(--ease),box-shadow var(--state) var(--ease),border-color var(--micro) var(--ease),opacity var(--state) var(--ease)}
+.choice .keycap{flex:none;margin-top:1px}
+/* ---------- BEFORE: today's room, flattened as captured (r1_turn1_yourmove_1440x900.png) ---------- */
+.before .thought{left:2.5%;top:calc(40% - 62px);background:var(--table-ink);color:#faf8f4}
+.before .seat.speaker{box-shadow:var(--l2-shadow);border-color:var(--ink)}
+.before .seat.speaker .badge{display:inline-block;background:var(--table-ink);color:#fff;font-size:12px;border-radius:999px;padding:1px 8px;margin-top:2px}
+.before .meera{position:absolute;right:1.5%;bottom:5%;width:356px;background:var(--paper);border:1px solid var(--ink);border-left:4px solid var(--profit);border-radius:16px;padding:14px 16px;box-shadow:var(--l2-shadow);font-size:14px}
+.before .tray-head .label{font-size:12px}
+.before .choice{flex-direction:column}
+.before .choice .keycap{width:28px;height:28px;border-radius:6px;color:var(--slate)}
+/* ---------- AFTER: one hot zone per beat ---------- */
+.after .seat .badge{display:none}
+.after .meera{position:absolute;right:24px;top:16px}
+.after .meera .chip{border-color:var(--rule-strong)}
+.after .thought{left:2.5%;top:calc(40% + 86px);background:var(--warm);color:var(--charcoal);border:1px dashed var(--rule-strong);opacity:0;transform:translateY(-4px)}
+.after .thought::before{content:"Thinking";display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:2px}
+/* attention levels */
+[data-level="0"]{opacity:var(--l0-opacity);filter:saturate(var(--l0-sat))}
+[data-level="1"]{opacity:1;filter:none;box-shadow:none}
+[data-level="2"]{opacity:1;box-shadow:var(--l2-shadow);transform:scale(1.02)}
+.after .seat.speaker[data-level="2"]{transform:scale(1.04)}
+.after .tray[data-level="3"]{box-shadow:var(--l3-shadow),var(--ring);animation:l3-pulse 700ms var(--ease) 2}
+.after .tray[data-level="0"]{transform:translateY(16px)}
+@keyframes l3-pulse{0%{box-shadow:var(--l3-shadow),0 0 0 2px var(--ink)}50%{box-shadow:var(--l3-shadow),0 0 0 6px rgb(14 17 22/.12)}100%{box-shadow:var(--l3-shadow),0 0 0 2px var(--ink)}}
+.after .choice:hover,.after .choice.is-hover{transform:translateY(-2px);box-shadow:var(--l2-shadow);border-color:var(--ink)}
+.after .choice:hover .keycap,.after .choice.is-hover .keycap,.after .choice:focus-visible .keycap{background:var(--ink);color:#fff;border-color:var(--ink)}
+.after .choice:focus-visible,.after .choice.is-focus{outline:2px solid var(--ink);outline-offset:3px}
+.after .choice:active,.after .choice.is-press{transform:scale(.985)}
+.after .choice[data-state="committed"]{border:2px solid var(--ink);box-shadow:var(--l2-shadow)}
+.after .choice[data-state="committed"] .keycap{background:var(--ink);color:#fff}
+.after .choice[data-state="dropped"]{opacity:0;transform:translateY(8px)}
+.travel{position:absolute;left:50%;bottom:9%;transform:translate(-50%,0);max-width:560px;text-align:center;font-size:15px;color:var(--ink);opacity:0;transition:transform var(--scene) var(--ease),opacity var(--scene) var(--ease);pointer-events:none}
+.travel.go{opacity:1;transform:translate(-50%,-8px)}
+.hint{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--ink)}
+.after .tray-head .label{color:var(--ink);font-size:13px}
+@media (max-width:640px){
+  .shell{padding:8px 12px;grid-template-rows:auto auto minmax(280px,1fr) auto}
+  .choices{grid-template-columns:1fr;gap:8px}.choice{padding:12px 14px}
+  .quote{left:6%;right:6%;top:30%;font-size:24px}.table{left:4%;right:4%}
+  .s-t1,.s-t2,.s-left:not(.speaker),.s-right{display:none}.seat.speaker{left:6%;top:auto;bottom:16%}
+  .before .meera{left:6%;right:6%;width:auto;bottom:2%}
+  .after .thought{left:6%;right:6%;top:auto;bottom:34%;max-width:none}
+  .bar{width:120px}.hud .group:first-child .chip:nth-child(2){display:none}
+}
+</style></head>
+<body>
+<div class="shell" id="app">
+  <header class="top"><span class="crumb">✕&nbsp;&nbsp;PILLAR 01 · DRILL 1 OF 3</span><span class="bar"><i></i></span><span class="crumb">0 of 7</span></header>
+  <div class="hud">
+    <div class="group" aria-label="Score">
+      <span class="chip" id="ledger"><span class="label" style="letter-spacing:.08em">Deal</span> Sim · $840k ACV · <b id="floor" style="font-weight:500;color:var(--profit-ink)">100% floor</b></span>
+      <span class="chip"><span class="dot"></span>Metrics <span class="dot"></span>Buyer <span style="color:var(--slate)">0/2</span></span>
+    </div>
+    <div class="group" aria-label="Team"><span class="chip before-only">#call-backchannel <b style="background:var(--ink);color:#fff;border-radius:99px;padding:0 6px">2</b></span></div>
+  </div>
+  <main class="stage" id="stage" aria-label="Boardroom">
+    <div class="table" id="table"></div>
+    <div class="label eyebrow" id="eyebrow">Chief Credit Officer</div>
+    <p class="quote serif" id="quote">“Thanks for making time. We have about twenty minutes.”</p>
+    <div class="seat s-t1" data-seat><img src="../../../public/avatars/cast-03.webp" alt=""><div><b>Jisoo</b><small>AI Platform</small></div></div>
+    <div class="seat s-t2" data-seat><img src="../../../public/avatars/cast-31.webp" alt=""><div><b>Farah</b><small>Model Risk</small></div></div>
+    <div class="seat s-right" data-seat><img src="../../../public/avatars/cast-72.webp" alt=""><div><b>Malcolm</b><small>Procurement</small></div></div>
+    <div class="seat s-left speaker" id="speaker"><img src="../../../public/avatars/cast-59.webp" alt=""><div><b>Gemma</b><small>Chief Credit Officer</small><br><span class="badge">● Speaking</span></div></div>
+    <div class="thought" id="thought">Measuring how this fits budget, risk gates, and timeline.</div>
+    <div class="you">● You · Account Executive</div>
+    <p class="travel" id="travel"></p>
+    <div class="meera" id="meera"></div>
+  </main>
+  <section class="tray" id="tray" aria-label="Your move">
+    <div class="tray-head"><span class="label" id="trayLabel">Your move</span><span id="keys" class="label">Keys 1–3</span></div>
+    <div class="choices" id="choices">
+      <button class="choice" data-k="1"><span class="keycap">1</span><span>Would a short overview, then questions at the end, work for you?</span></button>
+      <button class="choice" data-k="2"><span class="keycap">2</span><span>We have 20 minutes. If this is useful we agree a next step. If not, we say so. Fair?</span></button>
+      <button class="choice" data-k="3"><span class="keycap">3</span><span>Shall I go straight into the tailored demo I prepared?</span></button>
+    </div>
+  </section>
+</div>
+<nav class="proto-bar" aria-label="Prototype controls"><a href="?mode=before" id="mb">Before</a><a href="?mode=after" id="ma">After</a><a href="?mode=after&replay=1">Replay</a></nav>
+<div aria-live="polite" class="sr" id="live" style="position:absolute;left:-9999px"></div>
+<script>
+const q=new URLSearchParams(location.search);const mode=q.get('mode')||'after';const freeze=q.get('beat');
+const app=document.getElementById('app');document.body.classList.add(mode);if(q.get('rm'))document.body.classList.add('rm');
+document.getElementById(mode==='before'?'mb':'ma').setAttribute('aria-current','page');
+const $=id=>document.getElementById(id);const live=$('live');const choices=[...document.querySelectorAll('.choice')];
+const meera=$('meera');
+if(mode==='before'){
+  meera.innerHTML='<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><b style="font-weight:500">● Meera</b><span class="chip" style="padding:0 6px;color:var(--profit-ink);border-color:transparent;background:var(--profit-soft)">SE</span></div>Focus on up-front contract—make the buyer quantify the consequence in their own words.<div style="margin-top:8px;border-top:1px solid var(--rule);padding-top:6px;font-size:12px;color:var(--slate)">#call-backchannel · Thread (2) ›</div>';
+  document.querySelectorAll('.before-only').forEach(e=>e.style.display='');
+} else {
+  document.querySelectorAll('.before-only').forEach(e=>e.remove());
+  meera.innerHTML='<span class="chip" title="Meera has nothing specific for this line">Meera · quiet</span>';
+  $('keys').outerHTML='<span class="hint">Press <span class="keycap">1</span><span class="keycap">2</span><span class="keycap">3</span></span>';
+}
+/* Beat machine: speak -> yourmove -> committed. Levels per element per beat (section E). */
+const LEVELS={
+  speak:   {stage:1,table:1,speaker:2,seats:0,thought:1,tray:0,meera:0},
+  think:   {stage:1,table:1,speaker:2,seats:0,thought:2,tray:0,meera:0},
+  yourmove:{stage:0,table:0,speaker:0,seats:0,thought:0,tray:3,meera:0,quote:1},
+  committed:{stage:1,table:1,speaker:2,seats:0,thought:0,tray:1,meera:0}
+};
+function setBeat(b){
+  if(mode==='before'){return}
+  const L=LEVELS[b];app.dataset.beat=b;
+  $('stage').dataset.level=L.stage===0?'1':'1';
+  $('table').dataset.level=L.table;$('speaker').dataset.level=L.speaker;$('tray').dataset.level=L.tray;meera.dataset.level=L.meera;
+  document.querySelectorAll('[data-seat]').forEach(s=>s.dataset.level=L.seats);
+  const t=$('thought');t.dataset.level=L.thought;t.style.opacity=(b==='think'||b==='speak')?(b==='think'?1:0):'';t.style.transform=b==='think'?'none':'';
+  $('quote').style.opacity=b==='yourmove'?1:1;
+  $('trayLabel').textContent=b==='yourmove'?'Your move':'Gemma is speaking';
+  choices.forEach(c=>c.disabled=b!=='yourmove'&&b!=='committed');
+  if(b==='yourmove'){live.textContent='Your move. 3 options. Press 1 to 3.';choices[0].focus({preventScroll:true})}
+}
+function commit(k){
+  if(mode==='before')return;
+  if(app.dataset.beat!=='yourmove')return;
+  const c=choices[k-1];c.dataset.state='committed';choices.forEach(o=>{if(o!==c)o.dataset.state='dropped'});
+  setTimeout(()=>{const tr=$('travel');tr.textContent='You: “'+c.querySelector('span:last-child').textContent+'”';tr.classList.add('go');setBeat('committed')},240);
+  live.textContent='You chose option '+k+'.';
+}
+choices.forEach(c=>c.addEventListener('click',()=>commit(+c.dataset.k)));
+addEventListener('keydown',e=>{if(['1','2','3'].includes(e.key))commit(+e.key);
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){const i=choices.indexOf(document.activeElement);choices[(i+1)%3].focus();e.preventDefault()}
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){const i=choices.indexOf(document.activeElement);choices[(i+2)%3].focus();e.preventDefault()}});
+if(mode==='after'){
+  if(freeze){ const map={hover:'yourmove',focus:'yourmove',press:'yourmove',committed:'yourmove'};setBeat(map[freeze]||freeze);
+    if(freeze==='hover')choices[1].classList.add('is-hover');
+    if(freeze==='focus')choices[0].classList.add('is-focus');
+    if(freeze==='press'){choices[1].classList.add('is-hover','is-press')}
+    if(freeze==='committed')commit(2);
+    document.querySelectorAll('*').forEach(e=>e.style.animation='none');
+  } else { setBeat('speak');setTimeout(()=>setBeat('think'),900);setTimeout(()=>setBeat('yourmove'),1900); }
+}
+</script>
+</body></html>

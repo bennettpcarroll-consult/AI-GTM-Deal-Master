@@ -1,0 +1,665 @@
+[
+ {
+  "name": "brief_entry",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "12px",
+   "14px",
+   "17px",
+   "18px",
+   "24px",
+   "32px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\""
+  ],
+  "shadows": 18,
+  "anims": 1,
+  "tray": null,
+  "choices": [],
+  "buttons": [
+   "Brief",
+   "Self-Hosted Model Risk Brief Unlocks an “Audited VPC & zero-retention proof” chip in Drill 2. Chip: Audited VPC & zero-retention proof",
+   "$840k ACV Payback & Cap Model Unlocks a “$840k ACV CFO payback sheet” chip in Drill 2. Chip: $840k ACV CFO payback sheet",
+   "Enter Drill 2 with Pod Enter"
+  ]
+ },
+ {
+  "name": "turn1_yourmove",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "10px",
+   "12.9986px",
+   "12px",
+   "14px",
+   "35.9998px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\"",
+   "\"Instrument Serif\""
+  ],
+  "shadows": 18,
+  "anims": 9,
+  "tray": {
+   "top": 632,
+   "bottom": 759
+  },
+  "choices": [
+   {
+    "top": 654,
+    "bottom": 759,
+    "h": 105
+   },
+   {
+    "top": 654,
+    "bottom": 759,
+    "h": 105
+   },
+   {
+    "top": 654,
+    "bottom": 759,
+    "h": 105
+   }
+  ],
+  "buttons": [
+   "Brief",
+   "1×",
+   "DEAL LEDGER Sim · $840k ACV 100% floor",
+   "Buyer · Criteria (0/2)",
+   "#call-backchannel 2",
+   "Jisoo Head of AI Platform Speaking",
+   "Farah MODEL RISK (MRM)",
+   "Gemma CHIEF CREDIT OFFICER",
+   "Malcolm CHIEF PROCUREMENT OFFICER",
+   "Thread (2)",
+   "1 Who would approve lending paying for part of the tokens?",
+   "2 Which people on your side are involved in evaluating this?",
+   "3 This saves lending time. You are leading this, so shall we start shaping the commercials together?"
+  ]
+ },
+ {
+  "name": "turn1_after",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "10px",
+   "12.9986px",
+   "12px",
+   "14px",
+   "35.9998px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\"",
+   "\"Instrument Serif\""
+  ],
+  "shadows": 17,
+  "anims": 12,
+  "tray": null,
+  "choices": [],
+  "buttons": [
+   "Brief",
+   "1×",
+   "DEAL LEDGER Sim · $840k ACV 96% floor",
+   "Buyer · Criteria (0/2)",
+   "#call-backchannel 2",
+   "Jisoo Head of AI Platform Speaking",
+   "Farah MODEL RISK (MRM)",
+   "Gemma CHIEF CREDIT OFFICER",
+   "Malcolm CHIEF PROCUREMENT OFFICER",
+   "Thread (2)",
+   "See elite move",
+   "Continue Enter"
+  ]
+ },
+ {
+  "name": "turn1_pick",
+  "pick": 2,
+  "of": 3,
+  "txt": "2 Which people on your side are involved in evaluating this?"
+ },
+ {
+  "name": "turn2_yourmove",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "10px",
+   "12.9986px",
+   "12px",
+   "14px",
+   "35.9998px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\"",
+   "\"Instrument Serif\""
+  ],
+  "shadows": 14,
+  "anims": 8,
+  "tray": {
+   "top": 632,
+   "bottom": 759
+  },
+  "choices": [
+   {
+    "top": 654,
+    "bottom": 759,
+    "h": 105
+   },
+   {
+    "top": 654,
+    "bottom": 759,
+    "h": 105
+   },
+   {
+    "top": 654,
+    "bottom": 759,
+    "h": 105
+   }
+  ],
+  "buttons": [
+   "Brief",
+   "1×",
+   "DEAL LEDGER Sim · $840k ACV 96% floor",
+   "Buyer · Criteria (0/2)",
+   "#call-backchannel 2",
+   "Jisoo Head of AI Platform Speaking",
+   "Farah MODEL RISK (MRM)",
+   "Gemma CHIEF CREDIT OFFICER",
+   "Malcolm CHIEF PROCUREMENT OFFICER",
+   "1 Did you see that the top analyst firms rated us a leader this year? That is the reason.",
+   "2 Working smarter and faster is what teams like yours get from us. Would that matter here?",
+   "3 Today, three days to a reviewed memo. After, one day, proven at a lender your size."
+  ]
+ },
+ {
+  "name": "turn2_after",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "10px",
+   "12.9986px",
+   "12px",
+   "14px",
+   "35.9998px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\"",
+   "\"Instrument Serif\""
+  ],
+  "shadows": 16,
+  "anims": 12,
+  "tray": null,
+  "choices": [],
+  "buttons": [
+   "Brief",
+   "1×",
+   "DEAL LEDGER Sim · $840k ACV 86% floor",
+   "Buyer · Criteria (0/2)",
+   "#call-backchannel 2",
+   "Jisoo Head of AI Platform Speaking",
+   "Farah MODEL RISK (MRM)",
+   "Gemma CHIEF CREDIT OFFICER",
+   "Malcolm CHIEF PROCUREMENT OFFICER",
+   "Thread (2)",
+   "See elite move",
+   "Continue Enter"
+  ]
+ },
+ {
+  "name": "turn2_pick",
+  "pick": 1,
+  "of": 3,
+  "txt": "1 Did you see that the top analyst firms rated us a leader this year? That is the reason."
+ },
+ {
+  "name": "turn3_yourmove",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "10px",
+   "12.9986px",
+   "12px",
+   "14px",
+   "35.9998px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\"",
+   "\"Instrument Serif\""
+  ],
+  "shadows": 13,
+  "anims": 8,
+  "tray": {
+   "top": 557,
+   "bottom": 684
+  },
+  "choices": [
+   {
+    "top": 580,
+    "bottom": 684,
+    "h": 105
+   },
+   {
+    "top": 580,
+    "bottom": 684,
+    "h": 105
+   },
+   {
+    "top": 580,
+    "bottom": 684,
+    "h": 105
+   }
+  ],
+  "buttons": [
+   "Brief",
+   "1×",
+   "DEAL LEDGER Sim · $840k ACV 86% floor",
+   "Buyer · Criteria (0/2)",
+   "#call-backchannel 2",
+   "Jisoo AI PLATFORM",
+   "Farah MODEL RISK (MRM)",
+   "Gemma Chief Credit Officer Speaking",
+   "Malcolm CHIEF PROCUREMENT OFFICER",
+   "1 Understood. Would a first-year discount help offset that risk?",
+   "2 That is a common concern. Most of our customers had the same worry, and it worked out fine.",
+   "3 That is a fair concern. Before I answer, is that the main thing holding you back, or is there something else?"
+  ]
+ },
+ {
+  "name": "turn3_after",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "10px",
+   "12.9986px",
+   "12px",
+   "14px",
+   "35.9998px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\"",
+   "\"Instrument Serif\""
+  ],
+  "shadows": 16,
+  "anims": 11,
+  "tray": null,
+  "choices": [],
+  "buttons": [
+   "Brief",
+   "1×",
+   "DEAL LEDGER Sim · $840k ACV 86% floor",
+   "Buyer · Criteria (0/2)",
+   "#call-backchannel 2",
+   "Jisoo AI PLATFORM",
+   "Farah MODEL RISK (MRM)",
+   "Gemma Chief Credit Officer Speaking",
+   "Malcolm CHIEF PROCUREMENT OFFICER",
+   "Thread (2)",
+   "Continue Enter"
+  ]
+ },
+ {
+  "name": "turn3_pick",
+  "pick": 3,
+  "of": 3,
+  "txt": "3 That is a fair concern. Before I answer, is that the main thing holding you back, or is "
+ },
+ {
+  "name": "turn4_yourmove",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "10px",
+   "12.9986px",
+   "12px",
+   "14px",
+   "35.9998px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\"",
+   "\"Instrument Serif\""
+  ],
+  "shadows": 14,
+  "anims": 8,
+  "tray": null,
+  "choices": [
+   {
+    "top": 580,
+    "bottom": 684,
+    "h": 105
+   },
+   {
+    "top": 580,
+    "bottom": 684,
+    "h": 105
+   },
+   {
+    "top": 580,
+    "bottom": 684,
+    "h": 105
+   }
+  ],
+  "buttons": [
+   "Brief",
+   "1×",
+   "DEAL LEDGER Sim · $840k ACV 86% floor",
+   "Buyer · Criteria (0/2)",
+   "#call-backchannel 2",
+   "Jisoo AI PLATFORM",
+   "Farah MODEL RISK (MRM)",
+   "Malcolm CHIEF PROCUREMENT OFFICER",
+   "Gemma CHIEF CREDIT OFFICER",
+   "Rafael Head of Procurement Speaking",
+   "1 “Another model provider just quoted half your price for credit memo drafting for commercial lending.”",
+   "2 “Their demo looked good to my team.”",
+   "3 “Give me one reason not to take it.”"
+  ]
+ },
+ {
+  "name": "turn4_after",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "10px",
+   "12.9986px",
+   "12px",
+   "14px",
+   "35.9998px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\"",
+   "\"Instrument Serif\""
+  ],
+  "shadows": 14,
+  "anims": 9,
+  "tray": {
+   "top": 601,
+   "bottom": 728
+  },
+  "choices": [
+   {
+    "top": 623,
+    "bottom": 728,
+    "h": 105
+   },
+   {
+    "top": 623,
+    "bottom": 728,
+    "h": 105
+   },
+   {
+    "top": 623,
+    "bottom": 728,
+    "h": 105
+   }
+  ],
+  "buttons": [
+   "Brief",
+   "1×",
+   "DEAL LEDGER Sim · $840k ACV 86% floor",
+   "Buyer · Criteria (0/2)",
+   "#call-backchannel 2",
+   "Jisoo AI PLATFORM",
+   "Farah MODEL RISK (MRM)",
+   "Malcolm CHIEF PROCUREMENT OFFICER",
+   "Gemma CHIEF CREDIT OFFICER",
+   "Rafael Head of Procurement Speaking",
+   "1 I can match half price if you commit to a larger token volume for the next two years. Would that work?",
+   "2 Before price, did they pass the same quality bar on your own samples, and who checked the output?",
+   "3 Their model is good, but ours is generally stronger on quality for this kind of work."
+  ]
+ },
+ {
+  "name": "turn4_pick",
+  "pick": 1,
+  "of": 3,
+  "txt": "1 “Another model provider just quoted half your price for credit memo drafting for commerc"
+ },
+ {
+  "name": "turn5_after",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "10px",
+   "12.9986px",
+   "12px",
+   "14px",
+   "35.9998px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\"",
+   "\"Instrument Serif\""
+  ],
+  "shadows": 17,
+  "anims": 11,
+  "tray": null,
+  "choices": [],
+  "buttons": [
+   "Brief",
+   "1×",
+   "DEAL LEDGER Sim · $840k ACV 86% floor",
+   "Buyer · Criteria (0/2)",
+   "#call-backchannel 2",
+   "Jisoo AI PLATFORM",
+   "Farah MODEL RISK (MRM)",
+   "Malcolm CHIEF PROCUREMENT OFFICER",
+   "Gemma CHIEF CREDIT OFFICER",
+   "Rafael Head of Procurement Speaking",
+   "Thread (2)",
+   "Continue Enter"
+  ]
+ },
+ {
+  "name": "turn5_pick",
+  "pick": 2,
+  "of": 3,
+  "txt": "2 Before price, did they pass the same quality bar on your own samples, and who checked th"
+ },
+ {
+  "name": "turn6_yourmove",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "10px",
+   "12.9986px",
+   "12px",
+   "14px",
+   "35.9998px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\"",
+   "\"Instrument Serif\""
+  ],
+  "shadows": 14,
+  "anims": 8,
+  "tray": {
+   "top": 632,
+   "bottom": 759
+  },
+  "choices": [
+   {
+    "top": 654,
+    "bottom": 759,
+    "h": 105
+   },
+   {
+    "top": 654,
+    "bottom": 759,
+    "h": 105
+   },
+   {
+    "top": 654,
+    "bottom": 759,
+    "h": 105
+   }
+  ],
+  "buttons": [
+   "Brief",
+   "1×",
+   "DEAL LEDGER Sim · $840k ACV 86% floor",
+   "Buyer · Criteria (0/2)",
+   "#call-backchannel 2",
+   "Jisoo AI PLATFORM",
+   "Farah Head of Model Risk (MRM) Speaking",
+   "Malcolm CHIEF PROCUREMENT OFFICER",
+   "Gemma CHIEF CREDIT OFFICER",
+   "Rafael PROCUREMENT",
+   "1 How does your team rank the features you look at in a vendor?",
+   "2 How do you compare models on stability, accuracy and cost?",
+   "3 How about a side-by-side? Most buyers find us ahead on accuracy in their trials."
+  ]
+ },
+ {
+  "name": "turn6_after",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "10px",
+   "12.9986px",
+   "12px",
+   "14px",
+   "35.9998px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\"",
+   "\"Instrument Serif\""
+  ],
+  "shadows": 15,
+  "anims": 12,
+  "tray": null,
+  "choices": [],
+  "buttons": [
+   "Brief",
+   "1×",
+   "DEAL LEDGER Sim · $840k ACV 82% floor",
+   "Buyer · Criteria (0/2)",
+   "#call-backchannel 1",
+   "Jisoo AI PLATFORM",
+   "Farah Head of Model Risk (MRM) Speaking",
+   "Malcolm CHIEF PROCUREMENT OFFICER",
+   "Gemma CHIEF CREDIT OFFICER",
+   "Rafael PROCUREMENT",
+   "Thread (1)",
+   "See elite move",
+   "See your debrief Enter"
+  ]
+ },
+ {
+  "name": "turn6_pick",
+  "pick": 1,
+  "of": 3,
+  "txt": "1 How does your team rank the features you look at in a vendor?"
+ },
+ {
+  "name": "final_consequence",
+  "vh": 900,
+  "scrollH": 900,
+  "fontSizes": [
+   "10px",
+   "12.9986px",
+   "12px",
+   "14px",
+   "35.9998px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\"",
+   "\"Instrument Serif\""
+  ],
+  "shadows": 15,
+  "anims": 12,
+  "tray": null,
+  "choices": [],
+  "buttons": [
+   "Brief",
+   "1×",
+   "DEAL LEDGER Sim · $840k ACV 82% floor",
+   "Buyer · Criteria (0/2)",
+   "#call-backchannel 1",
+   "Jisoo AI PLATFORM",
+   "Farah Head of Model Risk (MRM) Speaking",
+   "Malcolm CHIEF PROCUREMENT OFFICER",
+   "Gemma CHIEF CREDIT OFFICER",
+   "Rafael PROCUREMENT",
+   "Thread (1)",
+   "See elite move",
+   "See your debrief Enter"
+  ]
+ },
+ {
+  "name": "debrief",
+  "vh": 900,
+  "scrollH": 1151,
+  "fontSizes": [
+   "12px",
+   "14px",
+   "16px",
+   "17px",
+   "55.9995px",
+   "63.9997px"
+  ],
+  "weights": [
+   "400",
+   "500"
+  ],
+  "families": [
+   "\"Geist Variable\""
+  ],
+  "shadows": 8,
+  "anims": 1,
+  "tray": null,
+  "choices": [],
+  "buttons": []
+ }
+]
