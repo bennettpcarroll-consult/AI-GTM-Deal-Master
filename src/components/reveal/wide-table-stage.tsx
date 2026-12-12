@@ -53,30 +53,40 @@ function postureMeta(posture: Posture): {
   };
 }
 
-function abbreviateRole(role: string): string {
-  const map: Array<[RegExp, string]> = [
-    [/^Chief Technology Officer$/i, 'CTO'],
-    [/^Chief Risk Officer$/i, 'CRO'],
-    [/^Chief Financial Officer$/i, 'CFO'],
-    [/^Chief Information Security Officer$/i, 'CISO'],
-    [/^Chief Information Officer$/i, 'CIO'],
+/**
+ * A seat's short role, in words a seller reads at a glance (UX teardown R1, UX-12): "Risk", "Finance", "Procurement".
+ * Never an acronym that can mean two jobs ("CRO" is risk or revenue), never a parenthetical.
+ */
+export function shortRole(role: string): string {
+  const plain = role.replace(/\s*\([^)]*\)/g, '').trim();
+  const named: Array<[RegExp, string]> = [
     [/^Chief Executive Officer$/i, 'CEO'],
-    [/^Chief Operating Officer$/i, 'COO'],
-    [/^Chief Data Officer$/i, 'CDO'],
-    [/^Chief AI Officer$/i, 'CAIO'],
-    [/^General Counsel$/i, 'Gen. Counsel'],
-    [/^Head of Procurement$/i, 'Procurement'],
-    [/^Head of AI Platform$/i, 'AI Platform'],
-    [/^Head of /i, ''],
-    [/^VP of /i, 'VP '],
-    [/^Vice President of /i, 'VP '],
-    [/^SVP of /i, 'SVP '],
-    [/^Director of /i, 'Dir. ']
+    [/^Chief Financial Officer$/i, 'Finance'],
+    [/^Chief Risk Officer$/i, 'Risk'],
+    [/^Chief Revenue Officer$/i, 'Revenue'],
+    [/^Chief Technology Officer$/i, 'Technology'],
+    [/^Chief Information Security Officer$/i, 'Security'],
+    [/^Chief Information Officer$/i, 'IT'],
+    [/^Chief Operating Officer$/i, 'Operations'],
+    [/^Chief Data Officer$/i, 'Data'],
+    [/^Chief Medical Information Officer$/i, 'Clinical IT'],
+    [/^Chief AI Officer$/i, 'AI'],
+    [/^General Counsel$/i, 'Legal']
   ];
-  for (const [pattern, replacement] of map) {
-    if (pattern.test(role)) return role.replace(pattern, replacement).trim();
-  }
-  return role;
+  for (const [pattern, label] of named) if (pattern.test(plain)) return label;
+  const chief = plain.match(/^Chief (.+) Officer$/i);
+  if (chief) return sentenceCase(chief[1]!);
+  const lead = plain.match(/^(?:Head|VP|Vice President|SVP|Director|Group Head) of (.+)$/i);
+  if (lead) return sentenceCase(lead[1]!);
+  return plain;
+}
+
+function sentenceCase(words: string): string {
+  // Lower plain capitalised words after the first; acronyms, mixed case (FinOps) and names (Dan's) stay as written.
+  return words
+    .split(' ')
+    .map((word, index) => (index === 0 || !/^[A-Z][a-z]+$/.test(word) ? word : word.toLowerCase()))
+    .join(' ');
 }
 
 /**
@@ -99,6 +109,7 @@ export function WideTableStage({
   activeSpeakerEyebrow,
   cutInBadge,
   heard,
+  carriedIn,
   youLit = false,
   children,
   asideOverlay,
@@ -118,6 +129,8 @@ export function WideTableStage({
   cutInBadge?: ReactNode;
   /** What the buyer really heard, on the `read` beat: the authored line, by first name. Null leaves the layer empty. */
   heard?: { by: string; thought: string } | null;
+  /** The quote this person gave last meeting (UX-11): shown on their seat, not in a tooltip on the HUD. */
+  carriedIn?: { content: string; speakerRole: string } | null;
   youLit?: boolean;
   children: ReactNode;
   asideOverlay?: ReactNode;
@@ -181,7 +194,8 @@ export function WideTableStage({
     const meta = postureMeta(posture);
     const displayName = seat.role ? seat.name : assignment.firstName;
     const displayRole = seat.role || seat.name;
-    const shortRole = abbreviateRole(displayRole);
+    const carried = carriedIn && seatMatchesSpeaker(seat, carriedIn.speakerRole) ? carriedIn : null;
+    const seatRole = carried ? 'Carried in' : shortRole(displayRole);
 
     const vectorClass =
       slot === 'left-flank'
@@ -221,6 +235,7 @@ export function WideTableStage({
           >
             <p className="t-chip font-medium text-ink">{displayName}</p>
             <p className="mt-0.5 t-chip text-slate">{displayRole}</p>
+            {carried && <p className="mt-1 t-chip italic text-charcoal">Last meeting: “{carried.content}”</p>}
             <p className="mt-1 inline-flex items-center gap-1.5 t-chip text-charcoal">
               <span className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`} aria-hidden="true" />
               {meta.label}
@@ -242,7 +257,7 @@ export function WideTableStage({
             type="button"
             onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
             aria-pressed={isInspected}
-            aria-label={`${displayName}, ${displayRole}, ${meta.label}, speaking`}
+            aria-label={`${displayName}, ${displayRole}, ${meta.label}${carried ? ', carried in from last meeting' : ''}, speaking`}
             className="seat-card-active flex w-full items-center gap-3 rounded-panel bg-paper px-3 py-2 text-left shadow-float"
           >
             <div className="shrink-0">
@@ -252,7 +267,10 @@ export function WideTableStage({
               <p data-seat-name="" className="truncate t-small font-medium leading-tight text-tableInkBorder">
                 {displayName}
               </p>
-              <p className="mt-0.5 line-clamp-2 t-chip leading-tight text-slate">{displayRole}</p>
+              <p className="mt-0.5 line-clamp-2 t-chip leading-tight text-slate">
+                {displayRole}
+                {carried && <span className="text-charcoal"> · carried in</span>}
+              </p>
               <span className="mt-1 inline-flex items-center gap-1 t-chip font-medium text-charcoal">
                 <span className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`} aria-hidden="true" />
                 {meta.label}
@@ -264,7 +282,7 @@ export function WideTableStage({
             type="button"
             onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
             aria-pressed={isInspected}
-            aria-label={`${displayName}, ${displayRole}, ${meta.label}`}
+            aria-label={`${displayName}, ${displayRole}, ${meta.label}${carried ? ', carried in from last meeting' : ''}`}
             className="seat-card-compact flex w-full items-center gap-2 rounded-panel border border-tableHairline bg-canvasPaper px-2 py-1.5 text-left transition-colors duration-rise hover:border-rule-strong hover:bg-paper"
           >
             <div className="shrink-0">
@@ -281,7 +299,7 @@ export function WideTableStage({
                   aria-hidden="true"
                 />
               </div>
-              <p className="truncate t-micro leading-tight text-slate">{shortRole}</p>
+              <p className="truncate t-chip font-normal leading-tight text-slate">{seatRole}</p>
             </div>
           </button>
         )}
@@ -409,7 +427,7 @@ export function WideTableStage({
               >
                 {cutInBadge}
                 {activeSpeakerEyebrow && (
-                  <span className="whitespace-nowrap t-micro font-medium uppercase text-slate">
+                  <span className="hidden whitespace-nowrap t-micro font-medium uppercase text-slate sm:inline">
                     {activeSpeakerEyebrow}
                   </span>
                 )}
@@ -447,7 +465,7 @@ export function WideTableStage({
         </div>
 
         {/* Foreground AE Anchor Pill (12px below near table edge, 24px above stage bottom border) */}
-        <div className="table-player-anchor mt-3 flex justify-center lg:mt-0">
+        <div className="table-player-anchor mt-3 hidden justify-center sm:flex lg:mt-0">
           <span
             data-you-pill=""
             className={`relative inline-flex items-center gap-2 rounded-full bg-tableInkBorder px-4 py-1.5 t-chip font-medium text-paper shadow-sm ${
@@ -462,7 +480,7 @@ export function WideTableStage({
 
       {/* Floating #call-backchannel Side Nudge anchored bottom-right (bottom: 16px, right: 16px) */}
       {asideOverlay && (
-        <div className="table-aside-slot mt-4 flex justify-end lg:mt-0">
+        <div className="table-aside-slot mt-2 flex justify-end sm:mt-4 lg:mt-0">
           {asideOverlay}
         </div>
       )}

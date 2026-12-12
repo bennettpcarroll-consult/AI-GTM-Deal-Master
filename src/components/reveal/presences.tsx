@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Posture } from '@/lib/deal-room';
 import { presencePosture } from '@/lib/presence';
+import { castLookup } from '@/lib/role-archetypes';
 import type { RoomState } from '@/lib/deal-room';
 
 function initials(label: string): string {
@@ -33,9 +34,12 @@ export function Presences({
   active,
   youLit,
   state,
-  spoken
+  spoken,
+  accountSeed
 }: {
   seats: { key: string; name: string; role: string }[];
+  /** The account's cast seed, so the strip names people as the table does (UX-12: first names, not initials). */
+  accountSeed?: string;
   active?: string;
   youLit: boolean;
   state: RoomState;
@@ -43,6 +47,7 @@ export function Presences({
 }) {
   const words = loadCurriculum().room.posture;
   const litKey = youLit ? null : active;
+  const castOf = accountSeed ? castLookup(seats, accountSeed) : null;
   return (
     <ul className="seat-row max-w-full overflow-x-auto pb-1 lg:hidden" aria-label="At the table">
       {seats.map((seat) => {
@@ -51,7 +56,7 @@ export function Presences({
         const lit = Boolean(!youLit && litKey && (seat.key === litKey || litKey === seat.role || (seat.role && litKey.endsWith(`, ${seat.role}`)) || (seat.name && litKey.startsWith(`${seat.name},`))));
         return (
           <li key={seat.key} className="flex shrink-0 flex-col items-center sm:min-w-0 sm:flex-1">
-            <Presence name={seat.name} role={seat.role} mood={mood} word={words[mood]} lit={lit} />
+            <Presence name={seat.name} firstName={castOf?.(seat.key)?.firstName} role={seat.role} mood={mood} word={words[mood]} lit={lit} />
           </li>
         );
       })}
@@ -64,6 +69,7 @@ export function Presences({
 
 function Presence({
   name,
+  firstName,
   role,
   mood,
   word,
@@ -71,6 +77,7 @@ function Presence({
   you = false
 }: {
   name: string;
+  firstName?: string;
   role: string;
   mood: Posture;
   word: string;
@@ -78,7 +85,7 @@ function Presence({
   you?: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  const label = role && role !== name ? `${name}, ${role}` : name;
+  const label = [firstName, name, role && role !== name ? role : ''].filter(Boolean).join(', ');
   return (
     <div className="flex w-full flex-col items-center text-center">
       <button
@@ -90,9 +97,13 @@ function Presence({
         onClick={() => setOpen((value) => !value)}
       >
         <span className={`grid h-10 w-10 place-items-center rounded-full t-chip font-medium lg:h-presence lg:w-presence ${you ? 'ring-2 ring-slate' : RING[mood]} ${lit ? 'bg-ink text-white' : 'bg-deep text-ink'}`} aria-hidden="true">
-          {you ? 'You' : initials(name)}
+          {you ? 'You' : firstName ? firstName.charAt(0) : initials(name)}
         </span>
-        {word && <span className="t-chip font-medium text-ink">{word}</span>}
+        {firstName && !you ? (
+          <span className="t-chip font-medium text-ink">{firstName}</span>
+        ) : (
+          word && <span className="t-chip font-medium text-ink">{word}</span>
+        )}
         {!you && <span className="hidden w-full sm:block">
           <span className={`block t-small font-medium ${lit ? 'text-ink' : 'text-slate'}`}>{name}</span>
           {role && role !== name ? <span className="block t-chip text-slate">{role}</span> : null}

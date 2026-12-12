@@ -286,8 +286,23 @@
     max-height: 112px;
     padding: 14px 16px;
   }
+  /* Phone room holds the fold (UX-10): every choice fits on screen at 390x844; the hears slot takes no space until it speaks. */
+  @media (max-width: 1023px) {
+    .room-choice-card {
+      min-height: 0;
+      padding: 12px;
+    }
+    .wide-table-stage {
+      padding: 12px;
+    }
+    .tabletop-hears-slot:empty {
+      margin-top: 0;
+      min-height: 0;
+    }
+  }
   /* Your move (UX-02): a choice lifts under the pointer, its key inks; the press and the pick come from .choice. */
   .room-choice-card:hover:not(:disabled) { @apply -translate-y-0.5 shadow-lift; }
+  .room-choice-card:focus-visible { @apply outline outline-2 outline-offset-2 outline-ink; }
   .room-reaction-bar {
     min-height: 52px;
   }

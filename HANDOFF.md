@@ -10,6 +10,7 @@ Until this is on, GitHub lets any agent merge a red PR or push straight to `main
 
 | PR | What | Where it lives |
 | --- | --- | --- |
+| 243, 244, this | UX teardown R1 built in three waves: the room plays its reveal beats, `ATTENTION`/`BEAT_ATTENTION` levels via `data-attn`, truth fixes (verified-only ribbon, no generic coach, unread count, posture-derived trust), one feedback stack with the floor delta, "X hears" layer, drill-complete + forecast move, readable seat roles, keyboard focus on the first choice, carried-in on the seat, phone fold, brief CTA above 800px. Rewind removed (never repeat). | `tests/rubric/attention.test.ts`, `scripts/phone-check.cjs ... fold` |
 | 209 | Motion system: one CSS choreography (screen fade, cascade, press, keycap, answer landing) | `MOTION` in `src/lib/tokens.ts`, `src/app/globals.css`, `tests/rubric/motion.test.ts` |
 | 210 | Trophy cabinet on Skills: editorial ink-and-wash awards, gated on real wins | `src/lib/awards.ts`, `src/lib/trophy.ts`, `src/components/trophy/`, `tests/rubric/awards.test.ts` |
 | 211 | Grok Build seat and Commonwealth Bank room (home loan COBOL wedge, CISO veto) | `curriculum/arcs/vertical_agents__banking_fsi__grok_build.json`, `curriculum/cases.json` |
@@ -39,7 +40,7 @@ Earlier milestones are in `git log` and the ledgers in `docs/qa/`.
 
 ## Open or waiting (do not start these without Benney)
 
-- **UX/UI teardown Round 1 (2026-12-12, docs only).** `docs/ux-teardown-r1-output.md` holds the baseline scorecard, findings and tickets UX-01 to UX-14 plus logic tickets L-01 to L-04. Root cause: `room-session.tsx` skips the reveal beats on every pick. Wait for Benney's sprint cut before building; build from section E (`ATTENTION`, `BEAT_ATTENTION`), not one-off values.
+- **UX/UI teardown Round 1 (2026-12-12).** Built in PRs 243, 244 and the Wave 3 PR (see Recently shipped). Not built yet: UX-09 full brief beats (who-matters cards, play consequence lines), UX-04 delta travelling to the HUD, UX-14 dev overlay. Still Benney's call: table size, CTA rule docs (guardrails G02/G03 still say gradient while PR 241 shipped ink).
 - **Deal progress and cast strip, PR 195 (open, not merged, from 2026-12-06).** A focused cast strip (speaker plus two faces plus a `+N` stack) and a live MEDDPICC track in the ledger and debrief. Benney never gave the merge OK, and `main` has moved a long way since, so it needs a rebase onto `main` and a fresh green CI before it can merge. Rebase this PR; do not rebuild the cast strip or deal track from scratch.
 - **Grok Build (PR 211 shipped).** Grok Build's logo is missing (the build machine could not download it): it is listed in `AWAITING_MARK` in `tests/rubric/logos.test.ts` until Benney supplies the file. A Xero room was offered but not approved; Xero's accuracy and training claims did not verify, and a ResMed room fails product fit (no public healthcare win).
 - **Hilbert AI (PRs 201 to 203 shipped: Super Retail Group, Coles, Dan Murphy's on the Commerce track).** Hilbert's logo is missing too (also in `AWAITING_MARK`). Dan Murphy's anchors on Hilbert's other Commerce wins (`sameTrack` in `tests/rubric/product-fit.test.ts`); do not loosen the unanchored ratchet without Benney's yes.

@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REVEAL_BEATS } from '@/lib/reveal';
 import { ATTENTION, BEAT_ATTENTION } from '@/lib/tokens';
+import { loadCurriculum } from '@/lib/curriculum/load';
+import { shortRole } from '@/components/reveal/wide-table-stage';
 
 /**
  * Attention system (UX teardown R1, docs/ux-teardown-r1-output.md section E and I). One beat lights one thing:
@@ -65,5 +67,27 @@ describe('attention system', () => {
     expect(room).not.toMatch(/hears: “\$\{/);
     expect(stage).toContain('data-hears');
     expect(stage).toMatch(/font-serif[^"]*italic/);
+  });
+
+  it('wave 3: readable role names, no two seats share one, never CRO', () => {
+    const curriculum = loadCurriculum();
+    for (const scenario of Object.values(curriculum.scenarios)) {
+      const labels = (scenario.deal?.buying_committee ?? []).map((member) => shortRole(member.role));
+      expect(new Set(labels).size, scenario.id).toBe(labels.length);
+    }
+    expect(shortRole('Chief Risk Officer')).toBe('Risk');
+    expect(shortRole('Head of Model Risk (MRM)')).toBe('Model risk');
+  });
+
+  it('wave 3: keyboard starts at the hot element, carried-in sits on the seat, phone names match the table', () => {
+    const room = read('src/components/room-session.tsx');
+    expect(room).toContain("focus({ preventScroll: true })");
+    expect(room).toMatch(/event\.key === 'Escape' && room\.picks\.length > 0/);
+    expect(room).toContain('carriedIn={carry?.quote ?? null}');
+    expect(read('src/components/reveal/deal-telemetry-ribbon.tsx')).not.toContain('Carried in:');
+    expect(read('src/components/reveal/presences.tsx')).toContain('castLookup(');
+    expect(read('src/components/reveal/thinking-bubble.tsx')).toContain('cast ?? assignmentForRole');
+    expect(read('src/components/reveal/pre-call-play-selector.tsx')).not.toContain('bg-ink text-paper');
+    expect(room).toContain('<FieldSignalLine');
   });
 });

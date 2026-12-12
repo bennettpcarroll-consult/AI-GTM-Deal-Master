@@ -20,7 +20,6 @@ export function DealTelemetryRibbon({
   signalShort,
   debts,
   difficulty,
-  carryQuote,
   unreadCount,
   badgePulseKey = 0,
   trapShake = false,
@@ -38,7 +37,7 @@ export function DealTelemetryRibbon({
   signalShort: (signal: SignalId) => string;
   debts: DealDebt[];
   difficulty: DifficultyMode;
-  carryQuote?: { content: string; speakerRole: string } | null;
+  /** Unused since UX-11: the carried quote shows on the seat. Kept so callers need no change. */
   unreadCount: number;
   badgePulseKey?: number;
   trapShake?: boolean;
@@ -153,19 +152,8 @@ export function DealTelemetryRibbon({
           )}
         </div>
 
-        {/* Right cluster: Carried-in context + #call-backchannel (C) resting pill */}
+        {/* Right cluster: #call-backchannel (C) resting pill. Carried-in context sits on the person's seat (UX-11). */}
         <div className="flex shrink-0 items-center gap-2">
-          {carryQuote && (
-            <button
-              type="button"
-              onClick={onOpenLedger}
-              className="hidden max-w-nav items-center gap-1.5 truncate rounded-full border border-tableHairline bg-paper px-3 py-1 t-chip text-slate transition hover:border-ink hover:text-ink xl:inline-flex"
-              title={`Carried in: “${carryQuote.content}”`}
-            >
-              <span className="font-medium text-ink">Carried in:</span>
-              <span className="truncate">{carryQuote.speakerRole.split(',')[0]}</span>
-            </button>
-          )}
 
           <button
             type="button"

@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Check, ChevronRight, History, X } from 'lucide-react';
 import type { SignalId } from '@/lib/curriculum/schema';
 import { splitSpeaker } from '@/lib/reveal';
-import { assignmentForRole } from '@/lib/role-archetypes';
+import { assignmentForRole, type ArchetypeAssignment } from '@/lib/role-archetypes';
 import type { Turn } from '@/lib/simulator';
 import { RolePortrait } from './role-portrait';
 import type { ReadNote } from './use-reveal';
@@ -177,9 +177,12 @@ export function StageLine({
   read,
   anchor,
   keep,
-  reduced
+  reduced,
+  cast
 }: {
   turn: Turn;
+  /** The speaker as the table casts them (castLookup), so the phone caption shows the same face and first name. */
+  cast?: (ArchetypeAssignment & { firstName: string }) | null;
   hasHistory?: boolean;
   read?: ReactNode;
   anchor?: string;
@@ -213,11 +216,15 @@ export function StageLine({
     >
       <blockquote className="t-stage max-w-stage font-serif font-normal italic text-tableInkBorder">“{turn.content}”</blockquote>
       {read}
-      <figcaption className="mt-3 flex items-center gap-2 t-small font-medium text-ink sm:hidden">
-        <RolePortrait assignment={assignmentForRole(turn.speakerRole)} size="sm" ringClass="ring-1 ring-ink" />
+      <figcaption className="mt-2 flex items-center gap-2 t-small font-medium text-ink sm:hidden">
+        <RolePortrait assignment={cast ?? assignmentForRole(turn.speakerRole)} size="sm" ringClass="ring-1 ring-ink" />
         <span>
-          {who.name}
-          {who.role ? <span className="font-normal text-slate">, {who.role}</span> : null}
+          {cast ? cast.firstName : who.name}
+          {cast ? (
+            <span className="font-normal text-slate">, {who.role || who.name}</span>
+          ) : who.role ? (
+            <span className="font-normal text-slate">, {who.role}</span>
+          ) : null}
         </span>
       </figcaption>
     </figure>
