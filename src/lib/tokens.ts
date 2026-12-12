@@ -316,7 +316,9 @@ export const MOTION = {
      * The silence tell (Benney, 2026-12-13, R2): after this long with no pointer or key on the moves, the speaker shows
      * one quiet line. Once per beat, never shown as a clock, no score, off under reduced motion.
      */
-    silence: 12000
+    silence: 12000,
+    /** The meeting's title card (art direction wave B): the account and who is in the room, then the table. Skipped under reduced motion. */
+    titleCard: 1800
   },
   pace: {
     /** Applied after three skips in a row, and to dwells when the learner prefers reduced motion. */
