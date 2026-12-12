@@ -70,7 +70,7 @@ export default function PathPage() {
         <div className="card mt-6 flex flex-col items-start gap-3 p-6">
           <h1 className="t-heading">No path yet</h1>
           <p className="t-body text-slate">Pick what you sell and who you sell to, and your path appears here.</p>
-          <Link href="/start" className="btn-lit mt-2">
+          <Link href="/start" className="btn-primary mt-2">
             Get started
           </Link>
         </div>
@@ -373,10 +373,14 @@ function PathButton({ node, fresh, beat }: { node: PathNode; fresh: boolean; bea
   }
   return (
     <span className={`relative flex scroll-mb-nav scroll-mt-20 items-center ${beat === 'next' ? 'animate-rise' : ''}`} data-current="true">
-      <Link href={node.href} aria-label={label} className={`group block ${size}`}>
-        <span className={`action-lit next-ring grid h-full w-full place-items-center text-white shadow-sm transition duration-quick ease-settle group-hover:brightness-105 active:scale-press ${size}`}>
+      <Link href={node.href} aria-label={label} className={`group relative block ${size}`}>
+        <span className={`next-ring grid h-full w-full place-items-center bg-tableInkBorder text-canvasPaper ring-2 ring-tableInkBorder/15 shadow-sm transition duration-quick ease-settle group-hover:bg-tableInkHover active:scale-press ${size}`}>
           {glyph}
         </span>
+        <span
+          className="live-dot absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-profit ring-2 ring-paper"
+          aria-hidden="true"
+        />
       </Link>
     </span>
   );

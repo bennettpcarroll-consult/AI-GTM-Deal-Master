@@ -251,5 +251,15 @@ describe('design system: colour', () => {
     for (const { path, text } of components) {
       expect(text, `${path} must not use tombstone metaphor`).not.toMatch(/tombstone/i);
     }
+
+    // 7. Workstream 1 (Editorial Ink & Atelier): zero consumer rainbow gradients on buttons or path nodes
+    expect(css.text).not.toContain('.btn-lit');
+    expect(css.text).not.toContain('.action-lit');
+    expect(css.text).not.toMatch(/background-image:\s*linear-gradient\(/);
+    expect(css.text).toContain('.btn-primary');
+    const rainbowUsage = components
+      .filter(({ path, text }) => /\b(btn-lit|action-lit)\b/.test(text) && path !== MARK_SOURCE)
+      .map(({ path }) => path);
+    expect(rainbowUsage).toEqual([]);
   });
 });

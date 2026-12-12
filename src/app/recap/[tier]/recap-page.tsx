@@ -42,7 +42,7 @@ export function RecapPage() {
   if (!state) return <Loading />;
   if (!trajectory || !validTier || !ready) {
     return (
-      <FocusScreen top={<span />} footer={<Link href="/path" className="btn-lit">Back to my path</Link>}>
+      <FocusScreen top={<span />} footer={<Link href="/path" className="btn-primary">Back to my path</Link>}>
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
           <h1 className="t-title">Recap locked</h1>
           <p className="t-lede">Pass all three drills.</p>
@@ -230,7 +230,7 @@ export function RecapPage() {
               )}
               <Link
                 href={nextHref}
-                className="btn-lit sm:w-auto sm:px-10"
+                className="btn-primary sm:w-auto sm:px-10"
               >
                 {last ? 'Take the final review' : `Start Pillar 0${tier + 1}`} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>

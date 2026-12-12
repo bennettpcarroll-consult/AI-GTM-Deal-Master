@@ -84,7 +84,7 @@ export default function RepsPage() {
         top={<span />}
         footer={
           <div className="mx-auto flex w-full max-w-options sm:justify-end">
-            <Link href={nextHref(curriculum, state)} className="btn-lit sm:w-auto sm:px-10">
+            <Link href={nextHref(curriculum, state)} className="btn-primary sm:w-auto sm:px-10">
               Continue my path
             </Link>
           </div>
@@ -113,7 +113,7 @@ export default function RepsPage() {
         top={<span />}
         footer={
           <div className="mx-auto flex w-full max-w-options flex-col gap-2 sm:flex-row-reverse sm:justify-between">
-            <Link href="/path" className="btn-lit sm:w-auto sm:px-10">
+            <Link href="/path" className="btn-primary sm:w-auto sm:px-10">
               Back to my path
             </Link>
             <button

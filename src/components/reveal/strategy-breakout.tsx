@@ -198,10 +198,11 @@ export function StrategyBreakout({
             <button
               type="button"
               onClick={onEnterDrill}
-              className="btn-lit sm:w-auto sm:px-8"
+              className="btn-primary sm:w-auto sm:px-8"
             >
-              Enter Drill {nextDrillNumber} with Pod
+              <span>Enter Drill {nextDrillNumber} with Pod</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden rounded-xs bg-canvasPaper/15 px-1.5 py-0.5 t-chip text-canvasPaper sm:inline">Enter</span>
             </button>
           </div>
         </div>

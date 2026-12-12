@@ -731,10 +731,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               </p>
               <button
                 type="button"
-                className="btn-lit sm:w-auto sm:px-10"
+                className="btn-primary sm:w-auto sm:px-10"
                 onClick={() => setPhase('room')}
               >
-                Enter the room
+                <span>Enter the room</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden rounded-xs bg-canvasPaper/15 px-1.5 py-0.5 t-chip text-canvasPaper sm:inline">Enter</span>
               </button>
             </div>
           </div>
@@ -803,7 +805,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     <div className="animate-rise rounded-panel border border-hairline bg-paper p-5 shadow-float" role="alertdialog" aria-label="Leave the meeting">
       <p className="t-heading mb-4">Leave the meeting?</p>
       <div className="flex flex-col gap-2 sm:flex-row-reverse">
-        <button type="button" onClick={() => setLeaving(false)} className="btn-lit sm:w-auto sm:px-8" autoFocus>
+        <button type="button" onClick={() => setLeaving(false)} className="btn-primary sm:w-auto sm:px-8" autoFocus>
           Stay in the room
         </button>
         <Link href="/path" onClick={() => saveMeeting(null)} className="btn-quiet w-full sm:w-auto">
@@ -1897,7 +1899,7 @@ function Debrief({
                       type="button"
                       data-rewind-btn
                       onClick={onRewind}
-                      className="btn-lit sm:w-auto sm:px-10"
+                      className="btn-primary sm:w-auto sm:px-10"
                     >
                       <RotateCcw className="h-4 w-4" aria-hidden="true" /> Rewind to missed beat
                       <span className="ml-1 hidden rounded-xs bg-white/15 px-1.5 py-0.5 t-chip font-medium text-white/90 lg:inline">Press Enter</span>
@@ -1906,7 +1908,7 @@ function Debrief({
                   <button
                     type="button"
                     onClick={onRetake}
-                    className={onRewind && misses.length > 0 ? 'btn-quiet w-full sm:w-auto' : 'btn-lit sm:w-auto sm:px-10'}
+                    className={onRewind && misses.length > 0 ? 'btn-quiet w-full sm:w-auto' : 'btn-primary sm:w-auto sm:px-10'}
                   >
                     <Repeat className="h-4 w-4" aria-hidden="true" /> Try again
                   </button>

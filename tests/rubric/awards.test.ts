@@ -65,6 +65,6 @@ describe('trophy cabinet art', () => {
     expect(skills).toContain('aria-pressed={isSelected}');
     expect(skills).toContain('MasteryBadge');
     expect(skills).toContain('skill.talk_track.strong');
-    expect(skills).toContain('btn-lit');
+    expect(skills).toContain('btn-primary');
   });
 });

@@ -67,7 +67,7 @@ export default function BriefingPage() {
         }
         footer={
           <div className="mx-auto flex w-full max-w-options flex-col items-center gap-2 sm:flex-row-reverse sm:justify-between">
-            <button type="button" className="btn-lit sm:w-auto sm:px-10" onClick={() => (last ? setStep('quiz') : setCard(card + 1))}>
+            <button type="button" className="btn-primary sm:w-auto sm:px-10" onClick={() => (last ? setStep('quiz') : setCard(card + 1))}>
               {last ? 'Check what you learned' : 'Next'} <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
             {/* Experienced sellers can skip on any card. The path moves on, and the briefing stays open to play later. */}

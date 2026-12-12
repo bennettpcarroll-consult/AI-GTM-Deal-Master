@@ -32,7 +32,7 @@ export function ConceptPage() {
   const pillar = trajectory && (TIERS as readonly number[]).includes(tier) ? arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier, trajectory.seatId) : null;
   if (!trajectory || !pillar) {
     return (
-      <FocusScreen top={<span />} footer={<Link href="/path" className="btn-lit">Back to my path</Link>}>
+      <FocusScreen top={<span />} footer={<Link href="/path" className="btn-primary">Back to my path</Link>}>
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
           <h1 className="t-title">No concept card here</h1>
           <p className="t-lede">Not available on this path yet.</p>
@@ -96,7 +96,7 @@ export function ConceptPage() {
       }
       footer={
         <div className="mx-auto flex w-full max-w-card sm:justify-end">
-          <button type="button" className="btn-lit sm:w-auto sm:px-10" onClick={() => setStep('check')}>
+          <button type="button" className="btn-primary sm:w-auto sm:px-10" onClick={() => setStep('check')}>
             Check the idea <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>

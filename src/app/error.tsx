@@ -30,7 +30,7 @@ export default function RouteError({
       footer={
         <button
           type="button"
-          className="btn-lit"
+          className="btn-primary"
           onClick={() => {
             reset();
             window.location.reload();

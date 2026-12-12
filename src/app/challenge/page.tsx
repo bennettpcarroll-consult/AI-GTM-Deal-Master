@@ -47,7 +47,7 @@ export default function ChallengePage() {
       top={<span />}
       footer={
         <div className="mx-auto flex w-full max-w-options sm:justify-end">
-          <button type="button" className="btn-lit sm:w-auto sm:px-10" onClick={accept}>
+          <button type="button" className="btn-primary sm:w-auto sm:px-10" onClick={accept}>
             Take the challenge
           </button>
         </div>

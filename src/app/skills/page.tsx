@@ -161,7 +161,7 @@ export default function SkillsPage() {
       {repsOpen ? (
         <Link
           href="/reps"
-          className={due > 0 ? 'btn-lit btn-small w-full justify-center' : 'btn-quiet btn-small w-full justify-center'}
+          className={due > 0 ? 'btn-primary btn-small w-full justify-center' : 'btn-quiet btn-small w-full justify-center'}
         >
           Daily reps{due > 0 ? ` (${due})` : ''}
         </Link>
