@@ -1,6 +1,6 @@
 'use client';
 
-import type { AccountPod, PreCallPlay } from '@/lib/account-pod';
+import type { AccountPod, DelegationOption, PreCallPlay } from '@/lib/account-pod';
 import { COLOR } from '@/lib/tokens';
 import { RolePortrait } from './role-portrait';
 
@@ -12,13 +12,18 @@ import { RolePortrait } from './role-portrait';
  */
 export function DealPodCard({
   pod,
-  activePlay
+  activePlay,
+  delegated
 }: {
   pod: AccountPod;
   activePlay?: PreCallPlay | null;
+  /** The asset delegated in the breakout. The SE's note names it, so the brief never says she prepped the other one (its B6). */
+  delegated?: DelegationOption | null;
 }) {
   const se = pod.members.se;
-  const note = activePlay?.preCallNote ?? se.preCallNote;
+  const note = delegated
+    ? `Bringing the ${delegated.title}. Its “${delegated.unlocksProofChip.label}” chip opens when proof does.`
+    : (activePlay?.preCallNote ?? se.preCallNote);
 
   return (
     <section

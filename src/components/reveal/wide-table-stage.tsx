@@ -30,14 +30,12 @@ const RIM_ANCHORS: Record<SeatSlot, { cx: number; cy: number; gx: string; gy: st
 function postureMeta(posture: Posture): {
   label: 'Engaged' | 'Neutral' | 'Skeptical';
   dotClass: string;
-  thought: string;
   portrait: 'open' | 'leaning_in' | 'guarded';
 } {
   if (posture === 'guarded' || posture === 'checking_out' || posture === 'gone') {
     return {
       label: 'Skeptical',
       dotClass: 'bg-leak',
-      thought: 'Waiting for hard proof before committing political capital.',
       portrait: 'guarded'
     };
   }
@@ -45,14 +43,12 @@ function postureMeta(posture: Posture): {
     return {
       label: 'Engaged',
       dotClass: 'bg-profit',
-      thought: 'Listening closely—testing whether your proof holds up internally.',
       portrait: 'leaning_in'
     };
   }
   return {
     label: 'Neutral',
     dotClass: 'bg-slate',
-    thought: 'Measuring how this fits budget, risk gates, and timeline.',
     portrait: 'open'
   };
 }
@@ -106,8 +102,15 @@ export function WideTableStage({
   reactionTone = 'neutral',
   youLit = false,
   children,
-  asideOverlay
+  asideOverlay,
+  sceneAttn,
+  speakerAttn,
+  hearsAttn
 }: {
+  /** Attention levels for this beat (tokens.ts BEAT_ATTENTION): the table and silent seats, the speaker, the hears line. */
+  sceneAttn?: number;
+  speakerAttn?: number;
+  hearsAttn?: number;
   seats: CastSeat[];
   activeSpeaker?: string;
   state: RoomState;
@@ -199,21 +202,15 @@ export function WideTableStage({
       <div
         key={seat.key}
         className={`${SLOT_CLASS[slot]} ${isSpeaker ? 'table-seat-active' : 'table-seat-receded group'}`}
+        data-attn={isSpeaker ? speakerAttn : sceneAttn}
         data-seat=""
         data-table-seat={seat.key}
         data-speaker-id={seat.key}
         data-speaking={isSpeaker ? 'true' : 'false'}
         data-seat-focused={isSpeaker ? 'true' : undefined}
       >
-        {/* Active speaker thought bubble anchored 8px above card, clamped inside stage bounds */}
-        {isSpeaker && (
-          <div
-            className={`table-thought-bubble ${bubbleAlignClass} animate-pop-bubble`}
-            data-thought-bubble={seat.key}
-          >
-            <p className="t-thought text-paper">{meta.thought}</p>
-          </div>
-        )}
+        {/* No stock thought bubble: three posture strings read as fake hidden information (UX teardown R1, T1).
+            What the buyer really heard is the authored "hears" line, revealed on its own beat on the table. */}
 
         {/* Hover/focus reveal tooltip on contracted non-speaking seats (zero geometry shift) */}
         {!isSpeaker && (
@@ -223,9 +220,9 @@ export function WideTableStage({
               isInspected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
             }`}
           >
-            <p className="t-chip font-medium text-paper">{displayName}</p>
-            <p className="mt-0.5 t-chip text-paper/80">{displayRole}</p>
-            <p className="mt-1 inline-flex items-center gap-1.5 t-chip text-paper/90">
+            <p className="t-chip font-medium text-ink">{displayName}</p>
+            <p className="mt-0.5 t-chip text-slate">{displayRole}</p>
+            <p className="mt-1 inline-flex items-center gap-1.5 t-chip text-charcoal">
               <span className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`} aria-hidden="true" />
               {meta.label}
             </p>
@@ -257,9 +254,9 @@ export function WideTableStage({
                 {displayName}
               </p>
               <p className="mt-0.5 line-clamp-2 t-chip leading-tight text-slate">{displayRole}</p>
-              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-tableInkBorder px-2 py-0.5 t-chip font-medium text-paper">
-                <span className="live-dot h-1.5 w-1.5 rounded-full bg-profit" aria-hidden="true" />
-                Speaking
+              <span className="mt-1 inline-flex items-center gap-1 t-chip font-medium text-charcoal">
+                <span className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`} aria-hidden="true" />
+                {meta.label}
               </span>
             </div>
           </button>
@@ -335,6 +332,7 @@ export function WideTableStage({
             )}
 
             <svg
+              data-attn={sceneAttn}
               viewBox="0 0 1000 308"
               preserveAspectRatio="none"
               className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
@@ -429,6 +427,7 @@ export function WideTableStage({
               >
                 {reactionPill && (
                   <p
+                    data-attn={hearsAttn}
                     className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 t-chip ${
                       reactionTone === 'profit'
                         ? 'border-profit/25 bg-profit-soft text-profit-ink'

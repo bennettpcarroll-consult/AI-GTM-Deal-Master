@@ -23,8 +23,11 @@ export function TeamAside({
   mode,
   onModeChange,
   messages,
-  onNudgeVisible
+  onNudgeVisible,
+  attn
 }: {
+  /** Attention level for this beat (tokens.ts BEAT_ATTENTION): the coach never outshines the move. */
+  attn?: number;
   mode: TeamAsideMode;
   onModeChange: (next: TeamAsideMode) => void;
   messages: BackchannelMessage[];
@@ -70,6 +73,7 @@ export function TeamAside({
         type="button"
         onClick={() => onModeChange('ping')}
         aria-label="Expand team whisper"
+        data-attn={attn}
         className="inline-flex items-center gap-2 rounded-full border border-tableHairline bg-paper px-3 py-2 t-chip font-medium text-ink shadow-sm transition hover:border-ink lg:hidden"
       >
         <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
@@ -77,7 +81,7 @@ export function TeamAside({
           Team whisper · {latest.senderName}
           {latest.senderTag ? ` (${latest.senderTag})` : ''}
         </span>
-        <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 t-chip tabular-nums text-paper">
+        <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-rule-strong bg-deep px-1 t-chip tabular-nums text-ink">
           {messages.length}
         </span>
       </button>
@@ -91,11 +95,12 @@ export function TeamAside({
       key={latest.id}
       data-backchannel-nudge=""
       aria-label="Team aside whisper"
+      data-attn={attn}
       style={!isAlert ? { background: COLOR.paper } : undefined}
-      className={`team-aside-card animate-nudge-in rounded-nudge border-l-3 shadow-float ${
+      className={`team-aside-card animate-nudge-in rounded-nudge border-l-3 shadow-lift ${
         isAlert
           ? 'border-leak border-l-leak bg-leak-soft/95'
-          : 'border-tableInkBorder border-l-profit bg-paper'
+          : 'border-tableHairline border-l-profit bg-paper'
       }`}
     >
       {/* Header row with 24px avatar + sender name + role badge so body owns 100% width */}

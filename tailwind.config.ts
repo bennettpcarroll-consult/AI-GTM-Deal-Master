@@ -1,5 +1,5 @@
 import type { Config } from 'tailwindcss';
-import { COLOR, MOTION, RADIUS, SCREENS, SHADOW, SPACE_NAMED, WIDTH, awardTokens, fontSizes, verticalAwardTokens } from './src/lib/tokens';
+import { ATTENTION, COLOR, MOTION, RADIUS, SCREENS, SHADOW, SPACE_NAMED, WIDTH, awardTokens, fontSizes, verticalAwardTokens } from './src/lib/tokens';
 
 /**
  * The theme is built from src/lib/tokens.ts. Colours, font sizes, radii, shadows and max widths replace
@@ -78,7 +78,12 @@ const config: Config = {
         /** A right answer lands: a slight lift for a full-width row (pop is for small pills). */
         land: { '0%, 100%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.015)' } },
         /** A wrong answer: a small no. Same shape as the guarded buyer. */
-        nudge: { '0%, 100%': { transform: 'translateX(0)' }, '25%': { transform: 'translateX(-3px)' }, '75%': { transform: 'translateX(3px)' } }
+        nudge: { '0%, 100%': { transform: 'translateX(0)' }, '25%': { transform: 'translateX(-3px)' }, '75%': { transform: 'translateX(3px)' } },
+        /** An act-now (L3) element lights: its ink ring breathes out twice, then holds (attention system). */
+        'attn-pulse': {
+          '0%, 100%': { boxShadow: `0 0 0 2px ${COLOR.ink}, ${SHADOW.float}` },
+          '50%': { boxShadow: `0 0 0 6px ${COLOR.rule}, ${SHADOW.float}` }
+        }
       },
       animation: {
         rise: `rise ${MOTION.dur.rise}ms ${MOTION.ease.settle} both`,
@@ -88,7 +93,8 @@ const config: Config = {
         'dock-settle': `dock-settle ${MOTION.dur.pop}ms ${MOTION.ease.settle} both`,
         enter: `enter ${MOTION.dur.rise}ms ${MOTION.ease.out} backwards`,
         land: `land ${MOTION.dur.pop}ms ${MOTION.ease.settle}`,
-        nudge: `nudge ${MOTION.dur.quick}ms ${MOTION.ease.out}`
+        nudge: `nudge ${MOTION.dur.quick}ms ${MOTION.ease.out}`,
+        'attn-pulse': `attn-pulse ${MOTION.attn.pulse}ms ${MOTION.ease.settle} ${MOTION.attn.cycles}`
       }
     }
   },
@@ -106,6 +112,26 @@ const config: Config = {
       }
       steps[`.cascade > *:nth-child(n + ${MOTION.choreo.cascadeMax + 1})`] = { animationDelay: `${MOTION.choreo.cascadeMax * MOTION.beat.stagger}ms` };
       addComponents(steps);
+    },
+    /**
+     * Attention levels (UX teardown R1, section E): `data-attn="0..3"` on a room surface. Built from ATTENTION, SHADOW
+     * and MOTION so no component carries its own dim, shadow or ring. Opacity, filter and box-shadow only.
+     */
+    ({ addComponents }: { addComponents: (components: Record<string, Record<string, string>>) => void }) => {
+      const level = ATTENTION.levels;
+      addComponents({
+        '[data-attn]': {
+          transitionProperty: 'opacity, filter, box-shadow',
+          transitionDuration: `${MOTION.dur.scene}ms`,
+          transitionTimingFunction: MOTION.ease.settle
+        },
+        "[data-attn='0']": { opacity: String(level[0].opacity), filter: `saturate(${level[0].saturate})` },
+        "[data-attn='2']": { boxShadow: SHADOW[level[2].shadow] },
+        "[data-attn='3']": {
+          boxShadow: `0 0 0 2px ${COLOR.ink}, ${SHADOW[level[3].shadow]}`,
+          animation: `attn-pulse ${MOTION.attn.pulse}ms ${MOTION.ease.settle} ${MOTION.attn.cycles}`
+        }
+      });
     }
   ]
 };

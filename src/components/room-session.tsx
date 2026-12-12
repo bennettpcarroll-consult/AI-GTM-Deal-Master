@@ -2,15 +2,15 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Building2, Check, ChevronDown, Crown, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, RotateCcw, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
+import { ArrowRight, Building2, Check, ChevronDown, Crown, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
 import { carryFrom, chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
-import { addedTurns, coachingGoal, enterAdvances, splitSpeaker, verdictWord } from '@/lib/reveal';
-import { COLOR, MOTION } from '@/lib/tokens';
+import { REVEAL_BEATS, addedTurns, coachingGoal, enterAdvances, splitSpeaker, verdictWord, type RevealBeat } from '@/lib/reveal';
+import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens';
 import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
 import { DealSheet } from './reveal/deal-sheet';
 import { BriefSheet, openBrief } from './brief/brief-sheet';
@@ -243,10 +243,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [badgePulseKey, setBadgePulseKey] = useState(0);
   const [activeNudgeSender, setActiveNudgeSender] = useState<string | null>(null);
   const nudgeGuardUntilRef = useRef<number>(0);
+  // Backchannel messages the learner has actually seen (nudge shown or drawer opened): the badge counts the rest (L-02).
+  const [seenMessageIds, setSeenMessageIds] = useState<ReadonlySet<string>>(() => new Set());
+  const markSeen = useCallback((ids: string[]) => {
+    setSeenMessageIds((current) => (ids.every((id) => current.has(id)) ? current : new Set([...current, ...ids])));
+  }, []);
   const lastGuardedNudgeIdRef = useRef<string | null>(null);
   const handleNudgeVisible = useCallback((visible: boolean, senderName?: string, messageId?: string) => {
     if (visible && senderName) {
       setActiveNudgeSender(senderName);
+      if (messageId) markSeen([messageId]);
       if (messageId && lastGuardedNudgeIdRef.current !== messageId) {
         lastGuardedNudgeIdRef.current = messageId;
         nudgeGuardUntilRef.current = Date.now() + 600;
@@ -254,8 +260,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     } else {
       setActiveNudgeSender(null);
     }
-  }, []);
+  }, [markSeen]);
+  const visibleIdsRef = useRef<string[]>([]);
   const handleAsideModeChange = (next: TeamAsideMode) => {
+    if (next === 'drawer') markSeen(visibleIdsRef.current);
     setAsideMode((current) => {
       if (current === 'ping' && next === 'pill') {
         setBadgePulseKey((k) => k + 1);
@@ -276,7 +284,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     setMuted(!soundOn);
   }, [soundOn]);
   const [speed, setSpeed] = useState<1 | 1.25>(1);
-  const [snapshots, setSnapshots] = useState<Record<string, RoomState>>({});
   const [hoveredMoveIndex, setHoveredMoveIndex] = useState<number | null>(null);
   const effectiveSound = soundOn && !muted;
   const reduced = useReducedMotion();
@@ -368,6 +375,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   const continueReaction = () => {
     if (!reaction) return;
+    if (!reactionSettled) {
+      reveal.skip();
+      return;
+    }
     if (reaction.pushback && pushbackChoice === null) return;
     setReaction(null);
     setPinnedChips([]);
@@ -407,7 +418,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     const maybePushback =
       !pushbackUsed && !state.walkedOut && outcome.kind === 'elite' ? pushbackForBeat(beat, tier) : null;
     if (maybePushback) setPushbackUsed(true);
-    setSnapshots((prev) => (prev[beat.id] ? prev : { ...prev, [beat.id]: room }));
     if ((state.cold?.length ?? 0) > (room.cold?.length ?? 0)) {
       play('tension', effectiveSound);
     }
@@ -422,8 +432,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       postureUp,
       pushback: maybePushback
     });
+    // The reveal plays its beats (commit, thinking, reply, read, state): skipping it here landed every consequence in one
+    // frame (UX teardown R1, G7). Enter or a tap on Continue still skips to the end.
     reveal.start({ prev: room, next: state, outcome, goal: goalFor(nextBeat), moves: nextBeat?.moves.length ?? beat.moves.length });
-    reveal.skip();
   };
 
   const finish = () => {
@@ -479,7 +490,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     };
   }, []);
 
-  // 1, 2, 3 play a move on State A (Prompt). Enter / Space advance Brief, Reaction, and failed Debrief Rewind.
+  // 1, 2, 3 play a move on State A (Prompt). Enter / Space advance Brief and Reaction.
   useEffect(() => {
     if (leaving) return;
     const onKey = (event: KeyboardEvent) => {
@@ -511,13 +522,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         return;
       }
 
-      if (phase === 'debrief') {
-        if (isAdvanceKey && debrief && !debrief.record.passed && (debrief.record.misses?.length ?? 0) > 0) {
-          event.preventDefault();
-          document.querySelector<HTMLButtonElement>('[data-rewind-btn]')?.click();
-        }
-        return;
-      }
+      if (phase === 'debrief') return;
 
       if (phase !== 'room') return;
 
@@ -533,7 +538,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         if (isAdvanceKey) {
           event.preventDefault();
           if (Date.now() < nudgeGuardUntilRef.current) return;
-          if (done) finish();
+          if (!reactionSettled) reveal.skip();
+          else if (done) finish();
           else continueReaction();
         }
         return;
@@ -754,7 +760,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             dealValueLabel={dealValueLabel}
             signalStatuses={briefStatuses}
             difficulty={difficulty}
-            railSlot={<DealPodCard pod={pod} activePlay={selectedPlay} />}
+            railSlot={<DealPodCard pod={pod} activePlay={selectedPlay} delegated={activeDelegatedOption} />}
           />
         </div>
       </FocusScreen>
@@ -784,18 +790,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         personas={payload.personas}
         accountSeed={`${trajectory.clusterId}__${trajectory.verticalId}`}
         onRetry={onRetry}
-        onRewind={
-          !debrief.grade.passed
-            ? () => {
-                const firstMiss = debrief.room.picks.find((p) => p.kind !== 'elite');
-                const snap = (firstMiss ? snapshots[firstMiss.beatId] : undefined) ?? Object.values(snapshots)[0] ?? setup.state;
-                setRoom(snap);
-                setReaction(null);
-                setDebrief(null);
-                setPhase('room');
-              }
-            : undefined
-        }
       />
     );
   }
@@ -853,15 +847,27 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       : null;
   const goal = beat ? coachingGoal(beat, signalLabel, skillLabel, hints) : null;
   const revealState = reaction ? (done ? 'ready' : 'sheet') : 'ready';
+  // Attention system (UX teardown R1, section E): one beat lights one thing. A reaction plays the reveal's beats in
+  // order; until `state` the old floor, signals and coach stay put, so every change lands on its own beat.
+  const shown = (marker: RevealBeat) => !reaction || REVEAL_BEATS.indexOf(reveal.beat) >= REVEAL_BEATS.indexOf(marker);
+  const reactionSettled = shown('state');
+  const attnBeat: AttentionBeat = !reaction
+    ? 'ready'
+    : reveal.beat === 'commit' || reveal.beat === 'thinking' || reveal.beat === 'reply' || reveal.beat === 'read'
+      ? reveal.beat
+      : 'state';
+  const attn = BEAT_ATTENTION[attnBeat];
+  const shownPicks = reaction && !reactionSettled ? reaction.prevRoom.picks : view.picks;
+  const shownBindings = reaction && !reactionSettled ? reaction.prevRoom.sim.bindings : view.sim.bindings;
   const liveFloorPct = deriveLiveFloorPct(
     debts,
-    view.picks,
+    shownPicks,
     difficulty,
     concessionPct + proofPenaltyPct
   );
-  const signalStatuses = deriveSignalLedgerStatuses(roomSignals, view.sim.bindings, view.picks, debts);
+  const signalStatuses = deriveSignalLedgerStatuses(roomSignals, shownBindings, shownPicks, debts);
   const allMessages = deriveBackchannelThread({
-    picks: view.picks,
+    picks: shownPicks,
     beat,
     debts,
     signalStatuses,
@@ -876,7 +882,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     delegatedOption: activeDelegatedOption
   });
   const visibleMessages = hints ? allMessages : allMessages.filter((m) => m.severity !== 'coach');
-  const tableTurn = reaction ? (reaction.replyTurns.at(-1) ?? promptTurn) : promptTurn;
+  const tableTurn = reaction && shown('reply') ? (reaction.replyTurns.at(-1) ?? promptTurn) : promptTurn;
+  const unreadCount = visibleMessages.filter((message) => !seenMessageIds.has(message.id)).length;
+  visibleIdsRef.current = visibleMessages.map((message) => message.id);
   const tableSpeaker = tableTurn?.speaker === 'buyer' ? splitSpeaker(tableTurn.speakerRole) : null;
   const activeSpeakerEyebrow = tableSpeaker
     ? tableSpeaker.role
@@ -884,7 +892,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       : tableSpeaker.name
     : null;
   // Slot C on the tabletop owns the inner-thought reaction pill strictly on reaction turns (zero shift on Turn 0, zero duplication in Row 4, D-02).
-  const tableReactionPill = reaction
+  const tableReactionPill = reaction && shown('read')
     ? reaction.outcome.heard
       ? `${reaction.outcome.heard.by} hears: “${reaction.outcome.heard.thought}”`
       : reaction.outcome.verdict
@@ -894,7 +902,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       ? 'profit'
       : 'leak'
     : 'neutral';
-  const trapTriggered = Boolean(reaction && reaction.outcome.kind !== 'elite');
+  const trapTriggered = Boolean(reaction && reactionSettled && reaction.outcome.kind !== 'elite');
 
   const cutInBadge = activeCutIn && !reaction ? (
     <span className="inline-flex animate-rise items-center gap-1.5 whitespace-nowrap rounded-full border border-tableHairline bg-paper py-0.5 pl-1 pr-3 t-chip font-medium text-ink shadow-sm">
@@ -908,7 +916,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   ) : null;
 
   return (
-    <div data-reveal={revealState} data-input={reaction ? 'locked' : 'live'}>
+    <div data-reveal={revealState} data-input={reaction ? 'locked' : 'live'} data-beat={attnBeat}>
       <RevealAnnouncer text={reveal.announcement} />
       <FocusScreen
         layout="stage"
@@ -976,7 +984,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           debts={debts}
           difficulty={difficulty}
           carryQuote={carry?.quote ?? null}
-          unreadCount={visibleMessages.length}
+          unreadCount={unreadCount}
+          attn={attn.hud}
           badgePulseKey={badgePulseKey}
           trapShake={trapTriggered}
           onOpenLedger={() => handleAsideModeChange('drawer')}
@@ -1002,6 +1011,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           reactionPill={tableReactionPill}
           reactionTone={tableReactionTone}
           youLit={youLit}
+          sceneAttn={attn.scene}
+          speakerAttn={attn.speaker}
+          hearsAttn={attn.hears}
           asideOverlay={
             visibleMessages.length > 0 ? (
               <TeamAside
@@ -1009,6 +1021,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 onModeChange={handleAsideModeChange}
                 messages={visibleMessages}
                 onNudgeVisible={handleNudgeVisible}
+                attn={attn.coach}
               />
             ) : undefined
           }
@@ -1028,10 +1041,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         </WideTableStage>
 
         {/* Row 4: Flex-Aware Auto-Height Action Dock (zero internal scrollbars across all beats, P0-2 / P0-3) */}
-        <div data-dock="" className="room-action-dock mt-4 p-4 lg:mt-0 lg:px-5 lg:py-3">
+        <div data-dock="" data-attn={attn.dock} className="room-action-dock mt-4 p-4 lg:mt-0 lg:px-5 lg:py-3">
           {reaction ? (
             <ReactionCard
               reaction={reaction}
+              settled={reactionSettled}
               speakerName={tableSpeaker?.name ?? null}
               newTipSender={asideMode === 'ping' ? activeNudgeSender : null}
               done={done}
@@ -1041,7 +1055,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               pushbackChoice={pushbackChoice}
               onResolvePushback={resolvePushback}
               onContinue={continueReaction}
-              onFinish={finish}
+              onFinish={reactionSettled ? finish : reveal.skip}
             />
           ) : (
             <div className="flex flex-col gap-2">
@@ -1230,6 +1244,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
  */
 function ReactionCard({
   reaction,
+  settled,
   speakerName,
   newTipSender,
   done,
@@ -1248,6 +1263,8 @@ function ReactionCard({
     upgraded: { signal: SignalId; level: 'opened' | 'verified' } | null;
     pushback?: PushbackBeat | null;
   };
+  /** False while the reveal plays: the learner's line shows, the verdict lands on the `state` beat. */
+  settled: boolean;
   speakerName?: string | null;
   newTipSender?: string | null;
   done: boolean;
@@ -1266,7 +1283,7 @@ function ReactionCard({
   const missLine = !good ? (outcome.failure?.lesson ?? outcome.why) : null;
   const waitingPushback = Boolean(pushback && pushbackChoice === null);
 
-  if (waitingPushback && pushback) {
+  if (waitingPushback && pushback && settled) {
     return (
       <div data-reaction-card className={`flex flex-col justify-center ${reduced ? '' : 'animate-rise'}`}>
         <HoldTheLineInline
@@ -1304,7 +1321,8 @@ function ReactionCard({
             </p>
           )}
 
-          <div className="flex flex-wrap items-center gap-2">
+          {settled && (
+          <div className={`flex flex-wrap items-center gap-2 ${reduced ? '' : 'animate-rise'}`}>
             {upgraded ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-profit-soft px-3 py-1 t-chip font-medium text-profit-ink">
                 <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
@@ -1342,6 +1360,7 @@ function ReactionCard({
               </button>
             )}
           </div>
+          )}
 
           {!good && showElite && (
             <p className="line-clamp-2 rounded-tile border border-tableHairline bg-paper px-3 py-1.5 t-chip text-charcoal">
@@ -1655,8 +1674,7 @@ function Debrief({
   scene,
   personas,
   accountSeed,
-  onRetry,
-  onRewind
+  onRetry
 }: {
   grade: GradeResult;
   record: SessionRecord;
@@ -1678,7 +1696,6 @@ function Debrief({
   personas: { role: string }[];
   accountSeed: string;
   onRetry?: (beatIds: string[]) => void;
-  onRewind?: () => void;
 }) {
   const curriculum = loadCurriculum();
   // The same seats and seed the room's table strip drew, so every buyer keeps their name and face here.
@@ -1764,7 +1781,13 @@ function Debrief({
                 {
                   label: 'Trust',
                   value: trustLabel(room.mood, room.walkedOut),
-                  sub: room.walkedOut ? 'Meeting ended' : 'Committee aligned',
+                  // Said from the room, never a stock line: "Committee aligned" showed beside a fully guarded committee (L-03).
+                  sub: room.walkedOut
+                    ? 'Meeting ended'
+                    : (() => {
+                        const guarded = debriefSeats.filter((seat) => postureFor(room, seat.key) === 'guarded').length;
+                        return guarded === 0 ? 'No one guarded' : guarded === debriefSeats.length ? 'Everyone guarded' : `${guarded} of ${debriefSeats.length} guarded`;
+                      })(),
                   highlight: false
                 },
                 {
@@ -1894,21 +1917,10 @@ function Debrief({
                 </Link>
               ) : (
                 <div className="flex flex-wrap items-center gap-2">
-                  {onRewind && misses.length > 0 && (
-                    <button
-                      type="button"
-                      data-rewind-btn
-                      onClick={onRewind}
-                      className="btn-primary sm:w-auto sm:px-10"
-                    >
-                      <RotateCcw className="h-4 w-4" aria-hidden="true" /> Rewind to missed beat
-                      <span className="ml-1 hidden rounded-xs bg-white/15 px-1.5 py-0.5 t-chip font-medium text-white/90 lg:inline">Press Enter</span>
-                    </button>
-                  )}
                   <button
                     type="button"
                     onClick={onRetake}
-                    className={onRewind && misses.length > 0 ? 'btn-quiet w-full sm:w-auto' : 'btn-primary sm:w-auto sm:px-10'}
+                    className="btn-primary sm:w-auto sm:px-10"
                   >
                     <Repeat className="h-4 w-4" aria-hidden="true" /> Try again
                   </button>

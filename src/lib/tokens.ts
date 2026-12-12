@@ -279,7 +279,9 @@ export const MOTION = {
     /** The quote flying to its pill. */
     dock: 300,
     /** Meeting and course bars. Longer than a pop so the fill reads as the deal moving. */
-    bar: 500
+    bar: 500,
+    /** A beat changing hands: the scene dims, the tray rises, a delta travels (UX teardown R1, section E). */
+    scene: 440
   },
   beat: {
     /** The buyer is thinking, before the reply. */
@@ -315,8 +317,41 @@ export const MOTION = {
     press: 0.985,
     /** A list cascades one item per `beat.stagger`, up to this many; the rest arrive with the last. */
     cascadeMax: 8
-  }
+  },
+  /** The one pulse an act-now (L3) element gets when it lights: two cycles, then it holds still. */
+  attn: { pulse: 700, cycles: 2 }
 } as const;
+
+/**
+ * Attention system (UX teardown R1, section E; docs/ux-teardown-r1-output.md). Every room surface sits at one
+ * level per beat: L0 ambient, L1 context, L2 active, L3 act now. At most one L3 and two L2 at once; if two things
+ * want attention, the beats sequence them. Depth comes from light, shadow and dimming, never a new colour: the
+ * L3 ring is ink, because ink means "act here". `tests/rubric/attention.test.ts` holds the budget.
+ */
+export const ATTENTION = {
+  levels: {
+    0: { opacity: 0.45, saturate: 0.35 },
+    1: { opacity: 1, saturate: 1 },
+    2: { opacity: 1, saturate: 1, shadow: 'lift' },
+    3: { opacity: 1, saturate: 1, shadow: 'float', ring: 'ink' }
+  },
+  budget: { l3: 1, l2: 2 }
+} as const;
+
+export type AttentionLevel = 0 | 1 | 2 | 3;
+export type AttentionPart = 'scene' | 'speaker' | 'quote' | 'hears' | 'dock' | 'hud' | 'coach';
+/** The reveal beats (src/lib/reveal.ts REVEAL_BEATS) that the room shows; sheet, next and a settled reaction read as `state`. */
+export type AttentionBeat = 'commit' | 'thinking' | 'reply' | 'read' | 'state' | 'ready';
+
+/** What is lit on each beat. `dock` is the move tray on `ready` and the reaction on every other beat. */
+export const BEAT_ATTENTION: Record<AttentionBeat, Record<AttentionPart, AttentionLevel>> = {
+  commit: { scene: 0, speaker: 1, quote: 1, hears: 0, dock: 2, hud: 1, coach: 0 },
+  thinking: { scene: 1, speaker: 2, quote: 1, hears: 0, dock: 1, hud: 1, coach: 0 },
+  reply: { scene: 1, speaker: 2, quote: 2, hears: 0, dock: 1, hud: 1, coach: 0 },
+  read: { scene: 0, speaker: 2, quote: 1, hears: 3, dock: 1, hud: 1, coach: 0 },
+  state: { scene: 0, speaker: 1, quote: 1, hears: 1, dock: 3, hud: 2, coach: 1 },
+  ready: { scene: 0, speaker: 1, quote: 1, hears: 0, dock: 3, hud: 1, coach: 1 }
+};
 
 export type AiVerticalSlug =
   | 'compute-cloud'

@@ -582,7 +582,7 @@
     width: max-content;
     max-width: 220px;
     transition: opacity 160ms ease-out;
-    @apply pointer-events-none absolute z-30 rounded-tile bg-tableInkBorder px-3 py-2 text-left text-paper shadow-float;
+    @apply pointer-events-none absolute z-30 rounded-tile border border-tableHairline bg-paper px-3 py-2 text-left text-ink shadow-lift;
   }
   /* Subtle upward caret on You pill when YOUR MOVE is live. */
   .you-pill-caret::before {

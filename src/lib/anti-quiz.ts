@@ -287,27 +287,17 @@ export function deriveBackchannelThread({
         tag: atRiskSignal ? 'Signal at risk' : 'Floor pressure',
         isUnread: !beat
       });
-    } else if (lastPick.kind === 'weak') {
-      const weakRole: PodRole =
-        lastPick.signal === 'economic_buyer' || lastPick.signal === 'metrics' ? 'rvp' : 'se';
-      messages.push({
-        id: `bc-pick-${picks.length}`,
-        turnIndex: picks.length,
-        ...senderFor(weakRole),
-        timestampLabel: beat ? '2m ago' : 'Just now',
-        body: 'Too passive—you left room for the buyer to stay vague. Ask for the concrete threshold next.',
-        severity: 'warning',
-        isUnread: !beat
-      });
-    } else {
-      const earned = lastPick.signal ? signalLabel(lastPick.signal) : 'that beat';
+    } else if (lastPick.kind === 'elite' && lastPick.signal) {
+      // A weak pick draws no coach line: the dock names its own failure mode, and a stock "too passive" contradicted it
+      // on most weak options (UX teardown R1, C2). A strong pick speaks only when it moved a named signal.
+      const earned = signalLabel(lastPick.signal);
       const winRole: PodRole = lastPick.signal === 'economic_buyer' ? 'rvp' : 'se';
       messages.push({
         id: `bc-pick-${picks.length}`,
         turnIndex: picks.length,
         ...senderFor(winRole),
         timestampLabel: beat ? '2m ago' : 'Just now',
-        body: `Clean move on ${earned}. Momentum is with you—keep pushing for verbatim buyer proof.`,
+        body: `Clean move on ${earned}. Keep pushing for the buyer's own words.`,
         severity: 'coach',
         isUnread: !beat
       });
@@ -316,11 +306,9 @@ export function deriveBackchannelThread({
 
   // 3. Active beat coaching whisper (Stakeholder Cut-In alert overrides generic whisper when present).
   if (beat) {
-    const fallback = beat.signal
-      ? SIGNAL_WHISPERS[beat.signal]
-      : beat.skillId && skillLabel(beat.skillId)
-        ? `Focus on ${skillLabel(beat.skillId).toLowerCase()}—make the buyer quantify the consequence in their own words.`
-        : `Pillar 0${tier}: keep the buyer talking about measurable impact before pitching features.`;
+    // The coach speaks only with something specific: the beat's own whisper, or the target signal's play.
+    // A skill-name template ("Focus on X—make the buyer quantify…") read as generic every beat (UX teardown R1, T2).
+    const whisper = beat.whisper ?? (beat.signal ? SIGNAL_WHISPERS[beat.signal] : null);
 
     if (cutIn) {
       const cutInRole: PodRole =
@@ -335,7 +323,7 @@ export function deriveBackchannelThread({
         tag: `${cutIn.displayRole} joined`,
         isUnread: true
       });
-    } else {
+    } else if (whisper) {
       const beatRole: PodRole =
         beat.signal === 'paper_process' && tier >= 3
           ? 'deal_desk'
@@ -347,7 +335,7 @@ export function deriveBackchannelThread({
         turnIndex: picks.length + 1,
         ...senderFor(beatRole),
         timestampLabel: 'Just now',
-        body: beat.whisper ?? fallback,
+        body: whisper,
         severity: beat.kind === 'interrupt' ? 'warning' : 'coach',
         ...(beat.kind === 'interrupt' ? { tag: 'Curveball' } : {}),
         isUnread: true
