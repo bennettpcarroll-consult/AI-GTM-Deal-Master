@@ -7,6 +7,7 @@ import { COLOR, MOTION } from '@/lib/tokens';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { ListenerCue } from '@/lib/listeners';
 import { RolePortrait } from './role-portrait';
+import { RoomBackdrop } from './room-backdrop';
 
 type SeatSlot = 'left-flank' | 'far-left' | 'far-center' | 'far-right' | 'right-flank';
 
@@ -28,6 +29,38 @@ const RIM_ANCHORS: Record<SeatSlot, { cx: number; cy: number; gx: string; gy: st
   'far-right': { cx: 690, cy: 4, gx: '69%', gy: '8%' },
   'right-flank': { cx: 945.5, cy: 150, gx: '92%', gy: '50%' }
 };
+
+/* The table, drawn once: a soft boat-shaped top in perspective, its near edge, an inlay and four grain lines. */
+const TABLE_TOP = 'M 136,4 L 864,4 Q 893,4 902,30 L 990,268 Q 999,294 970,294 L 30,294 Q 1,294 10,268 L 98,30 Q 107,4 136,4 Z';
+const TABLE_EDGE = 'M 30,290 L 970,290 Q 998,290 997,300 Q 996,307 968,307 L 32,307 Q 4,307 3,300 Q 2,290 30,290 Z';
+const TABLE_INLAY = 'M 146,15 L 854,15 Q 880,15 888,38 L 970,262 Q 976,280 954,280 L 46,280 Q 24,280 30,262 L 112,38 Q 120,15 146,15 Z';
+const TABLE_GRAIN = [
+  'M 150,58 C 360,44 620,70 860,54',
+  'M 118,120 C 330,104 650,136 890,116',
+  'M 80,190 C 320,176 660,206 930,186',
+  'M 48,248 C 300,236 700,262 960,244'
+];
+
+/** Where each place's paper and glass sit on the tabletop (viewBox units). */
+const PLACE: Record<SeatSlot, { x: number; y: number; tilt: number }> = {
+  'left-flank': { x: 92, y: 132, tilt: -8 },
+  'far-left': { x: 286, y: 16, tilt: 4 },
+  'far-center': { x: 560, y: 16, tilt: -3 },
+  'far-right': { x: 676, y: 16, tilt: 5 },
+  'right-flank': { x: 862, y: 132, tilt: 7 }
+};
+
+/** A sheet of paper and a water glass, in ink line over the wood. */
+function TableProps({ x, y, tilt }: { x: number; y: number; tilt: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${tilt})`} aria-hidden="true">
+      <rect x="0" y="0" width="38" height="24" rx="1.5" fill={COLOR.paper} stroke={COLOR.grain} strokeWidth="1" />
+      <path d="M 6,7 H 30 M 6,12 H 26 M 6,17 H 22" stroke={COLOR.tableHairline} strokeWidth="1.4" />
+      <ellipse cx="50" cy="8" rx="7" ry="4.5" fill={COLOR.paper} fillOpacity="0.6" stroke={COLOR.grain} strokeWidth="1" />
+      <ellipse cx="48" cy="7" rx="2.4" ry="1.3" fill={COLOR.paper} />
+    </g>
+  );
+}
 
 /** One posture vocabulary everywhere (R2, T16): the seat, the strip and the debrief all read `room.json` words. */
 function postureMeta(posture: Posture): {
@@ -264,13 +297,13 @@ export function WideTableStage({
             onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
             aria-pressed={isInspected}
             aria-label={`${displayName}, ${displayRole}, ${meta.label}${carried ? ', carried in from last meeting' : ''}, speaking`}
-            className="seat-card-active flex w-full items-center gap-3 rounded-panel bg-paper px-3 py-2 text-left"
+            className="seat-card-active flex w-full items-center gap-3 rounded-panel px-3 py-2 text-left"
           >
             <div className="shrink-0">
-              <RolePortrait assignment={assignment} size="lg" posture={meta.portrait} />
+              <RolePortrait assignment={assignment} size="xl" posture={meta.portrait} />
             </div>
             <div className="min-w-0 flex-1">
-              <p data-seat-name="" className="truncate t-small font-medium leading-tight text-tableInkBorder">
+              <p data-seat-name="" className="truncate font-serif t-heading leading-tight text-tableInkBorder">
                 {displayName}
               </p>
               <p className="mt-0.5 line-clamp-2 t-chip leading-tight text-slate">
@@ -297,10 +330,10 @@ export function WideTableStage({
             onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
             aria-pressed={isInspected}
             aria-label={`${displayName}, ${displayRole}, ${meta.label}${carried ? ', carried in from last meeting' : ''}`}
-            className="seat-card-compact flex w-full items-center gap-2 rounded-panel border border-tableHairline bg-canvasPaper px-2 py-1.5 text-left transition-colors duration-rise hover:border-rule-strong hover:bg-paper"
+            className="seat-card-compact flex w-full items-center gap-2 rounded-panel border border-tableHairline bg-paper/80 py-1 pl-1 pr-2 text-left transition-colors duration-rise hover:border-rule-strong hover:bg-paper"
           >
             <div className="shrink-0">
-              <RolePortrait assignment={assignment} size="sm" posture={meta.portrait} />
+              <RolePortrait assignment={assignment} size="md" posture={meta.portrait} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1">
@@ -339,6 +372,7 @@ export function WideTableStage({
       data-top-speaker={isTopSpeakerActive ? 'true' : 'false'}
       className="wide-table-stage"
     >
+      <RoomBackdrop />
       <div className="boardroom-cluster w-full">
         {/* Top Row: anchored 14px behind the far table edge */}
         <div
@@ -371,65 +405,70 @@ export function WideTableStage({
             )}
 
             <svg
-              data-attn={sceneAttn}
               viewBox="0 0 1000 308"
               preserveAspectRatio="none"
               className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
               role="presentation"
               aria-hidden="true"
             >
+              {/* Art direction "Ink and lamplight": a drawn table under one warm key light, props at each place. */}
               <defs>
+                <linearGradient id="table-wood" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={COLOR.tableSurface} />
+                  <stop offset="100%" stopColor={COLOR.tableNear} />
+                </linearGradient>
+                <radialGradient id="table-lamp" cx="50%" cy="34%" r="52%">
+                  <stop offset="0%" stopColor={COLOR.lamp} stopOpacity="0.95" />
+                  <stop offset="100%" stopColor={COLOR.lamp} stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="table-cast" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor={COLOR.tableInkBorder} stopOpacity="0.16" />
+                  <stop offset="100%" stopColor={COLOR.tableInkBorder} stopOpacity="0" />
+                </radialGradient>
+                <clipPath id="table-top-clip">
+                  <path d={TABLE_TOP} />
+                </clipPath>
                 {rim && (
                   <radialGradient id="table-temp-wash" cx={rim.gx} cy={rim.gy} r="58%">
                     <stop offset="0%" stopColor={tensionColor} stopOpacity={washOpacity} />
                     <stop offset="100%" stopColor={tensionColor} stopOpacity="0" />
                   </radialGradient>
                 )}
+                {rim && (
+                  <radialGradient id="table-speaker-light" cx={rim.gx} cy={rim.gy} r="40%">
+                    <stop offset="0%" stopColor={COLOR.lamp} stopOpacity="0.9" />
+                    <stop offset="100%" stopColor={COLOR.lamp} stopOpacity="0" />
+                  </radialGradient>
+                )}
               </defs>
 
-              {/* Soft ambient floor shadow */}
-              <polygon
-                points="108,10 892,10 998,306 2,306"
-                fill={COLOR.tableInkBorder}
-                opacity="0.035"
-              />
+              {/* Cast shadow on the floor, then the near-edge thickness of the table. */}
+              <ellipse cx="500" cy="300" rx="520" ry="10" fill="url(#table-cast)" />
+              <path d={TABLE_EDGE} fill={COLOR.tableBevel} stroke={COLOR.tableInkBorder} strokeWidth="1.2" strokeLinejoin="round" />
 
-              {/* Expanded trapezoid tabletop surface (warm linen, crisp 1.5px COLOR.tableInkBorder border) */}
-              <polygon
-                data-table-trapezoid=""
-                points="105,4 895,4 996,294 4,294"
-                fill={COLOR.tableSurface}
-                stroke={COLOR.tableInkBorder}
-                strokeWidth="1.5"
-                strokeLinejoin="round"
-              />
+              {/* The tabletop: warm wood under the lamp, the speaker's side in the light. */}
+              <path data-table-top="" d={TABLE_TOP} fill="url(#table-wood)" stroke={COLOR.tableInkBorder} strokeWidth="1.4" strokeLinejoin="round" />
+              <g clipPath="url(#table-top-clip)">
+                <rect x="0" y="0" width="1000" height="308" fill="url(#table-lamp)" />
+                {rim && <rect x="0" y="0" width="1000" height="308" fill="url(#table-speaker-light)" />}
+                {rim && <rect x="0" y="0" width="1000" height="308" fill="url(#table-temp-wash)" />}
+              </g>
 
-              {/* Subtle inner hairline inlay */}
-              <polygon
-                points="116,14 884,14 980,282 20,282"
-                fill="none"
-                stroke={COLOR.tableEdge}
-                strokeWidth="1"
-                strokeLinejoin="round"
-                opacity="0.7"
-              />
-
-              {/* Subtle directional emotional temperature wash from active speaker */}
-              {rim && (
-                <polygon
-                  points="105,4 895,4 996,294 4,294"
-                  fill="url(#table-temp-wash)"
-                />
-              )}
-
-              {/* Grounded 12px near-edge architectural bevel */}
-              <polygon
-                points="4,294 996,294 996,306 4,306"
-                fill={COLOR.tableBevel}
-                stroke={COLOR.tableInkBorder}
-                strokeWidth="1.2"
-                strokeLinejoin="round"
-              />
+              {/* The scene dims its detail on a beat, never the wood or the light: house lights down, not a grey table. */}
+              <g data-attn={sceneAttn}>
+                <g clipPath="url(#table-top-clip)">
+                  {TABLE_GRAIN.map((d) => (
+                    <path key={d} d={d} fill="none" stroke={COLOR.grain} strokeWidth="0.9" opacity="0.55" />
+                  ))}
+                </g>
+                <path d={TABLE_INLAY} fill="none" stroke={COLOR.tableEdge} strokeWidth="1" strokeLinejoin="round" opacity="0.7" />
+                {/* Each place at the table: a paper and a glass. Yours sits at the near edge. */}
+                {visibleSeats.map((seat, idx) => {
+                  const place = PLACE[slotForIndex(idx)];
+                  return <TableProps key={seat.key} x={place.x} y={place.y} tilt={place.tilt} />;
+                })}
+                <TableProps x={470} y={262} tilt={-3} />
+              </g>
 
               {/* Rim indicator dot directly opposite the active seated speaker */}
               {rim && (

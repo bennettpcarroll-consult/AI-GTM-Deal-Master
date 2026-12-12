@@ -22,6 +22,14 @@ export const COLOR = {
   tableHairline: '#e5e2dc',
   tableInkBorder: '#181715',
   tableInkHover: '#2a2825',
+  /** Art direction "Ink and lamplight" (2026-12-13): one warm key light over the table, never an accent colour. */
+  lamp: '#fff3d9',
+  /** The boardroom's back wall and its ink-drawn window line. */
+  wall: '#efeadf',
+  /** The near edge of the tabletop, falling out of the lamp. */
+  tableNear: '#ebe4d5',
+  /** Wood grain and prop outlines on the table, drawn as faint ink. */
+  grain: '#d6cdbb',
   caution: '#b45309',
   crestInk: '#111318',
   crestGold: '#d4a853',
@@ -239,6 +247,8 @@ export const SHADOW = {
   card: '0 1px 2px rgb(14 20 34 / 0.05), 0 8px 24px -14px rgb(14 20 34 / 0.1), 0 32px 64px -32px rgb(14 20 34 / 0.18)',
   float: '0 2px 4px rgb(14 20 34 / 0.04), 0 12px 32px -16px rgb(14 20 34 / 0.16), 0 32px 72px -32px rgb(14 20 34 / 0.34)',
   sm: '0 1px 2px rgb(14 20 34 / 0.06)',
+  /** The speaking seat sits in the lamp: a warm glow and a soft drop, never a hard frame. */
+  lit: `0 0 0 1px ${COLOR.tableHairline}, 0 12px 28px -16px rgb(96 72 28 / 0.45), 0 0 40px -6px ${COLOR.lamp}`,
   /** A sticky footer fades the content scrolling under it. */
   fade: `0 -20px 20px -4px ${COLOR.paper}`,
   /** Path nodes sit on a 5px key; pressed, the key drops to 1px. */

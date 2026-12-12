@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Posture } from '@/lib/deal-room';
 import { presencePosture } from '@/lib/presence';
-import { castLookup } from '@/lib/role-archetypes';
+import { castLookup, type ArchetypeAssignment } from '@/lib/role-archetypes';
+import { RolePortrait } from './role-portrait';
 import type { RoomState } from '@/lib/deal-room';
 
 function initials(label: string): string {
@@ -56,7 +57,7 @@ export function Presences({
         const lit = Boolean(!youLit && litKey && (seat.key === litKey || litKey === seat.role || (seat.role && litKey.endsWith(`, ${seat.role}`)) || (seat.name && litKey.startsWith(`${seat.name},`))));
         return (
           <li key={seat.key} className="flex shrink-0 flex-col items-center sm:min-w-0 sm:flex-1">
-            <Presence name={seat.name} firstName={castOf?.(seat.key)?.firstName} role={seat.role} mood={mood} word={words[mood]} lit={lit} />
+            <Presence name={seat.name} cast={castOf?.(seat.key)} firstName={castOf?.(seat.key)?.firstName} role={seat.role} mood={mood} word={words[mood]} lit={lit} />
           </li>
         );
       })}
@@ -69,6 +70,7 @@ export function Presences({
 
 function Presence({
   name,
+  cast,
   firstName,
   role,
   mood,
@@ -77,6 +79,8 @@ function Presence({
   you = false
 }: {
   name: string;
+  /** The seat's face (art direction 2026-12-13): people, not letters, on every width. */
+  cast?: ArchetypeAssignment;
   firstName?: string;
   role: string;
   mood: Posture;
@@ -96,9 +100,15 @@ function Presence({
         aria-label={word ? `${label}, ${word}` : label}
         onClick={() => setOpen((value) => !value)}
       >
-        <span className={`grid h-10 w-10 place-items-center rounded-full t-chip font-medium lg:h-presence lg:w-presence ${you ? 'ring-2 ring-slate' : RING[mood]} ${lit ? 'bg-ink text-white' : 'bg-deep text-ink'}`} aria-hidden="true">
-          {you ? 'You' : firstName ? firstName.charAt(0) : initials(name)}
-        </span>
+        {cast && !you ? (
+          <span className={`rounded-tile ${lit ? 'shadow-lit' : 'opacity-90'}`}>
+            <RolePortrait assignment={cast} size="lg" ringClass={lit ? 'ring-2 ring-ink' : mood === 'open' || mood === 'leaning_in' ? 'ring-1 ring-rule-strong' : RING[mood]} />
+          </span>
+        ) : (
+          <span className={`grid h-10 w-10 place-items-center rounded-full t-chip font-medium lg:h-presence lg:w-presence ${you ? 'ring-2 ring-slate' : RING[mood]} ${lit ? 'bg-ink text-white' : 'bg-deep text-ink'}`} aria-hidden="true">
+            {you ? 'You' : firstName ? firstName.charAt(0) : initials(name)}
+          </span>
+        )}
         {firstName && !you ? (
           <span className="t-chip font-medium text-ink">{firstName}</span>
         ) : (

@@ -277,6 +277,10 @@
   /* Principal Spatial UI Spec: Focus-Scale, Proximity & Backchannel Deal Room Stage. */
   .wide-table-stage {
     @apply relative rounded-card border border-tableHairline bg-stagePaper p-4 shadow-sm;
+    /* Art direction "Ink and lamplight": one warm key light from above, the room falling off to the edges. */
+    background-color: theme('colors.canvasPaper');
+    background-image: radial-gradient(ellipse 60% 70% at 50% 12%, theme('colors.lamp') 0%, transparent 70%);
+    box-shadow: inset 0 -48px 64px -48px rgb(60 44 16 / 0.1), theme('boxShadow.sm');
   }
   .room-action-dock {
     @apply flex w-full flex-col rounded-card border border-tableHairline bg-stagePaper shadow-sm;
@@ -301,13 +305,23 @@
     }
   }
   /* Your move (UX-02): a choice lifts under the pointer, its key inks; the press and the pick come from .choice. */
-  .room-choice-card:hover:not(:disabled) { @apply -translate-y-0.5 shadow-lift; }
+  /* Cards in hand (art direction 2026-12-13): each move rests like a held card and lifts into the lamp under the pointer. */
+  .room-choice-card {
+    box-shadow: 0 1px 0 theme('colors.tableHairline'), 0 8px 16px -12px rgb(60 44 16 / 0.28);
+  }
+  .room-choice-card:hover:not(:disabled) {
+    @apply -translate-y-0.5;
+    background-color: theme('colors.lamp');
+    box-shadow: theme('boxShadow.lit');
+  }
   .room-choice-card:focus-visible { @apply outline outline-2 outline-offset-2 outline-ink; }
   .room-reaction-bar {
     min-height: 52px;
   }
+  /* The speaking seat sits in the lamp: warm paper, a soft glow, no hard ink frame. */
   .seat-card-active {
-    border: 1.5px solid theme('colors.tableInkBorder');
+    background-color: theme('colors.lamp');
+    box-shadow: theme('boxShadow.lit');
   }
   .seat-card-compact {
     height: 44px;
@@ -383,6 +397,7 @@
       overflow: visible;
     }
     .boardroom-cluster {
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -515,6 +530,14 @@
   .table-seat-receded:focus-within {
     opacity: 1;
     z-index: 28;
+  }
+  /* Silent seats sit just out of the light: faces cool slightly until they speak or you look at them. */
+  .table-seat-receded img {
+    filter: saturate(0.6);
+  }
+  .table-seat-receded:hover img,
+  .table-seat-receded:focus-within img {
+    filter: none;
   }
   @media (min-width: 1024px) and (max-width: 1320px), (min-width: 1024px) and (max-height: 820px) {
     .drill-shell {
