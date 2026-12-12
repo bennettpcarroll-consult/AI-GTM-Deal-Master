@@ -2,19 +2,22 @@
  * Phone-size check (QA round 5, LU-15): plays drill 1 of one path per layer at 375x667 and fails if any move option
  * sits under the sticky header or below the screen once the room has scrolled to it. Runs against a live URL, after
  * each deploy (live-check workflow). Usage: node scripts/phone-check.cjs https://dealmaster.tech
+ * Add `fold` (UX teardown R1, UX-10) to also fail when any option sits below the screen before scrolling:
+ * node scripts/phone-check.cjs http://localhost:4173 390 844 fold
  */
 const { chromium } = require('playwright');
 
 const base = (process.argv[2] ?? 'https://dealmaster.tech').replace(/\/$/, '');
 const width = Number(process.argv[3] ?? 375);
 const height = Number(process.argv[4] ?? 667);
+const fold = process.argv[5] === 'fold';
 const LAYERS = ['Agentic Harness', 'Compute & Cloud Infra', 'Data & Context', 'Foundation Models', 'Vertical Agents'];
 
 /** The room holds the next options until the reveal finishes. Wait for that, or for a miss sheet. */
 async function settle(page) {
   await page.waitForFunction(() => {
     const value = document.querySelector('[data-reveal]')?.getAttribute('data-reveal');
-    const sheet = [...document.querySelectorAll('button')].some((button) => button.textContent.trim() === 'Continue');
+    const sheet = [...document.querySelectorAll('[data-dock] button')].some((button) => /^Continue/.test(button.textContent.trim()));
     if (value === 'ready') return true;
     return value === 'sheet' && sheet;
   }, null, { timeout: 8000 });
@@ -45,7 +48,7 @@ async function settle(page) {
     await page.getByRole('button', { name: 'Enter the room' }).click();
     for (let move = 0; move < 14; move += 1) {
       await settle(page);
-      const sheet = page.getByRole('button', { name: 'Continue', exact: true });
+      const sheet = page.locator('[data-dock] button', { hasText: /^Continue/ });
       if (await sheet.count()) {
         await sheet.click();
         continue;
@@ -54,6 +57,10 @@ async function settle(page) {
       const count = await choices.count();
       if (count === 0) break;
       const header = await page.locator('.sticky').first().boundingBox();
+      if (fold) {
+        const bottom = await choices.last().evaluate((el) => el.getBoundingClientRect().bottom);
+        if (bottom > height + 1) problems.push(`${layer}, move ${move + 1}: last option ends at ${Math.round(bottom)}px, below the fold`);
+      }
       for (let index = 0; index < count; index += 1) {
         const option = choices.nth(index);
         await option.scrollIntoViewIfNeeded();

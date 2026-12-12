@@ -25,7 +25,7 @@ import { DealTelemetryRibbon } from './reveal/deal-telemetry-ribbon';
 import { PreCallPlaySelector } from './reveal/pre-call-play-selector';
 import { StrategyBreakout } from './reveal/strategy-breakout';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
-import { WideTableStage } from './reveal/wide-table-stage';
+import { WideTableStage, shortRole } from './reveal/wide-table-stage';
 import { AudioDirector } from '@/lib/audio-director';
 import {
   allocateAccountPod,
@@ -53,7 +53,7 @@ import { dayKey, recordActivity } from '@/lib/engagement';
 import { queueMisses } from '@/lib/sharpen';
 import { loadFieldSignals, planForPath, signalKey } from '@/lib/field-signals';
 import { gradeSession, type GradeResult } from '@/lib/grader';
-import { FieldSignalCard } from './field-signal';
+import { FieldSignalLine } from './field-signal';
 import { beatHref, drillGlyph, nextStep, pathFor } from '@/lib/path';
 import type { Turn } from '@/lib/simulator';
 import { pathDrillSkillIds, pathTierSkillIds, proofCount, skillMastery } from '@/lib/skills';
@@ -469,6 +469,21 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     window.scrollTo({ top: 0 });
   };
 
+  // Keyboard order starts at the hot element (UX-13): when a move waits, focus sits on its first choice, so the
+  // first Tab never lands on Exit. Esc and the top bar stay reachable. preventScroll keeps the stage still.
+  const waitingBeatId = phase === 'room' && !reaction && beat ? `${beat.id}:${catching ? 'catch' : 'move'}:${room.attempts}` : null;
+  useEffect(() => {
+    if (!waitingBeatId) return;
+    // Phone room holds the fold (UX-10): when a move waits, the coach folds to its pill (the unread count keeps the tip).
+    if (window.matchMedia('(max-width: 1023px)').matches) setAsideMode((current) => (current === 'ping' ? 'pill' : current));
+    const timer = window.setTimeout(() => {
+      const active = document.activeElement;
+      if (active && active !== document.body && active.closest('[role="dialog"], input, textarea')) return;
+      document.querySelector<HTMLButtonElement>('[data-dock] button.choice')?.focus({ preventScroll: true });
+    }, MOTION.dur.scene);
+    return () => window.clearTimeout(timer);
+  }, [waitingBeatId]);
+
   // The control the pointer last pressed, so Enter can tell a clicked disclosure from one reached with Tab.
   const pointerFocus = useRef<Element | null>(null);
   useEffect(() => {
@@ -521,6 +536,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       if (phase === 'debrief') return;
 
       if (phase !== 'room') return;
+
+      if (event.key === 'Escape' && room.picks.length > 0) {
+        event.preventDefault();
+        setLeaving((open) => !open);
+        return;
+      }
 
       const lower = event.key.toLowerCase();
       if (lower === 'l' || lower === 'c') {
@@ -715,11 +736,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   </p>
                 )}
                 {scene?.arc.account.disclosure && <p className="mt-3 t-chip text-slate">{scene.arc.account.disclosure}</p>}
-                {fieldSignal && (
-                  <div className="mt-3 border-t border-hairline pt-3">
-                    <FieldSignalCard signal={fieldSignal} />
-                  </div>
-                )}
               </div>
 
               {!isBoss && (
@@ -731,13 +747,17 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               )}
             </div>
 
+            {/* Brief holds the fold (UX-09): the field signal rides in the CTA row, so Enter the room sits above 800px. */}
             <div className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper px-6 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-              <p className="t-small text-slate">
-                {firstRoom || isBoss || retry ? rules : 'Press Enter to start'}
-              </p>
+              <div className="flex min-w-0 flex-col gap-1">
+                {fieldSignal && <FieldSignalLine signal={fieldSignal} />}
+                <p className="t-small text-slate">
+                  {firstRoom || isBoss || retry ? rules : 'Press Enter to start'}
+                </p>
+              </div>
               <button
                 type="button"
-                className="btn-primary sm:w-auto sm:px-10"
+                className="btn-primary shrink-0 whitespace-nowrap sm:w-auto sm:px-10"
                 onClick={() => setPhase('room')}
               >
                 <span>Enter the room</span>
@@ -983,6 +1003,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               youLit={youLit}
               state={view}
               spoken={spoken}
+              accountSeed={accountSeed}
             />
           </div>
         }
@@ -997,7 +1018,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           signalShort={signalShort}
           debts={debts}
           difficulty={difficulty}
-          carryQuote={carry?.quote ?? null}
           unreadCount={unreadCount}
           attn={attn.hud}
           badgePulseKey={badgePulseKey}
@@ -1023,6 +1043,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           activeSpeakerEyebrow={activeSpeakerEyebrow}
           cutInBadge={cutInBadge}
           heard={tableHeard}
+          carriedIn={carry?.quote ?? null}
           youLit={youLit}
           sceneAttn={attn.scene}
           speakerAttn={attn.speaker}
@@ -1047,6 +1068,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   reduced={reduced}
                   anchor="reply"
                   keep="reply"
+                  cast={tableTurn.speaker === 'buyer' ? castLookup(table, accountSeed)(tableTurn.speakerRole) : null}
                 />
               </div>
             </section>
@@ -1054,7 +1076,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         </WideTableStage>
 
         {/* Row 4: Flex-Aware Auto-Height Action Dock (zero internal scrollbars across all beats, P0-2 / P0-3) */}
-        <div data-dock="" data-attn={attn.dock} className="room-action-dock mt-4 p-4 lg:mt-0 lg:px-5 lg:py-3">
+        <div data-dock="" data-attn={attn.dock} className="room-action-dock mt-3 p-3 sm:mt-4 sm:p-4 lg:mt-0 lg:px-5 lg:py-3">
           {reaction ? (
             <ReactionCard
               reaction={reaction}
@@ -1081,7 +1103,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   aria-label="Catch the line"
                 >
                   <TrayLabel label="Catch the line" detail="Tap the risky sentence" count={beat.catchLine.sentences.length} catching />
-                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
                     {beat.catchLine.sentences.map((sentence, index) => (
                       <button
                         key={sentence}
@@ -1156,7 +1178,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                       />
                     </div>
                   )}
-                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
                     {beat.moves.map((move, index) => (
                       <button
                         key={move.text}
@@ -1865,17 +1887,23 @@ function Debrief({
 
             {room.picks.length > 0 && (
               <div className="mt-4 flex items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2">
-                <span className="t-chip font-medium text-slate">Room temperature</span>
-                <div className="flex items-center gap-1.5" aria-label="Beat-by-beat momentum">
+                <span className="t-chip font-medium text-slate">
+                  Move by move ·{' '}
+                  <span className="tabular-nums text-ink">
+                    {room.picks.filter((pick) => pick.kind === 'elite').length} of {room.picks.length} strong
+                  </span>
+                </span>
+                <ol className="flex items-center gap-1.5" aria-label="Move by move">
                   {room.picks.map((pick, idx) => (
-                    <span
+                    <li
                       key={`${pick.beatId}-${idx}`}
+                      aria-label={`Move ${idx + 1}: ${pick.kind === 'elite' ? 'strong' : 'missed'}`}
                       className={`h-2.5 w-6 rounded-full ${
                         pick.kind === 'elite' ? 'bg-profit' : 'bg-leak'
                       }`}
                     />
                   ))}
-                </div>
+                </ol>
               </div>
             )}
 
@@ -1922,6 +1950,7 @@ function Debrief({
                       <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size="sm" posture={portraitPosture} />
                       <div className="min-w-0 flex-1">
                         <p className="truncate t-small font-medium text-ink">{fullName}</p>
+                        <p className="truncate t-chip text-slate">{shortRole(seat.role || seat.key)}</p>
                         <p className={`t-chip font-medium ${postureTone}`}>{postureLabel}</p>
                       </div>
                     </li>

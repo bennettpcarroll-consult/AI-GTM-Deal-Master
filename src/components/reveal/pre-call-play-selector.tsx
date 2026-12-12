@@ -7,7 +7,7 @@ import type { PreCallPlay } from '@/lib/account-pod';
  * Stage 1 Drill Briefing tactical selector (`PRE-CALL PLAY`).
  * Renders 2 mutually exclusive strategy pills derived from the drill's target signals.
  * Selecting a play updates the SE's Pre-Call Alignment Note, opening `#call-backchannel` cue,
- * and Proof Chip focus inside the live call. Selection is ink (`bg-ink text-paper`).
+ * and Proof Chip focus inside the live call. Selection is a 2px ink border with ink text (UX-09: the old ink fill left the label at slate, under 4.5:1).
  */
 export function PreCallPlaySelector({
   plays,
@@ -34,15 +34,13 @@ export function PreCallPlaySelector({
               role="radio"
               aria-checked={active}
               onClick={() => onSelect(play.id)}
-              className={`flex items-center justify-between gap-2 rounded-tile border px-4 py-3 text-left transition-colors duration-pop ${
-                active
-                  ? 'border-ink bg-ink text-paper'
-                  : 'border-hairline bg-paper text-ink hover:border-rule-strong'
+              className={`flex items-center justify-between gap-2 rounded-tile border-2 px-4 py-3 text-left transition-colors duration-pop ${
+                active ? 'border-ink bg-paper' : 'border-hairline bg-paper hover:border-rule-strong'
               }`}
             >
-              <span className="t-small font-medium leading-snug">{play.label}</span>
+              <span className={`t-small font-medium leading-snug ${active ? 'text-ink' : 'text-charcoal'}`}>{play.label}</span>
               {active && (
-                <Check className="h-4 w-4 shrink-0 text-paper" strokeWidth={2.25} aria-hidden="true" />
+                <Check className="h-4 w-4 shrink-0 text-ink" strokeWidth={2.25} aria-hidden="true" />
               )}
             </button>
           );
