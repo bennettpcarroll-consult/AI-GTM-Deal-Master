@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Building2, Check, ChevronDown, Crown, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, RotateCcw, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
+import { ArrowRight, Building2, Check, ChevronDown, Crown, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
@@ -284,7 +284,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     setMuted(!soundOn);
   }, [soundOn]);
   const [speed, setSpeed] = useState<1 | 1.25>(1);
-  const [snapshots, setSnapshots] = useState<Record<string, RoomState>>({});
   const [hoveredMoveIndex, setHoveredMoveIndex] = useState<number | null>(null);
   const effectiveSound = soundOn && !muted;
   const reduced = useReducedMotion();
@@ -419,7 +418,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     const maybePushback =
       !pushbackUsed && !state.walkedOut && outcome.kind === 'elite' ? pushbackForBeat(beat, tier) : null;
     if (maybePushback) setPushbackUsed(true);
-    setSnapshots((prev) => (prev[beat.id] ? prev : { ...prev, [beat.id]: room }));
     if ((state.cold?.length ?? 0) > (room.cold?.length ?? 0)) {
       play('tension', effectiveSound);
     }
@@ -492,7 +490,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     };
   }, []);
 
-  // 1, 2, 3 play a move on State A (Prompt). Enter / Space advance Brief, Reaction, and failed Debrief Rewind.
+  // 1, 2, 3 play a move on State A (Prompt). Enter / Space advance Brief and Reaction.
   useEffect(() => {
     if (leaving) return;
     const onKey = (event: KeyboardEvent) => {
@@ -524,13 +522,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         return;
       }
 
-      if (phase === 'debrief') {
-        if (isAdvanceKey && debrief && !debrief.record.passed && (debrief.record.misses?.length ?? 0) > 0) {
-          event.preventDefault();
-          document.querySelector<HTMLButtonElement>('[data-rewind-btn]')?.click();
-        }
-        return;
-      }
+      if (phase === 'debrief') return;
 
       if (phase !== 'room') return;
 
@@ -798,18 +790,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         personas={payload.personas}
         accountSeed={`${trajectory.clusterId}__${trajectory.verticalId}`}
         onRetry={onRetry}
-        onRewind={
-          !debrief.grade.passed
-            ? () => {
-                const firstMiss = debrief.room.picks.find((p) => p.kind !== 'elite');
-                const snap = (firstMiss ? snapshots[firstMiss.beatId] : undefined) ?? Object.values(snapshots)[0] ?? setup.state;
-                setRoom(snap);
-                setReaction(null);
-                setDebrief(null);
-                setPhase('room');
-              }
-            : undefined
-        }
       />
     );
   }
@@ -1694,8 +1674,7 @@ function Debrief({
   scene,
   personas,
   accountSeed,
-  onRetry,
-  onRewind
+  onRetry
 }: {
   grade: GradeResult;
   record: SessionRecord;
@@ -1717,7 +1696,6 @@ function Debrief({
   personas: { role: string }[];
   accountSeed: string;
   onRetry?: (beatIds: string[]) => void;
-  onRewind?: () => void;
 }) {
   const curriculum = loadCurriculum();
   // The same seats and seed the room's table strip drew, so every buyer keeps their name and face here.
@@ -1939,21 +1917,10 @@ function Debrief({
                 </Link>
               ) : (
                 <div className="flex flex-wrap items-center gap-2">
-                  {onRewind && misses.length > 0 && (
-                    <button
-                      type="button"
-                      data-rewind-btn
-                      onClick={onRewind}
-                      className="btn-primary sm:w-auto sm:px-10"
-                    >
-                      <RotateCcw className="h-4 w-4" aria-hidden="true" /> Rewind to missed beat
-                      <span className="ml-1 hidden rounded-xs bg-white/15 px-1.5 py-0.5 t-chip font-medium text-white/90 lg:inline">Press Enter</span>
-                    </button>
-                  )}
                   <button
                     type="button"
                     onClick={onRetake}
-                    className={onRewind && misses.length > 0 ? 'btn-quiet w-full sm:w-auto' : 'btn-primary sm:w-auto sm:px-10'}
+                    className="btn-primary sm:w-auto sm:px-10"
                   >
                     <Repeat className="h-4 w-4" aria-hidden="true" /> Try again
                   </button>

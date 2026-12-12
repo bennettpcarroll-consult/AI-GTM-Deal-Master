@@ -49,4 +49,8 @@ describe('attention system', () => {
     expect(read('src/components/reveal/wide-table-stage.tsx')).not.toMatch(/Waiting for hard proof|Measuring how this fits/);
     expect(read('src/components/room-session.tsx')).not.toMatch(/'Committee aligned'/);
   });
+
+  it('never repeats a question: the debrief has no rewind to a missed beat (Benney, 2026-12-12)', () => {
+    expect(read('src/components/room-session.tsx')).not.toMatch(/Rewind to missed beat|onRewind|data-rewind-btn/);
+  });
 });
