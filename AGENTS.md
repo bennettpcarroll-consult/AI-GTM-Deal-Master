@@ -108,6 +108,8 @@ Other CI steps: Typecheck, `pnpm curriculum:validate`, `STATIC_EXPORT=1 pnpm bui
 | `docs/qa/10x/framework.md` | 10x audit dimensions, personas, return format |
 | `docs/qa/10x/guardrails.json` | Decisions an outside proposal may not reverse (G01 to G17) |
 | `docs/qa/` | Ledgers of every past review: check before re-proposing a fix |
+| `docs/ux-teardown-r1.md` | The Round 1 UX/UI teardown prompt (drill flow: brief, turn, consequence, debrief) |
+| `docs/ux-teardown-r1-output.md` | Round 1 teardown output: scorecard, beat map, findings, attention system spec, tickets UX-01 to UX-14 |
 
 `docs/ux-polish-spec.md` and `ANTIGRAVITY_CAST_INTEGRATION.md` are historical handoffs that have already been applied. Do not execute them.
 

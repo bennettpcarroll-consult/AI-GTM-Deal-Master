@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype 3 · Drill brief (UX teardown R1)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Throwaway prototype styles (UX teardown round 1). Values mirror src/lib/tokens.ts; nothing here ships. */
+:root{
+  --paper:#ffffff;--warm:#fffdf9;--canvas:#faf8f4;--stage:#fcfbf8;--table:#f3efe6;--table-border:#e2ddd2;--deep:#f4f5f7;
+  --ink:#0e1116;--table-ink:#181715;--charcoal:#1e2229;--slate:#5e6672;--rule:rgb(14 17 22/.08);--rule-strong:rgb(14 17 22/.18);
+  --profit:#0b9f6e;--profit-soft:#ddf5ec;--profit-ink:#08734f;--leak:#f03e3e;--leak-soft:#ffe6e6;--leak-ink:#c92a2a;--caution:#b45309;--caution-soft:#fdf1e4;
+  /* Attention system (proposal, section E) */
+  --ease:cubic-bezier(.2,.8,.2,1);--micro:120ms;--state:240ms;--scene:440ms;
+  --l0-opacity:.45;--l0-sat:.35;
+  --l2-shadow:0 1px 2px rgb(14 17 22/.06),0 8px 24px rgb(14 17 22/.10);
+  --l3-shadow:0 2px 4px rgb(14 17 22/.08),0 16px 40px rgb(14 17 22/.16);
+  --ring:0 0 0 2px var(--ink);
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Geist",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--canvas)}
+.serif{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-style:italic;letter-spacing:-.01em}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--rule-strong);border-radius:999px;padding:3px 10px;background:var(--paper);white-space:nowrap}
+.keycap{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:6px;border:1px solid var(--rule-strong);font-size:12px;font-weight:500;background:var(--paper);color:var(--ink);transition:background var(--micro) var(--ease),color var(--micro) var(--ease),border-color var(--micro) var(--ease)}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--table-ink);color:#faf8f4;font:500 17px/1.2 inherit;padding:14px 22px;cursor:pointer;transition:transform var(--micro) var(--ease),background var(--micro) var(--ease)}
+.btn-primary:hover{background:#2a2825}.btn-primary:active{transform:scale(.985)}
+.btn-primary .keycap{background:rgb(255 255 255/.12);border-color:rgb(255 255 255/.2);color:#faf8f4}
+.btn-quiet{border:0;background:none;color:var(--slate);font:500 13px/1.2 inherit;cursor:pointer;padding:6px 4px;display:inline-flex;gap:6px;align-items:center}
+.btn-quiet:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.proto-bar{position:fixed;right:12px;top:8px;z-index:99;display:flex;gap:6px;font-size:12px}
+.proto-bar a{padding:6px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--rule-strong);color:var(--ink);text-decoration:none}
+.proto-bar a[aria-current]{background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
+.rm *,.rm *::before,.rm *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+
+body{background:var(--deep)}
+.shell{max-width:1312px;margin:0 auto;padding:16px 24px 32px}
+.top{display:flex;align-items:center;gap:20px;height:56px;border-bottom:1px solid var(--rule);margin-bottom:24px}.crumb{font-size:12px;letter-spacing:.08em;color:var(--slate)}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:24px;padding:24px}
+.t-title{font-size:32px;line-height:1.15;font-weight:500;letter-spacing:-.01em;margin:4px 0 8px}
+.lede{font-size:17px;color:var(--charcoal);margin:0}
+.person{display:flex;gap:12px;align-items:center}
+.person img{border-radius:12px;object-fit:cover;background:var(--deep)}
+.person b{display:block;font-weight:500}.person small{color:var(--slate);font-size:13px}
+.play{flex:1;text-align:left;border:1px solid var(--rule-strong);border-radius:16px;background:var(--paper);padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);display:flex;gap:12px;align-items:flex-start;transition:border-color var(--micro) var(--ease),box-shadow var(--state) var(--ease),transform var(--micro) var(--ease)}
+.play:active{transform:scale(.985)}
+/* BEFORE (r1_brief_entry_1440x900.png) */
+.before .grid{display:grid;grid-template-columns:1fr 288px;gap:32px}
+.before .faces{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.before .faces .card{padding:12px;border-radius:16px}
+.before .play.sel{background:var(--ink);color:rgb(255 255 255/.45)}
+.before .rail .card{padding:16px;margin-bottom:16px;font-size:14px}
+/* AFTER */
+.after .mission{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:28px 32px}
+.win{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:14px}
+.sig{display:inline-flex;gap:8px;align-items:center;border:1px dashed var(--rule-strong);border-radius:999px;padding:6px 12px;font-weight:500}
+.sig .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--slate)}
+.protect{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--rule-strong);border-radius:999px;padding:6px 12px}
+.protect b{font-weight:500;color:var(--profit-ink)}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+.who .lead{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.who .lead .person{border:1px solid var(--rule-strong);border-radius:16px;padding:12px;box-shadow:var(--l2-shadow)}
+.who .lead img{width:64px;height:64px}
+.tag{display:inline-block;margin-top:4px;font-size:12px;border-radius:999px;padding:1px 8px;background:var(--deep);color:var(--charcoal)}
+.also{display:flex;gap:16px;flex-wrap:wrap;opacity:var(--l0-opacity);filter:saturate(var(--l0-sat))}
+.also img{width:32px;height:32px}
+.after .plays{display:grid;gap:10px;margin-top:12px}
+.after .play[aria-pressed="true"]{border:2px solid var(--ink);padding:13px 15px;box-shadow:var(--l2-shadow)}
+.after .play[aria-pressed="true"] .keycap{background:var(--ink);color:#fff;border-color:var(--ink)}
+.after .play:hover{border-color:var(--ink)}
+.after .play .then{display:block;font-size:13px;color:var(--slate);margin-top:2px}
+.go{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:18px 24px}
+.go .rule{font-size:13px;color:var(--slate)}
+.btn-primary.l3{box-shadow:var(--l3-shadow);animation:l3-pulse 700ms var(--ease) 2}
+@keyframes l3-pulse{50%{box-shadow:var(--l3-shadow),0 0 0 6px rgb(14 17 22/.14)}}
+details{margin-top:16px}summary{cursor:pointer;font-size:13px;color:var(--slate);list-style:none}summary::before{content:"+ "}
+@media (max-width:760px){.after .mission{grid-template-columns:1fr;padding:20px}.cols{grid-template-columns:1fr}.who .lead{grid-template-columns:1fr}.t-title{font-size:28px}
+ .before .grid{grid-template-columns:1fr}.before .faces{grid-template-columns:1fr 1fr}.go{position:sticky;bottom:8px;padding:12px 16px}.go .rule{display:none}}
+</style></head><body>
+<div class="shell" id="root"></div>
+<nav class="proto-bar"><a href="?mode=before" id="mb">Before</a><a href="?mode=after" id="ma">After</a></nav>
+<script>
+const q=new URLSearchParams(location.search),mode=q.get('mode')||'after';document.body.classList.add(mode);
+document.getElementById(mode==='before'?'mb':'ma').setAttribute('aria-current','page');
+const A='../../../public/avatars/';
+const topBar='<header class="top"><span class="crumb">✕&nbsp;&nbsp;PILLAR 01 · DRILL 1 OF 3</span><span class="chip">Brief <span class="keycap">B</span></span></header>';
+const root=document.getElementById('root');
+if(mode==='before'){
+ const face=(i,n,r)=>`<div class="card person"><img src="${A}${i}.webp" width="48" height="48" alt=""><div><b>${n}</b><small>${r}</small></div></div>`;
+ root.innerHTML=topBar+`<div class="grid"><div>
+ <div class="faces">${face('cast-59','Gemma','Chief Credit Officer')}${face('cast-03','Jisoo','Head of AI Platform')}${face('cast-31','Farah','Head of Model Risk (MRM)')}${face('cast-72','Malcolm','Chief Procurement Officer')}</div>
+ <div class="card"><div class="label">Drill briefing</div><div class="t-title">Metrics and economic buyer</div><p class="lede">Ask what success looks like in numbers, then ask who owns the budget and who signs the PO.</p>
+ <hr style="border:0;border-top:1px solid var(--rule);margin:20px 0"><div class="label">Account intel</div><ul style="font-size:14px"><li>A Tier-1 bank wants a frontier model to draft commercial credit memos from borrower financials</li><li>Model risk must validate the exact model version, so every provider is judged on accuracy with figures, version stability and cost per memo</li></ul>
+ <div class="card" style="padding:16px"><div class="label" style="color:var(--profit-ink)">Customer win · Apr 2026</div><b style="font-weight:500">Gradient Labs customers report CSAT scores as high as 98%</b><div style="font-size:13px;color:var(--slate)">OpenAI ↗</div></div>
+ <div style="display:flex;justify-content:space-between;margin-top:20px"><span class="label">Pre-call play</span><span style="font-size:12px;color:var(--slate)">Aligns your pod</span></div>
+ <div style="display:flex;gap:8px;margin-top:8px"><button class="play sel">Qualify signing cap &amp; protect $840k ACV ✓</button><button class="play">Lead with production accuracy &amp; Model Risk proof</button></div></div>
+ <div class="card go" style="margin-top:20px"><span class="rule">Every move stands. Win every signal, score 75%.</span><button class="btn-primary">Enter the room → <span class="keycap">Enter</span></button></div></div>
+ <aside class="rail"><div class="card"><div class="label">Deal ledger</div><p>Sim · $840k ACV <span class="chip" style="color:var(--profit-ink);background:var(--profit-soft);border-color:transparent">100% floor</span></p><div class="label">Signals to win 0/2</div><p>Metrics<br>Economic buyer</p></div>
+ <div class="card"><div class="label">Your deal pod · 2 on bridge</div><p>Meera Kapoor · On call<br>Marcus Vance · Listening<br>Claire Donovan · On standby</p><div style="background:var(--warm);border-radius:12px;padding:10px">Pre-call · Meera<br>I've prepped the ROI &amp; payback math. Push early on who signs above the cap — Marcus is watching the floor with you.</div></div></aside></div>`;
+} else {
+ root.innerHTML=topBar+`
+ <section class="card mission" aria-label="Mission"><div><div class="label">Mission</div><div class="t-title">Metrics and economic buyer</div>
+  <div class="win"><span class="label" style="margin-right:4px">Win</span><span class="sig"><span class="dot"></span>Metrics</span><span class="sig"><span class="dot"></span>Economic buyer</span>
+  <span class="label" style="margin:0 4px 0 12px">Protect</span><span class="protect">Sim · $840k ACV <b>100% floor</b></span></div></div>
+  <div style="font-size:13px;color:var(--slate);text-align:right">Every move stands<br>75% to pass</div></section>
+ <div class="cols">
+  <section class="card who" aria-label="Who matters"><div class="label">Who matters</div>
+   <div class="lead"><div class="person"><img src="${A}cast-59.webp" alt=""><div><b>Gemma</b><small>Chief Credit Officer</small><br><span class="tag">Holds the metric</span></div></div>
+   <div class="person"><img src="${A}cast-03.webp" alt=""><div><b>Jisoo</b><small>Head of AI Platform</small><br><span class="tag">Owns the budget</span></div></div></div>
+   <div class="also"><span class="label" style="width:100%">Also at the table</span><div class="person"><img src="${A}cast-31.webp" alt=""><small>Farah · Model Risk (veto)</small></div><div class="person"><img src="${A}cast-72.webp" alt=""><small>Malcolm · Procurement</small></div></div>
+   <details><summary>Account</summary><ul style="font-size:14px;margin:8px 0 0"><li>A Tier-1 bank wants a frontier model to draft commercial credit memos.</li><li>Model risk validates the exact model version.</li></ul></details>
+  </section>
+  <section class="card" aria-label="Choose your play"><div style="display:flex;justify-content:space-between"><span class="label">Choose your play</span><span style="font-size:13px;color:var(--slate)">Press <span class="keycap">1</span> <span class="keycap">2</span></span></div>
+   <div class="plays">
+    <button class="play" aria-pressed="true" data-k="1"><span class="keycap">1</span><span>Qualify the signing cap, protect $840k<span class="then">Marcus opens on who signs above the cap</span></span></button>
+    <button class="play" aria-pressed="false" data-k="2"><span class="keycap">2</span><span>Lead with production accuracy and Model Risk proof<span class="then">Meera opens with the validation pack</span></span></button>
+   </div>
+   <div style="margin-top:16px;font-size:13px;color:var(--slate)">Pod on the bridge: Meera (SE) · Marcus (RVP)</div>
+  </section></div>
+ <section class="card go"><span class="rule">Customer win · Apr 2026 · Gradient Labs customers report CSAT scores as high as 98% · OpenAI ↗</span><button class="btn-primary l3" id="enter">Enter the room → <span class="keycap">Enter</span></button></section>`;
+ const plays=[...document.querySelectorAll('.play')];const pick=k=>plays.forEach(p=>p.setAttribute('aria-pressed',String(p.dataset.k===String(k))));
+ plays.forEach(p=>p.onclick=()=>pick(p.dataset.k));addEventListener('keydown',e=>{if(e.key==='1'||e.key==='2')pick(e.key)});
+ if(q.get('beat')==='settled')document.querySelectorAll('*').forEach(e=>e.style.animation='none');
+}
+</script></body></html>
