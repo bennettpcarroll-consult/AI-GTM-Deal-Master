@@ -319,3 +319,58 @@ Benchmarks for the top five problems (Pass 4):
 3. **Who writes the play consequence lines and coach lines (UX-09, L-01)?** About 40 short lines in total. Default: Claude drafts them in the JSON, Benney reviews in the PR.
 4. **Does the table shrink?** At 1440×900 a quarter of the screen sits empty under the tray. Default: keep the PR 240 table for Round 1; measure again after UX-01/02.
 5. **Sprint cut.** Default: UX-01, 02, 03 (+L-01), 04, 05, 06, 08, 09; then 07, 10, 12, 13, 14 next.
+
+## I. Reconciliation with the second analysis (Antigravity, 2026-12-12) and the merged plan
+
+The second report ran the same prompt on Mistral × Banking, Pillar 02 · Drill 2. Each of its findings was checked against `main` at `2063801`.
+
+### Adopted (verified, and missed here)
+
+| Its ID | Finding | Evidence here | Becomes |
+| --- | --- | --- | --- |
+| C7 | The ribbon counts **opened** signals as won, then the debrief fails the drill | `deal-telemetry-ribbon.tsx:48` and `:105` treat `opened` like `verified`; the grader passes only on 4 bars | W1-03 |
+| G6 (brief) | Brief CTA below the fold at 1280×800 | `metrics_p1d1_1280x800.json`: brief `scrollHeight` 869 > 800 | W3-01 |
+| T7 | Catch the line adds a turn inside a "5 of 5" bar | `p2d2` played 6 picks inside 5 segments | W1-05 |
+| T7 | Unseated guests use a portrait outside the cast | `assignmentForRole` falls back to `avatarIndex` (`cast-01..12`), outside `PORTRAIT_MANIFEST` (`cast-13+`). The 403 it reports did not reproduce locally (file is tracked); the parity break is real | W1-06 |
+| B6 | The delegated asset doesn't reach Meera's note | `r1_p2d2_brief_after_breakout_1440x900`: chip "Pod carrying: Self-Hosted Model Risk Brief" beside Meera's "I've prepped the ROI & payback math" (the other asset) | W1-07 |
+| C8 | Debrief committee and temperature rows unlabelled | `r1_p1d1_debrief_1440x900` | W3-05 |
+
+### Agreed (both reports found it)
+
+G1, G2, G3, G5/C1, T1/C4, T2, T3, B1, B2, B3, C2, C3, C5, C6, T5. Its C6 trace (`slice(-2)`) matches section D.
+
+### Rejected or corrected, with reasons
+
+| Its proposal | Why not | Instead |
+| --- | --- | --- |
+| A new `useBeat()` 7-beat state machine | `src/lib/reveal.ts` already plans these beats and is gated by `reveal.test.ts`; the room skips it (`room-session.tsx:386, 426`). A second machine is a parallel system (AGENTS "never do this") and misses the root cause | Play the existing plan; map levels per `REVEAL_BEATS` (W1-01) |
+| L2 ring in `#12806B`, selected play in `scale` soft, thoughts on `#F4FBF8` teal | `#12806B` is the Scale pillar's ink: identity only, and the room is neutral (G15). `#F4FBF8` and `#FEF3C7` are not tokens | L2 = elevation only, L3 = ink ring; thought layer on `warmPaper`; caution uses the existing `COLOR.caution` |
+| Hover legend on the HUD | Legends were rejected in PR 184 | Count verified only and let the ring state carry meaning; screen-reader text says it |
+| Stance glyphs per seat; emerald "Carried in" badge | StanceBadge and extra badges were rejected (PRs 184, 212) | Posture already exists per person (`postureFor`): show it as the seat's live state (opportunity below); carried-in as a role-line word |
+| Shrink the table 304 → 256px | Changes the PR 240 layout before the beats play | Re-measure after Wave 2 |
+| Keep "Rewind to missed beat" above the fold | It replays a missed question, against the never-repeat rule | Benney's call (H2); not built |
+| `3a / 3b of 5` label | Adds a code-like label | The bar counts the turns it plays (W1-05) |
+
+### Opportunities neither report caught
+
+1. **The room already knows who is leaning in.** `postureFor` and `RoomState.cold` track every person's stance each turn, but silent seats only show a grey or red dot. Show posture as the seat's live state, change it on the `state` beat, and T4 ("who's leaning in") is solved with no new data or glyph.
+2. **The climax should move the forecast.** The forecast (Pipeline → Best case → Commit) is the product's approved performance meter, and it only appears on the debrief. The drill-complete block on the last beat shows the stage before and after, so the deal visibly moves at the moment it moves.
+3. **Sound per beat.** `sound.ts` already has the tick, the low note and the deal bell. With the beats playing, each cue lands on its own beat (`reveal.soundAt`) instead of all at once.
+
+### Merged plan (Benney approved building on 2026-12-12)
+
+**Wave 1: system and truth (one PR)**
+- W1-01 Play the reveal beats (UX-01) and add `ATTENTION` / `BEAT_ATTENTION` tokens with the attention gate (UX-14, gate only).
+- W1-02 Ink means act (UX-06).
+- W1-03 Ribbon counts verified only; opened shows as an open ring (its C7).
+- W1-04 Coach reactions never contradict the move: no generic "Too passive" (L-01, UX-07 core).
+- W1-05 The progress bar counts the turns actually played (its T7).
+- W1-06 Unseated guests draw from the cast manifest (its T7).
+- W1-07 Meera's pre-call note follows the delegated asset (its B6).
+- W1-08 Real unread count (L-02) and debrief trust line from postures (L-03).
+
+**Wave 2: the turn (one PR)**: UX-02 Your-move spotlight, UX-04 delta at the eye, UX-05 hears layer, UX-03 one feedback stack, UX-08 climax with the forecast move, posture as live seat state.
+
+**Wave 3: brief, phone, debrief (one PR)**: UX-09 brief beats (above the fold at 1280×800), UX-10 phone fold, UX-11 carried-in, UX-12 role names, UX-13 keyboard order, debrief rows (its C8).
+
+Not built without Benney: removing "Rewind to missed beat" (H2), table size, the CTA rule docs (H1).
