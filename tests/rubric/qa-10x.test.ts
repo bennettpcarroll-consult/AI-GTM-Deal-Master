@@ -132,6 +132,12 @@ describe('three-model flywheel', () => {
     for (const part of ['Kill a darling', 'Steelman', 'blind spot', '"id": "R7-B-001"', '"kind": "bet"']) expect(task, part).toContain(part);
   });
 
+  it('Round 8 splits the lanes and keeps every dimension, persona and the bet lane', () => {
+    const task = fs.readFileSync(path.join(ROOT, 'docs', 'flywheel', 'round-8.md'), 'utf8');
+    for (const id of [...Object.keys(DIMENSIONS), ...Object.keys(PERSONAS)]) expect(task, id).toContain(`| ${id} |`);
+    for (const part of ['One question, one answer', 'Reviewer A: Grok (the felt experience', 'Reviewer B: Antigravity (structure', 'Kill a darling', 'Steelman', 'blind spot', 'Subtract first', '`R8-A-001`', '"kind": "bet"']) expect(task, part).toContain(part);
+  });
+
   it('the bet example parses and passes intake clean, code pointer included', () => {
     const report = reportSchema.parse(BET_EXAMPLE);
     const { rows, invalid } = checkReport(report, { routes, pack, guardrails });
