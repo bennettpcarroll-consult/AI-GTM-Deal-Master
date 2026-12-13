@@ -15,6 +15,7 @@ import { loadFieldSignals, newestFirst, signalMonth } from '@/lib/field-signals'
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS } from '@/lib/curriculum/schema';
 import { setSeat } from '@/lib/store';
+import { nextHref } from '@/lib/path';
 import { useAppState } from '@/lib/use-app-state';
 
 /**
@@ -206,7 +207,7 @@ export default function RivalsPage() {
                       Counter-FUD drill →
                     </Link>
                     {trajectory && (
-                      <Link href="/path" className="t-chip font-medium text-scale-ink hover:underline">
+                      <Link href={nextHref(curriculum, state)} className="t-chip font-medium text-scale-ink hover:underline">
                         Practice in deal →
                       </Link>
                     )}

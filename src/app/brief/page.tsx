@@ -138,6 +138,11 @@ export default function BriefAccountPage() {
 
         <CallNotes trajectory={trajectory} faces={faces} />
 
+        {/* The market briefing is reference now, one tap from the Brief, never a step (Round 9, T5). */}
+        <Link href="/briefing" data-market-link="" className="btn-quiet btn-small sm:w-auto sm:self-start">
+          {curriculum.room.deal_card.market}
+        </Link>
+
         <Link href={meeting ? `/room/${meeting}/drill-1` : nextHref(curriculum, state)} className="btn-primary sm:w-auto sm:self-start sm:px-8">
           {meeting ? (meeting === 1 ? 'Start the first meeting' : `Start pillar 0${meeting}`) : 'Continue the deal'}
         </Link>

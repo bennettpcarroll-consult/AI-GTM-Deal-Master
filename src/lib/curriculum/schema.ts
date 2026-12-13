@@ -624,6 +624,18 @@ export const roomSchema = z.object({
     still_missing: nonEmpty,
     signals: z.record(signalIdSchema, nonEmpty).refine((map) => SIGNAL_IDS.every((id) => Boolean(map[id])), 'every signal needs an anchor phrase')
   }),
+  /** The deal page's one card (Round 9, T1/T3): our position, the next meeting by its anchor, who can stop it, the rival, one action. */
+  deal_card: z.object({
+    position: nonEmpty,
+    meeting: nonEmpty,
+    prep: nonEmpty,
+    retry: nonEmpty,
+    last: nonEmpty,
+    veto: nonEmpty,
+    rival: nonEmpty,
+    full_brief: nonEmpty,
+    market: nonEmpty
+  }),
   /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */
   forecast: z.object({
     stages: z.tuple([nonEmpty, nonEmpty, nonEmpty, nonEmpty]),
