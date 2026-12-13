@@ -574,12 +574,15 @@ describe('Round 9 wave 3: the huddle speaks the brief', () => {
     }
   });
 
-  it('T4: the RVP gives the position and the veto, the SE the rival and our pivot, from dealBrief', () => {
+  it('T4 (superseded by Round 10, A-023 and B-007): the Deal page carries the position, the veto and the pivot, so the huddle says only what is new', () => {
     const room = read('src/components/room-session.tsx');
-    expect(room).toContain('const deal = dealBrief(curriculum, trajectory);');
-    expect(room).toContain('fill(huddleCopy.veto,');
-    expect(room).toContain('fill(huddleCopy.rival,');
-    expect(room).toContain('seLead={seLead}');
-    expect(read('src/components/reveal/huddle.tsx')).toContain('[...(seLead ? [seLead] : []), ask]');
+    expect(room).not.toContain('huddleCopy.veto');
+    expect(room).not.toContain('huddleCopy.rival');
+    expect(room).not.toContain('deal.company?.narrative');
+    const huddle = read('src/components/reveal/huddle.tsx');
+    expect(huddle).toContain('lines={[ask]}');
+    expect(huddle).not.toContain('seLead');
+    // The deal card still carries all three (Round 9 wave 2 marks).
+    for (const mark of ['data-position-line', 'data-veto-reason', 'data-rival-pivot']) expect(read('src/components/deal-card.tsx'), mark).toContain(mark);
   });
 });

@@ -614,9 +614,6 @@ export const roomSchema = z.object({
     anchor_two: nonEmpty,
     anchor_boss: nonEmpty,
     open: nonEmpty,
-    /** The huddle speaks the brief (Round 9, T4): the RVP names who can stop it and why, the SE names the rival and our pivot. */
-    veto: nonEmpty,
-    rival: nonEmpty,
     ask_play: nonEmpty,
     ask_asset: nonEmpty,
     bring: nonEmpty,
