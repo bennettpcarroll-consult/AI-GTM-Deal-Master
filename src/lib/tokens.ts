@@ -284,13 +284,28 @@ export const MOTION = {
     scene: 440
   },
   beat: {
-    /** The buyer is thinking, before the reply. */
-    thinking: 500,
-    /** Reading dwell: base + per word, never above the cap. A heuristic, not a measured reading speed. */
-    readBase: 400,
-    readPerWord: 30,
-    readCap: 1200,
-    /** The read stays put so it can be taken in. */
+    /**
+     * A conversation, not a quiz (Benney, 2026-12-13, Round 11 P0: "it flashes on the screen for about 1 second").
+     * Each line holds for its reading time; nothing squeezes a turn into a fixed budget.
+     * The person you addressed listens this long before the reply.
+     */
+    thinking: 650,
+    /** Reading dwell for a buyer's line: base + per word (about 270 words a minute), never above the per-line cap. */
+    readBase: 600,
+    readPerWord: 220,
+    readCap: 6000,
+    /** Your own line is said, not read: it sits on the table this long before the room answers. */
+    speakBase: 300,
+    speakPerWord: 120,
+    speakMin: 900,
+    speakMax: 2400,
+    /** Between two speakers in one reply, so each line lands on its own. */
+    handoff: 450,
+    /** A strong move: the posture shift, the listeners and the signal tick hold this long, then the room moves on. */
+    settle: 900,
+    /** A miss: the cool reply stays in the room this long before the lesson. */
+    missHold: 1200,
+    /** A short hold for focus to settle after the code scrolls. */
     reflect: 700,
     /** The header ticks settle before the next beat. */
     hold: 200,
@@ -300,8 +315,8 @@ export const MOTION = {
     guard: 150,
     /** After a skip, options ignore the tap that skipped. */
     skipGuard: 250,
-    /** Natural pace, tap to live options. The planner scales dwells to stay under this. */
-    cap: 3500,
+    /** A safety ceiling on one turn, tap to live options. Reading time sets the pace; this only stops a runaway plan. */
+    cap: 20000,
     /**
      * The silence tell (Benney, 2026-12-13, R2): after this long with no pointer or key on the moves, the speaker shows
      * one quiet line. Once per beat, never shown as a clock, no score, off under reduced motion.

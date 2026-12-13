@@ -97,8 +97,10 @@ async function main() {
           break;
         }
         const next = page.getByRole('button', { name: /^Continue/ });
+        const skip = page.locator('[data-skip]');
         const choice = page.locator('button.choice:not([disabled])').first();
         if (await next.count()) await next.first().click();
+        else if (await skip.count()) await skip.first().click();
         else if (await choice.count()) await choice.click();
         else break;
         await page.waitForTimeout(2500);

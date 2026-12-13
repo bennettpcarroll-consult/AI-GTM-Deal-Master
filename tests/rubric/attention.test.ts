@@ -69,9 +69,9 @@ describe('attention system', () => {
   it('wave 2: one feedback stack, the delta at the eye, the hears layer, posture on the state beat, a climax', () => {
     const room = read('src/components/room-session.tsx');
     const stage = read('src/components/reveal/wide-table-stage.tsx');
-    expect(room).toMatch(/const floorDelta = reaction\s*\?\s*deriveLiveFloorPct\(/);
     expect(room).toContain('data-feedback-stack');
-    expect(room).toContain('data-delta');
+    // The floor chip left the dock on Benney's Round 11 brief (2026-12-13): one lesson in the dock, the floor in the header.
+    expect(room).not.toContain('data-delta');
     expect(room).toContain('state={shownRoom}');
     expect(room).toContain('forecastWithMeeting(');
     expect(room).not.toMatch(/hears: “\$\{/);
@@ -108,7 +108,8 @@ describe('attention system', () => {
     expect(room).not.toMatch(/shown\('reply'\) \? \(reaction\.replyTurns\.at\(-1\) \?\? promptTurn\) : promptTurn/);
     // Continue waits for the state beat; a quiet skip stands in (AG-UX-17).
     const card = room.slice(room.indexOf('function ReactionCard('), room.indexOf('function TrayLabel('));
-    expect(card).toMatch(/!settled \? \(/);
+    // Round 11: a miss also waits for its lesson before Continue.
+    expect(card).toMatch(/!settled \|\| \(!good && !done && !lessonReady\) \? \(/);
     expect(card).toContain('data-skip');
     // Mechanics that map one fixed control to the elite move are gone, and nothing previews a move's grade on hover.
     const tactile = read('src/components/reveal/tactile-beats.tsx');
@@ -142,7 +143,7 @@ describe('attention system', () => {
     expect(stage).toContain('loadCurriculum().room.posture[posture]');
     expect(room).not.toMatch(/'Leaning in' : 'Warm'/);
     // Your line on the table on commit and thinking, the addressed buyer thinking.
-    expect(room).toContain('reaction?.learnerTurn ?? heldTurn');
+    expect(room).toContain('(reaction.learnerTurn ?? heldTurn)');
     expect(read('src/components/reveal/thinking-bubble.tsx')).toContain('data-your-line');
     expect(stage).toContain('data-thinking');
     // Listeners: display only, from room.json words.

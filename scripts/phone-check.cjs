@@ -15,12 +15,25 @@ const LAYERS = ['Agentic Harness', 'Compute & Cloud Infra', 'Data & Context', 'F
 
 /** The room holds the next options until the reveal finishes. Wait for that, or for a miss sheet. */
 async function settle(page) {
-  await page.waitForFunction(() => {
-    const value = document.querySelector('[data-reveal]')?.getAttribute('data-reveal');
-    const sheet = [...document.querySelectorAll('[data-dock] button')].some((button) => /^Continue/.test(button.textContent.trim()));
-    if (value === 'ready') return true;
-    return value === 'sheet' && sheet;
-  }, null, { timeout: 8000 });
+  // A turn now plays at reading pace (Round 11), so the check skips ahead: Skip lands on the same settled layout.
+  const deadline = Date.now() + 30000;
+  while (Date.now() < deadline) {
+    const state = await page.evaluate(() => {
+      const value = document.querySelector('[data-reveal]')?.getAttribute('data-reveal');
+      // The Continue button carries an Enter keycap, so its text starts with Continue rather than equalling it.
+      const sheet = [...document.querySelectorAll('[data-dock] button')].some((button) => /^Continue/.test(button.textContent.trim()));
+      if (value === 'ready' || (value === 'sheet' && sheet)) return 'settled';
+      // Hold the line waits on the learner's own choice: hold.
+      if (document.querySelector('[data-reaction-card] [data-choice-card]')) return 'hold';
+      return document.querySelector('[data-skip]') ? 'skip' : 'wait';
+    });
+    if (state === 'settled') return;
+    if (state === 'skip') await page.locator('[data-skip]').first().click({ timeout: 1000 }).catch(() => {});
+    if (state === 'hold') await page.locator('[data-reaction-card] [data-choice-card]').first().click({ timeout: 1000 }).catch(() => {});
+    await page.waitForTimeout(250);
+  }
+  const dock = await page.evaluate(() => [document.querySelector('[data-reveal]')?.getAttribute('data-reveal'), (document.querySelector('[data-dock]')?.textContent ?? '').slice(0, 160)].join(' | '));
+  throw new Error(`The room did not settle within 30s: ${dock}`);
 }
 
 (async () => {

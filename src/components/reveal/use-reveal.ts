@@ -5,6 +5,7 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import type { Outcome, RoomState } from '@/lib/deal-room';
 import {
   beatForElapsed,
+  countWords,
   lineOnStage,
   noteReveal,
   planReveal,
@@ -209,7 +210,7 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
   }, []);
 
   const start = useCallback(
-    (args: { prev: RoomState; next: RoomState; outcome: Outcome; goal: string | null; moves: number }) => {
+    (args: { prev: RoomState; next: RoomState; outcome: Outcome; goal: string | null; moves: number; hold?: boolean }) => {
       const plan = planReveal({ ...args, coached, reduced, brisk: pace.current.brisk });
       begin(plan, args.prev, args.outcome, args.goal, null, args.moves);
     },
@@ -218,7 +219,8 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
 
   const startCatch = useCallback(
     (args: { prev: RoomState; goal: string | null; note: CatchNote; moves: number }) => {
-      const plan = planReveal({ prev: args.prev, next: args.prev, outcome: null, goal: args.goal, coached, reduced, brisk: pace.current.brisk, catch: true });
+      const catchWords = countWords(`${args.note.good ? 'Caught it.' : `Missed the risk. It was ${args.note.risk}`} ${args.note.why ?? ''}`);
+      const plan = planReveal({ prev: args.prev, next: args.prev, outcome: null, goal: args.goal, coached, reduced, brisk: pace.current.brisk, catch: true, catchWords });
       begin(plan, args.prev, null, args.goal, args.note, args.moves);
     },
     [begin, coached, reduced]
