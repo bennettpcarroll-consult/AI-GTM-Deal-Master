@@ -142,7 +142,7 @@ export default function PathPage() {
               <span className="shrink-0 t-chip font-medium tabular-nums text-slate">
                 P{rubric.pillar}
               </span>
-              <span className={`min-w-0 flex-1 truncate t-small ${isCurrent ? 'font-medium text-ink' : 'font-normal'}`}>
+              <span data-allow-truncate="" className={`min-w-0 flex-1 truncate t-small ${isCurrent ? 'font-medium text-ink' : 'font-normal'}`}>
                 {stage}
               </span>
               {complete ? (
@@ -274,7 +274,7 @@ export default function PathPage() {
                       </span>
                       <span className="flex min-w-0 flex-1 flex-col leading-tight">
                         <span className="t-label text-slate">Pillar {rubric.pillar} · {rubric.role_title}</span>
-                        <span className="truncate t-body font-medium text-ink">{stage}</span>
+                        <span data-allow-truncate="" className="truncate t-body font-medium text-ink">{stage}</span>
                       </span>
                       <span className="shrink-0 t-chip tabular-nums text-slate">
                         {passedSteps}/{nodes.length}
