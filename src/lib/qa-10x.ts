@@ -37,14 +37,26 @@ const dimension = z.enum(Object.keys(DIMENSIONS) as [keyof typeof DIMENSIONS, ..
 const persona = z.enum(Object.keys(PERSONAS) as [keyof typeof PERSONAS, ...(keyof typeof PERSONAS)[]]);
 const words = (max: number) => z.string().min(1).refine((s) => s.trim().split(/\s+/).length <= max, `at most ${max} words`);
 
-export const evidenceSchema = z.object({
-  /** screenshot: a screen pack file name or the reviewer's own capture of the live site. metric: a measured number. quote: exact on-screen text. */
-  type: z.enum(['screenshot', 'metric', 'quote']),
+/**
+ * Round 7 (Grok): a reviewer wrote a quote as `{ type: "quote", text }` and a live URL as `{ type: "url", ref }`. Both are
+ * evidence the framework allows, so intake reads them rather than voiding the row: `text` becomes `ref`, a URL stays a URL,
+ * and a metric written flat (`name`, `value`, `unit`, `tool` beside `type`) is read as the metric object.
+ */
+const evidenceShape = (raw: unknown) => {
+  if (!raw || typeof raw !== 'object') return raw;
+  const e = raw as Record<string, unknown>;
+  const flatMetric = e.type === 'metric' && !e.metric && e.value !== undefined ? { name: e.name, value: e.value, unit: e.unit, tool: e.tool } : undefined;
+  return { ...e, ref: e.ref ?? e.text ?? e.quote ?? e.url ?? e.tool, quote: e.quote ?? (e.type === 'quote' ? e.text : undefined), metric: e.metric ?? flatMetric };
+};
+
+export const evidenceSchema = z.preprocess(evidenceShape, z.object({
+  /** screenshot: a screen pack file name or the reviewer's own capture of the live site. url: a page on the live or QA site. metric: a measured number. quote: exact on-screen text. */
+  type: z.enum(['screenshot', 'url', 'metric', 'quote']),
   /** A pack file name (1440-path.png), the reviewer's capture file name, or a URL on the live or QA site or a measuring tool. */
   ref: z.string().min(1),
   metric: z.object({ name: z.string(), value: z.number(), unit: z.string(), tool: z.string() }).optional(),
   quote: z.string().optional()
-});
+}));
 
 export const findingSchema = z.object({
   id: z.string().regex(/^R\d+-[ABC]-\d{3}$/, 'id like R7-A-001'),
