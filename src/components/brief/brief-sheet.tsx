@@ -194,7 +194,7 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
         <FileText className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         <span className="hidden sm:inline">Brief</span>
         {unread && (
-          <span className="h-2 w-2 rounded-full bg-leak" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-full bg-ink" aria-hidden="true" />
         )}
       </button>
       {drawerContent && (typeof document !== 'undefined' ? createPortal(drawerContent, document.body) : drawerContent)}

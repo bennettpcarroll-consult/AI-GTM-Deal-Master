@@ -1017,20 +1017,15 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           </div>
         }
       >
-        {/* Row 2: 36px/32px Deal Telemetry Strip (clickable Deal Ledger (L), derived Signals, #call-backchannel (C)) */}
+        {/* Row 2: one line, the anchor and its signals (L opens the Deal drawer), then #call-backchannel (C) (Round 8, T5) */}
         <DealTelemetryRibbon
-          dealValueLabel={dealValueLabel}
-          acvProtectedPct={liveFloorPct}
+          anchor={anchor}
           signals={roomSignals}
-          bindings={shownBindings}
           signalStatuses={signalStatuses}
           signalShort={signalShort}
-          debts={debts}
-          difficulty={difficulty}
           unreadCount={unreadCount}
           attn={attn.hud}
           badgePulseKey={badgePulseKey}
-          trapShake={trapTriggered}
           onOpenLedger={() => handleAsideModeChange('drawer')}
           onOpenBackchannel={() => handleAsideModeChange('drawer')}
         />
