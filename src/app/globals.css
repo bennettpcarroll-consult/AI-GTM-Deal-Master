@@ -70,6 +70,12 @@
   }
   .segmented-item[aria-selected='true'],
   .segmented-item[aria-current='page'] { @apply bg-paper text-ink shadow-sm; }
+  /* Deal intel chips (2026-12-14): reference drawers under the deal card. Paper, hairline, ink when open; the chevron turns. */
+  .intel-chip {
+    @apply inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 t-small font-medium text-ink shadow-sm transition duration-quick ease-settle hover:border-ink active:scale-press;
+  }
+  .intel-chip[aria-selected='true'] { @apply border-ink; }
+  .intel-chip[aria-selected='true'] svg:last-child { @apply rotate-180; }
   .nav-capsule {
     width: 22.5rem;
     @apply relative grid h-10 grid-cols-3 items-center rounded-full border border-hairline bg-deep p-1;

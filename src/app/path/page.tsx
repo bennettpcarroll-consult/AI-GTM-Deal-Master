@@ -85,16 +85,17 @@ export default function PathPage() {
   const fresh = !allNodes.some(({ nodes }) => nodes.some((node) => node.state === 'done'));
 
   // Today's pull: the moves you missed come back here when they are due, so the path is the one place to start a day (Round 7, T5).
+  // Maintenance, not the mission (Benney, 2026-12-14): a quiet link under the deal card, so the card has one action.
   const due = dueSharpen(state, trajectory.id, dayKey()).length;
   const dueRow = due > 0 && (
     <Link
       href="/reps"
       data-path-due
-      className="flex items-center gap-3 rounded-panel border border-hairline bg-paper px-4 py-3 transition duration-quick ease-settle hover:border-ink"
+      className="inline-flex min-h-tap items-center gap-2 self-start px-1 t-small font-medium text-charcoal transition duration-quick ease-settle hover:text-ink"
     >
-      <Repeat className="h-4 w-4 shrink-0 text-ink" strokeWidth={1.75} aria-hidden="true" />
-      <span className="min-w-0 flex-1 t-small font-medium text-ink">
-        Today&apos;s reps · {due} missed {due === 1 ? 'move' : 'moves'} due
+      <Repeat className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+      <span>
+        Today&apos;s reps · <span className="tabular-nums">{due}</span> missed {due === 1 ? 'move' : 'moves'} due
       </span>
       <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
     </Link>
@@ -118,15 +119,15 @@ export default function PathPage() {
           <div className="flex min-w-0 flex-col gap-4">
             <SeatStrip trajectory={trajectory} update={update} />
             {/* One thread (Round 9, T1): the deal card is read first on every width, then the pillars below it. */}
-            {upNext && <DealCard curriculum={curriculum} trajectory={trajectory} tier={upNext.tier} node={upNext.node} extra={dueRow} />}
+            {upNext && <DealCard curriculum={curriculum} trajectory={trajectory} tier={upNext.tier} node={upNext.node} />}
             {/* Intel one toggle away (Round 10, T4): competitive, market and regulation open in place under mission control. */}
             <DealIntel curriculum={curriculum} trajectory={trajectory} />
+            {dueRow}
             {allNodes.map(({ tier, pillar, nodes }) => {
               const rubric = curriculum.rubrics[tier];
               const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
               const passedSteps = nodes.filter((node) => node.state === 'done').length;
               const complete = passedSteps === nodes.length;
-              const stage = pillar?.stage ?? rubric.transition_banner.title;
 
               const trail = (
                 <ol className="relative mt-6 flex flex-col gap-4 pl-2">
@@ -199,11 +200,12 @@ export default function PathPage() {
                           </span>
                         )}
                       </span>
-                      <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                        <span className="t-small font-medium text-slate">Pillar {rubric.pillar} · {rubric.role_title}</span>
-                        <span data-allow-truncate="" className="truncate t-body font-medium text-ink">{stage}</span>
+                      {/* One pillar header in both states (Benney, 2026-12-14): Pillar NN over the pillar's name, the count on the right. */}
+                      <span data-pillar-head="" className="flex min-w-0 flex-1 flex-col gap-1">
+                        <span className="t-small font-medium text-slate">Pillar {rubric.pillar}</span>
+                        <span data-allow-truncate="" className="truncate t-heading font-medium text-ink">{rubric.role_title}</span>
                       </span>
-                      <span className="shrink-0 text-small font-medium tabular-nums text-slate">
+                      <span data-pillar-count="" className="shrink-0 t-small font-medium tabular-nums text-slate">
                         {passedSteps}/{nodes.length}
                       </span>
                       <ChevronDown className="h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
@@ -222,18 +224,16 @@ export default function PathPage() {
                 >
                   <header className="border-b border-hairline pb-5">
                     <div className="flex items-start justify-between gap-4">
-                      <div className="flex min-w-0 flex-1 flex-col gap-1">
-                        <p className="t-small font-medium text-slate">
-                          Pillar {rubric.pillar} ·{' '}
-                          <span className="tabular-nums text-ink">
-                            {held && beat?.tier === tier ? beat.before : passedSteps}/{nodes.length}
-                          </span>
-                        </p>
+                      <div data-pillar-head="" className="flex min-w-0 flex-1 flex-col gap-1">
+                        <p className="t-small font-medium text-slate">Pillar {rubric.pillar}</p>
                         {/* One headline per pillar (Round 9, C-011): the role title; the deal card above carries the position. */}
                         <h2 id={`pillar-${tier}`} className="t-heading font-medium text-ink">
                           {rubric.role_title}
                         </h2>
                       </div>
+                      <span data-pillar-count="" className="shrink-0 self-center t-small font-medium tabular-nums text-slate">
+                        {held && beat?.tier === tier ? beat.before : passedSteps}/{nodes.length}
+                      </span>
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-tile border border-hairline bg-deep/40 text-slate" aria-hidden="true">
                         <PillarIcon name={rubric.icon} className="h-4 w-4" />
                       </span>
