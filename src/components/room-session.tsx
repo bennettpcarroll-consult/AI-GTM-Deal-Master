@@ -402,7 +402,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   const continueReaction = () => {
     if (!reaction) return;
-    if (!reactionSettled) {
+    // A miss stops on its lesson: Enter before the lesson lands only brings the lesson in.
+    if (!reactionSettled || (reveal.plan?.pauseAt === 'sheet' && !reveal.sheet && !done)) {
       reveal.skip();
       return;
     }
@@ -413,6 +414,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     handleAsideModeChange('pill');
     if (reveal.sheet) reveal.continueSheet();
   };
+  // A strong move needs no button (Round 11, T3): once the posture and the listeners have landed, the room moves on and
+  // the next speaker takes the table. A miss, Hold the line and the last beat still wait for the learner.
+  useEffect(() => {
+    if (!reaction || done || reaction.outcome.kind !== 'elite' || reaction.pushback) return;
+    if (reveal.beat === 'next' || reveal.beat === 'ready') continueReaction();
+    // continueReaction reads this render's state; the beat is the trigger.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reveal.beat, reaction, done]);
 
   const commit = (index: number, source?: HTMLElement) => {
     if (!beat || reaction) return;
@@ -420,8 +429,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     if (source) finger.current = source.getBoundingClientRect();
     if (catching && beat.catchLine) {
       setCaught({ beatId: beat.id, pick: index, seen: true });
+      // The verdict holds for its reading time before the moves rise (Round 11): skipping here flashed it for one frame.
       reveal.startCatch({ prev: room, goal: goalFor(beat), note: { good: index === beat.catchLine.risk, risk: beat.catchLine.sentences[beat.catchLine.risk] ?? '', why: beat.catchLine.why }, moves: beat.moves.length });
-      reveal.skip();
       return;
     }
     if (proofStatus === 'off_target') {
@@ -461,7 +470,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     });
     // The reveal plays its beats (commit, thinking, reply, read, state): skipping it here landed every consequence in one
     // frame (UX teardown R1, G7). Enter or a tap on Continue still skips to the end.
-    reveal.start({ prev: room, next: state, outcome, goal: goalFor(nextBeat), moves: nextBeat?.moves.length ?? beat.moves.length });
+    reveal.start({ prev: room, next: state, outcome, goal: goalFor(nextBeat), moves: nextBeat?.moves.length ?? beat.moves.length, hold: Boolean(maybePushback) });
   };
 
   const finish = () => {
@@ -607,6 +616,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           if (!reactionSettled) reveal.skip();
           else if (done) finish();
           else continueReaction();
+        }
+        return;
+      }
+      // The next speaker's line is still on the table: Enter brings the options in, a number cannot pick one unseen.
+      if (!reveal.showOptions) {
+        if (isAdvanceKey) {
+          event.preventDefault();
+          reveal.skip();
         }
         return;
       }
@@ -830,7 +847,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     : promptTurn?.speaker === 'buyer'
       ? promptTurn.speakerRole
       : undefined;
-  const youLit = !reaction && !catching && !done;
+  const youLit = !reaction && !catching && !done && reveal.showOptions;
   const roomSignals = isBoss ? [...SIGNAL_IDS] : view.sim.targetSignals;
   const prevBuyerRole = [...priorTurns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole ?? null;
   const promptSpeaker = promptTurn?.speaker === 'buyer' ? splitSpeaker(promptTurn.speakerRole) : null;
@@ -841,7 +858,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         : promptSpeaker.name
       : null;
   const goal = beat ? coachingGoal(beat, signalLabel, skillLabel, hints) : null;
-  const revealState = reaction ? (done ? 'ready' : 'sheet') : 'ready';
+  // `next`: the next speaker holds the table and the options have not risen yet (Round 11, T4).
+  const revealState = reaction ? (done ? 'ready' : 'sheet') : reveal.showOptions ? 'ready' : 'next';
   // Attention system (UX teardown R1, section E): one beat lights one thing. A reaction plays the reveal's beats in
   // order; until `state` the old floor, signals and coach stay put, so every change lands on its own beat.
   const reactionSettled = shown('state');
@@ -860,11 +878,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     concessionPct + proofPenaltyPct
   );
   const signalStatuses = deriveSignalLedgerStatuses(roomSignals, shownBindings, shownPicks, debts);
-  // The consequence lands at the eye first (UX-04): the verdict row carries the floor change the HUD then shows.
-  const floorDelta = reaction
-    ? deriveLiveFloorPct(debts, view.picks, difficulty, concessionPct + proofPenaltyPct) -
-      deriveLiveFloorPct(debts, reaction.prevRoom.picks, difficulty, concessionPct + proofPenaltyPct)
-    : 0;
+  // The floor change lives in the header's floor, not as a chip in the dock (Round 11, T5): the dock holds one lesson.
   // Posture is each seat's live state (opportunity 1): it changes on the `state` beat, with the rest of the consequence.
   const shownRoom = reaction && !reactionSettled ? reaction.prevRoom : view;
   const allMessages = deriveBackchannelThread({
@@ -900,8 +914,19 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     .filter((item) => item.quote !== (reaction ? reaction.replyTurns.at(-1)?.content : promptTurn?.content))
     .slice(0, 3);
   // You speak first (R2, T10 / AG-UX-15): on commit and thinking your line is on the table, then the reply replaces it.
-  const tableTurn = reaction && shown('reply') ? (reaction.replyTurns.at(-1) ?? heldTurn) : (reaction?.learnerTurn ?? heldTurn);
-  const replier = reaction?.replyTurns.at(-1)?.speakerRole;
+  // Each reply line takes the table in turn (Round 11, T5): a walk-out plays the trap reply before the exit line.
+  // After a strong move the next speaker enters on their own line before the options rise (Round 11, T4).
+  const spotlit = reveal.spotlightId ? allTurns.find((turn) => turn.id === reveal.spotlightId) : undefined;
+  const tableTurn = reaction
+    ? shown('reply')
+      ? (reaction.replyTurns.find((turn) => turn.id === reveal.spotlightId) ?? reaction.replyTurns.at(-1) ?? heldTurn)
+      : (reaction.learnerTurn ?? heldTurn)
+    : !reveal.showOptions && spotlit?.speaker === 'buyer'
+      ? spotlit
+      : heldTurn;
+  // Your line stays on the table above the reply, receded, so the exchange reads as one (Round 11, T1).
+  const heldLine = reaction?.learnerTurn && tableTurn && tableTurn.id !== reaction.learnerTurn.id ? reaction.learnerTurn : null;
+  const replier = (reaction?.replyTurns.find((turn) => turn.id === reveal.spotlightId) ?? reaction?.replyTurns.at(-1))?.speakerRole;
   // The person you addressed is thinking while your line sits on the table.
   const thinkingSpeaker = reaction && !shown('reply') ? (replier ?? null) : null;
   // The rest of the table listens (R2, T9 / AG-UX-21): up to two silent seats whose job the move touched react once settled.
@@ -915,10 +940,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const unreadCount = visibleMessages.filter((message) => !seenMessageIds.has(message.id)).length;
   visibleIdsRef.current = visibleMessages.map((message) => message.id);
   const tableSpeaker = tableTurn?.speaker === 'buyer' ? splitSpeaker(tableTurn.speakerRole) : null;
+  // A new voice is named as they take the table (Round 11, T4): "Priya steps in".
+  const stepsIn = !reaction && tableTurn?.id === promptTurn?.id && handoffCue?.endsWith('steps in') ? handoffCue : null;
   const activeSpeakerEyebrow = tableSpeaker
     ? tableSpeaker.role
-      ? `${tableSpeaker.name} · ${tableSpeaker.role}`
-      : tableSpeaker.name
+      ? `${stepsIn ?? tableSpeaker.name} · ${tableSpeaker.role}`
+      : (stepsIn ?? tableSpeaker.name)
     : null;
   // Slot C on the tabletop owns the inner-thought reaction pill strictly on reaction turns (zero shift on Turn 0, zero duplication in Row 4, D-02).
   // The thought layer is the authored "hears" line, on its own beat (UX-05). No line, no layer: the verdict row carries the tone.
@@ -1083,6 +1110,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           />
           {tableTurn && (
             <section aria-label="Active statement" className="mx-auto max-w-stage">
+              {heldLine && (
+                <p data-your-line="held" className="mb-3 line-clamp-1 border-l-2 border-tableHairline pl-4 t-small text-slate lg:line-clamp-2">
+                  <span className="font-medium">You:</span> {heldLine.content}
+                </p>
+              )}
               <div className="[&_blockquote]:italic [&_figcaption]:text-center">
                 <StageLine
                   turn={tableTurn}
@@ -1110,7 +1142,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               reaction={reaction}
               settled={reactionSettled}
               speakerName={tableSpeaker?.name ?? null}
-              floorDelta={floorDelta}
+              lessonReady={reactionSettled && (reveal.plan?.pauseAt !== 'sheet' || shown('sheet'))}
               completion={completion}
               done={done}
               walkedOut={room.walkedOut}
@@ -1123,7 +1155,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             />
           ) : (
             <div className="flex flex-col gap-2">
-              {beat?.catchLine && catching && (
+              {/* The next speaker's line holds the table first (Round 11, T4): the options rise once it has been read. */}
+              {!reveal.showOptions && !done && (
+                <div data-entrance="" className="flex min-h-tap items-center justify-end">
+                  <button type="button" data-skip="" onClick={reveal.skip} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-small font-medium text-slate transition hover:text-ink">
+                    Skip
+                    <span className="hidden rounded-xs border border-rule-strong px-1 t-small font-medium text-slate lg:inline">Enter</span>
+                  </button>
+                </div>
+              )}
+              {reveal.showOptions && beat?.catchLine && catching && (
                 <div
                   key={`catch-${beat.id}`}
                   className={`flex flex-col gap-2 ${reduced ? '' : 'animate-rise'}`}
@@ -1156,7 +1197,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
               {/* The slider and stance mechanics were retired in R2: each mapped one fixed control to the elite move on every
                   path, and the player committed a line they never read (docs/ux-teardown-r2-output.md, I.1). */}
-              {beat && !catching && (beat.skillId === 'C3' || beat.skillId === 'C5') ? (
+              {!reveal.showOptions ? null : beat && !catching && (beat.skillId === 'C3' || beat.skillId === 'C5') ? (
                 <ProofPinDropBeat beat={beat} onCommit={(index) => commit(index)} />
               ) : beat && !catching && tier === 4 && beat.signal === 'paper_process' ? (
                 <RedlineClauseBeat beat={beat} onCommit={(index) => commit(index)} />
@@ -1264,8 +1305,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 function ReactionCard({
   reaction,
   settled,
+  lessonReady,
   speakerName,
-  floorDelta,
   completion,
   done,
   walkedOut,
@@ -1285,9 +1326,9 @@ function ReactionCard({
   };
   /** False while the reveal plays: the learner's line shows, the verdict lands on the `state` beat. */
   settled: boolean;
+  /** A miss lands in the room first (the cool reply, the posture), then its lesson and Continue (Round 11, T5). */
+  lessonReady: boolean;
   speakerName?: string | null;
-  /** Floor change this move caused, in points (negative is a cost). From deriveLiveFloorPct, never recomputed here. */
-  floorDelta: number;
   /** Set on the last beat: how the meeting ended, shown before the CTA. */
   completion: { verified: number; total: number; floor: number; forecast: { before: string; after: string } | null } | null;
   done: boolean;
@@ -1302,12 +1343,14 @@ function ReactionCard({
   const { learnerTurn, outcome, upgraded, pushback } = reaction;
   const [showElite, setShowElite] = useState(false);
   const good = outcome.kind === 'elite';
-  // One feedback stack from one source, the picked option (UX-03): verdict, why, then the elite line on demand.
+  // One feedback stack from one source, the picked option (UX-03). A strong move has no verdict word (Round 11, T3): the
+  // room is the result, and only a signal it moved gets a quiet chip. A miss names its failure, then the lesson.
   const headline = upgraded
     ? `${signalLabel(upgraded.signal)} ${upgraded.level === 'verified' ? 'verified' : 'opened'}`
-    : !good && outcome.failure
-      ? outcome.failure.label
-      : verdictWord(outcome.verdict);
+    : !good
+      ? (outcome.failure?.label ?? verdictWord(outcome.verdict))
+      : null;
+  const showStack = settled && (good || lessonReady);
   const why = !good ? (outcome.failure?.lesson ?? outcome.why) : null;
   const waitingPushback = Boolean(pushback && pushbackChoice === null);
   const rise = reduced ? '' : 'animate-rise';
@@ -1338,7 +1381,7 @@ function ReactionCard({
 
       <div className="room-reaction-bar flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
-          {settled && (
+          {showStack && headline && (
             <div data-feedback-stack="" className="flex flex-col gap-1">
               <div className={`flex flex-wrap items-center gap-2 ${rise}`}>
                 <span
@@ -1354,17 +1397,6 @@ function ReactionCard({
                   )}
                   {headline}
                 </span>
-                {floorDelta !== 0 && (
-                  <span
-                    data-delta=""
-                    className={`inline-flex items-center rounded-full border px-3 py-1 text-small font-medium tabular-nums ${
-                      floorDelta < 0 ? 'border-rule-strong text-ink' : 'border-profit/25'
-                    } ${reduced ? '' : 'animate-land'}`}
-                  >
-                    {floorDelta > 0 ? '+' : '−'}
-                    {Math.abs(floorDelta)}% floor
-                  </span>
-                )}
                 {!good && (
                   <button
                     type="button"
@@ -1423,7 +1455,7 @@ function ReactionCard({
               )}
             </div>
           )}
-          {!settled ? (
+          {!settled || (!good && !done && !lessonReady) ? (
             // The consequence is still landing (AG-UX-17): no primary button yet, only a quiet skip. Enter and Space skip too.
             <button type="button" data-skip="" onClick={onContinue} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-small font-medium text-slate transition hover:text-ink">
               Skip
@@ -1435,7 +1467,7 @@ function ReactionCard({
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
               <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 text-small font-medium text-paper sm:inline">Enter</span>
             </button>
-          ) : (
+          ) : good && !pushback ? null : (
             <button type="button" onClick={onContinue} className="btn-ink-cta">
               <span>Continue</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -2434,7 +2466,7 @@ function FollowUpCard({ followUp }: { followUp: FollowUp }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), MOTION.beat.cap / 2);
+    const timer = window.setTimeout(() => setCopied(false), MOTION.beat.titleCard);
     return () => window.clearTimeout(timer);
   }, [copied]);
   const copy = () => {

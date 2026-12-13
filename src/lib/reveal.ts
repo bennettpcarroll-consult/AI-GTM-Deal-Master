@@ -56,6 +56,10 @@ export interface RevealInput {
   brisk: boolean;
   /** Catch the line: no engine step, no buyer reply. */
   catch?: boolean;
+  /** Words in the Catch the line verdict, so it holds for its reading time. */
+  catchWords?: number;
+  /** A strong move that still waits on the learner (Hold the line): it pauses like a miss, so Continue leads into the next speaker. */
+  hold?: boolean;
 }
 
 interface Span {
@@ -63,6 +67,8 @@ interface Span {
   motion: number;
   dwell: number;
   mark?: 'setup-show' | 'options';
+  /** The spoken line that takes the table when this span starts. */
+  spot?: string;
 }
 
 /** The coaching line beside "Your move". One word verdicts never repeat it. */
@@ -85,7 +91,7 @@ export function countWords(text: string): number {
   return trimmed ? trimmed.split(/\s+/).length : 0;
 }
 
-/** Reply, read, one-word verdict and the goal. What is new before the next options go live. */
+/** Reply, read, verdict and the goal. What is new before the next options go live. A strong move has no verdict word (Round 11, T3). */
 export function wordsBeforeTap(parts: { reply?: string; read?: string; verdict?: string | null; goal?: string | null }): number {
   return countWords([parts.reply, parts.read, parts.verdict, parts.goal].filter((part): part is string => Boolean(part)).join(' '));
 }
@@ -117,9 +123,15 @@ export function lineOnStage(spots: { id: string; at: number }[], elapsedMs: numb
   return id;
 }
 
-/** Reading dwell before any pace scale. Capped, and never below the base. */
+/** Reading dwell before any pace scale. Capped per line, and never below the base. */
 export function replyDwellMs(words: number): number {
   return Math.min(MOTION.beat.readCap, MOTION.beat.readBase + MOTION.beat.readPerWord * Math.max(0, words));
+}
+
+/** How long your own line sits on the table before the room answers: said, not read, so quicker than a buyer's line. */
+export function speakDwellMs(words: number): number {
+  const { speakBase, speakPerWord, speakMin, speakMax } = MOTION.beat;
+  return Math.min(speakMax, Math.max(speakMin, speakBase + speakPerWord * Math.max(0, words)));
 }
 
 /** Brisk halves the pace. Reduced motion also halves dwells and removes motion. The two stack. */
@@ -219,39 +231,41 @@ export function planReveal(input: RevealInput): RevealPlan {
   const miss = Boolean(input.outcome && input.outcome.kind !== 'elite');
   const walkout = !input.catch && input.next.walkedOut && !input.prev.walkedOut;
   const finished = !input.catch && roomDone(input.next);
-  // A strong move always gets a read when the buyer answered: the one-word verdict, and the hears line when it is new.
-  const read = Boolean(!miss && input.coached && (input.catch || (input.outcome && added.replies.length > 0)));
+  // A conversation, not a quiz (Round 11): no read beat after a move. The reply, the posture and the listeners are the result.
+  // A miss lands in the room first, then the lesson waits for Continue; a strong move moves on by itself.
   const order: RevealBeat[] = ['commit'];
   if (input.catch) order.push('read', 'next', 'ready');
   else {
     if (added.replies.length) order.push('thinking', 'reply');
-    if (miss && input.coached && !walkout && !finished) order.push('state', 'sheet', 'next', 'ready');
-    else if (walkout || finished) {
-      if (read) order.push('read');
-      order.push('state', 'ready');
-    } else {
-      if (read) order.push('read');
-      order.push('state', 'next', 'ready');
-    }
+    if (walkout || finished) order.push('state', 'ready');
+    else if (miss || input.hold) order.push('state', 'sheet', 'next', 'ready');
+    else order.push('state', 'next', 'ready');
   }
 
   const replyText = added.replies.map((turn) => turn.content).join(' ');
   const replyWords = countWords(replyText);
-  const verdict = input.outcome ? verdictWord(input.outcome.verdict) : input.catch ? 'Caught.' : null;
+  // Only Catch the line keeps a verdict word: a strong move's result is the room, a miss names its lesson.
+  const verdict = input.catch ? 'Caught.' : null;
   const spans: Span[] = [];
   for (const beat of order) {
-    if (beat === 'commit') spans.push({ beat, motion: MOTION.dur.morph, dwell: 0 });
+    if (beat === 'commit') spans.push({ beat, motion: MOTION.dur.morph, dwell: speakDwellMs(countWords(added.learner?.content ?? '')), spot: added.learner?.id });
     if (beat === 'thinking') spans.push({ beat, motion: 0, dwell: MOTION.beat.thinking });
-    if (beat === 'reply') spans.push({ beat, motion: MOTION.dur.rise, dwell: replyDwellMs(replyWords) });
-    if (beat === 'read') spans.push({ beat, motion: MOTION.dur.rise, dwell: MOTION.beat.reflect });
-    if (beat === 'state') spans.push({ beat, motion: MOTION.dur.pop, dwell: MOTION.beat.hold });
+    if (beat === 'reply') {
+      // Each speaker's line plays on its own, in order: a walk-out plays the trap reply before the exit line.
+      added.replies.forEach((turn, index) => {
+        if (index > 0) spans.push({ beat, motion: 0, dwell: MOTION.beat.handoff });
+        spans.push({ beat, motion: MOTION.dur.rise, dwell: replyDwellMs(countWords(turn.content)), spot: turn.id });
+      });
+    }
+    if (beat === 'read') spans.push({ beat, motion: MOTION.dur.rise, dwell: replyDwellMs(input.catchWords ?? 0) });
+    if (beat === 'state') spans.push({ beat, motion: MOTION.dur.pop, dwell: miss ? MOTION.beat.missHold : MOTION.beat.settle });
     if (beat === 'sheet') spans.push({ beat, motion: MOTION.dur.rise, dwell: 0 });
     if (beat === 'next') {
-      if (added.setup.length) {
-        const setupWords = countWords(added.setup.map((turn) => turn.content).join(' '));
-        spans.push({ beat, motion: 0, dwell: MOTION.beat.thinking });
-        spans.push({ beat, motion: MOTION.dur.rise, dwell: replyDwellMs(setupWords), mark: 'setup-show' });
-      }
+      // The next speaker enters before the options: their line holds for its reading time (Round 11, T4).
+      added.setup.forEach((turn, index) => {
+        spans.push({ beat, motion: 0, dwell: index === 0 ? MOTION.beat.thinking : MOTION.beat.handoff });
+        spans.push({ beat, motion: MOTION.dur.rise, dwell: replyDwellMs(countWords(turn.content)), mark: index === 0 ? 'setup-show' : undefined, spot: turn.id });
+      });
       spans.push({ beat, motion: MOTION.beat.hold + MOTION.beat.stagger * 3 + MOTION.dur.rise, dwell: 0, mark: 'options' });
     }
   }
@@ -262,6 +276,7 @@ export function planReveal(input: RevealInput): RevealPlan {
   const dwellSum = spans.reduce((sum, span) => sum + span.dwell, 0);
   let dwell = requested.dwell;
   const motion = requested.motion;
+  // A safety ceiling only: reading time sets the pace, and no real turn comes near it.
   if (motionSum * motion + dwellSum * dwell > MOTION.beat.cap && dwellSum > 0) {
     dwell = Math.max(0, (MOTION.beat.cap - motionSum * motion) / dwellSum);
   }
@@ -270,27 +285,18 @@ export function planReveal(input: RevealInput): RevealPlan {
   const at: RevealPlan['at'] = {};
   let setupAt: number | null = null;
   let optionsAt = 0;
+  const spots: { id: string; at: number }[] = [];
   for (const span of spans) {
     if (at[span.beat] === undefined) at[span.beat] = Math.round(cursor);
     if (span.mark === 'setup-show' && setupAt === null) setupAt = Math.round(cursor);
     if (span.mark === 'options') optionsAt = Math.round(cursor);
+    if (span.spot) spots.push({ id: span.spot, at: Math.round(cursor) });
     cursor += span.motion * motion + span.dwell * dwell;
   }
   const end = Math.round(cursor);
   if (order.includes('ready')) at.ready = Math.min(MOTION.beat.cap, end + Math.round(guard * motion));
   const plannedMs = at.ready ?? end;
-  const soundAt: RevealBeat = input.catch || (order.includes('read') && !miss) ? 'read' : 'state';
-  const spots: { id: string; at: number }[] = [];
-  if (added.learner && at.commit !== undefined) spots.push({ id: added.learner.id, at: at.commit });
-  if (added.replies.length && at.reply !== undefined) {
-    const replyEnd = at.read ?? at.state ?? at.sheet ?? at.next ?? plannedMs;
-    const span = Math.max(0, replyEnd - at.reply);
-    added.replies.forEach((turn, index) => spots.push({ id: turn.id, at: Math.round(at.reply! + (span * index) / added.replies.length) }));
-  }
-  if (added.setup.length && setupAt !== null) {
-    const span = Math.max(0, optionsAt - setupAt);
-    added.setup.forEach((turn, index) => spots.push({ id: turn.id, at: Math.round(setupAt + (span * index) / added.setup.length) }));
-  }
+  const soundAt: RevealBeat = input.catch ? 'read' : 'state';
 
   return {
     order,
@@ -302,7 +308,6 @@ export function planReveal(input: RevealInput): RevealPlan {
     added,
     wordsBeforeTap: wordsBeforeTap({
       reply: replyText,
-      read: input.outcome?.heard?.thought,
       verdict,
       goal: input.goal
     }),

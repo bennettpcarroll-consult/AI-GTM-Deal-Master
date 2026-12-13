@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { NAME_ONLY_LINE, loadCurriculum, signalDefinitions } from '../../src/lib/curriculum/load';
 import type { SignalId } from '../../src/lib/curriculum/schema';
@@ -13,6 +15,7 @@ import {
   planReveal,
   replyDwellMs,
   revealScales,
+  speakDwellMs,
   skipLandsOn,
   verdictWord,
   type RevealPlan
@@ -73,11 +76,26 @@ describe('reveal: beat order', () => {
             words = planned.wordsBeforeTap;
             worst = `${where} ${kind}`;
           }
+          // A conversation, not a quiz (Benney, 2026-12-13, Round 11): a move has no read beat and no verdict word.
+          expect(planned.order, `${where} ${kind}`).not.toContain('read');
           if (kind !== 'elite') continue;
           expect(planned.plannedMs, where).toBeGreaterThan(0);
-          if (planned.order.includes('reply') && planned.order.includes('read')) expect(orderOf(planned, 'reply'), where).toBeLessThan(orderOf(planned, 'read'));
-          if (planned.order.includes('read') && planned.order.includes('state')) expect(orderOf(planned, 'read'), where).toBeLessThan(orderOf(planned, 'state'));
+          expect(planned.verdict, where).toBeNull();
+          // A strong move never stops for Continue: the room moves on by itself.
+          expect(planned.order, where).not.toContain('sheet');
+          if (planned.order.includes('reply') && planned.order.includes('state')) expect(orderOf(planned, 'reply'), where).toBeLessThan(orderOf(planned, 'state'));
           if (planned.order.includes('state') && planned.order.includes('next')) expect(orderOf(planned, 'state'), where).toBeLessThan(orderOf(planned, 'next'));
+          // Each line holds for its reading time: nothing squeezes the turn (the 3.5s cap is gone).
+          expect(planned.scales.dwell, where).toBe(1);
+          if (planned.at.reply !== undefined && planned.at.state !== undefined) {
+            const reading = planned.added.replies.reduce((sum, turn) => sum + replyDwellMs(countWords(turn.content)), 0);
+            expect(planned.at.state - planned.at.reply, where).toBeGreaterThanOrEqual(reading);
+          }
+          // The next speaker's line is read before the options rise.
+          if (planned.setupAt !== null) {
+            const reading = planned.added.setup.reduce((sum, turn) => sum + replyDwellMs(countWords(turn.content)), 0);
+            expect(planned.optionsAt - planned.setupAt, where).toBeGreaterThanOrEqual(reading);
+          }
           expect(orderOf(planned, 'commit'), where).toBe(0);
           expect(planned.order.at(-1), where).toBe('ready');
         }
@@ -105,6 +123,8 @@ describe('reveal: beat order', () => {
         expect(orderOf(plan, 'state'), session.where).toBeLessThan(orderOf(plan, 'sheet'));
         expect(plan.soundAt).toBe('state');
         expect(skipLandsOn(plan.order)).toBe('sheet');
+        // The cool reply stays in the room before the lesson arrives.
+        expect(plan.at.sheet! - plan.at.state!, session.where).toBeGreaterThanOrEqual(MOTION.beat.missHold);
       }
     }
   });
@@ -155,6 +175,10 @@ describe('reveal: skip, dwell and verdict', () => {
       rs = next.state;
     }
     expect(chained, 'the Northbridge account has a turn where more than one buyer speaks').toBe(true);
+    // Every reply line takes the table on its own: one spot per line, in the order spoken.
+    const { plan } = planMove(rc, state, 'elite');
+    const replyIds = plan.added.replies.map((turn) => turn.id);
+    expect(plan.spots.filter((spot) => replyIds.includes(spot.id)).map((spot) => spot.id)).toEqual(replyIds);
   });
 
   it('latches brisk after three skips and keeps it after a full reveal', () => {
@@ -168,7 +192,28 @@ describe('reveal: skip, dwell and verdict', () => {
     expect(pace).toEqual({ streak: 0, brisk: true });
   });
 
-  it('caps the reading dwell and turns a verdict into one word', () => {
+  it('holds a buyer line at reading pace, your own line a little quicker, and Catch the line for its verdict', () => {
+    expect(MOTION.beat.readPerWord).toBeGreaterThanOrEqual(180);
+    expect(MOTION.beat.cap).toBeGreaterThan(3500);
+    expect(speakDwellMs(0)).toBe(MOTION.beat.speakMin);
+    expect(speakDwellMs(200)).toBe(MOTION.beat.speakMax);
+    expect(speakDwellMs(12)).toBeLessThan(replyDwellMs(12));
+    const { rc, state } = setUpRoom(curriculum, { ...allSessions(curriculum)[0]!, mode: 'drill' });
+    const caught = planReveal({ prev: state, next: state, outcome: null, goal: null, coached: true, reduced: false, brisk: false, catch: true, catchWords: 20 });
+    expect(caught.order).toEqual(['commit', 'read', 'next', 'ready']);
+    expect(caught.at.next! - caught.at.read!).toBeGreaterThanOrEqual(replyDwellMs(20));
+    expect(currentBeat(rc, state)).toBeTruthy();
+  });
+
+  it('pauses a strong move that still waits on Hold the line, so Continue leads into the next speaker', () => {
+    const { rc, state } = setUpRoom(curriculum, { ...allSessions(curriculum)[0]!, mode: 'drill' });
+    const next = chooseMove(rc, state, pickIndex(rc, state, 'elite'));
+    const plan = planReveal({ prev: state, next: next.state, outcome: next.outcome, goal: null, coached: true, reduced: false, brisk: false, hold: true });
+    expect(plan.pauseAt).toBe('sheet');
+    expect(plan.miss).toBe(false);
+  });
+
+  it('caps the reading dwell and turns a miss verdict into one word', () => {
     expect(replyDwellMs(0)).toBe(MOTION.beat.readBase);
     expect(replyDwellMs(15)).toBe(MOTION.beat.readBase + 15 * MOTION.beat.readPerWord);
     expect(replyDwellMs(80)).toBe(MOTION.beat.readCap);
@@ -211,5 +256,20 @@ describe('reveal: scroll follows the newest beat', () => {
     expect(scrollCameFromUser({ deltaY: -12, fromCode: false })).toBe(true);
     expect(scrollCameFromUser({ deltaY: -12, fromCode: true })).toBe(false);
     expect(scrollCameFromUser({ deltaY: 20, fromCode: false })).toBe(false);
+  });
+});
+
+describe('reveal: the room plays it as a conversation (Round 11)', () => {
+  const room = readFileSync(join(__dirname, '../../src/components/room-session.tsx'), 'utf8');
+  it('keeps your line on the table, moves on after a strong move, and lets the next speaker enter first', () => {
+    expect(room).toContain('data-your-line="held"');
+    expect(room).toMatch(/reaction\.outcome\.kind !== 'elite' \|\| reaction\.pushback\) return;\s*if \(reveal\.beat === 'next' \|\| reveal\.beat === 'ready'\) continueReaction\(\);/);
+    expect(room).toContain('data-entrance');
+    expect(room).toMatch(/!reveal\.showOptions \? null : beat && !catching/);
+    // Catch the line holds its verdict: no skip straight after it starts.
+    expect(room).not.toMatch(/reveal\.startCatch\([^;]*;\s*reveal\.skip\(\);/);
+    // A strong move shows no Continue, and the dock holds no floor chip.
+    expect(room).toMatch(/good && !pushback \? null :/);
+    expect(room).not.toContain('data-delta');
   });
 });
