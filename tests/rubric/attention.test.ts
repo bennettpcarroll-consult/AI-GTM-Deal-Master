@@ -288,9 +288,10 @@ describe('Round 7 wave 1: the meeting ends cleanly, one miss is one red', () => 
   });
 
   it('truth fixes: forecast label on the Brief card, missed signals stay in call notes, no stock redline, voices by face', async () => {
-    // Round 9 T2: the forecast label lives once, in the header on every width; the Brief card no longer repeats it.
+    // Round 9 T2, Round 10 B-014: the forecast label reads once per screen: the deal page's pulse, the header elsewhere.
     expect(read('src/components/app-shell.tsx')).toContain('{forecast.label}');
-    expect(read('src/components/deal-card.tsx')).not.toContain('forecastFor');
+    expect(read('src/components/app-shell.tsx')).toContain("forecast.verified > 0 && !pathname?.startsWith('/path')");
+    expect(read('src/components/deal-card.tsx')).toContain('forecastFor(');
     expect(read('src/components/reveal/tactile-beats.tsx')).not.toContain('§ 9.2');
     const { pickVoice } = await import('@/lib/audio-director');
     const voices = [

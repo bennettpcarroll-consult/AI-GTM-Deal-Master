@@ -62,6 +62,14 @@
     }
   }
   /* Fixed-width (480px) recessed Halogen Segmented Capsule dead-center in the global header. */
+  /* One segmented control (Round 10, T5: four switcher designs became one): a deep track, the chosen item a paper
+     thumb. Deal intel and the Brief tabs both use it; the black-filled segment is retired. */
+  .segmented { @apply rounded-full border border-hairline bg-deep p-1; }
+  .segmented-item {
+    @apply inline-flex min-h-10 items-center justify-center rounded-full px-4 t-small font-medium text-slate transition duration-quick ease-settle hover:text-ink active:scale-press;
+  }
+  .segmented-item[aria-selected='true'],
+  .segmented-item[aria-current='page'] { @apply bg-paper text-ink shadow-sm; }
   .nav-capsule {
     width: 22.5rem;
     @apply relative grid h-10 grid-cols-3 items-center rounded-full border border-hairline bg-deep p-1;

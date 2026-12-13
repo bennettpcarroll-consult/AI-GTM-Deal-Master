@@ -636,8 +636,36 @@ export const roomSchema = z.object({
     last: nonEmpty,
     veto: nonEmpty,
     rival: nonEmpty,
-    full_brief: nonEmpty,
-    market: nonEmpty
+    market: nonEmpty,
+    /** The pulse row (Round 10, T3): stage, signals proven, the meeting of the pillar. */
+    stage: nonEmpty,
+    signals: nonEmpty,
+    meeting_of: nonEmpty,
+    meeting_label: nonEmpty,
+    stakes: nonEmpty
+  }),
+  /** Intel nested under mission control (Round 10, T4): one control, three views, detail in disclosures. */
+  deal_intel: z.object({
+    label: nonEmpty,
+    competitive: nonEmpty,
+    market: nonEmpty,
+    regulation: nonEmpty,
+    in_deal: nonEmpty,
+    attack: nonEmpty,
+    pivot: nonEmpty,
+    gap: nonEmpty,
+    ask: nonEmpty,
+    other_rivals: nonEmpty,
+    battlecards: nonEmpty,
+    threats: nonEmpty,
+    pricing: nonEmpty,
+    win: nonEmpty,
+    exposed: nonEmpty,
+    pitch: nonEmpty,
+    briefing: nonEmpty,
+    rules: nonEmpty,
+    paper: nonEmpty,
+    account: nonEmpty
   }),
   /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */
   forecast: z.object({

@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Check, ChevronDown, ChevronRight, Lock, Repeat } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { DealCard } from '@/components/deal-card';
+import { DealIntel } from '@/components/deal-intel';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
@@ -118,6 +119,8 @@ export default function PathPage() {
             <SeatStrip trajectory={trajectory} update={update} />
             {/* One thread (Round 9, T1): the deal card is read first on every width, then the pillars below it. */}
             {upNext && <DealCard curriculum={curriculum} trajectory={trajectory} tier={upNext.tier} node={upNext.node} extra={dueRow} />}
+            {/* Intel one toggle away (Round 10, T4): competitive, market and regulation open in place under mission control. */}
+            <DealIntel curriculum={curriculum} trajectory={trajectory} />
             {allNodes.map(({ tier, pillar, nodes }) => {
               const rubric = curriculum.rubrics[tier];
               const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
@@ -217,7 +220,7 @@ export default function PathPage() {
                   className="scroll-mt-20 rounded-card border border-hairline bg-paper p-6 shadow-sm"
                   aria-labelledby={`pillar-${tier}`}
                 >
-                  <header className="rounded-panel border border-hairline border-l-4 border-l-ink bg-paper p-5">
+                  <header className="border-b border-hairline pb-5">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex min-w-0 flex-1 flex-col gap-1">
                         <p className="t-small font-medium text-slate">

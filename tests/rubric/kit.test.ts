@@ -69,3 +69,42 @@ describe('one kit: components', () => {
     expect(shell).toContain('<BrandMark compact />');
   });
 });
+
+describe('Round 10 wave 2: mission control and nested intel', () => {
+  it('T3: mission control fills the frame on one 12-column grid, with the pulse and the stakes, and one action', () => {
+    const card = read('src/components/deal-card.tsx');
+    expect(card).toContain('lg:grid-cols-12');
+    expect(card).toContain('lg:col-span-8');
+    expect(card).toContain('lg:col-span-4');
+    for (const mark of ['data-deal-pulse', 'data-deal-stakes', 'data-anchor-line', 'data-deal-action']) expect(card, mark).toContain(mark);
+    expect(card).not.toContain('max-w-stage');
+    expect(card).not.toContain('full_brief');
+    expect(card.match(/className="btn-primary/g)?.length).toBe(1);
+  });
+
+  it('T4: competitive, market and regulation nest under mission control in one segmented control', () => {
+    const intel = read('src/components/deal-intel.tsx');
+    expect(intel).toContain("INTEL_VIEWS = ['competitive', 'market', 'regulation']");
+    expect(intel).toContain('role="tablist"');
+    expect(intel).toContain('segmented');
+    for (const field of ['regulatory_and_risk_profile', 'paper_process_blockers', 'core_competitive_threats', 'pricing_unit']) expect(intel, field).toContain(field);
+    const path = read('src/app/path/page.tsx');
+    expect(path.indexOf('<DealCard')).toBeLessThan(path.indexOf('<DealIntel'));
+  });
+
+  it('T4: every industry and layer carries the data its intel view shows', async () => {
+    const { loadCurriculum } = await import('@/lib/curriculum/load');
+    const curriculum = loadCurriculum();
+    for (const vertical of Object.values(curriculum.verticals)) {
+      expect(vertical.regulatory_and_risk_profile.length, vertical.id).toBeGreaterThan(0);
+      expect(vertical.paper_process_blockers.length, vertical.id).toBeGreaterThan(0);
+    }
+    for (const cluster of Object.values(curriculum.clusters)) expect(cluster.core_competitive_threats.length).toBeGreaterThan(0);
+  });
+
+  it('T5: one segmented control, and no card inside the pillar card', () => {
+    expect(read('src/components/brief/brief-tabs.tsx')).toContain('segmented');
+    expect(read('src/components/brief/brief-tabs.tsx')).not.toContain('bg-ink text-white');
+    expect(read('src/app/path/page.tsx')).not.toContain('border-l-4 border-l-ink');
+  });
+});

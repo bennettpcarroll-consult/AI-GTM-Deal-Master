@@ -189,7 +189,33 @@
     "last": "Last meeting: {answer}",
     "veto": "{name} can stop it.",
     "rival": "{rival} is in the deal.",
-    "full_brief": "Full brief",
-    "market": "The market"
+    "market": "The market",
+    "stage": "Stage",
+    "signals": "Signals",
+    "meeting_of": "{n} of {total}",
+    "meeting_label": "Meeting",
+    "stakes": "What's at stake"
+  },
+  "deal_intel": {
+    "label": "Deal intel",
+    "competitive": "Competitive",
+    "market": "Market",
+    "regulation": "Regulation",
+    "in_deal": "In this deal",
+    "attack": "They'll hit you on",
+    "pivot": "Your pivot",
+    "gap": "Their gap",
+    "ask": "Ask",
+    "other_rivals": "Other rivals ({n})",
+    "battlecards": "All battlecards",
+    "threats": "Threats to the category",
+    "pricing": "How it's bought",
+    "win": "Where you win",
+    "exposed": "Where you're exposed",
+    "pitch": "Pitch and proof",
+    "briefing": "Market briefing",
+    "rules": "What the rules demand",
+    "paper": "Paper process ({n})",
+    "account": "Account and people"
   }
 }

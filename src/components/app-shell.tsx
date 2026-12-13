@@ -168,7 +168,8 @@ export function AppShell({
           {engagement.streak}
         </button>
       )}
-      {forecast && forecast.verified > 0 && (
+      {/* Said once per screen (Round 10, B-014): the deal page's pulse carries the stage, so the header leaves it out there. */}
+      {forecast && forecast.verified > 0 && !pathname?.startsWith('/path') && (
         <button
           type="button"
           onClick={() => toggle('forecast')}
