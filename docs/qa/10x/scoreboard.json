@@ -156,6 +156,45 @@
           "voidRate": 0
         }
       }
+    },
+    {
+      "round": 11,
+      "date": "2026-12-13",
+      "reviewers": {
+        "A": {
+          "rows": 22,
+          "void": 0,
+          "adopted": 19,
+          "queued": 3,
+          "rejected": 0,
+          "guardrailRejects": 0,
+          "asked": 0,
+          "adoptRate": 100,
+          "voidRate": 0
+        },
+        "B": {
+          "rows": 20,
+          "void": 0,
+          "adopted": 19,
+          "queued": 0,
+          "rejected": 1,
+          "guardrailRejects": 0,
+          "asked": 0,
+          "adoptRate": 95,
+          "voidRate": 0
+        },
+        "C": {
+          "rows": 10,
+          "void": 0,
+          "adopted": 10,
+          "queued": 0,
+          "rejected": 0,
+          "guardrailRejects": 0,
+          "asked": 0,
+          "adoptRate": 100,
+          "voidRate": 0
+        }
+      }
     }
   ]
 }
