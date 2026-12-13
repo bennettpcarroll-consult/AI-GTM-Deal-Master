@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Check, ChevronRight, ExternalLink } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { BriefRailNav, BriefTabs } from '@/components/brief/brief-tabs';
+import { BriefTabs } from '@/components/brief/brief-tabs';
 import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { RolePortrait } from '@/components/reveal/role-portrait';
@@ -75,7 +75,7 @@ export default function BriefAccountPage() {
   ] as (GlanceCell | null | undefined | false | '')[]).filter((cell): cell is GlanceCell => Boolean(cell));
 
   return (
-    <AppShell state={state} trajectory={trajectory} railExtra={<BriefRailNav active="account" />}>
+    <AppShell state={state} trajectory={trajectory}>
       <WorkspacePage>
         <PageShellHeader title="Brief" />
         <BriefTabs active="account" />

@@ -284,7 +284,9 @@ describe('Round 7 wave 1: the meeting ends cleanly, one miss is one red', () => 
   });
 
   it('truth fixes: forecast label on the Brief card, missed signals stay in call notes, no stock redline, voices by face', async () => {
-    expect(read('src/components/brief/brief-card.tsx')).toContain('{forecast.label}');
+    // Round 9 T2: the forecast label lives once, in the header on every width; the Brief card no longer repeats it.
+    expect(read('src/components/app-shell.tsx')).toContain('{forecast.label}');
+    expect(read('src/components/brief/brief-card.tsx')).not.toContain('forecastFor');
     expect(read('src/components/reveal/tactile-beats.tsx')).not.toContain('§ 9.2');
     const { pickVoice } = await import('@/lib/audio-director');
     const voices = [
@@ -498,5 +500,35 @@ describe('Round 8 wave 3: the debrief answers first', () => {
     const text = followUpText({ confirmed: [], gaps: [{ signal: 'metrics', label: 'Metrics' }], next: null }, loadCurriculum().room.follow_up);
     expect(text.split('\n')[0]).toBe(loadCurriculum().room.follow_up.open_none);
     expect(room).toContain('words.open_none');
+  });
+});
+
+describe('Round 9 wave 1: subtract the hub duplicates, tell the truth in the huddle', () => {
+  const room = read('src/components/room-session.tsx');
+  it('T2: no left rail on any hub; streak and forecast sit once in the header', () => {
+    const shell = read('src/components/app-shell.tsx');
+    for (const gone of ['Run telemetry', 'railExtra', 'Pressure']) expect(shell, gone).not.toContain(gone);
+    expect(shell.match(/\{statusButtons\}/g)?.length).toBe(2);
+    for (const hub of ['src/app/path/page.tsx', 'src/app/skills/page.tsx', 'src/app/brief/page.tsx', 'src/app/brief/pitch/page.tsx', 'src/app/brief/rivals/page.tsx']) expect(read(hub), hub).not.toContain('railExtra');
+    expect(read('src/components/brief/brief-tabs.tsx')).not.toContain('lg:hidden');
+  });
+
+  it('T2: the path drops Add an industry, Deal canvas, the trophy plaque and the Deal arc list', () => {
+    const path = read('src/app/path/page.tsx');
+    for (const gone of ['<AddIndustry', '<DealCanvas', '<DealTrophyPlaque', 'Deal arc']) expect(path, gone).not.toContain(gone);
+    expect(path).toContain('{dueRow}');
+  });
+
+  it('T6: the huddle pick arrives empty, Walk in waits for it, and only Walk in pins on a phone', () => {
+    const huddle = read('src/components/reveal/huddle.tsx');
+    expect(huddle).toContain('disabled={!ready}');
+    expect(huddle).toContain('sm:hidden empty:hidden">{footer}');
+    expect(room).toContain('const [huddlePicked, setHuddlePicked]');
+    expect(room).toContain('if (!huddlePicked) return;');
+  });
+
+  it('T6: one number per meeting, and the SE asset names fit every path', () => {
+    expect(room).not.toContain('{completion.floor}% floor');
+    expect(read('src/lib/account-pod.ts')).not.toContain('Model Risk');
   });
 });

@@ -300,10 +300,10 @@ export function derivePreCallPlays({
       }
     : {
         id: `play-model-risk-t${tier}`,
-        label: 'Lead with production accuracy & Model Risk proof',
+        label: 'Lead with production accuracy and audit proof',
         focusTag: 'model_risk',
         openingBackchannelHint: `Opening play locked: ground evaluation criteria in audited production accuracy and frozen version governance, not demo polish.`,
-        preCallNote: `I've staged the Model Risk and production accuracy brief. Anchor them on audit gates before they compare list prices.`,
+        preCallNote: `I've staged the production accuracy brief. Anchor them on audit gates before they compare list prices.`,
         chipKeywords: ['accuracy', 'audit', 'benchmark', 'eval', 'latency', 'VPC', 'production']
       };
 
@@ -332,7 +332,7 @@ export function deriveDelegationOptions({
   const first: DelegationOption = hasSecurity
     ? {
         id: `del-vpc-t${tier}-d${nextDrillNumber}`,
-        title: 'Self-Hosted Model Risk Brief',
+        title: 'Security and deployment brief',
         effectSummary: `Unlocks an “Audited VPC & zero-retention proof” chip in Drill ${nextDrillNumber}.`,
         assignedTo: 'se',
         unlocksProofChip: {
@@ -343,7 +343,7 @@ export function deriveDelegationOptions({
       }
     : {
         id: `del-eval-t${tier}-d${nextDrillNumber}`,
-        title: 'Production Eval & Latency Dossier',
+        title: 'Production eval and latency dossier',
         effectSummary: `Unlocks a “Production accuracy & SLA proof” chip in Drill ${nextDrillNumber}.`,
         assignedTo: 'se',
         unlocksProofChip: {
@@ -355,7 +355,7 @@ export function deriveDelegationOptions({
 
   const second: DelegationOption = {
     id: `del-roi-t${tier}-d${nextDrillNumber}`,
-    title: `${cleanValue} Payback & Cap Model`,
+    title: `${cleanValue} payback and cap model`,
     effectSummary: `Unlocks a “${cleanValue} CFO payback sheet” chip in Drill ${nextDrillNumber}.`,
     assignedTo: 'se',
     unlocksProofChip: {

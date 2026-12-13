@@ -10,6 +10,7 @@ Until this is on, GitHub lets any agent merge a red PR or push straight to `main
 
 | PR | What | Where it lives |
 | --- | --- | --- |
+| this | Round 9 W1, subtract and tell the truth: the left rail (Run telemetry and Deal arc) is gone from every hub, streak and forecast sit once in the header on every width; Add an industry (it stays in the path switcher), Deal canvas, the trophy plaque and the Brief card's second Pipeline left the path; Brief tabs show on every width. The huddle's pick arrives empty and Walk in waits for it, the huddle top bar drops the kicker, a phone pins only Walk in, the closed frame counts signals not the floor, and the SE asset names fit every path. | `tests/rubric/attention.test.ts` (Round 9 wave 1) |
 | 274 | Round 9 synthesis: Grok, Antigravity and Claude converged 3/3 on one deal page (Path and Brief merge, position first, nav Deal · Skills · Settings; G12 challenge, Benney's brief is the yes), subtracting the hub duplicates (left rail, Add an industry, Deal canvas, second Pipeline, trophy plaque), the next meeting named by its anchor, the huddle speaking the brief, and no market briefing gate. Debate resolved (Brief pages stay as reference, debrief still returns to the deal page, three tabs, gradient CTA rejected). Waves W1 to W3. | `tests/rubric/qa-10x.test.ts` (Round 9 synthesized) |
 | 272 | Round 9 task (Benney, 2026-12-13: one thread from the path to the brief to the huddle; position, priority and next step without switching tabs; drop "Add an industry" and the duplicate left rail). Waiting on Grok and Antigravity. | `tests/rubric/qa-10x.test.ts` (Round 9) |
 | 271 | Live check green again: the post-deploy viewport check had been red since 2026-12-10 because it matched the Continue button exactly (it now carries an Enter keycap) and clicked proof chips as moves. Intended one-line labels (seat names, slips, the field signal headline, path rows, debrief plates) carry `data-allow-truncate`, and the Brief card's rival line wraps. | `scripts/viewport-check.cjs` (live-check workflow) |
@@ -93,7 +94,7 @@ Earlier milestones are in `git log` and the ledgers in `docs/qa/`.
 | Brief hub (Account, Pitch, Rivals) | `src/lib/brief.ts` (`dealBrief`), `src/components/brief/` | `tests/rubric/brief.test.ts` |
 | Competition and battlecards | `curriculum/competition.json`, `src/lib/competition.ts` | `tests/rubric/competition.test.ts` |
 | Field signals | `curriculum/field_signals.json`, `src/lib/field-signals.ts` | `tests/rubric/field-signals.test.ts` |
-| Deal canvas | `src/components/deal-canvas.tsx`, `src/lib/canvas.ts` | `tests/rubric/canvas.test.ts` |
+| Deal canvas | `src/lib/canvas.ts` (the path card was retired in Round 9 W1; call notes on the Brief show the quotes) | `tests/rubric/canvas.test.ts` |
 | Trophy cabinet | `src/lib/awards.ts`, `src/lib/trophy.ts`, `src/components/trophy/` | `tests/rubric/awards.test.ts` |
 | Sound | `src/components/sound.ts` | `tests/rubric/live-deal.test.ts` |
 | Persistence (only module that touches `localStorage`) | `src/lib/persistence.ts`, `src/lib/store.ts` | `tests/rubric/store.test.ts` |

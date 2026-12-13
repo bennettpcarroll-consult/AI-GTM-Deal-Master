@@ -120,6 +120,9 @@ async function readLayout(page) {
         if (briefView.overflow > 1) problems.push(`${where} brief overflows by ${briefView.overflow}px`);
         if (briefView.clipped.length) problems.push(`${where} brief clips: ${briefView.clipped.join(' | ')}`);
         noteFrame(problems, log, where, 'brief', width, briefView);
+        // The huddle's pick arrives empty (Round 9): choose, then walk in.
+        const pick = page.locator('[data-huddle] [role="radio"]').first();
+        if (await pick.count()) await pick.click();
         await page.getByRole('button', { name: 'Walk in' }).click();
         let sawReady = false;
         let oneLine = 0;

@@ -27,6 +27,7 @@ export function Huddle({
   selectedId,
   onSelect,
   reply,
+  ready,
   footer,
   walkIn,
   onWalkIn
@@ -42,6 +43,8 @@ export function Huddle({
   selectedId: string | null;
   onSelect: (id: string) => void;
   reply: string | null;
+  /** False until the one pick is made: nothing arrives ticked (Round 9, A-013). */
+  ready: boolean;
   footer: ReactNode;
   walkIn: string;
   onWalkIn: () => void;
@@ -90,12 +93,14 @@ export function Huddle({
             <HuddleLine member={se} lines={[reply]} quiet />
           </ol>
         )}
+        {/* On a phone only Walk in pins; the field signal and rules sit here, so the last line clears the footer (Round 9, A-023). */}
+        <div className="flex flex-col gap-1 sm:hidden empty:hidden">{footer}</div>
       </section>
 
       {/* One action. On a phone the row stays pinned in view (Round 7, B-020); the field signal rides in it (UX-09). */}
       <div className="sticky bottom-3 z-10 flex flex-col gap-3 rounded-panel border border-hairline bg-paper px-6 py-4 shadow-card sm:flex-row sm:items-center sm:justify-between lg:static lg:shadow-sm">
-        <div className="flex min-w-0 flex-col gap-1">{footer}</div>
-        <button type="button" className="btn-primary shrink-0 whitespace-nowrap sm:w-auto sm:px-10" onClick={onWalkIn}>
+        <div className="hidden min-w-0 flex-col gap-1 sm:flex">{footer}</div>
+        <button type="button" className="btn-primary shrink-0 whitespace-nowrap sm:w-auto sm:px-10" onClick={onWalkIn} disabled={!ready}>
           <span>{walkIn}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           <span className="hidden rounded-xs bg-canvasPaper/15 px-1.5 py-0.5 t-chip text-canvasPaper sm:inline">Enter</span>

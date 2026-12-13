@@ -37,12 +37,10 @@ type Panel = 'trajectory' | 'streak' | 'forecast' | null;
 export function AppShell({
   state,
   trajectory,
-  railExtra,
   children
 }: {
   state: AppState;
   trajectory?: Trajectory;
-  railExtra?: ReactNode;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -54,7 +52,6 @@ export function AppShell({
   const [open, setOpen] = useState<Panel>(null);
   const mobileHeaderRef = useRef<HTMLElement>(null);
   const desktopHeaderRef = useRef<HTMLElement>(null);
-  const desktopRailRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -66,8 +63,7 @@ export function AppShell({
       const target = event.target as Node;
       if (
         !mobileHeaderRef.current?.contains(target) &&
-        !desktopHeaderRef.current?.contains(target) &&
-        !desktopRailRef.current?.contains(target)
+        !desktopHeaderRef.current?.contains(target)
       ) {
         setOpen(null);
       }
@@ -155,6 +151,39 @@ export function AppShell({
     </div>
   );
 
+  // Streak and forecast, once, in the header on every width (Round 9, T2: the left rail said them a second time).
+  const statusButtons = (
+    <>
+      {showStreak && (
+        <button
+          type="button"
+          onClick={() => toggle('streak')}
+          aria-expanded={open === 'streak'}
+          aria-label={`${engagement.streak} day streak`}
+          title="Day streak"
+          className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-medium tabular-nums hover:bg-deep"
+          style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
+        >
+          <Flame className="h-5 w-5" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
+          {engagement.streak}
+        </button>
+      )}
+      {forecast && forecast.verified > 0 && (
+        <button
+          type="button"
+          onClick={() => toggle('forecast')}
+          aria-expanded={open === 'forecast'}
+          aria-label={`Deal forecast: ${forecast.label}`}
+          title="Deal forecast"
+          className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-medium text-profit-ink hover:bg-deep"
+        >
+          <TrendingUp className="h-5 w-5" aria-hidden="true" />
+          {forecast.label}
+        </button>
+      )}
+    </>
+  );
+
   const activeNavIndex = Math.max(
     0,
     NAV.findIndex(({ href, also }) => [href, ...also].some((prefix) => pathname?.startsWith(prefix)))
@@ -217,7 +246,8 @@ export function AppShell({
           </nav>
 
           {/* Header Col 3: Active track switcher pill, flush-right */}
-          <div className="relative flex h-full items-center justify-self-end">
+          <div className="relative flex h-full items-center gap-1 justify-self-end">
+            {statusButtons}
             {trajectory && (
               <button
                 type="button"
@@ -241,6 +271,7 @@ export function AppShell({
             {open === 'trajectory' && (
               <div className="absolute right-0 top-full z-50 mt-2 w-popover">{trajectoryMenu}</div>
             )}
+            {statusPopover && <div className="absolute right-0 top-full z-50 mt-2">{statusPopover}</div>}
           </div>
         </div>
       </header>
@@ -275,33 +306,7 @@ export function AppShell({
               )}
             </div>
             <div className="flex shrink-0 items-center gap-1">
-              {showStreak && (
-                <button
-                  type="button"
-                  onClick={() => toggle('streak')}
-                  aria-expanded={open === 'streak'}
-                  aria-label={`${engagement.streak} day streak`}
-                  title="Day streak"
-                  className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-medium tabular-nums hover:bg-deep"
-                  style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
-                >
-                  <Flame className="h-5 w-5" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
-                  {engagement.streak}
-                </button>
-              )}
-              {forecast && forecast.verified > 0 && (
-                <button
-                  type="button"
-                  onClick={() => toggle('forecast')}
-                  aria-expanded={open === 'forecast'}
-                  aria-label={`Deal forecast: ${forecast.label}`}
-                  title="Deal forecast"
-                  className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-medium text-profit-ink hover:bg-deep"
-                >
-                  <TrendingUp className="h-5 w-5" aria-hidden="true" />
-                  {forecast.label}
-                </button>
-              )}
+              {statusButtons}
             </div>
           </div>
 
@@ -313,82 +318,8 @@ export function AppShell({
           )}
         </header>
 
-        {/* Desktop 2-column hub workspace (240px RUN TELEMETRY rail + main canvas aligned at exact 0px top) */}
+        {/* One column on every width (Round 9, T2): the telemetry rail repeated the header. */}
         <div className="hub-grid flex-1 items-start">
-          <aside
-            ref={desktopRailRef}
-            aria-label="Run telemetry"
-            className="hidden lg:sticky lg:top-20 lg:my-6 lg:flex lg:flex-col lg:gap-4 lg:self-start"
-          >
-            <section
-              aria-label="Run telemetry summary"
-              className="flex flex-col gap-4 rounded-panel border border-hairline bg-paper p-4 shadow-sm"
-            >
-              <p className="t-label">Run telemetry</p>
-
-              {forecast && (
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 t-small font-medium text-ink">
-                      <TrendingUp
-                        className={`h-4 w-4 shrink-0 ${forecast.verified > 0 ? 'text-profit-ink' : 'text-slate'}`}
-                        aria-hidden="true"
-                      />
-                      {forecast.label}
-                    </span>
-                    <span className="t-chip tabular-nums text-slate">
-                      {forecast.verified}/{forecast.slots}
-                    </span>
-                  </div>
-                  <ol className="flex gap-1" aria-label="Forecast stages">
-                    {curriculum.room.forecast.stages.map((stage, index) => (
-                      <li key={stage} className="flex flex-1 flex-col gap-1">
-                        <span
-                          className={`h-1.5 rounded-full ${
-                            forecast.verified > 0 && index <= forecast.stage ? 'bg-scale-ink' : 'bg-deep'
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
-
-              {showStreak && (
-                <div className="flex items-center justify-between gap-2 border-t border-hairline pt-3">
-                  <span className="t-chip text-slate">Streak</span>
-                  <span
-                    className="inline-flex items-center gap-1.5 t-small font-medium tabular-nums"
-                    style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
-                  >
-                    <Flame
-                      className="h-4 w-4 shrink-0"
-                      aria-hidden="true"
-                      fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'}
-                    />
-                    {engagement.streak}d
-                  </span>
-                </div>
-              )}
-
-              <div className="flex items-center justify-between gap-2 border-t border-hairline pt-3">
-                <span className="t-chip text-slate">Pressure</span>
-                <Link
-                  href="/settings"
-                  className={`rounded-full px-2 py-0.5 t-chip font-medium transition hover:opacity-80 ${
-                    state.difficulty === 'hostile_board'
-                      ? 'bg-leak-soft text-leak-ink'
-                      : 'bg-deep text-ink'
-                  }`}
-                >
-                  {state.difficulty === 'hostile_board' ? 'Hostile board' : 'Standard'}
-                </Link>
-              </div>
-            </section>
-
-            {railExtra}
-          </aside>
 
           {/* Keyed by route so each screen fades in once on arrival (motion pass, 2026-12-08); opacity only, never a transform. */}
           <main key={pathname} className="min-w-0 flex-1 animate-enter px-5 pb-nav pt-5 lg:px-0 lg:py-6">{children}</main>

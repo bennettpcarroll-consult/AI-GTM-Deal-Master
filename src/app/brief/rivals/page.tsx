@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowUpRight, Check, ChevronDown, Copy } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { BriefRailNav, BriefTabs } from '@/components/brief/brief-tabs';
+import { BriefTabs } from '@/components/brief/brief-tabs';
 import { ProvenStamp } from '@/components/brief/proven-stamp';
 import { FieldSignalCard } from '@/components/field-signal';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
@@ -97,11 +97,11 @@ export default function RivalsPage() {
     <AppShell
       state={state}
       trajectory={trajectory}
-      railExtra={<BriefRailNav active="rivals" extra={seatSelector} />}
     >
       <WorkspacePage>
         <PageShellHeader title="Brief" />
         <BriefTabs active="rivals" />
+        {seatSelector}
 
         {cards.length > 0 && (
           <div className={`grid grid-cols-2 gap-3 ${cards.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`} role="tablist" aria-label="Rivals">

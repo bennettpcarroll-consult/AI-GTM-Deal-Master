@@ -193,6 +193,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         : delegationOptions[0].id
   );
   const [breakoutConfirmed, setBreakoutConfirmed] = useState(() => Boolean(savedDelegationId));
+  // The huddle's one pick arrives empty (Round 9, A-013): Walk in lights after you choose, or when a capstone asks nothing.
+  const [huddlePicked, setHuddlePicked] = useState(() => isBoss || Boolean(drillIndex > 0 ? savedDelegationId : savedPlayId));
   const activeDelegatedOption =
     !isBoss && drillIndex > 0 && breakoutConfirmed
       ? (delegationOptions.find((d) => d.id === selectedDelegationId) ?? delegationOptions[0])
@@ -344,6 +346,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   // Walk in from the huddle: after meeting 1 the asset the SE brings is saved, then the room opens.
   const walkIn = () => {
+    if (!huddlePicked) return;
     if (!isBoss && drillIndex > 0) {
       setBreakoutConfirmed(true);
       update((current) => setPodDelegatedAsset(current, trajectory.id, slotKey, selectedDelegationId));
@@ -709,7 +712,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               <Link href="/path" aria-label="Close" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
                 <X className="h-6 w-6" aria-hidden="true" />
               </Link>
-              <p className="t-label hidden shrink-0 sm:block">{kicker}</p>
               <BriefSheet trajectory={trajectory} />
             </div>
             <div className="flow-bar-center">
@@ -729,14 +731,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             se={pod.members.se}
             ask={ask}
             options={options}
-            selectedId={isBoss ? null : selectedId}
+            selectedId={isBoss || !huddlePicked ? null : selectedId}
             onSelect={(id) => {
+              setHuddlePicked(true);
               if (delegating) {
                 setSelectedDelegationId(id);
                 play('tick', effectiveSound);
               } else selectPreCallPlay(id);
             }}
-            reply={reply}
+            reply={huddlePicked ? reply : null}
+            ready={huddlePicked}
             footer={
               <>
                 {fieldSignal && <FieldSignalLine signal={fieldSignal} />}
@@ -1401,7 +1405,8 @@ function ReactionCard({
             >
               <p className="t-label text-ink">{walkedOut ? loadCurriculum().room.meeting_end.walked_out : loadCurriculum().room.meeting_end.closed}</p>
               <p className="t-chip tabular-nums text-charcoal">
-                {completion.verified}/{completion.total} signals · {completion.floor}% floor
+                {/* One number per meeting (Round 9, A-009): the debrief owns the score, so the closed frame counts signals only. */}
+                {completion.verified}/{completion.total} signals
               </p>
               {/* Forecast only when the meeting moved it (Round 7, B-009): an unchanged stage is not news on the last beat. */}
               {completion.forecast && completion.forecast.before !== completion.forecast.after && (
