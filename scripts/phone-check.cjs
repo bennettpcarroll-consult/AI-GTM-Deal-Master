@@ -28,8 +28,8 @@ async function settle(page) {
       return document.querySelector('[data-skip]') ? 'skip' : 'wait';
     });
     if (state === 'settled') return;
-    if (state === 'skip') await page.locator('[data-skip]').first().click().catch(() => {});
-    if (state === 'hold') await page.locator('[data-reaction-card] [data-choice-card]').first().click().catch(() => {});
+    if (state === 'skip') await page.locator('[data-skip]').first().click({ timeout: 1000 }).catch(() => {});
+    if (state === 'hold') await page.locator('[data-reaction-card] [data-choice-card]').first().click({ timeout: 1000 }).catch(() => {});
     await page.waitForTimeout(250);
   }
   const dock = await page.evaluate(() => [document.querySelector('[data-reveal]')?.getAttribute('data-reveal'), (document.querySelector('[data-dock]')?.textContent ?? '').slice(0, 160)].join(' | '));
