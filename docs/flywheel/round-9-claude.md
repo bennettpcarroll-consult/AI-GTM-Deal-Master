@@ -70,7 +70,7 @@ The Brief tab exists because an outside VP of sales said prep intel must be read
    "benchmark": "Stripe: each fact lives once"
   },
   {
-   "surface": "#huddle",
+   "surface": "/room/[tier]/[mode]",
    "dimension": "D10",
    "score": 3,
    "why": "The huddle is the right scene but speaks scene-setting, not the brief the team would actually give.",
@@ -196,7 +196,7 @@ The Brief tab exists because an outside VP of sales said prep intel must be read
   },
   {
    "id": "R9-C-005",
-   "surface": "#huddle",
+   "surface": "/room/[tier]/[mode]",
    "state": "huddle before meeting 1",
    "viewport": "both",
    "persona": "P8",
@@ -347,7 +347,7 @@ The Brief tab exists because an outside VP of sales said prep intel must be read
   },
   {
    "id": "R9-C-010",
-   "surface": "#debrief",
+   "surface": "/room/[tier]/[mode]#debrief",
    "state": "debrief after meeting 1",
    "viewport": "both",
    "persona": "P8",

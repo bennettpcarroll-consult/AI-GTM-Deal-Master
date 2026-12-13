@@ -152,6 +152,14 @@ describe('three-model flywheel', () => {
     for (const row of rows) expect(row, row.slice(0, 40)).toMatch(/\| (adopt|adapt|queue|reject)[^|]*\|/);
   });
 
+  it('Round 9 is synthesized: three reads, the synthesis and a ledger with a verdict on every row', () => {
+    for (const file of ['round-9-grok.md', 'round-9-antigravity.md', 'round-9-claude.md', 'round-9-synthesis.md']) expect(fs.existsSync(path.join(ROOT, 'docs', 'flywheel', file)), file).toBe(true);
+    const ledger = fs.readFileSync(path.join(ROOT, 'docs', 'qa', '2026-12-13-round-9-10x.md'), 'utf8');
+    const rows = ledger.split('\n').filter((line) => /^\| C\d+ \| R9-/.test(line));
+    expect(rows.length).toBeGreaterThan(40);
+    for (const row of rows) expect(row, row.slice(0, 40)).toMatch(/\| (adopt|adapt|queue|reject)[^|]*\|/);
+  });
+
   it('the bet example parses and passes intake clean, code pointer included', () => {
     const report = reportSchema.parse(BET_EXAMPLE);
     const { rows, invalid } = checkReport(report, { routes, pack, guardrails });

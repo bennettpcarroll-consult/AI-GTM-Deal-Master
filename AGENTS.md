@@ -123,6 +123,7 @@ Other CI steps: Typecheck, `pnpm curriculum:validate`, `STATIC_EXPORT=1 pnpm bui
 | `docs/flywheel/round-8.md` | Round 8 task (one question, one answer): Grok on the felt experience and provocations, Antigravity on hierarchy and the system; pack in project files `flywheel-r8/screen-pack/` |
 | `docs/flywheel/round-8-synthesis.md` | Round 8 synthesis: the three reads (`round-8-grok.md`, `round-8-antigravity.md`, `round-8-claude.md`), the debate, the convergence matrix and the build waves; ledger `docs/qa/2026-12-13-round-8-10x.md` |
 | `docs/flywheel/round-9.md` | Round 9 task (one thread through the deal: Path, Brief and the huddle as one journey): Grok on the journey as a player feels it, Antigravity on the information architecture; pack in project files `flywheel-r9/screen-pack/` |
+| `docs/flywheel/round-9-synthesis.md` | Round 9 synthesis (one thread): the three reads (`round-9-grok.md`, `round-9-antigravity.md`, `round-9-claude.md`), the debate, the convergence matrix and the build waves (one deal page, Brief folds into it); ledger `docs/qa/2026-12-13-round-9-10x.md` |
 | `docs/art-direction.md` | Art direction "Ink and lamplight": the room as a lit set drawn in ink, studio craft kept enterprise, rules and waves A-C |
 
 `docs/ux-polish-spec.md` and `ANTIGRAVITY_CAST_INTEGRATION.md` are historical handoffs that have already been applied. Do not execute them.
