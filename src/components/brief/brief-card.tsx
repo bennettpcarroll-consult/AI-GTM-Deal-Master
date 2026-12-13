@@ -6,7 +6,6 @@ import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { VendorBadge } from '@/components/ui';
 import { dealBrief } from '@/lib/brief';
 import type { Curriculum } from '@/lib/curriculum/load';
-import { forecastFor } from '@/lib/forecast';
 import type { Trajectory } from '@/lib/store';
 
 /**
@@ -19,8 +18,6 @@ export function BriefCard({ curriculum, trajectory }: { curriculum: Curriculum; 
   const veto = brief.people.find((person) => person.veto);
   const faces = briefFaces(curriculum, trajectory, brief);
   const rival = brief.company?.rival;
-  const forecast = forecastFor(curriculum, trajectory);
-  const pct = forecast.slots > 0 ? Math.round((forecast.verified / forecast.slots) * 100) : 0;
 
   return (
     <div className="flex flex-col overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
@@ -40,19 +37,6 @@ export function BriefCard({ curriculum, trajectory }: { curriculum: Curriculum; 
         </span>
         <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-slate transition group-hover:text-ink" aria-hidden="true" />
       </Link>
-      {forecast.verified > 0 && (
-        <div className="flex flex-col gap-1.5 border-t border-hairline px-4 py-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="t-chip font-medium text-profit-ink">{forecast.label}</span>
-            <span className="t-chip tabular-nums text-slate">
-              {forecast.verified}/{forecast.slots} signals
-            </span>
-          </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-deep">
-            <div className="h-full rounded-full bg-profit transition-[width] duration-bar ease-out" style={{ width: `${pct}%` }} />
-          </div>
-        </div>
-      )}
       {veto && (
         <ul className="border-t border-hairline px-4 py-3">
           <PersonRow person={veto} face={faces[veto.name]} />

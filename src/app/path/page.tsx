@@ -4,9 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Check, ChevronDown, ChevronRight, Lock, Repeat } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { AddIndustry } from '@/components/add-industry';
 import { BriefCard } from '@/components/brief/brief-card';
-import { DealCanvas } from '@/components/deal-canvas';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
@@ -14,12 +12,9 @@ import { PillarIcon } from '@/components/pillar-icon';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import { SeatStrip } from '@/components/seat-strip';
 import { Loading, VendorBadge } from '@/components/ui';
-import { dealCanvas } from '@/lib/canvas';
 import { arcFor, dealAccount, loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
 import { pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
-import { DealTrophyPlaque } from '@/components/trophy/deal-trophy-plaque';
-import { deriveDealTrophy, loadSellerProfile } from '@/lib/trophy';
 import { assignRoomArchetypes, assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
 import { setReviewer, tierUnlocked } from '@/lib/store';
 import { dayKey } from '@/lib/engagement';
@@ -85,11 +80,6 @@ export default function PathPage() {
   const account = dealAccount(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined);
   const scenario = account.scenario;
   const ownArc = account.name ? arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined) : null;
-  // What the buyers have told you on this path so far, across pillars.
-  const canvas = dealCanvas(trajectory.sessions);
-  const signalDefs = signalDefinitions(curriculum);
-  const signalLabel = (id: string) => signalDefs.find((definition) => definition.id === id)?.label ?? id;
-  const canvasCard = <DealCanvas canvas={canvas} signalLabel={signalLabel} />;
 
   // Before the beat plays, the finished step still looks open and the next step still looks locked.
   const held = Boolean(beat) && !revealed;
@@ -114,56 +104,8 @@ export default function PathPage() {
     </Link>
   );
 
-  const dealArcCard = (
-    <section
-      aria-label="Deal arc"
-      className="flex flex-col overflow-hidden rounded-panel border border-hairline bg-paper shadow-sm"
-    >
-      <p className="t-label px-4 pb-2 pt-4">Deal arc</p>
-      <nav aria-label="Deal arc pillars" className="flex flex-col pb-2">
-        {allNodes.map(({ tier, pillar, nodes }) => {
-          const rubric = curriculum.rubrics[tier];
-          const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
-          const passedSteps = nodes.filter((node) => node.state === 'done').length;
-          const complete = passedSteps === nodes.length;
-          const isCurrent = unlocked && !complete;
-          // The rail names the rung (Deal Inspector, Value Challenger...), which fits; the promise stays in the column (Round 7, T8).
-          const stage = rubric.role_title;
-          return (
-            <a
-              key={tier}
-              href={`#arc-pillar-${tier}`}
-              className={`flex items-center gap-2 border-l-2 px-4 py-2 transition ${
-                isCurrent
-                  ? 'border-profit bg-deep/60 text-ink'
-                  : 'border-transparent text-slate hover:bg-deep/40 hover:text-ink'
-              }`}
-            >
-              <span className="shrink-0 t-chip font-medium tabular-nums text-slate">
-                P{rubric.pillar}
-              </span>
-              <span data-allow-truncate="" className={`min-w-0 flex-1 truncate t-small ${isCurrent ? 'font-medium text-ink' : 'font-normal'}`}>
-                {stage}
-              </span>
-              {complete ? (
-                <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={2.25} aria-hidden="true" />
-              ) : !unlocked ? (
-                <Lock className="h-3 w-3 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
-              ) : (
-                <span className="shrink-0 t-chip tabular-nums text-ink">
-                  {passedSteps}/{nodes.length}
-                </span>
-              )}
-            </a>
-          );
-        })}
-      </nav>
-      {dueRow && <div className="px-3 pb-3">{dueRow}</div>}
-    </section>
-  );
-
   return (
-    <AppShell state={state} trajectory={trajectory} railExtra={dealArcCard}>
+    <AppShell state={state} trajectory={trajectory}>
       <WorkspacePage>
         <PageShellHeader title="Path" />
 
@@ -181,8 +123,8 @@ export default function PathPage() {
             <div className="flex flex-col gap-4 lg:hidden">
               <SeatStrip trajectory={trajectory} update={update} />
               <BriefCard curriculum={curriculum} trajectory={trajectory} />
-              {dueRow}
             </div>
+            {dueRow}
             {allNodes.map(({ tier, pillar, nodes }) => {
               const rubric = curriculum.rubrics[tier];
               const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
@@ -317,23 +259,11 @@ export default function PathPage() {
               );
             })}
 
-            <div className="lg:hidden empty:hidden">{canvasCard}</div>
-            <DealTrophyPlaque
-              trophy={deriveDealTrophy(curriculum, trajectory)}
-              seller={loadSellerProfile()}
-            />
-            <div className="lg:hidden">
-              <AddIndustry state={state} trajectory={trajectory} update={update} />
-            </div>
           </div>
 
           <aside aria-label="Deal context" className="hidden lg:sticky lg:top-20 lg:flex lg:flex-col lg:gap-3">
             <SeatStrip trajectory={trajectory} update={update} />
             <BriefCard curriculum={curriculum} trajectory={trajectory} />
-            {canvasCard}
-            <div className="rounded-card border border-hairline bg-paper px-4 py-3 shadow-sm empty:hidden">
-              <AddIndustry state={state} trajectory={trajectory} update={update} />
-            </div>
           </aside>
         </div>
       </WorkspacePage>

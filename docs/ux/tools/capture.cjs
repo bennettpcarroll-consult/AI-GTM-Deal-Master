@@ -36,6 +36,7 @@ async function shot(p,name,full=false){ await p.screenshot({path:`${out}/${round
   await p.mouse.move(5,5); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); await p.waitForTimeout(200); await shot(p,'brief_focus');
   let enter=p.getByRole('button',{name:/Walk in/});
   for(let i=0;i<3 && !(await enter.count());i++){ const e2=p.getByRole('button',{name:/^Enter /}); if(await e2.count()){ await shot(p,'breakout'+i); await e2.first().click(); await p.waitForTimeout(1500); await shot(p,'brief_after_breakout'); await shot(p,'brief_after_breakout_full',true);} enter=p.getByRole('button',{name:/Walk in/}); }
+  const pick=p.locator('[data-huddle] [role="radio"]').first(); if(await pick.count()) await pick.click();
   await enter.first().click();
   await p.waitForTimeout(200); await shot(p,'turn1_enter_t200');
   await p.waitForTimeout(1300); await shot(p,'turn1_speak');

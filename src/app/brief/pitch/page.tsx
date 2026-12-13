@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Award } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { BriefRailNav, BriefTabs } from '@/components/brief/brief-tabs';
+import { BriefTabs } from '@/components/brief/brief-tabs';
 import { ProvenStamp } from '@/components/brief/proven-stamp';
 import { FactLink } from '@/components/fact-link';
 import { FieldSignalCard } from '@/components/field-signal';
@@ -39,11 +39,11 @@ export default function BriefPitchPage() {
     <AppShell
       state={state}
       trajectory={trajectory}
-      railExtra={<BriefRailNav active="pitch" extra={readyBadge} />}
     >
       <WorkspacePage>
         <PageShellHeader title="Brief" />
         <BriefTabs active="pitch" />
+        {readyBadge}
 
         {!trajectory ? (
           <Link href="/start" className="btn-primary sm:w-auto sm:self-start sm:px-8">

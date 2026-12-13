@@ -27,7 +27,7 @@ The reads were sealed and still converged on the same fact. The meeting is one t
 - **A-013 (the huddle pick arrives ticked): true.** `selectedPlayId` defaults to the first play, so Walk in works without a choice. W1 starts with nothing picked.
 - **A-009 (86% floor, then 63%): true.** The meeting-closed frame prints the live floor, and the debrief prints the score. W1 shows the anchor verdict on the closed frame.
 - **A-008 ("Self-Hosted Model Risk Brief" for OpenAI): true.** `deriveDelegationOptions` uses one fixed asset title for every path. W1 makes the title neutral to the layer and the industry.
-- **A-016 (a promised CISO never joins): partly.** `whoIsNext` reads the generic committee, and a company's own arc casts its own seats. W1 says "waiting" only for a seat in the next meeting's cast.
+- **A-016 (a promised CISO never joins): not as filed.** `engagement.test` plays every path and the seat the debrief names does speak in that meeting. The huddle's face strip shows only who opens, so the joiner looks missing. Queued: show the joiner in the huddle.
 - **A-002 (the rival never speaks in the room): true** for Pillar 1. The rival beat inside every meeting means new turns on 87 paths, so it is queued. W3 gives the pivot to the SE in the huddle.
 
 ## 4. The debate: each model's boldest idea, argued
@@ -42,11 +42,11 @@ The reads were sealed and still converged on the same fact. The meeting is one t
 
 | Wave | What | Themes |
 | --- | --- | --- |
-| W1 Subtract and tell the truth | The hub's left rail goes on every hub (forecast and streak move into the desktop header); Add an industry, Deal canvas, the second Pipeline and the trophy plaque leave the path. The huddle starts with nothing picked, drops the kicker and the rules line, and shows only a same-industry field signal. The closed frame shows the anchor verdict. The SE's asset names work on every path. The debrief names only a seat that really waits | T2, T6 |
+| W1 Subtract and tell the truth | The hub's left rail goes on every hub (forecast and streak move into the desktop header); Add an industry, Deal canvas, the second Pipeline and the trophy plaque leave the path. The huddle starts with nothing picked, drops the kicker, and on a phone pins only Walk in. The closed frame counts signals, not the floor. The SE's asset names work on every path | T2, T6 |
 | W2 One deal page | Nav: Deal · Skills · Settings. `/path` opens on the deal card: the position (Pitch narrative) in serif, then the next meeting (its anchor, the faces with the veto marked, the rival and its pivot, what the last meeting left), then one action, "Prep meeting N". A due rep sits under it as one line, and pillars fold below. The market briefing and the big idea leave the path and become reference. The Brief card goes, Brief pages light the Deal tab, and Practice in deal goes to the next meeting | T1, T3, T5 |
 | W3 The huddle speaks the brief | The RVP gives the position and why the veto holder can stop it; the SE gives the rival's pivot and asks the one question. Every arc has a veto reason, with a gate | T4 |
 
-**Queued:** a rival beat inside each meeting (A-002, new turns on 87 paths); per-path pivots written against each veto reason (A-006); the title card carries the position (A-018); Skills forensics (A-019); holding the path frame on return (A-021); the Brief Account veto shown twice (B-011).
+**Queued:** an on-topic field signal per account (A-012); the joiner shown in the huddle (A-016); a rival beat inside each meeting (A-002, new turns on 87 paths); per-path pivots written against each veto reason (A-006); the title card carries the position (A-018); Skills forensics (A-019); holding the path frame on return (A-021); the Brief Account veto shown twice (B-011).
 
 ## 6. Scoreboard
 

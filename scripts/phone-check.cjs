@@ -45,6 +45,8 @@ async function settle(page) {
     await page.getByRole('button', { name: /Start my path/ }).click();
     await page.waitForTimeout(800);
     await page.goto(`${base}/room/1/drill-1/`);
+    // The huddle's pick arrives empty (Round 9): choose, then walk in.
+    await page.locator('[data-huddle] [role="radio"]').first().click();
     await page.getByRole('button', { name: 'Walk in' }).click();
     for (let move = 0; move < 14; move += 1) {
       await settle(page);

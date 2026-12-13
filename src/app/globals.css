@@ -91,11 +91,8 @@
     transition: transform theme('transitionDuration.pop') cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
   }
-  /* Desktop hub shell: 240px left telemetry rail (WIDTH.nav) + main workspace from lg up, locked to header Col 1 & Col 2. */
+  /* Hub shell: one column on every width (Round 9, T2: the telemetry rail repeated the header). */
   .hub-grid { @apply grid grid-cols-1; }
-  @media (min-width: 1024px) {
-    .hub-grid { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 1.5rem; }
-  }
   /* Path workspace: active pillar trail + sticky 300px Brief rail from lg up, locked to header Col 2 & Col 3. */
   .path-grid { @apply grid grid-cols-1 items-start gap-6; }
   @media (min-width: 1024px) {

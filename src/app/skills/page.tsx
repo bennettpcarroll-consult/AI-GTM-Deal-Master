@@ -173,10 +173,10 @@ export default function SkillsPage() {
   );
 
   return (
-    <AppShell state={state} trajectory={trajectory} railExtra={dailyRepsCard}>
+    <AppShell state={state} trajectory={trajectory}>
       <WorkspacePage>
         <PageShellHeader title="Skills" />
-        <div className="lg:hidden">{dailyRepsCard}</div>
+        {dailyRepsCard}
 
         <div className="flex flex-col gap-4">
           {/* Apex Band: President's Club */}
