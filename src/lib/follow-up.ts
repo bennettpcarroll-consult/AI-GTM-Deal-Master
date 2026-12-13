@@ -73,7 +73,9 @@ export function dealBook(
   }>,
   drillIndexOf: (tier: number, drillId: string) => number,
   label: (signal: SignalId) => string,
-  nameOf: (speakerRole: string) => string
+  nameOf: (speakerRole: string) => string,
+  /** The drill's own target signals: a signal the meeting never reached stays a gap in the notes (Round 7, B-014). */
+  targets: (tier: number, drillId: string) => SignalId[] = () => []
 ): DealBookEntry[] {
   const latest = new Map<string, (typeof sessions)[number]>();
   for (const session of sessions) {
@@ -84,7 +86,8 @@ export function dealBook(
   }
   return [...latest.entries()]
     .map(([key, session]) => {
-      const signals = (Object.keys(session.bindings) as SignalId[]).filter((signal) => session.bindings[signal].bars >= 3);
+      const opened = (Object.keys(session.bindings) as SignalId[]).filter((signal) => session.bindings[signal].bars >= 3);
+      const signals = [...new Set([...targets(session.tier, session.drillId!).filter((signal) => session.bindings[signal]), ...opened])];
       const notes = compileFollowUp({ signals, bindings: session.bindings, transcript: session.transcript, label, nameOf, next: null });
       return { key, tier: session.tier, drillIndex: drillIndexOf(session.tier, session.drillId!), confirmed: notes.confirmed, gaps: notes.gaps, at: session.createdAt };
     })

@@ -241,3 +241,65 @@ describe('attention system', () => {
     expect(book[0]!.gaps).toEqual([]);
   });
 });
+
+/**
+ * Round 7 of the three-model flywheel (docs/flywheel/round-7-synthesis.md), wave 1: truth and coherence. Every theme
+ * here was filed by two or three models independently.
+ */
+describe('Round 7 wave 1: the meeting ends cleanly, one miss is one red', () => {
+  const room = read('src/components/room-session.tsx');
+
+  it('T2: the pod stops coaching the next turn once the meeting is over, and listeners stay quiet on a walkout', async () => {
+    const { deriveBackchannelThread } = await import('@/lib/anti-quiz');
+    const src = read('src/lib/anti-quiz.ts');
+    expect(src).toContain('if (lastPick && !ended)');
+    expect(room).toContain('ended: done && (!reaction || reactionSettled)');
+    expect(room).toContain('lastPick && !view.walkedOut');
+    expect(typeof deriveBackchannelThread).toBe('function');
+  });
+
+  it('T2: the last beat says Meeting closed or Walked out, and the walked seat reads Walked out', () => {
+    const words = loadCurriculum().room.meeting_end;
+    expect(words).toEqual({ closed: 'Meeting closed', walked_out: 'Walked out' });
+    expect(room).not.toContain("'Drill complete'");
+    expect(room).toContain('curriculum.room.meeting_end.walked_out : curriculum.room.posture[posture]');
+    expect(room).toContain('completion.forecast.before !== completion.forecast.after && (');
+  });
+
+  it('T3: red is the verdict and the cooled seat; coach, ledger outline, floor chip, rim and pointer stay ink', () => {
+    expect(read('src/components/reveal/team-aside.tsx')).not.toMatch(/bg-leak|border-leak/);
+    expect(read('src/components/reveal/backchannel-thread.tsx')).not.toMatch(/bg-leak|border-leak/);
+    expect(read('src/components/reveal/deal-telemetry-ribbon.tsx')).not.toContain('animate-guarded-shake border-leak');
+    expect(room).not.toContain("floorDelta < 0 ? 'border-leak");
+    expect(read('src/components/reveal/wide-table-stage.tsx')).not.toContain('? COLOR.leak.DEFAULT');
+  });
+
+  it('T7: the HUD, phone strip and quote dock wait for the state beat, and the phone bar shows the phase alone', () => {
+    expect(room).toContain('turns={shownRoom.sim.turns}');
+    expect(room).toContain('state={shownRoom}');
+    expect(room).toContain('<QuoteDock turns={shownRoom.sim.turns} />');
+    expect(room).toContain('detail={`${progress.value} of ${progress.max}`}');
+  });
+
+  it('truth fixes: forecast label on the Brief card, missed signals stay in call notes, no stock redline, voices by face', async () => {
+    expect(read('src/components/brief/brief-card.tsx')).toContain('{forecast.label}');
+    expect(read('src/components/reveal/tactile-beats.tsx')).not.toContain('§ 9.2');
+    const { pickVoice } = await import('@/lib/audio-director');
+    const voices = [
+      { name: 'Samantha', lang: 'en-US' },
+      { name: 'Daniel', lang: 'en-GB' },
+      { name: 'Thomas', lang: 'fr-FR' }
+    ];
+    expect(pickVoice(voices, 'Gemma, CFO', 'feminine')!.name).toBe('Samantha');
+    expect(pickVoice(voices, 'Malcolm, Procurement', 'masculine')!.name).toBe('Daniel');
+    expect(pickVoice(voices, 'Anyone', undefined)!.lang.startsWith('en')).toBe(true);
+    const bindings = { metrics: { bars: 0, transcript_turn_id: null }, economic_buyer: { bars: 0, transcript_turn_id: null } } as unknown as Parameters<typeof dealBook>[0][number]['bindings'];
+    const book = dealBook([{ tier: 1, mode: 'drill', drillId: 'd1', createdAt: '2026-12-01', bindings, transcript: [] }], () => 0, (signal) => signal, (role) => role, () => ['metrics', 'economic_buyer']);
+    expect(book[0]!.gaps.map((gap) => gap.signal)).toEqual(['metrics', 'economic_buyer']);
+  });
+
+  it('a failed meeting sends a note a seller would send, and move dots are 44px targets', () => {
+    expect(loadCurriculum().room.follow_up.none).not.toMatch(/nothing confirmed/i);
+    expect(room).toContain('className="group grid h-tap w-8 place-items-center"');
+  });
+});

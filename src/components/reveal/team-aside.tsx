@@ -98,11 +98,10 @@ export function TeamAside({
       data-backchannel-nudge=""
       aria-label="Team aside whisper"
       data-attn={attn}
-      style={!isAlert ? { background: COLOR.paper } : undefined}
+      style={{ background: COLOR.paper }}
       className={`team-aside-card animate-nudge-in rounded-nudge border-l-3 lg:flex lg:items-center lg:gap-3 ${
-        isAlert
-          ? 'border-leak border-l-leak bg-leak-soft/95'
-          : 'border-tableHairline border-l-profit bg-paper'
+        // One miss, one red (Round 7, T3): an alert from the pod is an ink rule, never a second red surface.
+        isAlert ? 'border-tableHairline border-l-ink bg-paper' : 'border-tableHairline border-l-profit bg-paper'
       }`}
     >
       {/* Header row with 24px avatar + sender name + role badge so body owns 100% width */}
@@ -120,12 +119,12 @@ export function TeamAside({
           <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
             <span
               className={`animate-ping-soft absolute inline-flex h-full w-full rounded-full ${
-                isAlert ? 'bg-leak' : 'bg-profit'
+                isAlert ? 'bg-ink' : 'bg-profit'
               }`}
             />
             <span
               className={`relative inline-flex h-2 w-2 rounded-full ${
-                isAlert ? 'bg-leak' : 'bg-profit'
+                isAlert ? 'bg-ink' : 'bg-profit'
               }`}
             />
           </span>

@@ -206,12 +206,9 @@ export function WideTableStage({
   const activeSpeakerId = isSeatedSpeaker ? visibleSeats[activeSeatIdx]!.key : (activeSpeaker ?? '');
 
   const activePosture = postureFor(state, activeSpeaker);
-  const tensionColor =
-    activePosture === 'guarded' || activePosture === 'checking_out' || activePosture === 'gone'
-      ? COLOR.leak.DEFAULT
-      : activePosture === 'leaning_in'
-        ? COLOR.profit.DEFAULT
-        : COLOR.tableInkBorder;
+  // One miss, one red (Round 7, T3: A-011, B-008, C-001). Red is the verdict and the cooled seat's own posture word;
+  // the rim dot and the pointer stay ink, so a miss no longer lights the table red as well.
+  const tensionColor = activePosture === 'leaning_in' ? COLOR.profit.DEFAULT : COLOR.tableInkBorder;
   const washOpacity =
     activePosture === 'leaning_in' || activePosture === 'guarded' || activePosture === 'checking_out'
       ? 0.055

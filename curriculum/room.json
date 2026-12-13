@@ -99,13 +99,17 @@
   ],
   "follow_up": {
     "open": "Thanks for the time today. What I heard:",
-    "none": "Nothing confirmed yet.",
+    "none": "I would value ten minutes to pick up where we left it.",
     "gaps": "Still to confirm:",
     "next": "Next step:",
     "title": "Your follow-up",
     "copy": "Copy for Monday",
     "copied": "Copied",
     "book": "Call notes"
+  },
+  "meeting_end": {
+    "closed": "Meeting closed",
+    "walked_out": "Walked out"
   },
   "debrief_headline": {
     "passed": "Next meeting earned.",

@@ -195,7 +195,8 @@ export function deriveBackchannelThread({
   pushbackOutcome,
   pod,
   selectedPlay,
-  delegatedOption
+  delegatedOption,
+  ended
 }: {
   picks: Pick[];
   beat: Beat | null;
@@ -210,6 +211,8 @@ export function deriveBackchannelThread({
   pod?: AccountPod;
   selectedPlay?: PreCallPlay | null;
   delegatedOption?: DelegationOption | null;
+  /** The meeting is over (closed or walked out): the pod stops coaching the next turn (Round 7, T2). */
+  ended?: boolean;
 }): BackchannelMessage[] {
   const messages: BackchannelMessage[] = [];
 
@@ -268,7 +271,7 @@ export function deriveBackchannelThread({
 
   // 2. React to the most recent pick in this meeting.
   const lastPick = picks.at(-1);
-  if (lastPick) {
+  if (lastPick && !ended) {
     const atRiskSignal = (Object.entries(signalStatuses) as [SignalId, SignalLedgerStatus][]).find(
       ([, st]) => st === 'at_risk'
     )?.[0];

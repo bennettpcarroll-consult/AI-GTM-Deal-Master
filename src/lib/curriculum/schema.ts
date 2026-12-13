@@ -598,6 +598,8 @@ export const roomSchema = z.object({
   follow_up: z.object({ open: nonEmpty, none: nonEmpty, gaps: nonEmpty, next: nonEmpty, title: nonEmpty, copy: nonEmpty, copied: nonEmpty, book: nonEmpty }),
   /** The debrief leads with the deal (R2, C13 / AG-UX-23): did the meeting earn the next one. */
   debrief_headline: z.object({ passed: nonEmpty, failed: nonEmpty }),
+  /** How a meeting ends on screen (Round 7, T2): the top bar, the last beat and the plate of the seat that walked. */
+  meeting_end: z.object({ closed: nonEmpty, walked_out: nonEmpty }),
   /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */
   forecast: z.object({
     stages: z.tuple([nonEmpty, nonEmpty, nonEmpty, nonEmpty]),

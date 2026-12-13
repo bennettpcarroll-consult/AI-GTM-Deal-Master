@@ -109,7 +109,8 @@ export default function PathPage() {
           const passedSteps = nodes.filter((node) => node.state === 'done').length;
           const complete = passedSteps === nodes.length;
           const isCurrent = unlocked && !complete;
-          const stage = pillar?.stage ?? rubric.transition_banner.title;
+          // The rail names the rung (Deal Inspector, Value Challenger...), which fits; the promise stays in the column (Round 7, T8).
+          const stage = rubric.role_title;
           return (
             <a
               key={tier}
@@ -131,7 +132,7 @@ export default function PathPage() {
               ) : !unlocked ? (
                 <Lock className="h-3 w-3 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
               ) : (
-                <span className="shrink-0 t-chip tabular-nums text-scale-ink">
+                <span className="shrink-0 t-chip tabular-nums text-ink">
                   {passedSteps}/{nodes.length}
                 </span>
               )}
@@ -197,7 +198,7 @@ export default function PathPage() {
                         />
                         <div className="flex min-w-0 flex-1 flex-col">
                           {isCurrent && (
-                            <span className="t-label text-scale-ink">
+                            <span className="t-label text-ink">
                               {fresh ? 'Start' : 'Up next'}
                             </span>
                           )}
@@ -272,7 +273,7 @@ export default function PathPage() {
                   className="scroll-mt-20 rounded-card border border-hairline bg-paper p-6 shadow-sm"
                   aria-labelledby={`pillar-${tier}`}
                 >
-                  <header className="rounded-panel border border-hairline border-l-4 border-l-scale-ink bg-paper p-5">
+                  <header className="rounded-panel border border-hairline border-l-4 border-l-ink bg-paper p-5">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex min-w-0 flex-1 flex-col gap-1">
                         <p className="t-label text-slate">
@@ -331,7 +332,7 @@ function StepSegments({ nodes, done }: { nodes: PathNode[]; done: number }) {
       {nodes.map((node, index) => (
         <span key={`${node.key}-${index}`} className="block h-1.5 flex-1 overflow-hidden rounded-full bg-deep">
           <span
-            className="block h-full rounded-full bg-scale-ink transition-[width] duration-bar ease-out"
+            className="block h-full rounded-full bg-profit transition-[width] duration-bar ease-out"
             style={{ width: index < done ? '100%' : '0%' }}
           />
         </span>
