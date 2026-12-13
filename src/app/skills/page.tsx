@@ -166,10 +166,8 @@ export default function SkillsPage() {
           Daily reps{due > 0 ? ` (${due})` : ''}
         </Link>
       ) : (
-        <span className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-hairline bg-deep/40 px-4 t-small font-normal text-slate">
-          <Lock className="h-3.5 w-3.5 stroke-1" aria-hidden="true" />
-          Daily reps
-        </span>
+        // Nothing to practise yet: say when reps open instead of showing a locked pill (Round 7, T6).
+        <p data-reps-empty className="t-small text-slate">Your first meeting opens daily reps.</p>
       )}
     </section>
   );
@@ -459,7 +457,7 @@ export default function SkillsPage() {
             />
           )}
 
-          <SixAxisDiagnostic summary={sixAxis} hasActivity={repsOpen} />
+          {repsOpen && <SixAxisDiagnostic summary={sixAxis} hasActivity={repsOpen} />}
 
           <ProofDossier
             seller={seller}

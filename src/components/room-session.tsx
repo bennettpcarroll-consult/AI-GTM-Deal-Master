@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Building2, Check, ChevronDown, Crown, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
+import { ArrowRight, Building2, Check, ChevronDown, Crown, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, Share2, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
-import { SIGNAL_IDS, type SignalId, type Skill, type Tier } from '@/lib/curriculum/schema';
+import { SIGNAL_IDS, type ClusterId, type SignalId, type Skill, type Tier, type VerticalId } from '@/lib/curriculum/schema';
+import { challengeHref } from '@/lib/challenge';
 import { carryFrom, chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
 import { REVEAL_BEATS, addedTurns, coachingGoal, enterAdvances, splitSpeaker, verdictWord, type RevealBeat } from '@/lib/reveal';
 import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens';
@@ -1864,6 +1865,20 @@ function Debrief({
     accountSeed
   );
   const nameOf = (speaker: string) => castOf(speaker)?.firstName ?? splitSpeaker(speaker).name;
+  const [shared, setShared] = useState(false);
+  // The same deal on this pillar, with the sender's first-time count and nothing else: no moves, no answers.
+  const shareMeeting = async () => {
+    const [clusterId, verticalId, seatId] = trajectoryId.split('__') as [ClusterId, VerticalId, string | undefined];
+    const href = challengeHref({ clusterId, verticalId, ...(seatId ? { seatId } : {}), tier, ...(firstPass ? { firstTime: 1 } : {}) });
+    const url = `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${href}`;
+    try {
+      if (navigator.share) await navigator.share({ title: curriculum.room.share.title, url });
+      else await navigator.clipboard.writeText(url);
+      setShared(true);
+    } catch {
+      // The share sheet was closed: nothing to do.
+    }
+  };
   const missingSignal = isBoss ? undefined : room.sim.targetSignals.find((signal) => room.sim.bindings[signal].bars !== 4);
   const missedBeats = [...new Set((record.misses ?? []).map((miss) => miss.beatId))];
   const canRetry = Boolean(scene && isBoss && !grade.passed && missedBeats.length > 0 && onRetry && !room.walkedOut);
@@ -2118,6 +2133,18 @@ function Debrief({
               </Link>
             )}
 
+            {!isBoss && (
+              // Play my meeting (Round 7, T4: A-002, B-001, C-011): a colleague gets the same deal, spoiler-free.
+              <button
+                type="button"
+                data-challenge-share=""
+                onClick={() => void shareMeeting()}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-2 t-small font-medium text-ink transition hover:bg-deep"
+              >
+                <Share2 className="h-4 w-4" aria-hidden="true" />
+                {shared ? curriculum.room.share.done : curriculum.room.share.cta}
+              </button>
+            )}
             <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
               {grade.passed && !canRetry && next ? (
                 // The next meeting, by name (R2, AG-UX-23): whoIsNext was computed and never shown.
@@ -2201,8 +2228,9 @@ function Debrief({
                       <span className="sr-only">{row.done ? ', verified' : ', not verified'}</span>
                     </span>
                     {!row.done && <span className="t-small">{row.next}</span>}
-                    {/* The buyer's words sit under the signal they prove, so the debrief quotes each line once. */}
-                    {row.done && row.proof && (
+                    {/* The buyer's words sit under the signal they prove. On a drill the follow-up already quotes them, so
+                        only the capstone repeats them here (Round 7, B-012: say it once). */}
+                    {isBoss && row.done && row.proof && (
                       <span className="mt-0.5 flex flex-col gap-0.5 border-l-2 pl-3" style={{ borderColor: BRAND.profit }}>
                         <span className="t-small text-charcoal">“{row.proof.content}”</span>
                         <span className="t-chip text-slate">
@@ -2229,7 +2257,8 @@ function Debrief({
 /** Folded by default: each miss with what the buyer said, what you said and the elite move. */
 function MovesToSharpen({ misses }: { misses: Pick[] }) {
   return (
-    <details open className="group mt-6 rounded-panel border border-hairline">
+    // Closed by default (Round 7, B-005): the move-by-move strip above already opens each miss, so it prints once.
+    <details className="group mt-6 rounded-panel border border-hairline">
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 [&::-webkit-details-marker]:hidden">
         <span className="t-item">Moves to sharpen ({misses.length})</span>
         <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, ChevronRight, Lock } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Lock, Repeat } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { AddIndustry } from '@/components/add-industry';
 import { BriefCard } from '@/components/brief/brief-card';
@@ -22,6 +22,8 @@ import { DealTrophyPlaque } from '@/components/trophy/deal-trophy-plaque';
 import { deriveDealTrophy, loadSellerProfile } from '@/lib/trophy';
 import { assignRoomArchetypes, assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
 import { setReviewer, tierUnlocked } from '@/lib/store';
+import { dayKey } from '@/lib/engagement';
+import { dueSharpen } from '@/lib/sharpen';
 import { useAppState } from '@/lib/use-app-state';
 
 export default function PathPage() {
@@ -96,6 +98,22 @@ export default function PathPage() {
   // "Start" only before the first step is played. After that the marker says "Up next".
   const fresh = !allNodes.some(({ nodes }) => nodes.some((node) => node.state === 'done'));
 
+  // Today's pull: the moves you missed come back here when they are due, so the path is the one place to start a day (Round 7, T5).
+  const due = dueSharpen(state, trajectory.id, dayKey()).length;
+  const dueRow = due > 0 && (
+    <Link
+      href="/reps"
+      data-path-due
+      className="flex items-center gap-3 rounded-panel border border-hairline bg-paper px-4 py-3 transition duration-quick ease-settle hover:border-ink"
+    >
+      <Repeat className="h-4 w-4 shrink-0 text-ink" strokeWidth={1.75} aria-hidden="true" />
+      <span className="min-w-0 flex-1 t-small font-medium text-ink">
+        Today&apos;s reps · {due} missed {due === 1 ? 'move' : 'moves'} due
+      </span>
+      <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
+    </Link>
+  );
+
   const dealArcCard = (
     <section
       aria-label="Deal arc"
@@ -140,6 +158,7 @@ export default function PathPage() {
           );
         })}
       </nav>
+      {dueRow && <div className="px-3 pb-3">{dueRow}</div>}
     </section>
   );
 
@@ -162,6 +181,7 @@ export default function PathPage() {
             <div className="flex flex-col gap-4 lg:hidden">
               <SeatStrip trajectory={trajectory} update={update} />
               <BriefCard curriculum={curriculum} trajectory={trajectory} />
+              {dueRow}
             </div>
             {allNodes.map(({ tier, pillar, nodes }) => {
               const rubric = curriculum.rubrics[tier];
