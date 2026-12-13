@@ -43,7 +43,8 @@ function stagePx(width) {
 async function settle(page) {
   await page.waitForFunction(() => {
     const value = document.querySelector('[data-reveal]')?.getAttribute('data-reveal');
-    const sheet = [...document.querySelectorAll('button')].some((button) => button.textContent.trim() === 'Continue');
+    // The Continue button carries an Enter keycap, so its text starts with Continue rather than equalling it.
+    const sheet = [...document.querySelectorAll('button')].some((button) => /^Continue/.test(button.textContent.trim()));
     if (value === 'ready') return true;
     return value === 'sheet' && sheet;
   }, null, { timeout: 8000 });
@@ -125,12 +126,13 @@ async function readLayout(page) {
         let optionsSeen = 0;
         for (let move = 0; move < 14; move += 1) {
           await settle(page);
-          const sheet = page.getByRole('button', { name: 'Continue', exact: true });
+          const sheet = page.getByRole('button', { name: /^Continue/ });
           if (await sheet.count()) {
             await sheet.click();
             continue;
           }
-          const choices = page.locator('[role=group] button');
+          // The moves only: proof chips share a group role, and clicking one pins a chip instead of making a move.
+          const choices = page.locator('[aria-label="Your move"] button.choice:not([disabled])');
           const count = await choices.count();
           if (count === 0) break;
           const reveal = await page.locator('[data-reveal]').getAttribute('data-reveal');

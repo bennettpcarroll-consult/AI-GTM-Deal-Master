@@ -2009,8 +2009,8 @@ function Debrief({
                     >
                       <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size="xl" posture={portraitPosture} />
                       <div className="w-full min-w-0">
-                        <p className="truncate font-serif t-heading text-ink">{fullName}</p>
-                        <p className="truncate t-chip text-slate">{shortRole(seat.role || seat.key)}</p>
+                        <p data-allow-truncate="" className="truncate font-serif t-heading text-ink">{fullName}</p>
+                        <p data-allow-truncate="" className="truncate t-chip text-slate">{shortRole(seat.role || seat.key)}</p>
                         <p className={`t-chip font-medium ${postureTone}`}>{postureLabel}</p>
                       </div>
                     </li>

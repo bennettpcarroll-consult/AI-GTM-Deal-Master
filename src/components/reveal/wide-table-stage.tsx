@@ -304,7 +304,7 @@ export function WideTableStage({
               <RolePortrait assignment={assignment} size="xl" posture={meta.portrait} />
             </div>
             <div className="min-w-0 flex-1">
-              <p data-seat-name="" className="truncate font-serif t-heading leading-tight text-tableInkBorder">
+              <p data-seat-name="" data-allow-truncate="" className="truncate font-serif t-heading leading-tight text-tableInkBorder">
                 {displayName}
               </p>
               <p className="mt-0.5 line-clamp-2 t-chip leading-tight text-slate">
@@ -338,7 +338,7 @@ export function WideTableStage({
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1">
-                <p data-seat-name="" className="truncate t-chip font-medium leading-tight text-charcoal">
+                <p data-seat-name="" data-allow-truncate="" className="truncate t-chip font-medium leading-tight text-charcoal">
                   {displayName}
                 </p>
                 <span
@@ -350,11 +350,11 @@ export function WideTableStage({
               {thinking ? (
                 <ThinkingDots />
               ) : cue ? (
-                <p key={cue.cue} data-listener-cue={cue.tone} className="animate-rise truncate t-chip italic leading-tight text-charcoal">
+                <p key={cue.cue} data-listener-cue={cue.tone} data-allow-truncate="" className="animate-rise truncate t-chip italic leading-tight text-charcoal">
                   {cue.cue}
                 </p>
               ) : (
-                <p className="truncate t-chip font-normal leading-tight text-slate">{seatRole}</p>
+                <p data-allow-truncate="" className="truncate t-chip font-normal leading-tight text-slate">{seatRole}</p>
               )}
             </div>
           </button>
@@ -597,7 +597,7 @@ function EvidenceSlips({ items }: { items: TableEvidence[] }) {
                 className={`h-1.5 w-1.5 shrink-0 rounded-full ${item.status === 'verified' ? 'bg-profit' : item.status === 'at_risk' ? 'bg-leak' : 'bg-slate'}`}
               />
               <span className="font-medium text-ink">{item.label}</span>
-              <span className={`italic ${expanded ? 'max-w-stage' : 'max-w-label truncate'}`}>“{item.quote}”</span>
+              <span data-allow-truncate="" className={`italic ${expanded ? 'max-w-stage' : 'max-w-label truncate'}`}>“{item.quote}”</span>
             </button>
           </li>
         );

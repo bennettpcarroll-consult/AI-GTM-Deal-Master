@@ -65,7 +65,7 @@ export function BriefCard({ curriculum, trajectory }: { curriculum: Curriculum; 
         >
           <span className="flex min-w-0 items-center gap-2">
             <VendorBadge id={rival.id} alt={rival.name} size="sm" />
-            <span className="truncate">
+            <span className="min-w-0">
               <span className="font-medium text-ink">{rival.name}</span> in the deal
             </span>
           </span>

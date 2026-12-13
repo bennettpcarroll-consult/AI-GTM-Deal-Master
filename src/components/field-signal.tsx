@@ -36,7 +36,7 @@ export function FieldSignalLine({ signal }: { signal: FieldSignal }) {
       className="group flex min-w-0 items-baseline gap-2 t-small text-charcoal hover:text-ink"
     >
       <span className="t-label shrink-0 text-profit-ink">{signalStamp(signal)}</span>
-      <span className="truncate font-medium text-ink">{signal.headline}</span>
+      <span data-allow-truncate="" className="truncate font-medium text-ink">{signal.headline}</span>
       <ArrowUpRight className="h-3.5 w-3.5 shrink-0 self-center text-slate group-hover:text-ink" aria-hidden="true" />
       <span className="sr-only">{signal.source.name} (opens in a new tab)</span>
     </a>
