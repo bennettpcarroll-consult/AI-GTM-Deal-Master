@@ -596,9 +596,9 @@ export const roomSchema = z.object({
   silence_tell: z.tuple([nonEmpty, nonEmpty]),
   /** The Monday follow-up's fixed words (R2, C14); every other line is the buyer's own, from bound turns. */
   share: z.object({ cta: nonEmpty, done: nonEmpty, title: nonEmpty }),
-  follow_up: z.object({ open: nonEmpty, none: nonEmpty, gaps: nonEmpty, next: nonEmpty, title: nonEmpty, copy: nonEmpty, copied: nonEmpty, book: nonEmpty }),
+  follow_up: z.object({ open: nonEmpty, open_none: nonEmpty, none: nonEmpty, gaps: nonEmpty, next: nonEmpty, title: nonEmpty, copy: nonEmpty, copied: nonEmpty, book: nonEmpty }),
   /** The debrief leads with the deal (R2, C13 / AG-UX-23): did the meeting earn the next one. */
-  debrief_headline: z.object({ passed: nonEmpty, failed: nonEmpty, missing: nonEmpty }),
+  debrief_headline: z.object({ passed: nonEmpty, failed: nonEmpty }),
   /** How a meeting ends on screen (Round 7, T2): the top bar, the last beat and the plate of the seat that walked. */
   meeting_end: z.object({ closed: nonEmpty, walked_out: nonEmpty }),
   /** The deal remembers (Round 7, T1): what the last meeting left, on the title card, the cooled seat and the breakout. `{name}`, `{n}` are filled in. */
@@ -618,6 +618,10 @@ export const roomSchema = z.object({
     ask_asset: nonEmpty,
     bring: nonEmpty,
     walk_in: nonEmpty,
+    /** The debrief's first line answers the anchor (Round 8, T7): what you left with, and every signal still missing. */
+    left_with: nonEmpty,
+    left_without: nonEmpty,
+    still_missing: nonEmpty,
     signals: z.record(signalIdSchema, nonEmpty).refine((map) => SIGNAL_IDS.every((id) => Boolean(map[id])), 'every signal needs an anchor phrase')
   }),
   /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */

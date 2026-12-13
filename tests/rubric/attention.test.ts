@@ -9,7 +9,7 @@ import { listenerCues } from '@/lib/listeners';
 import { agendaPhase } from '@/lib/agenda';
 import { compileFollowUp, dealBook, followUpText } from '@/lib/follow-up';
 import type { Pick } from '@/lib/deal-room';
-import { anchorFor } from '@/lib/anchor';
+import { anchorAnswer, anchorFor } from '@/lib/anchor';
 import { SIGNAL_IDS } from '@/lib/curriculum/schema';
 
 /**
@@ -334,8 +334,9 @@ describe('Round 7 wave 2: the deal remembers', () => {
 
   it('the meeting closes: the lamp lowers, and a failed debrief leads with what is still to win', () => {
     expect(stage).toContain('data-meeting-ended');
-    expect(room).toContain('curriculum.room.debrief_headline.missing');
-    expect(loadCurriculum().room.debrief_headline.missing).toContain('{signal}');
+    // Round 8 (T7): what is still to win is said once, in the anchor's own words, right under the headline.
+    expect(room).toContain('data-debrief-anchor');
+    expect(loadCurriculum().room.huddle.still_missing).toContain('{a}');
   });
 });
 
@@ -353,9 +354,10 @@ describe('Round 7 wave 3: pull and share', () => {
     expect(share.done.length).toBeGreaterThan(0);
   });
 
-  it('the debrief says each quote once: moves to sharpen start closed, the proof quote only on the boss', () => {
-    const sharpen = room.slice(room.indexOf('function MovesToSharpen'), room.indexOf('function MovesToSharpen') + 400);
-    expect(sharpen).toMatch(/<details(?![^>]*\bopen\b)[^>]*>/);
+  it('the debrief says each quote once: the move strip opens each miss, the proof quote only on the boss', () => {
+    // Round 8 (Benney: remove duplicates): the move-by-move strip already opens every miss, so the second list is gone.
+    expect(room).not.toContain('function MovesToSharpen');
+    expect(room).toContain('<CallMoment');
   });
 
   it('due misses pull from the path, and skills shows nothing that has no value yet', () => {
@@ -471,5 +473,30 @@ describe('Round 8 wave 2: one huddle, one anchor', () => {
     for (const gone of ['% floor', 'Deal ledger', 'openDebts', 'Hostile', 'dealValueLabel']) expect(ribbon).not.toContain(gone);
     // The drawer still holds them, one tap away.
     expect(read('src/components/reveal/deal-sheet.tsx')).toContain('% floor');
+  });
+});
+
+describe('Round 8 wave 3: the debrief answers first', () => {
+  const room = read('src/components/room-session.tsx');
+  const huddle = loadCurriculum().room.huddle;
+
+  it('the first line answers the anchor and names every signal still missing', () => {
+    const won = (signal: string) => signal === 'metrics';
+    expect(anchorAnswer(huddle, ['metrics', 'economic_buyer', 'champion'], won)).toBe(
+      `You left with ${huddle.signals.metrics}. Still missing: ${huddle.signals.economic_buyer} and ${huddle.signals.champion}.`
+    );
+    expect(anchorAnswer(huddle, ['metrics', 'economic_buyer'], () => false)).toBe(
+      `You left without ${huddle.signals.metrics} and ${huddle.signals.economic_buyer}.`
+    );
+    expect(anchorAnswer(huddle, ['metrics'], () => true)).toBe(`You left with ${huddle.signals.metrics}.`);
+    expect(room).toContain('data-debrief-anchor');
+  });
+
+  it('one primary and one quiet action, one red, and no "What I heard" over nothing heard', () => {
+    expect(room).not.toContain('Practice again');
+    expect(room).not.toContain('bg-leak-soft p-4" role="status"');
+    const text = followUpText({ confirmed: [], gaps: [{ signal: 'metrics', label: 'Metrics' }], next: null }, loadCurriculum().room.follow_up);
+    expect(text.split('\n')[0]).toBe(loadCurriculum().room.follow_up.open_none);
+    expect(room).toContain('words.open_none');
   });
 });
