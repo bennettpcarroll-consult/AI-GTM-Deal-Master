@@ -2,6 +2,7 @@ import { RolePortrait } from '@/components/reveal/role-portrait';
 import { VetoBadge } from '@/components/veto-badge';
 import type { BriefPerson, DealBrief } from '@/lib/brief';
 import { arcFor, dealAccount, type Curriculum } from '@/lib/curriculum/load';
+import { setUpRoom } from '@/lib/deal-room';
 import { assignRoomArchetypes, type ArchetypeAssignment } from '@/lib/role-archetypes';
 import type { Trajectory } from '@/lib/store';
 
@@ -24,9 +25,18 @@ export function briefFaces(curriculum: Curriculum, trajectory: Trajectory, brief
     }
     return faces;
   }
-  const seats = brief.people.map((person) => ({ key: person.role, name: person.role, role: person.role }));
-  const assigned = assignRoomArchetypes(seats, account.scenario.id);
-  for (const person of brief.people) faces[person.name] = assigned[person.role]!;
+  // One cast per path (Round 10, A-010): the room seats a generated deal's committee by role under the path's seed, so
+  // the brief does the same over the room's own seats. Anyone the room never seats is drawn beside them, never over them.
+  const seed = `${trajectory.clusterId}__${trajectory.verticalId}`;
+  const room = setUpRoom(curriculum, { clusterId: trajectory.clusterId, verticalId: trajectory.verticalId, ...(seatId ? { seatId } : {}), tier: 1, mode: 'drill', drillIndex: 0, attempt: 0 });
+  const roomSeats = room.payload.personas.map((persona) => ({ key: persona.role, name: persona.role, role: '' }));
+  const inRoom = assignRoomArchetypes(roomSeats, seed);
+  const extra = brief.people.filter((person) => !inRoom[person.role]).map((person) => ({ key: person.role, name: person.role, role: '' }));
+  const beside = extra.length ? assignRoomArchetypes([...roomSeats, ...extra], seed) : {};
+  for (const person of brief.people) {
+    const face = inRoom[person.role] ?? beside[person.role];
+    if (face) faces[person.name] = face;
+  }
   return faces;
 }
 

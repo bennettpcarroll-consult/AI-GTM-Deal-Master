@@ -108,3 +108,36 @@ describe('Round 10 wave 2: mission control and nested intel', () => {
     expect(read('src/app/path/page.tsx')).not.toContain('border-l-4 border-l-ink');
   });
 });
+
+describe('Round 10 wave 3: one cast per path', () => {
+  it('A-010: the Deal page and the Brief name every buyer the way the huddle and the room do, on every path', async () => {
+    const { loadCurriculum } = await import('@/lib/curriculum/load');
+    const { allPaths } = await import('@/lib/paths');
+    const { setUpRoom } = await import('@/lib/deal-room');
+    const { dealBrief } = await import('@/lib/brief');
+    const { briefFaces } = await import('@/components/brief/brief-people');
+    const { castLookup } = await import('@/lib/role-archetypes');
+    const { addOrActivateTrajectory, emptyAppState } = await import('@/lib/store');
+    const curriculum = loadCurriculum();
+    for (const { clusterId, verticalId, seatId, where } of allPaths(curriculum)) {
+      const trajectory = { ...addOrActivateTrajectory(emptyAppState(), clusterId, verticalId, []).trajectories[0]!, ...(seatId ? { seatId } : {}) };
+      const brief = dealBrief(curriculum, trajectory);
+      const faces = briefFaces(curriculum, trajectory, brief);
+      const { payload, rc } = setUpRoom(curriculum, { clusterId, verticalId, ...(seatId ? { seatId } : {}), tier: 1, mode: 'drill', drillIndex: 0, attempt: 0 });
+      if (rc.arc) continue;
+      const room = castLookup(payload.personas.map((persona) => ({ key: persona.role, name: persona.role, role: '' })), `${clusterId}__${verticalId}`);
+      for (const persona of payload.personas) if (faces[persona.role]) expect(faces[persona.role]!.firstName, `${where} ${persona.role}`).toBe(room(persona.role)?.firstName);
+    }
+  });
+});
+
+describe('Round 10 wave 3: the huddle on the grid', () => {
+  it('B-008, A-015: the huddle fills the frame, the pick beside the team, and a disabled Walk in shows no keycap', () => {
+    const huddle = read('src/components/reveal/huddle.tsx');
+    expect(huddle).toContain('lg:grid-cols-12');
+    expect(huddle).toContain('lg:col-span-7');
+    expect(huddle).toContain('data-huddle-pick');
+    expect(huddle).not.toContain('max-w-stage');
+    expect(huddle).toContain('{ready && <span');
+  });
+});

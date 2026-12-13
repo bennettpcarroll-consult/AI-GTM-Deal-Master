@@ -22,7 +22,6 @@ export function Huddle({
   rvp,
   rvpLines,
   se,
-  seLead,
   ask,
   options,
   selectedId,
@@ -39,8 +38,6 @@ export function Huddle({
   rvp: PodMember;
   rvpLines: string[];
   se: PodMember;
-  /** The SE's line before the ask: the rival in play and our pivot (Round 9, T4). */
-  seLead?: string | null;
   ask: string | null;
   options: HuddleOption[];
   selectedId: string | null;
@@ -55,46 +52,51 @@ export function Huddle({
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-5 py-6">
       {faces}
-      <section data-huddle="" aria-label="Huddle" className="lit-set flex animate-rise flex-col gap-6 rounded-card border border-tableHairline p-5 shadow-sm lg:p-8">
-        <div className="flex flex-col gap-2">
-          <p className="t-small font-medium text-slate">{label}</p>
-          <h1 data-anchor-line="" className="max-w-stage t-title text-ink">
-            {anchor}
-          </h1>
+      {/* The huddle fills the frame (Round 10, B-008): the team on the left, the one pick beside it. It says only what
+          the Deal page does not: what the last meeting left, then the one question (Round 10, A-023, B-007). */}
+      <section data-huddle="" aria-label="Huddle" className="lit-set grid animate-rise grid-cols-1 gap-6 rounded-card border border-tableHairline p-5 shadow-sm lg:grid-cols-12 lg:gap-8 lg:p-8">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
+          <div className="flex flex-col gap-2">
+            <p className="t-small font-medium text-slate">{label}</p>
+            <h1 data-anchor-line="" className="t-title text-ink">
+              {anchor}
+            </h1>
+          </div>
+
+          <ol className="flex flex-col gap-4" aria-label="Your team">
+            {rvpLines.length > 0 && <HuddleLine member={rvp} lines={rvpLines} />}
+            {ask && <HuddleLine member={se} lines={[ask]} />}
+          </ol>
         </div>
 
-        <ol className="flex max-w-stage flex-col gap-4" aria-label="Your team">
-          {rvpLines.length > 0 && <HuddleLine member={rvp} lines={rvpLines} />}
-          {ask && <HuddleLine member={se} lines={[...(seLead ? [seLead] : []), ask]} />}
-        </ol>
-
         {ask && options.length > 0 && (
-          <div className="grid max-w-stage grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup" aria-label={ask}>
-            {options.map((option) => {
-              const active = option.id === selectedId;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => onSelect(option.id)}
-                  className={`flex items-center justify-between gap-3 rounded-tile border-2 bg-paper px-4 py-3 text-left transition-colors duration-pop ${
-                    active ? 'border-ink' : 'border-hairline hover:border-rule-strong'
-                  }`}
-                >
-                  <span className={`t-small font-medium leading-snug ${active ? 'text-ink' : 'text-charcoal'}`}>{option.label}</span>
-                  {active && <Check className="h-4 w-4 shrink-0 text-ink" strokeWidth={2.25} aria-hidden="true" />}
-                </button>
-              );
-            })}
+          <div data-huddle-pick="" className="flex min-w-0 flex-col justify-end gap-4 border-t border-tableHairline pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <div className="grid grid-cols-1 gap-2" role="radiogroup" aria-label={ask}>
+              {options.map((option) => {
+                const active = option.id === selectedId;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => onSelect(option.id)}
+                    className={`flex items-center justify-between gap-3 rounded-tile border-2 bg-paper px-4 py-3 text-left transition-colors duration-pop ${
+                      active ? 'border-ink' : 'border-hairline hover:border-rule-strong'
+                    }`}
+                  >
+                    <span className={`t-small font-medium leading-snug ${active ? 'text-ink' : 'text-charcoal'}`}>{option.label}</span>
+                    {active && <Check className="h-4 w-4 shrink-0 text-ink" strokeWidth={2.25} aria-hidden="true" />}
+                  </button>
+                );
+              })}
+            </div>
+            {reply && (
+              <ol aria-live="polite">
+                <HuddleLine member={se} lines={[reply]} quiet />
+              </ol>
+            )}
           </div>
-        )}
-
-        {reply && (
-          <ol aria-live="polite" className="max-w-stage">
-            <HuddleLine member={se} lines={[reply]} quiet />
-          </ol>
         )}
         {/* On a phone only Walk in pins; the field signal and rules sit here, so the last line clears the footer (Round 9, A-023). */}
         <div className="flex flex-col gap-1 sm:hidden empty:hidden">{footer}</div>
@@ -106,7 +108,8 @@ export function Huddle({
         <button type="button" className="btn-primary shrink-0 whitespace-nowrap sm:w-auto sm:px-10" onClick={onWalkIn} disabled={!ready}>
           <span>{walkIn}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          <span className="hidden rounded-xs bg-canvasPaper/15 px-1.5 py-0.5 text-small font-medium text-canvasPaper sm:inline">Enter</span>
+          {/* No keycap on a disabled action (Round 10, A-015): it shows once Walk in is live. */}
+          {ready && <span className="hidden rounded-xs bg-canvasPaper/15 px-1.5 py-0.5 text-small font-medium text-canvasPaper sm:inline">Enter</span>}
         </button>
       </div>
     </div>

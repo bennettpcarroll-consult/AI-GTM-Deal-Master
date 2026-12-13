@@ -161,8 +161,6 @@
     "anchor_two": "Leave with {a} and {b}.",
     "anchor_boss": "Win every signal. No red flags.",
     "open": "Still open from last time: {signals}.",
-    "veto": "{name} can stop it. {reason}",
-    "rival": "{rival} is in. {pivot}",
     "ask_play": "How do we open?",
     "ask_asset": "I can bring one thing into the room. Which?",
     "bring": "I'll bring the {asset}.",

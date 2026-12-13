@@ -15,8 +15,6 @@ import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens'
 import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
 import { DealSheet } from './reveal/deal-sheet';
 import { BriefSheet, openBrief } from './brief/brief-sheet';
-import { briefFaces } from './brief/brief-people';
-import { dealBrief } from '@/lib/brief';
 import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RedlineClauseBeat } from './reveal/tactile-beats';
@@ -680,32 +678,19 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           .filter(([, binding]) => binding.bars < 4)
           .map(([id]) => signalLabel(id as SignalId).toLowerCase())
       : [];
-    // The huddle speaks the brief (Round 9, T4): before the first meeting the RVP gives our position and who can stop
-    // it, and why; the SE names the rival in play and our pivot before the one question. Nothing to look up in a tab.
-    const deal = dealBrief(curriculum, trajectory);
-    const vetoPerson = deal.people.find((person) => person.veto);
-    const vetoFace = vetoPerson ? briefFaces(curriculum, trajectory, deal)[vetoPerson.name] : undefined;
-    const vetoName = vetoPerson ? (vetoPerson.name === vetoPerson.role ? (vetoFace?.firstName ?? vetoPerson.role) : vetoPerson.name.split(' ')[0]!) : null;
-    const vetoLine = vetoName && deal.veto.reason ? fill(huddleCopy.veto, { name: vetoName, reason: deal.veto.reason }) : null;
-    const rival = deal.company?.rival;
-    const pivot = rival ? deal.company?.rivals.find((card) => card.rival.id === rival.id)?.counter : undefined;
-    const seLead = !isBoss && rival && pivot ? fill(huddleCopy.rival, { rival: rival.name, pivot }) : null;
-    const opening = !isBoss && drillIndex === 0 && tier === 1 && !coldName && !carry?.quote;
-    // The RVP speaks first: what this meeting is for, and what the last one left (the deal remembers, Round 7).
-    const rvpLines = opening ? [deal.company?.narrative ?? null, vetoLine].filter((line): line is string => Boolean(line)) : [
-      coldName
-        ? fill(curriculum.room.memory.breakout, { name: coldName, n: drillIndex })
-        : carry?.quote
-          ? `${fill(curriculum.room.memory.won, { name: memoryName(carry.quote.speakerRole) })} “${carry.quote.content}”`
-          : scene
-            ? scene.setting
-            : isBoss
-              ? rubric.boss_fight.learner_brief
-              : (drill?.prompt ?? ''),
-      openPrev.length > 0 ? fill(huddleCopy.open, { signals: openPrev.slice(0, 2).join(' and ') }) : null
-    ].filter((line): line is string => Boolean(line));
-    // The veto's reason rides into every later meeting's opening where nothing was carried, so it is never lost.
-    if (!opening && !isBoss && vetoLine && rvpLines.length < 2) rvpLines.push(vetoLine);
+    // Said once (Round 10, A-023, B-007): the Deal page carries our position, the veto and why, and the rival's pivot,
+    // so the huddle says only what is new. The RVP speaks when the last meeting left something (the deal remembers,
+    // Round 7); before the first meeting the SE's one question is the whole huddle.
+    const rvpLines = isBoss
+      ? [rubric.boss_fight.learner_brief]
+      : [
+          coldName
+            ? fill(curriculum.room.memory.breakout, { name: coldName, n: drillIndex })
+            : carry?.quote
+              ? `${fill(curriculum.room.memory.won, { name: memoryName(carry.quote.speakerRole) })} “${carry.quote.content}”`
+              : null,
+          openPrev.length > 0 ? fill(huddleCopy.open, { signals: openPrev.slice(0, 2).join(' and ') }) : null
+        ].filter((line): line is string => Boolean(line));
     // The SE asks the one question: how we open in meeting 1, which asset to bring after it. A capstone has no question.
     const delegating = !isBoss && drillIndex > 0;
     const ask = isBoss ? null : delegating ? huddleCopy.ask_asset : huddleCopy.ask_play;
@@ -744,7 +729,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             rvp={pod.members.rvp}
             rvpLines={rvpLines}
             se={pod.members.se}
-            seLead={seLead}
             ask={ask}
             options={options}
             selectedId={isBoss || !huddlePicked ? null : selectedId}
@@ -1570,8 +1554,9 @@ function SignalTracker({
               return (
                 <span key={`${signal}-${won}`} data-signal-pill={signal} className={`flex min-w-0 items-center gap-1 ${won ? 'animate-pop text-profit-ink' : 'text-slate'}`}>
                   {won ? <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> : <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-dashed border-slate" aria-hidden="true" />}
-                  <span className="truncate">{signalShort(signal)}</span>
-                  <span className="sr-only">{won ? 'verified' : 'open'}</span>
+                  {/* On a phone the dots alone, so the meeting phase beside them stays readable (Round 10, A-016). */}
+                  <span className="hidden truncate sm:inline">{signalShort(signal)}</span>
+                  <span className="sr-only">{`${signalShort(signal)} ${won ? 'verified' : 'open'}`}</span>
                 </span>
               );
             })}
