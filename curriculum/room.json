@@ -110,7 +110,8 @@
     "title": "Your follow-up",
     "copy": "Copy for Monday",
     "copied": "Copied",
-    "book": "Call notes"
+    "book": "Call notes",
+    "open_none": "Thanks for the time today."
   },
   "memory": {
     "cold": "{name} left the last meeting guarded.",
@@ -124,8 +125,7 @@
   },
   "debrief_headline": {
     "passed": "Next meeting earned.",
-    "failed": "No next step yet.",
-    "missing": "Still to win: {signal}."
+    "failed": "No next step yet."
   },
   "forecast": {
     "stages": [
@@ -165,6 +165,9 @@
     "ask_asset": "I can bring one thing into the room. Which?",
     "bring": "I'll bring the {asset}.",
     "walk_in": "Walk in",
+    "left_with": "You left with {a}.",
+    "left_without": "You left without {a}.",
+    "still_missing": "Still missing: {a}.",
     "signals": {
       "metrics": "a number they will be measured on",
       "economic_buyer": "the name of who signs",
