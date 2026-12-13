@@ -13,6 +13,7 @@
       "Simulated: model risk re-approves every model version change"
     ],
     "veto": "owen",
+    "veto_reason": "Every model change lands on their desk as a new validation.",
     "badge": "ANZ case",
     "disclosure": "Simulation. Public facts are cited; the people, internal numbers and dialogue are invented.",
     "value": {

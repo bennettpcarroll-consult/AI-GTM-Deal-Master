@@ -22,6 +22,7 @@ export function Huddle({
   rvp,
   rvpLines,
   se,
+  seLead,
   ask,
   options,
   selectedId,
@@ -38,6 +39,8 @@ export function Huddle({
   rvp: PodMember;
   rvpLines: string[];
   se: PodMember;
+  /** The SE's line before the ask: the rival in play and our pivot (Round 9, T4). */
+  seLead?: string | null;
   ask: string | null;
   options: HuddleOption[];
   selectedId: string | null;
@@ -62,7 +65,7 @@ export function Huddle({
 
         <ol className="flex max-w-stage flex-col gap-4" aria-label="Your team">
           {rvpLines.length > 0 && <HuddleLine member={rvp} lines={rvpLines} />}
-          {ask && <HuddleLine member={se} lines={[ask]} />}
+          {ask && <HuddleLine member={se} lines={[...(seLead ? [seLead] : []), ask]} />}
         </ol>
 
         {ask && options.length > 0 && (

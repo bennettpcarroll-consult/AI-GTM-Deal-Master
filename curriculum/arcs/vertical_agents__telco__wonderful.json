@@ -13,6 +13,7 @@
       "Simulated: about 2.4M billing calls a year still reach a consultant"
     ],
     "veto": "owen",
+    "veto_reason": "An agent on a billing call must pass ID before it changes anything and spot hardship before a payment plan.",
     "badge": "ANZ case",
     "disclosure": "Simulation. Public facts are cited; the people, internal numbers and dialogue are invented.",
     "value": {

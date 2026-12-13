@@ -194,7 +194,7 @@ export function dealBrief(curriculum: Curriculum, trajectory: Trajectory, compet
       situation: pathCase?.situation ?? scenario.situation,
       intel: newIntel(pathCase?.situation ?? scenario.situation, account.intel ?? [])
     },
-    veto: { name: account.veto.name, role: account.veto.role, reason: arc ? null : (scenario.deal.veto_holder.reason ?? null) },
+    veto: { name: account.veto.name, role: account.veto.role, reason: arc ? (arc.account.veto_reason ?? (arc.account.veto ? null : (scenario.deal.veto_holder.reason ?? null))) : (scenario.deal.veto_holder.reason ?? null) },
     people,
     case: pathCase
       ? {

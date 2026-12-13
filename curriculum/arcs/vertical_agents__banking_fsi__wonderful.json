@@ -13,6 +13,7 @@
       "Simulated: about 1.1M early-arrears calls a year"
     ],
     "veto": "owen",
+    "veto_reason": "An agent on a collections call must hear hardship, log it as a request and stop collecting.",
     "badge": "ANZ case",
     "disclosure": "Simulation. Public facts are cited; the people, internal numbers and dialogue are invented.",
     "value": {
