@@ -398,3 +398,11 @@ describe('Round 7 wave 4: one studio', () => {
     expect(read('src/app/start/page.tsx')).toContain('completed={index + (picked ? 1 : 0)}');
   });
 });
+
+describe('Voice off (Benney, 2026-12-13)', () => {
+  it('buyer lines are not spoken until a voice is worth hearing', async () => {
+    const { VOICE_ON } = await import('@/lib/audio-director');
+    expect(VOICE_ON).toBe(false);
+    expect(read('src/lib/audio-director.ts')).toContain('if (!VOICE_ON ||');
+  });
+});
