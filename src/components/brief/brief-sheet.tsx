@@ -79,7 +79,7 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
       >
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 flex-col gap-1">
-                <p className="t-label text-slate">Brief · {brief.account.industry}</p>
+                <p className="t-small font-medium text-slate">Brief · {brief.account.industry}</p>
                 <h2 className="t-heading font-medium text-ink">{brief.account.name}</h2>
               </div>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close the brief" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep">
@@ -94,7 +94,7 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
                   role="tab"
                   aria-selected={tab === 'brief'}
                   onClick={() => setTab('brief')}
-                  className={`rounded-full px-3 py-1 t-chip font-medium transition duration-quick ease-settle ${
+                  className={`rounded-full px-3 py-1 text-small font-medium transition duration-quick ease-settle ${
                     tab === 'brief' ? 'bg-ink text-white' : 'bg-deep text-slate hover:text-ink'
                   }`}
                 >
@@ -108,7 +108,7 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
                     setTab('comms');
                     setSeenCount(pings.length);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 t-chip font-medium transition duration-quick ease-settle ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-small font-medium transition duration-quick ease-settle ${
                     tab === 'comms' ? 'bg-ink text-white' : 'bg-deep text-slate hover:text-ink'
                   }`}
                 >
@@ -120,7 +120,7 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
 
             {tab === 'comms' && pings.length > 0 ? (
               <section aria-label="Internal committee comms" className="flex flex-col gap-3">
-                <p className="t-label text-slate">Internal committee signals</p>
+                <p className="t-small font-medium text-slate">Internal committee signals</p>
                 <ul className="cascade flex flex-col gap-3">
                   {pings.map((ping) => (
                     <li
@@ -132,8 +132,8 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="t-chip font-medium text-ink">{ping.fromRole}</span>
-                        <span className="t-chip text-slate">{ping.channel}</span>
+                        <span className="text-small font-medium text-ink">{ping.fromRole}</span>
+                        <span className="text-small font-medium text-slate">{ping.channel}</span>
                       </div>
                       <p className="mt-1 t-small text-charcoal">{ping.body}</p>
                     </li>
@@ -153,7 +153,7 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
                 )}
                 {brief.company && (
                   <section aria-label="Your narrative" className="flex flex-col gap-1 border-t border-hairline pt-4">
-                    <p className="t-label text-profit-ink">Own the narrative</p>
+                    <p className="t-small font-medium">Own the narrative</p>
                     <p className="t-small font-medium text-ink">{brief.company.narrative}</p>
                   </section>
                 )}
@@ -164,11 +164,11 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
                       vs {rival.rival.name}
                     </p>
                     <div>
-                      <p className="t-label text-profit-ink">Your pivot</p>
+                      <p className="t-small font-medium">Your pivot</p>
                       <p className="mt-1 t-small text-charcoal">{rival.counter}</p>
                     </div>
                     <div>
-                      <p className="t-label">Ask</p>
+                      <p className="t-small font-medium">Ask</p>
                       <p className="mt-1 t-small italic text-ink">“{rival.ask}”</p>
                     </div>
                   </section>

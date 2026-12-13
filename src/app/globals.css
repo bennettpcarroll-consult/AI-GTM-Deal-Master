@@ -24,18 +24,9 @@
   .t-stat { @apply font-sans text-stat font-medium tabular-nums; }
   .t-title { @apply font-sans text-title font-medium; }
   .t-heading { @apply font-sans text-heading font-medium; }
-  .t-figure { @apply font-sans text-figure font-medium tabular-nums; }
-  .t-quote { @apply font-sans text-quote font-normal italic; }
   .t-stage { @apply font-serif text-stage font-normal; }
-  .t-lede { @apply text-lede font-normal text-slate; }
-  .t-item { @apply text-item font-medium; }
   .t-body { @apply text-body font-normal; }
-  .t-nudge { @apply text-nudge font-normal; }
   .t-small { @apply text-small font-normal text-slate; }
-  .t-thought { @apply text-thought font-normal; }
-  .t-label { @apply text-label font-medium uppercase text-slate; }
-  .t-micro { @apply text-micro font-medium uppercase text-slate; }
-  .t-chip { @apply text-chip font-medium; }
   .t-brand { @apply font-sans text-wordmark font-medium; }
 
   /* Line breaks. Headings balance their lines, so no title ends on a lone word; running copy avoids a one-word last
@@ -160,7 +151,7 @@
   /* Front door rail: masthead, hero and timeline share one left and one right edge (the page padding). */
   /* The signpost may wrap to two lines on a phone; the link never wraps and never leaves the rail. */
   .masthead { @apply flex min-h-14 items-center justify-between gap-4 border-b border-rule py-2; }
-  .masthead-link { @apply t-label inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-ink transition-colors hover:text-brand-ink-pink; }
+  .masthead-link { @apply t-small font-medium inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-ink transition-colors hover:text-brand-ink-pink; }
   /* -0.06em: the D's side bearing, so its stem (not its box) sits on the rail. */
   /* The AI stack as one connected rail, bottom layer first: icon nodes joined by a gradient line, label under
      each node. The first node sits on the card's left edge; the line fills whatever width is left. */
@@ -205,7 +196,7 @@
   /* Actions. Unified Editorial Ink & Atelier primary CTA: solid tableInkBorder fill, canvasPaper ink, tableInkHover hover.
      Zero multi-hue rainbow gradients on buttons or path nodes; pillar colours are identity only. */
   .btn-primary {
-    @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-tableInkBorder px-6 text-button font-medium text-canvasPaper shadow-sm transition hover:bg-tableInkHover disabled:cursor-not-allowed disabled:bg-muted disabled:text-slate disabled:shadow-none;
+    @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-tableInkBorder px-6 text-body font-medium text-canvasPaper shadow-sm transition hover:bg-tableInkHover disabled:cursor-not-allowed disabled:bg-muted disabled:text-slate disabled:shadow-none;
   }
   .btn-primary:active:not(:disabled) { box-shadow: inset 0 2px 0 rgb(14 17 22 / 0.18); }
   .btn-quiet {
@@ -215,10 +206,10 @@
   /* A brand-logo link (LinkedIn, X): quiet ring, same 56px height as the primary CTA it sits beside. */
   .btn-icon { @apply inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-rule-strong bg-paper transition hover:bg-deep; }
   .btn-profit {
-    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full bg-profit px-6 text-button font-medium text-paper transition hover:opacity-90;
+    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full bg-profit px-6 text-body font-medium text-paper transition hover:opacity-90;
   }
   .btn-leak {
-    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full bg-leak px-6 text-button font-medium text-paper transition hover:opacity-90;
+    @apply inline-flex min-h-14 w-full items-center justify-center rounded-full bg-leak px-6 text-body font-medium text-paper transition hover:opacity-90;
   }
 
   /* Choice rows used for one-question-per-screen steps. */

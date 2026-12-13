@@ -78,18 +78,18 @@ export function DealCard({
   return (
     <section data-deal-card="" aria-label="Your deal" className="lit-set flex flex-col gap-6 rounded-card border border-tableHairline p-5 shadow-sm lg:p-8">
       <div className="flex max-w-stage flex-col gap-1">
-        <p className="t-label text-slate">
+        <p className="t-small font-medium text-slate">
           {brief.account.name}
           {brief.account.value && <span className="tabular-nums"> · {brief.account.value.amount}</span>}
         </p>
-        <p data-position-line="" className="font-serif t-item text-charcoal">
+        <p data-position-line="" className="t-body text-charcoal">
           {position}
         </p>
       </div>
 
       <div className="flex max-w-stage flex-col gap-2 border-t border-tableHairline pt-5">
-        <p className="t-label text-slate">{drill ? fill(words.meeting, { n, role: rubric.role_title }) : `Pillar ${rubric.pillar} · ${rubric.role_title}`}</p>
-        <h1 data-anchor-line="" className="font-serif t-title font-normal text-ink">
+        <p className="t-small font-medium text-slate">{drill ? fill(words.meeting, { n, role: rubric.role_title }) : `Pillar ${rubric.pillar} · ${rubric.role_title}`}</p>
+        <h1 data-anchor-line="" className="t-title text-ink">
           {anchor}
         </h1>
         {last && (

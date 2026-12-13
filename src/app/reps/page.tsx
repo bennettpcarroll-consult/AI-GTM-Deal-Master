@@ -134,7 +134,7 @@ export default function RepsPage() {
             <span className="grid h-20 w-20 animate-pop place-items-center rounded-full bg-profit-soft text-profit-ink" aria-hidden="true">
               <Flame className="h-10 w-10" fill="currentColor" />
             </span>
-            <p className="t-label">Set complete</p>
+            <p className="t-small font-medium">Set complete</p>
             <h1 className="t-display">
               {result.correct}/{result.total}
             </h1>

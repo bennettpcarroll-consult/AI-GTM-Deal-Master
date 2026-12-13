@@ -10,13 +10,13 @@ export function ProvenStamp({ trajectory, tier }: { trajectory?: Trajectory; tie
   const quote = pillarQuote(trajectory, tier);
   return (
     <div className="flex flex-col gap-1">
-      <span className="inline-flex items-center gap-1 self-start whitespace-nowrap rounded-full bg-profit-soft px-2 py-0.5 t-chip font-medium text-profit-ink">
+      <span className="inline-flex items-center gap-1 self-start whitespace-nowrap rounded-full bg-profit-soft px-2 py-0.5 text-small font-medium text-profit-ink">
         <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" /> Proven in Pillar 0{tier}
       </span>
       {quote && (
         <p className="flex flex-col gap-0.5 border-l-2 border-l-profit pl-3">
           <span className="t-small italic text-ink">“{quote.content}”</span>
-          <span className="t-chip text-slate">{quote.speakerRole}</span>
+          <span className="text-small font-medium text-slate">{quote.speakerRole}</span>
         </p>
       )}
     </div>

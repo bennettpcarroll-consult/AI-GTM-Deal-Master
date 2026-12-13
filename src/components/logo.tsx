@@ -37,11 +37,12 @@ export function Mark({ className = 'h-8 w-8' }: { className?: string }) {
 export const BRAND_NAME = 'Deal Master';
 
 /** Mark plus name: the one lockup for every header that shows the brand. */
-export function BrandMark({ className = '' }: { className?: string }) {
+export function BrandMark({ className = '', compact = false }: { className?: string; compact?: boolean }) {
+  // Inside the app the name sits below the page title (Round 10, A-007): the front door keeps the brand size.
   return (
     <span className={`inline-flex items-center gap-3 text-ink ${className}`}>
       <Mark className="h-8 w-8" />
-      <span className="t-brand">{BRAND_NAME}</span>
+      <span className={compact ? 't-heading' : 't-brand'}>{BRAND_NAME}</span>
     </span>
   );
 }

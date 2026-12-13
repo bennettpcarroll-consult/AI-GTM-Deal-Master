@@ -16,7 +16,7 @@ const STAGGER_ENTRANCE_MS = MOTION.beat.stagger;
  * Spatial Spec — Right-Sized `#call-backchannel` Side Nudge UX.
  * - Generous 330–370px card, 14px/16px padding, 14px radius, 1.5px border + 3px left accent stripe.
  * - 24px avatar moved into the header row alongside sender name + role badge so body owns 100% width.
- * - 14px body text (`t-nudge`, line-height 1.45, `COLOR.tableInkBorder`) for <2s scan legibility.
+ * - 14px body text (`text-small`, line-height 1.45, `COLOR.tableInkBorder`) for <2s scan legibility.
  * - Timing: one stagger after the buyer's line, 260ms slide-up/fade-in. On desktop it docks in flow under the
  *   table as one row, so it never covers a seat or the table (R2, AG-UX-16),
  *   and persistent until read (ZERO auto-dismiss while on that beat).
@@ -76,14 +76,14 @@ export function TeamAside({
         onClick={() => onModeChange('ping')}
         aria-label="Expand team whisper"
         data-attn={attn}
-        className="inline-flex items-center gap-2 rounded-full border border-tableHairline bg-paper px-3 py-2 t-chip font-medium text-ink shadow-sm transition hover:border-ink lg:hidden"
+        className="inline-flex items-center gap-2 rounded-full border border-tableHairline bg-paper px-3 py-2 text-small font-medium text-ink shadow-sm transition hover:border-ink lg:hidden"
       >
         <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
         <span>
           Team whisper · {latest.senderName}
           {latest.senderTag ? ` (${latest.senderTag})` : ''}
         </span>
-        <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-rule-strong bg-deep px-1 t-chip tabular-nums text-ink">
+        <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-rule-strong bg-deep px-1 text-small font-medium tabular-nums text-ink">
           {messages.length}
         </span>
       </button>
@@ -132,7 +132,7 @@ export function TeamAside({
             {latest.senderName}
           </span>
           {latest.senderTag && (
-            <span className="shrink-0 rounded-xs bg-deep px-1.5 py-0.5 t-chip font-medium text-charcoal">
+            <span className="shrink-0 rounded-xs bg-deep px-1.5 py-0.5 text-small font-medium text-charcoal">
               {latest.senderTag}
             </span>
           )}
@@ -148,19 +148,19 @@ export function TeamAside({
       </div>
 
       {/* Full-width 14px high-contrast message body */}
-      <p data-nudge-body="" className="mt-1.5 w-full t-nudge text-tableInkBorder lg:mt-0 lg:min-w-0 lg:flex-1">
+      <p data-nudge-body="" className="mt-1.5 w-full text-small text-tableInkBorder lg:mt-0 lg:min-w-0 lg:flex-1">
         {latest.body}
       </p>
 
       <div className="mt-2 flex items-center justify-between gap-2 border-t border-tableHairline pt-1.5 lg:mt-0 lg:shrink-0 lg:border-t-0 lg:pt-0">
-        <span className="inline-flex items-center gap-1 t-chip text-slate lg:hidden">
+        <span className="inline-flex items-center gap-1 text-small font-medium text-slate lg:hidden">
           <Lock className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
           #call-backchannel
         </span>
         <button
           type="button"
           onClick={() => onModeChange('drawer')}
-          className="inline-flex shrink-0 items-center gap-0.5 t-chip font-medium text-tableInkBorder transition hover:opacity-75"
+          className="inline-flex shrink-0 items-center gap-0.5 text-small font-medium text-tableInkBorder transition hover:opacity-75"
         >
           Thread ({messages.length})
           <ChevronRight className="h-3 w-3" aria-hidden="true" />
@@ -216,7 +216,7 @@ export function TeamAsideDrawer({
             <span className="truncate t-small font-medium text-ink">Deal ledger &amp; #call-backchannel</span>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap t-chip text-slate">
+            <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-small font-medium text-slate">
               <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
               {onlineCount} online
             </span>

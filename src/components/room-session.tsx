@@ -634,7 +634,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         type="button"
         onClick={() => setSpeed((s) => (s === 1 ? 1.25 : 1))}
         aria-label={`Playback speed ${speed}x`}
-        className="rounded-full border border-hairline bg-paper px-2 py-1 t-chip font-medium tabular-nums text-slate transition hover:border-rule-strong hover:text-ink"
+        className="rounded-full border border-hairline bg-paper px-2 py-1 text-small font-medium tabular-nums text-slate transition hover:border-rule-strong hover:text-ink"
       >
         {speed}×
       </button>}
@@ -955,7 +955,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const trapTriggered = Boolean(reaction && reactionSettled && reaction.outcome.kind !== 'elite');
 
   const cutInBadge = activeCutIn && !reaction ? (
-    <span className="inline-flex animate-rise items-center gap-1.5 whitespace-nowrap rounded-full border border-tableHairline bg-paper py-0.5 pl-1 pr-3 t-chip font-medium text-ink shadow-sm">
+    <span className="inline-flex animate-rise items-center gap-1.5 whitespace-nowrap rounded-full border border-tableHairline bg-paper py-0.5 pl-1 pr-3 text-small font-medium text-ink shadow-sm">
       <RolePortrait
         assignment={cutInCast ?? assignmentForRole(activeCutIn.role)}
         size="sm"
@@ -996,7 +996,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     <X className="h-5 w-5" aria-hidden="true" />
                   </button>
                 )}
-                <p className="t-label hidden shrink-0 sm:block">{kicker}</p>
+                <p className="t-small font-medium hidden shrink-0 sm:block">{kicker}</p>
                 <BriefSheet trajectory={trajectory} />
               </div>
               <div className="flow-bar-center">
@@ -1218,7 +1218,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   <button type="button" onClick={finish} className="btn-ink-cta">
                     {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    <span className="rounded-xs bg-paper/15 px-1.5 py-0.5 t-chip text-paper">Enter</span>
+                    <span className="rounded-xs bg-paper/15 px-1.5 py-0.5 text-small font-medium text-paper">Enter</span>
                   </button>
                 </div>
               )}
@@ -1359,7 +1359,7 @@ function ReactionCard({
               <div className={`flex flex-wrap items-center gap-2 ${rise}`}>
                 <span
                   data-verdict=""
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 t-chip font-medium ${
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-small font-medium ${
                     good || upgraded ? 'bg-profit-soft text-profit-ink' : 'bg-deep text-ink'
                   }`}
                 >
@@ -1373,8 +1373,8 @@ function ReactionCard({
                 {floorDelta !== 0 && (
                   <span
                     data-delta=""
-                    className={`inline-flex items-center rounded-full border px-3 py-1 t-chip font-medium tabular-nums ${
-                      floorDelta < 0 ? 'border-rule-strong text-ink' : 'border-profit/25 text-profit-ink'
+                    className={`inline-flex items-center rounded-full border px-3 py-1 text-small font-medium tabular-nums ${
+                      floorDelta < 0 ? 'border-rule-strong text-ink' : 'border-profit/25'
                     } ${reduced ? '' : 'animate-land'}`}
                   >
                     {floorDelta > 0 ? '+' : '−'}
@@ -1388,23 +1388,23 @@ function ReactionCard({
                     onClick={() => setShowElite((open) => !open)}
                     aria-expanded={showElite}
                     aria-keyshortcuts="E"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 t-chip font-medium text-slate transition hover:text-ink"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 text-small font-medium text-slate transition hover:text-ink"
                   >
                     {showElite ? 'Hide elite move' : 'Elite move'}
-                    <span className="hidden rounded-xs border border-rule-strong px-1 t-micro text-slate lg:inline">E</span>
+                    <span className="hidden rounded-xs border border-rule-strong px-1 t-small font-medium text-slate lg:inline">E</span>
                   </button>
                 )}
               </div>
               {why && (
                 <p
-                  className={`line-clamp-2 t-chip text-charcoal ${rise}`}
+                  className={`line-clamp-2 text-small font-medium text-charcoal ${rise}`}
                   style={reduced ? undefined : { animationDelay: `${MOTION.beat.stagger}ms` }}
                 >
                   {why}
                 </p>
               )}
               {!good && showElite && (
-                <p className="line-clamp-2 rounded-tile border border-tableHairline bg-paper px-3 py-1.5 t-chip text-charcoal">
+                <p className="line-clamp-2 rounded-tile border border-tableHairline bg-paper px-3 py-1.5 text-small font-medium text-charcoal">
                   <span className="font-medium text-profit-ink">Elite:</span> “{outcome.elite}”
                 </p>
               )}
@@ -1419,14 +1419,14 @@ function ReactionCard({
               className={`flex flex-col items-end border-l border-tableHairline pl-4 text-right ${rise}`}
               style={reduced ? undefined : { animationDelay: `${MOTION.beat.stagger * 2}ms` }}
             >
-              <p className="t-label text-ink">{walkedOut ? loadCurriculum().room.meeting_end.walked_out : loadCurriculum().room.meeting_end.closed}</p>
-              <p className="t-chip tabular-nums text-charcoal">
+              <p className="t-small font-medium text-ink">{walkedOut ? loadCurriculum().room.meeting_end.walked_out : loadCurriculum().room.meeting_end.closed}</p>
+              <p className="text-small font-medium tabular-nums text-charcoal">
                 {/* One number per meeting (Round 9, A-009): the debrief owns the score, so the closed frame counts signals only. */}
                 {completion.verified}/{completion.total} signals
               </p>
               {/* Forecast only when the meeting moved it (Round 7, B-009): an unchanged stage is not news on the last beat. */}
               {completion.forecast && completion.forecast.before !== completion.forecast.after && (
-                <p className="t-chip text-charcoal">
+                <p className="text-small font-medium text-charcoal">
                   {completion.forecast.before === completion.forecast.after ? (
                     <>Forecast: {completion.forecast.after}</>
                   ) : (
@@ -1441,21 +1441,21 @@ function ReactionCard({
           )}
           {!settled ? (
             // The consequence is still landing (AG-UX-17): no primary button yet, only a quiet skip. Enter and Space skip too.
-            <button type="button" data-skip="" onClick={onContinue} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 t-chip text-slate transition hover:text-ink">
+            <button type="button" data-skip="" onClick={onContinue} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-small font-medium text-slate transition hover:text-ink">
               Skip
-              <span className="hidden rounded-xs border border-rule-strong px-1 t-micro text-slate lg:inline">Enter</span>
+              <span className="hidden rounded-xs border border-rule-strong px-1 t-small font-medium text-slate lg:inline">Enter</span>
             </button>
           ) : done ? (
             <button type="button" onClick={onFinish} className="btn-ink-cta">
               <span>{walkedOut ? 'See what went wrong' : 'See your debrief'}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-chip text-paper sm:inline">Enter</span>
+              <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 text-small font-medium text-paper sm:inline">Enter</span>
             </button>
           ) : (
             <button type="button" onClick={onContinue} className="btn-ink-cta">
               <span>Continue</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-chip text-paper sm:inline">Enter</span>
+              <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 text-small font-medium text-paper sm:inline">Enter</span>
             </button>
           )}
         </div>
@@ -1473,10 +1473,10 @@ function TrayLabel({ label, detail, count, catching = false }: { label: string; 
         {label}
         {detail && <span className="font-normal text-slate">· {detail}</span>}
       </p>
-      <span className="hidden items-center gap-1 t-chip text-slate lg:inline-flex" aria-hidden="true">
+      <span className="hidden items-center gap-1 text-small font-medium text-slate lg:inline-flex" aria-hidden="true">
         Press
         {Array.from({ length: count }, (_, index) => (
-          <span key={index} className="rounded-xs border border-rule-strong px-1.5 t-micro font-medium text-charcoal">
+          <span key={index} className="rounded-xs border border-rule-strong px-1.5 t-small font-medium text-charcoal">
             {index + 1}
           </span>
         ))}
@@ -1585,7 +1585,7 @@ function SignalTracker({
       </button>
       {open && (
         <div className="absolute right-0 top-12 z-30 w-popover-lg animate-rise rounded-panel border border-hairline bg-paper p-2 shadow-float">
-          {stage && <p className="px-3 pt-2 t-label">Deal · {stage}</p>}
+          {stage && <p className="px-3 pt-2 t-small font-medium">Deal · {stage}</p>}
           <button
             type="button"
             onClick={() => {
@@ -1701,7 +1701,7 @@ function listOf(items: string[]): string {
 function LastMeeting({ quote }: { quote: { content: string; speakerRole: string } }) {
   return (
     <figure className="mb-5 flex flex-col gap-1 border-l-2 border-profit pl-3" aria-label="From the last meeting">
-      <figcaption className="flex items-center gap-1 t-chip font-medium text-profit-ink">
+      <figcaption className="flex items-center gap-1 text-small font-medium">
         <Check className="h-3.5 w-3.5" aria-hidden="true" />
         Last meeting · {quote.speakerRole.split(',')[0]}
       </figcaption>
@@ -1858,7 +1858,7 @@ function Debrief({
               <X className="h-6 w-6" aria-hidden="true" />
             </Link>
             {/* Phone: the kicker folds away so the bar never collides (R2, C11). */}
-            <p className="t-label hidden shrink-0 sm:block">{kicker}</p>
+            <p className="t-small font-medium hidden shrink-0 sm:block">{kicker}</p>
           </div>
           <div className="flow-bar-center">
             <ProgressBar
@@ -1869,7 +1869,7 @@ function Debrief({
             />
           </div>
           <div className="flow-bar-right">
-            <span className="whitespace-nowrap t-chip font-medium text-slate">Deal · {after.label}</span>
+            <span className="whitespace-nowrap text-small font-medium text-slate">Deal · {after.label}</span>
           </div>
         </div>
       }
@@ -1894,17 +1894,17 @@ function Debrief({
               </p>
             </div>
             {improvedFrom !== null && (
-              <p data-improved="" className="mt-1 t-small font-medium tabular-nums text-profit-ink">
+              <p data-improved="" className="mt-1 t-small font-medium tabular-nums">
                 ↑ Up from {improvedFrom}% last time
               </p>
             )}
             {/* The first line answers the anchor you walked in with, naming every signal still missing (Round 8, T7). */}
             {!isBoss && (
-              <p data-debrief-anchor="" className="mt-3 max-w-stage font-serif t-heading text-ink">
+              <p data-debrief-anchor="" className="mt-3 max-w-stage t-heading text-ink">
                 {anchorAnswer(curriculum.room.huddle, grade.targetSignals, (signal) => grade.bindings[signal].bars === 4)}
               </p>
             )}
-            {isBoss && grade.passed && tier < 4 && <p className="mt-2 t-item text-profit-ink">Pillar 0{tier + 1} unlocked</p>}
+            {isBoss && grade.passed && tier < 4 && <p className="mt-2 text-body font-medium text-profit-ink">Pillar 0{tier + 1} unlocked</p>}
             {!grade.passed && !room.walkedOut && (isBoss || grade.verifiedCount === grade.targetSignals.length) && (
               <p className="mt-2 t-small text-charcoal">{failReason(grade)}</p>
             )}
@@ -1937,11 +1937,11 @@ function Debrief({
                 }
               ].map((col) => (
                 <div key={col.label} className="flex flex-col gap-0.5 px-4 lg:px-5">
-                  <dt className="t-label">{col.label}</dt>
-                  <dd className={`mt-1 t-item font-medium tabular-nums ${col.highlight ? 'text-profit-ink' : 'text-ink'}`}>
+                  <dt className="t-small font-medium">{col.label}</dt>
+                  <dd className={`mt-1 text-body font-medium tabular-nums ${col.highlight ? 'text-profit-ink' : 'text-ink'}`}>
                     {col.value}
                   </dd>
-                  <dd className={`t-chip ${col.highlight ? 'text-profit-ink' : 'text-slate'}`}>
+                  <dd className={`text-small font-medium ${col.highlight ? '' : 'text-slate'}`}>
                     {col.sub}
                   </dd>
                 </div>
@@ -1950,7 +1950,7 @@ function Debrief({
 
             {room.picks.length > 0 && (
               <div className="mt-4 flex items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2">
-                <span className="t-chip font-medium text-slate">
+                <span className="text-small font-medium text-slate">
                   Move by move ·{' '}
                   <span className="tabular-nums text-ink">
                     {room.picks.filter((pick) => pick.kind === 'elite').length} of {room.picks.length} strong
@@ -1995,7 +1995,7 @@ function Debrief({
 
             {grade.autoFails.length > 0 && (
               <section className="mt-4 rounded-panel border border-leak bg-leak-soft p-4" aria-label="Red flags">
-                <p className="t-label text-leak-ink">Red flags</p>
+                <p className="t-small font-medium">Red flags</p>
                 <ul className="mt-2 flex flex-col gap-2">
                   {grade.autoFails.map((flag) => (
                     <li key={flag.id} className="flex items-start gap-2 t-body text-leak-ink">
@@ -2012,7 +2012,7 @@ function Debrief({
           {/* Band B: Symmetric Full-Committee Outcome Grid (P0-8: all seated buyers shown, never just 1) */}
           {debriefSeats.length > 0 && (
             <div className="border-t border-hairline px-6 py-4 lg:px-8">
-              <p className="t-label mb-3">How you left the room</p>
+              <p className="t-small font-medium mb-3">How you left the room</p>
               <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {debriefSeats.map((seat) => {
                   // The seat that ended it reads Walked out, never Guarded beside Gone (Round 7, A-010).
@@ -2030,9 +2030,9 @@ function Debrief({
                     >
                       <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size="xl" posture={portraitPosture} />
                       <div className="w-full min-w-0">
-                        <p data-allow-truncate="" className="truncate font-serif t-heading text-ink">{fullName}</p>
-                        <p data-allow-truncate="" className="truncate t-chip text-slate">{shortRole(seat.role || seat.key)}</p>
-                        <p className={`t-chip font-medium ${postureTone}`}>{postureLabel}</p>
+                        <p data-allow-truncate="" className="truncate t-heading text-ink">{fullName}</p>
+                        <p data-allow-truncate="" className="truncate text-small font-medium text-slate">{shortRole(seat.role || seat.key)}</p>
+                        <p className={`text-small font-medium ${postureTone}`}>{postureLabel}</p>
                       </div>
                     </li>
                   );
@@ -2077,7 +2077,7 @@ function Debrief({
             <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
               {grade.passed && !canRetry && next ? (
                 // The next meeting, by name (R2, AG-UX-23): whoIsNext was computed and never shown.
-                <span data-next-meeting="" className="inline-flex items-center gap-2 t-chip text-charcoal">
+                <span data-next-meeting="" className="inline-flex items-center gap-2 text-small font-medium text-charcoal">
                   {castOf(next.role) && <RolePortrait assignment={castOf(next.role)!} size="xs" />}
                   <span>
                     <span className="font-medium text-ink">{nameOf(next.role)}</span>
@@ -2087,7 +2087,7 @@ function Debrief({
                   </span>
                 </span>
               ) : grade.passed && !canRetry && upNext ? (
-                <span className="t-chip text-slate">Up next: {upNext.title}</span>
+                <span className="text-small font-medium text-slate">Up next: {upNext.title}</span>
               ) : null}
               {canRetry ? (
                 <button
@@ -2122,7 +2122,7 @@ function Debrief({
         <aside aria-label="Session proof and skills" className="flex flex-col gap-4">
           {!isBoss && <FollowUpCard followUp={followUp} />}
           <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Evidence">
-            <p className="t-label">Buyer proof</p>
+            <p className="t-small font-medium">Buyer proof</p>
             <ul className="divide-y divide-rule">
               {[
                 ...grade.targetSignals.map((signal) => {
@@ -2162,7 +2162,7 @@ function Debrief({
                     {isBoss && row.done && row.proof && (
                       <span className="mt-0.5 flex flex-col gap-0.5 border-l-2 pl-3" style={{ borderColor: BRAND.profit }}>
                         <span className="t-small text-charcoal">“{row.proof.content}”</span>
-                        <span className="t-chip text-slate">
+                        <span className="text-small font-medium text-slate">
                           {nameOf(row.proof.speakerRole)} · {splitSpeaker(row.proof.speakerRole).role || row.proof.speakerRole}
                         </span>
                       </span>
@@ -2194,7 +2194,7 @@ function SkillsBuilt({ skills, trajectoryId }: { skills: Skill[]; trajectoryId: 
   if (skills.length === 0) return null;
   return (
     <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Skills built">
-      <p className="t-label">Skills you built</p>
+      <p className="t-small font-medium">Skills you built</p>
       <ul className="flex flex-col divide-y divide-rule">
         {skills.map((skill) => {
           const level = (levels[skill.id] ?? 1) as 1 | 2 | 3 | 4;
@@ -2237,14 +2237,14 @@ function MeetingTitleCard({ leaving, kicker, title, account, anchor, faces, memo
       className={`meeting-title-card pointer-events-none fixed inset-0 z-40 grid place-items-center px-6 transition-opacity duration-scene ease-settle ${leaving ? 'opacity-0' : 'animate-rise opacity-100'}`}
     >
       <div className="flex flex-col items-center gap-4 text-center">
-        <p className="t-label text-slate">{kicker}</p>
+        <p className="t-small font-medium text-slate">{kicker}</p>
         {(title || account) && <p className="t-small text-slate">{[title, account].filter(Boolean).join(' · ')}</p>}
         {/* The light changes on the sentence you carry in (Round 8, T3): the anchor, not the scene title. */}
         <p data-title-anchor="" className="max-w-stage font-serif t-display font-normal text-ink">{anchor}</p>
         {memory.length > 0 && (
           <div data-title-memory="" className="flex max-w-stage flex-col gap-1">
             {memory.map((line) => (
-              <p key={line} className="font-serif t-item italic text-charcoal">
+              <p key={line} className="font-serif text-body italic text-charcoal">
                 {line}
               </p>
             ))}
@@ -2305,7 +2305,7 @@ function ArcBrief({ scene, color, tint, onFullCapstone }: { scene: ArcScene; col
         <div className="flex items-start gap-3 rounded-panel bg-leak-soft p-4">
           <MessageSquareWarning className="mt-0.5 h-5 w-5 shrink-0 text-leak-ink" aria-hidden="true" />
           <p className="flex flex-col gap-0.5">
-            <span className="t-label text-leak-ink">Curveball</span>
+            <span className="t-small font-medium">Curveball</span>
             <span className="t-body text-charcoal">{scene.curveball}</span>
           </p>
         </div>
@@ -2314,7 +2314,7 @@ function ArcBrief({ scene, color, tint, onFullCapstone }: { scene: ArcScene; col
         <div className="flex items-start gap-3 rounded-panel p-4" style={{ background: tint }}>
           <Zap className="mt-0.5 h-5 w-5 shrink-0" style={{ color }} aria-hidden="true" />
           <p className="flex flex-1 flex-col gap-1">
-            <span className="t-item">Fast track: {scene.beats.length} moves</span>
+            <span className="text-body font-medium">Fast track: {scene.beats.length} moves</span>
             <span className="t-small">You landed every drill move first time, so you only play the core moves.</span>
             {onFullCapstone && (
               <button type="button" onClick={onFullCapstone} className="mt-1 self-start t-body font-medium text-ink underline">
@@ -2328,7 +2328,7 @@ function ArcBrief({ scene, color, tint, onFullCapstone }: { scene: ArcScene; col
         <div className="flex items-start gap-3 rounded-panel p-4" style={{ background: tint }}>
           <Repeat className="mt-0.5 h-5 w-5 shrink-0" style={{ color }} aria-hidden="true" />
           <p className="flex flex-col gap-0.5">
-            <span className="t-item">Only the {scene.beats.length === 1 ? 'move' : `${scene.beats.length} moves`} you missed</span>
+            <span className="text-body font-medium">Only the {scene.beats.length === 1 ? 'move' : `${scene.beats.length} moves`} you missed</span>
             <span className="t-small">Land {scene.beats.length === 1 ? 'it' : 'them'} first time to clear the capstone.</span>
           </p>
         </div>
@@ -2351,7 +2351,7 @@ function Recap({ room, record }: { room: RoomState; record: SessionRecord }) {
     <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Recap">
       {habit && (
         <div className="flex flex-col gap-1">
-          <p className="t-label">Fix</p>
+          <p className="t-small font-medium">Fix</p>
           <p className="t-body font-medium text-ink">{habit.label}</p>
           <p className="t-small">{habit.lesson}</p>
         </div>
@@ -2423,7 +2423,7 @@ function CallMoment({ pick, index, nameOf }: { pick: Pick; index: number; nameOf
   const strong = pick.kind === 'elite';
   return (
     <div data-call-moment="" className="mt-2 flex animate-rise flex-col gap-2 rounded-tile border border-hairline bg-paper px-4 py-3">
-      <p className="t-label text-slate">
+      <p className="t-small font-medium text-slate">
         Move {index + 1}
         {pick.speaker ? ` · ${nameOf(pick.speaker)}` : ''}
         {!strong && pick.failure ? ` · ${loadCurriculum().failureModes[pick.failure]?.label ?? ''}` : ''}
@@ -2458,8 +2458,8 @@ function FollowUpCard({ followUp }: { followUp: FollowUp }) {
   return (
     <section data-follow-up="" aria-label={words.title} className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm">
       <div className="flex items-center justify-between gap-2">
-        <p className="t-label">{words.title}</p>
-        <button type="button" onClick={copy} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-hairline bg-paper px-3 py-1 t-chip font-medium text-ink transition hover:border-rule-strong" aria-live="polite">
+        <p className="t-small font-medium">{words.title}</p>
+        <button type="button" onClick={copy} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-hairline bg-paper px-3 py-1 text-small font-medium text-ink transition hover:border-rule-strong" aria-live="polite">
           {copied ? (
             <>
               <Check className="h-3.5 w-3.5" aria-hidden="true" /> {words.copied}

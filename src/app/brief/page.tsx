@@ -83,7 +83,7 @@ export default function BriefAccountPage() {
 
         <section aria-label="Account" className="overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
           <div className="flex flex-col gap-3 p-6">
-            <p className="t-label text-slate">Account · {brief.account.layer}</p>
+            <p className="t-small font-medium text-slate">Account · {brief.account.layer}</p>
             <h2 className="t-title">{brief.account.name}</h2>
             <p className="t-body text-charcoal">{brief.account.situation}</p>
             {brief.account.intel.length > 0 && (
@@ -110,13 +110,13 @@ export default function BriefAccountPage() {
               {brief.veto.reason}
             </p>
           )}
-          {brief.account.disclosure && <p className="border-t border-hairline px-6 py-3 t-chip italic text-slate">{brief.account.disclosure}</p>}
+          {brief.account.disclosure && <p className="border-t border-hairline px-6 py-3 text-small font-medium italic text-slate">{brief.account.disclosure}</p>}
         </section>
 
         {brief.case && <CasePlay play={brief.case} disclosed={Boolean(brief.account.disclosure)} pillarStates={pillarStates} />}
 
         <section aria-label="The people" className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-6 shadow-sm">
-          <p className="t-label text-slate">In the first meeting</p>
+          <p className="t-small font-medium text-slate">In the first meeting</p>
           <ul className="cascade grid grid-cols-1 gap-4 sm:grid-cols-2">
             {first.map((person) => (
               <PersonRow key={person.name} person={person} face={faces[person.name]} detail />
@@ -163,14 +163,14 @@ type GlanceCell = {
 function Glance({ cell }: { cell: GlanceCell }) {
   const inner = (
     <>
-      <dt className="t-label text-slate">{cell.label}</dt>
+      <dt className="t-small font-medium text-slate">{cell.label}</dt>
       <dd className="flex items-center gap-2 t-heading font-medium text-ink">
         {cell.badge && <VendorBadge id={cell.badge} alt={cell.value} size="sm" />}
         {cell.face && <RolePortrait assignment={cell.face} size="sm" />}
         {cell.value}
       </dd>
       {cell.sub && (
-        <dd className={`flex items-center gap-0.5 t-chip ${cell.href ? 'font-medium text-ink group-hover:underline' : 'text-slate'}`}>
+        <dd className={`flex items-center gap-0.5 text-small font-medium ${cell.href ? 'font-medium text-ink group-hover:underline' : 'text-slate'}`}>
           {cell.sub}
           {cell.href && <ChevronRight className="h-3 w-3" aria-hidden="true" />}
         </dd>
@@ -199,7 +199,7 @@ function CasePlay({
   return (
     <section aria-label="The play" className="flex flex-col divide-y divide-hairline overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
       <div className="flex flex-col gap-3 p-6">
-        <p className="t-label text-profit-ink">The play</p>
+        <p className="t-small font-medium">The play</p>
         <p className="t-heading font-medium text-ink">{play.play}</p>
         <ol className="cascade flex flex-col gap-2">
           {play.moves.map((move, index) => {
@@ -208,7 +208,7 @@ function CasePlay({
               <li key={move} className="flex items-start justify-between gap-3 t-small text-charcoal">
                 <span className="flex items-start gap-3">
                   <span
-                    className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border t-chip font-medium ${
+                    className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-small font-medium ${
                       status === 'done'
                         ? 'border-profit bg-profit-soft text-profit-ink'
                         : status === 'active'
@@ -221,7 +221,7 @@ function CasePlay({
                   <span className={`pt-0.5 ${status === 'active' ? 'font-medium text-ink' : ''}`}>{move}</span>
                 </span>
                 {status === 'active' && (
-                  <Link href="/path" className="shrink-0 pt-0.5 t-chip font-medium text-scale-ink hover:underline">
+                  <Link href="/path" className="shrink-0 pt-0.5 text-small font-medium hover:underline">
                     Play →
                   </Link>
                 )}
@@ -237,16 +237,16 @@ function CasePlay({
         <ul className="mt-4 flex flex-col gap-3">
           {play.evidence.map((fact) => (
             <li key={fact.text} className="flex flex-col gap-0.5">
-              <span className="t-chip font-medium text-slate">{signalMonth(fact.date)}</span>
+              <span className="text-small font-medium text-slate">{signalMonth(fact.date)}</span>
               <span className="t-small text-charcoal">{fact.text}</span>
-              <a href={fact.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 t-chip font-medium text-ink hover:underline">
+              <a href={fact.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-small font-medium text-ink hover:underline">
                 {fact.source.name}
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             </li>
           ))}
         </ul>
-        {!disclosed && <p className="mt-4 t-chip italic text-slate">{play.modelled_on}</p>}
+        {!disclosed && <p className="mt-4 text-small font-medium italic text-slate">{play.modelled_on}</p>}
       </details>
     </section>
   );
@@ -275,11 +275,11 @@ function CallNotes({ trajectory, faces }: { trajectory: { sessions: Parameters<t
   const words = curriculum.room.follow_up;
   return (
     <section data-call-notes="" aria-label={words.book} className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-6 shadow-sm">
-      <p className="t-label text-slate">{words.book}</p>
+      <p className="t-small font-medium text-slate">{words.book}</p>
       <ol className="flex flex-col gap-3">
         {entries.map((entry) => (
           <li key={entry.key} className="paper-note flex flex-col gap-1.5 rounded-panel border border-tableHairline px-4 py-3">
-            <p className="t-chip font-medium text-slate">
+            <p className="text-small font-medium text-slate">
               Pillar 0{entry.tier} · Meeting {entry.drillIndex + 1}
             </p>
             {entry.confirmed.map((item) => (

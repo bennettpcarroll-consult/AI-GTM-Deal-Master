@@ -44,7 +44,7 @@ export function DealTelemetryRibbon({
     >
       <div className="flex w-full items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
-          <p data-room-anchor="" className="line-clamp-1 min-w-0 font-serif t-item text-ink">
+          <p data-room-anchor="" className="line-clamp-1 min-w-0 text-body font-medium text-ink">
             {anchor}
           </p>
           {/* The anchor's signals, one dot each: tap for the Deal drawer (ACV, floor, debts, quotes). */}
@@ -62,7 +62,7 @@ export function DealTelemetryRibbon({
               const isDone = st === 'verified';
               const isOpened = st === 'opened';
               return (
-                <span key={signal} data-signal-pill={signal} className="inline-flex items-center gap-1 t-chip">
+                <span key={signal} data-signal-pill={signal} className="inline-flex items-center gap-1 text-small font-medium">
                   <span className={isDone ? 'font-medium text-ink' : 'text-slate'}>{signalShort(signal)}</span>
                   <span
                     aria-hidden="true"
@@ -90,7 +90,7 @@ export function DealTelemetryRibbon({
             aria-keyshortcuts="C"
             aria-label="Open #call-backchannel thread (C)"
             title="#call-backchannel (C)"
-            className="inline-flex items-center gap-1.5 rounded-full border border-tableHairline bg-paper px-3 py-1 t-chip font-medium text-ink shadow-sm transition hover:border-ink"
+            className="inline-flex items-center gap-1.5 rounded-full border border-tableHairline bg-paper px-3 py-1 text-small font-medium text-ink shadow-sm transition hover:border-ink"
           >
             <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
             <Lock className="h-3 w-3 text-slate" strokeWidth={1.75} aria-hidden="true" />
@@ -98,7 +98,7 @@ export function DealTelemetryRibbon({
             {unreadCount > 0 && (
               <span
                 key={badgePulseKey}
-                className="animate-badge-pulse inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-hairline bg-paper px-1 t-chip tabular-nums text-charcoal"
+                className="animate-badge-pulse inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-hairline bg-paper px-1 text-small font-medium tabular-nums text-charcoal"
               >
                 {unreadCount}
               </span>

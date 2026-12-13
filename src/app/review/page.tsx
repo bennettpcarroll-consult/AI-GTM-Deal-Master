@@ -37,7 +37,7 @@ export default function ReviewPage() {
         <div className="mx-auto flex w-full max-w-options flex-1 flex-col py-6">
           <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-card bg-paper text-center lg:my-auto lg:flex-none lg:border lg:border-hairline lg:p-10 lg:shadow-sm">
             <h1 className="t-title">Final review is locked</h1>
-            <p className="t-lede">Finish all four pillars.</p>
+            <p className="t-body text-slate">Finish all four pillars.</p>
           </div>
         </div>
       </FocusScreen>
@@ -76,11 +76,11 @@ export default function ReviewPage() {
             <span className="grid h-20 w-20 animate-pop place-items-center rounded-full bg-profit-soft text-profit-ink" aria-hidden="true">
               {result.passed ? <Award className="h-10 w-10" /> : <GraduationCap className="h-10 w-10" />}
             </span>
-            <p className="t-label">Final review</p>
+            <p className="t-small font-medium">Final review</p>
             <h1 className="t-display">
               {result.correct} of {result.total}
             </h1>
-            <p className="t-lede">{result.passed ? 'Course complete. Certificate unlocked.' : `${Math.ceil(result.total * FINAL_REVIEW_PASS)} to pass. Misses return in reps.`}</p>
+            <p className="t-body text-slate">{result.passed ? 'Course complete. Certificate unlocked.' : `${Math.ceil(result.total * FINAL_REVIEW_PASS)} to pass. Misses return in reps.`}</p>
           </div>
         </div>
       </FocusScreen>

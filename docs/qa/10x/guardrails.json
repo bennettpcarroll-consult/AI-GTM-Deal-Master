@@ -28,8 +28,8 @@
     },
     {
       "id": "G03",
-      "decided": "One palette and one type system, both in tokens.ts: Bricolage Grotesque for display, Geist for the rest, one fluid capped ramp, 4px grid, light mode only, and a 400/500 weight ceiling in the app. No second palette, no new fonts, no arbitrary sizes.",
-      "source": "PRs 60, 183, 209, 212; docs/design-system.md",
+      "decided": "One palette and one type system, both in tokens.ts: Geist for everything in five roles (display, title, heading, body, small) plus the debrief stat; Instrument Serif only for words a person says and the meeting title card (Round 10, Benney 2026-12-13); no uppercase kickers; one fluid capped ramp, 4px grid, light mode only, and a 400/500 weight ceiling in the app. No second palette, no new fonts, no arbitrary sizes.",
+      "source": "PRs 60, 183, 209, 212, Round 10 W1; docs/design-system.md",
       "tripwires": [
         "champagne",
         "\\bgold\\b",

@@ -20,9 +20,9 @@ export function SixAxisDiagnostic({
       className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="t-label text-slate">6-axis commercial diagnostic</p>
+        <p className="t-small font-medium text-slate">6-axis commercial diagnostic</p>
         {hasActivity && (
-          <div className="flex flex-wrap items-center gap-3 t-chip">
+          <div className="flex flex-wrap items-center gap-3 text-small font-medium">
             <span className="text-profit-ink">
               Strength: <span className="font-medium">{SKILL_AXIS_LABELS[summary.signatureStrength]}</span>
             </span>
@@ -43,8 +43,8 @@ export function SixAxisDiagnostic({
               <div className="flex items-center justify-between gap-2">
                 <span className="t-small font-medium text-ink">{SKILL_AXIS_LABELS[axis]}</span>
                 <span
-                  className={`t-chip font-medium tabular-nums ${
-                    isStrength ? 'text-profit-ink' : isLeak ? 'text-leak-ink' : 'text-slate'
+                  className={`text-small font-medium tabular-nums ${
+                    isStrength ? '' : isLeak ? '' : 'text-slate'
                   }`}
                 >
                   {pct}%

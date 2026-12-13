@@ -78,17 +78,17 @@ export function DealEquityChart({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <p className="t-label text-slate">Deal forensics · {pathLabel}</p>
+          <p className="t-small font-medium text-slate">Deal forensics · {pathLabel}</p>
         </div>
         <div className="flex items-center gap-3">
           {ghostDelta !== null && (
-            <span className="t-chip tabular-nums text-slate">
+            <span className="text-small font-medium tabular-nums text-slate">
               Ghost: {ghostDelta >= 0 ? `+${ghostDelta}%` : `${ghostDelta}%`}
             </span>
           )}
           <span
-            className={`t-chip font-medium tabular-nums ${
-              latestPct < 85 ? 'text-leak-ink' : latestPct === 100 ? 'text-profit-ink' : 'text-ink'
+            className={`text-small font-medium tabular-nums ${
+              latestPct < 85 ? '' : latestPct === 100 ? '' : 'text-ink'
             }`}
           >
             {latestPct}% ACV protected
@@ -181,7 +181,7 @@ export function DealEquityChart({
               role="tab"
               aria-selected={isSelected}
               onClick={() => setSelectedIndex(idx)}
-              className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 t-chip font-medium tabular-nums transition duration-quick ease-settle active:scale-press ${
+              className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-small font-medium tabular-nums transition duration-quick ease-settle active:scale-press ${
                 isSelected
                   ? 'border-ink bg-ink text-white'
                   : 'border-hairline bg-paper text-slate hover:border-rule-strong hover:text-ink'
@@ -197,16 +197,16 @@ export function DealEquityChart({
       {/* Forensic Turn Card */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-panel border border-hairline bg-deep/40 px-4 py-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`rounded-full px-2 py-0.5 t-chip font-medium ${GRADE_STYLE[activePoint.grade].badge}`}>
+          <span className={`rounded-full px-2 py-0.5 text-small font-medium ${GRADE_STYLE[activePoint.grade].badge}`}>
             {activeMeta.symbol} {activeMeta.label}
           </span>
           <span className="t-small font-medium text-ink">{activePoint.label}</span>
-          <span className="t-chip tabular-nums text-slate">
+          <span className="text-small font-medium tabular-nums text-slate">
             Score {activePoint.score}% · {activePoint.verifiedCount} verified · {activePoint.acvProtectedPct}% ACV
           </span>
         </div>
         {activePoint.missedCount > 0 && (
-          <Link href="/reps" className="t-chip font-medium text-scale-ink hover:underline">
+          <Link href="/reps" className="text-small font-medium hover:underline">
             Repair in reps →
           </Link>
         )}

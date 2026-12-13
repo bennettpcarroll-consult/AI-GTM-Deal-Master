@@ -115,29 +115,19 @@ type Role = { min: number; max: number; leading: string; tracking?: string };
 
 /** Body roles first, then display roles. [min px at 375, max px at 1440]. */
 export const TYPE = {
-  micro: { min: 10, max: 10, leading: '1.2', tracking: '0.12em' },
-  label: { min: 12, max: 12, leading: '1.2', tracking: '0.08em' },
-  chip: { min: 12, max: 12, leading: '1.2' },
-  thought: { min: 12.5, max: 13, leading: '1.35' },
   small: { min: 13, max: 14, leading: '1.4' },
-  nudge: { min: 14, max: 14, leading: '1.45' },
-  body: { min: 15, max: 16, leading: '1.5' },
-  item: { min: 16, max: 17, leading: '1.3' },
-  lede: { min: 16, max: 18, leading: '1.5' },
-  button: { min: 17, max: 17, leading: '1.2' },
-  quote: { min: 17, max: 18, leading: '1.35', tracking: '-0.01em' },
+  body: { min: 16, max: 16, leading: '1.5' },
   /** The spotlight pull-quote only. 27 on a phone, 36 at 1440 (34.6px at 1280): editorial serif italic, 1.33 <= 1.4 growth rule. */
   stage: { min: 27, max: 36, leading: '1.15', tracking: '-0.015em' },
   wordmark: { min: 28, max: 32, leading: '1.08', tracking: '-0.03em' },
   heading: { min: 20, max: 22, leading: '1.2', tracking: '-0.02em' },
-  figure: { min: 24, max: 24, leading: '1', tracking: '-0.02em' },
   title: { min: 28, max: 32, leading: '1.08', tracking: '-0.03em' },
-  display: { min: 40, max: 56, leading: '0.98', tracking: '-0.04em' },
+  display: { min: 36, max: 44, leading: '1.02', tracking: '-0.035em' },
   stat: { min: 56, max: 64, leading: '1', tracking: '-0.035em' }
 } as const satisfies Record<string, Role>;
 
 /** The descending ramp the hierarchy test checks at both ends of the range. */
-export const RAMP = ['display', 'title', 'heading', 'item', 'small', 'label'] as const;
+export const RAMP = ['display', 'title', 'heading', 'body', 'small'] as const;
 
 /** The front door's marque and subhead: width- and height-aware, the subhead exactly half the marque. */
 export const HERO = {

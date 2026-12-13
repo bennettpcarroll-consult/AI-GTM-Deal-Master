@@ -35,7 +35,7 @@ export function ConceptPage() {
       <FocusScreen top={<span />} footer={<Link href="/path" className="btn-primary">Back to my path</Link>}>
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
           <h1 className="t-title">No concept card here</h1>
-          <p className="t-lede">Not available on this path yet.</p>
+          <p className="t-body text-slate">Not available on this path yet.</p>
         </div>
       </FocusScreen>
     );
@@ -108,7 +108,7 @@ export function ConceptPage() {
             <IconTile tint={tint} color={color} size="lg">
               <Lightbulb className="h-8 w-8" strokeWidth={1.75} />
             </IconTile>
-            <p className="t-label mt-1" style={{ color }}>
+            <p className="t-small font-medium mt-1" style={{ color }}>
               Pillar {rubric.pillar} · {pillar.stage}
             </p>
             <h1 className="t-title">{concept.title}</h1>
@@ -116,16 +116,16 @@ export function ConceptPage() {
           </div>
           <section className="grid grid-cols-1 gap-4 lg:grid-cols-2" aria-label="Worked example">
             <div className="rounded-panel bg-leak-soft p-5">
-              <p className="t-label flex items-center gap-1.5 text-leak-ink">
+              <p className="t-small font-medium flex items-center gap-1.5">
                 <X className="h-4 w-4" aria-hidden="true" /> Sounds fine, earns nothing
               </p>
-              <p className="t-quote mt-2">“{concept.weak}”</p>
+              <p className="t-body italic mt-2">“{concept.weak}”</p>
             </div>
             <div className="rounded-panel bg-profit-soft p-5">
-              <p className="t-label flex items-center gap-1.5 text-profit-ink">
+              <p className="t-small font-medium flex items-center gap-1.5">
                 <Check className="h-4 w-4" aria-hidden="true" /> Elite
               </p>
-              <p className="t-quote mt-2">“{concept.strong}”</p>
+              <p className="t-body italic mt-2">“{concept.strong}”</p>
             </div>
           </section>
           {/* The account is introduced once, on the first pillar. Who is in the room shows on each drill brief, new faces only. */}

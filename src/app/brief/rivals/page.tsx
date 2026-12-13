@@ -72,7 +72,7 @@ export default function RivalsPage() {
   const seatSelector =
     !locked && seat ? (
       <div className="flex flex-col gap-2">
-        <p className="t-label">You sell for</p>
+        <p className="t-small font-medium">You sell for</p>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="You sell for">
           {seats.map((candidate) => (
             <button
@@ -83,7 +83,7 @@ export default function RivalsPage() {
                 setSelectedRivalId(null);
                 update((current) => setSeat(current, clusterId, candidate.id));
               }}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-medium transition duration-quick ease-settle active:scale-press ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-small font-medium transition duration-quick ease-settle active:scale-press ${
                 candidate.id === seat.id ? 'border-ink bg-paper text-ink' : 'border-hairline bg-paper/60 text-slate hover:bg-paper'
               }`}
             >
@@ -126,7 +126,7 @@ export default function RivalsPage() {
                     <VendorBadge id={rival.id} alt={rival.name} size="sm" />
                     <span className="t-small font-medium text-ink">{rival.name}</span>
                   </span>
-                  {rival.id === dealRival && <span className="whitespace-nowrap t-chip font-medium text-leak-ink">In this deal</span>}
+                  {rival.id === dealRival && <span className="whitespace-nowrap text-small font-medium">In this deal</span>}
                 </button>
               );
             })}
@@ -147,14 +147,14 @@ export default function RivalsPage() {
                     <VendorBadge id={seat.id} alt={seat.name} size="sm" />
                     {seat.name}
                   </span>
-                  <span className="t-chip text-slate">vs</span>
+                  <span className="text-small font-medium text-slate">vs</span>
                   <span className="inline-flex items-center gap-2 t-small font-medium text-ink">
                     <VendorBadge id={active.rival.id} alt={active.rival.name} size="sm" />
                     {active.rival.name}
                   </span>
                   {active.rival.id === dealRival && <StatusPill variant="risk">In this deal</StatusPill>}
                 </div>
-                <Link href="/signals" className="t-chip font-medium text-slate hover:text-ink hover:underline">
+                <Link href="/signals" className="text-small font-medium text-slate hover:text-ink hover:underline">
                   Field signals →
                 </Link>
               </div>
@@ -164,12 +164,12 @@ export default function RivalsPage() {
             {/* Their attack, your pivot: the two sides of one exchange sit in one row. */}
             <div className="grid grid-cols-1 divide-y divide-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
               <div className="bg-leak-soft/30 p-6">
-                <p className="t-label text-leak-ink">They&apos;ll hit you on</p>
+                <p className="t-small font-medium">They&apos;ll hit you on</p>
                 <p className="mt-2 t-body text-charcoal">{active.rival.wins}</p>
               </div>
               <div className="flex flex-col gap-3 bg-profit-soft/30 p-6">
                 <div>
-                  <p className="t-label text-profit-ink">Your pivot</p>
+                  <p className="t-small font-medium">Your pivot</p>
                   <p className="mt-2 t-body font-medium text-ink">{active.counter}</p>
                 </div>
                 <ProvenStamp trajectory={brief ? trajectory : undefined} tier={2} />
@@ -179,19 +179,19 @@ export default function RivalsPage() {
             {/* Their gap, and the question that exposes it. */}
             <div className="grid grid-cols-1 divide-y divide-hairline border-t border-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
               <div className="p-6">
-                <p className="t-label text-profit-ink">Their gap</p>
+                <p className="t-small font-medium">Their gap</p>
                 <p className="mt-2 t-body text-charcoal">{active.rival.exposed}</p>
               </div>
               <div className="flex flex-col gap-3 bg-deep/50 p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
-                    <p className="t-label">Ask</p>
+                    <p className="t-small font-medium">Ask</p>
                     <p className="mt-2 t-body font-medium text-ink">“{active.ask}”</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => copyQuestion(active.ask)}
-                    className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-ink transition duration-quick ease-settle hover:bg-deep active:scale-press"
+                    className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 text-small font-medium text-ink transition duration-quick ease-settle hover:bg-deep active:scale-press"
                   >
                     {copied ? <Check className="h-3.5 w-3.5 text-profit-ink" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5 text-slate" aria-hidden="true" />}
                     {copied ? 'Copied' : 'Copy'}
@@ -202,12 +202,12 @@ export default function RivalsPage() {
                   <div className="flex items-center gap-3">
                     <Link
                       href={`/reps?mode=rival&rival=${encodeURIComponent(active.rival.name)}`}
-                      className="t-chip font-medium text-ink hover:underline"
+                      className="text-small font-medium text-ink hover:underline"
                     >
                       Counter-FUD drill →
                     </Link>
                     {trajectory && (
-                      <Link href={nextHref(curriculum, state)} className="t-chip font-medium text-scale-ink hover:underline">
+                      <Link href={nextHref(curriculum, state)} className="text-small font-medium hover:underline">
                         Practice in deal →
                       </Link>
                     )}
@@ -251,16 +251,16 @@ function EvidenceList({ title, facts }: { title: string; facts: CompetitionFact[
   const newest = [...facts].sort(newestFact).slice(0, 3);
   return (
     <div className="flex flex-col gap-3 bg-paper p-6">
-      <p className="t-label">{title}</p>
+      <p className="t-small font-medium">{title}</p>
       {newest.length === 0 ? (
         <p className="t-small text-slate">No cited facts yet.</p>
       ) : (
         <ul className="cascade flex flex-col gap-3">
           {newest.map((fact) => (
             <li key={fact.text} className="flex flex-col gap-0.5">
-              <span className="t-chip font-medium text-slate">{signalMonth(fact.date)}</span>
+              <span className="text-small font-medium text-slate">{signalMonth(fact.date)}</span>
               <span className="t-small text-charcoal">{fact.text}</span>
-              <a href={fact.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 t-chip font-medium text-ink hover:underline">
+              <a href={fact.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-small font-medium text-ink hover:underline">
                 {fact.source.name}
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 <span className="sr-only">(opens in a new tab)</span>

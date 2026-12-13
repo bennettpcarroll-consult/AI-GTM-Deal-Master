@@ -151,9 +151,9 @@ export default function SkillsPage() {
       className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-4 shadow-sm"
     >
       <div className="flex items-center justify-between gap-2">
-        <p className="t-label">Daily reps</p>
+        <p className="t-small font-medium">Daily reps</p>
         {repsOpen && due > 0 && (
-          <span className="rounded-full bg-profit-soft px-2 py-0.5 t-chip font-medium tabular-nums text-profit-ink">
+          <span className="rounded-full bg-profit-soft px-2 py-0.5 text-small font-medium tabular-nums text-profit-ink">
             {due} due
           </span>
         )}
@@ -192,7 +192,7 @@ export default function SkillsPage() {
               />
               <div>
                 <p className="t-small font-medium text-ink">President&apos;s Club</p>
-                <p className="t-chip font-normal text-award-vault-gold">{ladder.statusLine}</p>
+                <p className="text-small font-medium font-normal-gold">{ladder.statusLine}</p>
               </div>
             </div>
 
@@ -203,14 +203,14 @@ export default function SkillsPage() {
                 variant="gold"
                 className="w-28"
               />
-              <span className="t-chip font-medium tabular-nums text-award-vault-gold">
+              <span className="text-small font-medium tabular-nums-gold">
                 {ladder.filledSegments} / 3
               </span>
               {ladder.qualified && (
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex h-7 items-center gap-1 rounded-tile border border-award-vault-gold-soft bg-paper px-3 t-chip font-medium text-ink transition hover:bg-deep/40"
+                  className="inline-flex h-7 items-center gap-1 rounded-tile border border-award-vault-gold-soft bg-paper px-3 text-small font-medium text-ink transition hover:bg-deep/40"
                 >
                   <Share2 className="h-3 w-3 text-slate" strokeWidth={1.5} aria-hidden="true" />
                   Export card
@@ -248,7 +248,7 @@ export default function SkillsPage() {
                     />
                     <div className="mt-2 flex items-center justify-center gap-1.5">
                       <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${SLUG_DOT_CLASS[t.slug]}`} aria-hidden="true" />
-                      <span className={`line-clamp-1 t-chip ${t.won || t.isActive || isSelected ? 'font-medium text-ink' : 'font-normal text-slate'}`}>
+                      <span className={`line-clamp-1 text-small font-medium ${t.won || t.isActive || isSelected ? 'font-medium text-ink' : 'font-normal text-slate'}`}>
                         {t.shortLabel}
                       </span>
                     </div>
@@ -273,7 +273,7 @@ export default function SkillsPage() {
                 <div className="flex items-center gap-2">
                   <span className={`h-2 w-2 shrink-0 rounded-full ${SLUG_DOT_CLASS[selectedTrophy.slug]}`} aria-hidden="true" />
                   <span className="t-small font-medium text-ink">{selectedTrophy.shortLabel}</span>
-                  <span className="t-chip font-normal text-slate">
+                  <span className="text-small font-medium font-normal text-slate">
                     {selectedTrophy.won
                       ? `Won · ${selectedTrophy.verified} / ${selectedTrophy.slots} signals`
                       : selectedTrophy.bestPath
@@ -284,20 +284,20 @@ export default function SkillsPage() {
                 <div className="flex items-center gap-3">
                   {selectedTrophy.bestPath ? (
                     selectedTrophy.isActive ? (
-                      <Link href="/path" className="t-chip font-medium text-ink hover:underline">
+                      <Link href="/path" className="text-small font-medium text-ink hover:underline">
                         Continue deal →
                       </Link>
                     ) : (
                       <button
                         type="button"
                         onClick={() => openPath(selectedTrophy.bestPath!.id)}
-                        className="t-chip font-medium text-ink hover:underline"
+                        className="text-small font-medium text-ink hover:underline"
                       >
                         Open deal →
                       </button>
                     )
                   ) : (
-                    <Link href="/start" className="t-chip font-medium text-ink hover:underline">
+                    <Link href="/start" className="text-small font-medium text-ink hover:underline">
                       Start track →
                     </Link>
                   )}
@@ -354,7 +354,7 @@ export default function SkillsPage() {
                       className="flex-1"
                     />
                     {locked ? (
-                      <span className="inline-flex shrink-0 items-center gap-1.5 t-chip font-normal text-slate">
+                      <span className="inline-flex shrink-0 items-center gap-1.5 text-small font-medium font-normal text-slate">
                         {unlockTier ? `Pillar 0${unlockTier}` : ''}
                         <Lock className="h-3.5 w-3.5 text-slate/60" strokeWidth={1.5} aria-hidden="true" />
                       </span>
@@ -415,7 +415,7 @@ export default function SkillsPage() {
                                   {!proven && firstUnlocked && (
                                     <Link
                                       href={`/room/${firstUnlocked.tier}/drill-${firstUnlocked.drillIndex + 1}`}
-                                      className="t-chip font-medium text-scale-ink hover:underline"
+                                      className="text-small font-medium hover:underline"
                                     >
                                       Practice →
                                     </Link>
@@ -425,15 +425,15 @@ export default function SkillsPage() {
                               {isSkillOpen && reached && (
                                 <div className="mt-1.5 flex animate-rise flex-col gap-2 rounded-panel bg-deep/50 px-4 py-3">
                                   <div>
-                                    <span className="t-label text-profit-ink">Strong move</span>
+                                    <span className="t-small font-medium">Strong move</span>
                                     <p className="t-small text-ink">{skill.talk_track.strong}</p>
                                   </div>
                                   <div>
-                                    <span className="t-label text-slate">Weak move</span>
+                                    <span className="t-small font-medium text-slate">Weak move</span>
                                     <p className="t-small text-slate">{skill.talk_track.weak}</p>
                                   </div>
                                   <div>
-                                    <span className="t-label text-slate">Proof</span>
+                                    <span className="t-small font-medium text-slate">Proof</span>
                                     <p className="t-small text-charcoal">{skill.talk_track.proof}</p>
                                   </div>
                                 </div>

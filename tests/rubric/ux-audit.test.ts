@@ -149,7 +149,8 @@ describe('P1: one brand wordmark and one name per layer', () => {
     const bad = sources.filter(({ text }) => />\s*DealMaster\s*</.test(text)).map(({ path }) => path);
     expect(bad).toEqual([]);
     expect(read('src/app/page.tsx')).toContain('<BrandMark />');
-    expect(read('src/components/app-shell.tsx')).toContain('<BrandMark />');
+    // Round 10 (A-007): inside the app the lockup is compact, so the name sits below the page title.
+    expect(read('src/components/app-shell.tsx')).toContain('<BrandMark compact />');
   });
 
   it('never renames a layer on the landing page', () => {

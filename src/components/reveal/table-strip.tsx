@@ -45,7 +45,7 @@ export function TableStrip({
           {seats.map((seat) => (
             <li key={seat.key} className="flex w-16 shrink-0 flex-col items-center gap-1 text-center">
               <RolePortrait assignment={archetypes[seat.key]!} size="md" posture="open" ringClass="ring-1 ring-rule-strong" />
-              <span className="line-clamp-1 w-full t-chip text-ink">{archetypes[seat.key]!.firstName}</span>
+              <span className="line-clamp-1 w-full text-small font-medium text-ink">{archetypes[seat.key]!.firstName}</span>
             </li>
           ))}
         </ul>
@@ -92,17 +92,17 @@ export function TableStrip({
                 ringClass={ring}
               />
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className={preview ? 'font-serif t-heading leading-tight text-ink' : `t-small leading-snug ${lit ? 'font-medium text-ink' : 'font-medium text-charcoal'}`}>
+                <span className={preview ? 't-heading leading-tight text-ink' : `t-small leading-snug ${lit ? 'font-medium text-ink' : 'font-medium text-charcoal'}`}>
                   {archetypes[seat.key]!.firstName}
                 </span>
                 <span
-                  className="line-clamp-2 t-chip leading-snug text-slate"
+                  className="line-clamp-2 text-small font-medium leading-snug text-slate"
                 >
                   {/* The first name sits above, so the line under it is the role alone. */}
                   {seat.role || seat.name}
                 </span>
                 {mood !== 'open' && (
-                  <span className={`mt-0.5 t-chip font-medium ${postureTone}`}>
+                  <span className={`mt-0.5 text-small font-medium ${postureTone}`}>
                     {words[mood]}
                   </span>
                 )}

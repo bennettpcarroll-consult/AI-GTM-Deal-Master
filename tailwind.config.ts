@@ -47,7 +47,7 @@ const config: Config = {
       fontFamily: {
         display: ['"Geist Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['"Geist Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['"Instrument Serif"', '"Newsreader"', 'Georgia', 'ui-serif', 'serif']
+        serif: ['"Instrument Serif"', 'Georgia', 'ui-serif', 'serif']
       },
       transitionDuration: {
         instant: `${MOTION.dur.instant}ms`,

@@ -65,15 +65,15 @@ export function DealSheet({
     <aside aria-label="Deal sheet" className="flex flex-col gap-4 lg:sticky lg:top-20">
       <div className="rounded-panel border border-hairline bg-paper shadow-sm">
         <div className="flex items-center justify-between gap-2 px-4 py-3">
-          <span className="t-label">Deal ledger</span>
+          <span className="t-small font-medium">Deal ledger</span>
           <div className="flex items-center gap-1.5">
             {difficulty === 'hostile_board' && (
-              <span className="rounded-full bg-leak-soft px-2 py-0.5 t-chip font-medium text-leak-ink">
+              <span className="rounded-full bg-leak-soft px-2 py-0.5 text-small font-medium text-leak-ink">
                 Hostile
               </span>
             )}
             {stage && (
-              <span className="rounded-full bg-deep px-3 py-0.5 t-chip font-medium text-ink">
+              <span className="rounded-full bg-deep px-3 py-0.5 text-small font-medium text-ink">
                 {stage}
               </span>
             )}
@@ -89,7 +89,7 @@ export function DealSheet({
             {dealValueLabel ?? 'ACV protected'}
           </span>
           <span
-            className={`shrink-0 rounded-full px-2 py-0.5 t-chip font-medium tabular-nums ${
+            className={`shrink-0 rounded-full px-2 py-0.5 text-small font-medium tabular-nums ${
               acvProtectedPct < 85
                 ? 'bg-leak-soft text-leak-ink'
                 : acvProtectedPct === 100
@@ -104,8 +104,8 @@ export function DealSheet({
         {signals.length > 0 && (
           <section aria-label="Signals to win" className="border-t border-hairline p-4">
             <div className="flex items-center justify-between gap-2 pb-3">
-              <h2 className="t-label">Signals to win</h2>
-              <span className={`t-chip font-medium tabular-nums ${verifiedCount === signals.length ? 'text-profit-ink' : 'text-slate'}`}>
+              <h2 className="t-small font-medium">Signals to win</h2>
+              <span className={`text-small font-medium tabular-nums ${verifiedCount === signals.length ? '' : 'text-slate'}`}>
                 {verifiedCount}/{signals.length}
               </span>
             </div>
@@ -163,7 +163,7 @@ export function DealSheet({
                       </span>
                       {statusBadge && (
                         <span
-                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-medium ${statusBadge.cls}`}
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-small font-medium ${statusBadge.cls}`}
                           style={partial && accent ? { background: accent.tint, color: accent.ink } : undefined}
                         >
                           <StatusIcon className="h-3 w-3" strokeWidth={2.25} aria-hidden="true" />
@@ -195,7 +195,7 @@ export function DealSheet({
                         </span>
                         {statusBadge && (
                           <span
-                            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-medium ${statusBadge.cls}`}
+                            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-small font-medium ${statusBadge.cls}`}
                             style={partial && accent ? { background: accent.tint, color: accent.ink } : undefined}
                           >
                             <StatusIcon className="h-3 w-3" strokeWidth={2.25} aria-hidden="true" />
@@ -204,7 +204,7 @@ export function DealSheet({
                         )}
                       </summary>
                       <blockquote
-                        className={`mt-1.5 rounded-sm border-l-2 px-3 py-2 t-chip leading-relaxed text-charcoal ${
+                        className={`mt-1.5 rounded-sm border-l-2 px-3 py-2 text-small font-medium leading-relaxed text-charcoal ${
                           atRisk
                             ? 'border-leak bg-leak-soft/40'
                             : verified
@@ -226,8 +226,8 @@ export function DealSheet({
         {openDebts.length > 0 && (
           <section aria-label="Deal exposure" className="border-t border-hairline p-4">
             <div className="flex items-center justify-between gap-2 pb-2">
-              <h2 className="t-label">Active deal debt</h2>
-              <span className="t-chip font-medium tabular-nums text-leak-ink">
+              <h2 className="t-small font-medium">Active deal debt</h2>
+              <span className="text-small font-medium tabular-nums">
                 {openDebts.length} open
               </span>
             </div>
@@ -235,7 +235,7 @@ export function DealSheet({
               {openDebts.map((debt) => (
                 <li
                   key={debt.id}
-                  className={`flex items-center justify-between gap-2 rounded-sm px-2 py-1.5 t-chip ${
+                  className={`flex items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-small font-medium ${
                     debt.detonated ? 'bg-leak-soft/60 text-leak-ink' : 'bg-deep/60 text-charcoal'
                   }`}
                 >
@@ -258,10 +258,10 @@ export function DealSheet({
 
       {carryQuote && (
         <details className="group rounded-panel bg-deep/80 px-4 py-3" aria-label="Carried from last meeting">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 t-chip font-medium text-slate [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-small font-medium text-slate [&::-webkit-details-marker]:hidden">
             <span>Carried in · {carryQuote.speakerRole}</span>
-            <span className="t-chip text-slate group-open:hidden">Show</span>
-            <span className="hidden t-chip text-slate group-open:inline">Hide</span>
+            <span className="text-small font-medium text-slate group-open:hidden">Show</span>
+            <span className="hidden text-small font-medium text-slate group-open:inline">Hide</span>
           </summary>
           <p className="mt-2 t-small italic text-charcoal">“{carryQuote.content}”</p>
         </details>

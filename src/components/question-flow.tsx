@@ -172,23 +172,23 @@ export function QuestionFlow({
         <div key={question.id} className="flex animate-rise flex-col gap-5 rounded-card bg-paper lg:my-auto lg:border lg:border-hairline lg:p-8 lg:shadow-sm">
           <div className="flex flex-col gap-1">
             {stepLabel && (
-              <p className="t-label">
+              <p className="t-small font-medium">
                 {stepLabel} · {index + 1} of {questions.length}
               </p>
             )}
-            <p className={stepLabel ? 't-label text-ink' : 't-label'}>{question.kicker}</p>
+            <p className={stepLabel ? 't-small font-medium text-ink' : 't-small font-medium'}>{question.kicker}</p>
           </div>
           {question.speaker ? (
             <div className="flex flex-col gap-3">
               <p className="t-small font-medium text-charcoal">{question.speaker}</p>
-              <blockquote className="t-quote rounded-bubble rounded-tl-xs bg-deep px-5 py-4">{question.prompt}</blockquote>
+              <blockquote className="t-body italic rounded-bubble rounded-tl-xs bg-deep px-5 py-4">{question.prompt}</blockquote>
               {/* The choices make the ask obvious, so a generic "what is your reply" line never repeats on every card. */}
-              {question.ask && <p className="t-item">{question.ask}</p>}
+              {question.ask && <p className="text-body font-medium">{question.ask}</p>}
             </div>
           ) : (
             <div className="flex flex-col gap-2">
               <h1 className="t-title">{question.prompt}</h1>
-              {question.ask && <p className="t-item">{question.ask}</p>}
+              {question.ask && <p className="text-body font-medium">{question.ask}</p>}
             </div>
           )}
           <div className="flex flex-col gap-3" role="group" aria-label="Replies">

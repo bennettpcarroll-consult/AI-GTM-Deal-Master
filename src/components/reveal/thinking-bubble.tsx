@@ -39,7 +39,7 @@ export function ConversationHistory({
           return (
             <li key={turn.id} data-turn-id={turn.id} className="flex justify-end">
               <div className="max-w-bubble rounded-panel bg-deep px-4 py-3">
-                <p className="t-chip font-medium text-slate">You</p>
+                <p className="text-small font-medium text-slate">You</p>
                 <p className="mt-1 t-small text-charcoal">{turn.content}</p>
               </div>
             </li>
@@ -54,9 +54,9 @@ export function ConversationHistory({
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="t-small font-medium text-ink">{who.name}</span>
-                {who.role && <span className="t-chip text-slate">{who.role}</span>}
+                {who.role && <span className="text-small font-medium text-slate">{who.role}</span>}
                 {verified && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-profit-soft px-2 py-0.5 t-chip font-medium text-profit-ink">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-profit-soft px-2 py-0.5 text-small font-medium text-profit-ink">
                     <Check className="h-3 w-3" aria-hidden="true" />
                     {signalShort(turn.signal!)}
                   </span>
@@ -120,11 +120,11 @@ export function PriorWhisper({
       >
         <span className="flex min-w-0 flex-1 items-center gap-2">
           <History className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
-          <span className="t-chip shrink-0 font-medium text-ink tabular-nums">
+          <span className="text-small font-medium shrink-0 font-medium text-ink tabular-nums">
             {visible.length} earlier {visible.length === 1 ? 'turn' : 'turns'}
           </span>
-          <span className="t-chip hidden text-slate sm:inline" aria-hidden="true">·</span>
-          <span data-allow-truncate className="hidden min-w-0 flex-1 truncate t-chip font-normal text-slate sm:inline">
+          <span className="text-small font-medium hidden text-slate sm:inline" aria-hidden="true">·</span>
+          <span data-allow-truncate className="hidden min-w-0 flex-1 truncate text-small font-medium font-normal text-slate sm:inline">
             Last: {lastWho} — “{snippet}”
           </span>
         </span>
@@ -145,7 +145,7 @@ export function PriorWhisper({
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex h-14 shrink-0 items-center justify-between border-b border-hairline px-5">
-              <p className="t-item text-ink">
+              <p className="text-body font-medium text-ink">
                 Earlier in the meeting ({visible.length})
               </p>
               <button
@@ -204,12 +204,12 @@ export function StageLine({
       >
         {onTable ? (
           <div data-your-line="" className="max-w-stage border-l-2 border-ink pl-4 text-left">
-            <p className="t-label text-slate">You</p>
-            <p className="mt-1 t-item text-ink">{turn.content}</p>
+            <p className="t-small font-medium text-slate">You</p>
+            <p className="mt-1 text-body font-medium text-ink">{turn.content}</p>
           </div>
         ) : (
           <div className="max-w-bubble rounded-panel bg-deep px-4 py-3">
-            <p className="t-chip font-medium text-slate">You</p>
+            <p className="text-small font-medium text-slate">You</p>
             <p className="mt-1 t-body text-ink">{turn.content}</p>
           </div>
         )}

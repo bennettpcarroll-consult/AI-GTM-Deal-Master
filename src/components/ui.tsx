@@ -58,7 +58,7 @@ export function ProgressBar({
         )}
       </div>
       {count && (
-        <span className="t-chip shrink-0 whitespace-nowrap font-medium tabular-nums text-ink">
+        <span className="text-small font-medium shrink-0 whitespace-nowrap font-medium tabular-nums text-ink">
           {count}
           {detail && <span className="hidden font-normal text-slate lg:inline"> · {detail}</span>}
         </span>
@@ -79,7 +79,7 @@ export function MasteryBadge({ level }: { level: Mastery }) {
   const style = MASTERY_STYLE[level];
   const Icon = style.icon;
   return (
-    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 t-chip font-medium ${style.className}`}>
+    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-small font-medium ${style.className}`}>
       <Icon className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden="true" />
       {style.label}
     </span>
@@ -92,7 +92,7 @@ export function SignalState({ bars, label }: { bars: number; label: string }) {
   const partial = bars === 3;
   const Icon = verified ? CircleCheck : partial ? CircleDot : Circle;
   return (
-    <span className={`inline-flex items-center gap-1.5 t-small font-medium ${verified ? 'text-profit-ink' : partial ? 'text-ink' : 'text-slate'}`}>
+    <span className={`inline-flex items-center gap-1.5 t-small font-medium ${verified ? '' : partial ? 'text-ink' : 'text-slate'}`}>
       <Icon className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
       {label}
       <span className="sr-only">{verified ? ', verified' : partial ? ', partial' : ', open'}</span>
@@ -217,7 +217,7 @@ export function PeopleGrid({ people, color, tint, label }: { people: { name: str
   if (people.length === 0) return null;
   return (
     <section className="flex flex-col gap-3" aria-label={label}>
-      <p className="t-label">{label}</p>
+      <p className="t-small font-medium">{label}</p>
       <ul className="grid grid-cols-1 gap-x-3 gap-y-3 sm:grid-cols-2 lg:grid-cols-1">
         {people.map((person) => (
           <li key={person.name} className="flex min-w-0 items-center gap-3">
@@ -233,7 +233,7 @@ export function PeopleGrid({ people, color, tint, label }: { people: { name: str
                 {person.name}
                 {person.back && <span className="font-normal text-slate"> · back</span>}
               </span>
-              <span className="t-chip leading-tight text-slate">{person.role}</span>
+              <span className="text-small font-medium leading-tight text-slate">{person.role}</span>
             </span>
           </li>
         ))}
@@ -248,117 +248,6 @@ export function Loading({ text = 'Loading…' }: { text?: string }) {
       <p className="t-small" data-measure="">
         {text}
       </p>
-    </div>
-  );
-}
-
-/**
- * A grouped list: a short caps label, then rows in one bordered panel split by hairlines.
- * The one pattern for hub screens (Skills, Settings), so lists read as a set, not a stack of cards.
- */
-export function ListGroup({ label, right, className = 'mt-8', children }: { label: ReactNode; right?: ReactNode; className?: string; children: ReactNode }) {
-  return (
-    <section className={`flex flex-col gap-3 ${className}`}>
-      <div className="flex items-center justify-between gap-3 px-1">
-        <h2 className="t-label flex items-center gap-2">{label}</h2>
-        {right && <span className="t-small font-medium tabular-nums">{right}</span>}
-      </div>
-      <div className="divide-y divide-hairline overflow-hidden rounded-panel border border-hairline bg-paper shadow-sm">{children}</div>
-    </section>
-  );
-}
-
-/** One row of a ListGroup: a title on the left, a short value or symbol on the right. */
-export const LIST_ROW = 'flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left t-body font-medium text-ink';
-
-export function DealAwardPlaque({
-  title,
-  subtitle,
-  assetSrc,
-  status,
-  progressText,
-}: {
-  title: string;
-  subtitle: string;
-  assetSrc: string;
-  status: 'complete' | 'active' | 'locked';
-  progressText?: string;
-}) {
-  const [imgFailed, setImgFailed] = useState(false);
-  const frameClass =
-    status === 'complete'
-      ? 'border-award-complete-border bg-award-complete-bg'
-      : status === 'locked'
-        ? 'border-dashed border-award-locked-border bg-award-locked-bg'
-        : 'border-hairline bg-paper';
-
-  return (
-    <div className={`flex items-center gap-4 rounded-panel border p-4 transition ${frameClass}`}>
-      <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-tile border border-hairline bg-paper">
-        {!imgFailed ? (
-          <img
-            src={assetSrc}
-            alt={title}
-            className="award-illustration h-12 w-12 object-contain"
-            onError={() => setImgFailed(true)}
-          />
-        ) : (
-          <span className="t-label text-slate">{status === 'locked' ? 'Locked' : status === 'complete' ? 'Won' : 'Active'}</span>
-        )}
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="t-small font-medium text-ink">{title}</p>
-        <p className="t-chip text-slate">{subtitle}</p>
-      </div>
-      {progressText && (
-        <span className="t-chip shrink-0 font-medium tabular-nums text-award-complete-ink">
-          {progressText}
-        </span>
-      )}
-    </div>
-  );
-}
-
-export function PresidentsClubVault({
-  closedWonCount,
-  assetSrc,
-  stage,
-  remaining,
-}: {
-  closedWonCount: number;
-  assetSrc: string;
-  stage: 'blueprint' | 'progress' | 'qualified';
-  remaining: number;
-}) {
-  const [imgFailed, setImgFailed] = useState(false);
-  const headline =
-    stage === 'qualified'
-      ? "President's Club Qualified"
-      : stage === 'progress'
-        ? `${remaining} more Closed Won to qualify`
-        : 'Close 3 deals to unlock President’s Club';
-
-  return (
-    <div className="vault-parchment-wash flex items-center justify-between gap-4 rounded-card border border-award-vault-gold-soft p-5 shadow-sm">
-      <div className="min-w-0">
-        <p className="t-label text-award-vault-gold">President’s Club Vault</p>
-        <p className="mt-1 t-heading text-ink">{headline}</p>
-        <p className="mt-1 t-small text-slate tabular-nums">
-          {closedWonCount} Closed Won
-        </p>
-      </div>
-      <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-tile border border-award-vault-gold-soft bg-paper">
-        {!imgFailed ? (
-          <img
-            src={assetSrc}
-            alt="President's Club Vault"
-            className="award-illustration h-14 w-14 object-contain"
-            onError={() => setImgFailed(true)}
-          />
-        ) : (
-          <span className="t-label text-award-vault-gold">{closedWonCount}/3</span>
-        )}
-      </div>
     </div>
   );
 }
@@ -420,63 +309,10 @@ export function StatusPill({
 }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 t-chip font-medium ${STATUS_PILL_STYLES[variant]}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-small font-medium ${STATUS_PILL_STYLES[variant]}`}
     >
       {children}
     </span>
   );
 }
 
-/**
- * Unified Editorial Ink & Atelier primary CTA button or link (solid tableInkBorder fill, canvasPaper text).
- * Pass `enterHint` when keyboard Enter advance is active on the screen.
- */
-export function PrimaryInkButton({
-  href,
-  onClick,
-  disabled,
-  autoFocus,
-  enterHint = false,
-  size = 'md',
-  className = '',
-  children,
-}: {
-  href?: string;
-  onClick?: () => void;
-  disabled?: boolean;
-  autoFocus?: boolean;
-  enterHint?: boolean;
-  size?: 'md' | 'sm';
-  className?: string;
-  children: ReactNode;
-}) {
-  const classes = `btn-primary ${size === 'sm' ? 'btn-small' : ''} ${className}`.trim();
-  const content = (
-    <>
-      {children}
-      {enterHint && (
-        <span className="hidden rounded-xs bg-canvasPaper/15 px-1.5 py-0.5 t-chip text-canvasPaper sm:inline">
-          Enter
-        </span>
-      )}
-    </>
-  );
-  if (href) {
-    return (
-      <Link href={href} className={classes}>
-        {content}
-      </Link>
-    );
-  }
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      autoFocus={autoFocus}
-      className={classes}
-    >
-      {content}
-    </button>
-  );
-}

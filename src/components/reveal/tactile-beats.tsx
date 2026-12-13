@@ -20,11 +20,11 @@ export function ProofPinDropBeat({
       className="flex w-full flex-col gap-3 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-2 t-label">
+        <span className="inline-flex items-center gap-2 t-small font-medium">
           <Pin className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
           Drop proof on the table
         </span>
-        <span className="t-chip text-slate">Keys 1–{beat.moves.length}</span>
+        <span className="text-small font-medium text-slate">Keys 1–{beat.moves.length}</span>
       </div>
       <div className="grid grid-cols-1 gap-2">
         {beat.moves.map((move, index) => (
@@ -34,7 +34,7 @@ export function ProofPinDropBeat({
             onClick={() => onCommit(index)}
             className="choice flex items-center gap-3 text-left"
           >
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-sm border border-hairline bg-deep t-chip font-medium text-slate">
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-sm border border-hairline bg-deep text-small font-medium text-slate">
               {index + 1}
             </span>
             <span className="t-body text-ink">{move.text}</span>
@@ -63,8 +63,8 @@ export function RedlineClauseBeat({
       className="flex w-full flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="t-label text-slate">MSA redline · Paper process</span>
-        <span className="t-chip hidden text-slate lg:inline">Keys 1–{beat.moves.length}</span>
+        <span className="t-small font-medium text-slate">MSA redline · Paper process</span>
+        <span className="text-small font-medium hidden text-slate lg:inline">Keys 1–{beat.moves.length}</span>
       </div>
 
       {/* No stock clause (Round 7, B-016): one hard-coded inference-data redline showed on every path, whatever its deal.

@@ -57,8 +57,8 @@ export function Huddle({
       {faces}
       <section data-huddle="" aria-label="Huddle" className="lit-set flex animate-rise flex-col gap-6 rounded-card border border-tableHairline p-5 shadow-sm lg:p-8">
         <div className="flex flex-col gap-2">
-          <p className="t-label text-slate">{label}</p>
-          <h1 data-anchor-line="" className="max-w-stage font-serif t-title font-normal text-ink">
+          <p className="t-small font-medium text-slate">{label}</p>
+          <h1 data-anchor-line="" className="max-w-stage t-title text-ink">
             {anchor}
           </h1>
         </div>
@@ -106,7 +106,7 @@ export function Huddle({
         <button type="button" className="btn-primary shrink-0 whitespace-nowrap sm:w-auto sm:px-10" onClick={onWalkIn} disabled={!ready}>
           <span>{walkIn}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          <span className="hidden rounded-xs bg-canvasPaper/15 px-1.5 py-0.5 t-chip text-canvasPaper sm:inline">Enter</span>
+          <span className="hidden rounded-xs bg-canvasPaper/15 px-1.5 py-0.5 text-small font-medium text-canvasPaper sm:inline">Enter</span>
         </button>
       </div>
     </div>
@@ -119,7 +119,7 @@ function HuddleLine({ member, lines, quiet = false }: { member: PodMember; lines
     <li className="flex items-start gap-3">
       <RolePortrait assignment={member.assignment} size="md" />
       <div className="flex min-w-0 flex-col gap-1">
-        <p className="t-chip text-slate">
+        <p className="text-small font-medium text-slate">
           <span className="font-medium text-ink">{member.shortName}</span> · {member.roleTag}
         </p>
         {lines.map((line) => (

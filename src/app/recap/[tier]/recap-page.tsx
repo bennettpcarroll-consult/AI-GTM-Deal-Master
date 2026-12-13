@@ -45,7 +45,7 @@ export function RecapPage() {
       <FocusScreen top={<span />} footer={<Link href="/path" className="btn-primary">Back to my path</Link>}>
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
           <h1 className="t-title">Recap locked</h1>
-          <p className="t-lede">Pass all three drills.</p>
+          <p className="t-body text-slate">Pass all three drills.</p>
         </div>
       </FocusScreen>
     );
@@ -115,7 +115,7 @@ export function RecapPage() {
             <Link href="/path" aria-label="Back to path" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
               <X className="h-6 w-6" aria-hidden="true" />
             </Link>
-            <p className="t-label" style={{ color }}>
+            <p className="t-small font-medium" style={{ color }}>
               Pillar {rubric.pillar} complete
             </p>
           </div>
@@ -123,7 +123,7 @@ export function RecapPage() {
             <ProgressBar value={3} max={3} label="Pillar complete" caption="3 of 3 drills" />
           </div>
           <div className="flow-bar-right">
-            <span className="t-chip font-medium text-slate">
+            <span className="text-small font-medium text-slate">
               {nextRubric ? `Next · ${nextPillar?.stage ?? nextRubric.role_title}` : 'Final review'}
             </span>
           </div>
@@ -149,9 +149,9 @@ export function RecapPage() {
                 { label: 'First time', value: `${firstTime} / 3`, sub: 'Clean runs' }
               ].map((col) => (
                 <div key={col.label} className="flex flex-col gap-0.5 px-4 lg:px-5">
-                  <dt className="t-label">{col.label}</dt>
-                  <dd className="mt-1 t-item font-medium tabular-nums text-ink">{col.value}</dd>
-                  <dd className="t-chip text-slate">{col.sub}</dd>
+                  <dt className="t-small font-medium">{col.label}</dt>
+                  <dd className="mt-1 text-body font-medium tabular-nums text-ink">{col.value}</dd>
+                  <dd className="text-small font-medium text-slate">{col.sub}</dd>
                 </div>
               ))}
             </dl>
@@ -169,11 +169,11 @@ export function RecapPage() {
             <div className="flex flex-col gap-4 border-t border-hairline px-6 py-4 lg:px-8">
               {brief && earned && (
                 <div>
-                  <p className="t-label mb-2">Proven</p>
+                  <p className="t-small font-medium mb-2">Proven</p>
                   <Link href={BRIEF_TABS.find((tab) => tab.id === earned.tab)!.href} className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-3 transition hover:border-rule-strong">
-                    <span className="t-chip shrink-0 whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 font-medium text-profit-ink">Pillar 0{tier}</span>
+                    <span className="text-small font-medium shrink-0 whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 font-medium text-profit-ink">Pillar 0{tier}</span>
                     <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                      <span className="t-chip font-medium text-slate">{brief.seat.name}</span>
+                      <span className="text-small font-medium text-slate">{brief.seat.name}</span>
                       <span className="t-small font-medium text-ink">{earned.title}</span>
                     </span>
                     <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
@@ -183,7 +183,7 @@ export function RecapPage() {
 
               {standingRoles.length > 0 && (
                 <div>
-                  <p className="t-label mb-2">Room standing</p>
+                  <p className="t-small font-medium mb-2">Room standing</p>
                   <ul className="flex flex-wrap items-center gap-4">
                     {standingRoles.map((role) => {
                       // The same face and name the brief and the room give this buyer (an arc speaker is "Name, Role").
@@ -226,7 +226,7 @@ export function RecapPage() {
 
             <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
               {nextRubric && (
-                <span className="t-chip text-slate">Next: {nextPillar?.stage ?? nextRubric.role_title}</span>
+                <span className="text-small font-medium text-slate">Next: {nextPillar?.stage ?? nextRubric.role_title}</span>
               )}
               <Link
                 href={nextHref}
@@ -242,8 +242,8 @@ export function RecapPage() {
           {quotes.length > 0 && (
             <section className="print-memo flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Deal memo">
               <div className="flex items-center justify-between gap-3">
-                <p className="t-label">Deal memo</p>
-                <span className="t-chip tabular-nums text-slate">{quotes.length} quotes</span>
+                <p className="t-small font-medium">Deal memo</p>
+                <span className="text-small font-medium tabular-nums text-slate">{quotes.length} quotes</span>
               </div>
               <p className="hidden t-small print:block">
                 {curriculum.clusters[trajectory.clusterId].display_name} · {curriculum.verticals[trajectory.verticalId].display_name} · Pillar 0{tier} · Deal Master
@@ -252,7 +252,7 @@ export function RecapPage() {
                 {visibleQuotes.map((turn) => (
                   <li key={`${turn.id}-${turn.content}`} className="flex flex-col gap-0.5 border-l-2 pl-3" style={{ borderColor: BRAND.profit }}>
                     <span className="t-small text-charcoal">“{turn.content}”</span>
-                    <span className="t-chip text-slate">
+                    <span className="text-small font-medium text-slate">
                       {speaker(turn.speakerRole).name} · {speaker(turn.speakerRole).role}
                     </span>
                   </li>
@@ -262,7 +262,7 @@ export function RecapPage() {
                 <button
                   type="button"
                   onClick={() => setShowAllQuotes((prev) => !prev)}
-                  className="inline-flex items-center gap-1 self-start t-chip font-medium text-slate hover:text-ink print:hidden"
+                  className="inline-flex items-center gap-1 self-start text-small font-medium text-slate hover:text-ink print:hidden"
                 >
                   {showAllQuotes ? 'Show fewer quotes' : `Show all ${quotes.length} quotes`}
                   <ChevronDown className={`h-3.5 w-3.5 transition ${showAllQuotes ? 'rotate-180' : ''}`} aria-hidden="true" />
