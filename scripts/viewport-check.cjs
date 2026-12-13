@@ -49,13 +49,17 @@ async function settle(page) {
       // The Continue button carries an Enter keycap, so its text starts with Continue rather than equalling it.
       const sheet = [...document.querySelectorAll('button')].some((button) => /^Continue/.test(button.textContent.trim()));
       if (value === 'ready' || (value === 'sheet' && sheet)) return 'settled';
+      // Hold the line waits on the learner's own choice: hold.
+      if (document.querySelector('[data-reaction-card] [data-choice-card]')) return 'hold';
       return document.querySelector('[data-skip]') ? 'skip' : 'wait';
     });
     if (state === 'settled') return;
     if (state === 'skip') await page.locator('[data-skip]').first().click().catch(() => {});
+    if (state === 'hold') await page.locator('[data-reaction-card] [data-choice-card]').first().click().catch(() => {});
     await page.waitForTimeout(250);
   }
-  throw new Error('The room did not settle within 30s');
+  const dock = await page.evaluate(() => [document.querySelector('[data-reveal]')?.getAttribute('data-reveal'), (document.querySelector('[data-dock]')?.textContent ?? '').slice(0, 160)].join(' | '));
+  throw new Error(`The room did not settle within 30s: ${dock}`);
 }
 
 async function readLayout(page) {
