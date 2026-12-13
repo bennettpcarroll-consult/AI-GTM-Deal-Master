@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { checkReport, findingSchema, renderLedger, reportSchema, scoreLedger, tripwires, type Report } from '../../src/lib/qa-10x';
-import { appRoutes, BRIEFS, EXAMPLE, loadGuardrails, renderBlocks } from '../../scripts/qa-10x-briefs';
+import { checkReport, cluster, DIMENSIONS, findingSchema, PERSONAS, renderLedger, reportSchema, scoreLedger, tripwires, type Report } from '../../src/lib/qa-10x';
+import { appRoutes, BET_EXAMPLE, BRIEFS, EXAMPLE, loadGuardrails, renderBlocks } from '../../scripts/qa-10x-briefs';
 
 /**
  * 10x audit loop (docs/qa-method.md, section 6). The briefs, the guardrails and the intake share one source, so an
@@ -11,10 +11,10 @@ import { appRoutes, BRIEFS, EXAMPLE, loadGuardrails, renderBlocks } from '../../
 const ROOT = process.cwd();
 const guardrails = loadGuardrails(ROOT);
 const routes = appRoutes(ROOT).filter((r) => !r.forwards).map((r) => r.route);
-const pack = new Set(['390-room-1-drill-1-after-move.png', '1440-path.png']);
+const pack = new Set(['390-room-1-drill-1-after-move.png', '1440-path.png', '1440-room-1-drill-1-debrief.png']);
 const base = EXAMPLE.findings[0] as Record<string, unknown>;
 const row = (patch: Record<string, unknown>) => ({ ...base, ...patch });
-const run = (findings: unknown[], reviewer: 'A' | 'B' = 'B'): ReturnType<typeof checkReport> =>
+const run = (findings: unknown[], reviewer: 'A' | 'B' | 'C' = 'B'): ReturnType<typeof checkReport> =>
   checkReport({ ...EXAMPLE, reviewer, findings } as Report, { routes, pack, guardrails });
 
 describe('10x briefs', () => {
@@ -114,5 +114,57 @@ describe('10x ledger and scoreboard', () => {
     const rounds = board.runs.map((r) => r.round);
     expect(new Set(rounds).size).toBe(rounds.length);
     for (const runEntry of board.runs) for (const s of Object.values(runEntry.reviewers)) expect(s.adoptRate).toBeGreaterThanOrEqual(0);
+  });
+});
+
+/**
+ * Three-model flywheel (docs/flywheel/README.md, Benney 2026-12-13): Grok, Antigravity and Claude's sealed read go
+ * through one intake. Bets carry their thesis, synergy, trial and kill metric; convergence across models is counted.
+ */
+describe('three-model flywheel', () => {
+  const bet = BET_EXAMPLE.findings[0] as Record<string, unknown>;
+
+  it('the way of working and the round task exist, and the task carries every dimension, persona and the bet lane', () => {
+    const readme = fs.readFileSync(path.join(ROOT, 'docs', 'flywheel', 'README.md'), 'utf8');
+    for (const part of ['Tension rules', 'Convergence matrix', 'Surface registry', 'kill_metric']) expect(readme, part).toContain(part);
+    const task = fs.readFileSync(path.join(ROOT, 'docs', 'flywheel', 'round-7.md'), 'utf8');
+    for (const id of [...Object.keys(DIMENSIONS), ...Object.keys(PERSONAS)]) expect(task, id).toContain(`| ${id} |`);
+    for (const part of ['Kill a darling', 'Steelman', 'blind spot', '"id": "R7-B-001"', '"kind": "bet"']) expect(task, part).toContain(part);
+  });
+
+  it('the bet example parses and passes intake clean, code pointer included', () => {
+    const report = reportSchema.parse(BET_EXAMPLE);
+    const { rows, invalid } = checkReport(report, { routes, pack, guardrails });
+    expect(invalid).toEqual([]);
+    expect(rows.map((r) => [r.void, r.trips])).toEqual([[undefined, []]]);
+  });
+
+  it('voids a bet without its four parts, and a guardrail-crossing bet without its case', () => {
+    const { bet: _drop, ...bare } = bet;
+    expect(run([{ ...bare, id: 'R7-C-001' }], 'C').rows[0].void).toMatch(/bet without/);
+    const crossing = run([{ ...bet, id: 'R7-C-002', guardrail: 'challenge:G07' }], 'C');
+    expect(crossing.rows[0].void).toMatch(/reverses a guardrail/);
+  });
+
+  it('still voids code named in the finding text, even with a code pointer allowed', () => {
+    const { rows } = run([{ ...bet, id: 'R7-B-002', proposed: 'Move the opening line into src/components/room-session.tsx state.' }]);
+    expect(rows[0].void).toMatch(/names code/);
+  });
+
+  it('counts how many models filed a cluster and ranks all three first', () => {
+    const rows = [
+      ...run([row({ id: 'R7-A-001' })], 'A').rows,
+      ...run([row({ id: 'R7-B-001' }), row({ id: 'R7-B-002', dimension: 'D3', title: 'Path header repeats the seat name', proposed: 'Drop the seat suffix from the header; the switcher names it.' })], 'B').rows,
+      ...run([row({ id: 'R7-C-001' })], 'C').rows
+    ];
+    const clusters = cluster(rows);
+    expect(clusters[0].models).toBe(3);
+    const reports = (['A', 'B', 'C'] as const).map((reviewer) => ({ ...EXAMPLE, reviewer }));
+    const ledger = renderLedger({ round: 7, date: '2026-12-14', reports, rows, invalid: [], guardrails });
+    expect(ledger).toMatch(/\| C01 \| R7-A-001 R7-B-001 R7-C-001 \|.*\| all three \|/);
+    const filled = ledger.replace(/(\| C01 \|.*\| all three \|) +\| +\|/, '$1 adopt | PR 999 |').replace(/(\| C02 \|.*\|) +\| +\| +\|$/m, '$1  | queue |  |');
+    const score = scoreLedger(filled, 7, '2026-12-14');
+    expect(Object.keys(score.reviewers).sort()).toEqual(['A', 'B', 'C']);
+    expect(score.reviewers.C).toMatchObject({ rows: 1, adopted: 1 });
   });
 });

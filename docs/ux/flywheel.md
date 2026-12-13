@@ -1,5 +1,7 @@
 # UX flywheel: one loop per round
 
+**Superseded (2026-12-13) by the three-model flywheel, `docs/flywheel/README.md`.** Rounds are now numbered once across UX and 10x runs; Round 7 is the first three-model round and folds in the unrun Round 3 prompt's hypotheses.
+
 Benney, 2026-12-13: "keep this same energy and build a flywheel." Each round runs the same loop, and its output becomes the next round's input.
 
 | Step | Who | Output |

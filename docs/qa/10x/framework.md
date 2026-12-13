@@ -10,7 +10,7 @@ Recent outside specs were mostly blocked for two reasons. They re-proposed decis
 
 ## 2. Dimensions and scoring
 
-Score each surface you review from 1 to 5 on each dimension you cover; every reviewer scores D9 on every surface. Half points are allowed. A 5 means a named benchmark product would ship it unchanged.
+Score each surface you review from 1 to 5 on each dimension you cover; every reviewer scores D9 and D10 on every surface. Half points are allowed. A 5 means a named benchmark product would ship it unchanged.
 
 | ID | Dimension | What you measure | 1 | 3 | 5 | Benchmarks |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -23,6 +23,7 @@ Score each surface you review from 1 to 5 on each dimension you cover; every rev
 | D7 | Trust and sourcing | Every fact cited, simulated people disclosed, company claims accurate, tone a sales leader respects | An unsourced or wrong claim | Sourced but uneven | A CRO would put it in front of their team | Gong, Stripe docs |
 | D8 | Access and resilience | Contrast, focus order, screen reader names, 200% zoom, reduced motion, refresh mid-meeting | Unusable with a keyboard or at zoom | Works with friction | Passes a full manual WCAG 2.2 AA pass | GOV.UK, Stripe |
 | D9 | Polish and finish | Every state designed (hover, focus, pressed, loading, empty, error), optical alignment, icon and type finish, numbers and microcopy, transitions between screens, how the first second looks | Feels like a template: a Loading… screen, default states, uneven gaps, mixed icon weights | Clean and consistent, but generic; nothing you'd screenshot | Every pixel intentional; a designer would screenshot it to show their team | Linear, Things 3, Stripe, Apple |
+| D10 | Aliveness and engagement | Does the room feel like people are in it, does each move change something you can see, would you come back tomorrow without being nagged | Static screens, a quiz with portraits | The room reacts, but you could skip it | You feel the meeting turn on your line, and you want the next one | Disco Elysium, Duolingo, Apple Fitness+ |
 
 ## 3. Personas
 
@@ -37,6 +38,8 @@ Each finding is filed by one persona. Stay in the persona's lane, so findings la
 | P5 | SaaS product leader (PLG, activation, retention) | Time to value, the moment a visitor becomes a learner, why they come back tomorrow | D6, D7 |
 | P6 | Enterprise AE, the learner | Would I play this between calls, and would I trust it in front of my VP | D4, D6, D7 |
 | P7 | Principal product designer (Linear, Airbnb or Apple calibre) | What exactly makes this feel rudimentary, and the smallest set of system moves that makes every screen feel crafted | D9, D5, D2 |
+| P8 | Game and narrative designer (Riot, Supergiant or Inkle calibre) | Is there tension, consequence and a reason to play the next meeting; do the people feel like people | D10, D4 |
+| P9 | Platform strategist (product-led growth, network effects) | What turns one good drill into a platform sellers and their teams return to; which parts compound | D10, D6, D7 |
 
 ## 4. Decided: don't re-propose
 
@@ -196,11 +199,11 @@ Return one Markdown file: a short narrative (at most 300 words: the three change
 
 Rules, checked by machine on intake:
 
-- `id` is `R6-A-001` for Grok, `R6-B-001` for Gemini, numbered in order. Never reuse one.
+- `id` is `R<round>-A-001` for Grok, `R<round>-B-001` for Antigravity (Gemini), `R<round>-C-001` for Claude's sealed read, numbered in order. Never reuse one.
 - `surface` is a route from section 6. `viewport` is `390`, `1440`, `both` or `other`.
-- `persona` is P1 to P7, `dimension` D1 to D9. `kind` is `fix` (broken or wrong), `upgrade` (works, could be world class) or `challenge` (section 5).
+- `persona` is P1 to P9, `dimension` D1 to D10. `kind` is `fix` (broken or wrong), `upgrade` (works, could be world class), `challenge` (section 5) or `bet` (a bold platform move: fill `bet` with `thesis`, `synergy`, `trial` and `kill_metric`; see `docs/flywheel/README.md`). A bet that reverses a guardrail also sets `guardrail: "challenge:Gxx"` and `challenge_case`.
 - `evidence` needs at least one of: a screen pack file name (`1440-path.png`), your own capture of the live site (attach it, give its file name), a URL on dealmaster.tech, or a `metric` with `name`, `value`, `unit` and `tool` (PageSpeed Insights, WebPageTest, Chrome DevTools, axe). A `quote` is exact on-screen text.
-- **Never name a file, component, class or function from the code.** You can't see the code, and rows that name one are void. Describe what is on screen and what should be.
+- **Never name a file, component, class or function from the code in the finding's text.** Rows that do are void. Describe what is on screen and what should be. A reviewer with repo access may point at code in the optional `code_ref` field, and only there.
 - `title` at most 12 words, `current` at most 30, `proposed` at most 45. Say what the proposal replaces or removes. A proposal that only adds words or elements must say why nothing can go instead.
 - `impact`: 3 moves a dimension score by a full point on a core surface (landing, path, room); 2 moves it on one surface; 1 is polish. `effort`: S under a day, M a few days, L more.
 - `scope` is your best guess: `this surface`, `every surface of this kind`, or `every path`.
