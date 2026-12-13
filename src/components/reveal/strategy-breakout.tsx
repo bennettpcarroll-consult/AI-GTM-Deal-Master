@@ -82,7 +82,7 @@ export function StrategyBreakout({
               <X className="h-6 w-6" aria-hidden="true" />
             </Link>
             <span className="hidden shrink-0 rounded-full bg-ink px-3 py-1 t-chip font-medium text-paper sm:inline-flex">
-              Internal breakout · Before Drill {nextDrillNumber}
+              Internal breakout · Before meeting {nextDrillNumber}
             </span>
             <BriefSheet trajectory={trajectory} />
           </div>
@@ -134,14 +134,14 @@ export function StrategyBreakout({
           >
             <div className="flex flex-col gap-2">
               <p className="t-label text-scale-ink">Strategy room · Debrief &amp; delegation</p>
-              <h1 className="t-title">Prep the room before Drill {nextDrillNumber}</h1>
+              <h1 className="t-title">Prep the room before meeting {nextDrillNumber}</h1>
               <p className="t-lede text-charcoal">{debriefSummary}</p>
             </div>
 
             <div className="border-t border-hairline pt-4">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
                 <h2 className="t-label">
-                  Delegate to {se.shortName} (carries into Drill {nextDrillNumber})
+                  Delegate to {se.shortName} (carries into meeting {nextDrillNumber})
                 </h2>
                 <span className="t-chip text-slate">Unlocks target proof chip</span>
               </div>
@@ -193,7 +193,7 @@ export function StrategyBreakout({
           {/* Bottom Action Bar */}
           <div className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper px-6 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
             <p className="t-small text-slate">
-              Delegated asset carries into Drill {nextDrillNumber}
+              Delegated asset carries into meeting {nextDrillNumber}
             </p>
             <button
               type="button"

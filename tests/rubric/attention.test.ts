@@ -303,3 +303,36 @@ describe('Round 7 wave 1: the meeting ends cleanly, one miss is one red', () => 
     expect(room).toContain('className="group grid h-tap w-8 place-items-center"');
   });
 });
+
+/** Round 7 wave 2 (T1, filed by all three models): the deal remembers, with a way back. */
+describe('Round 7 wave 2: the deal remembers', () => {
+  const room = read('src/components/room-session.tsx');
+  const stage = read('src/components/reveal/wide-table-stage.tsx');
+
+  it('a pillar\'s first meeting carries the last meeting of the pillar before it', async () => {
+    const { carryFrom } = await import('@/lib/deal-room');
+    const session = (tier: number, drillId: string, cold: string[]) => ({ tier, mode: 'drill', drillId, cold, transcript: [{ speaker: 'buyer', speakerRole: 'Gemma, CFO', reveal: 'verbatim', content: 'Four hundred memos a week.' }] });
+    const carry = carryFrom([session(1, 'd1', []), session(1, 'd3', ['Gemma, CFO'])], 2, ['p2d1', 'p2d2', 'p2d3'], 0);
+    expect(carry?.cold).toEqual(['Gemma, CFO']);
+    expect(carry?.quote?.content).toBe('Four hundred memos a week.');
+    expect(carryFrom([session(1, 'd1', [])], 1, ['d1', 'd2', 'd3'], 0)).toBeUndefined();
+  });
+
+  it('the title card, the cooled seat and the breakout say what the last meeting left', () => {
+    const memory = loadCurriculum().room.memory;
+    for (const line of [memory.cold, memory.won, memory.breakout]) expect(line).toContain('{name}');
+    expect(room).toContain('memory={memoryLines}');
+    expect(room).toContain('data-title-memory');
+    expect(room).toContain('fill(curriculum.room.memory.breakout');
+    expect(stage).toContain('loadCurriculum().room.memory.seat');
+    // The way back: the seat reads "since last time" only while still guarded, so one strong move clears it.
+    expect(stage).toContain("const stillCold = posture === 'guarded' &&");
+    expect(stage).not.toContain("'Carried in'");
+  });
+
+  it('the meeting closes: the lamp lowers, and a failed debrief leads with what is still to win', () => {
+    expect(stage).toContain('data-meeting-ended');
+    expect(room).toContain('curriculum.room.debrief_headline.missing');
+    expect(loadCurriculum().room.debrief_headline.missing).toContain('{signal}');
+  });
+});

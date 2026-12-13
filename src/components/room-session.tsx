@@ -315,6 +315,17 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const progress = roomProgress(view);
   const drill = rubric.drills[drillIndex];
   const title = scene ? scene.title : isBoss ? rubric.boss_fight.title.replace(/^Boss fight · /, '') : (drill?.title ?? '');
+  // The deal remembers (Round 7, T1): who the last meeting left guarded, and what it won, named the way the room names them.
+  const memoryName = (role: string) => {
+    const split = splitSpeaker(role);
+    return split.role ? split.name : (castLookup(briefSeats, accountSeed)(role)?.firstName ?? split.name);
+  };
+  const fill = (template: string, values: Record<string, string | number>) => template.replace(/\{(\w+)\}/g, (_all, key: string) => String(values[key] ?? ''));
+  const coldName = carry?.cold?.[0] ? memoryName(carry.cold[0]) : null;
+  const memoryLines = [
+    coldName ? fill(curriculum.room.memory.cold, { name: coldName }) : null,
+    carry?.quote ? `${fill(curriculum.room.memory.won, { name: memoryName(carry.quote.speakerRole) })} “${carry.quote.content}”` : null
+  ].filter((line): line is string => Boolean(line));
   const bossLabel = scene ? (scene.variant === 'retry' ? 'Capstone retry' : scene.variant === 'fast' ? 'Capstone fast track' : 'Capstone') : 'Boss fight';
   const kicker = `Pillar ${rubric.pillar} · ${isBoss ? bossLabel : `Meeting ${drillIndex + 1} of 3`}`;
 
@@ -665,8 +676,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           .map(([id]) => signalLabel(id as SignalId))
       : [];
     const missedPrev = prevSession?.misses?.length ?? 0;
-    const debriefSummary =
-      verifiedPrev.length > 0
+    // The breakout remembers (Benney kept it, 2026-12-13): a seat the last meeting cooled leads, then what it locked.
+    const debriefSummary = coldName
+      ? fill(curriculum.room.memory.breakout, { name: coldName, n: drillIndex })
+      : verifiedPrev.length > 0
         ? `Locked ${verifiedPrev.slice(0, 2).join(' and ')} in meeting ${drillIndex}${missedPrev > 0 ? ` (${missedPrev} move${missedPrev === 1 ? '' : 's'} left friction)` : ''}. Assign ${pod.members.se.shortName} one asset to carry into meeting ${drillIndex + 1}.`
         : `Your buying committee tightens in meeting ${drillIndex + 1}. Assign ${pod.members.se.shortName} one proof asset to carry into the room.`;
     const alignment = computePodAlignment(trajectory.sessions, trajectory.pod?.alignmentBonus ?? 0);
@@ -749,7 +762,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
             <div className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-6 shadow-sm">
               <div className="flex animate-rise flex-col gap-2">
-                <p className="t-label" style={{ color }}>Drill briefing</p>
+                <p className="t-label" style={{ color }}>Meeting briefing</p>
                 <h1 className="t-title">{title}</h1>
                 <p className="t-lede text-charcoal">{scene ? scene.setting : isBoss ? rubric.boss_fight.learner_brief : drill?.prompt}</p>
               </div>
@@ -1025,6 +1038,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           kicker={kicker}
           title={title || null}
           account={scene?.arc.account.name ?? null}
+          memory={memoryLines}
           faces={table.map((seat) => castLookup(table, accountSeed)(seat.key)).filter((face): face is NonNullable<typeof face> => Boolean(face))}
         />
       )}
@@ -1126,6 +1140,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           thinkingSpeaker={thinkingSpeaker}
           silenceCue={silent && beat ? curriculum.room.silence_tell[beat.id.length % 2] : null}
           carriedIn={carry?.quote ?? null}
+          carriedCold={carry?.cold ?? []}
+          ended={done && (!reaction || reactionSettled)}
           youLit={youLit}
           sceneAttn={attn.scene}
           speakerAttn={attn.speaker}
@@ -1848,6 +1864,7 @@ function Debrief({
     accountSeed
   );
   const nameOf = (speaker: string) => castOf(speaker)?.firstName ?? splitSpeaker(speaker).name;
+  const missingSignal = isBoss ? undefined : room.sim.targetSignals.find((signal) => room.sim.bindings[signal].bars !== 4);
   const missedBeats = [...new Set((record.misses ?? []).map((miss) => miss.beatId))];
   const canRetry = Boolean(scene && isBoss && !grade.passed && missedBeats.length > 0 && onRetry && !room.walkedOut);
   const consumption = Object.values(grade.skillEvidence);
@@ -1925,7 +1942,18 @@ function Debrief({
           {/* Band A: Headline + Unified 3-Column Metric Strip */}
           <div className="p-6 lg:p-8">
             <div className="flex flex-wrap items-baseline gap-4">
-              <h1 className="t-display">{grade.passed ? (isBoss ? (scene ? 'Capstone cleared.' : 'Boss defeated.') : curriculum.room.debrief_headline.passed) : curriculum.room.debrief_headline.failed}</h1>
+              <h1 className="t-display">
+                {grade.passed
+                  ? isBoss
+                    ? scene
+                      ? 'Capstone cleared.'
+                      : 'Boss defeated.'
+                    : curriculum.room.debrief_headline.passed
+                  : missingSignal && !room.walkedOut
+                    ? // Lead with what is still to win, not the score (Round 7, A-014).
+                      curriculum.room.debrief_headline.missing.replace('{signal}', signalLabel(missingSignal))
+                    : curriculum.room.debrief_headline.failed}
+              </h1>
               <p className="t-stat animate-pop" style={{ color: grade.passed ? BRAND.profitInk : color }}>
                 {grade.score}%
               </p>
@@ -2272,7 +2300,7 @@ function sessionMisses(picks: Pick[], scope: string | null): SessionMiss[] {
 }
 
 /** The meeting's title card (art direction wave B): who you are meeting, in the lamp, before the table. Never blocks a tap. */
-function MeetingTitleCard({ leaving, kicker, title, account, faces }: { leaving: boolean; kicker: string; title: string | null; account: string | null; faces: ArchetypeAssignment[] }) {
+function MeetingTitleCard({ leaving, kicker, title, account, faces, memory }: { leaving: boolean; kicker: string; title: string | null; account: string | null; faces: ArchetypeAssignment[]; memory: string[] }) {
   return (
     <div
       data-title-card=""
@@ -2283,6 +2311,15 @@ function MeetingTitleCard({ leaving, kicker, title, account, faces }: { leaving:
         <p className="t-label text-slate">{kicker}</p>
         {title && <p className="max-w-stage font-serif t-display font-normal text-ink">{title}</p>}
         {account && <p className="t-small text-slate">{account}</p>}
+        {memory.length > 0 && (
+          <div data-title-memory="" className="flex max-w-stage flex-col gap-1">
+            {memory.map((line) => (
+              <p key={line} className="font-serif t-item italic text-charcoal">
+                {line}
+              </p>
+            ))}
+          </div>
+        )}
         {faces.length > 0 && (
           <ul className="flex items-center -space-x-2">
             {faces.map((face, index) => (

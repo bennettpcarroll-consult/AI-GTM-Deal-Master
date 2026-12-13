@@ -139,6 +139,8 @@ export function WideTableStage({
   thinkingSpeaker = null,
   silenceCue = null,
   carriedIn,
+  carriedCold = [],
+  ended = false,
   youLit = false,
   children,
   asideOverlay,
@@ -168,6 +170,10 @@ export function WideTableStage({
   silenceCue?: string | null;
   /** The quote this person gave last meeting (UX-11): shown on their seat, not in a tooltip on the HUD. */
   carriedIn?: { content: string; speakerRole: string } | null;
+  /** People the last meeting left guarded (Round 7, T1): their seat says so until a strong move wins them back. */
+  carriedCold?: string[];
+  /** The meeting is over: the lamp lowers (Round 7, C-002). */
+  ended?: boolean;
   youLit?: boolean;
   children: ReactNode;
   asideOverlay?: ReactNode;
@@ -229,7 +235,10 @@ export function WideTableStage({
     const displayName = seat.role ? seat.name : assignment.firstName;
     const displayRole = seat.role || seat.name;
     const carried = carriedIn && seatMatchesSpeaker(seat, carriedIn.speakerRole) ? carriedIn : null;
-    const seatRole = carried ? 'Carried in' : shortRole(displayRole);
+    // The real role stays on the seat (Round 7, B-002); the carried quote shows beneath it.
+    const seatRole = shortRole(displayRole);
+    const stillCold = posture === 'guarded' && carriedCold.some((role) => seatMatchesSpeaker(seat, role));
+    const postureLabel = stillCold ? loadCurriculum().room.memory.seat : meta.label;
     const cue = listening.find((item) => item.key === seat.key) ?? null;
     const thinking = Boolean(thinkingSpeaker && seatMatchesSpeaker(seat, thinkingSpeaker));
 
@@ -274,7 +283,7 @@ export function WideTableStage({
             {carried && <p className="mt-1 t-chip italic text-charcoal">Last meeting: “{carried.content}”</p>}
             <p className="mt-1 inline-flex items-center gap-1.5 t-chip text-charcoal">
               <span className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`} aria-hidden="true" />
-              {meta.label}
+              {postureLabel}
             </p>
           </div>
         )}
@@ -293,7 +302,7 @@ export function WideTableStage({
             type="button"
             onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
             aria-pressed={isInspected}
-            aria-label={`${displayName}, ${displayRole}, ${meta.label}${carried ? ', carried in from last meeting' : ''}, speaking`}
+            aria-label={`${displayName}, ${displayRole}, ${postureLabel}${carried ? ', carried in from last meeting' : ''}, speaking`}
             className="seat-card-active flex w-full items-center gap-3 rounded-panel px-3 py-2 text-left"
           >
             <div className="shrink-0">
@@ -316,7 +325,7 @@ export function WideTableStage({
               ) : (
                 <span className="mt-1 inline-flex items-center gap-1 t-chip font-medium text-charcoal">
                   <span className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`} aria-hidden="true" />
-                  {meta.label}
+                  {postureLabel}
                 </span>
               )}
             </div>
@@ -326,7 +335,7 @@ export function WideTableStage({
             type="button"
             onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
             aria-pressed={isInspected}
-            aria-label={`${displayName}, ${displayRole}, ${meta.label}${carried ? ', carried in from last meeting' : ''}`}
+            aria-label={`${displayName}, ${displayRole}, ${postureLabel}${carried ? ', carried in from last meeting' : ''}`}
             className="seat-card-compact flex w-full items-center gap-2 rounded-panel border border-tableHairline bg-paper/80 py-1 pl-1 pr-2 text-left transition-colors duration-rise hover:border-rule-strong hover:bg-paper"
           >
             <div className="shrink-0">
@@ -339,7 +348,7 @@ export function WideTableStage({
                 </p>
                 <span
                   className={`h-1.5 w-1.5 shrink-0 rounded-full ${meta.dotClass}`}
-                  title={meta.label}
+                  title={postureLabel}
                   aria-hidden="true"
                 />
               </div>
@@ -369,7 +378,13 @@ export function WideTableStage({
       data-top-speaker={isTopSpeakerActive ? 'true' : 'false'}
       className="wide-table-stage"
     >
-      <RoomBackdrop />
+      {/* The lamp lowers when the meeting is over (Round 7, C-002): the backdrop fades back, the table keeps its light. */}
+      <div
+        data-meeting-ended={ended ? '' : undefined}
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-scene ease-settle ${ended ? 'opacity-60' : 'opacity-100'}`}
+      >
+        <RoomBackdrop />
+      </div>
       <div className="boardroom-cluster w-full">
         {/* Top Row: anchored 14px behind the far table edge */}
         <div
