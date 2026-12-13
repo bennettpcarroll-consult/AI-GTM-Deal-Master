@@ -461,4 +461,15 @@ describe('Round 8 wave 2: one huddle, one anchor', () => {
     // What the last meeting left open is said once, by the RVP.
     expect(room).toContain('fill(huddleCopy.open');
   });
+
+  it('the room\'s top line is the anchor and its signals: no ACV, floor, debt or hostile chip on the stage', () => {
+    const room = read('src/components/room-session.tsx');
+    const ribbon = read('src/components/reveal/deal-telemetry-ribbon.tsx');
+    expect(room).toMatch(/<DealTelemetryRibbon\s+anchor=\{anchor\}/);
+    expect(ribbon).toContain('data-room-anchor');
+    expect(ribbon).toContain('aria-keyshortcuts="L"');
+    for (const gone of ['% floor', 'Deal ledger', 'openDebts', 'Hostile', 'dealValueLabel']) expect(ribbon).not.toContain(gone);
+    // The drawer still holds them, one tap away.
+    expect(read('src/components/reveal/deal-sheet.tsx')).toContain('% floor');
+  });
 });
