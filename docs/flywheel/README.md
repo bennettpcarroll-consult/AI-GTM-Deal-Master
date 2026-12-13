@@ -26,6 +26,8 @@ The goal is not consensus. The goal is a product no single model would have desi
 
 Any model may file in any dimension. The lane says what each must cover, not what it may not touch.
 
+From Round 12 (Benney, 2026-12-14) a round may run with two reviewers, Grok (A) and Claude (C), when Antigravity sits out. Claude then also takes B's lane (the repo and the systems) in its sealed read. With two, a finding both file is 2 of 2 and is built first; one of two is weighed on its evidence.
+
 ## 3. The loop (one round)
 
 | Step | Who | Output |
