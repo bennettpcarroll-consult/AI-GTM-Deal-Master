@@ -72,7 +72,7 @@ export default function ConnectPage() {
               </a>
             </p>
           </div>
-          <p className="t-lede max-w-measure [text-wrap:pretty]">
+          <p className="t-body text-slate max-w-measure [text-wrap:pretty]">
             15 years selling into enterprise. AI changed how enterprises buy. Sellers have to catch up. Let&rsquo;s define the future of GTM together.
           </p>
           <div className="flex flex-wrap items-center gap-3">
@@ -88,14 +88,14 @@ export default function ConnectPage() {
           </div>
         </section>
 
-        {/* The proof: three sections, one pattern each (t-label, then t-item over t-small) */}
+        {/* The proof: three sections, one pattern each (t-small font-medium, then text-body font-medium over t-small) */}
         <article className="card flex flex-col gap-8 p-6 sm:p-10 lg:col-span-7">
           <section className="flex flex-col gap-4">
-            <p className="t-label">Built from the field</p>
+            <p className="t-small font-medium">Built from the field</p>
             <ul className="grid gap-4 sm:grid-cols-3 sm:gap-6">
               {BAKED_IN.map(([title, line]) => (
                 <li key={title} className="flex flex-col gap-1">
-                  <strong className="t-item">{title}</strong>
+                  <strong className="text-body font-medium">{title}</strong>
                   <span className="t-small">{line}</span>
                 </li>
               ))}
@@ -103,7 +103,7 @@ export default function ConnectPage() {
           </section>
 
           <section className="flex flex-col gap-4 border-t border-rule pt-8">
-            <p className="t-label">Across the AI stack</p>
+            <p className="t-small font-medium">Across the AI stack</p>
             <ol className="stack">
               {STACK.map(([Icon, name]) => (
                 <li key={name}>
@@ -119,9 +119,9 @@ export default function ConnectPage() {
           </section>
 
           <section className="flex flex-col gap-4 border-t border-rule pt-8">
-            <p className="t-label">How you train</p>
+            <p className="t-small font-medium">How you train</p>
             <div className="flex flex-col gap-1">
-              <strong className="t-item">MEDDPICC rigour meets consumption and ROI.</strong>
+              <strong className="text-body font-medium">MEDDPICC rigour meets consumption and ROI.</strong>
               <span className="t-small">Interactive, role-based buyer rooms, from compute to agents.</span>
             </div>
           </section>

@@ -121,7 +121,7 @@ export default function SettingsPage() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between t-chip tabular-nums text-slate">
+                  <div className="flex items-center justify-between text-small font-medium tabular-nums text-slate">
                     <span>{forecast.verified}/{forecast.slots} signals verified</span>
                     <span>{pct}%</span>
                   </div>
@@ -149,8 +149,8 @@ export default function SettingsPage() {
         <section aria-label="Simulation calibration" className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-col gap-0.5">
-              <p className="t-label text-slate">Simulation pressure</p>
-              <span className="t-chip text-slate">
+              <p className="t-small font-medium text-slate">Simulation pressure</p>
+              <span className="text-small font-medium text-slate">
                 {difficulty === 'hostile_board'
                   ? 'Hostile Board · -15 opening trust, 1.5x debt compression'
                   : 'Standard · baseline buyer trust and debt curve'}
@@ -168,7 +168,7 @@ export default function SettingsPage() {
                       update((current) => setDifficulty(current, mode));
                       play('tick', soundOn);
                     }}
-                    className={`rounded-full px-3 py-1 t-chip font-medium transition duration-quick ease-settle active:scale-press ${
+                    className={`rounded-full px-3 py-1 text-small font-medium transition duration-quick ease-settle active:scale-press ${
                       selected ? 'bg-ink text-white shadow-sm' : 'text-slate hover:text-ink'
                     }`}
                   >
@@ -180,7 +180,7 @@ export default function SettingsPage() {
           </div>
 
           <div className="flex flex-col gap-2 border-t border-hairline pt-4">
-            <p className="t-label text-slate">Career target focus</p>
+            <p className="t-small font-medium text-slate">Career target focus</p>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Target AI stack layers">
               {CLUSTER_IDS.map((clusterId) => {
                 const selected = focusClusters.includes(clusterId);
@@ -190,7 +190,7 @@ export default function SettingsPage() {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => toggleCluster(clusterId)}
-                    className={`rounded-full border px-3 py-1 t-chip font-medium transition duration-quick ease-settle active:scale-press ${
+                    className={`rounded-full border px-3 py-1 text-small font-medium transition duration-quick ease-settle active:scale-press ${
                       selected
                         ? 'border-ink bg-ink text-white'
                         : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'
@@ -210,7 +210,7 @@ export default function SettingsPage() {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => toggleVertical(verticalId)}
-                    className={`rounded-full border px-3 py-1 t-chip font-medium transition duration-quick ease-settle active:scale-press ${
+                    className={`rounded-full border px-3 py-1 text-small font-medium transition duration-quick ease-settle active:scale-press ${
                       selected
                         ? 'border-ink bg-ink text-white'
                         : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'
@@ -227,14 +227,14 @@ export default function SettingsPage() {
         {/* Seller Identity (Trophy Engraving) */}
         <section aria-label="Seller identity" className="rounded-card border border-hairline bg-paper p-5 shadow-sm">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <p className="t-label text-slate">Seller Identity (Trophy Engraving)</p>
-            <span className="t-chip text-slate">
+            <p className="t-small font-medium text-slate">Seller Identity (Trophy Engraving)</p>
+            <span className="text-small font-medium text-slate">
               Engraved as: <strong className="font-medium text-ink">{seller.displayName}</strong> · {seller.roleTitle}
             </span>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="flex flex-col gap-1">
-              <span className="t-chip font-medium text-slate">Display Name</span>
+              <span className="text-small font-medium text-slate">Display Name</span>
               <input
                 type="text"
                 value={seller.displayName}
@@ -247,7 +247,7 @@ export default function SettingsPage() {
               />
             </label>
             <label className="flex flex-col gap-1">
-              <span className="t-chip font-medium text-slate">Role / Title</span>
+              <span className="text-small font-medium text-slate">Role / Title</span>
               <input
                 type="text"
                 value={seller.roleTitle}
@@ -323,7 +323,7 @@ export default function SettingsPage() {
                 URL.revokeObjectURL(url);
                 play('tick', soundOn);
               }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-ink transition duration-quick ease-settle hover:bg-deep active:scale-press"
+              className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 text-small font-medium text-ink transition duration-quick ease-settle hover:bg-deep active:scale-press"
             >
               <Download className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
               Export JSON
@@ -339,13 +339,13 @@ export default function SettingsPage() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-ink transition duration-quick ease-settle hover:bg-deep active:scale-press"
+              className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1.5 text-small font-medium text-ink transition duration-quick ease-settle hover:bg-deep active:scale-press"
             >
               <Upload className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
               Import JSON
             </button>
             {importNote && (
-              <span className={`t-chip font-medium ${importNote.ok ? 'text-profit-ink' : 'text-leak-ink'}`}>
+              <span className={`text-small font-medium ${importNote.ok ? '' : ''}`}>
                 {importNote.text}
               </span>
             )}
@@ -355,7 +355,7 @@ export default function SettingsPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmAction(null)}
-                    className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-charcoal hover:bg-deep"
+                    className="rounded-full border border-hairline bg-paper px-3 py-1.5 text-small font-medium text-charcoal hover:bg-deep"
                   >
                     Cancel
                   </button>
@@ -374,7 +374,7 @@ export default function SettingsPage() {
                       });
                       setConfirmAction(null);
                     }}
-                    className="rounded-full bg-leak px-4 py-1.5 t-chip font-medium text-white hover:opacity-90"
+                    className="rounded-full bg-leak px-4 py-1.5 text-small font-medium text-white hover:opacity-90"
                   >
                     Confirm reset
                   </button>
@@ -383,7 +383,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmAction('reset')}
-                  className="rounded-full border border-hairline bg-paper px-4 py-1.5 t-chip font-medium text-leak-ink transition hover:border-leak/30 hover:bg-leak-soft"
+                  className="rounded-full border border-hairline bg-paper px-4 py-1.5 text-small font-medium text-leak-ink transition hover:border-leak/30 hover:bg-leak-soft"
                 >
                   Reset current path
                 </button>
@@ -395,7 +395,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmAction(null)}
-                  className="rounded-full border border-hairline bg-paper px-3 py-1.5 t-chip font-medium text-charcoal hover:bg-deep"
+                  className="rounded-full border border-hairline bg-paper px-3 py-1.5 text-small font-medium text-charcoal hover:bg-deep"
                 >
                   Cancel
                 </button>
@@ -407,7 +407,7 @@ export default function SettingsPage() {
                     setConfirmAction(null);
                     router.replace('/');
                   }}
-                  className="rounded-full bg-leak px-4 py-1.5 t-chip font-medium text-white hover:opacity-90"
+                  className="rounded-full bg-leak px-4 py-1.5 text-small font-medium text-white hover:opacity-90"
                 >
                   Confirm clear
                 </button>
@@ -416,7 +416,7 @@ export default function SettingsPage() {
               <button
                 type="button"
                 onClick={() => setConfirmAction('clear')}
-                className="rounded-full border border-leak/30 bg-leak-soft/60 px-4 py-1.5 t-chip font-medium text-leak-ink transition hover:bg-leak-soft"
+                className="rounded-full border border-leak/30 bg-leak-soft/60 px-4 py-1.5 text-small font-medium text-leak-ink transition hover:bg-leak-soft"
               >
                 Clear all data
               </button>

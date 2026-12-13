@@ -58,7 +58,7 @@ export default function ChallengePage() {
           <span className="grid h-20 w-20 place-items-center rounded-full bg-deep text-ink" aria-hidden="true">
             <Swords className="h-9 w-9" />
           </span>
-          <p className="t-label">A colleague sent you a deal</p>
+          <p className="t-small font-medium">A colleague sent you a deal</p>
           <h1 className="t-title">{deal}</h1>
           {account.summary && <p className="t-body text-charcoal">{account.summary}</p>}
           <p className="t-body text-charcoal">

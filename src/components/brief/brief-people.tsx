@@ -42,9 +42,9 @@ export function PersonRow({ person, face, detail = false }: { person: BriefPerso
           {name}
           {person.veto && <VetoBadge />}
         </span>
-        <span className="t-chip text-slate">{person.role}</span>
-        {detail && person.kpis && person.kpis.length > 0 && <span className="t-chip text-charcoal">Measured on {person.kpis.join(', ').toLowerCase()}</span>}
-        {detail && person.fear && <span className="t-chip italic text-charcoal">“{person.fear}”</span>}
+        <span className="text-small font-medium text-slate">{person.role}</span>
+        {detail && person.kpis && person.kpis.length > 0 && <span className="text-small font-medium text-charcoal">Measured on {person.kpis.join(', ').toLowerCase()}</span>}
+        {detail && person.fear && <span className="text-small font-medium italic text-charcoal">“{person.fear}”</span>}
       </span>
     </li>
   );

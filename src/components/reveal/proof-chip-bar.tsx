@@ -47,7 +47,7 @@ export function ProofChipBar({
       className="flex flex-wrap items-center justify-between gap-2 rounded-panel border border-tableHairline bg-paper px-3 py-1.5"
     >
       <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-2 lg:flex-wrap">
-        <span className="inline-flex shrink-0 items-center gap-1.5 t-chip font-medium tabular-nums text-ink">
+        <span className="inline-flex shrink-0 items-center gap-1.5 text-small font-medium tabular-nums text-ink">
           <Pin className="h-3.5 w-3.5 text-slate" strokeWidth={1.75} aria-hidden="true" />
           Pin 2 proofs ({count}/2)
         </span>
@@ -60,14 +60,14 @@ export function ProofChipBar({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => onToggle(chip.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 t-chip font-medium transition duration-quick ease-settle active:scale-press ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-small font-medium transition duration-quick ease-settle active:scale-press ${
                   selected
                     ? 'border-ink bg-ink text-white'
                     : 'border-tableHairline bg-paper text-charcoal hover:border-ink hover:text-ink'
                 }`}
               >
                 <span
-                  className={`hidden t-chip lg:inline ${selected ? 'text-white/75' : 'text-slate'}`}
+                  className={`hidden text-small font-medium lg:inline ${selected ? 'text-white/75' : 'text-slate'}`}
                   aria-hidden="true"
                 >
                   {HOTKEYS[idx]}
@@ -75,7 +75,7 @@ export function ProofChipBar({
                 <span className="whitespace-nowrap">{chip.label}</span>
                 {chip.delegated && (
                   <span
-                    className={`rounded-full px-1.5 py-0.5 t-chip ${
+                    className={`rounded-full px-1.5 py-0.5 text-small font-medium ${
                       selected ? 'bg-paper/20 text-white' : 'bg-scale-soft text-scale-ink'
                     }`}
                   >
@@ -90,7 +90,7 @@ export function ProofChipBar({
 
       {count === 2 ? (
         <span
-          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 t-chip font-medium ${
+          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-small font-medium ${
             bothTargets ? 'bg-profit-soft text-profit-ink' : 'bg-leak-soft text-leak-ink'
           }`}
         >
@@ -98,7 +98,7 @@ export function ProofChipBar({
           {bothTargets ? '+Proof aligned' : 'Off-target proof'}
         </span>
       ) : (
-        <span className="t-chip hidden shrink-0 text-slate lg:inline">Keys Q–R</span>
+        <span className="text-small font-medium hidden shrink-0 text-slate lg:inline">Keys Q–R</span>
       )}
     </div>
   );

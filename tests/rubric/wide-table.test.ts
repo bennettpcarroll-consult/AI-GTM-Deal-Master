@@ -86,7 +86,9 @@ describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchanne
     // R2 (AG-UX-16, Benney 2026-12-13): the coach follows the buyer by one stagger, not 650 ms of dead air.
     expect(aside).toContain('STAGGER_ENTRANCE_MS = MOTION.beat.stagger');
     expect(aside).not.toContain('AUTO_COLLAPSE_MS');
-    expect(aside).toContain('t-nudge');
+    // Round 10 (one kit): the nudge uses the small role, the retired t-nudge is gone.
+    expect(aside).toContain('text-small');
+    expect(aside).not.toContain('t-nudge');
     expect(aside).toContain('size="xs"');
     for (const src of [ribbon, wideTable, aside, holdLine]) {
       expect(src).not.toMatch(/framer-motion|@rive-app|setInterval|countdown/i);

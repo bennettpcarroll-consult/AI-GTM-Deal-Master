@@ -55,7 +55,7 @@ function Notice({ title, text, href = '/path', cta = 'Back to my path' }: { titl
           <Lock className="h-7 w-7" />
         </span>
         <h1 className="t-title">{title}</h1>
-        <p className="t-lede">{text}</p>
+        <p className="t-body text-slate">{text}</p>
       </div>
     </FocusScreen>
   );

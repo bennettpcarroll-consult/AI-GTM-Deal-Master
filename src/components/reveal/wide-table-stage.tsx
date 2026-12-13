@@ -273,10 +273,10 @@ export function WideTableStage({
               isInspected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
             }`}
           >
-            <p className="t-chip font-medium text-ink">{displayName}</p>
-            <p className="mt-0.5 t-chip text-slate">{displayRole}</p>
-            {carried && <p className="mt-1 t-chip italic text-charcoal">Last meeting: “{carried.content}”</p>}
-            <p className="mt-1 inline-flex items-center gap-1.5 t-chip text-charcoal">
+            <p className="text-small font-medium text-ink">{displayName}</p>
+            <p className="mt-0.5 text-small font-medium text-slate">{displayRole}</p>
+            {carried && <p className="mt-1 text-small font-medium italic text-charcoal">Last meeting: “{carried.content}”</p>}
+            <p className="mt-1 inline-flex items-center gap-1.5 text-small font-medium text-charcoal">
               <span className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`} aria-hidden="true" />
               {postureLabel}
             </p>
@@ -304,21 +304,21 @@ export function WideTableStage({
               <RolePortrait assignment={assignment} size="xl" posture={meta.portrait} />
             </div>
             <div className="min-w-0 flex-1">
-              <p data-seat-name="" data-allow-truncate="" className="truncate font-serif t-heading leading-tight text-tableInkBorder">
+              <p data-seat-name="" data-allow-truncate="" className="truncate t-heading leading-tight text-tableInkBorder">
                 {displayName}
               </p>
-              <p className="mt-0.5 line-clamp-2 t-chip leading-tight text-slate">
+              <p className="mt-0.5 line-clamp-2 text-small font-medium leading-tight text-slate">
                 {displayRole}
                 {carried && <span className="text-charcoal"> · carried in</span>}
               </p>
               {thinking ? (
                 <ThinkingDots />
               ) : silenceCue ? (
-                <span data-silence-tell="" role="status" className="mt-1 inline-flex animate-rise t-chip italic text-charcoal">
+                <span data-silence-tell="" role="status" className="mt-1 inline-flex animate-rise text-small font-medium italic text-charcoal">
                   {silenceCue}
                 </span>
               ) : (
-                <span className="mt-1 inline-flex items-center gap-1 t-chip font-medium text-charcoal">
+                <span className="mt-1 inline-flex items-center gap-1 text-small font-medium text-charcoal">
                   <span className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`} aria-hidden="true" />
                   {postureLabel}
                 </span>
@@ -338,7 +338,7 @@ export function WideTableStage({
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1">
-                <p data-seat-name="" data-allow-truncate="" className="truncate t-chip font-medium leading-tight text-charcoal">
+                <p data-seat-name="" data-allow-truncate="" className="truncate text-small font-medium leading-tight text-charcoal">
                   {displayName}
                 </p>
                 <span
@@ -350,11 +350,11 @@ export function WideTableStage({
               {thinking ? (
                 <ThinkingDots />
               ) : cue ? (
-                <p key={cue.cue} data-listener-cue={cue.tone} data-allow-truncate="" className="animate-rise truncate t-chip italic leading-tight text-charcoal">
+                <p key={cue.cue} data-listener-cue={cue.tone} data-allow-truncate="" className="animate-rise truncate text-small font-medium italic leading-tight text-charcoal">
                   {cue.cue}
                 </p>
               ) : (
-                <p data-allow-truncate="" className="truncate t-chip font-normal leading-tight text-slate">{seatRole}</p>
+                <p data-allow-truncate="" className="truncate text-small font-medium font-normal leading-tight text-slate">{seatRole}</p>
               )}
             </div>
           </button>
@@ -403,7 +403,7 @@ export function WideTableStage({
             {isUnseatedGuest && activeSpeakerEyebrow && (
               <div
                 data-remote-speaker=""
-                className="table-remote-badge inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-tableInkBorder bg-paper py-0.5 pl-1 pr-3 t-chip font-medium text-tableInkBorder shadow-sm"
+                className="table-remote-badge inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-tableInkBorder bg-paper py-0.5 pl-1 pr-3 text-small font-medium text-tableInkBorder shadow-sm"
               >
                 <RolePortrait assignment={assignmentForRole(activeSpeaker ?? activeSpeakerEyebrow)} size="xs" />
                 <span className="live-dot h-1.5 w-1.5 rounded-full bg-profit" aria-hidden="true" />
@@ -495,7 +495,7 @@ export function WideTableStage({
               >
                 {cutInBadge}
                 {activeSpeakerEyebrow && (
-                  <span className={`hidden whitespace-nowrap t-label text-slate sm:inline ${isUnseatedGuest ? '' : 'lg:hidden'}`}>
+                  <span className={`hidden whitespace-nowrap t-small font-medium text-slate sm:inline ${isUnseatedGuest ? '' : 'lg:hidden'}`}>
                     {activeSpeakerEyebrow}
                   </span>
                 )}
@@ -527,7 +527,7 @@ export function WideTableStage({
         <div className={`table-player-anchor mt-3 hidden justify-center lg:mt-0 ${youLit ? 'sm:flex' : 'sm:invisible sm:flex'}`}>
           <span
             data-you-pill=""
-            className={`relative inline-flex items-center gap-2 rounded-full bg-tableInkBorder px-4 py-1.5 t-chip font-medium text-paper shadow-sm ${
+            className={`relative inline-flex items-center gap-2 rounded-full bg-tableInkBorder px-4 py-1.5 text-small font-medium text-paper shadow-sm ${
               youLit ? 'you-pill-caret' : ''
             }`}
           >
@@ -588,7 +588,7 @@ function EvidenceSlips({ items }: { items: TableEvidence[] }) {
               aria-expanded={expanded}
               onClick={() => setOpen(expanded ? null : item.signal)}
               title={item.quote}
-              className={`inline-flex items-center gap-1.5 rounded-sm border bg-paper px-3 py-1 text-left t-chip text-charcoal transition-colors hover:border-rule-strong ${
+              className={`inline-flex items-center gap-1.5 rounded-sm border bg-paper px-3 py-1 text-left text-small font-medium text-charcoal transition-colors hover:border-rule-strong ${
                 item.status === 'opened' ? 'border-dashed border-rule-strong' : 'border-tableHairline'
               }`}
             >

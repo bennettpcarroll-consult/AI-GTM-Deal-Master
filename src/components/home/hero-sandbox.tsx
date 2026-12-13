@@ -81,13 +81,13 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
   return (
     <div className="lit-set overflow-hidden rounded-card border border-tableHairline text-left shadow-card">
       <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-3 lg:px-6">
-        <span className="truncate t-label text-slate">{label}</span>
+        <span className="truncate t-small font-medium text-slate">{label}</span>
         {verified ? (
-          <span className="signal-settled shrink-0 rounded-full border border-profit bg-profit-soft px-3 py-1 t-chip text-profit-ink">Veto · path agreed ✓</span>
+          <span className="signal-settled shrink-0 rounded-full border border-profit bg-profit-soft px-3 py-1 text-small font-medium text-profit-ink">Veto · path agreed ✓</span>
         ) : move ? (
-          <span className="animate-guarded-shake shrink-0 rounded-full border border-leak bg-leak-soft px-3 py-1 t-chip text-leak-ink">Veto · holding</span>
+          <span className="animate-guarded-shake shrink-0 rounded-full border border-leak bg-leak-soft px-3 py-1 text-small font-medium text-leak-ink">Veto · holding</span>
         ) : (
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-leak bg-leak-soft px-3 py-1 t-chip text-leak-ink">
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-leak bg-leak-soft px-3 py-1 text-small font-medium text-leak-ink">
             <span className="live-dot h-2 w-2 rounded-full bg-leak" aria-hidden="true" />
             Veto · {cisoSeat?.short}
           </span>
@@ -108,9 +108,9 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
             >
               <RolePortrait assignment={seat.assignment} size="md" posture={mood} ringClass={ring} />
               <span className="flex w-full min-w-0 flex-col">
-                <span className="truncate t-chip text-ink">{seat.firstName}</span>
-                <span className="hidden truncate t-chip font-normal text-slate lg:block">{seat.short}</span>
-                <span className={`truncate t-chip ${mood === 'guarded' ? 'text-leak-ink' : mood === 'leaning_in' ? 'text-profit-ink' : 'font-normal text-slate'}`}>
+                <span className="truncate text-small font-medium text-ink">{seat.firstName}</span>
+                <span className="hidden truncate text-small font-medium font-normal text-slate lg:block">{seat.short}</span>
+                <span className={`truncate text-small font-medium ${mood === 'guarded' ? '' : mood === 'leaning_in' ? '' : 'font-normal text-slate'}`}>
                   {posture[mood]}
                 </span>
               </span>
@@ -126,7 +126,7 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
 
         <div className="flex flex-col gap-2">
           <p className="flex flex-wrap items-center gap-2 t-small text-slate">
-            <span className="rounded-sm bg-ink px-2 t-chip text-paper">Cuts in</span>
+            <span className="rounded-sm bg-ink px-2 text-small font-medium text-paper">Cuts in</span>
             {cisoSeat?.firstName} · {cisoSeat?.short} · holds the veto
           </p>
           <blockquote className="border-l-2 border-ink pl-4 t-stage text-ink">“{line}”</blockquote>
@@ -136,7 +136,7 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
           <span>
             <span className="font-normal text-slate">You’re the seller.</span> Your move?
           </span>
-          <span className="hidden items-center gap-1 t-chip font-normal text-slate lg:inline-flex">
+          <span className="hidden items-center gap-1 text-small font-medium font-normal text-slate lg:inline-flex">
             Press <span className="keycap h-6 w-6">1</span><span className="keycap h-6 w-6">2</span><span className="keycap h-6 w-6">3</span>
           </span>
         </p>
@@ -176,7 +176,7 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
                 <span className="animate-pop grid h-9 w-9 shrink-0 place-items-center rounded-full bg-profit t-small text-white" aria-hidden="true">✓</span>
                 <span className="flex flex-col">
                   <span className="t-small font-medium text-ink">{plate.label} · {plate.title}</span>
-                  <span className="t-chip font-normal text-slate">Next rung: {plate.next}</span>
+                  <span className="text-small font-medium font-normal text-slate">Next rung: {plate.next}</span>
                 </span>
               </div>
             ) : (
@@ -189,13 +189,13 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
       </div>
 
       <div className="flex flex-wrap items-center gap-2 border-t border-tableHairline bg-warmPaper px-4 py-3 lg:px-6" aria-label="Deal ledger">
-        <span className="t-label text-slate">{verified ? forecast.after : forecast.before}</span>
+        <span className="t-small font-medium text-slate">{verified ? forecast.after : forecast.before}</span>
         {ledger.map((row) => {
           const done = row.done || verified;
           return (
             <span
               key={`${row.label}-${done}`}
-              className={`rounded-full border px-3 py-1 t-chip ${done ? 'signal-settled border-profit bg-provenPaper text-profit-ink' : 'border-hairline bg-paper text-slate'}`}
+              className={`rounded-full border px-3 py-1 text-small font-medium ${done ? 'signal-settled border-profit bg-provenPaper text-profit-ink' : 'border-hairline bg-paper text-slate'}`}
             >
               {row.label} · {done ? `✓ ${verified ? row.after : row.before}` : row.before}
             </span>

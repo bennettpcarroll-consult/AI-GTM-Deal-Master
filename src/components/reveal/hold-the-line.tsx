@@ -65,7 +65,7 @@ export function HoldTheLineInline({
             ? `Floor held · ${speakerName ? `${speakerName} accepts` : 'Buyer accepts'} commercial terms`
             : `${pct}% conceded · ACV floor drops to ${floorAfter}%`}
         </span>
-        <span className="shrink-0 t-chip font-medium tabular-nums">
+        <span className="shrink-0 text-small font-medium tabular-nums">
           {held ? '100% floor preserved' : `-${pct}% margin`}
         </span>
       </div>
@@ -79,12 +79,12 @@ export function HoldTheLineInline({
     >
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="inline-flex shrink-0 items-center rounded-full bg-leak-soft px-2 py-0.5 t-label text-leak-ink">
+          <span className="inline-flex shrink-0 items-center rounded-full bg-leak-soft px-2 py-0.5 t-small font-medium text-leak-ink">
             {speakerName ? `${speakerName} · Buyer squeeze` : 'Hold the line · Buyer squeeze'}
           </span>
           <p className="truncate t-small italic text-ink">“{pushback.buyerChallenge}”</p>
         </div>
-        <span className="t-chip hidden shrink-0 text-slate lg:inline">Keys 1–2</span>
+        <span className="text-small font-medium hidden shrink-0 text-slate lg:inline">Keys 1–2</span>
       </div>
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2" role="group" aria-label="Respond to squeeze">
         <button

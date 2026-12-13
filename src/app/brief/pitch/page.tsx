@@ -30,7 +30,7 @@ export default function BriefPitchPage() {
   const facts = brief ? [...brief.facts].sort(newestFact) : [];
 
   const readyBadge = brief?.complete ? (
-    <span className="flex items-center gap-2 t-small font-medium text-profit-ink">
+    <span className="flex items-center gap-2 t-small font-medium">
       <Award className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> Interview ready
     </span>
   ) : undefined;
@@ -56,26 +56,26 @@ export default function BriefPitchPage() {
             <section className="rounded-card border border-hairline bg-paper p-6 shadow-sm" aria-label="Your pitch">
               <div className="flex items-center gap-2">
                 <VendorBadge id={brief.seat.id} alt={brief.seat.name} size="sm" />
-                <span className="t-label text-slate">Your pitch</span>
+                <span className="t-small font-medium text-slate">Your pitch</span>
               </div>
               <p className="mt-3 t-heading font-medium text-ink">{brief.seat.value}</p>
               <div className="mt-4 border-l-2 border-l-scale-ink pl-4">
-                <p className="t-label text-scale-ink">Own the narrative</p>
+                <p className="t-small font-medium">Own the narrative</p>
                 <p className="mt-1 t-body text-charcoal">{brief.narrative}</p>
               </div>
             </section>
 
             <section aria-labelledby="brief-win" className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-6 shadow-sm">
-              <h2 id="brief-win" className="t-label text-slate">
+              <h2 id="brief-win" className="t-small font-medium text-slate">
                 Where you win
               </h2>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div>
-                  <p className="t-label text-profit-ink">You win</p>
+                  <p className="t-small font-medium">You win</p>
                   <p className="mt-1 t-body text-charcoal">{brief.seat.wins}</p>
                 </div>
                 <div>
-                  <p className="t-label text-leak-ink">Where you&apos;re exposed</p>
+                  <p className="t-small font-medium">Where you&apos;re exposed</p>
                   <p className="mt-1 t-body text-charcoal">{brief.seat.exposed}</p>
                 </div>
               </div>
@@ -83,7 +83,7 @@ export default function BriefPitchPage() {
             </section>
 
             <section aria-labelledby="brief-proof" className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-6 shadow-sm">
-              <h2 id="brief-proof" className="t-label text-slate">
+              <h2 id="brief-proof" className="t-small font-medium text-slate">
                 Your proof
               </h2>
               {brief.proof.length > 0 && (

@@ -14,7 +14,7 @@ export function SeatStrip({ trajectory, update }: { curriculum?: Curriculum; sta
   if (seatById(competition, trajectory.clusterId, trajectory.seatId)) return null;
   return (
     <section className="card flex flex-col gap-3 p-4" aria-labelledby="seat-pick">
-      <h2 id="seat-pick" className="t-item">
+      <h2 id="seat-pick" className="text-body font-medium">
         Who do you sell for?
       </h2>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Companies">
@@ -22,7 +22,7 @@ export function SeatStrip({ trajectory, update }: { curriculum?: Curriculum; sta
           <button
             key={player.id}
             type="button"
-            className="t-chip min-h-10 rounded-full border border-hairline bg-paper px-4 text-charcoal transition hover:border-rule-strong"
+            className="text-small font-medium min-h-10 rounded-full border border-hairline bg-paper px-4 text-charcoal transition hover:border-rule-strong"
             onClick={() => update((current) => assignSeat(current, trajectory.id, player.id))}
           >
             {player.name}

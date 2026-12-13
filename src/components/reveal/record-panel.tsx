@@ -47,22 +47,22 @@ function Row({ exchange }: { exchange: Exchange }) {
   return (
     <li className={exchange.posture === 'down' ? 'text-leak-ink' : 'text-ink'}>
       <button type="button" data-no-skip className="flex min-h-tap w-full items-center gap-2 text-left" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-        <span className="t-chip w-4 shrink-0 tabular-nums text-slate">{exchange.index}</span>
+        <span className="text-small font-medium w-4 shrink-0 tabular-nums text-slate">{exchange.index}</span>
         {exchange.verdict && <span className="t-small font-medium">{exchange.verdict}</span>}
         <span className="flex shrink-0 gap-1">
           {exchange.buyers.map((turn) => (
-            <span key={turn.id} className="grid h-6 w-6 place-items-center rounded-full bg-paper t-chip font-medium" title={splitSpeaker(turn.speakerRole).name}>
+            <span key={turn.id} className="grid h-6 w-6 place-items-center rounded-full bg-paper text-small font-medium" title={splitSpeaker(turn.speakerRole).name}>
               {initials(splitSpeaker(turn.speakerRole).name)}
             </span>
           ))}
         </span>
         {change && (
-          <span className="t-chip font-medium" aria-label={change}>
+          <span className="text-small font-medium" aria-label={change}>
             {exchange.posture === 'up' ? '↑' : '↓'}
           </span>
         )}
         {exchange.proof && (
-          <span className="flex min-w-0 items-center gap-1 t-chip font-medium text-profit-ink">
+          <span className="flex min-w-0 items-center gap-1 text-small font-medium">
             <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {exchange.proof.label}
           </span>
@@ -92,7 +92,7 @@ export function RecordRail({ exchanges }: { exchanges: Exchange[] }) {
   if (exchanges.length === 0) return null;
   return (
     <section ref={scroller} aria-label="Minutes" className="max-h-sheet overflow-y-auto rounded-panel bg-deep p-5">
-      <h2 className="t-label">Minutes</h2>
+      <h2 className="t-small font-medium">Minutes</h2>
       <ol className="mt-3 flex flex-col">
         {exchanges.map((exchange) => (
           <Row key={exchange.index} exchange={exchange} />

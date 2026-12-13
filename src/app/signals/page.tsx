@@ -37,7 +37,7 @@ export default function SignalsPage() {
             ← Rivals
           </Link>
           <div className="flex flex-col gap-2">
-            <p className="t-label">Field signals</p>
+            <p className="t-small font-medium">Field signals</p>
             <h1 className="t-title">Proof from the market.</h1>
           </div>
 
@@ -87,7 +87,7 @@ export default function SignalsPage() {
 function Chips({ label, value, options, onPick }: { label: string; value: string; options: { id: string; label: string }[]; onPick: (id: string) => void }) {
   return (
     <div className="mt-4 flex flex-col gap-2" role="group" aria-label={label}>
-      <p className="t-label">{label}</p>
+      <p className="t-small font-medium">{label}</p>
       <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
         {[{ id: 'all', label: 'All' }, ...options].map((option) => {
           const pressed = option.id === value;
@@ -97,7 +97,7 @@ function Chips({ label, value, options, onPick }: { label: string; value: string
               type="button"
               aria-pressed={pressed}
               onClick={() => onPick(option.id)}
-              className={`t-chip min-h-9 shrink-0 whitespace-nowrap rounded-full border px-3 transition ${pressed ? 'border-ink bg-ink text-white' : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'}`}
+              className={`text-small font-medium min-h-9 shrink-0 whitespace-nowrap rounded-full border px-3 transition ${pressed ? 'border-ink bg-ink text-white' : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'}`}
             >
               {option.label}
             </button>

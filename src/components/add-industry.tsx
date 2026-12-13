@@ -38,7 +38,7 @@ export function AddIndustry({
 
   return (
     <section aria-label="Add an industry" className="flex flex-col gap-2">
-      <p className="t-label text-slate">Add an industry for {seat.name}</p>
+      <p className="t-small font-medium text-slate">Add an industry for {seat.name}</p>
       <ul className="flex flex-wrap gap-2">
         {add.map((id) => (
           <li key={id}>
@@ -48,7 +48,7 @@ export function AddIndustry({
                 update((current) => addOrActivateTrajectory(current, trajectory.clusterId, id, [], undefined, seat.id));
                 onDone?.();
               }}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 t-chip font-medium text-ink transition hover:border-ink"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 text-small font-medium text-ink transition hover:border-ink"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               {curriculum.verticals[id].short_name}
@@ -59,7 +59,7 @@ export function AddIndustry({
           <li key={item.id}>
             <span
               title={`${track}: ${item.title}`}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-dashed border-rule-strong px-3 t-chip font-medium text-slate"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-dashed border-rule-strong px-3 text-small font-medium text-slate"
             >
               {item.label} · coming next
             </span>

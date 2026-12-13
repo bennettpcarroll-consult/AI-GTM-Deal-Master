@@ -121,8 +121,8 @@ export default function StartPage() {
 
           {step === 'vertical' && seat && (
             <div className="mt-5 flex animate-rise flex-col gap-2 rounded-panel border border-hairline bg-deep p-4 xl:flex-row xl:flex-wrap xl:items-baseline xl:gap-x-8" aria-label="Your seat">
-              <span className="t-label text-ink">Your seat · {seat.name}</span>
-              <p className="t-item">{seat.value}</p>
+              <span className="t-small font-medium text-ink">Your seat · {seat.name}</span>
+              <p className="text-body font-medium">{seat.value}</p>
               {rival && <span className="t-small">Main rival: {rival.name}</span>}
               {verticalId && clusterId && !ownDeal(verticalId) && <span className="t-small">Shared {sharedDealName(curriculum, clusterId, verticalId, seat.id)} deal</span>}
             </div>
@@ -230,7 +230,7 @@ export default function StartPage() {
                           <Landmark className="h-6 w-6" strokeWidth={1.5} />
                         )}
                       </ChoiceTile>
-                      <span className="t-chip whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>
+                      <span className="text-small font-medium whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>
                     </span>
                     <span className="flex w-full min-w-0 flex-1 flex-col gap-2">
                       <span className="t-heading text-ink">{track}</span>
@@ -244,15 +244,15 @@ export default function StartPage() {
                             className={`flex min-h-tap w-full items-center justify-between gap-2 rounded-panel border bg-paper px-3 py-2 text-left transition hover:border-ink ${verticalId === item.vertical ? 'border-ink' : 'border-hairline'}`}
                           >
                             <span className="flex min-w-0 flex-col">
-                              <span className="t-small font-medium text-profit-ink">{item.label}</span>
-                              <span className="t-chip text-slate">{dealAccount(curriculum, item.cluster, item.vertical, item.seat).veto.role} holds the veto</span>
+                              <span className="t-small font-medium">{item.label}</span>
+                              <span className="text-small font-medium text-slate">{dealAccount(curriculum, item.cluster, item.vertical, item.seat).veto.role} holds the veto</span>
                             </span>
                             <Tick pressed={verticalId === item.vertical} />
                           </button>
                         ) : (
                           <span key={item.id} className="flex min-h-tap items-center justify-between gap-2 rounded-panel border border-dashed border-rule-strong px-3 py-2">
                             <span className="t-small font-medium text-slate">{item.label}</span>
-                            <span className="t-chip text-slate">Opens next</span>
+                            <span className="text-small font-medium text-slate">Opens next</span>
                           </span>
                         )
                       )}
@@ -336,7 +336,7 @@ function IndustryChoice({
           {glyph ? <Glyph name={glyph} className="h-6 w-6" strokeWidth={1.5} /> : <Landmark className="h-6 w-6" strokeWidth={1.5} />}
         </ChoiceTile>
         <span className="flex items-center gap-2">
-          {tailored && <span className="t-chip whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>}
+          {tailored && <span className="text-small font-medium whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>}
           <Tick pressed={pressed} />
         </span>
       </span>
@@ -344,7 +344,7 @@ function IndustryChoice({
         <span className="t-heading text-ink">{title}</span>
         {/* A company's own case names its account in one short line; the full story waits on the path. */}
         {tags.map((tag) => (
-          <span key={tag} className="t-small font-medium text-profit-ink">{tag}</span>
+          <span key={tag} className="t-small font-medium">{tag}</span>
         ))}
         {/* The veto holder of this layer's deal in the industry, who really sits in the room (QA 2026-11-30, A-004, A-005). */}
         <span className="t-small">{veto} holds the veto</span>

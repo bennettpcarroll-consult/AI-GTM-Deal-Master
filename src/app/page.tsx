@@ -78,7 +78,7 @@ export default function FrontDoor() {
         {PROOF.map((item) => (
           <div key={item.value} className="flex flex-col gap-1">
             <dt className="t-small font-medium text-ink">{item.value}</dt>
-            <dd className="t-chip font-normal text-slate">{item.label}</dd>
+            <dd className="text-small font-medium font-normal text-slate">{item.label}</dd>
           </div>
         ))}
       </dl>
@@ -105,7 +105,7 @@ export default function FrontDoor() {
           {/* The words and the CTA are one block, top-aligned beside the room: the buyer's reply can grow the room without moving the CTA (Round 7, B-019). */}
           <div className="flex min-w-0 flex-col gap-3 lg:col-span-5 lg:gap-6 lg:self-start lg:pt-24">
             <h1 className="t-display text-ink">Own the room where AI gets bought.</h1>
-            <p className="t-lede max-w-stage">Face CIO, CISO and CRO buying committees. You’re graded on what they actually say back.</p>
+            <p className="t-body text-slate max-w-stage">Face CIO, CISO and CRO buying committees. You’re graded on what they actually say back.</p>
             <div className="hidden lg:block">{heroCta}</div>
           </div>
           <div className="min-w-0 lg:col-span-7 lg:col-start-6 lg:self-start">
@@ -117,15 +117,15 @@ export default function FrontDoor() {
         <section id="ladder" className="scroll-mt-16 border-t border-hairline bg-paper">
           <div className="mx-auto w-full max-w-page px-4 py-12 lg:px-8 lg:py-16">
             <h2 className="t-title text-ink">Four gates to a {rubric(4).acv_band.replace(/ multi-year$/, '')} AI close.</h2>
-            <p className="mt-2 t-lede">Each rung stamps the buyer quotes you earned into your deal memo.</p>
+            <p className="mt-2 t-body text-slate">Each rung stamps the buyer quotes you earned into your deal memo.</p>
             <ol className="cascade mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
               {TIERS.map((tier, idx) => {
                 const r = rubric(tier);
                 return (
                   <li key={tier} className={`flex flex-col gap-4 rounded-panel border border-hairline border-t-4 bg-coolPaper p-4 lg:p-6 ${RUNG[idx]}`}>
                     <span className="flex items-center justify-between gap-2">
-                      <span className={`t-label ${PILLAR_INK[idx]}`}>{PLATE_LABELS[idx]}</span>
-                      <span className="shrink-0 rounded-full border border-hairline bg-paper px-2 t-chip text-ink">{r.acv_band}</span>
+                      <span className={`t-small font-medium ${PILLAR_INK[idx]}`}>{PLATE_LABELS[idx]}</span>
+                      <span className="shrink-0 rounded-full border border-hairline bg-paper px-2 text-small font-medium text-ink">{r.acv_band}</span>
                     </span>
                     <span className="flex flex-col gap-1">
                       <span className="t-heading text-ink">{r.role_title}</span>
@@ -142,7 +142,7 @@ export default function FrontDoor() {
         <section id="rooms" className="scroll-mt-16 border-t border-hairline">
           <div className="mx-auto w-full max-w-page px-4 py-12 lg:px-8 lg:py-16">
             <h2 className="t-title text-ink">Which room is yours?</h2>
-            <p className="mt-2 t-lede">Pick your layer of the AI stack. Every layer has its own deal in {VERTICAL_COUNT} industries.</p>
+            <p className="mt-2 t-body text-slate">Pick your layer of the AI stack. Every layer has its own deal in {VERTICAL_COUNT} industries.</p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {CLUSTER_IDS.map((id) => {
                 const layer = curriculum.clusters[id];
@@ -154,14 +154,14 @@ export default function FrontDoor() {
                         <IconTile tint={COLOR.deep} color={COLOR.ink}>
                           <Glyph name={layer.glyph} className="h-6 w-6" />
                         </IconTile>
-                        <span className="rounded-full bg-deep px-2 t-chip text-slate">{VERTICAL_COUNT} industries</span>
+                        <span className="rounded-full bg-deep px-2 text-small font-medium text-slate">{VERTICAL_COUNT} industries</span>
                       </span>
                       <span className="flex flex-1 flex-col gap-1">
-                        <span className="t-item text-ink">{layer.display_name}</span>
+                        <span className="text-body font-medium text-ink">{layer.display_name}</span>
                         <span className="t-small text-slate">Up against: {lowerFirst(layer.core_competitive_threats[0]!)}</span>
                       </span>
                       <span className="flex items-center justify-between gap-2 border-t border-hairline pt-3">
-                        <span className="t-chip font-normal text-slate">{sellers.join(' · ')}</span>
+                        <span className="text-small font-medium font-normal text-slate">{sellers.join(' · ')}</span>
                         <span aria-hidden="true" className="t-small text-ink">→</span>
                       </span>
                     </Link>

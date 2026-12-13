@@ -153,7 +153,7 @@ export default function PathPage() {
                         />
                         <div className="flex min-w-0 flex-1 flex-col">
                           {isCurrent && (
-                            <span className="t-label text-ink">
+                            <span className="t-small font-medium text-ink">
                               {fresh ? 'Start' : 'Up next'}
                             </span>
                           )}
@@ -197,10 +197,10 @@ export default function PathPage() {
                         )}
                       </span>
                       <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                        <span className="t-label text-slate">Pillar {rubric.pillar} · {rubric.role_title}</span>
+                        <span className="t-small font-medium text-slate">Pillar {rubric.pillar} · {rubric.role_title}</span>
                         <span data-allow-truncate="" className="truncate t-body font-medium text-ink">{stage}</span>
                       </span>
-                      <span className="shrink-0 t-chip tabular-nums text-slate">
+                      <span className="shrink-0 text-small font-medium tabular-nums text-slate">
                         {passedSteps}/{nodes.length}
                       </span>
                       <ChevronDown className="h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
@@ -220,7 +220,7 @@ export default function PathPage() {
                   <header className="rounded-panel border border-hairline border-l-4 border-l-ink bg-paper p-5">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex min-w-0 flex-1 flex-col gap-1">
-                        <p className="t-label text-slate">
+                        <p className="t-small font-medium text-slate">
                           Pillar {rubric.pillar} ·{' '}
                           <span className="tabular-nums text-ink">
                             {held && beat?.tier === tier ? beat.before : passedSteps}/{nodes.length}

@@ -15,7 +15,7 @@ export function FieldSignalCard({ signal }: { signal: FieldSignal }) {
       rel="noopener noreferrer"
       className="group flex flex-col gap-1.5 rounded-panel border border-hairline bg-paper p-4 transition hover:border-rule-strong"
     >
-      <span className="t-label text-profit-ink">{signalStamp(signal)}</span>
+      <span className="t-small font-medium">{signalStamp(signal)}</span>
       <span className="t-body font-medium leading-snug text-ink">{signal.headline}</span>
       <span className="t-small inline-flex items-center gap-1 group-hover:text-ink">
         {signal.source.name}
@@ -35,7 +35,7 @@ export function FieldSignalLine({ signal }: { signal: FieldSignal }) {
       rel="noopener noreferrer"
       className="group flex min-w-0 items-baseline gap-2 t-small text-charcoal hover:text-ink"
     >
-      <span className="t-label shrink-0 text-profit-ink">{signalStamp(signal)}</span>
+      <span className="t-small font-medium shrink-0">{signalStamp(signal)}</span>
       <span data-allow-truncate="" className="truncate font-medium text-ink">{signal.headline}</span>
       <ArrowUpRight className="h-3.5 w-3.5 shrink-0 self-center text-slate group-hover:text-ink" aria-hidden="true" />
       <span className="sr-only">{signal.source.name} (opens in a new tab)</span>

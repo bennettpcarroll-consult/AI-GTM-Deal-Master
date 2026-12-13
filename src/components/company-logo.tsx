@@ -13,7 +13,7 @@ export function CompanyMark({ name, src, onError, size = 'mark' }: { name: strin
   const box = size === 'tile' ? 'h-7 w-7' : 'h-12 w-12';
   if (!src) {
     return (
-      <span className={`grid ${box} shrink-0 place-items-center rounded-panel bg-deep t-item text-ink`} aria-hidden="true">
+      <span className={`grid ${box} shrink-0 place-items-center rounded-panel bg-deep text-body font-medium text-ink`} aria-hidden="true">
         {companyInitial(name)}
       </span>
     );

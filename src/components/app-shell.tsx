@@ -81,7 +81,7 @@ export function AppShell({
 
   const trajectoryMenu = (
     <div className="animate-drop rounded-panel border border-rule-strong bg-paper p-2 opacity-100 shadow-float" role="menu">
-      <p className="t-label px-3 pb-1 pt-2">Switch path</p>
+      <p className="t-small font-medium px-3 pb-1 pt-2">Switch path</p>
       {state.trajectories.map((candidate) => {
         const active = candidate.id === state.activeTrajectoryId;
         return (
@@ -102,7 +102,7 @@ export function AppShell({
               <span className="t-small font-medium leading-snug text-ink">
                 {trajectoryLabel(candidate)}
               </span>
-              <span className="t-chip text-slate">{forecastFor(curriculum, candidate).label}</span>
+              <span className="text-small font-medium text-slate">{forecastFor(curriculum, candidate).label}</span>
             </span>
             {active && <Check className="h-4 w-4 shrink-0 text-profit-ink" strokeWidth={3} aria-hidden="true" />}
           </button>
@@ -123,7 +123,7 @@ export function AppShell({
     <div className="w-popover animate-drop rounded-panel border border-rule-strong bg-paper p-4 opacity-100 shadow-float" role="status">
       {open === 'streak' ? (
         <>
-          <p className="t-item flex items-center gap-2 text-ink">
+          <p className="text-body font-medium flex items-center gap-2 text-ink">
             <Flame className="h-4 w-4" aria-hidden="true" /> {engagement.streak}-day streak
           </p>
           <p className="t-small mt-1">Practice daily to keep it.</p>
@@ -131,14 +131,14 @@ export function AppShell({
       ) : (
         forecast && (
           <>
-            <p className="t-item flex items-center gap-2 text-profit-ink">
+            <p className="text-body font-medium flex items-center gap-2 text-profit-ink">
               <TrendingUp className="h-4 w-4" aria-hidden="true" /> {forecast.label}
             </p>
             <ol className="mt-3 flex gap-1" aria-label="Forecast stages">
               {curriculum.room.forecast.stages.map((stage, index) => (
                 <li key={stage} className="flex flex-1 flex-col gap-1.5">
                   <span className={`h-1.5 rounded-full ${index <= forecast.stage ? 'bg-profit' : 'bg-deep'}`} aria-hidden="true" />
-                  <span className={`t-chip ${index === forecast.stage ? 'font-medium text-ink' : 'text-slate'}`}>{stage}</span>
+                  <span className={`text-small font-medium ${index === forecast.stage ? 'font-medium text-ink' : 'text-slate'}`}>{stage}</span>
                 </li>
               ))}
             </ol>
@@ -208,7 +208,7 @@ export function AppShell({
               aria-label="Deal Master home"
               className="inline-flex items-center whitespace-nowrap py-1 transition hover:opacity-80"
             >
-              <BrandMark />
+              <BrandMark compact />
             </Link>
           </div>
 
@@ -302,7 +302,7 @@ export function AppShell({
                   </span>
                 </button>
               ) : (
-                <span className="t-brand">{BRAND_NAME}</span>
+                <span className="t-heading">{BRAND_NAME}</span>
               )}
             </div>
             <div className="flex shrink-0 items-center gap-1">
@@ -338,7 +338,7 @@ export function AppShell({
                   key={href}
                   href={href}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-panel t-chip ${
+                  className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-panel text-small font-medium ${
                     active ? 'font-medium text-ink' : 'font-medium text-slate hover:text-ink'
                   }`}
                 >

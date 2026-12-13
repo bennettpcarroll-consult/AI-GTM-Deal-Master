@@ -22,28 +22,28 @@ A frame is how wide the screen may be. A measure is how wide the text stays. The
 
 The page is not locked to the viewport height. `min-h-dvh` lets a screen fill the window; content still reflows at 200% zoom and with long lines (WCAG 1.4.10). Nothing uses `h-dvh` to pin the options on screen.
 
-## 2. Type: one fluid ramp
+## 2. Type: one family, five roles (Round 10)
 
-Each role is fluid: it grows linearly from a 375px phone to a 1440px laptop and is **capped** above that, so a large desktop never inflates text. Line height and tracking travel with the size. Components use the `t-*` roles in `globals.css` and never set a size.
+One sans (Geist, 400 and 500) runs every screen. Each role is fluid: it grows from a 375px phone to a 1440px laptop and is **capped** above that. Line height and tracking travel with the size. Components use the `t-*` roles in `globals.css` (or the role's size, `text-body` or `text-small`, with a weight) and never set a size.
 
 | Role | Phone → laptop (px) | Use |
 | --- | --- | --- |
-| `t-stat` | 56 → 64 | Big numbers on a debrief |
-| `t-display` | 40 → 56 | One per page at most (Connect h1, recap) |
-| `t-title` | 28 → 32 | Screen title |
-| `t-heading` | 20 → 22 | Section or card head |
-| `t-figure` | 24 | Stat numbers in tiles |
-| `t-stage` | 19 → 26 | The spotlight pull-quote only. Bricolage Grotesque bold. Not part of the descending ramp |
-| `t-quote` | 17 → 18 | A buyer's line elsewhere (debrief, concept, recap) |
-| `t-lede` | 16 → 18 | The one line under a title |
-| `t-item` | 16 → 17 | Row and option titles |
-| `t-body` | 15 → 16 | Body copy |
-| `t-small` | 13 → 14 | Secondary lines, captions |
-| `t-label` / `t-chip` | 12 | Caps kickers / chips and tab labels |
+| `t-display` | 36 → 44 | One per page at most |
+| `t-title` | 28 → 32 | Screen title, the anchor |
+| `t-heading` | 20 → 22 | Section or card head, a name, a number in a tile (`tabular-nums`) |
+| `t-body` | 16 | Body copy; medium weight for row and option titles |
+| `t-small` | 13 → 14 | Secondary lines, meta, chips, sentence-case section names |
+
+Outside the ramp, one job each:
+- `t-stat` (56 → 64): the debrief's one score.
+- `t-stage` (27 → 36, Instrument Serif): words a person says on the table. The serif appears only there, on the meeting title card (the one signature moment), and on the front door's sample line.
+- `t-brand` and the hero sizes: the front door.
+
+**No uppercase kickers.** A section names itself in sentence case with `t-small font-medium` or a title, or not at all. Colour never decorates a label; a badge (veto, proven) keeps its tint.
 
 **Hero (front door only).** `text-hero` (marque) and `text-hero-sub` cap on viewport *height* as well as width: `clamp(56px, min(8.5vw, 12.5vh), 128px)`, with the subhead exactly half. A short, wide laptop keeps the marque, the CTA and the three reasons above the fold. Ratio marque : subhead : reason = 4 : 2 : 1.
 
-Rules the test enforces: the ramp display > title > heading > item > small > label descends at both ends; no role grows more than 40% from phone to laptop; every fluid size is capped; no `text-[…]` or Tailwind default size anywhere.
+Rules the tests enforce (`design-system.test.ts`, `kit.test.ts`): the ramp display > title > heading > body > small descends at both ends; no retired role, no uppercase, the serif only where words are spoken; no role grows more than 40% from phone to laptop; every fluid size is capped; no `text-[…]` or Tailwind default size anywhere.
 
 ## 3. Spacing: a 4px grid
 
