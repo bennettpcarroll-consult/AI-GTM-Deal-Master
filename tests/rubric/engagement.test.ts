@@ -4,7 +4,8 @@ import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS } from '../../src/lib/curriculum/schema';
 import { bots, playBot, playLearner } from './tell-bots';
 import { challengeHref, readChallenge } from '../../src/lib/challenge';
-import { carryFrom, chooseMove, currentBeat, postureFor, roomDone, setUpRoom, whoIsNext, type MoveKind } from '../../src/lib/deal-room';
+import { carryFrom, chooseMove, committeeSeats, currentBeat, meetingSpeakers, postureFor, roomDone, seatSpeaks, setUpRoom, whoIsNext, type MoveKind } from '../../src/lib/deal-room';
+import { castLookup } from '../../src/lib/role-archetypes';
 
 /**
  * Engagement gates from QA round 4 (2026-12-01, docs/qa/2026-12-01-round-4.md). Themes T15 to T21: text load,
@@ -189,6 +190,24 @@ describe('selection 4: the next meeting remembers', () => {
       expect(room.sim.turns.some((turn) => turn.speaker === 'buyer' && turn.speakerRole === next!.role), `${at} ${next!.role}`).toBe(true);
     }
     expect(whoIsNext(curriculum, { ...paths[0]!, tier: 1, mode: 'drill', drillIndex: 2 })).toBeNull();
+  });
+  it('says "joins" only for someone not at this table, and draws them as the next meeting will (Round 11, A-013, A-015)', () => {
+    let joins = 0;
+    for (const path of paths) for (const tier of TIERS) for (const drillIndex of [0, 1]) {
+      const input = { ...path, tier, mode: 'drill' as const, drillIndex };
+      const next = whoIsNext(curriculum, input)!;
+      const at = `${path.clusterId}/${path.verticalId}/${path.seatId ?? '-'} pillar ${tier} drill ${drillIndex + 1}`;
+      const here = setUpRoom(curriculum, input);
+      const seated = committeeSeats(here.rc.arc, here.payload.personas, meetingSpeakers(here.rc, here.state));
+      expect(seated.some((seat) => seatSpeaks(seat, next.role)), `${at} ${next.role}`).toBe(!next.joins);
+      if (next.joins) joins += 1;
+      // The next room seats the same people from its first frame, so the face the debrief shows is the face in the huddle.
+      const there = setUpRoom(curriculum, { ...input, drillIndex: drillIndex + 1 });
+      const table = committeeSeats(there.rc.arc, there.payload.personas, meetingSpeakers(there.rc, there.state));
+      const seed = `${path.clusterId}__${path.verticalId}`;
+      expect(castLookup(table, seed)(next.role)?.src, at).toBe(castLookup(next.seats, seed)(next.role)?.src);
+    }
+    expect(joins).toBeGreaterThan(0);
   });
 });
 

@@ -614,6 +614,8 @@ export const roomSchema = z.object({
     anchor_two: nonEmpty,
     anchor_boss: nonEmpty,
     open: nonEmpty,
+    /** Someone who was not at the last meeting's table (Round 11, A-013): the RVP names them, so the debrief's promise is kept. */
+    joins: nonEmpty,
     ask_play: nonEmpty,
     ask_asset: nonEmpty,
     bring: nonEmpty,
@@ -630,7 +632,6 @@ export const roomSchema = z.object({
     meeting: nonEmpty,
     prep: nonEmpty,
     retry: nonEmpty,
-    last: nonEmpty,
     veto: nonEmpty,
     rival: nonEmpty,
     market: nonEmpty,
@@ -639,7 +640,12 @@ export const roomSchema = z.object({
     signals: nonEmpty,
     meeting_of: nonEmpty,
     meeting_label: nonEmpty,
-    stakes: nonEmpty
+    stakes: nonEmpty,
+    /** Just now (Round 11, T7): the card picks up where the last meeting ended, the line you won and who moved. */
+    just_now: nonEmpty,
+    last_label: nonEmpty,
+    joins: nonEmpty,
+    cooled: nonEmpty
   }),
   /** Intel nested under mission control (Round 10, T4): one control, three views, detail in disclosures. */
   deal_intel: z.object({

@@ -141,7 +141,10 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
   const usedAvatars = new Set<number>();
   const result: Record<string, ArchetypeAssignment & { firstName: string }> = {};
 
-  const orderedSeats = [...seats].sort((a, b) => (a.role || a.key).localeCompare(b.role || b.key));
+  // Seats drawn beside the committee (someone who only speaks, such as a joiner) take faces after it, so the committee's
+  // faces never change when they are seated (Round 11, A-013): the Deal page, the huddle and the room agree.
+  const beside = (seat: T) => Number(Boolean((seat as { beside?: boolean }).beside));
+  const orderedSeats = [...seats].sort((a, b) => beside(a) - beside(b) || (a.role || a.key).localeCompare(b.role || b.key));
   const firstWord = (name: string) => name.split(/[ ,]/)[0];
   // Portrait names an authored cast claims; drawn seats never take them first.
   const claimed = new Set(seats.map((seat) => firstWord(seat.name)).filter((name) => CANONICAL_PORTRAITS.some((portrait) => portrait.firstName === name)));
