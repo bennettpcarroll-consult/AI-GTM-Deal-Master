@@ -566,6 +566,12 @@ export function postureFor(rs: RoomState, role: string | undefined): Posture {
   return role && rs.cold?.includes(role) && (base === 'open' || base === 'leaning_in') ? 'guarded' : base;
 }
 
+/** A seat at the table: a miss cools the person it answered, never the whole committee (Round 8, A-008). */
+export function seatPostureFor(rs: RoomState, role: string): Posture {
+  const posture = postureFor(rs, role);
+  return posture === 'guarded' && !rs.cold?.includes(role) ? 'open' : posture;
+}
+
 export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { state: RoomState; outcome: Outcome } {
   const beat = currentBeat(rc, rs);
   const move = beat?.moves[index];

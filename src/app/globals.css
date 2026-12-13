@@ -343,6 +343,8 @@
     box-shadow: theme('boxShadow.lit');
   }
   .room-choice-card:focus-visible { @apply outline outline-2 outline-offset-2 outline-ink; }
+  /* One option looks active at a time (Round 8, T8): while the pointer rests on another card, the keyboard ring steps back. */
+  [aria-label='Your move']:has(.room-choice-card:hover) .room-choice-card:focus-visible:not(:hover) { @apply outline-0; }
   .room-reaction-bar {
     min-height: 52px;
   }

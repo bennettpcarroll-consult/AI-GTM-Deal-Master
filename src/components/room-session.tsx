@@ -26,7 +26,7 @@ import { PreCallPlaySelector } from './reveal/pre-call-play-selector';
 import { StrategyBreakout } from './reveal/strategy-breakout';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
 import { WideTableStage, shortRole } from './reveal/wide-table-stage';
-import { AudioDirector, CLIP_PATHS } from '@/lib/audio-director';
+import { AudioDirector, CLIP_PATHS, VOICE_ON } from '@/lib/audio-director';
 import {
   allocateAccountPod,
   computePodAlignment,
@@ -631,14 +631,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // sit in the same slots, so entering the room changes nothing but the progress.
   const roomControls = (
     <div className="hidden items-center gap-1.5 lg:flex">
-      <button
+      {VOICE_ON && <button
         type="button"
         onClick={() => setSpeed((s) => (s === 1 ? 1.25 : 1))}
         aria-label={`Playback speed ${speed}x`}
         className="rounded-full border border-hairline bg-paper px-2 py-1 t-chip font-medium tabular-nums text-slate transition hover:border-rule-strong hover:text-ink"
       >
         {speed}×
-      </button>
+      </button>}
       <button
         type="button"
         onClick={() => update((current) => ({ ...current, coach: current.coach === false }))}
@@ -977,6 +977,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     })
     .filter((item): item is NonNullable<typeof item> => item !== null)
     .sort((a, b) => b.at - a.at)
+    // The line you are answering is on the table already; it is never also a slip (Round 8, T6).
+    .filter((item) => item.quote !== (reaction ? reaction.replyTurns.at(-1)?.content : promptTurn?.content))
     .slice(0, 3);
   // You speak first (R2, T10 / AG-UX-15): on commit and thinking your line is on the table, then the reply replaces it.
   const tableTurn = reaction && shown('reply') ? (reaction.replyTurns.at(-1) ?? heldTurn) : (reaction?.learnerTurn ?? heldTurn);
@@ -1001,10 +1003,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     : null;
   // Slot C on the tabletop owns the inner-thought reaction pill strictly on reaction turns (zero shift on Turn 0, zero duplication in Row 4, D-02).
   // The thought layer is the authored "hears" line, on its own beat (UX-05). No line, no layer: the verdict row carries the tone.
-  const heard = reaction && shown('read') ? reaction.outcome.heard : undefined;
-  const tableHeard = heard
-    ? { by: castLookup(table, accountSeed)(heard.by)?.firstName ?? splitSpeaker(heard.by).name, thought: heard.thought }
-    : null;
+  // No paraphrase card (Round 8, T1; Benney: "what she hears" restates the line): the buyer's line stands alone on the table,
+  // and what it means lives in the seat's posture word.
   // The climax (UX-08 + opportunity 2): the last beat says how the meeting ended and moves the forecast.
   const verifiedNow = roomSignals.filter((signal) => signalStatuses[signal] === 'verified').length;
   const forecastMove =
@@ -1135,7 +1135,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           accountSeed={accountSeed}
           activeSpeakerEyebrow={activeSpeakerEyebrow}
           cutInBadge={cutInBadge}
-          heard={tableHeard}
           listening={listening}
           evidence={tableEvidence}
           thinkingSpeaker={thinkingSpeaker}
@@ -1146,9 +1145,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           youLit={youLit}
           sceneAttn={attn.scene}
           speakerAttn={attn.speaker}
-          hearsAttn={attn.hears}
           asideOverlay={
-            visibleMessages.length > 0 ? (
+            // The team speaks on the stage only when someone cuts in; otherwise its notes wait in the backchannel pill (Round 8, T1).
+            visibleMessages.length > 0 && activeCutIn ? (
               <TeamAside
                 mode={asideMode}
                 onModeChange={handleAsideModeChange}
@@ -1424,19 +1423,13 @@ function ReactionCard({
 
       <div className="room-reaction-bar flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
-          {learnerTurn && settled && (
-            <p className="line-clamp-2 t-small text-charcoal">
-              <span className="font-medium text-slate">You:</span> “{learnerTurn.content}”
-            </p>
-          )}
-
           {settled && (
             <div data-feedback-stack="" className="flex flex-col gap-1">
               <div className={`flex flex-wrap items-center gap-2 ${rise}`}>
                 <span
                   data-verdict=""
                   className={`inline-flex items-center gap-1 rounded-full px-3 py-1 t-chip font-medium ${
-                    good || upgraded ? 'bg-profit-soft text-profit-ink' : 'bg-leak-soft text-leak-ink'
+                    good || upgraded ? 'bg-profit-soft text-profit-ink' : 'bg-deep text-ink'
                   }`}
                 >
                   {good || upgraded ? (
@@ -1563,7 +1556,7 @@ function TrayLabel({ label, detail, count, catching = false }: { label: string; 
 /** The verdict on "Catch the line", inline above the moves it leads to. No extra tap. */
 function CatchVerdict({ good, risk, why }: { good: boolean; risk: string; why?: string }) {
   return (
-    <p className={`flex animate-pop items-start gap-2 rounded-panel px-3 py-2 t-small ${good ? 'bg-profit-soft text-profit-ink' : 'bg-leak-soft text-leak-ink'}`}>
+    <p className={`flex animate-pop items-start gap-2 rounded-panel px-3 py-2 t-small ${good ? 'bg-profit-soft text-profit-ink' : 'bg-deep text-ink'}`}>
       {good ? <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> : <X className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
       <span>
         <span className="font-medium">{good ? 'Caught it.' : 'Missed the risk.'}</span>

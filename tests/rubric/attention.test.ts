@@ -69,8 +69,8 @@ describe('attention system', () => {
     expect(room).toContain('state={shownRoom}');
     expect(room).toContain('forecastWithMeeting(');
     expect(room).not.toMatch(/hears: “\$\{/);
-    expect(stage).toContain('data-hears');
-    expect(stage).toMatch(/font-serif[^"]*italic/);
+    // The hears layer was retired by Benney's Round 8 brief (2026-12-13: "what she hears ... is duplicative"): the line stands alone.
+    expect(stage).not.toContain('data-hears');
   });
 
   it('wave 3: readable role names, no two seats share one, never CRO', () => {
@@ -404,5 +404,39 @@ describe('Voice off (Benney, 2026-12-13)', () => {
     const { VOICE_ON } = await import('@/lib/audio-director');
     expect(VOICE_ON).toBe(false);
     expect(read('src/lib/audio-director.ts')).toContain('if (!VOICE_ON ||');
+  });
+});
+
+/** Round 8 wave 1 (T1, T4, T6, T8, filed by all three models): one beat, one voice. */
+describe('Round 8 wave 1: one beat, one voice', () => {
+  const room = read('src/components/room-session.tsx');
+  const stage = read('src/components/reveal/wide-table-stage.tsx');
+
+  it('no paraphrase card and no echo of your own line', () => {
+    expect(stage).not.toMatch(/\} hears<\/figcaption>/);
+    expect(room).not.toContain('heard={');
+    expect(room).not.toMatch(/>You:<\/span> “\{learnerTurn\.content\}”/);
+  });
+
+  it('the team speaks on the stage only on a cut-in; the line you answer is never a slip', () => {
+    expect(room).toContain('visibleMessages.length > 0 && activeCutIn ?');
+    expect(room).toContain("item.quote !== (reaction ? reaction.replyTurns.at(-1)?.content : promptTurn?.content)");
+  });
+
+  it('one red per miss: the verdict is ink, the seat holds the red', () => {
+    expect(room).not.toContain("'bg-profit-soft text-profit-ink' : 'bg-leak-soft text-leak-ink'");
+  });
+
+  it('a miss cools the seat it answered, not the committee', async () => {
+    const { seatPostureFor } = await import('@/lib/deal-room');
+    const state = { mood: { trust: 40, risk: 20, urgency: 50 }, walkedOut: false, cold: ['Gemma, CFO'] } as unknown as Parameters<typeof seatPostureFor>[0];
+    expect(seatPostureFor(state, 'Gemma, CFO')).toBe('guarded');
+    expect(seatPostureFor(state, 'Jisoo, Head of AI')).toBe('open');
+    expect(stage).toContain('seatPostureFor(state, seat.key)');
+  });
+
+  it('one option looks active at a time, and no speed control while the voice is off', () => {
+    expect(read('src/app/globals.css')).toContain(".room-choice-card:focus-visible:not(:hover) { @apply outline-0; }");
+    expect(room).toContain('{VOICE_ON && <button');
   });
 });
