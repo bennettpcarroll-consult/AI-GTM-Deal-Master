@@ -16,7 +16,9 @@ export const DIMENSIONS = {
   D6: 'Intuitive flow',
   D7: 'Trust and sourcing',
   D8: 'Access and resilience',
-  D9: 'Polish and finish'
+  D9: 'Polish and finish',
+  /** Three-model flywheel (2026-12-13): does the room feel alive and pull you back, without a timer, gauge or confetti. */
+  D10: 'Aliveness and engagement'
 } as const;
 
 export const PERSONAS = {
@@ -26,7 +28,9 @@ export const PERSONAS = {
   P4: 'Information designer',
   P5: 'SaaS product leader',
   P6: 'Enterprise AE (the learner)',
-  P7: 'Principal product designer'
+  P7: 'Principal product designer',
+  P8: 'Game and narrative designer',
+  P9: 'Platform strategist'
 } as const;
 
 const dimension = z.enum(Object.keys(DIMENSIONS) as [keyof typeof DIMENSIONS, ...(keyof typeof DIMENSIONS)[]]);
@@ -43,13 +47,13 @@ export const evidenceSchema = z.object({
 });
 
 export const findingSchema = z.object({
-  id: z.string().regex(/^R\d+-[AB]-\d{3}$/, 'id like R6-A-001'),
+  id: z.string().regex(/^R\d+-[ABC]-\d{3}$/, 'id like R7-A-001'),
   surface: z.string().regex(/^\//, 'a route, starting with /'),
   state: z.string().optional(),
   viewport: z.enum(['390', '1440', 'both', 'other']),
   persona,
   dimension,
-  kind: z.enum(['fix', 'upgrade', 'challenge']),
+  kind: z.enum(['fix', 'upgrade', 'challenge', 'bet']),
   title: words(12),
   evidence: z.array(evidenceSchema).min(1),
   current: words(30),
@@ -60,6 +64,12 @@ export const findingSchema = z.object({
   scope: z.enum(['this surface', 'every surface of this kind', 'every path']),
   guardrail: z.string().regex(/^(clear|challenge:G\d{2})$/, 'clear or challenge:G07'),
   challenge_case: z.string().optional(),
+  /** A bold platform bet (docs/flywheel/README.md, section 5): the thesis, what it connects, the smallest trial and the number that would kill it. */
+  bet: z
+    .object({ thesis: words(40), synergy: words(40), trial: words(40), kill_metric: words(25) })
+    .optional(),
+  /** A reviewer with repo access may point at code here, and only here; the finding itself still describes the screen. */
+  code_ref: z.string().optional(),
   confidence: z.enum(['High', 'Medium', 'Low'])
 });
 
@@ -72,7 +82,8 @@ export const scoreSchema = z.object({
 });
 
 export const reportSchema = z.object({
-  reviewer: z.enum(['A', 'B']),
+  /** A is Grok (live play), B is Antigravity (repo and screen pack), C is Claude's sealed read. */
+  reviewer: z.enum(['A', 'B', 'C']),
   round: z.number().int(),
   site: z.string().url(),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -91,7 +102,7 @@ const EVIDENCE_HOSTS = /^https:\/\/(dealmaster\.tech|bennettpcarroll-consult\.gi
 
 export interface Checked {
   finding: Finding;
-  reviewer: 'A' | 'B';
+  reviewer: 'A' | 'B' | 'C';
   void?: string;
   trips: string[];
 }
@@ -113,7 +124,7 @@ export function tripwires(text: string, guardrails: Guardrail[]): string[] {
   return guardrails.filter((g) => g.tripwires.some((t) => new RegExp(t, 'i').test(lower))).map((g) => g.id);
 }
 
-export interface Invalid { reviewer: 'A' | 'B'; index: number; id: string; reason: string }
+export interface Invalid { reviewer: 'A' | 'B' | 'C'; index: number; id: string; reason: string }
 
 export function checkReport(report: Report, ctx: { routes: string[]; pack: Set<string>; guardrails: Guardrail[] }): { rows: Checked[]; invalid: Invalid[] } {
   const rows: Checked[] = [];
@@ -132,6 +143,8 @@ export function checkReport(report: Report, ctx: { routes: string[]; pack: Set<s
     else if (IMAGINED.test(text)) reason = 'names code or files (cite the live screen instead)';
     else if (!finding.evidence.some((e) => realEvidence(e, ctx.pack))) reason = 'no checkable evidence (pack screen, live URL or measured metric)';
     else if (finding.kind === 'challenge' && (!finding.guardrail.startsWith('challenge:') || !finding.challenge_case)) reason = 'challenge without a guardrail id and case';
+    else if (finding.kind === 'bet' && !finding.bet) reason = 'bet without its thesis, synergy, trial and kill metric';
+    else if (finding.kind === 'bet' && finding.guardrail.startsWith('challenge:') && !finding.challenge_case) reason = 'bet that reverses a guardrail without its case';
     const trips = tripwires(text, ctx.guardrails).filter((id) => finding.guardrail !== `challenge:${id}`);
     rows.push({ finding, reviewer: report.reviewer, void: reason, trips });
   });
@@ -145,7 +158,8 @@ function realEvidence(e: z.infer<typeof evidenceSchema>, pack: Set<string>): boo
   return pack.has(e.ref) || EVIDENCE_HOSTS.test(e.ref) || /\.(png|jpe?g|webp|gif)$/i.test(e.ref);
 }
 
-export interface Cluster { id: string; rows: Checked[]; both: boolean }
+/** `models` is how many different reviewers filed it independently: the convergence that licenses a bold change. */
+export interface Cluster { id: string; rows: Checked[]; both: boolean; models: number }
 
 /** Same surface and dimension, and the title plus proposal share at least half their content words. */
 export function cluster(rows: Checked[]): Cluster[] {
@@ -158,14 +172,15 @@ export function cluster(rows: Checked[]): Cluster[] {
       return lead.surface === row.finding.surface && lead.dimension === row.finding.dimension && overlap(`${lead.title} ${lead.proposed}`, text) >= 0.5;
     });
     if (home) home.rows.push(row);
-    else clusters.push({ id: '', rows: [row], both: false });
+    else clusters.push({ id: '', rows: [row], both: false, models: 1 });
   }
   clusters.forEach((c, i) => {
     c.id = `C${String(i + 1).padStart(2, '0')}`;
-    c.both = new Set(c.rows.map((r) => r.reviewer)).size > 1;
+    c.models = new Set(c.rows.map((r) => r.reviewer)).size;
+    c.both = c.models > 1;
   });
   // Strongest first: both reviewers, then impact over effort.
-  const weight = (c: Cluster) => (c.both ? 10 : 0) + Math.max(...c.rows.map((r) => r.finding.impact)) * 2 - ({ S: 0, M: 1, L: 2 } as const)[c.rows[0].finding.effort];
+  const weight = (c: Cluster) => (c.models - 1) * 10 + Math.max(...c.rows.map((r) => r.finding.impact)) * 2 - ({ S: 0, M: 1, L: 2 } as const)[c.rows[0].finding.effort];
   return clusters.sort((a, b) => weight(b) - weight(a));
 }
 
@@ -177,18 +192,20 @@ export function renderLedger(input: { round: number; date: string; reports: Repo
   const out: string[] = [];
   out.push(`# 10x audit, round ${round} (${date})`, '');
   out.push('Drafted by `pnpm qa:intake`. Claude fills **Verdict** for every cluster: `adopt`, `adapt` (what changed), `queue` (debt, with a ratchet), `reject: <reason>` (guardrail Gxx, not reproduced, adds words, already shipped, out of scope), or for a challenge `ask` (goes to Benney). Then `pnpm qa:intake --score` writes the adopt rate to the scoreboard.', '');
-  out.push('## Intake', '', '| Reviewer | Rows | Schema invalid | Void (evidence) | Guardrail flags | Challenges | In a cluster with the other reviewer |', '| --- | --- | --- | --- | --- | --- | --- |');
+  out.push('## Intake', '', '| Reviewer | Rows | Schema invalid | Void (evidence) | Guardrail flags | Challenges | Bets | In a cluster with another reviewer |', '| --- | --- | --- | --- | --- | --- | --- | --- |');
   for (const r of reports) {
     const mine = rows.filter((x) => x.reviewer === r.reviewer);
     const shared = clusters.filter((c) => c.both).flatMap((c) => c.rows).filter((x) => x.reviewer === r.reviewer).length;
-    out.push(`| ${r.reviewer} | ${r.findings.length} | ${invalid.filter((i) => i.reviewer === r.reviewer).length} | ${mine.filter((x) => x.void).length} | ${mine.filter((x) => !x.void && x.trips.length).length} | ${mine.filter((x) => !x.void && x.finding.kind === 'challenge').length} | ${shared} |`);
+    out.push(`| ${r.reviewer} | ${r.findings.length} | ${invalid.filter((i) => i.reviewer === r.reviewer).length} | ${mine.filter((x) => x.void).length} | ${mine.filter((x) => !x.void && x.trips.length).length} | ${mine.filter((x) => !x.void && x.finding.kind === 'challenge').length} | ${mine.filter((x) => !x.void && x.finding.kind === 'bet').length} | ${shared} |`);
   }
   out.push('', '## Clusters', '', '| Cluster | Rows | Surface | Dim | Impact / effort | Title | Proposed | Flags | Verdict | PR / gate |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
   for (const c of clusters) {
     const lead = c.rows[0].finding;
     const flags = [...new Set(c.rows.flatMap((r) => r.trips))];
     const challenge = c.rows.find((r) => r.finding.kind === 'challenge');
-    const auto = challenge ? `challenge ${challenge.finding.guardrail.slice(10)}` : flags.length ? `guardrail ${flags.join(' ')}` : c.both ? 'both' : '';
+    const bet = c.rows.some((r) => r.finding.kind === 'bet');
+    const converged = c.models === 3 ? 'all three' : c.both ? 'both' : '';
+    const auto = [challenge ? `challenge ${challenge.finding.guardrail.slice(10)}` : flags.length ? `guardrail ${flags.join(' ')}` : '', bet ? 'bet' : '', converged].filter(Boolean).join(', ');
     out.push(`| ${c.id} | ${c.rows.map((r) => r.finding.id).join(' ')} | \`${lead.surface}\` | ${lead.dimension} | ${lead.impact} / ${lead.effort} | ${cell(lead.title)} | ${cell(lead.proposed)} | ${auto} |  |  |`);
   }
   const voided = rows.filter((r) => r.void);
@@ -232,8 +249,8 @@ export function scoreLedger(markdown: string, round: number, date: string): Scor
       }
     }
   }
-  for (const line of section('Void').split('\n').filter((l) => /^\| .*(R\d+-[AB]|\([AB]\))/.test(l))) {
-    const s = bump((line.match(/R\d+-([AB])/) ?? line.match(/\(([AB])\)/))![1]);
+  for (const line of section('Void').split('\n').filter((l) => /^\| .*(R\d+-[ABC]|\([ABC]\))/.test(l))) {
+    const s = bump((line.match(/R\d+-([ABC])/) ?? line.match(/\(([ABC])\)/))![1]);
     s.rows += 1;
     s.void += 1;
   }

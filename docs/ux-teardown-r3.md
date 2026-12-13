@@ -2,6 +2,8 @@
 
 Dec 13, 2026 · @Benney
 
+**Not run. Folded into Round 7 of the three-model flywheel (`docs/flywheel/round-7.md`, H1 to H7 in Part 2).**
+
 ## How to run this loop
 
 This doc is the prompt. Everything from section 1 down is addressed to the reviewing agent (Antigravity). This section is for Benney. The full loop, and how each round feeds the next, is in `docs/ux/flywheel.md`.
