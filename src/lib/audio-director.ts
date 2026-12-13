@@ -47,6 +47,9 @@ export function pickVoice<V extends { name: string; lang: string }>(voices: V[],
 /** Paths with recorded clips in `public/audio/d<n>/<beat id>.mp3` (tier 1). Every other path uses the role's voice. */
 export const CLIP_PATHS = new Set(['agentic_harness__banking_fsi']);
 
+/** Spoken buyer lines are off (Benney, 2026-12-13: robotic, adds no value). Room sounds stay on the sound switch. */
+export const VOICE_ON = false;
+
 export class AudioDirector {
   private audioEl: HTMLAudioElement | null = null;
   private onSpeakingChange?: (speaking: boolean) => void;
@@ -86,7 +89,7 @@ export class AudioDirector {
     gender?: 'feminine' | 'masculine';
   }) {
     this.stop();
-    if (!enabled || !text.trim() || typeof window === 'undefined') return;
+    if (!VOICE_ON || !enabled || !text.trim() || typeof window === 'undefined') return;
 
     const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
     const clipUrl = `${base}/audio/${drillId}/${beatId}.mp3`;
