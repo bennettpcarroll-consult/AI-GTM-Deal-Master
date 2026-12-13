@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import { assignRoomArchetypes, assignmentForRole, seatMatchesSpeaker, type CastSeat } from '@/lib/role-archetypes';
-import { postureFor, type Posture, type RoomState } from '@/lib/deal-room';
+import { postureFor, seatPostureFor, type Posture, type RoomState } from '@/lib/deal-room';
 import { COLOR, MOTION } from '@/lib/tokens';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { ListenerCue } from '@/lib/listeners';
@@ -133,7 +133,6 @@ export function WideTableStage({
   accountSeed,
   activeSpeakerEyebrow,
   cutInBadge,
-  heard,
   listening = [],
   evidence = [],
   thinkingSpeaker = null,
@@ -145,21 +144,17 @@ export function WideTableStage({
   children,
   asideOverlay,
   sceneAttn,
-  speakerAttn,
-  hearsAttn
+  speakerAttn
 }: {
-  /** Attention levels for this beat (tokens.ts BEAT_ATTENTION): the table and silent seats, the speaker, the hears line. */
+  /** Attention levels for this beat (tokens.ts BEAT_ATTENTION): the table and silent seats, the speaker. */
   sceneAttn?: number;
   speakerAttn?: number;
-  hearsAttn?: number;
   seats: CastSeat[];
   activeSpeaker?: string;
   state: RoomState;
   accountSeed: string;
   activeSpeakerEyebrow?: string | null;
   cutInBadge?: ReactNode;
-  /** What the buyer really heard, on the `read` beat: the authored line, by first name. Null leaves the layer empty. */
-  heard?: { by: string; thought: string } | null;
   /** Silent seats that react to the move, once it settles (R2, T9): a quiet line on the seat, no badge. */
   listening?: ListenerCue[];
   /** What the buyer has put on the table (R2, T13): signal and their words, shown when no hears line holds the slot. */
@@ -230,7 +225,7 @@ export function WideTableStage({
 
     const isSpeaker = isSeatedSpeaker && idx === activeSeatIdx;
     const isInspected = inspectedKey === seat.key;
-    const posture = postureFor(state, seat.key);
+    const posture = seatPostureFor(state, seat.key);
     const meta = postureMeta(posture);
     const displayName = seat.role ? seat.name : assignment.firstName;
     const displayRole = seat.role || seat.name;
@@ -268,7 +263,7 @@ export function WideTableStage({
         data-seat-focused={isSpeaker ? 'true' : undefined}
       >
         {/* No stock thought bubble: three posture strings read as fake hidden information (UX teardown R1, T1).
-            What the buyer really heard is the authored "hears" line, revealed on its own beat on the table. */}
+            The seat's posture word carries what the buyer made of the move (Round 8: no paraphrase card). */}
 
         {/* Hover/focus reveal tooltip on contracted non-speaking seats (zero geometry shift) */}
         {!isSpeaker && (
@@ -500,7 +495,7 @@ export function WideTableStage({
               >
                 {cutInBadge}
                 {activeSpeakerEyebrow && (
-                  <span className="hidden whitespace-nowrap t-label text-slate sm:inline">
+                  <span className={`hidden whitespace-nowrap t-label text-slate sm:inline ${isUnseatedGuest ? '' : 'lg:hidden'}`}>
                     {activeSpeakerEyebrow}
                   </span>
                 )}
@@ -511,22 +506,11 @@ export function WideTableStage({
               <div
                 data-anchor="read"
                 className={`tabletop-hears-slot flex items-center justify-center transition-opacity duration-quick ${
-                  heard || evidence.length > 0 ? 'opacity-100' : 'pointer-events-none opacity-0'
+                  evidence.length > 0 ? 'opacity-100' : 'pointer-events-none opacity-0'
                 }`}
-                aria-hidden={!heard && evidence.length === 0}
+                aria-hidden={evidence.length === 0}
               >
-                {!heard && evidence.length > 0 && <EvidenceSlips items={evidence} />}
-                {heard && (
-                  <figure
-                    data-attn={hearsAttn}
-                    data-hears=""
-                    className="flex max-w-stage animate-rise flex-col items-center gap-0.5 rounded-panel border border-tableHairline px-4 py-2 text-center"
-                    style={{ background: COLOR.warmPaper }}
-                  >
-                    <figcaption className="t-label text-slate">{heard.by} hears</figcaption>
-                    <blockquote className="t-heading font-serif font-normal italic leading-snug text-charcoal">“{heard.thought}”</blockquote>
-                  </figure>
-                )}
+                {evidence.length > 0 && <EvidenceSlips items={evidence} />}
               </div>
             </div>
           </div>
@@ -539,7 +523,8 @@ export function WideTableStage({
         </div>
 
         {/* Foreground AE Anchor Pill (12px below near table edge, 24px above stage bottom border) */}
-        <div className="table-player-anchor mt-3 hidden justify-center sm:flex lg:mt-0">
+        {/* Your nameplate shows while your line is on the table, not every turn (Round 8, B-005). */}
+        <div className={`table-player-anchor mt-3 hidden justify-center lg:mt-0 ${youLit ? 'sm:flex' : 'sm:invisible sm:flex'}`}>
           <span
             data-you-pill=""
             className={`relative inline-flex items-center gap-2 rounded-full bg-tableInkBorder px-4 py-1.5 t-chip font-medium text-paper shadow-sm ${
