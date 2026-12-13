@@ -277,7 +277,7 @@ export function derivePreCallPlays({
         label: `Qualify signing cap & protect ${cleanValue}`,
         focusTag: 'economic_buyer',
         openingBackchannelHint: `Opening play locked: push for the exact signing threshold and protect ${cleanValue} before offering pilot concessions.`,
-        preCallNote: `I've prepped the ROI & payback math. Push early on who signs above the cap — ${rvpName} is watching the floor with you.`,
+        preCallNote: `I've prepped the ROI & payback math. Push early on who signs above the cap. ${rvpName} is watching the floor with you.`,
         chipKeywords: ['CFO', 'payback', 'cap', 'baseline', 'ACV', 'P&L', 'budget']
       }
     : {
@@ -303,7 +303,7 @@ export function derivePreCallPlays({
         label: 'Lead with production accuracy & Model Risk proof',
         focusTag: 'model_risk',
         openingBackchannelHint: `Opening play locked: ground evaluation criteria in audited production accuracy and frozen version governance, not demo polish.`,
-        preCallNote: `${seName} here — I've staged the Model Risk and production accuracy brief. Anchor them on audit gates before they compare list prices.`,
+        preCallNote: `I've staged the Model Risk and production accuracy brief. Anchor them on audit gates before they compare list prices.`,
         chipKeywords: ['accuracy', 'audit', 'benchmark', 'eval', 'latency', 'VPC', 'production']
       };
 

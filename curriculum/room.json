@@ -97,7 +97,11 @@
     "Glances at the clock",
     "Waits for your answer"
   ],
-  "share": { "cta": "Challenge a colleague", "done": "Link copied", "title": "Deal Master challenge" },
+  "share": {
+    "cta": "Challenge a colleague",
+    "done": "Link copied",
+    "title": "Deal Master challenge"
+  },
   "follow_up": {
     "open": "Thanks for the time today. What I heard:",
     "none": "I would value ten minutes to pick up where we left it.",
@@ -112,7 +116,7 @@
     "cold": "{name} left the last meeting guarded.",
     "won": "Last time, {name} said:",
     "seat": "Guarded since last time",
-    "breakout": "{name} left meeting {n} guarded. Give the pod one asset to win {name} back."
+    "breakout": "{name} left meeting {n} guarded. We win {name} back first."
   },
   "meeting_end": {
     "closed": "Meeting closed",
@@ -150,5 +154,26 @@
   "interrupt": {
     "goal": "Hold the deal",
     "tag": "Curveball"
+  },
+  "huddle": {
+    "label": "Huddle · before meeting {n}",
+    "anchor_one": "Leave with {a}.",
+    "anchor_two": "Leave with {a} and {b}.",
+    "anchor_boss": "Win every signal. No red flags.",
+    "open": "Still open from last time: {signals}.",
+    "ask_play": "How do we open?",
+    "ask_asset": "I can bring one thing into the room. Which?",
+    "bring": "I'll bring the {asset}.",
+    "walk_in": "Walk in",
+    "signals": {
+      "metrics": "a number they will be measured on",
+      "economic_buyer": "the name of who signs",
+      "decision_criteria": "how they will judge it",
+      "decision_process": "the steps to a yes",
+      "paper_process": "the path through legal and procurement",
+      "identify_pain": "the pain, in their words",
+      "champion": "someone who will sell it inside",
+      "competition": "who else they are weighing"
+    }
   }
 }

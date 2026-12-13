@@ -1,0 +1,125 @@
+'use client';
+
+import type { ReactNode } from 'react';
+import { ArrowRight, Check } from 'lucide-react';
+import type { PodMember } from '@/lib/account-pod';
+import { RolePortrait } from './role-portrait';
+
+export interface HuddleOption {
+  id: string;
+  label: string;
+}
+
+/**
+ * The huddle (Round 8, T2): the one stop before a meeting, in the room's light. It replaces the Strategy Room and the
+ * briefing. Your team talks, in their own voices: the RVP says what this meeting is for and what the last one left,
+ * the SE asks the one question, you answer it, and you walk in carrying one sentence (the anchor).
+ */
+export function Huddle({
+  label,
+  anchor,
+  faces,
+  rvp,
+  rvpLines,
+  se,
+  ask,
+  options,
+  selectedId,
+  onSelect,
+  reply,
+  footer,
+  walkIn,
+  onWalkIn
+}: {
+  label: string;
+  anchor: string;
+  faces: ReactNode;
+  rvp: PodMember;
+  rvpLines: string[];
+  se: PodMember;
+  ask: string | null;
+  options: HuddleOption[];
+  selectedId: string | null;
+  onSelect: (id: string) => void;
+  reply: string | null;
+  footer: ReactNode;
+  walkIn: string;
+  onWalkIn: () => void;
+}) {
+  return (
+    <div className="flex min-w-0 flex-1 flex-col gap-5 py-6">
+      {faces}
+      <section data-huddle="" aria-label="Huddle" className="lit-set flex animate-rise flex-col gap-6 rounded-card border border-tableHairline p-5 shadow-sm lg:p-8">
+        <div className="flex flex-col gap-2">
+          <p className="t-label text-slate">{label}</p>
+          <h1 data-anchor-line="" className="max-w-stage font-serif t-title font-normal text-ink">
+            {anchor}
+          </h1>
+        </div>
+
+        <ol className="flex max-w-stage flex-col gap-4" aria-label="Your team">
+          {rvpLines.length > 0 && <HuddleLine member={rvp} lines={rvpLines} />}
+          {ask && <HuddleLine member={se} lines={[ask]} />}
+        </ol>
+
+        {ask && options.length > 0 && (
+          <div className="grid max-w-stage grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup" aria-label={ask}>
+            {options.map((option) => {
+              const active = option.id === selectedId;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => onSelect(option.id)}
+                  className={`flex items-center justify-between gap-3 rounded-tile border-2 bg-paper px-4 py-3 text-left transition-colors duration-pop ${
+                    active ? 'border-ink' : 'border-hairline hover:border-rule-strong'
+                  }`}
+                >
+                  <span className={`t-small font-medium leading-snug ${active ? 'text-ink' : 'text-charcoal'}`}>{option.label}</span>
+                  {active && <Check className="h-4 w-4 shrink-0 text-ink" strokeWidth={2.25} aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {reply && (
+          <ol aria-live="polite" className="max-w-stage">
+            <HuddleLine member={se} lines={[reply]} quiet />
+          </ol>
+        )}
+      </section>
+
+      {/* One action. On a phone the row stays pinned in view (Round 7, B-020); the field signal rides in it (UX-09). */}
+      <div className="sticky bottom-3 z-10 flex flex-col gap-3 rounded-panel border border-hairline bg-paper px-6 py-4 shadow-card sm:flex-row sm:items-center sm:justify-between lg:static lg:shadow-sm">
+        <div className="flex min-w-0 flex-col gap-1">{footer}</div>
+        <button type="button" className="btn-primary shrink-0 whitespace-nowrap sm:w-auto sm:px-10" onClick={onWalkIn}>
+          <span>{walkIn}</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <span className="hidden rounded-xs bg-canvasPaper/15 px-1.5 py-0.5 t-chip text-canvasPaper sm:inline">Enter</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** One teammate speaking: their face, their first name, their words. No chips, no status. */
+function HuddleLine({ member, lines, quiet = false }: { member: PodMember; lines: string[]; quiet?: boolean }) {
+  return (
+    <li className="flex items-start gap-3">
+      <RolePortrait assignment={member.assignment} size="md" />
+      <div className="flex min-w-0 flex-col gap-1">
+        <p className="t-chip text-slate">
+          <span className="font-medium text-ink">{member.shortName}</span> · {member.roleTag}
+        </p>
+        {lines.map((line) => (
+          <p key={line} className={`t-body leading-relaxed ${quiet ? 'text-charcoal' : 'text-ink'}`}>
+            {line}
+          </p>
+        ))}
+      </div>
+    </li>
+  );
+}

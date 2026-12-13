@@ -20,16 +20,14 @@ import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RedlineClauseBeat } from './reveal/tactile-beats';
 import { HoldTheLineInline } from './reveal/hold-the-line';
 import { ProofChipBar } from './reveal/proof-chip-bar';
-import { DealPodCard } from './reveal/deal-pod-card';
 import { DealTelemetryRibbon } from './reveal/deal-telemetry-ribbon';
-import { PreCallPlaySelector } from './reveal/pre-call-play-selector';
-import { StrategyBreakout } from './reveal/strategy-breakout';
+import { Huddle } from './reveal/huddle';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
 import { WideTableStage, shortRole } from './reveal/wide-table-stage';
 import { AudioDirector, CLIP_PATHS, VOICE_ON } from '@/lib/audio-director';
+import { anchorFor } from '@/lib/anchor';
 import {
   allocateAccountPod,
-  computePodAlignment,
   deriveDelegationOptions,
   derivePreCallPlays
 } from '@/lib/account-pod';
@@ -91,7 +89,7 @@ interface RoomSessionProps {
   onFullCapstone?: () => void;
 }
 
-type Phase = 'breakout' | 'brief' | 'room' | 'debrief';
+type Phase = 'huddle' | 'room' | 'debrief';
 
 
 export function RoomSession({ trajectory, tier, mode, drillIndex, update, onRetake, beatIds, fastTrack, onRetry, onFullCapstone }: RoomSessionProps) {
@@ -200,8 +198,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       ? (delegationOptions.find((d) => d.id === selectedDelegationId) ?? delegationOptions[0])
       : null;
 
-  const shouldOpenBreakout = !isBoss && drillIndex > 0 && !savedDelegationId;
-  const [phase, setPhase] = useState<Phase>(() => (shouldOpenBreakout ? 'breakout' : 'brief'));
+  // One stop before every meeting (Round 8, T2): the huddle replaces the Strategy Room and the briefing.
+  const [phase, setPhase] = useState<Phase>('huddle');
   const [room, setRoom] = useState<RoomState>(setup.state);
   // A refresh mid-meeting resumes at the same turn: every move stands, so replaying the picks rebuilds the room exactly.
   const meetingKey = `${trajectory.id}:${tier}:${mode}:${drillIndex}:${fastTrack ? 'fast' : ''}:${beatIds?.join(',') ?? ''}:${attempt}`;
@@ -329,6 +327,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   ].filter((line): line is string => Boolean(line));
   const bossLabel = scene ? (scene.variant === 'retry' ? 'Capstone retry' : scene.variant === 'fast' ? 'Capstone fast track' : 'Capstone') : 'Boss fight';
   const kicker = `Pillar ${rubric.pillar} · ${isBoss ? bossLabel : `Meeting ${drillIndex + 1} of 3`}`;
+  // The one sentence carried from the huddle to the title card, the room's top line and the debrief (Round 8, T3).
+  const anchor = anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss);
 
   // The ledger behind the mobile signals pill: everyone met so far, each with their posture, and where the deal stands.
   const seats = [...new Set(view.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))].map((role) => ({ role, posture: postureFor(view, role) }));
@@ -342,11 +342,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     update((current) => setPodPreCallPlay(current, trajectory.id, slotKey, playId));
   };
 
-  const confirmBreakout = () => {
-    setBreakoutConfirmed(true);
-    play('tick', effectiveSound);
-    update((current) => setPodDelegatedAsset(current, trajectory.id, slotKey, selectedDelegationId));
-    setPhase('brief');
+  // Walk in from the huddle: after meeting 1 the asset the SE brings is saved, then the room opens.
+  const walkIn = () => {
+    if (!isBoss && drillIndex > 0) {
+      setBreakoutConfirmed(true);
+      update((current) => setPodDelegatedAsset(current, trajectory.id, slotKey, selectedDelegationId));
+    }
+    setPhase('room');
   };
 
   const activeProofChips = useMemo(
@@ -565,18 +567,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       if (document.querySelector('[role="dialog"]')) return;
 
       const isAdvanceKey = event.key === 'Enter' || event.key === ' ';
-      if (phase === 'breakout') {
+      if (phase === 'huddle') {
         if (isAdvanceKey && !(target instanceof HTMLButtonElement)) {
           event.preventDefault();
-          confirmBreakout();
-        }
-        return;
-      }
-
-      if (phase === 'brief') {
-        if (isAdvanceKey && !(target instanceof HTMLButtonElement)) {
-          event.preventDefault();
-          setPhase('room');
+          walkIn();
         }
         return;
       }
@@ -666,68 +660,45 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     </div>
   );
 
-  if (phase === 'breakout') {
-    const prevDrillId = rubric.drills[drillIndex - 1]?.id ?? null;
-    const prevSession = [...trajectory.sessions]
-      .reverse()
-      .find((session) => session.tier === tier && session.mode === 'drill' && session.drillId === prevDrillId);
-    const verifiedPrev = prevSession
-      ? Object.entries(prevSession.bindings)
-          .filter(([, b]) => b.bars === 4)
-          .map(([id]) => signalLabel(id as SignalId))
-      : [];
-    const missedPrev = prevSession?.misses?.length ?? 0;
-    // The breakout remembers (Benney kept it, 2026-12-13): a seat the last meeting cooled leads, then what it locked.
-    const debriefSummary = coldName
-      ? fill(curriculum.room.memory.breakout, { name: coldName, n: drillIndex })
-      : verifiedPrev.length > 0
-        ? `Locked ${verifiedPrev.slice(0, 2).join(' and ')} in meeting ${drillIndex}${missedPrev > 0 ? ` (${missedPrev} move${missedPrev === 1 ? '' : 's'} left friction)` : ''}. Assign ${pod.members.se.shortName} one asset to carry into meeting ${drillIndex + 1}.`
-        : `Your buying committee tightens in meeting ${drillIndex + 1}. Assign ${pod.members.se.shortName} one proof asset to carry into the room.`;
-    const alignment = computePodAlignment(trajectory.sessions, trajectory.pod?.alignmentBonus ?? 0);
-    const breakoutFloor = deriveLiveFloorPct(debts, [], difficulty);
-    const breakoutStatuses = deriveSignalLedgerStatuses(sim.targetSignals, setup.state.sim.bindings, [], debts);
-
-    return (
-      <StrategyBreakout
-        trajectory={trajectory}
-        nextDrillNumber={drillIndex + 1}
-        progressMax={progress.max}
-        pod={pod}
-        alignment={alignment}
-        debriefSummary={debriefSummary}
-        options={delegationOptions}
-        selectedId={selectedDelegationId}
-        onSelect={(optionId) => {
-          setSelectedDelegationId(optionId);
-          play('tick', effectiveSound);
-        }}
-        onEnterDrill={confirmBreakout}
-        signals={sim.targetSignals}
-        bindings={setup.state.sim.bindings}
-        turns={setup.state.sim.turns}
-        signalLabel={signalLabel}
-        stage={stage}
-        carryQuote={carry?.quote ?? null}
-        debts={debts}
-        acvProtectedPct={breakoutFloor}
-        dealValueLabel={dealValueLabel}
-        signalStatuses={breakoutStatuses}
-        difficulty={difficulty}
-      />
-    );
-  }
-
-  if (phase === 'brief') {
+  if (phase === 'huddle') {
     const firstRoom = trajectory.sessions.length === 0;
     const retry = !isBoss && trajectory.sessions.some((session) => session.tier === tier && session.drillId === (drill?.id ?? null) && !session.passed);
     const rules = isBoss ? 'No coaching. Zero red flags.' : `Every move stands. Win every signal, score ${rubric.core_gate_pass_min}%.`;
-    const intelBullets = scene?.arc.seat && scene.arc.account.intel ? scene.arc.account.intel : situation
-      .split(/(?<=[.;])\s+/)
-      .map((s) => s.trim().replace(/[.;]+$/, ''))
-      .filter(Boolean)
-      .slice(0, 3);
-    const briefFloor = deriveLiveFloorPct(debts, [], difficulty);
-    const briefStatuses = deriveSignalLedgerStatuses(sim.targetSignals, setup.state.sim.bindings, [], debts);
+    const huddleCopy = curriculum.room.huddle;
+    const prevDrillId = rubric.drills[drillIndex - 1]?.id ?? null;
+    const prevSession = drillIndex > 0
+      ? [...trajectory.sessions].reverse().find((session) => session.tier === tier && session.mode === 'drill' && session.drillId === prevDrillId)
+      : undefined;
+    // What the last meeting left open carries in as the RVP's risk line (Round 8, T2): nothing is said twice, nothing is dropped.
+    const openPrev = prevSession
+      ? Object.entries(prevSession.bindings)
+          .filter(([, binding]) => binding.bars < 4)
+          .map(([id]) => signalLabel(id as SignalId).toLowerCase())
+      : [];
+    // The RVP speaks first: what this meeting is for, and what the last one left (the deal remembers, Round 7).
+    const rvpLines = [
+      coldName
+        ? fill(curriculum.room.memory.breakout, { name: coldName, n: drillIndex })
+        : carry?.quote
+          ? `${fill(curriculum.room.memory.won, { name: memoryName(carry.quote.speakerRole) })} “${carry.quote.content}”`
+          : scene
+            ? scene.setting
+            : isBoss
+              ? rubric.boss_fight.learner_brief
+              : (drill?.prompt ?? ''),
+      openPrev.length > 0 ? fill(huddleCopy.open, { signals: openPrev.slice(0, 2).join(' and ') }) : null
+    ].filter((line): line is string => Boolean(line));
+    // The SE asks the one question: how we open in meeting 1, which asset to bring after it. A capstone has no question.
+    const delegating = !isBoss && drillIndex > 0;
+    const ask = isBoss ? null : delegating ? huddleCopy.ask_asset : huddleCopy.ask_play;
+    const options = isBoss
+      ? []
+      : delegating
+        ? delegationOptions.map((option) => ({ id: option.id, label: option.title }))
+        : preCallPlays.map((option) => ({ id: option.id, label: option.label }));
+    const selectedId = delegating ? selectedDelegationId : selectedPlay.id;
+    const delegated = delegationOptions.find((option) => option.id === selectedDelegationId) ?? delegationOptions[0];
+    const reply = isBoss ? null : delegating ? fill(huddleCopy.bring, { asset: delegated.title }) : selectedPlay.preCallNote;
 
     return (
       <FocusScreen
@@ -744,93 +715,37 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             <div className="flow-bar-center">
               <ProgressBar value={0} max={progress.max} label="Drill progress" caption={`0 of ${progress.max}`} />
             </div>
-            <div className="flow-bar-right">
-              {roomControls}
-              <span className="t-chip font-medium text-slate lg:hidden">Deal setup</span>
-            </div>
+            <div className="flow-bar-right">{roomControls}</div>
           </div>
         }
       >
-        <div className="room-grid flex-1 py-6">
-          <div className="flex min-w-0 flex-col gap-5">
-            <TableStrip
-              seats={briefSeats}
-              state={setup.state}
-              spoken={[]}
-              preview
-              accountSeed={accountSeed}
-            />
-
-            <div className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6">
-              <div className="flex animate-rise flex-col gap-2">
-                <p className="t-label" style={{ color }}>Meeting briefing</p>
-                <h1 className="t-title">{title}</h1>
-                <p className="t-lede text-charcoal">{scene ? scene.setting : isBoss ? rubric.boss_fight.learner_brief : drill?.prompt}</p>
-              </div>
-
-              {scene && <ArcBrief scene={scene} color={color} tint={tint} onFullCapstone={onFullCapstone} />}
-
-              <div className="border-t border-hairline pt-4">
-                <h2 className="t-label pb-2">Account intel</h2>
-                <ul className="flex flex-col gap-2">
-                  {intelBullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2 t-small leading-relaxed text-charcoal">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate" aria-hidden="true" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-                {activeDelegatedOption && (
-                  <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-scale-soft px-3 py-1 t-chip font-medium text-scale-ink">
-                    Pod carrying: {activeDelegatedOption.title}
-                  </p>
-                )}
-                {scene?.arc.account.disclosure && <p className="mt-3 t-chip text-slate">{scene.arc.account.disclosure}</p>}
-              </div>
-
-              {!isBoss && (
-                <PreCallPlaySelector
-                  plays={preCallPlays}
-                  selectedId={selectedPlay.id}
-                  onSelect={selectPreCallPlay}
-                />
-              )}
-            </div>
-
-            {/* Brief holds the fold (UX-09): the field signal rides in the CTA row; on a phone the row stays pinned in view (Round 7, B-020). */}
-            <div className="sticky bottom-3 z-10 flex flex-col gap-3 rounded-panel border border-hairline bg-paper px-6 py-4 shadow-card sm:flex-row lg:static lg:shadow-sm sm:items-center sm:justify-between">
-              <div className="flex min-w-0 flex-col gap-1">
+        <div className="flex w-full flex-1 flex-col">
+          <Huddle
+            label={fill(huddleCopy.label, { n: drillIndex + 1 })}
+            anchor={anchor}
+            faces={<TableStrip seats={briefSeats} state={setup.state} spoken={[]} preview accountSeed={accountSeed} />}
+            rvp={pod.members.rvp}
+            rvpLines={rvpLines}
+            se={pod.members.se}
+            ask={ask}
+            options={options}
+            selectedId={isBoss ? null : selectedId}
+            onSelect={(id) => {
+              if (delegating) {
+                setSelectedDelegationId(id);
+                play('tick', effectiveSound);
+              } else selectPreCallPlay(id);
+            }}
+            reply={reply}
+            footer={
+              <>
                 {fieldSignal && <FieldSignalLine signal={fieldSignal} />}
-                <p className="t-small text-slate">
-                  {firstRoom || isBoss || retry ? rules : <span className="hidden lg:inline">Press Enter to start</span>}
-                </p>
-              </div>
-              <button
-                type="button"
-                className="btn-primary shrink-0 whitespace-nowrap sm:w-auto sm:px-10"
-                onClick={() => setPhase('room')}
-              >
-                <span>Enter the room</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden rounded-xs bg-canvasPaper/15 px-1.5 py-0.5 t-chip text-canvasPaper sm:inline">Enter</span>
-              </button>
-            </div>
-          </div>
-
-          <DealSheet
-            signals={sim.targetSignals}
-            bindings={setup.state.sim.bindings}
-            turns={setup.state.sim.turns}
-            signalLabel={signalLabel}
-            stage={stage}
-            carryQuote={carry?.quote ?? null}
-            accent={{ ink: color, tint }}
-            debts={debts}
-            acvProtectedPct={briefFloor}
-            dealValueLabel={dealValueLabel}
-            signalStatuses={briefStatuses}
-            difficulty={difficulty}
-            railSlot={<DealPodCard pod={pod} activePlay={selectedPlay} delegated={activeDelegatedOption} />}
+                {scene && <ArcBrief scene={scene} color={color} tint={tint} onFullCapstone={onFullCapstone} />}
+                {(firstRoom || isBoss || retry) && <p className="t-small text-slate">{rules}</p>}
+              </>
+            }
+            walkIn={huddleCopy.walk_in}
+            onWalkIn={walkIn}
           />
         </div>
       </FocusScreen>
@@ -1039,6 +954,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           kicker={kicker}
           title={title || null}
           account={scene?.arc.account.name ?? null}
+          anchor={anchor}
           memory={memoryLines}
           faces={table.map((seat) => castLookup(table, accountSeed)(seat.key)).filter((face): face is NonNullable<typeof face> => Boolean(face))}
         />
@@ -2322,7 +2238,7 @@ function sessionMisses(picks: Pick[], scope: string | null): SessionMiss[] {
 }
 
 /** The meeting's title card (art direction wave B): who you are meeting, in the lamp, before the table. Never blocks a tap. */
-function MeetingTitleCard({ leaving, kicker, title, account, faces, memory }: { leaving: boolean; kicker: string; title: string | null; account: string | null; faces: ArchetypeAssignment[]; memory: string[] }) {
+function MeetingTitleCard({ leaving, kicker, title, account, anchor, faces, memory }: { leaving: boolean; kicker: string; title: string | null; account: string | null; anchor: string; faces: ArchetypeAssignment[]; memory: string[] }) {
   return (
     <div
       data-title-card=""
@@ -2331,8 +2247,9 @@ function MeetingTitleCard({ leaving, kicker, title, account, faces, memory }: { 
     >
       <div className="flex flex-col items-center gap-4 text-center">
         <p className="t-label text-slate">{kicker}</p>
-        {title && <p className="max-w-stage font-serif t-display font-normal text-ink">{title}</p>}
-        {account && <p className="t-small text-slate">{account}</p>}
+        {(title || account) && <p className="t-small text-slate">{[title, account].filter(Boolean).join(' · ')}</p>}
+        {/* The light changes on the sentence you carry in (Round 8, T3): the anchor, not the scene title. */}
+        <p data-title-anchor="" className="max-w-stage font-serif t-display font-normal text-ink">{anchor}</p>
         {memory.length > 0 && (
           <div data-title-memory="" className="flex max-w-stage flex-col gap-1">
             {memory.map((line) => (

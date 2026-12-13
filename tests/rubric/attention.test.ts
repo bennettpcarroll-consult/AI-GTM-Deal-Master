@@ -9,6 +9,8 @@ import { listenerCues } from '@/lib/listeners';
 import { agendaPhase } from '@/lib/agenda';
 import { compileFollowUp, dealBook, followUpText } from '@/lib/follow-up';
 import type { Pick } from '@/lib/deal-room';
+import { anchorFor } from '@/lib/anchor';
+import { SIGNAL_IDS } from '@/lib/curriculum/schema';
 
 /**
  * Attention system (UX teardown R1, docs/ux-teardown-r1-output.md section E and I). One beat lights one thing:
@@ -91,7 +93,7 @@ describe('attention system', () => {
     expect(read('src/components/reveal/deal-telemetry-ribbon.tsx')).not.toContain('Carried in:');
     expect(read('src/components/reveal/presences.tsx')).toContain('castLookup(');
     expect(read('src/components/reveal/thinking-bubble.tsx')).toContain('cast ?? assignmentForRole');
-    expect(read('src/components/reveal/pre-call-play-selector.tsx')).not.toContain('bg-ink text-paper');
+    expect(read('src/components/reveal/huddle.tsx')).not.toContain('bg-ink text-paper');
     expect(room).toContain('<FieldSignalLine');
   });
 
@@ -438,5 +440,25 @@ describe('Round 8 wave 1: one beat, one voice', () => {
   it('one option looks active at a time, and no speed control while the voice is off', () => {
     expect(read('src/app/globals.css')).toContain(".room-choice-card:focus-visible:not(:hover) { @apply outline-0; }");
     expect(room).toContain('{VOICE_ON && <button');
+  });
+});
+
+describe('Round 8 wave 2: one huddle, one anchor', () => {
+  it('every signal has an anchor phrase, and the anchor names this meeting\'s targets', () => {
+    const huddle = loadCurriculum().room.huddle;
+    for (const id of SIGNAL_IDS) expect(huddle.signals[id]?.length ?? 0).toBeGreaterThan(0);
+    expect(anchorFor(huddle, ['metrics', 'economic_buyer'])).toBe(`Leave with ${huddle.signals.metrics} and ${huddle.signals.economic_buyer}.`);
+    expect(anchorFor(huddle, ['champion'])).toBe(`Leave with ${huddle.signals.champion}.`);
+    expect(anchorFor(huddle, ['metrics'], true)).toBe(huddle.anchor_boss);
+  });
+
+  it('the huddle, then the title card, carry the same anchor', () => {
+    const room = read('src/components/room-session.tsx');
+    expect(room).toContain('anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss)');
+    expect(room).toContain('anchor={anchor}');
+    expect(room).toContain('data-title-anchor');
+    expect(read('src/components/reveal/huddle.tsx')).toContain('data-anchor-line');
+    // What the last meeting left open is said once, by the RVP.
+    expect(room).toContain('fill(huddleCopy.open');
   });
 });

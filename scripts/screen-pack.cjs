@@ -75,7 +75,7 @@ async function main() {
     ]) {
       await visit(page, w, route, name, log);
     }
-    const enter = page.getByRole('button', { name: 'Enter the room' });
+    const enter = page.getByRole('button', { name: 'Walk in' });
     if (await enter.count()) {
       await enter.click();
       await page.waitForTimeout(3500);

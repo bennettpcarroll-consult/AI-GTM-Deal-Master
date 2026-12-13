@@ -603,6 +603,23 @@ export const roomSchema = z.object({
   meeting_end: z.object({ closed: nonEmpty, walked_out: nonEmpty }),
   /** The deal remembers (Round 7, T1): what the last meeting left, on the title card, the cooled seat and the breakout. `{name}`, `{n}` are filled in. */
   memory: z.object({ cold: nonEmpty, won: nonEmpty, seat: nonEmpty, breakout: nonEmpty }),
+  /**
+   * The huddle before a meeting (Round 8, T2/T3): one team conversation in the room's light, and the one anchor
+   * sentence carried from the huddle to the title card, the room's top line and the debrief. `{a}`, `{b}`, `{n}`,
+   * `{signals}`, `{asset}` are filled in; every signal has its own phrase.
+   */
+  huddle: z.object({
+    label: nonEmpty,
+    anchor_one: nonEmpty,
+    anchor_two: nonEmpty,
+    anchor_boss: nonEmpty,
+    open: nonEmpty,
+    ask_play: nonEmpty,
+    ask_asset: nonEmpty,
+    bring: nonEmpty,
+    walk_in: nonEmpty,
+    signals: z.record(signalIdSchema, nonEmpty).refine((map) => SIGNAL_IDS.every((id) => Boolean(map[id])), 'every signal needs an anchor phrase')
+  }),
   /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */
   forecast: z.object({
     stages: z.tuple([nonEmpty, nonEmpty, nonEmpty, nonEmpty]),

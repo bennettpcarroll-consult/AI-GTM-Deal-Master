@@ -119,7 +119,7 @@ async function readLayout(page) {
         if (briefView.overflow > 1) problems.push(`${where} brief overflows by ${briefView.overflow}px`);
         if (briefView.clipped.length) problems.push(`${where} brief clips: ${briefView.clipped.join(' | ')}`);
         noteFrame(problems, log, where, 'brief', width, briefView);
-        await page.getByRole('button', { name: 'Enter the room' }).click();
+        await page.getByRole('button', { name: 'Walk in' }).click();
         let sawReady = false;
         let oneLine = 0;
         let optionsSeen = 0;
