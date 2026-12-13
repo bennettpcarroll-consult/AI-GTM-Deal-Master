@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PORTRAIT_MANIFEST } from '@/data/cast/cast-registry';
@@ -210,22 +210,35 @@ describe('Account Pod (`SellerTeam`) system', () => {
     expect(alignment.label).toBe('High conviction');
   });
 
-  it('wires Stage 1 (DealPodCard + PreCallPlaySelector), Stage 2 (named BackchannelThread), and Stage 3 (StrategyBreakout) cleanly without timers or Framer Motion', () => {
+  it('one huddle replaces the briefing and the Strategy Room (Round 8, T2): the pod talks, one pick, walk in, no gauge', () => {
     const room = readFileSync(join(ROOT, 'src/components/room-session.tsx'), 'utf8');
     const backchannel = readFileSync(join(ROOT, 'src/components/reveal/backchannel-thread.tsx'), 'utf8');
-    const breakout = readFileSync(join(ROOT, 'src/components/reveal/strategy-breakout.tsx'), 'utf8');
-    const podCard = readFileSync(join(ROOT, 'src/components/reveal/deal-pod-card.tsx'), 'utf8');
+    const huddle = readFileSync(join(ROOT, 'src/components/reveal/huddle.tsx'), 'utf8');
 
-    expect(room).toContain('<DealPodCard');
-    expect(room).toContain('<PreCallPlaySelector');
-    expect(room).toContain('<StrategyBreakout');
+    expect(room).toContain('<Huddle');
+    expect(room).toContain("type Phase = 'huddle' | 'room' | 'debrief';");
+    // One stop before each meeting: the second brief and the alignment gauge are gone for good.
+    for (const gone of ['<StrategyBreakout', '<DealPodCard', '<PreCallPlaySelector', '<PodAlignmentCard', 'Pod alignment', 'Enter meeting']) {
+      expect(room).not.toContain(gone);
+    }
+    for (const file of ['strategy-breakout', 'pod-alignment-card', 'deal-pod-card', 'pre-call-play-selector']) {
+      expect(existsSync(join(ROOT, `src/components/reveal/${file}.tsx`))).toBe(false);
+    }
+    // The pick is still the pod's: the opening play in meeting 1, the SE's asset after, and the asset still feeds the proof chip.
+    expect(room).toContain('preCallPlays.map(');
+    expect(room).toContain('delegationOptions.map(');
+    expect(room).toContain('setPodDelegatedAsset(');
+    expect(room).toContain('delegatedOption: activeDelegatedOption');
+    // The room's light, the faces, ink selection, one action.
+    expect(huddle).toContain('lit-set');
+    expect(huddle).toContain('<RolePortrait');
+    expect(huddle).toContain('role="radiogroup"');
+    expect(huddle).not.toContain('bg-ink text-paper');
+    expect(huddle.match(/btn-primary/g)?.length).toBe(1);
     expect(backchannel).toContain('<RolePortrait');
     expect(backchannel).toContain('is typing');
-    expect(breakout).toContain('Internal breakout');
-    expect(breakout).toContain('<PodAlignmentCard');
-    expect(podCard).toContain('Your deal pod');
 
-    for (const source of [room, backchannel, breakout, podCard]) {
+    for (const source of [room, backchannel, huddle]) {
       expect(source).not.toMatch(/framer-motion|setInterval|countdown|Hard stop/i);
     }
   });

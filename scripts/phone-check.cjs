@@ -45,7 +45,7 @@ async function settle(page) {
     await page.getByRole('button', { name: /Start my path/ }).click();
     await page.waitForTimeout(800);
     await page.goto(`${base}/room/1/drill-1/`);
-    await page.getByRole('button', { name: 'Enter the room' }).click();
+    await page.getByRole('button', { name: 'Walk in' }).click();
     for (let move = 0; move < 14; move += 1) {
       await settle(page);
       const sheet = page.locator('[data-dock] button', { hasText: /^Continue/ });

@@ -34,8 +34,8 @@ async function shot(p,name,full=false){ await p.screenshot({path:`${out}/${round
   const plays=p.locator('button.choice'); 
   if(await plays.count()>1){ await plays.nth(1).hover(); await p.waitForTimeout(300); await shot(p,'brief_hoverplay'); }
   await p.mouse.move(5,5); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); await p.waitForTimeout(200); await shot(p,'brief_focus');
-  let enter=p.getByRole('button',{name:/Enter the room/});
-  for(let i=0;i<3 && !(await enter.count());i++){ const e2=p.getByRole('button',{name:/^Enter /}); if(await e2.count()){ await shot(p,'breakout'+i); await e2.first().click(); await p.waitForTimeout(1500); await shot(p,'brief_after_breakout'); await shot(p,'brief_after_breakout_full',true);} enter=p.getByRole('button',{name:/Enter the room/}); }
+  let enter=p.getByRole('button',{name:/Walk in/});
+  for(let i=0;i<3 && !(await enter.count());i++){ const e2=p.getByRole('button',{name:/^Enter /}); if(await e2.count()){ await shot(p,'breakout'+i); await e2.first().click(); await p.waitForTimeout(1500); await shot(p,'brief_after_breakout'); await shot(p,'brief_after_breakout_full',true);} enter=p.getByRole('button',{name:/Walk in/}); }
   await enter.first().click();
   await p.waitForTimeout(200); await shot(p,'turn1_enter_t200');
   await p.waitForTimeout(1300); await shot(p,'turn1_speak');
