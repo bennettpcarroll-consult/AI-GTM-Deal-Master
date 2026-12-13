@@ -69,6 +69,22 @@ export default function FrontDoor() {
     forecast: { before: stage1!, after: stage2! }
   };
 
+  const heroCta = (
+    <div className="flex min-w-0 flex-col gap-6">
+      <Link href="/start" className="btn-primary lg:w-auto lg:self-start lg:px-8">
+        Start a live deal →
+      </Link>
+      <dl className="grid grid-cols-3 gap-4 border-t border-hairline pt-4">
+        {PROOF.map((item) => (
+          <div key={item.value} className="flex flex-col gap-1">
+            <dt className="t-small font-medium text-ink">{item.value}</dt>
+            <dd className="t-chip font-normal text-slate">{item.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+
   return (
     <div className="min-h-dvh bg-coolPaper text-ink">
       <header className="sticky top-0 z-30 border-b border-hairline bg-paper">
@@ -85,27 +101,17 @@ export default function FrontDoor() {
       </header>
 
       <main>
-        <section className="mx-auto grid w-full max-w-page grid-cols-1 gap-4 px-4 pb-12 pt-4 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8 lg:px-8 lg:py-12">
-          <div className="flex min-w-0 flex-col gap-3 lg:col-span-5 lg:row-start-1 lg:gap-6 lg:self-end">
+        <section className="mx-auto grid w-full max-w-page grid-cols-1 gap-4 px-4 pb-12 pt-4 lg:grid-cols-12 lg:gap-x-12 lg:px-8 lg:py-12">
+          {/* The words and the CTA are one block, top-aligned beside the room: the buyer's reply can grow the room without moving the CTA (Round 7, B-019). */}
+          <div className="flex min-w-0 flex-col gap-3 lg:col-span-5 lg:gap-6 lg:self-start lg:pt-24">
             <h1 className="t-display text-ink">Own the room where AI gets bought.</h1>
             <p className="t-lede max-w-stage">Face CIO, CISO and CRO buying committees. You’re graded on what they actually say back.</p>
+            <div className="hidden lg:block">{heroCta}</div>
           </div>
-          <div className="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <div className="min-w-0 lg:col-span-7 lg:col-start-6 lg:self-start">
             <HeroSandbox {...room} />
           </div>
-          <div className="flex min-w-0 flex-col gap-6 pt-2 lg:col-span-5 lg:row-start-2 lg:self-start lg:pt-0">
-            <Link href="/start" className="btn-primary lg:w-auto lg:self-start lg:px-8">
-              Start a live deal →
-            </Link>
-            <dl className="grid grid-cols-3 gap-4 border-t border-hairline pt-4">
-              {PROOF.map((item) => (
-                <div key={item.value} className="flex flex-col gap-1">
-                  <dt className="t-small font-medium text-ink">{item.value}</dt>
-                  <dd className="t-chip font-normal text-slate">{item.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <div className="pt-2 lg:hidden">{heroCta}</div>
         </section>
 
         <section id="ladder" className="scroll-mt-16 border-t border-hairline bg-paper">

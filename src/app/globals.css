@@ -229,7 +229,8 @@
 
   /* Choice rows used for one-question-per-screen steps. */
   .choice {
-    @apply flex min-h-16 w-full items-center gap-4 rounded-panel border border-tableHairline bg-paper px-4 py-3 text-left transition hover:border-ink hover:bg-stagePaper focus-visible:border-ink;
+    @apply flex min-h-16 w-full items-center gap-4 rounded-panel border border-tableHairline bg-paper px-4 py-3 text-left transition hover:border-ink hover:bg-stagePaper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
+    /* Focus is a ring outside the card, never the ink border a pick wears (Round 7, B-022). */
   }
   .choice[aria-pressed='true'] { @apply border-ink bg-paper; }
   /* A company's bespoke case at setup stands out until picked; then ink marks the pick like any other (2026-12-06). */
@@ -345,6 +346,18 @@
   .room-reaction-bar {
     min-height: 52px;
   }
+  /* One studio (Round 7, T9): the front door's room and setup sit under the room's lamp, their picks are held cards. */
+  .lit-set {
+    background-color: theme('colors.canvasPaper');
+    background-image: radial-gradient(ellipse 60% 55% at 50% 30%, theme('colors.lamp') 0%, transparent 72%);
+  }
+  .lit-set .choice:not([aria-pressed='true']):not([data-state]):not([data-tailored='true']) {
+    box-shadow: 0 1px 0 theme('colors.tableHairline'), 0 8px 16px -12px rgb(60 44 16 / 0.28);
+  }
+  .lit-set .choice:not([aria-pressed='true']):not([data-state]):not([data-tailored='true']):hover:not(:disabled) {
+    background-color: theme('colors.lamp');
+    box-shadow: theme('boxShadow.lit');
+  }
   /* The speaking seat sits in the lamp: warm paper, a soft glow, no hard ink frame. */
   .seat-card-active {
     background-color: theme('colors.lamp');
@@ -403,13 +416,16 @@
       align-items: center;
       min-height: 0;
     }
+    /* The room fills the frame (Round 7, T10): the stage takes the height the dock does not, the table sits in its middle
+       and the moves rest at the bottom edge like cards in hand. */
     .wide-table-stage {
-      flex: 0 1 auto;
+      flex: 1 1 auto;
+      min-height: 0;
       z-index: 10;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-evenly;
       padding: 20px 0 24px;
       overflow: hidden;
       position: relative;

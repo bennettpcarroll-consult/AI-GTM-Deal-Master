@@ -51,6 +51,8 @@ export default function StartPage() {
   if (!state) return <Loading />;
   const isCluster = step === 'cluster';
   const index = STEPS.indexOf(step);
+  // The bar moves on the tap, not 260ms later when the next step slides in (Round 7, B-022).
+  const picked = Boolean(step === 'cluster' ? clusterId : step === 'seat' ? seatId : verticalId);
   const seats = clusterId ? seatsFor(competition, clusterId) : [];
   const seat = seats.find((player) => player.id === seatId);
   // The rival this deal is played against: the picked case's, else the company's deal for the industry, else its usual rival.
@@ -95,7 +97,7 @@ export default function StartPage() {
             // flow-progress holds a real width in the bar's auto-sized centre column; a bare w-full collapsed to 0px
             // there, so the desktop setup showed no progress at all (audit 2026-12-05).
             <div className="flow-progress">
-              <SegmentedProgressBar completed={index + 1} total={STEPS.length} variant="green" className="flex-1" />
+              <SegmentedProgressBar completed={index + (picked ? 1 : 0)} total={STEPS.length} variant="green" className="flex-1" />
             </div>
           }
         />
@@ -111,7 +113,7 @@ export default function StartPage() {
       }
     >
       <div className="mx-auto flex w-full max-w-stage flex-1 flex-col justify-center py-8 lg:py-16">
-        <div className="flex flex-col rounded-card border border-hairline bg-paper p-6 shadow-sm lg:p-10">
+        <div className="lit-set flex flex-col rounded-card border border-tableHairline p-6 shadow-sm lg:p-10">
           <div key={step} data-measure="" className="flex animate-rise flex-col gap-2">
             <h1 className="t-title max-w-column">{TITLES[step]}</h1>
             <p className="t-small max-w-column text-slate">{SUBTITLES[step]}</p>

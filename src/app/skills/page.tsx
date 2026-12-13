@@ -182,7 +182,7 @@ export default function SkillsPage() {
           {/* Apex Band: President's Club */}
           <section
             aria-label="President's Club"
-            className="vault-parchment-wash flex flex-wrap items-center justify-between gap-4 rounded-card border border-award-vault-gold-soft px-5 py-4"
+            className="paper-note flex flex-wrap items-center justify-between gap-4 rounded-card border border-tableHairline px-5 py-4"
           >
             <div className="flex items-center gap-3">
               <img

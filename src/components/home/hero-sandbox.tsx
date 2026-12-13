@@ -79,7 +79,7 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
   const setUpSeat = nameOf(setUp.role);
 
   return (
-    <div className="overflow-hidden rounded-card border border-hairline bg-paper text-left shadow-card">
+    <div className="lit-set overflow-hidden rounded-card border border-tableHairline text-left shadow-card">
       <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-3 lg:px-6">
         <span className="truncate t-label text-slate">{label}</span>
         {verified ? (
@@ -103,7 +103,7 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
             <li
               key={seat.role}
               className={`flex min-w-0 flex-col items-center gap-1 rounded-panel border px-1 py-2 text-center lg:p-2 transition-colors duration-rise lg:flex-row lg:items-center lg:gap-3 lg:text-left ${
-                lit ? 'border-ink bg-warmPaper' : 'border-transparent'
+                lit ? 'seat-card-active border-transparent' : 'border-transparent'
               }`}
             >
               <RolePortrait assignment={seat.assignment} size="md" posture={mood} ringClass={ring} />
@@ -126,10 +126,10 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
 
         <div className="flex flex-col gap-2">
           <p className="flex flex-wrap items-center gap-2 t-small text-slate">
-            <span className="rounded-sm bg-leak-soft px-2 t-chip text-leak-ink">Cuts in</span>
+            <span className="rounded-sm bg-ink px-2 t-chip text-paper">Cuts in</span>
             {cisoSeat?.firstName} · {cisoSeat?.short} · holds the veto
           </p>
-          <blockquote className="border-l-2 border-leak pl-4 t-stage text-ink">“{line}”</blockquote>
+          <blockquote className="border-l-2 border-ink pl-4 t-stage text-ink">“{line}”</blockquote>
         </div>
 
         <p className="flex items-center justify-between gap-2 t-small font-medium text-ink">
@@ -188,7 +188,7 @@ export function HeroSandbox({ label, seats, speaker, setUp, line, moves, posture
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-hairline bg-coolPaper px-4 py-3 lg:px-6" aria-label="Deal ledger">
+      <div className="flex flex-wrap items-center gap-2 border-t border-tableHairline bg-warmPaper px-4 py-3 lg:px-6" aria-label="Deal ledger">
         <span className="t-label text-slate">{verified ? forecast.after : forecast.before}</span>
         {ledger.map((row) => {
           const done = row.done || verified;

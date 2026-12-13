@@ -368,3 +368,33 @@ describe('Round 7 wave 3: pull and share', () => {
     expect(forensics).toContain('scores[axis] > 0');
   });
 });
+
+/** Round 7 wave 4 (T9, T10): one studio. */
+describe('Round 7 wave 4: one studio', () => {
+  const css = read('src/app/globals.css');
+
+  it('the front door and setup sit under the room\'s lamp', () => {
+    expect(css).toContain('.lit-set {');
+    expect(read('src/components/home/hero-sandbox.tsx')).toContain('lit-set');
+    expect(read('src/app/start/page.tsx')).toContain('lit-set');
+    // Light is never an accent: the hero's cut-in line is drawn in ink, not in the miss colour.
+    expect(read('src/components/home/hero-sandbox.tsx')).not.toContain('border-l-2 border-leak');
+    expect(read('src/app/skills/page.tsx')).not.toContain('vault-parchment-wash');
+  });
+
+  it('the hero CTA sits in the words block, so the buyer\'s reply never moves it', () => {
+    const home = read('src/app/page.tsx');
+    expect(home).not.toContain('lg:row-span-2');
+    expect(home).toContain('{heroCta}');
+  });
+
+  it('the room fills the frame and the phone brief shows faces', () => {
+    expect(css).toMatch(/\.wide-table-stage \{\s*flex: 1 1 auto;/);
+    expect(read('src/components/reveal/table-strip.tsx')).toContain('data-brief-faces');
+  });
+
+  it('setup: focus is a ring, never the pick\'s ink border, and the bar moves on the tap', () => {
+    expect(css).not.toMatch(/\.choice \{[^}]*focus-visible:border-ink/);
+    expect(read('src/app/start/page.tsx')).toContain('completed={index + (picked ? 1 : 0)}');
+  });
+});

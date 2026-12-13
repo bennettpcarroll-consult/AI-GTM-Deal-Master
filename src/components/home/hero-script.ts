@@ -40,7 +40,7 @@ export const HERO_MOVES: HeroMoveScript[] = [
     optimal: false,
     cooled: [CISO, SYSTEMS],
     reply: () => 'Every vendor says automatically. Which of the four would it have stopped?',
-    hears: (n) => `${n(CISO)} goes Guarded. A promise, not a control.`
+    hears: (n) => `${n(CISO)} stays Guarded. A promise, not a control.`
   },
   {
     text: 'Let’s fast-track the sales agent and govern the rest later.',
