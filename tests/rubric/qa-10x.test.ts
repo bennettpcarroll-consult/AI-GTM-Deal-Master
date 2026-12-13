@@ -144,6 +144,12 @@ describe('three-model flywheel', () => {
     for (const part of ['One thread', 'Reviewer A: Grok (the journey', 'Reviewer B: Antigravity (the information architecture', 'Kill a darling', 'Steelman', 'blind spot', 'Subtract first', '`R9-A-001`', '"kind": "bet"', 'Add an industry']) expect(task, part).toContain(part);
   });
 
+  it('Round 10 asks for one system and mission control, lanes split, cross-examination, every dimension, persona and the bet lane', () => {
+    const task = fs.readFileSync(path.join(ROOT, 'docs', 'flywheel', 'round-10.md'), 'utf8');
+    for (const id of [...Object.keys(DIMENSIONS), ...Object.keys(PERSONAS)]) expect(task, id).toContain(`| ${id} |`);
+    for (const part of ['One system', 'Mission control', 'Reviewer A: Grok (the eye', 'Reviewer B: Antigravity (the system', 'Cross-examination', 'Kill a darling', 'Steelman', 'blind spot', 'Subtract first', '`R10-A-001`', '"kind": "bet"']) expect(task, part).toContain(part);
+  });
+
   it('Round 8 is synthesized: three reads, the synthesis and a ledger with a verdict on every row', () => {
     for (const file of ['round-8-grok.md', 'round-8-antigravity.md', 'round-8-claude.md', 'round-8-synthesis.md']) expect(fs.existsSync(path.join(ROOT, 'docs', 'flywheel', file)), file).toBe(true);
     const ledger = fs.readFileSync(path.join(ROOT, 'docs', 'qa', '2026-12-13-round-8-10x.md'), 'utf8');

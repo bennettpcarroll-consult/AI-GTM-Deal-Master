@@ -78,8 +78,8 @@ async function main() {
     const enter = page.getByRole('button', { name: 'Walk in' });
     if (await enter.count()) {
       // The huddle's pick arrives empty (Round 9): choose, then walk in.
-      const pick = page.locator('[data-huddle] [role="radio"]').first();
-      if (await pick.count()) await pick.click();
+      const huddlePick = page.locator('[data-huddle] [role="radio"]').first();
+      if (await huddlePick.count()) await huddlePick.click();
       await enter.click();
       await page.waitForTimeout(3500);
       await shoot(page, w, 'room-1-drill-1-live', log);
