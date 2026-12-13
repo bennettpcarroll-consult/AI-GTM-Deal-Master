@@ -107,13 +107,20 @@
     "copied": "Copied",
     "book": "Call notes"
   },
+  "memory": {
+    "cold": "{name} left the last meeting guarded.",
+    "won": "Last time, {name} said:",
+    "seat": "Guarded since last time",
+    "breakout": "{name} left meeting {n} guarded. Give the pod one asset to win {name} back."
+  },
   "meeting_end": {
     "closed": "Meeting closed",
     "walked_out": "Walked out"
   },
   "debrief_headline": {
     "passed": "Next meeting earned.",
-    "failed": "No next step yet."
+    "failed": "No next step yet.",
+    "missing": "Still to win: {signal}."
   },
   "forecast": {
     "stages": [

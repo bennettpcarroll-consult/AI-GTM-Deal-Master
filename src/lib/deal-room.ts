@@ -804,8 +804,13 @@ export function carryFrom(
   drillIndex: number
 ): Carry | undefined {
   const previous = drillIds[drillIndex - 1];
-  if (!previous) return undefined;
-  const last = [...sessions].reverse().find((session) => session.tier === tier && session.mode === 'drill' && session.drillId === previous);
+  // The deal remembers across pillars too (Round 7, T1: A-001, B-002, C-009): a pillar's first meeting carries the last
+  // meeting of the pillar before it, so the account never resets between rungs.
+  const last = previous
+    ? [...sessions].reverse().find((session) => session.tier === tier && session.mode === 'drill' && session.drillId === previous)
+    : tier > 1
+      ? [...sessions].reverse().find((session) => session.tier === tier - 1 && session.mode === 'drill')
+      : undefined;
   if (!last) return undefined;
   const proof = last.transcript.filter((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim');
   const turn = proof.find((candidate) => NUMBERISH.test(candidate.content)) ?? proof[0];
