@@ -1,4 +1,44 @@
 {
   "note": "One entry per 10x run, written by pnpm qa:intake --score. adoptRate = adopted, adapted or queued rows over all rows (void included). Targets: adoptRate 60 or more, voidRate 10 or less. A reviewer under target gets a narrower brief next run.",
-  "runs": []
+  "runs": [
+    {
+      "round": 7,
+      "date": "2026-12-13",
+      "reviewers": {
+        "A": {
+          "rows": 29,
+          "void": 0,
+          "adopted": 20,
+          "queued": 6,
+          "rejected": 2,
+          "guardrailRejects": 1,
+          "asked": 1,
+          "adoptRate": 90,
+          "voidRate": 0
+        },
+        "B": {
+          "rows": 23,
+          "void": 0,
+          "adopted": 23,
+          "queued": 0,
+          "rejected": 0,
+          "guardrailRejects": 0,
+          "asked": 0,
+          "adoptRate": 100,
+          "voidRate": 0
+        },
+        "C": {
+          "rows": 12,
+          "void": 0,
+          "adopted": 10,
+          "queued": 2,
+          "rejected": 0,
+          "guardrailRejects": 0,
+          "asked": 0,
+          "adoptRate": 100,
+          "voidRate": 0
+        }
+      }
+    }
+  ]
 }

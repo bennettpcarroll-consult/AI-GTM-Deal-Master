@@ -167,4 +167,25 @@ describe('three-model flywheel', () => {
     expect(Object.keys(score.reviewers).sort()).toEqual(['A', 'B', 'C']);
     expect(score.reviewers.C).toMatchObject({ rows: 1, adopted: 1 });
   });
+
+  it('reads the evidence forms Round 7 returned: quote text, a url type and a flat metric', () => {
+    const grokStyle = {
+      ...bet,
+      id: 'R7-A-001',
+      evidence: [
+        { type: 'quote', text: 'TRUST Lost Meeting ended' },
+        { type: 'url', ref: 'https://dealmaster.tech/brief/' },
+        { type: 'metric', name: 'LCP', value: 7949, unit: 'ms', tool: 'Lighthouse' }
+      ]
+    };
+    const { rows, invalid } = run([grokStyle], 'A');
+    expect(invalid).toEqual([]);
+    expect(rows[0].void).toBeUndefined();
+  });
+
+  it('the round 7 reads and synthesis are kept, and every ledger row has a verdict', () => {
+    for (const file of ['round-7-grok.md', 'round-7-antigravity.md', 'round-7-claude.md', 'round-7-synthesis.md']) expect(fs.existsSync(path.join(ROOT, 'docs', 'flywheel', file)), file).toBe(true);
+    const ledger = fs.readFileSync(path.join(ROOT, 'docs', 'qa', '2026-12-13-round-7-10x.md'), 'utf8');
+    expect(() => scoreLedger(ledger, 7, '2026-12-13')).not.toThrow();
+  });
 });
