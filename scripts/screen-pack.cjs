@@ -96,7 +96,7 @@ async function main() {
           await debrief.first().click();
           break;
         }
-        const next = page.getByRole('button', { name: 'Continue', exact: true });
+        const next = page.getByRole('button', { name: /^Continue/ });
         const choice = page.locator('button.choice:not([disabled])').first();
         if (await next.count()) await next.first().click();
         else if (await choice.count()) await choice.click();

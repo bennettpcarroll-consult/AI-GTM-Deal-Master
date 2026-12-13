@@ -391,7 +391,7 @@ Claude reproduces every row on the built app before acting, so the rows that lan
 
 Use these names in `proposed` so a change lands in the system, not on one screen. They are design terms, not files.
 
-- **Type roles** (one fluid ramp, capped at 1440): display, title, heading, item, body, small, label, stage (the buyer's spotlight line), quote, lede, stat.
+- **Type roles** (one fluid ramp, capped at 1440, Geist): display, title, heading, body, small, plus stat (the debrief number) and stage (the line a person says, the only serif).
 - **Spacing**: a 4px grid (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96) plus tap (44px), node (72px), section (vertical rhythm).
 - **Frames**: page 1440, reading measure 560, stage 736, options 896, sheet rail 352, nav 240.
 - **Colour jobs**: paper and deep surfaces; ink, charcoal, slate text; the action gradient (one per view); profit green (done, verified); leak red (misses); four pillar colours for identity only.
