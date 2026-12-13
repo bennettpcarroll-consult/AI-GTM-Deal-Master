@@ -10,7 +10,8 @@ import { dealBrief } from '@/lib/brief';
 import { forecastFor } from '@/lib/forecast';
 import type { Curriculum } from '@/lib/curriculum/load';
 import type { SignalId, Tier } from '@/lib/curriculum/schema';
-import { setUpRoom } from '@/lib/deal-room';
+import { setUpRoom, whoIsNext } from '@/lib/deal-room';
+import { castLookup } from '@/lib/role-archetypes';
 import type { PathNode } from '@/lib/path';
 import { drillKey, type SessionRecord, type Trajectory } from '@/lib/store';
 
@@ -39,8 +40,31 @@ function lastAnswer(curriculum: Curriculum, trajectory: Trajectory, session: Ses
   return anchorAnswer(curriculum.room.huddle, targets, (signal) => session.bindings[signal]?.bars === 4);
 }
 
+/** A meeting that ended in the last two hours reads "Just now"; an older one is the last meeting. */
+const JUST_NOW_MS = 2 * 60 * 60 * 1000;
+
 /**
- * Mission control (Round 10, T3; Round 9, T1). The deal's status at a glance on one 12-column grid: on the left the
+ * Where the last meeting left the deal (Round 11, T7: "you just finished that meeting, here's the next"): the buyer line
+ * it won, who said it, and who it left cooled.
+ */
+function justNow(session: SessionRecord | undefined, nameFor: (speakerRole: string) => string) {
+  if (!session || session.mode !== 'drill') return null;
+  const won = Object.values(session.bindings)
+    .filter((binding) => binding.bars === 4 && binding.transcript_turn_id)
+    .map((binding) => session.transcript.find((turn) => turn.id === binding.transcript_turn_id && turn.speaker === 'buyer'))
+    .filter((turn): turn is NonNullable<typeof turn> => Boolean(turn))
+    .sort((a, b) => session.transcript.indexOf(a) - session.transcript.indexOf(b))
+    .at(-1);
+  return {
+    fresh: Date.now() - new Date(session.createdAt).getTime() < JUST_NOW_MS,
+    quote: won?.content ?? null,
+    by: won ? nameFor(won.speakerRole) : null,
+    cooled: (session.cold ?? []).map(nameFor)
+  };
+}
+
+/**
+ * Mission control (Round 10, T3; Round 9, T1; Round 11, T7). The deal's status at a glance on one 12-column grid: on the left the
  * account, the pulse (stage, signals proven, the meeting of the pillar), the next meeting named by its anchor, what the
  * last meeting left and one action; on the right what is at stake, who can stop it and why, and the rival in play with
  * our pivot. Intel nests below it (DealIntel), so the player never assembles the deal from tabs.
@@ -64,7 +88,6 @@ export function DealCard({
   const veto = brief.people.find((person) => person.veto);
   const rival = brief.company?.rival;
   const pivot = rival ? brief.company?.rivals.find((card) => card.rival.id === rival.id)?.counter : undefined;
-  const position = brief.company?.narrative ?? brief.account.situation;
   const rubric = curriculum.rubrics[tier];
   // The forecast reads once per screen: here on the deal page, in the header everywhere else.
   const forecast = forecastFor(curriculum, trajectory);
@@ -76,7 +99,32 @@ export function DealCard({
   const tried = drillId ? trajectory.sessions.filter((session) => session.tier === tier && session.drillId === drillId) : [];
   const retry = tried.length > 0 && !(drillId && trajectory.drills[drillKey(tier, drillId)]?.passed);
   const anchor = drill ? anchorFor(curriculum.room.huddle, meetingTargets(curriculum, trajectory, tier, drillIndex)) : node.title;
-  const last = lastAnswer(curriculum, trajectory, retry ? tried.at(-1) : trajectory.sessions.filter((session) => session.mode === 'drill').at(-1));
+  const lastSession = retry ? tried.at(-1) : trajectory.sessions.filter((session) => session.mode === 'drill').at(-1);
+  const last = lastAnswer(curriculum, trajectory, lastSession);
+  // A buyer is named the way the room names them: "Name, Role" by name, a seated role by its face's first name.
+  const nameFor = (speakerRole: string) => {
+    const comma = speakerRole.indexOf(', ');
+    if (comma > 0) return speakerRole.slice(0, comma);
+    return faces[speakerRole]?.firstName ?? speakerRole;
+  };
+  const now = justNow(lastSession, nameFor);
+  // Who joins this meeting: someone the last one did not seat (Round 11, A-013, A-015).
+  const joiner =
+    drill && drillIndex > 0
+      ? whoIsNext(curriculum, {
+          clusterId: trajectory.clusterId,
+          verticalId: trajectory.verticalId,
+          ...(trajectory.seatId ? { seatId: trajectory.seatId } : {}),
+          tier,
+          mode: 'drill',
+          drillIndex: drillIndex - 1
+        })
+      : null;
+  const meta = [
+    drill ? fill(words.meeting, { n, role: rubric.role_title }) : `Pillar ${rubric.pillar} · ${rubric.role_title}`,
+    // Named from the next meeting's own table, as the debrief and the huddle name them.
+    joiner?.joins ? fill(words.joins, { name: castLookup(joiner.seats, `${trajectory.clusterId}__${trajectory.verticalId}`)(joiner.role)?.firstName ?? nameFor(joiner.role) }) : null
+  ].filter((part): part is string => Boolean(part));
   const action = drill ? fill(retry ? words.retry : words.prep, { n }) : node.title;
   const pulse = [
     { label: words.stage, value: forecast.label },
@@ -86,38 +134,38 @@ export function DealCard({
 
   return (
     <section data-deal-card="" aria-label="Your deal" className="lit-set grid grid-cols-1 gap-6 rounded-card border border-tableHairline p-5 shadow-sm lg:grid-cols-12 lg:gap-8 lg:p-8">
+      {/* One descending order (Round 11, C-009): where you are, the one title, what just happened, the one action, then the
+          pulse. Our position waits in Market intel. */}
       <div className="flex min-w-0 flex-col gap-5 lg:col-span-8">
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-2">
           <p className="t-small font-medium text-slate">
             {brief.account.name}
             {brief.account.value && <span className="tabular-nums"> · {brief.account.value.amount}</span>}
+            {meta.map((part) => (
+              <span key={part}> · {part}</span>
+            ))}
           </p>
-          {/* Our position: on a phone it waits in Market intel, so the action sits above the tab bar (Round 10, A-017). */}
-          <p data-position-line="" className="hidden t-body text-charcoal sm:block">
-            {position}
-          </p>
-        </div>
-
-        <dl data-deal-pulse="" className="grid grid-cols-3 gap-4 border-y border-tableHairline py-4">
-          {pulse.map((item) => (
-            <div key={item.label} className="flex min-w-0 flex-col gap-1">
-              <dt className="t-small text-slate">{item.label}</dt>
-              <dd className="t-heading tabular-nums text-ink">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="flex flex-col gap-2">
-          <p className="t-small font-medium text-slate">{drill ? fill(words.meeting, { n, role: rubric.role_title }) : `Pillar ${rubric.pillar} · ${rubric.role_title}`}</p>
           <h1 data-anchor-line="" className="t-title text-ink">
             {anchor}
           </h1>
-          {last && (
-            <p data-deal-memory="" className="t-small text-charcoal">
-              {fill(words.last, { answer: last })}
-            </p>
-          )}
         </div>
+
+        {(now || last) && (
+          <div data-just-now="" className={`flex flex-col gap-1.5 border-l-2 border-tableHairline pl-4 ${now?.fresh ? 'animate-rise' : ''}`}>
+            <p className="t-small font-medium text-slate">{now?.fresh ? words.just_now : words.last_label}</p>
+            {now?.quote && (
+              <p className="t-body text-ink">
+                “{now.quote}” <span className="t-small font-medium text-slate">{now.by}</span>
+              </p>
+            )}
+            {last && (
+              <p data-deal-memory="" className="t-small text-charcoal">
+                {last}
+                {now && now.cooled.length > 0 ? ` ${fill(words.cooled, { name: now.cooled.join(' and ') })}` : ''}
+              </p>
+            )}
+          </div>
+        )}
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link href={node.href} data-deal-action="" className="btn-primary sm:w-auto sm:px-10">
@@ -125,6 +173,15 @@ export function DealCard({
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
+
+        <dl data-deal-pulse="" className="grid grid-cols-3 gap-4 border-t border-tableHairline pt-4">
+          {pulse.map((item) => (
+            <div key={item.label} className="flex min-w-0 flex-col gap-1">
+              <dt className="t-small text-slate">{item.label}</dt>
+              <dd className="t-body font-medium tabular-nums text-ink">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
         {extra}
       </div>
 

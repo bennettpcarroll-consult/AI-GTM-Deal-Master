@@ -271,3 +271,31 @@ export function RevealAnnouncer({ text }: { text: string }) {
     </div>
   );
 }
+
+/**
+ * The key win on the debrief (Benney, Round 11: "the high level so what, this is the key win that you had"): the buyer
+ * line that verified a signal you came for, in the room's voice, and who said it.
+ */
+export function WonLine({
+  turn,
+  name,
+  role,
+  cast
+}: {
+  turn: Turn;
+  name: string;
+  role: string;
+  cast: (ArchetypeAssignment & { firstName: string }) | null;
+}) {
+  return (
+    <figure data-won-line="" className="flex items-start gap-4">
+      <RolePortrait assignment={cast ?? assignmentForRole(turn.speakerRole)} size="lg" />
+      <div className="min-w-0">
+        <blockquote className="t-stage max-w-stage font-serif font-normal italic text-ink">“{turn.content}”</blockquote>
+        <figcaption className="mt-2 t-small font-medium text-slate">
+          <span className="text-ink">{name}</span>, {role}
+        </figcaption>
+      </div>
+    </figure>
+  );
+}

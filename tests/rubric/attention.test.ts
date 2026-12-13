@@ -542,7 +542,9 @@ describe('Round 9 wave 1: subtract the hub duplicates, tell the truth in the hud
 describe('Round 9 wave 2: one deal page', () => {
   it('T1/T3: the deal card reads position, the next meeting by its anchor, the last meeting answered, the veto and why, the rival and its pivot, one action', () => {
     const card = read('src/components/deal-card.tsx');
-    for (const mark of ['data-position-line', 'data-anchor-line', 'data-deal-memory', 'data-veto-reason', 'data-rival-pivot', 'data-deal-action']) expect(card, mark).toContain(mark);
+    // Our position moved to Market intel on Benney's Round 11 brief ("generic high-level overview"): the card says what just happened.
+    for (const mark of ['data-just-now', 'data-anchor-line', 'data-deal-memory', 'data-veto-reason', 'data-rival-pivot', 'data-deal-action']) expect(card, mark).toContain(mark);
+    expect(read('src/components/deal-intel.tsx')).toContain('data-intel-position');
     expect(card).toContain('anchorFor(');
     expect(card).toContain('anchorAnswer(');
     expect(card.match(/className="btn-primary/g)?.length).toBe(1);
@@ -584,6 +586,6 @@ describe('Round 9 wave 3: the huddle speaks the brief', () => {
     expect(huddle).toContain('lines={[ask]}');
     expect(huddle).not.toContain('seLead');
     // The deal card still carries all three (Round 9 wave 2 marks).
-    for (const mark of ['data-position-line', 'data-veto-reason', 'data-rival-pivot']) expect(read('src/components/deal-card.tsx'), mark).toContain(mark);
+    for (const mark of ['data-veto-reason', 'data-rival-pivot']) expect(read('src/components/deal-card.tsx'), mark).toContain(mark);
   });
 });

@@ -838,22 +838,57 @@ function speakers(rc: RoomContext, state: RoomState): string[] {
   return [...new Set(rs.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))];
 }
 
+/** Everyone who speaks in this room when it is played well. The table seats them from the start, so a face never changes mid-meeting. */
+export function meetingSpeakers(rc: RoomContext, state: RoomState): string[] {
+  return speakers(rc, state);
+}
+
+/** True when a buyer's line comes from this seat: by key, by bare role, or as "Name, Role". */
+export function seatSpeaks(seat: { key: string; role: string }, speaker?: string): boolean {
+  if (!speaker) return false;
+  if (seat.key === speaker) return true;
+  return Boolean(seat.role) && (speaker === seat.role || speaker.endsWith(`, ${seat.role}`));
+}
+
+export interface CommitteeSeat {
+  key: string;
+  name: string;
+  role: string;
+  /** Someone outside the committee who speaks here: drawn after it, so no committee face moves (assignRoomArchetypes). */
+  beside?: boolean;
+}
+
+/** The seats at the table: the authored cast (or the path's personas), then anyone else who speaks. */
+export function committeeSeats(scene: ArcScene | null, personas: { role: string }[], spoken: string[]): CommitteeSeat[] {
+  const cast = scene ? Object.values(scene.cast).map((member) => ({ key: `${member.name}, ${member.role}`, name: member.name, role: member.role })) : [];
+  const base = cast.length > 0 ? cast : personas.map((persona) => ({ key: persona.role, name: persona.role, role: '' }));
+  const extra = [...new Set(spoken)].filter((role) => role && !base.some((seat) => seatSpeaks(seat, role))).map((role) => {
+    const comma = role.indexOf(', ');
+    return comma > 0 ? { key: role, name: role.slice(0, comma), role: role.slice(comma + 2), beside: true } : { key: role, name: role, role: '', beside: true };
+  });
+  return [...base, ...extra];
+}
+
 /**
- * The one line a drill's debrief ends on: who is waiting in the next meeting. A new face "joins"; otherwise the person
- * who opens it "is waiting". Nothing after the third drill, where the pillar recap comes next.
+ * The one line a drill's debrief ends on: who is waiting in the next meeting. Someone who was not at this table "joins"
+ * (Round 11, A-015: a seat who sat silent here is already in the room, so they are "waiting"); otherwise the person who
+ * opens it "is waiting". `seats` is the next meeting's table, so the joiner keeps one face and name from the debrief to
+ * the huddle and the room (A-013). Nothing after the third drill, where the pillar recap comes next.
  */
-export function whoIsNext(curriculum: Curriculum, input: RoomInput): { role: string; joins: boolean; signals: SignalId[] } | null {
+export function whoIsNext(curriculum: Curriculum, input: RoomInput): { role: string; joins: boolean; signals: SignalId[]; seats: CommitteeSeat[] } | null {
   if (input.mode !== 'drill' || input.drillIndex >= 2) return null;
   const current = setUpRoom(curriculum, { ...input, attempt: 0, carry: undefined });
   const next = setUpRoom(curriculum, { ...input, drillIndex: input.drillIndex + 1, attempt: 0, carry: undefined });
   const here = speakers(current.rc, current.state);
   const there = speakers(next.rc, next.state);
-  const fresh = there.find((role) => !here.includes(role));
+  const seated = committeeSeats(current.rc.arc, current.payload.personas, here);
+  const fresh = there.find((role) => !seated.some((seat) => seatSpeaks(seat, role)));
   // Why it matters: the signals that meeting is about (QA round 5, LU-04: the line named who, never why).
   const signals = next.state.sim.targetSignals;
-  if (fresh) return { role: fresh, joins: true, signals };
+  const seats = committeeSeats(next.rc.arc, next.payload.personas, there);
+  if (fresh) return { role: fresh, joins: true, signals, seats };
   const opener = there[0];
-  return opener ? { role: opener, joins: false, signals } : null;
+  return opener ? { role: opener, joins: false, signals, seats } : null;
 }
 
 const OBJECTION_STOP = new Set(['about', 'already', 'another', 'there', 'these', 'their', 'which', 'would', 'where', 'while', 'every', 'could', 'should']);

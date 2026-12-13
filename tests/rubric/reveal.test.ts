@@ -272,4 +272,40 @@ describe('reveal: the room plays it as a conversation (Round 11)', () => {
     expect(room).toMatch(/good && !pushback \? null :/);
     expect(room).not.toContain('data-delta');
   });
+
+  it('tells the truth at the seams: still open, who joins, a walk-out, a clean title card (Round 11, W2)', () => {
+    // "Still open" names only the last meeting's own targets.
+    expect(room).toMatch(/binding\.bars < 4 && \(lastMeeting\?\.targets\.includes\(id as SignalId\)/);
+    // The huddle names who joins today, from room.json.
+    expect(room).toContain('fill(huddleCopy.joins');
+    // The debrief draws the joiner from the next meeting's table.
+    expect(room).toContain('castLookup(next.seats, accountSeed)');
+    // A walk-out's header never says the meeting finished.
+    expect(room).toContain('Walked out at move {room.picks.length}');
+    // The title card is opaque from its first frame; its words leave before it lifts.
+    const card = room.slice(room.indexOf('function MeetingTitleCard'));
+    expect(card.slice(0, card.indexOf('<div className'))).not.toContain('animate-rise');
+    expect(room).toContain("setTitleCard('quiet')");
+  });
+
+  it('leads the debrief with the line you won, folds the rest, and picks the Deal page up where the meeting ended (Round 11, W3)', () => {
+    // The key win first, in the buyer's words; the score is a small line, not a 64px stat.
+    expect(room).toContain('<WonLine');
+    expect(room).toContain('data-debrief-score');
+    expect(room).not.toMatch(/t-stat animate-pop/);
+    // One row of faces; only the seat that moved is drawn large.
+    expect(room).toContain("size={moved ? 'xl' : 'md'}");
+    // The follow-up folds behind its title; skills are one line.
+    expect(room).toContain('data-follow-up-toggle');
+    expect(room).toContain('data-skills-built');
+    expect(room).not.toContain('<MasteryBadge');
+    const card = readFileSync(join(__dirname, '../../src/components/deal-card.tsx'), 'utf8');
+    // The Deal card: meta, one title, Just now, the action, then the pulse at body weight.
+    const at = (mark: string) => card.indexOf(mark);
+    expect(at('data-anchor-line')).toBeLessThan(at('data-just-now'));
+    expect(at('data-just-now')).toBeLessThan(at('data-deal-action'));
+    expect(at('data-deal-action')).toBeLessThan(at('data-deal-pulse'));
+    expect(card).not.toContain('data-position-line');
+    expect(card).not.toMatch(/<dd className="t-heading/);
+  });
 });

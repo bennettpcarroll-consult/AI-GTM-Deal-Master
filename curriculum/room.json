@@ -161,6 +161,7 @@
     "anchor_two": "Leave with {a} and {b}.",
     "anchor_boss": "Win every signal. No red flags.",
     "open": "Still open from last time: {signals}.",
+    "joins": "{name} joins us today.",
     "ask_play": "How do we open?",
     "ask_asset": "I can bring one thing into the room. Which?",
     "bring": "I'll bring the {asset}.",
@@ -184,7 +185,6 @@
     "meeting": "Meeting {n} · {role}",
     "prep": "Prep meeting {n}",
     "retry": "Retry meeting {n}",
-    "last": "Last meeting: {answer}",
     "veto": "{name} can stop it.",
     "rival": "{rival} is in the deal.",
     "market": "The market",
@@ -192,7 +192,11 @@
     "signals": "Signals",
     "meeting_of": "{n} of {total}",
     "meeting_label": "Meeting",
-    "stakes": "What's at stake"
+    "stakes": "What's at stake",
+    "just_now": "Just now",
+    "last_label": "Last meeting",
+    "joins": "{name} joins",
+    "cooled": "{name} cooled."
   },
   "deal_intel": {
     "label": "Deal intel",

@@ -9,10 +9,10 @@ import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/l
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type ClusterId, type SignalId, type Skill, type Tier, type VerticalId } from '@/lib/curriculum/schema';
 import { challengeHref } from '@/lib/challenge';
-import { carryFrom, chooseMove, currentBeat, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
+import { carryFrom, chooseMove, committeeSeats, currentBeat, meetingSpeakers, seatSpeaks, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
 import { REVEAL_BEATS, addedTurns, coachingGoal, enterAdvances, splitSpeaker, verdictWord, type RevealBeat } from '@/lib/reveal';
 import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens';
-import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
+import { PriorWhisper, RevealAnnouncer, StageLine, WonLine } from './reveal/thinking-bubble';
 import { DealSheet } from './reveal/deal-sheet';
 import { BriefSheet, openBrief } from './brief/brief-sheet';
 import { RolePortrait } from './reveal/role-portrait';
@@ -57,7 +57,7 @@ import { gradeSession, type GradeResult } from '@/lib/grader';
 import { FieldSignalLine } from './field-signal';
 import { beatHref, drillGlyph, nextStep, pathFor } from '@/lib/path';
 import type { Turn } from '@/lib/simulator';
-import { pathDrillSkillIds, pathTierSkillIds, proofCount, skillMastery } from '@/lib/skills';
+import { pathDrillSkillIds, pathTierSkillIds, proofCount } from '@/lib/skills';
 import {
   adjustPodAlignment,
   drillKey,
@@ -70,7 +70,7 @@ import {
 } from '@/lib/store';
 import { loadAppState, loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
-import { FocusScreen, MasteryBadge, PeopleGrid, ProgressBar, SignalState } from './ui';
+import { FocusScreen, PeopleGrid, ProgressBar, SignalState } from './ui';
 
 interface RoomSessionProps {
   trajectory: Trajectory;
@@ -144,7 +144,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   const accountSeed = `${trajectory.clusterId}__${trajectory.verticalId}`;
   const slotKey = `${tier}:${drillIndex}`;
-  const briefSeats = useMemo(() => committeeSeats(scene, payload.personas, []), [scene, payload.personas]);
+  // Everyone who speaks in this meeting sits at the table from the start (Round 11, A-013): a joiner keeps one face and
+  // name from the last debrief to the huddle and the room, and no face changes when a new voice speaks.
+  const castSpeakers = useMemo(() => meetingSpeakers(setup.rc, setup.state), [setup]);
+  const briefSeats = useMemo(() => committeeSeats(scene, payload.personas, castSpeakers), [scene, payload.personas, castSpeakers]);
+  // The last meeting, as the huddle remembers it: the signals it set out to win, and who joins today.
+  const lastMeeting = useMemo(() => {
+    if (isBoss || mode !== 'drill' || drillIndex === 0) return null;
+    const input = { clusterId: cluster.id, verticalId: vertical.id, seatId, tier, mode, drillIndex: drillIndex - 1 };
+    return { targets: setUpRoom(curriculum, { ...input, attempt: 0 }).state.sim.targetSignals, next: whoIsNext(curriculum, input) };
+  }, [isBoss, mode, drillIndex, cluster.id, vertical.id, seatId, tier, curriculum]);
   const arcCast = useMemo(
     () => scene?.arc.pillars.flatMap((pillar) => pillar.cast),
     [scene?.arc.pillars]
@@ -290,15 +299,19 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const movesRef = useRef<HTMLDivElement>(null);
 
   // The meeting opens on a title card (art direction wave B): the account and the faces in the room, then the table.
-  const [titleCard, setTitleCard] = useState<'in' | 'out' | null>(null);
+  // Three phases so the card never double-exposes the room (Round 11, A-012): its words leave first on an opaque card,
+  // then the empty card lifts off the table.
+  const [titleCard, setTitleCard] = useState<'in' | 'quiet' | 'out' | null>(null);
   const titleShown = useRef(false);
   useEffect(() => {
     if (phase !== 'room' || titleShown.current || reduced) return;
     titleShown.current = true;
     setTitleCard('in');
+    const quiet = window.setTimeout(() => setTitleCard('quiet'), MOTION.beat.titleCard - MOTION.dur.scene - MOTION.dur.morph);
     const out = window.setTimeout(() => setTitleCard('out'), MOTION.beat.titleCard - MOTION.dur.scene);
     const done = window.setTimeout(() => setTitleCard(null), MOTION.beat.titleCard);
     return () => {
+      window.clearTimeout(quiet);
       window.clearTimeout(out);
       window.clearTimeout(done);
       setTitleCard(null);
@@ -690,9 +703,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       ? [...trajectory.sessions].reverse().find((session) => session.tier === tier && session.mode === 'drill' && session.drillId === prevDrillId)
       : undefined;
     // What the last meeting left open carries in as the RVP's risk line (Round 8, T2): nothing is said twice, nothing is dropped.
+    // Only that meeting's own targets (Round 11, B-018): a clean pass leaves nothing "still open".
     const openPrev = prevSession
       ? Object.entries(prevSession.bindings)
-          .filter(([, binding]) => binding.bars < 4)
+          .filter(([id, binding]) => binding.bars < 4 && (lastMeeting?.targets.includes(id as SignalId) ?? true))
           .map(([id]) => signalLabel(id as SignalId).toLowerCase())
       : [];
     // Said once (Round 10, A-023, B-007): the Deal page carries our position, the veto and why, and the rival's pivot,
@@ -706,7 +720,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             : carry?.quote
               ? `${fill(curriculum.room.memory.won, { name: memoryName(carry.quote.speakerRole) })} “${carry.quote.content}”`
               : null,
-          openPrev.length > 0 ? fill(huddleCopy.open, { signals: openPrev.slice(0, 2).join(' and ') }) : null
+          openPrev.length > 0 ? fill(huddleCopy.open, { signals: openPrev.slice(0, 2).join(' and ') }) : null,
+          lastMeeting?.next?.joins ? fill(huddleCopy.joins, { name: memoryName(lastMeeting.next.role) }) : null
         ].filter((line): line is string => Boolean(line));
     // The SE asks the one question: how we open in meeting 1, which asset to bring after it. A capstone has no question.
     const delegating = !isBoss && drillIndex > 0;
@@ -794,6 +809,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         onRetake={onRetake}
         scene={scene}
         personas={payload.personas}
+        castSpeakers={castSpeakers}
         accountSeed={`${trajectory.clusterId}__${trajectory.verticalId}`}
         onRetry={onRetry}
       />
@@ -826,7 +842,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     ? [...reaction.prevRoom.sim.turns, ...reaction.replyTurns]
     : allTurns;
   const spoken = spokenTurns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole);
-  const table = committeeSeats(scene, payload.personas, spoken);
+  const table = committeeSeats(scene, payload.personas, [...castSpeakers, ...spoken]);
   const cutInCast = activeCutIn
     ? castLookup(
         table.some((seat) => seat.role === activeCutIn.role)
@@ -982,6 +998,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       {titleCard && (
         <MeetingTitleCard
           leaving={titleCard === 'out'}
+          quiet={titleCard !== 'in'}
           kicker={kicker}
           title={title || null}
           account={scene?.arc.account.name ?? null}
@@ -1741,22 +1758,6 @@ function meetLine(roles: string[]): string {
   return `You will meet the ${roles[0]}, the ${roles[1]} and ${rest} other${rest === 1 ? '' : 's'} from the buying committee.`;
 }
 
-function seatSpeaks(seat: { key: string; role: string }, speaker?: string): boolean {
-  if (!speaker) return false;
-  if (seat.key === speaker) return true;
-  return Boolean(seat.role) && (speaker === seat.role || speaker.endsWith(`, ${seat.role}`));
-}
-
-function committeeSeats(scene: ArcScene | null, personas: { role: string }[], spoken: string[]) {
-  const cast = scene ? Object.values(scene.cast).map((member) => ({ key: `${member.name}, ${member.role}`, name: member.name, role: member.role })) : [];
-  const base = cast.length > 0 ? cast : personas.map((persona) => ({ key: persona.role, name: persona.role, role: '' }));
-  const extra = [...new Set(spoken)].filter((role) => role && !base.some((seat) => seatSpeaks(seat, role))).map((role) => {
-    const split = splitSpeaker(role);
-    return { key: role, name: split.name, role: split.role };
-  });
-  return [...base, ...extra];
-}
-
 function Debrief({
   grade,
   record,
@@ -1776,6 +1777,7 @@ function Debrief({
   onRetake,
   scene,
   personas,
+  castSpeakers,
   accountSeed,
   onRetry
 }: {
@@ -1797,13 +1799,15 @@ function Debrief({
   onRetake: () => void;
   scene: ArcScene | null;
   personas: { role: string }[];
+  /** Who speaks in this meeting played well: the same seats the room's table drew from its first frame. */
+  castSpeakers: string[];
   accountSeed: string;
   onRetry?: (beatIds: string[]) => void;
 }) {
   const curriculum = loadCurriculum();
   // The same seats and seed the room's table strip drew, so every buyer keeps their name and face here.
   const castOf = castLookup(
-    committeeSeats(scene, personas, room.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole)),
+    committeeSeats(scene, personas, [...castSpeakers, ...room.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole)]),
     accountSeed
   );
   const nameOf = (speaker: string) => castOf(speaker)?.firstName ?? splitSpeaker(speaker).name;
@@ -1838,14 +1842,32 @@ function Debrief({
     [grade.passed, isBoss, trajectory, curriculum, tier, drillIndex]
   );
   const proofTurn = (id: string | null | undefined) => (id ? record.transcript.find((turn) => turn.id === id && turn.speaker === 'buyer') : undefined);
+  const headline = grade.passed
+    ? isBoss
+      ? scene
+        ? 'Capstone cleared.'
+        : 'Boss defeated.'
+      : curriculum.room.debrief_headline.passed
+    : // What is still to win is said once, by the anchor line below, naming every missing signal (Round 8, T7).
+      curriculum.room.debrief_headline.failed;
+  // The key win (Round 11, T6): the last buyer line that verified a signal you came for, in their words.
+  const wonTurn = grade.targetSignals
+    .filter((signal) => grade.bindings[signal].bars === 4)
+    .map((signal) => proofTurn(grade.bindings[signal].transcript_turn_id))
+    .filter((turn): turn is Turn => Boolean(turn))
+    .sort((a, b) => record.transcript.indexOf(a) - record.transcript.indexOf(b))
+    .at(-1);
   const [openMove, setOpenMove] = useState<number | null>(null);
   // Visible improvement (R2, E5): a retry says how far it moved from the last attempt at this meeting.
   const lastAttempt = trajectory?.sessions
     .filter((session) => session.id !== record.id && session.tier === record.tier && session.mode === record.mode && session.drillId === record.drillId)
     .at(-1);
   const improvedFrom = lastAttempt && grade.score > lastAttempt.score ? lastAttempt.score : null;
+  // The next meeting's own table names and draws the person waiting there (Round 11, A-013), as its huddle will.
+  const nextCast = next ? castLookup(next.seats, accountSeed)(next.role) : undefined;
+  const nextName = next ? (nextCast?.firstName ?? nameOf(next.role)) : '';
   const nextSentence = next
-    ? `${nameOf(next.role)} ${next.joins ? 'joins the next meeting' : 'is waiting in the next meeting'}${next.signals.length > 0 ? ` · ${next.signals.map(signalShort).join(', ')}` : ''}`
+    ? `${nextName} ${next.joins ? 'joins the next meeting' : 'is waiting in the next meeting'}${next.signals.length > 0 ? ` · ${next.signals.map(signalShort).join(', ')}` : ''}`
     : null;
   // The Monday follow-up (R2, C14 / AG-UX-24): the buyer's own words from bound turns, the gaps, and who is next.
   const followUp = compileFollowUp({
@@ -1860,9 +1882,11 @@ function Debrief({
   const debriefSeats = committeeSeats(
     scene,
     personas,
-    record.transcript.filter((t) => t.speaker === 'buyer' && t.speakerRole).map((t) => t.speakerRole)
+    [...castSpeakers, ...record.transcript.filter((t) => t.speaker === 'buyer' && t.speakerRole).map((t) => t.speakerRole)]
   ).slice(0, 5);
 
+  // The seat that moved the meeting: whose line you won, or who walked out.
+  const movedSeat = debriefSeats.find((seat) => seatSpeaks(seat, wonTurn?.speakerRole ?? walkoutRole));
   const continueHref = firstPass ? beatHref(`/room/${tier}/drill-${drillIndex + 1}`) : (upNext?.href ?? '/path');
 
   return (
@@ -1878,12 +1902,19 @@ function Debrief({
             <p className="t-small font-medium hidden shrink-0 sm:block">{kicker}</p>
           </div>
           <div className="flow-bar-center">
-            <ProgressBar
-              value={roomProgress(room).max}
-              max={roomProgress(room).max}
-              label="Drill complete"
-              caption={`${roomProgress(room).max} of ${roomProgress(room).max}`}
-            />
+            {/* A walk-out is not a finished meeting (Round 11, A-019): the bar said "7 of 7" over "0 of 4 strong". */}
+            {room.walkedOut ? (
+              <p data-walked-out="" className="t-small font-medium text-ink">
+                Walked out at move {room.picks.length}
+              </p>
+            ) : (
+              <ProgressBar
+                value={roomProgress(room).max}
+                max={roomProgress(room).max}
+                label="Drill complete"
+                caption={`${roomProgress(room).max} of ${roomProgress(room).max}`}
+              />
+            )}
           </div>
           <div className="flow-bar-right">
             <span className="whitespace-nowrap text-small font-medium text-slate">Deal · {after.label}</span>
@@ -1895,31 +1926,32 @@ function Debrief({
         <div className="min-w-0 overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
           {/* Band A: Headline + Unified 3-Column Metric Strip */}
           <div className="p-6 lg:p-8">
-            <div className="flex flex-wrap items-baseline gap-4">
-              <h1 className="t-display">
-                {grade.passed
-                  ? isBoss
-                    ? scene
-                      ? 'Capstone cleared.'
-                      : 'Boss defeated.'
-                    : curriculum.room.debrief_headline.passed
-                  : // What is still to win is said once, by the anchor line below, naming every missing signal (Round 8, T7).
-                    curriculum.room.debrief_headline.failed}
-              </h1>
-              <p className="t-stat animate-pop" style={{ color: grade.passed ? BRAND.profitInk : color }}>
+            {/* So what first (Benney, Round 11: "the high level so what, this is the key win that you had"). The score is a
+                small line; the buyer line you won, and who said it, leads; then the anchor you walked in with, answered. */}
+            <p data-debrief-score="" className="t-small font-medium text-slate">
+              {!isBoss && <span className="text-ink">{headline}</span>}{' '}
+              <span className="tabular-nums" style={{ color: grade.passed ? BRAND.profitInk : color }}>
                 {grade.score}%
-              </p>
-            </div>
-            {improvedFrom !== null && (
-              <p data-improved="" className="mt-1 t-small font-medium tabular-nums">
-                ↑ Up from {improvedFrom}% last time
-              </p>
+              </span>
+              {improvedFrom !== null && (
+                <span data-improved="" className="tabular-nums">
+                  {' '}
+                  · ↑ Up from {improvedFrom}% last time
+                </span>
+              )}
+            </p>
+            {wonTurn && (
+              <div className="mt-4">
+                <WonLine turn={wonTurn} name={nameOf(wonTurn.speakerRole)} role={shortRole(splitSpeaker(wonTurn.speakerRole).role || wonTurn.speakerRole)} cast={castOf(wonTurn.speakerRole) ?? null} />
+              </div>
             )}
             {/* The first line answers the anchor you walked in with, naming every signal still missing (Round 8, T7). */}
-            {!isBoss && (
-              <p data-debrief-anchor="" className="mt-3 max-w-stage t-heading text-ink">
+            {isBoss ? (
+              <h1 className="mt-4 max-w-stage t-title text-ink">{headline}</h1>
+            ) : (
+              <h1 data-debrief-anchor="" className="mt-4 max-w-stage t-title text-ink">
                 {anchorAnswer(curriculum.room.huddle, grade.targetSignals, (signal) => grade.bindings[signal].bars === 4)}
-              </p>
+              </h1>
             )}
             {isBoss && grade.passed && tier < 4 && <p className="mt-2 text-body font-medium text-profit-ink">Pillar 0{tier + 1} unlocked</p>}
             {!grade.passed && !room.walkedOut && (isBoss || grade.verifiedCount === grade.targetSignals.length) && (
@@ -2005,7 +2037,7 @@ function Debrief({
 
             {walkoutRole && (
               <div className="mt-4 flex flex-col gap-1 rounded-panel bg-deep p-4" role="status">
-                <p className="t-body font-medium text-ink">The {walkoutRole} ended the meeting.</p>
+                <p className="t-body font-medium text-ink">{nameOf(walkoutRole)} ended the meeting.</p>
                 {lostOn && <p className="t-small text-charcoal">Lost on “{lostOn.text}”</p>}
               </div>
             )}
@@ -2030,7 +2062,9 @@ function Debrief({
           {debriefSeats.length > 0 && (
             <div className="border-t border-hairline px-6 py-4 lg:px-8">
               <p className="t-small font-medium mb-3">How you left the room</p>
-              <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {/* One row of faces (Round 11, C-008): five equal plates said one thing. Only the seat that moved, the one whose
+                  line you won or who walked out, is drawn large in its light; the rest are a face, a name and a posture. */}
+              <ul className="flex flex-wrap items-end gap-x-5 gap-y-3">
                 {debriefSeats.map((seat) => {
                   // The seat that ended it reads Walked out, never Guarded beside Gone (Round 7, A-010).
                   const walked = room.walkedOut && walkoutRole === seat.key;
@@ -2039,15 +2073,17 @@ function Debrief({
                   const postureTone = posture === 'guarded' ? 'text-leak-ink' : posture === 'leaning_in' ? 'text-profit-ink' : 'text-slate';
                   const portraitPosture = posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture;
                   const fullName = seat.role ? seat.name : nameOf(seat.key);
+                  const moved = Boolean(movedSeat && seat.key === movedSeat.key);
                   return (
                     <li
                       key={seat.key}
+                      data-moved={moved ? '' : undefined}
                       data-light={posture === 'leaning_in' ? 'warm' : posture === 'open' ? 'even' : 'cool'}
-                      className="debrief-plate flex flex-col items-center gap-2 rounded-panel border border-tableHairline bg-stagePaper px-3 py-3 text-center"
+                      className={`flex items-center gap-3 ${moved ? 'debrief-plate rounded-panel border border-tableHairline bg-stagePaper px-4 py-3' : ''}`}
                     >
-                      <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size="xl" posture={portraitPosture} />
-                      <div className="w-full min-w-0">
-                        <p data-allow-truncate="" className="truncate t-heading text-ink">{fullName}</p>
+                      <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size={moved ? 'xl' : 'md'} posture={portraitPosture} />
+                      <div className="min-w-0">
+                        <p data-allow-truncate="" className="truncate t-body font-medium text-ink">{fullName}</p>
                         <p data-allow-truncate="" className="truncate text-small font-medium text-slate">{shortRole(seat.role || seat.key)}</p>
                         <p className={`text-small font-medium ${postureTone}`}>{postureLabel}</p>
                       </div>
@@ -2095,9 +2131,9 @@ function Debrief({
               {grade.passed && !canRetry && next ? (
                 // The next meeting, by name (R2, AG-UX-23): whoIsNext was computed and never shown.
                 <span data-next-meeting="" className="inline-flex items-center gap-2 text-small font-medium text-charcoal">
-                  {castOf(next.role) && <RolePortrait assignment={castOf(next.role)!} size="xs" />}
+                  {nextCast && <RolePortrait assignment={nextCast} size="xs" />}
                   <span>
-                    <span className="font-medium text-ink">{nameOf(next.role)}</span>
+                    <span className="font-medium text-ink">{nextName}</span>
                     {splitSpeaker(next.role).role ? ` (${shortRole(splitSpeaker(next.role).role)})` : ''}
                     {next.joins ? ' joins the next meeting' : ' is waiting in the next meeting'}
                     {next.signals.length > 0 ? ` · ${next.signals.map(signalShort).join(', ')}` : ''}
@@ -2193,37 +2229,21 @@ function Debrief({
           {scene && <Recap room={room} record={record} />}
 
           {/* Signal skills already appear under buyer proof, so list only the other skills this drill built. */}
-          <SkillsBuilt skills={skills.filter((skill) => !skill.signal || !grade.targetSignals.includes(skill.signal))} trajectoryId={trajectoryId} />
+          <SkillsBuilt skills={skills.filter((skill) => !skill.signal || !grade.targetSignals.includes(skill.signal))} picks={room.picks} />
         </aside>
       </div>
     </FocusScreen>
   );
 }
 
-function SkillsBuilt({ skills, trajectoryId }: { skills: Skill[]; trajectoryId: string }) {
-  const curriculum = loadCurriculum();
-  const { state } = useAppState();
-  const trajectory = state?.trajectories.find((candidate) => candidate.id === trajectoryId);
-  const levels: Record<string, number> = state
-    ? Object.fromEntries(skills.map((skill) => [skill.id, skillMastery(curriculum, state, trajectory, skill.id)]))
-    : {};
-
-  if (skills.length === 0) return null;
+/** Skills this meeting built, in one line (Round 11, T6): only skills you played strong here, no badges to read. */
+function SkillsBuilt({ skills, picks }: { skills: Skill[]; picks: Pick[] }) {
+  const earned = skills.filter((skill) => picks.some((pick) => pick.skillId === skill.id && pick.kind === 'elite'));
+  if (earned.length === 0) return null;
   return (
-    <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Skills built">
-      <p className="t-small font-medium">Skills you built</p>
-      <ul className="flex flex-col divide-y divide-rule">
-        {skills.map((skill) => {
-          const level = (levels[skill.id] ?? 1) as 1 | 2 | 3 | 4;
-          return (
-            <li key={skill.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-              <span className="flex-1 t-body font-medium">{skill.label}</span>
-              <MasteryBadge level={level} />
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+    <p data-skills-built="" className="px-1 t-small text-charcoal">
+      <span className="font-medium text-ink">Skills you built:</span> {earned.map((skill) => skill.label).join(' · ')}
+    </p>
   );
 }
 
@@ -2246,14 +2266,15 @@ function sessionMisses(picks: Pick[], scope: string | null): SessionMiss[] {
 }
 
 /** The meeting's title card (art direction wave B): who you are meeting, in the lamp, before the table. Never blocks a tap. */
-function MeetingTitleCard({ leaving, kicker, title, account, anchor, faces, memory }: { leaving: boolean; kicker: string; title: string | null; account: string | null; anchor: string; faces: ArchetypeAssignment[]; memory: string[] }) {
+function MeetingTitleCard({ leaving, quiet, kicker, title, account, anchor, faces, memory }: { leaving: boolean; quiet: boolean; kicker: string; title: string | null; account: string | null; anchor: string; faces: ArchetypeAssignment[]; memory: string[] }) {
   return (
     <div
       data-title-card=""
       aria-hidden="true"
-      className={`meeting-title-card pointer-events-none fixed inset-0 z-40 grid place-items-center px-6 transition-opacity duration-scene ease-settle ${leaving ? 'opacity-0' : 'animate-rise opacity-100'}`}
+      className={`meeting-title-card pointer-events-none fixed inset-0 z-40 grid place-items-center px-6 transition-opacity duration-scene ease-settle ${leaving ? 'opacity-0' : 'opacity-100'}`}
     >
-      <div className="flex flex-col items-center gap-4 text-center">
+      {/* The card is opaque from the first frame; only its words rise in, and they leave before the card does. */}
+      <div className={`flex flex-col items-center gap-4 text-center transition-opacity duration-morph ease-settle ${quiet ? 'opacity-0' : 'animate-rise'}`}>
         <p className="t-small font-medium text-slate">{kicker}</p>
         {(title || account) && <p className="t-small text-slate">{[title, account].filter(Boolean).join(' · ')}</p>}
         {/* The light changes on the sentence you carry in (Round 8, T3): the anchor, not the scene title. */}
@@ -2464,6 +2485,8 @@ function CallMoment({ pick, index, nameOf }: { pick: Pick; index: number; nameOf
 function FollowUpCard({ followUp }: { followUp: FollowUp }) {
   const words = loadCurriculum().room.follow_up;
   const [copied, setCopied] = useState(false);
+  // Folded behind Copy for Monday (Round 11, T6): the note is there when you want it, not a wall of text beside the win.
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!copied) return;
     const timer = window.setTimeout(() => setCopied(false), MOTION.beat.titleCard);
@@ -2475,7 +2498,16 @@ function FollowUpCard({ followUp }: { followUp: FollowUp }) {
   return (
     <section data-follow-up="" aria-label={words.title} className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm">
       <div className="flex items-center justify-between gap-2">
-        <p className="t-small font-medium">{words.title}</p>
+        <button
+          type="button"
+          data-follow-up-toggle=""
+          aria-expanded={open}
+          onClick={() => setOpen((current) => !current)}
+          className="inline-flex min-h-tap items-center gap-1.5 whitespace-nowrap t-small font-medium text-ink"
+        >
+          {words.title}
+          <ChevronDown className={`h-4 w-4 text-slate transition ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
         <button type="button" onClick={copy} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-hairline bg-paper px-3 py-1 text-small font-medium text-ink transition hover:border-rule-strong" aria-live="polite">
           {copied ? (
             <>
@@ -2486,7 +2518,7 @@ function FollowUpCard({ followUp }: { followUp: FollowUp }) {
           )}
         </button>
       </div>
-      <div className="flex flex-col gap-1.5 t-small text-charcoal">
+      {open && <div className="flex flex-col gap-1.5 t-small text-charcoal">
         <p>{followUp.confirmed.length > 0 ? words.open : words.open_none}</p>
         {followUp.confirmed.map((item) => (
           <p key={item.signal} className="border-l-2 border-profit pl-3">
@@ -2504,7 +2536,7 @@ function FollowUpCard({ followUp }: { followUp: FollowUp }) {
             {words.next} {followUp.next}
           </p>
         )}
-      </div>
+      </div>}
     </section>
   );
 }
