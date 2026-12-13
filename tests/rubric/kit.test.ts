@@ -86,7 +86,9 @@ describe('Round 10 wave 2: mission control and nested intel', () => {
     const intel = read('src/components/deal-intel.tsx');
     expect(intel).toContain("INTEL_VIEWS = ['competitive', 'market', 'regulation']");
     expect(intel).toContain('role="tablist"');
-    expect(intel).toContain('segmented');
+    // Chips, not a dead tab bar (Benney, 2026-12-14): reference drawers that open in place.
+    expect(intel).toContain('intel-chip');
+    expect(intel).not.toContain('segmented');
     for (const field of ['regulatory_and_risk_profile', 'paper_process_blockers', 'core_competitive_threats', 'pricing_unit']) expect(intel, field).toContain(field);
     const path = read('src/app/path/page.tsx');
     expect(path.indexOf('<DealCard')).toBeLessThan(path.indexOf('<DealIntel'));
@@ -141,3 +143,35 @@ describe('Round 10 wave 3: the huddle on the grid', () => {
     expect(huddle).toContain('{ready && <span');
   });
 });
+
+describe('Deal page, one action and one type system (Benney, 2026-12-14)', () => {
+  const card = read('src/components/deal-card.tsx');
+  const path = read('src/app/path/page.tsx');
+  const intel = read('src/components/deal-intel.tsx');
+  it('gives the deal card one action: Today\'s reps waits outside it', () => {
+    expect(card.match(/className="btn-primary/g)?.length).toBe(1);
+    expect(card).not.toContain('extra');
+    expect(path).not.toMatch(/<DealCard[^>]*extra=/);
+    expect(path.indexOf('<DealIntel')).toBeLessThan(path.indexOf('{dueRow}'));
+  });
+  it('keeps Just now to one unit, the stats on fixed columns and the rail on one text column', () => {
+    expect(card).toMatch(/data-just-now[\s\S]{0,300}line-clamp-2/);
+    expect(card).toContain('gap-x-12');
+    expect(card).not.toContain('grid-cols-3');
+    expect(card).toContain('pl-12 t-small');
+    expect(card).toContain('grid w-9 shrink-0 place-items-center');
+  });
+  it('draws a pillar the same way collapsed and open: Pillar NN, the name, the count on the right', () => {
+    expect(path.match(/data-pillar-head=""/g)?.length).toBe(2);
+    expect(path.match(/data-pillar-count=""/g)?.length).toBe(2);
+    expect(path.match(/\{rubric\.role_title\}/g)?.length).toBeGreaterThanOrEqual(2);
+  });
+  it('uses only the hub roles (title, heading, body, small) and tabular counters on the Deal page', () => {
+    for (const [name, text] of [['deal-card', card], ['path', path], ['deal-intel', intel]] as const) {
+      expect(text, name).not.toMatch(/t-display|t-stat|t-stage|text-title|text-display|text-\[/);
+    }
+    expect(card).toContain('t-body font-medium tabular-nums');
+    expect(path).toMatch(/data-pillar-count="" className="[^"]*tabular-nums/);
+  });
+});
+

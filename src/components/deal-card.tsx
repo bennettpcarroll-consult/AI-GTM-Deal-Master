@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { VendorBadge } from '@/components/ui';
@@ -73,14 +72,12 @@ export function DealCard({
   curriculum,
   trajectory,
   tier,
-  node,
-  extra
+  node
 }: {
   curriculum: Curriculum;
   trajectory: Trajectory;
   tier: Tier;
   node: PathNode;
-  extra?: ReactNode;
 }) {
   const words = curriculum.room.deal_card;
   const brief = dealBrief(curriculum, trajectory);
@@ -151,12 +148,17 @@ export function DealCard({
         </div>
 
         {(now || last) && (
-          <div data-just-now="" className={`flex flex-col gap-1.5 border-l-2 border-tableHairline pl-4 ${now?.fresh ? 'animate-rise' : ''}`}>
-            <p className="t-small font-medium text-slate">{now?.fresh ? words.just_now : words.last_label}</p>
-            {now?.quote && (
-              <p className="t-body text-ink">
-                “{now.quote}” <span className="t-small font-medium text-slate">{now.by}</span>
+          // One tight unit (Benney, 2026-12-14): when, who and their line in at most two lines, then the answer in one.
+          <div data-just-now="" className={`flex flex-col gap-1 border-l-2 border-tableHairline pl-4 ${now?.fresh ? 'animate-rise' : ''}`}>
+            {now?.quote ? (
+              <p className="line-clamp-2 t-body text-ink">
+                <span className="t-small font-medium text-slate">
+                  {now.fresh ? words.just_now : words.last_label} · {now.by}
+                </span>{' '}
+                “{now.quote}”
               </p>
+            ) : (
+              <p className="t-small font-medium text-slate">{now?.fresh ? words.just_now : words.last_label}</p>
             )}
             {last && (
               <p data-deal-memory="" className="t-small text-charcoal">
@@ -174,15 +176,15 @@ export function DealCard({
           </Link>
         </div>
 
-        <dl data-deal-pulse="" className="grid grid-cols-3 gap-4 border-t border-tableHairline pt-4">
+        {/* Fixed columns (Benney, 2026-12-14): each stat keeps its width, so a missing one leaves no gap and nothing shifts. */}
+        <dl data-deal-pulse="" className="flex flex-wrap gap-x-12 gap-y-3 border-t border-tableHairline pt-4">
           {pulse.map((item) => (
-            <div key={item.label} className="flex min-w-0 flex-col gap-1">
-              <dt className="t-small text-slate">{item.label}</dt>
+            <div key={item.label} className="flex w-28 flex-col gap-1">
+              <dt className="t-small font-medium text-slate">{item.label}</dt>
               <dd className="t-body font-medium tabular-nums text-ink">{item.value}</dd>
             </div>
           ))}
         </dl>
-        {extra}
       </div>
 
       {(veto || rival) && (
@@ -194,8 +196,9 @@ export function DealCard({
                 <ul>
                   <PersonRow person={veto} face={faces[veto.name]} />
                 </ul>
+                {/* One alignment rule in the rail: every line sits on the text column beside its face or badge. */}
                 {brief.veto.reason && (
-                  <p data-veto-reason="" className="t-small text-charcoal">
+                  <p data-veto-reason="" className="pl-12 t-small text-charcoal">
                     {brief.veto.reason}
                   </p>
                 )}
@@ -203,7 +206,9 @@ export function DealCard({
             )}
             {rival && (
               <li data-rival-pivot="" className="flex items-start gap-3">
-                <VendorBadge id={rival.id} alt={rival.name} size="sm" />
+                <span className="grid w-9 shrink-0 place-items-center">
+                  <VendorBadge id={rival.id} alt={rival.name} size="sm" />
+                </span>
                 <span className="flex min-w-0 flex-col gap-1">
                   <span className="t-small font-medium text-ink">{fill(words.rival, { rival: rival.name })}</span>
                   {pivot && <span className="t-small text-charcoal">{pivot}</span>}

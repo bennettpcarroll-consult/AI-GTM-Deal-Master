@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown, Landmark, Swords, TrendingUp, type LucideIcon } from 'lucide-react';
 import { VendorBadge } from '@/components/ui';
 import { dealBrief } from '@/lib/brief';
 import type { Curriculum } from '@/lib/curriculum/load';
@@ -48,7 +48,7 @@ function Deeper({ href, label }: { href: string; label: string }) {
 
 /**
  * Deal intel (Round 10, T4: Benney, "toggle away to competitive dynamics, market dynamics, regulation, intelligently
- * nested"). One segmented control under mission control; each view opens in place and shows little first, with the
+ * nested"). Three chips under mission control (2026-12-14); each view opens in place and shows little first, with the
  * rest in a disclosure and the full Brief page one tap deeper. Every view reads data each path already carries:
  * the rival cards (dealBrief), the layer's pricing and threats, and the industry's regulatory and paper-process profile.
  */
@@ -70,15 +70,17 @@ export function DealIntel({ curriculum, trajectory }: { curriculum: Curriculum; 
   const active = cards[0];
   const others = cards.slice(1);
 
-  const tabs: { id: IntelView; label: string }[] = [
-    { id: 'competitive', label: words.competitive },
-    { id: 'market', label: words.market },
-    { id: 'regulation', label: words.regulation }
+  const tabs: { id: IntelView; label: string; icon: LucideIcon }[] = [
+    { id: 'competitive', label: words.competitive, icon: Swords },
+    { id: 'market', label: words.market, icon: TrendingUp },
+    { id: 'regulation', label: words.regulation, icon: Landmark }
   ];
 
   return (
     <section data-deal-intel="" aria-label={words.label} className="flex flex-col gap-4">
-      <div role="tablist" aria-label={words.label} className="segmented grid grid-cols-3">
+      {/* Reference drawers, not a tab bar (Benney, 2026-12-14: a full-width bar with nothing selected read as dead tabs):
+          compact chips with an icon, each opening its view in place and closing again. */}
+      <div role="tablist" aria-label={words.label} data-intel-chips="" className="flex flex-wrap items-center gap-2">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -88,9 +90,11 @@ export function DealIntel({ curriculum, trajectory }: { curriculum: Curriculum; 
             aria-selected={view === tab.id}
             aria-controls={`intel-${tab.id}`}
             onClick={() => setView((current) => (current === tab.id ? null : tab.id))}
-            className="segmented-item"
+            className="intel-chip"
           >
+            <tab.icon className="h-4 w-4 text-slate" strokeWidth={1.75} aria-hidden="true" />
             {tab.label}
+            <ChevronDown className="h-3.5 w-3.5 text-slate transition duration-quick ease-settle" aria-hidden="true" />
           </button>
         ))}
       </div>
