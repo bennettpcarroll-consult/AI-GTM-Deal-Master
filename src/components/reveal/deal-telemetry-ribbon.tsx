@@ -71,7 +71,7 @@ export function DealTelemetryRibbon({
             aria-label="Open deal ledger (L)"
             title="Deal ledger (L)"
             className={`inline-flex shrink-0 items-center gap-2 rounded-full border bg-paper px-3 py-1 transition hover:border-ink ${
-              trapShake ? 'animate-guarded-shake border-leak' : 'border-tableHairline'
+              trapShake ? 'animate-guarded-shake border-ink' : 'border-tableHairline'
             }`}
           >
             <span className="t-label text-slate">Deal ledger</span>

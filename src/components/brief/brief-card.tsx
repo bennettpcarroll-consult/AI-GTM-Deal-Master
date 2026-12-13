@@ -43,7 +43,7 @@ export function BriefCard({ curriculum, trajectory }: { curriculum: Curriculum; 
       {forecast.verified > 0 && (
         <div className="flex flex-col gap-1.5 border-t border-hairline px-4 py-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="t-chip font-medium text-profit-ink">{forecast.stage}</span>
+            <span className="t-chip font-medium text-profit-ink">{forecast.label}</span>
             <span className="t-chip tabular-nums text-slate">
               {forecast.verified}/{forecast.slots} signals
             </span>

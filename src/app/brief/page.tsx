@@ -17,6 +17,7 @@ import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import { signalMonth } from '@/lib/field-signals';
 import { nextHref, pathFor } from '@/lib/path';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
+import type { SignalId } from '@/lib/curriculum/schema';
 import { useAppState } from '@/lib/use-app-state';
 
 /**
@@ -262,7 +263,8 @@ function CallNotes({ trajectory, faces }: { trajectory: { sessions: Parameters<t
     (role) => {
       const split = splitSpeaker(role);
       return split.role ? split.name : (faces[role]?.firstName ?? split.name);
-    }
+    },
+    (tier, drillId) => (curriculum.rubrics[tier as 1 | 2 | 3 | 4]?.drills.find((drill) => drill.id === drillId)?.target_signals ?? []) as SignalId[]
   );
   if (entries.length === 0) return null;
   const words = curriculum.room.follow_up;

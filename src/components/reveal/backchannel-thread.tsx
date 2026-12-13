@@ -115,7 +115,7 @@ export function BackchannelThread({
         {/* Hairline unread divider when >= 2 messages */}
         {prior && (
           <div className="flex items-center gap-2" aria-hidden="true">
-            <span className="rounded-full bg-leak px-2 py-0.5 t-chip font-medium text-white">New</span>
+            <span className="rounded-full bg-ink px-2 py-0.5 t-chip font-medium text-paper">New</span>
             <span className="h-px flex-1 bg-hairline" />
           </div>
         )}
@@ -136,7 +136,7 @@ export function BackchannelThread({
             style={!isAlert && !isWarning ? { background: COLOR.warmPaper } : undefined}
             className={`flex items-start gap-2 rounded-tile border p-3 ${
               isAlert
-                ? 'border-leak/30 bg-leak-soft/50'
+                ? 'border-ink bg-paper'
                 : isWarning
                   ? 'border-rule-strong bg-deep/50'
                   : 'border-hairline'
@@ -157,7 +157,7 @@ export function BackchannelThread({
                 {latest.tag && (
                   <span
                     className={`rounded-full px-2 py-0.5 t-chip font-medium ${
-                      isAlert ? 'bg-leak text-white' : 'bg-deep text-ink'
+                      isAlert ? 'bg-ink text-paper' : 'bg-deep text-ink'
                     }`}
                   >
                     {latest.tag}

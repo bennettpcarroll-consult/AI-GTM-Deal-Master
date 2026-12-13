@@ -26,6 +26,24 @@ export function voiceProfileForRole(role: string): VoiceProfile {
   return VOICE_PROFILE[archetypeForRole(role)];
 }
 
+/**
+ * A distinct system voice per person (Round 7, B-017): every buyer used to speak through the one default voice with a
+ * small pitch change. English voices only; a voice whose name marks it female or male is matched to the face; the
+ * speaker's role picks one from what is left, so the same person keeps the same voice all meeting.
+ */
+const FEMININE_VOICE = /female|woman|samantha|victoria|karen|moira|tessa|fiona|serena|susan|zira|hazel|libby|sonia|aria|jenny/i;
+const MASCULINE_VOICE = /\bmale\b|\bman\b|daniel|alex|fred|oliver|thomas|arthur|david|mark|george|ryan|guy|rishi/i;
+
+export function pickVoice<V extends { name: string; lang: string }>(voices: V[], speakerRole: string, gender?: 'feminine' | 'masculine'): V | undefined {
+  const english = voices.filter((voice) => voice.lang.toLowerCase().startsWith('en'));
+  if (english.length === 0) return undefined;
+  const marked = gender ? english.filter((voice) => (gender === 'feminine' ? FEMININE_VOICE : MASCULINE_VOICE).test(voice.name)) : [];
+  const pool = marked.length > 0 ? marked : english;
+  let hash = 0;
+  for (const char of speakerRole) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return pool[hash % pool.length];
+}
+
 /** Paths with recorded clips in `public/audio/d<n>/<beat id>.mp3` (tier 1). Every other path uses the role's voice. */
 export const CLIP_PATHS = new Set(['agentic_harness__banking_fsi']);
 
@@ -55,7 +73,8 @@ export class AudioDirector {
     text,
     speakerRole,
     enabled,
-    speed = 1
+    speed = 1,
+    gender
   }: {
     drillId: string;
     beatId: string;
@@ -63,6 +82,8 @@ export class AudioDirector {
     speakerRole: string;
     enabled: boolean;
     speed?: 1 | 1.25;
+    /** The face's presentation, from the one cast: the spoken voice matches the portrait (Round 7, B-017). */
+    gender?: 'feminine' | 'masculine';
   }) {
     this.stop();
     if (!enabled || !text.trim() || typeof window === 'undefined') return;
@@ -92,6 +113,8 @@ export class AudioDirector {
       const utter = new SpeechSynthesisUtterance(text);
       utter.pitch = profile.pitch;
       utter.rate = profile.rate * speed;
+      const voice = pickVoice(window.speechSynthesis.getVoices(), speakerRole, gender);
+      if (voice) utter.voice = voice;
       utter.onstart = () => this.onSpeakingChange?.(true);
       utter.onend = () => this.onSpeakingChange?.(false);
       utter.onerror = () => this.onSpeakingChange?.(false);

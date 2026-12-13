@@ -43,7 +43,7 @@ import {
   type PushbackBeat
 } from '@/lib/anti-quiz';
 import { deriveDealDebts } from '@/lib/deal-debt';
-import { assignmentForRole, castLookup, seatMatchesSpeaker, type ArchetypeAssignment } from '@/lib/role-archetypes';
+import { assignmentForRole, castLookup, PORTRAIT_MANIFEST, seatMatchesSpeaker, type ArchetypeAssignment } from '@/lib/role-archetypes';
 import { listenerCues } from '@/lib/listeners';
 import { agendaPhase } from '@/lib/agenda';
 import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
@@ -316,7 +316,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const drill = rubric.drills[drillIndex];
   const title = scene ? scene.title : isBoss ? rubric.boss_fight.title.replace(/^Boss fight · /, '') : (drill?.title ?? '');
   const bossLabel = scene ? (scene.variant === 'retry' ? 'Capstone retry' : scene.variant === 'fast' ? 'Capstone fast track' : 'Capstone') : 'Boss fight';
-  const kicker = `Pillar ${rubric.pillar} · ${isBoss ? bossLabel : `Drill ${drillIndex + 1} of 3`}`;
+  const kicker = `Pillar ${rubric.pillar} · ${isBoss ? bossLabel : `Meeting ${drillIndex + 1} of 3`}`;
 
   // The ledger behind the mobile signals pill: everyone met so far, each with their posture, and where the deal stands.
   const seats = [...new Set(view.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))].map((role) => ({ role, posture: postureFor(view, role) }));
@@ -667,8 +667,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     const missedPrev = prevSession?.misses?.length ?? 0;
     const debriefSummary =
       verifiedPrev.length > 0
-        ? `Locked ${verifiedPrev.slice(0, 2).join(' and ')} in Drill ${drillIndex}${missedPrev > 0 ? ` (${missedPrev} move${missedPrev === 1 ? '' : 's'} left friction)` : ''}. Assign ${pod.members.se.shortName} one asset to carry into Drill ${drillIndex + 1}.`
-        : `Your buying committee tightens in Drill ${drillIndex + 1}. Assign ${pod.members.se.shortName} one proof asset to carry into the room.`;
+        ? `Locked ${verifiedPrev.slice(0, 2).join(' and ')} in meeting ${drillIndex}${missedPrev > 0 ? ` (${missedPrev} move${missedPrev === 1 ? '' : 's'} left friction)` : ''}. Assign ${pod.members.se.shortName} one asset to carry into meeting ${drillIndex + 1}.`
+        : `Your buying committee tightens in meeting ${drillIndex + 1}. Assign ${pod.members.se.shortName} one proof asset to carry into the room.`;
     const alignment = computePodAlignment(trajectory.sessions, trajectory.pod?.alignmentBonus ?? 0);
     const breakoutFloor = deriveLiveFloorPct(debts, [], difficulty);
     const breakoutStatuses = deriveSignalLedgerStatuses(sim.targetSignals, setup.state.sim.bindings, [], debts);
@@ -886,6 +886,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       )(activeCutIn.role)
     : undefined;
   const signalShort = (signal: SignalId) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal);
+  const roomCast = castLookup(table, accountSeed);
+  const voiceGender = (speakerRole: string) => {
+    const index = roomCast(speakerRole)?.avatarIndex;
+    return PORTRAIT_MANIFEST.find((entry) => entry.index === index)?.gender;
+  };
   const shown = (marker: RevealBeat) => !reaction || REVEAL_BEATS.indexOf(reveal.beat) >= REVEAL_BEATS.indexOf(marker);
   const activeSpeaker = reaction
     ? ((shown('reply') ? reaction.replyTurns.at(-1)?.speakerRole : undefined) ?? reaction.prevRoom.sim.turns.at(-1)?.speakerRole)
@@ -942,7 +947,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     pushbackOutcome: pushbackChoice,
     pod,
     selectedPlay,
-    delegatedOption: activeDelegatedOption
+    delegatedOption: activeDelegatedOption,
+    ended: done && (!reaction || reactionSettled)
   });
   const visibleMessages = hints ? allMessages : allMessages.filter((m) => m.severity !== 'coach');
   // Until the reply beat the table holds the line you answered: the next turn's prompt never flashes early (R2, AG-UX-15).
@@ -966,7 +972,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // The rest of the table listens (R2, T9 / AG-UX-21): up to two silent seats whose job the move touched react once settled.
   const lastPick = view.picks.at(-1);
   const listening =
-    reaction && reactionSettled && lastPick
+    reaction && reactionSettled && lastPick && !view.walkedOut
       ? listenerCues(curriculum.room.listener_cues, table, replier, lastPick).filter(
           (cue) => !seatMatchesSpeaker(table.find((seat) => seat.key === cue.key)!, reaction.prevRoom.sim.turns.at(-1)?.speakerRole)
         )
@@ -1047,7 +1053,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   value={progress.value}
                   max={progress.max}
                   label="Meeting progress"
-                  caption={`${curriculum.room.agenda[agendaPhase(progress.value, progress.max)]} · ${progress.value} of ${progress.max}`}
+                  // The phase alone on a phone, so the signals pill never clips it (Round 7, A-015, B-011); the count joins from lg.
+                  caption={done && (!reaction || reactionSettled) ? (view.walkedOut ? curriculum.room.meeting_end.walked_out : curriculum.room.meeting_end.closed) : curriculum.room.agenda[agendaPhase(progress.value, progress.max)]}
+                  detail={`${progress.value} of ${progress.max}`}
                 />
               </div>
               <div className="flow-bar-right">
@@ -1056,8 +1064,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   <SignalTracker
                     seats={seats}
                     stage={stage}
-                    turns={view.sim.turns}
-                    bindings={view.sim.bindings}
+                    turns={shownRoom.sim.turns}
+                    bindings={shownBindings}
                     signals={roomSignals}
                     label={isBoss ? 'MEDDPICC' : 'Signals'}
                     signalLabel={signalLabel}
@@ -1071,7 +1079,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               seats={table}
               active={activeSpeaker}
               youLit={youLit}
-              state={view}
+              state={shownRoom}
               spoken={spoken}
               accountSeed={accountSeed}
             />
@@ -1083,7 +1091,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           dealValueLabel={dealValueLabel}
           acvProtectedPct={liveFloorPct}
           signals={roomSignals}
-          bindings={view.sim.bindings}
+          bindings={shownBindings}
           signalStatuses={signalStatuses}
           signalShort={signalShort}
           debts={debts}
@@ -1096,7 +1104,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           onOpenBackchannel={() => handleAsideModeChange('drawer')}
         />
 
-        {!isBoss && <QuoteDock turns={view.sim.turns} />}
+        {!isBoss && <QuoteDock turns={shownRoom.sim.turns} />}
 
         {carry?.quote && (
           <div className="mt-3 lg:hidden">
@@ -1140,6 +1148,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             clip={!reaction && beat && tier === 1 && CLIP_PATHS.has(trajectory.id) ? { drillId: `d${drillIndex + 1}`, beatId: beat.id } : null}
             enabled={effectiveSound}
             speed={speed}
+            gender={tableTurn?.speaker === 'buyer' ? voiceGender(tableTurn.speakerRole) : undefined}
           />
           {tableTurn && (
             <section aria-label="Active statement" className="mx-auto max-w-stage">
@@ -1424,7 +1433,7 @@ function ReactionCard({
                   <span
                     data-delta=""
                     className={`inline-flex items-center rounded-full border px-3 py-1 t-chip font-medium tabular-nums ${
-                      floorDelta < 0 ? 'border-leak/25 text-leak-ink' : 'border-profit/25 text-profit-ink'
+                      floorDelta < 0 ? 'border-rule-strong text-ink' : 'border-profit/25 text-profit-ink'
                     } ${reduced ? '' : 'animate-land'}`}
                   >
                     {floorDelta > 0 ? '+' : '−'}
@@ -1469,11 +1478,12 @@ function ReactionCard({
               className={`flex flex-col items-end border-l border-tableHairline pl-4 text-right ${rise}`}
               style={reduced ? undefined : { animationDelay: `${MOTION.beat.stagger * 2}ms` }}
             >
-              <p className="t-label text-ink">{walkedOut ? 'Meeting over' : 'Drill complete'}</p>
+              <p className="t-label text-ink">{walkedOut ? loadCurriculum().room.meeting_end.walked_out : loadCurriculum().room.meeting_end.closed}</p>
               <p className="t-chip tabular-nums text-charcoal">
                 {completion.verified}/{completion.total} signals · {completion.floor}% floor
               </p>
-              {completion.forecast && (
+              {/* Forecast only when the meeting moved it (Round 7, B-009): an unchanged stage is not news on the last beat. */}
+              {completion.forecast && completion.forecast.before !== completion.forecast.after && (
                 <p className="t-chip text-charcoal">
                   {completion.forecast.before === completion.forecast.after ? (
                     <>Forecast: {completion.forecast.after}</>
@@ -1985,10 +1995,16 @@ function Debrief({
                         aria-pressed={openMove === idx}
                         aria-label={`Move ${idx + 1}: ${pick.kind === 'elite' ? 'strong' : 'missed'}`}
                         onClick={() => setOpenMove((current) => (current === idx ? null : idx))}
-                        className={`block h-3 w-7 rounded-full transition-transform hover:scale-y-125 ${pick.kind === 'elite' ? 'bg-profit' : 'bg-leak'} ${
-                          openMove === idx ? 'ring-2 ring-ink ring-offset-2' : ''
-                        }`}
-                      />
+                        className="group grid h-tap w-8 place-items-center"
+                      >
+                        {/* A 44px target around the same small dot (Round 7, A-029). */}
+                        <span
+                          aria-hidden="true"
+                          className={`block h-3 w-7 rounded-full transition-transform group-hover:scale-y-125 ${pick.kind === 'elite' ? 'bg-profit' : 'bg-leak'} ${
+                            openMove === idx ? 'ring-2 ring-ink ring-offset-2' : ''
+                          }`}
+                        />
+                      </button>
                     </li>
                   ))}
                 </ol>
@@ -2029,8 +2045,10 @@ function Debrief({
               <p className="t-label mb-3">How you left the room</p>
               <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {debriefSeats.map((seat) => {
-                  const posture = room.walkedOut && walkoutRole === seat.key ? 'guarded' : postureFor(room, seat.key);
-                  const postureLabel = curriculum.room.posture[posture];
+                  // The seat that ended it reads Walked out, never Guarded beside Gone (Round 7, A-010).
+                  const walked = room.walkedOut && walkoutRole === seat.key;
+                  const posture = walked ? 'guarded' : postureFor(room, seat.key);
+                  const postureLabel = walked ? curriculum.room.meeting_end.walked_out : curriculum.room.posture[posture];
                   const postureTone = posture === 'guarded' ? 'text-leak-ink' : posture === 'leaning_in' ? 'text-profit-ink' : 'text-slate';
                   const portraitPosture = posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture;
                   const fullName = seat.role ? seat.name : nameOf(seat.key);
@@ -2397,13 +2415,15 @@ function SpokenLine({
   turn,
   clip,
   enabled,
-  speed
+  speed,
+  gender
 }: {
   director: AudioDirector | null;
   turn: { id: string; speaker: string; speakerRole: string; content: string } | null;
   clip: { drillId: string; beatId: string } | null;
   enabled: boolean;
   speed: 1 | 1.25;
+  gender?: 'feminine' | 'masculine';
 }) {
   const spoken = useRef<string | null>(null);
   const id = turn?.id ?? null;
@@ -2422,7 +2442,8 @@ function SpokenLine({
       text: turn.content,
       speakerRole: turn.speakerRole,
       enabled,
-      speed
+      speed,
+      gender
     });
     // Speak each line once, when it lands; the speed and clip apply to the next line.
     // eslint-disable-next-line react-hooks/exhaustive-deps

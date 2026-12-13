@@ -63,19 +63,12 @@ export function RedlineClauseBeat({
       className="flex w-full flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="t-label text-leak-ink">MSA redline · Paper process</span>
+        <span className="t-label text-slate">MSA redline · Paper process</span>
         <span className="t-chip hidden text-slate lg:inline">Keys 1–{beat.moves.length}</span>
       </div>
 
-      <div className="rounded-panel border border-hairline bg-deep/40 px-4 py-3 t-small leading-relaxed text-charcoal">
-        <p>
-          § 9.2 Data &amp; Liability — Vendor shall retain{' '}
-          <span className="text-leak-ink line-through">standard operational logs for 90 days</span>{' '}
-          <span className="font-medium text-ink">zero inference data</span> and provide{' '}
-          <span className="text-leak-ink line-through">uncapped IP indemnity</span>{' '}
-          <span className="font-medium text-ink">conditioned output indemnity</span>.
-        </p>
-      </div>
+      {/* No stock clause (Round 7, B-016): one hard-coded inference-data redline showed on every path, whatever its deal.
+          The beat's own buyer line carries the clause; the moves answer it. */}
 
       <div className="flex flex-col gap-2" role="group" aria-label="Resolve redline">
         {beat.moves.map((move, index) => (
