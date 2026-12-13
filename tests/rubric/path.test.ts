@@ -119,17 +119,15 @@ describe('topic icons and progression anchoring on the path', () => {
 describe('one clean flow into the first drill', () => {
   const every = CLUSTER_IDS.flatMap((clusterId) => VERTICAL_IDS.map((verticalId) => ({ clusterId, verticalId, id: trajectoryId(clusterId, verticalId) })));
 
-  it('opens the briefing first on every new path, then the next step after it is done or skipped', () => {
+  it('opens the deal first on every new path: the first meeting, or the big idea on an authored arc; the market briefing is reference, never a step (Round 9, T5)', () => {
     for (const { clusterId, verticalId, id } of every) {
       const fresh = addOrActivateTrajectory(emptyAppState(), clusterId, verticalId, []);
-      expect(nextHref(curriculum, fresh), id).toBe('/briefing');
-      const afterBriefing = curriculum.arcs[id] ? '/concept/1' : '/room/1/drill-1';
-      expect(nextHref(curriculum, { ...fresh, lessonsDone: [clusterId] }), id).toBe(afterBriefing);
-      const skipped = skipBriefing(fresh, clusterId);
-      expect(nextHref(curriculum, skipped), id).toBe(afterBriefing);
-      // A skipped briefing stays open to play later, but is never the step up next.
-      const briefing = pathFor(curriculum, skipped, skipped.trajectories[0]!)[0]!.nodes[0]!;
-      expect(briefing).toMatchObject({ key: 'briefing', state: 'open' });
+      const first = curriculum.arcs[id] ? '/concept/1' : '/room/1/drill-1';
+      expect(nextHref(curriculum, fresh), id).toBe(first);
+      // Done or skipped, the briefing changes nothing on the path.
+      expect(nextHref(curriculum, { ...fresh, lessonsDone: [clusterId] }), id).toBe(first);
+      expect(nextHref(curriculum, skipBriefing(fresh, clusterId)), id).toBe(first);
+      expect(pathFor(curriculum, fresh, fresh.trajectories[0]!).flatMap((pillar) => pillar.nodes).some((node) => node.key === 'briefing'), id).toBe(false);
     }
   });
 
@@ -173,7 +171,7 @@ describe('one clean flow into the first drill', () => {
     expect(reset.conceptsDone).toEqual([]);
     expect(reset.sharpen).toEqual([]);
     expect(reset.lessonsDone).toEqual([]);
-    expect(nextHref(curriculum, reset)).toBe('/briefing');
+    expect(nextHref(curriculum, reset)).toBe(curriculum.arcs[id] ? '/concept/1' : '/room/1/drill-1');
     // A briefing shared with another path in the same market stays done.
     const shared = addOrActivateTrajectory({ ...state, activeTrajectoryId: id }, 'agentic_harness', 'insurance', []);
     expect(resetTrajectory(shared, id).lessonsDone).toEqual(['agentic_harness']);
@@ -186,17 +184,15 @@ describe('one clean flow into the first drill', () => {
  * returns to it with a beat: the step fills, the course bar moves, the next step lights up.
  */
 describe('progress beat after every step', () => {
-  it('plays a beat for the briefing, then for drill 1, on every path', () => {
+  it('plays a beat for drill 1 on every path; the briefing, reference now, plays none', () => {
     for (const clusterId of CLUSTER_IDS) {
       for (const verticalId of VERTICAL_IDS) {
         const id = trajectoryId(clusterId, verticalId);
         const fresh = addOrActivateTrajectory(emptyAppState(), clusterId, verticalId, []);
         const briefed = { ...fresh, lessonsDone: [clusterId] };
-        const beat = progressBeat(pathFor(curriculum, briefed, briefed.trajectories[0]!), '/briefing');
-        expect(beat, id).toMatchObject({ tier: 1, before: 0, after: 1, node: { key: 'briefing', state: 'done' } });
-        expect(beat!.next?.href, id).toBe(curriculum.arcs[id] ? '/concept/1' : '/room/1/drill-1');
+        expect(progressBeat(pathFor(curriculum, briefed, briefed.trajectories[0]!), '/briefing'), id).toBeNull();
         // A link for a step that is not done (stale or hand-typed) plays nothing.
-        expect(progressBeat(pathFor(curriculum, fresh, fresh.trajectories[0]!), '/briefing'), id).toBeNull();
+        expect(progressBeat(pathFor(curriculum, fresh, fresh.trajectories[0]!), '/room/1/drill-1'), id).toBeNull();
         const drilled: AppState = {
           ...briefed,
           conceptsDone: [`${id}:1`],

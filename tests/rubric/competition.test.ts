@@ -143,7 +143,9 @@ describe('competition tab', () => {
 
   it('lives in the Brief tab as Rivals; daily reps live on Skills and field signals under Rivals', () => {
     const shell = read('src/components/app-shell.tsx');
-    expect(shell).toContain("label: 'Brief'");
+    // Round 9 (one deal page): Rivals is a Brief tab, and the Brief's pages light the Deal tab.
+    expect(shell).toContain("label: 'Deal'");
+    expect(shell).toMatch(/also: \['\/brief', '\/competition'/);
     expect(shell).not.toContain("label: 'Competition'");
     expect(shell).not.toContain("label: 'Reps'");
     const skills = read('src/app/skills/page.tsx');

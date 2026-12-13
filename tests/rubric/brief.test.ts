@@ -52,11 +52,13 @@ describe('brief: open from day one on every path', () => {
 });
 
 describe('brief: one hub, one source, one set of components', () => {
-  it('navigates Path · Brief · Skills · Settings, with Account, Pitch and Rivals as the Brief tabs', () => {
+  it('navigates Deal · Skills · Settings (Round 9: the path and the brief are one deal page), with Account, Pitch and Rivals as the Brief tabs', () => {
     const shell = read('src/components/app-shell.tsx');
     const labels = [...shell.matchAll(/label: '([A-Za-z]+)', icon/g)].map((match) => match[1]);
-    expect(labels).toEqual(['Path', 'Brief', 'Skills', 'Settings']);
-    expect(shell).toMatch(/also: \['\/competition', '\/signals', '\/cases'\]/);
+    expect(labels).toEqual(['Deal', 'Skills', 'Settings']);
+    // The Brief stays open from day one, one tap from the deal card, and lights the Deal tab.
+    expect(shell).toMatch(/also: \['\/brief', '\/competition', '\/signals', '\/cases'\]/);
+    expect(read('src/components/deal-card.tsx')).toContain('href="/brief"');
     expect(BRIEF_TABS.map((tab) => tab.label)).toEqual(['Account', 'Pitch', 'Rivals']);
     for (const page of ['src/app/brief/page.tsx', 'src/app/brief/pitch/page.tsx', 'src/app/brief/rivals/page.tsx']) expect(read(page), page).toContain('<BriefTabs');
     expect(read('src/app/signals/page.tsx')).toContain('href="/brief/rivals"');
@@ -70,9 +72,9 @@ describe('brief: one hub, one source, one set of components', () => {
     expect(read('src/app/cases/page.tsx')).toContain("router.replace('/brief')");
   });
 
-  it('draws every deal-intel surface from dealBrief: Brief, the Path card and the room sheet', () => {
-    for (const file of ['src/app/brief/page.tsx', 'src/components/brief/brief-card.tsx', 'src/components/brief/brief-sheet.tsx']) expect(read(file), file).toContain('dealBrief(');
-    expect(read('src/app/path/page.tsx')).toContain('<BriefCard');
+  it('draws every deal-intel surface from dealBrief: Brief, the deal card and the room sheet', () => {
+    for (const file of ['src/app/brief/page.tsx', 'src/components/deal-card.tsx', 'src/components/brief/brief-sheet.tsx']) expect(read(file), file).toContain('dealBrief(');
+    expect(read('src/app/path/page.tsx')).toContain('<DealCard');
     expect(read('src/components/room-session.tsx')).toContain('<BriefSheet');
     // The room sheet holds the room's keys while open, so reading never plays a move.
     expect(read('src/components/brief/brief-sheet.tsx')).toContain('stopImmediatePropagation');

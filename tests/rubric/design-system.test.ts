@@ -239,7 +239,7 @@ describe('design system: colour', () => {
     }
     expect(components.find(({ path }) => path === 'src/components/layout/workspace-page.tsx')!.text).not.toMatch(/context\?:/);
     // Hubs that show a company draw it with VendorBadge.
-    for (const hub of ['src/app/brief/pitch/page.tsx', 'src/app/brief/rivals/page.tsx', 'src/components/brief/brief-card.tsx']) {
+    for (const hub of ['src/app/brief/pitch/page.tsx', 'src/app/brief/rivals/page.tsx', 'src/components/deal-card.tsx']) {
       expect(components.find(({ path }) => path === hub)!.text, `${hub} should normalize logos with VendorBadge`).toContain('VendorBadge');
     }
 

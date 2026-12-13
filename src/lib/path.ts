@@ -5,7 +5,7 @@ import { pathDrillSkillIds } from './skills';
 import { drillKey, drillsPassed, tierUnlocked, type AppState, type Trajectory } from './store';
 
 /**
- * The learner's path. Each pillar runs: (market briefing on Pillar 01), the big idea for
+ * The learner's path. Each pillar runs: the big idea for
  * authored arcs, three drills, then a one-screen recap that moves the learner straight on.
  * There is no end-of-pillar replay. The course ends with one bigger final review.
  */
@@ -62,7 +62,6 @@ export interface PillarPath {
 export const FINAL_REVIEW_PASS = 0.75;
 
 export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Trajectory): PillarPath[] {
-  const briefingDone = (state.lessonsDone ?? []).includes(trajectory.clusterId);
   const conceptsDone = state.conceptsDone ?? [];
   const pillars = TIERS.map((tier) => {
     const rubric = curriculum.rubrics[tier];
@@ -89,21 +88,20 @@ export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Tra
     const concept: PathNode[] = pillar
       ? [{ key: 'concept', href: `/concept/${tier}`, title: 'The big idea', kind: 'concept', glyph: KIND_GLYPHS.concept, state: !unlocked ? 'locked' : conceptsDone.includes(`${trajectory.id}:${tier}`) ? 'done' : 'open' }]
       : [];
-    const briefing: PathNode[] =
-      tier === 1 ? [{ key: 'briefing', href: '/briefing', title: 'Market briefing', kind: 'lesson', glyph: KIND_GLYPHS.lesson, state: briefingDone ? 'done' : 'open' }] : [];
+    // The market briefing is reference, never a step (Round 9, T5): the first tap goes to the deal's first meeting
+    // (or the pillar's big idea on an authored arc). It stays one tap away under the Brief.
     const review: PathNode[] =
       tier === 4
         ? [{ key: 'review', href: '/review', title: 'Final review', kind: 'review', glyph: KIND_GLYPHS.review, state: trajectory.finalReview?.passed ? 'done' : complete || state.reviewer ? 'open' : 'locked' }]
         : [];
-    return { tier, pillar, nodes: [...briefing, ...concept, ...drills, recap, ...review] };
+    return { tier, pillar, nodes: [...concept, ...drills, recap, ...review] };
   });
-  // One step is up next: the first open step after the furthest step done, so a skipped briefing or
+  // One step is up next: the first open step after the furthest step done, so
   // an earlier step left behind never pulls the learner back. Steps after it stay locked until they
   // are reached, so the order is taught, not implied. Reviewer mode keeps everything open.
   const nodes = pillars.flatMap((pillar) => pillar.nodes);
-  const briefingSkipped = !briefingDone && (state.lessonsSkipped ?? []).includes(trajectory.clusterId);
   const lastDone = nodes.map((node) => node.state).lastIndexOf('done');
-  const candidates = nodes.filter((node, index) => node.state === 'open' && !(briefingSkipped && node.key === 'briefing'));
+  const candidates = nodes.filter((node) => node.state === 'open');
   const current = candidates.find((node) => nodes.indexOf(node) > lastDone) ?? candidates[0];
   if (current) {
     current.state = 'current';

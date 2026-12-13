@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Check, ChevronDown, ChevronRight, Lock, Repeat } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { BriefCard } from '@/components/brief/brief-card';
+import { DealCard } from '@/components/deal-card';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
@@ -24,7 +24,6 @@ import { useAppState } from '@/lib/use-app-state';
 export default function PathPage() {
   const { state, update } = useAppState();
   const curriculum = loadCurriculum();
-  const ready = Boolean(state);
   // The progress beat: a finished step arrives here as ?done=<its href>. The link is read once and
   // cleared, so a refresh or a back tap never replays it.
   const [doneHref, setDoneHref] = useState<string | null>(null);
@@ -50,14 +49,7 @@ export default function PathPage() {
     // Runs once per beat.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing]);
-  useEffect(() => {
-    // Land on the step that is up next, so returning to the path always answers "where am I".
-    if (!ready) return;
-    const current = document.querySelector('[data-current="true"]');
-    if (!current) return;
-    const { top, bottom } = current.getBoundingClientRect();
-    if (top < 80 || bottom > window.innerHeight - 96) current.scrollIntoView({ block: 'nearest' });
-  }, [ready]);
+  // No scroll to the trail's current step: the deal card at the top answers "where am I" (Round 9, T1).
   if (!state) return <Loading />;
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
 
@@ -80,6 +72,9 @@ export default function PathPage() {
   const account = dealAccount(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined);
   const scenario = account.scenario;
   const ownArc = account.name ? arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined) : null;
+
+  // The one step up next, and its pillar: the deal card's action.
+  const upNext = allNodes.flatMap(({ tier, nodes }) => nodes.filter((node) => node.state === 'current').map((node) => ({ tier, node })))[0];
 
   // Before the beat plays, the finished step still looks open and the next step still looks locked.
   const held = Boolean(beat) && !revealed;
@@ -107,7 +102,7 @@ export default function PathPage() {
   return (
     <AppShell state={state} trajectory={trajectory}>
       <WorkspacePage>
-        <PageShellHeader title="Path" />
+        <PageShellHeader title="Deal" />
 
         {state.reviewer && (
           <p className="t-small flex items-center justify-between gap-3 rounded-full bg-deep px-4 py-2 font-medium text-ink lg:border lg:border-hairline lg:bg-paper">
@@ -120,11 +115,9 @@ export default function PathPage() {
 
         <div className="path-grid">
           <div className="flex min-w-0 flex-col gap-4">
-            <div className="flex flex-col gap-4 lg:hidden">
-              <SeatStrip trajectory={trajectory} update={update} />
-              <BriefCard curriculum={curriculum} trajectory={trajectory} />
-            </div>
-            {dueRow}
+            <SeatStrip trajectory={trajectory} update={update} />
+            {/* One thread (Round 9, T1): the deal card is read first on every width, then the pillars below it. */}
+            {upNext && <DealCard curriculum={curriculum} trajectory={trajectory} tier={upNext.tier} node={upNext.node} extra={dueRow} />}
             {allNodes.map(({ tier, pillar, nodes }) => {
               const rubric = curriculum.rubrics[tier];
               const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
@@ -177,17 +170,6 @@ export default function PathPage() {
                             </Link>
                           )}
                         </div>
-                        {isCurrent && (
-                          <Link
-                            href={node.href}
-                            tabIndex={-1}
-                            aria-hidden="true"
-                            className="inline-flex shrink-0 items-center gap-1 t-chip font-medium text-ink"
-                          >
-                            {fresh ? 'Start' : 'Continue'}
-                            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </Link>
-                        )}
                       </li>
                     );
                   })}
@@ -239,13 +221,14 @@ export default function PathPage() {
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex min-w-0 flex-1 flex-col gap-1">
                         <p className="t-label text-slate">
-                          Pillar {rubric.pillar} · {rubric.role_title} ·{' '}
+                          Pillar {rubric.pillar} ·{' '}
                           <span className="tabular-nums text-ink">
                             {held && beat?.tier === tier ? beat.before : passedSteps}/{nodes.length}
                           </span>
                         </p>
+                        {/* One headline per pillar (Round 9, C-011): the role title; the deal card above carries the position. */}
                         <h2 id={`pillar-${tier}`} className="t-heading font-medium text-ink">
-                          {stage}
+                          {rubric.role_title}
                         </h2>
                       </div>
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-tile border border-hairline bg-deep/40 text-slate" aria-hidden="true">
@@ -261,10 +244,6 @@ export default function PathPage() {
 
           </div>
 
-          <aside aria-label="Deal context" className="hidden lg:sticky lg:top-20 lg:flex lg:flex-col lg:gap-3">
-            <SeatStrip trajectory={trajectory} update={update} />
-            <BriefCard curriculum={curriculum} trajectory={trajectory} />
-          </aside>
         </div>
       </WorkspacePage>
     </AppShell>

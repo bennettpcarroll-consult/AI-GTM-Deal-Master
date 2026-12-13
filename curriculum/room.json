@@ -178,5 +178,16 @@
       "champion": "someone who will sell it inside",
       "competition": "who else they are weighing"
     }
+  },
+  "deal_card": {
+    "position": "Our position",
+    "meeting": "Meeting {n} · {role}",
+    "prep": "Prep meeting {n}",
+    "retry": "Retry meeting {n}",
+    "last": "Last meeting: {answer}",
+    "veto": "{name} can stop it.",
+    "rival": "{rival} is in the deal.",
+    "full_brief": "Full brief",
+    "market": "The market"
   }
 }

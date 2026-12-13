@@ -11,6 +11,10 @@ import { compileFollowUp, dealBook, followUpText } from '@/lib/follow-up';
 import type { Pick } from '@/lib/deal-room';
 import { anchorAnswer, anchorFor } from '@/lib/anchor';
 import { SIGNAL_IDS } from '@/lib/curriculum/schema';
+import { allPaths } from '@/lib/paths';
+import { dealBrief } from '@/lib/brief';
+import { setUpRoom } from '@/lib/deal-room';
+import { addOrActivateTrajectory, emptyAppState } from '@/lib/store';
 
 /**
  * Attention system (UX teardown R1, docs/ux-teardown-r1-output.md section E and I). One beat lights one thing:
@@ -286,7 +290,7 @@ describe('Round 7 wave 1: the meeting ends cleanly, one miss is one red', () => 
   it('truth fixes: forecast label on the Brief card, missed signals stay in call notes, no stock redline, voices by face', async () => {
     // Round 9 T2: the forecast label lives once, in the header on every width; the Brief card no longer repeats it.
     expect(read('src/components/app-shell.tsx')).toContain('{forecast.label}');
-    expect(read('src/components/brief/brief-card.tsx')).not.toContain('forecastFor');
+    expect(read('src/components/deal-card.tsx')).not.toContain('forecastFor');
     expect(read('src/components/reveal/tactile-beats.tsx')).not.toContain('§ 9.2');
     const { pickVoice } = await import('@/lib/audio-director');
     const voices = [
@@ -530,5 +534,32 @@ describe('Round 9 wave 1: subtract the hub duplicates, tell the truth in the hud
   it('T6: one number per meeting, and the SE asset names fit every path', () => {
     expect(room).not.toContain('{completion.floor}% floor');
     expect(read('src/lib/account-pod.ts')).not.toContain('Model Risk');
+  });
+});
+
+describe('Round 9 wave 2: one deal page', () => {
+  it('T1/T3: the deal card reads position, the next meeting by its anchor, the last meeting answered, the veto and why, the rival and its pivot, one action', () => {
+    const card = read('src/components/deal-card.tsx');
+    for (const mark of ['data-position-line', 'data-anchor-line', 'data-deal-memory', 'data-veto-reason', 'data-rival-pivot', 'data-deal-action']) expect(card, mark).toContain(mark);
+    expect(card).toContain('anchorFor(');
+    expect(card).toContain('anchorAnswer(');
+    expect(card.match(/className="btn-primary/g)?.length).toBe(1);
+    const path = read('src/app/path/page.tsx');
+    expect(path).toContain('<DealCard');
+    expect(path).not.toContain('<BriefCard');
+    // The trail marks the step; the card holds the action (no second Start or Continue).
+    expect(path).not.toMatch(/\{fresh \? 'Start' : 'Continue'\}/);
+    expect(path).not.toContain('{stage}\n                        </h2>');
+  });
+
+  it('T1: the deal card speaks every path: a position and a next anchor from the room it opens', () => {
+    const curriculum = loadCurriculum();
+    for (const { clusterId, verticalId, seatId, where } of allPaths(curriculum)) {
+      const trajectory = { ...addOrActivateTrajectory(emptyAppState(), clusterId, verticalId, []).trajectories[0]!, ...(seatId ? { seatId } : {}) };
+      const brief = dealBrief(curriculum, trajectory);
+      expect((brief.company?.narrative ?? brief.account.situation).length, where).toBeGreaterThan(20);
+      const targets = setUpRoom(curriculum, { clusterId, verticalId, ...(seatId ? { seatId } : {}), tier: 1, mode: 'drill', drillIndex: 0, attempt: 0 }).state.sim.targetSignals;
+      expect(anchorFor(curriculum.room.huddle, targets), where).toMatch(/^Leave with /);
+    }
   });
 });
