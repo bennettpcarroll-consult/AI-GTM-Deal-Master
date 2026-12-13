@@ -5,7 +5,7 @@ import { arcFor, dealAccount, type Curriculum } from '@/lib/curriculum/load';
 import { assignRoomArchetypes, type ArchetypeAssignment } from '@/lib/role-archetypes';
 import type { Trajectory } from '@/lib/store';
 
-type Face = ArchetypeAssignment & { firstName: string };
+export type Face = ArchetypeAssignment & { firstName: string };
 
 /**
  * Faces for the brief's people, drawn over the same seats and seed the room uses, so a buyer keeps one face from the

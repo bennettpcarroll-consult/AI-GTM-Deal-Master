@@ -614,6 +614,9 @@ export const roomSchema = z.object({
     anchor_two: nonEmpty,
     anchor_boss: nonEmpty,
     open: nonEmpty,
+    /** The huddle speaks the brief (Round 9, T4): the RVP names who can stop it and why, the SE names the rival and our pivot. */
+    veto: nonEmpty,
+    rival: nonEmpty,
     ask_play: nonEmpty,
     ask_asset: nonEmpty,
     bring: nonEmpty,
@@ -744,6 +747,8 @@ export const arcSchema = z.object({
     intel: z.array(nonEmpty).min(2).max(4).optional(),
     /** The cast id (pillar 1) of the person who holds the veto, shown on the path and at setup. */
     veto: z.string().optional(),
+    /** Why the veto holder can stop this deal, in the account's own terms (Round 9, B-009): shown on the deal card and the Brief. */
+    veto_reason: nonEmpty.optional(),
     /** A short label for the case this arc plays (e.g. "ANZ case"), shown on its industry at setup and on the path. */
     badge: z.string().max(16).optional(),
     /** A real company played as a simulation says so wherever the account appears (Benney, 2026-12-06: name CBA, people simulated). */

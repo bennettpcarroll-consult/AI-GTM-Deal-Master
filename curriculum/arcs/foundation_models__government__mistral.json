@@ -13,6 +13,7 @@
       "Simulated: every model change re-opens the agency's impact assessment"
     ],
     "veto": "owen",
+    "veto_reason": "Every model change lands on their desk as a fresh impact assessment.",
     "badge": "Federal case",
     "disclosure": "Simulation. Public facts are cited; the agency, its people, internal numbers and dialogue are invented.",
     "value": {

@@ -15,6 +15,8 @@ import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens'
 import { PriorWhisper, ReadLine, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
 import { DealSheet } from './reveal/deal-sheet';
 import { BriefSheet, openBrief } from './brief/brief-sheet';
+import { briefFaces } from './brief/brief-people';
+import { dealBrief } from '@/lib/brief';
 import { RolePortrait } from './reveal/role-portrait';
 import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RedlineClauseBeat } from './reveal/tactile-beats';
@@ -678,8 +680,19 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           .filter(([, binding]) => binding.bars < 4)
           .map(([id]) => signalLabel(id as SignalId).toLowerCase())
       : [];
+    // The huddle speaks the brief (Round 9, T4): before the first meeting the RVP gives our position and who can stop
+    // it, and why; the SE names the rival in play and our pivot before the one question. Nothing to look up in a tab.
+    const deal = dealBrief(curriculum, trajectory);
+    const vetoPerson = deal.people.find((person) => person.veto);
+    const vetoFace = vetoPerson ? briefFaces(curriculum, trajectory, deal)[vetoPerson.name] : undefined;
+    const vetoName = vetoPerson ? (vetoPerson.name === vetoPerson.role ? (vetoFace?.firstName ?? vetoPerson.role) : vetoPerson.name.split(' ')[0]!) : null;
+    const vetoLine = vetoName && deal.veto.reason ? fill(huddleCopy.veto, { name: vetoName, reason: deal.veto.reason }) : null;
+    const rival = deal.company?.rival;
+    const pivot = rival ? deal.company?.rivals.find((card) => card.rival.id === rival.id)?.counter : undefined;
+    const seLead = !isBoss && rival && pivot ? fill(huddleCopy.rival, { rival: rival.name, pivot }) : null;
+    const opening = !isBoss && drillIndex === 0 && tier === 1 && !coldName && !carry?.quote;
     // The RVP speaks first: what this meeting is for, and what the last one left (the deal remembers, Round 7).
-    const rvpLines = [
+    const rvpLines = opening ? [deal.company?.narrative ?? null, vetoLine].filter((line): line is string => Boolean(line)) : [
       coldName
         ? fill(curriculum.room.memory.breakout, { name: coldName, n: drillIndex })
         : carry?.quote
@@ -691,6 +704,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               : (drill?.prompt ?? ''),
       openPrev.length > 0 ? fill(huddleCopy.open, { signals: openPrev.slice(0, 2).join(' and ') }) : null
     ].filter((line): line is string => Boolean(line));
+    // The veto's reason rides into every later meeting's opening where nothing was carried, so it is never lost.
+    if (!opening && !isBoss && vetoLine && rvpLines.length < 2) rvpLines.push(vetoLine);
     // The SE asks the one question: how we open in meeting 1, which asset to bring after it. A capstone has no question.
     const delegating = !isBoss && drillIndex > 0;
     const ask = isBoss ? null : delegating ? huddleCopy.ask_asset : huddleCopy.ask_play;
@@ -729,6 +744,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             rvp={pod.members.rvp}
             rvpLines={rvpLines}
             se={pod.members.se}
+            seLead={seLead}
             ask={ask}
             options={options}
             selectedId={isBoss || !huddlePicked ? null : selectedId}

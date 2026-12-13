@@ -563,3 +563,22 @@ describe('Round 9 wave 2: one deal page', () => {
     }
   });
 });
+
+describe('Round 9 wave 3: the huddle speaks the brief', () => {
+  it('T4: every path knows why its veto holder can stop the deal', () => {
+    const curriculum = loadCurriculum();
+    for (const { clusterId, verticalId, seatId, where } of allPaths(curriculum)) {
+      const trajectory = { ...addOrActivateTrajectory(emptyAppState(), clusterId, verticalId, []).trajectories[0]!, ...(seatId ? { seatId } : {}) };
+      expect(dealBrief(curriculum, trajectory).veto.reason, where).toBeTruthy();
+    }
+  });
+
+  it('T4: the RVP gives the position and the veto, the SE the rival and our pivot, from dealBrief', () => {
+    const room = read('src/components/room-session.tsx');
+    expect(room).toContain('const deal = dealBrief(curriculum, trajectory);');
+    expect(room).toContain('fill(huddleCopy.veto,');
+    expect(room).toContain('fill(huddleCopy.rival,');
+    expect(room).toContain('seLead={seLead}');
+    expect(read('src/components/reveal/huddle.tsx')).toContain('[...(seLead ? [seLead] : []), ask]');
+  });
+});

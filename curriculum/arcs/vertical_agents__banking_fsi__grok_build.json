@@ -13,6 +13,7 @@
       "Simulated: 3,000 COBOL programs, about A$14M a year on the mainframe"
     ],
     "veto": "owen",
+    "veto_reason": "No agent touches the bank's code unless it stays in the bank, runs approved models and never sees a secret.",
     "badge": "ANZ case",
     "disclosure": "Simulation. Public facts are cited; the people, internal numbers and dialogue are invented.",
     "value": {
