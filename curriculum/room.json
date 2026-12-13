@@ -97,6 +97,7 @@
     "Glances at the clock",
     "Waits for your answer"
   ],
+  "share": { "cta": "Challenge a colleague", "done": "Link copied", "title": "Deal Master challenge" },
   "follow_up": {
     "open": "Thanks for the time today. What I heard:",
     "none": "I would value ten minutes to pick up where we left it.",

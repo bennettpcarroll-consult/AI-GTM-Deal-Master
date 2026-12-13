@@ -193,6 +193,12 @@ export function computeSixAxis(
   let primaryLeak: SkillAxis = ALL_SKILL_AXES[0]!;
   for (const axis of ALL_SKILL_AXES) {
     if (scores[axis] > scores[signatureStrength]) signatureStrength = axis;
+  }
+  // The leak is the weakest axis you have played: an axis at 0 has no evidence yet, so it is not called a leak (Round 7, B-015).
+  const played = ALL_SKILL_AXES.filter((axis) => scores[axis] > 0);
+  const leakPool = played.length > 0 ? played : ALL_SKILL_AXES;
+  primaryLeak = leakPool[0]!;
+  for (const axis of leakPool) {
     if (scores[axis] < scores[primaryLeak]) primaryLeak = axis;
   }
 

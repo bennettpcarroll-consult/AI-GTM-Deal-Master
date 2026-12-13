@@ -336,3 +336,35 @@ describe('Round 7 wave 2: the deal remembers', () => {
     expect(loadCurriculum().room.debrief_headline.missing).toContain('{signal}');
   });
 });
+
+/** Round 7 wave 3 (T4, T5, T6): pull and share. */
+describe('Round 7 wave 3: pull and share', () => {
+  const room = read('src/components/room-session.tsx');
+  const path = read('src/app/path/page.tsx');
+  const skills = read('src/app/skills/page.tsx');
+
+  it('the debrief shares the meeting on the spoiler-free challenge link', () => {
+    expect(room).toContain('data-challenge-share');
+    expect(room).toContain('challengeHref(');
+    const share = loadCurriculum().room.share;
+    expect(share.cta.length).toBeGreaterThan(0);
+    expect(share.done.length).toBeGreaterThan(0);
+  });
+
+  it('the debrief says each quote once: moves to sharpen start closed, the proof quote only on the boss', () => {
+    const sharpen = room.slice(room.indexOf('function MovesToSharpen'), room.indexOf('function MovesToSharpen') + 400);
+    expect(sharpen).toMatch(/<details(?![^>]*\bopen\b)[^>]*>/);
+  });
+
+  it('due misses pull from the path, and skills shows nothing that has no value yet', () => {
+    expect(path).toContain('dueSharpen(state, trajectory.id, dayKey())');
+    expect(path).toContain('data-path-due');
+    expect(skills).toContain('{repsOpen && <SixAxisDiagnostic');
+    expect(skills).toContain('data-reps-empty');
+  });
+
+  it('the leak is never an axis with no evidence', () => {
+    const forensics = read('src/lib/forensics.ts');
+    expect(forensics).toContain('scores[axis] > 0');
+  });
+});
