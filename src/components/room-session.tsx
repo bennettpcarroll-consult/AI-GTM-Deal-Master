@@ -761,7 +761,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               accountSeed={accountSeed}
             />
 
-            <div className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-6 shadow-sm">
+            <div className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6">
               <div className="flex animate-rise flex-col gap-2">
                 <p className="t-label" style={{ color }}>Meeting briefing</p>
                 <h1 className="t-title">{title}</h1>
@@ -797,12 +797,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               )}
             </div>
 
-            {/* Brief holds the fold (UX-09): the field signal rides in the CTA row, so Enter the room sits above 800px. */}
-            <div className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper px-6 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            {/* Brief holds the fold (UX-09): the field signal rides in the CTA row; on a phone the row stays pinned in view (Round 7, B-020). */}
+            <div className="sticky bottom-3 z-10 flex flex-col gap-3 rounded-panel border border-hairline bg-paper px-6 py-4 shadow-card sm:flex-row lg:static lg:shadow-sm sm:items-center sm:justify-between">
               <div className="flex min-w-0 flex-col gap-1">
                 {fieldSignal && <FieldSignalLine signal={fieldSignal} />}
                 <p className="t-small text-slate">
-                  {firstRoom || isBoss || retry ? rules : 'Press Enter to start'}
+                  {firstRoom || isBoss || retry ? rules : <span className="hidden lg:inline">Press Enter to start</span>}
                 </p>
               </div>
               <button
