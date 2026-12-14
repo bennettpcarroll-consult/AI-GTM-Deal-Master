@@ -223,7 +223,7 @@ Use these names in `proposed` so a change lands in the system, not on one screen
 - **Type roles** (one fluid ramp, capped at 1440, Geist): display, title, heading, body, small, plus stat (the debrief number) and stage (the line a person says, the only serif).
 - **Spacing**: a 4px grid (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96) plus tap (44px), node (72px), section (vertical rhythm).
 - **Frames**: page 1440, reading measure 560, stage 736, options 896, sheet rail 352, nav 240.
-- **Colour jobs**: paper and deep surfaces; ink, charcoal, slate text; the action gradient (one per view); profit green (done, verified); leak red (misses); four pillar colours for identity only.
+- **Colour jobs**: paper and deep surfaces; ink, charcoal, slate text; the ink primary action (.btn-primary, one per view); profit green (done, verified); leak red (misses); four pillar colours for identity only.
 - **Radii**: field 8, tile 12, panel 16, bubble 20, card 28, full.
 - **Motion**: durations instant 100, quick 160, morph 220, rise 240, pop 320, bar 500; one ease (settle); moves: screen fade, cascade, press, keycap, answer landing; the room's reveal beats (thinking, read, reflect, hold, stagger) capped at 3.5s a turn.
 - **Room parts**: cast strip, conversation, stage line, three or four moves, posture word, deal ledger (signals to win), forecast, catch the line, debrief, deal memo.
