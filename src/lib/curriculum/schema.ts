@@ -624,7 +624,10 @@ export const roomSchema = z.object({
     left_with: nonEmpty,
     left_without: nonEmpty,
     still_missing: nonEmpty,
-    signals: z.record(signalIdSchema, nonEmpty).refine((map) => SIGNAL_IDS.every((id) => Boolean(map[id])), 'every signal needs an anchor phrase')
+    signals: z.record(signalIdSchema, nonEmpty).refine((map) => SIGNAL_IDS.every((id) => Boolean(map[id])), 'every signal needs an anchor phrase'),
+    /** Round 12, T4 (never asked twice): the phrase for a signal the buyer already proved earlier in the deal. A later
+     * meeting tests it, so its anchor asks for the test, never for the same thing again. */
+    tested: z.record(signalIdSchema, nonEmpty).refine((map) => SIGNAL_IDS.every((id) => Boolean(map[id])), 'every signal needs a tested phrase')
   }),
   /** The deal page's one card (Round 9, T1/T3): our position, the next meeting by its anchor, who can stop it, the rival, one action. */
   deal_card: z.object({

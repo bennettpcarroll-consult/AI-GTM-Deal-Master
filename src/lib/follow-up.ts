@@ -1,7 +1,7 @@
 /**
  * The Monday follow-up (UX teardown R2, C14 / AG-UX-24 + AG-L-08): what a seller sends within the hour, built from the
  * meeting itself. Confirmed lines are the buyer's own words from bound buyer turns only (the evidence invariant), gaps
- * name the signals still unverified, and the next step names who is in the next meeting. Zero typing: copy, never edit.
+ * name the signals still unverified, and the next step is the step the buyer set out, in their words (Round 12, T5). Zero typing: copy, never edit.
  */
 import type { SignalId } from './curriculum/schema';
 

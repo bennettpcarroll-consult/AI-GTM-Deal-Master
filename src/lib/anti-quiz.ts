@@ -509,9 +509,10 @@ export function pushbackForBeat(beat: Beat | null, tier: Tier): PushbackBeat | n
 
   return {
     beatId: beat.id,
-    buyerChallenge: 'Every vendor promises that. Take 15% off Year 1 and we will push this through Friday.',
+    // No signature date the proven process could not keep (Round 12, A-009: a Friday promise beside a twelve-week validation).
+    buyerChallenge: 'Every vendor promises that. Take 15% off Year 1 and I will take it to the committee this cycle.',
     holdLineLabel: 'Hold floor & tie pricing to verified production exit gates',
-    concedeLabel: 'Concede 15% on Year 1 to lock signature this week',
+    concedeLabel: 'Concede 15% on Year 1 to get it in front of the committee',
     acvConcessionPct: 0.15
   };
 }
