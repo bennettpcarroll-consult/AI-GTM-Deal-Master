@@ -9,6 +9,8 @@
     "current_volume": "2,500 lawyers, 400 in a first practice group",
     "growth": "usage grows fivefold once every practice joins",
     "seasonality": "drafting peaks at quarter ends and before deal closings",
+    "year_one_share_pct": 16,
+    "growth_pct": 50,
     "reveals": {
       "forecast": {
         "speaker": "Head of Knowledge Management",

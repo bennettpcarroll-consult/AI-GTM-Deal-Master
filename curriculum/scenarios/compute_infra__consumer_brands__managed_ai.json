@@ -9,6 +9,8 @@
     "current_volume": "400,000 products, 60,000 in furniture first",
     "growth": "8,000 new products arrive each month, and a shopping assistant would multiply usage",
     "seasonality": "new ranges land in spring and before the holiday season",
+    "year_one_share_pct": 15,
+    "growth_pct": 50,
     "reveals": {
       "forecast": {
         "speaker": "VP Merchandising",

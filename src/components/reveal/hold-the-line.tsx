@@ -42,7 +42,6 @@ export function HoldTheLineInline({
   }, [choice, onResolve]);
 
   const pct = Math.round(pushback.acvConcessionPct * 100);
-  const floorAfter = Math.max(0, 100 - pct);
 
   if (choice !== null) {
     const held = choice === 'held';
@@ -62,11 +61,11 @@ export function HoldTheLineInline({
             <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
           )}
           {held
-            ? `Floor held · ${speakerName ? `${speakerName} accepts` : 'Buyer accepts'} commercial terms`
-            : `${pct}% conceded · ACV floor drops to ${floorAfter}%`}
+            ? `Price held · ${speakerName ? `${speakerName} accepts` : 'Buyer accepts'} the terms`
+            : `${pct}% conceded off Year 1`}
         </span>
         <span className="shrink-0 text-small font-medium tabular-nums">
-          {held ? '100% floor preserved' : `-${pct}% margin`}
+          {held ? 'Year 1 intact' : `-${pct}%`}
         </span>
       </div>
     );

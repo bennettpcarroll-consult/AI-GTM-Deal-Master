@@ -9,6 +9,8 @@
     "current_volume": "400,000 agent runs a month",
     "growth": "about 35 percent a year",
     "seasonality": "it climbs during trial preparation",
+    "year_one_share_pct": 45,
+    "growth_pct": 35,
     "reveals": {
       "forecast": {
         "speaker": "Head of Legal Engineering",

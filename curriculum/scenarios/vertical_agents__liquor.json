@@ -9,6 +9,8 @@
     "current_volume": "about 2.5 million members on personalised offers",
     "growth": "online sales growing about a third a year",
     "seasonality": "offer volume peaks before Christmas and in late summer",
+    "year_one_share_pct": 50,
+    "growth_pct": 33,
     "reveals": {
       "forecast": {
         "speaker": "Finance Director, Retail",

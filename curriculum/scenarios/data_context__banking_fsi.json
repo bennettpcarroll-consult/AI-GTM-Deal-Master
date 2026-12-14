@@ -9,6 +9,8 @@
     "current_volume": "220,000 investigation searches a month",
     "growth": "about 20 percent a year",
     "seasonality": "it surges whenever new sanctions lists land",
+    "year_one_share_pct": 55,
+    "growth_pct": 20,
     "reveals": {
       "forecast": {
         "speaker": "Head of Financial Crime Technology",

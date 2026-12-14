@@ -91,7 +91,7 @@ describe('Account Pod (`SellerTeam`) system', () => {
     });
     const plays = derivePreCallPlays({
       signals: ['economic_buyer', 'paper_process'],
-      dealValueLabel: 'A$1M ACV',
+      yearOne: 'A$1M',
       tier: 2,
       seName: pod.members.se.shortName,
       rvpName: pod.members.rvp.shortName
@@ -102,7 +102,7 @@ describe('Account Pod (`SellerTeam`) system', () => {
 
     const delegations = deriveDelegationOptions({
       nextSignals: ['paper_process', 'metrics'],
-      dealValueLabel: 'A$1M ACV',
+      yearOne: 'A$1M',
       tier: 2,
       nextDrillNumber: 3
     });

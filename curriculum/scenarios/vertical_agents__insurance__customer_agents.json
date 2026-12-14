@@ -9,6 +9,8 @@
     "current_volume": "9,000 authorisation calls a day",
     "growth": "about 12 percent a year as the insurer adds employer groups",
     "seasonality": "calls jump a third in January when plan years reset",
+    "year_one_share_pct": 33,
+    "growth_pct": 12,
     "reveals": {
       "forecast": {
         "speaker": "Head of Medical Authorisations",

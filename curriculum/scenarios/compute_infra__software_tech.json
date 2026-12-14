@@ -9,6 +9,8 @@
     "current_volume": "40 million AI feature requests a month",
     "growth": "about 60 percent a year",
     "seasonality": "it peaks on weekdays during US business hours",
+    "year_one_share_pct": 50,
+    "growth_pct": 60,
     "reveals": {
       "forecast": {
         "speaker": "CFO",

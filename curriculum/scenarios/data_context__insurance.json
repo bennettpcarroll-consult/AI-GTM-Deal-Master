@@ -9,6 +9,8 @@
     "current_volume": "50,000 coverage searches a month",
     "growth": "about 10 percent a year",
     "seasonality": "it spikes after every major storm",
+    "year_one_share_pct": 50,
+    "growth_pct": 10,
     "reveals": {
       "forecast": {
         "speaker": "Head of Claims Litigation",

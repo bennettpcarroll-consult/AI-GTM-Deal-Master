@@ -18,7 +18,7 @@ export interface TableSeat {
 
 /**
  * The Live Deal Ledger: sticky right rail (288px) in the desktop Deal Room (U9).
- * Renders live ACV + floor % strip from Turn 1, reversible Signals to Win (`Verified`, `Opened`,
+ * Renders the one money line (Round 14) from Turn 1, reversible Signals to Win (`Verified`, `Opened`,
  * `At risk`, `Blocked`), active Deal Debt chips, optional Account Pod / Alignment slot,
  * and the live `#call-backchannel` multi-person thread.
  */
@@ -32,8 +32,7 @@ export function DealSheet({
   pulsingSignal,
   accent,
   debts = [],
-  acvProtectedPct = 100,
-  dealValueLabel,
+  moneyLabel,
   signalStatuses,
   backchannel = [],
   onlineCount = 3,
@@ -50,8 +49,8 @@ export function DealSheet({
   accent?: { ink: string; tint: string };
   whisper?: string | null;
   debts?: DealDebt[];
-  acvProtectedPct?: number;
-  dealValueLabel?: string;
+  /** The one money line from src/lib/deal-economics.ts (Round 14, T1): Year 1 once sized, else who holds the volume. */
+  moneyLabel?: string;
   signalStatuses?: Record<SignalId, SignalLedgerStatus>;
   backchannel?: BackchannelMessage[];
   onlineCount?: number;
@@ -80,26 +79,12 @@ export function DealSheet({
           </div>
         </div>
 
-        {/* Always-visible live ACV & floor% commercial scoreboard */}
-        <div
-          aria-label="ACV floor"
-          className="flex items-center justify-between gap-2 border-t border-hairline bg-deep/30 px-4 py-2"
-        >
-          <span className="truncate t-small font-medium tabular-nums text-ink">
-            {dealValueLabel ?? 'ACV protected'}
-          </span>
-          <span
-            className={`shrink-0 rounded-full px-2 py-0.5 text-small font-medium tabular-nums ${
-              acvProtectedPct < 85
-                ? 'bg-leak-soft text-leak-ink'
-                : acvProtectedPct === 100
-                  ? 'bg-profit-soft text-profit-ink'
-                  : 'bg-deep text-ink'
-            }`}
-          >
-            {acvProtectedPct}% floor
-          </span>
-        </div>
+        {/* The deal's one money line (Round 14, T1): no floor, no percent. */}
+        {moneyLabel && (
+          <p data-money-line="" className="border-t border-hairline bg-deep/30 px-4 py-2 t-small font-medium tabular-nums text-ink">
+            {moneyLabel}
+          </p>
+        )}
 
         {signals.length > 0 && (
           <section aria-label="Signals to win" className="border-t border-hairline p-4">

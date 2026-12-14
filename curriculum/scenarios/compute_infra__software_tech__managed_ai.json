@@ -9,6 +9,8 @@
     "current_volume": "9,000 customers, 600 in an early access group",
     "growth": "usage grows tenfold at general release",
     "seasonality": "usage follows customers' quarter ends, when reports pile up",
+    "year_one_share_pct": 10,
+    "growth_pct": 50,
     "reveals": {
       "forecast": {
         "speaker": "Head of AI Product",

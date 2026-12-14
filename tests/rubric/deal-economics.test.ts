@@ -1,0 +1,107 @@
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { loadCurriculum, scenarioFor } from '../../src/lib/curriculum/load';
+import { chooseMove, currentBeat, roomDone, roomProgress, setUpRoom, type RoomState } from '../../src/lib/deal-room';
+import { dealEconomics, deskLine, formatMoneyK, moneyLine } from '../../src/lib/deal-economics';
+import { allPaths } from '../../src/lib/paths';
+import { addOrActivateTrajectory, emptyAppState } from '../../src/lib/store';
+
+/**
+ * One deal model (Round 14, W1; docs/flywheel/round-14-synthesis.md). Benney, 2026-12-14: "real deal mechanics and actual
+ * tension in the progression". Every deal is sized from its buyers' own lines: the Year 1 commit is their stated share of
+ * the forecast, the 3-year commit follows their ramp, and every figure is simulated and says so. The ACV floor, the
+ * percentages on the debrief and the huddle, and the "Sim ·" label are gone; one deal desk line speaks instead.
+ */
+const ROOT = join(__dirname, '../..');
+const curriculum = loadCurriculum();
+const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
+const trajectoryFor = (path: ReturnType<typeof allPaths>[number]) =>
+  addOrActivateTrajectory(emptyAppState(), path.clusterId, path.verticalId, [], '2026-12-14T00:00:00.000Z', path.seatId).trajectories[0]!;
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    return statSync(full).isDirectory() ? walk(full) : /\.tsx?$/.test(name) ? [full] : [];
+  });
+}
+
+describe('one deal model from the buyers\' own lines (Round 14, T1)', () => {
+  it('every scenario states the Year 1 share and growth its ramp line describes', () => {
+    for (const scenario of Object.values(curriculum.scenarios)) {
+      const profile = scenario.consumption_profile;
+      expect(profile.year_one_share_pct, scenario.id).toBeGreaterThanOrEqual(5);
+      expect(profile.year_one_share_pct, scenario.id).toBeLessThanOrEqual(100);
+      // A share stated in the line as a percent is the number in the data.
+      const stated = profile.reveals.ramp.verbatim.match(/(\d+) percent/);
+      if (stated) expect(profile.year_one_share_pct, scenario.id).toBe(Number(stated[1]));
+    }
+  });
+
+  it('sizes every path: Year 1 under the run rate, a 3-year commit above Year 1, in Australian dollars', () => {
+    for (const path of allPaths(curriculum)) {
+      const economics = dealEconomics(curriculum, trajectoryFor(path));
+      expect(economics.yearOneK, path.where).toBeGreaterThan(0);
+      expect(economics.yearOneK, path.where).toBeLessThanOrEqual(economics.runRateK);
+      expect(economics.threeYearK, path.where).toBeGreaterThan(economics.yearOneK);
+      expect(formatMoneyK(economics.yearOneK), path.where).toMatch(/^A\$\d+(\.\d)?[kM]$/);
+      const scenario = scenarioFor(curriculum, path.clusterId, path.verticalId, path.seatId);
+      expect(economics.volumeHolder, path.where).toBe(scenario.consumption_profile.reveals.forecast.speaker);
+    }
+  });
+
+  it('reconciles the reviewers\' banking figures: A$336k Year 1, A$2.4M over three years', () => {
+    const banking = allPaths(curriculum).find((path) => path.clusterId === 'foundation_models' && path.verticalId === 'banking_fsi' && !path.seatId)!;
+    const economics = dealEconomics(curriculum, trajectoryFor(banking));
+    expect(economics.yearOneK).toBe(336);
+    expect(formatMoneyK(economics.threeYearK)).toBe('A$2.4M');
+  });
+
+  it('the money line says Simulated once sized, and names who holds the volume before', () => {
+    const economics = dealEconomics(curriculum, trajectoryFor(allPaths(curriculum)[0]!));
+    expect(moneyLine(economics, true, curriculum.room.economics)).toMatch(/^A\$.+ Year 1 · Simulated$/);
+    expect(moneyLine(economics, false, curriculum.room.economics, 'Gemma')).toContain('Gemma holds the volume');
+  });
+});
+
+describe('the deal desk replaces the floor and the percentages (Round 14, T2, T3)', () => {
+  const economics = dealEconomics(curriculum, trajectoryFor(allPaths(curriculum)[0]!));
+  const words = curriculum.room.deal_desk;
+
+  it('one deterministic line: approved at Year 1, not sized, no next step, or on hold after a walk-out', () => {
+    expect(deskLine(economics, { passed: true, sized: true, walkedOutBy: null }, words)).toBe(`Approved at ${formatMoneyK(economics.yearOneK)} Year 1`);
+    expect(deskLine(economics, { passed: true, sized: false, walkedOutBy: null }, words)).toBe(words.unsized);
+    expect(deskLine(economics, { passed: false, sized: true, walkedOutBy: null }, words)).toBe(words.none);
+    expect(deskLine(economics, { passed: false, sized: true, walkedOutBy: 'Gemma' }, words)).toContain('Gemma walked out');
+  });
+
+  it('the screens draw it: debrief desk line, Deal card money, drawer money line; no floor, no "Sim ·", no percent in the huddle', () => {
+    const room = read('src/components/room-session.tsx');
+    expect(room).toContain('data-deal-desk');
+    expect(room).toContain('deskLine(');
+    expect(room).not.toMatch(/core_gate_pass_min\}%/);
+    expect(read('src/components/deal-card.tsx')).toContain('data-deal-money');
+    expect(read('src/components/reveal/deal-sheet.tsx')).toContain('data-money-line');
+    for (const file of walk(join(ROOT, 'src'))) {
+      const text = readFileSync(file, 'utf8');
+      expect(text, file).not.toMatch(/deriveLiveFloorPct|deriveDealValueLabel|Sim ·|% floor|ACV floor/);
+    }
+    expect(existsSync(join(ROOT, 'src/lib/deal-economics.ts'))).toBe(true);
+  });
+});
+
+describe('a walk-out reads as a walk-out (Round 14, A-014)', () => {
+  it('the bar stops where the meeting ended and never fills to the end', () => {
+    const path = allPaths(curriculum).find((candidate) => candidate.clusterId === 'foundation_models' && candidate.verticalId === 'banking_fsi' && !candidate.seatId)!;
+    const { rc, state } = setUpRoom(curriculum, { clusterId: path.clusterId, verticalId: path.verticalId, tier: 1, mode: 'drill', drillIndex: 2 });
+    let rs: RoomState = state;
+    for (let step = 0; step < 80 && !roomDone(rs); step += 1) {
+      const beat = currentBeat(rc, rs)!;
+      rs = chooseMove(rc, rs, beat.moves.findIndex((move) => move.kind === 'trap')).state;
+    }
+    expect(rs.walkedOut).toBe(true);
+    const { value, max } = roomProgress(rs);
+    expect(value).toBeLessThan(max);
+    expect(read('src/components/room-session.tsx')).toContain("tone={view.walkedOut");
+  });
+});

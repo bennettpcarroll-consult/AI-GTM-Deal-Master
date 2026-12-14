@@ -66,7 +66,7 @@ const DEBT_RULES: Record<DealDebtCategory, DebtRule> = {
     channel: '#deal-desk-review',
     resolvesOnSignal: 'metrics',
     pingBody: 'Finance noted the ROI baseline is still directional. Expect a commit haircut unless hard metrics land.',
-    detonationBody: 'CFO paused Year-1 sign-off: without a verified baseline metric, Finance is modelling a 10% floor cut.'
+    detonationBody: 'CFO paused Year-1 sign-off: without a verified baseline metric, Finance will not size Year 1.'
   },
   security_gap: {
     label: 'Security & paper gap',

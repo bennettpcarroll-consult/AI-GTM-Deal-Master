@@ -9,6 +9,8 @@
     "current_volume": "40,000 staff questions a month, 3,000 staff in a first region",
     "growth": "questions triple once all 9,000 branch and service staff join",
     "seasonality": "questions spike at every rate or product change and at year end",
+    "year_one_share_pct": 10,
+    "growth_pct": 50,
     "reveals": {
       "forecast": {
         "speaker": "Head of Service Operations",

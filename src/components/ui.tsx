@@ -14,14 +14,18 @@ export function ProgressBar({
   max,
   label,
   caption,
-  detail
+  detail,
+  tone = 'profit'
 }: {
   value: number;
   max: number;
   label: string;
   caption?: string;
   detail?: string;
+  /** `leak` paints the filled part red: a meeting that ended on a walk-out (Round 14, A-014). */
+  tone?: 'profit' | 'leak';
 }) {
+  const fill = tone === 'leak' ? 'bg-leak' : 'bg-profit';
   const clamped = max <= 0 ? 0 : Math.max(0, Math.min(max, value));
   const percent = max === 0 ? 0 : Math.min(100, Math.round((clamped / max) * 100));
   const segmented = max > 0 && max <= 6;
@@ -48,19 +52,19 @@ export function ProgressBar({
               <span
                 key={idx}
                 className={`h-full flex-1 rounded-full transition-colors duration-bar ease-out ${
-                  filled ? 'bg-profit' : 'bg-muted ring-1 ring-inset ring-rule'
+                  filled ? fill : 'bg-muted ring-1 ring-inset ring-rule'
                 }`}
               />
             );
           })
         ) : (
-          <div className="h-full rounded-full bg-profit transition-[width] duration-bar ease-out" style={{ width: `${percent}%` }} />
+          <div className={`h-full rounded-full ${fill} transition-[width] duration-bar ease-out`} style={{ width: `${percent}%` }} />
         )}
       </div>
       {count && (
         <span className="text-small font-medium shrink-0 whitespace-nowrap font-medium tabular-nums text-ink">
           {count}
-          {detail && <span className="hidden font-normal text-slate lg:inline"> · {detail}</span>}
+          {detail && tone !== 'leak' && <span className="hidden font-normal text-slate lg:inline"> · {detail}</span>}
         </span>
       )}
     </div>

@@ -9,6 +9,8 @@
     "current_volume": "60 lawyers, 15 on acquisition and licence work in the trial",
     "growth": "seats quadruple once commercial and the open source office join",
     "seasonality": "deal work peaks when acquisitions cluster before the fiscal year end",
+    "year_one_share_pct": 25,
+    "growth_pct": 50,
     "reveals": {
       "forecast": {
         "speaker": "Director of Legal Operations",

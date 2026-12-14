@@ -9,6 +9,8 @@
     "current_volume": "60,000 trial-matching searches a month",
     "growth": "about 30 percent a year",
     "seasonality": "it spikes each quarter when new oncology trials open",
+    "year_one_share_pct": 50,
+    "growth_pct": 30,
     "reveals": {
       "forecast": {
         "speaker": "Chief Research Information Officer",

@@ -1,19 +1,16 @@
 import type { AccountPod, DelegationOption, PodRole, PreCallPlay } from './account-pod';
-import { dealBrief } from './brief';
-import type { Curriculum } from './curriculum/load';
-import type { ClusterId, SignalId, Tier, VerticalId } from './curriculum/schema';
-import { acvProtectedPct, type DealDebt, type DifficultyMode } from './deal-debt';
+import type { SignalId, Tier } from './curriculum/schema';
+import type { DealDebt } from './deal-debt';
 import type { Beat, Pick } from './deal-room';
 import type { ArchetypeAssignment } from './role-archetypes';
 import type { Binding } from './simulator';
-import type { Trajectory } from './store';
 
 /**
  * Anti-Quiz Deal Room Adapter (Steps 1–4 + Account Pod engine).
  *
  * Pure deterministic enrichment layer sitting on top of existing paths, scenarios, and
  * authored arcs—zero root content rewrite. Drives:
- * 1. Live intra-session ACV floor & reversible signal ledger states (`at_risk` / `blocked`)
+ * 1. Reversible signal ledger states (`at_risk` / `blocked`); the floor percentage was retired in Round 14
  * 2. Multi-person `#call-backchannel` Account Pod thread (SE, RVP, Deal Desk & Legal)
  * 3. Deterministic 4-chip Proof Pinning sets (including delegated breakout assets),
  *    Stakeholder Cut-Ins, and Hold-the-Line pushbacks
@@ -58,67 +55,6 @@ export interface PushbackBeat {
   holdLineLabel: string;
   concedeLabel: string;
   acvConcessionPct: number;
-}
-
-const LAYER_BASE_ACV_K: Record<ClusterId, number> = {
-  compute_infra: 850,
-  foundation_models: 620,
-  data_context: 480,
-  agentic_harness: 390,
-  vertical_agents: 320
-};
-
-const VERTICAL_MULTIPLIER: Partial<Record<VerticalId, number>> = {
-  banking_fsi: 1.35,
-  insurance: 1.15,
-  defence: 1.4,
-  government: 1.25,
-  telco: 1.2,
-  healthcare: 1.1,
-  grocery: 1.1,
-  retail: 1.0,
-  liquor: 0.95,
-  law_firms: 0.9,
-  consumer_brands: 0.95,
-  software_tech: 1.05
-};
-
-/**
- * Returns the compact ACV label for the DEAL LEDGER strip.
- * Uses the account's disclosed deal value when authored, or a clearly labelled
- * simulated baseline derived deterministically from stack layer x vertical (G11).
- */
-export function deriveDealValueLabel(curriculum: Curriculum, trajectory: Trajectory): string {
-  const brief = dealBrief(curriculum, trajectory);
-  if (brief.account.value?.amount) {
-    return brief.account.value.amount.replace(/^About\s+/i, '').replace(/\s+a year$/i, ' ACV');
-  }
-  const base = LAYER_BASE_ACV_K[trajectory.clusterId] ?? 400;
-  const mult = VERTICAL_MULTIPLIER[trajectory.verticalId] ?? 1;
-  const rounded = Math.round((base * mult) / 10) * 10;
-  const formatted = rounded >= 1000 ? `$${(rounded / 1000).toFixed(1)}M` : `$${rounded}k`;
-  return `Sim · ${formatted} ACV`;
-}
-
-/**
- * Live ACV floor percentage (50..100) combining cross-pillar Deal Debt and
- * intra-session picks (`weak` -4%, `trap` -10%, scaled 1.5x under `hostile_board`)
- * plus any explicit Hold-the-Line concession.
- */
-export function deriveLiveFloorPct(
-  debts: DealDebt[],
-  picks: Pick[],
-  difficulty: DifficultyMode = 'standard',
-  concessionPct: number = 0
-): number {
-  const baseFromDebts = acvProtectedPct(debts, difficulty);
-  const mult = difficulty === 'hostile_board' ? 1.5 : 1;
-  let sessionLoss = concessionPct * 100;
-  for (const pick of picks) {
-    if (pick.kind === 'trap') sessionLoss += 10 * mult;
-    else if (pick.kind === 'weak') sessionLoss += 4 * mult;
-  }
-  return Math.max(50, Math.min(100, Math.round(baseFromDebts - sessionLoss)));
 }
 
 /**
@@ -246,7 +182,7 @@ export function deriveBackchannelThread({
       turnIndex: 0,
       ...senderFor(debtRole),
       timestampLabel: '2m ago',
-      body: `Heads up: unresolved ${first.label.toLowerCase()} from Pillar 0${first.originTier} is active in this room (-${Math.round(first.acvPenaltyPct * 100)}% floor risk).`,
+      body: `Heads up: unresolved ${first.label.toLowerCase()} from Pillar 0${first.originTier} is active in this room (it puts Year 1 at risk).`,
       severity: 'critical',
       tag: 'Deal Debt',
       isUnread: false
@@ -285,9 +221,9 @@ export function deriveBackchannelThread({
         timestampLabel: beat ? '2m ago' : 'Just now',
         body: atRiskSignal
           ? `That trap shook buyer trust and put ${signalLabel(atRiskSignal)} at risk. Re-anchor on hard evidence next.`
-          : 'Careful—that answer triggered buyer skepticism and compressed your ACV floor. Recover on the next turn.',
+          : 'Careful, that answer cooled the room. Recover on the next turn.',
         severity: 'critical',
-        tag: atRiskSignal ? 'Signal at risk' : 'Floor pressure',
+        tag: atRiskSignal ? 'Signal at risk' : 'Room cooled',
         isUnread: !beat
       });
     } else if (lastPick.kind === 'elite' && lastPick.signal) {
@@ -353,7 +289,7 @@ export function deriveBackchannelThread({
       turnIndex: picks.length + 2,
       ...senderFor('se'),
       timestampLabel: 'Just now',
-      body: 'Both proofs aligned with the buyer blocker—your ACV floor is protected for this move.',
+      body: 'Both proofs answered the buyer blocker.',
       severity: 'coach',
       tag: '+Proof aligned',
       isUnread: true
@@ -377,7 +313,7 @@ export function deriveBackchannelThread({
       turnIndex: picks.length + 3,
       ...senderFor('rvp'),
       timestampLabel: 'Just now',
-      body: 'Text-book conviction. Holding the floor kept the full Year-1 ACV intact.',
+      body: 'Text-book conviction. Holding price kept Year 1 intact.',
       severity: 'coach',
       tag: '!! Brilliant',
       isUnread: true
@@ -388,9 +324,9 @@ export function deriveBackchannelThread({
       turnIndex: picks.length + 3,
       ...senderFor('rvp'),
       timestampLabel: 'Just now',
-      body: 'You gave up 15% of Year-1 ACV under pressure. Watch the floor drop in the Deal Ledger.',
+      body: 'You gave up 15% of Year 1 under pressure. The deal desk will ask who approved it.',
       severity: 'critical',
-      tag: '-15% Floor',
+      tag: '-15% Year 1',
       isUnread: true
     });
   }

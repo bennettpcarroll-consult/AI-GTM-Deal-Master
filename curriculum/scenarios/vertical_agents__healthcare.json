@@ -9,6 +9,8 @@
     "current_volume": "250,000 patient encounters a month",
     "growth": "about 8 percent a year",
     "seasonality": "it peaks in winter with flu and respiratory visits",
+    "year_one_share_pct": 60,
+    "growth_pct": 8,
     "reveals": {
       "forecast": {
         "speaker": "CMIO",

@@ -34,8 +34,6 @@ import {
 import {
   cutInForBeat,
   deriveBackchannelThread,
-  deriveDealValueLabel,
-  deriveLiveFloorPct,
   deriveSignalLedgerStatuses,
   proofChipsForBeat,
   pushbackForBeat,
@@ -50,6 +48,7 @@ import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, forecastWithMeeting, provenOutside, type Forecast } from '@/lib/forecast';
 import { dealBoard, fillBoard } from '@/lib/deal-board';
+import { dealEconomics, deskLine, formatMoneyK, moneyLine } from '@/lib/deal-economics';
 import { DealBoard } from './deal-board';
 import { play } from './sound';
 import { dayKey, recordActivity } from '@/lib/engagement';
@@ -125,7 +124,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     [curriculum, cluster.id, vertical.id, seatId, tier, mode, drillIndex, fastTrack, beatIds?.join(','), heardObjections, attempt, carry, difficulty]
   );
   const debts = useMemo(() => deriveDealDebts(curriculum, trajectory.sessions, tier), [curriculum, trajectory.sessions, tier]);
-  const dealValueLabel = useMemo(() => deriveDealValueLabel(curriculum, trajectory), [curriculum, trajectory]);
+  // One deal model from the buyers' own lines (Round 14, T1): the Year 1 commit shows once the volume is proven.
+  const economics = useMemo(() => dealEconomics(curriculum, trajectory), [curriculum, trajectory]);
+  const sizedBefore = useMemo(() => dealBoard(curriculum, trajectory).some((row) => row.signal === 'metrics' && row.state === 'proven'), [curriculum, trajectory]);
+  const yearOne = sizedBefore ? formatMoneyK(economics.yearOneK) : null;
   const { payload, rc } = setup;
   const scene = rc.arc;
   const skillIds = useMemo(
@@ -177,22 +179,22 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       derivePreCallPlays({
         // Never asked twice (Round 12, A-017): a plan to qualify what the deal already proved is never offered again.
         signals: setup.state.sim.targetSignals.filter((signal) => !provenElsewhere.has(signal)),
-        dealValueLabel,
+        yearOne,
         tier,
         seName: pod.members.se.shortName,
         rvpName: pod.members.rvp.shortName
       }),
-    [setup.state.sim.targetSignals, provenElsewhere, dealValueLabel, tier, pod.members.se.shortName, pod.members.rvp.shortName]
+    [setup.state.sim.targetSignals, provenElsewhere, yearOne, tier, pod.members.se.shortName, pod.members.rvp.shortName]
   );
   const delegationOptions = useMemo(
     () =>
       deriveDelegationOptions({
         nextSignals: setup.state.sim.targetSignals,
-        dealValueLabel,
+        yearOne,
         tier,
         nextDrillNumber: drillIndex + 1
       }),
-    [setup.state.sim.targetSignals, dealValueLabel, tier, drillIndex]
+    [setup.state.sim.targetSignals, yearOne, tier, drillIndex]
   );
   const savedPlayId = trajectory.pod?.selectedPlays?.[slotKey];
   const [selectedPlayId, setSelectedPlayId] = useState<string>(
@@ -252,8 +254,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     pushback?: PushbackBeat | null;
   } | null>(null);
   const [pinnedChips, setPinnedChips] = useState<string[]>([]);
-  const [proofPenaltyPct, setProofPenaltyPct] = useState(0);
-  const [concessionPct, setConcessionPct] = useState(0);
   const [pushbackChoice, setPushbackChoice] = useState<'held' | 'conceded' | null>(null);
   const [pushbackUsed, setPushbackUsed] = useState(false);
   const [asideMode, setAsideMode] = useState<TeamAsideMode>('ping');
@@ -416,7 +416,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     if (!reaction?.pushback || pushbackChoice !== null) return;
     setPushbackChoice(decision);
     if (decision === 'conceded') {
-      setConcessionPct((prev) => prev + reaction.pushback!.acvConcessionPct);
       play('tension', effectiveSound);
       update((current) => adjustPodAlignment(current, trajectory.id, -5));
     } else {
@@ -457,9 +456,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       // The verdict holds for its reading time before the moves rise (Round 11): skipping here flashed it for one frame.
       reveal.startCatch({ prev: room, goal: goalFor(beat), note: { good: index === beat.catchLine.risk, risk: beat.catchLine.sentences[beat.catchLine.risk] ?? '', why: beat.catchLine.why }, moves: beat.moves.length });
       return;
-    }
-    if (proofStatus === 'off_target') {
-      setProofPenaltyPct((prev) => prev + 0.04);
     }
     const { state, outcome } = chooseMove(rc, room, index);
     played.current = [...played.current, index];
@@ -708,7 +704,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   if (phase === 'huddle') {
     const firstRoom = trajectory.sessions.length === 0;
     const retry = !isBoss && trajectory.sessions.some((session) => session.tier === tier && session.drillId === (drill?.id ?? null) && !session.passed);
-    const rules = isBoss ? 'No coaching. Zero red flags.' : `Every move stands. Win every signal, score ${rubric.core_gate_pass_min}%.`;
+    // No percent in the huddle (Round 14, B-018): the rule in words; the deal desk speaks on the debrief.
+    const rules = isBoss ? 'No coaching. Zero red flags.' : 'Every move stands. Win every signal, most moves right first time.';
     const huddleCopy = curriculum.room.huddle;
     const prevDrillId = rubric.drills[drillIndex - 1]?.id ?? null;
     const prevSession = drillIndex > 0
@@ -904,11 +901,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const attn = BEAT_ATTENTION[attnBeat];
   const shownPicks = reaction && !reactionSettled ? reaction.prevRoom.picks : view.picks;
   const shownBindings = reaction && !reactionSettled ? reaction.prevRoom.sim.bindings : view.sim.bindings;
-  const liveFloorPct = deriveLiveFloorPct(
-    debts,
-    shownPicks,
-    difficulty,
-    concessionPct + proofPenaltyPct
+  // The floor percentage is gone (Round 14, T2, 3 of 3): a miss costs a named thing (a seat cools, a signal stays open), and
+  // the money is the one Year 1 line, shown once the buyer has proven the volume.
+  const moneyLabel = moneyLine(
+    economics,
+    sizedBefore || view.sim.bindings.metrics?.bars === 4,
+    curriculum.room.economics,
+    memoryName(economics.volumeHolder)
   );
   const signalStatuses = deriveSignalLedgerStatuses(roomSignals, shownBindings, shownPicks, debts);
   // The floor change lives in the header's floor, not as a chip in the dock (Round 11, T5): the dock holds one lesson.
@@ -994,7 +993,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         }
       : null;
   const completion = done
-    ? { verified: verifiedNow, total: roomSignals.length, floor: liveFloorPct, forecast: forecastMove }
+    ? { verified: verifiedNow, total: roomSignals.length, forecast: forecastMove }
     : null;
   const trapTriggered = Boolean(reaction && reactionSettled && reaction.outcome.kind !== 'elite');
 
@@ -1050,8 +1049,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   max={progress.max}
                   label="Meeting progress"
                   // The phase alone on a phone, so the signals pill never clips it (Round 7, A-015, B-011); the count joins from lg.
-                  caption={done && (!reaction || reactionSettled) ? (view.walkedOut ? curriculum.room.meeting_end.walked_out : curriculum.room.meeting_end.closed) : curriculum.room.agenda[agendaPhase(progress.value, progress.max)]}
+                  // A walk-out counts moves, as the debrief does ("Walked out at move 3"), never bar units, and its bar is red
+                  // where it stopped (Round 14, A-014).
+                  caption={done && (!reaction || reactionSettled) ? (view.walkedOut ? `${curriculum.room.meeting_end.walked_out} at move ${view.picks.length}` : curriculum.room.meeting_end.closed) : curriculum.room.agenda[agendaPhase(progress.value, progress.max)]}
                   detail={`${progress.value} of ${progress.max}`}
+                  tone={view.walkedOut && done && (!reaction || reactionSettled) ? 'leak' : 'profit'}
                 />
               </div>
               <div className="flow-bar-right">
@@ -1315,8 +1317,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               pulsingSignal={reaction?.upgraded?.signal ?? null}
               accent={{ ink: color, tint }}
               debts={debts}
-              acvProtectedPct={liveFloorPct}
-              dealValueLabel={dealValueLabel}
+              moneyLabel={moneyLabel}
               signalStatuses={signalStatuses}
               backchannel={visibleMessages}
               onlineCount={pod.activeCount + 1}
@@ -1364,7 +1365,7 @@ function ReactionCard({
   lessonReady: boolean;
   speakerName?: string | null;
   /** Set on the last beat: how the meeting ended, shown before the CTA. */
-  completion: { verified: number; total: number; floor: number; forecast: { before: string; after: string } | null } | null;
+  completion: { verified: number; total: number; forecast: { before: string; after: string } | null } | null;
   done: boolean;
   walkedOut: boolean;
   reduced: boolean;
@@ -1859,14 +1860,23 @@ function Debrief({
     [grade.passed, isBoss, trajectory, curriculum, tier, drillIndex]
   );
   const proofTurn = (id: string | null | undefined) => (id ? record.transcript.find((turn) => turn.id === id && turn.speaker === 'buyer') : undefined);
-  const headline = grade.passed
-    ? isBoss
-      ? scene
-        ? 'Capstone cleared.'
-        : 'Boss defeated.'
-      : curriculum.room.debrief_headline.passed
-    : // What is still to win is said once, by the anchor line below, naming every missing signal (Round 8, T7).
-      curriculum.room.debrief_headline.failed;
+  const headline = grade.passed ? (scene ? 'Capstone cleared.' : 'Boss defeated.') : curriculum.room.deal_desk.none;
+  // The deal desk (Round 14, T3, 3 of 3): one line from the deal model replaces the score and the percent. It approves
+  // the Year 1 commit once the buyer has proven the volume, or says why the deal is not moving.
+  const priorSessions = (trajectory?.sessions ?? []).filter((session) => session.id !== record.id);
+  const boardRows = dealBoard(curriculum, { sessions: priorSessions }, record);
+  const economics = trajectory ? dealEconomics(curriculum, trajectory) : null;
+  const desk = economics
+    ? deskLine(
+        economics,
+        {
+          passed: grade.passed,
+          sized: boardRows.find((row) => row.signal === 'metrics')?.state === 'proven',
+          walkedOutBy: walkoutRole ? nameOf(walkoutRole) : null
+        },
+        curriculum.room.deal_desk
+      )
+    : null;
   // The key win (Round 11, T6): the last buyer line that verified a signal you came for, in their words.
   const wonTurn = grade.targetSignals
     .filter((signal) => grade.bindings[signal].bars === 4)
@@ -1955,18 +1965,23 @@ function Debrief({
           <div className="p-6 lg:p-8">
             {/* So what first (Benney, Round 11: "the high level so what, this is the key win that you had"). The score is a
                 small line; the buyer line you won, and who said it, leads; then the anchor you walked in with, answered. */}
-            <p data-debrief-score="" className="t-small font-medium text-slate">
-              {!isBoss && <span className="text-ink">{headline}</span>}{' '}
-              <span className="tabular-nums" style={{ color: grade.passed ? BRAND.profitInk : color }}>
-                {grade.score}%
-              </span>
-              {improvedFrom !== null && (
-                <span data-improved="" className="tabular-nums">
-                  {' '}
-                  · ↑ Up from {improvedFrom}% last time
+            {isBoss ? (
+              <p data-debrief-score="" className="t-small font-medium text-slate">
+                <span className="tabular-nums" style={{ color: grade.passed ? BRAND.profitInk : color }}>
+                  {grade.score}%
                 </span>
-              )}
-            </p>
+                {improvedFrom !== null && (
+                  <span data-improved="" className="tabular-nums">
+                    {' '}
+                    · ↑ Up from {improvedFrom}% last time
+                  </span>
+                )}
+              </p>
+            ) : (
+              <p data-debrief-score="" data-deal-desk="" className="t-small font-medium text-slate">
+                {curriculum.room.deal_desk.label} · <span className={grade.passed ? 'text-profit-ink' : 'text-ink'}>{desk}</span>
+              </p>
+            )}
             {wonTurn && (
               <div className="mt-4">
                 <WonLine turn={wonTurn} name={nameOf(wonTurn.speakerRole)} role={shortRole(splitSpeaker(wonTurn.speakerRole).role || wonTurn.speakerRole)} cast={castOf(wonTurn.speakerRole) ?? null} />
@@ -2007,7 +2022,7 @@ function Debrief({
                     : ''}
               </p>
               <DealBoard
-                rows={dealBoard(curriculum, { sessions: (trajectory?.sessions ?? []).filter((session) => session.id !== record.id) }, record)}
+                rows={boardRows}
                 words={curriculum.room.board}
                 nameFor={nameOf}
                 highlight={grade.targetSignals}
@@ -2015,14 +2030,14 @@ function Debrief({
             </div>
 
             {room.picks.length > 0 && (
-              <div className="mt-4 flex items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2">
-                <span className="text-small font-medium text-slate">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-tile border border-hairline bg-paper px-4 py-2">
+                <span className="whitespace-nowrap text-small font-medium text-slate">
                   Move by move ·{' '}
                   <span className="tabular-nums text-ink">
                     {room.picks.filter((pick) => pick.kind === 'elite').length} of {room.picks.length} strong
                   </span>
                 </span>
-                <ol className="flex items-center gap-1.5" aria-label="Move by move">
+                <ol className="flex flex-wrap items-center gap-1" aria-label="Move by move">
                   {room.picks.map((pick, idx) => (
                     <li key={`${pick.beatId}-${idx}`}>
                       {/* The call timeline (R2, AG-UX-22): each move opens what was said. It inspects, it never replays. */}

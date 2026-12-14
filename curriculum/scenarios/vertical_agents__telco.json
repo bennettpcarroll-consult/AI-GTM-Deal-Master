@@ -9,6 +9,8 @@
     "current_volume": "about 1.6 million eligible billing calls a year",
     "growth": "flat volume, rising cost per call",
     "seasonality": "bill-shock calls peak in January and after price changes",
+    "year_one_share_pct": 50,
+    "growth_pct": 0,
     "reveals": {
       "forecast": {
         "speaker": "Finance Director, Consumer",

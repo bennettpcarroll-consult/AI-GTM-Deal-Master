@@ -9,6 +9,8 @@
     "current_volume": "one use case in the bootcamp: shortage reallocation across 6,000 restaurants and 9 distributors",
     "growth": "three more use cases planned: promotion planning, waste reduction and supplier risk",
     "seasonality": "shortages cluster around national promotions and summer menus",
+    "year_one_share_pct": 25,
+    "growth_pct": 50,
     "reveals": {
       "forecast": {
         "speaker": "VP Supply Chain",

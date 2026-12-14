@@ -9,6 +9,8 @@
     "current_volume": "6 million agent API calls a month across 90 policy and claims APIs",
     "growth": "about 50 percent a year as claims and broker channels add agents",
     "seasonality": "calls triple in the week after a storm when claims surge",
+    "year_one_share_pct": 50,
+    "growth_pct": 50,
     "reveals": {
       "forecast": {
         "speaker": "Head of Integration",
