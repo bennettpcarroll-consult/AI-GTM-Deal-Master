@@ -102,9 +102,12 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
     expect(cutIn).not.toBeNull();
     expect(cutIn!.role).toBe('CFO');
 
-    const pushback = pushbackForBeat(beat, 2);
+    // Round 14, T9 (3 of 3): the squeeze asks just past the desk's band, and a 3-year term trades inside it.
+    const pushback = pushbackForBeat(beat, 2, curriculum.room.pushback);
     expect(pushback).not.toBeNull();
-    expect(pushback!.acvConcessionPct).toBe(0.15);
+    expect(pushback!.acvConcessionPct).toBe(0.22);
+    expect(pushback!.bandTermPct).toBeLessThan(22);
+    expect(pushback!.tradeLabel).toContain('3-year term');
   });
 
   it('wires BackchannelThread, the money line, ProofChipBar, Cut-Ins, and HoldTheLineInline with zero countdown clock (G07)', () => {

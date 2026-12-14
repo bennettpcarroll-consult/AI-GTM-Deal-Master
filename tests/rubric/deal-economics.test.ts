@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadCurriculum, scenarioFor } from '../../src/lib/curriculum/load';
 import { chooseMove, currentBeat, roomDone, roomProgress, setUpRoom, type RoomState } from '../../src/lib/deal-room';
-import { dealEconomics, deskLine, formatMoneyK, moneyLine } from '../../src/lib/deal-economics';
+import { championNote, costSheet, dealEconomics, deskLine, formatMoneyK, moneyLine } from '../../src/lib/deal-economics';
 import { allPaths } from '../../src/lib/paths';
 import { addOrActivateTrajectory, emptyAppState } from '../../src/lib/store';
 
@@ -130,5 +130,44 @@ describe('the signing limit is deal state, and the stages can fall back (Round 1
     const home = read('src/app/page.tsx');
     expect(home).toContain('curriculum.room.forecast.stages.map');
     expect(home).not.toContain('acv_band');
+  });
+});
+
+describe('between meetings and on paper (Round 14, W3)', () => {
+  const banking = () => {
+    const path = allPaths(curriculum).find((candidate) => candidate.clusterId === 'foundation_models' && candidate.verticalId === 'banking_fsi' && !candidate.seatId)!;
+    return dealEconomics(curriculum, trajectoryFor(path));
+  };
+
+  it('the champion\'s note comes from deal state: a slip, a co-signer, or what Year 1 buys; nothing new, no note', () => {
+    const economics = banking();
+    const words = curriculum.room.champion_note;
+    expect(championNote(economics, { slippedBy: 'Gemma', sized: true, signerKnown: true, beforeProcurement: true }, words)).toContain('Gemma wants the next step in writing');
+    expect(championNote(economics, { slippedBy: null, sized: true, signerKnown: true, beforeProcurement: true }, words)).toContain('The CFO will want the 3-year A$2.4M view');
+    expect(championNote(economics, { slippedBy: null, sized: true, signerKnown: false, beforeProcurement: true }, words)).toContain('A$336k in Year 1');
+    expect(championNote(economics, { slippedBy: null, sized: false, signerKnown: false, beforeProcurement: true }, words)).toBeNull();
+    expect(read('src/components/deal-card.tsx')).toContain('data-champion-note');
+  });
+
+  it('catch the row: every path\'s cost sheet has three rows and exactly one Finance would send back', () => {
+    for (const path of allPaths(curriculum)) {
+      const economics = dealEconomics(curriculum, trajectoryFor(path));
+      const sheet = costSheet(economics, 'Jisoo', curriculum.room.cost_sheet);
+      expect(sheet.rows, path.where).toHaveLength(3);
+      expect([1, 2], path.where).toContain(sheet.wrong);
+      expect(sheet.why.length, path.where).toBeGreaterThan(10);
+    }
+    const sheet = costSheet(banking(), 'Jisoo', curriculum.room.cost_sheet);
+    expect(sheet.rows[2]!.value).toBe('A$2.4M · Jisoo signs');
+    expect(sheet.why).toBe('Above A$1M, the CFO signs, not Jisoo.');
+    expect(read('src/components/reveal/huddle.tsx')).toContain('data-cost-sheet');
+  });
+
+  it('the squeeze asks past the desk band and offers a term trade inside it; the follow-up carries the Year 1 figure', () => {
+    const hold = read('src/components/reveal/hold-the-line.tsx');
+    expect(hold).toContain("choice: 'traded'");
+    expect(curriculum.room.pushback.trade).toContain('3-year term');
+    expect(read('src/lib/follow-up.ts')).toContain('money');
+    expect(read('src/components/room-session.tsx')).toContain('data-follow-up-money');
   });
 });

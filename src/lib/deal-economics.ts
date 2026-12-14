@@ -57,6 +57,8 @@ export type DealEconomics = {
   coSigner: string;
   /** The 3-year commit passes the signing limit, so the co-signer must sign (Round 14, T6). */
   overLimit: boolean;
+  /** Today's volume, in the buyer's words. */
+  volume: string;
 };
 
 /** A$336k, A$1.1M, A$2.4M. */
@@ -89,7 +91,8 @@ export function dealEconomics(curriculum: Curriculum, trajectory: Trajectory): D
     volumeHolder: profile.reveals.forecast.speaker,
     signingLimitK: profile.signing_limit_k ?? null,
     coSigner: profile.co_signer,
-    overLimit: profile.signing_limit_k !== undefined && threeYearK > profile.signing_limit_k
+    overLimit: profile.signing_limit_k !== undefined && threeYearK > profile.signing_limit_k,
+    volume: profile.current_volume
   };
 }
 
@@ -125,4 +128,58 @@ export function deskLine(
 /** "the CFO", "the management committee": a title reads with "the", a name-like role ("Executive Director") too. */
 export function signerPhrase(coSigner: string): string {
   return /^the /i.test(coSigner) ? coSigner : `the ${coSigner}`;
+}
+
+/**
+ * The champion's note between meetings (Round 14, T7, 3 of 3): one line from the inside, chosen deterministically from
+ * deal state, never a live agent (G08). A slip asks for the next step in writing; a 3-year commit over the signing limit
+ * warns that the co-signer wants the 3-year view; a sized deal asks what Year 1 buys. Nothing new, no note.
+ */
+export function championNote(
+  economics: DealEconomics,
+  state: { slippedBy: string | null; sized: boolean; signerKnown: boolean; beforeProcurement: boolean },
+  words: { slipped: string; cosign: string; sized: string }
+): string | null {
+  if (state.slippedBy) return words.slipped.replace('{name}', state.slippedBy);
+  if (state.signerKnown && economics.overLimit && state.beforeProcurement) {
+    return words.cosign.replace('{signer}', economics.coSigner).replace('{amount}', formatMoneyK(economics.threeYearK));
+  }
+  if (state.sized) return words.sized.replace('{amount}', formatMoneyK(economics.yearOneK));
+  return null;
+}
+
+export interface CostSheet {
+  rows: { label: string; value: string }[];
+  /** The row Finance would send back. */
+  wrong: number;
+  why: string;
+}
+
+/**
+ * Catch the row (Round 14, T8, 3 of 3): the SE's cost sheet, three rows from the deal model, one of them wrong the way
+ * a rushed sheet is. Over the signing limit, the 3-year row names the wrong signer; otherwise the Year 1 row prices the
+ * full forecast instead of the share the buyer committed. Deterministic, one tap, unscored, every path.
+ */
+export function costSheet(
+  economics: DealEconomics,
+  ebName: string,
+  words: { volume: string; year_one: string; three_year: string; share: string; signs: string; why_cosign: string; why_commit: string }
+): CostSheet {
+  const fillWords = (template: string, values: Record<string, string | number>) => template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
+  const signerWrong = economics.overLimit && economics.signingLimitK !== null;
+  const yearOne = signerWrong
+    ? fillWords(words.share, { pct: economics.yearOneSharePct, amount: formatMoneyK(economics.yearOneK) })
+    : fillWords(words.share, { pct: 100, amount: formatMoneyK(economics.runRateK) });
+  const threeYear = fillWords(words.signs, { amount: formatMoneyK(economics.threeYearK), name: signerWrong ? ebName : economics.overLimit ? economics.coSigner : ebName });
+  return {
+    rows: [
+      { label: words.volume, value: economics.volume },
+      { label: words.year_one, value: yearOne },
+      { label: words.three_year, value: threeYear }
+    ],
+    wrong: signerWrong ? 2 : 1,
+    why: signerWrong
+      ? fillWords(words.why_cosign, { limit: formatMoneyK(economics.signingLimitK!), signer: economics.coSigner, name: ebName })
+      : fillWords(words.why_commit, { pct: economics.yearOneSharePct })
+  };
 }

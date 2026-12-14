@@ -16,6 +16,8 @@ export interface FollowUp {
   confirmed: Array<{ signal: SignalId; label: string; quote: string; by: string }>;
   gaps: Array<{ signal: SignalId; label: string }>;
   next: string | null;
+  /** The deal's sizing in one line, once the buyer has proven the volume (Round 14, B-022). */
+  money?: string | null;
 }
 
 export function compileFollowUp(input: {
@@ -25,6 +27,7 @@ export function compileFollowUp(input: {
   label: (signal: SignalId) => string;
   nameOf: (speakerRole: string) => string;
   next: string | null;
+  money?: string | null;
 }): FollowUp {
   const confirmed: FollowUp['confirmed'] = [];
   const gaps: FollowUp['gaps'] = [];
@@ -37,15 +40,16 @@ export function compileFollowUp(input: {
     if (turn) confirmed.push({ signal, label: input.label(signal), quote: turn.content, by: input.nameOf(turn.speakerRole ?? '') });
     else gaps.push({ signal, label: input.label(signal) });
   }
-  return { confirmed, gaps, next: input.next };
+  return { confirmed, gaps, next: input.next, money: input.money ?? null };
 }
 
 /** Plain text for the clipboard: short lines a seller can paste into an email as is. Fixed words come from `room.json`. */
-export function followUpText(followUp: FollowUp, words: { open: string; open_none: string; none: string; gaps: string; next: string }): string {
+export function followUpText(followUp: FollowUp, words: { open: string; open_none: string; none: string; gaps: string; next: string; money?: string }): string {
   // No "What I heard:" over nothing heard (Round 8, T7): a meeting that confirmed nothing opens plainly.
   const lines = [followUp.confirmed.length > 0 ? words.open : words.open_none];
   for (const item of followUp.confirmed) lines.push(`- ${item.label}: "${item.quote}" (${item.by})`);
   if (followUp.confirmed.length === 0) lines.push(`- ${words.none}`);
+  if (followUp.money && words.money) lines.push(`${words.money} ${followUp.money}`);
   if (followUp.gaps.length > 0) lines.push(`${words.gaps} ${followUp.gaps.map((gap) => gap.label).join(', ')}.`);
   if (followUp.next) lines.push(`${words.next} ${followUp.next}`);
   return lines.join('\n');

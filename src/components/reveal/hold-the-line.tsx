@@ -2,7 +2,8 @@
 
 import { useEffect } from 'react';
 import { ShieldCheck, AlertTriangle } from 'lucide-react';
-import type { PushbackBeat } from '@/lib/anti-quiz';
+import type { PushbackBeat, PushbackChoice } from '@/lib/anti-quiz';
+import { loadCurriculum } from '@/lib/curriculum/load';
 
 /**
  * "Hold the Line" 1-beat conviction pushback (Anti-Quiz Step 4B, zero-timer / G07 compliant).
@@ -17,9 +18,22 @@ export function HoldTheLineInline({
 }: {
   pushback: PushbackBeat;
   speakerName?: string | null;
-  choice: 'held' | 'conceded' | null;
-  onResolve: (decision: 'held' | 'conceded') => void;
+  choice: PushbackChoice | null;
+  onResolve: (decision: PushbackChoice) => void;
 }) {
+  const words = loadCurriculum().room.pushback;
+  const fill = (template: string) =>
+    template
+      .replace('{ask}', String(Math.round(pushback.acvConcessionPct * 100)))
+      .replace('{band}', String(pushback.bandTermPct))
+      .replace('{own}', String(pushback.bandOwnPct))
+      .replace('{name}', speakerName ?? 'The buyer');
+  // Three answers to the squeeze (Round 14, T9): hold, trade a term inside the desk's band, or concede past it.
+  const options: { key: string; choice: PushbackChoice; label: string }[] = [
+    { key: '1', choice: 'held', label: pushback.holdLineLabel },
+    { key: '2', choice: 'traded', label: pushback.tradeLabel },
+    { key: '3', choice: 'conceded', label: pushback.concedeLabel }
+  ];
   useEffect(() => {
     if (choice !== null) return;
     const onKey = (event: KeyboardEvent) => {
@@ -27,24 +41,19 @@ export function HoldTheLineInline({
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
       if (document.querySelector('[role="dialog"]')) return;
-      if (event.key === '1') {
+      const option = options.find((candidate) => candidate.key === event.key);
+      if (option) {
         event.preventDefault();
         event.stopImmediatePropagation();
-        onResolve('held');
-      } else if (event.key === '2') {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        onResolve('conceded');
+        onResolve(option.choice);
       }
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, [choice, onResolve]);
 
-  const pct = Math.round(pushback.acvConcessionPct * 100);
-
   if (choice !== null) {
-    const held = choice === 'held';
+    const held = choice !== 'conceded';
     return (
       <div
         aria-label="Hold the line outcome"
@@ -60,12 +69,7 @@ export function HoldTheLineInline({
           ) : (
             <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
           )}
-          {held
-            ? `Price held · ${speakerName ? `${speakerName} accepts` : 'Buyer accepts'} the terms`
-            : `${pct}% conceded off Year 1`}
-        </span>
-        <span className="shrink-0 text-small font-medium tabular-nums">
-          {held ? 'Year 1 intact' : `-${pct}%`}
+          {fill(words[choice])}
         </span>
       </div>
     );
@@ -83,27 +87,22 @@ export function HoldTheLineInline({
           </span>
           <p className="truncate t-small italic text-ink">“{pushback.buyerChallenge}”</p>
         </div>
-        <span className="text-small font-medium hidden shrink-0 text-slate lg:inline">Keys 1–2</span>
+        <span className="text-small font-medium hidden shrink-0 text-slate lg:inline">Keys 1–3</span>
       </div>
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2" role="group" aria-label="Respond to squeeze">
-        <button
-          type="button"
-          data-choice-card=""
-          onClick={() => onResolve('held')}
-          className="choice min-h-14 items-center gap-3 px-4 py-2"
-        >
-          <span className="keycap" aria-hidden="true">1</span>
-          <span className="t-small leading-snug text-ink">{pushback.holdLineLabel}</span>
-        </button>
-        <button
-          type="button"
-          data-choice-card=""
-          onClick={() => onResolve('conceded')}
-          className="choice min-h-14 items-center gap-3 px-4 py-2"
-        >
-          <span className="keycap" aria-hidden="true">2</span>
-          <span className="t-small leading-snug text-ink">{pushback.concedeLabel}</span>
-        </button>
+      <p className="px-1 text-small text-slate">{fill(words.band)}</p>
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-3" role="group" aria-label="Respond to squeeze">
+        {options.map((option) => (
+          <button
+            key={option.key}
+            type="button"
+            data-choice-card=""
+            onClick={() => onResolve(option.choice)}
+            className="choice min-h-14 items-center gap-3 px-4 py-2"
+          >
+            <span className="keycap" aria-hidden="true">{option.key}</span>
+            <span className="t-small leading-snug text-ink">{option.label}</span>
+          </button>
+        ))}
       </div>
     </section>
   );
