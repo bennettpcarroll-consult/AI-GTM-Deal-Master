@@ -28,7 +28,7 @@ describe('P0: one cast from room to debrief', () => {
     expect(room).not.toContain('firstNameForRole');
     expect(room).toContain('castLookup(');
     expect(room).toMatch(/castLookup\(\s*committeeSeats\(scene, personas/);
-    expect(room).toContain('nameOf(row.proof.speakerRole)');
+    expect(room).toContain('nameOf(wonTurn.speakerRole)');
     expect(read('src/components/reveal/table-strip.tsx')).toContain('assignRoomArchetypes(seats, accountSeed)');
   });
 

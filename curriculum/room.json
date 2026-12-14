@@ -289,7 +289,17 @@
     "veto_link": "{name} veto",
     "rival_link": "Against {rival}",
     "y1": "{amount} Y1",
-    "year_open": "Year 1 open"
+    "year_open": "Year 1 open",
+    "so_won": "{won} won. {open} still open.",
+    "so_won_only": "{won} won.",
+    "so_slipped": "{what} slipped.",
+    "so_none": "Nothing won. {open} still open.",
+    "room_all": "Room: all {n} leaning in",
+    "room_some": "Room: {detail}",
+    "room_moved": "{name} moved most",
+    "follow_email": "Follow-up email",
+    "up_next": "Up next: {title}",
+    "share_label": "Share"
   },
   "deal_intel": {
     "label": "Deal intel",

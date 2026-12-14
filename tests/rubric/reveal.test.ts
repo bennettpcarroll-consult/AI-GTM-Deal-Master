@@ -278,8 +278,9 @@ describe('reveal: the room plays it as a conversation (Round 11)', () => {
     expect(room).toMatch(/binding\.bars < 4 && \(lastMeeting\?\.targets\.includes\(id as SignalId\)/);
     // The huddle names who joins today, from room.json.
     expect(room).toContain('fill(huddleCopy.joins');
-    // The debrief draws the joiner from the next meeting's table.
-    expect(room).toContain('castLookup(next.seats, accountSeed)');
+    // The debrief names the next step once. The joiner's face stays on the huddle, not a second line here.
+    expect(room).toContain('data-next-meeting');
+    expect(room).toContain('cardWords.up_next');
     // A walk-out's header never says the meeting finished.
     expect(room).toContain('Walked out at move {room.picks.length}');
     // The title card is opaque from its first frame; its words leave before it lifts.
@@ -293,11 +294,12 @@ describe('reveal: the room plays it as a conversation (Round 11)', () => {
     expect(room).toContain('<WonLine');
     expect(room).toContain('data-debrief-score');
     expect(room).not.toMatch(/t-stat animate-pop/);
-    // One row of faces; only the seat that moved is drawn large.
-    expect(room).toContain("size={moved ? 'xl' : 'md'}");
-    // The follow-up folds behind its title; skills are one line.
+    // Portraits only for a buyer who left guarded, checking out, gone or walked out.
+    expect(room).toContain('data-room-line');
+    expect(room).not.toContain("size={moved ? 'xl' : 'md'}");
+    // The follow-up is one quiet control. Skills built left for the Skills tab.
     expect(room).toContain('data-follow-up-toggle');
-    expect(room).toContain('data-skills-built');
+    expect(room).not.toContain('data-skills-built');
     expect(room).not.toContain('<MasteryBadge');
     const card = readFileSync(join(__dirname, '../../src/components/deal-card.tsx'), 'utf8');
     // The Deal card: the strip, the latest signal, the meeting goal, the action, the targets, then the risk.
