@@ -1,42 +1,41 @@
 import type { Curriculum } from './curriculum/load';
-import { TIERS } from './curriculum/schema';
+import { SIGNAL_IDS, type SignalId } from './curriculum/schema';
 import type { Trajectory } from './store';
 
 /**
- * The deal's forecast category, in the language every AE and manager already uses.
- * It moves only on verified buyer proof: each pillar's target signals are proof slots, a slot
- * fills when a buyer states that signal verbatim in a drill of that pillar, and the final review
- * closes the deal. Time spent, clicks and learner text never move it.
+ * The deal's forecast category, in the language every AE and manager already uses (Pipeline, Best case, Commit,
+ * Closed won). It moves on named exit criteria, never on a share of curriculum slots (Round 12, T2: "Pipeline" read
+ * after four signals were proven in the buyer's words). Best case and Commit each name the signals they need
+ * (room.json forecast); a signal counts once the buyer has stated it in any meeting of this deal, whatever that
+ * meeting targeted (T4, A-008). The final review closes the deal. Time spent, clicks and learner text never move it.
  */
 export interface Forecast {
   /** 0 Pipeline, 1 Best case, 2 Commit, 3 Closed won. */
   stage: 0 | 1 | 2 | 3;
   label: string;
+  /** MEDDPICC signals proven in the buyer's words across the deal, out of eight. */
   verified: number;
   slots: number;
+  /** What the next stage still needs, in board order. Empty at Closed won. */
+  needs: SignalId[];
 }
 
-/** Every (pillar, signal) pair the drills target, once. */
-export function proofSlots(curriculum: Curriculum): string[] {
-  return [...new Set(TIERS.flatMap((tier) => curriculum.rubrics[tier].drills.flatMap((drill) => drill.target_signals.map((signal) => `${tier}:${signal}`))))];
+/** Every signal a buyer has stated verbatim in any meeting of this deal. */
+export function provenSignals(trajectory: Pick<Trajectory, 'sessions'>): Set<SignalId> {
+  return new Set(
+    trajectory.sessions
+      .filter((session) => session.mode === 'drill')
+      .flatMap((session) => Object.values(session.bindings).filter((binding) => binding.bars === 4).map((binding) => binding.signal))
+  );
 }
 
 export function forecastFor(curriculum: Curriculum, trajectory: Trajectory): Forecast {
-  const slots = proofSlots(curriculum);
-  const filled = new Set(
-    trajectory.sessions
-      .filter((session) => session.mode === 'drill')
-      .flatMap((session) =>
-        Object.entries(session.bindings)
-          .filter(([, binding]) => binding.bars === 4)
-          .map(([signal]) => `${session.tier}:${signal}`)
-      )
-  );
-  const verified = slots.filter((slot) => filled.has(slot)).length;
-  const share = verified / Math.max(1, slots.length);
-  const { stages, best_case_at, commit_at } = curriculum.room.forecast;
-  const stage: Forecast['stage'] = trajectory.finalReview?.passed ? 3 : share >= commit_at ? 2 : share >= best_case_at ? 1 : 0;
-  return { stage, label: stages[stage], verified, slots: slots.length };
+  const proven = provenSignals(trajectory);
+  const { stages, best_case, commit } = curriculum.room.forecast;
+  const missing = (need: readonly SignalId[]) => SIGNAL_IDS.filter((signal) => need.includes(signal) && !proven.has(signal));
+  const stage: Forecast['stage'] = trajectory.finalReview?.passed ? 3 : missing(commit).length === 0 ? 2 : missing(best_case).length === 0 ? 1 : 0;
+  const needs = stage === 0 ? missing(best_case) : stage === 1 ? missing(commit) : [];
+  return { stage, label: stages[stage], verified: SIGNAL_IDS.filter((signal) => proven.has(signal)).length, slots: SIGNAL_IDS.length, needs };
 }
 
 /**

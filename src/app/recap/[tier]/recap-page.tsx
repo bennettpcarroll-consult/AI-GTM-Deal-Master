@@ -18,6 +18,9 @@ import { assignmentForRole } from '@/lib/role-archetypes';
 import { queuedSharpen } from '@/lib/sharpen';
 import { completePillar, drillsPassed, type SessionRecord } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
+import { forecastFor } from '@/lib/forecast';
+import { dealBoard, fillBoard } from '@/lib/deal-board';
+import { DealBoard } from '@/components/deal-board';
 
 /**
  * The end of a pillar: one screen that shows what the learner can now do and the buyer proof
@@ -70,7 +73,6 @@ export function RecapPage() {
       return turn ? [turn] : [];
     });
   });
-  const proven = quotes.length;
   // Honest progress (QA round 4, A-421): the recap counts drills passed on the first attempt, not the best retry.
   const firstTime = rubric.drills.filter((drill) => sessions.find((session) => session.drillId === drill.id)?.passed).length;
   const queued = queuedSharpen(state, trajectory.id).filter((item) => item.beatId.startsWith(`t${tier}-`) || item.beatId.startsWith(`${tier}:`)).length;
@@ -98,6 +100,12 @@ export function RecapPage() {
   };
 
   const standingFaces = briefFaces(curriculum, trajectory, dealBrief(curriculum, trajectory));
+  const forecast = forecastFor(curriculum, trajectory);
+  const board = dealBoard(curriculum, trajectory);
+  const nameFor = (speakerRole: string) => {
+    const comma = speakerRole.indexOf(', ');
+    return comma > 0 ? speakerRole.slice(0, comma) : standingFaces[speakerRole]?.firstName ?? speakerRole;
+  };
   // A buyer's name and role as the room shows them: an arc speaker is "Name, Role"; a generated one is seated by role.
   const speaker = (speakerRole: string) => {
     const [named, ...rest] = speakerRole.split(', ');
@@ -142,19 +150,15 @@ export function RecapPage() {
             </div>
             {pillar && <p className="mt-2 t-body text-charcoal">{pillar.concept.title}</p>}
 
-            <dl className="mt-6 grid grid-cols-3 divide-x divide-hairline rounded-panel border border-hairline bg-deep/60 py-4">
-              {[
-                { label: 'Drills', value: '3 / 3', sub: 'All passed' },
-                { label: 'Signals', value: `${proven} verified`, sub: 'Buyer proof' },
-                { label: 'First time', value: `${firstTime} / 3`, sub: 'Clean runs' }
-              ].map((col) => (
-                <div key={col.label} className="flex flex-col gap-0.5 px-4 lg:px-5">
-                  <dt className="t-small font-medium">{col.label}</dt>
-                  <dd className="mt-1 text-body font-medium tabular-nums text-ink">{col.value}</dd>
-                  <dd className="text-small font-medium text-slate">{col.sub}</dd>
-                </div>
-              ))}
-            </dl>
+            {/* The deal review reads the deal board (Round 12, T1, T3): the stage, what it needs next, the eight signals.
+                The report card (drills, first time, a signal count) left. */}
+            <div data-review-deal="" className="mt-6 flex flex-col gap-3">
+              <p data-review-stage="" className="t-small font-medium text-slate">
+                {curriculum.room.deal_card.stage} · <span className="text-ink">{forecast.label}</span>
+                {forecast.needs.length > 0 ? ` · ${fillBoard(curriculum.room.board.needs, { signals: forecast.needs.map((signal) => board.find((row) => row.signal === signal)?.label ?? signal).join(', ') })}` : ''}
+              </p>
+              <DealBoard rows={board} words={curriculum.room.board} nameFor={nameFor} highlight={rubric.drills.flatMap((drill) => drill.target_signals)} />
+            </div>
 
             {queued > 0 && (
               <p className="mt-4 flex items-center gap-2 rounded-panel px-4 py-3 t-small font-medium" style={{ background: tint, color }}>

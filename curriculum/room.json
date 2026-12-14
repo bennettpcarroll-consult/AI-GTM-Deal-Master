@@ -127,6 +127,13 @@
     "passed": "Next meeting earned.",
     "failed": "No next step yet."
   },
+  "board": {
+    "label": "Deal board",
+    "open": "Open",
+    "heard": "Heard",
+    "needs": "Needs {signals}",
+    "moved": "Up from {stage}"
+  },
   "forecast": {
     "stages": [
       "Pipeline",
@@ -134,8 +141,22 @@
       "Commit",
       "Closed won"
     ],
-    "best_case_at": 0.25,
-    "commit_at": 0.6
+    "best_case": [
+      "metrics",
+      "economic_buyer",
+      "decision_criteria",
+      "decision_process"
+    ],
+    "commit": [
+      "metrics",
+      "economic_buyer",
+      "decision_criteria",
+      "decision_process",
+      "paper_process",
+      "identify_pain",
+      "champion",
+      "competition"
+    ]
   },
   "verdicts": {
     "proven": "Verified.",
