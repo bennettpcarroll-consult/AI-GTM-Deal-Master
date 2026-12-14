@@ -670,12 +670,14 @@ export const roomSchema = z.object({
     paper: nonEmpty,
     account: nonEmpty
   }),
+  /** The deal board (Round 12, T1): the eight signals' states, what the next stage needs, and a stage that moved. */
+  board: z.object({ label: nonEmpty, open: nonEmpty, heard: nonEmpty, needs: nonEmpty, moved: nonEmpty }),
   /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */
   forecast: z.object({
     stages: z.tuple([nonEmpty, nonEmpty, nonEmpty, nonEmpty]),
-    /** Share of the path's proof slots verified to reach Best case, then Commit. */
-    best_case_at: z.number().min(0).max(1),
-    commit_at: z.number().min(0).max(1)
+    /** The exit criteria (Round 12, T2): the signals the buyer must have stated, in any meeting, for Best case, then Commit. */
+    best_case: z.array(signalIdSchema).min(1),
+    commit: z.array(signalIdSchema).min(1)
   }),
   verdicts: z.object({
     proven: nonEmpty,

@@ -49,6 +49,8 @@ import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, forecastWithMeeting, type Forecast } from '@/lib/forecast';
+import { dealBoard, fillBoard } from '@/lib/deal-board';
+import { DealBoard } from './deal-board';
 import { play } from './sound';
 import { dayKey, recordActivity } from '@/lib/engagement';
 import { queueMisses } from '@/lib/sharpen';
@@ -1958,44 +1960,24 @@ function Debrief({
               <p className="mt-2 t-small text-charcoal">{failReason(grade)}</p>
             )}
 
-            <dl className="mt-6 grid grid-cols-3 divide-x divide-hairline rounded-panel border border-hairline bg-deep/60 py-4">
-              {[
-                {
-                  label: 'Deal stage',
-                  value: after.label,
-                  sub: after.stage > before.stage ? `↑ Up from ${before.label}` : 'Current stage',
-                  highlight: after.stage > before.stage
-                },
-                {
-                  label: 'Trust',
-                  value: trustLabel(room.mood, room.walkedOut),
-                  // Said from the room, never a stock line: "Committee aligned" showed beside a fully guarded committee (L-03).
-                  sub: room.walkedOut
-                    ? 'Meeting ended'
-                    : (() => {
-                        const guarded = debriefSeats.filter((seat) => postureFor(room, seat.key) === 'guarded').length;
-                        return guarded === 0 ? 'No one guarded' : guarded === debriefSeats.length ? 'Everyone guarded' : `${guarded} of ${debriefSeats.length} guarded`;
-                      })(),
-                  highlight: false
-                },
-                {
-                  label: 'Signals',
-                  value: `${grade.verifiedCount} / ${grade.targetSignals.length}`,
-                  sub: grade.verifiedCount === grade.targetSignals.length ? 'All verified' : 'Target signals',
-                  highlight: false
-                }
-              ].map((col) => (
-                <div key={col.label} className="flex flex-col gap-0.5 px-4 lg:px-5">
-                  <dt className="t-small font-medium">{col.label}</dt>
-                  <dd className={`mt-1 text-body font-medium tabular-nums ${col.highlight ? 'text-profit-ink' : 'text-ink'}`}>
-                    {col.value}
-                  </dd>
-                  <dd className={`text-small font-medium ${col.highlight ? '' : 'text-slate'}`}>
-                    {col.sub}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            {/* One deal board (Round 12, T1): the stage and what moved it, then the eight signals with this meeting's own
+                two edged in ink. Trust and the Signals count left: the faces below and the board say both. */}
+            <div data-debrief-deal="" className="mt-6 flex flex-col gap-3">
+              <p data-debrief-stage="" className="t-small font-medium text-slate">
+                {curriculum.room.deal_card.stage} · <span className={after.stage > before.stage ? 'text-profit-ink' : 'text-ink'}>{after.label}</span>
+                {after.stage > before.stage
+                  ? ` · ${fillBoard(curriculum.room.board.moved, { stage: before.label })}`
+                  : after.needs.length > 0
+                    ? ` · ${fillBoard(curriculum.room.board.needs, { signals: after.needs.map(signalLabel).join(', ') })}`
+                    : ''}
+              </p>
+              <DealBoard
+                rows={dealBoard(curriculum, { sessions: (trajectory?.sessions ?? []).filter((session) => session.id !== record.id) }, record)}
+                words={curriculum.room.board}
+                nameFor={nameOf}
+                highlight={grade.targetSignals}
+              />
+            </div>
 
             {room.picks.length > 0 && (
               <div className="mt-4 flex items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2">
@@ -2174,6 +2156,7 @@ function Debrief({
 
         <aside aria-label="Session proof and skills" className="flex flex-col gap-4">
           {!isBoss && <FollowUpCard followUp={followUp} />}
+          {(isBoss || grade.targetSignals.some((signal) => grade.bindings[signal].bars !== 4)) && (
           <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Evidence">
             <p className="t-small font-medium">Buyer proof</p>
             <ul className="divide-y divide-rule">
@@ -2225,6 +2208,7 @@ function Debrief({
               ))}
             </ul>
           </section>
+          )}
 
           {scene && <Recap room={room} record={record} />}
 

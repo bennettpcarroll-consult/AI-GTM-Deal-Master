@@ -68,6 +68,7 @@ This file is the single source of truth for every coding agent on this repo: Cla
 | `tests/rubric/deal-room.test.ts` | Zero-typing room plays every path without loops; grader binding |
 | `tests/rubric/design-system.test.ts` | Tokens only: type ramp, spacing grid, radii, colours, no arbitrary values |
 | `tests/rubric/kit.test.ts` | One kit (Round 10): five type roles plus stat and stage, no retired role or uppercase kicker, the serif only for spoken words and the title card, self-hosted fonts with no dead faces, no dead components |
+| `tests/rubric/deal-board.test.ts` | One deal board (Round 12, T1, T2): the eight MEDDPICC signals in one order, proven by the buyer who said it with the newest words winning, a signal counts from any meeting, the stage moves on named exit criteria (room.json forecast best_case/commit) and names what it needs; the Deal card, debrief and recap draw `<DealBoard`, and the retired counts (6/22, Trust and Signals tiles, Drills and First time) stay gone |
 | `tests/rubric/dialogue.test.ts` | Every room reads as one dialogue (`docs/dialogue-style.md`) |
 | `tests/rubric/engagement.test.ts` | Text load, sameness, tells (cheat bots in `tests/rubric/tell-bots.ts`), misses return in reps |
 | `tests/rubric/field-signals.test.ts` | Field signals short, sourced, verified, fresh; no repeats per path |

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { allPaths } from '../../src/lib/paths';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
@@ -79,10 +81,11 @@ describe('live deal: 35 words before a tap', () => {
 });
 
 describe('live deal: forecast', () => {
-  function playPath(trajectory: Trajectory, kind: MoveKind): Trajectory {
+  function playPath(trajectory: Trajectory, kind: MoveKind, meetings = 12): Trajectory {
     let state: AppState = { ...emptyAppState(), trajectories: [trajectory], activeTrajectoryId: trajectory.id };
     for (const tier of TIERS) {
       for (const drillIndex of [0, 1, 2]) {
+        if ((tier - 1) * 3 + drillIndex >= meetings) continue;
         const { rc, state: start } = setUpRoom(curriculum, { clusterId: trajectory.clusterId, verticalId: trajectory.verticalId, tier, mode: 'drill', drillIndex });
         let rs = start;
         for (let step = 0; step < 40 && !roomDone(rs); step += 1) {
@@ -115,6 +118,24 @@ describe('live deal: forecast', () => {
         expect(forecastFor(curriculum, fresh).stage).toBe(0);
         expect(forecastFor(curriculum, playPath(fresh, 'elite')).stage, `${clusterId} x ${verticalId}`).toBe(2);
         expect(forecastFor(curriculum, playPath(fresh, 'weak')).stage, `${clusterId} x ${verticalId}`).toBe(0);
+      }
+    }
+  });
+
+  // Round 12, T2: the stage moves on named exit criteria. Two clean meetings (Metrics, Economic buyer, Criteria, Process in
+  // the buyer's words) reach Best case on every composed path, where a share of 22 slots kept it at Pipeline all pillar 1.
+  // An authored arc proves in its own order, so it gets until meeting 6 (Agentic Harness x Banking: Best case at 5).
+  it('reaches Best case after two clean meetings (an authored arc by six) and names what Commit still needs', () => {
+    const arcs = new Set(fs.readdirSync(path.join(__dirname, '..', '..', 'curriculum', 'arcs')).filter((file) => file.split('__').length === 2).map((file) => file.replace('.json', '')));
+    for (const clusterId of CLUSTER_IDS) {
+      for (const verticalId of VERTICAL_IDS) {
+        const one = forecastFor(curriculum, playPath(createTrajectory(clusterId, verticalId), 'elite', 1));
+        expect(one.stage, `${clusterId} x ${verticalId}`).toBe(0);
+        expect(one.needs.length, `${clusterId} x ${verticalId}`).toBeGreaterThan(0);
+        const by = arcs.has(`${clusterId}__${verticalId}`) ? 6 : 2;
+        const reached = forecastFor(curriculum, playPath(createTrajectory(clusterId, verticalId), 'elite', by));
+        expect(reached.stage, `${clusterId} x ${verticalId}`).toBeGreaterThanOrEqual(1);
+        expect(reached.slots).toBe(8);
       }
     }
   });

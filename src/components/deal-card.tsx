@@ -7,6 +7,8 @@ import { VendorBadge } from '@/components/ui';
 import { anchorAnswer, anchorFor } from '@/lib/anchor';
 import { dealBrief } from '@/lib/brief';
 import { forecastFor } from '@/lib/forecast';
+import { dealBoard } from '@/lib/deal-board';
+import { DealBoard } from './deal-board';
 import type { Curriculum } from '@/lib/curriculum/load';
 import type { SignalId, Tier } from '@/lib/curriculum/schema';
 import { setUpRoom, whoIsNext } from '@/lib/deal-room';
@@ -123,11 +125,16 @@ export function DealCard({
     joiner?.joins ? fill(words.joins, { name: castLookup(joiner.seats, `${trajectory.clusterId}__${trajectory.verticalId}`)(joiner.role)?.firstName ?? nameFor(joiner.role) }) : null
   ].filter((part): part is string => Boolean(part));
   const action = drill ? fill(retry ? words.retry : words.prep, { n }) : node.title;
+  // One board (Round 12, T1): the eight signals replace the Signals count; the stage names what it needs next (T2).
+  const boardWords = curriculum.room.board;
+  const board = dealBoard(curriculum, trajectory);
+  const labelOf = (signal: string) => board.find((row) => row.signal === signal)?.label ?? signal;
   const pulse = [
-    { label: words.stage, value: forecast.label },
-    { label: words.signals, value: `${forecast.verified}/${forecast.slots}` },
-    ...(drill ? [{ label: words.meeting_label, value: fill(words.meeting_of, { n, total: rubric.drills.length }) }] : [])
+    { label: words.stage, value: forecast.label, sub: forecast.needs.length > 0 ? fill(boardWords.needs, { signals: forecast.needs.map(labelOf).join(', ') }) : undefined },
+    ...(drill ? [{ label: words.meeting_label, value: fill(words.meeting_of, { n, total: rubric.drills.length }), sub: undefined }] : [])
   ];
+  // The meeting ahead lights its own cells.
+  const ahead = drill ? meetingTargets(curriculum, trajectory, tier, drillIndex) : [];
 
   return (
     <section data-deal-card="" aria-label="Your deal" className="lit-set grid grid-cols-1 gap-6 rounded-card border border-tableHairline p-5 shadow-sm lg:grid-cols-12 lg:gap-8 lg:p-8">
@@ -177,14 +184,18 @@ export function DealCard({
         </div>
 
         {/* Fixed columns (Benney, 2026-12-14): each stat keeps its width, so a missing one leaves no gap and nothing shifts. */}
-        <dl data-deal-pulse="" className="flex flex-wrap gap-x-12 gap-y-3 border-t border-tableHairline pt-4">
-          {pulse.map((item) => (
-            <div key={item.label} className="flex w-28 flex-col gap-1">
-              <dt className="t-small font-medium text-slate">{item.label}</dt>
-              <dd className="t-body font-medium tabular-nums text-ink">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="flex flex-col gap-4 border-t border-tableHairline pt-4">
+          <dl data-deal-pulse="" className="flex flex-wrap gap-x-12 gap-y-3">
+            {pulse.map((item) => (
+              <div key={item.label} className="flex min-w-28 flex-col gap-1">
+                <dt className="t-small font-medium text-slate">{item.label}</dt>
+                <dd className="t-body font-medium tabular-nums text-ink">{item.value}</dd>
+                {item.sub && <dd data-stage-needs="" className="t-small text-slate">{item.sub}</dd>}
+              </div>
+            ))}
+          </dl>
+          <DealBoard rows={board} words={boardWords} nameFor={nameFor} highlight={ahead} />
+        </div>
       </div>
 
       {(veto || rival) && (
