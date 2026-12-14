@@ -210,7 +210,8 @@ describe('design system: colour', () => {
     const skillsText = components.find(({ path }) => path === 'src/app/skills/page.tsx')!.text;
     expect(skillsText).not.toMatch(/\/awards\/|\.webp/);
     expect(skillsText).not.toContain('resolveVerticalAwardAsset');
-    expect(skillsText).toContain("from '@/lib/awards'");
+    // Round 13 (T1): Skills carries no award art at all now.
+    expect(skillsText).not.toContain("from '@/lib/awards'");
 
     // 3. Silent Skills Rows & No Drawer
     expect(skillsText).not.toContain('role="dialog"');

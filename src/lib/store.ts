@@ -141,6 +141,19 @@ export interface AppState {
   targetFocus?: { clusters: ClusterId[]; verticals: VerticalId[] };
   /** Personal best Ghost Run snapshots keyed by trajectory id. */
   personalBests?: Record<string, import('./forensics').PersonalBestSnapshot>;
+  /** Skills modules played (Round 13): the day, and how many of its decisions were right, by module id. */
+  modules?: Record<string, ModuleResult>;
+}
+
+export interface ModuleResult {
+  day: string;
+  right: number;
+  of: number;
+}
+
+/** Records a played module. A replay keeps the newest result. */
+export function recordModule(state: AppState, id: string, result: ModuleResult): AppState {
+  return { ...state, modules: { ...(state.modules ?? {}), [id]: result } };
 }
 
 export function drillKey(tier: Tier, drillId: string): string {
