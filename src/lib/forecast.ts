@@ -3,21 +3,24 @@ import { SIGNAL_IDS, type SignalId } from './curriculum/schema';
 import type { Trajectory } from './store';
 
 /**
- * The deal's forecast category, in the language every AE and manager already uses (Pipeline, Best case, Commit,
- * Closed won). It moves on named exit criteria, never on a share of curriculum slots (Round 12, T2: "Pipeline" read
- * after four signals were proven in the buyer's words). Best case and Commit each name the signals they need
- * (room.json forecast); a signal counts once the buyer has stated it in any meeting of this deal, whatever that
- * meeting targeted (T4, A-008). The final review closes the deal. Time spent, clicks and learner text never move it.
+ * Where the deal stands, as the buyer moves through buying it (Round 14, T5, 3 of 3; Benney: "real deal mechanics and
+ * actual tension in the progression"): Discovery, Validation, Business case, Procurement, Closed won. Each stage has
+ * named exit criteria (room.json forecast.gates), cumulative: a signal counts once the buyer has stated it in any meeting
+ * of this deal (Round 12, T4). The final review closes the deal. A stage can fall back: when the latest meeting ended
+ * with no next step (a walk-out or open signals), the deal slips one stage until that meeting is won. Proven signals stay
+ * proven, so the evidence invariant is untouched. Time spent, clicks and learner text never move it.
  */
 export interface Forecast {
-  /** 0 Pipeline, 1 Best case, 2 Commit, 3 Closed won. */
-  stage: 0 | 1 | 2 | 3;
+  /** 0 Discovery, 1 Validation, 2 Business case, 3 Procurement, 4 Closed won. */
+  stage: 0 | 1 | 2 | 3 | 4;
   label: string;
   /** MEDDPICC signals proven in the buyer's words across the deal, out of eight. */
   verified: number;
   slots: number;
   /** What the next stage still needs, in board order. Empty at Closed won. */
   needs: SignalId[];
+  /** Set when the latest meeting had no next step: the stage it fell from and that meeting's number on the deal. */
+  slipped: { from: string; meeting: number } | null;
 }
 
 /** Every signal a buyer has stated verbatim in any meeting of this deal. */
@@ -31,11 +34,27 @@ export function provenSignals(trajectory: Pick<Trajectory, 'sessions'>): Set<Sig
 
 export function forecastFor(curriculum: Curriculum, trajectory: Trajectory): Forecast {
   const proven = provenSignals(trajectory);
-  const { stages, best_case, commit } = curriculum.room.forecast;
+  const { stages, gates } = curriculum.room.forecast;
   const missing = (need: readonly SignalId[]) => SIGNAL_IDS.filter((signal) => need.includes(signal) && !proven.has(signal));
-  const stage: Forecast['stage'] = trajectory.finalReview?.passed ? 3 : missing(commit).length === 0 ? 2 : missing(best_case).length === 0 ? 1 : 0;
-  const needs = stage === 0 ? missing(best_case) : stage === 1 ? missing(commit) : [];
-  return { stage, label: stages[stage], verified: SIGNAL_IDS.filter((signal) => proven.has(signal)).length, slots: SIGNAL_IDS.length, needs };
+  // Cumulative gates: a stage is reached when every gate before it is met.
+  let earned = 0;
+  while (earned < gates.length && missing(gates.slice(0, earned + 1).flat()).length === 0) earned += 1;
+  if (trajectory.finalReview?.passed) earned = 4;
+  else earned = Math.min(earned, 3);
+  // The latest meeting of the deal, if it ended with no next step, costs one stage until it is won.
+  const latest = trajectory.sessions.filter((session) => session.mode === 'drill').at(-1);
+  const drillIndex = latest?.drillId ? curriculum.rubrics[latest.tier].drills.findIndex((drill) => drill.id === latest.drillId) : -1;
+  const slips = Boolean(latest && !latest.passed && earned > 0 && earned < 4);
+  const stage = (slips ? earned - 1 : earned) as Forecast['stage'];
+  const needs = stage >= 4 ? [] : missing(gates.slice(0, Math.min(stage + 1, gates.length)).flat());
+  return {
+    stage,
+    label: stages[stage],
+    verified: SIGNAL_IDS.filter((signal) => proven.has(signal)).length,
+    slots: SIGNAL_IDS.length,
+    needs,
+    slipped: slips && latest ? { from: stages[earned], meeting: (latest.tier - 1) * 3 + Math.max(drillIndex, 0) + 1 } : null
+  };
 }
 
 /**

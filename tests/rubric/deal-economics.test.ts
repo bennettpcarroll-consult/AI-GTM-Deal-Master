@@ -105,3 +105,30 @@ describe('a walk-out reads as a walk-out (Round 14, A-014)', () => {
     expect(read('src/components/room-session.tsx')).toContain("tone={view.walkedOut");
   });
 });
+
+describe('the signing limit is deal state, and the stages can fall back (Round 14, W2)', () => {
+  it('every scenario names who signs above the limit in the economic buyer\'s own words', () => {
+    let limits = 0;
+    for (const scenario of Object.values(curriculum.scenarios)) {
+      const line = scenario.deal.buyer_reveals.economic_buyer!.verbatim.toLowerCase();
+      expect(line, scenario.id).toContain(scenario.consumption_profile.co_signer.toLowerCase());
+      if (scenario.consumption_profile.signing_limit_k !== undefined) limits += 1;
+    }
+    expect(limits).toBeGreaterThanOrEqual(60);
+  });
+
+  it('the banking deal passes Jisoo\'s one million over three years, so the desk names the CFO', () => {
+    const banking = allPaths(curriculum).find((path) => path.clusterId === 'foundation_models' && path.verticalId === 'banking_fsi' && !path.seatId)!;
+    const economics = dealEconomics(curriculum, trajectoryFor(banking));
+    expect(economics).toMatchObject({ signingLimitK: 1000, coSigner: 'CFO', overLimit: true });
+    expect(deskLine(economics, { passed: true, sized: true, signerKnown: true, walkedOutBy: null }, curriculum.room.deal_desk)).toBe('Approved at A$336k Year 1 · CFO signs the 3-year A$2.4M');
+    expect(read('src/components/deal-card.tsx')).toContain('words.signs');
+  });
+
+  it('five stages with exit criteria on the front door, never dollar bands', () => {
+    expect(curriculum.room.forecast.stages).toEqual(['Discovery', 'Validation', 'Business case', 'Procurement', 'Closed won']);
+    const home = read('src/app/page.tsx');
+    expect(home).toContain('curriculum.room.forecast.stages.map');
+    expect(home).not.toContain('acv_band');
+  });
+});

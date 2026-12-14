@@ -11,6 +11,8 @@
     "seasonality": "it spikes after every major storm",
     "year_one_share_pct": 50,
     "growth_pct": 10,
+    "signing_limit_k": 1000,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Head of Claims Litigation",

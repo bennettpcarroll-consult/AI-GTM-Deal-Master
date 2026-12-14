@@ -11,6 +11,8 @@
     "seasonality": "questions double in the last two weeks of each quarter as renewals and board reporting land",
     "year_one_share_pct": 50,
     "growth_pct": 40,
+    "signing_limit_k": 3200,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Head of Data Platform",

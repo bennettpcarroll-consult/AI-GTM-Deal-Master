@@ -467,6 +467,10 @@ export const scenarioSchema = z.object({
     year_one_share_pct: z.number().int().min(5).max(100),
     /** Yearly growth the buyer states; the model caps it at 50 for the commit ramp. */
     growth_pct: z.number().int().min(0).max(200),
+    /** The economic buyer's own signing limit, as their line states it (thousands); absent where the line names none. */
+    signing_limit_k: z.number().int().positive().optional(),
+    /** Who signs above that limit, in the economic buyer's own words ("CFO", "management committee"). */
+    co_signer: nonEmpty,
     reveals: z.object({ forecast: revealLineSchema, ramp: revealLineSchema })
   }),
   fit: scenarioFitSchema,
@@ -602,8 +606,10 @@ export const roomSchema = z.object({
   share: z.object({ cta: nonEmpty, done: nonEmpty, title: nonEmpty }),
   follow_up: z.object({ open: nonEmpty, open_none: nonEmpty, none: nonEmpty, gaps: nonEmpty, next: nonEmpty, title: nonEmpty, copy: nonEmpty, copied: nonEmpty, book: nonEmpty }),
   /** The debrief leads with the deal (R2, C13 / AG-UX-23): did the meeting earn the next one. */
+  /** The front door's ladder (Round 14, A-016): the five stages, each with its exit criteria. */
+  ladder: z.object({ title: nonEmpty, body: nonEmpty, close: nonEmpty }),
   /** One deal desk line on the debrief (Round 14, T3): approved at the Year 1 figure, or why not. Replaces the score line. */
-  deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, unsized: nonEmpty, none: nonEmpty, walked: nonEmpty }),
+  deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, unsized: nonEmpty, none: nonEmpty, walked: nonEmpty, cosign: nonEmpty }),
   /** The one money line (Round 14, T1): `{amount}` from src/lib/deal-economics.ts once the volume is proven, else `{holder}`. */
   economics: z.object({ sized: nonEmpty, unsized: nonEmpty, simulated: nonEmpty }),
   /** How a meeting ends on screen (Round 7, T2): the top bar, the last beat and the plate of the seat that walked. */
@@ -655,6 +661,9 @@ export const roomSchema = z.object({
     just_now: nonEmpty,
     last_label: nonEmpty,
     joins: nonEmpty,
+    /** Who signs (Round 14, T6): the co-signer once the economic buyer has named a limit the 3-year commit passes. */
+    signs: nonEmpty,
+    signs_sub: nonEmpty,
     cooled: nonEmpty
   }),
   /** Skills is the market (Round 13): Competition, Regulation and Market modules, one read, three decisions, one line to carry. */
@@ -723,10 +732,12 @@ export const roomSchema = z.object({
   board: z.object({ label: nonEmpty, open: nonEmpty, heard: nonEmpty, needs: nonEmpty, moved: nonEmpty }),
   /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */
   forecast: z.object({
-    stages: z.tuple([nonEmpty, nonEmpty, nonEmpty, nonEmpty]),
-    /** The exit criteria (Round 12, T2): the signals the buyer must have stated, in any meeting, for Best case, then Commit. */
-    best_case: z.array(signalIdSchema).min(1),
-    commit: z.array(signalIdSchema).min(1)
+    /** Five buying stages (Round 14, T5, 3 of 3): Discovery, Validation, Business case, Procurement, Closed won. */
+    stages: z.tuple([nonEmpty, nonEmpty, nonEmpty, nonEmpty, nonEmpty]),
+    /** The exit criteria of each stage before Closed won: the signals the buyer must have stated, in any meeting. */
+    gates: z.tuple([z.array(signalIdSchema).min(1), z.array(signalIdSchema).min(1), z.array(signalIdSchema).min(1), z.array(signalIdSchema).min(1)]),
+    /** A stage can fall back: the latest meeting ended with no next step. `{stage}`, `{n}` are filled in. */
+    slipped: nonEmpty
   }),
   verdicts: z.object({
     proven: nonEmpty,

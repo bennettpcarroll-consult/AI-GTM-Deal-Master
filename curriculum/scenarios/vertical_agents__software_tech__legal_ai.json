@@ -11,6 +11,8 @@
     "seasonality": "deal work peaks when acquisitions cluster before the fiscal year end",
     "year_one_share_pct": 25,
     "growth_pct": 50,
+    "signing_limit_k": 400,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Director of Legal Operations",

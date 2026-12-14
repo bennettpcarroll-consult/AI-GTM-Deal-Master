@@ -11,6 +11,8 @@
     "seasonality": "it spikes each quarter when new oncology trials open",
     "year_one_share_pct": 50,
     "growth_pct": 30,
+    "signing_limit_k": 400,
+    "co_signer": "research dean",
     "reveals": {
       "forecast": {
         "speaker": "Chief Research Information Officer",

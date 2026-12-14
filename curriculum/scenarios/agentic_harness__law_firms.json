@@ -11,6 +11,8 @@
     "seasonality": "it climbs during trial preparation",
     "year_one_share_pct": 45,
     "growth_pct": 35,
+    "signing_limit_k": 300,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Head of Legal Engineering",

@@ -11,6 +11,8 @@
     "seasonality": "questions spike before regulator submissions and at each trial readout",
     "year_one_share_pct": 25,
     "growth_pct": 50,
+    "signing_limit_k": 500,
+    "co_signer": "investment board",
     "reveals": {
       "forecast": {
         "speaker": "Director of Clinical Operations",

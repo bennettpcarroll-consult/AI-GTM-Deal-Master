@@ -25,7 +25,7 @@ export function selectWonTerritories(
   const won: WonTerritory[] = [];
   for (const t of trajectories) {
     const f = forecastFor(curriculum, t);
-    if (f.stage === 3 || t.finalReview?.passed) {
+    if (f.stage === 4 || t.finalReview?.passed) {
       const cluster = curriculum.clusters[t.clusterId]?.display_name ?? t.clusterId;
       const vertical = curriculum.verticals[t.verticalId]?.display_name ?? t.verticalId;
       won.push({

@@ -11,6 +11,8 @@
     "seasonality": "alerts rise in spring and summer with home buying",
     "year_one_share_pct": 20,
     "growth_pct": 50,
+    "signing_limit_k": 4000,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Head of Financial Crime",

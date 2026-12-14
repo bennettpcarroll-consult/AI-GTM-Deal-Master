@@ -11,6 +11,7 @@
     "seasonality": "submissions peak before the January and July renewal seasons",
     "year_one_share_pct": 40,
     "growth_pct": 50,
+    "co_signer": "board's tech committee",
     "reveals": {
       "forecast": {
         "speaker": "Head of Underwriting Operations",

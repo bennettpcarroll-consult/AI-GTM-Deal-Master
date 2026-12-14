@@ -11,6 +11,8 @@
     "seasonality": "new ranges land in spring and before the holiday season",
     "year_one_share_pct": 15,
     "growth_pct": 50,
+    "signing_limit_k": 1000,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "VP Merchandising",

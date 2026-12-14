@@ -11,6 +11,7 @@
     "seasonality": "drafting peaks at quarter ends and before deal closings",
     "year_one_share_pct": 16,
     "growth_pct": 50,
+    "co_signer": "management committee",
     "reveals": {
       "forecast": {
         "speaker": "Head of Knowledge Management",

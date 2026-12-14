@@ -123,12 +123,18 @@
     "closed": "Meeting closed",
     "walked_out": "Walked out"
   },
+  "ladder": {
+    "title": "Five stages from first meeting to signature.",
+    "body": "Each one opens on what the buyer tells you. A meeting with no next step slips the deal back.",
+    "close": "Paper signed, after the final review"
+  },
   "deal_desk": {
     "label": "Deal desk",
     "approved": "Approved at {amount} Year 1",
     "unsized": "Next meeting set · Year 1 not sized",
     "none": "No next step",
-    "walked": "On hold · {name} walked out"
+    "walked": "On hold · {name} walked out",
+    "cosign": " · {signer} signs the 3-year {amount}"
   },
   "economics": {
     "sized": "{amount} Year 1 · Simulated",
@@ -144,27 +150,31 @@
   },
   "forecast": {
     "stages": [
-      "Pipeline",
-      "Best case",
-      "Commit",
+      "Discovery",
+      "Validation",
+      "Business case",
+      "Procurement",
       "Closed won"
     ],
-    "best_case": [
-      "metrics",
-      "economic_buyer",
-      "decision_criteria",
-      "decision_process"
+    "gates": [
+      [
+        "metrics",
+        "economic_buyer"
+      ],
+      [
+        "decision_criteria",
+        "decision_process"
+      ],
+      [
+        "identify_pain",
+        "champion",
+        "competition"
+      ],
+      [
+        "paper_process"
+      ]
     ],
-    "commit": [
-      "metrics",
-      "economic_buyer",
-      "decision_criteria",
-      "decision_process",
-      "paper_process",
-      "identify_pain",
-      "champion",
-      "competition"
-    ]
+    "slipped": "Slipped from {stage}: meeting {n} has no next step"
   },
   "verdicts": {
     "proven": "Verified.",
@@ -235,6 +245,8 @@
     "just_now": "Just now",
     "last_label": "Last meeting",
     "joins": "{name} joins",
+    "signs": "Signs",
+    "signs_sub": "Above {name}'s {limit} · 3-year {amount} · Simulated",
     "cooled": "{name} cooled."
   },
   "deal_intel": {

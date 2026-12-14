@@ -11,6 +11,8 @@
     "seasonality": "it peaks before the June reinsurance renewals",
     "year_one_share_pct": 55,
     "growth_pct": 20,
+    "signing_limit_k": 1000,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Head of Catastrophe Modeling",

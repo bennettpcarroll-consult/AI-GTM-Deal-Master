@@ -11,6 +11,8 @@
     "seasonality": "it peaks ahead of the big inventory buys in summer",
     "year_one_share_pct": 55,
     "growth_pct": 10,
+    "signing_limit_k": 500,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "VP Demand Planning",

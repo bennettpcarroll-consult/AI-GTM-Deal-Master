@@ -11,6 +11,8 @@
     "seasonality": "offer depth peaks at Easter and Christmas",
     "year_one_share_pct": 50,
     "growth_pct": 25,
+    "signing_limit_k": 250,
+    "co_signer": "Chief Customer Officer",
     "reveals": {
       "forecast": {
         "speaker": "Finance Director, Commercial",

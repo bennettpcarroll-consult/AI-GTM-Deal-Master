@@ -104,7 +104,7 @@ export default function SettingsPage() {
                         {label}
                       </p>
                       <div className="mt-1">
-                        <StatusPill variant={forecast.stage >= 2 ? 'won' : 'neutral'}>
+                        <StatusPill variant={forecast.stage >= 3 ? 'won' : 'neutral'}>
                           {forecast.label}
                         </StatusPill>
                       </div>

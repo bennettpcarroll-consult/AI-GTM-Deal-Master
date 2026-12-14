@@ -11,6 +11,8 @@
     "seasonality": "it spikes when a large case reaches discovery",
     "year_one_share_pct": 50,
     "growth_pct": 25,
+    "signing_limit_k": 500,
+    "co_signer": "managing partner",
     "reveals": {
       "forecast": {
         "speaker": "Director of Litigation Support",

@@ -11,6 +11,8 @@
     "seasonality": "calls rise by half every winter with flu season",
     "year_one_share_pct": 50,
     "growth_pct": 10,
+    "signing_limit_k": 9000,
+    "co_signer": "finance committee",
     "reveals": {
       "forecast": {
         "speaker": "Director of Member Services",

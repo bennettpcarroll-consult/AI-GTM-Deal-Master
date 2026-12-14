@@ -8,7 +8,7 @@ import { anchorAnswer, anchorFor } from '@/lib/anchor';
 import { dealBrief } from '@/lib/brief';
 import { forecastFor, provenOutside } from '@/lib/forecast';
 import { dealBoard } from '@/lib/deal-board';
-import { dealEconomics, moneyLine } from '@/lib/deal-economics';
+import { dealEconomics, formatMoneyK, moneyLine } from '@/lib/deal-economics';
 import { DealBoard } from './deal-board';
 import type { Curriculum } from '@/lib/curriculum/load';
 import type { SignalId, Tier } from '@/lib/curriculum/schema';
@@ -140,9 +140,32 @@ export function DealCard({
   // One board (Round 12, T1): the eight signals replace the Signals count; the stage names what it needs next (T2).
   const boardWords = curriculum.room.board;
   const board = dealBoard(curriculum, trajectory);
+  const ebRow = board.find((row) => row.signal === 'economic_buyer');
   const labelOf = (signal: string) => board.find((row) => row.signal === signal)?.label ?? signal;
   const pulse = [
-    { label: words.stage, value: forecast.label, sub: forecast.needs.length > 0 ? fill(boardWords.needs, { signals: forecast.needs.map(labelOf).join(', ') }) : undefined },
+    {
+      label: words.stage,
+      value: forecast.label,
+      // A deal that slipped says so first (Round 14, T5): the stage it fell from and the meeting with no next step.
+      sub: forecast.slipped
+        ? fill(curriculum.room.forecast.slipped, { stage: forecast.slipped.from, n: forecast.slipped.meeting })
+        : forecast.needs.length > 0
+          ? fill(boardWords.needs, { signals: forecast.needs.map(labelOf).join(', ') })
+          : undefined,
+      slipped: Boolean(forecast.slipped)
+    },
+    // The signing limit is deal state (Round 14, T6, A-005, B-010, C-011): once the economic buyer has named it and the
+    // 3-year commit passes it, the card says who must still sign.
+    ...(ebRow?.state === 'proven' && economics.overLimit && economics.signingLimitK !== null
+      ? [
+          {
+            label: words.signs,
+            value: economics.coSigner,
+            sub: fill(words.signs_sub, { name: ebRow.by ? nameFor(ebRow.by) : '', limit: formatMoneyK(economics.signingLimitK), amount: formatMoneyK(economics.threeYearK) }),
+            slipped: false
+          }
+        ]
+      : [])
   ];
   // The meeting ahead lights its own cells.
   const ahead = drill ? meetingTargets(curriculum, trajectory, tier, drillIndex) : [];
@@ -214,7 +237,7 @@ export function DealCard({
               <div key={item.label} className="flex min-w-28 flex-col gap-1">
                 <dt className="t-small font-medium text-slate">{item.label}</dt>
                 <dd className="t-body font-medium tabular-nums text-ink">{item.value}</dd>
-                {item.sub && <dd data-stage-needs="" className="t-small text-slate">{item.sub}</dd>}
+                {item.sub && <dd data-stage-needs="" {...(item.slipped ? { 'data-slipped': '' } : {})} className={`t-small ${item.slipped ? 'text-leak-ink' : 'text-slate'}`}>{item.sub}</dd>}
               </div>
             ))}
           </dl>

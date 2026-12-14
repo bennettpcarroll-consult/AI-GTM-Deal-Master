@@ -11,6 +11,8 @@
     "seasonality": "occupancy peaks in winter with flu and respiratory illness",
     "year_one_share_pct": 25,
     "growth_pct": 50,
+    "signing_limit_k": 2000,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "VP Patient Flow",

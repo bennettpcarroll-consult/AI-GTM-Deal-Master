@@ -11,6 +11,8 @@
     "seasonality": "it peaks at quarter-end deal closings",
     "year_one_share_pct": 50,
     "growth_pct": 20,
+    "signing_limit_k": 700,
+    "co_signer": "management committee",
     "reveals": {
       "forecast": {
         "speaker": "Head of Legal Operations",
