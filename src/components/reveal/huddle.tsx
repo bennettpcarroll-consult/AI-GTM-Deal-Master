@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import type { PodMember } from '@/lib/account-pod';
 import { RolePortrait } from './role-portrait';
@@ -27,6 +27,7 @@ export function Huddle({
   selectedId,
   onSelect,
   reply,
+  sheet = null,
   ready,
   footer,
   walkIn,
@@ -43,6 +44,8 @@ export function Huddle({
   selectedId: string | null;
   onSelect: (id: string) => void;
   reply: string | null;
+  /** Catch the row (Round 14, T8): the SE's cost sheet, one row Finance would send back. One tap, unscored. */
+  sheet?: { title: string; ask: string; rows: { label: string; value: string }[]; wrong: number; why: string; right: string; notThat: string } | null;
   /** False until the one pick is made: nothing arrives ticked (Round 9, A-013). */
   ready: boolean;
   footer: ReactNode;
@@ -96,6 +99,7 @@ export function Huddle({
                 <HuddleLine member={se} lines={[reply]} quiet />
               </ol>
             )}
+            {sheet && <CostSheetCard sheet={sheet} />}
           </div>
         )}
         {/* On a phone only Walk in pins; the field signal and rules sit here, so the last line clears the footer (Round 9, A-023). */}
@@ -132,5 +136,45 @@ function HuddleLine({ member, lines, quiet = false }: { member: PodMember; lines
         ))}
       </div>
     </li>
+  );
+}
+
+/** The SE's cost sheet: three rows, tap the one Finance would send back; the verdict says why in one line. */
+function CostSheetCard({ sheet }: { sheet: NonNullable<Parameters<typeof Huddle>[0]['sheet']> }) {
+  const [tapped, setTapped] = useState<number | null>(null);
+  return (
+    <div data-cost-sheet="" className="flex flex-col gap-2 rounded-tile border border-hairline bg-paper p-3">
+      <p className="flex items-center justify-between gap-2 text-small font-medium text-slate">
+        <span>{sheet.title}</span>
+      </p>
+      <p className="t-small font-medium text-ink">{sheet.ask}</p>
+      <ul className="flex flex-col gap-1" role="group" aria-label={sheet.ask}>
+        {sheet.rows.map((row, index) => {
+          const picked = tapped === index;
+          const reveal = tapped !== null && index === sheet.wrong;
+          return (
+            <li key={row.label}>
+              <button
+                type="button"
+                data-sheet-row=""
+                disabled={tapped !== null}
+                onClick={() => setTapped(index)}
+                className={`flex w-full items-baseline justify-between gap-3 rounded-xs border px-3 py-2 text-left transition-colors duration-pop ${
+                  reveal ? 'border-leak bg-leak-soft/40' : picked ? 'border-ink' : 'border-hairline hover:border-rule-strong'
+                }`}
+              >
+                <span className="shrink-0 text-small font-medium text-slate">{row.label}</span>
+                <span className="t-small tabular-nums text-ink">{row.value}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {tapped !== null && (
+        <p data-sheet-verdict="" aria-live="polite" className="t-small text-charcoal">
+          <span className={`font-medium ${tapped === sheet.wrong ? 'text-profit-ink' : 'text-ink'}`}>{tapped === sheet.wrong ? sheet.right : sheet.notThat}</span> {sheet.why}
+        </p>
+      )}
+    </div>
   );
 }

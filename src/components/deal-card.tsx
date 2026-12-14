@@ -8,7 +8,7 @@ import { anchorAnswer, anchorFor } from '@/lib/anchor';
 import { dealBrief } from '@/lib/brief';
 import { forecastFor, provenOutside } from '@/lib/forecast';
 import { dealBoard } from '@/lib/deal-board';
-import { dealEconomics, formatMoneyK, moneyLine } from '@/lib/deal-economics';
+import { championNote, dealEconomics, formatMoneyK, moneyLine } from '@/lib/deal-economics';
 import { DealBoard } from './deal-board';
 import type { Curriculum } from '@/lib/curriculum/load';
 import type { SignalId, Tier } from '@/lib/curriculum/schema';
@@ -141,6 +141,24 @@ export function DealCard({
   const boardWords = curriculum.room.board;
   const board = dealBoard(curriculum, trajectory);
   const ebRow = board.find((row) => row.signal === 'economic_buyer');
+  // Between meetings (Round 14, T7): one note from the inside, from deal state. It takes the line under Just now, so the
+  // unit stays two lines: what was said in the room, then what came back after it.
+  const rowBy = (signal: string) => board.find((row) => row.signal === signal && row.state === 'proven')?.by ?? null;
+  const sender = rowBy('champion') ?? rowBy('economic_buyer') ?? rowBy('metrics');
+  const latestDrill = trajectory.sessions.filter((session) => session.mode === 'drill').at(-1);
+  const walkedBy = latestDrill && !latestDrill.passed ? latestDrill.transcript.filter((turn) => turn.speaker === 'buyer').at(-1)?.speakerRole : undefined;
+  const note = sender
+    ? championNote(
+        economics,
+        {
+          slippedBy: forecast.slipped && walkedBy ? nameFor(walkedBy) : null,
+          sized: board.some((row) => row.signal === 'metrics' && row.state === 'proven'),
+          signerKnown: ebRow?.state === 'proven',
+          beforeProcurement: forecast.stage < 3
+        },
+        curriculum.room.champion_note
+      )
+    : null;
   const labelOf = (signal: string) => board.find((row) => row.signal === signal)?.label ?? signal;
   const pulse = [
     {
@@ -208,11 +226,17 @@ export function DealCard({
             ) : (
               <p className="t-small font-medium text-slate">{now?.fresh ? words.just_now : words.last_label}</p>
             )}
-            {last && (
-              <p data-deal-memory="" className="t-small text-charcoal">
-                {last}
-                {now && now.cooled.length > 0 ? ` ${fill(words.cooled, { name: now.cooled.join(' and ') })}` : ''}
+            {note && sender ? (
+              <p data-champion-note="" className="t-small text-charcoal">
+                <span className="font-medium text-slate">{fill(curriculum.room.champion_note.from, { name: nameFor(sender) })}</span> · {note}
               </p>
+            ) : (
+              last && (
+                <p data-deal-memory="" className="t-small text-charcoal">
+                  {last}
+                  {now && now.cooled.length > 0 ? ` ${fill(words.cooled, { name: now.cooled.join(' and ') })}` : ''}
+                </p>
+              )
             )}
           </div>
         )}

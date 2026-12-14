@@ -107,6 +107,8 @@
     "none": "I would value ten minutes to pick up where we left it.",
     "gaps": "Still to confirm:",
     "next": "Next step:",
+    "money": "Sizing we will work from:",
+    "money_line": "Year 1 {amount} at {pct}% of the forecast, the rest on demand (simulated).",
     "title": "Your follow-up",
     "copy": "Copy for Monday",
     "copied": "Copied",
@@ -127,6 +129,35 @@
     "title": "Five stages from first meeting to signature.",
     "body": "Each one opens on what the buyer tells you. A meeting with no next step slips the deal back.",
     "close": "Paper signed, after the final review"
+  },
+  "champion_note": {
+    "from": "{name}, by email",
+    "slipped": "{name} wants the next step in writing before we meet again.",
+    "cosign": "The {signer} will want the 3-year {amount} view before Procurement.",
+    "sized": "Finance asked what {amount} in Year 1 buys us. Bring the cost sheet."
+  },
+  "cost_sheet": {
+    "title": "Cost sheet · Simulated",
+    "ask": "Which row would Finance send back?",
+    "volume": "Volume",
+    "year_one": "Year 1 commit",
+    "three_year": "3-year commit",
+    "share": "{pct}% of forecast · {amount}",
+    "signs": "{amount} · {name} signs",
+    "right": "Right.",
+    "not_that": "Not that row.",
+    "why_cosign": "Above {limit}, the {signer} signs, not {name}.",
+    "why_commit": "They commit {pct}% in year one; the rest runs on demand."
+  },
+  "pushback": {
+    "challenge": "Every vendor promises that. Take {ask}% off Year 1 and I will take it to the committee this cycle.",
+    "hold": "Hold price; tie it to the validation exit",
+    "trade": "Trade: {band}% off for a 3-year term",
+    "concede": "Give {ask}% to get it on the agenda",
+    "held": "Price held · {name} accepts the terms",
+    "traded": "{band}% for a 3-year term · inside the band",
+    "conceded": "{ask}% off Year 1 · over the {band}% band; the deal desk will block it",
+    "band": "Desk band: {own}% alone, {band}% with a 3-year term"
   },
   "deal_desk": {
     "label": "Deal desk",

@@ -37,6 +37,7 @@ import {
   deriveSignalLedgerStatuses,
   proofChipsForBeat,
   pushbackForBeat,
+  type PushbackChoice,
   type PushbackBeat
 } from '@/lib/anti-quiz';
 import { deriveDealDebts } from '@/lib/deal-debt';
@@ -48,7 +49,7 @@ import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, forecastWithMeeting, provenOutside, type Forecast } from '@/lib/forecast';
 import { dealBoard, fillBoard } from '@/lib/deal-board';
-import { dealEconomics, deskLine, formatMoneyK, moneyLine } from '@/lib/deal-economics';
+import { costSheet, dealEconomics, deskLine, formatMoneyK, moneyLine } from '@/lib/deal-economics';
 import { DealBoard } from './deal-board';
 import { play } from './sound';
 import { dayKey, recordActivity } from '@/lib/engagement';
@@ -254,7 +255,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     pushback?: PushbackBeat | null;
   } | null>(null);
   const [pinnedChips, setPinnedChips] = useState<string[]>([]);
-  const [pushbackChoice, setPushbackChoice] = useState<'held' | 'conceded' | null>(null);
+  const [pushbackChoice, setPushbackChoice] = useState<PushbackChoice | null>(null);
   const [pushbackUsed, setPushbackUsed] = useState(false);
   const [asideMode, setAsideMode] = useState<TeamAsideMode>('ping');
   const [badgePulseKey, setBadgePulseKey] = useState(0);
@@ -412,7 +413,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     });
   };
 
-  const resolvePushback = (decision: 'held' | 'conceded') => {
+  const resolvePushback = (decision: PushbackChoice) => {
     if (!reaction?.pushback || pushbackChoice !== null) return;
     setPushbackChoice(decision);
     if (decision === 'conceded') {
@@ -473,7 +474,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         ? replyRole
         : null;
     const maybePushback =
-      !pushbackUsed && !state.walkedOut && outcome.kind === 'elite' ? pushbackForBeat(beat, tier) : null;
+      !pushbackUsed && !state.walkedOut && outcome.kind === 'elite' ? pushbackForBeat(beat, tier, curriculum.room.pushback) : null;
     if (maybePushback) setPushbackUsed(true);
     if ((state.cold?.length ?? 0) > (room.cold?.length ?? 0)) {
       play('tension', effectiveSound);
@@ -743,7 +744,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         : preCallPlays.map((option) => ({ id: option.id, label: option.label }));
     const selectedId = delegating ? selectedDelegationId : selectedPlay.id;
     const delegated = delegationOptions.find((option) => option.id === selectedDelegationId) ?? delegationOptions[0];
-    const reply = isBoss ? null : delegating ? fill(huddleCopy.bring, { asset: delegated.title }) : selectedPlay.preCallNote;
+    const reply = isBoss ? null : delegating ? fill(huddleCopy.bring, { asset: delegated.title.charAt(0).toLowerCase() + delegated.title.slice(1) }) : selectedPlay.preCallNote;
+    // Catch the row (Round 14, T8): once the deal is sized, the SE's cost sheet shows its three rows and one is wrong.
+    const ebBy = dealBoard(curriculum, trajectory).find((row) => row.signal === 'economic_buyer' && row.state === 'proven')?.by;
+    const sheet =
+      delegating && huddlePicked && yearOne && selectedId?.startsWith('del-roi') && ebBy
+        ? costSheet(economics, memoryName(ebBy), curriculum.room.cost_sheet)
+        : null;
 
     return (
       <FocusScreen
@@ -781,6 +788,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               } else selectPreCallPlay(id);
             }}
             reply={huddlePicked ? reply : null}
+            sheet={sheet ? { ...sheet, title: curriculum.room.cost_sheet.title, ask: curriculum.room.cost_sheet.ask, right: curriculum.room.cost_sheet.right, notThat: curriculum.room.cost_sheet.not_that } : null}
             ready={huddlePicked}
             footer={
               <>
@@ -1370,8 +1378,8 @@ function ReactionCard({
   walkedOut: boolean;
   reduced: boolean;
   signalLabel: (signal: SignalId) => string;
-  pushbackChoice: 'held' | 'conceded' | null;
-  onResolvePushback: (decision: 'held' | 'conceded') => void;
+  pushbackChoice: PushbackChoice | null;
+  onResolvePushback: (decision: PushbackChoice) => void;
   onContinue: () => void;
   onFinish: () => void;
 }) {
@@ -1899,6 +1907,11 @@ function Debrief({
     : null;
   // The Monday follow-up (R2, C14 / AG-UX-24): the buyer's own words from bound turns, the gaps, and who is next.
   const followUp = compileFollowUp({
+    // The follow-up carries the deal's numbers once the buyer has proven the volume (Round 14, B-022).
+    money:
+      economics && boardRows.some((row) => row.signal === 'metrics' && row.state === 'proven')
+        ? fillBoard(curriculum.room.follow_up.money_line, { amount: formatMoneyK(economics.yearOneK), pct: economics.yearOneSharePct })
+        : null,
     signals: grade.targetSignals,
     bindings: grade.bindings,
     transcript: record.transcript,
@@ -2563,6 +2576,11 @@ function FollowUpCard({ followUp }: { followUp: FollowUp }) {
           </p>
         ))}
         {followUp.confirmed.length === 0 && <p className="text-slate">{words.none}</p>}
+        {followUp.money && (
+          <p data-follow-up-money="">
+            {words.money} {followUp.money}
+          </p>
+        )}
         {followUp.gaps.length > 0 && (
           <p className="border-l-2 border-dashed border-rule-strong pl-3">
             {words.gaps} {followUp.gaps.map((gap) => gap.label).join(', ')}.

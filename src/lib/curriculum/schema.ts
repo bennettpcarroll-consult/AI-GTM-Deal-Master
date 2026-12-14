@@ -604,8 +604,14 @@ export const roomSchema = z.object({
   silence_tell: z.tuple([nonEmpty, nonEmpty]),
   /** The Monday follow-up's fixed words (R2, C14); every other line is the buyer's own, from bound turns. */
   share: z.object({ cta: nonEmpty, done: nonEmpty, title: nonEmpty }),
-  follow_up: z.object({ open: nonEmpty, open_none: nonEmpty, none: nonEmpty, gaps: nonEmpty, next: nonEmpty, title: nonEmpty, copy: nonEmpty, copied: nonEmpty, book: nonEmpty }),
+  follow_up: z.object({ open: nonEmpty, open_none: nonEmpty, none: nonEmpty, gaps: nonEmpty, next: nonEmpty, money: nonEmpty, money_line: nonEmpty, title: nonEmpty, copy: nonEmpty, copied: nonEmpty, book: nonEmpty }),
   /** The debrief leads with the deal (R2, C13 / AG-UX-23): did the meeting earn the next one. */
+  /** Between meetings (Round 14, T7): one note from the inside, chosen from deal state; `{name}`, `{signer}`, `{amount}` filled in. */
+  champion_note: z.object({ from: nonEmpty, slipped: nonEmpty, cosign: nonEmpty, sized: nonEmpty }),
+  /** Catch the row (Round 14, T8): the SE's cost sheet in the huddle, one row Finance would send back. */
+  cost_sheet: z.object({ title: nonEmpty, ask: nonEmpty, volume: nonEmpty, year_one: nonEmpty, three_year: nonEmpty, share: nonEmpty, signs: nonEmpty, right: nonEmpty, not_that: nonEmpty, why_cosign: nonEmpty, why_commit: nonEmpty }),
+  /** The squeeze (Round 14, T9): the buyer asks past the discount band; hold, trade a term inside it, or concede over it. */
+  pushback: z.object({ challenge: nonEmpty, hold: nonEmpty, trade: nonEmpty, concede: nonEmpty, held: nonEmpty, traded: nonEmpty, conceded: nonEmpty, band: nonEmpty }),
   /** The front door's ladder (Round 14, A-016): the five stages, each with its exit criteria. */
   ladder: z.object({ title: nonEmpty, body: nonEmpty, close: nonEmpty }),
   /** One deal desk line on the debrief (Round 14, T3): approved at the Year 1 figure, or why not. Replaces the score line. */

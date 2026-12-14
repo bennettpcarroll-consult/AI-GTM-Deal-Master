@@ -331,7 +331,7 @@ export function deriveDelegationOptions({
   tier: Tier;
   nextDrillNumber: number;
 }): [DelegationOption, DelegationOption] {
-  const sheet = yearOne ? `Cost sheet · ${yearOne} Year 1 · Simulated` : 'Cost sheet · volume and Year 1 share';
+  const sheet = yearOne ? `Cost sheet for ${yearOne} in Year 1` : 'Cost sheet for the volume and Year 1 share';
   const hasSecurity = nextSignals.includes('paper_process') || nextSignals.includes('decision_criteria');
 
   const first: DelegationOption = hasSecurity

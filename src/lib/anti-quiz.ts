@@ -53,9 +53,20 @@ export interface PushbackBeat {
   beatId: string;
   buyerChallenge: string;
   holdLineLabel: string;
+  /** Inside the band: the discount the desk allows with a 3-year term (Round 14, T9). */
+  tradeLabel: string;
   concedeLabel: string;
+  /** What the buyer asks for: just past the band. */
   acvConcessionPct: number;
+  /** The desk band: what the seller gives alone, and the ceiling with a 3-year term. */
+  bandOwnPct: number;
+  bandTermPct: number;
 }
+
+export type PushbackChoice = 'held' | 'traded' | 'conceded';
+
+/** The deal desk's discount band (Round 14, T9; Grok B-009): 10% alone, 20% with a 3-year term; the buyer asks 22%. */
+export const DISCOUNT_BAND = { ownPct: 10, termPct: 20, askPct: 22 } as const;
 
 /**
  * Derives reversible UI ledger statuses for every target signal without mutating
@@ -143,7 +154,7 @@ export function deriveBackchannelThread({
   tier: Tier;
   cutIn?: StakeholderCutIn | null;
   proofStatus?: 'aligned' | 'off_target' | null;
-  pushbackOutcome?: 'held' | 'conceded' | null;
+  pushbackOutcome?: PushbackChoice | null;
   pod?: AccountPod;
   selectedPlay?: PreCallPlay | null;
   delegatedOption?: DelegationOption | null;
@@ -318,15 +329,26 @@ export function deriveBackchannelThread({
       tag: '!! Brilliant',
       isUnread: true
     });
+  } else if (pushbackOutcome === 'traded') {
+    messages.push({
+      id: `bc-hold-trade-${picks.length}`,
+      turnIndex: picks.length + 3,
+      ...senderFor('rvp'),
+      timestampLabel: 'Just now',
+      body: `Good trade. ${DISCOUNT_BAND.termPct}% for three years is inside the band; the desk signs it.`,
+      severity: 'coach',
+      tag: 'Inside the band',
+      isUnread: true
+    });
   } else if (pushbackOutcome === 'conceded') {
     messages.push({
       id: `bc-hold-drop-${picks.length}`,
       turnIndex: picks.length + 3,
       ...senderFor('rvp'),
       timestampLabel: 'Just now',
-      body: 'You gave up 15% of Year 1 under pressure. The deal desk will ask who approved it.',
+      body: `You gave ${DISCOUNT_BAND.askPct}% under pressure, past the ${DISCOUNT_BAND.termPct}% band. The deal desk will block it.`,
       severity: 'critical',
-      tag: '-15% Year 1',
+      tag: `-${DISCOUNT_BAND.askPct}% Year 1`,
       isUnread: true
     });
   }
@@ -439,16 +461,24 @@ export function cutInForBeat(beat: Beat | null, tier: Tier): StakeholderCutIn | 
  * Deterministic 1-beat "Hold the Line" commercial squeeze triggered on pivotal Pillar 2–4 beats
  * after the learner lands an elite move.
  */
-export function pushbackForBeat(beat: Beat | null, tier: Tier): PushbackBeat | null {
+export function pushbackForBeat(
+  beat: Beat | null,
+  tier: Tier,
+  words: { challenge: string; hold: string; trade: string; concede: string }
+): PushbackBeat | null {
   if (!beat || tier < 2) return null;
   if (beat.signal !== 'metrics' && beat.signal !== 'paper_process' && beat.signal !== 'competition') return null;
-
+  const fill = (template: string) =>
+    template.replace('{ask}', String(DISCOUNT_BAND.askPct)).replace('{band}', String(DISCOUNT_BAND.termPct)).replace('{own}', String(DISCOUNT_BAND.ownPct));
   return {
     beatId: beat.id,
-    // No signature date the proven process could not keep (Round 12, A-009: a Friday promise beside a twelve-week validation).
-    buyerChallenge: 'Every vendor promises that. Take 15% off Year 1 and I will take it to the committee this cycle.',
-    holdLineLabel: 'Hold floor & tie pricing to verified production exit gates',
-    concedeLabel: 'Concede 15% on Year 1 to get it in front of the committee',
-    acvConcessionPct: 0.15
+    // The ask comes from the band, just past it (Round 14, T9): no Friday promise, no flat 15%.
+    buyerChallenge: fill(words.challenge),
+    holdLineLabel: fill(words.hold),
+    tradeLabel: fill(words.trade),
+    concedeLabel: fill(words.concede),
+    acvConcessionPct: DISCOUNT_BAND.askPct / 100,
+    bandOwnPct: DISCOUNT_BAND.ownPct,
+    bandTermPct: DISCOUNT_BAND.termPct
   };
 }
