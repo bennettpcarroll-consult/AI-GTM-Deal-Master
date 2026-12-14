@@ -29,9 +29,9 @@ export function RoomPage() {
   if (route?.kind === 'redirect') return <Loading text="Opening your recap…" />;
   if (!state) return <Loading text="Opening the deal room…" />;
   if (!trajectory) return <Notice title="No active path" text="Pick what you sell and who you sell to first." href="/start" cta="Get started" />;
-  if (!route) return <Notice title="Unknown session" text="That drill does not exist in this pillar." />;
+  if (!route) return <Notice title="Unknown meeting" text="That meeting is not in this deal." />;
   if (!tierUnlocked(trajectory, tier as Tier, state.reviewer)) {
-    return <Notice title="Pillar locked" text={`Finish Pillar 0${tier - 1} to unlock this pillar.`} />;
+    return <Notice title="Meeting locked" text={`Finish meeting ${(tier - 1) * 3} and its deal review first.`} />;
   }
 
   return (

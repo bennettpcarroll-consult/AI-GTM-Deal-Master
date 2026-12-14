@@ -5,8 +5,9 @@ import type { SignalLedgerStatus } from '@/lib/anti-quiz';
 import type { SignalId } from '@/lib/curriculum/schema';
 
 /**
- * The room's top line (Round 8, T3/T5): the anchor you walked in with, then its signals as dots, then the backchannel.
- * One line, one job: what this meeting is for and how close it is. The ACV, the floor and the debts live one tap
+ * The room's top line (Round 8, T3/T5; Round 12, T7): this meeting's signals as dots, then the backchannel. The anchor
+ * sentence is said on the Deal page, in the huddle and on the title card, so the room no longer says it a fourth time;
+ * its signals carry it, and screen readers hear it on the pill. One line, one job: how close this meeting is. The ACV, the floor and the debts live one tap
  * away in the Deal drawer (L), never on the stage.
  */
 export function DealTelemetryRibbon({
@@ -44,15 +45,12 @@ export function DealTelemetryRibbon({
     >
       <div className="flex w-full items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
-          <p data-room-anchor="" className="line-clamp-1 min-w-0 text-body font-medium text-ink">
-            {anchor}
-          </p>
           {/* The anchor's signals, one dot each: tap for the Deal drawer (ACV, floor, debts, quotes). */}
           <button
             type="button"
             onClick={onOpenLedger}
             aria-keyshortcuts="L"
-            aria-label={`Deal: signals verified ${progressedCount} of ${signals.length} (L)`}
+            aria-label={`${anchor} Signals verified ${progressedCount} of ${signals.length}. Deal (L)`}
             title="Deal (L)"
             className="inline-flex shrink-0 items-center gap-2 rounded-full border border-tableHairline bg-paper px-3 py-1 transition hover:border-ink"
           >

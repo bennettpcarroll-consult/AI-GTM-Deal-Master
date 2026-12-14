@@ -472,11 +472,14 @@ describe('Round 8 wave 2: one huddle, one anchor', () => {
     expect(room).toContain('fill(huddleCopy.open');
   });
 
-  it('the room\'s top line is the anchor and its signals: no ACV, floor, debt or hostile chip on the stage', () => {
+  // Round 12, T7 (Grok A-020, Claude C-006, 2 of 2): the anchor is said three times before the first move, so the room's
+  // top line keeps only its signals; the sentence rides on the pill for screen readers.
+  it('the room\'s top line is the anchor\'s signals: no fourth anchor, no ACV, floor, debt or hostile chip on the stage', () => {
     const room = read('src/components/room-session.tsx');
     const ribbon = read('src/components/reveal/deal-telemetry-ribbon.tsx');
     expect(room).toMatch(/<DealTelemetryRibbon\s+anchor=\{anchor\}/);
-    expect(ribbon).toContain('data-room-anchor');
+    expect(ribbon).not.toContain('data-room-anchor');
+    expect(ribbon).toContain('aria-label={`${anchor} Signals verified');
     expect(ribbon).toContain('aria-keyshortcuts="L"');
     for (const gone of ['% floor', 'Deal ledger', 'openDebts', 'Hostile', 'dealValueLabel']) expect(ribbon).not.toContain(gone);
     // The drawer still holds them, one tap away.

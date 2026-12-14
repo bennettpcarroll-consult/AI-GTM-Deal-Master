@@ -355,7 +355,7 @@ export default function SkillsPage() {
                     />
                     {locked ? (
                       <span className="inline-flex shrink-0 items-center gap-1.5 text-small font-medium font-normal text-slate">
-                        {unlockTier ? `Pillar 0${unlockTier}` : ''}
+                        {unlockTier ? `Meeting ${(unlockTier - 1) * 3 + 1}` : ''}
                         <Lock className="h-3.5 w-3.5 text-slate/60" strokeWidth={1.5} aria-hidden="true" />
                       </span>
                     ) : (

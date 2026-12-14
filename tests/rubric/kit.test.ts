@@ -161,17 +161,20 @@ describe('Deal page, one action and one type system (Benney, 2026-12-14)', () =>
     expect(card).toContain('pl-12 t-small');
     expect(card).toContain('grid w-9 shrink-0 place-items-center');
   });
-  it('draws a pillar the same way collapsed and open: Pillar NN, the name, the count on the right', () => {
-    expect(path.match(/data-pillar-head=""/g)?.length).toBe(2);
-    expect(path.match(/data-pillar-count=""/g)?.length).toBe(2);
-    expect(path.match(/\{rubric\.role_title\}/g)?.length).toBeGreaterThanOrEqual(2);
+  // Round 12, T3 (Benney 2026-12-14: "not some artificial four stage plan"): the pillar cards this test once held steady
+  // are gone. One deal timeline, meetings numbered across the deal, what is done and ahead folded.
+  it('draws one deal: no pillar card, role title or step count; meetings 1 to 12; done and ahead fold', () => {
+    expect(path).toContain('data-deal-timeline');
+    expect(path).not.toMatch(/data-pillar-head|data-pillar-count|rubric\.role_title|Pillar \{/);
+    expect(path).toContain('dealMeeting(');
+    expect(path.match(/fold\((done|ahead), '(done|ahead)'/g)?.length).toBe(2);
   });
   it('uses only the hub roles (title, heading, body, small) and tabular counters on the Deal page', () => {
     for (const [name, text] of [['deal-card', card], ['path', path], ['deal-intel', intel]] as const) {
       expect(text, name).not.toMatch(/t-display|t-stat|t-stage|text-title|text-display|text-\[/);
     }
     expect(card).toContain('t-body font-medium tabular-nums');
-    expect(path).toMatch(/data-pillar-count="" className="[^"]*tabular-nums/);
+    expect(path).toMatch(/className="[^"]*tabular-nums[^"]*">\{text\}/);
   });
 });
 
