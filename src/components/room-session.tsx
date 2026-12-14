@@ -72,6 +72,7 @@ import {
 } from '@/lib/store';
 import { loadAppState, loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
+import { moduleForMeeting, moduleHref, moduleOutcome } from '@/lib/modules';
 import { FocusScreen, PeopleGrid, ProgressBar, SignalState } from './ui';
 
 interface RoomSessionProps {
@@ -289,6 +290,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [debrief, setDebrief] = useState<{ grade: GradeResult; record: SessionRecord; room: RoomState; before: Forecast; after: Forecast; firstPass: boolean } | null>(null);
   const { state: appState } = useAppState();
   const soundOn = appState?.sound !== false;
+  // The meeting names one module (Round 13, T3): played, its line to carry is the RVP's; not yet, it is one tap away.
+  const meetingModule = useMemo(
+    () => (isBoss ? undefined : moduleForMeeting(curriculum, trajectory, setup.state.sim.targetSignals)),
+    [isBoss, curriculum, trajectory, setup.state.sim.targetSignals]
+  );
+  const modulePlayed = Boolean(meetingModule && appState?.modules?.[meetingModule.id]);
   // Coach hints: the goal pill and the SE's ping before a pick. Off makes every room play like a capstone; the feedback after a pick stays.
   const hints = !isBoss && appState?.coach !== false;
   const [muted, setMuted] = useState(!soundOn);
@@ -726,7 +733,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               ? `${fill(curriculum.room.memory.won, { name: memoryName(carry.quote.speakerRole) })} “${carry.quote.content}”`
               : null,
           openPrev.length > 0 ? fill(huddleCopy.open, { signals: openPrev.slice(0, 2).join(' and ') }) : null,
-          lastMeeting?.next?.joins ? fill(huddleCopy.joins, { name: memoryName(lastMeeting.next.role) }) : null
+          lastMeeting?.next?.joins ? fill(huddleCopy.joins, { name: memoryName(lastMeeting.next.role) }) : null,
+          meetingModule && modulePlayed ? `${fill(curriculum.room.modules.huddle_carry, { title: meetingModule.title })} ${meetingModule.carry}` : null
         ].filter((line): line is string => Boolean(line));
     // The SE asks the one question: how we open in meeting 1, which asset to bring after it. A capstone has no question.
     const delegating = !isBoss && drillIndex > 0;
@@ -779,6 +787,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             ready={huddlePicked}
             footer={
               <>
+                {meetingModule && !modulePlayed && (
+                  <Link href={moduleHref(meetingModule.id)} data-huddle-module="" className="t-small font-medium text-ink hover:underline">
+                    {fill(curriculum.room.modules.prep, { title: meetingModule.title })}
+                  </Link>
+                )}
                 {fieldSignal && <FieldSignalLine signal={fieldSignal} />}
                 {scene && <ArcBrief scene={scene} color={color} tint={tint} onFullCapstone={onFullCapstone} />}
                 {(firstRoom || isBoss || retry) && <p className="t-small text-slate">{rules}</p>}
@@ -1898,6 +1911,9 @@ function Debrief({
 
   // The seat that moved the meeting: whose line you won, or who walked out.
   const movedSeat = debriefSeats.find((seat) => seatSpeaks(seat, wonTurn?.speakerRole ?? walkoutRole));
+  // The room pays it back (Round 13, T4): the module this meeting named paid off, or comes back before the retry.
+  const debriefModule = !isBoss && trajectory ? moduleForMeeting(curriculum, trajectory, grade.targetSignals) : undefined;
+  const outcome = moduleOutcome(debriefModule, grade.targetSignals, (signal) => grade.bindings[signal]?.bars === 4, Boolean(debriefModule && appState?.modules?.[debriefModule.id]));
   const continueHref = firstPass ? beatHref(`/room/${tier}/drill-${drillIndex + 1}`) : (upNext?.href ?? '/path');
 
   return (
@@ -1965,6 +1981,16 @@ function Debrief({
               </h1>
             )}
             {isBoss && grade.passed && tier < 4 && <p className="mt-2 text-body font-medium text-profit-ink">Meeting {dealMeeting(tier + 1, 0)} unlocked</p>}
+            {debriefModule && outcome === 'paid' && (
+              <p data-module-paid="" className="mt-2 t-small font-medium text-profit-ink">
+                {fillBoard(curriculum.room.modules.paid, { title: debriefModule.title })}
+              </p>
+            )}
+            {debriefModule && outcome === 'replay' && (
+              <Link href={moduleHref(debriefModule.id)} data-module-replay="" className="mt-2 inline-flex t-small font-medium text-ink hover:underline">
+                {fillBoard(curriculum.room.modules.replay, { title: debriefModule.title })}
+              </Link>
+            )}
             {!grade.passed && !room.walkedOut && (isBoss || grade.verifiedCount === grade.targetSignals.length) && (
               <p className="mt-2 t-small text-charcoal">{failReason(grade)}</p>
             )}

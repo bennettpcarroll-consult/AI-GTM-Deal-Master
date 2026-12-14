@@ -266,3 +266,23 @@ export function nextMeeting(curriculum: Curriculum, state: AppState, trajectory:
   }).state.sim.targetSignals;
   return { n: dealMeeting(upNext.tier, drillIndex), targets };
 }
+
+/** Where a module plays. */
+export function moduleHref(id: string): string {
+  return `/skills/module?id=${encodeURIComponent(id)}`;
+}
+
+/**
+ * The room pays it back (Round 13, T4): after a meeting, the module it named either paid off (played, and its signal
+ * proven by the buyer in this meeting) or comes back before the retry (its signal was a target and was missed).
+ */
+export function moduleOutcome(
+  item: MarketModule | undefined,
+  targets: SignalId[],
+  proven: (signal: SignalId) => boolean,
+  played: boolean
+): 'paid' | 'replay' | null {
+  if (!item || !targets.includes(item.signal)) return null;
+  if (proven(item.signal)) return played ? 'paid' : null;
+  return 'replay';
+}

@@ -82,16 +82,15 @@ describe('Round 10 wave 2: mission control and nested intel', () => {
     expect(card.match(/className="btn-primary/g)?.length).toBe(1);
   });
 
-  it('T4: competitive, market and regulation nest under mission control in one segmented control', () => {
-    const intel = read('src/components/deal-intel.tsx');
-    expect(intel).toContain("INTEL_VIEWS = ['competitive', 'market', 'regulation']");
-    expect(intel).toContain('role="tablist"');
-    // Chips, not a dead tab bar (Benney, 2026-12-14): reference drawers that open in place.
-    expect(intel).toContain('intel-chip');
-    expect(intel).not.toContain('segmented');
-    for (const field of ['regulatory_and_risk_profile', 'paper_process_blockers', 'core_competitive_threats', 'pricing_unit']) expect(intel, field).toContain(field);
+  // Round 13, T5 (Benney 2026-12-14: "the deal page is very much focused on the deal"): the intel chips left the Deal
+  // page. Competitive, market and regulation are modules on Skills; the deal card links the rival and the veto to theirs.
+  it('T4 (Round 13): the Deal page carries no intel chips; the market lives in Skills modules', () => {
     const path = read('src/app/path/page.tsx');
-    expect(path.indexOf('<DealCard')).toBeLessThan(path.indexOf('<DealIntel'));
+    expect(path).not.toContain('<DealIntel');
+    expect(path).not.toContain('intel-chip');
+    expect(existsSync('src/components/deal-intel.tsx')).toBe(false);
+    const card = read('src/components/deal-card.tsx');
+    for (const mark of ['data-deal-module', 'data-rival-module', 'data-veto-module']) expect(card, mark).toContain(mark);
   });
 
   it('T4: every industry and layer carries the data its intel view shows', async () => {
@@ -147,12 +146,11 @@ describe('Round 10 wave 3: the huddle on the grid', () => {
 describe('Deal page, one action and one type system (Benney, 2026-12-14)', () => {
   const card = read('src/components/deal-card.tsx');
   const path = read('src/app/path/page.tsx');
-  const intel = read('src/components/deal-intel.tsx');
   it('gives the deal card one action: Today\'s reps waits outside it', () => {
     expect(card.match(/className="btn-primary/g)?.length).toBe(1);
     expect(card).not.toContain('extra');
     expect(path).not.toMatch(/<DealCard[^>]*extra=/);
-    expect(path.indexOf('<DealIntel')).toBeLessThan(path.indexOf('{dueRow}'));
+    expect(path.indexOf('data-brief-link')).toBeLessThan(path.indexOf('{dueRow}'));
   });
   it('keeps Just now to one unit, the stats on fixed columns and the rail on one text column', () => {
     expect(card).toMatch(/data-just-now[\s\S]{0,300}line-clamp-2/);
@@ -170,7 +168,7 @@ describe('Deal page, one action and one type system (Benney, 2026-12-14)', () =>
     expect(path.match(/fold\((done|ahead), '(done|ahead)'/g)?.length).toBe(2);
   });
   it('uses only the hub roles (title, heading, body, small) and tabular counters on the Deal page', () => {
-    for (const [name, text] of [['deal-card', card], ['path', path], ['deal-intel', intel]] as const) {
+    for (const [name, text] of [['deal-card', card], ['path', path]] as const) {
       expect(text, name).not.toMatch(/t-display|t-stat|t-stage|text-title|text-display|text-\[/);
     }
     expect(card).toContain('t-body font-medium tabular-nums');

@@ -7,7 +7,7 @@ import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-pa
 import { Loading } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { dayKey } from '@/lib/engagement';
-import { catalogueFor, moduleForMeeting, nextMeeting, type MarketModule, type ModuleKind } from '@/lib/modules';
+import { catalogueFor, moduleForMeeting, moduleHref, nextMeeting, type MarketModule, type ModuleKind } from '@/lib/modules';
 import { dueSharpen } from '@/lib/sharpen';
 import type { AppState } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -17,7 +17,6 @@ const fill = (template: string, values: Record<string, string | number>) =>
 
 const SHELF_ICON: Record<ModuleKind, LucideIcon> = { competition: Swords, regulation: Landmark, market: TrendingUp };
 
-const moduleHref = (id: string) => `/skills/module?id=${encodeURIComponent(id)}`;
 
 /** One module row: title and subject, then done (with the score) or Start. */
 function ModuleRow({ module, state, label }: { module: MarketModule; state: AppState; label: { done: string; start: string } }) {

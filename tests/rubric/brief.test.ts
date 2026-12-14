@@ -58,8 +58,8 @@ describe('brief: one hub, one source, one set of components', () => {
     expect(labels).toEqual(['Deal', 'Skills', 'Settings']);
     // The Brief stays open from day one, one tap from the deal card, and lights the Deal tab.
     expect(shell).toMatch(/also: \['\/brief', '\/competition', '\/signals', '\/cases'\]/);
-    // Round 10 T4: the Brief pages sit one tap deeper than the intel views under mission control.
-    expect(read('src/components/deal-intel.tsx')).toContain('href="/brief"');
+    // Round 13, T5: the intel chips left the Deal page; the account brief stays one tap from it.
+    expect(read('src/app/path/page.tsx')).toContain('href="/brief"');
     expect(BRIEF_TABS.map((tab) => tab.label)).toEqual(['Account', 'Pitch', 'Rivals']);
     for (const page of ['src/app/brief/page.tsx', 'src/app/brief/pitch/page.tsx', 'src/app/brief/rivals/page.tsx']) expect(read(page), page).toContain('<BriefTabs');
     expect(read('src/app/signals/page.tsx')).toContain('href="/brief/rivals"');
