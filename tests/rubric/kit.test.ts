@@ -38,7 +38,7 @@ describe('one kit: type', () => {
   it('keeps the serif for words a person says and the meeting title card', () => {
     const serif = /font-serif|t-stage/;
     const users = sources.filter(({ path, text }) => path.endsWith('.tsx') && serif.test(text.replace(/\/\*[\s\S]*?\*\//g, ''))).map(({ path }) => path).sort();
-    expect(users).toEqual(['src/components/home/hero-sandbox.tsx', 'src/components/reveal/thinking-bubble.tsx', 'src/components/room-session.tsx']);
+    expect(users).toEqual(['src/components/deal-card.tsx', 'src/components/home/hero-sandbox.tsx', 'src/components/reveal/thinking-bubble.tsx', 'src/components/room-session.tsx']);
     const room = read('src/components/room-session.tsx');
     const card = room.slice(room.indexOf('function MeetingTitleCard'));
     const cardEnd = card.indexOf('\n}\n');
@@ -152,12 +152,12 @@ describe('Deal page, one action and one type system (Benney, 2026-12-14)', () =>
     expect(path).not.toMatch(/<DealCard[^>]*extra=/);
     expect(path.indexOf('data-brief-link')).toBeLessThan(path.indexOf('{dueRow}'));
   });
-  it('keeps Just now to one unit, the stats on fixed columns and the rail on one text column', () => {
-    expect(card).toMatch(/data-just-now[\s\S]{0,300}line-clamp-2/);
-    expect(card).toContain('gap-x-12');
+  it('keeps the latest buyer signal in the spoken serif, and the rail to one risk', () => {
+    expect(card).toMatch(/data-deal-signal[\s\S]{0,200}t-stage/);
+    expect(card).not.toContain('data-just-now');
     expect(card).not.toContain('grid-cols-3');
-    expect(card).toContain('pl-12 t-small');
-    expect(card).toContain('grid w-9 shrink-0 place-items-center');
+    expect(card).toContain('data-deal-targets');
+    expect(card).toContain('data-deal-risk');
   });
   // Round 12, T3 (Benney 2026-12-14: "not some artificial four stage plan"): the pillar cards this test once held steady
   // are gone. One deal timeline, meetings numbered across the deal, what is done and ahead folded.
@@ -168,9 +168,10 @@ describe('Deal page, one action and one type system (Benney, 2026-12-14)', () =>
     expect(path.match(/fold\((done|ahead), '(done|ahead)'/g)?.length).toBe(2);
   });
   it('uses only the hub roles (title, heading, body, small) and tabular counters on the Deal page', () => {
-    for (const [name, text] of [['deal-card', card], ['path', path]] as const) {
-      expect(text, name).not.toMatch(/t-display|t-stat|t-stage|text-title|text-display|text-\[/);
-    }
+    expect(path).not.toMatch(/t-display|t-stat|t-stage|text-title|text-display|text-\[/);
+    // The hero quote is words a person sent. One spoken-line serif, and the hub roles everywhere else.
+    expect(card).not.toMatch(/t-display|t-stat|text-title|text-display|text-\[/);
+    expect(card.match(/t-stage/g)?.length).toBe(1);
     expect(card).toContain('t-body font-medium tabular-nums');
     expect(path).toMatch(/className="[^"]*tabular-nums[^"]*">\{text\}/);
   });

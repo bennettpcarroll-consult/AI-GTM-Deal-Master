@@ -5,8 +5,11 @@ import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { dealBoard } from '../../src/lib/deal-board';
 import { forecastFor, provenOutside } from '../../src/lib/forecast';
 import { anchorAnswer, anchorFor } from '../../src/lib/anchor';
-import { SIGNAL_IDS } from '../../src/lib/curriculum/schema';
-import type { SessionRecord, Trajectory } from '../../src/lib/store';
+import { dealHeader, meetingGoal } from '../../src/lib/deal-header';
+import { setUpRoom } from '../../src/lib/deal-room';
+import { allPaths } from '../../src/lib/paths';
+import { SIGNAL_IDS, TIERS, type SignalId } from '../../src/lib/curriculum/schema';
+import { addOrActivateTrajectory, emptyAppState, type SessionRecord, type Trajectory } from '../../src/lib/store';
 
 /**
  * One deal board (Round 12, T1 and T2, Grok and Claude 2 of 2; docs/flywheel/round-12-synthesis.md). The eight
@@ -122,5 +125,77 @@ describe('never asked twice', () => {
     // The RVP names the last meeting by its deal number (pillar 2's first huddle said "meeting 0").
     expect(room).toContain('memory.breakout, { name: coldName, n: dealMeeting(tier, drillIndex) - 1 }');
     expect(read('src/lib/anti-quiz.ts')).not.toMatch(/through Friday|signature this week/);
+  });
+});
+
+/**
+ * The Deal hero's targets, Needs line and dashed highlights are one list, on every path and every meeting.
+ * A slipped or at-risk signal is the only red, and the risk slot follows slipped, veto, rival, finance.
+ */
+describe('the hero agrees with itself', () => {
+  const labels = Object.fromEntries(SIGNAL_IDS.map((signal) => [signal, signal])) as Record<SignalId, string>;
+
+  it('chips, Needs and highlights are the meeting targets, on every path', () => {
+    const card = read('src/components/deal-card.tsx');
+    expect(card).toContain('highlight={header.targets}');
+    expect(card).toContain('header.needsLabels');
+    expect(card).toContain('header.targets.map');
+    expect(card).not.toContain('forecast.needs');
+    for (const path of allPaths(curriculum)) {
+      const trajectory = addOrActivateTrajectory(emptyAppState(), path.clusterId, path.verticalId, [], '2026-12-14T00:00:00.000Z', path.seatId).trajectories[0]!;
+      for (const tier of TIERS) {
+        for (const drillIndex of [0, 1, 2]) {
+          const targets = setUpRoom(curriculum, {
+            clusterId: path.clusterId,
+            verticalId: path.verticalId,
+            ...(path.seatId ? { seatId: path.seatId } : {}),
+            tier,
+            mode: 'drill',
+            drillIndex,
+            attempt: 0
+          }).state.sim.targetSignals;
+          const where = `${path.where} tier ${tier} drill ${drillIndex + 1}`;
+          const header = dealHeader({ targets, labels, proven: new Set(), failedTargets: [], dealSlipped: false, hasVeto: true, rivalActive: true, financeScrutiny: false });
+          expect(header.targets, where).toEqual(SIGNAL_IDS.filter((signal) => targets.includes(signal)));
+          expect(header.highlight, where).toEqual(header.targets);
+          expect(header.needsLabels, where).toEqual(header.targets.map((signal) => labels[signal]));
+          expect(header.red, where).toEqual([]);
+        }
+      }
+    }
+  });
+
+  it('a slipped signal is red, and it outranks the veto, the rival and finance', () => {
+    const slipped = dealHeader({
+      targets: ['champion', 'paper_process'],
+      labels: { champion: 'Champion', paper_process: 'Paper process', identify_pain: 'Identify pain' },
+      proven: new Set(['metrics']),
+      failedTargets: ['identify_pain'],
+      dealSlipped: true,
+      hasVeto: true,
+      rivalActive: true,
+      financeScrutiny: true
+    });
+    expect(slipped.highlight).toEqual(['paper_process', 'champion']);
+    expect(slipped.needsLabels).toEqual(['Paper process', 'Champion']);
+    expect(slipped.slipped).toEqual(['identify_pain']);
+    expect(slipped.atRisk).toEqual(['paper_process', 'champion']);
+    expect(slipped.red).toEqual(['paper_process', 'identify_pain', 'champion']);
+    expect(slipped.risk).toBe('slipped');
+    expect(slipped.riskSignal).toBe('identify_pain');
+    const veto = dealHeader({ targets: ['champion'], labels, proven: new Set(), failedTargets: [], dealSlipped: false, hasVeto: true, rivalActive: true, financeScrutiny: true });
+    expect(veto.risk).toBe('veto');
+    const rival = dealHeader({ targets: ['champion'], labels, proven: new Set(), failedTargets: [], dealSlipped: false, hasVeto: false, rivalActive: true, financeScrutiny: true });
+    expect(rival.risk).toBe('rival');
+    const finance = dealHeader({ targets: ['champion'], labels, proven: new Set(), failedTargets: [], dealSlipped: false, hasVeto: false, rivalActive: false, financeScrutiny: true });
+    expect(finance.risk).toBe('finance');
+    expect(dealHeader({ targets: [], labels, proven: new Set(), failedTargets: [], dealSlipped: false, hasVeto: false, rivalActive: false, financeScrutiny: false }).risk).toBe('clear');
+  });
+
+  it('names the meeting from its targets', () => {
+    const words = { one: 'Meeting {n}: win {a}.', two: 'Meeting {n}: win {a} and {b}.', more: 'Meeting {n}: win {a}.' };
+    expect(meetingGoal(3, ['someone who will sell it inside', 'the path through legal and procurement'], words)).toBe(
+      'Meeting 3: win someone who will sell it inside and the path through legal and procurement.'
+    );
   });
 });
