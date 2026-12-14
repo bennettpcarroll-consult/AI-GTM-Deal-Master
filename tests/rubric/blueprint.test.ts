@@ -22,10 +22,11 @@ describe('UX blueprint fixes', () => {
     expect(room).not.toMatch(/<p className="t-label" style=\{\{ color \}\}>\s*\{kicker\}/);
   });
 
-  it('draws one bar segment per pillar step, so the bar agrees with its count', () => {
+  // Round 12, T3: the per-pillar bar and its count left with the pillar cards, so nothing on the Deal page can disagree
+  // with the deal board or the meeting number.
+  it('has no step bar or step count that could disagree with the deal', () => {
     const path = read('src/app/path/page.tsx');
-    expect(path).toContain('<StepSegments nodes={nodes}');
-    expect(path).not.toContain('CourseSegments');
+    expect(path).not.toMatch(/StepSegments|CourseSegments|data-pillar-count/);
   });
 
   it('shows every skill in a family, reached or not', () => {

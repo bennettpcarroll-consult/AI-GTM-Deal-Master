@@ -12,9 +12,26 @@ import { hasSavedPath } from '@/lib/persistence';
 export function ResumeLink() {
   const [saved, setSaved] = useState(false);
   useEffect(() => setSaved(hasSavedPath()), []);
+  // A returner's one action is the hero's (Round 12, A-019), so the header stays quiet for them.
+  if (saved) return null;
   return (
     <Link href={saved ? '/path' : '/start'} className="btn-quiet btn-small">
       {saved ? 'Resume my deal →' : 'Start a deal'}
+    </Link>
+  );
+}
+
+/**
+ * The front door's one primary action. A returner lands back on their own deal, not a new one (Round 12, A-019: a
+ * seller who closed the tab after meeting 1 met someone else's deal and a small Resume link). Same gradient CTA and
+ * place (G05); only its words and target follow the saved deal, read after paint.
+ */
+export function PrimaryCta({ className, start }: { className: string; start: string }) {
+  const [saved, setSaved] = useState(false);
+  useEffect(() => setSaved(hasSavedPath()), []);
+  return (
+    <Link href={saved ? '/path' : '/start'} className={className} data-primary-cta={saved ? 'resume' : 'start'}>
+      {saved ? 'Resume my deal →' : start}
     </Link>
   );
 }

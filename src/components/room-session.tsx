@@ -57,7 +57,7 @@ import { queueMisses } from '@/lib/sharpen';
 import { loadFieldSignals, planForPath, signalKey } from '@/lib/field-signals';
 import { gradeSession, type GradeResult } from '@/lib/grader';
 import { FieldSignalLine } from './field-signal';
-import { beatHref, drillGlyph, nextStep, pathFor } from '@/lib/path';
+import { beatHref, DEAL_MEETINGS, dealMeeting, drillGlyph, nextStep, pathFor } from '@/lib/path';
 import type { Turn } from '@/lib/simulator';
 import { pathDrillSkillIds, pathTierSkillIds, proofCount } from '@/lib/skills';
 import {
@@ -343,7 +343,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     carry?.quote ? `${fill(curriculum.room.memory.won, { name: memoryName(carry.quote.speakerRole) })} “${carry.quote.content}”` : null
   ].filter((line): line is string => Boolean(line));
   const bossLabel = scene ? (scene.variant === 'retry' ? 'Capstone retry' : scene.variant === 'fast' ? 'Capstone fast track' : 'Capstone') : 'Boss fight';
-  const kicker = `Pillar ${rubric.pillar} · ${isBoss ? bossLabel : `Meeting ${drillIndex + 1} of 3`}`;
+  // One deal (Round 12, T3): meetings count 1 to 12 across the deal, never restarting at a pillar.
+  const kicker = isBoss ? bossLabel : `Meeting ${dealMeeting(tier, drillIndex)} of ${DEAL_MEETINGS}`;
   // The one sentence carried from the huddle to the title card, the room's top line and the debrief (Round 8, T3).
   const anchor = anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss);
 
@@ -748,16 +749,15 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               </Link>
               <BriefSheet trajectory={trajectory} />
             </div>
-            <div className="flow-bar-center">
-              <ProgressBar value={0} max={progress.max} label="Drill progress" caption={`0 of ${progress.max}`} />
-            </div>
+            {/* No progress before the meeting starts (Round 12, C-012): the huddle names which meeting; the bar waits for Walk in. */}
+            <div className="flow-bar-center" />
             <div className="flow-bar-right">{roomControls}</div>
           </div>
         }
       >
         <div className="flex w-full flex-1 flex-col">
           <Huddle
-            label={fill(huddleCopy.label, { n: drillIndex + 1 })}
+            label={fill(huddleCopy.label, { n: dealMeeting(tier, drillIndex) })}
             anchor={anchor}
             faces={<TableStrip seats={briefSeats} state={setup.state} spoken={[]} preview accountSeed={accountSeed} />}
             rvp={pod.members.rvp}
@@ -1955,7 +1955,7 @@ function Debrief({
                 {anchorAnswer(curriculum.room.huddle, grade.targetSignals, (signal) => grade.bindings[signal].bars === 4)}
               </h1>
             )}
-            {isBoss && grade.passed && tier < 4 && <p className="mt-2 text-body font-medium text-profit-ink">Pillar 0{tier + 1} unlocked</p>}
+            {isBoss && grade.passed && tier < 4 && <p className="mt-2 text-body font-medium text-profit-ink">Meeting {dealMeeting(tier + 1, 0)} unlocked</p>}
             {!grade.passed && !room.walkedOut && (isBoss || grade.verifiedCount === grade.targetSignals.length) && (
               <p className="mt-2 t-small text-charcoal">{failReason(grade)}</p>
             )}

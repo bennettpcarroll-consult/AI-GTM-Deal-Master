@@ -6,14 +6,14 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronRight, Download, Flag, Repeat, Swords, X } from 'lucide-react';
 import { challengeHref } from '@/lib/challenge';
 import { RolePortrait } from '@/components/reveal/role-portrait';
-import { FocusScreen, Loading, ProgressBar } from '@/components/ui';
+import { FocusScreen, Loading } from '@/components/ui';
 import { BRAND, categoryStyle } from '@/lib/brand';
 import { BRIEF_TABS, briefFor, dealBrief, sectionProvenBy } from '@/lib/brief';
 import { briefFaces } from '@/components/brief/brief-people';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, TIERS, type Tier } from '@/lib/curriculum/schema';
 import { arcPillar } from '@/lib/deal-room';
-import { beatHref } from '@/lib/path';
+import { beatHref, dealMeeting } from '@/lib/path';
 import { assignmentForRole } from '@/lib/role-archetypes';
 import { queuedSharpen } from '@/lib/sharpen';
 import { completePillar, drillsPassed, type SessionRecord } from '@/lib/store';
@@ -47,8 +47,8 @@ export function RecapPage() {
     return (
       <FocusScreen top={<span />} footer={<Link href="/path" className="btn-primary">Back to my path</Link>}>
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-          <h1 className="t-title">Recap locked</h1>
-          <p className="t-body text-slate">Pass all three drills.</p>
+          <h1 className="t-title">Deal review locked</h1>
+          <p className="t-body text-slate">Pass meetings {dealMeeting(tier, 0)} to {dealMeeting(tier, 2)}.</p>
         </div>
       </FocusScreen>
     );
@@ -78,8 +78,6 @@ export function RecapPage() {
   const queued = queuedSharpen(state, trajectory.id).filter((item) => item.beatId.startsWith(`t${tier}-`) || item.beatId.startsWith(`${tier}:`)).length;
   const last = tier === 4;
   const nextTier = (tier + 1) as Tier;
-  const nextPillar = last ? null : arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, nextTier, trajectory.seatId);
-  const nextRubric = last ? null : curriculum.rubrics[nextTier];
   // Start means start: an authored pillar opens on its big idea, so the learner does not land on the path and tap again.
   // The next pillar opens on the path with a progress beat: this pillar closes and its first step lights up.
   // On a company path the recap names the brief section this pillar just proved (the brief itself is open from day one).
@@ -123,17 +121,10 @@ export function RecapPage() {
             <Link href="/path" aria-label="Back to path" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
               <X className="h-6 w-6" aria-hidden="true" />
             </Link>
-            <p className="t-small font-medium" style={{ color }}>
-              Pillar {rubric.pillar} complete
+            {/* One label (Round 12, A-021): the three that collided on a phone are now one line. */}
+            <p data-allow-truncate="" className="truncate t-small font-medium text-ink">
+              Deal review · after meeting {dealMeeting(tier, 2)}
             </p>
-          </div>
-          <div className="flow-bar-center">
-            <ProgressBar value={3} max={3} label="Pillar complete" caption="3 of 3 drills" />
-          </div>
-          <div className="flow-bar-right">
-            <span className="text-small font-medium text-slate">
-              {nextRubric ? `Next · ${nextPillar?.stage ?? nextRubric.role_title}` : 'Final review'}
-            </span>
           </div>
         </div>
       }
@@ -175,7 +166,7 @@ export function RecapPage() {
                 <div>
                   <p className="t-small font-medium mb-2">Proven</p>
                   <Link href={BRIEF_TABS.find((tab) => tab.id === earned.tab)!.href} className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-3 transition hover:border-rule-strong">
-                    <span className="text-small font-medium shrink-0 whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 font-medium text-profit-ink">Pillar 0{tier}</span>
+                    <span className="text-small font-medium shrink-0 whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 font-medium text-profit-ink">Meetings {dealMeeting(tier, 0)} to {dealMeeting(tier, 2)}</span>
                     <span className="flex min-w-0 flex-1 flex-col leading-tight">
                       <span className="text-small font-medium text-slate">{brief.seat.name}</span>
                       <span className="t-small font-medium text-ink">{earned.title}</span>
@@ -229,14 +220,11 @@ export function RecapPage() {
             </div>
 
             <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
-              {nextRubric && (
-                <span className="text-small font-medium text-slate">Next: {nextPillar?.stage ?? nextRubric.role_title}</span>
-              )}
               <Link
                 href={nextHref}
                 className="btn-primary sm:w-auto sm:px-10"
               >
-                {last ? 'Take the final review' : `Start Pillar 0${tier + 1}`} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                {last ? 'Take the final review' : `Prep meeting ${dealMeeting(tier + 1, 0)}`} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -250,7 +238,7 @@ export function RecapPage() {
                 <span className="text-small font-medium tabular-nums text-slate">{quotes.length} quotes</span>
               </div>
               <p className="hidden t-small print:block">
-                {curriculum.clusters[trajectory.clusterId].display_name} · {curriculum.verticals[trajectory.verticalId].display_name} · Pillar 0{tier} · Deal Master
+                {curriculum.clusters[trajectory.clusterId].display_name} · {curriculum.verticals[trajectory.verticalId].display_name} · Deal review after meeting {dealMeeting(tier, 2)} · Deal Master
               </p>
               <ul className="cascade flex flex-col gap-3">
                 {visibleQuotes.map((turn) => (

@@ -203,7 +203,7 @@
   },
   "deal_card": {
     "position": "Our position",
-    "meeting": "Meeting {n} · {role}",
+    "meeting": "Meeting {n} of {total}",
     "prep": "Prep meeting {n}",
     "retry": "Retry meeting {n}",
     "veto": "{name} can stop it.",

@@ -2,22 +2,20 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, ChevronRight, Lock, Repeat } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Repeat } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { DealCard } from '@/components/deal-card';
 import { DealIntel } from '@/components/deal-intel';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
-import { PillarIcon } from '@/components/pillar-icon';
-import { RolePortrait } from '@/components/reveal/role-portrait';
 import { SeatStrip } from '@/components/seat-strip';
-import { Loading, VendorBadge } from '@/components/ui';
-import { arcFor, dealAccount, loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
+import { Loading } from '@/components/ui';
+import { arcFor, dealAccount, loadCurriculum } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
-import { pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
-import { assignRoomArchetypes, assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
-import { setReviewer, tierUnlocked } from '@/lib/store';
+import { dealMeeting, pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
+import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
+import { setReviewer } from '@/lib/store';
 import { dayKey } from '@/lib/engagement';
 import { dueSharpen } from '@/lib/sharpen';
 import { useAppState } from '@/lib/use-app-state';
@@ -108,7 +106,7 @@ export default function PathPage() {
 
         {state.reviewer && (
           <p className="t-small flex items-center justify-between gap-3 rounded-full bg-deep px-4 py-2 font-medium text-ink lg:border lg:border-hairline lg:bg-paper">
-            Reviewer mode · all pillars open
+            Reviewer mode · all meetings open
             <button type="button" className="underline underline-offset-2" onClick={() => update((current) => setReviewer(current, false))}>
               Exit
             </button>
@@ -123,42 +121,49 @@ export default function PathPage() {
             {/* Intel one toggle away (Round 10, T4): competitive, market and regulation open in place under mission control. */}
             <DealIntel curriculum={curriculum} trajectory={trajectory} />
             {dueRow}
-            {allNodes.map(({ tier, pillar, nodes }) => {
-              const rubric = curriculum.rubrics[tier];
-              const unlocked = tierUnlocked(trajectory, tier, state.reviewer);
-              const passedSteps = nodes.filter((node) => node.state === 'done').length;
-              const complete = passedSteps === nodes.length;
-
-              const trail = (
-                <ol className="relative mt-6 flex flex-col gap-4 pl-2">
-                  {nodes.map((node, index) => {
+            {/* One deal (Round 12, T3; Benney 2026-12-14: "not some artificial four stage plan"): the meetings run 1 to 12
+                in one timeline with a deal review after every third, never a pillar card, a role title or a step count.
+                What is done folds above, what is ahead folds below, so the stretch you are in is the only open list. */}
+            {(() => {
+              const flat = allNodes.flatMap(({ tier, nodes }) => nodes.map((node) => ({ tier, node })));
+              const current = flat.find(({ node }) => node.state === 'current');
+              const windowTier = current?.tier ?? flat.filter(({ node }) => node.state !== 'locked').at(-1)?.tier ?? 1;
+              const meetingOf = (tier: Tier, node: PathNode) => {
+                const drill = /\/drill-(\d+)$/.exec(node.href);
+                return drill ? dealMeeting(tier, Number(drill[1]) - 1) : null;
+              };
+              const labelOf = (tier: Tier, node: PathNode) => {
+                const n = meetingOf(tier, node);
+                return n ? `Meeting ${n}` : node.kind === 'concept' ? `Before meeting ${dealMeeting(tier, 0)}` : null;
+              };
+              const meetings = (rows: typeof flat) => rows.map(({ tier, node }) => meetingOf(tier, node)).filter((n): n is number => n !== null);
+              const trail = (rows: typeof flat) => (
+                <ol className="relative flex flex-col gap-4 pl-2">
+                  {rows.map(({ tier, node }, index) => {
                     const sNode = staged(node);
-                    const isLast = index === nodes.length - 1;
+                    const isLast = index === rows.length - 1;
                     const isCurrent = sNode.state === 'current';
+                    const label = labelOf(tier, node);
                     return (
                       <li
-                        key={node.key}
+                        key={`${tier}-${node.key}`}
+                        data-deal-step={node.kind}
                         className={`relative flex items-center gap-4 ${
                           isCurrent
                             ? 'path-node-lit -mx-2 rounded-panel border border-tableHairline px-3 py-3 transition duration-quick ease-settle hover:border-ink'
                             : 'py-1'
                         }`}
                       >
-                        {!isLast && !isCurrent && (
-                          <span
-                            aria-hidden="true"
-                            className="path-route absolute left-5 top-12 -bottom-4"
-                          />
-                        )}
+                        {!isLast && !isCurrent && <span aria-hidden="true" className="path-route absolute left-5 top-12 -bottom-4" />}
                         <PathButton
                           node={sNode}
                           fresh={fresh}
                           beat={beat?.node.key === node.key && beat.tier === tier ? 'done' : node.state === 'current' && beat ? 'next' : undefined}
                         />
                         <div className="flex min-w-0 flex-1 flex-col">
-                          {isCurrent && (
-                            <span className="t-small font-medium text-ink">
-                              {fresh ? 'Start' : 'Up next'}
+                          {(isCurrent || label) && (
+                            <span className={`t-small font-medium tabular-nums ${isCurrent ? 'text-ink' : 'text-slate'}`}>
+                              {[isCurrent ? (fresh ? 'Start' : 'Up next') : null, label].filter(Boolean).join(' · ')}
                             </span>
                           )}
                           {sNode.state === 'locked' ? (
@@ -179,72 +184,30 @@ export default function PathPage() {
                   })}
                 </ol>
               );
-
-              if (!unlocked || complete) {
-                return (
-                  <details key={tier} id={`arc-pillar-${tier}`} className="group scroll-mt-20">
-                    <summary
-                      className="flex cursor-pointer list-none items-center gap-4 rounded-panel border border-hairline bg-paper p-4 shadow-sm transition-colors duration-quick ease-settle hover:bg-deep/40 [&::-webkit-details-marker]:hidden"
-                      aria-label={`Pillar ${rubric.pillar}, ${rubric.role_title}, ${complete ? 'complete' : 'locked'}`}
-                    >
-                      <span
-                        className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-tile border ${
-                          complete ? 'border-profit bg-profit-soft text-profit-ink' : 'border-hairline bg-deep/50 text-slate'
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {complete ? <Check className="h-4 w-4" strokeWidth={2} /> : <PillarIcon name={rubric.icon} className="h-4 w-4" />}
-                        {!complete && (
-                          <span className="absolute -bottom-1 -right-1 grid h-4 w-4 place-items-center rounded-full border border-hairline bg-paper text-slate">
-                            <Lock className="h-2.5 w-2.5" strokeWidth={2} />
-                          </span>
-                        )}
-                      </span>
-                      {/* One pillar header in both states (Benney, 2026-12-14): Pillar NN over the pillar's name, the count on the right. */}
-                      <span data-pillar-head="" className="flex min-w-0 flex-1 flex-col gap-1">
-                        <span className="t-small font-medium text-slate">Pillar {rubric.pillar}</span>
-                        <span data-allow-truncate="" className="truncate t-heading font-medium text-ink">{rubric.role_title}</span>
-                      </span>
-                      <span data-pillar-count="" className="shrink-0 t-small font-medium tabular-nums text-slate">
-                        {passedSteps}/{nodes.length}
-                      </span>
-                      <ChevronDown className="h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
-                    </summary>
-                    <div className="px-4 pb-4">{trail}</div>
-                  </details>
-                );
-              }
-
+              const done = flat.filter(({ tier }) => tier < windowTier);
+              const now = flat.filter(({ tier }) => tier === windowTier);
+              const ahead = flat.filter(({ tier }) => tier > windowTier);
+              const fold = (rows: typeof flat, mark: string, text: string) => (
+                <details data-deal-fold={mark} className="group">
+                  <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 t-small font-medium text-slate transition-colors duration-quick ease-settle hover:text-ink [&::-webkit-details-marker]:hidden">
+                    <span className="tabular-nums">{text}</span>
+                    <ChevronDown className="h-4 w-4 shrink-0 transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <div className="pt-4">{trail(rows)}</div>
+                </details>
+              );
+              const span = (rows: typeof flat) => {
+                const list = meetings(rows);
+                return list.length > 1 ? `Meetings ${list[0]} to ${list.at(-1)}` : list.length === 1 ? `Meeting ${list[0]}` : '';
+              };
               return (
-                <section
-                  key={tier}
-                  id={`arc-pillar-${tier}`}
-                  className="scroll-mt-20 rounded-card border border-hairline bg-paper p-6 shadow-sm"
-                  aria-labelledby={`pillar-${tier}`}
-                >
-                  <header className="border-b border-hairline pb-5">
-                    <div className="flex items-start justify-between gap-4">
-                      <div data-pillar-head="" className="flex min-w-0 flex-1 flex-col gap-1">
-                        <p className="t-small font-medium text-slate">Pillar {rubric.pillar}</p>
-                        {/* One headline per pillar (Round 9, C-011): the role title; the deal card above carries the position. */}
-                        <h2 id={`pillar-${tier}`} className="t-heading font-medium text-ink">
-                          {rubric.role_title}
-                        </h2>
-                      </div>
-                      <span data-pillar-count="" className="shrink-0 self-center t-small font-medium tabular-nums text-slate">
-                        {held && beat?.tier === tier ? beat.before : passedSteps}/{nodes.length}
-                      </span>
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-tile border border-hairline bg-deep/40 text-slate" aria-hidden="true">
-                        <PillarIcon name={rubric.icon} className="h-4 w-4" />
-                      </span>
-                    </div>
-                    <StepSegments nodes={nodes} done={held && beat?.tier === tier ? beat.before : passedSteps} />
-                  </header>
-                  {trail}
+                <section data-deal-timeline="" aria-label="The deal" className="flex flex-col gap-5 rounded-card border border-hairline bg-paper p-6 shadow-sm">
+                  {done.length > 0 && fold(done, 'done', `${span(done)} · done`)}
+                  {trail(now)}
+                  {ahead.length > 0 && fold(ahead, 'ahead', `${span(ahead)} · final review`)}
                 </section>
               );
-            })}
-
+            })()}
           </div>
 
         </div>
@@ -253,29 +216,9 @@ export default function PathPage() {
   );
 }
 
-/**
- * Pillar progress inside the unit header: one segment per step, so the bar and its "2/5" always agree
- * (blueprint audit 2026-12-09: four pillar segments beside a step count read as broken maths). The progress beat
- * holds the old count, then the newly done segment fills.
- */
-function StepSegments({ nodes, done }: { nodes: PathNode[]; done: number }) {
-  return (
-    <div className="mt-4 flex gap-1.5" role="progressbar" aria-label="Pillar steps" aria-valuenow={done} aria-valuemin={0} aria-valuemax={nodes.length}>
-      {nodes.map((node, index) => (
-        <span key={`${node.key}-${index}`} className="block h-1.5 flex-1 overflow-hidden rounded-full bg-deep">
-          <span
-            className="block h-full rounded-full bg-profit transition-[width] duration-bar ease-out"
-            style={{ width: index < done ? '100%' : '0%' }}
-          />
-        </span>
-      ))}
-    </div>
-  );
-}
-
 function PathButton({ node, fresh, beat }: { node: PathNode; fresh: boolean; beat?: 'done' | 'next' }) {
   const size = 'h-11 w-11 rounded-full shrink-0';
-  const kindLabel = { lesson: 'Lesson', concept: 'Concept', drill: 'Drill', recap: 'Recap', review: 'Final review' }[node.kind];
+  const kindLabel = { lesson: 'Lesson', concept: 'Concept', drill: 'Drill', recap: 'Deal review', review: 'Final review' }[node.kind];
   const label = `${kindLabel}: ${node.title}, ${node.state === 'current' ? (fresh ? 'start here' : 'up next') : node.state === 'open' ? 'open' : node.state}`;
   const glyph = <Glyph name={node.glyph} className="h-5 w-5" strokeWidth={1.5} />;
 

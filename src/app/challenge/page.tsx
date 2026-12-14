@@ -62,7 +62,7 @@ export default function ChallengePage() {
           <h1 className="t-title">{deal}</h1>
           {account.summary && <p className="t-body text-charcoal">{account.summary}</p>}
           <p className="t-body text-charcoal">
-            Pillar 0{challenge.tier}, drill 1. {challenge.firstTime !== undefined ? `They passed ${challenge.firstTime} of 3 drills first time.` : 'Pass it first time.'}
+            Meeting {(challenge.tier - 1) * 3 + 1}. {challenge.firstTime !== undefined ? `They passed ${challenge.firstTime} of 3 meetings first time.` : 'Pass it first time.'}
           </p>
         </div>
       </div>

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { BrandMark } from '@/components/logo';
 import { Glyph, IconTile } from '@/components/glyph';
 import { HeroSandbox, type HeroRoomProps } from '@/components/home/hero-sandbox';
-import { ResumeLink } from '@/components/home/resume-link';
+import { PrimaryCta, ResumeLink } from '@/components/home/resume-link';
 import {
   CISO,
   CRO,
@@ -71,9 +71,7 @@ export default function FrontDoor() {
 
   const heroCta = (
     <div className="flex min-w-0 flex-col gap-6">
-      <Link href="/start" className="btn-primary lg:w-auto lg:self-start lg:px-8">
-        Start a live deal →
-      </Link>
+      <PrimaryCta className="btn-primary lg:w-auto lg:self-start lg:px-8" start="Start a live deal →" />
       <dl className="grid grid-cols-3 gap-4 border-t border-hairline pt-4">
         {PROOF.map((item) => (
           <div key={item.value} className="flex flex-col gap-1">

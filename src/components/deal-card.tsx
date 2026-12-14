@@ -13,7 +13,7 @@ import type { Curriculum } from '@/lib/curriculum/load';
 import type { SignalId, Tier } from '@/lib/curriculum/schema';
 import { setUpRoom, whoIsNext } from '@/lib/deal-room';
 import { castLookup } from '@/lib/role-archetypes';
-import type { PathNode } from '@/lib/path';
+import { DEAL_MEETINGS, dealMeeting, type PathNode } from '@/lib/path';
 import { drillKey, type SessionRecord, type Trajectory } from '@/lib/store';
 
 const fill = (template: string, values: Record<string, string | number>) =>
@@ -120,18 +120,17 @@ export function DealCard({
         })
       : null;
   const meta = [
-    drill ? fill(words.meeting, { n, role: rubric.role_title }) : `Pillar ${rubric.pillar} · ${rubric.role_title}`,
+    drill ? fill(words.meeting, { n: dealMeeting(tier, drillIndex), total: DEAL_MEETINGS }) : node.title,
     // Named from the next meeting's own table, as the debrief and the huddle name them.
     joiner?.joins ? fill(words.joins, { name: castLookup(joiner.seats, `${trajectory.clusterId}__${trajectory.verticalId}`)(joiner.role)?.firstName ?? nameFor(joiner.role) }) : null
   ].filter((part): part is string => Boolean(part));
-  const action = drill ? fill(retry ? words.retry : words.prep, { n }) : node.title;
+  const action = drill ? fill(retry ? words.retry : words.prep, { n: dealMeeting(tier, drillIndex) }) : node.title;
   // One board (Round 12, T1): the eight signals replace the Signals count; the stage names what it needs next (T2).
   const boardWords = curriculum.room.board;
   const board = dealBoard(curriculum, trajectory);
   const labelOf = (signal: string) => board.find((row) => row.signal === signal)?.label ?? signal;
   const pulse = [
     { label: words.stage, value: forecast.label, sub: forecast.needs.length > 0 ? fill(boardWords.needs, { signals: forecast.needs.map(labelOf).join(', ') }) : undefined },
-    ...(drill ? [{ label: words.meeting_label, value: fill(words.meeting_of, { n, total: rubric.drills.length }), sub: undefined }] : [])
   ];
   // The meeting ahead lights its own cells.
   const ahead = drill ? meetingTargets(curriculum, trajectory, tier, drillIndex) : [];

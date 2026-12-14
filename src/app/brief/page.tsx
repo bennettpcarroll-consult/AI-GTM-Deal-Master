@@ -280,7 +280,7 @@ function CallNotes({ trajectory, faces }: { trajectory: { sessions: Parameters<t
         {entries.map((entry) => (
           <li key={entry.key} className="paper-note flex flex-col gap-1.5 rounded-panel border border-tableHairline px-4 py-3">
             <p className="text-small font-medium text-slate">
-              Pillar 0{entry.tier} · Meeting {entry.drillIndex + 1}
+              Meeting {(entry.tier - 1) * 3 + entry.drillIndex + 1}
             </p>
             {entry.confirmed.map((item) => (
               <p key={item.signal} className="border-l-2 border-profit pl-3 t-small text-charcoal">

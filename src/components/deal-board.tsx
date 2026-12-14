@@ -19,7 +19,7 @@ export function DealBoard({
   highlight?: SignalId[];
 }) {
   return (
-    <ol data-deal-board="" aria-label={words.label} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <ol data-deal-board="" aria-label={words.label} className="grid grid-cols-2 gap-2 xl:grid-cols-4">
       {rows.map((row) => {
         const focus = highlight.includes(row.signal);
         const edge = focus ? 'border-ink' : row.state === 'proven' ? 'border-profit/40' : row.state === 'heard' ? 'border-hairline' : 'border-rule-strong';
