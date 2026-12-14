@@ -52,19 +52,20 @@ describe('brief: open from day one on every path', () => {
 });
 
 describe('brief: one hub, one source, one set of components', () => {
-  it('navigates Deal · Skills · Settings (Round 9: the path and the brief are one deal page), with Account, Pitch and Rivals as the Brief tabs', () => {
+  it('navigates Deal · Skills · Settings (Round 9: the path and the brief are one deal page), with Account and Pitch as the Brief tabs (Round 13: Rivals are Skills modules)', () => {
     const shell = read('src/components/app-shell.tsx');
     const labels = [...shell.matchAll(/label: '([A-Za-z]+)', icon/g)].map((match) => match[1]);
     expect(labels).toEqual(['Deal', 'Skills', 'Settings']);
     // The Brief stays open from day one, one tap from the deal card, and lights the Deal tab.
-    expect(shell).toMatch(/also: \['\/brief', '\/competition', '\/signals', '\/cases'\]/);
+    expect(shell).toMatch(/also: \['\/brief', '\/cases'\]/);
+    // Round 13 (T6): the rivals, the old Competition route and the field-signal list fold into Skills and light its tab.
+    expect(shell).toMatch(/also: \['\/reps', '\/competition', '\/signals'\]/);
     // Round 13, T5: the intel chips left the Deal page; the account brief stays one tap from it.
     expect(read('src/app/path/page.tsx')).toContain('href="/brief"');
-    expect(BRIEF_TABS.map((tab) => tab.label)).toEqual(['Account', 'Pitch', 'Rivals']);
-    for (const page of ['src/app/brief/page.tsx', 'src/app/brief/pitch/page.tsx', 'src/app/brief/rivals/page.tsx']) expect(read(page), page).toContain('<BriefTabs');
-    expect(read('src/app/signals/page.tsx')).toContain('href="/brief/rivals"');
-    // The old route only forwards, so bookmarks keep working (blueprint audit 2026-12-09).
-    expect(read('src/app/competition/page.tsx')).toMatch(/router\.replace\('\/brief\/rivals'\)/);
+    expect(BRIEF_TABS.map((tab) => tab.label)).toEqual(['Account', 'Pitch']);
+    for (const page of ['src/app/brief/page.tsx', 'src/app/brief/pitch/page.tsx']) expect(read(page), page).toContain('<BriefTabs');
+    // The old routes only forward, so bookmarks keep working (blueprint audit 2026-12-09).
+    for (const page of ['src/app/competition/page.tsx', 'src/app/brief/rivals/page.tsx', 'src/app/signals/page.tsx']) expect(read(page), page).toMatch(/router\.replace\('\/skills'\)/);
   });
 
   it('keeps the brief out of Skills and retires the case page into the Brief', () => {
@@ -89,7 +90,7 @@ describe('brief: one hub, one source, one set of components', () => {
   });
 
   it('builds each battlecard from that rival’s own lines: no seat-wide line repeats inside the card', () => {
-    const page = read('src/app/brief/rivals/page.tsx');
+    const page = read('src/lib/modules.ts');
     expect(page).not.toMatch(/seat\.wins|seat\.exposed/);
     // The narrative is said once across the Brief: on Pitch, never again on Rivals (blueprint audit 2026-12-09).
     expect(page).not.toContain('Own the narrative');

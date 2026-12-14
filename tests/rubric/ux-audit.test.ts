@@ -124,7 +124,8 @@ describe('P1: inputs are fields, not pills', () => {
       }
     }
     expect(read('src/app/settings/page.tsx').match(/rounded-field/g)?.length).toBe(2);
-    expect(read('src/app/signals/page.tsx')).toContain('rounded-field');
+    // Round 13 (T6): /signals folded into the competition modules (each rival's newest field signal), so it only forwards.
+    expect(read('src/app/signals/page.tsx')).toContain("router.replace('/skills')");
   });
 });
 

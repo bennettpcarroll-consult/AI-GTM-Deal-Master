@@ -1,5 +1,5 @@
 import { briefFor } from './brief';
-import { layerPlayers, loadCompetition } from './competition';
+import { latestProof, layerPlayers, loadCompetition } from './competition';
 import type { Curriculum } from './curriculum/load';
 import type { SignalId, VerticalId } from './curriculum/schema';
 import { loadRegion, rulesFor, type RegionPack } from './region';
@@ -44,6 +44,8 @@ export interface MarketModule {
   title: string;
   /** Who or what it is about, under the title. */
   subject: string;
+  /** The rival this path's deal is played against (competition modules only). */
+  inDeal?: boolean;
   read: ModuleLine[];
   decisions: ModuleDecision[];
   carry: string;
@@ -201,12 +203,16 @@ export function competitionModules(curriculum: Curriculum, trajectory: Trajector
     ].filter((item): item is ModuleDecision => item !== null);
     if (decisions.length < 3) return [];
     const facts = (card.rival.facts ?? []).slice(0, 2).map((fact) => ({ title: fact.source.name, text: fact.text, date: fact.date, source: fact.source }));
+    // Their newest customer proof (the /signals list folded in here, Round 13, T6): cited, checked, this industry first.
+    const proof = latestProof(trajectory.clusterId, card.rival, trajectory.verticalId);
+    if (proof) facts.push({ title: proof.customer, text: proof.headline, date: proof.date, source: proof.source });
     return [
       {
         id,
         kind: 'competition' as const,
         title: fill(words.title_competition, { rival: card.rival.name }),
         subject: card.rival.tagline ?? card.rival.usp,
+        ...(card === cards[0] ? { inDeal: true } : {}),
         read: [
           { title: card.rival.name, text: card.rival.usp },
           { title: curriculum.room.deal_intel.win, text: card.rival.wins },

@@ -6,8 +6,10 @@ import { trajectoryId } from '../../src/lib/composer';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { briefingSignals, loadFieldSignals, planForPath } from '../../src/lib/field-signals';
-import { addOrActivateTrajectory, assignSeat, emptyAppState, recordSession, type SessionRecord } from '../../src/lib/store';
+import { addOrActivateTrajectory, assignSeat, emptyAppState, recordSession, type SessionRecord, type Trajectory } from '../../src/lib/store';
 import { finalReviewQuestions } from '../../src/lib/review';
+import { competitionModules } from '../../src/lib/modules';
+import { allPaths } from '../../src/lib/paths';
 import { findArcBeat } from '../../src/lib/sharpen';
 import { trajectoryLabel } from '../../src/lib/views';
 
@@ -100,9 +102,9 @@ describe('company path: brief', () => {
     expect(briefFor(curriculum, state.trajectories[1]!, competition)).toBeNull();
   });
 
-  it('names the section each pillar recap proves, one per pillar, each on a Brief tab', () => {
+  it('names the section each pillar recap proves, one per pillar, each where it is read (Pitch, or Skills for rivals since Round 13)', () => {
     expect(TIERS.map((tier) => sectionProvenBy(tier)?.id)).toEqual(['win', 'counters', 'proof', 'questions']);
-    expect(BRIEF_SECTIONS.map((section) => section.tab)).toEqual(['pitch', 'rivals', 'pitch', 'rivals']);
+    expect(BRIEF_SECTIONS.map((section) => section.tab)).toEqual(['pitch', 'skills', 'pitch', 'skills']);
   });
 
   it('builds a brief for every company in every layer, its main rival first among the counters', () => {
@@ -150,9 +152,15 @@ describe('company path: field signals and Competition follow the company', () =>
     }
   });
 
+  // Round 13 (T6): Competition is the Skills competition shelf, one module per rival of the path's company.
   it('locks Competition to the path’s company and puts the deal’s rival first', () => {
-    const page = read('app/brief/rivals/page.tsx');
-    expect(page).toContain('trajectory?.seatId');
-    expect(page).toContain('In this deal');
+    for (const path of allPaths(curriculum).filter((candidate) => candidate.seatId)) {
+      const trajectory = { id: path.where, clusterId: path.clusterId, verticalId: path.verticalId, seatId: path.seatId, createdAt: '', sessions: [], drills: {}, boss: {} } as unknown as Trajectory;
+      const brief = briefFor(curriculum, trajectory, competition)!;
+      const modules = competitionModules(curriculum, trajectory);
+      expect(modules[0]?.inDeal, path.where).toBe(true);
+      expect(modules[0]?.id, path.where).toContain(`:${brief.seat.id}:${brief.rivals[0]!.rival.id}`);
+    }
+    expect(read('app/skills/page.tsx')).toContain('data-in-deal');
   });
 });

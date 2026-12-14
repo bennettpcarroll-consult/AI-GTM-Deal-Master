@@ -8,7 +8,7 @@ import { challengeHref } from '@/lib/challenge';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import { FocusScreen, Loading } from '@/components/ui';
 import { BRAND, categoryStyle } from '@/lib/brand';
-import { BRIEF_TABS, briefFor, dealBrief, sectionProvenBy } from '@/lib/brief';
+import { SECTION_HOME, briefFor, dealBrief, sectionProvenBy } from '@/lib/brief';
 import { briefFaces } from '@/components/brief/brief-people';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, TIERS, type Tier } from '@/lib/curriculum/schema';
@@ -165,7 +165,7 @@ export function RecapPage() {
               {brief && earned && (
                 <div>
                   <p className="t-small font-medium mb-2">Proven</p>
-                  <Link href={BRIEF_TABS.find((tab) => tab.id === earned.tab)!.href} className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-3 transition hover:border-rule-strong">
+                  <Link href={SECTION_HOME[earned.tab]} className="flex items-center gap-3 rounded-panel border border-hairline bg-paper p-3 transition hover:border-rule-strong">
                     <span className="text-small font-medium shrink-0 whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 font-medium text-profit-ink">Meetings {dealMeeting(tier, 0)} to {dealMeeting(tier, 2)}</span>
                     <span className="flex min-w-0 flex-1 flex-col leading-tight">
                       <span className="text-small font-medium text-slate">{brief.seat.name}</span>

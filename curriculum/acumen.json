@@ -22,6 +22,7 @@
     },
     {
       "id": "reg_eu_ai_act_high_risk",
+      "region": "EU",
       "domain": "regulatory",
       "clusters": ["foundation_models", "vertical_agents"],
       "verticals": ["banking_fsi", "insurance", "healthcare"],
@@ -41,6 +42,7 @@
     },
     {
       "id": "reg_hipaa_baa_zero_retention",
+      "region": "US",
       "domain": "regulatory",
       "clusters": ["foundation_models", "data_context", "vertical_agents"],
       "verticals": ["healthcare"],

@@ -139,7 +139,7 @@ export default function RepsPage() {
               {result.correct}/{result.total}
             </h1>
             <p className="t-small">
-              Trust {result.trust}% · {engagement.streak}-day streak
+              {engagement.streak}-day streak
             </p>
             {/* One line on tomorrow, so the set ends on a reason to come back (QA round 5, LU-13). */}
             <p className="t-small font-medium text-ink">{tomorrow > 0 ? `${nextDay}: ${tomorrow} ${tomorrow === 1 ? 'miss comes' : 'misses come'} back` : `${nextDay}: day ${engagement.streak + 1}`}</p>

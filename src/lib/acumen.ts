@@ -20,6 +20,9 @@ export const acumenCardSchema = z.object({
   domain: z.enum(ACUMEN_DOMAINS),
   clusters: z.array(z.enum(CLUSTER_IDS)),
   verticals: z.array(z.enum(ALL_VERTICAL_IDS)),
+  /** A card about one jurisdiction's law (EU AI Act, HIPAA). Absent means it holds anywhere. Round 13: Australian sellers
+   * see Australian and universal cards only (Benney 2026-12-14: Australia for every industry). */
+  region: z.enum(['AU', 'EU', 'US']).optional(),
   prompt: nonEmpty,
   options: z.array(nonEmpty).length(3),
   answer: z.number().int().min(0).max(2),
@@ -68,10 +71,12 @@ export function pickAcumenCards(
   path: { clusterId?: ClusterId; verticalId?: VerticalId } | undefined,
   seed: string,
   count: number,
-  focusDomain?: AcumenDomain
+  focusDomain?: AcumenDomain,
+  region: 'AU' | 'EU' | 'US' = 'AU'
 ): AcumenCard[] {
   if (count <= 0) return [];
-  const pool = focusDomain ? pack.cards.filter((card) => card.domain === focusDomain) : pack.cards;
+  const local = pack.cards.filter((card) => !card.region || card.region === region);
+  const pool = focusDomain ? local.filter((card) => card.domain === focusDomain) : local;
   const scored = pool.map((card) => {
     const clusterMatch = path?.clusterId ? card.clusters.includes(path.clusterId) : false;
     const verticalMatch = path?.verticalId ? card.verticals.includes(path.verticalId) : false;

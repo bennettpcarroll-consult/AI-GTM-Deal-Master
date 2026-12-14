@@ -141,21 +141,20 @@ describe('competition tab', () => {
     expect(pickSeat(competition, 'foundation_models', 'open_weights')?.id).toBe(seatsFor(competition, 'foundation_models')[0]!.id);
   });
 
-  it('lives in the Brief tab as Rivals; daily reps live on Skills and field signals under Rivals', () => {
+  it('lives on Skills as competition modules (Round 13, T6), with daily reps and each rival\'s newest field signal', () => {
     const shell = read('src/components/app-shell.tsx');
-    // Round 9 (one deal page): Rivals is a Brief tab, and the Brief's pages light the Deal tab.
     expect(shell).toContain("label: 'Deal'");
-    expect(shell).toMatch(/also: \['\/brief', '\/competition'/);
+    expect(shell).toMatch(/also: \['\/reps', '\/competition', '\/signals'\]/);
     expect(shell).not.toContain("label: 'Competition'");
     expect(shell).not.toContain("label: 'Reps'");
     const skills = read('src/app/skills/page.tsx');
     expect(skills).toContain('href="/reps"');
     expect(skills).not.toContain('href="/signals"');
-    expect(read('src/app/brief/rivals/page.tsx')).toContain('href="/signals"');
+    expect(read('src/lib/modules.ts')).toContain('latestProof(');
   });
 
   it('keeps vendor names out of the component', () => {
-    const page = read('src/app/brief/rivals/page.tsx');
+    const page = read('src/app/skills/page.tsx');
     for (const name of ['OpenAI', 'Anthropic', 'Mistral', 'Cohere', 'Snowflake', 'Wonderful']) expect(page).not.toContain(name);
   });
 });

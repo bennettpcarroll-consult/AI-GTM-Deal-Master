@@ -65,7 +65,7 @@ async function main() {
     for (const [route, name] of [
       ['/brief/', 'brief-account'],
       ['/brief/pitch/', 'brief-pitch'],
-      ['/brief/rivals/', 'brief-rivals'],
+      ['/skills/', 'skills-modules'],
       ['/skills/', 'skills'],
       ['/settings/', 'settings'],
       ['/signals/', 'signals'],
