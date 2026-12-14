@@ -156,6 +156,12 @@ describe('three-model flywheel', () => {
     for (const part of ['a conversation, not a quiz', 'One exchange', 'The return trip', 'Read the seams', 'Reviewer A: Grok (the felt conversation', 'Reviewer B: Antigravity (the turn underneath', 'Cross-examination', 'Kill a darling', 'Steelman', 'blind spot', 'Subtract first', '`R11-A-001`', '"kind": "bet"', '3.5s']) expect(task, part).toContain(part);
   });
 
+  it('Round 14 asks for real deal mechanics and tension: three reviewers, lanes split, every dimension, persona and the bet lane', () => {
+    const task = fs.readFileSync(path.join(ROOT, 'docs', 'flywheel', 'round-14.md'), 'utf8');
+    for (const id of [...Object.keys(DIMENSIONS), ...Object.keys(PERSONAS)]) expect(task, id).toContain(`| ${id} |`);
+    for (const part of ['real deal mechanics, real tension', 'three reviewers', 'The deal\'s economics', 'The one number', 'The stages', 'Who knows what', 'Documents and messages', 'The deal desk', 'Reviewer A: Gemini Tasks (the deal as a CRO feels it, no repo)', 'Reviewer B: Grok (the deal engine underneath, with the repo)', 'Deal mechanics over pixels', 'Hard numbers, honestly labelled', 'Kill a darling', 'Steelman', 'blind spot', 'Subtract first', '`R14-A-001`', '`R14-B-001`', '"kind": "bet"', 'Sim · $840k ACV', 'G08, G09']) expect(task, part).toContain(part);
+  });
+
   it('Round 13 asks for Deal and Skills as two tabs that feed each other: two reviewers, lanes split, every dimension, persona and the bet lane', () => {
     const task = fs.readFileSync(path.join(ROOT, 'docs', 'flywheel', 'round-13.md'), 'utf8');
     for (const id of [...Object.keys(DIMENSIONS), ...Object.keys(PERSONAS)]) expect(task, id).toContain(`| ${id} |`);
