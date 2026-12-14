@@ -11,6 +11,8 @@
     "seasonality": "calls double on holiday weekends and the week of a major event",
     "year_one_share_pct": 50,
     "growth_pct": 80,
+    "signing_limit_k": 2000,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Director of Integration Architecture",

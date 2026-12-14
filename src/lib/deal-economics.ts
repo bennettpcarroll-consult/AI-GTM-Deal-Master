@@ -51,6 +51,12 @@ export type DealEconomics = {
   growthPct: number;
   /** The title of the buyer who holds the volume (the forecast line's speaker). */
   volumeHolder: string;
+  /** The economic buyer's stated signing limit (thousands), when their line names one. */
+  signingLimitK: number | null;
+  /** Who signs above it, in the economic buyer's words. */
+  coSigner: string;
+  /** The 3-year commit passes the signing limit, so the co-signer must sign (Round 14, T6). */
+  overLimit: boolean;
 };
 
 /** A$336k, A$1.1M, A$2.4M. */
@@ -80,7 +86,10 @@ export function dealEconomics(curriculum: Curriculum, trajectory: Trajectory): D
     threeYearK,
     yearOneSharePct: profile.year_one_share_pct,
     growthPct: profile.growth_pct,
-    volumeHolder: profile.reveals.forecast.speaker
+    volumeHolder: profile.reveals.forecast.speaker,
+    signingLimitK: profile.signing_limit_k ?? null,
+    coSigner: profile.co_signer,
+    overLimit: profile.signing_limit_k !== undefined && threeYearK > profile.signing_limit_k
   };
 }
 
@@ -99,10 +108,21 @@ export function moneyLine(
 /** The deal desk's one line on the debrief (Round 14, T3): deterministic, from the meeting's outcome and the model. */
 export function deskLine(
   economics: DealEconomics,
-  outcome: { passed: boolean; sized: boolean; walkedOutBy: string | null },
-  words: { approved: string; unsized: string; none: string; walked: string }
+  outcome: { passed: boolean; sized: boolean; walkedOutBy: string | null; signerKnown?: boolean },
+  words: { approved: string; unsized: string; none: string; walked: string; cosign: string }
 ): string {
   if (outcome.walkedOutBy) return words.walked.replace('{name}', outcome.walkedOutBy);
   if (!outcome.passed) return words.none;
-  return outcome.sized ? words.approved.replace('{amount}', formatMoneyK(economics.yearOneK)) : words.unsized;
+  if (!outcome.sized) return words.unsized;
+  const approved = words.approved.replace('{amount}', formatMoneyK(economics.yearOneK));
+  // The signing limit is deal state (Round 14, T6): once the economic buyer has named it, a 3-year commit above it
+  // says who must still sign.
+  return outcome.signerKnown && economics.overLimit
+    ? `${approved}${words.cosign.replace('{signer}', economics.coSigner).replace('{amount}', formatMoneyK(economics.threeYearK))}`
+    : approved;
+}
+
+/** "the CFO", "the management committee": a title reads with "the", a name-like role ("Executive Director") too. */
+export function signerPhrase(coSigner: string): string {
+  return /^the /i.test(coSigner) ? coSigner : `the ${coSigner}`;
 }

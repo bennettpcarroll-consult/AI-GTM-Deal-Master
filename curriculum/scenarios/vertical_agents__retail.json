@@ -11,6 +11,8 @@
     "seasonality": "offer volume peaks around Black Friday and Boxing Day",
     "year_one_share_pct": 40,
     "growth_pct": 5,
+    "signing_limit_k": 200,
+    "co_signer": "Chief Customer Officer",
     "reveals": {
       "forecast": {
         "speaker": "Finance Director, Customer",

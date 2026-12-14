@@ -182,7 +182,7 @@ export function deriveBackchannelThread({
       turnIndex: 0,
       ...senderFor(debtRole),
       timestampLabel: '2m ago',
-      body: `Heads up: unresolved ${first.label.toLowerCase()} from Pillar 0${first.originTier} is active in this room (it puts Year 1 at risk).`,
+      body: `Heads up: ${first.label.toLowerCase()} is still open from an earlier meeting, and it puts Year 1 at risk.`,
       severity: 'critical',
       tag: 'Deal Debt',
       isUnread: false

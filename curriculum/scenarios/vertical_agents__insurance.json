@@ -11,6 +11,7 @@
     "seasonality": "volume doubles after a major storm",
     "year_one_share_pct": 50,
     "growth_pct": 10,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Head of Claims",

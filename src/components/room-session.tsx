@@ -1872,6 +1872,7 @@ function Debrief({
         {
           passed: grade.passed,
           sized: boardRows.find((row) => row.signal === 'metrics')?.state === 'proven',
+          signerKnown: boardRows.find((row) => row.signal === 'economic_buyer')?.state === 'proven',
           walkedOutBy: walkoutRole ? nameOf(walkoutRole) : null
         },
         curriculum.room.deal_desk
@@ -2015,7 +2016,9 @@ function Debrief({
             <div data-debrief-deal="" className="mt-6 flex flex-col gap-3">
               <p data-debrief-stage="" className="t-small font-medium text-slate">
                 {curriculum.room.deal_card.stage} · <span className={after.stage > before.stage ? 'text-profit-ink' : 'text-ink'}>{after.label}</span>
-                {after.stage > before.stage
+                {after.slipped
+                  ? ` · ${fillBoard(curriculum.room.forecast.slipped, { stage: after.slipped.from, n: after.slipped.meeting })}`
+                  : after.stage > before.stage
                   ? ` · ${fillBoard(curriculum.room.board.moved, { stage: before.label })}`
                   : after.needs.length > 0
                     ? ` · ${fillBoard(curriculum.room.board.needs, { signals: after.needs.map(signalLabel).join(', ') })}`

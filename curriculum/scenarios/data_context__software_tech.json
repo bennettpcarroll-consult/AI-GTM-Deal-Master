@@ -11,6 +11,8 @@
     "seasonality": "it jumps during quarterly planning and large migrations",
     "year_one_share_pct": 55,
     "growth_pct": 35,
+    "signing_limit_k": 600,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "VP Platform Engineering",

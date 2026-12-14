@@ -11,6 +11,7 @@
     "seasonality": "questions spike at every rate or product change and at year end",
     "year_one_share_pct": 10,
     "growth_pct": 50,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Head of Service Operations",

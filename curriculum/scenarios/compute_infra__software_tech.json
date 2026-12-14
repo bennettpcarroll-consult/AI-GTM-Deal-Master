@@ -11,6 +11,8 @@
     "seasonality": "it peaks on weekdays during US business hours",
     "year_one_share_pct": 50,
     "growth_pct": 60,
+    "signing_limit_k": 2000,
+    "co_signer": "audit committee",
     "reveals": {
       "forecast": {
         "speaker": "CFO",

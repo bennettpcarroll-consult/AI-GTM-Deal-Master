@@ -11,6 +11,7 @@
     "seasonality": "it peaks ahead of the April stress-test submission",
     "year_one_share_pct": 50,
     "growth_pct": 20,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Head of Model Risk (MRM)",

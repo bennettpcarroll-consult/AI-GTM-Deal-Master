@@ -11,6 +11,8 @@
     "seasonality": "it surges whenever new sanctions lists land",
     "year_one_share_pct": 55,
     "growth_pct": 20,
+    "signing_limit_k": 2000,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Head of Financial Crime Technology",

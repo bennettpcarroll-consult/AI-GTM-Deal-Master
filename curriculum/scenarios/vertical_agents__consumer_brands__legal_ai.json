@@ -11,6 +11,8 @@
     "seasonality": "drafting peaks before the holiday season, when supplier and promotion agreements pile up",
     "year_one_share_pct": 45,
     "growth_pct": 50,
+    "signing_limit_k": 300,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Director of Commercial Contracts",

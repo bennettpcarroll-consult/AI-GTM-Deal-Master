@@ -11,6 +11,8 @@
     "seasonality": "offer volume peaks before Christmas and in late summer",
     "year_one_share_pct": 50,
     "growth_pct": 33,
+    "signing_limit_k": 150,
+    "co_signer": "Chief Customer and Digital Officer",
     "reveals": {
       "forecast": {
         "speaker": "Finance Director, Retail",

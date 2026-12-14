@@ -11,6 +11,8 @@
     "seasonality": "a change freeze from mid-November to January stops all releases",
     "year_one_share_pct": 33,
     "growth_pct": 30,
+    "signing_limit_k": 8000,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Chief Technology Officer",

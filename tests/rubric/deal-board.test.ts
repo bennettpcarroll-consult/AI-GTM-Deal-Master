@@ -46,12 +46,31 @@ describe('one deal board', () => {
     expect(board.find((row) => row.signal === 'competition')?.state).toBe('open');
   });
 
+  // Round 14, T5 (3 of 3; Benney's deal-mechanics brief): five buying stages with cumulative exit criteria replace the
+  // forecast words, and a deal slips one stage while its latest meeting has no next step.
   it('counts a signal the buyer states in any meeting, whatever it targeted, and names what the next stage needs', () => {
+    const [first, second] = curriculum.room.forecast.gates;
     const early = forecastFor(curriculum, deal([meeting('m1', [{ signal: 'identify_pain', bars: 4, by: 'Gemma', text: 'Rework.' }])]));
-    expect(early).toMatchObject({ stage: 0, verified: 1, slots: 8 });
-    expect(early.needs).toEqual(curriculum.room.forecast.best_case);
-    const four = curriculum.room.forecast.best_case.map((signal) => ({ signal, bars: 4 as const, by: 'Jisoo', text: 'Yes.' }));
-    expect(forecastFor(curriculum, deal([meeting('m1', four)])).label).toBe('Best case');
+    expect(early).toMatchObject({ stage: 0, label: 'Discovery', verified: 1, slots: 8, slipped: null });
+    expect(early.needs).toEqual(first);
+    const opening = first.map((signal) => ({ signal, bars: 4 as const, by: 'Jisoo', text: 'Yes.' }));
+    const validation = forecastFor(curriculum, deal([meeting('m1', opening)]));
+    expect(validation.label).toBe('Validation');
+    expect(validation.needs).toEqual([...first, ...second].filter((signal) => !first.includes(signal)));
+  });
+
+  it('a deal slips one stage while its latest meeting has no next step, and recovers when that meeting is won', () => {
+    const opening = curriculum.room.forecast.gates[0].map((signal) => ({ signal, bars: 4 as const, by: 'Jisoo', text: 'Yes.' }));
+    const won = meeting('m1', opening);
+    const lost = { ...meeting('m2', []), passed: false };
+    const slipped = forecastFor(curriculum, deal([won, lost]));
+    expect(slipped.label).toBe('Discovery');
+    expect(slipped.slipped?.from).toBe('Validation');
+    const recovered = forecastFor(curriculum, deal([won, lost, { ...meeting('m2', []), passed: true }]));
+    expect(recovered).toMatchObject({ label: 'Validation', slipped: null });
+    // The words say it once: on the Deal card and the debrief.
+    expect(read('src/components/deal-card.tsx')).toContain('forecast.slipped');
+    expect(read('src/components/room-session.tsx')).toContain('after.slipped');
   });
 
   it('every deal screen reads the board, and the retired counts stay gone', () => {

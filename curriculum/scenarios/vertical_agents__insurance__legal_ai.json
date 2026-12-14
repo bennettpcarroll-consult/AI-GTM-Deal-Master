@@ -11,6 +11,8 @@
     "seasonality": "use spikes before each supervisory deadline and at contract renewal season",
     "year_one_share_pct": 20,
     "growth_pct": 30,
+    "signing_limit_k": 800,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Head of Legal Transformation",

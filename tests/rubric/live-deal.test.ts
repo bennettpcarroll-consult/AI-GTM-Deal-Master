@@ -111,12 +111,13 @@ describe('live deal: forecast', () => {
     return state.trajectories[0]!;
   }
 
-  it('starts at Pipeline, reaches Commit on a clean path, and stays at Pipeline on a weak one', () => {
+  // Round 14, T5: five buying stages. A clean path proves all eight signals and waits in Procurement for the final review.
+  it('starts in Discovery, reaches Procurement on a clean path, and stays in Discovery on a weak one', () => {
     for (const clusterId of CLUSTER_IDS) {
       for (const verticalId of VERTICAL_IDS) {
         const fresh = createTrajectory(clusterId, verticalId);
         expect(forecastFor(curriculum, fresh).stage).toBe(0);
-        expect(forecastFor(curriculum, playPath(fresh, 'elite')).stage, `${clusterId} x ${verticalId}`).toBe(2);
+        expect(forecastFor(curriculum, playPath(fresh, 'elite')).stage, `${clusterId} x ${verticalId}`).toBe(3);
         expect(forecastFor(curriculum, playPath(fresh, 'weak')).stage, `${clusterId} x ${verticalId}`).toBe(0);
       }
     }
@@ -125,16 +126,19 @@ describe('live deal: forecast', () => {
   // Round 12, T2: the stage moves on named exit criteria. Two clean meetings (Metrics, Economic buyer, Criteria, Process in
   // the buyer's words) reach Best case on every composed path, where a share of 22 slots kept it at Pipeline all pillar 1.
   // An authored arc proves in its own order, so it gets until meeting 6 (Agentic Harness x Banking: Best case at 5).
-  it('reaches Best case after two clean meetings (an authored arc by six) and names what Commit still needs', () => {
+  // Round 14, T5: two clean meetings reach Business case on a composed path (Validation on Metrics and the Economic buyer,
+  // Business case on Criteria and Process); an authored arc reaches Validation at least by meeting 6.
+  it('reaches Business case after two clean meetings (an authored arc Validation by six) and names what is still needed', () => {
     const arcs = new Set(fs.readdirSync(path.join(__dirname, '..', '..', 'curriculum', 'arcs')).filter((file) => file.split('__').length === 2).map((file) => file.replace('.json', '')));
     for (const clusterId of CLUSTER_IDS) {
       for (const verticalId of VERTICAL_IDS) {
         const one = forecastFor(curriculum, playPath(createTrajectory(clusterId, verticalId), 'elite', 1));
-        expect(one.stage, `${clusterId} x ${verticalId}`).toBe(0);
+        // Meeting 1 wins a number and who signs: Validation on a composed path.
+        if (!arcs.has(`${clusterId}__${verticalId}`)) expect(one.stage, `${clusterId} x ${verticalId}`).toBe(1);
         expect(one.needs.length, `${clusterId} x ${verticalId}`).toBeGreaterThan(0);
         const by = arcs.has(`${clusterId}__${verticalId}`) ? 6 : 2;
         const reached = forecastFor(curriculum, playPath(createTrajectory(clusterId, verticalId), 'elite', by));
-        expect(reached.stage, `${clusterId} x ${verticalId}`).toBeGreaterThanOrEqual(1);
+        expect(reached.stage, `${clusterId} x ${verticalId}`).toBeGreaterThanOrEqual(arcs.has(`${clusterId}__${verticalId}`) ? 1 : 2);
         expect(reached.slots).toBe(8);
       }
     }

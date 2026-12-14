@@ -11,6 +11,8 @@
     "seasonality": "calls triple in the week after a storm when claims surge",
     "year_one_share_pct": 50,
     "growth_pct": 50,
+    "signing_limit_k": 3000,
+    "co_signer": "executive committee",
     "reveals": {
       "forecast": {
         "speaker": "Head of Integration",

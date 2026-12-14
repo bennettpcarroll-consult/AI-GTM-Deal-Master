@@ -11,6 +11,8 @@
     "seasonality": "it peaks in winter with flu and respiratory visits",
     "year_one_share_pct": 60,
     "growth_pct": 8,
+    "signing_limit_k": 2000,
+    "co_signer": "finance committee",
     "reveals": {
       "forecast": {
         "speaker": "CMIO",

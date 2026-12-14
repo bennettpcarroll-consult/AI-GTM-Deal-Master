@@ -17,7 +17,7 @@ import {
   SHORT
 } from '@/components/home/hero-script';
 import { loadCompetition, seatsFor } from '@/lib/competition';
-import { loadCurriculum } from '@/lib/curriculum/load';
+import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '@/lib/curriculum/schema';
 import { castLookup } from '@/lib/role-archetypes';
 import { COLOR } from '@/lib/tokens';
@@ -31,7 +31,7 @@ import { PLATE_LABELS } from '@/lib/trophy';
  * page is static HTML that paints at once, with no "Loading…" frame and no curriculum chunk. Only the room and the
  * header link hydrate. Three beats, each with one job:
  *   1. The room is the hero: promise and mechanism on the left, the CISO's veto and three moves above the fold.
- *   2. The ladder: four rungs, from the first plate to Closed Won. Who you become.
+ *   2. The ladder: the five buying stages, each with what it needs from the buyer (Round 14).
  *   3. Which room is yours? Five layers, each opening setup on that layer. The close is the choice, not a second CTA.
  */
 export default function FrontDoor() {
@@ -41,6 +41,7 @@ export default function FrontDoor() {
   const cast = castLookup(HERO_SEATS, HERO_ACCOUNT_SEED);
   const nameOf = (role: string) => cast(role)?.firstName ?? SHORT[role] ?? role;
   const rubric = (tier: (typeof TIERS)[number]) => curriculum.rubrics[tier];
+  const signalLabel = (signal: string) => signalDefinitions(curriculum).find((definition) => definition.id === signal)?.label ?? signal;
   const [, stage1, stage2] = ['', ...curriculum.room.forecast.stages];
 
   const room: HeroRoomProps = {
@@ -114,21 +115,19 @@ export default function FrontDoor() {
 
         <section id="ladder" className="scroll-mt-16 border-t border-hairline bg-paper">
           <div className="mx-auto w-full max-w-page px-4 py-12 lg:px-8 lg:py-16">
-            <h2 className="t-title text-ink">Four gates to a {rubric(4).acv_band.replace(/ multi-year$/, '')} AI close.</h2>
-            <p className="mt-2 t-body text-slate">Each rung stamps the buyer quotes you earned into your deal memo.</p>
-            <ol className="cascade mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-              {TIERS.map((tier, idx) => {
-                const r = rubric(tier);
+            {/* The ladder is the deal itself (Round 14, A-016): five buying stages and what each needs from the buyer, never
+                dollar bands that the first meeting contradicts. */}
+            <h2 className="t-title text-ink">{curriculum.room.ladder.title}</h2>
+            <p className="mt-2 t-body text-slate">{curriculum.room.ladder.body}</p>
+            <ol className="cascade mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-5">
+              {curriculum.room.forecast.stages.map((stage, idx) => {
+                const gate = curriculum.room.forecast.gates[idx];
                 return (
-                  <li key={tier} className={`flex flex-col gap-4 rounded-panel border border-hairline border-t-4 bg-coolPaper p-4 lg:p-6 ${RUNG[idx]}`}>
-                    <span className="flex items-center justify-between gap-2">
-                      <span className={`t-small font-medium ${PILLAR_INK[idx]}`}>{PLATE_LABELS[idx]}</span>
-                      <span className="shrink-0 rounded-full border border-hairline bg-paper px-2 text-small font-medium text-ink">{r.acv_band}</span>
-                    </span>
-                    <span className="flex flex-col gap-1">
-                      <span className="t-heading text-ink">{r.role_title}</span>
-                      <span className="t-small font-medium text-charcoal">{r.transition_banner.title}</span>
-                      <span className="t-small text-slate">{r.transition_banner.body}</span>
+                  <li key={stage} className="flex flex-col gap-2 rounded-panel border border-hairline bg-coolPaper p-4 lg:p-6">
+                    <span className="t-small font-medium tabular-nums text-slate">{String(idx + 1).padStart(2, '0')}</span>
+                    <span className="t-heading text-ink">{stage}</span>
+                    <span className="t-small text-slate">
+                      {gate ? gate.map((signal) => signalLabel(signal)).join(', ') : curriculum.room.ladder.close}
                     </span>
                   </li>
                 );
@@ -192,5 +191,3 @@ const PROOF = [
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 /** Pillar colours are identity only: each rung's top edge and plate label. */
-const RUNG = ['border-t-value', 'border-t-work', 'border-t-people', 'border-t-scale'];
-const PILLAR_INK = ['text-value-ink', 'text-work-ink', 'text-people-ink', 'text-scale-ink'];

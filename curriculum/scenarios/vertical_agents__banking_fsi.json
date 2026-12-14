@@ -11,6 +11,7 @@
     "seasonality": "volume spikes in November and December",
     "year_one_share_pct": 60,
     "growth_pct": 15,
+    "co_signer": "Chief Risk Officer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Fraud Operations",

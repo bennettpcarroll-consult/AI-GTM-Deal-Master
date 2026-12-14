@@ -11,6 +11,8 @@
     "seasonality": "use peaks at quarter end and when a regulator sets a response deadline",
     "year_one_share_pct": 18,
     "growth_pct": 40,
+    "signing_limit_k": 2000,
+    "co_signer": "group finance director",
     "reveals": {
       "forecast": {
         "speaker": "Head of Legal Operations",

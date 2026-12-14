@@ -11,6 +11,8 @@
     "seasonality": "releases pause for two weeks around each quarterly validation audit",
     "year_one_share_pct": 20,
     "growth_pct": 35,
+    "signing_limit_k": 4000,
+    "co_signer": "finance committee",
     "reveals": {
       "forecast": {
         "speaker": "Chief Technology Officer",

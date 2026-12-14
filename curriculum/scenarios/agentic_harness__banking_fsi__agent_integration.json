@@ -11,6 +11,8 @@
     "seasonality": "calls spike at month end when statements, payments and collections run together",
     "year_one_share_pct": 50,
     "growth_pct": 70,
+    "signing_limit_k": 5000,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "Head of Enterprise Architecture",

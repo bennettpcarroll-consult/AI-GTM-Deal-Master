@@ -11,6 +11,8 @@
     "seasonality": "it climbs every September when new associates start",
     "year_one_share_pct": 55,
     "growth_pct": 20,
+    "signing_limit_k": 400,
+    "co_signer": "management committee",
     "reveals": {
       "forecast": {
         "speaker": "Knowledge Management Director",

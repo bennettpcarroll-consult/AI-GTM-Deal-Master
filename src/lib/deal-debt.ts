@@ -75,7 +75,7 @@ const DEBT_RULES: Record<DealDebtCategory, DebtRule> = {
     gatekeeperRole: 'CISO',
     channel: '#infosec-review',
     resolvesOnSignal: 'paper_process',
-    pingBody: 'InfoSec flagged unverified retention and indemnity terms. Legal redlines will stack in Pillar 04.',
+    pingBody: 'InfoSec flagged unverified retention and indemnity terms. Legal redlines will stack at Procurement.',
     detonationBody: 'CISO escalated a hold on production clearance until zero-retention and paper-process boundaries are locked.'
   },
   single_threaded: {

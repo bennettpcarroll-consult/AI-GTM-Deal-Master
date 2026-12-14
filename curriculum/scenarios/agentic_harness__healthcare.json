@@ -11,6 +11,8 @@
     "seasonality": "it spikes in January when payer rules reset",
     "year_one_share_pct": 50,
     "growth_pct": 18,
+    "signing_limit_k": 200,
+    "co_signer": "CFO",
     "reveals": {
       "forecast": {
         "speaker": "CFO",
