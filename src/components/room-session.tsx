@@ -48,7 +48,7 @@ import { agendaPhase } from '@/lib/agenda';
 import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
-import { forecastFor, forecastWithMeeting, type Forecast } from '@/lib/forecast';
+import { forecastFor, forecastWithMeeting, provenOutside, type Forecast } from '@/lib/forecast';
 import { dealBoard, fillBoard } from '@/lib/deal-board';
 import { DealBoard } from './deal-board';
 import { play } from './sound';
@@ -170,16 +170,18 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       }),
     [accountSeed, briefSeats, arcCast, tier]
   );
+  const provenElsewhere = useMemo(() => provenOutside(trajectory, tier, rubric.drills[drillIndex]?.id), [trajectory, tier, rubric, drillIndex]);
   const preCallPlays = useMemo(
     () =>
       derivePreCallPlays({
-        signals: setup.state.sim.targetSignals,
+        // Never asked twice (Round 12, A-017): a plan to qualify what the deal already proved is never offered again.
+        signals: setup.state.sim.targetSignals.filter((signal) => !provenElsewhere.has(signal)),
         dealValueLabel,
         tier,
         seName: pod.members.se.shortName,
         rvpName: pod.members.rvp.shortName
       }),
-    [setup.state.sim.targetSignals, dealValueLabel, tier, pod.members.se.shortName, pod.members.rvp.shortName]
+    [setup.state.sim.targetSignals, provenElsewhere, dealValueLabel, tier, pod.members.se.shortName, pod.members.rvp.shortName]
   );
   const delegationOptions = useMemo(
     () =>
@@ -346,7 +348,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // One deal (Round 12, T3): meetings count 1 to 12 across the deal, never restarting at a pillar.
   const kicker = isBoss ? bossLabel : `Meeting ${dealMeeting(tier, drillIndex)} of ${DEAL_MEETINGS}`;
   // The one sentence carried from the huddle to the title card, the room's top line and the debrief (Round 8, T3).
-  const anchor = anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss);
+  const anchor = anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss, provenElsewhere);
 
   // The ledger behind the mobile signals pill: everyone met so far, each with their posture, and where the deal stands.
   const seats = [...new Set(view.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))].map((role) => ({ role, posture: postureFor(view, role) }));
@@ -719,7 +721,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       ? [rubric.boss_fight.learner_brief]
       : [
           coldName
-            ? fill(curriculum.room.memory.breakout, { name: coldName, n: drillIndex })
+            ? fill(curriculum.room.memory.breakout, { name: coldName, n: dealMeeting(tier, drillIndex) - 1 })
             : carry?.quote
               ? `${fill(curriculum.room.memory.won, { name: memoryName(carry.quote.speakerRole) })} “${carry.quote.content}”`
               : null,
@@ -1878,7 +1880,14 @@ function Debrief({
     transcript: record.transcript,
     label: signalLabel,
     nameOf,
-    next: nextSentence
+    // The next step in the email is what the buyer agreed, in their words (Round 12, T5, A-022): the steps or the paper
+    // they set out in this meeting. A label like "Linh joins the next meeting" never goes to a buyer.
+    next: (() => {
+      const step = (['paper_process', 'decision_process'] as const)
+        .map((signal) => (grade.bindings[signal]?.bars === 4 ? proofTurn(grade.bindings[signal].transcript_turn_id) : undefined))
+        .find(Boolean);
+      return step ? `“${step.content}” (${nameOf(step.speakerRole)})` : null;
+    })()
   });
 
   const debriefSeats = committeeSeats(
@@ -1952,7 +1961,7 @@ function Debrief({
               <h1 className="mt-4 max-w-stage t-title text-ink">{headline}</h1>
             ) : (
               <h1 data-debrief-anchor="" className="mt-4 max-w-stage t-title text-ink">
-                {anchorAnswer(curriculum.room.huddle, grade.targetSignals, (signal) => grade.bindings[signal].bars === 4)}
+                {anchorAnswer(curriculum.room.huddle, grade.targetSignals, (signal) => grade.bindings[signal].bars === 4, provenOutside(trajectory ?? { sessions: [] }, tier, record.drillId))}
               </h1>
             )}
             {isBoss && grade.passed && tier < 4 && <p className="mt-2 text-body font-medium text-profit-ink">Meeting {dealMeeting(tier + 1, 0)} unlocked</p>}

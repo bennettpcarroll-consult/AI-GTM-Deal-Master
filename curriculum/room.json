@@ -179,6 +179,16 @@
   "huddle": {
     "label": "Huddle · before meeting {n}",
     "anchor_one": "Leave with {a}.",
+    "tested": {
+      "metrics": "their number holding under pressure",
+      "economic_buyer": "the signer's limit tested on this deal",
+      "decision_criteria": "their criteria scored against the rival",
+      "decision_process": "the steps re-confirmed for production",
+      "paper_process": "the paper cleared for production",
+      "identify_pain": "the pain tied to a date",
+      "champion": "your champion tested in the room",
+      "competition": "the rival ruled out in their words"
+    },
     "anchor_two": "Leave with {a} and {b}.",
     "anchor_boss": "Win every signal. No red flags.",
     "open": "Still open from last time: {signals}.",

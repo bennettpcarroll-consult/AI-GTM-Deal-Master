@@ -3,7 +3,9 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { dealBoard } from '../../src/lib/deal-board';
-import { forecastFor } from '../../src/lib/forecast';
+import { forecastFor, provenOutside } from '../../src/lib/forecast';
+import { anchorAnswer, anchorFor } from '../../src/lib/anchor';
+import { SIGNAL_IDS } from '../../src/lib/curriculum/schema';
 import type { SessionRecord, Trajectory } from '../../src/lib/store';
 
 /**
@@ -62,5 +64,44 @@ describe('one deal board', () => {
     expect(room).not.toMatch(/label: 'Signals'/);
     expect(recap).not.toMatch(/label: 'First time'|label: 'Drills'/);
     expect(read('src/lib/forecast.ts')).not.toMatch(/best_case_at|commit_at|proofSlots/);
+  });
+});
+
+/**
+ * Never asked twice (Round 12, T4 and T5; Benney's no-repeat rule). A signal the buyer proved in another meeting of this
+ * deal is named by its test, the huddle never offers a plan to qualify it again, the follow-up's next step is the
+ * buyer's own words, and the price pushback promises no date the proven process cannot keep.
+ */
+describe('never asked twice', () => {
+  const huddle = curriculum.room.huddle;
+  it('has a tested phrase for every signal, never the same as the ask', () => {
+    for (const signal of SIGNAL_IDS) expect(huddle.tested[signal], signal).not.toBe(huddle.signals[signal]);
+  });
+
+  it('names a signal proven elsewhere by its test, on the anchor and on its answer', () => {
+    const proven = new Set(['metrics'] as const);
+    const anchor = anchorFor(huddle, ['identify_pain', 'metrics'], false, proven);
+    expect(anchor).toContain(huddle.signals.identify_pain);
+    expect(anchor).toContain(huddle.tested.metrics);
+    expect(anchor).not.toContain(huddle.signals.metrics);
+    expect(anchorAnswer(huddle, ['identify_pain', 'metrics'], () => true, proven)).toContain(huddle.tested.metrics);
+  });
+
+  it('counts another meeting\'s proof, never a retry of the same meeting', () => {
+    const one = meeting('m1', [{ signal: 'metrics', bars: 4, by: 'Gemma', text: 'Two hours.' }]);
+    const again = { ...meeting('m2', [{ signal: 'champion', bars: 4, by: 'Gemma', text: 'I will.' }]), drillId: 'd3' };
+    expect([...provenOutside(deal([one, again]), 1, 'd3')]).toEqual(['metrics']);
+  });
+
+  it('every screen passes what was proven elsewhere, and the follow-up and pushback use the buyer\'s words', () => {
+    const card = read('src/components/deal-card.tsx');
+    const room = read('src/components/room-session.tsx');
+    expect(card.match(/provenOutside\(/g)?.length).toBeGreaterThanOrEqual(2);
+    expect(room).toContain('anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss, provenElsewhere)');
+    expect(room).toContain('signals: setup.state.sim.targetSignals.filter((signal) => !provenElsewhere.has(signal))');
+    expect(room).not.toMatch(/next: nextSentence/);
+    // The RVP names the last meeting by its deal number (pillar 2's first huddle said "meeting 0").
+    expect(room).toContain('memory.breakout, { name: coldName, n: dealMeeting(tier, drillIndex) - 1 }');
+    expect(read('src/lib/anti-quiz.ts')).not.toMatch(/through Friday|signature this week/);
   });
 });

@@ -51,3 +51,11 @@ export function forecastWithMeeting(
   const meeting = { mode: 'drill', tier, bindings } as Trajectory['sessions'][number];
   return forecastFor(curriculum, { ...trajectory, sessions: [...trajectory.sessions, meeting] });
 }
+
+/**
+ * What the deal had proven outside one meeting (Round 12, T4): every other meeting's verbatim proof, so a meeting's
+ * anchor tests what earlier meetings won and a retry of the same meeting still asks for its own targets.
+ */
+export function provenOutside(trajectory: Pick<Trajectory, 'sessions'>, tier: number, drillId: string | null | undefined): Set<SignalId> {
+  return provenSignals({ sessions: trajectory.sessions.filter((session) => !(session.tier === tier && session.drillId === drillId)) });
+}

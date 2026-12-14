@@ -6,7 +6,7 @@ import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { VendorBadge } from '@/components/ui';
 import { anchorAnswer, anchorFor } from '@/lib/anchor';
 import { dealBrief } from '@/lib/brief';
-import { forecastFor } from '@/lib/forecast';
+import { forecastFor, provenOutside } from '@/lib/forecast';
 import { dealBoard } from '@/lib/deal-board';
 import { DealBoard } from './deal-board';
 import type { Curriculum } from '@/lib/curriculum/load';
@@ -38,7 +38,7 @@ function lastAnswer(curriculum: Curriculum, trajectory: Trajectory, session: Ses
   const drillIndex = curriculum.rubrics[session.tier].drills.findIndex((drill) => drill.id === session.drillId);
   if (drillIndex < 0) return null;
   const targets = meetingTargets(curriculum, trajectory, session.tier, drillIndex);
-  return anchorAnswer(curriculum.room.huddle, targets, (signal) => session.bindings[signal]?.bars === 4);
+  return anchorAnswer(curriculum.room.huddle, targets, (signal) => session.bindings[signal]?.bars === 4, provenOutside(trajectory, session.tier, session.drillId));
 }
 
 /** A meeting that ended in the last two hours reads "Just now"; an older one is the last meeting. */
@@ -97,7 +97,7 @@ export function DealCard({
   const drillId = drill ? rubric.drills[drillIndex]?.id : undefined;
   const tried = drillId ? trajectory.sessions.filter((session) => session.tier === tier && session.drillId === drillId) : [];
   const retry = tried.length > 0 && !(drillId && trajectory.drills[drillKey(tier, drillId)]?.passed);
-  const anchor = drill ? anchorFor(curriculum.room.huddle, meetingTargets(curriculum, trajectory, tier, drillIndex)) : node.title;
+  const anchor = drill ? anchorFor(curriculum.room.huddle, meetingTargets(curriculum, trajectory, tier, drillIndex), false, provenOutside(trajectory, tier, drillId)) : node.title;
   const lastSession = retry ? tried.at(-1) : trajectory.sessions.filter((session) => session.mode === 'drill').at(-1);
   const last = lastAnswer(curriculum, trajectory, lastSession);
   // A buyer is named the way the room names them: "Name, Role" by name, a seated role by its face's first name.

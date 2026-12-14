@@ -464,7 +464,7 @@ describe('Round 8 wave 2: one huddle, one anchor', () => {
 
   it('the huddle, then the title card, carry the same anchor', () => {
     const room = read('src/components/room-session.tsx');
-    expect(room).toContain('anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss)');
+    expect(room).toContain('anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss, provenElsewhere)');
     expect(room).toContain('anchor={anchor}');
     expect(room).toContain('data-title-anchor');
     expect(read('src/components/reveal/huddle.tsx')).toContain('data-anchor-line');
