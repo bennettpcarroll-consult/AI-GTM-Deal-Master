@@ -222,12 +222,12 @@ describe('design system: colour', () => {
     const rogueChrome = offenders((token) => /^(ring-blue-|border-blue-|bg-(blue|pink|orange|rose)-50|bg-fuchsia-)/.test(token));
     expect(rogueChrome).toEqual([]);
 
-    // 5. Header & Logo Normalization across every hub (Path, the Brief's three tabs, Skills, Settings) + single Hero CTA
+    // 5. Header & Logo Normalization across every hub (Path, the Brief's two tabs, Skills, Settings) + single Hero CTA.
+    // Round 13 (T6): Rivals folded into Skills competition modules; /brief/rivals only forwards.
     const hubPaths = [
       'src/app/path/page.tsx',
       'src/app/brief/page.tsx',
       'src/app/brief/pitch/page.tsx',
-      'src/app/brief/rivals/page.tsx',
       'src/app/skills/page.tsx',
       'src/app/settings/page.tsx'
     ];
@@ -240,7 +240,7 @@ describe('design system: colour', () => {
     }
     expect(components.find(({ path }) => path === 'src/components/layout/workspace-page.tsx')!.text).not.toMatch(/context\?:/);
     // Hubs that show a company draw it with VendorBadge.
-    for (const hub of ['src/app/brief/pitch/page.tsx', 'src/app/brief/rivals/page.tsx', 'src/components/deal-card.tsx']) {
+    for (const hub of ['src/app/brief/pitch/page.tsx', 'src/components/deal-card.tsx']) {
       expect(components.find(({ path }) => path === hub)!.text, `${hub} should normalize logos with VendorBadge`).toContain('VendorBadge');
     }
 

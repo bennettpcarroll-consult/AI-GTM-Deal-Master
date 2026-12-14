@@ -19,7 +19,7 @@ const SHELF_ICON: Record<ModuleKind, LucideIcon> = { competition: Swords, regula
 
 
 /** One module row: title and subject, then done (with the score) or Start. */
-function ModuleRow({ module, state, label }: { module: MarketModule; state: AppState; label: { done: string; start: string } }) {
+function ModuleRow({ module, state, label }: { module: MarketModule; state: AppState; label: { done: string; start: string; inDeal: string } }) {
   const result = state.modules?.[module.id];
   return (
     <li>
@@ -31,7 +31,10 @@ function ModuleRow({ module, state, label }: { module: MarketModule; state: AppS
       >
         <span className="flex min-w-0 flex-col">
           <span className="t-body font-medium text-ink">{module.title}</span>
-          <span className="t-small truncate text-slate">{module.subject}</span>
+          <span className="t-small truncate text-slate">
+            {module.inDeal && <span data-in-deal="" className="font-medium text-ink">{label.inDeal} · </span>}
+            {module.subject}
+          </span>
         </span>
         {result ? (
           <span className="inline-flex shrink-0 items-center gap-1 t-small tabular-nums text-profit-ink">
@@ -82,7 +85,7 @@ export default function SkillsPage() {
   const catalogue = catalogueFor(curriculum, trajectory);
   const meeting = nextMeeting(curriculum, state, trajectory);
   const next = meeting ? moduleForMeeting(curriculum, trajectory, meeting.targets) : undefined;
-  const label = { done: words.done, start: words.start };
+  const label = { done: words.done, start: words.start, inDeal: curriculum.room.deal_intel.in_deal };
 
   const shelf = (kind: ModuleKind, modules: MarketModule[]) => {
     const Icon = SHELF_ICON[kind];

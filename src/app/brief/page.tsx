@@ -71,7 +71,7 @@ export default function BriefAccountPage() {
       sub: veto.role,
       face: faces[veto.name]
     },
-    rival && { label: 'Main rival', value: rival.name, sub: 'Battlecard', href: '/brief/rivals', badge: rival.id }
+    rival && { label: 'Main rival', value: rival.name, sub: 'Battlecard', href: '/skills', badge: rival.id }
   ] as (GlanceCell | null | undefined | false | '')[]).filter((cell): cell is GlanceCell => Boolean(cell));
 
   return (

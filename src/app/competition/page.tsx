@@ -4,9 +4,9 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Loading } from '@/components/ui';
 
-/** Rivals moved beside its Brief siblings at /brief/rivals (blueprint audit, 2026-12-09); old links forward there. */
+/** Rivals are competition modules on Skills (Round 13, T6); old links forward there. */
 export default function CompetitionPage() {
   const router = useRouter();
-  useEffect(() => router.replace('/brief/rivals'), [router]);
+  useEffect(() => router.replace('/skills'), [router]);
   return <Loading />;
 }

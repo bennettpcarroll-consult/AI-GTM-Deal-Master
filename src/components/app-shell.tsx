@@ -21,8 +21,8 @@ const NAV = [
   // One deal page (Round 9, T1; Benney, 2026-12-13: "one singular thread"): the path and the brief are one place. The
   // Brief's pages stay one tap from the deal card as reference, with field signals and case files under them, and light
   // this tab. Daily reps sit under Skills.
-  { href: '/path', label: 'Deal', icon: Home, also: ['/brief', '/competition', '/signals', '/cases'] },
-  { href: '/skills', label: 'Skills', icon: BarChart3, also: ['/reps'] },
+  { href: '/path', label: 'Deal', icon: Home, also: ['/brief', '/cases'] },
+  { href: '/skills', label: 'Skills', icon: BarChart3, also: ['/reps', '/competition', '/signals'] },
   { href: '/settings', label: 'Settings', icon: Settings, also: [] }
 ] as const;
 

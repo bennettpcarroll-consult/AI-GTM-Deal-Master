@@ -94,4 +94,14 @@ describe('Round 13: Skills is the market', () => {
     expect(moduleOutcome(item, [item!.signal], () => false, true)).toBe('replay');
     expect(moduleOutcome(item, [], () => false, true)).toBeNull();
   });
+
+  it('folds the reference routes into Skills, drops the reps trust line and shows Australian sellers no foreign-law cards', async () => {
+    for (const page of ['src/app/competition/page.tsx', 'src/app/brief/rivals/page.tsx', 'src/app/signals/page.tsx']) expect(readFileSync(page, 'utf8'), page).toContain("router.replace('/skills')");
+    expect(readFileSync('src/app/reps/page.tsx', 'utf8')).not.toMatch(/Trust \{result\.trust\}%/);
+    const { loadAcumen, pickAcumenCards } = await import('../../src/lib/acumen');
+    const pack = loadAcumen();
+    const shown = pickAcumenCards(pack, { clusterId: 'foundation_models', verticalId: 'banking_fsi' }, 'au', pack.cards.length);
+    expect(shown.some((card) => card.region && card.region !== 'AU')).toBe(false);
+    expect(pack.cards.some((card) => card.region === 'EU')).toBe(true);
+  });
 });

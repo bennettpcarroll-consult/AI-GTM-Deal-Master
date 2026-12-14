@@ -273,11 +273,11 @@ Only these routes exist. Anything else is not the product. Dynamic segments are 
 - `/`
 - `/brief`
 - `/brief/pitch`
-- `/brief/rivals`
+- `/brief/rivals` (forwards to `/skills`; don't review)
 - `/briefing`
 - `/cases` (forwards to `/brief`; don't review)
 - `/challenge`
-- `/competition` (forwards to `/brief/rivals`; don't review)
+- `/competition` (forwards to `/skills`; don't review)
 - `/concept/[tier]`
 - `/connect`
 - `/dashboard` (forwards to `/path`; don't review)
@@ -287,7 +287,7 @@ Only these routes exist. Anything else is not the product. Dynamic segments are 
 - `/review`
 - `/room/[tier]/[mode]`
 - `/settings`
-- `/signals`
+- `/signals` (forwards to `/skills`; don't review)
 - `/skills`
 - `/skills/module`
 - `/start`

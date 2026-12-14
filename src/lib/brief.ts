@@ -16,29 +16,34 @@ import { contentWords } from './curriculum/similarity';
  * that test it, while Competition showed the same intel open).
  */
 
-/** The three tabs of the Brief hub, in the order a rep preps: who, what you sell, who you beat. */
+/**
+ * The two tabs of the account brief: who, and what you sell. Rivals left for Skills (Round 13, T6: the battlecard is the
+ * competition module, so it is said once), where each rival is a module of its own.
+ */
 export const BRIEF_TABS = [
   { id: 'account', label: 'Account', href: '/brief' },
-  { id: 'pitch', label: 'Pitch', href: '/brief/pitch' },
-  { id: 'rivals', label: 'Rivals', href: '/brief/rivals' }
+  { id: 'pitch', label: 'Pitch', href: '/brief/pitch' }
 ] as const;
 export type BriefTabId = (typeof BRIEF_TABS)[number]['id'];
+
+/** Where a proven section is read: a Brief tab, or the competition shelf on Skills. */
+export const SECTION_HOME = { pitch: '/brief/pitch', skills: '/skills' } as const;
 
 export type BriefSectionId = 'win' | 'counters' | 'proof' | 'questions';
 
 /** Each section a pillar tests, and the tab it lives on. All are open from the start. */
-export const BRIEF_SECTIONS: { id: BriefSectionId; title: string; provenTier: 1 | 2 | 3 | 4; tab: BriefTabId }[] = [
+export const BRIEF_SECTIONS: { id: BriefSectionId; title: string; provenTier: 1 | 2 | 3 | 4; tab: keyof typeof SECTION_HOME }[] = [
   { id: 'win', title: 'Where you win', provenTier: 1, tab: 'pitch' },
-  { id: 'counters', title: 'Your counters', provenTier: 2, tab: 'rivals' },
+  { id: 'counters', title: 'Your counters', provenTier: 2, tab: 'skills' },
   { id: 'proof', title: 'Your proof', provenTier: 3, tab: 'pitch' },
-  { id: 'questions', title: 'Questions that expose rivals', provenTier: 4, tab: 'rivals' }
+  { id: 'questions', title: 'Questions that expose rivals', provenTier: 4, tab: 'skills' }
 ];
 
 export interface BriefSection {
   id: BriefSectionId;
   title: string;
   provenTier: 1 | 2 | 3 | 4;
-  tab: BriefTabId;
+  tab: keyof typeof SECTION_HOME;
   /** The pillar that tests it is passed on this path. */
   proven: boolean;
 }
