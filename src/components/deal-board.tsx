@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import type { BoardRow } from '@/lib/deal-board';
+import { boardChrome, type BoardRow } from '@/lib/deal-board';
 import type { SignalId } from '@/lib/curriculum/schema';
 
 /**
@@ -27,21 +27,21 @@ export function DealBoard({
     <ol data-deal-board="" aria-label={words.label} className="grid grid-cols-2 gap-2 xl:grid-cols-4">
       {rows.map((row) => {
         const focus = highlight.includes(row.signal);
-        const danger = risk.includes(row.signal) && row.state !== 'proven';
-        const edge = `${focus ? 'border-dashed' : ''} ${danger ? 'border-leak' : focus ? 'border-ink' : row.state === 'proven' ? 'border-profit/40' : 'border-hairline'}`;
-        const tone = `${edge} ${danger ? 'bg-leak-soft/40' : row.state === 'proven' ? 'bg-profit-soft/30' : 'bg-paper'}`;
+        const chrome = boardChrome(row.state, focus, risk.includes(row.signal));
+        const edge = `${chrome.dashed ? 'border-dashed' : ''} ${chrome.danger ? 'border-leak' : row.state === 'proven' ? 'border-profit/40' : chrome.dashed ? 'border-ink' : 'border-hairline'}`;
+        const tone = `${edge} ${chrome.danger ? 'bg-leak-soft/40' : row.state === 'proven' ? 'bg-profit-soft/30' : 'bg-paper'}`;
         return (
           <li
             key={row.signal}
             data-signal={row.signal}
             data-state={row.state}
-            {...(focus ? { 'data-highlight': '' } : {})}
-            {...(danger ? { 'data-risk': '' } : {})}
+            {...(chrome.dashed ? { 'data-highlight': '' } : {})}
+            {...(chrome.danger ? { 'data-risk': '' } : {})}
             {...(row.moved ? { 'data-moved': '' } : {})}
             title={row.quote ? `“${row.quote}”` : undefined}
             className={`flex min-w-0 flex-col gap-0.5 rounded-tile border px-3 py-2 ${tone} ${row.moved ? 'animate-rise' : ''}`}
           >
-            <span className={`flex items-center gap-1.5 t-small font-medium ${danger ? 'text-leak-ink' : 'text-ink'}`}>
+            <span className={`flex items-center gap-1.5 t-small font-medium ${chrome.danger ? 'text-leak-ink' : 'text-ink'}`}>
               {row.state === 'proven' && <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={3} aria-hidden="true" />}
               <span className="min-w-0 break-words">{row.label}</span>
             </span>

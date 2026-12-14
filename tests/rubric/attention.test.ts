@@ -193,8 +193,8 @@ describe('attention system', () => {
     const room = read('src/components/room-session.tsx');
     // Round 14, T3: the deal desk line replaced "Next meeting earned." and the percent on a meeting's debrief.
     expect(room).toContain('curriculum.room.deal_desk');
-    expect(room).toContain('data-move-pill');
-    expect(room).toContain('<CallMoment');
+    expect(room).not.toContain('Move by move');
+    expect(room).not.toContain('<CallMoment');
     expect(room).toContain('<FollowUpCard');
     // The silence tell: once per beat, from MOTION, off under reduced motion, and never drawn as a clock.
     expect(room).toMatch(/if \(!waitingBeatId \|\| reduced\) return;/);
@@ -311,7 +311,9 @@ describe('Round 7 wave 1: the meeting ends cleanly, one miss is one red', () => 
 
   it('a failed meeting sends a note a seller would send, and move dots are 44px targets', () => {
     expect(loadCurriculum().room.follow_up.none).not.toMatch(/nothing confirmed/i);
-    expect(room).toContain('className="group grid h-tap w-8 place-items-center"');
+    // The move dots left: the progress bar is the one count, and a miss still sends the follow-up.
+    expect(room).not.toContain('Move by move');
+    expect(room).toContain('data-follow-up-toggle');
   });
 });
 
@@ -366,7 +368,7 @@ describe('Round 7 wave 3: pull and share', () => {
   it('the debrief says each quote once: the move strip opens each miss, the proof quote only on the boss', () => {
     // Round 8 (Benney: remove duplicates): the move-by-move strip already opens every miss, so the second list is gone.
     expect(room).not.toContain('function MovesToSharpen');
-    expect(room).toContain('<CallMoment');
+    expect(room).not.toContain('Move by move');
   });
 
   it('due misses pull from the path, and skills shows nothing that has no value yet', () => {
@@ -554,7 +556,7 @@ describe('Round 9 wave 2: one deal page', () => {
     expect(card).not.toContain('data-deal-memory');
     expect(card).not.toContain('data-veto-reason');
     expect(card).not.toContain('data-rival-pivot');
-    expect(read('src/components/room-session.tsx')).toContain('anchorAnswer(');
+    expect(read('src/components/room-session.tsx')).toContain('meetingDelta(');
     // Round 13, T5: our position and the market left the Deal page for Skills modules.
     expect(read('src/app/path/page.tsx')).not.toContain('<DealIntel');
     expect(card).toContain('phraseFor(');

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
-import { dealBoard } from '../../src/lib/deal-board';
+import { boardChrome, dealBoard, meetingDelta } from '../../src/lib/deal-board';
 import { forecastFor, provenOutside } from '../../src/lib/forecast';
 import { anchorAnswer, anchorFor } from '../../src/lib/anchor';
 import { dealHeader, meetingGoal } from '../../src/lib/deal-header';
@@ -197,5 +197,59 @@ describe('the hero agrees with itself', () => {
     expect(meetingGoal(3, ['someone who will sell it inside', 'the path through legal and procurement'], words)).toBe(
       'Meeting 3: win someone who will sell it inside and the path through legal and procurement.'
     );
+  });
+});
+
+describe('the debrief says each thing once', () => {
+  it('a proven cell is never dashed, on every path, even when it is this meeting\'s target', () => {
+    expect(read('src/components/deal-board.tsx')).toContain('boardChrome(');
+    expect(read('src/components/deal-board.tsx')).not.toContain("focus ? 'border-dashed'");
+    for (const path of allPaths(curriculum)) {
+      const trajectory = addOrActivateTrajectory(emptyAppState(), path.clusterId, path.verticalId, [], '2026-12-14T00:00:00.000Z', path.seatId).trajectories[0]!;
+      const targets = setUpRoom(curriculum, {
+        clusterId: path.clusterId,
+        verticalId: path.verticalId,
+        ...(path.seatId ? { seatId: path.seatId } : {}),
+        tier: 1,
+        mode: 'drill',
+        drillIndex: 0,
+        attempt: 0
+      }).state.sim.targetSignals;
+      const proved = meeting('m1', targets.map((signal) => ({ signal, bars: 4 as const, by: 'Buyer', text: 'Yes.' })));
+      const board = dealBoard(curriculum, deal([proved]));
+      for (const row of board) {
+        const chrome = boardChrome(row.state, targets.includes(row.signal), true);
+        if (row.state === 'proven') expect(chrome.dashed, `${path.where} ${row.signal}`).toBe(false);
+      }
+    }
+    expect(boardChrome('proven', true, true)).toEqual({ dashed: false, danger: false });
+    expect(boardChrome('open', true, false).dashed).toBe(true);
+  });
+
+  it('the move count and the board each render once, and the so-what comes from that board on every path', () => {
+    const room = read('src/components/room-session.tsx');
+    const debrief = room.slice(room.indexOf('function Debrief'), room.indexOf('function sessionMisses'));
+    expect(debrief.match(/<DealBoard/g)?.length).toBe(1);
+    expect(debrief.match(/<ProgressBar/g)?.length).toBe(1);
+    expect(debrief).not.toContain('Move by move');
+    const words = curriculum.room.deal_card;
+    for (const path of allPaths(curriculum)) {
+      const trajectory = addOrActivateTrajectory(emptyAppState(), path.clusterId, path.verticalId, [], '2026-12-14T00:00:00.000Z', path.seatId).trajectories[0]!;
+      const targets = setUpRoom(curriculum, {
+        clusterId: path.clusterId,
+        verticalId: path.verticalId,
+        ...(path.seatId ? { seatId: path.seatId } : {}),
+        tier: 1,
+        mode: 'drill',
+        drillIndex: 0,
+        attempt: 0
+      }).state.sim.targetSignals;
+      const board = dealBoard(curriculum, deal([meeting('m1', targets.map((signal) => ({ signal, bars: 4 as const, by: 'Buyer', text: 'Yes.' })))]));
+      const line = meetingDelta(board, null, { won: words.so_won, won_only: words.so_won_only, slipped: words.so_slipped, none: words.so_none });
+      const won = board.filter((row) => row.moved && row.state === 'proven').map((row) => row.label);
+      expect(line, path.where).toContain('won');
+      expect(won.every((label) => line.includes(label)), path.where).toBe(true);
+      expect(line.match(/won/g)?.length, path.where).toBe(1);
+    }
   });
 });

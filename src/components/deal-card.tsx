@@ -22,6 +22,35 @@ import { drillKey, type Trajectory } from '@/lib/store';
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 
+/** One hairline on the Deal page, the huddle and the debrief. The room keeps only its progress bar. */
+export function DealHairline({
+  account,
+  figure,
+  stage,
+  proven,
+  total,
+  slipped = false
+}: {
+  account: string;
+  figure: string;
+  stage: string;
+  proven: number;
+  total: number;
+  slipped?: boolean;
+}) {
+  return (
+    <p data-deal-bar="" className="border-b border-hairline pb-3 t-small font-medium text-slate lg:col-span-12">
+      {account}
+      <span data-deal-money="" className="whitespace-nowrap tabular-nums"> · {figure}</span>
+      <span data-stage-pill="" {...(slipped ? { 'data-slipped': '' } : {})} className={slipped ? 'text-leak-ink' : ''}>
+        {' '}
+        · {stage}
+      </span>
+      <span className="tabular-nums"> · {proven} of {total}</span>
+    </p>
+  );
+}
+
 /** The signals a meeting is about, read from the room it opens (an authored arc names its own). */
 function meetingTargets(curriculum: Curriculum, trajectory: Trajectory, tier: Tier, drillIndex: number): SignalId[] {
   return setUpRoom(curriculum, {
@@ -133,21 +162,14 @@ export function DealCard({
 
   return (
     <section data-deal-card="" aria-label="Your deal" className="lit-set grid grid-cols-1 gap-5 rounded-card border border-tableHairline p-5 shadow-sm lg:grid-cols-12 lg:items-start lg:gap-8 lg:p-8">
-      <div className="flex items-start justify-between gap-3 lg:col-span-12">
-        <p className="t-small font-medium text-slate">
-          {brief.account.name}
-          <span data-deal-money="" className="whitespace-nowrap tabular-nums"> · {figure}</span>
-          {meetingN ? <span className="whitespace-nowrap"> · {fill(words.meeting, { n: meetingN, total: DEAL_MEETINGS })}</span> : null}
-        </p>
-        <span
-          data-stage-pill=""
-          {...(forecast.slipped ? { 'data-slipped': '' } : {})}
-          title={forecast.slipped ? fill(curriculum.room.forecast.slipped, { stage: forecast.slipped.from, n: forecast.slipped.meeting }) : undefined}
-          className={`shrink-0 rounded-full border px-3 py-1 t-small font-medium ${forecast.slipped ? 'border-leak text-leak-ink' : 'border-hairline text-ink'}`}
-        >
-          {forecast.label}
-        </span>
-      </div>
+      <DealHairline
+        account={brief.account.name}
+        figure={figure}
+        stage={forecast.label}
+        proven={provenCount}
+        total={board.length}
+        slipped={Boolean(forecast.slipped)}
+      />
 
       <div className="flex min-w-0 flex-col gap-4 lg:col-span-8">
         {note && sender ? (
@@ -250,7 +272,8 @@ export function DealCard({
               {board.map((row) => {
                 const slipped = header.red.includes(row.signal);
                 const dot = row.state === 'proven' ? 'bg-profit' : slipped ? 'bg-leak' : 'border border-rule-strong bg-paper';
-                return <span key={row.signal} className={`h-2 w-2 rounded-full ${dot}`} />;
+                const fresh = row.moved && row.state === 'proven' ? 'animate-pop' : '';
+                return <span key={row.signal} className={`h-2 w-2 rounded-full ${dot} ${fresh}`} />;
               })}
             </span>
             <span className="t-body font-medium tabular-nums text-ink">{fill(words.proven_of, { n: provenCount, total: board.length })}</span>

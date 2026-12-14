@@ -9,7 +9,7 @@ import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/l
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type ClusterId, type SignalId, type Skill, type Tier, type VerticalId } from '@/lib/curriculum/schema';
 import { challengeHref } from '@/lib/challenge';
-import { carryFrom, chooseMove, committeeSeats, currentBeat, meetingSpeakers, seatSpeaks, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
+import { carryFrom, chooseMove, committeeSeats, currentBeat, meetingSpeakers, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, seatPostureFor, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
 import { REVEAL_BEATS, addedTurns, coachingGoal, enterAdvances, splitSpeaker, verdictWord, type RevealBeat } from '@/lib/reveal';
 import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens';
 import { PriorWhisper, RevealAnnouncer, StageLine, WonLine } from './reveal/thinking-bubble';
@@ -25,7 +25,7 @@ import { Huddle } from './reveal/huddle';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
 import { WideTableStage, shortRole } from './reveal/wide-table-stage';
 import { AudioDirector, CLIP_PATHS, VOICE_ON } from '@/lib/audio-director';
-import { anchorAnswer, anchorFor } from '@/lib/anchor';
+import { anchorFor } from '@/lib/anchor';
 import {
   allocateAccountPod,
   deriveDelegationOptions,
@@ -48,7 +48,9 @@ import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
 import { Presences } from './reveal/presences';
 import { useReducedMotion, useReveal } from './reveal/use-reveal';
 import { forecastFor, forecastWithMeeting, provenOutside, type Forecast } from '@/lib/forecast';
-import { dealBoard, fillBoard } from '@/lib/deal-board';
+import { dealBoard, fillBoard, meetingDelta } from '@/lib/deal-board';
+import { dealBrief } from '@/lib/brief';
+import { DealHairline } from './deal-card';
 import { costSheet, dealEconomics, deskLine, formatMoneyK, moneyLine } from '@/lib/deal-economics';
 import { DealBoard } from './deal-board';
 import { play } from './sound';
@@ -769,7 +771,15 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           </div>
         }
       >
-        <div className="flex w-full flex-1 flex-col">
+        <div className="flex w-full flex-1 flex-col gap-4">
+          <DealHairline
+            account={dealBrief(curriculum, trajectory).account.name}
+            figure={yearOne ? fillBoard(curriculum.room.deal_card.y1, { amount: formatMoneyK(economics.yearOneK) }) : curriculum.room.deal_card.year_open}
+            stage={forecastFor(curriculum, trajectory).label}
+            proven={dealBoard(curriculum, trajectory).filter((row) => row.state === 'proven').length}
+            total={SIGNAL_IDS.length}
+            slipped={Boolean(forecastFor(curriculum, trajectory).slipped)}
+          />
           <Huddle
             label={fill(huddleCopy.label, { n: dealMeeting(tier, drillIndex) })}
             anchor={anchor}
@@ -1861,12 +1871,6 @@ function Debrief({
   const { state: appState } = useAppState();
   const trajectory = appState?.trajectories.find((candidate) => candidate.id === trajectoryId);
   const upNext = grade.passed && appState && trajectory ? nextStep(pathFor(curriculum, appState, trajectory)) : undefined;
-  const signalShort = (signal: SignalId) => signalDefinitions(curriculum).find((definition) => definition.id === signal)?.short ?? signalLabel(signal);
-  // One sealed line on who is waiting in the next meeting, so a pass pulls toward the next drill (QA round 4, selection 4).
-  const next = useMemo(
-    () => (grade.passed && !isBoss && trajectory ? whoIsNext(curriculum, { clusterId: trajectory.clusterId, verticalId: trajectory.verticalId, ...(trajectory.seatId ? { seatId: trajectory.seatId } : {}), tier, mode: 'drill', drillIndex }) : null),
-    [grade.passed, isBoss, trajectory, curriculum, tier, drillIndex]
-  );
   const proofTurn = (id: string | null | undefined) => (id ? record.transcript.find((turn) => turn.id === id && turn.speaker === 'buyer') : undefined);
   const headline = grade.passed ? (scene ? 'Capstone cleared.' : 'Boss defeated.') : curriculum.room.deal_desk.none;
   // The deal desk (Round 14, T3, 3 of 3): one line from the deal model replaces the score and the percent. It approves
@@ -1893,18 +1897,12 @@ function Debrief({
     .filter((turn): turn is Turn => Boolean(turn))
     .sort((a, b) => record.transcript.indexOf(a) - record.transcript.indexOf(b))
     .at(-1);
-  const [openMove, setOpenMove] = useState<number | null>(null);
   // Visible improvement (R2, E5): a retry says how far it moved from the last attempt at this meeting.
   const lastAttempt = trajectory?.sessions
     .filter((session) => session.id !== record.id && session.tier === record.tier && session.mode === record.mode && session.drillId === record.drillId)
     .at(-1);
   const improvedFrom = lastAttempt && grade.score > lastAttempt.score ? lastAttempt.score : null;
   // The next meeting's own table names and draws the person waiting there (Round 11, A-013), as its huddle will.
-  const nextCast = next ? castLookup(next.seats, accountSeed)(next.role) : undefined;
-  const nextName = next ? (nextCast?.firstName ?? nameOf(next.role)) : '';
-  const nextSentence = next
-    ? `${nextName} ${next.joins ? 'joins the next meeting' : 'is waiting in the next meeting'}${next.signals.length > 0 ? ` · ${next.signals.map(signalShort).join(', ')}` : ''}`
-    : null;
   // The Monday follow-up (R2, C14 / AG-UX-24): the buyer's own words from bound turns, the gaps, and who is next.
   const followUp = compileFollowUp({
     // The follow-up carries the deal's numbers once the buyer has proven the volume (Round 14, B-022).
@@ -1933,12 +1931,41 @@ function Debrief({
     [...castSpeakers, ...record.transcript.filter((t) => t.speaker === 'buyer' && t.speakerRole).map((t) => t.speakerRole)]
   ).slice(0, 5);
 
-  // The seat that moved the meeting: whose line you won, or who walked out.
-  const movedSeat = debriefSeats.find((seat) => seatSpeaks(seat, wonTurn?.speakerRole ?? walkoutRole));
   // The room pays it back (Round 13, T4): the module this meeting named paid off, or comes back before the retry.
   const debriefModule = !isBoss && trajectory ? moduleForMeeting(curriculum, trajectory, grade.targetSignals) : undefined;
   const outcome = moduleOutcome(debriefModule, grade.targetSignals, (signal) => grade.bindings[signal]?.bars === 4, Boolean(debriefModule && appState?.modules?.[debriefModule.id]));
   const continueHref = firstPass ? beatHref(`/room/${tier}/drill-${drillIndex + 1}`) : (upNext?.href ?? '/path');
+
+  const cardWords = curriculum.room.deal_card;
+  const slippedText = after.slipped ? fillBoard(curriculum.room.forecast.slipped, { stage: after.slipped.from, n: after.slipped.meeting }) : null;
+  const verdictBad = Boolean(room.walkedOut || !grade.passed || after.slipped);
+  const verdict = room.walkedOut ? desk : !grade.passed ? (slippedText ?? desk) : desk;
+  const verdictGood = Boolean(grade.passed && !verdictBad && verdict?.includes('Approved'));
+  const wonHere = new Set(grade.targetSignals.filter((signal) => grade.bindings[signal]?.bars === 4));
+  const soWhat = isBoss
+    ? headline
+    : meetingDelta(
+        boardRows.map((row) => ({ ...row, moved: wonHere.has(row.signal) || row.moved })),
+        slippedText,
+        { won: cardWords.so_won, won_only: cardWords.so_won_only, slipped: cardWords.so_slipped, none: cardWords.so_none }
+      );
+  const troubled = debriefSeats.filter((seat) => {
+    if (room.walkedOut) return walkoutRole === seat.key;
+    const posture = seatPostureFor(room, seat.key);
+    return posture === 'guarded' || posture === 'checking_out' || posture === 'gone';
+  });
+  const allIn = !room.walkedOut && debriefSeats.length > 0 && debriefSeats.every((seat) => seatPostureFor(room, seat.key) === 'leaning_in');
+  const mover = wonTurn ? nameOf(wonTurn.speakerRole) : walkoutRole ? nameOf(walkoutRole) : null;
+  const roomBase = allIn
+    ? fillBoard(cardWords.room_all, { n: debriefSeats.length })
+    : fillBoard(cardWords.room_some, {
+        detail: troubled.map((seat) => `${nameOf(seat.key)} ${room.walkedOut && walkoutRole === seat.key ? curriculum.room.meeting_end.walked_out : curriculum.room.posture[seatPostureFor(room, seat.key)]}`).join(', ') || cardWords.so_slipped.replace('{what}', 'The room')
+      });
+  const roomLine = mover && !roomBase.includes(mover) ? `${roomBase} · ${fillBoard(cardWords.room_moved, { name: mover })}` : roomBase;
+  const barBoard = boardRows;
+  const barProven = barBoard.filter((row) => row.state === 'proven').length;
+  const barAccount = trajectory ? dealBrief(curriculum, trajectory).account.name : '';
+  const barFigure = economics && barBoard.some((row) => row.signal === 'metrics' && row.state === 'proven') ? fillBoard(cardWords.y1, { amount: formatMoneyK(economics.yearOneK) }) : cardWords.year_open;
 
   return (
     <FocusScreen
@@ -1949,11 +1976,9 @@ function Debrief({
             <Link href="/path" aria-label="Back to path" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
               <X className="h-6 w-6" aria-hidden="true" />
             </Link>
-            {/* Phone: the kicker folds away so the bar never collides (R2, C11). */}
             <p className="t-small font-medium hidden shrink-0 sm:block">{kicker}</p>
           </div>
           <div className="flow-bar-center">
-            {/* A walk-out is not a finished meeting (Round 11, A-019): the bar said "7 of 7" over "0 of 4 strong". */}
             {room.walkedOut ? (
               <p data-walked-out="" className="t-small font-medium text-ink">
                 Walked out at move {room.picks.length}
@@ -1967,333 +1992,133 @@ function Debrief({
               />
             )}
           </div>
-          <div className="flow-bar-right">
-            <span className="whitespace-nowrap text-small font-medium text-slate">Deal · {after.label}</span>
-          </div>
+          <div className="flow-bar-right" />
         </div>
       }
     >
-      <div className="room-grid flex-1 items-start py-6">
-        <div className="min-w-0 overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
-          {/* Band A: Headline + Unified 3-Column Metric Strip */}
-          <div className="p-6 lg:p-8">
-            {/* So what first (Benney, Round 11: "the high level so what, this is the key win that you had"). The score is a
-                small line; the buyer line you won, and who said it, leads; then the anchor you walked in with, answered. */}
-            {isBoss ? (
-              <p data-debrief-score="" className="t-small font-medium text-slate">
-                <span className="tabular-nums" style={{ color: grade.passed ? BRAND.profitInk : color }}>
-                  {grade.score}%
-                </span>
-                {improvedFrom !== null && (
-                  <span data-improved="" className="tabular-nums">
-                    {' '}
-                    · ↑ Up from {improvedFrom}% last time
+      <div className="mx-auto flex w-full flex-1 flex-col gap-4 py-4">
+        {trajectory && (
+          <DealHairline account={barAccount} figure={barFigure} stage={after.label} proven={barProven} total={barBoard.length} slipped={Boolean(after.slipped)} />
+        )}
+        <section data-debrief="" aria-label="Debrief" className="lit-set flex flex-col gap-4 rounded-card border border-tableHairline bg-paper p-5 shadow-sm lg:p-8">
+          {isBoss ? (
+            <p data-debrief-score="" className={`t-small font-medium ${grade.passed ? 'text-profit-ink' : 'text-leak-ink'}`}>
+              <span className="tabular-nums">{grade.score}%</span>
+              {improvedFrom !== null && <span data-improved=""> · Up from {improvedFrom}% last time</span>}
+            </p>
+          ) : (
+            <p data-debrief-score="" data-deal-desk="" className={`t-small font-medium ${verdictBad ? 'text-leak-ink' : verdictGood ? 'text-profit-ink' : 'text-ink'}`}>
+              {curriculum.room.deal_desk.label} · {verdict}
+            </p>
+          )}
+          {wonTurn && (
+            <WonLine turn={wonTurn} name={nameOf(wonTurn.speakerRole)} role={shortRole(splitSpeaker(wonTurn.speakerRole).role || wonTurn.speakerRole)} cast={castOf(wonTurn.speakerRole) ?? null} />
+          )}
+          <p data-debrief-anchor="" className="t-body font-medium text-ink">
+            {soWhat}
+          </p>
+          {debriefModule && outcome === 'paid' && (
+            <p data-module-paid="" className="t-small font-medium text-profit-ink">
+              {fillBoard(curriculum.room.modules.paid, { title: debriefModule.title })}
+            </p>
+          )}
+          {debriefModule && outcome === 'replay' && (
+            <Link href={moduleHref(debriefModule.id)} data-module-replay="" className="inline-flex t-small font-medium text-ink hover:underline">
+              {fillBoard(curriculum.room.modules.replay, { title: debriefModule.title })}
+            </Link>
+          )}
+          <div data-debrief-deal="">
+            <details data-board-strip="" className="group">
+              <summary data-deal-pulse="" className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                <span className="flex items-center gap-3">
+                  <span className="flex items-center gap-1.5" aria-hidden="true">
+                    {boardRows.map((row) => {
+                      const dot = row.state === 'proven' ? 'bg-profit' : 'border border-rule-strong bg-paper';
+                      const fresh = row.moved && row.state === 'proven' ? 'animate-pop' : '';
+                      return <span key={row.signal} className={`h-2 w-2 rounded-full ${dot} ${fresh}`} />;
+                    })}
                   </span>
-                )}
-              </p>
-            ) : (
-              <p data-debrief-score="" data-deal-desk="" className="t-small font-medium text-slate">
-                {curriculum.room.deal_desk.label} · <span className={grade.passed ? 'text-profit-ink' : 'text-ink'}>{desk}</span>
-              </p>
-            )}
-            {wonTurn && (
-              <div className="mt-4">
-                <WonLine turn={wonTurn} name={nameOf(wonTurn.speakerRole)} role={shortRole(splitSpeaker(wonTurn.speakerRole).role || wonTurn.speakerRole)} cast={castOf(wonTurn.speakerRole) ?? null} />
-              </div>
-            )}
-            {/* The first line answers the anchor you walked in with, naming every signal still missing (Round 8, T7). */}
-            {isBoss ? (
-              <h1 className="mt-4 max-w-stage t-title text-ink">{headline}</h1>
-            ) : (
-              <h1 data-debrief-anchor="" className="mt-4 max-w-stage t-title text-ink">
-                {anchorAnswer(curriculum.room.huddle, grade.targetSignals, (signal) => grade.bindings[signal].bars === 4, provenOutside(trajectory ?? { sessions: [] }, tier, record.drillId))}
-              </h1>
-            )}
-            {isBoss && grade.passed && tier < 4 && <p className="mt-2 text-body font-medium text-profit-ink">Meeting {dealMeeting(tier + 1, 0)} unlocked</p>}
-            {debriefModule && outcome === 'paid' && (
-              <p data-module-paid="" className="mt-2 t-small font-medium text-profit-ink">
-                {fillBoard(curriculum.room.modules.paid, { title: debriefModule.title })}
-              </p>
-            )}
-            {debriefModule && outcome === 'replay' && (
-              <Link href={moduleHref(debriefModule.id)} data-module-replay="" className="mt-2 inline-flex t-small font-medium text-ink hover:underline">
-                {fillBoard(curriculum.room.modules.replay, { title: debriefModule.title })}
-              </Link>
-            )}
-            {!grade.passed && !room.walkedOut && (isBoss || grade.verifiedCount === grade.targetSignals.length) && (
-              <p className="mt-2 t-small text-charcoal">{failReason(grade)}</p>
-            )}
-
-            {/* One deal board (Round 12, T1): the stage and what moved it, then the eight signals with this meeting's own
-                two edged in ink. Trust and the Signals count left: the faces below and the board say both. */}
-            <div data-debrief-deal="" className="mt-6 flex flex-col gap-3">
-              <p data-debrief-stage="" className="t-small font-medium text-slate">
-                {curriculum.room.deal_card.stage} · <span className={after.stage > before.stage ? 'text-profit-ink' : 'text-ink'}>{after.label}</span>
-                {after.slipped
-                  ? ` · ${fillBoard(curriculum.room.forecast.slipped, { stage: after.slipped.from, n: after.slipped.meeting })}`
-                  : after.stage > before.stage
-                  ? ` · ${fillBoard(curriculum.room.board.moved, { stage: before.label })}`
-                  : after.needs.length > 0
-                    ? ` · ${fillBoard(curriculum.room.board.needs, { signals: after.needs.map(signalLabel).join(', ') })}`
-                    : ''}
-              </p>
-              <DealBoard
-                rows={boardRows}
-                words={curriculum.room.board}
-                nameFor={nameOf}
-                highlight={grade.targetSignals}
-              />
-            </div>
-
-            {room.picks.length > 0 && (
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-tile border border-hairline bg-paper px-4 py-2">
-                <span className="whitespace-nowrap text-small font-medium text-slate">
-                  Move by move ·{' '}
-                  <span className="tabular-nums text-ink">
-                    {room.picks.filter((pick) => pick.kind === 'elite').length} of {room.picks.length} strong
-                  </span>
+                  <span className="t-small font-medium tabular-nums text-ink">{fillBoard(cardWords.proven_of, { n: barProven, total: barBoard.length })}</span>
                 </span>
-                <ol className="flex flex-wrap items-center gap-1" aria-label="Move by move">
-                  {room.picks.map((pick, idx) => (
-                    <li key={`${pick.beatId}-${idx}`}>
-                      {/* The call timeline (R2, AG-UX-22): each move opens what was said. It inspects, it never replays. */}
-                      <button
-                        type="button"
-                        data-move-pill=""
-                        aria-pressed={openMove === idx}
-                        aria-label={`Move ${idx + 1}: ${pick.kind === 'elite' ? 'strong' : 'missed'}`}
-                        onClick={() => setOpenMove((current) => (current === idx ? null : idx))}
-                        className="group grid h-tap w-8 place-items-center"
-                      >
-                        {/* A 44px target around the same small dot (Round 7, A-029). */}
-                        <span
-                          aria-hidden="true"
-                          className={`block h-3 w-7 rounded-full transition-transform group-hover:scale-y-125 ${pick.kind === 'elite' ? 'bg-profit' : 'bg-leak'} ${
-                            openMove === idx ? 'ring-2 ring-ink ring-offset-2' : ''
-                          }`}
-                        />
-                      </button>
-                    </li>
-                  ))}
-                </ol>
+                <ChevronDown className="h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <div className="pt-4">
+                <DealBoard rows={boardRows} words={curriculum.room.board} nameFor={nameOf} highlight={grade.targetSignals} />
               </div>
-            )}
-
-            {openMove !== null && room.picks[openMove] && (
-              <CallMoment pick={room.picks[openMove]!} index={openMove} nameOf={nameOf} />
-            )}
-
-            {walkoutRole && (
-              <div className="mt-4 flex flex-col gap-1 rounded-panel bg-deep p-4" role="status">
-                <p className="t-body font-medium text-ink">{nameOf(walkoutRole)} ended the meeting.</p>
-                {lostOn && <p className="t-small text-charcoal">Lost on “{lostOn.text}”</p>}
-              </div>
-            )}
-
-            {grade.autoFails.length > 0 && (
-              <section className="mt-4 rounded-panel border border-leak bg-leak-soft p-4" aria-label="Red flags">
-                <p className="t-small font-medium">Red flags</p>
-                <ul className="mt-2 flex flex-col gap-2">
-                  {grade.autoFails.map((flag) => (
-                    <li key={flag.id} className="flex items-start gap-2 t-body text-leak-ink">
-                      <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span className="font-medium">{flag.label}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
+            </details>
           </div>
-
-          {/* Band B: Symmetric Full-Committee Outcome Grid (P0-8: all seated buyers shown, never just 1) */}
           {debriefSeats.length > 0 && (
-            <div className="border-t border-hairline px-6 py-4 lg:px-8">
-              <p className="t-small font-medium mb-3">How you left the room</p>
-              {/* One row of faces (Round 11, C-008): five equal plates said one thing. Only the seat that moved, the one whose
-                  line you won or who walked out, is drawn large in its light; the rest are a face, a name and a posture. */}
-              <ul className="flex flex-wrap items-end gap-x-5 gap-y-3">
-                {debriefSeats.map((seat) => {
-                  // The seat that ended it reads Walked out, never Guarded beside Gone (Round 7, A-010).
-                  const walked = room.walkedOut && walkoutRole === seat.key;
-                  const posture = walked ? 'guarded' : postureFor(room, seat.key);
-                  const postureLabel = walked ? curriculum.room.meeting_end.walked_out : curriculum.room.posture[posture];
-                  const postureTone = posture === 'guarded' ? 'text-leak-ink' : posture === 'leaning_in' ? 'text-profit-ink' : 'text-slate';
-                  const portraitPosture = posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture;
-                  const fullName = seat.role ? seat.name : nameOf(seat.key);
-                  const moved = Boolean(movedSeat && seat.key === movedSeat.key);
-                  return (
-                    <li
-                      key={seat.key}
-                      data-moved={moved ? '' : undefined}
-                      data-light={posture === 'leaning_in' ? 'warm' : posture === 'open' ? 'even' : 'cool'}
-                      className={`flex items-center gap-3 ${moved ? 'debrief-plate rounded-panel border border-tableHairline bg-stagePaper px-4 py-3' : ''}`}
-                    >
-                      <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size={moved ? 'xl' : 'md'} posture={portraitPosture} />
-                      <div className="min-w-0">
-                        <p data-allow-truncate="" className="truncate t-body font-medium text-ink">{fullName}</p>
-                        <p data-allow-truncate="" className="truncate text-small font-medium text-slate">{shortRole(seat.role || seat.key)}</p>
-                        <p className={`text-small font-medium ${postureTone}`}>{postureLabel}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+            <div className="flex flex-col gap-3">
+              <p data-room-line="" className="t-small font-medium text-ink">{roomLine}</p>
+              {troubled.length > 0 && (
+                <ul className="flex flex-wrap items-end gap-3">
+                  {troubled.map((seat) => {
+                    const walked = room.walkedOut && walkoutRole === seat.key;
+                    const posture = walked ? 'gone' : seatPostureFor(room, seat.key);
+                    const postureLabel = walked ? curriculum.room.meeting_end.walked_out : curriculum.room.posture[posture];
+                    return (
+                      <li key={seat.key} data-light="cool" className="debrief-plate flex items-center gap-3 rounded-panel border border-tableHairline bg-stagePaper px-3 py-2">
+                        <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size="md" posture={posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture} />
+                        <div className="min-w-0">
+                          <p className="t-small font-medium text-ink">{nameOf(seat.key)}</p>
+                          <p className="text-small font-medium text-slate">{shortRole(seat.role || seat.key)}</p>
+                          <p className="text-small font-medium text-leak-ink">{postureLabel}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
             </div>
           )}
-
-          {/* Band C: Anchored Action Footer (immediate opacity 1, crisp ink contrast, P0-8) */}
-          <div className="flex flex-col gap-3 border-t border-hairline bg-deep/50 px-6 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-            {/* One primary and one quiet action (Round 8, T7): a pass shares the meeting, a miss goes back to the path. */}
-            {canRetry ? (
-              <button
-                type="button"
-                onClick={onRetake}
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-ink bg-paper px-5 py-2 t-small font-medium text-ink transition hover:bg-deep"
-              >
-                Replay the whole capstone
-              </button>
-            ) : grade.passed && !isBoss ? (
-              // Play my meeting (Round 7, T4: A-002, B-001, C-011): a colleague gets the same deal, spoiler-free.
-              <button
-                type="button"
-                data-challenge-share=""
-                onClick={() => void shareMeeting()}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-2 t-small font-medium text-ink transition hover:bg-deep"
-              >
-                <Share2 className="h-4 w-4" aria-hidden="true" />
-                {shared ? curriculum.room.share.done : curriculum.room.share.cta}
-              </button>
-            ) : grade.passed ? (
-              <span />
-            ) : (
-              <Link
-                href="/path"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-ink bg-paper px-5 py-2 t-small font-medium text-ink transition hover:bg-deep"
-              >
-                Back to my path
-              </Link>
-            )}
-
-            <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
-              {grade.passed && !canRetry && next ? (
-                // The next meeting, by name (R2, AG-UX-23): whoIsNext was computed and never shown.
-                <span data-next-meeting="" className="inline-flex items-center gap-2 text-small font-medium text-charcoal">
-                  {nextCast && <RolePortrait assignment={nextCast} size="xs" />}
-                  <span>
-                    <span className="font-medium text-ink">{nextName}</span>
-                    {splitSpeaker(next.role).role ? ` (${shortRole(splitSpeaker(next.role).role)})` : ''}
-                    {next.joins ? ' joins the next meeting' : ' is waiting in the next meeting'}
-                    {next.signals.length > 0 ? ` · ${next.signals.map(signalShort).join(', ')}` : ''}
-                  </span>
-                </span>
-              ) : grade.passed && !canRetry && upNext ? (
-                <span className="text-small font-medium text-slate">Up next: {upNext.title}</span>
+          {grade.autoFails.length > 0 && (
+            <section className="rounded-panel border border-leak bg-leak-soft p-4" aria-label="Red flags">
+              <p className="t-small font-medium">Red flags</p>
+              <ul className="mt-2 flex flex-col gap-2">
+                {grade.autoFails.map((flag) => (
+                  <li key={flag.id} className="flex items-start gap-2 t-body text-leak-ink">
+                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="font-medium">{flag.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <div className="flex flex-col gap-3 border-t border-hairline pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-4">
+              {!isBoss && <FollowUpCard followUp={followUp} compact />}
+              {grade.passed && !isBoss ? (
+                <button type="button" data-challenge-share="" onClick={() => void shareMeeting()} className="t-small font-medium text-ink hover:underline">
+                  {shared ? curriculum.room.share.done : cardWords.share_label}
+                </button>
+              ) : !grade.passed ? (
+                <Link href="/path" className="t-small font-medium text-ink hover:underline">Back to my path</Link>
               ) : null}
+            </div>
+            <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
+              {grade.passed && !canRetry && (
+                <span data-next-meeting="" className="t-small font-medium text-slate">
+                  {fillBoard(cardWords.up_next, { title: upNext?.title ?? 'Deal review' })}
+                </span>
+              )}
               {canRetry ? (
-                <button
-                  type="button"
-                  onClick={() => onRetry?.(missedBeats)}
-                  className="btn-ink-cta sm:w-auto sm:px-8"
-                >
+                <button type="button" onClick={() => onRetry?.(missedBeats)} className="btn-primary sm:w-auto sm:px-8">
                   <Repeat className="h-4 w-4" aria-hidden="true" /> Retry {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
                 </button>
               ) : grade.passed ? (
-                <Link
-                  href={continueHref}
-                  className="btn-ink-cta sm:w-auto sm:px-8"
-                >
+                <Link href={continueHref} className="btn-primary sm:w-auto sm:px-8">
                   Continue <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               ) : (
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={onRetake}
-                    className="btn-primary sm:w-auto sm:px-10"
-                  >
-                    <Repeat className="h-4 w-4" aria-hidden="true" /> Try again
-                  </button>
-                </div>
+                <button type="button" onClick={onRetake} className="btn-primary sm:w-auto sm:px-8">
+                  <Repeat className="h-4 w-4" aria-hidden="true" /> Try again
+                </button>
               )}
             </div>
           </div>
-        </div>
-
-        <aside aria-label="Session proof and skills" className="flex flex-col gap-4">
-          {!isBoss && <FollowUpCard followUp={followUp} />}
-          {(isBoss || grade.targetSignals.some((signal) => grade.bindings[signal].bars !== 4)) && (
-          <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Evidence">
-            <p className="t-small font-medium">Buyer proof</p>
-            <ul className="divide-y divide-rule">
-              {[
-                ...grade.targetSignals.map((signal) => {
-                  const bars = grade.bindings[signal].bars;
-                  return {
-                    key: signal,
-                    label: signalLabel(signal),
-                    done: bars === 4,
-                    proof: proofTurn(grade.bindings[signal].transcript_turn_id),
-                    next: bars === 3 ? 'Not verified. Blocks a pass.' : (curriculum.skills.find((skill) => skill.signal === signal)?.talk_track.move ?? 'Not probed.')
-                  };
-                }),
-                // Only the drill's own signals are graded here; consumption proof shows once won, never as an extra miss (R2/A-227).
-                ...consumption.filter((item) => item.level === 'verbatim').map((item) => ({
-                  key: item.skill,
-                  label: curriculum.skills.find((candidate) => candidate.id === item.skill)?.label ?? item.skill,
-                  done: item.level === 'verbatim',
-                  proof: proofTurn(item.transcript_turn_id),
-                  next: 'Hinted, not quantified.'
-                }))
-              ].map((row) => (
-                <li key={row.key} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
-                  <span
-                    className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${row.done ? 'bg-profit text-white' : 'border-2 border-dashed border-rule-strong'}`}
-                    aria-hidden="true"
-                  >
-                    {row.done && <Check className="h-3 w-3" strokeWidth={3.5} />}
-                  </span>
-                  <div className="flex flex-col gap-1">
-                    <span className="t-body font-medium">
-                      {row.label}
-                      <span className="sr-only">{row.done ? ', verified' : ', not verified'}</span>
-                    </span>
-                    {!row.done && <span className="t-small">{row.next}</span>}
-                    {/* The buyer's words sit under the signal they prove. On a drill the follow-up already quotes them, so
-                        only the capstone repeats them here (Round 7, B-012: say it once). */}
-                    {isBoss && row.done && row.proof && (
-                      <span className="mt-0.5 flex flex-col gap-0.5 border-l-2 pl-3" style={{ borderColor: BRAND.profit }}>
-                        <span className="t-small text-charcoal">“{row.proof.content}”</span>
-                        <span className="text-small font-medium text-slate">
-                          {nameOf(row.proof.speakerRole)} · {splitSpeaker(row.proof.speakerRole).role || row.proof.speakerRole}
-                        </span>
-                      </span>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-          )}
-
-          {scene && <Recap room={room} record={record} />}
-
-          {/* Signal skills already appear under buyer proof, so list only the other skills this drill built. */}
-          <SkillsBuilt skills={skills.filter((skill) => !skill.signal || !grade.targetSignals.includes(skill.signal))} picks={room.picks} />
-        </aside>
+        </section>
       </div>
     </FocusScreen>
-  );
-}
-
-/** Skills this meeting built, in one line (Round 11, T6): only skills you played strong here, no badges to read. */
-function SkillsBuilt({ skills, picks }: { skills: Skill[]; picks: Pick[] }) {
-  const earned = skills.filter((skill) => picks.some((pick) => pick.skillId === skill.id && pick.kind === 'elite'));
-  if (earned.length === 0) return null;
-  return (
-    <p data-skills-built="" className="px-1 t-small text-charcoal">
-      <span className="font-medium text-ink">Skills you built:</span> {earned.map((skill) => skill.label).join(' · ')}
-    </p>
   );
 }
 
@@ -2506,33 +2331,8 @@ function SpokenLine({
   return null;
 }
 
-/** One move of the call, opened from the timeline: what the buyer said, what you said, and the stronger line if you missed. */
-function CallMoment({ pick, index, nameOf }: { pick: Pick; index: number; nameOf: (speaker: string) => string }) {
-  const strong = pick.kind === 'elite';
-  return (
-    <div data-call-moment="" className="mt-2 flex animate-rise flex-col gap-2 rounded-tile border border-hairline bg-paper px-4 py-3">
-      <p className="t-small font-medium text-slate">
-        Move {index + 1}
-        {pick.speaker ? ` · ${nameOf(pick.speaker)}` : ''}
-        {!strong && pick.failure ? ` · ${loadCurriculum().failureModes[pick.failure]?.label ?? ''}` : ''}
-      </p>
-      <p className="t-small italic text-charcoal">“{pick.prompt}”</p>
-      <p className={`flex items-start gap-2 t-body ${strong ? 'text-profit-ink' : 'text-leak-ink'}`}>
-        {strong ? <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> : <X className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
-        <span>{pick.text}</span>
-      </p>
-      {!strong && (
-        <p className="flex items-start gap-2 t-body font-medium text-profit-ink">
-          <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{pick.elite}</span>
-        </p>
-      )}
-    </div>
-  );
-}
-
 /** The follow-up a seller sends after the call, ready to copy (zero typing). */
-function FollowUpCard({ followUp }: { followUp: FollowUp }) {
+function FollowUpCard({ followUp, compact = false }: { followUp: FollowUp; compact?: boolean }) {
   const words = loadCurriculum().room.follow_up;
   const [copied, setCopied] = useState(false);
   // Folded behind Copy for Monday (Round 11, T6): the note is there when you want it, not a wall of text beside the win.
@@ -2545,29 +2345,21 @@ function FollowUpCard({ followUp }: { followUp: FollowUp }) {
   const copy = () => {
     void navigator.clipboard?.writeText(followUpText(followUp, words)).then(() => setCopied(true));
   };
+  const toggle = () => {
+    setOpen((current) => !current);
+    if (compact) copy();
+  };
   return (
-    <section data-follow-up="" aria-label={words.title} className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm">
-      <div className="flex items-center justify-between gap-2">
-        <button
-          type="button"
-          data-follow-up-toggle=""
-          aria-expanded={open}
-          onClick={() => setOpen((current) => !current)}
-          className="inline-flex min-h-tap items-center gap-1.5 whitespace-nowrap t-small font-medium text-ink"
-        >
-          {words.title}
-          <ChevronDown className={`h-4 w-4 text-slate transition ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
-        </button>
-        <button type="button" onClick={copy} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-hairline bg-paper px-3 py-1 text-small font-medium text-ink transition hover:border-rule-strong" aria-live="polite">
-          {copied ? (
-            <>
-              <Check className="h-3.5 w-3.5" aria-hidden="true" /> {words.copied}
-            </>
-          ) : (
-            words.copy
-          )}
-        </button>
-      </div>
+    <div data-follow-up="" className={compact ? 'flex flex-col items-start gap-2' : 'flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm'}>
+      <button
+        type="button"
+        data-follow-up-toggle=""
+        aria-expanded={open}
+        onClick={toggle}
+        className="t-small font-medium text-ink hover:underline"
+      >
+        {copied ? words.copied : compact ? loadCurriculum().room.deal_card.follow_email : words.title}
+      </button>
       {open && <div className="flex flex-col gap-1.5 t-small text-charcoal">
         <p>{followUp.confirmed.length > 0 ? words.open : words.open_none}</p>
         {followUp.confirmed.map((item) => (
@@ -2592,6 +2384,6 @@ function FollowUpCard({ followUp }: { followUp: FollowUp }) {
           </p>
         )}
       </div>}
-    </section>
+    </div>
   );
 }

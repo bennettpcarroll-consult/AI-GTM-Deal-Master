@@ -688,7 +688,18 @@ export const roomSchema = z.object({
     rival_link: nonEmpty,
     /** The strip's figure. Simulated stays on the money line, not in this one line. */
     y1: nonEmpty,
-    year_open: nonEmpty
+    year_open: nonEmpty,
+    /** The debrief's one so-what, from the board. */
+    so_won: nonEmpty,
+    so_won_only: nonEmpty,
+    so_slipped: nonEmpty,
+    so_none: nonEmpty,
+    room_all: nonEmpty,
+    room_some: nonEmpty,
+    room_moved: nonEmpty,
+    follow_email: nonEmpty,
+    up_next: nonEmpty,
+    share_label: nonEmpty
   }),
   /** Skills is the market (Round 13): Competition, Regulation and Market modules, one read, three decisions, one line to carry. */
   modules: z.object({
