@@ -5,35 +5,43 @@ import type { SignalId } from '@/lib/curriculum/schema';
 /**
  * The deal board (Round 12, T1): eight cells, one per MEDDPICC signal, each naming the buyer who proved it, or Heard,
  * or Open. The Deal page, the debrief and the deal review draw the same board, so the deal is one object on every
- * screen. This meeting's own signals carry an ink edge; a cell proven in the latest meeting rises once.
+ * screen. Dashed edges are this meeting's targets only. A slipped or at-risk signal is red. A cell proven in the
+ * latest meeting rises once.
  */
 export function DealBoard({
   rows,
   words,
   nameFor,
-  highlight = []
+  highlight = [],
+  risk = []
 }: {
   rows: BoardRow[];
   words: { label: string; open: string; heard: string };
   nameFor: (speakerRole: string) => string;
+  /** This meeting's targets. The dashed highlight, and nothing else. */
   highlight?: SignalId[];
+  /** Slipped or at risk. Red, and still dashed only when the signal is also a target. */
+  risk?: SignalId[];
 }) {
   return (
     <ol data-deal-board="" aria-label={words.label} className="grid grid-cols-2 gap-2 xl:grid-cols-4">
       {rows.map((row) => {
         const focus = highlight.includes(row.signal);
-        const edge = focus ? 'border-ink' : row.state === 'proven' ? 'border-profit/40' : row.state === 'heard' ? 'border-hairline' : 'border-rule-strong';
-        const tone = `${edge} ${row.state === 'proven' ? 'bg-profit-soft/30' : row.state === 'heard' ? 'bg-paper' : 'border-dashed bg-paper/60'}`;
+        const danger = risk.includes(row.signal) && row.state !== 'proven';
+        const edge = `${focus ? 'border-dashed' : ''} ${danger ? 'border-leak' : focus ? 'border-ink' : row.state === 'proven' ? 'border-profit/40' : 'border-hairline'}`;
+        const tone = `${edge} ${danger ? 'bg-leak-soft/40' : row.state === 'proven' ? 'bg-profit-soft/30' : 'bg-paper'}`;
         return (
           <li
             key={row.signal}
             data-signal={row.signal}
             data-state={row.state}
+            {...(focus ? { 'data-highlight': '' } : {})}
+            {...(danger ? { 'data-risk': '' } : {})}
             {...(row.moved ? { 'data-moved': '' } : {})}
             title={row.quote ? `“${row.quote}”` : undefined}
             className={`flex min-w-0 flex-col gap-0.5 rounded-tile border px-3 py-2 ${tone} ${row.moved ? 'animate-rise' : ''}`}
           >
-            <span className="flex items-center gap-1.5 t-small font-medium text-ink">
+            <span className={`flex items-center gap-1.5 t-small font-medium ${danger ? 'text-leak-ink' : 'text-ink'}`}>
               {row.state === 'proven' && <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={3} aria-hidden="true" />}
               <span className="min-w-0 break-words">{row.label}</span>
             </span>

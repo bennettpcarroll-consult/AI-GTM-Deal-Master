@@ -548,11 +548,17 @@ describe('Round 9 wave 2: one deal page', () => {
   it('T1/T3: the deal card reads position, the next meeting by its anchor, the last meeting answered, the veto and why, the rival and its pivot, one action', () => {
     const card = read('src/components/deal-card.tsx');
     // Our position moved to Market intel on Benney's Round 11 brief ("generic high-level overview"): the card says what just happened.
-    for (const mark of ['data-just-now', 'data-anchor-line', 'data-deal-memory', 'data-veto-reason', 'data-rival-pivot', 'data-deal-action']) expect(card, mark).toContain(mark);
+    for (const mark of ['data-deal-signal', 'data-anchor-line', 'data-deal-targets', 'data-deal-needs', 'data-deal-action']) expect(card, mark).toContain(mark);
+    // The last meeting's line lives on the debrief. The veto reason and the rival counter left the hero for the brief and Skills.
+    expect(card).not.toContain('data-just-now');
+    expect(card).not.toContain('data-deal-memory');
+    expect(card).not.toContain('data-veto-reason');
+    expect(card).not.toContain('data-rival-pivot');
+    expect(read('src/components/room-session.tsx')).toContain('anchorAnswer(');
     // Round 13, T5: our position and the market left the Deal page for Skills modules.
     expect(read('src/app/path/page.tsx')).not.toContain('<DealIntel');
-    expect(card).toContain('anchorFor(');
-    expect(card).toContain('anchorAnswer(');
+    expect(card).toContain('phraseFor(');
+    expect(card).toContain('dealHeader(');
     expect(card.match(/className="btn-primary/g)?.length).toBe(1);
     const path = read('src/app/path/page.tsx');
     expect(path).toContain('<DealCard');
@@ -591,7 +597,11 @@ describe('Round 9 wave 3: the huddle speaks the brief', () => {
     const huddle = read('src/components/reveal/huddle.tsx');
     expect(huddle).toContain('lines={[ask]}');
     expect(huddle).not.toContain('seLead');
-    // The deal card still carries all three (Round 9 wave 2 marks).
-    for (const mark of ['data-veto-reason', 'data-rival-pivot']) expect(read('src/components/deal-card.tsx'), mark).toContain(mark);
+    // The hero no longer carries the veto paragraph or the rival counter. The brief and Skills do.
+    const card = read('src/components/deal-card.tsx');
+    expect(card).not.toContain('data-veto-reason');
+    expect(card).not.toContain('data-rival-pivot');
+    expect(card).toContain('data-veto-module');
+    expect(card).toContain('data-rival-module');
   });
 });

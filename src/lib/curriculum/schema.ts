@@ -670,7 +670,25 @@ export const roomSchema = z.object({
     /** Who signs (Round 14, T6): the co-signer once the economic buyer has named a limit the 3-year commit passes. */
     signs: nonEmpty,
     signs_sub: nonEmpty,
-    cooled: nonEmpty
+    cooled: nonEmpty,
+    /** The meeting goal, from this meeting's target phrases. `{n}` `{a}` `{b}`. */
+    goal_one: nonEmpty,
+    goal_two: nonEmpty,
+    goal_more: nonEmpty,
+    /** The quiet prep link. No check until the module is finished. */
+    suggested: nonEmpty,
+    /** The collapsed board: "{n} of {total} proven". */
+    proven_of: nonEmpty,
+    /** The risk slot's first threat: a signal the last meeting left unproved. */
+    slipped_signal: nonEmpty,
+    /** The risk slot's last threat: finance has a Year 1 figure to question. */
+    finance: nonEmpty,
+    /** Quiet links under the risk. The bio and the rival blurb live on the brief and on Skills. */
+    veto_link: nonEmpty,
+    rival_link: nonEmpty,
+    /** The strip's figure. Simulated stays on the money line, not in this one line. */
+    y1: nonEmpty,
+    year_open: nonEmpty
   }),
   /** Skills is the market (Round 13): Competition, Regulation and Market modules, one read, three decisions, one line to carry. */
   modules: z.object({

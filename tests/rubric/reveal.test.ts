@@ -300,11 +300,15 @@ describe('reveal: the room plays it as a conversation (Round 11)', () => {
     expect(room).toContain('data-skills-built');
     expect(room).not.toContain('<MasteryBadge');
     const card = readFileSync(join(__dirname, '../../src/components/deal-card.tsx'), 'utf8');
-    // The Deal card: meta, one title, Just now, the action, then the pulse at body weight.
+    // The Deal card: the strip, the latest signal, the meeting goal, the action, the targets, then the risk.
     const at = (mark: string) => card.indexOf(mark);
-    expect(at('data-anchor-line')).toBeLessThan(at('data-just-now'));
-    expect(at('data-just-now')).toBeLessThan(at('data-deal-action'));
+    expect(at('data-deal-money')).toBeLessThan(at('data-deal-signal'));
+    expect(at('data-deal-signal')).toBeLessThan(at('data-anchor-line'));
+    expect(at('data-anchor-line')).toBeLessThan(at('data-deal-action'));
+    expect(at('data-deal-action')).toBeLessThan(at('data-deal-targets'));
+    expect(at('data-deal-targets')).toBeLessThan(at('data-deal-stakes'));
     expect(at('data-deal-action')).toBeLessThan(at('data-deal-pulse'));
+    expect(card).not.toContain('data-just-now');
     expect(card).not.toContain('data-position-line');
     expect(card).not.toMatch(/<dd className="t-heading/);
   });

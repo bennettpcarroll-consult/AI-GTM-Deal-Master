@@ -278,7 +278,18 @@
     "joins": "{name} joins",
     "signs": "Signs",
     "signs_sub": "Above {name}'s {limit} · 3-year {amount} · Simulated",
-    "cooled": "{name} cooled."
+    "cooled": "{name} cooled.",
+    "goal_one": "Meeting {n}: win {a}.",
+    "goal_two": "Meeting {n}: win {a} and {b}.",
+    "goal_more": "Meeting {n}: win {a}.",
+    "suggested": "Suggested prep: {title}",
+    "proven_of": "{n} of {total} proven",
+    "slipped_signal": "{signal} slipped",
+    "finance": "Finance is asking what Year 1 buys.",
+    "veto_link": "{name} veto",
+    "rival_link": "Against {rival}",
+    "y1": "{amount} Y1",
+    "year_open": "Year 1 open"
   },
   "deal_intel": {
     "label": "Deal intel",
