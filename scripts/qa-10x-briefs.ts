@@ -8,7 +8,7 @@ import path from 'node:path';
 import type { Guardrail, Report } from '../src/lib/qa-10x';
 
 /** Framework first: both briefs embed its rendered body. */
-export const BRIEFS = ['docs/qa/10x/framework.md', 'docs/qa/10x/grok-brief.md', 'docs/qa/10x/gemini-brief.md', 'docs/flywheel/round-7.md', 'docs/flywheel/round-8.md', 'docs/flywheel/round-9.md', 'docs/flywheel/round-10.md', 'docs/flywheel/round-11.md', 'docs/flywheel/round-12.md'];
+export const BRIEFS = ['docs/qa/10x/framework.md', 'docs/qa/10x/grok-brief.md', 'docs/qa/10x/gemini-brief.md', 'docs/flywheel/round-7.md', 'docs/flywheel/round-8.md', 'docs/flywheel/round-9.md', 'docs/flywheel/round-10.md', 'docs/flywheel/round-11.md', 'docs/flywheel/round-12.md', 'docs/flywheel/round-13.md'];
 
 export function loadGuardrails(root: string): Guardrail[] {
   return (JSON.parse(fs.readFileSync(path.join(root, 'docs', 'qa', '10x', 'guardrails.json'), 'utf8')) as { guardrails: Guardrail[] }).guardrails;

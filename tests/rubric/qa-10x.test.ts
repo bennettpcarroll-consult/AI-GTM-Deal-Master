@@ -156,6 +156,12 @@ describe('three-model flywheel', () => {
     for (const part of ['a conversation, not a quiz', 'One exchange', 'The return trip', 'Read the seams', 'Reviewer A: Grok (the felt conversation', 'Reviewer B: Antigravity (the turn underneath', 'Cross-examination', 'Kill a darling', 'Steelman', 'blind spot', 'Subtract first', '`R11-A-001`', '"kind": "bet"', '3.5s']) expect(task, part).toContain(part);
   });
 
+  it('Round 13 asks for Deal and Skills as two tabs that feed each other: two reviewers, lanes split, every dimension, persona and the bet lane', () => {
+    const task = fs.readFileSync(path.join(ROOT, 'docs', 'flywheel', 'round-13.md'), 'utf8');
+    for (const id of [...Object.keys(DIMENSIONS), ...Object.keys(PERSONAS)]) expect(task, id).toContain(`| ${id} |`);
+    for (const part of ['two tabs that feed each other', 'two reviewers', 'Two tabs, two jobs', 'What a module is', 'The wire', 'Is it true', 'Fact-check', 'Reviewer A: Grok (the market as a veteran sells it', 'Reviewer C: Claude (the content and the wiring underneath', 'Market truth over pixels', 'Kill a darling', 'Steelman', 'blind spot', 'Subtract first', '`R13-A-001`', '`R13-C-001`', '"kind": "bet"', 'Practice →']) expect(task, part).toContain(part);
+  });
+
   it('Round 12 asks for one deal end to end, anchored in MEDDPICC: two reviewers, lanes split, every dimension, persona and the bet lane', () => {
     const task = fs.readFileSync(path.join(ROOT, 'docs', 'flywheel', 'round-12.md'), 'utf8');
     for (const id of [...Object.keys(DIMENSIONS), ...Object.keys(PERSONAS)]) expect(task, id).toContain(`| ${id} |`);
