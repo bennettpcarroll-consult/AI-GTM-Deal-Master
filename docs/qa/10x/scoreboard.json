@@ -195,6 +195,34 @@
           "voidRate": 0
         }
       }
+    },
+    {
+      "round": 12,
+      "date": "2026-12-14",
+      "reviewers": {
+        "A": {
+          "rows": 24,
+          "void": 0,
+          "adopted": 19,
+          "queued": 5,
+          "rejected": 0,
+          "guardrailRejects": 0,
+          "asked": 0,
+          "adoptRate": 100,
+          "voidRate": 0
+        },
+        "C": {
+          "rows": 17,
+          "void": 0,
+          "adopted": 14,
+          "queued": 3,
+          "rejected": 0,
+          "guardrailRejects": 0,
+          "asked": 0,
+          "adoptRate": 100,
+          "voidRate": 0
+        }
+      }
     }
   ]
 }

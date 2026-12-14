@@ -162,6 +162,14 @@ describe('three-model flywheel', () => {
     for (const part of ['one deal, end to end', 'two reviewers', 'MEDDPICC', 'Where deal flow is lost', 'The Frankenstein list', 'The pillar seam', 'Reviewer A: Grok (the deal as a seller lives it', 'Reviewer C: Claude (the deal model underneath', 'Deal flow over pixels', 'Kill a darling', 'Steelman', 'blind spot', 'Subtract first', '`R12-A-001`', '`R12-C-001`', '"kind": "bet"', '6/22']) expect(task, part).toContain(part);
   });
 
+  it('Round 12 is synthesized: two reads, the synthesis and a ledger with a verdict on every row', () => {
+    for (const file of ['round-12-grok.md', 'round-12-claude.md', 'round-12-synthesis.md']) expect(fs.existsSync(path.join(ROOT, 'docs', 'flywheel', file)), file).toBe(true);
+    const ledger = fs.readFileSync(path.join(ROOT, 'docs', 'qa', '2026-12-14-round-12-10x.md'), 'utf8');
+    const rows = ledger.split('\n').filter((line) => /^\| C\d+ \| R12-/.test(line));
+    expect(rows.length).toBeGreaterThan(35);
+    for (const row of rows) expect(row, row.slice(0, 40)).toMatch(/\| (adopt|adapt|queue|reject)[^|]*\|/);
+  });
+
   it('Round 11 is synthesized: three reads, the synthesis and a ledger with a verdict on every row', () => {
     for (const file of ['round-11-grok.md', 'round-11-antigravity.md', 'round-11-claude.md', 'round-11-synthesis.md']) expect(fs.existsSync(path.join(ROOT, 'docs', 'flywheel', file)), file).toBe(true);
     const ledger = fs.readFileSync(path.join(ROOT, 'docs', 'qa', '2026-12-13-round-11-10x.md'), 'utf8');
