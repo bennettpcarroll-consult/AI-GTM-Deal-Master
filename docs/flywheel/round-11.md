@@ -319,6 +319,7 @@ Only these routes exist. Anything else is not the product. Dynamic segments are 
 - `/settings`
 - `/signals`
 - `/skills`
+- `/skills/module`
 - `/start`
 
 ### 7. Baseline (measured 2026-12-09)

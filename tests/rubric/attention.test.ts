@@ -371,8 +371,9 @@ describe('Round 7 wave 3: pull and share', () => {
   it('due misses pull from the path, and skills shows nothing that has no value yet', () => {
     expect(path).toContain('dueSharpen(state, trajectory.id, dayKey())');
     expect(path).toContain('data-path-due');
-    expect(skills).toContain('{repsOpen && <SixAxisDiagnostic');
-    expect(skills).toContain('data-reps-empty');
+    // Round 13 (T1, T8): Skills is the market; reps show only when something is due, and the six axes are gone.
+    expect(skills).toContain('{repsOpen && due > 0 &&');
+    expect(skills).not.toContain('SixAxisDiagnostic');
   });
 
   it('the leak is never an axis with no evidence', () => {

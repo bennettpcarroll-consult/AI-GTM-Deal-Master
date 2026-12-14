@@ -220,9 +220,10 @@ describe('deal debt, delayed detonation, pressure & forensics engine', () => {
     expect(tactile).toContain('export function RedlineClauseBeat');
     expect(room).toContain('<RedlineClauseBeat');
     expect(sound).toContain('HAPTIC_PATTERN');
-    expect(skills).toContain('<DealEquityChart');
-    expect(skills).toContain('<SixAxisDiagnostic');
-    expect(skills).toContain('<ProofDossier');
+    // Round 13 (T1): the forensics chart, six axes and dossier left Skills, which holds only the market.
+    expect(skills).not.toContain('<DealEquityChart');
+    expect(skills).not.toContain('<SixAxisDiagnostic');
+    expect(skills).not.toContain('<ProofDossier');
     expect(settings).toContain('Hostile Board');
     expect(settings).toContain('importSaveBundle');
     expect(settings).toContain('snapshotPersonalBest');

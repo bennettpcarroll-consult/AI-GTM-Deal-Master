@@ -29,9 +29,10 @@ describe('UX blueprint fixes', () => {
     expect(path).not.toMatch(/StepSegments|CourseSegments|data-pillar-count/);
   });
 
-  it('shows every skill in a family, reached or not', () => {
+  // Round 13 (T1): the skill families left Skills; every Practice link opened a deal meeting the Deal tab already offers.
+  it('Skills lists no skill families and no Practice link into the room', () => {
     const skills = read('src/app/skills/page.tsx');
-    expect(skills).not.toMatch(/\.filter\(\(s\) => isUnlocked\(s\)\)/);
-    expect(skills).toContain('border-dashed');
+    expect(skills).not.toContain('talk_track');
+    expect(skills).not.toContain('/room/');
   });
 });

@@ -79,6 +79,7 @@ This file is the single source of truth for every coding agent on this repo: Cla
 | `tests/rubric/layout.test.ts` | Desktop 1440 frame, 560 reading measure |
 | `tests/rubric/live-deal.test.ts` | Every move stands, posture, heard lines, forecast moves only on buyer proof, 35-word cap |
 | `tests/rubric/logos.test.ts` | Every company maps to a logo (or is listed as awaiting one) |
+| `tests/rubric/modules.test.ts` | Skills is the market (Round 13): Australian rules for every industry, each dated, sourced and checked (`curriculum/regions/au.json`, `src/lib/region.ts`); every path's catalogue (`src/lib/modules.ts`) has a regulation and a market module for every industry and a rival module per rival on a company path, each a read, three decisions with a rotating answer slot, and a line to carry; the next meeting names one module; Skills carries no trophies, equity chart, six-axis or dossier |
 | `tests/rubric/motion.test.ts` | One CSS choreography, reduced-motion respected, no animation libraries |
 | `tests/rubric/path.test.ts` | No pillar replay, recap then next pillar, progress beat, locks, one final review |
 | `tests/rubric/presence.test.ts` | Cast presences in the room |

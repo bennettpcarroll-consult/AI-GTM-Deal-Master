@@ -49,22 +49,15 @@ describe('trophy cabinet art', () => {
     for (const cls of Object.values(AWARD_STATE_CLASS)) expect(cls).toMatch(/^(grayscale(-0)?|opacity-\d+)( (grayscale(-0)?|opacity-\d+))*$/);
   });
 
-  it('blends onto paper on Skills, with no hard-coded path', () => {
+  // Round 13 (T1, Grok and Claude 2 of 2; Benney 2026-12-14: "the skills tab now is totally redundant"): Skills holds
+  // only the market. The trophy cabinet, President's Club and the skill families left it; the award art stays where
+  // it is still drawn.
+  it('Skills no longer carries the trophy cabinet', () => {
     const skills = readFileSync(join(ROOT, 'src/app/skills/page.tsx'), 'utf8');
-    const images = [...skills.matchAll(/<img[\s\S]*?\/>/g)].map((m) => m[0]);
-    expect(images.length).toBeGreaterThanOrEqual(3);
-    for (const img of images) {
-      expect(img).toContain('mix-blend-multiply');
-      expect(img).toContain('publicAsset(');
-      expect(img).toContain('alt=""');
-    }
-  });
-
-  it('keeps the Skills trophy cabinet interactive with mastery badges and talk-track disclosures', () => {
-    const skills = readFileSync(join(ROOT, 'src/app/skills/page.tsx'), 'utf8');
-    expect(skills).toContain('aria-pressed={isSelected}');
-    expect(skills).toContain('MasteryBadge');
-    expect(skills).toContain('skill.talk_track.strong');
+    expect(skills).not.toMatch(/<img/);
+    expect(skills).not.toContain('@/lib/awards');
+    expect(skills).not.toContain('MasteryBadge');
+    expect(skills).not.toContain("President's Club");
     expect(skills).toContain('btn-primary');
   });
 });

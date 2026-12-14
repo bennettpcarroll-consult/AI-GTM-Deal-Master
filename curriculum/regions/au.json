@@ -1,0 +1,231 @@
+{
+  "region": "AU",
+  "label": "Australia",
+  "note": "Round 13 (Benney 2026-12-14): every industry's own Australian rules, named, dated and sourced. Each rule was read at its source on the checked date; a rule whose primary page refused a fetch cites the published summary that was read.",
+  "rules": [
+    {
+      "id": "apra_cps230",
+      "name": "APRA CPS 230",
+      "regulator": "APRA",
+      "date": "2025-07-01",
+      "says": "Banks, insurers and super funds keep a register of material service providers, contract safeguards and documented fourth-party risk.",
+      "asks": "Your sub-processors named, audit rights in the contract and a tested exit plan.",
+      "source": { "name": "Bird & Bird", "url": "https://www.twobirds.com/en/insights/2023/australia/apras-cps-230-takes-effect" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "apra_cps234",
+      "name": "APRA CPS 234",
+      "regulator": "APRA",
+      "date": "2019-07-01",
+      "says": "Material security incidents go to APRA within 72 hours, and a third party's security is assessed before the entity relies on it.",
+      "asks": "Your security assurance evidence and how fast you would tell them of an incident.",
+      "source": { "name": "HWL Ebsworth", "url": "https://hwlebsworth.com.au/prudential-standard-cps-234-information-security" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "apra_ai_letter",
+      "name": "APRA's letter on AI",
+      "regulator": "APRA",
+      "date": "2026-04-30",
+      "says": "Boards must see the AI supply chain; contracts must give transparency and audit; exit options must be tested. APRA faults reliance on vendor presentations.",
+      "asks": "Evidence their own team can examine, not a vendor presentation.",
+      "source": { "name": "Clayton Utz", "url": "https://www.claytonutz.com/insights/2026/may/apras-ai-letter-a-shift-from-framework-to-targeted-expectations" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "asic_rep_798",
+      "name": "ASIC REP 798",
+      "regulator": "ASIC",
+      "date": "2024-10-29",
+      "says": "Licensees' AI use is outpacing their governance; they stay accountable for outsourced AI and must vet the providers behind it.",
+      "asks": "How your model's bias, accuracy and use are governed and disclosed to customers.",
+      "source": { "name": "MinterEllison", "url": "https://www.minterellison.com/insights/2024/11/asic-urges-stronger-ai-governance-for-afs-and-credit-licensees" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "scams_prevention",
+      "name": "Scams Prevention Framework",
+      "regulator": "ACCC",
+      "date": "2025-02-21",
+      "says": "Designated banks, insurers, telcos and digital platforms must govern, prevent, detect, report, disrupt and respond to scams.",
+      "asks": "How your system detects and reports a scam, and who owns the response.",
+      "source": { "name": "Norton Rose Fulbright", "url": "https://www.nortonrosefulbright.com/en-au/knowledge/publications/24f9d0e3/finale-world-first-scam-prevention-legislation-has-now-commenced-in-australia" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "privacy_app_adm",
+      "name": "APP 1.7 to 1.9",
+      "regulator": "OAIC",
+      "date": "2026-12-10",
+      "says": "Privacy policies must say where AI or automated decisions significantly affect people, even when a human signs off.",
+      "asks": "Which decisions your system informs, so their privacy policy can say so.",
+      "source": { "name": "OAIC", "url": "https://www.oaic.gov.au/news/blog/bringing-transparency-to-invisible-decisions" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "privacy_tort",
+      "name": "Statutory privacy tort",
+      "regulator": "Courts",
+      "date": "2025-06-10",
+      "says": "People can sue for a serious invasion of privacy, intentional or reckless, without proving damage.",
+      "asks": "Where personal data goes, who can see it and how misuse is stopped.",
+      "source": { "name": "OAIC", "url": "https://www.oaic.gov.au/privacy/your-privacy-rights/more-privacy-rights/statutory-tort-for-serious-invasions-of-privacy" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "tga_software",
+      "name": "TGA software as a medical device",
+      "regulator": "TGA",
+      "date": "2026-02-01",
+      "says": "AI that diagnoses, monitors or recommends treatment is a medical device and needs ARTG inclusion before supply; scribes that add diagnosis may too.",
+      "asks": "Whether your tool's intended purpose makes it a device, and its ARTG entry if so.",
+      "source": { "name": "Clayton Utz", "url": "https://www.claytonutz.com/insights/2026/july/healthcare-software-tga-clarifies-when-ai-will-be-regulated-as-a-medical-device" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "ahpra_ai",
+      "name": "Ahpra guidance on AI",
+      "regulator": "Ahpra",
+      "date": "2024-10-11",
+      "says": "Clinicians stay accountable for AI output, seek informed consent before patient data goes in, and tell patients they use AI.",
+      "asks": "How clinicians review the output and get consent before anything records.",
+      "source": { "name": "MinterEllison", "url": "https://www.minterellison.com/insights/2024/10/ahpra-introduces-ai-guidelines-for-health-practitioners" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "dta_ai_policy",
+      "name": "AI in government policy",
+      "regulator": "DTA",
+      "date": "2025-12-15",
+      "says": "Agencies register every in-scope AI use case with an accountable owner and assess its impact before deployment.",
+      "asks": "Inputs for their impact assessment: fairness, privacy, security and who is accountable.",
+      "source": { "name": "DTA", "url": "https://www.dta.gov.au/articles/ai-policy-update-strengthening-responsible-use-across-government" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "irap_ism",
+      "name": "IRAP and the ISM",
+      "regulator": "ASD",
+      "date": "2020-07-27",
+      "says": "Agencies judge a cloud service by its IRAP assessment against ASD's Information Security Manual, up to PROTECTED.",
+      "asks": "Your IRAP assessment at PROTECTED and the Australian regions it covers.",
+      "source": { "name": "AWS", "url": "https://aws.amazon.com/compliance/irap/" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "disp",
+      "name": "Defence Industry Security Program",
+      "regulator": "Defence",
+      "date": "2026-12-14",
+      "says": "Defence suppliers join DISP: Essential Eight or ISO 27001 controls, workforce screening to AS 4811 and certified facilities.",
+      "asks": "Your DISP membership level and your Essential Eight evidence.",
+      "source": { "name": "Department of Defence", "url": "https://www.defence.gov.au/business-industry/industry-governance/defence-industry-security-program/eligibility-suitability" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "soci_telco",
+      "name": "SOCI Act, Part 2D",
+      "regulator": "Home Affairs",
+      "date": "2025-04-04",
+      "says": "Carriers and large providers run an all-hazards risk program, register assets and report cyber incidents; CRM and corporate IT now count.",
+      "asks": "How your platform fits their risk program, and incident reporting if it touches a critical asset.",
+      "source": { "name": "Allens", "url": "https://www.allens.com.au/insights-news/insights/2025/03/key-regulatory-changes-for-the-telecommunications-sector/" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "grocery_code",
+      "name": "Food and Grocery Code",
+      "regulator": "ACCC",
+      "date": "2025-04-01",
+      "says": "Grocers over $5 billion must deal with suppliers in good faith and in writing; penalties reach $10 million or 10% of turnover.",
+      "asks": "Whether your pricing or ranging calls can be explained to a supplier in writing.",
+      "source": { "name": "ACCC", "url": "https://www.accc.gov.au/about-us/news/media-updates/mandatory-food-and-grocery-code-of-conduct-comes-into-effect-today" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "oaic_bunnings",
+      "name": "OAIC's Bunnings finding",
+      "regulator": "OAIC",
+      "date": "2024-11-19",
+      "says": "Facial recognition in 63 stores breached the Privacy Act: biometric data collected without consent or notice.",
+      "asks": "Whether your system collects biometric or sensitive data, and how consent works.",
+      "source": { "name": "OAIC", "url": "https://www.oaic.gov.au/news/media-centre/bunnings-breached-australians-privacy-with-facial-recognition-tool" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "oaic_kmart",
+      "name": "OAIC's Kmart finding",
+      "regulator": "OAIC",
+      "date": "2025-09-18",
+      "says": "Kmart's facial recognition against refund fraud in 28 stores was unlawful: no notice, no consent for sensitive data.",
+      "asks": "What a fraud or loss tool sees of shoppers, and the lawful basis for it.",
+      "source": { "name": "OAIC", "url": "https://www.oaic.gov.au/news/media-centre/18-kmarts-use-of-facial-recognition-to-tackle-refund-fraud-unlawful,-privacy-commissioner-finds" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "acl_claims",
+      "name": "Australian Consumer Law claims",
+      "regulator": "ACCC",
+      "date": "2025-08-28",
+      "says": "Clorox paid $8.25 million over a 50% ocean plastic claim; a headline claim needs evidence, and small print does not fix it.",
+      "asks": "The evidence behind every product claim your content engine writes.",
+      "source": { "name": "Allens", "url": "https://www.allens.com.au/insights-news/insights/2025/08/greenwashing-enforcement-reaches-new-heights/" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "abac_code",
+      "name": "ABAC marketing code",
+      "regulator": "ABAC",
+      "date": "2025-05-21",
+      "says": "Alcohol marketing must not appeal strongly to minors, and digital ads must use age-restriction controls that exclude them.",
+      "asks": "How generated ads and targeting keep minors out.",
+      "source": { "name": "ABAC", "url": "https://abac.org.au/about/thecode/" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "ransomware_reporting",
+      "name": "Ransomware payment reporting",
+      "regulator": "ASD",
+      "date": "2025-05-30",
+      "says": "Businesses over $3 million turnover report any ransomware payment to ASD within 72 hours.",
+      "asks": "Your part in their incident path if their AI estate is held to ransom.",
+      "source": { "name": "MinterEllison", "url": "https://www.minterellison.com/insights/2025/06/mandatory-ransomware-payment-reporting-obligations-in-force" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "legal_ai_statement",
+      "name": "Regulators' statement on AI in legal practice",
+      "regulator": "VLSB+C, Law Society of NSW, LPBWA",
+      "date": "2024-12-06",
+      "says": "Lawyers stay responsible for AI work, keep client confidences, charge fairly and disclose AI use where required.",
+      "asks": "Where client documents go and whether privileged material leaves their control.",
+      "source": { "name": "Victorian Legal Services Board", "url": "https://lsbc.vic.gov.au/news-updates/news/statement-use-artificial-intelligence-australian-legal-practice" },
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "nsw_sc_gen23",
+      "name": "NSW Practice Note SC Gen 23",
+      "regulator": "Supreme Court of NSW",
+      "date": "2025-02-03",
+      "says": "No generative AI in affidavits or witness statements, expert reports need leave, and every citation is checked by hand.",
+      "asks": "Which court work your tool will never touch, and how citations get verified.",
+      "source": { "name": "Legal 500", "url": "https://www.legal500.com/intelligence/australia/litigation-mediation-arbitration/generative-ai-and-a-new-era-of-legal-technology-governance-in-the-supreme-court-of-nsw" },
+      "checked": "2026-12-14"
+    }
+  ],
+  "industries": {
+    "banking_fsi": { "rules": ["apra_cps230", "apra_ai_letter", "apra_cps234", "scams_prevention"], "carry": "Your CPS 230 register will need us named with our sub-processors. Here is that list and our exit plan." },
+    "insurance": { "rules": ["apra_cps230", "apra_ai_letter", "asic_rep_798"], "carry": "APRA wants AI evidence you can examine, so here is what your team can test, not just read." },
+    "healthcare": { "rules": ["tga_software", "ahpra_ai", "privacy_app_adm"], "carry": "Before any patient data goes in, here is how clinicians consent, review and sign the output." },
+    "government": { "rules": ["dta_ai_policy", "irap_ism", "privacy_app_adm"], "carry": "Here is what your AI impact assessment needs from us, and the IRAP assessment for where it runs." },
+    "defence": { "rules": ["disp", "irap_ism", "ransomware_reporting"], "carry": "Here is our DISP membership level and the Essential Eight evidence your security officer will ask for." },
+    "telco": { "rules": ["soci_telco", "scams_prevention", "privacy_app_adm"], "carry": "If this touches a critical asset under SOCI, here is how it fits your risk program and incident reporting." },
+    "retail": { "rules": ["oaic_bunnings", "oaic_kmart", "privacy_app_adm"], "carry": "Here is exactly what the system sees of shoppers, and what your privacy policy will need to say." },
+    "grocery": { "rules": ["grocery_code", "privacy_app_adm", "privacy_tort"], "carry": "Every pricing or ranging call it informs can be explained to a supplier in writing." },
+    "consumer_brands": { "rules": ["acl_claims", "privacy_app_adm", "privacy_tort"], "carry": "Every claim it writes carries its evidence in the headline, not the small print." },
+    "liquor": { "rules": ["abac_code", "acl_claims", "privacy_app_adm"], "carry": "Every generated ad ships behind age-restriction controls, and nothing it writes speaks to minors." },
+    "law_firms": { "rules": ["legal_ai_statement", "nsw_sc_gen23", "privacy_tort"], "carry": "Client documents stay in your control, it never drafts an affidavit, and every citation is checked by hand." },
+    "software_tech": { "rules": ["ransomware_reporting", "privacy_app_adm", "privacy_tort"], "carry": "If your AI estate is ever held to ransom, here is our part in your 72-hour report to ASD." }
+  }
+}
