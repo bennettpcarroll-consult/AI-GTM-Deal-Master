@@ -548,7 +548,8 @@ describe('Round 9 wave 2: one deal page', () => {
     const card = read('src/components/deal-card.tsx');
     // Our position moved to Market intel on Benney's Round 11 brief ("generic high-level overview"): the card says what just happened.
     for (const mark of ['data-just-now', 'data-anchor-line', 'data-deal-memory', 'data-veto-reason', 'data-rival-pivot', 'data-deal-action']) expect(card, mark).toContain(mark);
-    expect(read('src/components/deal-intel.tsx')).toContain('data-intel-position');
+    // Round 13, T5: our position and the market left the Deal page for Skills modules.
+    expect(read('src/app/path/page.tsx')).not.toContain('<DealIntel');
     expect(card).toContain('anchorFor(');
     expect(card).toContain('anchorAnswer(');
     expect(card.match(/className="btn-primary/g)?.length).toBe(1);

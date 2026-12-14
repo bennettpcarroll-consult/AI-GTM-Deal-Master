@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { VendorBadge } from '@/components/ui';
 import { anchorAnswer, anchorFor } from '@/lib/anchor';
@@ -13,6 +13,7 @@ import type { Curriculum } from '@/lib/curriculum/load';
 import type { SignalId, Tier } from '@/lib/curriculum/schema';
 import { setUpRoom, whoIsNext } from '@/lib/deal-room';
 import { castLookup } from '@/lib/role-archetypes';
+import { moduleForMeeting, moduleHref } from '@/lib/modules';
 import { DEAL_MEETINGS, dealMeeting, type PathNode } from '@/lib/path';
 import { drillKey, type SessionRecord, type Trajectory } from '@/lib/store';
 
@@ -68,18 +69,21 @@ function justNow(session: SessionRecord | undefined, nameFor: (speakerRole: stri
  * Mission control (Round 10, T3; Round 9, T1; Round 11, T7). The deal's status at a glance on one 12-column grid: on the left the
  * account, the pulse (stage, signals proven, the meeting of the pillar), the next meeting named by its anchor, what the
  * last meeting left and one action; on the right what is at stake, who can stop it and why, and the rival in play with
- * our pivot. Intel nests below it (DealIntel), so the player never assembles the deal from tabs.
+ * our pivot. The market behind it lives on Skills (Round 13): the rival and the veto link to their modules.
  */
 export function DealCard({
   curriculum,
   trajectory,
   tier,
-  node
+  node,
+  played = {}
 }: {
   curriculum: Curriculum;
   trajectory: Trajectory;
   tier: Tier;
   node: PathNode;
+  /** Modules already played (AppState.modules), so the one this meeting names shows done. */
+  played?: Record<string, unknown>;
 }) {
   const words = curriculum.room.deal_card;
   const brief = dealBrief(curriculum, trajectory);
@@ -134,6 +138,12 @@ export function DealCard({
   ];
   // The meeting ahead lights its own cells.
   const ahead = drill ? meetingTargets(curriculum, trajectory, tier, drillIndex) : [];
+  // The next meeting names one module (Round 13, T3): the market lesson this meeting tests, one tap to Skills.
+  const moduleWords = curriculum.room.modules;
+  const prep = drill ? moduleForMeeting(curriculum, trajectory, ahead) : undefined;
+  // What is at stake links to its modules (T5): the rival to its rival module, the veto to how the industry buys.
+  const rivalModule = rival && brief.company ? `competition:${trajectory.clusterId}:${brief.company.seat.id}:${rival.id}` : undefined;
+  const vetoModule = `market:${trajectory.verticalId}`;
 
   return (
     <section data-deal-card="" aria-label="Your deal" className="lit-set grid grid-cols-1 gap-6 rounded-card border border-tableHairline p-5 shadow-sm lg:grid-cols-12 lg:gap-8 lg:p-8">
@@ -180,6 +190,12 @@ export function DealCard({
             <span>{action}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
+          {prep && (
+            <Link href={moduleHref(prep.id)} data-deal-module="" className="inline-flex items-center gap-1 t-small font-medium text-ink hover:underline">
+              {played[prep.id] ? <Check className="h-4 w-4 text-profit-ink" aria-label="Played" /> : null}
+              <span>{fill(moduleWords.prep, { title: prep.title })}</span>
+            </Link>
+          )}
         </div>
 
         {/* Fixed columns (Benney, 2026-12-14): each stat keeps its width, so a missing one leaves no gap and nothing shifts. */}
@@ -212,6 +228,10 @@ export function DealCard({
                     {brief.veto.reason}
                   </p>
                 )}
+                <Link href={moduleHref(vetoModule)} data-veto-module="" className="ml-12 inline-flex items-center gap-1 self-start t-small font-medium text-ink hover:underline">
+                  {fill(moduleWords.title_market, { industry: curriculum.verticals[trajectory.verticalId]?.short_name ?? '' })}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </li>
             )}
             {rival && (
@@ -222,6 +242,12 @@ export function DealCard({
                 <span className="flex min-w-0 flex-col gap-1">
                   <span className="t-small font-medium text-ink">{fill(words.rival, { rival: rival.name })}</span>
                   {pivot && <span className="t-small text-charcoal">{pivot}</span>}
+                  {rivalModule && (
+                    <Link href={moduleHref(rivalModule)} data-rival-module="" className="inline-flex items-center gap-1 self-start t-small font-medium text-ink hover:underline">
+                      {fill(moduleWords.title_competition, { rival: rival.name })}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  )}
                 </span>
               </li>
             )}

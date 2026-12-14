@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import { Check, ChevronDown, ChevronRight, Repeat } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { DealCard } from '@/components/deal-card';
-import { DealIntel } from '@/components/deal-intel';
 import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
@@ -117,9 +116,11 @@ export default function PathPage() {
           <div className="flex min-w-0 flex-col gap-4">
             <SeatStrip trajectory={trajectory} update={update} />
             {/* One thread (Round 9, T1): the deal card is read first on every width, then the pillars below it. */}
-            {upNext && <DealCard curriculum={curriculum} trajectory={trajectory} tier={upNext.tier} node={upNext.node} />}
-            {/* Intel one toggle away (Round 10, T4): competitive, market and regulation open in place under mission control. */}
-            <DealIntel curriculum={curriculum} trajectory={trajectory} />
+            {upNext && <DealCard curriculum={curriculum} trajectory={trajectory} tier={upNext.tier} node={upNext.node} played={state.modules} />}
+            {/* Deal is the deal only (Round 13, T5): competitive, market and regulation left for Skills. The account brief stays one tap away. */}
+            <Link href="/brief" data-brief-link="" className="self-start t-small font-medium text-ink hover:underline">
+              {curriculum.room.modules.brief}
+            </Link>
             {dueRow}
             {/* One deal (Round 12, T3; Benney 2026-12-14: "not some artificial four stage plan"): the meetings run 1 to 12
                 in one timeline with a deal review after every third, never a pillar card, a role title or a step count.

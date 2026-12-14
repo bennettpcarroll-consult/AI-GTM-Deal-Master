@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { ALL_VERTICAL_IDS } from '../../src/lib/curriculum/schema';
-import { catalogueFor, moduleForMeeting } from '../../src/lib/modules';
+import { catalogueFor, moduleForMeeting, moduleOutcome } from '../../src/lib/modules';
 import { allPaths } from '../../src/lib/paths';
 import { loadRegion, rulesFor } from '../../src/lib/region';
 import type { Trajectory } from '../../src/lib/store';
@@ -78,5 +78,20 @@ describe('Round 13: Skills is the market', () => {
     }
     expect(skills).toContain('data-shelf');
     expect(existsSync('src/app/skills/module/page.tsx')).toBe(true);
+  });
+
+  it('wires the module both ways: the deal card and huddle name it, the debrief credits it or sends you back to it', () => {
+    const card = readFileSync('src/components/deal-card.tsx', 'utf8');
+    expect(card).toContain('moduleForMeeting(');
+    const room = readFileSync('src/components/room-session.tsx', 'utf8');
+    for (const mark of ['data-huddle-module', 'huddle_carry', 'data-module-paid', 'data-module-replay', 'moduleOutcome(']) expect(room, mark).toContain(mark);
+  });
+
+  it('pays a module only when it was played and its signal proven, and sends a missed one back', () => {
+    const [item] = catalogueFor(curriculum, trajectoryFor(allPaths(curriculum)[0]!)).market;
+    expect(moduleOutcome(item, [item!.signal], () => true, true)).toBe('paid');
+    expect(moduleOutcome(item, [item!.signal], () => true, false)).toBeNull();
+    expect(moduleOutcome(item, [item!.signal], () => false, true)).toBe('replay');
+    expect(moduleOutcome(item, [], () => false, true)).toBeNull();
   });
 });
