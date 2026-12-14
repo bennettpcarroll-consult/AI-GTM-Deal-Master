@@ -9,6 +9,8 @@
     "current_volume": "9 million agent API calls a month across 140 guest-facing APIs",
     "growth": "about 80 percent a year as each property adds agents",
     "seasonality": "calls double on holiday weekends and the week of a major event",
+    "year_one_share_pct": 50,
+    "growth_pct": 80,
     "reveals": {
       "forecast": {
         "speaker": "Director of Integration Architecture",

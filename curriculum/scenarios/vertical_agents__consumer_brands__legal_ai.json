@@ -9,6 +9,8 @@
     "current_volume": "45 lawyers and contract managers, 20 in a first group",
     "growth": "seats double once procurement and marketing lawyers join",
     "seasonality": "drafting peaks before the holiday season, when supplier and promotion agreements pile up",
+    "year_one_share_pct": 45,
+    "growth_pct": 50,
     "reveals": {
       "forecast": {
         "speaker": "Director of Commercial Contracts",

@@ -9,6 +9,8 @@
     "current_volume": "13 million active club members",
     "growth": "about 5 percent a year",
     "seasonality": "offer volume peaks around Black Friday and Boxing Day",
+    "year_one_share_pct": 40,
+    "growth_pct": 5,
     "reveals": {
       "forecast": {
         "speaker": "Finance Director, Customer",

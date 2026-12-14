@@ -9,6 +9,8 @@
     "current_volume": "400,000 claims documents a month",
     "growth": "about 10 percent a year",
     "seasonality": "volume doubles after a major storm",
+    "year_one_share_pct": 50,
+    "growth_pct": 10,
     "reveals": {
       "forecast": {
         "speaker": "Head of Claims",

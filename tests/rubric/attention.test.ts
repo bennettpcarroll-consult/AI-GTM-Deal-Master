@@ -191,7 +191,8 @@ describe('attention system', () => {
 
   it('R2 wave 4: the debrief leads with the deal, the call opens move by move, the follow-up quotes only the buyer', () => {
     const room = read('src/components/room-session.tsx');
-    expect(room).toContain('curriculum.room.debrief_headline.passed');
+    // Round 14, T3: the deal desk line replaced "Next meeting earned." and the percent on a meeting's debrief.
+    expect(room).toContain('curriculum.room.deal_desk');
     expect(room).toContain('data-move-pill');
     expect(room).toContain('<CallMoment');
     expect(room).toContain('<FollowUpCard');
@@ -483,8 +484,8 @@ describe('Round 8 wave 2: one huddle, one anchor', () => {
     expect(ribbon).toContain('aria-label={`${anchor} Signals verified');
     expect(ribbon).toContain('aria-keyshortcuts="L"');
     for (const gone of ['% floor', 'Deal ledger', 'openDebts', 'Hostile', 'dealValueLabel']) expect(ribbon).not.toContain(gone);
-    // The drawer still holds them, one tap away.
-    expect(read('src/components/reveal/deal-sheet.tsx')).toContain('% floor');
+    // The drawer holds the money, one tap away: the one Year 1 line, never a floor (Round 14, T2).
+    expect(read('src/components/reveal/deal-sheet.tsx')).toContain('data-money-line');
   });
 });
 

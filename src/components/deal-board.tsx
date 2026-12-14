@@ -35,7 +35,7 @@ export function DealBoard({
           >
             <span className="flex items-center gap-1.5 t-small font-medium text-ink">
               {row.state === 'proven' && <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={3} aria-hidden="true" />}
-              <span className="truncate">{row.label}</span>
+              <span className="min-w-0 break-words">{row.label}</span>
             </span>
             <span className="truncate t-small text-slate">
               {row.state === 'proven' && row.by ? nameFor(row.by) : row.state === 'heard' ? words.heard : words.open}

@@ -9,6 +9,8 @@
     "current_volume": "one use case in the bootcamp: mortgage application fraud, 2,400 alerts a month",
     "growth": "four more use cases planned in two years: appraisal fraud, servicing fraud, mule accounts and sanctions",
     "seasonality": "alerts rise in spring and summer with home buying",
+    "year_one_share_pct": 20,
+    "growth_pct": 50,
     "reveals": {
       "forecast": {
         "speaker": "Head of Financial Crime",

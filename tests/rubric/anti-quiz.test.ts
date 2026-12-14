@@ -4,8 +4,6 @@ import { describe, expect, it } from 'vitest';
 import {
   cutInForBeat,
   deriveBackchannelThread,
-  deriveDealValueLabel,
-  deriveLiveFloorPct,
   deriveSignalLedgerStatuses,
   proofChipsForBeat,
   pushbackForBeat
@@ -13,9 +11,7 @@ import {
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, type SignalId } from '@/lib/curriculum/schema';
 import type { Pick } from '@/lib/deal-room';
-import { allPaths } from '@/lib/paths';
 import type { Binding } from '@/lib/simulator';
-import { addOrActivateTrajectory, emptyAppState } from '@/lib/store';
 
 function emptyBindings(): Record<SignalId, Binding> {
   return Object.fromEntries(
@@ -40,24 +36,9 @@ function makePick(overrides: Partial<Pick>): Pick {
 describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
   const curriculum = loadCurriculum();
 
-  it('derives a disclosed or simulated ACV label across allPaths with zero uncited bare numbers', () => {
-    const paths = allPaths(curriculum);
-    for (const path of paths.slice(0, 15)) {
-      const state = addOrActivateTrajectory(
-        emptyAppState(),
-        path.clusterId,
-        path.verticalId,
-        [],
-        '2026-12-10T00:00:00.000Z',
-        path.seatId
-      );
-      const label = deriveDealValueLabel(curriculum, state.trajectories[0]!);
-      expect(label.length, path.where).toBeGreaterThan(3);
-      expect(label, path.where).toMatch(/ACV|year|\$/i);
-    }
-  });
-
-  it('drops ACV floor intra-session on weak/trap picks and flips verified signals to at_risk after a subsequent trap', () => {
+  // The ACV floor is retired (Round 14, T2, 3 of 3; Benney's deal-mechanics brief): the deal's money is one Year 1 line
+  // from tests/rubric/deal-economics.test.ts. The ledger still flips a verified signal at risk after a later trap.
+  it('flips verified signals to at_risk after a subsequent trap', () => {
     const bindings = emptyBindings();
     bindings.metrics = {
       signal: 'metrics',
@@ -69,10 +50,6 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
       makePick({ beatId: 'b1', signal: 'metrics', kind: 'elite' }),
       makePick({ beatId: 'b2', signal: 'competition', kind: 'trap' })
     ];
-
-    expect(deriveLiveFloorPct([], picks, 'standard')).toBe(90);
-    expect(deriveLiveFloorPct([], picks, 'hostile_board')).toBe(85);
-    expect(deriveLiveFloorPct([], picks, 'standard', 0.15)).toBe(75);
 
     const statuses = deriveSignalLedgerStatuses(['metrics', 'competition'], bindings, picks, []);
     expect(statuses.metrics).toBe('at_risk');
@@ -130,7 +107,7 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
     expect(pushback!.acvConcessionPct).toBe(0.15);
   });
 
-  it('wires BackchannelThread, live ACV floor, ProofChipBar, Cut-Ins, and HoldTheLineInline with zero countdown clock (G07)', () => {
+  it('wires BackchannelThread, the money line, ProofChipBar, Cut-Ins, and HoldTheLineInline with zero countdown clock (G07)', () => {
     const root = join(__dirname, '../..');
     const sheet = readFileSync(join(root, 'src/components/reveal/deal-sheet.tsx'), 'utf8');
     const thread = readFileSync(join(root, 'src/components/reveal/backchannel-thread.tsx'), 'utf8');
@@ -138,8 +115,8 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
     const chips = readFileSync(join(root, 'src/components/reveal/proof-chip-bar.tsx'), 'utf8');
     const hold = readFileSync(join(root, 'src/components/reveal/hold-the-line.tsx'), 'utf8');
 
-    expect(sheet).toContain('aria-label="ACV floor"');
-    expect(sheet).toContain('% floor');
+    expect(sheet).toContain('data-money-line');
+    expect(sheet).not.toContain('% floor');
     expect(sheet).toContain('At risk');
     expect(sheet).toContain('<BackchannelThread');
     expect(thread).toContain('#call-backchannel');

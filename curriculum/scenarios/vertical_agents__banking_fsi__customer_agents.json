@@ -9,6 +9,8 @@
     "current_volume": "1.4 million calls a month",
     "growth": "about 15 percent a year as branches close",
     "seasonality": "collections calls double every January after holiday spending",
+    "year_one_share_pct": 40,
+    "growth_pct": 15,
     "reveals": {
       "forecast": {
         "speaker": "Head of Contact Centre",

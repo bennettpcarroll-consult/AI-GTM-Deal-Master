@@ -9,6 +9,8 @@
     "current_volume": "90 million searches a month",
     "growth": "about 35 percent a year as the app adds categories",
     "seasonality": "searches triple in the weeks before Thanksgiving and Christmas",
+    "year_one_share_pct": 33,
+    "growth_pct": 35,
     "reveals": {
       "forecast": {
         "speaker": "Head of Search",

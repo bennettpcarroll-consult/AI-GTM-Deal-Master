@@ -546,14 +546,15 @@ const withinTwice = (moves: Move[]) => Math.max(...moves.map((move) => move.text
 
 /** Progress in beats: a rep is one beat, a signal or a consumption number is two (open, then pin). */
 export function roomProgress(rs: RoomState): { value: number; max: number } {
-  if (rs.arcLength !== undefined) return { value: rs.walkedOut ? rs.arcLength : Math.min(rs.cursor, rs.arcLength), max: rs.arcLength };
+  // A walk-out stops the bar where the meeting ended (Round 14, A-014): it never fills to look like a finished meeting.
+  if (rs.arcLength !== undefined) return { value: Math.min(rs.cursor, rs.arcLength), max: rs.arcLength };
   const units = (item: PlanItem) => (item.kind === 'rep' ? 1 : 2);
   const max = rs.plan.reduce((sum, item) => sum + units(item), 0);
   let value = rs.plan.slice(0, rs.cursor).reduce((sum, item) => sum + units(item), 0);
   const item = rs.plan[rs.cursor];
   if (item && item.kind === 'signal' && rs.sim.bindings[item.signal].bars === 3) value += 1;
   if (item && item.kind === 'evidence' && rs.sim.skillEvidence[item.skillId]) value += 1;
-  return { value: rs.walkedOut ? max : Math.min(value, max), max };
+  return { value: Math.min(value, max), max };
 }
 
 function lastBuyerLine(sim: SimState): string {

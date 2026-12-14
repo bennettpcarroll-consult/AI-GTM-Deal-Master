@@ -463,6 +463,10 @@ export const scenarioSchema = z.object({
     current_volume: nonEmpty,
     growth: nonEmpty,
     seasonality: nonEmpty,
+    /** The share of the forecast the buyer commits in year one, as their ramp line says it (Round 14, deal economics). */
+    year_one_share_pct: z.number().int().min(5).max(100),
+    /** Yearly growth the buyer states; the model caps it at 50 for the commit ramp. */
+    growth_pct: z.number().int().min(0).max(200),
     reveals: z.object({ forecast: revealLineSchema, ramp: revealLineSchema })
   }),
   fit: scenarioFitSchema,
@@ -598,7 +602,10 @@ export const roomSchema = z.object({
   share: z.object({ cta: nonEmpty, done: nonEmpty, title: nonEmpty }),
   follow_up: z.object({ open: nonEmpty, open_none: nonEmpty, none: nonEmpty, gaps: nonEmpty, next: nonEmpty, title: nonEmpty, copy: nonEmpty, copied: nonEmpty, book: nonEmpty }),
   /** The debrief leads with the deal (R2, C13 / AG-UX-23): did the meeting earn the next one. */
-  debrief_headline: z.object({ passed: nonEmpty, failed: nonEmpty }),
+  /** One deal desk line on the debrief (Round 14, T3): approved at the Year 1 figure, or why not. Replaces the score line. */
+  deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, unsized: nonEmpty, none: nonEmpty, walked: nonEmpty }),
+  /** The one money line (Round 14, T1): `{amount}` from src/lib/deal-economics.ts once the volume is proven, else `{holder}`. */
+  economics: z.object({ sized: nonEmpty, unsized: nonEmpty, simulated: nonEmpty }),
   /** How a meeting ends on screen (Round 7, T2): the top bar, the last beat and the plate of the seat that walked. */
   meeting_end: z.object({ closed: nonEmpty, walked_out: nonEmpty }),
   /** The deal remembers (Round 7, T1): what the last meeting left, on the title card, the cooled seat and the breakout. `{name}`, `{n}` are filled in. */

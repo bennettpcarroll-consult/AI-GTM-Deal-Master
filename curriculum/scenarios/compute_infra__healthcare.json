@@ -9,6 +9,8 @@
     "current_volume": "350,000 imaging studies a month",
     "growth": "about 12 percent a year",
     "seasonality": "it peaks in the fourth quarter as patients use up deductibles",
+    "year_one_share_pct": 55,
+    "growth_pct": 12,
     "reveals": {
       "forecast": {
         "speaker": "CIO",

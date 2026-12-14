@@ -9,6 +9,8 @@
     "current_volume": "9 million discovery documents a month",
     "growth": "about 25 percent a year",
     "seasonality": "it spikes when a large case reaches discovery",
+    "year_one_share_pct": 50,
+    "growth_pct": 25,
     "reveals": {
       "forecast": {
         "speaker": "Director of Litigation Support",

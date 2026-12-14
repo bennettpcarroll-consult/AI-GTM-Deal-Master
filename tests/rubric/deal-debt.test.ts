@@ -216,7 +216,8 @@ describe('deal debt, delayed detonation, pressure & forensics engine', () => {
     // Round 13 (T6): the rival battlecard and its Counter-FUD drill became competition modules on Skills.
     const modules = readFileSync(join(root, 'src/lib/modules.ts'), 'utf8');
 
-    expect(dealSheet).toContain('ACV protected');
+    // Round 14 (T1, T2): the drawer's money is the one Year 1 line; the ACV floor fallback is retired.
+    expect(dealSheet).toContain('data-money-line');
     expect(briefSheet).toContain('Comms (');
     expect(tactile).toContain('export function RedlineClauseBeat');
     expect(room).toContain('<RedlineClauseBeat');

@@ -48,7 +48,7 @@ This file is the single source of truth for every coding agent on this repo: Cla
 | `tests/rubric/account-pod.test.ts` | Account Pod (`SellerTeam`) system: collision-free canonical portraits on every path, the huddle (`Huddle`: opening play or SE asset, one pick), multi-person `#call-backchannel`, delegated proof chips |
 | `tests/rubric/acumen.test.ts` | Commercial acumen daily reps: 4 enterprise domains, 35-word cap, option-length parity, path-weighted shuffling |
 | `tests/rubric/agent-docs.test.ts` | Agent docs stay true: every path named in `AGENTS.md`, `HANDOFF.md`, `GEMINI.md` and the rules files exists; every gate and doc is indexed; pointers lead here |
-| `tests/rubric/anti-quiz.test.ts` | Anti-quiz deal room: live ACV floor strip, reversible signal ledger states, `#call-backchannel` multi-turn thread, proof chips, cut-ins, and Hold-the-Line pushbacks |
+| `tests/rubric/anti-quiz.test.ts` | Anti-quiz deal room: the drawer's money line, reversible signal ledger states, `#call-backchannel` multi-turn thread, proof chips, cut-ins, and Hold-the-Line pushbacks |
 | `tests/rubric/arc-quality.test.ts` | Authored arcs: no repeated line, option lengths within 2x, new speakers per pillar, elite path scores 100 |
 | `tests/rubric/attention.test.ts` | Attention system (UX teardown R1): `ATTENTION` / `BEAT_ATTENTION` budget (≤ 1 L3, ≤ 2 L2 per beat), levels built once from tokens, the room plays the reveal's beats, verified-only signal count, no stock coach or thought lines |
 | `tests/rubric/art-direction.test.ts` | Art direction "Ink and lamplight": one key light from `COLOR.lamp`, a static drawn backdrop and table with props, scene dims detail not the wood, faces first (xl speaker portrait, portraits on phone) |
@@ -65,6 +65,7 @@ This file is the single source of truth for every coding agent on this repo: Cla
 | `tests/rubric/competition.test.ts` | Competition registry: coverage, word caps, near-duplicates, citations, freshness |
 | `tests/rubric/curriculum.test.ts` | Curriculum packs: schema, six market industries, scenario per pair |
 | `tests/rubric/deal-debt.test.ts` | Cross-pillar Deal Debt, delayed detonation, Hostile Board pressure, post-deal forensics, 6-axis diagnostic, and JSON save portability |
+| `tests/rubric/deal-economics.test.ts` | One deal model (Round 14, W1): every scenario's Year 1 share and growth from its ramp line, every path sized in A$ (Year 1 commit, 3-year commit) by `src/lib/deal-economics.ts`, the money line says Simulated, one deal desk line on the debrief, no ACV floor, `Sim ·` or huddle percent, and a walk-out bar that stops where the meeting ended |
 | `tests/rubric/deal-room.test.ts` | Zero-typing room plays every path without loops; grader binding |
 | `tests/rubric/design-system.test.ts` | Tokens only: type ramp, spacing grid, radii, colours, no arbitrary values |
 | `tests/rubric/kit.test.ts` | One kit (Round 10): five type roles plus stat and stage, no retired role or uppercase kicker, the serif only for spoken words and the title card, self-hosted fonts with no dead faces, no dead components |

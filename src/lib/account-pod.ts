@@ -256,35 +256,39 @@ export function allocateAccountPod({
  */
 export function derivePreCallPlays({
   signals,
-  dealValueLabel,
+  yearOne,
   tier,
   seName,
   rvpName
 }: {
   signals: SignalId[];
-  dealValueLabel: string;
+  /** The Year 1 commit once the buyer has proven the volume ("A$336k"), else null (Round 14, T4): the plan names the gap. */
+  yearOne: string | null;
   tier: Tier;
   seName: string;
   rvpName: string;
 }): [PreCallPlay, PreCallPlay] {
-  const cleanValue = dealValueLabel.replace(/^Sim\s*·\s*/i, '');
   const hasEconomic = signals.includes('economic_buyer') || signals.includes('metrics');
   const hasPaperOrComp = signals.includes('paper_process') || signals.includes('competition');
 
   const commercialPlay: PreCallPlay = hasEconomic
     ? {
         id: `play-commercial-t${tier}`,
-        label: `Qualify signing cap & protect ${cleanValue}`,
+        label: yearOne ? `Who signs above ${yearOne} Year 1` : 'Find the volume and who signs',
         focusTag: 'economic_buyer',
-        openingBackchannelHint: `Opening play locked: push for the exact signing threshold and protect ${cleanValue} before offering pilot concessions.`,
-        preCallNote: `I've prepped the ROI & payback math. Push early on who signs above the cap. ${rvpName} is watching the floor with you.`,
+        openingBackchannelHint: yearOne
+          ? `Opening play locked: find the signing limit before ${yearOne} Year 1 goes to Finance, and hold price until then.`
+          : 'Opening play locked: pin the volume first, then who signs above the cap.',
+        preCallNote: `I've prepped the cost sheet. Push early on who signs above the cap. ${rvpName} is on the backchannel with you.`,
         chipKeywords: ['CFO', 'payback', 'cap', 'baseline', 'ACV', 'P&L', 'budget']
       }
     : {
         id: `play-consumption-t${tier}`,
-        label: `Anchor usage ramp & protect ${cleanValue}`,
+        label: yearOne ? `Anchor the ramp behind ${yearOne} Year 1` : 'Find the volume and the Year 1 share',
         focusTag: 'consumption',
-        openingBackchannelHint: `Opening play locked: tie production volume directly to measurable throughput so Finance approves the ${cleanValue} commitment.`,
+        openingBackchannelHint: yearOne
+          ? `Opening play locked: tie the ${yearOne} Year 1 commit to measured throughput so Finance approves it.`
+          : 'Opening play locked: get the volume and how much of it they commit in year one.',
         preCallNote: `Let's pin a hard workload baseline in the first two turns. Once they name the volume, ${rvpName} and I have the pricing frame ready.`,
         chipKeywords: ['baseline', 'volume', 'payback', 'throughput', 'cost', 'CFO', 'metric']
       };
@@ -317,16 +321,17 @@ export function derivePreCallPlays({
  */
 export function deriveDelegationOptions({
   nextSignals,
-  dealValueLabel,
+  yearOne,
   tier,
   nextDrillNumber
 }: {
   nextSignals: SignalId[];
-  dealValueLabel: string;
+  /** As in derivePreCallPlays: the proven Year 1 commit, or null while the volume is not sized. */
+  yearOne: string | null;
   tier: Tier;
   nextDrillNumber: number;
 }): [DelegationOption, DelegationOption] {
-  const cleanValue = dealValueLabel.replace(/^Sim\s*·\s*/i, '');
+  const sheet = yearOne ? `Cost sheet · ${yearOne} Year 1 · Simulated` : 'Cost sheet · volume and Year 1 share';
   const hasSecurity = nextSignals.includes('paper_process') || nextSignals.includes('decision_criteria');
 
   const first: DelegationOption = hasSecurity
@@ -355,12 +360,12 @@ export function deriveDelegationOptions({
 
   const second: DelegationOption = {
     id: `del-roi-t${tier}-d${nextDrillNumber}`,
-    title: `${cleanValue} payback and cap model`,
-    effectSummary: `Unlocks a “${cleanValue} CFO payback sheet” chip in Drill ${nextDrillNumber}.`,
+    title: sheet,
+    effectSummary: `Unlocks a “${sheet}” chip in Drill ${nextDrillNumber}.`,
     assignedTo: 'se',
     unlocksProofChip: {
       id: `delegated-roi-t${tier}-d${nextDrillNumber}`,
-      label: `${cleanValue} CFO payback sheet`,
+      label: sheet,
       isTargetProof: true
     }
   };

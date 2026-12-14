@@ -9,6 +9,8 @@
     "current_volume": "120,000 patient messages a month",
     "growth": "about 25 percent a year",
     "seasonality": "it surges in winter with respiratory season",
+    "year_one_share_pct": 40,
+    "growth_pct": 25,
     "reveals": {
       "forecast": {
         "speaker": "CMIO",

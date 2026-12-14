@@ -9,6 +9,8 @@
     "current_volume": "18 million agent API calls a month across 220 core APIs",
     "growth": "about 70 percent a year as each business line adds agents",
     "seasonality": "calls spike at month end when statements, payments and collections run together",
+    "year_one_share_pct": 50,
+    "growth_pct": 70,
     "reveals": {
       "forecast": {
         "speaker": "Head of Enterprise Architecture",

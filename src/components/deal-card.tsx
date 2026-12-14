@@ -8,6 +8,7 @@ import { anchorAnswer, anchorFor } from '@/lib/anchor';
 import { dealBrief } from '@/lib/brief';
 import { forecastFor, provenOutside } from '@/lib/forecast';
 import { dealBoard } from '@/lib/deal-board';
+import { dealEconomics, moneyLine } from '@/lib/deal-economics';
 import { DealBoard } from './deal-board';
 import type { Curriculum } from '@/lib/curriculum/load';
 import type { SignalId, Tier } from '@/lib/curriculum/schema';
@@ -128,6 +129,13 @@ export function DealCard({
     // Named from the next meeting's own table, as the debrief and the huddle name them.
     joiner?.joins ? fill(words.joins, { name: castLookup(joiner.seats, `${trajectory.clusterId}__${trajectory.verticalId}`)(joiner.role)?.firstName ?? nameFor(joiner.role) }) : null
   ].filter((part): part is string => Boolean(part));
+  const economics = dealEconomics(curriculum, trajectory);
+  const money = moneyLine(
+    economics,
+    dealBoard(curriculum, trajectory).some((row) => row.signal === 'metrics' && row.state === 'proven'),
+    curriculum.room.economics,
+    nameFor(economics.volumeHolder)
+  );
   const action = drill ? fill(retry ? words.retry : words.prep, { n: dealMeeting(tier, drillIndex) }) : node.title;
   // One board (Round 12, T1): the eight signals replace the Signals count; the stage names what it needs next (T2).
   const boardWords = curriculum.room.board;
@@ -153,7 +161,8 @@ export function DealCard({
         <div className="flex flex-col gap-2">
           <p className="t-small font-medium text-slate">
             {brief.account.name}
-            {brief.account.value && <span className="tabular-nums"> · {brief.account.value.amount}</span>}
+            {/* One money line (Round 14, T1): the Year 1 commit once the buyer has proven the volume, else who holds it. */}
+            <span data-deal-money="" className="tabular-nums"> · {money}</span>
             {meta.map((part) => (
               <span key={part}> · {part}</span>
             ))}

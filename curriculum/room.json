@@ -123,9 +123,17 @@
     "closed": "Meeting closed",
     "walked_out": "Walked out"
   },
-  "debrief_headline": {
-    "passed": "Next meeting earned.",
-    "failed": "No next step yet."
+  "deal_desk": {
+    "label": "Deal desk",
+    "approved": "Approved at {amount} Year 1",
+    "unsized": "Next meeting set · Year 1 not sized",
+    "none": "No next step",
+    "walked": "On hold · {name} walked out"
+  },
+  "economics": {
+    "sized": "{amount} Year 1 · Simulated",
+    "unsized": "Year 1 not sized · {holder} holds the volume",
+    "simulated": "Simulated"
   },
   "board": {
     "label": "Deal board",

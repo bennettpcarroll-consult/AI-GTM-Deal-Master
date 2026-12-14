@@ -9,6 +9,8 @@
     "current_volume": "12 million agent runs a month",
     "growth": "about 80 percent a year",
     "seasonality": "it spikes whenever we test a new model release",
+    "year_one_share_pct": 45,
+    "growth_pct": 80,
     "reveals": {
       "forecast": {
         "speaker": "VP Platform Engineering",

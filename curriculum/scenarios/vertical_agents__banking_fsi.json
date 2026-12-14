@@ -9,6 +9,8 @@
     "current_volume": "1.2 million alerts a month",
     "growth": "about 15 percent a year",
     "seasonality": "volume spikes in November and December",
+    "year_one_share_pct": 60,
+    "growth_pct": 15,
     "reveals": {
       "forecast": {
         "speaker": "Head of Fraud Operations",

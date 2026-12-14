@@ -9,6 +9,8 @@
     "current_volume": "300 lawyers, 60 of them on ICT contracts",
     "growth": "about 30 percent more seats a year as other regulations move onto it",
     "seasonality": "use spikes before each supervisory deadline and at contract renewal season",
+    "year_one_share_pct": 20,
+    "growth_pct": 30,
     "reveals": {
       "forecast": {
         "speaker": "Head of Legal Transformation",

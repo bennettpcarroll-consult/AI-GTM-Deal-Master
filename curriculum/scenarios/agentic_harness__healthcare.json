@@ -9,6 +9,8 @@
     "current_volume": "45,000 prior authorization requests a month",
     "growth": "about 18 percent a year",
     "seasonality": "it spikes in January when payer rules reset",
+    "year_one_share_pct": 50,
+    "growth_pct": 18,
     "reveals": {
       "forecast": {
         "speaker": "CFO",

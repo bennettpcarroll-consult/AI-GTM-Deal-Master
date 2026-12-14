@@ -9,6 +9,8 @@
     "current_volume": "4,200 change requests a year across 40 validated trial systems",
     "growth": "about 35 percent a year as new studies launch on the platform",
     "seasonality": "releases pause for two weeks around each quarterly validation audit",
+    "year_one_share_pct": 20,
+    "growth_pct": 35,
     "reveals": {
       "forecast": {
         "speaker": "Chief Technology Officer",
