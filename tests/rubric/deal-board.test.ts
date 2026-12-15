@@ -252,4 +252,18 @@ describe('the debrief says each thing once', () => {
       expect(line.match(/won/g)?.length, path.where).toBe(1);
     }
   });
+
+  it('the ticket opens the ledger, and the forward arrow stays on the one action', () => {
+    const card = read('src/components/deal-card.tsx');
+    expect(card).toContain('onLedger');
+    expect(card).toContain('whitespace-nowrap');
+    expect(card).toContain("economic_buyer: 'Buyer'");
+    expect(card).toContain("decision_criteria: 'Criteria'");
+    const actionAt = card.indexOf('data-deal-action');
+    expect(card.slice(actionAt, actionAt + 500)).toContain('ArrowRight');
+    expect(card).toContain('ChevronRight');
+    const debrief = read('src/components/room-session.tsx');
+    const body = debrief.slice(debrief.indexOf('function Debrief'), debrief.indexOf('function sessionMisses'));
+    expect(body.match(/<DealBoard/g)?.length).toBe(1);
+  });
 });

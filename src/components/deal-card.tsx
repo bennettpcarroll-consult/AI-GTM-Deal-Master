@@ -263,7 +263,7 @@ export function DealCard({
 
       </div>
 
-      <Link href={node.href} data-deal-action="" className="btn-primary order-6 w-full lg:col-span-4 lg:w-auto lg:justify-self-end lg:self-end lg:px-8">
+      <Link href={node.href} data-deal-action="" className="btn-primary order-6 w-full lg:col-span-12 lg:w-auto lg:justify-self-end lg:px-8">
         <span>{action}</span>
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
         <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper lg:inline">Enter</span>
@@ -332,7 +332,7 @@ export function DealCard({
         </div>
       </div>
 
-      <details open={ledger} data-board-strip="" className={ledger ? 'order-5 border-t border-hairline pt-4 lg:col-span-12' : 'order-5'}>
+      <details open={ledger} data-board-strip="" className={ledger ? 'order-5 border-t border-hairline pt-4 lg:col-span-12' : 'order-5 hidden'}>
         <summary
           data-deal-pulse=""
           onClick={(event) => {
