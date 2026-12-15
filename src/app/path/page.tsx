@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, ChevronRight, Repeat } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { DealCard } from '@/components/deal-card';
 import { Glyph } from '@/components/glyph';
@@ -13,6 +13,7 @@ import { Eyebrow, Loading, ProgressionRow, SurfaceCard } from '@/components/ui';
 import { loadCompetition, seatsFor, seatVerticals } from '@/lib/competition';
 import { arcFor, dealAccount, loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type MarketVerticalId, type Tier } from '@/lib/curriculum/schema';
+import { drillIdOf, meetingState, meetingStateWord } from '@/lib/meeting-state';
 import { dealMeeting, pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
 import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
 import { addOrActivateTrajectory, setReviewer } from '@/lib/store';
@@ -98,21 +99,9 @@ export default function PathPage() {
   const fresh = !allNodes.some(({ nodes }) => nodes.some((node) => node.state === 'done'));
 
   // Today's pull: the moves you missed come back here when they are due, so the path is the one place to start a day (Round 7, T5).
-  // Maintenance, not the mission (Benney, 2026-12-14): a quiet link under the deal card, so the card has one action.
+  // Maintenance, not the mission (Benney, 2026-12-14): one quiet row inside the deal card, above its one action (2026-12-15).
   const due = dueSharpen(state, trajectory.id, dayKey()).length;
-  const dueRow = due > 0 && (
-    <Link
-      href="/reps"
-      data-path-due
-      className="inline-flex min-h-tap items-center gap-2 self-start px-1 t-small font-medium text-charcoal transition duration-quick ease-settle hover:text-ink"
-    >
-      <Repeat className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-      <span>
-        Today&apos;s reps · <span className="tabular-nums">{due}</span> missed {due === 1 ? 'move' : 'moves'} due
-      </span>
-      <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
-    </Link>
-  );
+  const dealWords = curriculum.room.deal_card;
 
   return (
     <AppShell state={state} trajectory={trajectory}>
@@ -132,9 +121,8 @@ export default function PathPage() {
           <div className="flex min-w-0 flex-col gap-4">
             <SeatStrip trajectory={trajectory} update={update} />
             {/* One thread (Round 9, T1): the deal card is read first on every width, then the pillars below it. */}
-            {upNext && <DealCard curriculum={curriculum} trajectory={trajectory} tier={upNext.tier} node={upNext.node} played={state.modules} />}
+            {upNext && <DealCard curriculum={curriculum} trajectory={trajectory} tier={upNext.tier} node={upNext.node} played={state.modules} due={due} />}
             {/* Deal is the deal only (Round 13, T5). The account brief is a drawer on the card's spine (Deal Pulse, 2026-12-15). */}
-            {dueRow}
             {/* One deal (Round 12, T3; Benney 2026-12-14: "not some artificial four stage plan"): the meetings run 1 to 12
                 in one timeline with a deal review after every third, never a pillar card, a role title or a step count.
                 What is done folds above, what is ahead folds below, so the stretch you are in is the only open list. */}
@@ -170,7 +158,7 @@ export default function PathPage() {
                         <div className="flex min-w-0 flex-1 flex-col">
                           {(isCurrent || label) && (
                             <span className={`t-meta font-medium tabular-nums ${isCurrent ? 'text-ink' : 'text-slate'}`}>
-                              {[isCurrent ? (fresh ? 'Start' : 'Up next') : null, label].filter(Boolean).join(' · ')}
+                              {[isCurrent ? meetingStateWord(dealWords, meetingState(trajectory, tier, drillIdOf(curriculum, tier, node), fresh)) : null, label].filter(Boolean).join(' · ')}
                             </span>
                           )}
                           {sNode.state === 'locked' ? (

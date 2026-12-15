@@ -374,7 +374,9 @@ describe('Round 7 wave 3: pull and share', () => {
 
   it('due misses pull from the path, and skills shows nothing that has no value yet', () => {
     expect(path).toContain('dueSharpen(state, trajectory.id, dayKey())');
-    expect(path).toContain('data-path-due');
+    // 2026-12-15: the due row lives inside the Deal card, fed by the path.
+    expect(path).toContain('due={due}');
+    expect(read('src/components/deal-card.tsx')).toContain('data-path-due');
     // Round 13 (T1, T8): Skills is the market; reps show only when something is due, and the six axes are gone.
     expect(skills).toContain('{repsOpen && due > 0 &&');
     expect(skills).not.toContain('SixAxisDiagnostic');
@@ -533,7 +535,8 @@ describe('Round 9 wave 1: subtract the hub duplicates, tell the truth in the hud
   it('T2: the path drops Add an industry, Deal canvas, the trophy plaque and the Deal arc list', () => {
     const path = read('src/app/path/page.tsx');
     for (const gone of ['<AddIndustry', '<DealCanvas', '<DealTrophyPlaque', 'Deal arc']) expect(path, gone).not.toContain(gone);
-    expect(path).toContain('{dueRow}');
+    // 2026-12-15: Today's reps is a row inside the Deal card, not a strip on the path.
+    expect(path).toContain('due={due}');
   });
 
   it('T6: the huddle pick arrives empty, Walk in waits for it, and only Walk in pins on a phone', () => {

@@ -151,7 +151,9 @@ describe('Deal Pulse rule 5: the footer', () => {
   });
 
   it('says Retry only after this meeting was played and lost', () => {
-    expect(body).toMatch(/const retry = tried\.length > 0 && !\(drillId && trajectory\.drills\[drillKey\(tier, drillId\)\]\?\.passed\)/);
+    // One meeting state (2026-12-15): the card reads meetingState, which says retry only after a lost meeting.
+    expect(body).toContain('meetingState(trajectory, tier, drillId)');
+    expect(body).toContain("const retry = state === 'retry'");
     expect(body).toContain('retry ? words.retry : words.prep');
   });
 });

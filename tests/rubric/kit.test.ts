@@ -149,11 +149,14 @@ describe('Round 10 wave 3: the huddle on the grid', () => {
 describe('Deal page, one action and one type system (Benney, 2026-12-14)', () => {
   const card = read('src/components/deal-card.tsx');
   const path = read('src/app/path/page.tsx');
-  it('gives the deal card one action: Today\'s reps waits outside it', () => {
+  // Deal card cleanup (Benney, 2026-12-15): Today's reps moved inside the card as one quiet row above the button,
+  // never a second action. The floating strip between two cards is gone.
+  it('gives the deal card one action: Today\'s reps is a quiet row above it, not a second button', () => {
     expect(card.match(/className="btn-primary/g)?.length).toBe(1);
     expect(card).not.toContain('extra');
     expect(path).not.toMatch(/<DealCard[^>]*extra=/);
-    expect(path.indexOf('data-brief-link')).toBeLessThan(path.indexOf('{dueRow}'));
+    expect(path).not.toContain('{dueRow}');
+    expect(card.indexOf('data-path-due')).toBeLessThan(card.indexOf('data-deal-action'));
   });
   it('keeps the latest buyer signal in the spoken serif, and the rail to one risk', () => {
     expect(card).toMatch(/data-deal-signal[\s\S]{0,200}t-stage/);
