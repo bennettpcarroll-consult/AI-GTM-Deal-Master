@@ -290,7 +290,7 @@ export function DealCard({
         </div>
       )}
 
-      <div data-deal-stakes="" className="order-4 flex min-w-0 flex-col gap-3 border-t border-tableHairline pt-5 lg:col-span-4 lg:self-start lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+      <div data-deal-stakes="" className={`order-4 min-w-0 flex-col gap-3 border-t border-tableHairline pt-5 lg:col-span-4 lg:self-start lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 ${header.risk === 'clear' && !veto && !rival ? 'hidden' : 'flex'}`}>
         {header.risk === 'slipped' && header.riskSignal && (
           <p data-deal-risk="slipped" className="t-body font-medium text-leak-ink">
             {fill(words.slipped_signal, { signal: labels[header.riskSignal] ?? header.riskSignal })}

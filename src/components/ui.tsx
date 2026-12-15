@@ -491,7 +491,7 @@ export function DebriefHeader({ status, title, tone = 'ink' }: { status: string;
   return (
     <div data-debrief-header="" className="flex flex-col gap-2">
       <Eyebrow className={color}>{status}</Eyebrow>
-      <PageTitle>{title}</PageTitle>
+      <p className="t-body text-ink">{title}</p>
     </div>
   );
 }
