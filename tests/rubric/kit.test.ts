@@ -35,15 +35,14 @@ describe('one kit: type', () => {
     expect(bad).toEqual([]);
   });
 
-  it('keeps the serif for words a person says and the meeting title card', () => {
+  it('keeps the serif for words a buyer says, in roman, on the Deal card and the table', () => {
     const serif = /font-serif|t-stage/;
     const users = sources.filter(({ path, text }) => path.endsWith('.tsx') && serif.test(text.replace(/\/\*[\s\S]*?\*\//g, ''))).map(({ path }) => path).sort();
-    expect(users).toEqual(['src/components/deal-card.tsx', 'src/components/reveal/thinking-bubble.tsx', 'src/components/room-session.tsx']);
-    const room = read('src/components/room-session.tsx');
-    const card = room.slice(room.indexOf('function MeetingTitleCard'));
-    const cardEnd = card.indexOf('\n}\n');
-    const outside = room.replace(card.slice(0, cardEnd), '');
-    expect(outside).not.toMatch(/font-serif|t-stage/);
+    // The meeting title card is retired (2026-12-15), so the room session sets no serif of its own.
+    expect(users).toEqual(['src/components/deal-card.tsx', 'src/components/reveal/thinking-bubble.tsx']);
+    // One dialogue face (2026-12-15, Benney): the line on the table is roman, like the champion's note.
+    expect(read('src/components/reveal/thinking-bubble.tsx')).toContain('<blockquote className="t-stage max-w-stage font-serif font-normal text-ink">');
+    expect(read('src/components/room-session.tsx')).not.toContain('[&_blockquote]:italic');
   });
 
   it('loads one self-hosted sans and one self-hosted serif, nothing dead and nothing remote', () => {

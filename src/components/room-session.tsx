@@ -20,12 +20,14 @@ import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RedlineClauseBeat } from './reveal/tactile-beats';
 import { HoldTheLineInline } from './reveal/hold-the-line';
 import { ProofChipBar } from './reveal/proof-chip-bar';
-import { DealTelemetryRibbon } from './reveal/deal-telemetry-ribbon';
+import { DealTelemetryRibbon, type CarriedPick } from './reveal/deal-telemetry-ribbon';
+import type { SeatTagInfo } from './reveal/seat-tag';
 import { Huddle } from './reveal/huddle';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
 import { WideTableStage, shortRole } from './reveal/wide-table-stage';
 import { AudioDirector, CLIP_PATHS, VOICE_ON } from '@/lib/audio-director';
 import { anchorFor } from '@/lib/anchor';
+import { meetingMission } from '@/lib/deal-mission';
 import {
   allocateAccountPod,
   deriveDelegationOptions,
@@ -313,26 +315,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const finger = useRef<DOMRect | null>(null);
   const movesRef = useRef<HTMLDivElement>(null);
 
-  // The meeting opens on a title card (art direction wave B): the account and the faces in the room, then the table.
-  // Three phases so the card never double-exposes the room (Round 11, A-012): its words leave first on an opaque card,
-  // then the empty card lifts off the table.
-  const [titleCard, setTitleCard] = useState<'in' | 'quiet' | 'out' | null>(null);
-  const titleShown = useRef(false);
-  useEffect(() => {
-    if (phase !== 'room' || titleShown.current || reduced) return;
-    titleShown.current = true;
-    setTitleCard('in');
-    const quiet = window.setTimeout(() => setTitleCard('quiet'), MOTION.beat.titleCard - MOTION.dur.scene - MOTION.dur.morph);
-    const out = window.setTimeout(() => setTitleCard('out'), MOTION.beat.titleCard - MOTION.dur.scene);
-    const done = window.setTimeout(() => setTitleCard(null), MOTION.beat.titleCard);
-    return () => {
-      window.clearTimeout(quiet);
-      window.clearTimeout(out);
-      window.clearTimeout(done);
-      setTitleCard(null);
-    };
-  }, [phase, reduced]);
-
+  // No timed title card (2026-12-15, Benney): a screen that leaves on a clock broke reading control and was the
+  // product's one timer. The room opens on the table; what the title card said (who joins, what you carried in) is one
+  // line above the first buyer line, there until your first move.
   const [director] = useState<AudioDirector | null>(() => (typeof window === 'undefined' ? null : new AudioDirector()));
   useEffect(() => () => director?.stop(), [director]);
 
@@ -351,15 +336,34 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   };
   const fill = (template: string, values: Record<string, string | number>) => template.replace(/\{(\w+)\}/g, (_all, key: string) => String(values[key] ?? ''));
   const coldName = carry?.cold?.[0] ? memoryName(carry.cold[0]) : null;
-  const memoryLines = [
-    coldName ? fill(curriculum.room.memory.cold, { name: coldName }) : null,
-    carry?.quote ? `${fill(curriculum.room.memory.won, { name: memoryName(carry.quote.speakerRole) })} “${carry.quote.content}”` : null
-  ].filter((line): line is string => Boolean(line));
   const bossLabel = scene ? (scene.variant === 'retry' ? 'Capstone retry' : scene.variant === 'fast' ? 'Capstone fast track' : 'Capstone') : 'Boss fight';
   // One deal (Round 12, T3): meetings count 1 to 12 across the deal, never restarting at a pillar.
   const kicker = isBoss ? bossLabel : `Meeting ${dealMeeting(tier, drillIndex)} of ${DEAL_MEETINGS}`;
+  const meetingLabel = isBoss ? bossLabel : `Meeting ${dealMeeting(tier, drillIndex)}`;
   // The one sentence carried from the huddle to the title card, the room's top line and the debrief (Round 8, T3).
   const anchor = anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss, provenElsewhere);
+  // One mission, Deal card to huddle to room (2026-12-15, Benney): the huddle's headline is the Deal card's goal, word for
+  // word, and the room carries its targets as win conditions. A capstone keeps its own rule.
+  const mission = useMemo(
+    () => (isBoss ? null : meetingMission(curriculum, trajectory, tier, drillIndex, memoryName)),
+    // memoryName reads the same seats every render; the deal and the meeting are the inputs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [isBoss, curriculum, trajectory, tier, drillIndex]
+  );
+  const headline = mission?.headline ?? anchor;
+  // Seat tags carried from the Deal page into the huddle and the room (2026-12-15): the veto holder wears Veto at every
+  // table, and the person who joins today wears New.
+  const vetoHolder = useMemo(() => dealBrief(curriculum, trajectory).veto, [curriculum, trajectory]);
+  const tagsFor = (list: { key: string; name: string; role: string }[]): Record<string, SeatTagInfo> =>
+    Object.fromEntries(
+      list.map((seat) => [
+        seat.key,
+        {
+          veto: Boolean(vetoHolder.name ? seatMatchesSpeaker(seat, `${vetoHolder.name}, ${vetoHolder.role}`) || seat.name === vetoHolder.name : seatMatchesSpeaker(seat, vetoHolder.role) || seat.role === vetoHolder.role || seat.key === vetoHolder.role),
+          fresh: Boolean(lastMeeting?.next?.joins && seatMatchesSpeaker(seat, lastMeeting.next.role))
+        }
+      ])
+    );
 
   // The ledger behind the mobile signals pill: everyone met so far, each with their posture, and where the deal stands.
   const seats = [...new Set(view.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))].map((role) => ({ role, posture: postureFor(view, role) }));
@@ -544,7 +548,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     const timer = window.setTimeout(() => {
       const active = document.activeElement;
       if (active && active !== document.body && active.closest('[role="dialog"], input, textarea')) return;
-      document.querySelector<HTMLButtonElement>('[data-dock] button.choice')?.focus({ preventScroll: true });
+      // The moves group takes focus, never a move (2026-12-15): Enter carried over from Walk in fired move 1 unread.
+      // Tab steps into the moves; 1, 2, 3 or a click plays one; Enter does nothing until a move is focused by you.
+      document.querySelector<HTMLElement>('[data-dock] [data-moves]')?.focus({ preventScroll: true });
     }, MOTION.dur.scene);
     return () => window.clearTimeout(timer);
   }, [waitingBeatId]);
@@ -604,6 +610,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       if (document.querySelector('[role="dialog"]')) return;
 
       const isAdvanceKey = event.key === 'Enter' || event.key === ' ';
+      // A held Enter never walks through the room: auto-repeat advances nothing (2026-12-15).
+      if (isAdvanceKey && event.repeat) return;
       if (phase === 'huddle') {
         if (isAdvanceKey && !(target instanceof HTMLButtonElement)) {
           event.preventDefault();
@@ -789,8 +797,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           )}
           <Huddle
             label={fill(huddleCopy.label, { n: dealMeeting(tier, drillIndex) })}
-            anchor={anchor}
-            faces={<TableStrip seats={briefSeats} state={setup.state} spoken={[]} preview accountSeed={accountSeed} />}
+            anchor={headline}
+            faces={<TableStrip seats={briefSeats} state={setup.state} spoken={[]} preview accountSeed={accountSeed} tags={tagsFor(briefSeats)} />}
             rvp={pod.members.rvp}
             rvpLines={rvpLines}
             se={pod.members.se}
@@ -821,6 +829,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             }
             walkIn={huddleCopy.walk_in}
             onWalkIn={walkIn}
+            conditions={(mission?.targets ?? []).map((signal) => ({ signal, label: signalLabel(signal), retest: Boolean(mission?.retest.includes(signal)) }))}
+            retestLabel={curriculum.room.deal_card.retest}
           />
         </div>
       </FocusScreen>
@@ -891,6 +901,30 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       )(activeCutIn.role)
     : undefined;
   const signalShort = (signal: SignalId) => signals.find((definition) => definition.id === signal)?.short ?? signalLabel(signal);
+  // The huddle pick follows you in (2026-12-15): docked beside the win conditions, its contents one tap away. The cost
+  // sheet comes in corrected, the way Meera would bring it once Finance's row was caught.
+  const roomEb = dealBoard(curriculum, trajectory).find((row) => row.signal === 'economic_buyer' && row.state === 'proven')?.by;
+  const roomSheet = activeDelegatedOption?.id.startsWith('del-roi') && yearOne && roomEb ? costSheet(economics, memoryName(roomEb), curriculum.room.cost_sheet) : null;
+  const carried: CarriedPick | null = isBoss
+    ? null
+    : activeDelegatedOption
+      ? {
+          label: activeDelegatedOption.title,
+          title: `${pod.members.se.shortName} · ${pod.members.se.roleTag}`,
+          ...(roomSheet ? { rows: roomSheet.fixed } : { line: activeDelegatedOption.unlocksProofChip?.label ?? activeDelegatedOption.title })
+        }
+      : drillIndex === 0 && huddlePicked
+        ? { label: selectedPlay.label, title: `${pod.members.se.shortName} · ${pod.members.se.roleTag}`, line: selectedPlay.preCallNote }
+        : null;
+  // The opening line (2026-12-15): what the title card used to flash, said once above the first buyer line, at your pace.
+  const joiner = lastMeeting?.next?.joins ? fill(curriculum.room.deal_card.joins, { name: memoryName(lastMeeting.next.role) }) : null;
+  const openingLine = !isBoss && room.picks.length === 0 && !reaction
+    ? [
+        curriculum.room.huddle.opening,
+        joiner,
+        carried ? fill(curriculum.room.huddle.on_table, { asset: carried.label }) : null
+      ].filter((part): part is string => Boolean(part)).join(' · ')
+    : null;
   const roomCast = castLookup(table, accountSeed);
   const voiceGender = (speakerRole: string) => {
     const index = roomCast(speakerRole)?.avatarIndex;
@@ -1036,18 +1070,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   return (
     <div data-reveal={revealState} data-input={reaction ? 'locked' : 'live'} data-beat={attnBeat}>
       <RevealAnnouncer text={reveal.announcement} />
-      {titleCard && (
-        <MeetingTitleCard
-          leaving={titleCard === 'out'}
-          quiet={titleCard !== 'in'}
-          kicker={kicker}
-          title={title || null}
-          account={scene?.arc.account.name ?? null}
-          anchor={anchor}
-          memory={memoryLines}
-          faces={table.map((seat) => castLookup(table, accountSeed)(seat.key)).filter((face): face is NonNullable<typeof face> => Boolean(face))}
-        />
-      )}
       <FocusScreen
         layout="stage"
         drillShell
@@ -1065,7 +1087,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     <X className="h-5 w-5" aria-hidden="true" />
                   </button>
                 )}
-                <p className="t-small font-medium hidden shrink-0 sm:block">{kicker}</p>
                 <BriefSheet trajectory={trajectory} />
               </div>
               <div className="flow-bar-center">
@@ -1076,7 +1097,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   // The phase alone on a phone, so the signals pill never clips it (Round 7, A-015, B-011); the count joins from lg.
                   // A walk-out counts moves, as the debrief does ("Walked out at move 3"), never bar units, and its bar is red
                   // where it stopped (Round 14, A-014).
-                  caption={done && (!reaction || reactionSettled) ? (view.walkedOut ? `${curriculum.room.meeting_end.walked_out} at move ${view.picks.length}` : curriculum.room.meeting_end.closed) : curriculum.room.agenda[agendaPhase(progress.value, progress.max)]}
+                  // One counter in the room (2026-12-15): the meeting and its phase here; the deal's 12 meetings live on the Deal page.
+                  caption={`${meetingLabel} · ${done && (!reaction || reactionSettled) ? (view.walkedOut ? `${curriculum.room.meeting_end.walked_out} at move ${view.picks.length}` : curriculum.room.meeting_end.closed) : curriculum.room.agenda[agendaPhase(progress.value, progress.max)]}`}
                   detail={`${progress.value} of ${progress.max}`}
                   tone={view.walkedOut && done && (!reaction || reactionSettled) ? 'leak' : 'profit'}
                 />
@@ -1109,27 +1131,22 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           </div>
         }
       >
-        {/* Row 2: one line, the anchor and its signals (L opens the Deal drawer), then #call-backchannel (C) (Round 8, T5) */}
-        <DealHairline
-          account={dealBrief(curriculum, trajectory).account.name}
-          figure={sizedBefore ? fillBoard(curriculum.room.deal_card.y1, { amount: formatMoneyK(economics.yearOneK) }) : curriculum.room.deal_card.year_open}
-          stage={forecastFor(curriculum, trajectory).label}
-          proven={dealBoard(curriculum, trajectory).filter((row) => row.state === 'proven').length}
-          total={SIGNAL_IDS.length}
-          slipped={Boolean(forecastFor(curriculum, trajectory).slipped)}
-          closedWon={forecastFor(curriculum, trajectory).label === 'Closed won'}
-          onLedger={() => handleAsideModeChange('drawer')}
-        />
+        {/* Row 2: the win conditions (L opens the Deal drawer), what you carried in, and your team (C) (2026-12-15). The
+            deal line and its n of 8 stay on the Deal page and the huddle; in the room they sit behind L. */}
         <DealTelemetryRibbon
-          anchor={anchor}
+          anchor={headline}
+          label={curriculum.room.huddle.win}
           signals={roomSignals}
           signalStatuses={signalStatuses}
-          signalShort={signalShort}
+          signalLabel={signalLabel}
           unreadCount={unreadCount}
           attn={attn.hud}
           badgePulseKey={badgePulseKey}
           onOpenLedger={() => handleAsideModeChange('drawer')}
           onOpenBackchannel={() => handleAsideModeChange('drawer')}
+          team={[pod.members.rvp, pod.members.se]}
+          teamLabel={curriculum.room.huddle.team}
+          carried={carried}
         />
 
         {!isBoss && <QuoteDock turns={shownRoom.sim.turns} />}
@@ -1156,6 +1173,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           carriedCold={carry?.cold ?? []}
           ended={done && (!reaction || reactionSettled)}
           youLit={youLit}
+          tags={tagsFor(table)}
           sceneAttn={attn.scene}
           speakerAttn={attn.speaker}
           asideOverlay={
@@ -1181,12 +1199,18 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           />
           {tableTurn && (
             <section aria-label="Active statement" className="mx-auto max-w-stage">
+              {openingLine && (
+                <p data-opening-line="" className="mb-3 text-center t-small font-medium text-slate">
+                  {openingLine}
+                </p>
+              )}
               {heldLine && (
                 <p data-your-line="held" className="mb-3 line-clamp-1 border-l-2 border-tableHairline pl-4 t-small text-slate lg:line-clamp-2">
                   <span className="font-medium">You:</span> {heldLine.content}
                 </p>
               )}
-              <div className="[&_blockquote]:italic [&_figcaption]:text-center">
+              {/* One dialogue face (2026-12-15): the buyer's words are the serif in roman, as on the Deal card's note. */}
+              <div className="[&_figcaption]:text-center">
                 <StageLine
                   turn={tableTurn}
                   reduced={reduced}
@@ -1238,7 +1262,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               {reveal.showOptions && beat?.catchLine && catching && (
                 <div
                   key={`catch-${beat.id}`}
-                  className={`flex flex-col gap-2 ${reduced ? '' : 'animate-rise'}`}
+                  data-moves=""
+                  tabIndex={-1}
+                  className={`flex flex-col gap-2 outline-none ${reduced ? '' : 'animate-rise'}`}
                   role="group"
                   aria-label="Catch the line"
                 >
@@ -1255,7 +1281,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                         <span className="keycap" aria-hidden="true">
                           {index + 1}
                         </span>
-                        <span className="t-small italic leading-snug text-ink">“{sentence}”</span>
+                        <span className="pt-1 t-small italic leading-snug text-ink">“{sentence}”</span>
                       </button>
                     ))}
                   </div>
@@ -1277,7 +1303,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   ref={movesRef}
                   key={`${beat.id}-${room.attempts}`}
                   data-anchor="options"
-                  className={`flex w-full flex-col gap-2 ${reduced ? '' : 'animate-rise'}`}
+                  data-moves=""
+                  tabIndex={-1}
+                  className={`flex w-full flex-col gap-2 outline-none ${reduced ? '' : 'animate-rise'}`}
                   role="group"
                   aria-label="Your move"
                 >
@@ -1302,7 +1330,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                         <span className="keycap" aria-hidden="true">
                           {index + 1}
                         </span>
-                        <span className="t-small leading-snug text-ink">{move.text}</span>
+                        <span className="pt-1 t-small leading-snug text-ink">{move.text}</span>
                       </button>
                     ))}
                   </div>
@@ -2173,43 +2201,6 @@ function sessionMisses(picks: Pick[], scope: string | null): SessionMiss[] {
     misses.set(beatId, { beatId, skillId: pick.skillId, ...(pick.failure ? { failure: pick.failure } : {}), ...(replay ? { replay } : {}) });
   }
   return [...misses.values()];
-}
-
-/** The meeting's title card (art direction wave B): who you are meeting, in the lamp, before the table. Never blocks a tap. */
-function MeetingTitleCard({ leaving, quiet, kicker, title, account, anchor, faces, memory }: { leaving: boolean; quiet: boolean; kicker: string; title: string | null; account: string | null; anchor: string; faces: ArchetypeAssignment[]; memory: string[] }) {
-  return (
-    <div
-      data-title-card=""
-      aria-hidden="true"
-      className={`meeting-title-card pointer-events-none fixed inset-0 z-40 grid place-items-center px-6 transition-opacity duration-scene ease-settle ${leaving ? 'opacity-0' : 'opacity-100'}`}
-    >
-      {/* The card is opaque from the first frame; only its words rise in, and they leave before the card does. */}
-      <div className={`flex flex-col items-center gap-4 text-center transition-opacity duration-morph ease-settle ${quiet ? 'opacity-0' : 'animate-rise'}`}>
-        <p className="t-small font-medium text-slate">{kicker}</p>
-        {(title || account) && <p className="t-small text-slate">{[title, account].filter(Boolean).join(' · ')}</p>}
-        {/* The light changes on the sentence you carry in (Round 8, T3): the anchor, not the scene title. */}
-        <p data-title-anchor="" className="max-w-stage font-serif t-display font-normal text-ink">{anchor}</p>
-        {memory.length > 0 && (
-          <div data-title-memory="" className="flex max-w-stage flex-col gap-1">
-            {memory.map((line) => (
-              <p key={line} className="font-serif text-body italic text-charcoal">
-                {line}
-              </p>
-            ))}
-          </div>
-        )}
-        {faces.length > 0 && (
-          <ul className="flex items-center -space-x-2">
-            {faces.map((face, index) => (
-              <li key={`${face.avatarIndex}-${index}`}>
-                <RolePortrait assignment={face} size="lg" ringClass="ring-2 ring-paper" />
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </div>
-  );
 }
 
 /** The account story and who is in the room, in two short lines. */

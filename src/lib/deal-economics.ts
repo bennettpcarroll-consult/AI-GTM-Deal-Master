@@ -180,6 +180,8 @@ export interface CostSheet {
   /** The row Finance would send back. */
   wrong: number;
   why: string;
+  /** The sheet with the wrong row put right: what Meera carries into the room (2026-12-15, the pick follows you in). */
+  fixed: { label: string; value: string }[];
 }
 
 /**
@@ -198,12 +200,21 @@ export function costSheet(
     ? fillWords(words.share, { pct: economics.yearOneSharePct, amount: formatMoneyK(economics.yearOneK) })
     : fillWords(words.share, { pct: 100, amount: formatMoneyK(economics.runRateK) });
   const threeYear = fillWords(words.signs, { amount: formatMoneyK(economics.threeYearK), name: signerWrong ? ebName : economics.overLimit ? economics.coSigner : ebName });
+  const rows = [
+    { label: words.volume, value: economics.volume },
+    { label: words.year_one, value: yearOne },
+    { label: words.three_year, value: threeYear }
+  ];
+  const fixed = rows.map((row, index) =>
+    index === 1 && !signerWrong
+      ? { ...row, value: fillWords(words.share, { pct: economics.yearOneSharePct, amount: formatMoneyK(economics.yearOneK) }) }
+      : index === 2 && signerWrong
+        ? { ...row, value: fillWords(words.signs, { amount: formatMoneyK(economics.threeYearK), name: economics.coSigner }) }
+        : row
+  );
   return {
-    rows: [
-      { label: words.volume, value: economics.volume },
-      { label: words.year_one, value: yearOne },
-      { label: words.three_year, value: threeYear }
-    ],
+    rows,
+    fixed,
     wrong: signerWrong ? 2 : 1,
     why: signerWrong
       ? fillWords(words.why_cosign, { limit: formatMoneyK(economics.signingLimitK!), signer: economics.coSigner, name: ebName })

@@ -303,7 +303,8 @@ describe('brand identity hierarchy (system PRD section 6.2)', () => {
 
   it('paints progression, the room and the nav from the logo aura, not emerald', () => {
     const cssText = css.text;
-    for (const selector of ['.lit-set', '.path-node-lit', '.seat-card-active', '.wide-table-stage', '.meeting-title-card', '.debrief-plate[data-light=\'warm\']', '.room-choice-card[data-tailored=\'true\']', '.nav-halogen-pill']) {
+    // .meeting-title-card left with the timed title card (2026-12-15); .seat-card-active is ink now, not aura.
+    for (const selector of ['.lit-set', '.path-node-lit', '.seat-card-active', '.wide-table-stage', '.debrief-plate[data-light=\'warm\']', '.room-choice-card[data-tailored=\'true\']', '.nav-halogen-pill']) {
       expect(cssText, selector).toContain(selector.replace(/\\/g, ''));
     }
     expect(cssText).toContain('--dm-aura-stage');

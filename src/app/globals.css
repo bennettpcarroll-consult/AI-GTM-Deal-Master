@@ -313,10 +313,6 @@
     background-color: var(--dm-surface-card);
     box-shadow: var(--dm-shadow-card);
   }
-  .meeting-title-card {
-    background-color: var(--dm-surface-stage);
-    background-image: var(--dm-aura-interstitial), radial-gradient(ellipse 50% 55% at 50% 42%, theme('colors.lamp') 0%, transparent 72%);
-  }
   .debrief-plate[data-light='warm'] {
     background-color: var(--dm-surface-card);
     background-image: var(--dm-surface-lit);
@@ -361,10 +357,10 @@
     background-image: var(--dm-surface-lit);
     box-shadow: var(--dm-shadow-lit);
   }
+  /* The speaker is marked by ink, not a glow (2026-12-15): colour on the table is kept for stance. */
   .seat-card-active {
-    background-color: var(--dm-surface-card);
-    background-image: var(--dm-surface-lit);
-    box-shadow: theme('boxShadow.lit');
+    background-color: theme('colors.paper');
+    box-shadow: 0 0 0 1.5px theme('colors.tableInkBorder'), theme('boxShadow.sm');
   }
   .seat-card-compact {
     height: 44px;

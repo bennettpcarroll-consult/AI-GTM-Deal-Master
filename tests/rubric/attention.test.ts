@@ -331,11 +331,12 @@ describe('Round 7 wave 2: the deal remembers', () => {
     expect(carryFrom([session(1, 'd1', [])], 1, ['d1', 'd2', 'd3'], 0)).toBeUndefined();
   });
 
-  it('the title card, the cooled seat and the breakout say what the last meeting left', () => {
+  it('the huddle, the cooled seat and the breakout say what the last meeting left', () => {
     const memory = loadCurriculum().room.memory;
     for (const line of [memory.cold, memory.won, memory.breakout]) expect(line).toContain('{name}');
-    expect(room).toContain('memory={memoryLines}');
-    expect(room).toContain('data-title-memory');
+    // The timed title card is retired (2026-12-15): the huddle's RVP says it once, the seat keeps it.
+    expect(room).not.toContain('data-title-memory');
+    expect(room).toContain('fill(curriculum.room.memory.won');
     expect(room).toContain('fill(curriculum.room.memory.breakout');
     expect(stage).toContain('loadCurriculum().room.memory.seat');
     // The way back: the seat reads "since last time" only while still guarded, so one strong move clears it.
@@ -468,11 +469,14 @@ describe('Round 8 wave 2: one huddle, one anchor', () => {
     expect(anchorFor(huddle, ['metrics'], true)).toBe(huddle.anchor_boss);
   });
 
-  it('the huddle, then the title card, carry the same anchor', () => {
+  it('the Deal card, the huddle and the room carry one mission (2026-12-15)', () => {
     const room = read('src/components/room-session.tsx');
     expect(room).toContain('anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss, provenElsewhere)');
-    expect(room).toContain('anchor={anchor}');
-    expect(room).toContain('data-title-anchor');
+    // The huddle's headline is the Deal card's goal (meetingMission), and its targets ride into the room as win conditions.
+    expect(room).toContain('meetingMission(curriculum, trajectory, tier, drillIndex, memoryName)');
+    expect(room).toContain('anchor={headline}');
+    expect(read('src/components/deal-card.tsx')).toContain('meetingMission(');
+    expect(room).not.toContain('data-title-anchor');
     expect(read('src/components/reveal/huddle.tsx')).toContain('data-anchor-line');
     // What the last meeting left open is said once, by the RVP.
     expect(room).toContain('fill(huddleCopy.open');
@@ -483,7 +487,7 @@ describe('Round 8 wave 2: one huddle, one anchor', () => {
   it('the room\'s top line is the anchor\'s signals: no fourth anchor, no ACV, floor, debt or hostile chip on the stage', () => {
     const room = read('src/components/room-session.tsx');
     const ribbon = read('src/components/reveal/deal-telemetry-ribbon.tsx');
-    expect(room).toMatch(/<DealTelemetryRibbon\s+anchor=\{anchor\}/);
+    expect(room).toMatch(/<DealTelemetryRibbon\s+anchor=\{headline\}/);
     expect(ribbon).not.toContain('data-room-anchor');
     expect(ribbon).toContain('aria-label={`${anchor} Signals verified');
     expect(ribbon).toContain('aria-keyshortcuts="L"');
@@ -562,7 +566,8 @@ describe('Round 9 wave 2: one deal page', () => {
     expect(read('src/components/room-session.tsx')).toContain('meetingDelta(');
     // Round 13, T5: our position and the market left the Deal page for Skills modules.
     expect(read('src/app/path/page.tsx')).not.toContain('<DealIntel');
-    expect(card).toContain('phraseFor(');
+    // The goal's words come from the one mission (2026-12-15), which the huddle shares.
+    expect(read('src/lib/deal-mission.ts')).toContain('phraseFor(');
     expect(card).toContain('dealHeader(');
     expect(card.match(/className="btn-primary/g)?.length).toBe(1);
     const path = read('src/app/path/page.tsx');

@@ -7,6 +7,7 @@ import { COLOR, MOTION } from '@/lib/tokens';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { ListenerCue } from '@/lib/listeners';
 import { StakeholderBadge } from '@/components/ui';
+import { SeatTag, type SeatTagInfo } from './seat-tag';
 import { RolePortrait } from './role-portrait';
 import { RoomBackdrop } from './room-backdrop';
 
@@ -41,27 +42,6 @@ const TABLE_GRAIN = [
   'M 80,190 C 320,176 660,206 930,186',
   'M 48,248 C 300,236 700,262 960,244'
 ];
-
-/** Where each place's paper and glass sit on the tabletop (viewBox units). */
-const PLACE: Record<SeatSlot, { x: number; y: number; tilt: number }> = {
-  'left-flank': { x: 92, y: 132, tilt: -8 },
-  'far-left': { x: 286, y: 16, tilt: 4 },
-  'far-center': { x: 560, y: 16, tilt: -3 },
-  'far-right': { x: 676, y: 16, tilt: 5 },
-  'right-flank': { x: 862, y: 132, tilt: 7 }
-};
-
-/** A sheet of paper and a water glass, in ink line over the wood. */
-function TableProps({ x, y, tilt }: { x: number; y: number; tilt: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${tilt})`} aria-hidden="true">
-      <rect x="0" y="0" width="38" height="24" rx="1.5" fill={COLOR.paper} stroke={COLOR.grain} strokeWidth="1" />
-      <path d="M 6,7 H 30 M 6,12 H 26 M 6,17 H 22" stroke={COLOR.tableHairline} strokeWidth="1.4" />
-      <ellipse cx="50" cy="8" rx="7" ry="4.5" fill={COLOR.paper} fillOpacity="0.6" stroke={COLOR.grain} strokeWidth="1" />
-      <ellipse cx="48" cy="7" rx="2.4" ry="1.3" fill={COLOR.paper} />
-    </g>
-  );
-}
 
 /** One posture vocabulary everywhere (R2, T16): the seat, the strip and the debrief all read `room.json` words. */
 function postureMeta(posture: Posture): {
@@ -142,6 +122,7 @@ export function WideTableStage({
   carriedCold = [],
   ended = false,
   youLit = false,
+  tags = {},
   children,
   asideOverlay,
   sceneAttn,
@@ -171,10 +152,13 @@ export function WideTableStage({
   /** The meeting is over: the lamp lowers (Round 7, C-002). */
   ended?: boolean;
   youLit?: boolean;
+  /** Carried seat tags by seat key (2026-12-15): Veto and New follow a person from the huddle to the table. */
+  tags?: Record<string, SeatTagInfo>;
   children: ReactNode;
   asideOverlay?: ReactNode;
 }) {
   const [inspectedKey, setInspectedKey] = useState<string | null>(null);
+  const newLabel = loadCurriculum().room.huddle.seat_new;
 
   const visibleSeats = seats.slice(0, 5);
   const isFiveSeatArc = visibleSeats.length === 5;
@@ -307,7 +291,10 @@ export function WideTableStage({
               <RolePortrait assignment={assignment} size="xl" posture={meta.portrait} />
             </div>
             <div className="min-w-0 flex-1">
-              <StakeholderBadge variant="seat-active" name={seatName} role={carried ? `${displayRole} · carried in` : displayRole} />
+              <div className="flex items-start gap-2">
+                <StakeholderBadge variant="seat-active" name={seatName} role={carried ? `${displayRole} · carried in` : displayRole} />
+                <SeatTag tag={tags[seat.key]} newLabel={newLabel} />
+              </div>
               {thinking ? (
                 <ThinkingDots />
               ) : silenceCue ? (
@@ -337,10 +324,11 @@ export function WideTableStage({
               <div className="flex items-center gap-1">
                 <StakeholderBadge variant="seat-compact" name={seatName} />
                 <span
-                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${meta.dotClass}`}
+                  className={`h-2 w-2 shrink-0 rounded-full ${meta.dotClass}`}
                   title={postureLabel}
                   aria-hidden="true"
                 />
+                <SeatTag tag={tags[seat.key]} newLabel={newLabel} />
               </div>
               {thinking ? (
                 <ThinkingDots />
@@ -464,12 +452,7 @@ export function WideTableStage({
                   ))}
                 </g>
                 <path d={TABLE_INLAY} fill="none" stroke={COLOR.tableEdge} strokeWidth="1" strokeLinejoin="round" opacity="0.7" />
-                {/* Each place at the table: a paper and a glass. Yours sits at the near edge. */}
-                {visibleSeats.map((seat, idx) => {
-                  const place = PLACE[slotForIndex(idx)];
-                  return <TableProps key={seat.key} x={place.x} y={place.y} tilt={place.tilt} />;
-                })}
-                <TableProps x={470} y={262} tilt={-3} />
+                {/* No papers on the table (2026-12-15): the line owns the wood; the props sat under the words and muddied them. */}
               </g>
 
               {/* Rim indicator dot directly opposite the active seated speaker */}

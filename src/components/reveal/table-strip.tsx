@@ -7,6 +7,7 @@ import { assignRoomArchetypes, seatMatchesSpeaker } from '@/lib/role-archetypes'
 import { COLOR } from '@/lib/tokens';
 import type { TableSeat } from './deal-sheet';
 import { RolePortrait } from './role-portrait';
+import { SeatTag, type SeatTagInfo } from './seat-tag';
 
 const matchesSpeaker = (seat: TableSeat, speaker?: string | null) => seatMatchesSpeaker(seat, speaker);
 
@@ -23,7 +24,8 @@ export function TableStrip({
   spoken,
   pulsedSpeaker,
   preview = false,
-  accountSeed
+  accountSeed,
+  tags = {}
 }: {
   seats: TableSeat[];
   active?: string;
@@ -32,9 +34,11 @@ export function TableStrip({
   pulsedSpeaker?: string | null;
   preview?: boolean;
   accountSeed?: string;
+  /** Carried seat tags by seat key (2026-12-15): Veto and New, the same tags the room's seats wear. */
+  tags?: Record<string, SeatTagInfo>;
 }) {
   if (seats.length === 0) return null;
-  const words = loadCurriculum().room.posture;
+  const words = { ...loadCurriculum().room.posture, new_label: loadCurriculum().room.huddle.seat_new };
   const archetypes = assignRoomArchetypes(seats, accountSeed);
 
   return (
@@ -92,8 +96,11 @@ export function TableStrip({
                 ringClass={ring}
               />
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className={preview ? 't-heading leading-tight text-ink' : `t-small leading-snug ${lit ? 'font-medium text-ink' : 'font-medium text-charcoal'}`}>
-                  {archetypes[seat.key]!.firstName}
+                <span className="flex items-center gap-2">
+                  <span className={preview ? 't-heading leading-tight text-ink' : `t-small leading-snug ${lit ? 'font-medium text-ink' : 'font-medium text-charcoal'}`}>
+                    {archetypes[seat.key]!.firstName}
+                  </span>
+                  <SeatTag tag={tags[seat.key]} newLabel={words.new_label} />
                 </span>
                 <span
                   className="line-clamp-2 text-small font-medium leading-snug text-slate"

@@ -6,16 +6,15 @@ import { ArrowRight, Check, ChevronDown, ChevronRight, Repeat } from 'lucide-rea
 import { briefFaces } from '@/components/brief/brief-people';
 import { ProofMeter, VendorBadge } from '@/components/ui';
 import { VetoBadge } from '@/components/veto-badge';
-import { phraseFor } from '@/lib/anchor';
 import { dealBrief } from '@/lib/brief';
 import { forecastFor, provenOutside } from '@/lib/forecast';
 import { dealBoard } from '@/lib/deal-board';
-import { championGoal, championNote, dealEconomics, formatMoneyK } from '@/lib/deal-economics';
-import { dealHeader, meetingGoal } from '@/lib/deal-header';
+import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
+import { meetingMission, meetingTargets } from '@/lib/deal-mission';
+import { dealHeader } from '@/lib/deal-header';
 import { DealBoard } from './deal-board';
 import type { Curriculum } from '@/lib/curriculum/load';
 import type { SignalId, Tier } from '@/lib/curriculum/schema';
-import { setUpRoom } from '@/lib/deal-room';
 import { meetingState } from '@/lib/meeting-state';
 import { moduleForMeeting, moduleHref } from '@/lib/modules';
 import { DEAL_MEETINGS, dealMeeting, type PathNode } from '@/lib/path';
@@ -139,19 +138,6 @@ export function DealHairline({
   );
 }
 
-/** The signals a meeting is about, read from the room it opens (an authored arc names its own). */
-function meetingTargets(curriculum: Curriculum, trajectory: Trajectory, tier: Tier, drillIndex: number): SignalId[] {
-  return setUpRoom(curriculum, {
-    clusterId: trajectory.clusterId,
-    verticalId: trajectory.verticalId,
-    ...(trajectory.seatId ? { seatId: trajectory.seatId } : {}),
-    tier,
-    mode: 'drill',
-    drillIndex,
-    attempt: 0
-  }).state.sim.targetSignals;
-}
-
 /**
  * The Deal hero. Sellers return to it every meeting, so it leads with what changed and what blocks the next
  * meeting. Reference (the veto holder's reason, the rival's counter) stays one tap away, on the account brief
@@ -246,25 +232,11 @@ export function DealCard({
   const rowBy = (signal: string) => board.find((row) => row.signal === signal && row.state === 'proven')?.by ?? null;
   const sender = rowBy('champion') ?? rowBy('economic_buyer') ?? rowBy('metrics');
   const ebRow = board.find((row) => row.signal === 'economic_buyer');
-  const slippedRole = forecast.slipped && latestDrill && !latestDrill.passed ? (latestDrill.transcript.filter((turn) => turn.speaker === 'buyer').at(-1)?.speakerRole ?? null) : null;
-  const noteState = {
-    slippedBy: slippedRole ? nameFor(slippedRole) : null,
-    sized,
-    signerKnown: ebRow?.state === 'proven',
-    beforeProcurement: forecast.stage < 3
-  };
-  const note = sender ? championNote(economics, noteState, noteWords) : null;
-  // The goal answers the note: the same person or the same ask. Without a note it states what the meeting must win.
-  const answer = note && meetingN ? championGoal(economics, noteState, meetingN, noteWords) : null;
-  const goal =
-    answer ??
-    (meetingN
-      ? meetingGoal(
-          meetingN,
-          ahead.map((signal) => phraseFor(curriculum.room.huddle, signal, provenBefore)),
-          { one: words.goal_one, two: words.goal_two, more: words.goal_more }
-        )
-      : node.title);
+  // One mission, Deal card to huddle to room (2026-12-15): the huddle's headline and the room's win conditions read this.
+  const mission = drill ? meetingMission(curriculum, trajectory, tier, drillIndex, nameFor) : null;
+  const note = mission?.note ?? null;
+  const noteState = { slippedBy: mission?.slippedBy ?? null };
+  const goal = mission?.goal || node.title;
 
   const vetoName = veto ? (veto.name === veto.role ? (faces[veto.name]?.firstName ?? veto.role) : veto.name) : '';
   const firstWord = (name: string) => name.split(' ')[0] ?? name;
