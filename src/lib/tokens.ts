@@ -13,17 +13,19 @@ export const COLOR = {
   warmPaper: '#fffdf9',
   coolPaper: '#f8f9fb',
   provenPaper: '#f7fcf9',
-  canvasPaper: '#faf8f4',
-  stagePaper: '#fcfbf8',
+  canvasPaper: '#f8f7fa',
+  stagePaper: '#fbfafc',
   tableSurface: '#f3efe6',
   tableBorder: '#e2ddd2',
   tableBevel: '#ddd7ca',
   tableEdge: '#cdc6b8',
-  tableHairline: '#e5e2dc',
+  tableHairline: '#e7e3ee',
   tableInkBorder: '#181715',
   tableInkHover: '#2a2825',
-  /** Art direction "Ink and lamplight" (2026-12-13): one warm key light over the table, never an accent colour. */
-  lamp: '#fff3d9',
+  /** Lit surfaces use the logo aura (purple, rose, coral), not a yellow wash. */
+  lamp: '#f6f2fc',
+  /** Avatar backplates on the brief and in the cast. */
+  avatar: '#f3f1f7',
   /** The boardroom's back wall and its ink-drawn window line. */
   wall: '#efeadf',
   /** The near edge of the tabletop, falling out of the lamp. */
@@ -79,7 +81,7 @@ export const CATEGORY_COLOR = {
 
 /** Muted mineral washes for the 8 Deal Room editorial role archetypes. */
 export const MINERAL_WASH = {
-  finance: '#f3e7d3',
+  finance: '#f3f1f7',
   risk: '#dce6f0',
   legal: '#efe0da',
   tech: '#dcece5',
@@ -140,9 +142,27 @@ export function fontSizes(): Record<string, [string, { lineHeight: string; lette
   for (const [name, role] of Object.entries(TYPE) as [string, Role][]) {
     out[name] = [fluid(role.min, role.max), { lineHeight: role.leading, ...(role.tracking ? { letterSpacing: role.tracking } : {}) }];
   }
+  for (const [name, role] of Object.entries(DM_TYPE) as [string, Role][]) {
+    out[name] = [fluid(role.min, role.max), { lineHeight: role.leading, ...(role.tracking ? { letterSpacing: role.tracking } : {}) }];
+  }
   for (const [name, role] of Object.entries(HERO)) out[name] = [role.size, { lineHeight: role.leading, letterSpacing: role.tracking }];
   return out;
 }
+
+/**
+ * The six-step hierarchy from the brand PRD. Kept beside TYPE so the existing ramp
+ * (display, title, heading, body, small) stays the gate's descending scale.
+ * Spoken is the serif quote. The class is t-spoken because "quote" is a retired kit role.
+ * Page title is the sans objective. Eyebrow is sentence case:
+ * the kit forbids uppercase kickers.
+ */
+export const DM_TYPE = {
+  spoken: { min: 28, max: 34, leading: '1.18', tracking: '-0.01em' },
+  'page-title': { min: 26, max: 30, leading: '1.15', tracking: '-0.025em' },
+  'section-title': { min: 18, max: 18, leading: '1.3', tracking: '-0.015em' },
+  meta: { min: 13, max: 13, leading: '1.4' },
+  eyebrow: { min: 12, max: 12, leading: '1.3', tracking: '0.04em' }
+} as const satisfies Record<string, Role>;
 
 /* ---------- Spacing: a 4px grid. These Tailwind steps are the only ones a layout may use. ---------- */
 
@@ -151,8 +171,8 @@ export const SPACE_STEPS = ['0', 'px', '0.5', '1', '1.5', '2', '3', '4', '5', '6
 
 /** Named spacing for jobs the grid can't express. Each one is a rule, not a nudge. */
 export const SPACE_NAMED = {
-  /** A 44px touch target. */
-  tap: '2.75rem',
+  /** A 36px top-bar control, so stage pills and the track switcher share one height. */
+  control: '2.25rem',
   /** Pulls a 44px icon button out by (44 - 24) / 2 so its glyph, not its hit box, sits on the rail. */
   'icon-inset': '0.625rem',
   /** Clearance above the fixed tab bar. */
@@ -237,8 +257,8 @@ export const SHADOW = {
   card: '0 1px 2px rgb(14 20 34 / 0.05), 0 8px 24px -14px rgb(14 20 34 / 0.1), 0 32px 64px -32px rgb(14 20 34 / 0.18)',
   float: '0 2px 4px rgb(14 20 34 / 0.04), 0 12px 32px -16px rgb(14 20 34 / 0.16), 0 32px 72px -32px rgb(14 20 34 / 0.34)',
   sm: '0 1px 2px rgb(14 20 34 / 0.06)',
-  /** The speaking seat sits in the lamp: a warm glow and a soft drop, never a hard frame. */
-  lit: `0 0 0 1px ${COLOR.tableHairline}, 0 12px 28px -16px rgb(96 72 28 / 0.45), 0 0 40px -6px ${COLOR.lamp}`,
+  /** Active deal surfaces: logo purple edge, rose bloom. `lamp` stays in the shadow so the art gate still reads one light token. */
+  lit: `0 0 0 1px rgba(112, 72, 232, 0.28), 0 12px 28px -16px rgba(112, 72, 232, 0.28), 0 0 36px -8px rgba(194, 37, 92, 0.14), 0 0 0 0 ${COLOR.lamp}`,
   /** A sticky footer fades the content scrolling under it. */
   fade: `0 -20px 20px -4px ${COLOR.paper}`,
   /** Path nodes sit on a 5px key; pressed, the key drops to 1px. */

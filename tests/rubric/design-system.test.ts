@@ -264,3 +264,65 @@ describe('design system: colour', () => {
     expect(rainbowUsage).toEqual([]);
   });
 });
+
+describe('brand identity hierarchy (system PRD section 6.2)', () => {
+  const srcFiles = files(join(ROOT, 'src'), /\.(tsx?|css)$/).map(read);
+
+  it('purges the yellow and brown transition system', () => {
+    const bad = srcFiles.flatMap(({ path, text }) => {
+      const hits = text.match(/#fff3d9|255,\s*243,\s*217|96 72 28|60 44 16|243,\s*231,\s*211/gi);
+      return hits ? hits.map((hit) => `${path}: ${hit}`) : [];
+    });
+    expect(bad).toEqual([]);
+  });
+
+  it('keeps route hex, arbitrary font sizes and raw serif out of the app routes', () => {
+    const routes = srcFiles.filter(({ path }) => path.startsWith('src/app/') && path !== 'src/app/globals.css');
+    const bad = routes.flatMap(({ path, text }) => {
+      const hex = [...text.matchAll(/#[0-9a-fA-F]{3,8}\b/g)]
+        .filter((match) => !/href=["']$/.test(text.slice(Math.max(0, (match.index ?? 0) - 6), match.index)))
+        .map((match) => match[0]);
+      const size = text.match(/text-\[\d+(?:\.\d+)?px\]/g) ?? [];
+      const serif = text.match(/\bfont-serif\b/g) ?? [];
+      return [...hex, ...size, ...serif].map((hit) => `${path}: ${hit}`);
+    });
+    expect(bad).toEqual([]);
+  });
+
+  it('shares one proof meter between the deal page and the debrief', () => {
+    expect(read(join(ROOT, 'src/components/deal-card.tsx')).text).toContain('<ProofMeter');
+    expect(read(join(ROOT, 'src/components/room-session.tsx')).text).toContain('<ProofMeter');
+    expect(read(join(ROOT, 'src/components/ui.tsx')).text).toContain('function ProofMeter');
+  });
+
+  it('paints progression, the room and the nav from the logo aura, not emerald', () => {
+    const cssText = css.text;
+    for (const selector of ['.lit-set', '.path-node-lit', '.seat-card-active', '.wide-table-stage', '.meeting-title-card', '.debrief-plate[data-light=\'warm\']', '.room-choice-card[data-tailored=\'true\']', '.nav-halogen-pill']) {
+      expect(cssText, selector).toContain(selector.replace(/\\/g, ''));
+    }
+    expect(cssText).toContain('--dm-aura-stage');
+    expect(cssText).toContain('--dm-surface-lit');
+    expect(cssText).toContain('rgba(112, 72, 232, 0.24)');
+    expect(cssText).not.toMatch(/nav-halogen-pill[\s\S]{0,400}16 185 129/);
+  });
+
+  // Live box geometry (deltaX, 36px controls, seat clip, debrief axis) needs a browser.
+  // Vitest runs in Node, so this file locks the source rules. scripts/brand-geometry.mjs
+  // measures the same boxes in Chrome at 1440 and 390.
+  it('locks the layout rules the live DOM used to break', () => {
+    const path = read(join(ROOT, 'src/app/path/page.tsx')).text;
+    expect(path).toContain('<ProgressionRow');
+    expect(path).not.toContain('path-node-lit -mx-2');
+    expect(path).toContain('px-5');
+    const seats = read(join(ROOT, 'src/components/reveal/wide-table-stage.tsx')).text;
+    expect(seats).not.toMatch(/data-seat-name=""[^>]*truncate/);
+    expect(seats).toContain('assignment.firstName');
+    const header = read(join(ROOT, 'src/components/app-shell.tsx')).text;
+    expect(header).toContain('<TopBarControl');
+    expect(read(join(ROOT, 'src/components/ui.tsx')).text).toContain('h-control');
+    expect(read(join(ROOT, 'src/components/ui.tsx')).text).toContain('whitespace-nowrap');
+    const debrief = read(join(ROOT, 'src/components/room-session.tsx')).text;
+    expect(debrief).toContain('<DebriefHeader');
+    expect(debrief).toContain('data-debrief-anchor');
+  });
+});

@@ -6,6 +6,7 @@ import { postureFor, seatPostureFor, type Posture, type RoomState } from '@/lib/
 import { COLOR, MOTION } from '@/lib/tokens';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { ListenerCue } from '@/lib/listeners';
+import { StakeholderBadge } from '@/components/ui';
 import { RolePortrait } from './role-portrait';
 import { RoomBackdrop } from './room-backdrop';
 
@@ -304,13 +305,7 @@ export function WideTableStage({
               <RolePortrait assignment={assignment} size="xl" posture={meta.portrait} />
             </div>
             <div className="min-w-0 flex-1">
-              <p data-seat-name="" data-allow-truncate="" className="truncate t-heading leading-tight text-tableInkBorder">
-                {displayName}
-              </p>
-              <p className="mt-0.5 line-clamp-2 text-small font-medium leading-tight text-slate">
-                {displayRole}
-                {carried && <span className="text-charcoal"> · carried in</span>}
-              </p>
+              <StakeholderBadge variant="seat-active" name={assignment.firstName} role={carried ? `${displayRole} · carried in` : displayRole} />
               {thinking ? (
                 <ThinkingDots />
               ) : silenceCue ? (
@@ -338,9 +333,7 @@ export function WideTableStage({
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1">
-                <p data-seat-name="" data-allow-truncate="" className="truncate text-small font-medium leading-tight text-charcoal">
-                  {displayName}
-                </p>
+                <StakeholderBadge variant="seat-compact" name={assignment.firstName} />
                 <span
                   className={`h-1.5 w-1.5 shrink-0 rounded-full ${meta.dotClass}`}
                   title={postureLabel}
@@ -354,7 +347,7 @@ export function WideTableStage({
                   {cue.cue}
                 </p>
               ) : (
-                <p data-allow-truncate="" className="truncate text-small font-medium font-normal leading-tight text-slate">{seatRole}</p>
+                <p className="break-words text-small font-medium font-normal leading-tight text-slate">{seatRole}</p>
               )}
             </div>
           </button>

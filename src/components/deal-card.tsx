@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { briefFaces } from '@/components/brief/brief-people';
-import { VendorBadge } from '@/components/ui';
+import { ProofMeter, VendorBadge } from '@/components/ui';
 import { VetoBadge } from '@/components/veto-badge';
 import { phraseFor } from '@/lib/anchor';
 import { dealBrief } from '@/lib/brief';
@@ -268,15 +268,17 @@ export function DealCard({
       <details data-board-strip="" className="group border-t border-tableHairline pt-4 lg:col-span-12">
         <summary data-deal-pulse="" className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
           <span className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5" aria-hidden="true">
-              {board.map((row) => {
-                const slipped = header.red.includes(row.signal);
-                const dot = row.state === 'proven' ? 'bg-profit' : slipped ? 'bg-leak' : 'border border-rule-strong bg-paper';
-                const fresh = row.moved && row.state === 'proven' ? 'animate-pop' : '';
-                return <span key={row.signal} className={`h-2 w-2 rounded-full ${dot} ${fresh}`} />;
-              })}
-            </span>
-            <span className="t-body font-medium tabular-nums text-ink">{fill(words.proven_of, { n: provenCount, total: board.length })}</span>
+            <ProofMeter
+              className="t-body font-medium tabular-nums"
+              proven={provenCount}
+              total={board.length}
+              dots={board.map((row) => ({
+                key: row.signal,
+                proven: row.state === 'proven',
+                fresh: Boolean(row.moved && row.state === 'proven'),
+                risk: header.red.includes(row.signal)
+              }))}
+            />
           </span>
           <ChevronDown className="h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
         </summary>

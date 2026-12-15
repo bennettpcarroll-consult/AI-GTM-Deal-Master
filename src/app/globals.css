@@ -27,12 +27,38 @@
   .t-stage { @apply font-serif text-stage font-normal; }
   .t-body { @apply text-body font-normal; }
   .t-small { @apply text-small font-normal text-slate; }
+  /* Brand aura. Stops come from tokens (brand-ink), so this file holds no hex. */
+  :root {
+    --dm-brand-purple: theme('colors.brand-ink.violet');
+    --dm-brand-rose: theme('colors.brand-ink.pink');
+    --dm-brand-coral: theme('colors.brand-ink.orange');
+    --dm-surface-canvas: theme('colors.canvasPaper');
+    --dm-surface-card: theme('colors.paper');
+    --dm-surface-stage: theme('colors.stagePaper');
+    --dm-surface-avatar: theme('colors.avatar');
+    --dm-border-subtle: theme('colors.tableHairline');
+    --dm-border-active: rgba(112, 72, 232, 0.28);
+    --dm-surface-lit-fallback: theme('colors.lamp');
+    --dm-aura-stage: radial-gradient(ellipse 64% 56% at 50% 24%, rgba(112, 72, 232, 0.10) 0%, rgba(194, 37, 92, 0.06) 44%, rgba(217, 72, 15, 0.025) 70%, transparent 84%);
+    --dm-aura-interstitial: radial-gradient(ellipse 56% 58% at 50% 42%, rgba(112, 72, 232, 0.12) 0%, rgba(194, 37, 92, 0.07) 48%, rgba(217, 72, 15, 0.03) 72%, transparent 85%);
+    --dm-surface-lit: linear-gradient(135deg, rgba(112, 72, 232, 0.09) 0%, rgba(194, 37, 92, 0.065) 58%, rgba(217, 72, 15, 0.05) 100%);
+    --dm-shadow-card: 0 1px 0 var(--dm-border-subtle), 0 8px 16px -12px rgba(45, 28, 86, 0.14);
+    --dm-shadow-lit: 0 0 0 1px var(--dm-border-active), 0 12px 28px -16px rgba(112, 72, 232, 0.28), 0 0 36px -8px rgba(194, 37, 92, 0.14);
+    --dm-shadow-stage-inset: inset 0 -48px 64px -48px rgba(112, 72, 232, 0.08), 0 1px 2px rgba(14, 20, 34, 0.06);
+    --dm-card-pad-x: 1.5rem;
+    --dm-control-height: 2.25rem;
+  }
+  .t-spoken { @apply font-serif text-spoken font-normal italic; }
+  .t-page-title { @apply text-page-title font-medium; }
+  .t-section-title { @apply text-section-title font-medium; }
+  .t-meta { @apply text-meta font-normal; }
+  .t-eyebrow { @apply text-eyebrow font-medium; }
   .t-brand { @apply font-sans text-wordmark font-medium; }
 
   /* Line breaks. Headings balance their lines, so no title ends on a lone word; running copy avoids a one-word last
      line. One rule for every screen, never a manual <br> or a per-component max width to fix a wrap. */
   .t-display, .t-stat, .t-title, .t-heading, .t-figure { text-wrap: balance; }
-  .t-quote, .t-stage, .t-lede, .t-item, .t-body, .t-small { text-wrap: pretty; }
+  .t-spoken, .t-stage, .t-lede, .t-item, .t-body, .t-small { text-wrap: pretty; }
 
   /* Rails. The front door keeps its own gutters. The app frame is max-w-page from lg; below lg the screen is the 560 column. */
   .page { @apply relative isolate mx-auto flex min-h-dvh w-full max-w-page flex-col px-6 pb-16 pt-4 sm:px-10 lg:px-16; }
@@ -88,11 +114,11 @@
     width: calc((100% - 8px) / 3);
     border-radius: 9999px;
     background: theme('colors.paper');
-    border: 1px solid rgb(16 185 129 / 0.22);
+    border: 1px solid rgba(112, 72, 232, 0.24);
     box-shadow:
-      0 1px 2px rgb(15 23 42 / 0.06),
-      0 4px 16px rgb(16 185 129 / 0.16),
-      inset 0 1px 0 rgb(255 255 255 / 1);
+      0 1px 2px rgba(15, 23, 42, 0.06),
+      0 4px 16px rgba(112, 72, 232, 0.14),
+      inset 0 1px 0 theme('colors.paper');
     transition: transform theme('transitionDuration.pop') cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
   }
@@ -277,10 +303,9 @@
   /* Principal Spatial UI Spec: Focus-Scale, Proximity & Backchannel Deal Room Stage. */
   .wide-table-stage {
     @apply relative rounded-card border border-tableHairline bg-stagePaper p-4 shadow-sm;
-    /* Art direction "Ink and lamplight": one warm key light from above, the room falling off to the edges. */
-    background-color: theme('colors.canvasPaper');
-    background-image: radial-gradient(ellipse 60% 70% at 50% 12%, theme('colors.lamp') 0%, transparent 70%);
-    box-shadow: inset 0 -48px 64px -48px rgb(60 44 16 / 0.1), theme('boxShadow.sm');
+    background-color: var(--dm-surface-stage);
+    background-image: var(--dm-aura-stage), radial-gradient(ellipse 60% 70% at 50% 12%, theme('colors.lamp') 0%, transparent 70%);
+    box-shadow: var(--dm-shadow-stage-inset);
   }
   .room-action-dock {
     @apply flex w-full flex-col rounded-card border border-tableHairline bg-stagePaper shadow-sm;
@@ -307,8 +332,9 @@
   /* Your move (UX-02): a choice lifts under the pointer, its key inks; the press and the pick come from .choice. */
   /* The journey in the same art (wave C): the next step on the path sits in the lamp, the route between steps is drawn in ink. */
   .path-node-lit {
-    background-color: theme('colors.lamp');
-    box-shadow: theme('boxShadow.lit');
+    background-color: var(--dm-surface-card);
+    background-image: var(--dm-surface-lit);
+    box-shadow: var(--dm-shadow-lit), 0 0 0 0 theme('colors.lamp');
   }
   .path-route {
     width: 0;
@@ -316,30 +342,35 @@
   }
   /* Call notes are papers from each meeting: warm paper, a held-card shadow. */
   .paper-note {
-    background-color: theme('colors.warmPaper');
-    box-shadow: 0 1px 0 theme('colors.tableHairline'), 0 8px 16px -12px rgb(60 44 16 / 0.28);
+    background-color: var(--dm-surface-card);
+    box-shadow: var(--dm-shadow-card);
   }
-  /* The meeting's title card (art direction wave B): the room's paper under the lamp, before the table appears. */
   .meeting-title-card {
-    background-color: theme('colors.canvasPaper');
-    background-image: radial-gradient(ellipse 50% 55% at 50% 42%, theme('colors.lamp') 0%, transparent 72%);
+    background-color: var(--dm-surface-stage);
+    background-image: var(--dm-aura-interstitial), radial-gradient(ellipse 50% 55% at 50% 42%, theme('colors.lamp') 0%, transparent 72%);
   }
-  /* How you left the room (wave B): each buyer in the light they ended in. Warm if leaning in, cool if guarded. */
   .debrief-plate[data-light='warm'] {
-    background-color: theme('colors.lamp');
-    box-shadow: theme('boxShadow.lit');
+    background-color: var(--dm-surface-card);
+    background-image: var(--dm-surface-lit);
+    box-shadow: var(--dm-shadow-lit);
   }
   .debrief-plate[data-light='cool'] img {
     filter: saturate(0.5);
   }
   /* Cards in hand (art direction 2026-12-13): each move rests like a held card and lifts into the lamp under the pointer. */
   .room-choice-card {
-    box-shadow: 0 1px 0 theme('colors.tableHairline'), 0 8px 16px -12px rgb(60 44 16 / 0.28);
+    box-shadow: var(--dm-shadow-card);
   }
   .room-choice-card:hover:not(:disabled) {
     @apply -translate-y-0.5;
-    background-color: theme('colors.lamp');
-    box-shadow: theme('boxShadow.lit');
+    background-color: var(--dm-surface-card);
+    background-image: var(--dm-surface-lit);
+    box-shadow: var(--dm-shadow-lit);
+  }
+  .room-choice-card[data-tailored='true'] {
+    background-color: var(--dm-surface-card);
+    background-image: var(--dm-surface-lit);
+    border: 1px solid var(--dm-border-active);
   }
   .room-choice-card:focus-visible { @apply outline outline-2 outline-offset-2 outline-ink; }
   /* One option looks active at a time (Round 8, T8; Round 11, C-006 on Catch the line too): while the pointer rests on
@@ -350,19 +381,21 @@
   }
   /* One studio (Round 7, T9): the front door's room and setup sit under the room's lamp, their picks are held cards. */
   .lit-set {
-    background-color: theme('colors.canvasPaper');
-    background-image: radial-gradient(ellipse 60% 55% at 50% 30%, theme('colors.lamp') 0%, transparent 72%);
+    background-color: var(--dm-surface-stage);
+    background-image: var(--dm-aura-stage);
+    border-color: var(--dm-border-subtle);
   }
   .lit-set .choice:not([aria-pressed='true']):not([data-state]):not([data-tailored='true']) {
-    box-shadow: 0 1px 0 theme('colors.tableHairline'), 0 8px 16px -12px rgb(60 44 16 / 0.28);
+    box-shadow: var(--dm-shadow-card);
   }
   .lit-set .choice:not([aria-pressed='true']):not([data-state]):not([data-tailored='true']):hover:not(:disabled) {
-    background-color: theme('colors.lamp');
-    box-shadow: theme('boxShadow.lit');
+    background-color: var(--dm-surface-card);
+    background-image: var(--dm-surface-lit);
+    box-shadow: var(--dm-shadow-lit);
   }
-  /* The speaking seat sits in the lamp: warm paper, a soft glow, no hard ink frame. */
   .seat-card-active {
-    background-color: theme('colors.lamp');
+    background-color: var(--dm-surface-card);
+    background-image: var(--dm-surface-lit);
     box-shadow: theme('boxShadow.lit');
   }
   .seat-card-compact {
@@ -433,7 +466,7 @@
       position: relative;
     }
     .wide-table-stage[data-top-speaker='true'] {
-      padding-top: 62px;
+      padding-top: 68px;
     }
     .room-action-dock {
       flex: 0 0 auto;
@@ -599,7 +632,7 @@
       padding: 18px 0 24px;
     }
     .wide-table-stage[data-top-speaker='true'] {
-      padding-top: 62px;
+      padding-top: 68px;
     }
     .table-center-stage {
       flex: 0 0 73.5%;

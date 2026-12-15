@@ -135,9 +135,11 @@ describe('Round 10 wave 3: one cast per path', () => {
 describe('Round 10 wave 3: the huddle on the grid', () => {
   it('B-008, A-015: the huddle fills the frame, the pick beside the team, and a disabled Walk in shows no keycap', () => {
     const huddle = read('src/components/reveal/huddle.tsx');
-    expect(huddle).toContain('lg:grid-cols-12');
-    expect(huddle).toContain('lg:col-span-7');
-    expect(huddle).toContain('data-huddle-pick');
+    const layout = read('src/components/ui.tsx');
+    expect(huddle).toContain('<HuddleSplitLayout');
+    expect(layout).toContain('lg:grid-cols-12');
+    expect(layout).toContain('lg:col-span-7');
+    expect(layout).toContain('data-huddle-pick');
     expect(huddle).not.toContain('max-w-stage');
     expect(huddle).toContain('{ready && <span');
   });

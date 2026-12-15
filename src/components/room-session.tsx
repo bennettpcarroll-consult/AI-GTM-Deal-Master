@@ -75,7 +75,7 @@ import {
 import { loadAppState, loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
 import { moduleForMeeting, moduleHref, moduleOutcome } from '@/lib/modules';
-import { FocusScreen, PeopleGrid, ProgressBar, SignalState } from './ui';
+import { FocusScreen, PeopleGrid, ProgressBar, ProofMeter, DebriefHeader, SignalState } from './ui';
 
 interface RoomSessionProps {
   trajectory: Trajectory;
@@ -2007,16 +2007,17 @@ function Debrief({
               {improvedFrom !== null && <span data-improved=""> · Up from {improvedFrom}% last time</span>}
             </p>
           ) : (
-            <p data-debrief-score="" data-deal-desk="" className={`t-small font-medium ${verdictBad ? 'text-leak-ink' : verdictGood ? 'text-profit-ink' : 'text-ink'}`}>
-              {curriculum.room.deal_desk.label} · {verdict}
-            </p>
+            <div data-debrief-score="" data-deal-desk="" data-debrief-anchor="">
+              <DebriefHeader
+                status={`${curriculum.room.deal_desk.label} · ${verdict ?? ''}`}
+                title={soWhat}
+                tone={verdictBad ? 'leak' : verdictGood ? 'profit' : 'ink'}
+              />
+            </div>
           )}
           {wonTurn && (
             <WonLine turn={wonTurn} name={nameOf(wonTurn.speakerRole)} role={shortRole(splitSpeaker(wonTurn.speakerRole).role || wonTurn.speakerRole)} cast={castOf(wonTurn.speakerRole) ?? null} />
           )}
-          <p data-debrief-anchor="" className="t-body font-medium text-ink">
-            {soWhat}
-          </p>
           {debriefModule && outcome === 'paid' && (
             <p data-module-paid="" className="t-small font-medium text-profit-ink">
               {fillBoard(curriculum.room.modules.paid, { title: debriefModule.title })}
@@ -2030,16 +2031,15 @@ function Debrief({
           <div data-debrief-deal="">
             <details data-board-strip="" className="group">
               <summary data-deal-pulse="" className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
-                <span className="flex items-center gap-3">
-                  <span className="flex items-center gap-1.5" aria-hidden="true">
-                    {boardRows.map((row) => {
-                      const dot = row.state === 'proven' ? 'bg-profit' : 'border border-rule-strong bg-paper';
-                      const fresh = row.moved && row.state === 'proven' ? 'animate-pop' : '';
-                      return <span key={row.signal} className={`h-2 w-2 rounded-full ${dot} ${fresh}`} />;
-                    })}
-                  </span>
-                  <span className="t-small font-medium tabular-nums text-ink">{fillBoard(cardWords.proven_of, { n: barProven, total: barBoard.length })}</span>
-                </span>
+                <ProofMeter
+                  proven={barProven}
+                  total={barBoard.length}
+                  dots={boardRows.map((row) => ({
+                    key: row.signal,
+                    proven: row.state === 'proven',
+                    fresh: Boolean(row.moved && row.state === 'proven')
+                  }))}
+                />
                 <ChevronDown className="h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
               </summary>
               <div className="pt-4">
