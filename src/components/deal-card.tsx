@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowRight, Check, ChevronDown, ChevronRight } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ChevronRight, Repeat } from 'lucide-react';
 import { briefFaces } from '@/components/brief/brief-people';
 import { ProofMeter, VendorBadge } from '@/components/ui';
 import { VetoBadge } from '@/components/veto-badge';
@@ -16,9 +16,10 @@ import { DealBoard } from './deal-board';
 import type { Curriculum } from '@/lib/curriculum/load';
 import type { SignalId, Tier } from '@/lib/curriculum/schema';
 import { setUpRoom } from '@/lib/deal-room';
+import { meetingState } from '@/lib/meeting-state';
 import { moduleForMeeting, moduleHref } from '@/lib/modules';
 import { DEAL_MEETINGS, dealMeeting, type PathNode } from '@/lib/path';
-import { drillKey, type Trajectory } from '@/lib/store';
+import type { Trajectory } from '@/lib/store';
 
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
@@ -59,21 +60,31 @@ export function DealHairline({
   /** The spine's dots, from the board: a fresh proof pops, an at-risk target is the leak red. */
   meter?: { key: string; proven: boolean; fresh?: boolean; risk?: boolean }[];
 }) {
-  const stageTone = slipped ? 'text-leak-ink' : closedWon ? 'text-profit-ink' : '';
+  // The stage is a neutral cell on every stage (2026-12-15): danger red is only for a veto. A slip is a flag (amber dot),
+  // Closed won is proven (green dot). The words stay slate.
+  const stageDot = slipped ? 'bg-caution' : closedWon ? 'bg-profit' : null;
+  const stageCell = (
+    <>
+      {stageDot && <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${stageDot}`} />}
+      <span>{stage}</span>
+    </>
+  );
   const dots = Array.from({ length: total }, (_, index) => index < proven);
   const pill = (open: boolean) =>
     `inline-flex min-h-tap shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 t-small font-medium tabular-nums text-ink hover:bg-deep focus-visible:outline-rule-strong ${open ? 'bg-deep' : ''}`;
   if (onBrief) {
     return (
       <div data-deal-bar="" data-deal-spine="" className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-hairline pb-3">
-        <p className="min-w-0 t-small font-medium text-slate">
-          <span>{account}</span>
-          <span data-deal-money="" className="whitespace-nowrap tabular-nums"> · {figure}</span>
-          <span data-stage-pill="" {...(slipped ? { 'data-slipped': '' } : {})} className={`whitespace-nowrap ${stageTone}`}>
-            {' '}
-            · {stage}
+        {/* Telemetry: the account, Year 1, the stage and the n of 8 strip are separate cells, numerals tabular. */}
+        <div data-deal-telemetry="" className="flex min-w-0 flex-wrap items-center gap-y-1 t-small font-medium tabular-nums text-slate">
+          <span data-telemetry-cell="account" className="pr-3">{account}</span>
+          <span data-telemetry-cell="figure" data-deal-money="" className="whitespace-nowrap border-l border-hairline px-3">
+            {figure}
           </span>
-        </p>
+          <span data-telemetry-cell="stage" data-stage-pill="" {...(slipped ? { 'data-slipped': '' } : {})} className="inline-flex items-center gap-2 whitespace-nowrap border-l border-hairline pl-3">
+            {stageCell}
+          </span>
+        </div>
         <div className="-ml-3 flex items-center gap-1 lg:ml-0">
           <button type="button" data-spine-pill="brief" onClick={onBrief} className={pill(briefOpen)} aria-expanded={briefOpen}>
             <span>{briefLabel}</span>
@@ -92,9 +103,9 @@ export function DealHairline({
       <p className="hidden min-w-0 t-small font-medium text-slate lg:block">
         <span className="truncate">{account}</span>
         <span data-deal-money="" className="whitespace-nowrap tabular-nums"> · {figure}</span>
-        <span data-stage-pill="" {...(slipped ? { 'data-slipped': '' } : {})} className={`whitespace-nowrap ${stageTone}`}>
-          {' '}
-          · {stage}
+        <span data-stage-pill="" {...(slipped ? { 'data-slipped': '' } : {})} className="inline-flex items-center gap-2 whitespace-nowrap">
+          <span aria-hidden="true">{' '}·</span>
+          {stageCell}
         </span>
       </p>
       <button
@@ -151,7 +162,8 @@ export function DealCard({
   trajectory,
   tier,
   node,
-  played = {}
+  played = {},
+  due = 0
 }: {
   curriculum: Curriculum;
   trajectory: Trajectory;
@@ -159,6 +171,8 @@ export function DealCard({
   node: PathNode;
   /** Modules already played (AppState.modules), so the one this meeting names shows done. */
   played?: Record<string, unknown>;
+  /** Missed moves due today (dueSharpen): one quiet row inside the card, above the button. */
+  due?: number;
 }) {
   // One drawer at a time, each dropping from the spine it was opened from (Deal Pulse, 2026-12-15). Esc closes it.
   const [drawer, setDrawer] = useState<'ledger' | 'brief' | null>(null);
@@ -170,8 +184,11 @@ export function DealCard({
         return;
       }
       if (event.key !== 'Enter' || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+      // Enter plays the one action only when no field or overlay has focus, and no dialog is open.
+      const field = 'a, button, input, textarea, select, summary, [contenteditable="true"], [role="dialog"], dialog';
       const target = event.target as HTMLElement | null;
-      if (target?.closest('a, button, input, textarea, select, summary')) return;
+      if (target?.closest(field) || (document.activeElement as HTMLElement | null)?.closest(field)) return;
+      if (document.querySelector('[role="dialog"], [aria-modal="true"], dialog[open]')) return;
       const action = document.querySelector<HTMLAnchorElement>('[data-deal-card] a.btn-primary');
       action?.click();
     };
@@ -193,9 +210,9 @@ export function DealCard({
   const drill = node.kind === 'drill' ? /\/drill-(\d+)$/.exec(node.href) : null;
   const drillIndex = drill ? Number(drill[1]) - 1 : -1;
   const drillId = drill ? rubric.drills[drillIndex]?.id : undefined;
-  const tried = drillId ? trajectory.sessions.filter((session) => session.tier === tier && session.drillId === drillId) : [];
-  // "Retry" only after this meeting was played and lost; otherwise the action preps it.
-  const retry = tried.length > 0 && !(drillId && trajectory.drills[drillKey(tier, drillId)]?.passed);
+  // One meeting state for the button, its label and the timeline row: "Retry" only after this meeting was played and lost.
+  const state = meetingState(trajectory, tier, drillId);
+  const retry = state === 'retry';
   const ahead = drill ? meetingTargets(curriculum, trajectory, tier, drillIndex) : [];
   const meetingN = drill ? dealMeeting(tier, drillIndex) : null;
 
@@ -300,7 +317,7 @@ export function DealCard({
   );
 
   return (
-    <section data-deal-card="" aria-label="Your deal" className="lit-set flex flex-col gap-5 rounded-card border border-tableHairline p-5 shadow-sm lg:p-8">
+    <section data-deal-card="" aria-label="Your deal" className="flex flex-col gap-5 rounded-card border border-hairline bg-paper p-5 lg:p-8">
       {/* The spine: the deal on the left, two quiet drawers on the right. Each drawer drops directly beneath it. */}
       <DealHairline
         account={brief.account.name}
@@ -385,7 +402,7 @@ export function DealCard({
         )}
         {header.targets.length > 0 && (
           <div data-deal-targets="">
-            <ul data-deal-needs="" className="flex flex-wrap gap-2" aria-label={needs}>
+            <ul data-deal-needs="" className="flex flex-wrap gap-x-4 gap-y-2" aria-label={needs}>
               {header.targets.map((signal) => {
                 const hot = header.red.includes(signal);
                 const again = header.retest.includes(signal);
@@ -395,8 +412,14 @@ export function DealCard({
                     data-signal={signal}
                     {...(hot ? { 'data-risk': '' } : {})}
                     {...(again ? { 'data-retest': '' } : {})}
-                    className={`whitespace-nowrap rounded-full border px-3 py-1 t-small font-medium ${hot ? 'border-leak bg-leak-soft text-leak-ink' : 'border-hairline bg-paper text-ink'}`}
+                    className={`inline-flex items-center gap-2 whitespace-nowrap t-small font-medium ${hot ? 'text-leak-ink' : 'text-ink'}`}
                   >
+                    {/* A flat tag, not a button: red blocks, green was proven and is back under test, an open target is a hollow dot. */}
+                    <span
+                      aria-hidden="true"
+                      data-status-dot={hot ? 'risk' : again ? 'proven' : 'open'}
+                      className={`h-2 w-2 shrink-0 rounded-full ${hot ? 'bg-leak' : again ? 'bg-profit' : 'border border-rule-strong'}`}
+                    />
                     {again && <span className="text-slate">{words.retest} · </span>}
                     <span className="lg:hidden">{shortLabels[signal] ?? labels[signal]}</span>
                     <span className="hidden lg:inline">{labels[signal]}</span>
@@ -407,6 +430,19 @@ export function DealCard({
           </div>
         )}
       </div>
+
+      {/* Today's reps: maintenance, not the mission. One quiet row inside the card, above the button. */}
+      {due > 0 && (
+        <Link
+          href="/reps"
+          data-path-due=""
+          className="-mb-2 inline-flex min-h-tap items-center gap-2 self-start t-small font-medium tabular-nums text-charcoal transition duration-quick ease-settle hover:text-ink"
+        >
+          <Repeat className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+          <span>{fill(words.reps_due, { n: due })}</span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
+        </Link>
+      )}
 
       {/* Beat 3, the footer: the quiet prep rail on the left, the one forward action on the right. */}
       <div data-deal-footer="" className="flex flex-col gap-4 border-t border-hairline pt-5 lg:flex-row lg:items-center lg:justify-between">

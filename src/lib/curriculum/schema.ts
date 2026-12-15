@@ -709,7 +709,13 @@ export const roomSchema = z.object({
     room_moved: nonEmpty,
     follow_email: nonEmpty,
     up_next: nonEmpty,
-    share_label: nonEmpty
+    share_label: nonEmpty,
+    /** One meeting state (2026-12-15): the timeline row's word, the same state as the card's button. */
+    state_start: nonEmpty,
+    state_next: nonEmpty,
+    state_retry: nonEmpty,
+    /** Today's reps, one quiet row inside the card above the button. `{n}`. */
+    reps_due: nonEmpty
   }),
   /** Skills is the market (Round 13): Competition, Regulation and Market modules, one read, three decisions, one line to carry. */
   modules: z.object({
