@@ -303,7 +303,11 @@
     "room_moved": "{name} moved most",
     "follow_email": "Follow-up email",
     "up_next": "Up next: {title}",
-    "share_label": "Share"
+    "share_label": "Share",
+    "state_start": "Start",
+    "state_next": "Up next",
+    "state_retry": "Retry",
+    "reps_due": "Today's reps · {n} due"
   },
   "deal_intel": {
     "label": "Deal intel",
