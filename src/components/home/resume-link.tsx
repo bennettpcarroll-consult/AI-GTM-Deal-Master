@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { HERO_PATH } from '@/components/home/hero-script';
 import { hasSavedPath } from '@/lib/persistence';
 
 /**
@@ -12,11 +13,9 @@ import { hasSavedPath } from '@/lib/persistence';
 export function ResumeLink() {
   const [saved, setSaved] = useState(false);
   useEffect(() => setSaved(hasSavedPath()), []);
-  // A returner's one action is the hero's (Round 12, A-019), so the header stays quiet for them.
-  if (saved) return null;
   return (
-    <Link href={saved ? '/path' : '/start'} className="btn-quiet btn-small">
-      {saved ? 'Resume my deal →' : 'Start a deal'}
+    <Link href={saved ? '/path' : HERO_PATH} className="btn-quiet btn-small">
+      {saved ? 'Resume deal' : 'Enter the room'}
     </Link>
   );
 }
@@ -30,8 +29,8 @@ export function PrimaryCta({ className, start }: { className: string; start: str
   const [saved, setSaved] = useState(false);
   useEffect(() => setSaved(hasSavedPath()), []);
   return (
-    <Link href={saved ? '/path' : '/start'} className={className} data-primary-cta={saved ? 'resume' : 'start'}>
-      {saved ? 'Resume my deal →' : start}
+    <Link href={saved ? '/path' : HERO_PATH} className={className} data-primary-cta={saved ? 'resume' : 'start'}>
+      {saved ? 'Resume my deal' : start}
     </Link>
   );
 }

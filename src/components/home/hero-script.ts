@@ -34,33 +34,31 @@ export interface HeroMoveScript {
   hears: (name: (role: string) => string) => string;
 }
 
+/** The weak move's backchannel. A coaching line, not a buyer fact. */
+export const HERO_WHISPER = 'Do not pitch features into a security veto. Audit ownership first.';
+/** The hero's own deal, so Enter the room opens this track instead of an empty path. */
+export const HERO_PATH = `/path/?cluster=${HERO_CLUSTER}&vertical=${HERO_VERTICAL}`;
+
 export const HERO_MOVES: HeroMoveScript[] = [
   {
-    text: 'Our layer blocks every unsafe agent action automatically.',
-    optimal: false,
-    cooled: [CISO, SYSTEMS],
-    reply: () => 'Every vendor says automatically. Which of the four would it have stopped?',
-    hears: (n) => `${n(CISO)} stays Guarded. A promise, not a control.`
-  },
-  {
-    text: 'Let’s fast-track the sales agent and govern the rest later.',
+    text: 'Our harness blocks every unsafe agent action automatically.',
     optimal: false,
     cooled: [CISO, CIO, SYSTEMS],
-    reply: () => 'So the fifth unapproved agent gets a fast lane.',
-    hears: (n) => `${n(CISO)} holds the veto. ${n(CIO)} sides with security.`
+    reply: () => 'Every vendor says automatically. Which of the four would it have stopped?',
+    hears: (n) => `${n(CISO)} holds the veto. A promise, not a control.`
   },
   {
-    text: 'Who owns each one, and what can it write to?',
+    text: 'Who owns each of those four, and what production systems can they write to?',
     optimal: true,
     cooled: [SYSTEMS],
     reply: (n) => `Two have no owner. One edits renewal prices. Close that and ${n(CRO)} gets the sales agent.`,
-    hears: (n) => `${n(CISO)} names the veto’s price. ${n(CRO)} leans in. ${n(SYSTEMS)} stays Guarded.`
+    hears: (n) => `${n(CISO)} named the veto’s price. Decision criteria pinned.`
   }
 ];
 
 /** The hero's deal ledger: three MEDDPICC rows, before and after the strong move. A seat's role resolves to its name. */
 export const HERO_LEDGER = [
-  { label: 'Metrics', before: '30 agents live', after: '30 agents live', done: true },
-  { label: 'Champion', before: CRO, after: CRO, done: true },
-  { label: 'Decision criteria', before: 'Open', after: 'Owner + scoped writes', done: false }
+  { id: 'metrics', label: 'Metrics', before: '30 agents live', after: '30 agents live', done: true },
+  { id: 'champion', label: 'Champion', before: CRO, after: CRO, done: true },
+  { id: 'decision_criteria', label: 'Decision criteria', before: 'At risk', after: 'Owner + scoped writes', done: false }
 ];

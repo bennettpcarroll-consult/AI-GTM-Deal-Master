@@ -87,7 +87,7 @@ describe('a new learner always goes through setup', () => {
     const home = read('src/app/page.tsx');
     expect(home).not.toMatch(/addOrActivateTrajectory/);
     // A returning learner resumes; a new one builds a deal through setup (front door rebuild, 2026-12-09).
-    expect(read('src/components/home/resume-link.tsx')).toMatch(/href=\{saved \? '\/path' : '\/start'\}/);
+    expect(read('src/components/home/resume-link.tsx')).toMatch(/href=\{saved \? '\/path' : HERO_PATH\}/);
   });
 
   it('the hero demo room never creates a path', () => {
@@ -96,7 +96,8 @@ describe('a new learner always goes through setup', () => {
 
   it('only an explicit pick creates a path: setup, an added industry or an accepted challenge', () => {
     // /cases forwards to Brief › Account (2026-12-06), so a case file no longer creates a path.
-    const allowed = ['src/app/start/page.tsx', 'src/components/add-industry.tsx', 'src/app/challenge/page.tsx'];
+    // /path/ creates a path only when the URL names a cluster and a vertical (the homepage matrix and Enter the room).
+    const allowed = ['src/app/start/page.tsx', 'src/components/add-industry.tsx', 'src/app/challenge/page.tsx', 'src/app/path/page.tsx'];
     const callers = execSync("grep -rl 'addOrActivateTrajectory(' src --include=*.tsx", { cwd: new URL('../../', import.meta.url) })
       .toString()
       .trim()

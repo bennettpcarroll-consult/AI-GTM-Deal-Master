@@ -125,10 +125,12 @@ describe('the signing limit is deal state, and the stages can fall back (Round 1
     expect(read('src/components/deal-card.tsx')).toContain('words.signs');
   });
 
-  it('five stages with exit criteria on the front door, never dollar bands', () => {
+  it('five stages stay the buying ladder, and the front door uses them without dollar bands', () => {
     expect(curriculum.room.forecast.stages).toEqual(['Discovery', 'Validation', 'Business case', 'Procurement', 'Closed won']);
     const home = read('src/app/page.tsx');
-    expect(home).toContain('curriculum.room.forecast.stages.map');
+    // The five cards left the homepage for the four-beat loop. The stage names still label the hero's proof meter.
+    expect(home).toContain('curriculum.room.forecast.stages');
+    expect(read('src/components/home/home-sections.tsx')).toContain('id="loop"');
     expect(home).not.toContain('acv_band');
   });
 });

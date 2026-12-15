@@ -11,10 +11,10 @@ import { play } from '@/components/sound';
 import { SeatStrip } from '@/components/seat-strip';
 import { Eyebrow, Loading, ProgressionRow, SurfaceCard } from '@/components/ui';
 import { arcFor, dealAccount, loadCurriculum } from '@/lib/curriculum/load';
-import type { Tier } from '@/lib/curriculum/schema';
+import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type MarketVerticalId, type Tier } from '@/lib/curriculum/schema';
 import { dealMeeting, pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
 import { assignmentForRole, firstNameForRole } from '@/lib/role-archetypes';
-import { setReviewer } from '@/lib/store';
+import { addOrActivateTrajectory, setReviewer } from '@/lib/store';
 import { dayKey } from '@/lib/engagement';
 import { dueSharpen } from '@/lib/sharpen';
 import { useAppState } from '@/lib/use-app-state';
@@ -27,12 +27,24 @@ export default function PathPage() {
   const [doneHref, setDoneHref] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(true);
   useEffect(() => {
-    const done = new URLSearchParams(window.location.search).get('done');
-    if (!done) return;
-    window.history.replaceState(null, '', window.location.pathname);
-    setDoneHref(done);
-    setRevealed(false);
-  }, []);
+    const params = new URLSearchParams(window.location.search);
+    const done = params.get('done');
+    const cluster = params.get('cluster');
+    const vertical = params.get('vertical');
+    if (cluster && vertical && (CLUSTER_IDS as readonly string[]).includes(cluster) && (VERTICAL_IDS as readonly string[]).includes(vertical)) {
+      update((current) => addOrActivateTrajectory(current, cluster as ClusterId, vertical as MarketVerticalId, []));
+    }
+    if (!done && !cluster && !vertical) return;
+    params.delete('done');
+    params.delete('cluster');
+    params.delete('vertical');
+    const rest = params.toString();
+    window.history.replaceState(null, '', rest ? `${window.location.pathname}?${rest}` : window.location.pathname);
+    if (done) {
+      setDoneHref(done);
+      setRevealed(false);
+    }
+  }, [update]);
   const activeTrajectory = state?.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
   const beat: ProgressBeat | null = state && activeTrajectory ? progressBeat(pathFor(curriculum, state, activeTrajectory), doneHref) : null;
   const playing = Boolean(beat);

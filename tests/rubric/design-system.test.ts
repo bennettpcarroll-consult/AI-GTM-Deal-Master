@@ -332,3 +332,47 @@ describe('brand identity hierarchy (system PRD section 6.2)', () => {
     expect(debrief).toContain('data-debrief-anchor');
   });
 });
+
+describe('homepage wave 1', () => {
+  const scanned = files(join(ROOT, 'src'), /\.(tsx?|css)$/).map(read);
+  const homeFiles = scanned.filter(({ path }) => path === 'src/app/page.tsx' || path.startsWith('src/components/home/'));
+
+  it('DS-WAVE1-01 purges the remaining yellow and cream hexes', () => {
+    const banned = /#fff3d9|#faf8f4|#fffdf9|#f3e7d3|#f6e9c8|rgb\(96 72 28|rgb\(60 44 16/i;
+    const bad = scanned.filter(({ text }) => banned.test(text)).map(({ path }) => path);
+    expect(bad).toEqual([]);
+  });
+
+  it('DS-WAVE1-02 keeps emerald off the nav pill', () => {
+    expect(css.text).not.toMatch(/nav-halogen-pill[\s\S]{0,500}16 185 129/);
+    expect(read(join(ROOT, 'src/components/ui.tsx')).text).not.toMatch(/16 185 129/);
+  });
+
+  it('DS-WAVE1-03 keeps hex, arbitrary type and contradictory weights off the homepage', () => {
+    const bad = homeFiles.flatMap(({ path, text }) => {
+      const hex = text.match(/#[0-9a-fA-F]{3,8}\b/g) ?? [];
+      const size = text.match(/text-\[\d+(?:\.\d+)?px\]/g) ?? [];
+      const weights = text.match(/font-medium font-normal|font-normal font-medium/g) ?? [];
+      return [...hex, ...size, ...weights].map((hit) => `${path}: ${hit}`);
+    });
+    expect(bad).toEqual([]);
+  });
+
+  it('DS-WAVE1-04 keeps the spoken serif inside BuyerQuote on the homepage', () => {
+    // The kit still requires font-serif or t-stage on the title card, the deal signal and the room line.
+    // Those files are outside this homepage gate.
+    const bad = homeFiles.filter(({ text }) => /font-serif|t-stage|t-quote/.test(text)).map(({ path }) => path);
+    expect(bad).toEqual([]);
+    expect(read(join(ROOT, 'src/components/ui.tsx')).text).toContain('function BuyerQuote');
+    expect(css.text).toMatch(/\.t-spoken \{[^}]*italic/);
+  });
+
+  it('DS-WAVE1-05 drops the quiz frame and deep-links every room', () => {
+    const home = homeFiles.map(({ text }) => text).join('\n');
+    expect(home).not.toMatch(/You’re graded|You're graded|Try another move|data-state="right"|data-state="wrong"|Harborline/);
+    expect(read(join(ROOT, 'src/components/home/resume-link.tsx')).text).toContain('HERO_PATH');
+    expect(read(join(ROOT, 'src/components/home/matrix-model.ts')).text).toContain('cluster=');
+    expect(read(join(ROOT, 'src/components/home/matrix-model.ts')).text).toContain('vertical=');
+    expect(read(join(ROOT, 'src/app/path/page.tsx')).text).toContain('addOrActivateTrajectory');
+  });
+});
