@@ -785,7 +785,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             onLedger={() => setLedger((open) => !open)}
           />
           {ledger && (
-            <DealBoard rows={dealBoard(curriculum, trajectory)} words={curriculum.room.board} nameFor={(role) => role} highlight={[]} />
+            <DealBoard rows={dealBoard(curriculum, trajectory)} words={curriculum.room.board} nameFor={memoryName} highlight={[]} />
           )}
           <Huddle
             label={fill(huddleCopy.label, { n: dealMeeting(tier, drillIndex) })}

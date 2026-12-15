@@ -20,15 +20,6 @@ import { moduleForMeeting, moduleHref } from '@/lib/modules';
 import { DEAL_MEETINGS, dealMeeting, type PathNode } from '@/lib/path';
 import { drillKey, type Trajectory } from '@/lib/store';
 
-const SHORT_SIGNAL: Partial<Record<SignalId, string>> = {
-  economic_buyer: 'Buyer',
-  decision_criteria: 'Criteria',
-  decision_process: 'Process',
-  paper_process: 'Paper',
-  identify_pain: 'Pain',
-  competition: 'Rival'
-};
-
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 
@@ -70,7 +61,7 @@ export function DealHairline({
       <button
         type="button"
         onClick={onLedger}
-        className="inline-flex h-control max-w-full shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-2 t-meta font-medium tabular-nums text-ink hover:bg-deep lg:hidden"
+        className="inline-flex min-h-tap max-w-full shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-2 t-meta font-medium tabular-nums text-ink hover:bg-deep lg:hidden"
         aria-expanded={ledgerOpen}
         aria-label={`${proven} of ${total}`}
       >
@@ -80,7 +71,7 @@ export function DealHairline({
       <button
         type="button"
         onClick={onLedger}
-        className="hidden h-control shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-2 t-meta font-medium tabular-nums text-ink hover:bg-deep lg:inline-flex"
+        className="hidden min-h-tap shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-2 t-meta font-medium tabular-nums text-ink hover:bg-deep lg:inline-flex"
         aria-expanded={ledgerOpen}
         aria-label={`${proven} of ${total}`}
       >
@@ -173,6 +164,8 @@ export function DealCard({
   const provenBefore = provenOutside(trajectory, tier, drillId);
   const provenBeforeFailure = latestDrill?.drillId ? provenOutside(trajectory, latestDrill.tier, latestDrill.drillId) : provenBefore;
   const labels = Object.fromEntries(board.map((row) => [row.signal, row.label])) as Partial<Record<SignalId, string>>;
+  // Phone chips use the curriculum's one-word signal names (frameworks/meddpicc.json `short`).
+  const shortLabels = Object.fromEntries((curriculum.frameworks.meddpicc?.signals ?? []).map((signal) => [signal.id, signal.short])) as Partial<Record<SignalId, string>>;
   const sized = board.some((row) => row.signal === 'metrics' && row.state === 'proven');
   const proven = new Set<SignalId>([...board.filter((row) => row.state === 'proven').map((row) => row.signal), ...provenBeforeFailure]);
   const header = dealHeader({
@@ -281,7 +274,7 @@ export function DealCard({
                     {...(hot ? { 'data-risk': '' } : {})}
                     className={`whitespace-nowrap rounded-full border px-3 py-1 t-small font-medium ${hot ? 'border-leak bg-leak-soft text-leak-ink' : 'border-hairline bg-paper text-ink'}`}
                   >
-                    <span className="lg:hidden">{SHORT_SIGNAL[signal] ?? labels[signal]}</span>
+                    <span className="lg:hidden">{shortLabels[signal] ?? labels[signal]}</span>
                     <span className="hidden lg:inline">{labels[signal]}</span>
                   </li>
                 );
@@ -318,7 +311,7 @@ export function DealCard({
         <div className="flex flex-col items-start gap-2">
           {veto && (
             <Link href="/brief" data-veto-module="" className="inline-flex items-center gap-1 t-small font-medium text-ink hover:underline">
-              Account brief
+              {fill(words.veto_link, { name: vetoName })}
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           )}
