@@ -20,6 +20,8 @@ import { completePillar, drillsPassed, type SessionRecord } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 import { forecastFor } from '@/lib/forecast';
 import { dealBoard, fillBoard } from '@/lib/deal-board';
+import { DealHairline } from '@/components/deal-card';
+import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
 import { DealBoard } from '@/components/deal-board';
 
 /**
@@ -36,6 +38,7 @@ export function RecapPage() {
   const ready = Boolean(trajectory && validTier && drillsPassed(trajectory, tier) === 3);
   const complete = Boolean(trajectory?.boss[String(tier)]?.passed);
   const [shared, setShared] = useState(false);
+  const [ledger, setLedger] = useState(false);
   const [showAllQuotes, setShowAllQuotes] = useState(false);
 
   useEffect(() => {
@@ -144,11 +147,21 @@ export function RecapPage() {
             {/* The deal review reads the deal board (Round 12, T1, T3): the stage, what it needs next, the eight signals.
                 The report card (drills, first time, a signal count) left. */}
             <div data-review-deal="" className="mt-6 flex flex-col gap-3">
+              <DealHairline
+                account={dealBrief(curriculum, trajectory).account.name}
+                figure={board.some((row) => row.signal === 'metrics' && row.state === 'proven') ? fillBoard(curriculum.room.deal_card.y1, { amount: formatMoneyK(dealEconomics(curriculum, trajectory).yearOneK) }) : curriculum.room.deal_card.year_open}
+                stage={forecast.label}
+                proven={board.filter((row) => row.state === 'proven').length}
+                total={board.length}
+                slipped={Boolean(forecast.slipped)}
+                closedWon={forecast.label === 'Closed won'}
+                ledgerOpen={ledger}
+                onLedger={() => setLedger((open) => !open)}
+              />
               <p data-review-stage="" className="t-small font-medium text-slate">
-                {curriculum.room.deal_card.stage} · <span className="text-ink">{forecast.label}</span>
-                {forecast.needs.length > 0 ? ` · ${fillBoard(curriculum.room.board.needs, { signals: forecast.needs.map((signal) => board.find((row) => row.signal === signal)?.label ?? signal).join(', ') })}` : ''}
+                {forecast.needs.length > 0 ? fillBoard(curriculum.room.board.needs, { signals: forecast.needs.map((signal) => board.find((row) => row.signal === signal)?.label ?? signal).join(', ') }) : ''}
               </p>
-              <DealBoard rows={board} words={curriculum.room.board} nameFor={nameFor} highlight={rubric.drills.flatMap((drill) => drill.target_signals)} />
+              {ledger && <DealBoard rows={board} words={curriculum.room.board} nameFor={nameFor} highlight={rubric.drills.flatMap((drill) => drill.target_signals)} />}
             </div>
 
             {queued > 0 && (
@@ -222,9 +235,10 @@ export function RecapPage() {
             <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
               <Link
                 href={nextHref}
-                className="btn-primary sm:w-auto sm:px-10"
+                className="btn-primary w-full sm:w-auto sm:px-10"
               >
                 {last ? 'Take the final review' : `Prep meeting ${dealMeeting(tier + 1, 0)}`} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper sm:inline">Enter</span>
               </Link>
             </div>
           </div>

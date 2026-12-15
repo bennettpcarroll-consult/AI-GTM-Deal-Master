@@ -104,20 +104,17 @@ export function Huddle({
             {ask && <HuddleLine member={se} lines={[ask]} />}
           </ol>
         </HuddleSplitLayout>
-        {/* On a phone only Walk in pins; the field signal and rules sit here, so the last line clears the footer (Round 9, A-023). */}
-        <div className="flex flex-col gap-1 sm:hidden empty:hidden">{footer}</div>
+        <div className="mt-6 flex flex-col gap-1 sm:hidden empty:hidden">{footer}</div>
+        <div className="flex flex-col gap-3 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="hidden min-w-0 sm:block">{footer}</div>
+          <button type="button" className="btn-primary w-full shrink-0 whitespace-nowrap sm:w-auto sm:px-10" onClick={onWalkIn} disabled={!ready}>
+            <span>{walkIn}</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {/* No keycap on a disabled action (Round 10, A-015): it shows once Walk in is live. */}
+            {ready && <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper sm:inline">Enter</span>}
+          </button>
+        </div>
       </section>
-
-      {/* One action. On a phone the row stays pinned in view (Round 7, B-020); the field signal rides in it (UX-09). */}
-      <div className="sticky bottom-3 z-10 flex flex-col gap-3 rounded-panel border border-hairline bg-paper px-6 py-4 shadow-card sm:flex-row sm:items-center sm:justify-between lg:static lg:shadow-sm">
-        <div className="hidden min-w-0 flex-col gap-1 sm:flex">{footer}</div>
-        <button type="button" className="btn-primary shrink-0 whitespace-nowrap sm:w-auto sm:px-10" onClick={onWalkIn} disabled={!ready}>
-          <span>{walkIn}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          {/* No keycap on a disabled action (Round 10, A-015): it shows once Walk in is live. */}
-          {ready && <span className="hidden rounded-xs bg-canvasPaper/15 px-1.5 py-0.5 text-small font-medium text-canvasPaper sm:inline">Enter</span>}
-        </button>
-      </div>
     </div>
   );
 }

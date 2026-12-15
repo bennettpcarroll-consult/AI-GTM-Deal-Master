@@ -246,6 +246,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   }, []);
   // "Catch the line": on an interrupt, the learner taps the risky sentence first. Not scored, so it never changes a grade.
   const [leaving, setLeaving] = useState(false);
+  const [ledger, setLedger] = useState(false);
   const [caught, setCaught] = useState<{ beatId: string; pick: number; seen: boolean } | null>(null);
   const [reaction, setReaction] = useState<{
     learnerTurn: Turn | null;
@@ -779,7 +780,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             proven={dealBoard(curriculum, trajectory).filter((row) => row.state === 'proven').length}
             total={SIGNAL_IDS.length}
             slipped={Boolean(forecastFor(curriculum, trajectory).slipped)}
+            closedWon={forecastFor(curriculum, trajectory).label === 'Closed won'}
+            ledgerOpen={ledger}
+            onLedger={() => setLedger((open) => !open)}
           />
+          {ledger && (
+            <DealBoard rows={dealBoard(curriculum, trajectory)} words={curriculum.room.board} nameFor={(role) => role} highlight={[]} />
+          )}
           <Huddle
             label={fill(huddleCopy.label, { n: dealMeeting(tier, drillIndex) })}
             anchor={anchor}
@@ -1103,6 +1110,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         }
       >
         {/* Row 2: one line, the anchor and its signals (L opens the Deal drawer), then #call-backchannel (C) (Round 8, T5) */}
+        <DealHairline
+          account={dealBrief(curriculum, trajectory).account.name}
+          figure={sizedBefore ? fillBoard(curriculum.room.deal_card.y1, { amount: formatMoneyK(economics.yearOneK) }) : curriculum.room.deal_card.year_open}
+          stage={forecastFor(curriculum, trajectory).label}
+          proven={dealBoard(curriculum, trajectory).filter((row) => row.state === 'proven').length}
+          total={SIGNAL_IDS.length}
+          slipped={Boolean(forecastFor(curriculum, trajectory).slipped)}
+          closedWon={forecastFor(curriculum, trajectory).label === 'Closed won'}
+          onLedger={() => handleAsideModeChange('drawer')}
+        />
         <DealTelemetryRibbon
           anchor={anchor}
           signals={roomSignals}
@@ -1848,6 +1865,7 @@ function Debrief({
   );
   const nameOf = (speaker: string) => castOf(speaker)?.firstName ?? splitSpeaker(speaker).name;
   const [shared, setShared] = useState(false);
+  const [ledger, setLedger] = useState(false);
   // The same deal on this pillar, with the sender's first-time count and nothing else: no moves, no answers.
   const shareMeeting = async () => {
     const [clusterId, verticalId, seatId] = trajectoryId.split('__') as [ClusterId, VerticalId, string | undefined];
@@ -1998,7 +2016,17 @@ function Debrief({
     >
       <div className="mx-auto flex w-full flex-1 flex-col gap-4 py-4">
         {trajectory && (
-          <DealHairline account={barAccount} figure={barFigure} stage={after.label} proven={barProven} total={barBoard.length} slipped={Boolean(after.slipped)} />
+          <DealHairline
+            account={barAccount}
+            figure={barFigure}
+            stage={after.label}
+            proven={barProven}
+            total={barBoard.length}
+            slipped={Boolean(after.slipped)}
+            closedWon={after.label === 'Closed won'}
+            ledgerOpen={ledger}
+            onLedger={() => setLedger((open) => !open)}
+          />
         )}
         <section data-debrief="" aria-label="Debrief" className="lit-set flex flex-col gap-4 rounded-card border border-tableHairline bg-paper p-5 shadow-sm lg:p-8">
           {isBoss ? (
@@ -2029,8 +2057,15 @@ function Debrief({
             </Link>
           )}
           <div data-debrief-deal="">
-            <details data-board-strip="" className="group">
-              <summary data-deal-pulse="" className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+            <details open={ledger} data-board-strip="" className="group">
+              <summary
+                data-deal-pulse=""
+                onClick={(event) => {
+                  event.preventDefault();
+                  setLedger((open) => !open);
+                }}
+                className="sr-only"
+              >
                 <ProofMeter
                   label={fillBoard(cardWords.proven_of, { n: barProven, total: barBoard.length })}
                   dots={boardRows.map((row) => ({
@@ -2105,8 +2140,9 @@ function Debrief({
                   <Repeat className="h-4 w-4" aria-hidden="true" /> Retry {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
                 </button>
               ) : grade.passed ? (
-                <Link href={continueHref} className="btn-primary sm:w-auto sm:px-8">
+                <Link href={continueHref} className="btn-primary w-full sm:w-auto sm:px-8">
                   Continue <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper sm:inline">Enter</span>
                 </Link>
               ) : (
                 <button type="button" onClick={onRetake} className="btn-primary sm:w-auto sm:px-8">
