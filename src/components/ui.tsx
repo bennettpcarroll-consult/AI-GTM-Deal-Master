@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { useState, type ReactNode } from 'react';
+import { useState, type HTMLAttributes, type ReactNode } from 'react';
 import { Award, Blocks, ChevronLeft, Circle, CircleCheck, CircleDot, X } from 'lucide-react';
 import type { Mastery } from '@/lib/skills';
 import { logoFor, publicAsset, tileMark } from '@/lib/logos';
@@ -317,6 +317,178 @@ export function StatusPill({
     >
       {children}
     </span>
+  );
+}
+
+export function SurfaceCard({
+  children,
+  variant = 'default',
+  pad = true,
+  className = '',
+  ...rest
+}: {
+  children: ReactNode;
+  variant?: 'default' | 'lit' | 'stage' | 'interstitial';
+  pad?: boolean;
+  className?: string;
+} & HTMLAttributes<HTMLElement>) {
+  const skin = variant === 'lit' || variant === 'interstitial' ? 'lit-set' : variant === 'stage' ? 'bg-stagePaper' : 'bg-paper';
+  return (
+    <section className={`rounded-card border border-hairline ${pad ? 'px-6' : ''} ${skin} ${className}`} {...rest}>
+      {children}
+    </section>
+  );
+}
+
+export function PageTitle({
+  children,
+  className = '',
+  as: Tag = 'h1',
+  ...rest
+}: {
+  children: ReactNode;
+  className?: string;
+  as?: 'h1' | 'h2';
+} & HTMLAttributes<HTMLHeadingElement>) {
+  return (
+    <Tag className={`t-page-title text-ink ${className}`} {...rest}>
+      {children}
+    </Tag>
+  );
+}
+
+export function SectionTitle({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <h2 className={`t-section-title text-ink ${className}`}>{children}</h2>;
+}
+
+/** Sentence case. The kit forbids uppercase kickers, so the tracking carries the eyebrow. */
+export function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const tone = /\btext-/.test(className) ? '' : 'text-slate';
+  return <p className={`t-eyebrow ${tone} ${className}`}>{children}</p>;
+}
+
+export function BuyerQuote({
+  children,
+  name,
+  role,
+  embedded = false
+}: {
+  children: ReactNode;
+  name?: string;
+  role?: string;
+  /** The quote alone, so a parent can add the portrait beside the attribution. */
+  embedded?: boolean;
+}) {
+  const quote = <blockquote className="t-spoken text-ink">“{children}”</blockquote>;
+  if (embedded) return quote;
+  return (
+    <figure className="flex flex-col gap-2">
+      {quote}
+      {(name || role) && (
+        <figcaption className="t-meta text-slate">
+          {name && <span className="font-medium text-ink">{name}</span>}
+          {role ? `, ${role}` : ''}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+export function ProofMeter({
+  label,
+  className = '',
+  dots
+}: {
+  /** The curriculum's proven_of line, filled by the caller. */
+  label: string;
+  className?: string;
+  dots?: { key: string; proven: boolean; fresh?: boolean; risk?: boolean }[];
+}) {
+  return (
+    <span data-proof-meter="" className={`inline-flex items-center gap-3 ${className}`}>
+      {dots && (
+        <span className="flex items-center gap-1.5" aria-hidden="true">
+          {dots.map((dot) => (
+            <span
+              key={dot.key}
+              className={`h-2 w-2 rounded-full ${dot.proven ? 'bg-profit' : dot.risk ? 'bg-leak' : 'border border-rule-strong bg-paper'} ${dot.fresh ? 'animate-pop' : ''}`}
+            />
+          ))}
+        </span>
+      )}
+      <span className="t-meta font-medium tabular-nums text-ink">
+        {label}
+      </span>
+    </span>
+  );
+}
+
+export function TopBarControl({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <span className={`inline-flex h-control shrink-0 items-center whitespace-nowrap ${className}`}>{children}</span>;
+}
+
+export function ProgressionRow({ active, className = '', children }: { active: boolean; className?: string; children: ReactNode }) {
+  return (
+    <div data-progression={active ? 'active' : 'idle'} className={`flex w-full items-center gap-4 border px-4 ${active ? 'path-node-lit rounded-panel border-tableHairline py-3' : 'border-transparent py-1'} ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+export function StakeholderBadge({
+  name,
+  role,
+  variant = 'inline-meta'
+}: {
+  name: string;
+  role?: string;
+  variant?: 'huddle' | 'seat-compact' | 'seat-active' | 'inline-meta';
+}) {
+  if (variant === 'seat-compact') {
+    return (
+      <span className="min-w-0">
+        <span data-seat-name="" className="block break-words t-meta font-medium text-ink">{name}</span>
+        {role && <span className="block break-words t-eyebrow text-slate">{role}</span>}
+      </span>
+    );
+  }
+  if (variant === 'seat-active' || variant === 'huddle') {
+    return (
+      <span className="min-w-0">
+        <span data-seat-name="" className="block break-words t-section-title text-ink">{name}</span>
+        {role && <span className="mt-0.5 block break-words t-meta text-slate">{role}</span>}
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-2">
+      <span className="t-meta font-medium text-ink">{name}</span>
+      {role && <span className="t-eyebrow text-slate">{role}</span>}
+    </span>
+  );
+}
+
+export function DebriefHeader({ status, title, tone = 'ink' }: { status: string; title: string; tone?: 'profit' | 'leak' | 'ink' }) {
+  const color = tone === 'profit' ? 'text-profit-ink' : tone === 'leak' ? 'text-leak-ink' : 'text-ink';
+  return (
+    <div data-debrief-header="" className="flex flex-col gap-2">
+      <Eyebrow className={color}>{status}</Eyebrow>
+      <PageTitle>{title}</PageTitle>
+    </div>
+  );
+}
+
+/** The huddle's two columns share one top edge: the objective on the left, the pick on the right. */
+export function HuddleSplitLayout({ pick, children }: { pick?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+      <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">{children}</div>
+      {pick && (
+        <div data-huddle-pick="" className="flex min-w-0 flex-col justify-start gap-4 border-t border-tableHairline pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          {pick}
+        </div>
+      )}
+    </div>
   );
 }
 

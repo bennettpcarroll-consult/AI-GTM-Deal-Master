@@ -9,7 +9,7 @@ import { Glyph } from '@/components/glyph';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
 import { SeatStrip } from '@/components/seat-strip';
-import { Loading } from '@/components/ui';
+import { Eyebrow, Loading, ProgressionRow, SurfaceCard } from '@/components/ui';
 import { arcFor, dealAccount, loadCurriculum } from '@/lib/curriculum/load';
 import type { Tier } from '@/lib/curriculum/schema';
 import { dealMeeting, pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
@@ -118,7 +118,7 @@ export default function PathPage() {
             {/* One thread (Round 9, T1): the deal card is read first on every width, then the pillars below it. */}
             {upNext && <DealCard curriculum={curriculum} trajectory={trajectory} tier={upNext.tier} node={upNext.node} played={state.modules} />}
             {/* Deal is the deal only (Round 13, T5): competitive, market and regulation left for Skills. The account brief stays one tap away. */}
-            <Link href="/brief" data-brief-link="" className="self-start t-small font-medium text-ink hover:underline">
+            <Link href="/brief" data-brief-link="" className="self-start px-5 t-small font-medium text-ink hover:underline lg:px-8">
               {curriculum.room.modules.brief}
             </Link>
             {dueRow}
@@ -146,16 +146,9 @@ export default function PathPage() {
                     const isCurrent = sNode.state === 'current';
                     const label = labelOf(tier, node);
                     return (
-                      <li
-                        key={`${tier}-${node.key}`}
-                        data-deal-step={node.kind}
-                        className={`relative flex items-center gap-4 ${
-                          isCurrent
-                            ? 'path-node-lit -mx-2 rounded-panel border border-tableHairline px-3 py-3 transition duration-quick ease-settle hover:border-ink'
-                            : 'py-1'
-                        }`}
-                      >
+                      <li key={`${tier}-${node.key}`} data-deal-step={node.kind} className={`relative ${isCurrent ? 'path-node-lit' : ''}`}>
                         {!isLast && !isCurrent && <span aria-hidden="true" className="path-route absolute left-5 top-12 -bottom-4" />}
+                        <ProgressionRow active={isCurrent}>
                         <PathButton
                           node={sNode}
                           fresh={fresh}
@@ -163,7 +156,7 @@ export default function PathPage() {
                         />
                         <div className="flex min-w-0 flex-1 flex-col">
                           {(isCurrent || label) && (
-                            <span className={`t-small font-medium tabular-nums ${isCurrent ? 'text-ink' : 'text-slate'}`}>
+                            <span className={`t-meta font-medium tabular-nums ${isCurrent ? 'text-ink' : 'text-slate'}`}>
                               {[isCurrent ? (fresh ? 'Start' : 'Up next') : null, label].filter(Boolean).join(' · ')}
                             </span>
                           )}
@@ -180,6 +173,7 @@ export default function PathPage() {
                             </Link>
                           )}
                         </div>
+                        </ProgressionRow>
                       </li>
                     );
                   })}
@@ -190,8 +184,8 @@ export default function PathPage() {
               const ahead = flat.filter(({ tier }) => tier > windowTier);
               const fold = (rows: typeof flat, mark: string, text: string) => (
                 <details data-deal-fold={mark} className="group">
-                  <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 t-small font-medium text-slate transition-colors duration-quick ease-settle hover:text-ink [&::-webkit-details-marker]:hidden">
-                    <span className="tabular-nums">{text}</span>
+                  <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 transition-colors duration-quick ease-settle hover:text-ink [&::-webkit-details-marker]:hidden">
+                    <Eyebrow className="tabular-nums text-slate">{text}</Eyebrow>
                     <ChevronDown className="h-4 w-4 shrink-0 transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
                   </summary>
                   <div className="pt-4">{trail(rows)}</div>
@@ -202,11 +196,11 @@ export default function PathPage() {
                 return list.length > 1 ? `Meetings ${list[0]} to ${list.at(-1)}` : list.length === 1 ? `Meeting ${list[0]}` : '';
               };
               return (
-                <section data-deal-timeline="" aria-label="The deal" className="flex flex-col gap-5 rounded-card border border-hairline bg-paper p-6 shadow-sm">
+                <SurfaceCard data-deal-timeline="" aria-label="The deal" className="flex flex-col gap-5 py-6 shadow-sm">
                   {done.length > 0 && fold(done, 'done', `${span(done)} · done`)}
                   {trail(now)}
                   {ahead.length > 0 && fold(ahead, 'ahead', `${span(ahead)} · final review`)}
-                </section>
+                </SurfaceCard>
               );
             })()}
           </div>

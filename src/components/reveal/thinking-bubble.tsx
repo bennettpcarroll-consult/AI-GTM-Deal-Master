@@ -6,6 +6,7 @@ import type { SignalId } from '@/lib/curriculum/schema';
 import { splitSpeaker } from '@/lib/reveal';
 import { assignmentForRole, type ArchetypeAssignment } from '@/lib/role-archetypes';
 import type { Turn } from '@/lib/simulator';
+import { BuyerQuote } from '@/components/ui';
 import { RolePortrait } from './role-portrait';
 import type { ReadNote } from './use-reveal';
 
@@ -288,14 +289,14 @@ export function WonLine({
   cast: (ArchetypeAssignment & { firstName: string }) | null;
 }) {
   return (
-    <figure data-won-line="" className="flex items-start gap-4">
-      <RolePortrait assignment={cast ?? assignmentForRole(turn.speakerRole)} size="lg" />
-      <div className="min-w-0">
-        <blockquote className="t-stage max-w-stage font-serif font-normal italic text-ink">“{turn.content}”</blockquote>
-        <figcaption className="mt-2 t-small font-medium text-slate">
+    <figure data-won-line="" className="flex flex-col gap-2">
+      <BuyerQuote embedded>{turn.content}</BuyerQuote>
+      <figcaption className="flex items-center gap-2 t-small font-medium text-slate">
+        <RolePortrait assignment={cast ?? assignmentForRole(turn.speakerRole)} size="md" />
+        <span>
           <span className="text-ink">{name}</span>, {role}
-        </figcaption>
-      </div>
+        </span>
+      </figcaption>
     </figure>
   );
 }

@@ -9,7 +9,7 @@ import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import { SeatStrip } from '@/components/seat-strip';
-import { Loading, VendorBadge } from '@/components/ui';
+import { Eyebrow, Loading, PageTitle, SectionTitle, SurfaceCard, VendorBadge } from '@/components/ui';
 import { dealBrief, type DealBrief } from '@/lib/brief';
 import { dealBook } from '@/lib/follow-up';
 import { splitSpeaker } from '@/lib/reveal';
@@ -81,10 +81,10 @@ export default function BriefAccountPage() {
         <BriefTabs active="account" />
         {!brief.company && <SeatStrip curriculum={curriculum} state={state} trajectory={trajectory} update={update} />}
 
-        <section aria-label="Account" className="overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
+        <SurfaceCard pad={false} aria-label="Account" className="overflow-hidden shadow-sm">
           <div className="flex flex-col gap-3 p-6">
-            <p className="t-small font-medium text-slate">Account · {brief.account.layer}</p>
-            <h2 className="t-title">{brief.account.name}</h2>
+            <Eyebrow>Account · {brief.account.layer}</Eyebrow>
+            <PageTitle as="h2">{brief.account.name}</PageTitle>
             <p className="t-body text-charcoal">{brief.account.situation}</p>
             {brief.account.intel.length > 0 && (
               <ul className="flex flex-col gap-1.5">
@@ -111,7 +111,7 @@ export default function BriefAccountPage() {
             </p>
           )}
           {brief.account.disclosure && <p className="border-t border-hairline px-6 py-3 text-small font-medium italic text-slate">{brief.account.disclosure}</p>}
-        </section>
+        </SurfaceCard>
 
         {brief.case && <CasePlay play={brief.case} disclosed={Boolean(brief.account.disclosure)} pillarStates={pillarStates} />}
 
@@ -164,7 +164,7 @@ function Glance({ cell }: { cell: GlanceCell }) {
   const inner = (
     <>
       <dt className="t-small font-medium text-slate">{cell.label}</dt>
-      <dd className="flex items-center gap-2 t-heading font-medium text-ink">
+      <dd className="flex items-center gap-2 t-section-title text-ink">
         {cell.badge && <VendorBadge id={cell.badge} alt={cell.value} size="sm" />}
         {cell.face && <RolePortrait assignment={cell.face} size="sm" />}
         {cell.value}
@@ -199,8 +199,8 @@ function CasePlay({
   return (
     <section aria-label="The play" className="flex flex-col divide-y divide-hairline overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
       <div className="flex flex-col gap-3 p-6">
-        <p className="t-small font-medium">The play</p>
-        <p className="t-heading font-medium text-ink">{play.play}</p>
+        <Eyebrow>The play</Eyebrow>
+        <SectionTitle>{play.play}</SectionTitle>
         <ol className="cascade flex flex-col gap-2">
           {play.moves.map((move, index) => {
             const status = pillarStates[index] ?? 'upcoming';

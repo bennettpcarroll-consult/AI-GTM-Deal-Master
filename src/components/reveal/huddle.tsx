@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import type { PodMember } from '@/lib/account-pod';
+import { Eyebrow, HuddleSplitLayout, PageTitle } from '@/components/ui';
 import { RolePortrait } from './role-portrait';
 
 export interface HuddleOption {
@@ -57,23 +58,12 @@ export function Huddle({
       {faces}
       {/* The huddle fills the frame (Round 10, B-008): the team on the left, the one pick beside it. It says only what
           the Deal page does not: what the last meeting left, then the one question (Round 10, A-023, B-007). */}
-      <section data-huddle="" aria-label="Huddle" className="lit-set grid animate-rise grid-cols-1 gap-6 rounded-card border border-tableHairline p-5 shadow-sm lg:grid-cols-12 lg:gap-8 lg:p-8">
-        <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
-          <div className="flex flex-col gap-2">
-            <p className="t-small font-medium text-slate">{label}</p>
-            <h1 data-anchor-line="" className="t-title text-ink">
-              {anchor}
-            </h1>
-          </div>
-
-          <ol className="flex flex-col gap-4" aria-label="Your team">
-            {rvpLines.length > 0 && <HuddleLine member={rvp} lines={rvpLines} />}
-            {ask && <HuddleLine member={se} lines={[ask]} />}
-          </ol>
-        </div>
-
-        {ask && options.length > 0 && (
-          <div data-huddle-pick="" className="flex min-w-0 flex-col justify-end gap-4 border-t border-tableHairline pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+      <section data-huddle="" aria-label="Huddle" className="lit-set animate-rise rounded-card border border-tableHairline p-5 shadow-sm lg:p-8">
+        <HuddleSplitLayout
+          pick={
+            ask && options.length > 0 ? (
+              <>
+            <Eyebrow>Your pick</Eyebrow>
             <div className="grid grid-cols-1 gap-2" role="radiogroup" aria-label={ask}>
               {options.map((option) => {
                 const active = option.id === selectedId;
@@ -100,8 +90,20 @@ export function Huddle({
               </ol>
             )}
             {sheet && <CostSheetCard sheet={sheet} />}
+              </>
+            ) : undefined
+          }
+        >
+          <div className="flex flex-col gap-2">
+            <Eyebrow>{label}</Eyebrow>
+            <PageTitle data-anchor-line="">{anchor}</PageTitle>
           </div>
-        )}
+
+          <ol className="flex flex-col gap-4" aria-label="Your team">
+            {rvpLines.length > 0 && <HuddleLine member={rvp} lines={rvpLines} />}
+            {ask && <HuddleLine member={se} lines={[ask]} />}
+          </ol>
+        </HuddleSplitLayout>
         {/* On a phone only Walk in pins; the field signal and rules sit here, so the last line clears the footer (Round 9, A-023). */}
         <div className="flex flex-col gap-1 sm:hidden empty:hidden">{footer}</div>
       </section>

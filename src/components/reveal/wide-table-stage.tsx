@@ -6,6 +6,7 @@ import { postureFor, seatPostureFor, type Posture, type RoomState } from '@/lib/
 import { COLOR, MOTION } from '@/lib/tokens';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { ListenerCue } from '@/lib/listeners';
+import { StakeholderBadge } from '@/components/ui';
 import { RolePortrait } from './role-portrait';
 import { RoomBackdrop } from './room-backdrop';
 
@@ -229,6 +230,8 @@ export function WideTableStage({
     const meta = postureMeta(posture);
     const displayName = seat.role ? seat.name : assignment.firstName;
     const displayRole = seat.role || seat.name;
+    // First name only, so a seat never clips; it comes from the scenario's buyer when the seat has one.
+    const seatName = displayName.split(' ')[0];
     const carried = carriedIn && seatMatchesSpeaker(seat, carriedIn.speakerRole) ? carriedIn : null;
     // The real role stays on the seat (Round 7, B-002); the carried quote shows beneath it.
     const seatRole = shortRole(displayRole);
@@ -304,13 +307,7 @@ export function WideTableStage({
               <RolePortrait assignment={assignment} size="xl" posture={meta.portrait} />
             </div>
             <div className="min-w-0 flex-1">
-              <p data-seat-name="" data-allow-truncate="" className="truncate t-heading leading-tight text-tableInkBorder">
-                {displayName}
-              </p>
-              <p className="mt-0.5 line-clamp-2 text-small font-medium leading-tight text-slate">
-                {displayRole}
-                {carried && <span className="text-charcoal"> · carried in</span>}
-              </p>
+              <StakeholderBadge variant="seat-active" name={seatName} role={carried ? `${displayRole} · carried in` : displayRole} />
               {thinking ? (
                 <ThinkingDots />
               ) : silenceCue ? (
@@ -338,9 +335,7 @@ export function WideTableStage({
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1">
-                <p data-seat-name="" data-allow-truncate="" className="truncate text-small font-medium leading-tight text-charcoal">
-                  {displayName}
-                </p>
+                <StakeholderBadge variant="seat-compact" name={seatName} />
                 <span
                   className={`h-1.5 w-1.5 shrink-0 rounded-full ${meta.dotClass}`}
                   title={postureLabel}
@@ -354,7 +349,7 @@ export function WideTableStage({
                   {cue.cue}
                 </p>
               ) : (
-                <p data-allow-truncate="" className="truncate text-small font-medium font-normal leading-tight text-slate">{seatRole}</p>
+                <p className="break-words text-small font-medium font-normal leading-tight text-slate">{seatRole}</p>
               )}
             </div>
           </button>

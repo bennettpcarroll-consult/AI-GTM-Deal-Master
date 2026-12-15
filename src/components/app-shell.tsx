@@ -14,6 +14,7 @@ import { BRAND_NAME, BrandMark, Mark } from '@/components/logo';
 import { categoryStyle } from '@/lib/brand';
 import { trajectoryLabel } from '@/lib/views';
 import { COLOR } from '@/lib/tokens';
+import { TopBarControl } from '@/components/ui';
 
 export const WORKSPACE_FRAME = 'mx-auto w-full max-w-column lg:max-w-page lg:px-10 xl:px-16';
 
@@ -155,32 +156,36 @@ export function AppShell({
   const statusButtons = (
     <>
       {showStreak && (
-        <button
-          type="button"
-          onClick={() => toggle('streak')}
-          aria-expanded={open === 'streak'}
-          aria-label={`${engagement.streak} day streak`}
-          title="Day streak"
-          className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-medium tabular-nums hover:bg-deep"
-          style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
-        >
-          <Flame className="h-5 w-5" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
-          {engagement.streak}
-        </button>
+        <TopBarControl>
+          <button
+            type="button"
+            onClick={() => toggle('streak')}
+            aria-expanded={open === 'streak'}
+            aria-label={`${engagement.streak} day streak`}
+            title="Day streak"
+            className="inline-flex h-full items-center gap-1.5 rounded-full px-3 t-meta font-medium tabular-nums hover:bg-deep"
+            style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
+          >
+            <Flame className="h-5 w-5" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
+            {engagement.streak}
+          </button>
+        </TopBarControl>
       )}
       {/* Said once per screen (Round 10, B-014): the deal page's pulse carries the stage, so the header leaves it out there. */}
       {forecast && forecast.verified > 0 && !pathname?.startsWith('/path') && (
-        <button
-          type="button"
-          onClick={() => toggle('forecast')}
-          aria-expanded={open === 'forecast'}
-          aria-label={`Deal forecast: ${forecast.label}`}
-          title="Deal forecast"
-          className="flex min-h-tap items-center gap-1.5 rounded-full px-3 t-body font-medium text-profit-ink hover:bg-deep"
-        >
-          <TrendingUp className="h-5 w-5" aria-hidden="true" />
-          {forecast.label}
-        </button>
+        <TopBarControl>
+          <button
+            type="button"
+            onClick={() => toggle('forecast')}
+            aria-expanded={open === 'forecast'}
+            aria-label={`Deal forecast: ${forecast.label}`}
+            title="Deal forecast"
+            className="inline-flex h-full items-center gap-1.5 rounded-full px-3 t-meta font-medium text-profit-ink hover:bg-deep"
+          >
+            <TrendingUp className="h-5 w-5" aria-hidden="true" />
+            {forecast.label}
+          </button>
+        </TopBarControl>
       )}
     </>
   );
