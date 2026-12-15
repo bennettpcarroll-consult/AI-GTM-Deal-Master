@@ -37,7 +37,7 @@ export interface HeroMoveScript {
 /** The weak move's backchannel. A coaching line, not a buyer fact. */
 export const HERO_WHISPER = 'Do not pitch features into a security veto. Audit ownership first.';
 /** The hero's own deal, so Enter the room opens this track instead of an empty path. */
-export const HERO_PATH = `/path/?cluster=${HERO_CLUSTER}&vertical=${HERO_VERTICAL}`;
+export const HERO_PATH = `/path/?cluster=${HERO_CLUSTER}&vertical=${HERO_VERTICAL}&seat=${HERO_SEAT}`;
 
 export const HERO_MOVES: HeroMoveScript[] = [
   {

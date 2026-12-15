@@ -13,6 +13,8 @@ import { hasSavedPath } from '@/lib/persistence';
 export function ResumeLink() {
   const [saved, setSaved] = useState(false);
   useEffect(() => setSaved(hasSavedPath()), []);
+  // A returner's one action is the hero's (Round 12, A-019), so the header stays quiet for them.
+  if (saved) return null;
   return (
     <Link href={saved ? '/path' : HERO_PATH} className="btn-quiet btn-small">
       {saved ? 'Resume deal' : 'Enter the room'}

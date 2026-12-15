@@ -60,6 +60,7 @@ export function HeroSandbox({ label, rival, seats, speaker, setUp, line, moves, 
     return () => window.removeEventListener('keydown', onKey);
   }, [moves.length]);
 
+  const strong = Math.max(0, moves.findIndex((item) => item.optimal));
   const move = picked !== null ? moves[picked]! : null;
   const proven = Boolean(move?.optimal);
   const cold = move ? move.cooled : [speaker, seats[1]?.role ?? ''];
@@ -151,15 +152,15 @@ export function HeroSandbox({ label, rival, seats, speaker, setUp, line, moves, 
         {move && !proven && (
           <div className="flex flex-col gap-3">
             <p className="t-meta text-charcoal">{HERO_WHISPER}</p>
-            <button type="button" className="btn-quiet btn-small self-start" onClick={() => setPicked(1)}>
-              Test move 2
+            <button type="button" className="btn-quiet btn-small self-start" onClick={() => setPicked(strong)}>
+              Test move {strong + 1}
             </button>
           </div>
         )}
         {proven && (
           <div className="flex flex-col gap-2">
             <p className="t-meta text-charcoal">{move?.hears}</p>
-            <Link href={HERO_PATH} className="t-meta font-medium text-ink hover:underline">
+            <Link href={HERO_PATH} className="inline-flex min-h-tap items-center self-start t-meta font-medium text-ink hover:underline">
               Continue this deal in the room
             </Link>
           </div>
