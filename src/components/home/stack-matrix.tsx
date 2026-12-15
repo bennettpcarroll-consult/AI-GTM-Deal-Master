@@ -34,7 +34,7 @@ export function StackMatrix({ layers, initialId }: { layers: MatrixLayer[]; init
               role="tab"
               aria-selected={on}
               onClick={() => setActive(item.id)}
-              className={`inline-flex h-control shrink-0 items-center whitespace-nowrap rounded-full px-4 t-meta font-medium ${on ? 'bg-ink text-paper' : 'bg-deep text-ink'}`}
+              className={`inline-flex min-h-tap shrink-0 items-center whitespace-nowrap rounded-full px-4 t-meta font-medium ${on ? 'bg-ink text-paper' : 'bg-deep text-ink'}`}
             >
               {item.name}
             </button>

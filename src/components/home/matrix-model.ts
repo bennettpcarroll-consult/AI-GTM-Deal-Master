@@ -20,7 +20,8 @@ export function matrixLayers(curriculum: Curriculum, competition: Competition): 
         title: curriculum.verticals[verticalId].short_name,
         trap: threat,
         rivals: lines.length > 0 ? lines.join(' · ') : 'No seated company in this industry',
-        href: `/path/?cluster=${id}&vertical=${verticalId}`
+        // The card opens the first listed company's path, so the names on the card are the names in the room.
+        href: `/path/?cluster=${id}&vertical=${verticalId}${sellers[0] ? `&seat=${sellers[0].id}` : ''}`
       };
     });
     return { id, name: layer.display_name, cells };

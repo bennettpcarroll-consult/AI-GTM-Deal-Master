@@ -10,6 +10,7 @@ import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-pa
 import { play } from '@/components/sound';
 import { SeatStrip } from '@/components/seat-strip';
 import { Eyebrow, Loading, ProgressionRow, SurfaceCard } from '@/components/ui';
+import { loadCompetition, seatsFor, seatVerticals } from '@/lib/competition';
 import { arcFor, dealAccount, loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type MarketVerticalId, type Tier } from '@/lib/curriculum/schema';
 import { dealMeeting, pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
@@ -32,10 +33,13 @@ export default function PathPage() {
     const cluster = params.get('cluster');
     const vertical = params.get('vertical');
     if (cluster && vertical && (CLUSTER_IDS as readonly string[]).includes(cluster) && (VERTICAL_IDS as readonly string[]).includes(vertical)) {
-      update((current) => addOrActivateTrajectory(current, cluster as ClusterId, vertical as MarketVerticalId, []));
+      // The seat is kept only when that company really sells this layer into this industry, as /start allows.
+      const seat = seatsFor(loadCompetition(), cluster as ClusterId).find((item) => item.id === params.get('seat') && seatVerticals(item).includes(vertical as MarketVerticalId));
+      update((current) => addOrActivateTrajectory(current, cluster as ClusterId, vertical as MarketVerticalId, [], undefined, seat?.id));
     }
     if (!done && !cluster && !vertical) return;
     params.delete('done');
+    params.delete('seat');
     params.delete('cluster');
     params.delete('vertical');
     const rest = params.toString();

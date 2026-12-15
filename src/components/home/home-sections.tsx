@@ -51,7 +51,7 @@ export function MeddpiccEngine({ seats, cisoRole, quote, rival, signalTotal }: {
         <div className="flex flex-col gap-4 lg:col-span-5">
           <Eyebrow>The operating engine</Eyebrow>
           <h2 className="t-title text-ink">MEDDPICC is the physics of the room, not a checklist.</h2>
-          <p className="t-body text-slate">Eight signals, verified on the buyer’s own words. A pitch that forces the point can turn a proven signal back to at risk.</p>
+          <p className="t-body text-slate">{signalTotal} signals, verified on the buyer’s own words. A pitch that forces the point can turn a proven signal back to at risk.</p>
           <ul className="flex flex-col gap-1 t-meta text-slate">
             <li>{signalTotal} signals on every deal</li>
             <li>Proven, at risk, or still open</li>

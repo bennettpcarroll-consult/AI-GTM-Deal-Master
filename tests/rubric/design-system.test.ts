@@ -374,5 +374,10 @@ describe('homepage wave 1', () => {
     expect(read(join(ROOT, 'src/components/home/matrix-model.ts')).text).toContain('cluster=');
     expect(read(join(ROOT, 'src/components/home/matrix-model.ts')).text).toContain('vertical=');
     expect(read(join(ROOT, 'src/app/path/page.tsx')).text).toContain('addOrActivateTrajectory');
+    // A deep link carries the company, so the path's names match the card and the hero (no seatless path).
+    expect(read(join(ROOT, 'src/components/home/hero-script.ts')).text).toContain('&seat=${HERO_SEAT}');
+    expect(read(join(ROOT, 'src/components/home/matrix-model.ts')).text).toContain('&seat=');
+    expect(read(join(ROOT, 'src/app/path/page.tsx')).text).toMatch(/addOrActivateTrajectory\([^)]*seat\?\.id\)/);
+    expect(read(join(ROOT, 'src/components/home/stack-matrix.tsx')).text).toContain('min-h-tap');
   });
 });
