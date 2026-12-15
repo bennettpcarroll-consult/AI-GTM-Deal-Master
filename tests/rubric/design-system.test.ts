@@ -289,6 +289,12 @@ describe('brand identity hierarchy (system PRD section 6.2)', () => {
     expect(bad).toEqual([]);
   });
 
+  it('keeps the 44px tap token beside the 36px control (min-h-tap is used across the app)', () => {
+    const tokens = read(join(ROOT, 'src/lib/tokens.ts')).text;
+    expect(tokens).toMatch(/tap: '2\.75rem'/);
+    expect(tokens).toMatch(/control: '2\.25rem'/);
+  });
+
   it('shares one proof meter between the deal page and the debrief', () => {
     expect(read(join(ROOT, 'src/components/deal-card.tsx')).text).toContain('<ProofMeter');
     expect(read(join(ROOT, 'src/components/room-session.tsx')).text).toContain('<ProofMeter');
@@ -316,7 +322,7 @@ describe('brand identity hierarchy (system PRD section 6.2)', () => {
     expect(path).toContain('px-5');
     const seats = read(join(ROOT, 'src/components/reveal/wide-table-stage.tsx')).text;
     expect(seats).not.toMatch(/data-seat-name=""[^>]*truncate/);
-    expect(seats).toContain('assignment.firstName');
+    expect(seats).toContain("displayName.split(' ')[0]");
     const header = read(join(ROOT, 'src/components/app-shell.tsx')).text;
     expect(header).toContain('<TopBarControl');
     expect(read(join(ROOT, 'src/components/ui.tsx')).text).toContain('h-control');

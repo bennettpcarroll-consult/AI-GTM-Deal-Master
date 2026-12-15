@@ -395,13 +395,12 @@ export function BuyerQuote({
 }
 
 export function ProofMeter({
-  proven,
-  total,
+  label,
   className = '',
   dots
 }: {
-  proven: number;
-  total: number;
+  /** The curriculum's proven_of line, filled by the caller. */
+  label: string;
   className?: string;
   dots?: { key: string; proven: boolean; fresh?: boolean; risk?: boolean }[];
 }) {
@@ -418,7 +417,7 @@ export function ProofMeter({
         </span>
       )}
       <span className="t-meta font-medium tabular-nums text-ink">
-        {proven} of {total} proven
+        {label}
       </span>
     </span>
   );

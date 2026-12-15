@@ -230,6 +230,8 @@ export function WideTableStage({
     const meta = postureMeta(posture);
     const displayName = seat.role ? seat.name : assignment.firstName;
     const displayRole = seat.role || seat.name;
+    // First name only, so a seat never clips; it comes from the scenario's buyer when the seat has one.
+    const seatName = displayName.split(' ')[0];
     const carried = carriedIn && seatMatchesSpeaker(seat, carriedIn.speakerRole) ? carriedIn : null;
     // The real role stays on the seat (Round 7, B-002); the carried quote shows beneath it.
     const seatRole = shortRole(displayRole);
@@ -305,7 +307,7 @@ export function WideTableStage({
               <RolePortrait assignment={assignment} size="xl" posture={meta.portrait} />
             </div>
             <div className="min-w-0 flex-1">
-              <StakeholderBadge variant="seat-active" name={assignment.firstName} role={carried ? `${displayRole} · carried in` : displayRole} />
+              <StakeholderBadge variant="seat-active" name={seatName} role={carried ? `${displayRole} · carried in` : displayRole} />
               {thinking ? (
                 <ThinkingDots />
               ) : silenceCue ? (
@@ -333,7 +335,7 @@ export function WideTableStage({
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1">
-                <StakeholderBadge variant="seat-compact" name={assignment.firstName} />
+                <StakeholderBadge variant="seat-compact" name={seatName} />
                 <span
                   className={`h-1.5 w-1.5 shrink-0 rounded-full ${meta.dotClass}`}
                   title={postureLabel}

@@ -270,8 +270,7 @@ export function DealCard({
           <span className="flex items-center gap-3">
             <ProofMeter
               className="t-body font-medium tabular-nums"
-              proven={provenCount}
-              total={board.length}
+              label={fill(words.proven_of, { n: provenCount, total: board.length })}
               dots={board.map((row) => ({
                 key: row.signal,
                 proven: row.state === 'proven',

@@ -171,6 +171,8 @@ export const SPACE_STEPS = ['0', 'px', '0.5', '1', '1.5', '2', '3', '4', '5', '6
 
 /** Named spacing for jobs the grid can't express. Each one is a rule, not a nudge. */
 export const SPACE_NAMED = {
+  /** A 44px touch target. */
+  tap: '2.75rem',
   /** A 36px top-bar control, so stage pills and the track switcher share one height. */
   control: '2.25rem',
   /** Pulls a 44px icon button out by (44 - 24) / 2 so its glyph, not its hit box, sits on the rail. */

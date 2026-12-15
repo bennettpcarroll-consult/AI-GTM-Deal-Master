@@ -2032,8 +2032,7 @@ function Debrief({
             <details data-board-strip="" className="group">
               <summary data-deal-pulse="" className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
                 <ProofMeter
-                  proven={barProven}
-                  total={barBoard.length}
+                  label={fillBoard(cardWords.proven_of, { n: barProven, total: barBoard.length })}
                   dots={boardRows.map((row) => ({
                     key: row.signal,
                     proven: row.state === 'proven',
