@@ -15,15 +15,19 @@ describe('art direction: ink and lamplight (docs/art-direction.md)', () => {
     expect(COLOR.lamp).toBeTruthy();
     expect(SHADOW.lit).toContain(COLOR.lamp);
     expect(css).toMatch(/\.wide-table-stage \{[^}]*radial-gradient\([^)]*colors\.lamp/);
-    expect(css).toMatch(/\.seat-card-active \{[^}]*boxShadow\.lit/);
+    // The speaker wears an ink edge, not the lit glow (2026-12-15, Benney): colour on the table is kept for stance.
+    expect(css).toMatch(/\.seat-card-active \{[^}]*colors\.tableInkBorder/);
+    expect(css).not.toMatch(/\.seat-card-active \{[^}]*dm-surface-lit/);
   });
 
-  it('draws a place: a static backdrop behind the seats and a table with an edge, grain and props', () => {
+  it('draws a place: a static backdrop behind the seats and a table with an edge and grain, its top clear for the line', () => {
     expect(stage).toContain('<RoomBackdrop />');
     expect(backdrop).toContain('data-room-backdrop');
     expect(backdrop).toContain('aria-hidden="true"');
     expect(backdrop).not.toMatch(/animate-|data-attn|<animate/);
-    for (const part of ['TABLE_TOP', 'TABLE_EDGE', 'TABLE_GRAIN', '<TableProps', 'table-speaker-light']) expect(stage).toContain(part);
+    for (const part of ['TABLE_TOP', 'TABLE_EDGE', 'TABLE_GRAIN', 'table-speaker-light']) expect(stage).toContain(part);
+    // No papers under the words (2026-12-15, Benney): the line owns the tabletop.
+    expect(stage).not.toContain('<TableProps');
   });
 
   it('dims the scene detail on a beat, never the wood or the light', () => {
@@ -36,13 +40,15 @@ describe('art direction: ink and lamplight (docs/art-direction.md)', () => {
     expect(presences).toContain('<RolePortrait');
   });
 
-  it('opens each meeting on a title card and ends it with the room in its final light (wave B)', () => {
+  it('opens each meeting on the table, at your pace, and ends it with the room in its final light', () => {
     const room = read('src/components/room-session.tsx');
-    expect(room).toContain('function MeetingTitleCard');
-    expect(room).toContain('MOTION.beat.titleCard');
-    expect(room).toMatch(/data-title-card=""[\s\S]{0,40}aria-hidden="true"/);
-    expect(room).toMatch(/meeting-title-card pointer-events-none/);
-    expect(room).toMatch(/if \(phase !== 'room' \|\| titleShown\.current \|\| reduced\) return;/);
+    // The timed title card is retired (2026-12-15, Benney: it left on a clock before it could be read). What it said
+    // stands as one opening line above the first buyer line until the first move.
+    expect(room).not.toContain('MeetingTitleCard');
+    expect(room).not.toContain('data-title-card');
+    expect(css).not.toContain('.meeting-title-card');
+    expect(room).toContain('data-opening-line=""');
+    expect(room).toMatch(/const openingLine = !isBoss && room\.picks\.length === 0 && !reaction/);
     expect(room).toContain('debrief-plate');
     expect(css).toMatch(/\.debrief-plate\[data-light='warm'\]/);
   });

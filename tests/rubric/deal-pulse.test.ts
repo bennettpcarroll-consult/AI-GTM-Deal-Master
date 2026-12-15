@@ -108,7 +108,9 @@ describe('Deal Pulse rule 4: what is next', () => {
         }
       }
     }
-    expect(body).toContain('championGoal(');
+    // One mission (2026-12-15): the goal comes from meetingMission, which answers the note with championGoal.
+    expect(body).toContain('meetingMission(');
+    expect(readFileSync('src/lib/deal-mission.ts', 'utf8')).toContain('championGoal(');
   });
 
   it('chips are the list the ledger highlights; a proven target reads Re-test, an open one has no prefix', () => {

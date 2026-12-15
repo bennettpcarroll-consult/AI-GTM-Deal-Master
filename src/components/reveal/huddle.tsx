@@ -32,7 +32,9 @@ export function Huddle({
   ready,
   footer,
   walkIn,
-  onWalkIn
+  onWalkIn,
+  conditions = [],
+  retestLabel = ''
 }: {
   label: string;
   anchor: string;
@@ -52,6 +54,9 @@ export function Huddle({
   footer: ReactNode;
   walkIn: string;
   onWalkIn: () => void;
+  /** The meeting's win conditions, the Deal card's chips word for word (2026-12-15). */
+  conditions?: { signal: string; label: string; retest: boolean }[];
+  retestLabel?: string;
 }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-5 py-6">
@@ -97,6 +102,16 @@ export function Huddle({
           <div className="flex flex-col gap-2">
             <Eyebrow>{label}</Eyebrow>
             <PageTitle data-anchor-line="">{anchor}</PageTitle>
+            {conditions.length > 0 && (
+              <ul data-huddle-targets="" className="mt-1 flex flex-wrap gap-2">
+                {conditions.map((item) => (
+                  <li key={item.signal} data-signal={item.signal} className="whitespace-nowrap rounded-full border border-hairline bg-paper px-3 py-1 t-small font-medium text-ink">
+                    {item.retest && <span className="text-slate">{retestLabel} · </span>}
+                    {item.label}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <ol className="flex flex-col gap-4" aria-label="Your team">

@@ -1,102 +1,128 @@
 'use client';
 
-import { Lock } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, ChevronDown, FileText } from 'lucide-react';
 import type { SignalLedgerStatus } from '@/lib/anti-quiz';
-import type { SignalId } from '@/lib/curriculum/schema';
+import type { PodMember } from '@/lib/account-pod';
+import { SIGNAL_IDS, type SignalId } from '@/lib/curriculum/schema';
+import { RolePortrait } from './role-portrait';
+
+/** What you carried in from the huddle (2026-12-15): its label on the chip, its contents one tap away. */
+export interface CarriedPick {
+  label: string;
+  title: string;
+  rows?: { label: string; value: string }[];
+  line?: string;
+}
 
 /**
- * The room's top line (Round 8, T3/T5; Round 12, T7): this meeting's signals as dots, then the backchannel. The anchor
- * sentence is said on the Deal page, in the huddle and on the title card, so the room no longer says it a fourth time;
- * its signals carry it, and screen readers hear it on the pill. One line, one job: how close this meeting is. The money line and the debts live one tap
- * away in the Deal drawer (L), never on the stage.
+ * The room's one HUD line (2026-12-15, Benney: Deal card, huddle and room read as one product). Left: the meeting's win
+ * conditions, the same targets the Deal card and the huddle name, in full words, each filling green when the buyer
+ * proves it. Right: what you carried in from the huddle, then your team's backchannel with Marcus and Meera's faces.
+ * The deal ledger (money line, debts, quotes) sits behind the win conditions (L); the meeting's one counter lives in
+ * the top bar.
  */
 export function DealTelemetryRibbon({
   anchor,
+  label,
   signals,
   signalStatuses,
-  signalShort,
+  signalLabel,
   unreadCount,
   badgePulseKey = 0,
   onOpenLedger,
   onOpenBackchannel,
+  team = [],
+  teamLabel = 'Team',
+  carried = null,
   attn
 }: {
   /** Attention level for this beat (tokens.ts BEAT_ATTENTION). */
   attn?: number;
-  /** The anchor sentence from the huddle (`anchorFor`). */
+  /** The mission sentence, for screen readers. */
   anchor: string;
+  /** "Win" (room.json). */
+  label: string;
   signals: SignalId[];
   signalStatuses: Record<SignalId, SignalLedgerStatus>;
-  signalShort: (signal: SignalId) => string;
+  signalLabel: (signal: SignalId) => string;
   unreadCount: number;
   badgePulseKey?: number;
   onOpenLedger: () => void;
   onOpenBackchannel: () => void;
+  /** Your huddle team: they did not leave, they moved to the backchannel. */
+  team?: PodMember[];
+  teamLabel?: string;
+  carried?: CarriedPick | null;
 }) {
-  // Single derived source of truth for both inline signal dots and the (verified/total) counter (D-07).
   // Only verified signals count: the grader passes a drill on 4 bars, so an opened signal never reads as won (UX R1, C7).
   const progressedCount = signals.filter((signal) => signalStatuses[signal] === 'verified').length;
 
   return (
-    <div
-      aria-label="Deal telemetry ribbon"
-      data-attn={attn}
-      className="drill-row-telemetry hidden w-full lg:flex"
-    >
+    <div aria-label="Deal telemetry ribbon" data-attn={attn} className="drill-row-telemetry hidden w-full lg:flex">
       <div className="flex w-full items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-3">
-          {/* The anchor's signals, one dot each: tap for the Deal drawer (money line, debts, quotes). */}
-          <button
-            type="button"
-            onClick={onOpenLedger}
-            aria-keyshortcuts="L"
-            aria-label={`${anchor} Signals verified ${progressedCount} of ${signals.length}. Deal (L)`}
-            title="Deal (L)"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-tableHairline bg-paper px-3 py-1 transition hover:border-ink"
-          >
-            {signals.slice(0, 3).map((signal) => {
-              const st = signalStatuses[signal] ?? 'pending';
-              const isRisk = st === 'at_risk' || st === 'blocked';
-              const isDone = st === 'verified';
-              const isOpened = st === 'opened';
-              return (
-                <span key={signal} data-signal-pill={signal} className="inline-flex items-center gap-1 text-small font-medium">
-                  <span className={isDone ? 'font-medium text-ink' : 'text-slate'}>{signalShort(signal)}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`inline-block h-2 w-2 rounded-full ${
-                      isRisk
-                        ? 'bg-leak'
-                        : isDone
-                          ? 'bg-profit'
-                          : isOpened
-                            ? 'border-2 border-profit bg-transparent'
-                            : 'border border-rule-strong bg-transparent'
-                    }`}
-                  />
+        {/* The win conditions, one per target: tap for the Deal drawer (money line, debts, quotes). */}
+        <button
+          type="button"
+          onClick={onOpenLedger}
+          aria-keyshortcuts="L"
+          aria-label={`${anchor} Signals verified ${progressedCount} of ${signals.length}. Deal (L)`}
+          title="Deal (L)"
+          data-win-conditions=""
+          className="inline-flex min-h-tap shrink-0 items-center gap-3 rounded-full border border-tableHairline bg-paper px-4 transition hover:border-ink"
+        >
+          <span className="text-small font-medium text-slate">{label}</span>
+          {SIGNAL_IDS.filter((signal) => signals.includes(signal)).map((signal) => {
+            const st = signalStatuses[signal] ?? 'pending';
+            const isRisk = st === 'at_risk' || st === 'blocked';
+            const isDone = st === 'verified';
+            const isOpened = st === 'opened';
+            return (
+              <span key={signal} data-signal-pill={signal} className="inline-flex items-center gap-1.5 text-small font-medium">
+                <span
+                  aria-hidden="true"
+                  className={`grid h-4 w-4 place-items-center rounded-full ${
+                    isRisk
+                      ? 'bg-leak'
+                      : isDone
+                        ? 'bg-profit text-paper'
+                        : isOpened
+                          ? 'border-2 border-profit'
+                          : 'border border-rule-strong'
+                  }`}
+                >
+                  {isDone && <Check className="h-3 w-3" strokeWidth={3} />}
                 </span>
-              );
-            })}
-          </button>
-        </div>
+                <span className={isDone ? 'text-ink' : 'text-charcoal'}>{signalLabel(signal)}</span>
+              </span>
+            );
+          })}
+        </button>
 
-        {/* #call-backchannel (C) resting pill. Carried-in context sits on the person's seat (UX-11). */}
         <div className="flex shrink-0 items-center gap-2">
+          {carried && <CarriedChip carried={carried} />}
+          {/* #call-backchannel (C): the huddle team, by face. */}
           <button
             type="button"
             onClick={onOpenBackchannel}
             aria-keyshortcuts="C"
-            aria-label="Open #call-backchannel thread (C)"
+            aria-label={`Open #call-backchannel thread (C)${unreadCount > 0 ? `, ${unreadCount} new` : ''}`}
             title="#call-backchannel (C)"
-            className="inline-flex items-center gap-1.5 rounded-full border border-tableHairline bg-paper px-3 py-1 text-small font-medium text-ink shadow-sm transition hover:border-ink"
+            data-team-backchannel=""
+            className="inline-flex min-h-tap items-center gap-2 rounded-full border border-tableHairline bg-paper pl-2 pr-4 text-small font-medium text-ink transition hover:border-ink"
           >
-            <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
-            <Lock className="h-3 w-3 text-slate" strokeWidth={1.75} aria-hidden="true" />
-            <span>#call-backchannel</span>
+            <span className="flex -space-x-2" aria-hidden="true">
+              {team.slice(0, 2).map((member) => (
+                <span key={member.id} className="rounded-tile ring-2 ring-paper">
+                  <RolePortrait assignment={member.assignment} size="xs" />
+                </span>
+              ))}
+            </span>
+            <span>{teamLabel}</span>
             {unreadCount > 0 && (
               <span
                 key={badgePulseKey}
-                className="animate-badge-pulse inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-hairline bg-paper px-1 text-small font-medium tabular-nums text-charcoal"
+                className="animate-badge-pulse inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-small font-medium tabular-nums text-paper"
               >
                 {unreadCount}
               </span>
@@ -104,6 +130,64 @@ export function DealTelemetryRibbon({
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** The huddle pick, docked: tap to peek at it mid-turn. Esc or a tap outside closes it. */
+function CarriedChip({ carried }: { carried: CarriedPick }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        setOpen(false);
+      }
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener('keydown', onKey, true);
+    document.addEventListener('pointerdown', onPointer);
+    return () => {
+      document.removeEventListener('keydown', onKey, true);
+      document.removeEventListener('pointerdown', onPointer);
+    };
+  }, [open]);
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        data-carried-pick=""
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        className="inline-flex min-h-tap max-w-column items-center gap-2 rounded-full border border-tableHairline bg-paper px-4 text-small font-medium text-ink transition hover:border-ink"
+      >
+        <FileText className="h-4 w-4 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
+        <span className="truncate" data-allow-truncate="">{carried.label}</span>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition-transform duration-pop ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      {open && (
+        <div
+          data-carried-peek=""
+          className="absolute right-0 top-full z-30 mt-2 flex w-max max-w-column flex-col gap-2 rounded-tile border border-hairline bg-paper p-4 shadow-float"
+        >
+          <p className="text-small font-medium text-slate">{carried.title}</p>
+          {carried.rows && (
+            <ul className="flex flex-col gap-1">
+              {carried.rows.map((row) => (
+                <li key={row.label} className="flex items-baseline justify-between gap-6 border-b border-hairline py-1 last:border-b-0">
+                  <span className="text-small font-medium text-slate">{row.label}</span>
+                  <span className="t-small tabular-nums text-ink">{row.value}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {carried.line && <p className="t-small text-ink">{carried.line}</p>}
+        </div>
+      )}
     </div>
   );
 }

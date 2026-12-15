@@ -273,7 +273,7 @@ describe('reveal: the room plays it as a conversation (Round 11)', () => {
     expect(room).not.toContain('data-delta');
   });
 
-  it('tells the truth at the seams: still open, who joins, a walk-out, a clean title card (Round 11, W2)', () => {
+  it('tells the truth at the seams: still open, who joins, a walk-out, no timed card (Round 11, W2; 2026-12-15)', () => {
     // "Still open" names only the last meeting's own targets.
     expect(room).toMatch(/binding\.bars < 4 && \(lastMeeting\?\.targets\.includes\(id as SignalId\)/);
     // The huddle names who joins today, from room.json.
@@ -283,10 +283,10 @@ describe('reveal: the room plays it as a conversation (Round 11)', () => {
     expect(room).toContain('cardWords.up_next');
     // A walk-out's header never says the meeting finished.
     expect(room).toContain('Walked out at move {room.picks.length}');
-    // The title card is opaque from its first frame; its words leave before it lifts.
-    const card = room.slice(room.indexOf('function MeetingTitleCard'));
-    expect(card.slice(0, card.indexOf('<div className'))).not.toContain('animate-rise');
-    expect(room).toContain("setTitleCard('quiet')");
+    // No timed title card (2026-12-15, Benney): the room opens on the table, the joiner wears New on their seat and
+    // the opening line names them until the first move.
+    expect(room).not.toContain('setTitleCard');
+    expect(room).toContain('fill(curriculum.room.deal_card.joins');
   });
 
   it('leads the debrief with the line you won, folds the rest, and picks the Deal page up where the meeting ended (Round 11, W3)', () => {

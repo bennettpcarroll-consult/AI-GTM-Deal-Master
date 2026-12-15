@@ -648,6 +648,12 @@ export const roomSchema = z.object({
     ask_asset: nonEmpty,
     bring: nonEmpty,
     walk_in: nonEmpty,
+    /** The room, carried from the huddle (2026-12-15): the win conditions' label, the team chip, the opening line. */
+    win: nonEmpty,
+    team: nonEmpty,
+    opening: nonEmpty,
+    on_table: nonEmpty,
+    seat_new: nonEmpty,
     /** The debrief's first line answers the anchor (Round 8, T7): what you left with, and every signal still missing. */
     left_with: nonEmpty,
     left_without: nonEmpty,
