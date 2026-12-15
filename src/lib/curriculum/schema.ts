@@ -607,7 +607,16 @@ export const roomSchema = z.object({
   follow_up: z.object({ open: nonEmpty, open_none: nonEmpty, none: nonEmpty, gaps: nonEmpty, next: nonEmpty, money: nonEmpty, money_line: nonEmpty, title: nonEmpty, copy: nonEmpty, copied: nonEmpty, book: nonEmpty }),
   /** The debrief leads with the deal (R2, C13 / AG-UX-23): did the meeting earn the next one. */
   /** Between meetings (Round 14, T7): one note from the inside, chosen from deal state; `{name}`, `{signer}`, `{amount}` filled in. */
-  champion_note: z.object({ from: nonEmpty, slipped: nonEmpty, cosign: nonEmpty, sized: nonEmpty }),
+  champion_note: z.object({
+    from: nonEmpty,
+    slipped: nonEmpty,
+    cosign: nonEmpty,
+    sized: nonEmpty,
+    /** The meeting goal that answers each note (Deal Pulse): the same person or ask. `{n}` plus the note's own fields. */
+    goal_slipped: nonEmpty,
+    goal_cosign: nonEmpty,
+    goal_sized: nonEmpty
+  }),
   /** Catch the row (Round 14, T8): the SE's cost sheet in the huddle, one row Finance would send back. */
   cost_sheet: z.object({ title: nonEmpty, ask: nonEmpty, volume: nonEmpty, year_one: nonEmpty, three_year: nonEmpty, share: nonEmpty, signs: nonEmpty, right: nonEmpty, not_that: nonEmpty, why_cosign: nonEmpty, why_commit: nonEmpty }),
   /** The squeeze (Round 14, T9): the buyer asks past the discount band; hold, trade a term inside it, or concede over it. */
@@ -679,13 +688,14 @@ export const roomSchema = z.object({
     suggested: nonEmpty,
     /** The collapsed board: "{n} of {total} proven". */
     proven_of: nonEmpty,
-    /** The risk slot's first threat: a signal the last meeting left unproved. */
-    slipped_signal: nonEmpty,
-    /** The risk slot's last threat: finance has a Year 1 figure to question. */
-    finance: nonEmpty,
-    /** Quiet links under the risk. The bio and the rival blurb live on the brief and on Skills. */
-    veto_link: nonEmpty,
+    /** The prep rail in the card's footer: the rival's Skills module. */
     rival_link: nonEmpty,
+    /** A target the deal already proved, back under test this meeting (Round 12 tested); an open target has no prefix. */
+    retest: nonEmpty,
+    /** The spine's account brief drawer: three lines from the brief, then the full brief. */
+    brief_veto: nonEmpty,
+    brief_rival: nonEmpty,
+    brief_full: nonEmpty,
     /** The strip's figure. Simulated stays on the money line, not in this one line. */
     y1: nonEmpty,
     year_open: nonEmpty,

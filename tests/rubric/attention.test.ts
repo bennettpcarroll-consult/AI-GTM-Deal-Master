@@ -603,7 +603,8 @@ describe('Round 9 wave 3: the huddle speaks the brief', () => {
     const card = read('src/components/deal-card.tsx');
     expect(card).not.toContain('data-veto-reason');
     expect(card).not.toContain('data-rival-pivot');
-    expect(card).toContain('data-veto-module');
+    // The veto and why sit in the account brief drawer on the spine (Deal Pulse); the rival in the prep rail.
+    expect(card).toContain('words.brief_veto');
     expect(card).toContain('data-rival-module');
   });
 });

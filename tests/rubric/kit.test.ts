@@ -71,12 +71,13 @@ describe('one kit: components', () => {
 });
 
 describe('Round 10 wave 2: mission control and nested intel', () => {
-  it('T3: mission control fills the frame on one 12-column grid, with the pulse and the stakes, and one action', () => {
+  // Superseded by the Deal Pulse (2026-12-15): the 8/4 split left a floating right-hand island, so the card is one
+  // column of four beats: the spine, what happened, what's next, the footer.
+  it('T3 (Deal Pulse): the card is one column with the spine, its drawers and one action', () => {
     const card = read('src/components/deal-card.tsx');
-    expect(card).toContain('lg:grid-cols-12');
-    expect(card).toContain('lg:col-span-8');
-    expect(card).toContain('lg:col-span-4');
-    for (const mark of ['data-deal-pulse', 'data-deal-stakes', 'data-anchor-line', 'data-deal-action']) expect(card, mark).toContain(mark);
+    expect(card).not.toMatch(/lg:grid-cols-12|lg:col-span-(4|8)/);
+    expect(card).not.toContain('data-deal-stakes');
+    for (const mark of ['data-deal-spine', 'data-spine-drawer', 'data-anchor-line', 'data-deal-action']) expect(card, mark).toContain(mark);
     expect(card).not.toContain('max-w-stage');
     expect(card).not.toContain('full_brief');
     expect(card.match(/className="btn-primary/g)?.length).toBe(1);
@@ -90,7 +91,8 @@ describe('Round 10 wave 2: mission control and nested intel', () => {
     expect(path).not.toContain('intel-chip');
     expect(existsSync('src/components/deal-intel.tsx')).toBe(false);
     const card = read('src/components/deal-card.tsx');
-    for (const mark of ['data-deal-module', 'data-rival-module', 'data-veto-module']) expect(card, mark).toContain(mark);
+    // The veto link became the account brief drawer on the spine (Deal Pulse); the prep rail keeps the module and the rival.
+    for (const mark of ['data-deal-module', 'data-rival-module', 'data-spine-drawer="brief"']) expect(card, mark).toContain(mark);
   });
 
   it('T4: every industry and layer carries the data its intel view shows', async () => {
@@ -174,7 +176,7 @@ describe('Deal page, one action and one type system (Benney, 2026-12-14)', () =>
     // The hero quote is words a person sent. One spoken-line serif, and the hub roles everywhere else.
     expect(card).not.toMatch(/t-display|t-stat|text-title|text-display|text-\[/);
     expect(card.match(/t-stage/g)?.length).toBe(1);
-    expect(card).toContain('t-body font-medium tabular-nums');
+    expect(card).toContain('t-small font-medium tabular-nums');
     expect(path).toMatch(/className="[^"]*tabular-nums[^"]*">\{text\}/);
   });
 });
