@@ -60,8 +60,9 @@ describe('brief: one hub, one source, one set of components', () => {
     expect(shell).toMatch(/also: \['\/brief', '\/cases'\]/);
     // Round 13 (T6): the rivals, the old Competition route and the field-signal list fold into Skills and light its tab.
     expect(shell).toMatch(/also: \['\/reps', '\/competition', '\/signals'\]/);
-    // Round 13, T5: the intel chips left the Deal page; the account brief stays one tap from it.
-    expect(read('src/app/path/page.tsx')).toContain('href="/brief"');
+    // Round 13, T5: the intel chips left the Deal page; the account brief stays one tap from it, now a drawer on the
+    // deal card's spine with a link to the full brief (Deal Pulse, 2026-12-15).
+    expect(read('src/components/deal-card.tsx')).toContain('href="/brief"');
     expect(BRIEF_TABS.map((tab) => tab.label)).toEqual(['Account', 'Pitch']);
     for (const page of ['src/app/brief/page.tsx', 'src/app/brief/pitch/page.tsx']) expect(read(page), page).toContain('<BriefTabs');
     // The old routes only forward, so bookmarks keep working (blueprint audit 2026-12-09).

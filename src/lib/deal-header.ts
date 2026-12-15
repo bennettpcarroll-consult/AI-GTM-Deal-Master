@@ -10,6 +10,8 @@ import { SIGNAL_IDS, type SignalId } from './curriculum/schema';
 export interface DealHeader {
   /** Board order. Chips, Needs and highlights are this array. */
   targets: SignalId[];
+  /** Targets the deal already proved, back under test: their chip reads "Re-test". Open targets carry no prefix. */
+  retest: SignalId[];
   highlight: SignalId[];
   needsLabels: string[];
   slipped: SignalId[];
@@ -39,6 +41,7 @@ export function dealHeader(args: {
   const risk = slipped.length > 0 ? 'slipped' : args.hasVeto ? 'veto' : args.rivalActive ? 'rival' : args.financeScrutiny ? 'finance' : 'clear';
   return {
     targets,
+    retest: targets.filter((signal) => args.proven.has(signal)),
     highlight: targets,
     needsLabels: targets.map((signal) => args.labels[signal] ?? signal),
     slipped,

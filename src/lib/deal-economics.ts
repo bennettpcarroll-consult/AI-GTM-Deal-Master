@@ -135,17 +135,44 @@ export function signerPhrase(coSigner: string): string {
  * deal state, never a live agent (G08). A slip asks for the next step in writing; a 3-year commit over the signing limit
  * warns that the co-signer wants the 3-year view; a sized deal asks what Year 1 buys. Nothing new, no note.
  */
-export function championNote(
-  economics: DealEconomics,
-  state: { slippedBy: string | null; sized: boolean; signerKnown: boolean; beforeProcurement: boolean },
-  words: { slipped: string; cosign: string; sized: string }
-): string | null {
-  if (state.slippedBy) return words.slipped.replace('{name}', state.slippedBy);
-  if (state.signerKnown && economics.overLimit && state.beforeProcurement) {
-    return words.cosign.replace('{signer}', economics.coSigner).replace('{amount}', formatMoneyK(economics.threeYearK));
-  }
-  if (state.sized) return words.sized.replace('{amount}', formatMoneyK(economics.yearOneK));
+export type ChampionNoteKind = 'slipped' | 'cosign' | 'sized';
+type NoteState = { slippedBy: string | null; sized: boolean; signerKnown: boolean; beforeProcurement: boolean };
+
+/** Which note the champion sends, in order: a slip, the co-signer's 3-year view, then what Year 1 buys. */
+export function championNoteKind(economics: DealEconomics, state: NoteState): ChampionNoteKind | null {
+  if (state.slippedBy) return 'slipped';
+  if (state.signerKnown && economics.overLimit && state.beforeProcurement) return 'cosign';
+  if (state.sized) return 'sized';
   return null;
+}
+
+const fillNote = (template: string, economics: DealEconomics, state: NoteState) =>
+  template
+    .replace('{name}', state.slippedBy ?? '')
+    .replace('{signer}', economics.coSigner)
+    .replace('{amount}', formatMoneyK(economics.threeYearK));
+
+export function championNote(economics: DealEconomics, state: NoteState, words: { slipped: string; cosign: string; sized: string }): string | null {
+  const kind = championNoteKind(economics, state);
+  if (kind === 'sized') return words.sized.replace('{amount}', formatMoneyK(economics.yearOneK));
+  return kind ? fillNote(words[kind], economics, state) : null;
+}
+
+/**
+ * The meeting goal that answers the note (Deal Pulse, 2026-12-15): the hero and the goal are one story, so the goal
+ * names the same person or the same ask the note does. Null when there is no note; the card then states the targets.
+ */
+export function championGoal(
+  economics: DealEconomics,
+  state: NoteState,
+  n: number,
+  words: { goal_slipped: string; goal_cosign: string; goal_sized: string }
+): string | null {
+  const kind = championNoteKind(economics, state);
+  if (!kind) return null;
+  const template = { slipped: words.goal_slipped, cosign: words.goal_cosign, sized: words.goal_sized }[kind].replace('{n}', String(n));
+  if (kind === 'sized') return template.replace('{amount}', formatMoneyK(economics.yearOneK));
+  return fillNote(template, economics, state);
 }
 
 export interface CostSheet {

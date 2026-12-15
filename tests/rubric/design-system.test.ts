@@ -319,7 +319,8 @@ describe('brand identity hierarchy (system PRD section 6.2)', () => {
     const path = read(join(ROOT, 'src/app/path/page.tsx')).text;
     expect(path).toContain('<ProgressionRow');
     expect(path).not.toContain('path-node-lit -mx-2');
-    expect(path).toContain('px-5');
+    // Deal Pulse (2026-12-15): the bare account brief link under the card became a drawer on its spine.
+    expect(path).not.toContain('data-brief-link');
     const seats = read(join(ROOT, 'src/components/reveal/wide-table-stage.tsx')).text;
     expect(seats).not.toMatch(/data-seat-name=""[^>]*truncate/);
     expect(seats).toContain("displayName.split(' ')[0]");

@@ -133,10 +133,7 @@ export default function PathPage() {
             <SeatStrip trajectory={trajectory} update={update} />
             {/* One thread (Round 9, T1): the deal card is read first on every width, then the pillars below it. */}
             {upNext && <DealCard curriculum={curriculum} trajectory={trajectory} tier={upNext.tier} node={upNext.node} played={state.modules} />}
-            {/* Deal is the deal only (Round 13, T5): competitive, market and regulation left for Skills. The account brief stays one tap away. */}
-            <Link href="/brief" data-brief-link="" className="self-start px-5 t-small font-medium text-ink hover:underline lg:px-8">
-              {curriculum.room.modules.brief}
-            </Link>
+            {/* Deal is the deal only (Round 13, T5). The account brief is a drawer on the card's spine (Deal Pulse, 2026-12-15). */}
             {dueRow}
             {/* One deal (Round 12, T3; Benney 2026-12-14: "not some artificial four stage plan"): the meetings run 1 to 12
                 in one timeline with a deal review after every third, never a pillar card, a role title or a step count.

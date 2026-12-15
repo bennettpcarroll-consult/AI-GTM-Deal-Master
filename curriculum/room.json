@@ -134,7 +134,10 @@
     "from": "{name}, by email",
     "slipped": "{name} wants the next step in writing before we meet again.",
     "cosign": "The {signer} will want the 3-year {amount} view before Procurement.",
-    "sized": "Finance asked what {amount} in Year 1 buys us. Bring the cost sheet."
+    "sized": "Finance asked what {amount} in Year 1 buys us. Bring the cost sheet.",
+    "goal_slipped": "Meeting {n}: leave with the next step in writing for {name}.",
+    "goal_cosign": "Meeting {n}: put the 3-year {amount} view in front of the {signer}.",
+    "goal_sized": "Meeting {n}: show Finance what {amount} in Year 1 buys."
   },
   "cost_sheet": {
     "title": "Cost sheet · Simulated",
@@ -284,10 +287,11 @@
     "goal_more": "Meeting {n}: win {a}.",
     "suggested": "Suggested prep: {title}",
     "proven_of": "{n} of {total} proven",
-    "slipped_signal": "{signal} slipped",
-    "finance": "Finance is asking what Year 1 buys.",
-    "veto_link": "{name} veto",
     "rival_link": "Against {rival}",
+    "retest": "Re-test",
+    "brief_veto": "{name} holds the veto: {reason}",
+    "brief_rival": "Against {rival}: {counter}",
+    "brief_full": "Full account brief",
     "y1": "{amount} Y1",
     "year_open": "Year 1 open",
     "so_won": "{won} won. {open} still open.",

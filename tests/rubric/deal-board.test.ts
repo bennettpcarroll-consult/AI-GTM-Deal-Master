@@ -261,7 +261,7 @@ describe('the debrief says each thing once', () => {
     expect(card).toContain('signal.short');
     expect(card).not.toContain('SHORT_SIGNAL');
     expect(card).not.toContain('h-control');
-    expect(card).toContain('words.veto_link');
+    expect(card).toContain('words.brief_veto');
     const actionAt = card.indexOf('data-deal-action');
     expect(card.slice(actionAt, actionAt + 500)).toContain('ArrowRight');
     expect(card).toContain('ChevronRight');
