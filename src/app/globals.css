@@ -181,13 +181,6 @@
   .text-gradient { @apply bg-gradient-to-r from-brand-ink-orange via-brand-ink-pink to-brand-ink-violet bg-clip-text text-transparent; }
 
   /* Front door: a strategy wall. Dot grid, oversized promise, three marker strokes in the brand gradient. */
-  .board::before {
-    content: '';
-    @apply pointer-events-none absolute inset-0 -z-10;
-    background-image: radial-gradient(rgb(14 17 22 / 0.13) 1px, transparent 1.2px);
-    background-size: 26px 26px;
-    mask-image: radial-gradient(ellipse 80% 70% at 35% 45%, black 30%, transparent 85%);
-  }
   /* Front door rail: masthead, hero and timeline share one left and one right edge (the page padding). */
   /* The signpost may wrap to two lines on a phone; the link never wraps and never leaves the rail. */
   .masthead { @apply flex min-h-14 items-center justify-between gap-4 border-b border-rule py-2; }
@@ -201,31 +194,6 @@
   .stack-node { @apply flex w-full items-center; }
   .stack li:not(:last-child) .stack-node::after { content: ''; @apply mx-2 h-px flex-1 bg-gradient-to-r from-brand-ink-orange via-brand-ink-pink to-brand-ink-violet opacity-60; }
   .stack-icon { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-rule-strong bg-paper text-brand-ink-pink sm:h-10 sm:w-10; }
-  .marque { margin-left: -0.06em; @apply font-display text-hero font-medium lg:whitespace-nowrap; }
-  .marque-sub { margin-left: -0.02em; @apply font-display text-hero-sub font-medium; }
-  .circled { margin-right: 0.1em; }
-  .mark { @apply pointer-events-none absolute overflow-visible; fill: none; }
-  .mark path { stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .mark-circle path { stroke-width: 2.2; }
-  .mark .dash { stroke-dasharray: 6 8; stroke-width: 2; opacity: 0.45; }
-  .mark .tip { stroke-width: 2; opacity: 0.45; }
-  .mark-circle { @apply left-[-10%] top-[-20%] h-[140%] w-[120%]; }
-  .mark-arrow { @apply hidden lg:block left-[-68px] top-[-76px] h-[130px] w-[72px]; }
-  .mark-line { @apply hidden lg:block left-0 top-0 h-6 w-full; }
-  .why { @apply grid gap-6 border-t border-rule pt-6 lg:grid-cols-3 lg:gap-12 lg:border-t-0 lg:pt-12; }
-  .why li { @apply relative flex flex-col gap-2; }
-  .why li::before { content: ''; @apply absolute left-[2.5px] top-[-41px] hidden h-2.5 w-2.5 rounded-full bg-paper ring-[2.5px] ring-brand-ink-pink lg:block; }
-  .why strong { @apply t-title text-gradient; }
-  @media (prefers-reduced-motion: no-preference) {
-    .mark path:not(.dash):not(.tip) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 900ms cubic-bezier(0.6, 0, 0.2, 1) both; }
-    .mark-circle path { animation-delay: 300ms; }
-    .mark-arrow path { animation-delay: 1000ms; animation-duration: 600ms; }
-    .mark-arrow .head { animation-delay: 1500ms; animation-duration: 250ms; }
-    .mark-line path:not(.dash):not(.tip) { animation-delay: 700ms; animation-duration: 1200ms; }
-    .mark .dash, .mark .tip { animation: morph-in 500ms ease-out 1800ms both; }
-    .why li { animation: morph-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both; }
-  }
-
   /* The path's "Up next" marker: a 5px caret under the pill, pointing at the node. */
   .marker-caret::after { content: ''; @apply absolute left-1/2 top-full -ml-[5px] border-x-[5px] border-t-[5px] border-x-transparent border-t-rule-strong; }
 
@@ -236,7 +204,7 @@
   /* Actions. Unified Editorial Ink & Atelier primary CTA: solid tableInkBorder fill, canvasPaper ink, tableInkHover hover.
      Zero multi-hue rainbow gradients on buttons or path nodes; pillar colours are identity only. */
   .btn-primary {
-    @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-tableInkBorder px-6 text-body font-medium text-canvasPaper shadow-sm transition hover:bg-tableInkHover disabled:cursor-not-allowed disabled:bg-muted disabled:text-slate disabled:shadow-none;
+    @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-body font-medium text-paper shadow-sm transition hover:bg-tableInkHover disabled:cursor-not-allowed disabled:bg-muted disabled:text-slate disabled:shadow-none;
   }
   .btn-primary:active:not(:disabled) { box-shadow: inset 0 2px 0 rgb(14 17 22 / 0.18); }
   .btn-quiet {

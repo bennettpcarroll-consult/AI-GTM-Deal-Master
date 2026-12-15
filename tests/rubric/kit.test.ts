@@ -38,7 +38,7 @@ describe('one kit: type', () => {
   it('keeps the serif for words a person says and the meeting title card', () => {
     const serif = /font-serif|t-stage/;
     const users = sources.filter(({ path, text }) => path.endsWith('.tsx') && serif.test(text.replace(/\/\*[\s\S]*?\*\//g, ''))).map(({ path }) => path).sort();
-    expect(users).toEqual(['src/components/deal-card.tsx', 'src/components/home/hero-sandbox.tsx', 'src/components/reveal/thinking-bubble.tsx', 'src/components/room-session.tsx']);
+    expect(users).toEqual(['src/components/deal-card.tsx', 'src/components/reveal/thinking-bubble.tsx', 'src/components/room-session.tsx']);
     const room = read('src/components/room-session.tsx');
     const card = room.slice(room.indexOf('function MeetingTitleCard'));
     const cardEnd = card.indexOf('\n}\n');

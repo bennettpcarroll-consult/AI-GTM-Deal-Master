@@ -325,18 +325,27 @@ export function SurfaceCard({
   variant = 'default',
   pad = true,
   className = '',
+  as: Tag = 'section',
   ...rest
 }: {
   children: ReactNode;
-  variant?: 'default' | 'lit' | 'stage' | 'interstitial';
+  variant?: 'default' | 'lit' | 'stage' | 'interstitial' | 'aura-stage' | 'elevated' | 'interactive';
   pad?: boolean;
   className?: string;
+  as?: 'section' | 'div';
 } & HTMLAttributes<HTMLElement>) {
-  const skin = variant === 'lit' || variant === 'interstitial' ? 'lit-set' : variant === 'stage' ? 'bg-stagePaper' : 'bg-paper';
+  const skin =
+    variant === 'lit' || variant === 'interstitial' || variant === 'aura-stage'
+      ? 'lit-set'
+      : variant === 'stage'
+        ? 'bg-stagePaper'
+        : variant === 'elevated'
+          ? 'bg-paper shadow-card'
+          : 'bg-paper';
   return (
-    <section className={`rounded-card border border-hairline ${pad ? 'px-6' : ''} ${skin} ${className}`} {...rest}>
+    <Tag className={`rounded-card border border-hairline ${pad ? 'px-6' : ''} ${skin} ${className}`} {...rest}>
       {children}
-    </section>
+    </Tag>
   );
 }
 
@@ -397,15 +406,24 @@ export function BuyerQuote({
 export function ProofMeter({
   label,
   className = '',
-  dots
+  dots,
+  signals
 }: {
   /** The curriculum's proven_of line, filled by the caller. */
   label: string;
   className?: string;
   dots?: { key: string; proven: boolean; fresh?: boolean; risk?: boolean }[];
+  /** Named signals for a live rail. Proven is emerald. At risk is the leak red. */
+  signals?: { id: string; dimension: string; value: string; state: 'open' | 'at-risk' | 'proven' }[];
 }) {
+  const tone = { proven: 'border-profit bg-profit-soft text-profit-ink', 'at-risk': 'border-leak bg-leak-soft text-leak-ink', open: 'border-hairline bg-paper text-slate' };
   return (
-    <span data-proof-meter="" className={`inline-flex items-center gap-3 ${className}`}>
+    <span data-proof-meter="" className={`inline-flex flex-wrap items-center gap-2 ${className}`}>
+      {signals?.map((signal) => (
+        <span key={signal.id} data-signal={signal.id} data-signal-state={signal.state} className={`rounded-full border px-3 py-1 t-meta font-medium ${tone[signal.state]}`}>
+          {signal.dimension} · {signal.value}
+        </span>
+      ))}
       {dots && (
         <span className="flex items-center gap-1.5" aria-hidden="true">
           {dots.map((dot) => (

@@ -10,7 +10,8 @@
 
 export const COLOR = {
   paper: '#ffffff',
-  warmPaper: '#fffdf9',
+  /** Was a warm cream. Now the cool stage paper, so no surface keeps the old lamp yellow. */
+  warmPaper: '#fbfafc',
   coolPaper: '#f8f9fb',
   provenPaper: '#f7fcf9',
   canvasPaper: '#f8f7fa',
@@ -86,7 +87,7 @@ export const MINERAL_WASH = {
   legal: '#efe0da',
   tech: '#dcece5',
   ops: '#e6ead9',
-  innovation: '#f6e9c8',
+  innovation: '#f3f1f7',
   executive: '#e8e6e3',
   gtm: '#f2dfd7'
 } as const;
