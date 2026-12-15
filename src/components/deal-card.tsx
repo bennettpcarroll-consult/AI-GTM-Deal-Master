@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, Check, ChevronDown, ChevronRight } from 'lucide-react';
 import { briefFaces } from '@/components/brief/brief-people';
 import { ProofMeter, VendorBadge } from '@/components/ui';
 import { VetoBadge } from '@/components/veto-badge';
@@ -29,7 +30,10 @@ export function DealHairline({
   stage,
   proven,
   total,
-  slipped = false
+  slipped = false,
+  closedWon = false,
+  onLedger,
+  ledgerOpen = false
 }: {
   account: string;
   figure: string;
@@ -37,17 +41,51 @@ export function DealHairline({
   proven: number;
   total: number;
   slipped?: boolean;
+  closedWon?: boolean;
+  /** Opens the MEDDPICC ledger. The same control on every deal screen. */
+  onLedger?: () => void;
+  ledgerOpen?: boolean;
 }) {
+  const stageTone = slipped ? 'text-leak-ink' : closedWon ? 'text-profit-ink' : '';
+  const dots = Array.from({ length: total }, (_, index) => index < proven);
   return (
-    <p data-deal-bar="" className="border-b border-hairline pb-3 t-small font-medium text-slate lg:col-span-12">
-      {account}
-      <span data-deal-money="" className="whitespace-nowrap tabular-nums"> · {figure}</span>
-      <span data-stage-pill="" {...(slipped ? { 'data-slipped': '' } : {})} className={slipped ? 'text-leak-ink' : ''}>
-        {' '}
-        · {stage}
-      </span>
-      <span className="tabular-nums"> · {proven} of {total}</span>
-    </p>
+    <div data-deal-bar="" className="flex min-w-0 items-center justify-between gap-3 border-b border-hairline pb-3 lg:col-span-12">
+      <p className="hidden min-w-0 t-small font-medium text-slate lg:block">
+        <span className="truncate">{account}</span>
+        <span data-deal-money="" className="whitespace-nowrap tabular-nums"> · {figure}</span>
+        <span data-stage-pill="" {...(slipped ? { 'data-slipped': '' } : {})} className={`whitespace-nowrap ${stageTone}`}>
+          {' '}
+          · {stage}
+        </span>
+      </p>
+      <button
+        type="button"
+        onClick={onLedger}
+        className="inline-flex min-h-tap max-w-full shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-2 t-meta font-medium tabular-nums text-ink hover:bg-deep lg:hidden"
+        aria-expanded={ledgerOpen}
+        aria-label={`${proven} of ${total}`}
+      >
+        <span className="whitespace-nowrap">{figure} · {stage} · {proven}/{total}</span>
+        <ChevronDown className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        onClick={onLedger}
+        className="hidden min-h-tap shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-2 t-meta font-medium tabular-nums text-ink hover:bg-deep lg:inline-flex"
+        aria-expanded={ledgerOpen}
+        aria-label={`${proven} of ${total}`}
+      >
+        <span className="flex items-center gap-1" aria-hidden="true">
+          {dots.map((on, index) => (
+            <span key={index} className={`h-2 w-2 rounded-full ${on ? 'bg-profit' : 'border border-rule-strong bg-paper'}`} />
+          ))}
+        </span>
+        <span>
+          {proven} of {total}
+        </span>
+        <ChevronDown className="h-4 w-4 text-slate" aria-hidden="true" />
+      </button>
+    </div>
   );
 }
 
@@ -83,6 +121,18 @@ export function DealCard({
   /** Modules already played (AppState.modules), so the one this meeting names shows done. */
   played?: Record<string, unknown>;
 }) {
+  const [ledger, setLedger] = useState(false);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Enter' || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('a, button, input, textarea, select, summary')) return;
+      const action = document.querySelector<HTMLAnchorElement>('[data-deal-card] a.btn-primary');
+      action?.click();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const words = curriculum.room.deal_card;
   const brief = dealBrief(curriculum, trajectory);
   const faces = briefFaces(curriculum, trajectory, brief);
@@ -114,6 +164,8 @@ export function DealCard({
   const provenBefore = provenOutside(trajectory, tier, drillId);
   const provenBeforeFailure = latestDrill?.drillId ? provenOutside(trajectory, latestDrill.tier, latestDrill.drillId) : provenBefore;
   const labels = Object.fromEntries(board.map((row) => [row.signal, row.label])) as Partial<Record<SignalId, string>>;
+  // Phone chips use the curriculum's one-word signal names (frameworks/meddpicc.json `short`).
+  const shortLabels = Object.fromEntries((curriculum.frameworks.meddpicc?.signals ?? []).map((signal) => [signal.id, signal.short])) as Partial<Record<SignalId, string>>;
   const sized = board.some((row) => row.signal === 'metrics' && row.state === 'proven');
   const proven = new Set<SignalId>([...board.filter((row) => row.state === 'proven').map((row) => row.signal), ...provenBeforeFailure]);
   const header = dealHeader({
@@ -161,7 +213,7 @@ export function DealCard({
   const needs = fill(boardWords.needs, { signals: header.needsLabels.join(', ') });
 
   return (
-    <section data-deal-card="" aria-label="Your deal" className="lit-set grid grid-cols-1 gap-5 rounded-card border border-tableHairline p-5 shadow-sm lg:grid-cols-12 lg:items-start lg:gap-8 lg:p-8">
+    <section data-deal-card="" aria-label="Your deal" className="lit-set flex flex-col gap-5 rounded-card border border-tableHairline p-5 shadow-sm lg:grid lg:grid-cols-12 lg:items-start lg:gap-8 lg:p-8">
       <DealHairline
         account={brief.account.name}
         figure={figure}
@@ -169,9 +221,12 @@ export function DealCard({
         proven={provenCount}
         total={board.length}
         slipped={Boolean(forecast.slipped)}
+        closedWon={forecast.label === 'Closed won'}
+        ledgerOpen={ledger}
+        onLedger={() => setLedger((open) => !open)}
       />
 
-      <div className="flex min-w-0 flex-col gap-4 lg:col-span-8">
+      <div className="order-2 flex min-w-0 flex-col gap-4 lg:col-span-8">
         {note && sender ? (
           <div className="flex flex-col gap-2">
             <p className="t-small font-medium text-slate">{fill(curriculum.room.champion_note.from, { name: nameFor(sender) })}</p>
@@ -191,21 +246,24 @@ export function DealCard({
           </h1>
         )}
 
-        <div className="flex flex-col items-start gap-2">
-          <Link href={node.href} data-deal-action="" className="btn-primary sm:w-auto sm:px-10">
-            <span>{action}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        {prep && (
+          <Link href={moduleHref(prep.id)} data-deal-module="" className="inline-flex items-center gap-1 t-small font-medium text-ink hover:underline">
+            {played[prep.id] ? <Check className="h-4 w-4 text-profit-ink" aria-label="Done" /> : null}
+            <span>{fill(words.suggested, { title: prep.title })}</span>
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-          {prep && (
-            <Link href={moduleHref(prep.id)} data-deal-module="" className="inline-flex items-center gap-2 t-small font-medium text-ink hover:underline">
-              {played[prep.id] ? <Check className="h-4 w-4 text-profit-ink" aria-label="Done" /> : null}
-              <span>{fill(words.suggested, { title: prep.title })}</span>
-            </Link>
-          )}
-        </div>
+        )}
 
-        {header.targets.length > 0 && (
-          <div data-deal-targets="" className="flex flex-col gap-2">
+      </div>
+
+      <Link href={node.href} data-deal-action="" className="btn-primary order-6 w-full lg:col-span-12 lg:w-auto lg:justify-self-end lg:px-8">
+        <span>{action}</span>
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper lg:inline">Enter</span>
+      </Link>
+
+      {header.targets.length > 0 && (
+        <div data-deal-targets="" className="order-3 flex flex-col gap-2 lg:col-span-8">
             <ul data-deal-needs="" className="flex flex-wrap gap-2" aria-label={needs}>
               {header.targets.map((signal) => {
                 const hot = header.red.includes(signal);
@@ -214,18 +272,18 @@ export function DealCard({
                     key={signal}
                     data-signal={signal}
                     {...(hot ? { 'data-risk': '' } : {})}
-                    className={`rounded-full border px-3 py-1 t-small font-medium ${hot ? 'border-leak bg-leak-soft text-leak-ink' : 'border-hairline bg-paper text-ink'}`}
+                    className={`whitespace-nowrap rounded-full border px-3 py-1 t-small font-medium ${hot ? 'border-leak bg-leak-soft text-leak-ink' : 'border-hairline bg-paper text-ink'}`}
                   >
-                    {labels[signal]}
+                    <span className="lg:hidden">{shortLabels[signal] ?? labels[signal]}</span>
+                    <span className="hidden lg:inline">{labels[signal]}</span>
                   </li>
                 );
               })}
             </ul>
-          </div>
-        )}
-      </div>
+        </div>
+      )}
 
-      <div data-deal-stakes="" className="flex min-w-0 flex-col gap-3 border-t border-tableHairline pt-5 lg:col-span-4 lg:self-start lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+      <div data-deal-stakes="" className={`order-4 min-w-0 flex-col gap-3 border-t border-tableHairline pt-5 lg:col-span-4 lg:self-start lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 ${header.risk === 'clear' && !veto && !rival ? 'hidden' : 'flex'}`}>
         {header.risk === 'slipped' && header.riskSignal && (
           <p data-deal-risk="slipped" className="t-body font-medium text-leak-ink">
             {fill(words.slipped_signal, { signal: labels[header.riskSignal] ?? header.riskSignal })}
@@ -252,21 +310,30 @@ export function DealCard({
         )}
         <div className="flex flex-col items-start gap-2">
           {veto && (
-            <Link href="/brief" data-veto-module="" className="t-small font-medium text-ink hover:underline">
+            <Link href="/brief" data-veto-module="" className="inline-flex items-center gap-1 t-small font-medium text-ink hover:underline">
               {fill(words.veto_link, { name: vetoName })}
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           )}
           {rival && rivalModule && (
-            <Link href={moduleHref(rivalModule)} data-rival-module="" className="inline-flex items-center gap-2 t-small font-medium text-ink hover:underline">
+            <Link href={moduleHref(rivalModule)} data-rival-module="" className="inline-flex items-center gap-1 t-small font-medium text-ink hover:underline">
               <VendorBadge id={rival.id} alt={rival.name} size="sm" />
               <span>{fill(words.rival_link, { rival: rival.name })}</span>
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           )}
         </div>
       </div>
 
-      <details data-board-strip="" className="group border-t border-tableHairline pt-4 lg:col-span-12">
-        <summary data-deal-pulse="" className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+      <details open={ledger} data-board-strip="" className={ledger ? 'order-5 border-t border-hairline pt-4 lg:col-span-12' : 'order-5 hidden'}>
+        <summary
+          data-deal-pulse=""
+          onClick={(event) => {
+            event.preventDefault();
+            setLedger((open) => !open);
+          }}
+          className="sr-only"
+        >
           <span className="flex items-center gap-3">
             <ProofMeter
               className="t-body font-medium tabular-nums"

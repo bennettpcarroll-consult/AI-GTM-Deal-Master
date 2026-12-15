@@ -252,4 +252,21 @@ describe('the debrief says each thing once', () => {
       expect(line.match(/won/g)?.length, path.where).toBe(1);
     }
   });
+
+  it('the ticket opens the ledger, and the forward arrow stays on the one action', () => {
+    const card = read('src/components/deal-card.tsx');
+    expect(card).toContain('onLedger');
+    expect(card).toContain('whitespace-nowrap');
+    // Phone chips read the curriculum's short names; no hardcoded label map, and the ledger control keeps the 44px tap floor.
+    expect(card).toContain('signal.short');
+    expect(card).not.toContain('SHORT_SIGNAL');
+    expect(card).not.toContain('h-control');
+    expect(card).toContain('words.veto_link');
+    const actionAt = card.indexOf('data-deal-action');
+    expect(card.slice(actionAt, actionAt + 500)).toContain('ArrowRight');
+    expect(card).toContain('ChevronRight');
+    const debrief = read('src/components/room-session.tsx');
+    const body = debrief.slice(debrief.indexOf('function Debrief'), debrief.indexOf('function sessionMisses'));
+    expect(body.match(/<DealBoard/g)?.length).toBe(1);
+  });
 });
