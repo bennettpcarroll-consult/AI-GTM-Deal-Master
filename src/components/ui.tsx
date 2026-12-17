@@ -407,7 +407,9 @@ export function ProofMeter({
   label,
   className = '',
   dots,
-  signals
+  signals,
+  bar = false,
+  accent
 }: {
   /** The curriculum's proven_of line, filled by the caller. */
   label: string;
@@ -415,8 +417,30 @@ export function ProofMeter({
   dots?: { key: string; proven: boolean; fresh?: boolean; risk?: boolean }[];
   /** Named signals for a live rail. Proven is emerald. At risk is the leak red. */
   signals?: { id: string; dimension: string; value: string; state: 'open' | 'at-risk' | 'proven' }[];
+  /** Render the 8-segment enterprise Deal Center bar beneath the label instead of inline dots. */
+  bar?: boolean;
+  /** Optional category accent token (from CATEGORY_COLOR) for proven segments in bar mode. */
+  accent?: string;
 }) {
   const tone = { proven: 'border-profit bg-profit-soft text-profit-ink', 'at-risk': 'border-leak bg-leak-soft text-leak-ink', open: 'border-hairline bg-paper text-slate' };
+  if (bar && dots) {
+    return (
+      <span data-proof-meter="" className={`flex w-full flex-col gap-1.5 ${className}`}>
+        <span className="t-body font-medium tabular-nums text-ink">{label}</span>
+        <span className="flex w-full items-center gap-1" aria-hidden="true">
+          {dots.map((dot) => (
+            <span
+              key={dot.key}
+              style={dot.proven && accent ? { backgroundColor: accent } : undefined}
+              className={`h-1.5 flex-1 rounded-full transition-colors duration-quick ${
+                dot.proven ? (accent ? '' : 'bg-profit') : dot.risk ? 'bg-leak' : 'bg-muted'
+              } ${dot.fresh ? 'animate-pop' : ''}`}
+            />
+          ))}
+        </span>
+      </span>
+    );
+  }
   return (
     <span data-proof-meter="" className={`inline-flex flex-wrap items-center gap-2 ${className}`}>
       {signals?.map((signal) => (

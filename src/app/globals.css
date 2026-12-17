@@ -207,6 +207,40 @@
     @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-body font-medium text-paper shadow-sm transition hover:bg-tableInkHover disabled:cursor-not-allowed disabled:bg-muted disabled:text-slate disabled:shadow-none;
   }
   .btn-primary:active:not(:disabled) { box-shadow: inset 0 2px 0 rgb(14 17 22 / 0.18); }
+  .btn-primary.btn-on-ink {
+    @apply min-h-12 rounded-panel bg-paper px-5 text-small font-medium text-ink shadow-sm hover:bg-deep;
+  }
+  /* Enterprise Deal Center layout: 6-cell KPI ribbon and asymmetric 65/35 workspace (2026-12-18). */
+  .deal-center-kpi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .deal-center-kpi {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .deal-center-kpi {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0 1.25rem;
+    }
+  }
+  .deal-center-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (min-width: 1024px) {
+    .deal-center-workspace {
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    }
+  }
+  .deal-signal-card .t-stage {
+    @apply text-heading leading-snug;
+  }
   .btn-quiet {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-rule-strong bg-paper px-5 text-body font-medium text-ink transition hover:bg-deep disabled:cursor-not-allowed disabled:opacity-40;
   }
