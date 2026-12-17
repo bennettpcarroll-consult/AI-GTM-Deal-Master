@@ -30,13 +30,16 @@ function shiftFor(mood: Posture): string {
   return '';
 }
 
+import { SeatTag, type SeatTagInfo } from './seat-tag';
+
 export function Presences({
   seats,
   active,
   youLit,
   state,
   spoken,
-  accountSeed
+  accountSeed,
+  tags = {}
 }: {
   seats: { key: string; name: string; role: string }[];
   /** The account's cast seed, so the strip names people as the table does (UX-12: first names, not initials). */
@@ -45,8 +48,11 @@ export function Presences({
   youLit: boolean;
   state: RoomState;
   spoken: string[];
+  tags?: Record<string, SeatTagInfo>;
 }) {
-  const words = loadCurriculum().room.posture;
+  const roomCopy = loadCurriculum().room;
+  const words = roomCopy.posture;
+  const newLabel = roomCopy.huddle.seat_new;
   const litKey = youLit ? null : active;
   const castOf = accountSeed ? castLookup(seats, accountSeed) : null;
   return (
@@ -57,7 +63,17 @@ export function Presences({
         const lit = Boolean(!youLit && litKey && (seat.key === litKey || litKey === seat.role || (seat.role && litKey.endsWith(`, ${seat.role}`)) || (seat.name && litKey.startsWith(`${seat.name},`))));
         return (
           <li key={seat.key} className="flex shrink-0 flex-col items-center sm:min-w-0 sm:flex-1">
-            <Presence name={seat.name} cast={castOf?.(seat.key)} firstName={castOf?.(seat.key)?.firstName} role={seat.role} mood={mood} word={words[mood]} lit={lit} />
+            <Presence
+              name={seat.name}
+              cast={castOf?.(seat.key)}
+              firstName={castOf?.(seat.key)?.firstName}
+              role={seat.role}
+              mood={mood}
+              word={words[mood]}
+              lit={lit}
+              tag={tags[seat.key]}
+              newLabel={newLabel}
+            />
           </li>
         );
       })}
@@ -76,7 +92,9 @@ function Presence({
   mood,
   word,
   lit,
-  you = false
+  you = false,
+  tag,
+  newLabel = 'New'
 }: {
   name: string;
   /** The seat's face (art direction 2026-12-13): people, not letters, on every width. */
@@ -87,6 +105,8 @@ function Presence({
   word: string;
   lit: boolean;
   you?: boolean;
+  tag?: SeatTagInfo;
+  newLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
   const label = [firstName, name, role && role !== name ? role : ''].filter(Boolean).join(', ');
@@ -114,6 +134,7 @@ function Presence({
         ) : (
           word && <span className="text-small font-medium text-ink">{word}</span>
         )}
+        {!you && tag && <SeatTag tag={tag} newLabel={newLabel} />}
         {!you && <span className="hidden w-full sm:block">
           <span className={`block t-small font-medium ${lit ? 'text-ink' : 'text-slate'}`}>{name}</span>
           {role && role !== name ? <span className="block text-small font-medium text-slate">{role}</span> : null}

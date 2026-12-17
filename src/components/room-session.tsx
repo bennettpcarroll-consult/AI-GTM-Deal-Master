@@ -1127,6 +1127,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               state={shownRoom}
               spoken={spoken}
               accountSeed={accountSeed}
+              tags={tagsFor(table)}
             />
           </div>
         }

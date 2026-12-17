@@ -310,37 +310,46 @@ export function WideTableStage({
             </div>
           </button>
         ) : (
-          <button
-            type="button"
-            onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
-            aria-pressed={isInspected}
-            aria-label={`${displayName}, ${displayRole}, ${postureLabel}${carried ? ', carried in from last meeting' : ''}`}
-            className="seat-card-compact flex w-full items-center gap-2 rounded-panel border border-tableHairline bg-paper/80 py-1 pl-1 pr-2 text-left transition-colors duration-rise hover:border-rule-strong hover:bg-paper"
-          >
-            <div className="shrink-0">
-              <RolePortrait assignment={assignment} size="md" posture={meta.portrait} />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1">
-                <StakeholderBadge variant="seat-compact" name={seatName} />
-                <span
-                  className={`h-2 w-2 shrink-0 rounded-full ${meta.dotClass}`}
-                  title={postureLabel}
-                  aria-hidden="true"
-                />
-                <SeatTag tag={tags[seat.key]} newLabel={newLabel} />
+          <div className="relative w-full">
+            {cue && (
+              <div
+                key={cue.cue}
+                data-listener-cue={cue.tone}
+                data-micro-thought=""
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 w-max max-w-popover -translate-x-1/2 animate-rise whitespace-normal rounded-panel border border-tableHairline bg-paper px-3 py-1.5 text-center text-small font-medium leading-snug text-charcoal shadow-sm"
+              >
+                {cue.cue}
               </div>
-              {thinking ? (
-                <ThinkingDots />
-              ) : cue ? (
-                <p key={cue.cue} data-listener-cue={cue.tone} data-allow-truncate="" className="animate-rise truncate text-small font-medium italic leading-tight text-charcoal">
-                  {cue.cue}
-                </p>
-              ) : (
-                <p className="break-words text-small font-medium font-normal leading-tight text-slate">{seatRole}</p>
-              )}
-            </div>
-          </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
+              aria-pressed={isInspected}
+              aria-label={`${displayName}, ${displayRole}, ${postureLabel}${carried ? ', carried in from last meeting' : ''}`}
+              className="seat-card-compact flex w-full items-center gap-2 rounded-panel border border-tableHairline bg-paper/80 py-1 pl-1 pr-2 text-left transition-colors duration-rise hover:border-rule-strong hover:bg-paper"
+            >
+              <div className="shrink-0">
+                <RolePortrait assignment={assignment} size="md" posture={meta.portrait} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1">
+                  <StakeholderBadge variant="seat-compact" name={seatName} />
+                  <span
+                    className={`h-2 w-2 shrink-0 rounded-full ${meta.dotClass}`}
+                    title={postureLabel}
+                    aria-hidden="true"
+                  />
+                  <SeatTag tag={tags[seat.key]} newLabel={newLabel} />
+                </div>
+                {thinking ? (
+                  <ThinkingDots />
+                ) : (
+                  <p className="break-words text-small font-medium font-normal leading-tight text-slate">{seatRole}</p>
+                )}
+              </div>
+            </button>
+          </div>
         )}
       </div>
     );
@@ -479,7 +488,12 @@ export function WideTableStage({
                 )}
               </div>
 
-              <div className="tabletop-quote-wrap flex w-full items-center justify-center">{children}</div>
+              <div
+                data-dialogue-card=""
+                className="tabletop-quote-wrap flex w-full items-center justify-center rounded-card border border-tableHairline bg-paper px-6 py-4 shadow-card"
+              >
+                {children}
+              </div>
 
               <div
                 data-anchor="read"
@@ -500,17 +514,19 @@ export function WideTableStage({
           )}
         </div>
 
-        {/* Foreground AE Anchor Pill (12px below near table edge, 24px above stage bottom border) */}
-        {/* Your nameplate shows while your line is on the table, not every turn (Round 8, B-005). */}
-        <div className={`table-player-anchor mt-3 hidden justify-center lg:mt-0 ${youLit ? 'sm:flex' : 'sm:invisible sm:flex'}`}>
+        {/* Foreground AE Anchor Pill: Listening when buyer speaks, blooms to YOUR TURN · ACCOUNT EXECUTIVE at handoff */}
+        <div className="table-player-anchor mt-3 hidden justify-center sm:flex lg:mt-0">
           <span
             data-you-pill=""
-            className={`relative inline-flex items-center gap-2 rounded-full bg-tableInkBorder px-4 py-1.5 text-small font-medium text-paper shadow-sm ${
-              youLit ? 'you-pill-caret' : ''
+            aria-live="polite"
+            className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-small font-medium transition-all duration-rise ${
+              youLit
+                ? 'you-pill-caret border-tableInkBorder bg-tableInkBorder text-paper shadow-sm'
+                : 'border-tableHairline bg-paper/90 text-slate shadow-sm'
             }`}
           >
-            <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
-            You · Account Executive
+            <span className={`h-2 w-2 rounded-full ${youLit ? 'live-dot bg-profit' : 'bg-slate/60'}`} aria-hidden="true" />
+            {youLit ? 'Your turn · Account Executive' : 'You · Listening'}
           </span>
         </div>
       </div>
