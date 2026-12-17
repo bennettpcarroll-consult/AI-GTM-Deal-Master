@@ -1324,7 +1324,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                         key={move.text}
                         type="button"
                         data-choice-card=""
-                        className="choice room-choice-card items-start gap-3"
+                        className="choice room-choice-card items-start gap-3 transition-transform duration-quick hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
                         style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
                         onClick={(event) => commit(index, event.currentTarget)}
                       >
