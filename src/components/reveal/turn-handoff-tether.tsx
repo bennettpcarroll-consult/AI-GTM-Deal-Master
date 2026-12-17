@@ -3,7 +3,7 @@
 import { useEffect, useState, type RefObject } from 'react';
 import { COLOR } from '@/lib/tokens';
 
-const TETHER_ENABLED = process.env.NEXT_PUBLIC_TETHER === '1';
+const TETHER_DISABLED = process.env.NEXT_PUBLIC_TETHER === '0';
 
 export interface TurnHandoffTetherProps {
   originRef: RefObject<HTMLElement | null>;
@@ -20,8 +20,8 @@ interface Coords {
 }
 
 /**
- * PRD v2 P2-F: Flagged TurnHandoffTether (default off via NEXT_PUBLIC_TETHER).
- * Renders an orthogonal dotted tether from the AE pill to the hovered/focused move card,
+ * PRD v2 P2-F: Orthogonal TurnHandoffTether.
+ * Renders a dotted tether from the AE pill to the hovered/focused move card,
  * routing above the dock header so it never crosses header text.
  * Hidden < 768px, during scroll, when inactive, or when targetRef is null.
  */
@@ -30,7 +30,7 @@ export function TurnHandoffTether({ originRef, targetRef, isActive }: TurnHandof
   const [scrolling, setScrolling] = useState(false);
 
   useEffect(() => {
-    if (!TETHER_ENABLED || !isActive) {
+    if (TETHER_DISABLED || !isActive) {
       setCoords(null);
       return;
     }
@@ -87,7 +87,7 @@ export function TurnHandoffTether({ originRef, targetRef, isActive }: TurnHandof
     };
   }, [isActive, originRef, targetRef]);
 
-  if (!TETHER_ENABLED || !isActive || scrolling || !coords) return null;
+  if (TETHER_DISABLED || !isActive || scrolling || !coords) return null;
 
   const d = `M ${coords.x1} ${coords.y1} L ${coords.x1} ${coords.midY} L ${coords.x2} ${coords.midY} L ${coords.x2} ${coords.y2}`;
 

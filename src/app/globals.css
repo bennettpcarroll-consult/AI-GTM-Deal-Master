@@ -270,17 +270,17 @@
 
   /* Principal Spatial UI Spec: Focus-Scale, Proximity & Backchannel Deal Room Stage. */
   .wide-table-stage {
-    @apply relative rounded-card border border-tableHairline bg-stagePaper p-4 shadow-sm;
+    @apply relative rounded-card border border-tableHairline bg-stagePaper p-4 shadow-sm lg:rounded-none lg:border-transparent lg:shadow-none;
     background-color: var(--dm-surface-stage);
     background-image: var(--dm-aura-stage), radial-gradient(ellipse 60% 70% at 50% 12%, theme('colors.lamp') 0%, transparent 70%);
     box-shadow: var(--dm-shadow-stage-inset);
   }
   .room-action-dock {
-    @apply flex w-full flex-col rounded-card border border-tableHairline bg-stagePaper shadow-sm;
+    @apply flex w-full flex-col rounded-card border border-tableHairline bg-paper shadow-card;
   }
   .room-choice-card {
-    min-height: 84px;
-    max-height: 112px;
+    min-height: 92px;
+    max-height: 152px;
     padding: 14px 16px;
   }
   /* Phone room holds the fold (UX-10): every choice fits on screen at 390x844; the hears slot takes no space until it speaks. */
@@ -326,7 +326,7 @@
     box-shadow: var(--dm-shadow-card);
   }
   .room-choice-card:hover:not(:disabled) {
-    @apply -translate-y-0.5;
+    @apply -translate-y-0.5 border-scale;
     background-color: var(--dm-surface-card);
     background-image: var(--dm-surface-lit);
     box-shadow: var(--dm-shadow-lit);
@@ -360,7 +360,7 @@
   /* The speaker is marked by ink, not a glow (2026-12-15): colour on the table is kept for stance. */
   .seat-card-active {
     background-color: theme('colors.paper');
-    box-shadow: 0 0 0 1.5px theme('colors.tableInkBorder'), theme('boxShadow.sm');
+    box-shadow: 0 0 0 1px theme('colors.tableInkBorder'), theme('boxShadow.card');
   }
   .seat-card-compact {
     height: 44px;
@@ -513,8 +513,8 @@
       max-width: 100%;
     }
     .table-player-anchor {
-      margin-top: 10px;
-      z-index: 20;
+      margin-top: -22px;
+      z-index: 25;
       position: relative;
     }
     /* The coach docks in flow under the table, one row wide: it never covers a seat or the table (R2, AG-UX-16). */
