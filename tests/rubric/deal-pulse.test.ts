@@ -11,29 +11,28 @@ import { allPaths } from '../../src/lib/paths';
 import { addOrActivateTrajectory, emptyAppState } from '../../src/lib/store';
 
 /**
- * The Deal Pulse (Benney, 2026-12-15, from an outside read of the Deal card, filtered by the coordinator). One column of
- * four beats: the spine (the deal, then two quiet pills whose drawers drop directly beneath it), what happened (the note
- * with the status of the person it names), what's next (a goal that answers the note, chips the ledger highlights) and
- * the footer (the prep rail left, the one action right). Nothing floats in a side column.
+ * Enterprise Deal Center (Benney, 2026-12-18): upgrades Deal Pulse into a 4-zone Deal Center:
+ * 1. Header + 6-cell telemetry ribbon (brief & MEDDPICC ledger drawers drop directly beneath it, Esc closes).
+ * 2. High-contrast dark Command Banner (one mission + one primary CTA).
+ * 3. Left column: Deal progression sequence (`sequence`).
+ * 4. Right rail: Buyer signal card (sender, status badge, quote, Re-test targets) + Deal prep card (market, rival, reps).
  */
 const ROOT = join(__dirname, '../..');
 const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
 const curriculum = loadCurriculum();
 const card = read('src/components/deal-card.tsx');
 const body = card.slice(card.indexOf('export function DealCard'));
-const spine = card.slice(card.indexOf('const pill ='), card.indexOf('  return (', card.indexOf('if (onBrief)') + 300));
+const spine = card.slice(card.indexOf('if (onBrief && kpiLabels)'), card.indexOf('  return (\n    <div data-deal-bar'));
 const trajectoryFor = (path: ReturnType<typeof allPaths>[number]) =>
   addOrActivateTrajectory(emptyAppState(), path.clusterId, path.verticalId, [], '2026-12-15T00:00:00.000Z', path.seatId).trajectories[0]!;
 
-describe('Deal Pulse rule 1: the spine', () => {
-  it('puts the deal on the left and two quiet, equal pills on the right, with no outline', () => {
+describe('Deal Center rule 1: header & telemetry spine', () => {
+  it('renders Account brief and the interactive Deal progress ledger meter with 44px tap targets', () => {
     expect(body).toContain('<DealHairline');
     expect(body).toContain('briefLabel={curriculum.room.modules.brief}');
     expect(spine).toContain('data-spine-pill="brief"');
     expect(spine).toContain('data-spine-pill="ledger"');
     expect(spine).toContain('data-deal-money');
-    // Both pills share one class builder, keep the 44px tap floor and draw no border or ring.
-    expect(spine.match(/className=\{pill\(/g)?.length).toBe(2);
     expect(spine).toContain('min-h-tap');
     expect(spine).not.toMatch(/h-control|\bborder-ink\b|\bring-/);
     expect(spine).toContain('<ProofMeter');
@@ -44,7 +43,7 @@ describe('Deal Pulse rule 1: the spine', () => {
   });
 });
 
-describe('Deal Pulse rule 2: drawers drop from the spine', () => {
+describe('Deal Center rule 2: drawers drop from the telemetry ribbon', () => {
   it('opens one drawer at a time, closed by default, closed again by a second tap or Esc', () => {
     expect(body).toContain("useState<'ledger' | 'brief' | null>(null)");
     expect(body).toMatch(/open === which \? null : which/);
@@ -52,11 +51,11 @@ describe('Deal Pulse rule 2: drawers drop from the spine', () => {
     expect(body).not.toContain('<details');
   });
 
-  it('draws both drawers directly under the spine, before the first beat', () => {
+  it('draws both drawers directly under the telemetry ribbon, before the command banner and workspace', () => {
     const at = (mark: string) => body.indexOf(mark);
     expect(at('<DealHairline')).toBeLessThan(at('data-spine-drawer="ledger"'));
-    expect(at('data-spine-drawer="ledger"')).toBeLessThan(at('data-deal-happened'));
-    expect(at('data-spine-drawer="brief"')).toBeLessThan(at('data-deal-happened'));
+    expect(at('data-spine-drawer="ledger"')).toBeLessThan(at('data-deal-banner'));
+    expect(at('data-spine-drawer="brief"')).toBeLessThan(at('data-deal-banner'));
     expect(at('data-spine-drawer="ledger"')).toBeLessThan(at('<DealBoard'));
   });
 
@@ -74,8 +73,8 @@ describe('Deal Pulse rule 2: drawers drop from the spine', () => {
   });
 });
 
-describe('Deal Pulse rule 3: what happened', () => {
-  it('tags the person the note names on its meta line, and keeps no right-hand island', () => {
+describe('Deal Center rule 3: Buyer signal card', () => {
+  it('tags the person the note names and renders one spoken serif quote', () => {
     expect(body).toMatch(/data-deal-happened[\s\S]{0,400}noteWords\.from[\s\S]{0,200}tagLine/);
     expect(body).toContain('<VetoBadge');
     expect(card).not.toMatch(/data-deal-stakes|data-veto-module|veto_link|slipped_signal|words\.finance/);
@@ -83,7 +82,7 @@ describe('Deal Pulse rule 3: what happened', () => {
   });
 });
 
-describe('Deal Pulse rule 4: what is next', () => {
+describe('Deal Center rule 4: mission & active targets', () => {
   it('the goal answers the note on every path: the same person or the same ask', () => {
     const words = curriculum.room.champion_note;
     for (const path of allPaths(curriculum)) {
@@ -108,7 +107,6 @@ describe('Deal Pulse rule 4: what is next', () => {
         }
       }
     }
-    // One mission (2026-12-15): the goal comes from meetingMission, which answers the note with championGoal.
     expect(body).toContain('meetingMission(');
     expect(readFileSync('src/lib/deal-mission.ts', 'utf8')).toContain('championGoal(');
   });
@@ -139,28 +137,27 @@ describe('Deal Pulse rule 4: what is next', () => {
   });
 });
 
-describe('Deal Pulse rule 5: the footer', () => {
-  it('holds the quiet prep rail on the left and the one action on the right', () => {
+describe('Deal Center rule 5: Command Banner & Deal prep rail', () => {
+  it('places the sole primary action in the dark Command Banner and market/rival/reps links in the Deal prep card', () => {
     const footer = body.slice(body.indexOf('data-deal-footer'));
-    expect(footer.indexOf('data-deal-prep')).toBeLessThan(footer.indexOf('data-deal-action'));
+    expect(footer).toContain('data-deal-prep');
     expect(footer).toContain('data-deal-module');
     expect(footer).toContain('data-rival-module');
     expect(body.match(/className="btn-primary/g)?.length).toBe(1);
-    // Rail links keep the 44px tap floor.
     expect(footer.match(/data-(deal|rival)-module=""[\s\S]{0,200}?min-h-tap/g)?.length).toBe(2);
   });
 
   it('says Retry only after this meeting was played and lost', () => {
-    // One meeting state (2026-12-15): the card reads meetingState, which says retry only after a lost meeting.
     expect(body).toContain('meetingState(trajectory, tier, drillId)');
     expect(body).toContain("const retry = state === 'retry'");
     expect(body).toContain('retry ? words.retry : words.prep');
   });
 });
 
-describe('Deal Pulse rule 6: one column', () => {
-  it('has no two-column split on any width, and no copy typed into the component', () => {
-    expect(body).not.toMatch(/grid-cols|col-span/);
-    for (const phrase of ['Re-test', 'Account brief', 'Full account brief', 'holds the veto', 'by email']) expect(body, phrase).not.toContain(phrase);
+describe('Deal Center rule 6: curriculum as code', () => {
+  it('keeps all domain copy in room.json, never typed into the component', () => {
+    for (const phrase of ['Re-test', 'Account brief', 'Full account brief', 'holds the veto', 'by email', 'Deal Center', 'Recommended next step', 'Buyer signal', 'Deal prep']) {
+      expect(body, phrase).not.toContain(phrase);
+    }
   });
 });

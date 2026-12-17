@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, Check, ChevronDown, ChevronRight, Repeat } from 'lucide-react';
 import { briefFaces } from '@/components/brief/brief-people';
 import { ProofMeter, VendorBadge } from '@/components/ui';
 import { VetoBadge } from '@/components/veto-badge';
+import { categoryStyle } from '@/lib/brand';
 import { dealBrief } from '@/lib/brief';
 import { forecastFor, provenOutside } from '@/lib/forecast';
 import { dealBoard } from '@/lib/deal-board';
@@ -17,13 +18,16 @@ import type { Curriculum } from '@/lib/curriculum/load';
 import type { SignalId, Tier } from '@/lib/curriculum/schema';
 import { meetingState } from '@/lib/meeting-state';
 import { moduleForMeeting, moduleHref } from '@/lib/modules';
-import { DEAL_MEETINGS, dealMeeting, type PathNode } from '@/lib/path';
+import { dealMeeting, type PathNode } from '@/lib/path';
 import type { Trajectory } from '@/lib/store';
 
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 
-/** One hairline on the Deal page, the huddle and the debrief. The room keeps only its progress bar. */
+/**
+ * Deal telemetry header: renders the 6-cell Enterprise Deal Center ribbon on `/path` (when `onBrief` is passed),
+ * and the compact single-line hairline on the huddle, debrief and deal review.
+ */
 export function DealHairline({
   account,
   figure,
@@ -37,7 +41,15 @@ export function DealHairline({
   briefLabel,
   onBrief,
   briefOpen = false,
-  meter
+  meter,
+  centerTitle,
+  matchup,
+  kpiLabels,
+  threeYear,
+  threeYearSub,
+  vetoSummary,
+  vetoCold = false,
+  accent
 }: {
   account: string;
   figure: string;
@@ -49,18 +61,30 @@ export function DealHairline({
   /** Opens the MEDDPICC ledger. The same control on every deal screen. */
   onLedger?: () => void;
   ledgerOpen?: boolean;
-  /**
-   * The Deal card's spine (Deal Pulse, 2026-12-15): with `onBrief`, two quiet equal pills sit on the right, the
-   * account brief and the ledger, and each opens its drawer directly under this line. On a phone they wrap under it.
-   */
+  /** Opens the Account brief drawer beneath the telemetry strip on the Deal Center. */
   briefLabel?: string;
   onBrief?: () => void;
   briefOpen?: boolean;
-  /** The spine's dots, from the board: a fresh proof pops, an at-risk target is the leak red. */
+  /** The spine's segments, from the board: a fresh proof pops, an at-risk target is leak red. */
   meter?: { key: string; proven: boolean; fresh?: boolean; risk?: boolean }[];
+  /** Telemetry header & cells (only on `/path`). */
+  centerTitle?: string;
+  matchup?: string;
+  kpiLabels?: {
+    segment: string;
+    yearOne: string;
+    stage: string;
+    progress: string;
+    threeYear: string;
+    veto: string;
+  };
+  threeYear?: string;
+  threeYearSub?: string | null;
+  vetoSummary?: string;
+  vetoCold?: boolean;
+  accent?: string;
 }) {
-  // The stage is a neutral cell on every stage (2026-12-15): danger red is only for a veto. A slip is a flag (amber dot),
-  // Closed won is proven (green dot). The words stay slate.
+  // The stage is a neutral cell on every stage: danger red is only for a veto. A slip is an amber dot, Closed won green.
   const stageDot = slipped ? 'bg-caution' : closedWon ? 'bg-profit' : null;
   const stageCell = (
     <>
@@ -69,30 +93,94 @@ export function DealHairline({
     </>
   );
   const dots = Array.from({ length: total }, (_, index) => index < proven);
-  const pill = (open: boolean) =>
-    `inline-flex min-h-tap shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 t-small font-medium tabular-nums text-ink hover:bg-deep focus-visible:outline-rule-strong ${open ? 'bg-deep' : ''}`;
-  if (onBrief) {
+  if (onBrief && kpiLabels) {
     return (
-      <div data-deal-bar="" data-deal-spine="" className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-hairline pb-3">
-        {/* Telemetry: the account, Year 1, the stage and the n of 8 strip are separate cells, numerals tabular. */}
-        <div data-deal-telemetry="" className="flex min-w-0 flex-wrap items-center gap-y-1 t-small font-medium tabular-nums text-slate">
-          <span data-telemetry-cell="account" className="pr-3">{account}</span>
-          <span data-telemetry-cell="figure" data-deal-money="" className="whitespace-nowrap border-l border-hairline px-3">
-            {figure}
-          </span>
-          <span data-telemetry-cell="stage" data-stage-pill="" {...(slipped ? { 'data-slipped': '' } : {})} className="inline-flex items-center gap-2 whitespace-nowrap border-l border-hairline pl-3">
-            {stageCell}
-          </span>
-        </div>
-        <div className="-ml-3 flex items-center gap-1 lg:ml-0">
-          <button type="button" data-spine-pill="brief" onClick={onBrief} className={pill(briefOpen)} aria-expanded={briefOpen}>
+      <div data-deal-bar="" data-deal-spine="" className="flex flex-col gap-5">
+        {/* Page title & matchup left, Account brief drawer button right */}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex min-w-0 flex-col gap-1">
+            <h1 className="t-title text-ink">{centerTitle}</h1>
+            {matchup && <p className="t-small font-medium text-slate">{matchup}</p>}
+          </div>
+          <button
+            type="button"
+            data-spine-pill="brief"
+            onClick={onBrief}
+            aria-expanded={briefOpen}
+            className={`inline-flex min-h-tap shrink-0 items-center gap-2 whitespace-nowrap rounded-panel border border-hairline px-4 t-small font-medium text-ink shadow-sm transition duration-quick ease-settle hover:bg-deep focus-visible:outline-rule-strong ${
+              briefOpen ? 'bg-deep' : 'bg-paper'
+            }`}
+          >
             <span>{briefLabel}</span>
             <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle ${briefOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
           </button>
-          <button type="button" data-spine-pill="ledger" onClick={onLedger} className={pill(ledgerOpen)} aria-expanded={ledgerOpen} aria-label={`${proven} of ${total}`}>
-            <ProofMeter className="t-small font-medium tabular-nums" label={`${proven} of ${total}`} dots={meter ?? dots.map((on, index) => ({ key: String(index), proven: on }))} />
-            <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle ${ledgerOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-          </button>
+        </div>
+
+        {/* 6-cell Enterprise Telemetry Strip: all cells driven by real deal state, numerals tabular */}
+        <div
+          data-deal-telemetry=""
+          className="deal-center-kpi rounded-card border border-hairline bg-paper px-5 py-4 tabular-nums shadow-sm lg:px-6"
+        >
+          <div data-telemetry-cell="account" className="flex min-w-0 flex-col gap-1">
+            <span className="t-small font-medium text-slate">{kpiLabels.segment}</span>
+            <span className="truncate t-body font-medium text-ink">{account}</span>
+          </div>
+
+          <div data-telemetry-cell="figure" data-deal-money="" className="flex min-w-0 flex-col gap-1 lg:border-l lg:border-hairline lg:pl-5">
+            <span className="t-small font-medium text-slate">{kpiLabels.yearOne}</span>
+            <span className="whitespace-nowrap t-body font-medium text-ink">{figure}</span>
+          </div>
+
+          <div className="flex min-w-0 flex-col gap-1 lg:border-l lg:border-hairline lg:pl-5">
+            <span className="t-small font-medium text-slate">{kpiLabels.stage}</span>
+            <span
+              data-telemetry-cell="stage"
+              data-stage-pill=""
+              {...(slipped ? { 'data-slipped': '' } : {})}
+              className="inline-flex items-center gap-2 whitespace-nowrap t-body font-medium text-ink"
+            >
+              {stageCell}
+            </span>
+          </div>
+
+          <div data-telemetry-cell="progress" className="flex min-w-0 flex-col gap-1 lg:border-l lg:border-hairline lg:pl-5">
+            <button
+              type="button"
+              data-spine-pill="ledger"
+              onClick={onLedger}
+              aria-expanded={ledgerOpen}
+              aria-label={`${proven} of ${total}`}
+              className={`-m-1.5 flex min-h-tap flex-col justify-center gap-1 rounded-panel p-1.5 text-left transition duration-quick ease-settle hover:bg-deep focus-visible:outline-rule-strong ${
+                ledgerOpen ? 'bg-deep' : ''
+              }`}
+            >
+              <span className="flex items-center justify-between gap-1 t-small font-medium text-slate">
+                <span>{kpiLabels.progress}</span>
+                <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-slate transition duration-quick ease-settle ${ledgerOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+              </span>
+              <ProofMeter
+                bar
+                accent={accent}
+                className="t-small font-medium tabular-nums"
+                label={`${proven} of ${total}`}
+                dots={meter ?? dots.map((on, index) => ({ key: String(index), proven: on }))}
+              />
+            </button>
+          </div>
+
+          <div data-telemetry-cell="three-year" className="flex min-w-0 flex-col gap-1 lg:border-l lg:border-hairline lg:pl-5">
+            <span className="t-small font-medium text-slate">{kpiLabels.threeYear}</span>
+            <span className="whitespace-nowrap t-body font-medium text-ink">{threeYear}</span>
+            {threeYearSub && <span className="truncate t-small text-slate">{threeYearSub}</span>}
+          </div>
+
+          <div data-telemetry-cell="veto" className="flex min-w-0 flex-col gap-1 lg:border-l lg:border-hairline lg:pl-5">
+            <span className="t-small font-medium text-slate">{kpiLabels.veto}</span>
+            <span className="inline-flex min-w-0 items-center gap-1.5 t-body font-medium text-ink">
+              {vetoCold && <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-leak" />}
+              <span className="truncate">{vetoSummary}</span>
+            </span>
+          </div>
         </div>
       </div>
     );
@@ -139,9 +227,12 @@ export function DealHairline({
 }
 
 /**
- * The Deal hero. Sellers return to it every meeting, so it leads with what changed and what blocks the next
- * meeting. Reference (the veto holder's reason, the rival's counter) stays one tap away, on the account brief
- * and on Skills. One list, `header.targets`, feeds the chips, the Needs line and the dashed highlights.
+ * Enterprise Deal Center command hub (`/path`).
+ * Separates live deal state into four clear zones:
+ * 1. Header + 6-cell telemetry ribbon (with on-demand MEDDPICC ledger and Account brief drawers).
+ * 2. High-contrast dark Command Banner for the active meeting mission and sole primary CTA.
+ * 3. Left workspace column: Deal progression sequence (`sequence`).
+ * 4. Right context rail: Buyer signal (latest quote + active targets) and Deal prep (market, rival, daily reps).
  */
 export function DealCard({
   curriculum,
@@ -149,7 +240,8 @@ export function DealCard({
   tier,
   node,
   played = {},
-  due = 0
+  due = 0,
+  sequence
 }: {
   curriculum: Curriculum;
   trajectory: Trajectory;
@@ -157,10 +249,12 @@ export function DealCard({
   node: PathNode;
   /** Modules already played (AppState.modules), so the one this meeting names shows done. */
   played?: Record<string, unknown>;
-  /** Missed moves due today (dueSharpen): one quiet row inside the card, above the button. */
+  /** Missed moves due today (dueSharpen): rendered inside the prep rail card. */
   due?: number;
+  /** The Deal progression timeline card placed in the left column of the 2-column workspace. */
+  sequence?: ReactNode;
 }) {
-  // One drawer at a time, each dropping from the spine it was opened from (Deal Pulse, 2026-12-15). Esc closes it.
+  // One drawer at a time, each dropping directly beneath the telemetry strip. Esc closes it.
   const [drawer, setDrawer] = useState<'ledger' | 'brief' | null>(null);
   const toggle = (which: 'ledger' | 'brief') => setDrawer((open) => (open === which ? null : which));
   useEffect(() => {
@@ -181,6 +275,7 @@ export function DealCard({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
   const words = curriculum.room.deal_card;
   const noteWords = curriculum.room.champion_note;
   const brief = dealBrief(curriculum, trajectory);
@@ -192,6 +287,10 @@ export function DealCard({
   const boardWords = curriculum.room.board;
   const board = dealBoard(curriculum, trajectory);
   const economics = dealEconomics(curriculum, trajectory);
+  const cluster = curriculum.clusters[trajectory.clusterId];
+  const vertical = curriculum.verticals[trajectory.verticalId];
+  const palette = categoryStyle(cluster?.stack_order);
+  const matchup = `${brief.company?.seat.name ?? cluster?.display_name ?? ''} × ${vertical?.display_name ?? ''}`;
 
   const drill = node.kind === 'drill' ? /\/drill-(\d+)$/.exec(node.href) : null;
   const drillIndex = drill ? Number(drill[1]) - 1 : -1;
@@ -232,16 +331,16 @@ export function DealCard({
   const rowBy = (signal: string) => board.find((row) => row.signal === signal && row.state === 'proven')?.by ?? null;
   const sender = rowBy('champion') ?? rowBy('economic_buyer') ?? rowBy('metrics');
   const ebRow = board.find((row) => row.signal === 'economic_buyer');
-  // One mission, Deal card to huddle to room (2026-12-15): the huddle's headline and the room's win conditions read this.
+  // One mission, hub to huddle to room: the huddle's headline and the room's win conditions read this.
   const mission = drill ? meetingMission(curriculum, trajectory, tier, drillIndex, nameFor) : null;
   const note = mission?.note ?? null;
   const noteState = { slippedBy: mission?.slippedBy ?? null };
   const goal = mission?.goal || node.title;
+  const bannerGoal = mission?.headline ?? goal;
 
   const vetoName = veto ? (veto.name === veto.role ? (faces[veto.name]?.firstName ?? veto.role) : veto.name) : '';
   const firstWord = (name: string) => name.split(' ')[0] ?? name;
   const coldNames = (latestDrill?.cold ?? []).map((role) => firstWord(nameFor(role)));
-  // The person whose status the meta line tags: the one the note names, else the veto holder when they cooled.
   const named = noteState.slippedBy && note ? noteState.slippedBy : null;
   const namedIsVeto = Boolean(veto && named && firstWord(named) === firstWord(vetoName));
   const vetoCold = Boolean(veto) && coldNames.includes(firstWord(vetoName));
@@ -249,11 +348,20 @@ export function DealCard({
     ? namedIsVeto || coldNames.includes(firstWord(named))
       ? { name: named, veto: namedIsVeto, cold: coldNames.includes(firstWord(named)) }
       : null
-    : vetoCold
-      ? { name: vetoName, veto: true, cold: true }
+    : veto
+      ? { name: firstWord(vetoName), veto: true, cold: vetoCold }
       : null;
 
-  const figure = sized ? fill(words.y1, { amount: formatMoneyK(economics.yearOneK) }) : words.year_open;
+  const figure = sized ? formatMoneyK(economics.yearOneK) : words.not_sized;
+  const threeYear = sized ? formatMoneyK(economics.threeYearK) : words.not_sized;
+  const threeYearSub =
+    sized && ebRow?.state === 'proven' && economics.overLimit ? fill(words.over_limit, { signer: economics.coSigner }) : null;
+  const vetoSummary = veto
+    ? vetoCold
+      ? `${firstWord(vetoName)} · ${curriculum.room.posture.guarded}`
+      : firstWord(vetoName)
+    : (rival?.name ?? '—');
+
   const action = meetingN ? fill(retry ? words.retry : words.prep, { n: meetingN }) : node.title;
   const prep = drill ? moduleForMeeting(curriculum, trajectory, header.targets) : undefined;
   const rivalModule = rival && brief.company ? `competition:${trajectory.clusterId}:${brief.company.seat.id}:${rival.id}` : undefined;
@@ -271,8 +379,13 @@ export function DealCard({
   ].filter((line): line is string => Boolean(line));
 
   const tagLine = tag && (
-    <span data-deal-risk={tag.veto ? 'veto' : 'cooled'} className="inline-flex flex-wrap items-center gap-2">
-      <span className="text-ink">{tag.name}</span>
+    <span
+      data-deal-risk={tag.veto ? 'veto' : 'cooled'}
+      className={`inline-flex flex-wrap items-center gap-1.5 rounded-sm px-2 py-1 t-small font-medium ${
+        tag.veto || tag.cold ? 'bg-leak-soft/70 text-leak-ink' : 'bg-deep text-charcoal'
+      }`}
+    >
+      <span>{tag.name}</span>
       {tag.veto && (
         <>
           <span aria-hidden="true">·</span>
@@ -282,38 +395,80 @@ export function DealCard({
       {tag.cold && (
         <>
           <span aria-hidden="true">·</span>
-          <span className="text-leak-ink">{curriculum.room.posture.guarded}</span>
+          <span>{curriculum.room.posture.guarded}</span>
         </>
       )}
     </span>
   );
 
-  return (
-    <section data-deal-card="" aria-label="Your deal" className="flex flex-col gap-5 rounded-card border border-hairline bg-paper p-5 lg:p-8">
-      {/* The spine: the deal on the left, two quiet drawers on the right. Each drawer drops directly beneath it. */}
-      <DealHairline
-        account={brief.account.name}
-        figure={figure}
-        stage={forecast.label}
-        proven={provenCount}
-        total={board.length}
-        slipped={Boolean(forecast.slipped)}
-        closedWon={forecast.label === 'Closed won'}
-        ledgerOpen={drawer === 'ledger'}
-        onLedger={() => toggle('ledger')}
-        briefLabel={curriculum.room.modules.brief}
-        briefOpen={drawer === 'brief'}
-        onBrief={() => toggle('brief')}
-        meter={board.map((row) => ({
-          key: row.signal,
-          proven: row.state === 'proven',
-          fresh: Boolean(row.moved && row.state === 'proven'),
-          risk: header.red.includes(row.signal)
-        }))}
-      />
+  const dueRow =
+    due > 0 ? (
+      <Link
+        href="/reps"
+        data-path-due=""
+        className="flex min-h-tap w-full items-center justify-between gap-3 py-2 t-small font-medium tabular-nums text-charcoal transition duration-quick ease-settle hover:text-ink"
+      >
+        <span className="inline-flex items-center gap-2">
+          <Repeat className="h-4 w-4 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
+          <span>{fill(words.reps_due, { n: due })}</span>
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
+      </Link>
+    ) : null;
 
+  const targetsHeading =
+    meetingN && header.retest.length > 0
+      ? fill(words.retest_meeting, { n: meetingN })
+      : meetingN
+        ? fill(words.targets_meeting, { n: meetingN })
+        : words.signals;
+
+  const telemetryStrip = (
+    <DealHairline
+      account={brief.account.name}
+      figure={figure}
+      stage={forecast.label}
+      proven={provenCount}
+      total={board.length}
+      slipped={Boolean(forecast.slipped)}
+      closedWon={forecast.label === 'Closed won'}
+      ledgerOpen={drawer === 'ledger'}
+      onLedger={() => toggle('ledger')}
+      briefLabel={curriculum.room.modules.brief}
+      briefOpen={drawer === 'brief'}
+      onBrief={() => toggle('brief')}
+      centerTitle={words.center_title}
+      matchup={matchup}
+      kpiLabels={{
+        segment: words.kpi_segment,
+        yearOne: words.kpi_year_one,
+        stage: words.kpi_stage,
+        progress: words.kpi_progress,
+        threeYear: words.kpi_three_year,
+        veto: words.kpi_veto
+      }}
+      threeYear={threeYear}
+      threeYearSub={threeYearSub}
+      vetoSummary={vetoSummary}
+      vetoCold={vetoCold}
+      accent={palette.band}
+      meter={board.map((row) => ({
+        key: row.signal,
+        proven: row.state === 'proven',
+        fresh: Boolean(row.moved && row.state === 'proven'),
+        risk: header.red.includes(row.signal)
+      }))}
+    />
+  );
+
+  const drawers = (
+    <>
       {drawer === 'ledger' && (
-        <div data-spine-drawer="ledger" data-board-strip="" className="-mt-2 flex flex-col gap-4 border-b border-hairline pb-5">
+        <div
+          data-spine-drawer="ledger"
+          data-board-strip=""
+          className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6"
+        >
           <DealBoard rows={board} words={boardWords} nameFor={nameFor} highlight={header.targets} risk={header.red} />
           {ebRow?.state === 'proven' && economics.overLimit && economics.signingLimitK !== null && (
             <p className="t-small text-charcoal">
@@ -326,7 +481,10 @@ export function DealCard({
       )}
 
       {drawer === 'brief' && (
-        <div data-spine-drawer="brief" className="-mt-2 flex flex-col gap-2 border-b border-hairline pb-5">
+        <div
+          data-spine-drawer="brief"
+          className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6"
+        >
           {briefLines.map((line) => (
             <p key={line} className="t-body text-charcoal">
               {line}
@@ -338,114 +496,139 @@ export function DealCard({
           </Link>
         </div>
       )}
+    </>
+  );
 
-      {/* Beat 1, what happened: who it came from and the status of the person it names, then their words. */}
+  const signalTop = (
+    <div data-deal-happened="" className="flex flex-col gap-3">
+      <h2 className="t-heading text-ink">{words.signal_title}</h2>
       {note && sender ? (
-        <div data-deal-happened="" className="flex flex-col gap-2">
-          <p className="flex flex-wrap items-center gap-2 t-small font-medium text-slate">
-            <span>{fill(noteWords.from, { name: nameFor(sender) })}</span>
-            {tagLine && (
-              <>
-                <span aria-hidden="true">·</span>
-                {tagLine}
-              </>
-            )}
-          </p>
-          <h1 data-deal-signal="" data-champion-note="" className="t-stage text-ink">
+        <>
+          <div className="flex flex-col items-start gap-2">
+            <p className="t-small font-medium text-slate">{fill(noteWords.from, { name: nameFor(sender) })}</p>
+            {tagLine}
+          </div>
+          <p data-deal-signal="" data-champion-note="" className="t-stage text-ink">
             “{note}”
-          </h1>
-        </div>
-      ) : tagLine ? (
-        <p data-deal-happened="" className="t-small font-medium text-slate">
-          {tagLine}
-        </p>
-      ) : null}
-
-      {/* Beat 2, what's next: the goal that answers it, then the chips the ledger highlights. */}
-      <div data-deal-next="" className="flex flex-col gap-3">
-        {note ? (
-          <p data-anchor-line="" className="t-body font-medium text-ink">
-            {goal}
           </p>
-        ) : (
-          <h1 data-anchor-line="" className="t-title text-ink">
-            {goal}
-          </h1>
-        )}
-        {header.targets.length > 0 && (
-          <div data-deal-targets="">
-            <ul data-deal-needs="" className="flex flex-wrap gap-x-4 gap-y-2" aria-label={needs}>
-              {header.targets.map((signal) => {
-                const hot = header.red.includes(signal);
-                const again = header.retest.includes(signal);
-                return (
-                  <li
-                    key={signal}
-                    data-signal={signal}
-                    {...(hot ? { 'data-risk': '' } : {})}
-                    {...(again ? { 'data-retest': '' } : {})}
-                    className={`inline-flex items-center gap-2 whitespace-nowrap t-small font-medium ${hot ? 'text-leak-ink' : 'text-ink'}`}
-                  >
-                    {/* A flat tag, not a button: red blocks, green was proven and is back under test, an open target is a hollow dot. */}
-                    <span
-                      aria-hidden="true"
-                      data-status-dot={hot ? 'risk' : again ? 'proven' : 'open'}
-                      className={`h-2 w-2 shrink-0 rounded-full ${hot ? 'bg-leak' : again ? 'bg-profit' : 'border border-rule-strong'}`}
-                    />
-                    {again && <span className="text-slate">{words.retest} · </span>}
-                    <span className="lg:hidden">{shortLabels[signal] ?? labels[signal]}</span>
-                    <span className="hidden lg:inline">{labels[signal]}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
-      </div>
-
-      {/* Today's reps: maintenance, not the mission. One quiet row inside the card, above the button. */}
-      {due > 0 && (
-        <Link
-          href="/reps"
-          data-path-due=""
-          className="-mb-2 inline-flex min-h-tap items-center gap-2 self-start t-small font-medium tabular-nums text-charcoal transition duration-quick ease-settle hover:text-ink"
-        >
-          <Repeat className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-          <span>{fill(words.reps_due, { n: due })}</span>
-          <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
-        </Link>
+        </>
+      ) : (
+        <>
+          {tagLine && <div className="flex flex-wrap items-center gap-2">{tagLine}</div>}
+          <p className="t-small leading-relaxed text-charcoal">{veto && brief.veto.reason ? brief.veto.reason : thesis}</p>
+        </>
       )}
+    </div>
+  );
 
-      {/* Beat 3, the footer: the quiet prep rail on the left, the one forward action on the right. */}
-      <div data-deal-footer="" className="flex flex-col gap-4 border-t border-hairline pt-5 lg:flex-row lg:items-center lg:justify-between">
-        {(prep || (rival && rivalModule)) && (
-          <div data-deal-prep="" className="flex flex-wrap items-center gap-x-4">
-            {prep && (
-              <Link
-                href={moduleHref(prep.id)}
-                data-deal-module=""
-                aria-label={fill(words.suggested, { title: prep.title })}
-                className="inline-flex min-h-tap items-center gap-1 t-small font-medium text-charcoal hover:text-ink hover:underline"
-              >
-                {played[prep.id] ? <Check className="h-4 w-4 text-profit-ink" aria-label="Done" /> : null}
-                <span>{prep.title}</span>
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            )}
-            {rival && rivalModule && (
-              <Link href={moduleHref(rivalModule)} data-rival-module="" className="inline-flex min-h-tap items-center gap-1 t-small font-medium text-charcoal hover:text-ink hover:underline">
+  const bannerCopy = (
+    <div className="flex min-w-0 flex-col gap-1.5">
+      <p className="t-small font-medium text-paper/70">{words.recommended_next}</p>
+      <h2 className="t-title text-paper">{node.title}</h2>
+      <p data-anchor-line="" className="t-body text-paper/80">
+        {bannerGoal}
+      </p>
+    </div>
+  );
+
+  const targetsBlock =
+    header.targets.length > 0 ? (
+      <div data-deal-next="" className="flex flex-col gap-2 border-t border-hairline pt-4">
+        <p className="t-small font-medium text-slate">{targetsHeading}</p>
+        <div data-deal-targets="">
+          <ul data-deal-needs="" className="flex flex-wrap gap-x-4 gap-y-2" aria-label={needs}>
+            {header.targets.map((signal) => {
+              const hot = header.red.includes(signal);
+              const again = header.retest.includes(signal);
+              return (
+                <li
+                  key={signal}
+                  data-signal={signal}
+                  {...(hot ? { 'data-risk': '' } : {})}
+                  {...(again ? { 'data-retest': '' } : {})}
+                  className={`inline-flex items-center gap-2 whitespace-nowrap t-small font-medium ${hot ? 'text-leak-ink' : 'text-ink'}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    data-status-dot={hot ? 'risk' : again ? 'proven' : 'open'}
+                    className={`h-2 w-2 shrink-0 rounded-full ${hot ? 'bg-leak' : again ? 'bg-profit' : 'border border-rule-strong'}`}
+                  />
+                  {again && <span className="text-slate">{words.retest} · </span>}
+                  <span className="lg:hidden">{shortLabels[signal] ?? labels[signal]}</span>
+                  <span className="hidden lg:inline">{labels[signal]}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    ) : null;
+
+  const prepCard =
+    prep || (rival && rivalModule) || dueRow ? (
+      <div data-deal-footer="" className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6">
+        <h2 className="t-heading text-ink">{words.prep_title}</h2>
+        <div data-deal-prep="" className="flex flex-col divide-y divide-hairline">
+          {prep && (
+            <Link
+              href={moduleHref(prep.id)}
+              data-deal-module=""
+              aria-label={fill(words.suggested, { title: prep.title })}
+              className="flex min-h-tap w-full items-center justify-between gap-3 py-2 t-small font-medium text-charcoal transition duration-quick ease-settle hover:text-ink"
+            >
+              <span className="inline-flex min-w-0 items-center gap-2">
+                {played[prep.id] ? <Check className="h-4 w-4 shrink-0 text-profit-ink" aria-label="Done" /> : null}
+                <span className="truncate">{prep.title}</span>
+              </span>
+              <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
+            </Link>
+          )}
+          {rival && rivalModule && (
+            <Link
+              href={moduleHref(rivalModule)}
+              data-rival-module=""
+              className="flex min-h-tap w-full items-center justify-between gap-3 py-2 t-small font-medium text-charcoal transition duration-quick ease-settle hover:text-ink"
+            >
+              <span className="inline-flex min-w-0 items-center gap-2">
                 <VendorBadge id={rival.id} alt={rival.name} size="sm" />
-                <span>{fill(words.rival_link, { rival: rival.name })}</span>
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            )}
+                <span className="truncate">{fill(words.rival_link, { rival: rival.name })}</span>
+              </span>
+              <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
+            </Link>
+          )}
+          {dueRow}
+        </div>
+      </div>
+    ) : null;
+
+  const commandBanner = (
+    <div
+      data-deal-banner=""
+      className="flex flex-col gap-5 rounded-card bg-ink p-6 text-paper shadow-card lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-8"
+    >
+      {bannerCopy}
+      <Link href={node.href} data-deal-action="" className="btn-primary btn-on-ink w-full shrink-0 lg:ml-auto lg:w-auto lg:px-6">
+        <span>{action}</span>
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        <span className="hidden rounded-xs bg-ink/10 px-1.5 py-0.5 t-small font-medium text-ink lg:inline">Enter</span>
+      </Link>
+    </div>
+  );
+
+  return (
+    <section data-deal-card="" aria-label={words.center_title} className="flex flex-col gap-5">
+      {telemetryStrip}
+      {drawers}
+      {commandBanner}
+      <div className="deal-center-workspace">
+        {sequence && <div className="min-w-0">{sequence}</div>}
+        <div className="flex min-w-0 flex-col gap-5">
+          <div className="deal-signal-card flex flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6">
+            {signalTop}
+            {targetsBlock}
           </div>
-        )}
-        <Link href={node.href} data-deal-action="" className="btn-primary w-full lg:ml-auto lg:w-auto lg:px-8">
-          <span>{action}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper lg:inline">Enter</span>
-        </Link>
+          {prepCard}
+        </div>
       </div>
     </section>
   );

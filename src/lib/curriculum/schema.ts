@@ -721,7 +721,25 @@ export const roomSchema = z.object({
     state_next: nonEmpty,
     state_retry: nonEmpty,
     /** Today's reps, one quiet row inside the card above the button. `{n}`. */
-    reps_due: nonEmpty
+    reps_due: nonEmpty,
+    /** Enterprise Deal Center labels (2026-12-18). */
+    center_title: nonEmpty,
+    kpi_segment: nonEmpty,
+    kpi_year_one: nonEmpty,
+    kpi_stage: nonEmpty,
+    kpi_progress: nonEmpty,
+    kpi_three_year: nonEmpty,
+    kpi_veto: nonEmpty,
+    recommended_next: nonEmpty,
+    sequence_title: nonEmpty,
+    signal_title: nonEmpty,
+    retest_meeting: nonEmpty,
+    targets_meeting: nonEmpty,
+    prep_title: nonEmpty,
+    status_complete: nonEmpty,
+    status_upcoming: nonEmpty,
+    not_sized: nonEmpty,
+    over_limit: nonEmpty
   }),
   /** Skills is the market (Round 13): Competition, Regulation and Market modules, one read, three decisions, one line to carry. */
   modules: z.object({

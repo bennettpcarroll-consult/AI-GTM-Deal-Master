@@ -10,8 +10,9 @@ import { allPaths } from '../../src/lib/paths';
 import { addOrActivateTrajectory, drillKey, emptyAppState, type SessionRecord, type Trajectory } from '../../src/lib/store';
 
 /**
- * Deal card cleanup (Benney, 2026-12-15): one meeting state and honest colours. An outside redesign spec was filtered
- * to nine rules; the 62/38 split, a slide-over, a popover, raw hex and a new store were cut (rule 9). One test per rule.
+ * Enterprise Deal Center (Benney, 2026-12-18): 6-cell telemetry ribbon with real deal data (no placeholder
+ * "Not scheduled"/"Not set"), high-contrast dark Command Banner for the active next step, asymmetric 2-column
+ * workspace (Deal progression left, Buyer signal + Deal prep rail right), one meeting state and honest colours.
  */
 const ROOT = join(__dirname, '../..');
 const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
@@ -24,13 +25,14 @@ const words = curriculum.room.deal_card;
 const trajectoryFor = (key: ReturnType<typeof allPaths>[number]) =>
   addOrActivateTrajectory(emptyAppState(), key.clusterId, key.verticalId, [], '2026-12-15T00:00:00.000Z', key.seatId).trajectories[0]!;
 
-describe('rule 1: a flat surface', () => {
-  it('drops the aura wash behind the card for the paper surface and a hairline border', () => {
-    const section = body.slice(body.indexOf('<section data-deal-card'), body.indexOf('>', body.indexOf('<section data-deal-card')));
-    expect(section).not.toContain('lit-set');
-    expect(section).not.toMatch(/aura|bg-gradient|radial/);
-    expect(section).toContain('bg-paper');
-    expect(section).toContain('border-hairline');
+describe('rule 1: flat paper telemetry & dark command banner', () => {
+  it('uses flat paper surfaces with hairline borders and a solid ink Command Banner (no aura wash or raw hex)', () => {
+    expect(body).not.toContain('lit-set');
+    expect(body).not.toMatch(/aura|bg-gradient|radial/);
+    expect(hairline).toContain('bg-paper');
+    expect(hairline).toContain('border-hairline');
+    expect(body).toContain('data-deal-banner=""');
+    expect(body).toContain('bg-ink');
   });
 });
 
@@ -46,21 +48,23 @@ describe('rule 2: the stage is neutral', () => {
   });
 });
 
-describe('rule 3: telemetry cells', () => {
-  it('shows the account, Year 1 and the stage as separate cells beside the n of 8 strip, numerals tabular', () => {
-    const telemetry = hairline.slice(hairline.indexOf('data-deal-telemetry'), hairline.indexOf('data-spine-pill="brief"'));
+describe('rule 3: 6-cell enterprise telemetry ribbon with real deal data', () => {
+  it('shows account, Year 1, stage, n of 8 progress bar, 3-yr commit and veto holder with tabular numerals (zero placeholders)', () => {
+    const telemetry = hairline.slice(hairline.indexOf('data-deal-telemetry'), hairline.indexOf('return (\n    <div data-deal-bar'));
     expect(telemetry).toContain('tabular-nums');
-    for (const cell of ['account', 'figure', 'stage']) expect(telemetry).toContain(`data-telemetry-cell="${cell}"`);
-    expect(telemetry.match(/border-l border-hairline/g)?.length).toBe(2);
+    for (const cell of ['account', 'figure', 'stage', 'progress', 'three-year', 'veto']) {
+      expect(telemetry).toContain(`data-telemetry-cell="${cell}"`);
+    }
+    expect(telemetry).not.toMatch(/Not scheduled|Not set/);
     expect(hairline).toContain('<ProofMeter');
-    // The account brief and the ledger still drop directly under the telemetry row.
+    // The account brief and the ledger drawers drop directly under the telemetry ribbon, above the command banner.
     expect(body.indexOf('<DealHairline')).toBeLessThan(body.indexOf('data-spine-drawer="ledger"'));
-    expect(body.indexOf('data-spine-drawer="brief"')).toBeLessThan(body.indexOf('data-deal-happened'));
+    expect(body.indexOf('data-spine-drawer="brief"')).toBeLessThan(body.indexOf('data-deal-banner'));
   });
 });
 
-describe('rule 4: the signal first, said once', () => {
-  it('the buyer email leads with sender and tag on one line, then a goal that never repeats it, on every path', () => {
+describe('rule 4: the buyer signal and goal never repeat each other', () => {
+  it('the buyer email carries sender and tag, and the mission goal never duplicates it, on every path', () => {
     expect(body.indexOf('data-deal-happened')).toBeLessThan(body.indexOf('data-deal-next'));
     expect(body).toMatch(/noteWords\.from[\s\S]{0,200}tagLine/);
     const noteWords = curriculum.room.champion_note;
@@ -93,16 +97,15 @@ describe('rule 5: Re-test is a flat tag', () => {
   });
 });
 
-describe('rule 6: reps inside the card', () => {
-  it("Today's reps is one quiet row above the button, copy from room.json, and the floating strip is gone", () => {
+describe('rule 6: reps inside the Deal prep card', () => {
+  it("Today's reps is one quiet row inside Deal prep, copy from room.json, and no floating strip on /path", () => {
     expect(path).not.toContain('dueRow');
     expect(path).not.toContain('data-path-due');
     expect(path).toContain('due={due}');
-    const row = body.slice(body.indexOf('data-path-due'), body.indexOf('data-deal-footer'));
+    const row = body.slice(body.indexOf('data-path-due'), body.indexOf('</Link>', body.indexOf('data-path-due')));
     expect(row).toContain('words.reps_due');
     expect(row).toContain('min-h-tap');
     expect(row).not.toContain('btn-');
-    expect(body.indexOf('data-path-due')).toBeLessThan(body.indexOf('data-deal-action'));
     expect(words.reps_due).toBe("Today's reps · {n} due");
     expect(card).not.toMatch(/Today&apos;s reps|missed moves/);
   });
@@ -112,7 +115,7 @@ describe('rule 7: one meeting state', () => {
   const session = (tier: 1 | 2 | 3 | 4, drillId: string, passed: boolean): SessionRecord =>
     ({ id: `${tier}-${drillId}`, tier, drillId, mode: 'drill', passed, transcript: [], at: '2026-12-15T00:00:00.000Z' }) as unknown as SessionRecord;
 
-  it('the card button and the timeline row read the same meetingState', () => {
+  it('the command banner CTA and the sequence row read the same meetingState', () => {
     expect(body).toContain('meetingState(trajectory, tier, drillId)');
     expect(path).toContain('meetingStateWord(dealWords, meetingState(trajectory, tier, drillIdOf(curriculum, tier, node), fresh))');
     expect(path).not.toMatch(/'Start' : 'Up next'/);
@@ -146,8 +149,8 @@ describe('rule 7: one meeting state', () => {
   });
 });
 
-describe('rule 8: the button', () => {
-  it('stays the one black action bottom-right with the Enter hint, and Enter fires only with no field or overlay in focus', () => {
+describe('rule 8: the command banner CTA', () => {
+  it('stays the one primary action with the Enter hint, and Enter fires only with no field or overlay in focus', () => {
     expect(body.match(/className="btn-primary/g)?.length).toBe(1);
     expect(body.slice(body.indexOf('data-deal-action'))).toContain('Enter');
     expect(body).toContain('lg:ml-auto');
@@ -158,10 +161,11 @@ describe('rule 8: the button', () => {
   });
 });
 
-describe('rule 9: not in scope', () => {
-  it('no two-column layout, slide-over, popover, raw hex or new store', () => {
-    expect(body).not.toMatch(/grid-cols|col-span|lg:w-\d\/\d|basis-/);
-    expect(card).not.toMatch(/slide-over|SlideOver|Popover|popover|#[0-9a-fA-F]{6}\b|localStorage|createStore|DealCenterHub/);
+describe('rule 9: enterprise workspace boundaries', () => {
+  it('uses named CSS workspace grid, zero slide-over/popover, zero raw hex or new store, and enterprise copy (no LMS jargon)', () => {
+    expect(body).toContain('deal-center-workspace');
+    expect(card).not.toMatch(/slide-over|SlideOver|Popover|popover|#[0-9a-fA-F]{6}\b|localStorage|createStore|Learning modules|Practice resources/);
+    expect(path).not.toMatch(/Learning modules|Practice resources/);
     expect(read('src/lib/meeting-state.ts')).not.toMatch(/localStorage|useState|#[0-9a-fA-F]{6}\b/);
   });
 });
