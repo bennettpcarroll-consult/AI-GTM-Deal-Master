@@ -25,6 +25,8 @@ import type { SeatTagInfo } from './reveal/seat-tag';
 import { Huddle } from './reveal/huddle';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
 import { WideTableStage, shortRole } from './reveal/wide-table-stage';
+import { TurnHandoffTether } from './reveal/turn-handoff-tether';
+import { intentTagForMove, targetStakeholdersForMove } from '@/lib/option-metadata';
 import { AudioDirector, CLIP_PATHS, VOICE_ON } from '@/lib/audio-director';
 import { anchorFor } from '@/lib/anchor';
 import { meetingMission } from '@/lib/deal-mission';
@@ -314,6 +316,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const reveal = useReveal({ coached: !isBoss, soundOn: effectiveSound, reduced });
   const finger = useRef<DOMRect | null>(null);
   const movesRef = useRef<HTMLDivElement>(null);
+  const youPillRef = useRef<HTMLSpanElement>(null);
+  const activeMoveRef = useRef<HTMLButtonElement | null>(null);
+  const [hoveredMoveIdx, setHoveredMoveIdx] = useState<number | null>(null);
 
   // No timed title card (2026-12-15, Benney): a screen that leaves on a clock broke reading control and was the
   // product's one timer. The room opens on the table; what the title card said (who joins, what you carried in) is one
@@ -1174,6 +1179,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           carriedCold={carry?.cold ?? []}
           ended={done && (!reaction || reactionSettled)}
           youLit={youLit}
+          youPillRef={youPillRef}
           tags={tagsFor(table)}
           sceneAttn={attn.scene}
           speakerAttn={attn.speaker}
@@ -1319,22 +1325,64 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   )}
                   <TrayLabel label="Your move" count={beat.moves.length} />
                   <div className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
-                    {beat.moves.map((move, index) => (
-                      <button
-                        key={move.text}
-                        type="button"
-                        data-choice-card=""
-                        className="choice room-choice-card items-start gap-3 transition-transform duration-quick hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
-                        style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
-                        onClick={(event) => commit(index, event.currentTarget)}
-                      >
-                        <span className="keycap" aria-hidden="true">
-                          {index + 1}
-                        </span>
-                        <span className="pt-1 t-small leading-snug text-ink">{move.text}</span>
-                      </button>
-                    ))}
+                    {beat.moves.map((move, index) => {
+                      const intentTag = intentTagForMove(move, beat);
+                      const targetIds = targetStakeholdersForMove(move, table);
+                      const targetNames = targetIds
+                        .map((id) => table.find((s) => s.key === id))
+                        .filter((s): s is NonNullable<typeof s> => Boolean(s))
+                        .map((s) => s.name.split(' ')[0]);
+                      return (
+                        <button
+                          key={move.text}
+                          type="button"
+                          data-choice-card=""
+                          className="choice room-choice-card flex-col items-stretch justify-between gap-2 text-left transition-transform duration-quick hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
+                          style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
+                          onMouseEnter={(event) => {
+                            activeMoveRef.current = event.currentTarget;
+                            setHoveredMoveIdx(index);
+                          }}
+                          onMouseLeave={() => {
+                            setHoveredMoveIdx((prev) => (prev === index ? null : prev));
+                          }}
+                          onFocus={(event) => {
+                            activeMoveRef.current = event.currentTarget;
+                            setHoveredMoveIdx(index);
+                          }}
+                          onBlur={() => {
+                            setHoveredMoveIdx((prev) => (prev === index ? null : prev));
+                          }}
+                          onClick={(event) => {
+                            setHoveredMoveIdx(null);
+                            commit(index, event.currentTarget);
+                          }}
+                        >
+                          <span className="flex items-start gap-3">
+                            <span className="keycap shrink-0" aria-hidden="true">
+                              {index + 1}
+                            </span>
+                            <span className="pt-1 t-small leading-snug text-ink">{move.text}</span>
+                          </span>
+                          <span className="flex flex-wrap items-center gap-1.5 pl-8">
+                            <span className="rounded-sm bg-canvas px-2 py-0.5 text-small font-medium text-charcoal">
+                              {intentTag}
+                            </span>
+                            {targetNames.length > 0 && (
+                              <span className="rounded-sm bg-canvas px-2 py-0.5 text-small font-medium text-slate">
+                                Target: {targetNames.join(' & ')}
+                              </span>
+                            )}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
+                  <TurnHandoffTether
+                    originRef={youPillRef}
+                    targetRef={activeMoveRef}
+                    isActive={youLit && hoveredMoveIdx !== null}
+                  />
                 </div>
               )}
 
@@ -1588,6 +1636,11 @@ function TrayLabel({ label, detail, count, catching = false }: { label: string; 
         {label}
         {detail && <span className="font-normal text-slate">· {detail}</span>}
       </p>
+      {label === 'Your move' && !catching && (
+        <span className="hidden t-small font-medium text-slate lg:inline" aria-hidden="true">
+          The floor is yours · Choose your move
+        </span>
+      )}
       <span className="hidden items-center gap-1 text-small font-medium text-slate lg:inline-flex" aria-hidden="true">
         Press
         {Array.from({ length: count }, (_, index) => (

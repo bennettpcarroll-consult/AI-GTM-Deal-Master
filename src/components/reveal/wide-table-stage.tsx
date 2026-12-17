@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState, type ReactNode, type RefObject } from 'react';
 import { assignRoomArchetypes, assignmentForRole, seatMatchesSpeaker, type CastSeat } from '@/lib/role-archetypes';
 import { postureFor, seatPostureFor, type Posture, type RoomState } from '@/lib/deal-room';
 import { COLOR, MOTION } from '@/lib/tokens';
@@ -21,7 +21,7 @@ const SLOT_CLASS: Record<SeatSlot, string> = {
   'right-flank': 'table-corner-right-flank'
 };
 
-// SVG viewBox is 0 0 1000 308; trapezoid is points="105,4 895,4 996,294 4,294"
+// SVG viewBox is 0 0 1000 356; trapezoid is points="105,4 895,4 996,294 4,294"
 // Left edge midpoint: ((105+4)/2, (4+294)/2) = (54.5, 149)
 // Right edge midpoint: ((895+996)/2, (4+294)/2) = (945.5, 149)
 const RIM_ANCHORS: Record<SeatSlot, { cx: number; cy: number; gx: string; gy: string }> = {
@@ -32,9 +32,10 @@ const RIM_ANCHORS: Record<SeatSlot, { cx: number; cy: number; gx: string; gy: st
   'right-flank': { cx: 945.5, cy: 150, gx: '92%', gy: '50%' }
 };
 
-/* The table, drawn once: a soft boat-shaped top in perspective, its near edge, an inlay and four grain lines. */
+/* The table, drawn once: a soft boat-shaped top in perspective, its near edge, pedestal base, inlay and four grain lines. */
 const TABLE_TOP = 'M 136,4 L 864,4 Q 893,4 902,30 L 990,268 Q 999,294 970,294 L 30,294 Q 1,294 10,268 L 98,30 Q 107,4 136,4 Z';
-const TABLE_EDGE = 'M 30,290 L 970,290 Q 998,290 997,300 Q 996,307 968,307 L 32,307 Q 4,307 3,300 Q 2,290 30,290 Z';
+const TABLE_EDGE = 'M 30,290 L 970,290 Q 998,290 997,300 Q 996,308 968,308 L 32,308 Q 4,308 3,300 Q 2,290 30,290 Z';
+const TABLE_PEDESTAL = 'M 190,308 L 810,308 L 810,342 Q 810,348 800,348 L 200,348 Q 190,348 190,342 Z';
 const TABLE_INLAY = 'M 146,15 L 854,15 Q 880,15 888,38 L 970,262 Q 976,280 954,280 L 46,280 Q 24,280 30,262 L 112,38 Q 120,15 146,15 Z';
 const TABLE_GRAIN = [
   'M 150,58 C 360,44 620,70 860,54',
@@ -122,6 +123,7 @@ export function WideTableStage({
   carriedCold = [],
   ended = false,
   youLit = false,
+  youPillRef,
   tags = {},
   children,
   asideOverlay,
@@ -152,6 +154,7 @@ export function WideTableStage({
   /** The meeting is over: the lamp lowers (Round 7, C-002). */
   ended?: boolean;
   youLit?: boolean;
+  youPillRef?: RefObject<HTMLSpanElement | null>;
   /** Carried seat tags by seat key (2026-12-15): Veto and New follow a person from the huddle to the table. */
   tags?: Record<string, SeatTagInfo>;
   children: ReactNode;
@@ -404,24 +407,28 @@ export function WideTableStage({
             )}
 
             <svg
-              viewBox="0 0 1000 308"
+              viewBox="0 0 1000 356"
               preserveAspectRatio="none"
               className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
               role="presentation"
               aria-hidden="true"
             >
-              {/* Art direction "Ink and lamplight": a drawn table under one warm key light, props at each place. */}
+              {/* Art direction "Ink and lamplight": a drawn architectural table under one warm key light with a sculpted pedestal. */}
               <defs>
                 <linearGradient id="table-wood" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor={COLOR.tableSurface} />
                   <stop offset="100%" stopColor={COLOR.tableNear} />
+                </linearGradient>
+                <linearGradient id="table-pedestal-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={COLOR.tableEdge} stopOpacity="0.85" />
+                  <stop offset="100%" stopColor={COLOR.tableBevel} stopOpacity="0.95" />
                 </linearGradient>
                 <radialGradient id="table-lamp" cx="50%" cy="34%" r="52%">
                   <stop offset="0%" stopColor={COLOR.lamp} stopOpacity="0.95" />
                   <stop offset="100%" stopColor={COLOR.lamp} stopOpacity="0" />
                 </radialGradient>
                 <radialGradient id="table-cast" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor={COLOR.tableInkBorder} stopOpacity="0.16" />
+                  <stop offset="0%" stopColor={COLOR.tableInkBorder} stopOpacity="0.14" />
                   <stop offset="100%" stopColor={COLOR.tableInkBorder} stopOpacity="0" />
                 </radialGradient>
                 <clipPath id="table-top-clip">
@@ -441,12 +448,13 @@ export function WideTableStage({
                 )}
               </defs>
 
-              {/* Cast shadow on the floor, then the near-edge thickness of the table. */}
-              <ellipse cx="500" cy="300" rx="520" ry="10" fill="url(#table-cast)" />
-              <path d={TABLE_EDGE} fill={COLOR.tableBevel} stroke={COLOR.tableInkBorder} strokeWidth="1.2" strokeLinejoin="round" />
+              {/* Floor cast shadow, solid architectural pedestal base, then the near-edge bevel of the table. */}
+              <ellipse cx="500" cy="348" rx="420" ry="8" fill="url(#table-cast)" />
+              <path d={TABLE_PEDESTAL} fill="url(#table-pedestal-grad)" stroke={COLOR.tableEdge} strokeWidth="1" strokeLinejoin="round" />
+              <path d={TABLE_EDGE} fill={COLOR.tableBevel} stroke={COLOR.tableEdge} strokeWidth="1.2" strokeLinejoin="round" />
 
-              {/* The tabletop: warm wood under the lamp, the speaker's side in the light. */}
-              <path data-table-top="" d={TABLE_TOP} fill="url(#table-wood)" stroke={COLOR.tableInkBorder} strokeWidth="1.4" strokeLinejoin="round" />
+              {/* The tabletop: warm architectural linen/wood under the lamp, the speaker's side in the light. */}
+              <path data-table-top="" d={TABLE_TOP} fill="url(#table-wood)" stroke={COLOR.tableEdge} strokeWidth="1.2" strokeLinejoin="round" />
               <g clipPath="url(#table-top-clip)">
                 <rect x="0" y="0" width="1000" height="308" fill="url(#table-lamp)" />
                 {rim && <rect x="0" y="0" width="1000" height="308" fill="url(#table-speaker-light)" />}
@@ -457,10 +465,10 @@ export function WideTableStage({
               <g data-attn={sceneAttn}>
                 <g clipPath="url(#table-top-clip)">
                   {TABLE_GRAIN.map((d) => (
-                    <path key={d} d={d} fill="none" stroke={COLOR.grain} strokeWidth="0.9" opacity="0.55" />
+                    <path key={d} d={d} fill="none" stroke={COLOR.grain} strokeWidth="0.9" opacity="0.45" />
                   ))}
                 </g>
-                <path d={TABLE_INLAY} fill="none" stroke={COLOR.tableEdge} strokeWidth="1" strokeLinejoin="round" opacity="0.7" />
+                <path d={TABLE_INLAY} fill="none" stroke={COLOR.tableEdge} strokeWidth="1" strokeLinejoin="round" opacity="0.65" />
                 {/* No papers on the table (2026-12-15): the line owns the wood; the props sat under the words and muddied them. */}
               </g>
 
@@ -473,7 +481,7 @@ export function WideTableStage({
               )}
             </svg>
 
-            {/* Fixed 3-Slot Tabletop Stack: 10px uppercase label -> serif italic quote -> hears pill */}
+            {/* Fixed 3-Slot Tabletop Stack: 10px uppercase label -> serif quote -> hears pill */}
             <div className="tabletop-dialogue flex flex-col items-center justify-center lg:grid">
               <div
                 data-table-header=""
@@ -514,18 +522,19 @@ export function WideTableStage({
           )}
         </div>
 
-        {/* Foreground AE Anchor Pill: Listening when buyer speaks, blooms to YOUR TURN · ACCOUNT EXECUTIVE at handoff */}
+        {/* Foreground AE Anchor Pill: straddles the front lip; Listening when buyer speaks, blooms to YOUR TURN · ACCOUNT EXECUTIVE at handoff */}
         <div className="table-player-anchor mt-3 hidden justify-center sm:flex lg:mt-0">
           <span
+            ref={youPillRef}
             data-you-pill=""
             aria-live="polite"
-            className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-small font-medium transition-all duration-rise ${
+            className={`relative inline-flex items-center gap-2 rounded-panel border px-4 py-1.5 text-small font-medium transition-all duration-rise ${
               youLit
-                ? 'you-pill-caret border-tableInkBorder bg-tableInkBorder text-paper shadow-sm'
+                ? 'you-pill-caret border-scale bg-paper text-scale-ink shadow-card ring-4 ring-scale/15'
                 : 'border-tableHairline bg-paper/90 text-slate shadow-sm'
             }`}
           >
-            <span className={`h-2 w-2 rounded-full ${youLit ? 'live-dot bg-profit' : 'bg-slate/60'}`} aria-hidden="true" />
+            <span className={`h-2 w-2 rounded-full ${youLit ? 'live-dot bg-scale' : 'bg-slate/60'}`} aria-hidden="true" />
             {youLit ? 'Your turn · Account Executive' : 'You · Listening'}
           </span>
         </div>
