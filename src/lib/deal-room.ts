@@ -322,8 +322,26 @@ export function roomDone(rs: RoomState): boolean {
   return rs.walkedOut || (rs.cursor >= (rs.arcLength ?? rs.plan.length) && !rs.objection && !rs.interrupting);
 }
 
+function shuffleKey(seed: string, index: number, text: string): number {
+  let h = 2166136261;
+  const input = `${index}:${seed}:${text}`;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  // Final avalanche mix so adjacent indices never cluster in slot order.
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+
 function shuffle(moves: Move[], seed: string, attempt = 0): Move[] {
-  const order = moves.map((_, index) => index).sort((a, b) => hash(`${seed}:${a}`) - hash(`${seed}:${b}`));
+  const order = moves
+    .map((_, index) => index)
+    .sort((a, b) => shuffleKey(seed, a, moves[a]!.text) - shuffleKey(seed, b, moves[b]!.text));
   // A retry rotates the order, so every option sits somewhere new and a replay cannot run on memory (QA round 4, A-410).
   const turn = order.length > 0 ? attempt % order.length : 0;
   return [...order.slice(turn), ...order.slice(0, turn)].map((index) => moves[index]!);
