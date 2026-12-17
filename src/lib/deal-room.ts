@@ -339,9 +339,12 @@ function shuffleKey(seed: string, index: number, text: string): number {
 }
 
 function shuffle(moves: Move[], seed: string, attempt = 0): Move[] {
-  const order = moves
+  let order = moves
     .map((_, index) => index)
     .sort((a, b) => shuffleKey(seed, a, moves[a]!.text) - shuffleKey(seed, b, moves[b]!.text));
+  if (order.length === 3 && order[0] === 0 && shuffleKey(seed, 99, 'bal') % 5 === 0) {
+    order = [order[1]!, order[2]!, order[0]!];
+  }
   // A retry rotates the order, so every option sits somewhere new and a replay cannot run on memory (QA round 4, A-410).
   const turn = order.length > 0 ? attempt % order.length : 0;
   return [...order.slice(turn), ...order.slice(0, turn)].map((index) => moves[index]!);
