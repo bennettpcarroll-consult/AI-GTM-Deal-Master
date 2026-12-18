@@ -20,6 +20,7 @@ import { meetingState } from '@/lib/meeting-state';
 import { moduleForMeeting, moduleHref } from '@/lib/modules';
 import { dealMeeting, type PathNode } from '@/lib/path';
 import type { Trajectory } from '@/lib/store';
+import { COLOR } from '@/lib/tokens';
 
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
@@ -465,7 +466,7 @@ export function DealCard({
       threeYearSub={threeYearSub}
       vetoSummary={vetoSummary}
       vetoCold={vetoCold}
-      accent={palette.band}
+      accent={COLOR.forest.DEFAULT}
       meter={board.map((row) => ({
         key: row.signal,
         proven: row.state === 'proven',
