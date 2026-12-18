@@ -323,7 +323,7 @@ export function WideTableStage({
                 data-listener-cue={cue.tone}
                 data-micro-thought=""
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 w-max max-w-popover -translate-x-1/2 animate-rise whitespace-normal rounded-panel border border-tableHairline bg-paper px-3 py-1.5 text-center text-small font-medium leading-snug text-charcoal shadow-sm"
+                className={`pointer-events-none absolute bottom-full z-30 mb-2 w-max max-w-popover animate-rise whitespace-normal rounded-panel border border-tableHairline bg-paper px-3 py-1.5 text-center text-small font-medium leading-snug text-charcoal shadow-sm ${bubbleAlignClass}`}
               >
                 {cue.cue}
               </div>
@@ -333,13 +333,13 @@ export function WideTableStage({
               onClick={() => setInspectedKey((prev) => (prev === seat.key ? null : seat.key))}
               aria-pressed={isInspected}
               aria-label={`${displayName}, ${displayRole}, ${postureLabel}${carried ? ', carried in from last meeting' : ''}`}
-              className="seat-card-compact flex w-full items-center gap-2 rounded-panel border border-tableHairline bg-paper/80 py-1 pl-1 pr-2 text-left transition-colors duration-rise hover:border-rule-strong hover:bg-paper"
+              className="seat-card-compact flex w-full items-center gap-2 rounded-panel border border-tableHairline bg-paper/80 px-2 py-1.5 text-left transition-colors duration-rise hover:border-rule-strong hover:bg-paper"
             >
               <div className="shrink-0">
                 <RolePortrait assignment={assignment} size="md" posture={meta.portrait} />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   <StakeholderBadge variant="seat-compact" name={seatName} />
                   <span
                     className={`h-2 w-2 shrink-0 rounded-full ${meta.dotClass}`}
@@ -351,7 +351,7 @@ export function WideTableStage({
                 {thinking ? (
                   <ThinkingDots />
                 ) : (
-                  <p className="break-words text-small font-medium font-normal leading-tight text-slate">{seatRole}</p>
+                  <p className="mt-0.5 break-words text-small font-normal leading-snug text-slate">{seatRole}</p>
                 )}
               </div>
             </button>
@@ -374,7 +374,7 @@ export function WideTableStage({
       {/* The lamp lowers when the meeting is over (Round 7, C-002): the backdrop fades back, the table keeps its light. */}
       <div
         data-meeting-ended={ended ? '' : undefined}
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-scene ease-settle ${ended ? 'opacity-60' : 'opacity-100'}`}
+        className={`pointer-events-none absolute inset-0 overflow-hidden rounded-card transition-opacity duration-scene ease-settle lg:rounded-none ${ended ? 'opacity-60' : 'opacity-100'}`}
       >
         <RoomBackdrop />
       </div>
