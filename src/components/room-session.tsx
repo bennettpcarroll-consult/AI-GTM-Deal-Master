@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Building2, Check, ChevronDown, Crown, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, Share2, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
+import { ArrowRight, Building2, Check, ChevronDown, ChevronRight, Crown, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, Share2, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
@@ -620,6 +620,22 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     // A held Enter never walks through the room: auto-repeat advances nothing (2026-12-15).
     if (isAdvanceKey && event.repeat) return;
     if (phase === 'huddle') {
+      if (!isBoss && ['1', '2', '3'].includes(event.key)) {
+        const idx = Number(event.key) - 1;
+        const delegating = drillIndex > 0;
+        const optionId = delegating ? delegationOptions[idx]?.id : preCallPlays[idx]?.id;
+        if (optionId) {
+          event.preventDefault();
+          setHuddlePicked(true);
+          if (delegating) {
+            setSelectedDelegationId(optionId);
+            play('tick', effectiveSound);
+          } else {
+            selectPreCallPlay(optionId);
+          }
+          return;
+        }
+      }
       if (isAdvanceKey && !(target instanceof HTMLButtonElement)) {
         event.preventDefault();
         walkIn();
@@ -701,9 +717,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         aria-label={hints ? 'Coach hints: On' : 'Coach hints: Off'}
         title={hints ? (beat && goalFor(beat) ? `Coach hint: ${goalFor(beat)} (click to hide)` : 'Coach hints: On') : 'Coach hints: Off'}
         aria-pressed={hints}
-        className={`grid h-8 w-8 place-items-center rounded-full border border-hairline transition hover:border-rule-strong hover:text-ink ${hints ? 'bg-paper text-ink' : 'bg-paper text-slate'}`}
+        className={`inline-flex h-8 items-center gap-1.5 rounded-full border border-hairline px-3 text-small font-medium transition hover:border-rule-strong hover:text-ink ${hints ? 'bg-paper text-ink' : 'bg-paper text-slate'}`}
       >
-        {hints ? <Lightbulb className="h-4 w-4" aria-hidden="true" /> : <LightbulbOff className="h-4 w-4" aria-hidden="true" />}
+        {hints ? <Lightbulb className="h-4 w-4 shrink-0" aria-hidden="true" /> : <LightbulbOff className="h-4 w-4 shrink-0" aria-hidden="true" />}
+        <span>Hints</span>
       </button>
       <button
         type="button"
@@ -714,10 +731,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         }}
         aria-label={muted ? 'Sound effects: Off' : 'Sound effects: On'}
         title={muted ? 'Sound effects: Off' : 'Sound effects: On'}
-        aria-pressed={muted}
-        className="grid h-8 w-8 place-items-center rounded-full border border-hairline bg-paper text-slate transition hover:border-rule-strong hover:text-ink"
+        aria-pressed={!muted}
+        className={`inline-flex h-8 items-center gap-1.5 rounded-full border border-hairline px-3 text-small font-medium transition hover:border-rule-strong hover:text-ink ${muted ? 'bg-paper text-slate' : 'bg-paper text-ink'}`}
       >
-        {muted ? <VolumeX className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
+        {muted ? <VolumeX className="h-4 w-4 shrink-0" aria-hidden="true" /> : <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />}
+        <span>Sound</span>
       </button>
     </div>
   );
@@ -827,8 +845,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             footer={
               <>
                 {meetingModule && !modulePlayed && (
-                  <Link href={moduleHref(meetingModule.id)} data-huddle-module="" className="t-small font-medium text-ink hover:underline">
-                    {fill(curriculum.room.modules.prep, { title: meetingModule.title })}
+                  <Link href={moduleHref(meetingModule.id)} data-huddle-module="" className="inline-flex items-center gap-1 t-small font-medium text-ink hover:underline">
+                    <span>{fill(curriculum.room.modules.prep, { title: meetingModule.title })}</span>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
                   </Link>
                 )}
                 {fieldSignal && <FieldSignalLine signal={fieldSignal} />}
@@ -1186,8 +1205,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           carriedCold={carry?.cold ?? []}
           ended={done && (!reaction || reactionSettled)}
           youLit={youLit}
+          youSpeaking={tableTurn?.speaker === 'learner'}
           youPillRef={youPillRef}
           tags={tagsFor(table)}
+          absentNames={table.slice(5).map((seat) => roomCast(seat.role)?.firstName ?? seat.name.split(' ')[0])}
           sceneAttn={attn.scene}
           speakerAttn={attn.speaker}
           onTableTap={reveal.busy ? reveal.skip : undefined}
@@ -1292,7 +1313,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   aria-label="Catch the line"
                 >
                   <TrayLabel label="Catch the line" detail="Tap the risky sentence" count={beat.catchLine.sentences.length} catching />
-                  <div className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
+                  <div className={`grid grid-cols-1 gap-2 lg:gap-3 ${beat.catchLine.sentences.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}>
                     {beat.catchLine.sentences.map((sentence, index) => (
                       <button
                         key={sentence}
@@ -1340,7 +1361,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     />
                   )}
                   <TrayLabel label="Your move" count={beat.moves.length} />
-                  <div className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
+                  <div className={`grid grid-cols-1 gap-2 lg:gap-3 ${beat.moves.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}>
                     {(() => {
                       const tableArchetypes = assignRoomArchetypes(table, accountSeed);
                       const activeSeatKey = activeSpeaker

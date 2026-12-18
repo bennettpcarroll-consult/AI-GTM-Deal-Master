@@ -10,6 +10,7 @@ export function matrixLayers(curriculum: Curriculum, competition: Competition): 
     const threat = layer.core_competitive_threats[0] ?? '';
     const seats = seatsFor(competition, id);
     const cells = VERTICAL_IDS.map((verticalId) => {
+      const vertical = curriculum.verticals[verticalId];
       const sellers = seats.filter((seat) => seatVerticals(seat).includes(verticalId));
       const lines = sellers.slice(0, 2).map((seat) => {
         const rival = rivalsFor(competition, id, seat).find((item) => item.rival.id === seat.rival)?.rival.name;
@@ -17,8 +18,8 @@ export function matrixLayers(curriculum: Curriculum, competition: Competition): 
       });
       return {
         verticalId,
-        title: curriculum.verticals[verticalId].short_name,
-        trap: threat,
+        title: vertical.short_name,
+        trap: vertical.dominant_friction || threat,
         rivals: lines.length > 0 ? lines.join(' · ') : 'No seated company in this industry',
         // The card opens the first listed company's path, so the names on the card are the names in the room.
         href: `/path/?cluster=${id}&vertical=${verticalId}${sellers[0] ? `&seat=${sellers[0].id}` : ''}`

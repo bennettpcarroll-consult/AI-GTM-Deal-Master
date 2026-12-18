@@ -15,10 +15,12 @@ import { RolePortrait } from './role-portrait';
  */
 export function BackchannelThread({
   messages,
-  onlineCount = 3
+  onlineCount = 3,
+  showOnline = true
 }: {
   messages: BackchannelMessage[];
   onlineCount?: number;
+  showOnline?: boolean;
 }) {
   const latestId = messages.at(-1)?.id ?? null;
   const latestSender = messages.at(-1)?.senderName ?? 'Your SE';
@@ -86,10 +88,12 @@ export function BackchannelThread({
           <Lock className="h-3 w-3 text-slate" strokeWidth={1.75} aria-hidden="true" />
           #call-backchannel
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-small font-medium text-slate">
-          <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
-          {onlineCount} online
-        </span>
+        {showOnline && (
+          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-small font-medium text-slate">
+            <span className="live-dot h-2 w-2 rounded-full bg-profit" aria-hidden="true" />
+            {onlineCount} online
+          </span>
+        )}
       </div>
 
       <div className="flex flex-col gap-3 p-3">

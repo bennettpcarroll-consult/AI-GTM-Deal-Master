@@ -192,7 +192,7 @@ export function deriveBackchannelThread({
       id: `bc-debt-${first.id}`,
       turnIndex: 0,
       ...senderFor(debtRole),
-      timestampLabel: '2m ago',
+      timestampLabel: 'Opening',
       body: `Heads up: ${first.label.toLowerCase()} is still open from an earlier meeting, and it puts Year 1 at risk.`,
       severity: 'critical',
       tag: 'Deal Debt',
@@ -206,7 +206,7 @@ export function deriveBackchannelThread({
       id: `bc-opening-${delegatedOption?.id ?? selectedPlay?.id ?? 'start'}`,
       turnIndex: 0,
       ...senderFor(openingRole),
-      timestampLabel: '2m ago',
+      timestampLabel: 'Opening',
       body: delegatedOption
         ? `Carried in your ${delegatedOption.title} — look for the “${delegatedOption.unlocksProofChip.label}” chip when proof opens.`
         : selectedPlay!.openingBackchannelHint,
@@ -229,7 +229,7 @@ export function deriveBackchannelThread({
         id: `bc-pick-${picks.length}`,
         turnIndex: picks.length,
         ...senderFor(trapRole),
-        timestampLabel: beat ? '2m ago' : 'Just now',
+        timestampLabel: beat ? 'Earlier' : 'Just now',
         body: atRiskSignal
           ? `That trap shook buyer trust and put ${signalLabel(atRiskSignal)} at risk. Re-anchor on hard evidence next.`
           : 'Careful, that answer cooled the room. Recover on the next turn.',
@@ -246,7 +246,7 @@ export function deriveBackchannelThread({
         id: `bc-pick-${picks.length}`,
         turnIndex: picks.length,
         ...senderFor(winRole),
-        timestampLabel: beat ? '2m ago' : 'Just now',
+        timestampLabel: beat ? 'Earlier' : 'Just now',
         body: `Clean move on ${earned}. Keep pushing for the buyer's own words.`,
         severity: 'coach',
         isUnread: !beat

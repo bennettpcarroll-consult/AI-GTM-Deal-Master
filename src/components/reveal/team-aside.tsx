@@ -211,7 +211,7 @@ export function TeamAsideDrawer({
       header={
         <>
           <Lock className="h-4 w-4 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
-          <span className="truncate t-small font-medium text-ink">Deal ledger &amp; #call-backchannel</span>
+          <span className="truncate t-small font-medium text-ink">Deal ledger · Backchannel</span>
         </>
       }
       headerRight={

@@ -54,7 +54,7 @@ export function TableStrip({
           ))}
         </ul>
       )}
-      <ul className="table-strip hidden gap-3 lg:grid">
+      <ul className={`${preview && seats.length > 5 ? 'lg:grid-cols-4' : 'table-strip'} hidden gap-3 lg:grid`}>
         {seats.map((seat) => {
           const hasSpoken = spoken.some((role) => matchesSpeaker(seat, role));
           const mood: Posture = presencePosture(state, seat.key, hasSpoken);
