@@ -308,26 +308,25 @@ export const MOTION = {
   },
   beat: {
     /**
-     * A conversation, not a quiz (Benney, 2026-12-13, Round 11 P0: "it flashes on the screen for about 1 second").
-     * Each line holds for its reading time; nothing squeezes a turn into a fixed budget.
-     * The person you addressed listens this long before the reply.
+     * Streamlined conversational pacing (Wave 2, P1-1): responsive turn handoffs (~2.5s–3.1s total)
+     * with readable buyer dwell, crisp speaker acknowledgment, and instant tabletop/Enter skip.
      */
-    thinking: 650,
-    /** Reading dwell for a buyer's line: base + per word (about 270 words a minute), never above the per-line cap. */
-    readBase: 600,
-    readPerWord: 220,
-    readCap: 6000,
-    /** Your own line is said, not read: it sits on the table this long before the room answers. */
-    speakBase: 300,
-    speakPerWord: 120,
-    speakMin: 900,
-    speakMax: 2400,
+    thinking: 240,
+    /** Reading dwell for a buyer's line: base + per word, never above the per-line cap. */
+    readBase: 250,
+    readPerWord: 55,
+    readCap: 1250,
+    /** Your own line is said, not read: brief beat before the buyer responds. */
+    speakBase: 100,
+    speakPerWord: 8,
+    speakMin: 150,
+    speakMax: 250,
     /** Between two speakers in one reply, so each line lands on its own. */
-    handoff: 450,
-    /** A strong move: the posture shift, the listeners and the signal tick hold this long, then the room moves on. */
-    settle: 900,
-    /** A miss: the cool reply stays in the room this long before the lesson. */
-    missHold: 1200,
+    handoff: 180,
+    /** A strong move: the posture shift, the listeners and the signal tick hold briefly, then the room moves on. */
+    settle: 250,
+    /** A miss: the cool reply stays in the room briefly before the lesson sheet. */
+    missHold: 420,
     /** A short hold for focus to settle after the code scrolls. */
     reflect: 700,
     /** The header ticks settle before the next beat. */

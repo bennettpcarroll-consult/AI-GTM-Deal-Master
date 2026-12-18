@@ -69,7 +69,6 @@ export interface PillarPath {
 export const FINAL_REVIEW_PASS = 0.75;
 
 export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Trajectory): PillarPath[] {
-  const conceptsDone = state.conceptsDone ?? [];
   const pillars = TIERS.map((tier) => {
     const rubric = curriculum.rubrics[tier];
     const pillar = arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier, trajectory.seatId);
@@ -92,16 +91,12 @@ export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Tra
       glyph: KIND_GLYPHS.recap,
       state: !unlocked ? 'locked' : complete ? 'done' : allDrills ? 'open' : 'locked'
     };
-    const concept: PathNode[] = pillar
-      ? [{ key: 'concept', href: `/concept/${tier}`, title: 'The big idea', kind: 'concept', glyph: KIND_GLYPHS.concept, state: !unlocked ? 'locked' : conceptsDone.includes(`${trajectory.id}:${tier}`) ? 'done' : 'open' }]
-      : [];
-    // The market briefing is reference, never a step (Round 9, T5): the first tap goes to the deal's first meeting
-    // (or the pillar's big idea on an authored arc). It stays one tap away under the Brief.
+    // Concept cards remain accessible as reference (/concept/[tier]), never a blocking gate before Meeting 1 (Wave 2, A11).
     const review: PathNode[] =
       tier === 4
         ? [{ key: 'review', href: '/review', title: 'Final review', kind: 'review', glyph: KIND_GLYPHS.review, state: trajectory.finalReview?.passed ? 'done' : complete || state.reviewer ? 'open' : 'locked' }]
         : [];
-    return { tier, pillar, nodes: [...concept, ...drills, recap, ...review] };
+    return { tier, pillar, nodes: [...drills, recap, ...review] };
   });
   // One step is up next: the first open step after the furthest step done, so
   // an earlier step left behind never pulls the learner back. Steps after it stay locked until they

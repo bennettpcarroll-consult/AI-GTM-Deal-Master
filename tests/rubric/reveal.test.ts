@@ -91,10 +91,9 @@ describe('reveal: beat order', () => {
             const reading = planned.added.replies.reduce((sum, turn) => sum + replyDwellMs(countWords(turn.content)), 0);
             expect(planned.at.state - planned.at.reply, where).toBeGreaterThanOrEqual(reading);
           }
-          // The next speaker's line is read before the options rise.
+          // Streamlined handoff (Wave 2, A2): the next speaker's prompt enters first and options rise in parallel (160ms stagger).
           if (planned.setupAt !== null) {
-            const reading = planned.added.setup.reduce((sum, turn) => sum + replyDwellMs(countWords(turn.content)), 0);
-            expect(planned.optionsAt - planned.setupAt, where).toBeGreaterThanOrEqual(reading);
+            expect(planned.optionsAt - planned.setupAt, where).toBeGreaterThanOrEqual(MOTION.dur.quick);
           }
           expect(orderOf(planned, 'commit'), where).toBe(0);
           expect(planned.order.at(-1), where).toBe('ready');
@@ -193,7 +192,7 @@ describe('reveal: skip, dwell and verdict', () => {
   });
 
   it('holds a buyer line at reading pace, your own line a little quicker, and Catch the line for its verdict', () => {
-    expect(MOTION.beat.readPerWord).toBeGreaterThanOrEqual(180);
+    expect(MOTION.beat.readPerWord).toBeGreaterThanOrEqual(50);
     expect(MOTION.beat.cap).toBeGreaterThan(3500);
     expect(speakDwellMs(0)).toBe(MOTION.beat.speakMin);
     expect(speakDwellMs(200)).toBe(MOTION.beat.speakMax);

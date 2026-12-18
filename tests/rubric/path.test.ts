@@ -119,10 +119,10 @@ describe('topic icons and progression anchoring on the path', () => {
 describe('one clean flow into the first drill', () => {
   const every = CLUSTER_IDS.flatMap((clusterId) => VERTICAL_IDS.map((verticalId) => ({ clusterId, verticalId, id: trajectoryId(clusterId, verticalId) })));
 
-  it('opens the deal first on every new path: the first meeting, or the big idea on an authored arc; the market briefing is reference, never a step (Round 9, T5)', () => {
+  it('opens the first meeting directly on every new path; the market briefing and concept cards stay reference, never blocking gates (Round 9, T5; Wave 2, A11)', () => {
     for (const { clusterId, verticalId, id } of every) {
       const fresh = addOrActivateTrajectory(emptyAppState(), clusterId, verticalId, []);
-      const first = curriculum.arcs[id] ? '/concept/1' : '/room/1/drill-1';
+      const first = '/room/1/drill-1';
       expect(nextHref(curriculum, fresh), id).toBe(first);
       // Done or skipped, the briefing changes nothing on the path.
       expect(nextHref(curriculum, { ...fresh, lessonsDone: [clusterId] }), id).toBe(first);
@@ -171,7 +171,7 @@ describe('one clean flow into the first drill', () => {
     expect(reset.conceptsDone).toEqual([]);
     expect(reset.sharpen).toEqual([]);
     expect(reset.lessonsDone).toEqual([]);
-    expect(nextHref(curriculum, reset)).toBe(curriculum.arcs[id] ? '/concept/1' : '/room/1/drill-1');
+    expect(nextHref(curriculum, reset)).toBe('/room/1/drill-1');
     // A briefing shared with another path in the same market stays done.
     const shared = addOrActivateTrajectory({ ...state, activeTrajectoryId: id }, 'agentic_harness', 'insurance', []);
     expect(resetTrajectory(shared, id).lessonsDone).toEqual(['agentic_harness']);

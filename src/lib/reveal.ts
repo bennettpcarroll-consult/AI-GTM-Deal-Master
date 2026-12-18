@@ -261,12 +261,13 @@ export function planReveal(input: RevealInput): RevealPlan {
     if (beat === 'state') spans.push({ beat, motion: MOTION.dur.pop, dwell: miss ? MOTION.beat.missHold : MOTION.beat.settle });
     if (beat === 'sheet') spans.push({ beat, motion: MOTION.dur.rise, dwell: 0 });
     if (beat === 'next') {
-      // The next speaker enters before the options: their line holds for its reading time (Round 11, T4).
+      // Streamlined handoff (Wave 2, P1-1): next speaker takes the table immediately and options rise 160ms later
+      // so the learner reads the prompt and evaluates moves in parallel (sub-500ms post-Continue latency).
       added.setup.forEach((turn, index) => {
-        spans.push({ beat, motion: 0, dwell: index === 0 ? MOTION.beat.thinking : MOTION.beat.handoff });
-        spans.push({ beat, motion: MOTION.dur.rise, dwell: replyDwellMs(countWords(turn.content)), mark: index === 0 ? 'setup-show' : undefined, spot: turn.id });
+        if (index > 0) spans.push({ beat, motion: 0, dwell: MOTION.beat.handoff });
+        spans.push({ beat, motion: MOTION.dur.quick, dwell: 0, mark: index === 0 ? 'setup-show' : undefined, spot: turn.id });
       });
-      spans.push({ beat, motion: MOTION.beat.hold + MOTION.beat.stagger * 3 + MOTION.dur.rise, dwell: 0, mark: 'options' });
+      spans.push({ beat, motion: MOTION.dur.quick, dwell: 0, mark: 'options' });
     }
   }
 

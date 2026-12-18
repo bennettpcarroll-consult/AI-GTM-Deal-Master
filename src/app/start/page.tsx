@@ -136,15 +136,15 @@ export default function StartPage() {
         )
       }
     >
-      <div className="mx-auto flex w-full max-w-stage flex-1 flex-col justify-center py-8 lg:py-16">
-        <div className="lit-set flex flex-col rounded-card border border-tableHairline p-6 shadow-sm lg:p-10">
+      <div className="mx-auto flex w-full max-w-stage flex-1 flex-col justify-center py-4 lg:py-8">
+        <div className="lit-set flex flex-col rounded-card border border-tableHairline p-5 shadow-sm lg:p-8">
           <div key={step} data-measure="" className="flex animate-rise flex-col gap-2">
             <h1 className="t-title max-w-column">{TITLES[step]}</h1>
             <p className="t-small max-w-column text-slate">{SUBTITLES[step]}</p>
           </div>
 
           {step === 'vertical' && seat && (
-            <div className="mt-5 flex animate-rise flex-col gap-2 rounded-panel border border-hairline bg-deep p-4 xl:flex-row xl:flex-wrap xl:items-baseline xl:gap-x-8" aria-label="Your seat">
+            <div className="mt-4 flex animate-rise flex-col gap-1.5 rounded-panel border border-hairline bg-deep p-3 xl:flex-row xl:flex-wrap xl:items-baseline xl:gap-x-8" aria-label="Your seat">
               <span className="t-small font-medium text-ink">Your seat · {seat.name}</span>
               <p className="text-body font-medium">{seat.value}</p>
               {rival && <span className="t-small">Main rival: {rival.name}</span>}
@@ -153,15 +153,16 @@ export default function StartPage() {
           )}
 
           {isCluster ? (
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="AI categories">
-              {CLUSTER_IDS.map((id) => {
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="AI categories">
+              {CLUSTER_IDS.map((id, idx) => {
                 const item = curriculum.clusters[id];
                 const pressed = clusterId === id;
+                const orphan = CLUSTER_IDS.length % 2 === 1 && idx === CLUSTER_IDS.length - 1;
                 return (
                   <button
                     key={id}
                     type="button"
-                    className="choice"
+                    className={`choice ${orphan ? 'sm:col-span-2' : ''}`}
                     aria-pressed={pressed}
                     onClick={() => pickCluster(id)}
                   >
@@ -177,7 +178,7 @@ export default function StartPage() {
               })}
             </div>
           ) : step === 'seat' ? (
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="Companies">
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="Companies">
               {seats.map((player) => {
                 const pressed = seatId === player.id;
                 const industries = seatVerticals(player);
@@ -207,7 +208,7 @@ export default function StartPage() {
               })}
             </div>
           ) : (
-            <div className="choice-board mt-6" role="group" aria-label="Industries" data-count={seatVerticals(seat).length + tracks.length}>
+            <div className="choice-board mt-5" role="group" aria-label="Industries" data-count={seatVerticals(seat).length + tracks.length}>
               {seatVerticals(seat).map((id) => {
                 const item = curriculum.verticals[id];
                 return (
@@ -271,7 +272,7 @@ export default function StartPage() {
                               <span className="t-small font-medium">{item.label}</span>
                               <span className="text-small font-medium text-slate">{dealAccount(curriculum, item.cluster, item.vertical, item.seat).veto.role} holds the veto</span>
                             </span>
-                            <Tick pressed={verticalId === item.vertical} />
+                            {verticalId === item.vertical && <Tick pressed />}
                           </button>
                         ) : (
                           <span key={item.id} className="flex min-h-tap items-center justify-between gap-2 rounded-panel border border-dashed border-rule-strong px-3 py-2">
@@ -361,7 +362,7 @@ function IndustryChoice({
         </ChoiceTile>
         <span className="flex items-center gap-2">
           {tailored && <span className="text-small font-medium whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>}
-          <Tick pressed={pressed} />
+          {pressed && <Tick pressed />}
         </span>
       </span>
       <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">

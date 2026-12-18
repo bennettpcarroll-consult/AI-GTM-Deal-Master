@@ -1186,6 +1186,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           tags={tagsFor(table)}
           sceneAttn={attn.scene}
           speakerAttn={attn.speaker}
+          onTableTap={reveal.busy ? reveal.skip : undefined}
           asideOverlay={
             // The team speaks on the stage only when someone cuts in; otherwise its notes wait in the backchannel pill (Round 8, T1).
             visibleMessages.length > 0 && activeCutIn ? (
@@ -1644,11 +1645,6 @@ function TrayLabel({ label, detail, count, catching = false }: { label: string; 
         {label}
         {detail && <span className="font-normal text-slate">· {detail}</span>}
       </p>
-      {label === 'Your move' && !catching && (
-        <span className="hidden t-small font-medium text-slate lg:inline" aria-hidden="true">
-          The floor is yours · Choose your move
-        </span>
-      )}
       <span className="hidden items-center gap-1 text-small font-medium text-slate lg:inline-flex" aria-hidden="true">
         Press
         {Array.from({ length: count }, (_, index) => (
