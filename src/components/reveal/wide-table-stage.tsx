@@ -128,11 +128,14 @@ export function WideTableStage({
   children,
   asideOverlay,
   sceneAttn,
-  speakerAttn
+  speakerAttn,
+  onTableTap
 }: {
   /** Attention levels for this beat (tokens.ts BEAT_ATTENTION): the table and silent seats, the speaker. */
   sceneAttn?: number;
   speakerAttn?: number;
+  /** Optional click-to-skip handler when a reveal beat is playing (Wave 2, P1-1). */
+  onTableTap?: () => void;
   seats: CastSeat[];
   activeSpeaker?: string;
   state: RoomState;
@@ -481,8 +484,19 @@ export function WideTableStage({
               )}
             </svg>
 
-            {/* Fixed 3-Slot Tabletop Stack: 10px uppercase label -> serif quote -> hears pill */}
-            <div className="tabletop-dialogue flex flex-col items-center justify-center lg:grid">
+            {/* Fixed 3-Slot Tabletop Stack: 10px label -> serif quote -> hears pill */}
+            <div
+              className="tabletop-dialogue flex flex-col items-center justify-center lg:grid"
+              onClick={
+                onTableTap
+                  ? (event) => {
+                      const target = event.target as HTMLElement | null;
+                      if (target?.closest('button, a, [role="button"], [role="dialog"]')) return;
+                      onTableTap();
+                    }
+                  : undefined
+              }
+            >
               <div
                 data-table-header=""
                 data-speaker-id={activeSpeakerId}
@@ -498,7 +512,7 @@ export function WideTableStage({
 
               <div
                 data-dialogue-card=""
-                className="tabletop-quote-wrap flex w-full items-center justify-center rounded-card border border-tableHairline bg-paper px-6 py-4 shadow-card"
+                className={`tabletop-quote-wrap flex w-full items-center justify-center rounded-card border border-tableHairline bg-paper px-6 py-4 shadow-card ${onTableTap ? 'cursor-pointer' : ''}`}
               >
                 {children}
               </div>

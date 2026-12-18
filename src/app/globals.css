@@ -159,15 +159,15 @@
      Never squeezes 5 cards into a cramped 5-across ribbon; every card owns 100% of its inner text width. */
   .choice-board { @apply grid grid-cols-1 gap-3; }
   .choice-board .choice {
-    @apply h-full flex-col items-start justify-start gap-4 p-5;
+    @apply h-full flex-col items-start justify-start gap-3 p-4;
   }
   @media (min-width: 640px) {
-    .choice-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .choice-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
     .choice-board[data-count='1'] { grid-template-columns: minmax(0, 24rem); }
   }
   @media (min-width: 1024px) {
-    .choice-board { gap: 1.25rem; }
-    .choice-board .choice { @apply p-6; min-height: 9.5rem; }
+    .choice-board { gap: 0.75rem; }
+    .choice-board .choice { @apply p-4; min-height: 0; }
     .choice-board[data-count='7'],
     .choice-board[data-count='6'],
     .choice-board[data-count='5'],
@@ -443,7 +443,7 @@
       min-height: 0;
     }
     .drill-row-telemetry {
-      flex: 0 0 36px;
+      flex: 0 0 44px;
       z-index: 20;
       display: flex;
       align-items: center;
@@ -459,12 +459,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-evenly;
-      padding: 20px 0 24px;
+      padding: 12px 0 18px;
       overflow: hidden;
       position: relative;
     }
     .wide-table-stage[data-top-speaker='true'] {
-      padding-top: 68px;
+      padding-top: 48px;
     }
     .room-action-dock {
       flex: 0 0 auto;
@@ -524,7 +524,7 @@
     .table-center-stage {
       flex: 0 0 75%;
       width: 75%;
-      height: 304px;
+      height: 256px;
       position: relative;
       display: grid;
       place-items: center;
@@ -539,7 +539,7 @@
       justify-content: space-between;
       width: 82%;
       height: 100%;
-      padding: 20px 12px 26px;
+      padding: 16px 12px 20px;
       text-align: center;
     }
     .tabletop-quote-wrap {
@@ -547,7 +547,7 @@
       max-width: 100%;
     }
     .table-player-anchor {
-      margin-top: -48px;
+      margin-top: -40px;
       z-index: 25;
       position: relative;
     }
@@ -624,18 +624,18 @@
       flex: 0 0 44px;
     }
     .drill-row-telemetry {
-      flex: 0 0 32px;
+      flex: 0 0 44px;
     }
     .wide-table-stage {
-      padding: 18px 0 24px;
+      padding: 10px 0 14px;
     }
     .wide-table-stage[data-top-speaker='true'] {
-      padding-top: 68px;
+      padding-top: 44px;
     }
     .table-center-stage {
       flex: 0 0 73.5%;
       width: 73.5%;
-      height: 294px;
+      height: 244px;
     }
     .table-corner-left-flank {
       margin-right: -37px;
