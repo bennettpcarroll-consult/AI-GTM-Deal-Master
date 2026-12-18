@@ -148,15 +148,16 @@ export function boardChrome(state: BoardState, highlighted: boolean, atRisk: boo
   return { dashed: highlighted && state !== 'proven', danger: state === 'at_risk' || (atRisk && state !== 'proven') };
 }
 
-/** One line for the debrief: what this meeting won, and what is still open. Nothing won names the slip. */
+/** One line for the debrief: what this meeting won, and what is still open (scoped to the next stage gate when passed). Nothing won names the slip. */
 export function meetingDelta(
   rows: Pick<BoardRow, 'label' | 'state' | 'moved'>[],
   slipped: string | null,
-  words: { won: string; won_only: string; slipped: string; none: string }
+  words: { won: string; won_only: string; slipped: string; none: string },
+  openOverride?: string[]
 ): string {
   const join = (list: string[]) => (list.length <= 1 ? (list[0] ?? '') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
   const won = rows.filter((row) => row.moved && row.state === 'proven').map((row) => row.label);
-  const open = rows.filter((row) => row.state !== 'proven').map((row) => row.label);
+  const open = openOverride ?? rows.filter((row) => row.state !== 'proven').map((row) => row.label);
   if (won.length === 0) return slipped ?? words.none.replace('{open}', join(open));
   if (open.length === 0) return words.won_only.replace('{won}', join(won));
   return words.won.replace('{won}', join(won)).replace('{open}', join(open));
