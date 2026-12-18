@@ -130,7 +130,7 @@ describe('the signing limit is deal state, and the stages can fall back (Round 1
     const home = read('src/app/page.tsx');
     // The five cards left the homepage for the four-beat loop. The stage names still label the hero's proof meter.
     expect(home).toContain('curriculum.room.forecast.stages');
-    expect(read('src/components/home/home-sections.tsx')).toContain('id="loop"');
+    expect(read('src/components/home/deal-tension.tsx')).toContain('id="pressure"');
     expect(home).not.toContain('acv_band');
   });
 });
