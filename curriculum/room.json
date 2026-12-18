@@ -179,6 +179,10 @@
     "label": "Deal board",
     "open": "Open",
     "heard": "Heard",
+    "at_risk": "Re-test",
+    "new_tag": "New",
+    "unlocked_in": "Unlocked in meeting {n}",
+    "resolve_in": "Resolve in meeting {n}",
     "needs": "Needs {signals}",
     "moved": "Up from {stage}"
   },
@@ -192,19 +196,19 @@
     ],
     "gates": [
       [
-        "metrics",
-        "economic_buyer"
+        "identify_pain",
+        "metrics"
       ],
       [
         "decision_criteria",
-        "decision_process"
+        "champion"
       ],
       [
-        "identify_pain",
-        "champion",
+        "economic_buyer",
         "competition"
       ],
       [
+        "decision_process",
         "paper_process"
       ]
     ],

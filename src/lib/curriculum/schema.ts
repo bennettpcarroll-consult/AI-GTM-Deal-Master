@@ -804,7 +804,17 @@ export const roomSchema = z.object({
     account: nonEmpty
   }),
   /** The deal board (Round 12, T1): the eight signals' states, what the next stage needs, and a stage that moved. */
-  board: z.object({ label: nonEmpty, open: nonEmpty, heard: nonEmpty, needs: nonEmpty, moved: nonEmpty }),
+  board: z.object({
+    label: nonEmpty,
+    open: nonEmpty,
+    heard: nonEmpty,
+    at_risk: nonEmpty,
+    new_tag: nonEmpty,
+    unlocked_in: nonEmpty,
+    resolve_in: nonEmpty,
+    needs: nonEmpty,
+    moved: nonEmpty
+  }),
   /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */
   forecast: z.object({
     /** Five buying stages (Round 14, T5, 3 of 3): Discovery, Validation, Business case, Procurement, Closed won. */

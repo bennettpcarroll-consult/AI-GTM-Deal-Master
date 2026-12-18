@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { BarChart3, Check, ChevronDown, Flame, Home, Plus, Settings, TrendingUp } from 'lucide-react';
 import { loadCurriculum } from '@/lib/curriculum/load';
+import { dealBoard, unseenBoardCounts } from '@/lib/deal-board';
 import { forecastFor } from '@/lib/forecast';
 import { currentEngagement } from '@/lib/engagement';
 import { setActiveTrajectory, type AppState, type Trajectory } from '@/lib/store';
@@ -50,6 +51,15 @@ export function AppShell({
   const curriculum = loadCurriculum();
   const catStyle = trajectory ? categoryStyle(curriculum.clusters[trajectory.clusterId]?.stack_order) : null;
   const forecast = trajectory ? forecastFor(curriculum, trajectory) : null;
+  const dealDelta = trajectory ? unseenBoardCounts(dealBoard(curriculum, trajectory), trajectory.seenSignals) : null;
+  const dealNavDot: 'retest' | 'new' | null =
+    !pathname?.startsWith('/path') && dealDelta
+      ? dealDelta.retestSignals.length > 0
+        ? 'retest'
+        : dealDelta.newSignals.length > 0
+          ? 'new'
+          : null
+      : null;
   const [open, setOpen] = useState<Panel>(null);
   const mobileHeaderRef = useRef<HTMLElement>(null);
   const desktopHeaderRef = useRef<HTMLElement>(null);
@@ -252,7 +262,16 @@ export function AppShell({
                       className="pointer-events-none absolute left-0 top-1/2 h-4 w-px -translate-y-1/2 bg-hairline"
                     />
                   )}
-                  {label}
+                  <span className="inline-flex items-center gap-1.5">
+                    <span>{label}</span>
+                    {href === '/path' && dealNavDot && (
+                      <span
+                        data-nav-dot={dealNavDot}
+                        aria-label={dealNavDot === 'retest' ? 'Signal needs re-test' : 'New discovery unlocked'}
+                        className={`h-1.5 w-1.5 rounded-full ${dealNavDot === 'retest' ? 'bg-caution' : 'bg-profit'}`}
+                      />
+                    )}
+                  </span>
                 </Link>
               );
             })}

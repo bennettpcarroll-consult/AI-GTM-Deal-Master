@@ -34,6 +34,8 @@ export const COLOR = {
   /** Wood grain and prop outlines on the table, drawn as faint ink. */
   grain: '#d6cdbb',
   caution: '#b45309',
+  'caution-soft': '#fef3c7',
+  'caution-ink': '#92400e',
   crestInk: '#141715',
   crestGold: '#d4a853',
   deep: '#f7f6f2',

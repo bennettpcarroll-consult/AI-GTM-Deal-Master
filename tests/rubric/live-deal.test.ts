@@ -123,22 +123,18 @@ describe('live deal: forecast', () => {
     }
   });
 
-  // Round 12, T2: the stage moves on named exit criteria. Two clean meetings (Metrics, Economic buyer, Criteria, Process in
-  // the buyer's words) reach Best case on every composed path, where a share of 22 slots kept it at Pipeline all pillar 1.
-  // An authored arc proves in its own order, so it gets until meeting 6 (Agentic Harness x Banking: Best case at 5).
-  // Round 14, T5: two clean meetings reach Business case on a composed path (Validation on Metrics and the Economic buyer,
-  // Business case on Criteria and Process); an authored arc reaches Validation at least by meeting 6.
-  it('reaches Business case after two clean meetings (an authored arc Validation by six) and names what is still needed', () => {
+  // Buying-order gates (2026-12-18): Discovery clears on [identify_pain, metrics] (Meeting 1 on authored arcs; Meeting 4
+  // on composed paths where identify_pain lands in tier 2 after metrics/criteria/champion are already proven).
+  it('advances cleanly on buying-order exit gates (authored arcs clear Discovery on Meeting 1, all paths by Meeting 4)', () => {
     const arcs = new Set(fs.readdirSync(path.join(__dirname, '..', '..', 'curriculum', 'arcs')).filter((file) => file.split('__').length === 2).map((file) => file.replace('.json', '')));
     for (const clusterId of CLUSTER_IDS) {
       for (const verticalId of VERTICAL_IDS) {
+        const isArc = arcs.has(`${clusterId}__${verticalId}`);
         const one = forecastFor(curriculum, playPath(createTrajectory(clusterId, verticalId), 'elite', 1));
-        // Meeting 1 wins a number and who signs: Validation on a composed path.
-        if (!arcs.has(`${clusterId}__${verticalId}`)) expect(one.stage, `${clusterId} x ${verticalId}`).toBe(1);
+        if (isArc) expect(one.stage, `${clusterId} x ${verticalId}`).toBeGreaterThanOrEqual(1);
         expect(one.needs.length, `${clusterId} x ${verticalId}`).toBeGreaterThan(0);
-        const by = arcs.has(`${clusterId}__${verticalId}`) ? 6 : 2;
-        const reached = forecastFor(curriculum, playPath(createTrajectory(clusterId, verticalId), 'elite', by));
-        expect(reached.stage, `${clusterId} x ${verticalId}`).toBeGreaterThanOrEqual(arcs.has(`${clusterId}__${verticalId}`) ? 1 : 2);
+        const reached = forecastFor(curriculum, playPath(createTrajectory(clusterId, verticalId), 'elite', isArc ? 6 : 4));
+        expect(reached.stage, `${clusterId} x ${verticalId}`).toBeGreaterThanOrEqual(isArc ? 1 : 2);
         expect(reached.slots).toBe(8);
       }
     }
