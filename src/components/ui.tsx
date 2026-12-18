@@ -534,3 +534,63 @@ export function HuddleSplitLayout({ pick, children }: { pick?: ReactNode; childr
   );
 }
 
+/**
+ * Shared right-anchored slide-over drawer chrome (Wave 3): one backdrop, border, shadow,
+ * header rhythm, and 44px close button across BriefSheet and TeamAsideDrawer.
+ */
+export function DrawerShell({
+  ariaLabel,
+  closeLabel = 'Close drawer',
+  onClose,
+  header,
+  headerRight,
+  maxWidthClass = 'max-w-column',
+  surfaceClass = 'bg-paper',
+  bodyClass = 'flex flex-1 flex-col gap-5 overflow-y-auto p-6',
+  children
+}: {
+  ariaLabel: string;
+  closeLabel?: string;
+  onClose: () => void;
+  header: ReactNode;
+  headerRight?: ReactNode;
+  maxWidthClass?: string;
+  surfaceClass?: string;
+  bodyClass?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="fixed inset-0 z-50 flex justify-end" data-no-skip>
+      <button
+        type="button"
+        aria-label={closeLabel}
+        className="absolute inset-0 z-40 bg-ink/25 backdrop-blur-sm"
+        onClick={onClose}
+      />
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label={ariaLabel}
+        className={`relative z-50 flex h-full w-full ${maxWidthClass} flex-col border-l border-hairline ${surfaceClass} shadow-float`}
+      >
+        <div className="flex items-center justify-between gap-3 border-b border-hairline bg-paper px-5 py-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2">{header}</div>
+          <div className="flex shrink-0 items-center gap-2">
+            {headerRight}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={closeLabel}
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate transition hover:bg-deep hover:text-ink"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <div className={bodyClass}>{children}</div>
+      </aside>
+    </div>
+  );
+}
+
+
