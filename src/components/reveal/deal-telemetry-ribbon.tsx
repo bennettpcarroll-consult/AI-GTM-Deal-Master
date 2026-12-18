@@ -30,6 +30,9 @@ export function DealTelemetryRibbon({
   signalLabel,
   unreadCount,
   badgePulseKey = 0,
+  ledgerDelta = 0,
+  ledgerDeltaRisk = false,
+  ledgerPulseKey = 0,
   onOpenLedger,
   onOpenBackchannel,
   team = [],
@@ -48,6 +51,10 @@ export function DealTelemetryRibbon({
   signalLabel: (signal: SignalId) => string;
   unreadCount: number;
   badgePulseKey?: number;
+  /** Unseen in-room MEDDPICC unlocks/re-tests since the Deal Ledger drawer was last opened (Beat 1). */
+  ledgerDelta?: number;
+  ledgerDeltaRisk?: boolean;
+  ledgerPulseKey?: number;
   onOpenLedger: () => void;
   onOpenBackchannel: () => void;
   /** Your huddle team: they did not leave, they moved to the backchannel. */
@@ -66,7 +73,7 @@ export function DealTelemetryRibbon({
           type="button"
           onClick={onOpenLedger}
           aria-keyshortcuts="L"
-          aria-label={`${anchor} Signals verified ${progressedCount} of ${signals.length}. Deal (L)`}
+          aria-label={`${anchor} Signals verified ${progressedCount} of ${signals.length}.${ledgerDelta > 0 ? ` ${ledgerDelta} new update.` : ''} Deal (L)`}
           title="Deal (L)"
           data-win-conditions=""
           className="inline-flex min-h-tap shrink-0 items-center gap-3 rounded-full border border-tableHairline bg-paper px-4 transition hover:border-ink"
@@ -97,6 +104,17 @@ export function DealTelemetryRibbon({
               </span>
             );
           })}
+          {ledgerDelta > 0 && (
+            <span
+              key={ledgerPulseKey}
+              data-ledger-delta={ledgerDeltaRisk ? 'risk' : 'verified'}
+              className={`animate-badge-pulse inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-small font-medium tabular-nums text-paper ${
+                ledgerDeltaRisk ? 'bg-caution' : 'bg-profit'
+              }`}
+            >
+              {ledgerDeltaRisk ? '!' : `+${ledgerDelta}`}
+            </span>
+          )}
         </button>
 
         <div className="flex shrink-0 items-center gap-2">

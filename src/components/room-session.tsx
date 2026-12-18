@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Building2, Check, ChevronDown, ChevronRight, Crown, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, Share2, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
+import { ArrowRight, Building2, Check, ChevronDown, ChevronRight, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { Glyph, IconTile, SignalIcon } from './glyph';
 import { BRAND } from '@/lib/brand';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
@@ -267,6 +267,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [pushbackUsed, setPushbackUsed] = useState(false);
   const [asideMode, setAsideMode] = useState<TeamAsideMode>('ping');
   const [badgePulseKey, setBadgePulseKey] = useState(0);
+  const [ledgerDelta, setLedgerDelta] = useState<{ count: number; risk: boolean; pulseKey: number }>({ count: 0, risk: false, pulseKey: 0 });
+  const countedPickRef = useRef(0);
   const nudgeGuardUntilRef = useRef<number>(0);
   // Backchannel messages the learner has actually seen (nudge shown or drawer opened): the badge counts the rest (L-02).
   const [seenMessageIds, setSeenMessageIds] = useState<ReadonlySet<string>>(() => new Set());
@@ -285,7 +287,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   }, [markSeen]);
   const visibleIdsRef = useRef<string[]>([]);
   const handleAsideModeChange = (next: TeamAsideMode) => {
-    if (next === 'drawer') markSeen(visibleIdsRef.current);
+    if (next === 'drawer') {
+      markSeen(visibleIdsRef.current);
+      setLedgerDelta((current) => (current.count === 0 && !current.risk ? current : { ...current, count: 0, risk: false }));
+    }
     setAsideMode((current) => {
       if (current === 'ping' && next === 'pill') {
         setBadgePulseKey((k) => k + 1);
@@ -393,16 +398,46 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     setPhase('room');
   };
 
+  const priorBoard = useMemo(() => dealBoard(curriculum, trajectory), [curriculum, trajectory]);
+  const provenByMeeting = useMemo(() => {
+    const map: Partial<Record<SignalId, number>> = {};
+    for (const row of priorBoard) {
+      if (row.state === 'proven' && row.meetingNumber) map[row.signal] = row.meetingNumber;
+    }
+    return map;
+  }, [priorBoard]);
+
   const activeProofChips = useMemo(
     () =>
       !catching && beat && beat.skillId !== 'C4' && beat.skillId !== 'C3' && beat.skillId !== 'C5' && beat.skillId !== 'E3' && !(tier === 4 && beat.signal === 'paper_process')
         ? proofChipsForBeat(beat, meetingKey, {
             delegatedOption: activeDelegatedOption,
-            playKeywords: selectedPlay.chipKeywords
+            playKeywords: selectedPlay.chipKeywords,
+            provenByMeeting
           })
         : null,
-    [beat, catching, meetingKey, tier, activeDelegatedOption, selectedPlay.chipKeywords]
+    [beat, catching, meetingKey, tier, activeDelegatedOption, selectedPlay.chipKeywords, provenByMeeting]
   );
+
+  // Beat 1 HUD Rail Unread Counter: pulse +1 (emerald) or ! (amber) once the reaction settles on the state beat.
+  const settledForDelta = Boolean(reaction && REVEAL_BEATS.indexOf(reveal.beat) >= REVEAL_BEATS.indexOf('state'));
+  useEffect(() => {
+    if (!reaction || !settledForDelta) return;
+    const pickCount = room.picks.length;
+    if (pickCount <= countedPickRef.current) return;
+    const targets = isBoss ? [...SIGNAL_IDS] : room.sim.targetSignals;
+    const liveStatuses = deriveSignalLedgerStatuses(targets, room.sim.bindings, room.picks, debts);
+    const verifiedSignal = reaction.upgraded?.level === 'verified' ? reaction.upgraded.signal : null;
+    const atRiskSignal = !verifiedSignal && reaction.outcome.kind === 'trap' ? targets.find((s) => liveStatuses[s] === 'at_risk') : null;
+    if (!verifiedSignal && !atRiskSignal) return;
+    countedPickRef.current = pickCount;
+    if (asideMode === 'drawer') return;
+    setLedgerDelta((current) => ({
+      count: current.count + 1,
+      risk: current.risk || Boolean(atRiskSignal),
+      pulseKey: current.pulseKey + 1
+    }));
+  }, [reaction, settledForDelta, room.picks, room.sim.bindings, room.sim.targetSignals, isBoss, debts, asideMode]);
   const activeCutIn = useMemo(() => (!catching && beat ? cutInForBeat(beat, tier) : null), [beat, catching, tier]);
   const proofStatus: 'aligned' | 'off_target' | null =
     activeProofChips && pinnedChips.length === 2
@@ -1174,6 +1209,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           unreadCount={unreadCount}
           attn={attn.hud}
           badgePulseKey={badgePulseKey}
+          ledgerDelta={ledgerDelta.count}
+          ledgerDeltaRisk={ledgerDelta.risk}
+          ledgerPulseKey={ledgerDelta.pulseKey}
           onOpenLedger={() => handleAsideModeChange('drawer')}
           onOpenBackchannel={() => handleAsideModeChange('drawer')}
           team={[pod.members.rvp, pod.members.se]}
@@ -1256,6 +1294,53 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   cast={tableTurn.speaker === 'buyer' ? castLookup(table, accountSeed)(tableTurn.speakerRole) : null}
                 />
               </div>
+              {reaction && reactionSettled && (() => {
+                const captured = reaction.upgraded?.level === 'verified' ? reaction.upgraded.signal : null;
+                const retest = !captured && reaction.outcome.kind === 'trap' ? roomSignals.find((s) => signalStatuses[s] === 'at_risk') ?? null : null;
+                if (captured) {
+                  const gateIdx = curriculum.room.forecast.gates.findIndex((gate) => gate.includes(captured));
+                  const gateSignals = gateIdx >= 0 ? curriculum.room.forecast.gates[gateIdx]! : [];
+                  const gateName = gateIdx >= 0 ? curriculum.room.forecast.stages[gateIdx] : null;
+                  const provenSet = new Set<SignalId>([
+                    ...priorBoard.filter((row) => row.state === 'proven').map((row) => row.signal),
+                    ...roomSignals.filter((s) => shownBindings[s]?.bars === 4)
+                  ]);
+                  const gateDone = gateSignals.filter((s) => provenSet.has(s)).length;
+                  const gateCleared = gateSignals.length > 0 && gateDone === gateSignals.length;
+                  return (
+                    <div
+                      data-discovery-captured={captured}
+                      className="animate-rise mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-profit/30 pt-2 t-small font-medium"
+                    >
+                      <span className="inline-flex items-center gap-1.5 text-profit-ink">
+                        <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.75} aria-hidden="true" />
+                        <span>Unlocked · {signalLabel(captured)}</span>
+                      </span>
+                      {gateName && (
+                        <span className="tabular-nums text-slate">
+                          {gateName} {gateDone}/{gateSignals.length}
+                          {gateCleared ? ' · Stage cleared →' : ''}
+                        </span>
+                      )}
+                    </div>
+                  );
+                }
+                if (retest) {
+                  return (
+                    <div
+                      data-retest-triggered={retest}
+                      className="animate-rise mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-caution/40 pt-2 t-small font-medium"
+                    >
+                      <span className="inline-flex items-center gap-1.5 text-caution-ink">
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-caution" aria-hidden="true" />
+                        <span>Re-test triggered · {signalLabel(retest)}</span>
+                      </span>
+                      <span className="text-slate">Needs buyer re-verification</span>
+                    </div>
+                  );
+                }
+                return null;
+              })()}
             </section>
           )}
         </WideTableStage>
@@ -2190,7 +2275,86 @@ function Debrief({
               {fillBoard(curriculum.room.modules.replay, { title: debriefModule.title })}
             </Link>
           )}
-          <div data-debrief-deal="">
+          <div data-debrief-deal="" className="flex flex-col gap-3">
+            {(() => {
+              const deltaRows = boardRows.filter((row) => row.moved || wonHere.has(row.signal)).slice(0, 3);
+              const stageAdvanced = after.stage > before.stage;
+              const gateReadout = stageAdvanced
+                ? `${before.label} complete → Deal advanced to ${after.label}`
+                : slippedText
+                  ? slippedText
+                  : after.needs.length > 0
+                    ? `Held in ${after.label} · needs ${after.needs.map(signalLabel).join(' and ')}`
+                    : `${after.label} cleared`;
+              if (deltaRows.length === 0 && !stageAdvanced && !slippedText) return null;
+              return (
+                <div data-debrief-delta="" className="flex flex-col gap-3 rounded-panel border border-hairline bg-coolPaper p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="t-small font-medium text-ink">MEDDPICC delta</span>
+                    <span
+                      data-stage-gate-readout=""
+                      className={`rounded-full px-3 py-1 text-small font-medium ${
+                        stageAdvanced
+                          ? 'bg-profit-soft text-profit-ink'
+                          : slippedText
+                            ? 'bg-caution-soft text-caution-ink'
+                            : 'border border-hairline bg-paper text-charcoal'
+                      }`}
+                    >
+                      {gateReadout}
+                    </span>
+                  </div>
+                  {deltaRows.length > 0 && (
+                    <ul className="flex flex-col gap-2">
+                      {deltaRows.map((row) => {
+                        const isRisk = row.state === 'at_risk';
+                        const transition = isRisk
+                          ? 'Verified → Re-test'
+                          : row.previousState === 'at_risk'
+                            ? 'Re-test → Verified'
+                            : 'Open → Verified';
+                        return (
+                          <li
+                            key={row.signal}
+                            data-debrief-signal={row.signal}
+                            className={`flex flex-col gap-1 rounded-tile border px-3 py-2 ${
+                              isRisk ? 'border-caution/40 bg-caution-soft/40' : 'border-profit/30 bg-paper'
+                            }`}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-1.5 t-small font-medium text-ink">
+                                {isRisk ? (
+                                  <span className="h-2 w-2 shrink-0 rounded-full bg-caution" aria-hidden="true" />
+                                ) : (
+                                  <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={2.75} aria-hidden="true" />
+                                )}
+                                <span>{row.label}</span>
+                              </span>
+                              <span
+                                className={`rounded-full px-2 py-0.5 text-small font-medium ${
+                                  isRisk ? 'bg-caution-soft text-caution-ink' : 'bg-profit-soft text-profit-ink'
+                                }`}
+                              >
+                                {transition}
+                              </span>
+                            </div>
+                            {row.quote && (
+                              <p className="t-spoken text-ink">
+                                “{row.quote}”
+                                {row.by && <span className="t-small font-medium text-slate"> — {nameOf(row.by)}</span>}
+                              </p>
+                            )}
+                            {isRisk && row.retestReason && (
+                              <p className="t-small font-medium text-caution-ink">{row.retestReason}</p>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              );
+            })()}
             <details open={ledger} data-board-strip="" className="group">
               <summary
                 data-deal-pulse=""
@@ -2198,17 +2362,22 @@ function Debrief({
                   event.preventDefault();
                   setLedger((open) => !open);
                 }}
-                className="sr-only"
+                className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2 transition hover:border-forest"
               >
-                <ProofMeter
-                  label={fillBoard(cardWords.proven_of, { n: barProven, total: barBoard.length })}
-                  dots={boardRows.map((row) => ({
-                    key: row.signal,
-                    proven: row.state === 'proven',
-                    fresh: Boolean(row.moved && row.state === 'proven')
-                  }))}
-                />
-                <ChevronDown className="h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
+                <span className="t-small font-medium text-charcoal">View full deal board</span>
+                <span className="inline-flex items-center gap-2">
+                  <ProofMeter
+                    bar
+                    accent={COLOR.forest.DEFAULT}
+                    label={fillBoard(cardWords.proven_of, { n: barProven, total: barBoard.length })}
+                    dots={boardRows.map((row) => ({
+                      key: row.signal,
+                      proven: row.state === 'proven',
+                      fresh: Boolean(row.moved && row.state === 'proven')
+                    }))}
+                  />
+                  <ChevronDown className="h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
+                </span>
               </summary>
               <div className="pt-4">
                 <DealBoard rows={boardRows} words={curriculum.room.board} nameFor={nameOf} highlight={grade.targetSignals} />

@@ -128,7 +128,37 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
     expect(room).toContain('<HoldTheLineInline');
     expect(room).toContain('activeCutIn');
     expect(chips).toContain('Pin 2 proofs');
+    expect(chips).toContain('data-chip-verified');
     expect(hold).toContain('Hold the line');
     expect(room).not.toMatch(/setInterval|countdown|Hard stop/i);
+  });
+
+  it('turns earlier unlocked MEDDPICC pillars into Verified ammunition chips and wires Beat 1 & Beat 2 choreography', () => {
+    const beat = {
+      id: 'b-comp',
+      kind: 'open' as const,
+      skillId: 'm8_competition',
+      signal: 'competition' as const,
+      moves: []
+    };
+    const chips = proofChipsForBeat(beat, 'seed-2', {
+      provenByMeeting: { decision_criteria: 2, metrics: 1 }
+    });
+    expect(chips).toHaveLength(4);
+    const verifiedTargets = chips!.filter((c) => c.verifiedInMeeting);
+    expect(verifiedTargets).toHaveLength(2);
+    expect(verifiedTargets.every((c) => c.isTargetProof)).toBe(true);
+    expect(verifiedTargets.map((c) => c.verifiedInMeeting).sort()).toEqual([1, 2]);
+    expect(chips!.filter((c) => !c.isTargetProof).every((c) => c.verifiedInMeeting === undefined)).toBe(true);
+
+    const root = join(__dirname, '../..');
+    const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8');
+    const ribbon = readFileSync(join(root, 'src/components/reveal/deal-telemetry-ribbon.tsx'), 'utf8');
+    expect(room).toContain('data-discovery-captured');
+    expect(room).toContain('data-retest-triggered');
+    expect(room).toContain('data-debrief-delta');
+    expect(room).toContain('data-stage-gate-readout');
+    expect(room).toContain('View full deal board');
+    expect(ribbon).toContain('data-ledger-delta');
   });
 });

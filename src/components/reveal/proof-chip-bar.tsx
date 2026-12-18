@@ -73,6 +73,16 @@ export function ProofChipBar({
                   {HOTKEYS[idx]}
                 </span>
                 <span className="whitespace-nowrap">{chip.label}</span>
+                {chip.verifiedInMeeting && (
+                  <span
+                    data-chip-verified={chip.verifiedInMeeting}
+                    className={`rounded-full px-1.5 py-0.5 text-small font-medium tabular-nums ${
+                      selected ? 'bg-paper/20 text-white' : 'bg-profit-soft text-profit-ink'
+                    }`}
+                  >
+                    M{chip.verifiedInMeeting} · Verified
+                  </span>
+                )}
                 {chip.delegated && (
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-small font-medium ${

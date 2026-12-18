@@ -41,6 +41,8 @@ export interface ProofChip {
   delegated?: boolean;
   /** True when this chip matches the Stage 1 Pre-Call Play focus. */
   playAligned?: boolean;
+  /** Deal meeting number (1–12) where an earlier MEDDPICC pillar unlocked this proof as ammunition. */
+  verifiedInMeeting?: number;
 }
 
 export interface StakeholderCutIn {
@@ -378,6 +380,7 @@ export function proofChipsForBeat(
   options?: {
     delegatedOption?: DelegationOption | null;
     playKeywords?: string[];
+    provenByMeeting?: Partial<Record<SignalId, number>>;
   }
 ): ProofChip[] | null {
   if (!beat || beat.kind !== 'open' || !beat.signal) return null;
@@ -404,7 +407,8 @@ export function proofChipsForBeat(
     ]
   };
 
-  const base = bank[beat.signal as 'metrics' | 'competition' | 'paper_process'].map((chip) => ({ ...chip }));
+  const signalKey = beat.signal as 'metrics' | 'competition' | 'paper_process';
+  const base = bank[signalKey].map((chip) => ({ ...chip }));
 
   if (options?.delegatedOption) {
     base[0] = {
@@ -415,14 +419,30 @@ export function proofChipsForBeat(
     };
   }
 
+  const proven = options?.provenByMeeting;
+  const backingFor = (idx: number): number | undefined => {
+    if (!proven) return undefined;
+    if (signalKey === 'metrics') {
+      return idx === 0 ? (proven.identify_pain ?? proven.metrics) : (proven.metrics ?? proven.economic_buyer);
+    }
+    if (signalKey === 'competition') {
+      return idx === 0 ? (proven.decision_criteria ?? proven.competition) : (proven.metrics ?? proven.identify_pain);
+    }
+    return idx === 0 ? (proven.decision_criteria ?? proven.paper_process) : (proven.decision_process ?? proven.paper_process);
+  };
+
   const keywords = (options?.playKeywords ?? []).map((kw) => kw.toLowerCase());
-  const annotated = base.map((chip) => ({
-    ...chip,
-    playAligned:
-      chip.isTargetProof &&
-      keywords.length > 0 &&
-      keywords.some((kw) => chip.label.toLowerCase().includes(kw))
-  }));
+  const annotated = base.map((chip, idx) => {
+    const verifiedInMeeting = chip.isTargetProof ? backingFor(idx) : undefined;
+    return {
+      ...chip,
+      playAligned:
+        chip.isTargetProof &&
+        keywords.length > 0 &&
+        keywords.some((kw) => chip.label.toLowerCase().includes(kw)),
+      ...(verifiedInMeeting ? { verifiedInMeeting } : {})
+    };
+  });
 
   return [...annotated].sort((a, b) => hashText(`${seed}:${beat.id}:${a.id}`) - hashText(`${seed}:${beat.id}:${b.id}`));
 }
