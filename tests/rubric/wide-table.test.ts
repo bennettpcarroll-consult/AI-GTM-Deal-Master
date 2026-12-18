@@ -94,4 +94,17 @@ describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchanne
       expect(src).not.toMatch(/framer-motion|@rive-app|setInterval|countdown/i);
     }
   });
+
+  it('keeps receded seat capsules auto-height, aligns listener cues by slot, and never splits compact seat names', () => {
+    const compactBlock = css.slice(css.indexOf('.seat-card-compact {'), css.indexOf('.table-remote-badge'));
+    expect(compactBlock).toContain('height: auto;');
+    expect(compactBlock).not.toMatch(/max-height:\s*4\dpx/);
+    expect(compactBlock).not.toMatch(/^\s*height:\s*4\dpx/m);
+    const cueBlock = wideTable.slice(wideTable.indexOf('data-listener-cue='), wideTable.indexOf('className="seat-card-compact'));
+    expect(cueBlock).toContain('bubbleAlignClass');
+    expect(cueBlock).not.toContain('left-1/2');
+    const ui = readFileSync(join(root, 'src/components/ui.tsx'), 'utf8');
+    const compactBadge = ui.slice(ui.indexOf("if (variant === 'seat-compact')"), ui.indexOf("if (variant === 'seat-active'"));
+    expect(compactBadge).toContain('whitespace-nowrap');
+  });
 });

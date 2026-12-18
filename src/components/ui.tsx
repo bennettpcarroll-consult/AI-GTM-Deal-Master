@@ -489,7 +489,7 @@ export function StakeholderBadge({
   if (variant === 'seat-compact') {
     return (
       <span className="min-w-0">
-        <span data-seat-name="" className="block break-words t-meta font-medium text-ink">{name}</span>
+        <span data-seat-name="" className="block whitespace-nowrap t-meta font-medium text-ink">{name}</span>
         {role && <span className="block break-words t-eyebrow text-slate">{role}</span>}
       </span>
     );
