@@ -25,14 +25,14 @@ const words = curriculum.room.deal_card;
 const trajectoryFor = (key: ReturnType<typeof allPaths>[number]) =>
   addOrActivateTrajectory(emptyAppState(), key.clusterId, key.verticalId, [], '2026-12-15T00:00:00.000Z', key.seatId).trajectories[0]!;
 
-describe('rule 1: flat paper telemetry & dark command banner', () => {
-  it('uses flat paper surfaces with hairline borders and a solid ink Command Banner (no aura wash or raw hex)', () => {
+describe('rule 1: flat paper telemetry & elevated active step card', () => {
+  it('uses flat paper surfaces with hairline borders and promotes the active row instead of a duplicate black banner', () => {
     expect(body).not.toContain('lit-set');
     expect(body).not.toMatch(/aura|bg-gradient|radial/);
     expect(hairline).toContain('bg-paper');
     expect(hairline).toContain('border-hairline');
-    expect(body).toContain('data-deal-banner=""');
-    expect(body).toContain('bg-ink');
+    expect(body).not.toContain('data-deal-banner=""');
+    expect(path).toContain('data-active-step=""');
   });
 });
 
@@ -57,9 +57,9 @@ describe('rule 3: 6-cell enterprise telemetry ribbon with real deal data', () =>
     }
     expect(telemetry).not.toMatch(/Not scheduled|Not set/);
     expect(hairline).toContain('<ProofMeter');
-    // The account brief and the ledger drawers drop directly under the telemetry ribbon, above the command banner.
+    // The account brief and the ledger drawers drop directly under the telemetry ribbon, above the workspace.
     expect(body.indexOf('<DealHairline')).toBeLessThan(body.indexOf('data-spine-drawer="ledger"'));
-    expect(body.indexOf('data-spine-drawer="brief"')).toBeLessThan(body.indexOf('data-deal-banner'));
+    expect(body.indexOf('data-spine-drawer="brief"')).toBeLessThan(body.indexOf('deal-center-workspace'));
   });
 });
 

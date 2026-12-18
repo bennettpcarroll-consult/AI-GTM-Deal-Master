@@ -10,23 +10,23 @@
 
 export const COLOR = {
   paper: '#ffffff',
-  /** Was a warm cream. Now the cool stage paper, so no surface keeps the old lamp yellow. */
-  warmPaper: '#fbfafc',
-  coolPaper: '#f8f9fb',
-  provenPaper: '#f7fcf9',
-  canvasPaper: '#f8f7fa',
-  stagePaper: '#fbfafc',
+  /** Subtle warm inset surface for callouts and recessed rows. */
+  warmPaper: '#efece4',
+  coolPaper: '#faf9f5',
+  provenPaper: '#f3f8f5',
+  canvasPaper: '#f7f6f2',
+  stagePaper: '#fcfbf8',
   tableSurface: '#f3efe6',
   tableBorder: '#e2ddd2',
   tableBevel: '#ddd7ca',
   tableEdge: '#cdc6b8',
-  tableHairline: '#e7e3ee',
-  tableInkBorder: '#181715',
-  tableInkHover: '#2a2825',
-  /** Lit surfaces use the logo aura (purple, rose, coral), not a yellow wash. */
-  lamp: '#f6f2fc',
+  tableHairline: '#e5e3dc',
+  tableInkBorder: '#141715',
+  tableInkHover: '#142d22',
+  /** Warm editorial lamplight (replaces legacy purple aura). */
+  lamp: '#f4f1e8',
   /** Avatar backplates on the brief and in the cast. */
-  avatar: '#f3f1f7',
+  avatar: '#efece4',
   /** The boardroom's back wall and its ink-drawn window line. */
   wall: '#efeadf',
   /** The near edge of the tabletop, falling out of the lamp. */
@@ -34,23 +34,25 @@ export const COLOR = {
   /** Wood grain and prop outlines on the table, drawn as faint ink. */
   grain: '#d6cdbb',
   caution: '#b45309',
-  crestInk: '#111318',
+  crestInk: '#141715',
   crestGold: '#d4a853',
-  deep: '#f4f5f7',
-  'deep-hover': '#eaecef',
-  muted: '#e5e7eb',
-  ink: '#0e1116',
-  charcoal: '#1e2229',
-  slate: '#5e6672',
-  rule: 'rgb(14 17 22 / 0.08)',
-  'rule-strong': 'rgb(14 17 22 / 0.18)',
-  hairline: 'rgb(14 20 34 / 0.09)',
+  deep: '#f7f6f2',
+  'deep-hover': '#efece4',
+  muted: '#e5e3dc',
+  ink: '#141715',
+  charcoal: '#2c302d',
+  slate: '#575b57',
+  rule: 'rgb(20 23 21 / 0.12)',
+  'rule-strong': 'rgb(20 23 21 / 0.22)',
+  hairline: 'rgb(20 23 21 / 0.09)',
+  /** Deep Forest Green primary CTA and active workspace accent. */
+  forest: { DEFAULT: '#1b3a2d', hover: '#142d22', soft: '#e7efea', ink: '#1b3a2d' },
   value: { DEFAULT: '#ff9e6b', soft: '#fff0e8', ink: '#b85a24' },
   work: { DEFAULT: '#4c9dff', soft: '#e8f2ff', ink: '#1f6fd1' },
   people: { DEFAULT: '#c77dff', soft: '#f6ebff', ink: '#8a3cc7' },
-  scale: { DEFAULT: '#2ec4a6', soft: '#e2f8f3', ink: '#12806b' },
-  profit: { DEFAULT: '#0b9f6e', soft: '#ddf5ec', ink: '#08734f' },
-  leak: { DEFAULT: '#f03e3e', soft: '#ffe6e6', ink: '#c92a2a' },
+  scale: { DEFAULT: '#1b3a2d', soft: '#e7efea', ink: '#1b3a2d' },
+  profit: { DEFAULT: '#15803d', soft: '#e7efea', ink: '#15803d' },
+  leak: { DEFAULT: '#b91c1c', soft: '#fef2f2', ink: '#b91c1c' },
   /** The Quota brand mark arrow stops, bottom to top. */
   brand: { orange: '#e8590c', pink: '#d6336c', violet: '#7950f2', teal: '#1098ad' },
   /** The deeper gradient for text and hand-drawn marks on white, where the action stops would be too light. */

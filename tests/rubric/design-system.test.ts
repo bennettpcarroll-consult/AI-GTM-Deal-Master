@@ -309,7 +309,8 @@ describe('brand identity hierarchy (system PRD section 6.2)', () => {
     }
     expect(cssText).toContain('--dm-aura-stage');
     expect(cssText).toContain('--dm-surface-lit');
-    expect(cssText).toContain('rgba(112, 72, 232, 0.24)');
+    expect(cssText).toContain("theme('colors.forest.soft')");
+    expect(cssText).not.toContain('rgba(112, 72, 232');
     expect(cssText).not.toMatch(/nav-halogen-pill[\s\S]{0,400}16 185 129/);
   });
 
