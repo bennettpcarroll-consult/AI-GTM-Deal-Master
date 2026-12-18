@@ -59,11 +59,11 @@ export function Huddle({
   retestLabel?: string;
 }) {
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-5 py-6">
+    <div className="flex min-w-0 flex-1 flex-col gap-3 py-3 sm:gap-5 sm:py-6">
       {faces}
       {/* The huddle fills the frame (Round 10, B-008): the team on the left, the one pick beside it. It says only what
           the Deal page does not: what the last meeting left, then the one question (Round 10, A-023, B-007). */}
-      <section data-huddle="" aria-label="Huddle" className="lit-set animate-rise rounded-card border border-tableHairline p-5 shadow-sm lg:p-8">
+      <section data-huddle="" aria-label="Huddle" className="lit-set animate-rise rounded-card border border-tableHairline p-4 shadow-sm sm:p-5 lg:p-8">
         <HuddleSplitLayout
           pick={
             ask && options.length > 0 ? (

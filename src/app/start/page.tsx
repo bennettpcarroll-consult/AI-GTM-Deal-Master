@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Check, Landmark } from 'lucide-react';
 import { CompanyLogo } from '@/components/company-logo';
 import { Glyph } from '@/components/glyph';
@@ -65,21 +65,38 @@ export default function StartPage() {
   // (Benney, 2026-12-06: Insurance is not tailored).
   const tailored = (id: VerticalId) => casesFor(seatId, id).length > 0;
   const tracks = caseTracks(seatId);
+  const advanceTimerRef = useRef<number | null>(null);
+  const clearAdvance = () => {
+    if (advanceTimerRef.current !== null) {
+      window.clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+  };
+  useEffect(() => clearAdvance, []);
   // One tap on steps 1 and 2: the pick shows its tick for a beat, then the next step slides in. No Continue button.
   const pickCluster = (id: ClusterId) => {
+    clearAdvance();
     if (id !== clusterId) setSeatId(null);
     setClusterId(id);
-    window.setTimeout(() => setStep('seat'), 260);
+    advanceTimerRef.current = window.setTimeout(() => {
+      advanceTimerRef.current = null;
+      setStep('seat');
+    }, 260);
   };
   const pickSeat = (id: string) => {
+    clearAdvance();
     setSeatId(id);
     // A company that sells into one industry only (Harvey: law firms) arrives with it picked.
     const only = seatVerticals(seats.find((player) => player.id === id));
     setVerticalId(only.length === 1 ? only[0]! : null);
-    window.setTimeout(() => setStep('vertical'), 260);
+    advanceTimerRef.current = window.setTimeout(() => {
+      advanceTimerRef.current = null;
+      setStep('vertical');
+    }, 260);
   };
 
   const finish = () => {
+    clearAdvance();
     if (!clusterId || !seatId || !verticalId) return;
     update((current) => addOrActivateTrajectory(current, clusterId, verticalId, [], undefined, seatId));
     router.push('/path');
@@ -92,7 +109,14 @@ export default function StartPage() {
       top={
         <StepBar
           exitHref={isCluster ? (state.trajectories.length > 0 ? '/path' : '/') : undefined}
-          onBack={isCluster ? undefined : () => setStep(STEPS[index - 1]!)}
+          onBack={
+            isCluster
+              ? undefined
+              : () => {
+                  clearAdvance();
+                  setStep(STEPS[index - 1]!);
+                }
+          }
           center={
             // flow-progress holds a real width in the bar's auto-sized centre column; a bare w-full collapsed to 0px
             // there, so the desktop setup showed no progress at all (audit 2026-12-05).

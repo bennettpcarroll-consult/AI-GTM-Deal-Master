@@ -215,9 +215,9 @@ export function WideTableStage({
     const isInspected = inspectedKey === seat.key;
     const posture = seatPostureFor(state, seat.key);
     const meta = postureMeta(posture);
-    const displayName = seat.role ? seat.name : assignment.firstName;
+    const displayName = assignment.firstName;
     const displayRole = seat.role || seat.name;
-    // First name only, so a seat never clips; it comes from the scenario's buyer when the seat has one.
+    // First name only, so a seat never clips; always matches the canonical portrait assigned across Huddle, Room, and Debrief.
     const seatName = displayName.split(' ')[0];
     const carried = carriedIn && seatMatchesSpeaker(seat, carriedIn.speakerRole) ? carriedIn : null;
     // The real role stays on the seat (Round 7, B-002); the carried quote shows beneath it.
@@ -522,19 +522,19 @@ export function WideTableStage({
           )}
         </div>
 
-        {/* Foreground AE Anchor Pill: straddles the front lip; Listening when buyer speaks, blooms to YOUR TURN · ACCOUNT EXECUTIVE at handoff */}
+        {/* Foreground AE Anchor Pill: straddles the front bevel; Listening when buyer speaks, blooms to Your turn at handoff */}
         <div className="table-player-anchor mt-3 hidden justify-center sm:flex lg:mt-0">
           <span
             ref={youPillRef}
             data-you-pill=""
             aria-live="polite"
-            className={`relative inline-flex items-center gap-2 rounded-panel border px-4 py-1.5 text-small font-medium transition-all duration-rise ${
+            className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-small font-medium transition-all duration-rise ${
               youLit
-                ? 'you-pill-caret border-scale bg-paper text-scale-ink shadow-card ring-4 ring-scale/15'
+                ? 'border-ink bg-paper text-ink shadow-card'
                 : 'border-tableHairline bg-paper/90 text-slate shadow-sm'
             }`}
           >
-            <span className={`h-2 w-2 rounded-full ${youLit ? 'live-dot bg-scale' : 'bg-slate/60'}`} aria-hidden="true" />
+            <span className={`h-2 w-2 rounded-full ${youLit ? 'live-dot bg-profit' : 'bg-slate/60'}`} aria-hidden="true" />
             {youLit ? 'Your turn · Account Executive' : 'You · Listening'}
           </span>
         </div>

@@ -190,8 +190,8 @@ export function DealHairline({
       <p className="hidden min-w-0 t-small font-medium text-slate lg:block">
         <span className="truncate">{account}</span>
         <span data-deal-money="" className="whitespace-nowrap tabular-nums"> · {figure}</span>
-        <span data-stage-pill="" {...(slipped ? { 'data-slipped': '' } : {})} className="inline-flex items-center gap-2 whitespace-nowrap">
-          <span aria-hidden="true">{' '}·</span>
+        <span data-stage-pill="" {...(slipped ? { 'data-slipped': '' } : {})} className="ml-1.5 inline-flex items-center gap-2 whitespace-nowrap">
+          <span aria-hidden="true">·</span>
           {stageCell}
         </span>
       </p>
@@ -332,11 +332,12 @@ export function DealCard({
   const sender = rowBy('champion') ?? rowBy('economic_buyer') ?? rowBy('metrics');
   const ebRow = board.find((row) => row.signal === 'economic_buyer');
   // One mission, hub to huddle to room: the huddle's headline and the room's win conditions read this.
+  const thesis = brief.company?.narrative ?? brief.account.situation.split(/(?<=\.)\s/)[0] ?? brief.account.situation;
   const mission = drill ? meetingMission(curriculum, trajectory, tier, drillIndex, nameFor) : null;
   const note = mission?.note ?? null;
   const noteState = { slippedBy: mission?.slippedBy ?? null };
-  const goal = mission?.goal || node.title;
-  const bannerGoal = mission?.headline ?? goal;
+  const goal = mission?.goal || thesis;
+  const bannerGoal = mission?.headline ?? thesis;
 
   const vetoName = veto ? (veto.name === veto.role ? (faces[veto.name]?.firstName ?? veto.role) : veto.name) : '';
   const firstWord = (name: string) => name.split(' ')[0] ?? name;
@@ -362,7 +363,7 @@ export function DealCard({
       : firstWord(vetoName)
     : (rival?.name ?? '—');
 
-  const action = meetingN ? fill(retry ? words.retry : words.prep, { n: meetingN }) : node.title;
+  const action = meetingN ? fill(retry ? words.retry : words.prep, { n: meetingN }) : words.state_start;
   const prep = drill ? moduleForMeeting(curriculum, trajectory, header.targets) : undefined;
   const rivalModule = rival && brief.company ? `competition:${trajectory.clusterId}:${brief.company.seat.id}:${rival.id}` : undefined;
   const provenCount = board.filter((row) => row.state === 'proven').length;
@@ -370,7 +371,6 @@ export function DealCard({
 
   // The account brief drawer: three lines the brief already holds (the thesis, the veto and why, the rival and our
   // counter), then the full brief. Nothing is written here that the brief does not say.
-  const thesis = brief.company?.narrative ?? brief.account.situation.split(/(?<=\.)\s/)[0] ?? brief.account.situation;
   const counter = brief.company?.rivals.find((card) => card.rival.id === rival?.id)?.counter;
   const briefLines = [
     thesis,

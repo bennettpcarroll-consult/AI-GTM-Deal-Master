@@ -132,65 +132,58 @@ export default function PathPage() {
             {!isLast && !isCurrent && <span aria-hidden="true" className="path-route absolute left-8 top-12 -bottom-3 opacity-30" />}
             <ProgressionRow
               active={isCurrent}
+              style={
+                isCurrent
+                  ? {
+                      backgroundColor: palette.tint,
+                      borderColor: palette.band
+                    }
+                  : undefined
+              }
               className={`rounded-panel transition-colors duration-quick ${
                 isCurrent ? 'py-3' : 'border-transparent py-2 hover:bg-coolPaper'
               }`}
             >
-              <div
-                className="flex w-full items-center gap-4"
-                style={
-                  isCurrent
-                    ? {
-                        margin: '-12px -16px',
-                        padding: '12px 16px',
-                        borderRadius: 'inherit',
-                        backgroundColor: palette.tint,
-                        boxShadow: `inset 0 0 0 1px ${palette.band}`
-                      }
-                    : undefined
-                }
-              >
-                <PathButton
-                  node={sNode}
-                  meetingNumber={n}
-                  palette={palette}
-                  fresh={fresh}
-                  beat={beat?.node.key === node.key && beat.tier === tier ? 'done' : node.state === 'current' && beat ? 'next' : undefined}
-                />
-                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  {label && (
-                    <span className="t-small font-medium tabular-nums text-slate">
-                      {label}
-                    </span>
-                  )}
-                  {sNode.state === 'locked' ? (
-                    <span className="t-body font-medium leading-snug text-charcoal">{node.title}</span>
-                  ) : (
-                    <Link
-                      href={node.href}
-                      tabIndex={-1}
-                      aria-hidden="true"
-                      className={`t-body font-medium leading-snug ${isCurrent ? 'text-ink' : 'text-ink/90 hover:text-ink'}`}
-                    >
-                      {node.title}
-                    </Link>
-                  )}
-                </div>
-                {statusLabel && (
-                  <span
-                    className={`shrink-0 whitespace-nowrap rounded-sm px-3 py-1 t-small font-medium ${
-                      isDone
-                        ? 'bg-profit-soft text-profit-ink'
-                        : isCurrent
-                          ? 'bg-paper shadow-sm'
-                          : 'bg-deep text-slate'
-                    }`}
-                    style={isCurrent ? { color: palette.ink } : undefined}
-                  >
-                    {statusLabel}
+              <PathButton
+                node={sNode}
+                meetingNumber={n}
+                palette={palette}
+                fresh={fresh}
+                beat={beat?.node.key === node.key && beat.tier === tier ? 'done' : node.state === 'current' && beat ? 'next' : undefined}
+              />
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                {label && (
+                  <span className="t-small font-medium tabular-nums text-slate">
+                    {label}
                   </span>
                 )}
+                {sNode.state === 'locked' ? (
+                  <span className="t-body font-medium leading-snug text-charcoal">{node.title}</span>
+                ) : (
+                  <Link
+                    href={node.href}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className={`t-body font-medium leading-snug ${isCurrent ? 'text-ink' : 'text-ink/90 hover:text-ink'}`}
+                  >
+                    {node.title}
+                  </Link>
+                )}
               </div>
+              {statusLabel && (
+                <span
+                  className={`shrink-0 whitespace-nowrap rounded-sm px-3 py-1 t-small font-medium ${
+                    isDone
+                      ? 'bg-profit-soft text-profit-ink'
+                      : isCurrent
+                        ? 'bg-paper shadow-sm'
+                        : 'bg-deep text-slate'
+                  }`}
+                  style={isCurrent ? { color: palette.ink } : undefined}
+                >
+                  {statusLabel}
+                </span>
+              )}
             </ProgressionRow>
           </li>
         );
@@ -226,7 +219,7 @@ export default function PathPage() {
   return (
     <AppShell state={state} trajectory={trajectory}>
       <WorkspacePage>
-        <PageShellHeader title="Deal" />
+        <PageShellHeader title="Deal" hidden={Boolean(upNext)} />
 
         {state.reviewer && (
           <p className="t-small flex items-center justify-between gap-3 rounded-full bg-deep px-4 py-2 font-medium text-ink lg:border lg:border-hairline lg:bg-paper">

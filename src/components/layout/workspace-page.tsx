@@ -7,7 +7,8 @@ import type { ReactNode } from 'react';
  * an optional action on the right. No path suffix: the path switcher names the path on every width (Benney,
  * 2026-12-09: a second, smaller "/ Seat × Industry" beside the title read as two mismatched fonts).
  */
-export function PageShellHeader({ title, actions }: { title: string; actions?: ReactNode }) {
+export function PageShellHeader({ title, actions, hidden = false }: { title: string; actions?: ReactNode; hidden?: boolean }) {
+  if (hidden) return null;
   return (
     <header
       className={`flex min-h-11 items-center justify-between gap-4 border-b border-hairline pb-4 lg:min-h-0 lg:border-b-0 lg:pb-0 ${
