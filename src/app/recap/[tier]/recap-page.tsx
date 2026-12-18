@@ -45,6 +45,22 @@ export function RecapPage() {
     if (ready && !complete && trajectory) update((current) => completePillar(current, trajectory.id, tier));
   }, [ready, complete, trajectory?.id, tier, update]);
 
+  // Enter advances Recap's primary CTA directly (matching the Enter keycap on the button).
+  useEffect(() => {
+    if (!ready) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Enter' || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'BUTTON' || target.tagName === 'A')) return;
+      const cta = document.querySelector<HTMLAnchorElement>('[data-recap-cta]');
+      if (!cta) return;
+      event.preventDefault();
+      cta.click();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [ready]);
+
   if (!state) return <Loading />;
   if (!trajectory || !validTier || !ready) {
     return (
@@ -81,12 +97,11 @@ export function RecapPage() {
   const queued = queuedSharpen(state, trajectory.id).filter((item) => item.beatId.startsWith(`t${tier}-`) || item.beatId.startsWith(`${tier}:`)).length;
   const last = tier === 4;
   const nextTier = (tier + 1) as Tier;
-  // Start means start: an authored pillar opens on its big idea, so the learner does not land on the path and tap again.
-  // The next pillar opens on the path with a progress beat: this pillar closes and its first step lights up.
-  // On a company path the recap names the brief section this pillar just proved (the brief itself is open from day one).
   const brief = briefFor(curriculum, trajectory);
   const earned = brief ? sectionProvenBy(tier) : undefined;
-  const nextHref = last ? '/review' : beatHref(`/recap/${tier}`);
+  const dealCenterHref = beatHref(`/recap/${tier}`);
+  // Prep meeting X enters the next meeting directly (no double-click bounce to Deal Center); Back to Deal Center plays the progress beat.
+  const nextHref = last ? '/review' : `/room/${nextTier}/drill-1`;
   // A colleague gets the same deal on this pillar's first drill, with your first-time count and nothing else (LU-20).
   const challenge = async () => {
     const href = challengeHref({ clusterId: trajectory.clusterId, verticalId: trajectory.verticalId, ...(trajectory.seatId ? { seatId: trajectory.seatId } : {}), tier, firstTime });
@@ -113,6 +128,17 @@ export function RecapPage() {
     return rest.length > 0 ? { name: named!.split(' ')[0]!, role: rest.join(', ') } : { name: standingFaces[speakerRole]?.firstName ?? speakerRole, role: speakerRole };
   };
   const standingRoles = [...new Set(quotes.map((q) => q.speakerRole).filter(Boolean))].slice(0, 4);
+  const coldInPillar = new Set(latestPassed.flatMap((session) => session.cold ?? []));
+  const standingPosture = (role: string) => {
+    const named = role.split(', ')[0] ?? role;
+    if (coldInPillar.has(role) || coldInPillar.has(named)) {
+      return { label: curriculum.room.posture.guarded, dot: 'bg-leak', text: 'text-leak-ink' };
+    }
+    if (quotes.some((q) => q.speakerRole === role)) {
+      return { label: curriculum.room.posture.leaning_in, dot: 'bg-profit', text: 'text-profit-ink' };
+    }
+    return { label: curriculum.room.posture.open, dot: 'bg-slate', text: 'text-slate' };
+  };
   const visibleQuotes = showAllQuotes ? quotes : quotes.slice(0, 3);
 
   return (
@@ -121,7 +147,7 @@ export function RecapPage() {
       top={
         <div className="flow-bar border-b border-hairline">
           <div className="flow-bar-left">
-            <Link href="/path" aria-label="Back to path" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
+            <Link href={dealCenterHref} aria-label="Back to path" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
               <X className="h-6 w-6" aria-hidden="true" />
             </Link>
             {/* One label (Round 12, A-021): the three that collided on a phone are now one line. */}
@@ -192,15 +218,22 @@ export function RecapPage() {
               {standingRoles.length > 0 && (
                 <div>
                   <p className="t-small font-medium mb-2">Room standing</p>
-                  <ul className="flex flex-wrap items-center gap-4">
+                  <ul className="flex flex-wrap items-center gap-3">
                     {standingRoles.map((role) => {
                       // The same face and name the brief and the room give this buyer (an arc speaker is "Name, Role").
                       const named = role.split(', ')[0]!;
                       const face = standingFaces[named] ?? standingFaces[role];
+                      const posture = standingPosture(role);
                       return (
-                        <li key={role} className="flex items-center gap-2">
+                        <li key={role} className="flex items-center gap-2 rounded-panel border border-hairline bg-paper px-3 py-1.5">
                           <RolePortrait assignment={face ?? assignmentForRole(role)} size="sm" />
-                          <span className="t-small font-medium text-ink">{speaker(role).name}</span>
+                          <span className="flex flex-col leading-tight">
+                            <span className="t-small font-medium text-ink">{speaker(role).name}</span>
+                            <span className={`inline-flex items-center gap-1 text-small font-medium ${posture.text}`}>
+                              <span className={`h-1.5 w-1.5 rounded-full ${posture.dot}`} aria-hidden="true" />
+                              {posture.label}
+                            </span>
+                          </span>
                         </li>
                       );
                     })}
@@ -213,6 +246,12 @@ export function RecapPage() {
           {/* Band C: Anchored Action Footer */}
           <div className="flex flex-col gap-3 border-t border-hairline bg-deep/50 px-6 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-8">
             <div className="flex flex-wrap items-center gap-2 print:hidden">
+              <Link
+                href={dealCenterHref}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-medium text-charcoal transition hover:bg-deep"
+              >
+                Back to Deal Center
+              </Link>
               <button
                 type="button"
                 onClick={challenge}
@@ -235,6 +274,7 @@ export function RecapPage() {
             <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
               <Link
                 href={nextHref}
+                data-recap-cta=""
                 className="btn-primary w-full sm:w-auto sm:px-10"
               >
                 {last ? 'Take the final review' : `Prep meeting ${dealMeeting(tier + 1, 0)}`} <ArrowRight className="h-4 w-4" aria-hidden="true" />
