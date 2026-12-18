@@ -38,6 +38,15 @@ export default function StartPage() {
   const [verticalId, setVerticalId] = useState<VerticalId | null>(null);
   const competition = loadCompetition();
 
+  const advanceTimerRef = useRef<number | null>(null);
+  const clearAdvance = () => {
+    if (advanceTimerRef.current !== null) {
+      window.clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+  };
+  useEffect(() => clearAdvance, []);
+
   // A layer tapped on the front door ("Which room is yours?") arrives picked, so setup opens on the company step
   // (Grok teardown HT-018). Back still returns to the layer step.
   useEffect(() => {
@@ -65,14 +74,6 @@ export default function StartPage() {
   // (Benney, 2026-12-06: Insurance is not tailored).
   const tailored = (id: VerticalId) => casesFor(seatId, id).length > 0;
   const tracks = caseTracks(seatId);
-  const advanceTimerRef = useRef<number | null>(null);
-  const clearAdvance = () => {
-    if (advanceTimerRef.current !== null) {
-      window.clearTimeout(advanceTimerRef.current);
-      advanceTimerRef.current = null;
-    }
-  };
-  useEffect(() => clearAdvance, []);
   // One tap on steps 1 and 2: the pick shows its tick for a beat, then the next step slides in. No Continue button.
   const pickCluster = (id: ClusterId) => {
     clearAdvance();
