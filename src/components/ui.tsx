@@ -469,9 +469,9 @@ export function TopBarControl({ children, className = '' }: { children: ReactNod
   return <span className={`inline-flex h-control shrink-0 items-center whitespace-nowrap ${className}`}>{children}</span>;
 }
 
-export function ProgressionRow({ active, className = '', children }: { active: boolean; className?: string; children: ReactNode }) {
+export function ProgressionRow({ active, className = '', style, children }: { active: boolean; className?: string; style?: HTMLAttributes<HTMLDivElement>['style']; children: ReactNode }) {
   return (
-    <div data-progression={active ? 'active' : 'idle'} className={`flex w-full items-center gap-4 border px-4 ${active ? 'path-node-lit rounded-panel border-tableHairline py-3' : 'border-transparent py-1'} ${className}`}>
+    <div data-progression={active ? 'active' : 'idle'} style={style} className={`flex w-full items-center gap-4 border px-4 ${active ? 'path-node-lit rounded-panel border-tableHairline py-3' : 'border-transparent py-1'} ${className}`}>
       {children}
     </div>
   );
@@ -515,7 +515,7 @@ export function DebriefHeader({ status, title, tone = 'ink' }: { status: string;
   return (
     <div data-debrief-header="" className="flex flex-col gap-2">
       <Eyebrow className={color}>{status}</Eyebrow>
-      <h1 className="t-body font-normal text-ink">{title}</h1>
+      <h1 className="t-page-title font-medium text-ink">{title}</h1>
     </div>
   );
 }

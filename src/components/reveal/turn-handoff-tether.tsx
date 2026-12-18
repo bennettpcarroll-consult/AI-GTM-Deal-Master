@@ -9,6 +9,8 @@ export interface TurnHandoffTetherProps {
   originRef: RefObject<HTMLElement | null>;
   targetRef: RefObject<HTMLElement | null>;
   isActive: boolean;
+  /** Recomputes tether geometry whenever hover/focus moves between move cards. */
+  activeIndex?: number | null;
 }
 
 interface Coords {
@@ -21,11 +23,11 @@ interface Coords {
 
 /**
  * PRD v2 P2-F: Orthogonal TurnHandoffTether.
- * Renders a dotted tether from the AE pill to the hovered/focused move card,
+ * Renders a neutral dotted tether from the AE pill to the hovered/focused move card,
  * routing above the dock header so it never crosses header text.
  * Hidden < 768px, during scroll, when inactive, or when targetRef is null.
  */
-export function TurnHandoffTether({ originRef, targetRef, isActive }: TurnHandoffTetherProps) {
+export function TurnHandoffTether({ originRef, targetRef, isActive, activeIndex = null }: TurnHandoffTetherProps) {
   const [coords, setCoords] = useState<Coords | null>(null);
   const [scrolling, setScrolling] = useState(false);
 
@@ -56,7 +58,7 @@ export function TurnHandoffTether({ originRef, targetRef, isActive }: TurnHandof
       const y1 = oRect.bottom;
       const x2 = tRect.left + tRect.width / 2;
       const y2 = tRect.top;
-      const midY = y1 + Math.max(12, Math.min(24, (y2 - y1) * 0.35));
+      const midY = y1 + Math.max(10, Math.min(22, (y2 - y1) * 0.35));
       setCoords({ x1, y1, x2, y2, midY });
     };
 
@@ -85,7 +87,7 @@ export function TurnHandoffTether({ originRef, targetRef, isActive }: TurnHandof
       window.removeEventListener('scroll', onScroll, true);
       if (scrollTimer) clearTimeout(scrollTimer);
     };
-  }, [isActive, originRef, targetRef]);
+  }, [isActive, activeIndex, originRef, targetRef]);
 
   if (TETHER_DISABLED || !isActive || scrolling || !coords) return null;
 
@@ -95,18 +97,18 @@ export function TurnHandoffTether({ originRef, targetRef, isActive }: TurnHandof
     <svg
       data-turn-handoff-tether=""
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-20 hidden h-full w-full md:block"
+      className="pointer-events-none fixed inset-0 z-30 hidden h-full w-full md:block"
     >
       <path
         d={d}
         fill="none"
-        stroke={COLOR.scale.DEFAULT}
-        strokeWidth="1.5"
+        stroke={COLOR.slate}
+        strokeWidth="1.75"
         strokeDasharray="3 4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx={coords.x2} cy={coords.y2} r="4" fill={COLOR.scale.ink} />
+      <circle cx={coords.x2} cy={coords.y2} r="4" fill={COLOR.tableInkBorder} />
     </svg>
   );
 }

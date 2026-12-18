@@ -34,8 +34,13 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
+        return;
+      }
       const key = event.key.toLowerCase();
       if (key === 'b') {
+        if (!open && document.querySelector('[role="dialog"], [role="alertdialog"]')) return;
         event.preventDefault();
         event.stopImmediatePropagation();
         setOpen((current) => !current);
@@ -88,33 +93,33 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
             </div>
 
             {pings.length > 0 && (
-              <div className="flex items-center gap-2 border-b border-hairline pb-3" role="tablist" aria-label="Brief views">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === 'brief'}
-                  onClick={() => setTab('brief')}
-                  className={`rounded-full px-3 py-1 text-small font-medium transition duration-quick ease-settle ${
-                    tab === 'brief' ? 'bg-ink text-white' : 'bg-deep text-slate hover:text-ink'
-                  }`}
-                >
-                  Brief
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === 'comms'}
-                  onClick={() => {
-                    setTab('comms');
-                    setSeenCount(pings.length);
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-small font-medium transition duration-quick ease-settle ${
-                    tab === 'comms' ? 'bg-ink text-white' : 'bg-deep text-slate hover:text-ink'
-                  }`}
-                >
-                  <MessageSquareWarning className="h-3.5 w-3.5" aria-hidden="true" />
-                  Comms ({pings.length})
-                </button>
+              <div className="border-b border-hairline pb-3">
+                <div className="segmented inline-flex items-center gap-1" role="tablist" aria-label="Brief views">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === 'brief'}
+                    aria-current={tab === 'brief' ? 'page' : undefined}
+                    onClick={() => setTab('brief')}
+                    className="segmented-item"
+                  >
+                    Brief
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === 'comms'}
+                    aria-current={tab === 'comms' ? 'page' : undefined}
+                    onClick={() => {
+                      setTab('comms');
+                      setSeenCount(pings.length);
+                    }}
+                    className="segmented-item gap-1.5"
+                  >
+                    <MessageSquareWarning className="h-3.5 w-3.5" aria-hidden="true" />
+                    Comms ({pings.length})
+                  </button>
+                </div>
               </div>
             )}
 

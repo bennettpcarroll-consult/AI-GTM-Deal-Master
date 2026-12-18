@@ -45,7 +45,7 @@ import {
   type PushbackBeat
 } from '@/lib/anti-quiz';
 import { deriveDealDebts } from '@/lib/deal-debt';
-import { assignmentForRole, castLookup, PORTRAIT_MANIFEST, seatMatchesSpeaker, type ArchetypeAssignment } from '@/lib/role-archetypes';
+import { assignRoomArchetypes, assignmentForRole, castLookup, PORTRAIT_MANIFEST, seatMatchesSpeaker, type ArchetypeAssignment } from '@/lib/role-archetypes';
 import { listenerCues } from '@/lib/listeners';
 import { agendaPhase } from '@/lib/agenda';
 import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
@@ -600,84 +600,87 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   }, []);
 
   // 1, 2, 3 play a move on State A (Prompt). Enter / Space advance Brief and Reaction.
-  useEffect(() => {
+  // Stabilized via ref so the window listener binds once instead of churning on every reveal rAF tick.
+  const keyHandlerRef = useRef<(event: KeyboardEvent) => void>(() => {});
+  keyHandlerRef.current = (event: KeyboardEvent) => {
     if (leaving) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
-        return;
-      }
-      // A disclosure ("See the elite move", earlier turns) keeps Enter when the keyboard brought focus there.
-      // A mouse click leaves focus on it too, and then the "Press Enter" hint went dead (audit 2026-12-05, P0).
-      const disclosure = target?.closest('summary, button[aria-expanded]');
-      if (disclosure && !enterAdvances(disclosure, pointerFocus.current)) return;
-      if (document.querySelector('[role="dialog"]')) return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
+      return;
+    }
+    // A disclosure ("See the elite move", earlier turns) keeps Enter when the keyboard brought focus there.
+    // A mouse click leaves focus on it too, and then the "Press Enter" hint went dead (audit 2026-12-05, P0).
+    const disclosure = target?.closest('summary, button[aria-expanded]');
+    if (disclosure && !enterAdvances(disclosure, pointerFocus.current)) return;
+    if (document.querySelector('[role="dialog"]')) return;
 
-      const isAdvanceKey = event.key === 'Enter' || event.key === ' ';
-      // A held Enter never walks through the room: auto-repeat advances nothing (2026-12-15).
-      if (isAdvanceKey && event.repeat) return;
-      if (phase === 'huddle') {
-        if (isAdvanceKey && !(target instanceof HTMLButtonElement)) {
-          event.preventDefault();
-          walkIn();
-        }
-        return;
-      }
-
-      if (phase === 'debrief') return;
-
-      if (phase !== 'room') return;
-
-      if (event.key === 'Escape' && room.picks.length > 0) {
+    const isAdvanceKey = event.key === 'Enter' || event.key === ' ';
+    // A held Enter never walks through the room: auto-repeat advances nothing (2026-12-15).
+    if (isAdvanceKey && event.repeat) return;
+    if (phase === 'huddle') {
+      if (isAdvanceKey && !(target instanceof HTMLButtonElement)) {
         event.preventDefault();
-        setLeaving((open) => !open);
-        return;
+        walkIn();
       }
+      return;
+    }
 
-      const lower = event.key.toLowerCase();
-      if (lower === 'l' || lower === 'c') {
-        event.preventDefault();
-        handleAsideModeChange(asideMode === 'drawer' ? 'pill' : 'drawer');
-        return;
-      }
+    if (phase === 'debrief') return;
 
-      if (reaction) {
-        if (reaction.pushback && pushbackChoice === null) return;
-        if (lower === 'e' && reactionSettled) {
-          document.querySelector<HTMLButtonElement>('[data-elite-toggle]')?.click();
-          return;
-        }
-        if (isAdvanceKey) {
-          event.preventDefault();
-          if (Date.now() < nudgeGuardUntilRef.current) return;
-          if (!reactionSettled) reveal.skip();
-          else if (done) finish();
-          else continueReaction();
-        }
+    if (phase !== 'room') return;
+
+    if (event.key === 'Escape' && room.picks.length > 0) {
+      event.preventDefault();
+      setLeaving((open) => !open);
+      return;
+    }
+
+    const lower = event.key.toLowerCase();
+    if (lower === 'l' || lower === 'c') {
+      event.preventDefault();
+      handleAsideModeChange(asideMode === 'drawer' ? 'pill' : 'drawer');
+      return;
+    }
+
+    if (reaction) {
+      if (reaction.pushback && pushbackChoice === null) return;
+      if (lower === 'e' && reactionSettled) {
+        document.querySelector<HTMLButtonElement>('[data-elite-toggle]')?.click();
         return;
       }
-      // The next speaker's line is still on the table: Enter brings the options in, a number cannot pick one unseen.
-      if (!reveal.showOptions) {
-        if (isAdvanceKey) {
-          event.preventDefault();
-          reveal.skip();
-        }
-        return;
-      }
-      const number = Number(event.key);
-      const options = catching ? (beat?.catchLine?.sentences.length ?? 0) : (beat?.moves.length ?? 0);
-      if (beat && Number.isInteger(number) && number >= 1 && number <= options) {
+      if (isAdvanceKey) {
         event.preventDefault();
-        commit(number - 1);
-      } else if (isAdvanceKey && done && !(target instanceof HTMLButtonElement) && !(target instanceof HTMLAnchorElement)) {
-        event.preventDefault();
-        finish();
+        if (Date.now() < nudgeGuardUntilRef.current) return;
+        if (!reactionSettled) reveal.skip();
+        else if (done) finish();
+        else continueReaction();
       }
-    };
+      return;
+    }
+    // The next speaker's line is still on the table: Enter brings the options in, a number cannot pick one unseen.
+    if (!reveal.showOptions) {
+      if (isAdvanceKey) {
+        event.preventDefault();
+        reveal.skip();
+      }
+      return;
+    }
+    const number = Number(event.key);
+    const options = catching ? (beat?.catchLine?.sentences.length ?? 0) : (beat?.moves.length ?? 0);
+    if (beat && Number.isInteger(number) && number >= 1 && number <= options) {
+      event.preventDefault();
+      commit(number - 1);
+    } else if (isAdvanceKey && done && !(target instanceof HTMLButtonElement) && !(target instanceof HTMLAnchorElement)) {
+      event.preventDefault();
+      finish();
+    }
+  };
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => keyHandlerRef.current(event);
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  });
+  }, []);
 
   // One top bar from the setup to the last turn (blueprint audit, 2026-12-09): the same kicker, Brief and controls
   // sit in the same slots, so entering the room changes nothing but the progress.
@@ -1325,63 +1328,71 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   )}
                   <TrayLabel label="Your move" count={beat.moves.length} />
                   <div className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
-                    {beat.moves.map((move, index) => {
-                      const intentTag = intentTagForMove(move, beat);
-                      const targetIds = targetStakeholdersForMove(move, table);
-                      const targetNames = targetIds
-                        .map((id) => table.find((s) => s.key === id))
-                        .filter((s): s is NonNullable<typeof s> => Boolean(s))
-                        .map((s) => s.name.split(' ')[0]);
-                      return (
-                        <button
-                          key={move.text}
-                          type="button"
-                          data-choice-card=""
-                          className="choice room-choice-card flex-col items-stretch justify-between gap-2 text-left transition-transform duration-quick hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
-                          style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
-                          onMouseEnter={(event) => {
-                            activeMoveRef.current = event.currentTarget;
-                            setHoveredMoveIdx(index);
-                          }}
-                          onMouseLeave={() => {
-                            setHoveredMoveIdx((prev) => (prev === index ? null : prev));
-                          }}
-                          onFocus={(event) => {
-                            activeMoveRef.current = event.currentTarget;
-                            setHoveredMoveIdx(index);
-                          }}
-                          onBlur={() => {
-                            setHoveredMoveIdx((prev) => (prev === index ? null : prev));
-                          }}
-                          onClick={(event) => {
-                            setHoveredMoveIdx(null);
-                            commit(index, event.currentTarget);
-                          }}
-                        >
-                          <span className="flex items-start gap-3">
-                            <span className="keycap shrink-0" aria-hidden="true">
-                              {index + 1}
+                    {(() => {
+                      const tableArchetypes = assignRoomArchetypes(table, accountSeed);
+                      const activeSeatKey = activeSpeaker
+                        ? table.find((s) => seatMatchesSpeaker(s, activeSpeaker))?.key
+                        : undefined;
+                      return beat.moves.map((move, index) => {
+                        const intentTag = intentTagForMove(move, beat);
+                        const targetIds = targetStakeholdersForMove(move, table, activeSeatKey);
+                        const targetNames = targetIds
+                          .map((id) => tableArchetypes[id]?.firstName ?? table.find((s) => s.key === id)?.name.split(' ')[0])
+                          .filter((name): name is string => Boolean(name));
+                        return (
+                          <button
+                            key={move.text}
+                            type="button"
+                            data-choice-card=""
+                            className="group choice room-choice-card flex-col items-stretch justify-between gap-2 text-left transition-transform duration-quick hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
+                            style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
+                            onMouseEnter={(event) => {
+                              activeMoveRef.current = event.currentTarget;
+                              setHoveredMoveIdx(index);
+                            }}
+                            onMouseLeave={() => {
+                              setHoveredMoveIdx((prev) => (prev === index ? null : prev));
+                            }}
+                            onFocus={(event) => {
+                              activeMoveRef.current = event.currentTarget;
+                              setHoveredMoveIdx(index);
+                            }}
+                            onBlur={() => {
+                              setHoveredMoveIdx((prev) => (prev === index ? null : prev));
+                            }}
+                            onClick={(event) => {
+                              setHoveredMoveIdx(null);
+                              commit(index, event.currentTarget);
+                            }}
+                          >
+                            <span className="flex items-start gap-3">
+                              <span className="keycap shrink-0" aria-hidden="true">
+                                {index + 1}
+                              </span>
+                              <span className="pt-1 t-small leading-snug text-ink">{move.text}</span>
                             </span>
-                            <span className="pt-1 t-small leading-snug text-ink">{move.text}</span>
-                          </span>
-                          <span className="flex flex-wrap items-center gap-1.5 pl-8">
-                            <span className="rounded-sm bg-canvas px-2 py-0.5 text-small font-medium text-charcoal">
-                              {intentTag}
-                            </span>
-                            {targetNames.length > 0 && (
-                              <span className="rounded-sm bg-canvas px-2 py-0.5 text-small font-medium text-slate">
-                                Target: {targetNames.join(' & ')}
+                            {hints && !isBoss && (
+                              <span className="flex flex-wrap items-center gap-1.5 pl-8 opacity-0 transition-opacity duration-quick group-hover:opacity-100 group-focus-visible:opacity-100">
+                                <span className="rounded-sm bg-deep px-2 py-0.5 text-small font-medium text-charcoal">
+                                  {intentTag}
+                                </span>
+                                {targetNames.length > 0 && (
+                                  <span className="rounded-sm bg-deep px-2 py-0.5 text-small font-medium text-slate">
+                                    Target: {targetNames.join(' & ')}
+                                  </span>
+                                )}
                               </span>
                             )}
-                          </span>
-                        </button>
-                      );
-                    })}
+                          </button>
+                        );
+                      });
+                    })()}
                   </div>
                   <TurnHandoffTether
                     originRef={youPillRef}
                     targetRef={activeMoveRef}
                     isActive={youLit && hoveredMoveIdx !== null}
+                    activeIndex={hoveredMoveIdx}
                   />
                 </div>
               )}
@@ -1530,7 +1541,7 @@ function ReactionCard({
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
           {showStack && headline && (
             <div data-feedback-stack="" className="flex flex-col gap-1">
-              <div className={`flex flex-wrap items-center gap-2 ${rise}`}>
+              <div className="flex flex-wrap items-center gap-2">
                 <span
                   data-verdict=""
                   className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-small font-medium ${
@@ -1551,18 +1562,15 @@ function ReactionCard({
                     onClick={() => setShowElite((open) => !open)}
                     aria-expanded={showElite}
                     aria-keyshortcuts="E"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 text-small font-medium text-slate transition hover:text-ink"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 text-small font-medium text-charcoal transition hover:text-ink"
                   >
                     {showElite ? 'Hide elite move' : 'Elite move'}
-                    <span className="hidden rounded-xs border border-rule-strong px-1 t-small font-medium text-slate lg:inline">E</span>
+                    <span className="hidden rounded-xs border border-rule-strong px-1 t-small font-medium text-charcoal lg:inline">E</span>
                   </button>
                 )}
               </div>
               {why && (
-                <p
-                  className={`line-clamp-2 text-small font-medium text-charcoal ${rise}`}
-                  style={reduced ? undefined : { animationDelay: `${MOTION.beat.stagger}ms` }}
-                >
+                <p className="line-clamp-2 text-small font-medium text-ink">
                   {why}
                 </p>
               )}
@@ -1948,6 +1956,21 @@ function Debrief({
   const nameOf = (speaker: string) => castOf(speaker)?.firstName ?? splitSpeaker(speaker).name;
   const [shared, setShared] = useState(false);
   const [ledger, setLedger] = useState(false);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Enter' || event.repeat || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+      const field = 'a, button, input, textarea, select, summary, [contenteditable="true"], [role="dialog"], dialog';
+      const target = event.target as HTMLElement | null;
+      if (target?.closest(field) || (document.activeElement as HTMLElement | null)?.closest(field)) return;
+      if (document.querySelector('[role="dialog"], [aria-modal="true"], dialog[open]')) return;
+      const cta = document.querySelector<HTMLElement>('[data-debrief-cta]');
+      if (!cta) return;
+      event.preventDefault();
+      cta.click();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   // The same deal on this pillar, with the sender's first-time count and nothing else: no moves, no answers.
   const shareMeeting = async () => {
     const [clusterId, verticalId, seatId] = trajectoryId.split('__') as [ClusterId, VerticalId, string | undefined];
@@ -2218,16 +2241,16 @@ function Debrief({
                 </span>
               )}
               {canRetry ? (
-                <button type="button" onClick={() => onRetry?.(missedBeats)} className="btn-primary sm:w-auto sm:px-8">
+                <button type="button" data-debrief-cta="" onClick={() => onRetry?.(missedBeats)} className="btn-primary sm:w-auto sm:px-8">
                   <Repeat className="h-4 w-4" aria-hidden="true" /> Retry {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
                 </button>
               ) : grade.passed ? (
-                <Link href={continueHref} className="btn-primary w-full sm:w-auto sm:px-8">
+                <Link href={continueHref} data-debrief-cta="" className="btn-primary w-full sm:w-auto sm:px-8">
                   Continue <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper sm:inline">Enter</span>
                 </Link>
               ) : (
-                <button type="button" onClick={onRetake} className="btn-primary sm:w-auto sm:px-8">
+                <button type="button" data-debrief-cta="" onClick={onRetake} className="btn-primary sm:w-auto sm:px-8">
                   <Repeat className="h-4 w-4" aria-hidden="true" /> Try again
                 </button>
               )}
