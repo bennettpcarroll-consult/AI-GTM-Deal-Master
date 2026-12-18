@@ -7,8 +7,9 @@ import { Check, ChevronDown, Download, Plus, Upload } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
-import { Loading, ProgressBar, StatusPill, VendorBadge } from '@/components/ui';
+import { Loading, ProofMeter, StatusPill, VendorBadge } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
+import { COLOR } from '@/lib/tokens';
 import type { DifficultyMode } from '@/lib/deal-debt';
 import { forecastFor } from '@/lib/forecast';
 import { snapshotPersonalBest } from '@/lib/forensics';
@@ -101,13 +102,16 @@ export default function SettingsPage() {
                       </div>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-3">
-                      <div className="w-40">
-                        <ProgressBar
-                          value={forecast.verified}
-                          max={forecast.slots}
-                          label={`${label} signals verified`}
-                          caption={`${forecast.verified}/${forecast.slots}`}
+                    <div className="flex shrink-0 items-center gap-4">
+                      <div className="w-28">
+                        <ProofMeter
+                          bar
+                          label={`${forecast.verified} of ${forecast.slots}`}
+                          dots={Array.from({ length: forecast.slots }, (_, idx) => ({
+                            key: String(idx),
+                            proven: idx < forecast.verified
+                          }))}
+                          accent={COLOR.forest.DEFAULT}
                         />
                       </div>
                       <span
