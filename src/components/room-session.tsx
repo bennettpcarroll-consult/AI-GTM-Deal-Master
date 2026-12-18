@@ -462,7 +462,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   }, [reveal.beat, reaction, done]);
 
   const commit = (index: number, source?: HTMLElement) => {
-    if (!beat || reaction) return;
+    if (!beat || reaction || !reveal.live) return;
     handleAsideModeChange('pill');
     if (source) finger.current = source.getBoundingClientRect();
     if (catching && beat.catchLine) {
@@ -833,7 +833,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 )}
                 {fieldSignal && <FieldSignalLine signal={fieldSignal} />}
                 {scene && <ArcBrief scene={scene} color={color} tint={tint} onFullCapstone={onFullCapstone} />}
-                {(firstRoom || isBoss || retry) && <p className="t-small text-slate">{rules}</p>}
+                {hints && (firstRoom || retry) && <p className="t-small text-slate">{rules}</p>}
+                {isBoss && <p className="t-small text-slate">{rules}</p>}
               </>
             }
             walkIn={huddleCopy.walk_in}
@@ -997,7 +998,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     delegatedOption: activeDelegatedOption,
     ended: done && (!reaction || reactionSettled)
   });
-  const visibleMessages = hints ? allMessages : allMessages.filter((m) => m.severity !== 'coach');
+  const visibleMessages = hints
+    ? allMessages
+    : allMessages.filter((m) => m.severity !== 'coach' && !m.id.startsWith('bc-beat-'));
   // Until the reply beat the table holds the line you answered: the next turn's prompt never flashes early (R2, AG-UX-15).
   const heldTurn = reaction ? (reaction.prevRoom.sim.turns.at(-1) ?? promptTurn) : promptTurn;
   // The table as evidence board (R2, T13 / AG-UX-20): what the buyer has put on the table stays there, newest first, max 3.
@@ -1265,7 +1268,15 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               {/* The next speaker's line holds the table first (Round 11, T4): the options rise once it has been read. */}
               {!reveal.showOptions && !done && (
                 <div data-entrance="" className="flex min-h-tap items-center justify-end">
-                  <button type="button" data-skip="" onClick={reveal.skip} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-small font-medium text-slate transition hover:text-ink">
+                  <button
+                    type="button"
+                    data-skip=""
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      reveal.skip();
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-small font-medium text-slate transition hover:text-ink"
+                  >
                     Skip
                     <span className="hidden rounded-xs border border-rule-strong px-1 t-small font-medium text-slate lg:inline">Enter</span>
                   </button>
@@ -1276,7 +1287,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   key={`catch-${beat.id}`}
                   data-moves=""
                   tabIndex={-1}
-                  className={`flex flex-col gap-2 outline-none ${reduced ? '' : 'animate-rise'}`}
+                  className={`flex flex-col gap-2 outline-none ${reduced ? '' : 'animate-rise'} ${!reveal.live ? 'pointer-events-none' : ''}`}
                   role="group"
                   aria-label="Catch the line"
                 >
@@ -1317,7 +1328,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   data-anchor="options"
                   data-moves=""
                   tabIndex={-1}
-                  className={`flex w-full flex-col gap-2 outline-none ${reduced ? '' : 'animate-rise'}`}
+                  className={`flex w-full flex-col gap-2 outline-none ${reduced ? '' : 'animate-rise'} ${!reveal.live ? 'pointer-events-none' : ''}`}
                   role="group"
                   aria-label="Your move"
                 >

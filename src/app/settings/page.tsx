@@ -31,6 +31,7 @@ export default function SettingsPage() {
   const [confirmAction, setConfirmAction] = useState<'reset' | 'clear' | null>(null);
   const [seller, setSeller] = useState(() => loadSellerProfile());
   const [importNote, setImportNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const [pressureNote, setPressureNote] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const curriculum = loadCurriculum();
   if (!state) return <Loading />;
@@ -77,76 +78,82 @@ export default function SettingsPage() {
         <PageShellHeader title="Settings" />
 
         {/* Full-Width Deal Paths Grid */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2" role="group" aria-label="Deal paths">
-          {state.trajectories.map((trajectory) => {
-            const isActive = trajectory.id === state.activeTrajectoryId;
-            const forecast = forecastFor(curriculum, trajectory);
-            const label = trajectoryLabel(trajectory);
+        <section aria-label="Simulation paths" className="flex flex-col gap-3">
+          <h2 className="t-heading text-ink">Simulation paths</h2>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2" role="group" aria-label="Deal paths">
+            {state.trajectories.map((trajectory) => {
+              const isActive = trajectory.id === state.activeTrajectoryId;
+              const forecast = forecastFor(curriculum, trajectory);
+              const label = trajectoryLabel(trajectory);
 
-            return (
-              <button
-                key={trajectory.id}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => !isActive && update((current) => setActiveTrajectory(current, trajectory.id))}
-                className={`flex flex-col justify-between gap-4 rounded-card border p-5 text-left transition duration-quick ease-settle active:scale-press ${
-                  isActive
-                    ? 'border-ink bg-paper shadow-sm'
-                    : 'border-hairline bg-paper/70 hover:border-rule-strong hover:bg-paper'
-                }`}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <VendorBadge id={trajectory.seatId} alt={label} />
-                    <div className="min-w-0">
-                      <p className="truncate t-body font-medium text-ink" data-allow-truncate>
-                        {label}
-                      </p>
-                      <div className="mt-1">
-                        <StatusPill variant={forecast.stage >= 3 ? 'won' : 'neutral'}>
-                          {forecast.label}
-                        </StatusPill>
+              return (
+                <button
+                  key={trajectory.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => !isActive && update((current) => setActiveTrajectory(current, trajectory.id))}
+                  className={`flex flex-col justify-between gap-4 rounded-card border p-5 text-left transition duration-quick ease-settle active:scale-press ${
+                    isActive
+                      ? 'border-ink bg-paper shadow-sm'
+                      : 'border-hairline bg-paper/70 hover:border-rule-strong hover:bg-paper'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <VendorBadge id={trajectory.seatId} alt={label} />
+                      <div className="min-w-0">
+                        <p className="truncate t-body font-medium text-ink" data-allow-truncate>
+                          {label}
+                        </p>
+                        <div className="mt-1">
+                          <StatusPill variant={forecast.stage >= 3 ? 'won' : 'neutral'}>
+                            {forecast.label}
+                          </StatusPill>
+                        </div>
                       </div>
                     </div>
+                    <span
+                      className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border ${
+                        isActive ? 'border-ink bg-ink text-white' : 'border-rule-strong bg-paper'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {isActive && <Check className="h-3 w-3" strokeWidth={2.5} />}
+                    </span>
                   </div>
-                  <span
-                    className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border ${
-                      isActive ? 'border-ink bg-ink text-white' : 'border-rule-strong bg-paper'
-                    }`}
-                    aria-hidden="true"
-                  >
-                    {isActive && <Check className="h-3 w-3" strokeWidth={2.5} />}
-                  </span>
-                </div>
 
-                <ProgressBar
-                  value={forecast.verified}
-                  max={forecast.slots}
-                  label={`${label} signals verified`}
-                  caption={`${forecast.verified} of ${forecast.slots} signals`}
-                />
-              </button>
-            );
-          })}
-          {/* The one way to add a path on this screen (a second, black header button said it twice). */}
-          <Link
-            href="/start"
-            className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-card border border-dashed border-rule-strong bg-paper/50 p-5 text-center transition hover:border-ink hover:bg-paper"
-          >
-            <span className="t-body font-medium text-ink">+ Add path</span>
-            <span className="t-small text-slate">Start a new AI stack or vertical</span>
-          </Link>
-        </div>
+                  <ProgressBar
+                    value={forecast.verified}
+                    max={forecast.slots}
+                    label={`${label} signals verified`}
+                    caption={`${forecast.verified} of ${forecast.slots} signals`}
+                  />
+                </button>
+              );
+            })}
+            {/* The one way to add a path on this screen (a second, black header button said it twice). */}
+            <Link
+              href="/start"
+              className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-card border border-dashed border-rule-strong bg-paper/50 p-5 text-center transition hover:border-ink hover:bg-paper"
+            >
+              <span className="t-body font-medium text-ink">+ Add path</span>
+              <span className="t-small text-slate">Start a new AI stack or vertical</span>
+            </Link>
+          </div>
+        </section>
 
         {/* Simulation Pressure & Career Target Focus */}
         <section aria-label="Simulation calibration" className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-col gap-0.5">
-              <p className="t-small font-medium text-slate">Simulation pressure</p>
+              <p className="t-small font-medium text-ink">
+                Simulation pressure
+                {pressureNote && <span className="ml-2 font-normal text-profit-ink" role="status">· {pressureNote}</span>}
+              </p>
               <span className="text-small font-medium text-slate">
                 {difficulty === 'hostile_board'
-                  ? 'Hostile Board · -15 opening trust, 1.5x debt compression'
-                  : 'Standard · baseline buyer trust and debt curve'}
+                  ? 'Hostile Board · lower opening trust and tighter concession margin'
+                  : 'Standard · baseline buyer trust and concession margin'}
               </span>
             </div>
             <div className="segmented inline-flex items-center gap-1" role="group" aria-label="Simulation pressure mode">
@@ -160,6 +167,7 @@ export default function SettingsPage() {
                     aria-current={selected ? 'page' : undefined}
                     onClick={() => {
                       update((current) => setDifficulty(current, mode));
+                      setPressureNote(mode === 'hostile_board' ? 'Hostile Board active for new meetings' : 'Standard pressure active');
                       play('tick', soundOn);
                     }}
                     className="segmented-item"

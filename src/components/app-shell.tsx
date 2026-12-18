@@ -163,10 +163,10 @@ export function AppShell({
             aria-expanded={open === 'streak'}
             aria-label={`${engagement.streak} day streak`}
             title="Day streak"
-            className="inline-flex h-full items-center gap-1.5 rounded-full px-3 t-meta font-medium tabular-nums hover:bg-deep"
+            className="inline-flex h-full shrink-0 items-center gap-1.5 rounded-full px-2 t-meta font-medium tabular-nums hover:bg-deep"
             style={{ color: engagement.streak > 0 ? COLOR.ink : COLOR.slate }}
           >
-            <Flame className="h-5 w-5" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
+            <Flame className="h-5 w-5 shrink-0" aria-hidden="true" fill={engagement.lastActiveDay === engagement.today ? 'currentColor' : 'none'} />
             {engagement.streak}
           </button>
         </TopBarControl>
@@ -179,11 +179,11 @@ export function AppShell({
             onClick={() => toggle('forecast')}
             aria-expanded={open === 'forecast'}
             aria-label={`Deal forecast: ${forecast.label}`}
-            title="Deal forecast"
-            className="inline-flex h-full items-center gap-1.5 rounded-full px-3 t-meta font-medium text-profit-ink hover:bg-deep"
+            title={`Deal forecast: ${forecast.label}`}
+            className="inline-flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 t-meta font-medium text-profit-ink hover:bg-deep"
           >
-            <TrendingUp className="h-5 w-5" aria-hidden="true" />
-            {forecast.label}
+            <TrendingUp className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span className="hidden xl:inline">{forecast.label}</span>
           </button>
         </TopBarControl>
       )}
@@ -197,6 +197,13 @@ export function AppShell({
 
   return (
     <div className="flex min-h-dvh w-full flex-col bg-paper lg:bg-deep">
+      {open && (
+        <div
+          aria-hidden="true"
+          onClick={() => setOpen(null)}
+          className="fixed inset-0 z-20 bg-ink/10"
+        />
+      )}
       {/* Mathematically centered 56px sticky white top banner (1fr auto 1fr):
           Col 1 = BrandMark flush-left (justify-self-start);
           Col 2 = Fixed 480px Emerald-Halogen capsule dead-center (justify-self-center);
@@ -252,7 +259,7 @@ export function AppShell({
           </nav>
 
           {/* Header Col 3: Active track switcher pill, flush-right */}
-          <div className="relative flex h-full items-center gap-1 justify-self-end">
+          <div className="relative flex h-full min-w-0 max-w-full items-center gap-1 justify-self-end">
             {statusButtons}
             {trajectory && (
               <button
@@ -260,7 +267,7 @@ export function AppShell({
                 onClick={() => toggle('trajectory')}
                 aria-expanded={open === 'trajectory'}
                 aria-haspopup="true"
-                className="inline-flex h-9 max-w-full items-center gap-2 rounded-full border border-hairline bg-paper px-3 text-left shadow-sm transition hover:border-rule-strong"
+                className="inline-flex h-9 min-w-0 max-w-full items-center gap-2 rounded-full border border-hairline bg-paper px-3 text-left shadow-sm transition hover:border-rule-strong"
               >
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-scale-ink" aria-hidden="true" />
                 <span data-allow-truncate="" className="truncate t-small font-medium text-ink">

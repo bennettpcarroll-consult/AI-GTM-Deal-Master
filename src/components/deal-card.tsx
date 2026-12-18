@@ -440,7 +440,7 @@ export function DealCard({
       centerTitle={words.center_title}
       matchup={matchup}
       kpiLabels={{
-        segment: words.kpi_segment,
+        segment: brief.account.name !== curriculum.verticals[trajectory.verticalId]?.display_name ? 'Account' : words.kpi_segment,
         yearOne: words.kpi_year_one,
         stage: words.kpi_stage,
         progress: words.kpi_progress,
@@ -504,13 +504,15 @@ export function DealCard({
       <h2 className="t-heading text-ink">{words.signal_title}</h2>
       {note && sender ? (
         <>
-          <div className="flex flex-col items-start gap-2">
-            <p className="t-small font-medium text-slate">{fill(noteWords.from, { name: nameFor(sender) })}</p>
-            {tagLine}
-          </div>
+          <p className="t-small font-medium text-slate">{fill(noteWords.from, { name: nameFor(sender) })}</p>
           <p data-deal-signal="" data-champion-note="" className="t-stage text-ink">
             “{note}”
           </p>
+          {tagLine && (
+            <div className="flex flex-wrap items-center gap-2 border-t border-hairline pt-3">
+              {tagLine}
+            </div>
+          )}
         </>
       ) : (
         <>

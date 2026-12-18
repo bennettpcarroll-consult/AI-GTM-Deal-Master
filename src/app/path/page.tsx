@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown, Flag } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { DealCard } from '@/components/deal-card';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
@@ -269,7 +269,12 @@ function PathButton({
   const size = 'h-10 w-10 rounded-panel shrink-0';
   const kindLabel = { lesson: 'Lesson', concept: 'Concept', drill: 'Drill', recap: 'Deal review', review: 'Final review' }[node.kind];
   const label = `${kindLabel}: ${node.title}, ${node.state === 'current' ? (fresh ? 'start here' : 'up next') : node.state === 'open' ? 'open' : node.state}`;
-  const badgeText = meetingNumber !== null ? String(meetingNumber).padStart(2, '0') : '—';
+  const badgeContent =
+    meetingNumber !== null ? (
+      String(meetingNumber).padStart(2, '0')
+    ) : (
+      <Flag className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+    );
 
   if (node.state === 'locked') {
     return (
@@ -278,7 +283,7 @@ function PathButton({
         role="img"
         aria-label={label}
       >
-        {badgeText}
+        {badgeContent}
       </span>
     );
   }
@@ -295,7 +300,7 @@ function PathButton({
     return (
       <Link href={node.href} aria-label={label} className={`group block ${size}`}>
         <span className={`grid h-full w-full place-items-center bg-deep t-small font-medium tabular-nums text-charcoal transition duration-quick ease-settle group-hover:bg-deep-hover group-hover:text-ink active:scale-press ${size}`}>
-          {badgeText}
+          {badgeContent}
         </span>
       </Link>
     );
@@ -307,7 +312,7 @@ function PathButton({
           style={{ backgroundColor: palette.band }}
           className={`grid h-full w-full place-items-center t-small font-medium tabular-nums text-paper shadow-sm transition duration-quick ease-settle group-hover:opacity-90 active:scale-press ${size}`}
         >
-          {badgeText}
+          {badgeContent}
         </span>
       </Link>
     </span>
