@@ -172,12 +172,12 @@ export function DealTension({ dealLabel, matchup, yearOne, threeYear, stages, me
       <div className="mx-auto flex w-full max-w-architect flex-col gap-8 px-4 py-16 lg:px-8 lg:py-24">
         {/* Section Header + Segmented 3-Step Switcher */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex flex-col gap-2">
+          <div className="flex min-w-0 flex-col gap-2">
             <Eyebrow>Deal under pressure</Eyebrow>
             <h2 className="t-title text-ink">Proven signals can break. Defend them with buyer words.</h2>
           </div>
 
-          <div className="segmented inline-flex w-full overflow-x-auto sm:w-auto" role="tablist" aria-label="Deal pressure sequence">
+          <div className="segmented inline-flex w-full shrink-0 overflow-x-auto lg:w-auto lg:overflow-visible" role="tablist" aria-label="Deal pressure sequence">
             {(['uncover', 'retest', 'defend'] as const).map((key) => (
               <button
                 key={key}

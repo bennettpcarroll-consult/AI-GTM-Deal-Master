@@ -66,7 +66,7 @@ export function StackMatrix({ layers, initialId }: { layers: MatrixLayer[]; init
       </div>
 
       {/* 6 Industry Selectors + Live Deal Dossier Strip */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
         <ul className="cascade grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7" aria-label="Enterprise verticals">
           {layer.cells.map((cell) => {
             const isSelected = cell.verticalId === selected.verticalId;
@@ -78,7 +78,7 @@ export function StackMatrix({ layers, initialId }: { layers: MatrixLayer[]; init
                   onMouseEnter={() => setActiveVerticalId(cell.verticalId)}
                   onFocus={() => setActiveVerticalId(cell.verticalId)}
                   onClick={() => setActiveVerticalId(cell.verticalId)}
-                  className={`flex min-h-tap h-full w-full flex-col justify-between gap-2 rounded-panel border px-4 py-4 text-left transition duration-quick ease-settle ${
+                  className={`flex min-h-tap w-full flex-col justify-start gap-2 rounded-panel border px-4 py-4 text-left transition duration-quick ease-settle ${
                     isSelected
                       ? 'border-tableInkBorder bg-paper shadow-lift'
                       : 'border-hairline bg-paper/70 hover:border-rule-strong hover:bg-paper'

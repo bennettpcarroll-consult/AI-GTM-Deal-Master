@@ -22,7 +22,7 @@ export function MasteryArc() {
           {PILLARS.map((pillar, idx) => (
             <li
               key={pillar.step}
-              className="flex flex-col justify-between gap-3 rounded-panel border border-hairline bg-coolPaper p-5"
+              className="flex flex-col justify-start gap-3 rounded-panel border border-hairline bg-coolPaper p-5"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="t-eyebrow tabular-nums text-slate">{pillar.step}</span>
