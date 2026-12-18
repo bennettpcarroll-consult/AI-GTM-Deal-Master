@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
 import { COLOR } from '@/lib/tokens';
 
 const TETHER_DISABLED = process.env.NEXT_PUBLIC_TETHER === '0';
@@ -25,7 +26,7 @@ interface Coords {
  * PRD v2 P2-F: Orthogonal TurnHandoffTether.
  * Renders a neutral dotted tether from the AE pill to the hovered/focused move card,
  * routing above the dock header so it never crosses header text.
- * Hidden < 768px, during scroll, when inactive, or when targetRef is null.
+ * Portaled to document.body so fixed viewport coordinates are never clipped by animate-rise transforms.
  */
 export function TurnHandoffTether({ originRef, targetRef, isActive, activeIndex = null }: TurnHandoffTetherProps) {
   const [coords, setCoords] = useState<Coords | null>(null);
@@ -93,7 +94,7 @@ export function TurnHandoffTether({ originRef, targetRef, isActive, activeIndex 
 
   const d = `M ${coords.x1} ${coords.y1} L ${coords.x1} ${coords.midY} L ${coords.x2} ${coords.midY} L ${coords.x2} ${coords.y2}`;
 
-  return (
+  const svg = (
     <svg
       data-turn-handoff-tether=""
       aria-hidden="true"
@@ -111,4 +112,6 @@ export function TurnHandoffTether({ originRef, targetRef, isActive, activeIndex 
       <circle cx={coords.x2} cy={coords.y2} r="4" fill={COLOR.tableInkBorder} />
     </svg>
   );
+
+  return typeof document !== 'undefined' ? createPortal(svg, document.body) : svg;
 }

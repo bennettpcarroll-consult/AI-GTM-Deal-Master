@@ -369,7 +369,7 @@ export function WideTableStage({
     <section
       aria-label="Wide table deal room stage"
       data-top-speaker={isTopSpeakerActive ? 'true' : 'false'}
-      className="wide-table-stage"
+      className="wide-table-stage mt-2 lg:mt-0"
     >
       {/* The lamp lowers when the meeting is over (Round 7, C-002): the backdrop fades back, the table keeps its light. */}
       <div
@@ -512,7 +512,7 @@ export function WideTableStage({
 
               <div
                 data-dialogue-card=""
-                className={`tabletop-quote-wrap flex w-full items-center justify-center rounded-card border border-tableHairline bg-paper px-6 py-4 shadow-card ${onTableTap ? 'cursor-pointer' : ''}`}
+                className={`tabletop-quote-wrap flex w-full items-center justify-center rounded-card border border-tableHairline bg-paper px-4 py-3 shadow-card sm:px-6 lg:py-4 ${onTableTap ? 'cursor-pointer' : ''}`}
               >
                 {children}
               </div>

@@ -3,11 +3,11 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
-import { Check, Download, Upload } from 'lucide-react';
+import { Check, ChevronDown, Download, Upload } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
-import { Loading, StatusPill, VendorBadge } from '@/components/ui';
+import { Loading, ProgressBar, StatusPill, VendorBadge } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
 import type { DifficultyMode } from '@/lib/deal-debt';
@@ -82,7 +82,6 @@ export default function SettingsPage() {
             const isActive = trajectory.id === state.activeTrajectoryId;
             const forecast = forecastFor(curriculum, trajectory);
             const label = trajectoryLabel(trajectory);
-            const pct = forecast.slots > 0 ? Math.round((forecast.verified / forecast.slots) * 100) : 0;
 
             return (
               <button
@@ -120,18 +119,12 @@ export default function SettingsPage() {
                   </span>
                 </div>
 
-                <div className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between text-small font-medium tabular-nums text-slate">
-                    <span>{forecast.verified}/{forecast.slots} signals verified</span>
-                    <span>{pct}%</span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-deep">
-                    <div
-                      className="h-full rounded-full bg-scale-ink transition-all duration-rise"
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </div>
+                <ProgressBar
+                  value={forecast.verified}
+                  max={forecast.slots}
+                  label={`${label} signals verified`}
+                  caption={`${forecast.verified} of ${forecast.slots} signals`}
+                />
               </button>
             );
           })}
@@ -156,7 +149,7 @@ export default function SettingsPage() {
                   : 'Standard · baseline buyer trust and debt curve'}
               </span>
             </div>
-            <div className="inline-flex rounded-full border border-hairline bg-deep/50 p-1" role="group" aria-label="Simulation pressure mode">
+            <div className="segmented inline-flex items-center gap-1" role="group" aria-label="Simulation pressure mode">
               {(['standard', 'hostile_board'] as const).map((mode) => {
                 const selected = difficulty === mode;
                 return (
@@ -164,13 +157,12 @@ export default function SettingsPage() {
                     key={mode}
                     type="button"
                     aria-pressed={selected}
+                    aria-current={selected ? 'page' : undefined}
                     onClick={() => {
                       update((current) => setDifficulty(current, mode));
                       play('tick', soundOn);
                     }}
-                    className={`rounded-full px-3 py-1 text-small font-medium transition duration-quick ease-settle active:scale-press ${
-                      selected ? 'bg-ink text-white shadow-sm' : 'text-slate hover:text-ink'
-                    }`}
+                    className="segmented-item"
                   >
                     {mode === 'standard' ? 'Standard' : 'Hostile Board'}
                   </button>
@@ -192,8 +184,8 @@ export default function SettingsPage() {
                     onClick={() => toggleCluster(clusterId)}
                     className={`rounded-full border px-3 py-1 text-small font-medium transition duration-quick ease-settle active:scale-press ${
                       selected
-                        ? 'border-ink bg-ink text-white'
-                        : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'
+                        ? 'border-ink bg-paper text-ink shadow-sm'
+                        : 'border-hairline bg-paper text-slate hover:border-rule-strong hover:text-ink'
                     }`}
                   >
                     {curriculum.clusters[clusterId].display_name}
@@ -212,8 +204,8 @@ export default function SettingsPage() {
                     onClick={() => toggleVertical(verticalId)}
                     className={`rounded-full border px-3 py-1 text-small font-medium transition duration-quick ease-settle active:scale-press ${
                       selected
-                        ? 'border-ink bg-ink text-white'
-                        : 'border-hairline bg-paper text-charcoal hover:border-rule-strong'
+                        ? 'border-ink bg-paper text-ink shadow-sm'
+                        : 'border-hairline bg-paper text-slate hover:border-rule-strong hover:text-ink'
                     }`}
                   >
                     {curriculum.verticals[verticalId].short_name}
@@ -224,15 +216,18 @@ export default function SettingsPage() {
           </div>
         </section>
 
-        {/* Seller Identity (Trophy Engraving) */}
-        <section aria-label="Seller identity" className="rounded-card border border-hairline bg-paper p-5 shadow-sm">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <p className="t-small font-medium text-slate">Seller Identity (Trophy Engraving)</p>
-            <span className="text-small font-medium text-slate">
-              Engraved as: <strong className="font-medium text-ink">{seller.displayName}</strong> · {seller.roleTitle}
+        {/* Seller Profile — tucked behind a quiet disclosure (Wave 3) */}
+        <details aria-label="Seller profile" className="group rounded-card border border-hairline bg-paper p-5 shadow-sm">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+            <span className="flex flex-wrap items-baseline gap-2">
+              <span className="t-small font-medium text-ink">Seller profile</span>
+              <span className="t-small text-slate">
+                {seller.displayName} · {seller.roleTitle}
+              </span>
             </span>
-          </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <ChevronDown className="h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="mt-4 grid grid-cols-1 gap-3 border-t border-hairline pt-4 sm:grid-cols-2">
             <label className="flex flex-col gap-1">
               <span className="text-small font-medium text-slate">Display Name</span>
               <input
@@ -260,7 +255,7 @@ export default function SettingsPage() {
               />
             </label>
           </div>
-        </section>
+        </details>
 
         {/* Single Unified Control & Reset Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-hairline bg-paper px-6 py-4 shadow-sm">
