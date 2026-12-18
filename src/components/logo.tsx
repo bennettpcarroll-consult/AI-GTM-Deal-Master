@@ -27,7 +27,7 @@ export function Mark({ className = 'h-8 w-8' }: { className?: string }) {
           ))}
         </linearGradient>
       </defs>
-      <path fill="#0e1116" d={MARK_BARS} />
+      <path fill="#141715" d={MARK_BARS} />
       <path fill={`url(#${id})`} d={MARK_ARROW} />
     </svg>
   );

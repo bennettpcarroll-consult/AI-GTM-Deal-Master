@@ -51,11 +51,11 @@ describe('Deal Center rule 2: drawers drop from the telemetry ribbon', () => {
     expect(body).not.toContain('<details');
   });
 
-  it('draws both drawers directly under the telemetry ribbon, before the command banner and workspace', () => {
+  it('draws both drawers directly under the telemetry ribbon, before the workspace', () => {
     const at = (mark: string) => body.indexOf(mark);
     expect(at('<DealHairline')).toBeLessThan(at('data-spine-drawer="ledger"'));
-    expect(at('data-spine-drawer="ledger"')).toBeLessThan(at('data-deal-banner'));
-    expect(at('data-spine-drawer="brief"')).toBeLessThan(at('data-deal-banner'));
+    expect(at('data-spine-drawer="ledger"')).toBeLessThan(at('deal-center-workspace'));
+    expect(at('data-spine-drawer="brief"')).toBeLessThan(at('deal-center-workspace'));
     expect(at('data-spine-drawer="ledger"')).toBeLessThan(at('<DealBoard'));
   });
 

@@ -18,19 +18,38 @@ const fill = (template: string, values: Record<string, string | number>) =>
 const SHELF_ICON: Record<ModuleKind, LucideIcon> = { competition: Swords, regulation: Landmark, market: TrendingUp };
 
 
-/** One module row: title and subject, then done (with the score) or Start. */
-function ModuleRow({ module, state, label }: { module: MarketModule; state: AppState; label: { done: string; start: string; inDeal: string } }) {
+/** One module row: title and subject, optional inline Up Next tag, then done (with the score) or Start. */
+function ModuleRow({
+  module,
+  state,
+  label,
+  upNextLabel
+}: {
+  module: MarketModule;
+  state: AppState;
+  label: { done: string; start: string; inDeal: string };
+  upNextLabel?: string;
+}) {
   const result = state.modules?.[module.id];
   return (
-    <li>
+    <li data-next-module={upNextLabel ? module.id : undefined}>
       <Link
         href={moduleHref(module.id)}
         data-module-row={module.kind}
         data-done={result ? '' : undefined}
-        className="flex min-h-tap items-center justify-between gap-4 rounded-panel px-3 py-3 hover:bg-deep"
+        className={`flex min-h-tap items-center justify-between gap-4 rounded-panel px-3 py-3 transition duration-quick ease-settle ${
+          upNextLabel ? 'border border-forest/25 bg-forest-soft/40 hover:bg-forest-soft/70' : 'hover:bg-deep'
+        }`}
       >
-        <span className="flex min-w-0 flex-col">
-          <span className="t-body font-medium text-ink">{module.title}</span>
+        <span className="flex min-w-0 flex-col gap-0.5">
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="t-body font-medium text-ink">{module.title}</span>
+            {upNextLabel && (
+              <span className="rounded-full bg-forest-soft px-2 py-0.5 text-small font-medium text-forest-ink">
+                {upNextLabel}
+              </span>
+            )}
+          </span>
           <span className="t-small line-clamp-2 text-slate">
             {module.inDeal && <span data-in-deal="" className="font-medium text-ink">{label.inDeal} · </span>}
             {module.subject}
@@ -42,7 +61,7 @@ function ModuleRow({ module, state, label }: { module: MarketModule; state: AppS
             {result.right}/{result.of}
           </span>
         ) : (
-          <span className="inline-flex shrink-0 items-center gap-1 t-small font-medium text-ink">
+          <span className="inline-flex shrink-0 items-center gap-1 t-small font-medium text-forest-ink">
             {label.start}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
@@ -53,10 +72,9 @@ function ModuleRow({ module, state, label }: { module: MarketModule; state: AppS
 }
 
 /**
- * Skills is the market (Round 13, T1: Grok and Claude 2 of 2; Benney 2026-12-14: "the skills tab is where you really
- * deeply understand the regulation of the market, the compliance and competitive dynamics"). The deal lives on the
- * Deal tab; this tab holds only what is true in the market the deal is sold into: the module the next meeting needs,
- * what is due again, then three shelves (Competition, Regulation, Market). Progress scoreboards left with Round 13.
+ * Skills is the market (Round 13, T1): regulation, competition and how each industry buys as focused training modules.
+ * Balanced two-column library: Competition on the left, Regulation and Market stacked on the right. The module the next
+ * meeting needs is highlighted inline inside its shelf so nothing is duplicated in a billboard above it.
  */
 export default function SkillsPage() {
   const { state } = useAppState();
@@ -85,6 +103,7 @@ export default function SkillsPage() {
   const catalogue = catalogueFor(curriculum, trajectory);
   const meeting = nextMeeting(curriculum, state, trajectory);
   const next = meeting ? moduleForMeeting(curriculum, trajectory, meeting.targets) : undefined;
+  const nextLabel = meeting ? fill(words.next, { n: meeting.n }) : undefined;
   const label = { done: words.done, start: words.start, inDeal: curriculum.room.deal_intel.in_deal };
 
   const shelf = (kind: ModuleKind, modules: MarketModule[]) => {
@@ -93,29 +112,35 @@ export default function SkillsPage() {
     const own = kind === 'competition' ? modules : modules.filter((item) => item.id.endsWith(`:${trajectory.verticalId}`));
     const rest = kind === 'competition' ? [] : modules.filter((item) => !own.includes(item));
     return (
-      <section key={kind} data-shelf={kind} aria-label={words[kind]} className="flex flex-col gap-2 rounded-card border border-hairline bg-paper p-4 shadow-sm">
-        <h2 className="flex items-center gap-2 t-heading">
-          <Icon className="h-5 w-5 text-slate" aria-hidden="true" />
+      <section key={kind} data-shelf={kind} aria-label={words[kind]} className="flex flex-col gap-2 rounded-card border border-hairline bg-paper p-5 shadow-sm">
+        <h2 className="flex items-center gap-2 t-heading text-ink">
+          <Icon className="h-5 w-5 text-forest-ink" aria-hidden="true" />
           {words[kind]}
         </h2>
         {kind === 'competition' && own.length === 0 ? (
-          <Link href="/path" className="t-small font-medium text-ink hover:underline">
+          <Link href="/path" className="t-small font-medium text-forest-ink hover:underline">
             {words.pick_company}
           </Link>
         ) : (
-          <ul className="flex flex-col">
+          <ul className="flex flex-col gap-1">
             {own.map((item) => (
-              <ModuleRow key={item.id} module={item} state={state} label={label} />
+              <ModuleRow
+                key={item.id}
+                module={item}
+                state={state}
+                label={label}
+                upNextLabel={next?.id === item.id ? nextLabel : undefined}
+              />
             ))}
           </ul>
         )}
         {rest.length > 0 && (
           <details className="group border-t border-hairline pt-2">
-            <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 t-small font-medium text-slate [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 t-small font-medium text-slate hover:text-ink [&::-webkit-details-marker]:hidden">
               {fill(words.other, { n: rest.length })}
               <ChevronDown className="h-4 w-4 transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
             </summary>
-            <ul className="flex flex-col">
+            <ul className="flex flex-col gap-1">
               {rest.map((item) => (
                 <ModuleRow key={item.id} module={item} state={state} label={label} />
               ))}
@@ -131,33 +156,19 @@ export default function SkillsPage() {
       <WorkspacePage>
         <PageShellHeader title={words.label} />
 
-        {next && meeting && (
-          <section data-next-module={next.id} aria-label={fill(words.next, { n: meeting.n })} className="lit-set flex flex-col gap-3 rounded-card border border-tableHairline px-5 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 flex-col gap-0.5">
-              <p className="t-small font-medium text-slate">
-                {fill(words.next, { n: meeting.n })}
-                {' · '}
-                <span className="font-medium text-ink">{next.title}</span>
-              </p>
-              <p className="t-small text-slate">{next.subject}</p>
-            </div>
-            <Link href={moduleHref(next.id)} className="btn-primary shrink-0 sm:w-auto sm:px-6">
-              {state.modules?.[next.id] ? words.again : words.start}
-            </Link>
-          </section>
-        )}
-
         {repsOpen && due > 0 && (
-          <Link href="/reps" data-due="" className="flex min-h-tap items-center justify-between gap-4 rounded-card border border-hairline bg-paper px-5 py-4 shadow-sm hover:bg-deep">
-            <span className="t-body font-medium text-ink">{fill(words.due, { n: due })}</span>
-            <ArrowRight className="h-4 w-4 text-slate" aria-hidden="true" />
+          <Link href="/reps" data-due="" className="flex min-h-tap items-center justify-between gap-4 rounded-card border border-forest/25 bg-forest-soft/50 px-5 py-3 shadow-sm transition duration-quick ease-settle hover:bg-forest-soft">
+            <span className="t-body font-medium text-forest-ink">{fill(words.due, { n: due })}</span>
+            <ArrowRight className="h-4 w-4 text-forest-ink" aria-hidden="true" />
           </Link>
         )}
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-start">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
           {shelf('competition', catalogue.competition)}
-          {shelf('regulation', catalogue.regulation)}
-          {shelf('market', catalogue.market)}
+          <div className="flex flex-col gap-5">
+            {shelf('regulation', catalogue.regulation)}
+            {shelf('market', catalogue.market)}
+          </div>
         </div>
       </WorkspacePage>
     </AppShell>

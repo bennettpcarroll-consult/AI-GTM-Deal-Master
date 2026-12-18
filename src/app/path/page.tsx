@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Check, ChevronDown, Flag } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
-import { DealCard } from '@/components/deal-card';
+import { DealCard, type DealActiveStepSlot } from '@/components/deal-card';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
 import { SeatStrip } from '@/components/seat-strip';
@@ -114,7 +114,7 @@ export default function PathPage() {
     return null;
   };
   const meetings = (rows: typeof flat) => rows.map(({ tier, node }) => meetingOf(tier, node)).filter((n): n is number => n !== null);
-  const trail = (rows: typeof flat) => (
+  const trail = (rows: typeof flat, activeSlot?: DealActiveStepSlot) => (
     <ol className="relative flex flex-col gap-3">
       {rows.map(({ tier, node }, index) => {
         const sNode = staged(node);
@@ -127,19 +127,44 @@ export default function PathPage() {
           ? meetingStateWord(dealWords, meetingState(trajectory, tier, drillIdOf(curriculum, tier, node), fresh))
           : null;
         const statusLabel = isDone ? dealWords.status_complete : isCurrent ? currentWord : dealWords.status_upcoming;
+
+        if (isCurrent && activeSlot) {
+          return (
+            <li key={`${tier}-${node.key}`} data-deal-step={node.kind} data-active-step="" className="path-node-lit rounded-panel p-4 sm:p-5">
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="flex min-w-0 items-start gap-3">
+                    <PathButton
+                      node={sNode}
+                      meetingNumber={n}
+                      palette={palette}
+                      fresh={fresh}
+                      beat={beat?.node.key === node.key && beat.tier === tier ? 'done' : node.state === 'current' && beat ? 'next' : undefined}
+                    />
+                    <div className="flex min-w-0 flex-1 flex-col gap-1">
+                      {label && (
+                        <span className="t-small font-medium tabular-nums text-forest-ink">
+                          {label}
+                          {currentWord ? ` · ${currentWord}` : ''}
+                        </span>
+                      )}
+                      <h3 className="t-heading leading-snug text-ink">{node.title}</h3>
+                      {activeSlot.goalNode}
+                    </div>
+                  </div>
+                  <div className="shrink-0 sm:pt-1">{activeSlot.actionButton}</div>
+                </div>
+                {activeSlot.prepFooter}
+              </div>
+            </li>
+          );
+        }
+
         return (
           <li key={`${tier}-${node.key}`} data-deal-step={node.kind} className={`relative ${isCurrent ? 'path-node-lit rounded-panel' : ''}`}>
             {!isLast && !isCurrent && <span aria-hidden="true" className="path-route absolute left-8 top-12 -bottom-3 opacity-30" />}
             <ProgressionRow
               active={isCurrent}
-              style={
-                isCurrent
-                  ? {
-                      backgroundColor: palette.tint,
-                      borderColor: palette.band
-                    }
-                  : undefined
-              }
               className={`rounded-panel transition-colors duration-quick ${
                 isCurrent ? 'py-3' : 'border-transparent py-2 hover:bg-coolPaper'
               }`}
@@ -176,10 +201,9 @@ export default function PathPage() {
                     isDone
                       ? 'bg-profit-soft text-profit-ink'
                       : isCurrent
-                        ? 'bg-paper shadow-sm'
+                        ? 'bg-forest-soft text-forest-ink'
                         : 'bg-deep text-slate'
                   }`}
-                  style={isCurrent ? { color: palette.ink } : undefined}
                 >
                   {statusLabel}
                 </span>
@@ -207,11 +231,11 @@ export default function PathPage() {
     return list.length > 1 ? `Meetings ${list[0]} to ${list.at(-1)}` : list.length === 1 ? `Meeting ${list[0]}` : '';
   };
 
-  const timeline = (
+  const renderTimeline = (activeSlot?: DealActiveStepSlot) => (
     <SurfaceCard data-deal-timeline="" aria-label={dealWords.sequence_title} className="flex flex-col gap-4 py-6 shadow-sm">
       <h2 className="t-heading text-ink">{dealWords.sequence_title}</h2>
       {done.length > 0 && fold(done, 'done', `${span(done)} · Done`)}
-      {trail(now)}
+      {trail(now, activeSlot)}
       {ahead.length > 0 && fold(ahead, 'ahead', `${span(ahead)} · Final review`)}
     </SurfaceCard>
   );
@@ -241,10 +265,10 @@ export default function PathPage() {
                 node={upNext.node}
                 played={state.modules}
                 due={due}
-                sequence={timeline}
+                renderSequence={renderTimeline}
               />
             ) : (
-              timeline
+              renderTimeline()
             )}
           </div>
         </div>
@@ -309,8 +333,7 @@ function PathButton({
     <span className={`relative flex scroll-mb-nav scroll-mt-20 items-center ${beat === 'next' ? 'animate-rise' : ''}`} data-current="true">
       <Link href={node.href} aria-label={label} className={`group relative block ${size}`}>
         <span
-          style={{ backgroundColor: palette.band }}
-          className={`grid h-full w-full place-items-center t-small font-medium tabular-nums text-paper shadow-sm transition duration-quick ease-settle group-hover:opacity-90 active:scale-press ${size}`}
+          className={`grid h-full w-full place-items-center bg-forest t-small font-medium tabular-nums text-paper shadow-sm transition duration-quick ease-settle group-hover:bg-forest-hover active:scale-press ${size}`}
         >
           {badgeContent}
         </span>

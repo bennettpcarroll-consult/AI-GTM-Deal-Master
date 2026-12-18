@@ -123,7 +123,7 @@ export function DealHairline({
         >
           <div data-telemetry-cell="account" className="flex min-w-0 flex-col gap-1">
             <span className="t-small font-medium text-slate">{kpiLabels.segment}</span>
-            <span className="truncate t-body font-medium text-ink">{account}</span>
+            <span data-allow-truncate="" className="truncate t-body font-medium text-ink">{account}</span>
           </div>
 
           <div data-telemetry-cell="figure" data-deal-money="" className="flex min-w-0 flex-col gap-1 lg:border-l lg:border-hairline lg:pl-5">
@@ -226,13 +226,19 @@ export function DealHairline({
   );
 }
 
+export interface DealActiveStepSlot {
+  goalNode: ReactNode;
+  actionButton: ReactNode;
+  prepFooter: ReactNode;
+}
+
 /**
  * Enterprise Deal Center command hub (`/path`).
- * Separates live deal state into four clear zones:
+ * Separates live deal state into three clear zones:
  * 1. Header + 6-cell telemetry ribbon (with on-demand MEDDPICC ledger and Account brief drawers).
- * 2. High-contrast dark Command Banner for the active meeting mission and sole primary CTA.
- * 3. Left workspace column: Deal progression sequence (`sequence`).
- * 4. Right context rail: Buyer signal (latest quote + active targets) and Deal prep (market, rival, daily reps).
+ * 2. Left workspace column: Deal progression sequence where the active row is the single elevated Active Step Card
+ *    (thesis/goal line, sole primary Forest Green CTA, and contextual prep footer links).
+ * 3. Right context rail: Buyer signal (latest quote + active targets for the current meeting).
  */
 export function DealCard({
   curriculum,
@@ -241,7 +247,8 @@ export function DealCard({
   node,
   played = {},
   due = 0,
-  sequence
+  sequence,
+  renderSequence
 }: {
   curriculum: Curriculum;
   trajectory: Trajectory;
@@ -249,10 +256,12 @@ export function DealCard({
   node: PathNode;
   /** Modules already played (AppState.modules), so the one this meeting names shows done. */
   played?: Record<string, unknown>;
-  /** Missed moves due today (dueSharpen): rendered inside the prep rail card. */
+  /** Missed moves due today (dueSharpen): rendered inside the active step card footer. */
   due?: number;
-  /** The Deal progression timeline card placed in the left column of the 2-column workspace. */
+  /** Optional static Deal progression timeline card. */
   sequence?: ReactNode;
+  /** Preferred render prop receiving the active meeting's mission, primary CTA, and contextual prep links. */
+  renderSequence?: (active: DealActiveStepSlot) => ReactNode;
 }) {
   // One drawer at a time, each dropping directly beneath the telemetry strip. Esc closes it.
   const [drawer, setDrawer] = useState<'ledger' | 'brief' | null>(null);
@@ -528,14 +537,10 @@ export function DealCard({
     </div>
   );
 
-  const bannerCopy = (
-    <div className="flex min-w-0 flex-col gap-1.5">
-      <p className="t-small font-medium text-paper/70">{words.recommended_next}</p>
-      <h2 className="t-title text-paper">{node.title}</h2>
-      <p data-anchor-line="" className="t-body text-paper/80">
-        {bannerGoal}
-      </p>
-    </div>
+  const goalNode = (
+    <p data-anchor-line="" className="t-small text-charcoal">
+      {bannerGoal}
+    </p>
   );
 
   const targetsBlock =
@@ -571,22 +576,22 @@ export function DealCard({
       </div>
     ) : null;
 
-  const prepCard =
+  const prepFooter =
     prep || (rival && rivalModule) || dueRow ? (
-      <div data-deal-footer="" className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6">
-        <h2 className="t-heading text-ink">{words.prep_title}</h2>
-        <div data-deal-prep="" className="flex flex-col divide-y divide-hairline">
+      <div
+        data-deal-footer=""
+        className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-3"
+      >
+        <div data-deal-prep="" className="flex flex-wrap items-center gap-x-5 gap-y-1">
           {prep && (
             <Link
               href={moduleHref(prep.id)}
               data-deal-module=""
               aria-label={fill(words.suggested, { title: prep.title })}
-              className="flex min-h-tap w-full items-center justify-between gap-3 py-2 t-small font-medium text-charcoal transition duration-quick ease-settle hover:text-ink"
+              className="inline-flex min-h-tap items-center gap-1.5 t-small font-medium text-forest-ink transition duration-quick ease-settle hover:underline"
             >
-              <span className="inline-flex min-w-0 items-center gap-2">
-                {played[prep.id] ? <Check className="h-4 w-4 shrink-0 text-profit-ink" aria-label="Done" /> : null}
-                <span className="truncate">{prep.title}</span>
-              </span>
+              {played[prep.id] ? <Check className="h-4 w-4 shrink-0 text-profit-ink" aria-label="Done" /> : null}
+              <span>Prep: {prep.title}</span>
               <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
             </Link>
           )}
@@ -594,47 +599,41 @@ export function DealCard({
             <Link
               href={moduleHref(rivalModule)}
               data-rival-module=""
-              className="flex min-h-tap w-full items-center justify-between gap-3 py-2 t-small font-medium text-charcoal transition duration-quick ease-settle hover:text-ink"
+              className="inline-flex min-h-tap items-center gap-1.5 t-small font-medium text-charcoal transition duration-quick ease-settle hover:text-ink hover:underline"
             >
-              <span className="inline-flex min-w-0 items-center gap-2">
-                <VendorBadge id={rival.id} alt={rival.name} size="sm" />
-                <span className="truncate">{fill(words.rival_link, { rival: rival.name })}</span>
-              </span>
+              <VendorBadge id={rival.id} alt={rival.name} size="sm" />
+              <span>{fill(words.rival_link, { rival: rival.name })}</span>
               <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
             </Link>
           )}
-          {dueRow}
         </div>
+        {dueRow}
       </div>
     ) : null;
 
-  const commandBanner = (
-    <div
-      data-deal-banner=""
-      className="flex flex-col gap-5 rounded-card bg-ink p-6 text-paper shadow-card lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-8"
-    >
-      {bannerCopy}
-      <Link href={node.href} data-deal-action="" className="btn-primary btn-on-ink w-full shrink-0 lg:ml-auto lg:w-auto lg:px-6">
-        <span>{action}</span>
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        <span className="hidden rounded-xs bg-ink/10 px-1.5 py-0.5 t-small font-medium text-ink lg:inline">Enter</span>
-      </Link>
-    </div>
+  const actionButton = (
+    <Link href={node.href} data-deal-action="" className="btn-primary min-h-11 w-full shrink-0 text-small sm:w-auto sm:px-5 lg:ml-auto">
+      <span>{action}</span>
+      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper lg:inline">Enter</span>
+    </Link>
   );
+
+  const sequenceContent = renderSequence
+    ? renderSequence({ goalNode, actionButton, prepFooter })
+    : sequence;
 
   return (
     <section data-deal-card="" aria-label={words.center_title} className="flex flex-col gap-5">
       {telemetryStrip}
       {drawers}
-      {commandBanner}
       <div className="deal-center-workspace">
-        {sequence && <div className="min-w-0">{sequence}</div>}
+        {sequenceContent && <div className="min-w-0">{sequenceContent}</div>}
         <div className="flex min-w-0 flex-col gap-5">
           <div className="deal-signal-card flex flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6">
             {signalTop}
             {targetsBlock}
           </div>
-          {prepCard}
         </div>
       </div>
     </section>

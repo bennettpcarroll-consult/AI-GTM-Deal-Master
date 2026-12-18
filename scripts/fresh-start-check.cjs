@@ -36,6 +36,8 @@ async function setUpMuleSoft(page) {
 async function clearFromSettings(page) {
   await page.getByRole('link', { name: 'Settings' }).first().click();
   await settle(page, '/settings');
+  const resetSummary = page.locator('[data-settings-reset] summary');
+  if (await resetSummary.count()) await resetSummary.click();
   await page.getByRole('button', { name: 'Clear all data' }).click();
   await page.getByRole('button', { name: 'Confirm clear' }).click();
   await settle(page, '/');

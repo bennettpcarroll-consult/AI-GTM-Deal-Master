@@ -243,7 +243,7 @@ export function AppShell({
                   prefetch={true}
                   aria-current={active ? 'page' : undefined}
                   className={`relative z-10 flex h-full w-full items-center justify-center rounded-full t-small font-medium transition-colors duration-quick ${
-                    active ? 'text-ink' : 'text-slate hover:text-ink'
+                    active ? 'text-forest-ink' : 'text-slate hover:text-ink'
                   }`}
                 >
                   {showLeftDivider && (

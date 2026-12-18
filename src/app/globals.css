@@ -27,24 +27,24 @@
   .t-stage { @apply font-serif text-stage font-normal; }
   .t-body { @apply text-body font-normal; }
   .t-small { @apply text-small font-normal text-slate; }
-  /* Brand aura. Stops come from tokens (brand-ink), so this file holds no hex. */
+  /* Warm Editorial surface and forest-accent variables (zero purple/magenta glow). */
   :root {
-    --dm-brand-purple: theme('colors.brand-ink.violet');
-    --dm-brand-rose: theme('colors.brand-ink.pink');
-    --dm-brand-coral: theme('colors.brand-ink.orange');
+    --dm-brand-purple: theme('colors.forest.DEFAULT');
+    --dm-brand-rose: theme('colors.forest.hover');
+    --dm-brand-coral: theme('colors.forest.soft');
     --dm-surface-canvas: theme('colors.canvasPaper');
     --dm-surface-card: theme('colors.paper');
     --dm-surface-stage: theme('colors.stagePaper');
     --dm-surface-avatar: theme('colors.avatar');
     --dm-border-subtle: theme('colors.tableHairline');
-    --dm-border-active: rgba(112, 72, 232, 0.28);
+    --dm-border-active: rgba(27, 58, 45, 0.35);
     --dm-surface-lit-fallback: theme('colors.lamp');
-    --dm-aura-stage: radial-gradient(ellipse 64% 56% at 50% 24%, rgba(112, 72, 232, 0.10) 0%, rgba(194, 37, 92, 0.06) 44%, rgba(217, 72, 15, 0.025) 70%, transparent 84%);
-    --dm-aura-interstitial: radial-gradient(ellipse 56% 58% at 50% 42%, rgba(112, 72, 232, 0.12) 0%, rgba(194, 37, 92, 0.07) 48%, rgba(217, 72, 15, 0.03) 72%, transparent 85%);
-    --dm-surface-lit: linear-gradient(135deg, rgba(112, 72, 232, 0.09) 0%, rgba(194, 37, 92, 0.065) 58%, rgba(217, 72, 15, 0.05) 100%);
-    --dm-shadow-card: 0 1px 0 var(--dm-border-subtle), 0 8px 16px -12px rgba(45, 28, 86, 0.14);
-    --dm-shadow-lit: 0 0 0 1px var(--dm-border-active), 0 12px 28px -16px rgba(112, 72, 232, 0.28), 0 0 36px -8px rgba(194, 37, 92, 0.14);
-    --dm-shadow-stage-inset: inset 0 -48px 64px -48px rgba(112, 72, 232, 0.08), 0 1px 2px rgba(14, 20, 34, 0.06);
+    --dm-aura-stage: radial-gradient(ellipse 68% 54% at 50% 18%, rgba(239, 236, 228, 0.72) 0%, transparent 80%);
+    --dm-aura-interstitial: radial-gradient(ellipse 56% 58% at 50% 42%, rgba(239, 236, 228, 0.65) 0%, transparent 82%);
+    --dm-surface-lit: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(250, 249, 245, 1) 100%);
+    --dm-shadow-card: 0 1px 0 var(--dm-border-subtle), 0 4px 12px -8px rgba(20, 23, 21, 0.10);
+    --dm-shadow-lit: 0 1px 2px rgba(20, 23, 21, 0.06), 0 8px 20px -12px rgba(27, 58, 45, 0.16);
+    --dm-shadow-stage-inset: inset 0 -36px 48px -40px rgba(20, 23, 21, 0.05), 0 1px 2px rgba(20, 23, 21, 0.04);
     --dm-card-pad-x: 1.5rem;
     --dm-control-height: 2.25rem;
   }
@@ -87,20 +87,18 @@
       align-items: center;
     }
   }
-  /* Fixed-width (480px) recessed Halogen Segmented Capsule dead-center in the global header. */
-  /* One segmented control (Round 10, T5: four switcher designs became one): a deep track, the chosen item a paper
-     thumb. Deal intel and the Brief tabs both use it; the black-filled segment is retired. */
+  /* One segmented control (Round 10, T5): warm stone track, forest-sage active thumb. */
   .segmented { @apply rounded-full border border-hairline bg-deep p-1; }
   .segmented-item {
     @apply inline-flex min-h-10 items-center justify-center rounded-full px-4 t-small font-medium text-slate transition duration-quick ease-settle hover:text-ink active:scale-press;
   }
   .segmented-item[aria-selected='true'],
-  .segmented-item[aria-current='page'] { @apply bg-paper text-ink shadow-sm; }
-  /* Deal intel chips (2026-12-14): reference drawers under the deal card. Paper, hairline, ink when open; the chevron turns. */
+  .segmented-item[aria-current='page'] { @apply bg-forest-soft text-forest-ink shadow-sm; }
+  /* Deal intel chips (2026-12-14): reference drawers under the deal card. Paper, hairline, forest ink when open; the chevron turns. */
   .intel-chip {
-    @apply inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 t-small font-medium text-ink shadow-sm transition duration-quick ease-settle hover:border-ink active:scale-press;
+    @apply inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 t-small font-medium text-ink shadow-sm transition duration-quick ease-settle hover:border-forest active:scale-press;
   }
-  .intel-chip[aria-selected='true'] { @apply border-ink; }
+  .intel-chip[aria-selected='true'] { @apply border-forest bg-forest-soft text-forest-ink; }
   .intel-chip[aria-selected='true'] svg:last-child { @apply rotate-180; }
   .nav-capsule {
     width: 22.5rem;
@@ -113,12 +111,9 @@
     left: 4px;
     width: calc((100% - 8px) / 3);
     border-radius: 9999px;
-    background: theme('colors.paper');
-    border: 1px solid rgba(112, 72, 232, 0.24);
-    box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.06),
-      0 4px 16px rgba(112, 72, 232, 0.14),
-      inset 0 1px 0 theme('colors.paper');
+    background: theme('colors.forest.soft');
+    border: 1px solid rgba(27, 58, 45, 0.14);
+    box-shadow: 0 1px 2px rgba(20, 23, 21, 0.05);
     transition: transform theme('transitionDuration.pop') cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
   }
@@ -201,12 +196,11 @@
   .card { @apply rounded-card border border-hairline bg-paper shadow-card; }
   .panel { @apply rounded-panel bg-deep; }
 
-  /* Actions. Unified Editorial Ink & Atelier primary CTA: solid tableInkBorder fill, canvasPaper ink, tableInkHover hover.
-     Zero multi-hue rainbow gradients on buttons or path nodes; pillar colours are identity only. */
+  /* Actions. Unified Warm Editorial + Forest Green primary CTA: max one primary CTA per screen. */
   .btn-primary {
-    @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-body font-medium text-paper shadow-sm transition hover:bg-tableInkHover disabled:cursor-not-allowed disabled:bg-muted disabled:text-slate disabled:shadow-none;
+    @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-forest px-6 text-body font-medium text-paper shadow-sm transition hover:bg-forest-hover disabled:cursor-not-allowed disabled:bg-muted disabled:text-slate disabled:shadow-none;
   }
-  .btn-primary:active:not(:disabled) { box-shadow: inset 0 2px 0 rgb(14 17 22 / 0.18); }
+  .btn-primary:active:not(:disabled) { box-shadow: inset 0 2px 0 rgb(20 23 21 / 0.18); }
   .btn-primary.btn-on-ink {
     @apply min-h-12 rounded-panel bg-paper px-5 text-small font-medium text-ink shadow-sm hover:bg-deep;
   }
@@ -256,8 +250,8 @@
 
   /* Choice rows used for one-question-per-screen steps. */
   .choice {
-    @apply flex min-h-16 w-full items-center gap-4 rounded-panel border border-tableHairline bg-paper px-4 py-3 text-left transition hover:border-ink hover:bg-stagePaper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
-    /* Focus is a ring outside the card, never the ink border a pick wears (Round 7, B-022). */
+    @apply flex min-h-16 w-full items-center gap-4 rounded-panel border border-tableHairline bg-paper px-4 py-3 text-left transition hover:border-forest hover:bg-stagePaper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest;
+    /* Focus is a ring outside the card, never the border a pick wears (Round 7, B-022). */
   }
   .choice[aria-pressed='true'] { @apply border-ink bg-paper; }
   /* A company's bespoke case at setup stands out until picked; then ink marks the pick like any other (2026-12-06). */
@@ -272,7 +266,7 @@
   .btn-primary, .btn-ink-cta, .btn-quiet, .btn-icon, .btn-profit, .btn-leak, .choice { @apply ease-settle; transition-property: color, background-color, border-color, box-shadow, filter, opacity, transform; }
   .btn-primary:active:not(:disabled), .btn-ink-cta:active:not(:disabled), .btn-quiet:active:not(:disabled), .btn-icon:active, .btn-profit:active, .btn-leak:active, .choice:active:not(:disabled) { @apply scale-press duration-instant; }
   .keycap { @apply grid h-7 w-7 shrink-0 place-items-center rounded-sm border-2 border-rule-strong t-small font-medium text-slate transition-colors duration-quick; }
-  .choice:not([aria-pressed='true']):hover:not(:disabled) .keycap, .choice:not([aria-pressed='true']):focus-visible .keycap { @apply border-ink text-ink; }
+  .choice:not([aria-pressed='true']):hover:not(:disabled) .keycap, .choice:not([aria-pressed='true']):focus-visible .keycap { @apply border-forest text-forest-ink; }
   .choice[aria-pressed='true'] .keycap { @apply border-ink bg-ink text-white; }
   .choice[data-state='right'] { @apply animate-land; }
   .choice[data-state='right'] .keycap { @apply border-profit bg-profit text-white; }
@@ -297,9 +291,9 @@
     );
   }
 
-  /* Compact Solid Editorial Ink CTA for live Deal Room inline dock (zero consumer gradient). */
+  /* Compact Solid Forest Green CTA for live Deal Room inline dock (zero consumer gradient). */
   .btn-ink-cta {
-    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 t-small font-medium text-paper shadow-sm transition hover:bg-tableInkHover disabled:cursor-not-allowed disabled:bg-muted disabled:text-slate;
+    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-forest px-5 t-small font-medium text-paper shadow-sm transition hover:bg-forest-hover disabled:cursor-not-allowed disabled:bg-muted disabled:text-slate;
   }
 
   /* Principal Spatial UI Spec: Focus-Scale, Proximity & Backchannel Deal Room Stage. */
@@ -331,11 +325,10 @@
       min-height: 0;
     }
   }
-  /* Your move (UX-02): a choice lifts under the pointer, its key inks; the press and the pick come from .choice. */
-  /* The journey in the same art (wave C): the next step on the path sits in the lamp, the route between steps is drawn in ink. */
+  /* Tier 1 Active Focus card on Deal progression: crisp paper + 1.5px forest green border, zero purple glow. */
   .path-node-lit {
-    background-color: var(--dm-surface-card);
-    background-image: var(--dm-surface-lit);
+    background-color: theme('colors.paper');
+    border: 1.5px solid theme('colors.forest.DEFAULT');
     box-shadow: var(--dm-shadow-lit), 0 0 0 0 theme('colors.lamp');
   }
   .path-route {
