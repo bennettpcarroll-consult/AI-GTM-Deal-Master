@@ -31,7 +31,7 @@ function ModuleRow({ module, state, label }: { module: MarketModule; state: AppS
       >
         <span className="flex min-w-0 flex-col">
           <span className="t-body font-medium text-ink">{module.title}</span>
-          <span className="t-small truncate text-slate">
+          <span className="t-small line-clamp-2 text-slate">
             {module.inDeal && <span data-in-deal="" className="font-medium text-ink">{label.inDeal} · </span>}
             {module.subject}
           </span>
@@ -132,13 +132,16 @@ export default function SkillsPage() {
         <PageShellHeader title={words.label} />
 
         {next && meeting && (
-          <section data-next-module={next.id} aria-label={fill(words.next, { n: meeting.n })} className="lit-set flex flex-col gap-4 rounded-card border border-tableHairline p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between lg:p-8">
-            <div className="flex min-w-0 flex-col gap-1">
-              <p className="t-small font-medium text-slate">{fill(words.next, { n: meeting.n })}</p>
-              <p className="t-title text-ink">{next.title}</p>
-              <p className="t-body text-slate">{next.subject}</p>
+          <section data-next-module={next.id} aria-label={fill(words.next, { n: meeting.n })} className="lit-set flex flex-col gap-3 rounded-card border border-tableHairline px-5 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <p className="t-small font-medium text-slate">
+                {fill(words.next, { n: meeting.n })}
+                {' · '}
+                <span className="font-medium text-ink">{next.title}</span>
+              </p>
+              <p className="t-small text-slate">{next.subject}</p>
             </div>
-            <Link href={moduleHref(next.id)} className="btn-primary shrink-0 sm:w-auto sm:px-10">
+            <Link href={moduleHref(next.id)} className="btn-primary shrink-0 sm:w-auto sm:px-6">
               {state.modules?.[next.id] ? words.again : words.start}
             </Link>
           </section>

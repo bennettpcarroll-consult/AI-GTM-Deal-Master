@@ -239,7 +239,7 @@ export function DealSheet({
       </div>
 
       {railSlot}
-      <BackchannelThread messages={backchannel} onlineCount={onlineCount} />
+      <BackchannelThread messages={backchannel} onlineCount={onlineCount} showOnline={false} />
 
       {carryQuote && (
         <details className="group rounded-panel bg-deep/80 px-4 py-3" aria-label="Carried from last meeting">

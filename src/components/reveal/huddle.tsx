@@ -70,7 +70,7 @@ export function Huddle({
               <>
             <Eyebrow>Your pick</Eyebrow>
             <div className="grid grid-cols-1 gap-2" role="radiogroup" aria-label={ask}>
-              {options.map((option) => {
+              {options.map((option, index) => {
                 const active = option.id === selectedId;
                 return (
                   <button
@@ -83,7 +83,12 @@ export function Huddle({
                       active ? 'border-ink' : 'border-hairline hover:border-rule-strong'
                     }`}
                   >
-                    <span className={`t-small font-medium leading-snug ${active ? 'text-ink' : 'text-charcoal'}`}>{option.label}</span>
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span className="keycap shrink-0" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                      <span className={`t-small font-medium leading-snug ${active ? 'text-ink' : 'text-charcoal'}`}>{option.label}</span>
+                    </span>
                     {active && <Check className="h-4 w-4 shrink-0 text-ink" strokeWidth={2.25} aria-hidden="true" />}
                   </button>
                 );

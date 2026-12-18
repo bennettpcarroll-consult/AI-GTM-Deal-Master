@@ -369,14 +369,19 @@ export function DealCard({
   const provenCount = board.filter((row) => row.state === 'proven').length;
   const needs = fill(boardWords.needs, { signals: header.needsLabels.join(', ') });
 
-  // The account brief drawer: three lines the brief already holds (the thesis, the veto and why, the rival and our
-  // counter), then the full brief. Nothing is written here that the brief does not say.
+  // The account brief drawer: net-new dossier facts the command banner does not already repeat (account situation,
+  // the veto holder and why they can block, and the rival counter), then a link to the full brief.
   const counter = brief.company?.rivals.find((card) => card.rival.id === rival?.id)?.counter;
+  const situationLine =
+    brief.account.situation && brief.account.situation !== thesis && brief.account.situation !== note
+      ? brief.account.situation
+      : null;
   const briefLines = [
-    thesis,
+    situationLine,
     veto && brief.veto.reason ? fill(words.brief_veto, { name: vetoName, reason: brief.veto.reason }) : null,
     rival && counter ? fill(words.brief_rival, { rival: rival.name, counter }) : null
   ].filter((line): line is string => Boolean(line));
+  if (briefLines.length === 0 && thesis) briefLines.push(thesis);
 
   const tagLine = tag && (
     <span
