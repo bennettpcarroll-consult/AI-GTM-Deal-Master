@@ -23,20 +23,29 @@ export interface Forecast {
   slipped: { from: string; meeting: number } | null;
 }
 
-/** Every signal a buyer has stated verbatim in any meeting of this deal. */
+/**
+ * Every signal currently verified in the buyer's words across the deal.
+ * Chronological: a verbatim proof (`bars === 4`) verifies a signal; if a later failed meeting
+ * challenges that signal (`passed === false` with `bars < 4`), qualification decays to at-risk
+ * and holds stage advancement until re-verified by buyer proof.
+ */
 export function provenSignals(trajectory: Pick<Trajectory, 'sessions'>): Set<SignalId> {
-  return new Set(
-    trajectory.sessions
-      .filter((session) => session.mode === 'drill')
-      .flatMap((session) => Object.values(session.bindings).filter((binding) => binding.bars === 4).map((binding) => binding.signal))
-  );
+  const active = new Set<SignalId>();
+  for (const session of trajectory.sessions.filter((s) => s.mode === 'drill')) {
+    for (const binding of Object.values(session.bindings)) {
+      if (!binding) continue;
+      if (binding.bars === 4) active.add(binding.signal);
+      else if (session.passed === false && active.has(binding.signal)) active.delete(binding.signal);
+    }
+  }
+  return active;
 }
 
 export function forecastFor(curriculum: Curriculum, trajectory: Trajectory): Forecast {
   const proven = provenSignals(trajectory);
   const { stages, gates } = curriculum.room.forecast;
   const missing = (need: readonly SignalId[]) => SIGNAL_IDS.filter((signal) => need.includes(signal) && !proven.has(signal));
-  // Cumulative gates: a stage is reached when every gate before it is met.
+  // Cumulative gates in buying order: Discovery -> Validation -> Business case -> Procurement.
   let earned = 0;
   while (earned < gates.length && missing(gates.slice(0, earned + 1).flat()).length === 0) earned += 1;
   if (trajectory.finalReview?.passed) earned = 4;

@@ -49,17 +49,41 @@ describe('one deal board', () => {
     expect(board.find((row) => row.signal === 'competition')?.state).toBe('open');
   });
 
-  // Round 14, T5 (3 of 3; Benney's deal-mechanics brief): five buying stages with cumulative exit criteria replace the
-  // forecast words, and a deal slips one stage while its latest meeting has no next step.
+  // Buying-order stage exit gates (2026-12-18): Discovery [identify_pain, metrics] -> Validation [decision_criteria, champion]
+  // -> Business case [economic_buyer, competition] -> Procurement [decision_process, paper_process] -> Closed won.
   it('counts a signal the buyer states in any meeting, whatever it targeted, and names what the next stage needs', () => {
     const [first, second] = curriculum.room.forecast.gates;
-    const early = forecastFor(curriculum, deal([meeting('m1', [{ signal: 'identify_pain', bars: 4, by: 'Gemma', text: 'Rework.' }])]));
+    expect(curriculum.room.forecast.gates).toEqual([
+      ['identify_pain', 'metrics'],
+      ['decision_criteria', 'champion'],
+      ['economic_buyer', 'competition'],
+      ['decision_process', 'paper_process']
+    ]);
+    const early = forecastFor(curriculum, deal([meeting('m1', [{ signal: 'competition', bars: 4, by: 'Gemma', text: 'OpenAI is on the floor.' }])]));
     expect(early).toMatchObject({ stage: 0, label: 'Discovery', verified: 1, slots: 8, slipped: null });
-    expect(early.needs).toEqual(first);
+    expect(early.needs).toEqual(SIGNAL_IDS.filter((signal) => first.includes(signal)));
     const opening = first.map((signal) => ({ signal, bars: 4 as const, by: 'Jisoo', text: 'Yes.' }));
     const validation = forecastFor(curriculum, deal([meeting('m1', opening)]));
     expect(validation.label).toBe('Validation');
-    expect(validation.needs).toEqual([...first, ...second].filter((signal) => !first.includes(signal)));
+    expect(validation.needs).toEqual(SIGNAL_IDS.filter((signal) => second.includes(signal)));
+  });
+
+  it('decays qualification to at_risk when a later failed meeting challenges a proven signal, and heals on re-verification', () => {
+    const [first] = curriculum.room.forecast.gates;
+    const won = meeting('m1', first.map((signal) => ({ signal, bars: 4 as const, by: 'Jisoo', text: 'A$1.4M baseline.' })));
+    const challenged = { ...meeting('m2', [{ signal: 'metrics', bars: 3, by: 'Ewan', text: 'Finance questions that math.' }]), passed: false };
+    const decayedBoard = dealBoard(curriculum, deal([won, challenged]));
+    const metricsRow = decayedBoard.find((row) => row.signal === 'metrics');
+    expect(metricsRow).toMatchObject({ state: 'at_risk', moved: true, quote: 'A$1.4M baseline.' });
+    // Stage advancement is held while a gate signal is in Re-test.
+    const decayedForecast = forecastFor(curriculum, deal([won, challenged]));
+    expect(decayedForecast.stage).toBe(0);
+    expect(decayedForecast.needs).toContain('metrics');
+    // Re-verifying the signal heals it back to proven and restores Validation.
+    const healed = meeting('m3', [{ signal: 'metrics', bars: 4, by: 'Ewan', text: 'A$1.4M Year 1 signed off.' }]);
+    const healedBoard = dealBoard(curriculum, deal([won, challenged, healed]));
+    expect(healedBoard.find((row) => row.signal === 'metrics')).toMatchObject({ state: 'proven', previousState: 'at_risk', moved: true });
+    expect(forecastFor(curriculum, deal([won, challenged, healed])).label).toBe('Validation');
   });
 
   it('a deal slips one stage while its latest meeting has no next step, and recovers when that meeting is won', () => {
@@ -76,11 +100,18 @@ describe('one deal board', () => {
     expect(read('src/components/room-session.tsx')).toContain('after.slipped');
   });
 
-  it('every deal screen reads the board, and the retired counts stay gone', () => {
+  it('every deal screen reads the 4-stage board, supports inline pillar dossier & Beat 3 return auto-peek, and keeps retired counts gone', () => {
     const card = read('src/components/deal-card.tsx');
+    const boardUi = read('src/components/deal-board.tsx');
+    const shell = read('src/components/app-shell.tsx');
     const room = read('src/components/room-session.tsx');
     const recap = read('src/app/recap/[tier]/recap-page.tsx');
     for (const source of [card, room, recap]) expect(source).toContain('<DealBoard');
+    expect(boardUi).toContain('data-stage-column');
+    expect(boardUi).toContain('data-pillar-dossier');
+    expect(card).toContain('justReturned');
+    expect(card).toContain('data-progress-badge');
+    expect(shell).toContain('data-nav-dot');
     expect(card).not.toContain('${forecast.verified}/${forecast.slots}');
     expect(room).not.toMatch(/label: 'Trust'/);
     expect(room).not.toMatch(/label: 'Signals'/);

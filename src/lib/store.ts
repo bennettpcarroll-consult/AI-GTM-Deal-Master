@@ -82,6 +82,8 @@ export interface Trajectory {
   finalReview?: BossProgress;
   /** Persistent Account Pod selections (Pre-Call Plays, Delegated Breakout assets, alignment delta). */
   pod?: TrajectoryPodState;
+  /** Last inspected MEDDPICC signal signatures keyed by SignalId, so New / Re-test badges clear once viewed. */
+  seenSignals?: Partial<Record<SignalId, string>>;
 }
 
 export interface TrajectoryPodState {
@@ -465,6 +467,25 @@ export function adjustPodAlignment(
               ...trajectory.pod,
               alignmentBonus: Math.max(-25, Math.min(20, (trajectory.pod?.alignmentBonus ?? 0) + delta))
             }
+          }
+        : trajectory
+    )
+  };
+}
+
+/** Records the latest MEDDPICC board signatures the user has inspected on this deal. */
+export function markSignalsSeen(
+  state: AppState,
+  trajectoryIdToUpdate: string,
+  seen: Partial<Record<SignalId, string>>
+): AppState {
+  return {
+    ...state,
+    trajectories: state.trajectories.map((trajectory) =>
+      trajectory.id === trajectoryIdToUpdate
+        ? {
+            ...trajectory,
+            seenSignals: { ...(trajectory.seenSignals ?? {}), ...seen }
           }
         : trajectory
     )

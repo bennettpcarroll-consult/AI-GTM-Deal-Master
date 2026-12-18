@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Check, ChevronDown, ChevronRight, Repeat } from 'lucide-react';
 import { briefFaces } from '@/components/brief/brief-people';
 import { ProofMeter, VendorBadge } from '@/components/ui';
@@ -9,7 +9,7 @@ import { VetoBadge } from '@/components/veto-badge';
 import { categoryStyle } from '@/lib/brand';
 import { dealBrief } from '@/lib/brief';
 import { forecastFor, provenOutside } from '@/lib/forecast';
-import { dealBoard } from '@/lib/deal-board';
+import { boardSeenSnapshot, dealBoard, signalSignature, unseenBoardCounts } from '@/lib/deal-board';
 import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
 import { meetingMission, meetingTargets } from '@/lib/deal-mission';
 import { dealHeader } from '@/lib/deal-header';
@@ -50,7 +50,9 @@ export function DealHairline({
   threeYearSub,
   vetoSummary,
   vetoCold = false,
-  accent
+  accent,
+  newCount = 0,
+  retestCount = 0
 }: {
   account: string;
   figure: string;
@@ -84,6 +86,10 @@ export function DealHairline({
   vetoSummary?: string;
   vetoCold?: boolean;
   accent?: string;
+  /** Unseen newly unlocked MEDDPICC pillars. */
+  newCount?: number;
+  /** Active at-risk MEDDPICC pillars needing re-test. */
+  retestCount?: number;
 }) {
   // The stage is a neutral cell on every stage: danger red is only for a veto. A slip is an amber dot, Closed won green.
   const stageDot = slipped ? 'bg-caution' : closedWon ? 'bg-profit' : null;
@@ -94,6 +100,13 @@ export function DealHairline({
     </>
   );
   const dots = Array.from({ length: total }, (_, index) => index < proven);
+  const progressAria =
+    retestCount > 0
+      ? `${proven} of ${total}, ${retestCount} re-test`
+      : newCount > 0
+        ? `${proven} of ${total}, ${newCount} new`
+        : `${proven} of ${total}`;
+
   if (onBrief && kpiLabels) {
     return (
       <div data-deal-bar="" data-deal-spine="" className="flex flex-col gap-5">
@@ -150,13 +163,24 @@ export function DealHairline({
               data-spine-pill="ledger"
               onClick={onLedger}
               aria-expanded={ledgerOpen}
-              aria-label={`${proven} of ${total}`}
+              aria-label={progressAria}
               className={`-m-1.5 flex min-h-tap flex-col justify-center gap-1 rounded-panel p-1.5 text-left transition duration-quick ease-settle hover:bg-deep focus-visible:outline-rule-strong ${
                 ledgerOpen ? 'bg-deep' : ''
               }`}
             >
               <span className="flex items-center justify-between gap-1 t-small font-medium text-slate">
-                <span>{kpiLabels.progress}</span>
+                <span className="inline-flex min-w-0 items-center gap-1.5">
+                  <span className="truncate">{kpiLabels.progress}</span>
+                  {retestCount > 0 ? (
+                    <span data-progress-badge="retest" className="shrink-0 whitespace-nowrap rounded-full bg-caution-soft px-1.5 py-0.5 text-small font-medium text-caution-ink">
+                      {retestCount} re-test
+                    </span>
+                  ) : newCount > 0 ? (
+                    <span data-progress-badge="new" className="shrink-0 whitespace-nowrap rounded-full bg-profit-soft px-1.5 py-0.5 text-small font-medium text-profit-ink">
+                      +{newCount} new
+                    </span>
+                  ) : null}
+                </span>
                 <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-slate transition duration-quick ease-settle ${ledgerOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </span>
               <ProofMeter
@@ -248,6 +272,8 @@ export function DealCard({
   node,
   played = {},
   due = 0,
+  justReturned = false,
+  onMarkSignalsSeen,
   sequence,
   renderSequence
 }: {
@@ -259,17 +285,45 @@ export function DealCard({
   played?: Record<string, unknown>;
   /** Missed moves due today (dueSharpen): rendered inside the active step card footer. */
   due?: number;
+  /** True right after returning from a completed meeting (?done=...): auto-peeks the ledger when signals moved. */
+  justReturned?: boolean;
+  /** Persists inspected signal signatures onto the trajectory so New badges clear once viewed. */
+  onMarkSignalsSeen?: (seen: Partial<Record<SignalId, string>>) => void;
   /** Optional static Deal progression timeline card. */
   sequence?: ReactNode;
   /** Preferred render prop receiving the active meeting's mission, primary CTA, and contextual prep links. */
   renderSequence?: (active: DealActiveStepSlot) => ReactNode;
 }) {
+  const board = dealBoard(curriculum, trajectory);
+  const { newSignals, retestSignals } = unseenBoardCounts(board, trajectory.seenSignals);
+  const hasReturnMovement = board.some((row) => row.moved || row.state === 'at_risk');
+
   // One drawer at a time, each dropping directly beneath the telemetry strip. Esc closes it.
   const [drawer, setDrawer] = useState<'ledger' | 'brief' | null>(null);
-  const toggle = (which: 'ledger' | 'brief') => setDrawer((open) => (open === which ? null : which));
+  const autoPeekedRef = useRef(false);
+  const markAllSeen = () => {
+    if (onMarkSignalsSeen && newSignals.length > 0) {
+      onMarkSignalsSeen(boardSeenSnapshot(board));
+    }
+  };
+  const toggle = (which: 'ledger' | 'brief') => {
+    if (drawer === 'ledger') markAllSeen();
+    setDrawer((open) => (open === which ? null : which));
+  };
+
+  useEffect(() => {
+    if (!justReturned || !hasReturnMovement || autoPeekedRef.current) return;
+    autoPeekedRef.current = true;
+    // Beat 3 choreography: 450ms meeting row progressBeat finishes, then 200ms later the ledger peeks open so
+    // newly unlocked tiles visibly rise in their Stage column.
+    const timer = window.setTimeout(() => setDrawer('ledger'), 650);
+    return () => window.clearTimeout(timer);
+  }, [justReturned, hasReturnMovement]);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        if (drawer === 'ledger') markAllSeen();
         setDrawer(null);
         return;
       }
@@ -284,7 +338,8 @@ export function DealCard({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [drawer, newSignals.length]);
 
   const words = curriculum.room.deal_card;
   const noteWords = curriculum.room.champion_note;
@@ -295,7 +350,6 @@ export function DealCard({
   const rubric = curriculum.rubrics[tier];
   const forecast = forecastFor(curriculum, trajectory);
   const boardWords = curriculum.room.board;
-  const board = dealBoard(curriculum, trajectory);
   const economics = dealEconomics(curriculum, trajectory);
   const cluster = curriculum.clusters[trajectory.clusterId];
   const vertical = curriculum.verticals[trajectory.verticalId];
@@ -467,11 +521,13 @@ export function DealCard({
       vetoSummary={vetoSummary}
       vetoCold={vetoCold}
       accent={COLOR.forest.DEFAULT}
+      newCount={newSignals.length}
+      retestCount={retestSignals.length}
       meter={board.map((row) => ({
         key: row.signal,
         proven: row.state === 'proven',
         fresh: Boolean(row.moved && row.state === 'proven'),
-        risk: header.red.includes(row.signal)
+        risk: header.red.includes(row.signal) || row.state === 'at_risk'
       }))}
     />
   );
@@ -484,7 +540,22 @@ export function DealCard({
           data-board-strip=""
           className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6"
         >
-          <DealBoard rows={board} words={boardWords} nameFor={nameFor} highlight={header.targets} risk={header.red} />
+          <DealBoard
+            rows={board}
+            words={boardWords}
+            nameFor={nameFor}
+            highlight={header.targets}
+            risk={header.red}
+            seenSignals={trajectory.seenSignals}
+            activeMeetingHref={node.href}
+            activeMeetingNumber={meetingN}
+            onInspectSignal={(signal) => {
+              const row = board.find((item) => item.signal === signal);
+              if (row && onMarkSignalsSeen) {
+                onMarkSignalsSeen({ [signal]: signalSignature(row) });
+              }
+            }}
+          />
           {ebRow?.state === 'proven' && economics.overLimit && economics.signingLimitK !== null && (
             <p className="t-small text-charcoal">
               <span className="font-medium text-ink">{words.signs}</span>

@@ -1,15 +1,16 @@
-import { SIGNAL_IDS, type SignalId } from './curriculum/schema';
+import { SIGNAL_IDS, type SignalId, type Tier } from './curriculum/schema';
 import type { Binding, Turn } from './simulator';
 import type { Trajectory } from './store';
 import { signalDefinitions, type Curriculum } from './curriculum/load';
 
 /**
- * One deal board (Round 12, T1, 2 of 2): the eight MEDDPICC signals of this deal, each with its state and the buyer
- * behind it, read the same way by the Deal page, the debrief and the deal review. It replaces the four counts the
- * deal used to show (room chips, "2 / 2", "6/22", "6 verified"). A signal is proven once the buyer states it in any
- * meeting; a later statement replaces the earlier one, so a reframed metric shows its newest words (A-006).
+ * One deal board (Round 12, T1; upgraded 2026-12-18 to 4-Stage Exit-Gate Matrix with qualification decay):
+ * the eight MEDDPICC signals of this deal, each with its state and the buyer behind it, read the same way
+ * by the Deal page, the debrief and the deal review. A signal is proven when the buyer states it verbatim;
+ * a later statement replaces the earlier quote. If a later meeting fails on a previously proven signal,
+ * qualification decays to `at_risk` (Re-test) while preserving the original buyer quote until re-verified.
  */
-export type BoardState = 'open' | 'heard' | 'proven';
+export type BoardState = 'open' | 'heard' | 'proven' | 'at_risk';
 
 export interface BoardRow {
   signal: SignalId;
@@ -18,13 +19,30 @@ export interface BoardRow {
   /** The buyer who proved it, as the transcript names them ("Name, Role" or a seated role). */
   by: string | null;
   quote: string | null;
-  /** Proven in the latest meeting and not before. */
+  /** State changed in the latest meeting (newly proven, re-verified from at_risk, or shifted to at_risk). */
   moved: boolean;
+  /** State before the latest meeting (used by the Debrief delta strip). */
+  previousState?: BoardState;
+  /** Deal meeting number (1–12) where this signal was most recently proven. */
+  meetingNumber?: number | null;
+  /** Why a previously proven signal was reopened for re-test. */
+  retestReason?: string | null;
 }
 
 interface Meeting {
+  tier?: Tier;
+  drillId?: string | null;
+  passed?: boolean;
   bindings: Partial<Record<SignalId, Binding>>;
   transcript: Turn[];
+}
+
+function meetingNumberOf(curriculum: Curriculum, meeting: Meeting): number | null {
+  if (!meeting.tier) return null;
+  const rubric = curriculum.rubrics[meeting.tier];
+  if (!rubric) return null;
+  const idx = meeting.drillId ? rubric.drills.findIndex((drill) => drill.id === meeting.drillId) : -1;
+  return (meeting.tier - 1) * 3 + Math.max(idx, 0) + 1;
 }
 
 /** The board after every drill of this deal, plus an optional meeting not yet saved (the debrief's own). */
@@ -33,10 +51,27 @@ export function dealBoard(curriculum: Curriculum, trajectory: Pick<Trajectory, '
   const definitions = signalDefinitions(curriculum);
   const rows = new Map<SignalId, BoardRow>();
   for (const signal of SIGNAL_IDS) {
-    rows.set(signal, { signal, label: definitions.find((definition) => definition.id === signal)?.label ?? signal, state: 'open', by: null, quote: null, moved: false });
+    rows.set(signal, {
+      signal,
+      label: definitions.find((definition) => definition.id === signal)?.label ?? signal,
+      state: 'open',
+      by: null,
+      quote: null,
+      moved: false,
+      previousState: 'open',
+      meetingNumber: null,
+      retestReason: null
+    });
   }
   meetings.forEach((meeting, index) => {
     const last = index === meetings.length - 1;
+    const n = meetingNumberOf(curriculum, meeting);
+    if (last) {
+      for (const row of rows.values()) {
+        row.previousState = row.state;
+        row.moved = false;
+      }
+    }
     for (const binding of Object.values(meeting.bindings)) {
       if (!binding) continue;
       const row = rows.get(binding.signal);
@@ -44,7 +79,21 @@ export function dealBoard(curriculum: Curriculum, trajectory: Pick<Trajectory, '
       if (binding.bars === 4) {
         const turn = meeting.transcript.find((candidate) => candidate.id === binding.transcript_turn_id);
         const before = row.state;
-        Object.assign(row, { state: 'proven', by: turn?.speakerRole ?? row.by, quote: turn?.content ?? row.quote, moved: last && before !== 'proven' });
+        Object.assign(row, {
+          state: 'proven' as BoardState,
+          by: turn?.speakerRole ?? row.by,
+          quote: turn?.content ?? row.quote,
+          meetingNumber: n ?? row.meetingNumber ?? null,
+          retestReason: null,
+          moved: last && before !== 'proven'
+        });
+      } else if (meeting.passed === false && row.state === 'proven') {
+        // Qualification decay: a failed meeting that challenged a previously proven signal reopens it for re-test.
+        Object.assign(row, {
+          state: 'at_risk' as BoardState,
+          retestReason: n ? `Reopened in meeting ${n} — needs buyer re-verification.` : 'Challenged in latest meeting — needs buyer re-verification.',
+          moved: last
+        });
       } else if (binding.bars === 3 && row.state === 'open') {
         row.state = 'heard';
       }
@@ -53,15 +102,50 @@ export function dealBoard(curriculum: Curriculum, trajectory: Pick<Trajectory, '
   return SIGNAL_IDS.map((signal) => rows.get(signal)!);
 }
 
+/** Stable signature for a board row's current verification state, used to track unseen New / Re-test flags. */
+export function signalSignature(row: Pick<BoardRow, 'state' | 'meetingNumber' | 'quote'>): string {
+  return `${row.state}:${row.meetingNumber ?? 0}:${row.quote ?? ''}`;
+}
+
+/** Builds a full seenSignals snapshot from the current board rows. */
+export function boardSeenSnapshot(rows: BoardRow[]): Partial<Record<SignalId, string>> {
+  const out: Partial<Record<SignalId, string>> = {};
+  for (const row of rows) {
+    if (row.state === 'proven' || row.state === 'at_risk') {
+      out[row.signal] = signalSignature(row);
+    }
+  }
+  return out;
+}
+
+/** Returns unseen newly proven signals and active at-risk signals requiring re-test. */
+export function unseenBoardCounts(
+  rows: BoardRow[],
+  seen?: Partial<Record<SignalId, string>>
+): { newSignals: SignalId[]; retestSignals: SignalId[] } {
+  const newSignals: SignalId[] = [];
+  const retestSignals: SignalId[] = [];
+  for (const row of rows) {
+    if (row.state === 'at_risk') {
+      retestSignals.push(row.signal);
+    } else if (row.state === 'proven') {
+      const sig = signalSignature(row);
+      const unseen = seen ? seen[row.signal] !== sig : row.moved;
+      if (unseen) newSignals.push(row.signal);
+    }
+  }
+  return { newSignals, retestSignals };
+}
+
 /** Fills "{name}" slots in board and stage copy. */
 export const fillBoard = (template: string, values: Record<string, string | number>) => template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 
 /**
  * A proven cell is never dashed. The dashed edge is only an open or heard target of this meeting.
- * Red is a slipped or at-risk signal that is still unproven.
+ * Red/amber marks a slipped or at-risk signal.
  */
 export function boardChrome(state: BoardState, highlighted: boolean, atRisk: boolean): { dashed: boolean; danger: boolean } {
-  return { dashed: highlighted && state !== 'proven', danger: atRisk && state !== 'proven' };
+  return { dashed: highlighted && state !== 'proven', danger: state === 'at_risk' || (atRisk && state !== 'proven') };
 }
 
 /** One line for the debrief: what this meeting won, and what is still open. Nothing won names the slip. */

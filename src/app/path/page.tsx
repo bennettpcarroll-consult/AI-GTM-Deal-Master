@@ -15,7 +15,7 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type MarketVerticalId, type Tier } from '@/lib/curriculum/schema';
 import { drillIdOf, meetingState, meetingStateWord } from '@/lib/meeting-state';
 import { dealMeeting, pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
-import { addOrActivateTrajectory, setReviewer } from '@/lib/store';
+import { addOrActivateTrajectory, markSignalsSeen, setReviewer } from '@/lib/store';
 import { dayKey } from '@/lib/engagement';
 import { dueSharpen } from '@/lib/sharpen';
 import { useAppState } from '@/lib/use-app-state';
@@ -265,6 +265,8 @@ export default function PathPage() {
                 node={upNext.node}
                 played={state.modules}
                 due={due}
+                justReturned={Boolean(doneHref)}
+                onMarkSignalsSeen={(seen) => update((current) => markSignalsSeen(current, trajectory.id, seen))}
                 renderSequence={renderTimeline}
               />
             ) : (
