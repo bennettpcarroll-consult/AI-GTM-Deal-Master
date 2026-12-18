@@ -2339,10 +2339,10 @@ function Debrief({
                               </span>
                             </div>
                             {row.quote && (
-                              <p className="t-spoken text-ink">
-                                “{row.quote}”
-                                {row.by && <span className="t-small font-medium text-slate"> — {nameOf(row.by)}</span>}
-                              </p>
+                              <div className="flex flex-col gap-0.5">
+                                <p className="t-spoken text-ink">“{row.quote}”</p>
+                                {row.by && <p className="t-small font-medium text-slate">— {nameOf(row.by)}</p>}
+                              </div>
                             )}
                             {isRisk && row.retestReason && (
                               <p className="t-small font-medium text-caution-ink">{row.retestReason}</p>

@@ -169,27 +169,27 @@ export function DealHairline({
               }`}
             >
               <span className="flex items-center justify-between gap-1 t-small font-medium text-slate">
-                <span className="inline-flex min-w-0 items-center gap-1.5">
-                  <span className="truncate">{kpiLabels.progress}</span>
-                  {retestCount > 0 ? (
-                    <span data-progress-badge="retest" className="shrink-0 whitespace-nowrap rounded-full bg-caution-soft px-1.5 py-0.5 text-small font-medium text-caution-ink">
-                      {retestCount} re-test
-                    </span>
-                  ) : newCount > 0 ? (
-                    <span data-progress-badge="new" className="shrink-0 whitespace-nowrap rounded-full bg-profit-soft px-1.5 py-0.5 text-small font-medium text-profit-ink">
-                      +{newCount} new
-                    </span>
-                  ) : null}
-                </span>
+                <span className="whitespace-nowrap">{kpiLabels.progress}</span>
                 <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-slate transition duration-quick ease-settle ${ledgerOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </span>
-              <ProofMeter
-                bar
-                accent={accent}
-                className="t-small font-medium tabular-nums"
-                label={`${proven} of ${total}`}
-                dots={meter ?? dots.map((on, index) => ({ key: String(index), proven: on }))}
-              />
+              <span className="flex flex-wrap items-center gap-1.5">
+                <ProofMeter
+                  bar
+                  accent={accent}
+                  className="t-small font-medium tabular-nums"
+                  label={`${proven} of ${total}`}
+                  dots={meter ?? dots.map((on, index) => ({ key: String(index), proven: on }))}
+                />
+                {retestCount > 0 ? (
+                  <span data-progress-badge="retest" className="shrink-0 whitespace-nowrap rounded-full bg-caution-soft px-2 py-0.5 text-small font-medium text-caution-ink">
+                    {retestCount} re-test
+                  </span>
+                ) : newCount > 0 ? (
+                  <span data-progress-badge="new" className="shrink-0 whitespace-nowrap rounded-full bg-profit-soft px-2 py-0.5 text-small font-medium text-profit-ink">
+                    +{newCount} new
+                  </span>
+                ) : null}
+              </span>
             </button>
           </div>
 
