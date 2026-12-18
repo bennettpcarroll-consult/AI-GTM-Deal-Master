@@ -1971,11 +1971,11 @@ function QuoteDock({ turns }: { turns: Turn[] }) {
       // It lands on the pill's right edge and fades out as it lands (audit 2026-12-05, P0): a ghost left at 20%
       // opacity over the row read as text overlapping the signal's icon and label.
       style={{
-        left: landed ? to.right : to.right + 24,
+        left: landed ? to.right + 8 : to.right + 28,
         top: to.top + to.height / 2,
         opacity: landed ? 0 : 1,
-        transform: landed ? 'translate(-100%, -50%) scale(0.6)' : 'translate(-100%, -50%) scale(1)',
-        transformOrigin: 'right center'
+        transform: landed ? 'translate(0, -50%) scale(0.85)' : 'translate(0, -50%) scale(1)',
+        transformOrigin: 'left center'
       }}
     >
       {flight.text}
@@ -2179,12 +2179,16 @@ function Debrief({
   const verdict = room.walkedOut ? desk : !grade.passed ? (slippedText ?? desk) : desk;
   const verdictGood = Boolean(grade.passed && !verdictBad && verdict?.includes('Approved'));
   const wonHere = new Set(grade.targetSignals.filter((signal) => grade.bindings[signal]?.bars === 4));
+  const deltaRows = boardRows.filter((row) => row.moved || wonHere.has(row.signal)).slice(0, 3);
+  const hasDeltaQuotes = deltaRows.some((row) => Boolean(row.quote));
+  const nextGateNeeds = after.needs.length > 0 ? after.needs.map(signalLabel) : undefined;
   const soWhat = isBoss
     ? headline
     : meetingDelta(
         boardRows.map((row) => ({ ...row, moved: wonHere.has(row.signal) || row.moved })),
         slippedText,
-        { won: cardWords.so_won, won_only: cardWords.so_won_only, slipped: cardWords.so_slipped, none: cardWords.so_none }
+        { won: cardWords.so_won, won_only: cardWords.so_won_only, slipped: cardWords.so_slipped, none: cardWords.so_none },
+        nextGateNeeds
       );
   const troubled = debriefSeats.filter((seat) => {
     if (room.walkedOut) return walkoutRole === seat.key;
@@ -2262,7 +2266,7 @@ function Debrief({
               />
             </div>
           )}
-          {wonTurn && (
+          {wonTurn && !hasDeltaQuotes && (
             <WonLine turn={wonTurn} name={nameOf(wonTurn.speakerRole)} role={shortRole(splitSpeaker(wonTurn.speakerRole).role || wonTurn.speakerRole)} cast={castOf(wonTurn.speakerRole) ?? null} />
           )}
           {debriefModule && outcome === 'paid' && (
@@ -2277,7 +2281,6 @@ function Debrief({
           )}
           <div data-debrief-deal="" className="flex flex-col gap-3">
             {(() => {
-              const deltaRows = boardRows.filter((row) => row.moved || wonHere.has(row.signal)).slice(0, 3);
               const stageAdvanced = after.stage > before.stage;
               const gateReadout = stageAdvanced
                 ? `${before.label} complete → Deal advanced to ${after.label}`
