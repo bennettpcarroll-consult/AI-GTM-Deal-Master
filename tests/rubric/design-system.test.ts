@@ -386,3 +386,31 @@ describe('homepage wave 1', () => {
     expect(read(join(ROOT, 'src/components/home/stack-matrix.tsx')).text).toContain('href="/start"');
   });
 });
+
+describe('2026 SOTA Frontier Quality Ratchet (Wave 4)', () => {
+  it('enforces asset hygiene, zero audio preload, transfer ceilings, and pre-JS / semantic floor in perf-probe.cjs', () => {
+    const probe = read(join(ROOT, 'scripts/perf-probe.cjs')).text;
+    expect(probe).toContain('PNG_MAX_KB = 100');
+    expect(probe).toContain('HOME_TOTAL_MAX_KB = 250');
+    expect(probe).toContain('ROUTE_TOTAL_MAX_KB = 1024');
+    expect(probe).toContain('HOME_MIN_STATIC_WORDS = 200');
+    expect(probe).toContain('frontierHygieneErrors');
+    expect(probe).toContain('Eager audio preload detected');
+  });
+
+  it('guards viewport-scoped view-transition identity, non-wrapping nav tabs, h1 >= 28px floor, and reduced-motion collapse', () => {
+    const shell = read(join(ROOT, 'src/components/app-shell.tsx')).text;
+    expect(shell).toContain('vt-nav-desktop');
+    expect(shell).toContain('vt-nav-mobile');
+    expect(shell).toContain('whitespace-nowrap');
+
+    // Display scale never shrinks below 28px
+    expect(TYPE.display.min).toBeGreaterThanOrEqual(28);
+
+    // Reduced motion block collapses named transitions, scroll progress bar, and targeted seat lifts
+    const rmBlock = css.text.slice(css.text.indexOf('@media (prefers-reduced-motion: reduce)'), css.text.indexOf('@view-transition'));
+    expect(rmBlock).toContain('view-transition-name: none !important');
+    expect(rmBlock).toContain('.scroll-progress-bar { display: none !important; }');
+    expect(rmBlock).toContain('.table-seat-targeted .seat-card-compact');
+  });
+});

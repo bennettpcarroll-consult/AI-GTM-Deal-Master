@@ -48,7 +48,7 @@ import {
   type LucideIcon
 } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import type { GlyphId, SignalId } from '@/lib/curriculum/schema';
+import type { GlyphId } from '@/lib/curriculum/schema';
 
 const GLYPHS: Record<GlyphId, LucideIcon> = {
   cpu: Cpu,
@@ -128,18 +128,4 @@ export function IconTile({
   );
 }
 
-const SIGNAL_ICONS: Record<SignalId, LucideIcon> = {
-  metrics: ChartLine,
-  economic_buyer: Wallet,
-  decision_criteria: ListChecks,
-  decision_process: Route,
-  paper_process: PenLine,
-  identify_pain: Flame,
-  champion: UserCheck,
-  competition: Swords
-};
-
-export function SignalIcon({ signal, className = 'h-5 w-5' }: { signal: SignalId; className?: string }) {
-  const Icon = SIGNAL_ICONS[signal];
-  return <Icon className={className} strokeWidth={1.75} aria-hidden="true" />;
-}
+export { SignalIcon } from './signal-icon';
