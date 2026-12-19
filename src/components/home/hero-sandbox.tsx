@@ -148,7 +148,7 @@ export function HeroSandbox({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-paper px-4 py-3 lg:px-6">
         <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
           <span className="t-meta font-medium text-ink">{label}</span>
-          <span className="t-meta text-slate" aria-hidden="true">·</span>
+          <span className="hidden t-meta text-slate sm:inline" aria-hidden="true">·</span>
           <span className="t-meta text-slate">{rival}</span>
         </div>
 
@@ -175,9 +175,12 @@ export function HeroSandbox({
       </div>
 
       {/* Wide-Table 3D Extruded POV Stage */}
-      <div className="relative flex flex-col gap-4 bg-stagePaper px-4 pb-5 pt-5 lg:px-6 lg:pt-6">
-        {/* Committee Row Seated Along the Far Table Rim */}
-        <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between" aria-label="Buying committee at the table">
+      <div className="relative flex flex-col gap-3 bg-stagePaper px-4 py-4 sm:px-6 sm:py-5">
+        {/* Committee Row Seated Along the Far Table Rim — aligned to the table's width */}
+        <div
+          className="mx-auto flex w-full max-w-options flex-col gap-2 lg:flex-row lg:items-center lg:justify-between"
+          aria-label="Buying committee at the table"
+        >
           <Seat
             seat={active}
             mood={activeMood}
@@ -194,28 +197,28 @@ export function HeroSandbox({
           </ul>
         </div>
 
-        {/* 3D Extruded Perspective Tabletop + Floating DialogueCard */}
-        <div className="relative pt-2">
+        {/* 3D Extruded Perspective Tabletop + Floating DialogueCard scaled cleanly inside the tabletop surface */}
+        <div className="relative mx-auto w-full">
           <svg
             viewBox="0 0 1000 280"
             preserveAspectRatio="none"
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
           >
-            <path d={TABLE_PEDESTAL} className="fill-tableEdge" opacity="0.55" />
-            <path d={TABLE_EDGE} className="fill-tableBevel stroke-tableBorder" strokeWidth="1.5" />
-            <path d={TABLE_TOP} className="fill-tableSurface stroke-tableInkBorder" strokeWidth="1.5" />
-            <path d={TABLE_INLAY} className="fill-none stroke-grain" strokeWidth="1" opacity="0.8" />
+            <path d={TABLE_PEDESTAL} className="fill-tableEdge" opacity="0.45" />
+            <path d={TABLE_EDGE} className="fill-tableBevel stroke-tableEdge" strokeWidth="1" strokeLinejoin="round" />
+            <path d={TABLE_TOP} className="fill-tableSurface stroke-tableEdge" strokeWidth="1.2" strokeLinejoin="round" />
+            <path d={TABLE_INLAY} className="fill-none stroke-grain" strokeWidth="1" opacity="0.65" />
           </svg>
 
-          {/* Floating DialogueCard elevated above tabletop */}
-          <div className="relative z-10 mx-auto max-w-stage px-2 py-4 sm:px-6 sm:py-5">
-            <div className="rounded-panel border border-tableHairline bg-paper px-5 py-4 shadow-float transition-opacity duration-morph ease-settle sm:px-6 sm:py-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
+          {/* Compact DialogueCard seated completely inside the tabletop inlay above the front bevel */}
+          <div className="relative z-10 mx-auto max-w-stage px-0 pb-2 pt-1 sm:px-8 sm:pb-16 sm:pt-8">
+            <div className="rounded-panel border border-tableHairline bg-paper px-5 py-3 shadow-card transition-opacity duration-morph ease-settle">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
                 <span className="t-eyebrow text-slate">
                   {reacted ? `${active.firstName} · ${active.short}` : `Cuts in · ${active.firstName} · ${active.short}`}
                 </span>
-                {settledProven ? (
+                {settledProven && (
                   <span
                     data-discovery-stamp=""
                     className="animate-rise inline-flex items-center gap-1.5 rounded-full border border-profit bg-profit-soft px-3 py-0.5 t-eyebrow text-profit-ink"
@@ -223,12 +226,14 @@ export function HeroSandbox({
                     <Check className="h-3 w-3" strokeWidth={2.75} aria-hidden="true" />
                     Discovery Captured · Decision criteria
                   </span>
-                ) : (
-                  <span className="t-meta text-slate">
-                    {cro?.firstName} ({cro?.short}): “{setUp.line}”
-                  </span>
                 )}
               </div>
+
+              {!settledProven && cro && (
+                <p className="mb-1 border-l-2 border-tableHairline pl-3 t-meta text-slate">
+                  {cro.firstName} ({cro.short}): “{setUp.line}”
+                </p>
+              )}
 
               <div key={quoteText} className="animate-rise">
                 <BuyerQuote embedded>{quoteText}</BuyerQuote>
@@ -254,7 +259,7 @@ export function HeroSandbox({
           </span>
           <span
             aria-hidden="true"
-            className={`h-4 w-px transition-colors duration-quick ${hovered !== null || picked !== null ? 'bg-ink' : 'bg-tableBorder'}`}
+            className={`h-3 w-px transition-colors duration-quick ${hovered !== null || picked !== null ? 'bg-ink' : 'bg-tableBorder'}`}
           />
         </div>
 

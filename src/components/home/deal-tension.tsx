@@ -169,7 +169,7 @@ export function DealTension({ dealLabel, matchup, yearOne, threeYear, stages, me
 
   return (
     <section id="pressure" className="scroll-mt-16 border-t border-hairline bg-paper">
-      <div className="mx-auto flex w-full max-w-architect flex-col gap-8 px-4 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto flex w-full max-w-architect flex-col gap-6 px-4 py-12 lg:gap-8 lg:px-8 lg:py-20">
         {/* Section Header + Segmented 3-Step Switcher */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex min-w-0 flex-col gap-2">
@@ -228,7 +228,7 @@ export function DealTension({ dealLabel, matchup, yearOne, threeYear, stages, me
           </div>
 
           {/* Buyer Verbatim Moment */}
-          <div className="flex flex-col gap-4 border-b border-hairline bg-paper px-5 py-6 lg:px-6">
+          <div className="flex flex-col gap-4 border-b border-hairline bg-paper px-5 py-5 lg:px-6 lg:py-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <RolePortrait assignment={activeMember.assignment} size="lg" posture={current.speakerPosture} ringClass={speakerRing} />
@@ -238,7 +238,7 @@ export function DealTension({ dealLabel, matchup, yearOne, threeYear, stages, me
                 {current.pinNote}
               </span>
             </div>
-            <div key={current.id} className="animate-rise">
+            <div key={current.id} className="max-w-stage animate-rise">
               <BuyerQuote embedded>{current.quote}</BuyerQuote>
             </div>
           </div>
