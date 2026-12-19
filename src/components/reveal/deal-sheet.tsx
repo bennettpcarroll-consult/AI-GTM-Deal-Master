@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { AlertTriangle, Circle, CircleCheck, CircleDot } from 'lucide-react';
-import { SignalIcon } from '@/components/glyph';
+import { SignalIcon } from '@/components/signal-icon';
 import type { BackchannelMessage, SignalLedgerStatus } from '@/lib/anti-quiz';
 import type { SignalId } from '@/lib/curriculum/schema';
 import type { DealDebt, DifficultyMode } from '@/lib/deal-debt';

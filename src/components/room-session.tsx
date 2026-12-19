@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, ChevronRight, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, ShieldAlert, Target, Volume2, VolumeX, X, Zap } from 'lucide-react';
-import { SignalIcon } from './glyph';
+import { SignalIcon } from './signal-icon';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type ClusterId, type SignalId, type Skill, type Tier, type VerticalId } from '@/lib/curriculum/schema';

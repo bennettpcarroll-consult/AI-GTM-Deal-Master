@@ -75,6 +75,71 @@ async function browserRun(base) {
   return rows;
 }
 
+const PNG_MAX_KB = 100;
+const HOME_TOTAL_MAX_KB = 250;
+const ROUTE_TOTAL_MAX_KB = 1024;
+const HOME_MIN_STATIC_WORDS = 200;
+
+function walkFiles(dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkFiles(full, out);
+    else out.push(full);
+  }
+  return out;
+}
+
+/**
+ * 2026 Frontier CI Quality Ratchet (Wave 4): enforces zero megabyte PNG bloat, zero preloaded
+ * audio streams in static HTML, strict total gzip transfer ceilings, and a pre-JS semantic floor on /.
+ */
+function frontierHygieneErrors(rows) {
+  const errors = [];
+  // 1. Zero PNG bloat > 100 KB anywhere in public/
+  const publicDir = path.join(ROOT, 'public');
+  for (const file of walkFiles(publicDir)) {
+    if (!file.toLowerCase().endsWith('.png')) continue;
+    const kb = fs.statSync(file).size / 1024;
+    if (kb > PNG_MAX_KB) {
+      errors.push(`PNG bloat: ${path.relative(ROOT, file)} is ${kb.toFixed(1)} KB (max ${PNG_MAX_KB} KB). Convert to WebP or SVG.`);
+    }
+  }
+  // 2. Total first-load static gzip transfer ceiling (JS + CSS + HTML) and zero preloaded audio
+  for (const r of rows) {
+    const totalKb = r.jsKb + r.cssKb + r.htmlKb;
+    const ceiling = r.route === '/' ? HOME_TOTAL_MAX_KB : ROUTE_TOTAL_MAX_KB;
+    if (totalKb > ceiling) {
+      errors.push(`Total transfer over budget: ${r.route} ships ${totalKb.toFixed(0)} KB gzip (JS+CSS+HTML), max ${ceiling} KB.`);
+    }
+    const html = fs.readFileSync(path.join(OUT, r.route, 'index.html'), 'utf8');
+    if (/<link[^>]+rel=["']preload["'][^>]*\.(mp3|wav|ogg)/i.test(html) || /<audio[^>]+preload=["']auto["']/i.test(html)) {
+      errors.push(`Eager audio preload detected in ${r.route} HTML: keep audio strictly on-demand.`);
+    }
+  }
+  // 3. Pre-JS static HTML semantic floor on / (Server Component h1 >= 28px via t-display, >= 200 visible words)
+  const homeHtml = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');
+  const h1Match = homeHtml.match(/<h1[^>]*class=["']([^"']*)["'][^>]*>([\s\S]*?)<\/h1>/i);
+  if (!h1Match || !/\bt-display\b/.test(h1Match[1])) {
+    errors.push('Static / HTML missing <h1 class="... t-display ..."> (pre-JS headline floor).');
+  }
+  const mainStart = homeHtml.indexOf('<main');
+  const mainEnd = homeHtml.indexOf('</main>');
+  const mainSlice = mainStart >= 0 && mainEnd > mainStart ? homeHtml.slice(mainStart, mainEnd + 7) : homeHtml;
+  const visibleWords = mainSlice
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .filter(Boolean).length;
+  if (visibleWords < HOME_MIN_STATIC_WORDS) {
+    errors.push(`Static / HTML has only ${visibleWords} visible words (min ${HOME_MIN_STATIC_WORDS} pre-JS semantic floor).`);
+  }
+  return errors;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const browserAt = args.indexOf('--browser');
@@ -93,12 +158,14 @@ async function main() {
   if (!args.includes('--check')) return;
   const budget = JSON.parse(fs.readFileSync(BUDGET_FILE, 'utf8')).jsGzipKb;
   const over = rows.filter((r) => budget[r.route] === undefined || r.jsKb > budget[r.route]);
-  if (over.length) {
+  const hygiene = frontierHygieneErrors(rows);
+  if (over.length || hygiene.length) {
     for (const r of over) console.error(`Over budget: ${r.route} ships ${r.jsKb.toFixed(0)} KB gzip JS, budget ${budget[r.route] ?? 'missing'} KB.`);
-    console.error('Make it lighter, or raise the budget in tests/rubric/perf-budget.json with the reason in the PR.');
+    if (over.length) console.error('Make it lighter, or raise the budget in tests/rubric/perf-budget.json with the reason in the PR.');
+    for (const message of hygiene) console.error(`Frontier hygiene failure: ${message}`);
     process.exit(1);
   }
-  console.log('Every route is within its JS budget.');
+  console.log('Every route is within its JS budget and passes 2026 frontier hygiene checks.');
 }
 
 main().catch((error) => { console.error(error); process.exit(1); });
