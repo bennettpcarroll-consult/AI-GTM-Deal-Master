@@ -7,9 +7,13 @@ import { BuyerQuote, Eyebrow, StakeholderBadge, SurfaceCard } from '@/components
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
 
-export interface MatrixCell {
-  verticalId: string;
-  title: string;
+export interface FeaturedDeal {
+  id: string;
+  layerName: string;
+  companyName: string;
+  rivalName: string;
+  verticalTitle: string;
+  caseTag?: string;
   matchup: string;
   yearOne: string;
   threeYear: string;
@@ -22,62 +26,36 @@ export interface MatrixCell {
   href: string;
 }
 
-export interface MatrixLayer {
-  id: string;
-  name: string;
-  cells: MatrixCell[];
+export interface CatalogSummary {
+  companies: number;
+  deals: number;
+  cases: number;
 }
 
 /**
- * Beat 3 — Instant Deal Launchpad (5 AI stack layers x 6 enterprise verticals).
- * Hovering or selecting any cell previews its live deal dossier with a 1-click launch into /path.
+ * Beat 3 — Curated Flagship Deals + Full Catalog Handoff.
+ * Previews 6 distinct deals across all 5 AI stack layers (including bespoke flagship cases)
+ * with 1-click launch into /path, and hands off cleanly to /start for all 25 companies & 116 deals.
  */
-export function StackMatrix({ layers, initialId }: { layers: MatrixLayer[]; initialId: string }) {
-  const [activeLayerId, setActiveLayerId] = useState(initialId);
-  const [activeVerticalId, setActiveVerticalId] = useState<string>(layers[0]?.cells[0]?.verticalId ?? '');
-
-  const layer = layers.find((item) => item.id === activeLayerId) ?? layers[0]!;
-  const selected = layer.cells.find((cell) => cell.verticalId === activeVerticalId) ?? layer.cells[0]!;
+export function StackMatrix({ deals, catalog }: { deals: FeaturedDeal[]; catalog: CatalogSummary }) {
+  const [activeId, setActiveId] = useState<string>(deals[0]?.id ?? '');
+  const selected = deals.find((deal) => deal.id === activeId) ?? deals[0]!;
 
   return (
     <div className="flex flex-col gap-6">
-      {/* 5 AI Stack Layer Tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="AI stack layers">
-        {layers.map((item) => {
-          const on = item.id === layer.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={on}
-              onClick={() => {
-                setActiveLayerId(item.id);
-                setActiveVerticalId(item.cells[0]?.verticalId ?? '');
-              }}
-              className={`inline-flex min-h-tap shrink-0 items-center whitespace-nowrap rounded-full border px-4 t-meta font-medium transition-colors duration-quick ${
-                on ? 'border-forest bg-forest text-paper' : 'border-hairline bg-paper text-ink hover:bg-deep'
-              }`}
-            >
-              {item.name}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* 6 Industry Selectors + Live Deal Dossier Strip */}
+      {/* 6 Curated Signature Deals + Live Deal Dossier */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
-        <ul className="cascade grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7" aria-label="Enterprise verticals">
-          {layer.cells.map((cell) => {
-            const isSelected = cell.verticalId === selected.verticalId;
+        <ul className="cascade grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7" aria-label="Featured deals">
+          {deals.map((deal) => {
+            const isSelected = deal.id === selected.id;
             return (
-              <li key={cell.verticalId}>
+              <li key={deal.id}>
                 <button
                   type="button"
                   aria-pressed={isSelected}
-                  onMouseEnter={() => setActiveVerticalId(cell.verticalId)}
-                  onFocus={() => setActiveVerticalId(cell.verticalId)}
-                  onClick={() => setActiveVerticalId(cell.verticalId)}
+                  onMouseEnter={() => setActiveId(deal.id)}
+                  onFocus={() => setActiveId(deal.id)}
+                  onClick={() => setActiveId(deal.id)}
                   className={`flex min-h-tap w-full flex-col justify-start gap-2 rounded-panel border px-4 py-4 text-left transition duration-quick ease-settle ${
                     isSelected
                       ? 'border-tableInkBorder bg-paper shadow-lift'
@@ -85,10 +63,22 @@ export function StackMatrix({ layers, initialId }: { layers: MatrixLayer[]; init
                   }`}
                 >
                   <div className="flex w-full items-baseline justify-between gap-2">
-                    <span className="t-body font-medium text-ink">{cell.title}</span>
-                    <span className="shrink-0 t-meta font-medium tabular-nums text-charcoal">{cell.yearOne} Y1</span>
+                    <span className="t-body font-medium text-ink">
+                      {deal.companyName} · {deal.caseTag ?? deal.verticalTitle}
+                    </span>
+                    <span className="shrink-0 t-meta font-medium tabular-nums text-charcoal">{deal.yearOne} Y1</span>
                   </div>
-                  <span className="t-meta text-slate">{cell.matchup}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="t-meta text-slate">
+                      {deal.rivalName ? `vs ${deal.rivalName}` : deal.layerName}
+                      {!deal.caseTag ? ` · ${deal.layerName}` : ''}
+                    </span>
+                    {deal.caseTag && (
+                      <span className="rounded-full bg-profit-soft px-2 py-0.5 t-eyebrow text-profit-ink">
+                        Flagship
+                      </span>
+                    )}
+                  </div>
                 </button>
               </li>
             );
@@ -106,7 +96,7 @@ export function StackMatrix({ layers, initialId }: { layers: MatrixLayer[]; init
             <div className="flex items-start justify-between gap-4 border-b border-hairline pb-4">
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <Eyebrow>
-                  {layer.name} × {selected.title}
+                  {selected.layerName} × {selected.caseTag ?? selected.verticalTitle}
                 </Eyebrow>
                 <p className="t-heading text-ink">{selected.matchup}</p>
               </div>
@@ -139,20 +129,33 @@ export function StackMatrix({ layers, initialId }: { layers: MatrixLayer[]; init
             {/* #1 Objection Waiting in Meeting 1 */}
             <div className="flex flex-col gap-2 border-t border-hairline pt-4">
               <Eyebrow>Waiting in Meeting 1</Eyebrow>
-              <div key={`${layer.id}-${selected.verticalId}`} className="animate-rise">
+              <div key={selected.id} className="animate-rise">
                 <BuyerQuote embedded>{selected.objection}</BuyerQuote>
               </div>
             </div>
           </div>
 
-          <Link
-            href={selected.href}
-            className="btn-primary min-h-tap w-full"
-          >
+          <Link href={selected.href} className="btn-primary min-h-tap w-full">
             Launch this deal
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </SurfaceCard>
+      </div>
+
+      {/* Full Catalog Handoff into /start (Zero Redundancy) */}
+      <div className="flex flex-col items-start justify-between gap-4 rounded-card border border-hairline bg-paper p-5 sm:flex-row sm:items-center lg:px-6">
+        <div className="flex flex-col gap-1">
+          <p className="t-body font-medium text-ink">
+            Want your own company? Explore all {catalog.companies} companies and {catalog.deals} live deals.
+          </p>
+          <p className="t-meta text-slate">
+            Choose your AI stack layer, vendor seat, and industry—including {catalog.cases} bespoke flagship cases.
+          </p>
+        </div>
+        <Link href="/start" className="btn-quiet min-h-tap shrink-0">
+          Choose your company
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </div>
   );

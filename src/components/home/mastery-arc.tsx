@@ -91,7 +91,7 @@ export function MasteryArc() {
         {/* Clean Final CTA */}
         <div className="flex flex-col items-center gap-4 border-t border-hairline pt-8 text-center">
           <p className="t-heading text-ink">Step into your first buying committee.</p>
-          <PrimaryCta className="btn-primary sm:w-auto sm:px-8" start="Start your first deal →" />
+          <PrimaryCta className="btn-primary sm:w-auto sm:px-8" start="Start your first deal" arrow />
         </div>
       </div>
     </section>

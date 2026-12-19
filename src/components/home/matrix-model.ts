@@ -1,75 +1,99 @@
-import { rivalsFor, seatsFor, seatVerticals, type Competition } from '@/lib/competition';
+import { briefFaces } from '@/components/brief/brief-people';
+import { dealBrief } from '@/lib/brief';
+import { casesFor, loadCases } from '@/lib/cases';
+import { playerById, rivalsFor, seatsFor, seatVerticals, type Competition } from '@/lib/competition';
 import { scenarioFor, type Curriculum } from '@/lib/curriculum/load';
-import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type MarketVerticalId } from '@/lib/curriculum/schema';
+import { CLUSTER_IDS, type ClusterId, type MarketVerticalId, type VerticalId } from '@/lib/curriculum/schema';
 import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
-import { castLookup } from '@/lib/role-archetypes';
 import type { Trajectory } from '@/lib/store';
-import type { MatrixLayer } from '@/components/home/stack-matrix';
+import type { CatalogSummary, FeaturedDeal } from '@/components/home/stack-matrix';
+
+const FEATURED_SPECS: ReadonlyArray<{ clusterId: ClusterId; seatId: string; verticalId: VerticalId }> = [
+  { clusterId: 'vertical_agents', seatId: 'wonderful', verticalId: 'telco' },
+  { clusterId: 'foundation_models', seatId: 'mistral', verticalId: 'banking_fsi' },
+  { clusterId: 'foundation_models', seatId: 'anthropic', verticalId: 'law_firms' },
+  { clusterId: 'data_context', seatId: 'databricks', verticalId: 'insurance' },
+  { clusterId: 'compute_infra', seatId: 'nvidia', verticalId: 'healthcare' },
+  { clusterId: 'agentic_harness', seatId: 'arize', verticalId: 'software_tech' }
+];
 
 /**
- * Resolves all 30 live 5x6 stack-by-vertical deal cells at build time:
- * real vendor vs. real named rival, Year 1 ACV & 3-Year TCV, Veto Holder portrait,
- * and the #1 Meeting 1 objection waiting in the room.
+ * Resolves 6 curated flagship deals spanning all 5 AI stack layers, 6 distinct companies,
+ * 6 distinct industries, and bespoke enterprise cases at build time — using the exact same
+ * dealBrief + briefFaces resolver as /path and /room so cast parity never drifts.
  */
-export function matrixLayers(curriculum: Curriculum, competition: Competition): MatrixLayer[] {
-  return CLUSTER_IDS.map((id) => {
-    const layer = curriculum.clusters[id];
-    const threat = layer.core_competitive_threats[0] ?? '';
-    const seats = seatsFor(competition, id);
+export function featuredDeals(curriculum: Curriculum, competition: Competition): FeaturedDeal[] {
+  return FEATURED_SPECS.map(({ clusterId, seatId, verticalId }) => {
+    const layer = curriculum.clusters[clusterId];
+    const vertical = curriculum.verticals[verticalId];
+    const seat = seatsFor(competition, clusterId).find((item) => item.id === seatId)!;
+    const ownCase = casesFor(seatId, verticalId)[0];
+    const rivalId = ownCase?.rival ?? curriculum.seatDeals[`${clusterId}__${verticalId}__${seatId}`]?.rival ?? seat.rival;
+    const rivalName =
+      playerById(competition, clusterId, rivalId)?.name ??
+      rivalsFor(competition, clusterId, seat).find((item) => item.rival.id === rivalId)?.rival.name ??
+      '';
+    const matchup = rivalName ? `${seat.name} vs ${rivalName}` : seat.name;
 
-    const cells = VERTICAL_IDS.map((verticalId) => {
-      const vertical = curriculum.verticals[verticalId];
-      const sellers = seats.filter((seat) => seatVerticals(seat).includes(verticalId));
-      const primary = sellers[0];
-      const primaryRival = primary
-        ? rivalsFor(competition, id, primary).find((item) => item.rival.id === primary.rival)?.rival.name
-        : undefined;
-      const matchup = primary
-        ? primaryRival
-          ? `${primary.name} vs ${primaryRival}`
-          : primary.name
-        : layer.display_name;
+    const stub = {
+      id: `${clusterId}__${verticalId}__${seat.id}`,
+      clusterId,
+      verticalId,
+      seatId: seat.id,
+      boss: {},
+      drills: {},
+      signals: {},
+      sessions: []
+    } as unknown as Trajectory;
 
-      const stub = {
-        id: `${id}__${verticalId}`,
-        clusterId: id,
-        verticalId,
-        seatId: primary?.id ?? null,
-        boss: {},
-        drills: {},
-        signals: {}
-      } as unknown as Trajectory;
+    const economics = dealEconomics(curriculum, stub);
+    const scenario = scenarioFor(curriculum, clusterId, verticalId, seat.id);
+    const brief = dealBrief(curriculum, stub);
+    const faces = briefFaces(curriculum, stub, brief);
+    const vetoPerson = brief.people.find((person) => person.veto) ?? brief.people[0]!;
+    const vetoFace = faces[vetoPerson.name] ?? Object.values(faces)[0]!;
+    const vetoFirstName =
+      vetoPerson.name === vetoPerson.role ? vetoFace.firstName : vetoPerson.name.split(/\s+/)[0]!;
+    const objection = ownCase?.room_line ?? scenario.deal.signature_objections[0] ?? vertical.dominant_friction;
 
-      const economics = dealEconomics(curriculum, stub);
-      const scenario = scenarioFor(curriculum, id, verticalId, primary?.id);
-      const committee = scenario.deal.buying_committee.map((member) => ({
-        key: member.role,
-        name: member.role,
-        role: member.role
-      }));
-      const vetoRole = scenario.deal.veto_holder.role;
-      const cast = castLookup(committee, `${id}__${verticalId}`);
-      const vetoAssignment = cast(vetoRole) ?? cast(committee[0]?.role ?? vetoRole)!;
-      const objection = scenario.deal.signature_objections[0] ?? vertical.dominant_friction ?? threat;
-
-      return {
-        verticalId,
-        title: vertical.short_name,
-        matchup,
-        yearOne: formatMoneyK(economics.yearOneK),
-        threeYear: formatMoneyK(economics.threeYearK),
-        veto: {
-          firstName: vetoAssignment.firstName,
-          role: vetoRole,
-          assignment: vetoAssignment
-        },
-        objection,
-        href: `/path/?cluster=${id}&vertical=${verticalId}${primary ? `&seat=${primary.id}` : ''}`
-      };
-    });
-
-    return { id, name: layer.display_name, cells };
+    return {
+      id: `${clusterId}__${verticalId}__${seat.id}`,
+      layerName: layer.display_name,
+      companyName: seat.name,
+      rivalName,
+      verticalTitle: vertical.short_name,
+      caseTag: ownCase?.tag,
+      matchup,
+      yearOne: formatMoneyK(economics.yearOneK),
+      threeYear: formatMoneyK(economics.threeYearK),
+      veto: {
+        firstName: vetoFirstName,
+        role: vetoPerson.role,
+        assignment: vetoFace
+      },
+      objection,
+      href: `/path/?cluster=${clusterId}&vertical=${verticalId}&seat=${seat.id}`
+    };
   });
+}
+
+/** Exact company, live deal, and flagship case totals computed from the curriculum registry. */
+export function catalogSummary(competition: Competition): CatalogSummary {
+  const keys = new Set<string>();
+  let companies = 0;
+  for (const clusterId of CLUSTER_IDS) {
+    for (const seat of seatsFor(competition, clusterId)) {
+      companies += 1;
+      for (const verticalId of seatVerticals(seat)) {
+        keys.add(`${clusterId}__${verticalId}__${seat.id}`);
+      }
+    }
+  }
+  const liveCases = loadCases().filter((item) => item.status === 'live' && item.vertical);
+  for (const item of liveCases) {
+    keys.add(`${item.cluster}__${item.vertical}__${item.seat}`);
+  }
+  return { companies, deals: keys.size, cases: liveCases.length };
 }
 
 export function heroRival(competition: Competition, clusterId: ClusterId, seatId: string): string {

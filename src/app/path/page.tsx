@@ -10,9 +10,10 @@ import { play } from '@/components/sound';
 import { SeatStrip } from '@/components/seat-strip';
 import { Eyebrow, Loading, ProgressionRow, SurfaceCard } from '@/components/ui';
 import { categoryStyle, type CategoryPalette } from '@/lib/brand';
+import { casesFor } from '@/lib/cases';
 import { loadCompetition, seatsFor, seatVerticals } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type MarketVerticalId, type Tier } from '@/lib/curriculum/schema';
+import { ALL_VERTICAL_IDS, CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type MarketVerticalId, type Tier, type VerticalId } from '@/lib/curriculum/schema';
 import { drillIdOf, meetingState, meetingStateWord } from '@/lib/meeting-state';
 import { dealMeeting, pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
 import { addOrActivateTrajectory, markSignalsSeen, setReviewer } from '@/lib/store';
@@ -32,10 +33,20 @@ export default function PathPage() {
     const done = params.get('done');
     const cluster = params.get('cluster');
     const vertical = params.get('vertical');
-    if (cluster && vertical && (CLUSTER_IDS as readonly string[]).includes(cluster) && (VERTICAL_IDS as readonly string[]).includes(vertical)) {
-      // The seat is kept only when that company really sells this layer into this industry, as /start allows.
-      const seat = seatsFor(loadCompetition(), cluster as ClusterId).find((item) => item.id === params.get('seat') && seatVerticals(item).includes(vertical as MarketVerticalId));
-      update((current) => addOrActivateTrajectory(current, cluster as ClusterId, vertical as MarketVerticalId, [], undefined, seat?.id));
+    if (cluster && vertical && (CLUSTER_IDS as readonly string[]).includes(cluster) && (ALL_VERTICAL_IDS as readonly string[]).includes(vertical)) {
+      const requestedSeat = params.get('seat');
+      const verticalKey = vertical as VerticalId;
+      const isMarket = (VERTICAL_IDS as readonly string[]).includes(vertical);
+      // The seat is kept only when that company really sells this layer into this industry, or owns a live bespoke case here.
+      const seat = seatsFor(loadCompetition(), cluster as ClusterId).find(
+        (item) =>
+          item.id === requestedSeat &&
+          ((isMarket && seatVerticals(item).includes(vertical as MarketVerticalId)) ||
+            casesFor(item.id, verticalKey).some((own) => own.status === 'live'))
+      );
+      if (isMarket || seat) {
+        update((current) => addOrActivateTrajectory(current, cluster as ClusterId, verticalKey, [], undefined, seat?.id));
+      }
     }
     if (!done && !cluster && !vertical) return;
     params.delete('done');
