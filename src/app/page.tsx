@@ -17,19 +17,19 @@ import {
 } from '@/components/home/hero-script';
 import { DealTension } from '@/components/home/deal-tension';
 import { MasteryArc } from '@/components/home/mastery-arc';
-import { heroRival, matrixLayers } from '@/components/home/matrix-model';
+import { catalogSummary, featuredDeals, heroRival } from '@/components/home/matrix-model';
 import { PrimaryCta, ResumeLink } from '@/components/home/resume-link';
 import { StackMatrix } from '@/components/home/stack-matrix';
 import { loadCompetition } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { CLUSTER_IDS, SIGNAL_IDS, VERTICAL_IDS } from '@/lib/curriculum/schema';
+import { SIGNAL_IDS } from '@/lib/curriculum/schema';
 import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
 import { castLookup } from '@/lib/role-archetypes';
 import type { Trajectory } from '@/lib/store';
 
 /**
- * DealMaster front door (`/`). Server Component: all cast portraits, deal economics, and the 5x6 launchpad
- * resolve at build time with zero "Loading…" frame and zero curriculum payload shipped to the browser.
+ * DealMaster front door (`/`). Server Component: all cast portraits, deal economics, and featured
+ * flagship deals resolve at build time with zero "Loading…" frame and zero curriculum payload shipped to the browser.
  */
 export default function FrontDoor() {
   const curriculum = loadCurriculum();
@@ -38,7 +38,6 @@ export default function FrontDoor() {
   const nameOf = (role: string) => cast(role)?.firstName ?? SHORT[role] ?? role;
   const [, stage1, stage2] = ['', ...curriculum.room.forecast.stages];
   const signalTotal = SIGNAL_IDS.length;
-  const pathCount = CLUSTER_IDS.length * VERTICAL_IDS.length;
 
   const room: HeroRoomProps = {
     label: `${curriculum.clusters[HERO_CLUSTER].display_name} × ${curriculum.verticals[HERO_VERTICAL].display_name}`,
@@ -95,10 +94,11 @@ export default function FrontDoor() {
     return { role, short, firstName: assignment.firstName, assignment };
   };
 
-  const layers = matrixLayers(curriculum, competition);
+  const deals = featuredDeals(curriculum, competition);
+  const catalog = catalogSummary(competition);
   const heroCta = (
     <div className="flex flex-col items-center gap-2 pt-1 sm:flex-row">
-      <PrimaryCta className="btn-primary sm:w-auto sm:px-8" start="Enter the room →" />
+      <PrimaryCta className="btn-primary sm:w-auto sm:px-8" start="Enter the room" arrow />
     </div>
   );
 
@@ -114,7 +114,7 @@ export default function FrontDoor() {
               Deal under pressure
             </a>
             <a href="#matrix" className="hidden t-meta text-slate transition-colors hover:text-ink md:inline">
-              {pathCount} deals
+              Featured deals
             </a>
             <a href="#mastery" className="hidden t-meta text-slate transition-colors hover:text-ink md:inline">
               Mastery
@@ -150,14 +150,14 @@ export default function FrontDoor() {
           }}
         />
 
-        {/* Beat 3 — Instant Deal Launchpad */}
+        {/* Beat 3 — Curated Flagship Deals + Full Catalog Handoff */}
         <section id="matrix" className="scroll-mt-16 border-t border-hairline bg-coolPaper">
           <div className="mx-auto flex w-full max-w-architect flex-col gap-6 px-4 py-12 lg:gap-8 lg:px-8 lg:py-20">
             <div className="flex flex-col gap-2">
-              <p className="t-eyebrow text-slate">{pathCount} live deals</p>
-              <h2 className="t-title text-ink">Pick your stack layer. Preview the room. Launch.</h2>
+              <p className="t-eyebrow text-slate">Featured deals · {catalog.deals} live across {catalog.companies} companies</p>
+              <h2 className="t-title text-ink">Preview a live deal. Or pick from all {catalog.companies} companies.</h2>
             </div>
-            <StackMatrix layers={layers} initialId={HERO_CLUSTER} />
+            <StackMatrix deals={deals} catalog={catalog} />
           </div>
         </section>
 

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { HERO_PATH } from '@/components/home/hero-script';
 import { hasSavedPath } from '@/lib/persistence';
 
 /**
@@ -16,23 +15,23 @@ export function ResumeLink() {
   // A returner's one action is the hero's (Round 12, A-019), so the header stays quiet for them.
   if (saved) return null;
   return (
-    <Link href={saved ? '/path' : HERO_PATH} className="btn-quiet btn-small">
+    <Link href={saved ? '/path' : '/start'} className="btn-quiet btn-small">
       {saved ? 'Resume deal' : 'Enter the room'}
     </Link>
   );
 }
 
 /**
- * The front door's one primary action. A returner lands back on their own deal, not a new one (Round 12, A-019: a
- * seller who closed the tab after meeting 1 met someone else's deal and a small Resume link). Same gradient CTA and
- * place (G05); only its words and target follow the saved deal, read after paint.
+ * The front door's one primary action. A returner lands back on their own deal, not a new one (Round 12, A-019);
+ * a brand-new visitor goes to /start to choose from all 25 companies and 116 live deals.
  */
-export function PrimaryCta({ className, start }: { className: string; start: string }) {
+export function PrimaryCta({ className, start, arrow = false }: { className: string; start: string; arrow?: boolean }) {
   const [saved, setSaved] = useState(false);
   useEffect(() => setSaved(hasSavedPath()), []);
   return (
-    <Link href={saved ? '/path' : HERO_PATH} className={className} data-primary-cta={saved ? 'resume' : 'start'}>
+    <Link href={saved ? '/path' : '/start'} className={className} data-primary-cta={saved ? 'resume' : 'start'}>
       {saved ? 'Resume my deal' : start}
+      {!saved && arrow && <span aria-hidden="true">→</span>}
     </Link>
   );
 }

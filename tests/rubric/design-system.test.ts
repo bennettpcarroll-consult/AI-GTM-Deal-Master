@@ -373,7 +373,8 @@ describe('homepage wave 1', () => {
   it('DS-WAVE1-05 drops the quiz frame and deep-links every room', () => {
     const home = homeFiles.map(({ text }) => text).join('\n');
     expect(home).not.toMatch(/You’re graded|You're graded|Try another move|data-state="right"|data-state="wrong"|Harborline/);
-    expect(read(join(ROOT, 'src/components/home/resume-link.tsx')).text).toContain('HERO_PATH');
+    expect(read(join(ROOT, 'src/components/home/resume-link.tsx')).text).toContain("'/start'");
+    expect(read(join(ROOT, 'src/components/home/hero-sandbox.tsx')).text).toContain('HERO_PATH');
     expect(read(join(ROOT, 'src/components/home/matrix-model.ts')).text).toContain('cluster=');
     expect(read(join(ROOT, 'src/components/home/matrix-model.ts')).text).toContain('vertical=');
     expect(read(join(ROOT, 'src/app/path/page.tsx')).text).toContain('addOrActivateTrajectory');
@@ -382,5 +383,6 @@ describe('homepage wave 1', () => {
     expect(read(join(ROOT, 'src/components/home/matrix-model.ts')).text).toContain('&seat=');
     expect(read(join(ROOT, 'src/app/path/page.tsx')).text).toMatch(/addOrActivateTrajectory\([^)]*seat\?\.id\)/);
     expect(read(join(ROOT, 'src/components/home/stack-matrix.tsx')).text).toContain('min-h-tap');
+    expect(read(join(ROOT, 'src/components/home/stack-matrix.tsx')).text).toContain('href="/start"');
   });
 });
