@@ -39,10 +39,12 @@ type Panel = 'trajectory' | 'streak' | 'forecast' | null;
 export function AppShell({
   state,
   trajectory,
+  readingProgress = false,
   children
 }: {
   state: AppState;
   trajectory?: Trajectory;
+  readingProgress?: boolean;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -221,7 +223,7 @@ export function AppShell({
       <header
         ref={desktopHeaderRef}
         aria-label="Workspace header"
-        className="sticky top-0 z-30 hidden h-14 w-full border-b border-hairline bg-paper/95 backdrop-blur lg:block"
+        className="vt-nav-desktop sticky top-0 z-30 hidden h-14 w-full border-b border-hairline bg-paper/95 backdrop-blur lg:block"
       >
         <div className={`hub-header-grid h-full ${WORKSPACE_FRAME}`}>
           {/* Header Col 1: Deal Master logo mark + wordmark, flush-left */}
@@ -306,6 +308,7 @@ export function AppShell({
             {statusPopover && <div className="absolute right-0 top-full z-50 mt-2">{statusPopover}</div>}
           </div>
         </div>
+        {readingProgress && <span aria-hidden="true" data-scroll-progress="" className="scroll-progress-bar" />}
       </header>
 
       <div
@@ -314,7 +317,8 @@ export function AppShell({
         className={`flex flex-1 flex-col ${WORKSPACE_FRAME}`}
       >
         {/* Mobile & tablet sticky top bar */}
-        <header ref={mobileHeaderRef} className="sticky top-0 z-40 border-b border-hairline bg-paper lg:hidden">
+        <header ref={mobileHeaderRef} className="vt-nav-mobile sticky top-0 z-40 border-b border-hairline bg-paper lg:hidden">
+          {readingProgress && <span aria-hidden="true" data-scroll-progress="" className="scroll-progress-bar" />}
           <div className="flex h-14 items-center justify-between gap-2 px-5">
             <div className="flex min-w-0 items-center gap-1">
               <Link href="/" aria-label="Deal Master home" className="-ml-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-deep">

@@ -78,4 +78,17 @@ describe('motion system', () => {
     // Ratchet: 9 on 2026-12-08. Lower it when one goes; never raise it.
     expect(count).toBeLessThanOrEqual(9);
   });
+
+  it('uses Baseline 2026 zero-JS primitives (View Transitions, linear() spring, scroll-driven progress) with reduced-motion kill-switch', () => {
+    expect(MOTION.ease.spring).toMatch(/^linear\(/);
+    expect(css).toMatch(/@view-transition\s*\{\s*navigation:\s*auto;\s*\}/);
+    expect(css).toMatch(/@supports \(animation-timeline: scroll\(\)\)/);
+    // Spec requirement: animation-timeline must be declared after animation shorthand.
+    const scrollBlock = css.match(/\.scroll-progress-bar\s*\{[^}]*animation-timeline:\s*scroll\(root\);[^}]*\}/);
+    expect(scrollBlock, 'scroll-progress-bar declares animation-timeline: scroll(root)').toBeTruthy();
+    expect(scrollBlock![0].indexOf('animation:')).toBeLessThan(scrollBlock![0].indexOf('animation-timeline:'));
+    const reduce = css.match(/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/)![1]!;
+    expect(reduce).toContain('view-transition-name: none !important');
+    expect(reduce).toContain('.scroll-progress-bar { display: none !important; }');
+  });
 });

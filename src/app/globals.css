@@ -718,6 +718,64 @@
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
   /* No give on press either: a reduced-motion learner gets colour changes only. */
   .btn-primary, .btn-quiet, .btn-icon, .btn-profit, .btn-leak, .btn-ink-cta, .choice { transform: none !important; }
+  .vt-nav-desktop, .vt-nav-mobile, .vt-spine { view-transition-name: none !important; }
+  .scroll-progress-bar { display: none !important; }
+}
+
+/* Baseline 2026 Cross-Document View Transitions for static route continuity (0 KB JS).
+   Only the persistent 56px header and Deal spine carry named identity; portraits never fly. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .vt-spine {
+    view-transition-name: dm-spine;
+  }
+  @media (min-width: 1024px) {
+    .vt-nav-desktop {
+      view-transition-name: dm-nav;
+    }
+  }
+  @media (max-width: 1023px) {
+    .vt-nav-mobile {
+      view-transition-name: dm-nav;
+    }
+  }
+}
+
+/* Baseline 2026 off-main-thread CSS Scroll-Driven reading progress (0 KB JS).
+   animation-timeline is declared strictly after the animation shorthand. */
+.scroll-progress-bar {
+  display: none;
+}
+
+@keyframes scroll-progress-scale {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress-bar {
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      @apply bg-forest;
+      transform-origin: left center;
+      pointer-events: none;
+      animation: scroll-progress-scale 1s linear both;
+      animation-timeline: scroll(root);
+    }
+  }
 }
 
 /* Alive, not busy (Benney, 2026-12-05): one breathing ring on the step to play next, one dot on a live room. Motion only when allowed. */

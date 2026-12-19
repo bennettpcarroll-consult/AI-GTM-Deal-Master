@@ -1,5 +1,5 @@
 import type { Config } from 'tailwindcss';
-import { ATTENTION, COLOR, MOTION, RADIUS, SCREENS, SHADOW, SPACE_NAMED, WIDTH, awardTokens, fontSizes, verticalAwardTokens } from './src/lib/tokens';
+import { ATTENTION, COLOR, MOTION, RADIUS, SCREENS, SHADOW, SPACE_NAMED, WIDTH, awardTokens, fontSizes } from './src/lib/tokens';
 
 /**
  * The theme is built from src/lib/tokens.ts. Colours, font sizes, radii, shadows and max widths replace
@@ -25,13 +25,6 @@ const config: Config = {
         'complete-ink': awardTokens.accent.completeEmerald,
         'locked-bg': awardTokens.surface.plaqueLocked,
         'locked-border': awardTokens.border.inkDashed
-      },
-      vertical: {
-        'compute-cloud': verticalAwardTokens['compute-cloud'].accent,
-        'foundation-models': verticalAwardTokens['foundation-models'].accent,
-        'data-context': verticalAwardTokens['data-context'].accent,
-        'agentic-harness': verticalAwardTokens['agentic-harness'].accent,
-        'vertical-agents': verticalAwardTokens['vertical-agents'].accent
       }
     },
     fontSize: fontSizes(),
@@ -62,12 +55,13 @@ const config: Config = {
       },
       scale: { press: String(MOTION.choreo.press) },
       transitionTimingFunction: {
-        settle: MOTION.ease.settle
+        settle: MOTION.ease.settle,
+        spring: MOTION.ease.spring
       },
       keyframes: {
         rise: { from: { opacity: '0', transform: 'translateY(12px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
-        drop: { from: { transform: 'translateY(-6px)' }, to: { transform: 'translateY(0)' } },
-        pop: { '0%': { transform: 'scale(0.9)' }, '60%': { transform: 'scale(1.04)' }, '100%': { transform: 'scale(1)' } },
+        drop: { from: { transform: 'translateY(-6px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+        pop: { '0%': { transform: 'scale(0.92)' }, '100%': { transform: 'scale(1)' } },
         'settle-out': { from: { opacity: '1' }, to: { opacity: '0' } },
         /** A verified quote settling into its record row. Same 320ms as a posture change. */
         'dock-settle': { from: { opacity: '0', transform: 'translateY(8px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
@@ -89,11 +83,11 @@ const config: Config = {
       animation: {
         rise: `rise ${MOTION.dur.rise}ms ${MOTION.ease.settle} both`,
         drop: `drop ${MOTION.dur.quick}ms ${MOTION.ease.out} both`,
-        pop: `pop ${MOTION.dur.pop}ms ${MOTION.ease.out} both`,
+        pop: `pop ${MOTION.dur.pop}ms ${MOTION.ease.spring} both`,
         'settle-out': `settle-out ${MOTION.dur.quick}ms ${MOTION.ease.out} both`,
-        'dock-settle': `dock-settle ${MOTION.dur.pop}ms ${MOTION.ease.settle} both`,
+        'dock-settle': `dock-settle ${MOTION.dur.pop}ms ${MOTION.ease.spring} both`,
         enter: `enter ${MOTION.dur.rise}ms ${MOTION.ease.out} backwards`,
-        land: `land ${MOTION.dur.pop}ms ${MOTION.ease.settle}`,
+        land: `land ${MOTION.dur.pop}ms ${MOTION.ease.spring}`,
         nudge: `nudge ${MOTION.dur.quick}ms ${MOTION.ease.out}`,
         'attn-pulse': `attn-pulse ${MOTION.attn.pulse}ms ${MOTION.ease.settle} ${MOTION.attn.cycles}`
       }

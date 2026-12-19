@@ -39,6 +39,7 @@ export default function BriefPitchPage() {
     <AppShell
       state={state}
       trajectory={trajectory}
+      readingProgress
     >
       <WorkspacePage>
         <PageShellHeader title="Brief" />
