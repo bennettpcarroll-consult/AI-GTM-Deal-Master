@@ -2,18 +2,19 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, Download, Plus, Upload } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
 import { Loading, ProofMeter, StatusPill, VendorBadge } from '@/components/ui';
+import { Coachmark, completeOnboarding, useOnboardingCue } from '@/components/onboarding';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { COLOR } from '@/lib/tokens';
 import type { DifficultyMode } from '@/lib/deal-debt';
 import { forecastFor } from '@/lib/forecast';
 import { snapshotPersonalBest } from '@/lib/forensics';
-import { clearAllData, exportSaveBundle, importSaveBundle } from '@/lib/persistence';
+import { clearAllData, exportSaveBundle, importSaveBundle, resetOnboarding } from '@/lib/persistence';
 import {
   recordPersonalBest,
   resetTrajectory,
@@ -33,6 +34,15 @@ export default function SettingsPage() {
   const [pressureNote, setPressureNote] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const curriculum = loadCurriculum();
+  const onboardingWords = curriculum.room.onboarding;
+  // Tune realism (onboarding, 2026-12-19): one coachmark on the pressure row; using any of the three controls retires it.
+  const powerCue = useOnboardingCue(state ? 'onb_settings_power' : null);
+  const [tipsReset, setTipsReset] = useState(false);
+  useEffect(() => {
+    if (!tipsReset) return;
+    const timer = window.setTimeout(() => setTipsReset(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [tipsReset]);
   if (!state) return <Loading />;
 
   const active = state.trajectories.find((trajectory) => trajectory.id === state.activeTrajectoryId);
@@ -131,7 +141,17 @@ export default function SettingsPage() {
 
           {/* 2. Simulation Controls — pressure, sound, and coaching hints */}
           <section aria-label="Simulation controls" className="flex flex-col divide-y divide-hairline rounded-card border border-hairline bg-paper p-5 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+            <div data-pressure-row="" className="relative flex flex-wrap items-center justify-between gap-3 pb-4">
+              {powerCue && (
+                <Coachmark
+                  id={powerCue}
+                  title={onboardingWords.settings_power.title}
+                  body={onboardingWords.settings_power.body}
+                  onDismiss={() => completeOnboarding('onb_settings_power')}
+                  className="absolute inset-x-0 top-full mt-1 sm:left-auto"
+                  width="w-auto sm:w-coachmark"
+                />
+              )}
               <div className="flex flex-col gap-0.5">
                 <p className="t-body font-medium text-ink">
                   Simulation pressure
@@ -153,6 +173,7 @@ export default function SettingsPage() {
                       aria-pressed={selected}
                       aria-current={selected ? 'page' : undefined}
                       onClick={() => {
+                        completeOnboarding('onb_settings_power');
                         update((current) => setDifficulty(current, mode));
                         setPressureNote(mode === 'hostile_board' ? 'Hostile Board active for new meetings' : 'Standard pressure active');
                         play('tick', soundOn);
@@ -203,7 +224,10 @@ export default function SettingsPage() {
                 role="switch"
                 aria-checked={coachOn}
                 aria-label="Coach hints"
-                onClick={() => update((current) => ({ ...current, coach: current.coach === false }))}
+                onClick={() => {
+                  completeOnboarding('onb_settings_power');
+                  update((current) => ({ ...current, coach: current.coach === false }));
+                }}
                 className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
                   coachOn ? 'bg-forest' : 'bg-muted'
                 }`}
@@ -259,7 +283,13 @@ export default function SettingsPage() {
           </details>
 
           {/* 4. Data & Reset — progressive disclosure accordion isolating backup & destructive actions */}
-          <details data-settings-reset="" aria-label="Data and reset" className="group rounded-card border border-hairline bg-paper p-5 shadow-sm">
+          <details
+            data-settings-reset=""
+            aria-label="Data and reset"
+            onToggle={(event) => {
+              if ((event.currentTarget as HTMLDetailsElement).open) completeOnboarding('onb_settings_power');
+            }}
+            className="group rounded-card border border-hairline bg-paper p-5 shadow-sm">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
               <span className="flex flex-wrap items-baseline gap-2">
                 <span className="t-body font-medium text-ink">Data &amp; Reset</span>
@@ -306,6 +336,27 @@ export default function SettingsPage() {
                 {importNote && (
                   <span className={`t-small font-medium ${importNote.ok ? 'text-profit-ink' : 'text-leak-ink'}`}>
                     {importNote.text}
+                  </span>
+                )}
+              </div>
+
+              {/* Non-destructive: replays the first-run tips, never touches a saved deal (onboarding, 2026-12-19). */}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-reset-tips=""
+                  onClick={() => {
+                    resetOnboarding();
+                    setTipsReset(true);
+                    play('tick', soundOn);
+                  }}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-rule-strong bg-paper px-4 t-small font-medium text-ink transition duration-quick ease-settle hover:bg-deep active:scale-press"
+                >
+                  {onboardingWords.reset}
+                </button>
+                {tipsReset && (
+                  <span role="status" className="t-small font-medium text-profit-ink">
+                    {onboardingWords.reset_done}
                   </span>
                 )}
               </div>

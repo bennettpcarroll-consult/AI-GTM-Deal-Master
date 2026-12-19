@@ -813,7 +813,33 @@ export const roomSchema = z.object({
     unlocked_in: nonEmpty,
     resolve_in: nonEmpty,
     needs: nonEmpty,
-    moved: nonEmpty
+    moved: nonEmpty,
+    /** A dashed cell's pill on the Deal page (onboarding, 2026-12-19): why it is dashed. `{n}` the meeting. */
+    target: nonEmpty
+  }),
+  /**
+   * First-run signposts (onboarding, 2026-12-19; src/lib/onboarding.ts): one title and one body per cue, each body at
+   * most 18 words once filled. `{meetings}`, `{signals}`, `{deal}`, `{rival}`, `{veto}`, `{se}`, `{rvp}` are filled in.
+   */
+  onboarding: z.object({
+    got_it: nonEmpty,
+    dismiss: nonEmpty,
+    first_arrival: z.object({ title: nonEmpty, body: nonEmpty }),
+    new_deal: z.object({ title: nonEmpty, rival: nonEmpty, veto: nonEmpty, body: nonEmpty }),
+    deal_switcher: z.object({ title: nonEmpty, body: nonEmpty }),
+    huddle_strategy: z.object({ title: nonEmpty, body: nonEmpty }),
+    room_controls: z.object({ title: nonEmpty, body: nonEmpty, keys: nonEmpty }),
+    pin_proofs: z.object({ title: nonEmpty, body: nonEmpty }),
+    brief_drawer: z.object({ title: nonEmpty, body: nonEmpty }),
+    team_drawer: z.object({ title: nonEmpty, body: nonEmpty }),
+    debrief_delta: z.object({ title: nonEmpty, body: nonEmpty }),
+    skills_intro: z.object({ title: nonEmpty, body: nonEmpty }),
+    settings_power: z.object({ title: nonEmpty, body: nonEmpty }),
+    start_line: nonEmpty,
+    hints_new: nonEmpty,
+    team_empty: nonEmpty,
+    reset: nonEmpty,
+    reset_done: nonEmpty
   }),
   /** The deal's forecast category. Verified buyer proof across the path moves it up; the final review closes it. */
   forecast: z.object({

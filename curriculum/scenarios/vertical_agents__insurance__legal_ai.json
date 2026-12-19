@@ -73,7 +73,7 @@
     ],
     "veto_holder": {
       "role": "Group Data Protection Officer",
-      "reason": "Contracts and their annexes stay in EU data centres, no model learns from them, and every flagged gap links to the clause it came from."
+      "reason": "Contracts and their annexes stay in EU data centers, no model learns from them, and every flagged gap links to the clause it came from."
     },
     "signature_objections": [
       "Our consultants already have a DORA checklist. Why would software read contracts better than they do?",

@@ -244,6 +244,8 @@ export const WIDTH = {
   bubble: '85%',
   popover: 'min(300px, calc(100% - 2rem))',
   'popover-lg': 'min(340px, calc(100vw - 40px))',
+  /** An onboarding coachmark (2026-12-19): one benefit in at most 18 words, never wider than the phone column. */
+  coachmark: 'min(280px, calc(100vw - 32px))',
   none: 'none',
   full: '100%'
 } as const;

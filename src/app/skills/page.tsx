@@ -5,6 +5,7 @@ import { ArrowRight, Check, ChevronDown, Landmark, Swords, TrendingUp, type Luci
 import { AppShell } from '@/components/app-shell';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading } from '@/components/ui';
+import { completeOnboarding, HintStrip, useOnboardingCue } from '@/components/onboarding';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { dayKey } from '@/lib/engagement';
 import { catalogueFor, moduleForMeeting, moduleHref, nextMeeting, type MarketModule, type ModuleKind } from '@/lib/modules';
@@ -35,6 +36,7 @@ function ModuleRow({
     <li data-next-module={upNextLabel ? module.id : undefined}>
       <Link
         href={moduleHref(module.id)}
+        onClick={() => completeOnboarding('onb_skills_intro')}
         data-module-row={module.kind}
         data-done={result ? '' : undefined}
         className={`flex min-h-tap items-center justify-between gap-4 rounded-panel px-3 py-3 transition duration-quick ease-settle ${
@@ -80,6 +82,9 @@ export default function SkillsPage() {
   const { state } = useAppState();
   const curriculum = loadCurriculum();
   const words = curriculum.room.modules;
+  // What Skills is for, once, under the title (onboarding, 2026-12-19); starting any module retires it.
+  const introCue = useOnboardingCue(state?.trajectories.some((candidate) => candidate.id === state.activeTrajectoryId) ? 'onb_skills_intro' : null);
+  const intro = curriculum.room.onboarding.skills_intro;
 
   if (!state) return <Loading />;
 
@@ -155,6 +160,7 @@ export default function SkillsPage() {
     <AppShell state={state} trajectory={trajectory}>
       <WorkspacePage>
         <PageShellHeader title={words.label} />
+        {introCue && <HintStrip id={introCue} title={intro.title} body={intro.body} onDismiss={() => completeOnboarding('onb_skills_intro')} />}
 
         {repsOpen && due > 0 && (
           <Link href="/reps" data-due="" className="flex min-h-tap items-center justify-between gap-4 rounded-card border border-forest/25 bg-forest-soft/50 px-5 py-3 shadow-sm transition duration-quick ease-settle hover:bg-forest-soft">

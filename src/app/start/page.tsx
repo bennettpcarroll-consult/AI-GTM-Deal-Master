@@ -7,11 +7,14 @@ import { CompanyLogo } from '@/components/company-logo';
 import { Glyph } from '@/components/glyph';
 import { DealArena } from '@/components/start/deal-arena';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
+import { completeOnboarding } from '@/components/onboarding';
+import { fillCue } from '@/lib/onboarding';
+import { DEAL_MEETINGS } from '@/lib/path';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { caseTracks, casesFor } from '@/lib/cases';
 import { loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
 import { dealAccount, loadCurriculum, sharedDealName } from '@/lib/curriculum/load';
-import { CLUSTER_IDS, type ClusterId, type GlyphId, type VerticalId } from '@/lib/curriculum/schema';
+import { CLUSTER_IDS, SIGNAL_IDS, type ClusterId, type GlyphId, type VerticalId } from '@/lib/curriculum/schema';
 import { buildDealCatalog, pickChallengeDeal, type CatalogDeal } from '@/lib/deal-catalog';
 import { addOrActivateTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -74,6 +77,12 @@ export default function StartPage() {
       setStep('seat');
     }
   }, []);
+
+  // A seller who already runs a deal and opens setup has found parallel deals: the switcher tip never needs to fire.
+  const hasDeal = Boolean(state && state.trajectories.length > 0);
+  useEffect(() => {
+    if (hasDeal) completeOnboarding('onb_deal_switcher');
+  }, [hasDeal]);
 
   if (!state) return <Loading />;
   const isArena = mode === 'arena';
@@ -180,6 +189,12 @@ export default function StartPage() {
             <p className="t-small max-w-column text-slate">
               {isArena ? 'Filter by stack layer, industry, or rival — or drop cold into an unplayed room.' : SUBTITLES[step]}
             </p>
+            {/* Frames the loop before the first pick (onboarding, 2026-12-19): the deal arc, its signals, where it saves. */}
+            {!isArena && step === 'cluster' && (
+              <p data-start-loop="" className="t-small max-w-column font-medium tabular-nums text-charcoal">
+                {fillCue(curriculum.room.onboarding.start_line, { meetings: DEAL_MEETINGS, signals: SIGNAL_IDS.length })}
+              </p>
+            )}
           </div>
 
           {!isArena && step === 'vertical' && seat && (

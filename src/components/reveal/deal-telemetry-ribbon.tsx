@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, ChevronDown, FileText } from 'lucide-react';
 import type { SignalLedgerStatus } from '@/lib/anti-quiz';
 import type { PodMember } from '@/lib/account-pod';
@@ -38,8 +38,11 @@ export function DealTelemetryRibbon({
   team = [],
   teamLabel = 'Team',
   carried = null,
+  teamTip,
   attn
 }: {
+  /** The Team coachmark (onboarding, 2026-12-19), anchored under the team button. */
+  teamTip?: ReactNode;
   /** Attention level for this beat (tokens.ts BEAT_ATTENTION). */
   attn?: number;
   /** The mission sentence, for screen readers. */
@@ -120,6 +123,7 @@ export function DealTelemetryRibbon({
         <div className="flex shrink-0 items-center gap-2">
           {carried && <CarriedChip carried={carried} />}
           {/* #call-backchannel (C): the huddle team, by face. */}
+          <span className="relative inline-flex">
           <button
             type="button"
             onClick={onOpenBackchannel}
@@ -146,6 +150,8 @@ export function DealTelemetryRibbon({
               </span>
             )}
           </button>
+          {teamTip}
+          </span>
         </div>
       </div>
     </div>

@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { FileText, MessageSquareWarning } from 'lucide-react';
 import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { DrawerShell, VendorBadge } from '@/components/ui';
+import { completeOnboarding } from '@/components/onboarding';
 import { dealBrief } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { TIERS, type Tier } from '@/lib/curriculum/schema';
@@ -20,7 +21,7 @@ import { tierUnlocked, type Trajectory } from '@/lib/store';
 export const OPEN_BRIEF = 'dm:open-brief';
 export const openBrief = () => window.dispatchEvent(new Event(OPEN_BRIEF));
 
-export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
+export function BriefSheet({ trajectory, tip }: { trajectory: Trajectory; /** A first-run coachmark anchored to the button (onboarding, 2026-12-19). */ tip?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<'brief' | 'comms'>('brief');
   const [seenCount, setSeenCount] = useState(0);
@@ -43,6 +44,7 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
         if (!open && document.querySelector('[role="dialog"], [role="alertdialog"]')) return;
         event.preventDefault();
         event.stopImmediatePropagation();
+        completeOnboarding('onb_brief_drawer');
         setOpen((current) => !current);
       } else if (open) {
         // The room listens on window too: hold its keys while the brief is open.
@@ -51,7 +53,10 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
       }
     };
     // On a phone the bar has no room for the button: the deal ledger opens the brief with this event.
-    const onOpen = () => setOpen(true);
+    const onOpen = () => {
+      completeOnboarding('onb_brief_drawer');
+      setOpen(true);
+    };
     window.addEventListener('keydown', onKey, true);
     window.addEventListener(OPEN_BRIEF, onOpen);
     return () => {
@@ -66,6 +71,7 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
   const rival = brief.company?.rivals[0];
 
   const openDrawer = () => {
+    completeOnboarding('onb_brief_drawer');
     setOpen(true);
     if (unread) {
       setTab('comms');
@@ -177,7 +183,7 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
   ) : null;
 
   return (
-    <>
+    <span className="relative inline-flex">
       <button
         type="button"
         data-no-skip
@@ -194,7 +200,8 @@ export function BriefSheet({ trajectory }: { trajectory: Trajectory }) {
           <span className="h-2 w-2 rounded-full bg-ink" aria-hidden="true" />
         )}
       </button>
+      {tip}
       {drawerContent && (typeof document !== 'undefined' ? createPortal(drawerContent, document.body) : drawerContent)}
-    </>
+    </span>
   );
 }

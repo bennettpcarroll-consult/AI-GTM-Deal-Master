@@ -2,7 +2,7 @@ import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CHANGE_EVENT, SELLER_PROFILE_KEY, STORAGE_KEY } from '../../src/lib/constants';
-import { clearAllData, LOCAL_KEYS, loadAppState, MEETING_KEY, saveAppState, SESSION_KEYS, TRACK_KEY } from '../../src/lib/persistence';
+import { clearAllData, LOCAL_KEYS, loadAppState, MEETING_KEY, ONBOARDING_KEY, saveAppState, SESSION_KEYS, TRACK_KEY } from '../../src/lib/persistence';
 import { addOrActivateTrajectory, emptyAppState } from '../../src/lib/store';
 
 /**
@@ -52,6 +52,7 @@ describe('clear all data starts a new learner', () => {
     saveAppState(addOrActivateTrajectory(emptyAppState(), 'agentic_harness', 'software_tech', [], undefined, 'mulesoft'));
     win.localStorage.setItem(SELLER_PROFILE_KEY, JSON.stringify({ displayName: 'A', roleTitle: 'AE' }));
     win.localStorage.setItem(TRACK_KEY, '[]');
+    win.localStorage.setItem(ONBOARDING_KEY, '{}');
     win.sessionStorage.setItem(MEETING_KEY, JSON.stringify({ key: 'k', moves: [0] }));
     expect(loadAppState().activeTrajectoryId).toBe('agentic_harness__software_tech__mulesoft');
 
@@ -64,13 +65,13 @@ describe('clear all data starts a new learner', () => {
   });
 
   it('knows every storage key the app writes', () => {
-    expect(LOCAL_KEYS).toEqual(expect.arrayContaining([STORAGE_KEY, SELLER_PROFILE_KEY, TRACK_KEY]));
+    expect(LOCAL_KEYS).toEqual(expect.arrayContaining([STORAGE_KEY, SELLER_PROFILE_KEY, TRACK_KEY, ONBOARDING_KEY]));
     expect(SESSION_KEYS).toContain(MEETING_KEY);
     // A new localStorage or sessionStorage key must be added to the clear list.
     const writers = ['src/lib/persistence.ts', 'src/lib/trophy.ts'];
     for (const file of writers) {
       for (const match of read(file).matchAll(/(local|session)Storage\.setItem\((\w+)/g)) {
-        expect(['STORAGE_KEY', 'SELLER_PROFILE_KEY', 'TRACK_KEY', 'MEETING_KEY'], `${file} writes ${match[2]}`).toContain(match[2]);
+        expect(['STORAGE_KEY', 'SELLER_PROFILE_KEY', 'TRACK_KEY', 'MEETING_KEY', 'ONBOARDING_KEY'], `${file} writes ${match[2]}`).toContain(match[2]);
       }
     }
   });

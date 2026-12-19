@@ -14,6 +14,7 @@ import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
 import { meetingMission, meetingTargets } from '@/lib/deal-mission';
 import { dealHeader } from '@/lib/deal-header';
 import { DealBoard } from './deal-board';
+import { completeOnboarding, markOnboardingDeal } from './onboarding';
 import type { Curriculum } from '@/lib/curriculum/load';
 import type { SignalId, Tier } from '@/lib/curriculum/schema';
 import { meetingState } from '@/lib/meeting-state';
@@ -137,7 +138,7 @@ export function DealHairline({
         >
           <div data-telemetry-cell="account" className="flex min-w-0 flex-col gap-1">
             <span className="t-small font-medium text-slate">{kpiLabels.segment}</span>
-            <span data-allow-truncate="" className="truncate t-body font-medium text-ink">{account}</span>
+            <span className="break-words t-body font-medium text-ink">{account}</span>
           </div>
 
           <div data-telemetry-cell="figure" data-deal-money="" className="flex min-w-0 flex-col gap-1 lg:border-l lg:border-hairline lg:pl-5">
@@ -308,6 +309,8 @@ export function DealCard({
   };
   const toggle = (which: 'ledger' | 'brief') => {
     if (drawer === 'ledger') markAllSeen();
+    // Opening the account brief here answers the room's Brief tip before it fires.
+    if (which === 'brief') completeOnboarding('onb_brief_drawer');
     setDrawer((open) => (open === which ? null : which));
   };
 
@@ -684,7 +687,15 @@ export function DealCard({
     ) : null;
 
   const actionButton = (
-    <Link href={node.href} data-deal-action="" className="btn-primary min-h-11 w-full shrink-0 text-small sm:w-auto sm:px-5 lg:ml-auto">
+    <Link
+      href={node.href}
+      data-deal-action=""
+      onClick={() => {
+        // Starting the meeting retires the entry brief, for this deal and for good.
+        completeOnboarding('onb_first_arrival');
+        markOnboardingDeal(trajectory.id);
+      }}
+      className="btn-primary min-h-11 w-full shrink-0 text-small sm:w-auto sm:px-5 lg:ml-auto">
       <span>{action}</span>
       <ArrowRight className="h-4 w-4" aria-hidden="true" />
       <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper lg:inline">Enter</span>

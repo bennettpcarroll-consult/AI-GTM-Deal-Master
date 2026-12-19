@@ -184,7 +184,8 @@
     "unlocked_in": "Unlocked in meeting {n}",
     "resolve_in": "Resolve in meeting {n}",
     "needs": "Needs {signals}",
-    "moved": "Up from {stage}"
+    "moved": "Up from {stage}",
+    "target": "Meeting {n} target"
   },
   "forecast": {
     "stages": [
@@ -394,5 +395,61 @@
     "q_kpi": "What is the {role} measured on?",
     "q_veto": "Who can stop this deal on their own?",
     "due": "Due again ({n})"
+  },
+  "onboarding": {
+    "got_it": "Got it",
+    "dismiss": "Dismiss tip",
+    "first_arrival": {
+      "title": "Your deal room",
+      "body": "Run {meetings} meetings to prove all {signals} MEDDPICC signals and win the committee. Progress saves in this browser."
+    },
+    "new_deal": {
+      "title": "New deal: {deal}",
+      "rival": "Sell against {rival}.",
+      "veto": "Clear {veto}'s veto.",
+      "body": "Prove {signals} MEDDPICC signals across {meetings} meetings."
+    },
+    "deal_switcher": {
+      "title": "Run parallel deals",
+      "body": "Switch deals or add a path anytime. Each deal saves on its own."
+    },
+    "huddle_strategy": {
+      "title": "Huddle",
+      "body": "Your pick shapes what {se} preps and the proofs you can pin in the room."
+    },
+    "room_controls": {
+      "title": "Live room",
+      "body": "Seats and the Veto badge react to every move.",
+      "keys": "Keys 1–3 answer, Q–R pin proofs."
+    },
+    "pin_proofs": {
+      "title": "Pin proof",
+      "body": "Pin the two proofs this buyer is testing. {se} flags whether they land."
+    },
+    "brief_drawer": {
+      "title": "Account brief",
+      "body": "The account, why the veto holder can block, and your rival pivot, without leaving the room."
+    },
+    "team_drawer": {
+      "title": "Your team",
+      "body": "Live deal sizing, target signals and backchannel notes from {se} and {rvp}."
+    },
+    "debrief_delta": {
+      "title": "Carry-over",
+      "body": "Verified signals stay on your deal board. Open and re-test signals carry into your next meeting."
+    },
+    "skills_intro": {
+      "title": "Targeted prep",
+      "body": "Short modules on rivals, rules and how your industry buys. Badges mark what your live deal needs."
+    },
+    "settings_power": {
+      "title": "Tune realism",
+      "body": "Hostile Board makes buyers tougher. Coach hints and your backup save live here too."
+    },
+    "start_line": "{meetings} meetings · {signals} MEDDPICC signals · saves locally in your browser",
+    "hints_new": "New to Deal Master? Turn on coach hints.",
+    "team_empty": "Backchannel notes from {se} and {rvp} appear here during live turns.",
+    "reset": "Reset onboarding tips",
+    "reset_done": "Onboarding tips reset"
   }
 }

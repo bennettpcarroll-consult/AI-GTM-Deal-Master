@@ -9,7 +9,7 @@
       "prompt": "An Australian bank's risk lead cites APRA CPS 230 during your AI security review. What is their primary contractual demand?",
       "options": [
         "Auditable operational resilience, fourth-party visibility, and defined recovery tolerances for material service providers.",
-        "Exclusive on-premise GPU hosting inside an Australian sovereign data centre with zero external API calls.",
+        "Exclusive on-premise GPU hosting inside an Australian sovereign data center with zero external API calls.",
         "Annual penetration testing certificates and a standard SOC 2 Type II report from the primary vendor."
       ],
       "answer": 0,

@@ -34,7 +34,8 @@ export function Huddle({
   walkIn,
   onWalkIn,
   conditions = [],
-  retestLabel = ''
+  retestLabel = '',
+  hint
 }: {
   label: string;
   anchor: string;
@@ -57,6 +58,8 @@ export function Huddle({
   /** The meeting's win conditions, the Deal card's chips word for word (2026-12-15). */
   conditions?: { signal: string; label: string; retest: boolean }[];
   retestLabel?: string;
+  /** The first-run hint strip above the pick (onboarding, 2026-12-19). */
+  hint?: ReactNode;
 }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-3 py-3 sm:gap-5 sm:py-6">
@@ -68,6 +71,7 @@ export function Huddle({
           pick={
             ask && options.length > 0 ? (
               <>
+            {hint}
             <Eyebrow>Your pick</Eyebrow>
             <div className="grid grid-cols-1 gap-2" role="radiogroup" aria-label={ask}>
               {options.map((option, index) => {

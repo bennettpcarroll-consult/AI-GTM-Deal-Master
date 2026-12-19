@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Check, ChevronDown, Flag } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
+import { DealEntryBrief } from '@/components/deal-entry-brief';
 import { DealCard, type DealActiveStepSlot } from '@/components/deal-card';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
@@ -267,6 +268,7 @@ export default function PathPage() {
 
         <div className="path-grid">
           <div className="flex min-w-0 flex-col gap-4">
+            <DealEntryBrief state={state} trajectory={trajectory} />
             <SeatStrip trajectory={trajectory} update={update} />
             {upNext ? (
               <DealCard

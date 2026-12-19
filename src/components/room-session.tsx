@@ -79,6 +79,8 @@ import { loadAppState, loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
 import { moduleForMeeting, moduleHref, moduleOutcome } from '@/lib/modules';
 import { FocusScreen, ProgressBar, ProofMeter, DebriefHeader, SignalState } from './ui';
+import { Coachmark, completeOnboarding, HintStrip, useMinWidth, useOnboardingCue } from './onboarding';
+import { fillCue } from '@/lib/onboarding';
 
 interface RoomSessionProps {
   trajectory: Trajectory;
@@ -287,6 +289,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const visibleIdsRef = useRef<string[]>([]);
   const handleAsideModeChange = (next: TeamAsideMode) => {
     if (next === 'drawer') {
+      completeOnboarding('onb_team_drawer');
       markSeen(visibleIdsRef.current);
       setLedgerDelta((current) => (current.count === 0 && !current.risk ? current : { ...current, count: 0, risk: false }));
     }
@@ -390,6 +393,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // Walk in from the huddle: after meeting 1 the asset the SE brings is saved, then the room opens.
   const walkIn = () => {
     if (!huddlePicked) return;
+    completeOnboarding('onb_huddle_strategy');
     if (!isBoss && drillIndex > 0) {
       setBreakoutConfirmed(true);
       update((current) => setPodDelegatedAsset(current, trajectory.id, slotKey, selectedDelegationId));
@@ -450,6 +454,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       if (prev.includes(chipId)) return prev.filter((id) => id !== chipId);
       if (prev.length >= 2) return [prev[1]!, chipId];
       const next = [...prev, chipId];
+      if (next.length === 2) completeOnboarding('onb_pin_proofs');
       if (next.length === 2 && activeProofChips) {
         const aligned = next.every((id) => activeProofChips.find((c) => c.id === id)?.isTargetProof);
         play(aligned ? 'tick' : 'miss', effectiveSound);
@@ -506,6 +511,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       return;
     }
     const { state, outcome } = chooseMove(rc, room, index);
+    completeOnboarding('onb_room_controls');
     played.current = [...played.current, index];
     saveMeeting({ key: meetingKey, moves: played.current });
     const nextBeat = currentBeat(rc, state);
@@ -709,6 +715,15 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       }
       return;
     }
+    // The meeting is over and its last reaction has cleared (a refresh at the end, or a beat with no reaction card):
+    // Enter opens the debrief from wherever focus sits, unless it is on another control that Enter should press.
+    if (done && isAdvanceKey) {
+      const control = target?.closest('a, button');
+      if (control && !control.hasAttribute('data-finish')) return;
+      event.preventDefault();
+      finish();
+      return;
+    }
     // The next speaker's line is still on the table: Enter brings the options in, a number cannot pick one unseen.
     if (!reveal.showOptions) {
       if (isAdvanceKey) {
@@ -722,9 +737,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     if (beat && Number.isInteger(number) && number >= 1 && number <= options) {
       event.preventDefault();
       commit(number - 1);
-    } else if (isAdvanceKey && done && !(target instanceof HTMLButtonElement) && !(target instanceof HTMLAnchorElement)) {
-      event.preventDefault();
-      finish();
     }
   };
   useEffect(() => {
@@ -732,6 +744,30 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
+  // First-run signposts (onboarding, 2026-12-19): one cue at a time, each where its control lives. The Brief tip waits for
+  // meeting 1's third turn, the Team tip for meeting 2, so no meeting carries two coachmarks.
+  const onboardingWords = curriculum.room.onboarding;
+  const meetingNumber = isBoss ? 0 : dealMeeting(tier, drillIndex);
+  const briefAnchorShown = useMinWidth(640);
+  const teamAnchorShown = useMinWidth(1024);
+  const movesUp = phase === 'room' && !reaction && reveal.showOptions && Boolean(beat) && !catching && !roomDone(room);
+  const huddleCue = useOnboardingCue(phase === 'huddle' && !isBoss ? 'onb_huddle_strategy' : null);
+  const roomCue = useOnboardingCue(movesUp && room.picks.length === 0 ? 'onb_room_controls' : null);
+  const pinCue = useOnboardingCue(movesUp && activeProofChips ? 'onb_pin_proofs' : null);
+  const briefCue = useOnboardingCue(phase === 'room' && meetingNumber === 1 && room.picks.length >= 2 && briefAnchorShown ? 'onb_brief_drawer' : null);
+  const teamCue = useOnboardingCue(phase === 'room' && meetingNumber === 2 && teamAnchorShown ? 'onb_team_drawer' : null);
+  const podNames = { se: pod.members.se.shortName, rvp: pod.members.rvp.shortName };
+  const briefTip = briefCue ? (
+    <Coachmark
+      id={briefCue}
+      title={onboardingWords.brief_drawer.title}
+      body={onboardingWords.brief_drawer.body}
+      onDismiss={() => completeOnboarding('onb_brief_drawer')}
+      className="absolute left-2 top-full mt-2"
+      arrow="left"
+    />
+  ) : null;
 
   // One top bar from the setup to the last turn (blueprint audit, 2026-12-09): the same kicker, Brief and controls
   // sit in the same slots, so entering the room changes nothing but the progress.
@@ -749,7 +785,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         type="button"
         onClick={() => update((current) => ({ ...current, coach: current.coach === false }))}
         aria-label={hints ? 'Coach hints: On' : 'Coach hints: Off'}
-        title={hints ? (beat && goalFor(beat) ? `Coach hint: ${goalFor(beat)} (click to hide)` : 'Coach hints: On') : 'Coach hints: Off'}
+        title={hints ? (beat && goalFor(beat) ? `Coach hint: ${goalFor(beat)} (click to hide)` : 'Coach hints: On') : onboardingWords.hints_new}
         aria-pressed={hints}
         className={`inline-flex h-8 items-center gap-1.5 rounded-full border border-hairline px-3 text-small font-medium transition hover:border-rule-strong hover:text-ink ${hints ? 'bg-paper text-ink' : 'bg-paper text-slate'}`}
       >
@@ -833,7 +869,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               <Link href="/path" aria-label="Close" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
                 <X className="h-6 w-6" aria-hidden="true" />
               </Link>
-              <BriefSheet trajectory={trajectory} />
+              <BriefSheet trajectory={trajectory} tip={briefTip} />
             </div>
             {/* No progress before the meeting starts (Round 12, C-012): the huddle names which meeting; the bar waits for Walk in. */}
             <div className="flow-bar-center" />
@@ -894,6 +930,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             onWalkIn={walkIn}
             conditions={(mission?.targets ?? []).map((signal) => ({ signal, label: signalLabel(signal), retest: Boolean(mission?.retest.includes(signal)) }))}
             retestLabel={curriculum.room.deal_card.retest}
+            hint={
+              huddleCue ? (
+                <HintStrip
+                  id={huddleCue}
+                  title={onboardingWords.huddle_strategy.title}
+                  body={fillCue(onboardingWords.huddle_strategy.body, podNames)}
+                  onDismiss={() => completeOnboarding('onb_huddle_strategy')}
+                />
+              ) : null
+            }
           />
         </div>
       </FocusScreen>
@@ -1152,7 +1198,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     <X className="h-5 w-5" aria-hidden="true" />
                   </button>
                 )}
-                <BriefSheet trajectory={trajectory} />
+                <BriefSheet trajectory={trajectory} tip={briefTip} />
               </div>
               <div className="flow-bar-center">
                 <ProgressBar
@@ -1216,6 +1262,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           team={[pod.members.rvp, pod.members.se]}
           teamLabel={curriculum.room.huddle.team}
           carried={carried}
+          teamTip={
+            teamCue ? (
+              <Coachmark
+                id={teamCue}
+                title={onboardingWords.team_drawer.title}
+                body={fillCue(onboardingWords.team_drawer.body, podNames)}
+                onDismiss={() => completeOnboarding('onb_team_drawer')}
+              />
+            ) : null
+          }
         />
 
         {!isBoss && <QuoteDock turns={shownRoom.sim.turns} />}
@@ -1446,6 +1502,26 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   role="group"
                   aria-label="Your move"
                 >
+                  {roomCue ? (
+                    <HintStrip
+                      id={roomCue}
+                      title={onboardingWords.room_controls.title}
+                      body={
+                        <>
+                          {onboardingWords.room_controls.body}
+                          <span className="hidden lg:inline"> {onboardingWords.room_controls.keys}</span>
+                        </>
+                      }
+                      onDismiss={() => completeOnboarding('onb_room_controls')}
+                    />
+                  ) : pinCue ? (
+                    <HintStrip
+                      id={pinCue}
+                      title={onboardingWords.pin_proofs.title}
+                      body={fillCue(onboardingWords.pin_proofs.body, podNames)}
+                      onDismiss={() => completeOnboarding('onb_pin_proofs')}
+                    />
+                  ) : null}
                   {activeProofChips && (
                     <ProofChipBar
                       chips={activeProofChips}
@@ -1526,7 +1602,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
               {done && !beat && (
                 <div className="flex items-center justify-end py-2">
-                  <button type="button" onClick={finish} className="btn-ink-cta">
+                  <button type="button" data-finish="" onClick={finish} className="btn-ink-cta">
                     {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     <span className="rounded-xs bg-paper/15 px-1.5 py-0.5 text-small font-medium text-paper">Enter</span>
@@ -1570,6 +1646,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               moneyLabel={moneyLabel}
               signalStatuses={signalStatuses}
               backchannel={visibleMessages}
+              backchannelEmpty={fillCue(onboardingWords.team_empty, podNames)}
               onlineCount={pod.activeCount + 1}
               difficulty={difficulty}
             />
@@ -1744,7 +1821,7 @@ function ReactionCard({
               <span className="hidden rounded-xs border border-rule-strong px-1 t-small font-medium text-slate lg:inline">Enter</span>
             </button>
           ) : done ? (
-            <button type="button" onClick={onFinish} className="btn-ink-cta">
+            <button type="button" data-finish="" onClick={onFinish} className="btn-ink-cta">
               <span>{walkedOut ? 'See what went wrong' : 'See your debrief'}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
               <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 text-small font-medium text-paper sm:inline">Enter</span>
@@ -2042,6 +2119,9 @@ function Debrief({
   );
   const nameOf = (speaker: string) => castOf(speaker)?.firstName ?? splitSpeaker(speaker).name;
   const [shared, setShared] = useState(false);
+  // The first debrief explains the carry-over loop once, on the delta card (onboarding, 2026-12-19); Continue retires it.
+  const deltaCue = useOnboardingCue(isBoss ? null : 'onb_debrief_delta');
+  const deltaWords = curriculum.room.onboarding.debrief_delta;
   const [ledger, setLedger] = useState(false);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -2265,6 +2345,9 @@ function Debrief({
               if (deltaRows.length === 0 && !stageAdvanced && !slippedText) return null;
               return (
                 <div data-debrief-delta="" className="flex flex-col gap-3 rounded-panel border border-hairline bg-coolPaper p-4">
+                  {deltaCue && (
+                    <HintStrip id={deltaCue} title={deltaWords.title} body={deltaWords.body} onDismiss={() => completeOnboarding('onb_debrief_delta')} />
+                  )}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="t-small font-medium text-ink">MEDDPICC delta</span>
                     <span
@@ -2415,16 +2498,16 @@ function Debrief({
                 </span>
               )}
               {canRetry ? (
-                <button type="button" data-debrief-cta="" onClick={() => onRetry?.(missedBeats)} className="btn-primary sm:w-auto sm:px-8">
+                <button type="button" data-debrief-cta="" onClick={() => { completeOnboarding('onb_debrief_delta'); onRetry?.(missedBeats); }} className="btn-primary sm:w-auto sm:px-8">
                   <Repeat className="h-4 w-4" aria-hidden="true" /> Retry {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
                 </button>
               ) : grade.passed ? (
-                <Link href={continueHref} data-debrief-cta="" className="btn-primary w-full sm:w-auto sm:px-8">
+                <Link href={continueHref} data-debrief-cta="" onClick={() => completeOnboarding('onb_debrief_delta')} className="btn-primary w-full sm:w-auto sm:px-8">
                   Continue <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper sm:inline">Enter</span>
                 </Link>
               ) : (
-                <button type="button" data-debrief-cta="" onClick={onRetake} className="btn-primary sm:w-auto sm:px-8">
+                <button type="button" data-debrief-cta="" onClick={() => { completeOnboarding('onb_debrief_delta'); onRetake(); }} className="btn-primary sm:w-auto sm:px-8">
                   <Repeat className="h-4 w-4" aria-hidden="true" /> Try again
                 </button>
               )}
