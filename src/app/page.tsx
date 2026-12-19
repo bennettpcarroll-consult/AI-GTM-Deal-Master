@@ -67,10 +67,10 @@ export default function FrontDoor() {
     signalTotal
   };
 
-  // Beat 2: real A$1.4M 3-year enterprise deal (Factory AI x Tier-1 Banking & FSI)
+  // Beat 2: real enterprise deal (Factory x Tier-1 Banking & FSI)
   const tensionCluster = 'vertical_agents' as const;
   const tensionVertical = 'banking_fsi' as const;
-  const tensionSeat = 'factory_ai';
+  const tensionSeat = 'factory';
   const tensionEcon = dealEconomics(curriculum, {
     id: 'home-tension',
     clusterId: tensionCluster,
@@ -97,7 +97,7 @@ export default function FrontDoor() {
 
   const layers = matrixLayers(curriculum, competition);
   const heroCta = (
-    <div className="flex flex-col items-center gap-2 pt-2 sm:flex-row">
+    <div className="flex flex-col items-center gap-2 pt-1 sm:flex-row">
       <PrimaryCta className="btn-primary sm:w-auto sm:px-8" start="Enter the room →" />
     </div>
   );
@@ -126,8 +126,8 @@ export default function FrontDoor() {
 
       <main>
         {/* Beat 1 — Above the Fold: Walk Into the Room in 3 Seconds */}
-        <section className="mx-auto flex w-full max-w-architect flex-col gap-8 px-4 pb-16 pt-10 lg:gap-10 lg:px-8 lg:pb-20 lg:pt-12">
-          <div className="mx-auto flex max-w-stage flex-col items-center gap-4 text-center">
+        <section className="mx-auto flex w-full max-w-architect flex-col gap-6 px-4 pb-12 pt-6 lg:gap-6 lg:px-8 lg:pb-16 lg:pt-8">
+          <div className="mx-auto flex max-w-stage flex-col items-center gap-3 text-center">
             <h1 className="t-display text-ink">Own the room where AI gets bought.</h1>
             <p className="max-w-hero t-body text-slate">Close the deal, then close the workload.</p>
             {heroCta}
@@ -152,7 +152,7 @@ export default function FrontDoor() {
 
         {/* Beat 3 — Instant Deal Launchpad */}
         <section id="matrix" className="scroll-mt-16 border-t border-hairline bg-coolPaper">
-          <div className="mx-auto flex w-full max-w-architect flex-col gap-8 px-4 py-16 lg:px-8 lg:py-24">
+          <div className="mx-auto flex w-full max-w-architect flex-col gap-6 px-4 py-12 lg:gap-8 lg:px-8 lg:py-20">
             <div className="flex flex-col gap-2">
               <p className="t-eyebrow text-slate">{pathCount} live deals</p>
               <h2 className="t-title text-ink">Pick your stack layer. Preview the room. Launch.</h2>

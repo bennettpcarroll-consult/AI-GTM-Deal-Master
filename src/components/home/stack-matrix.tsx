@@ -103,16 +103,16 @@ export function StackMatrix({ layers, initialId }: { layers: MatrixLayer[]; init
           aria-live="polite"
         >
           <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-hairline pb-4">
-              <div className="flex flex-col gap-1">
+            <div className="flex items-start justify-between gap-4 border-b border-hairline pb-4">
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <Eyebrow>
                   {layer.name} × {selected.title}
                 </Eyebrow>
                 <p className="t-heading text-ink">{selected.matchup}</p>
               </div>
-              <div className="flex flex-col items-end tabular-nums">
-                <span className="t-body font-medium text-ink">{selected.yearOne} Y1</span>
-                <span className="t-meta text-slate">{selected.threeYear} 3-yr</span>
+              <div className="flex shrink-0 flex-col items-end text-right tabular-nums">
+                <span className="whitespace-nowrap t-body font-medium text-ink">{selected.yearOne} Y1</span>
+                <span className="whitespace-nowrap t-meta text-slate">{selected.threeYear} 3-yr</span>
               </div>
             </div>
 
