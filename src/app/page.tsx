@@ -17,7 +17,7 @@ import {
 } from '@/components/home/hero-script';
 import { DealTension } from '@/components/home/deal-tension';
 import { MasteryArc } from '@/components/home/mastery-arc';
-import { catalogSummary, featuredDeals, heroRival } from '@/components/home/matrix-model';
+import { catalogSummary, heroRival, stackLayers } from '@/components/home/matrix-model';
 import { PrimaryCta, ResumeLink } from '@/components/home/resume-link';
 import { StackMatrix } from '@/components/home/stack-matrix';
 import { loadCompetition } from '@/lib/competition';
@@ -28,8 +28,8 @@ import { castLookup } from '@/lib/role-archetypes';
 import type { Trajectory } from '@/lib/store';
 
 /**
- * DealMaster front door (`/`). Server Component: all cast portraits, deal economics, and featured
- * flagship deals resolve at build time with zero "Loading…" frame and zero curriculum payload shipped to the browser.
+ * DealMaster front door (`/`). Server Component: all cast portraits, deal economics, and the 5-layer
+ * AI stack showcase resolve at build time with zero "Loading…" frame and zero curriculum payload shipped to the browser.
  */
 export default function FrontDoor() {
   const curriculum = loadCurriculum();
@@ -94,7 +94,7 @@ export default function FrontDoor() {
     return { role, short, firstName: assignment.firstName, assignment };
   };
 
-  const deals = featuredDeals(curriculum, competition);
+  const layers = stackLayers(curriculum, competition);
   const catalog = catalogSummary(competition);
   const heroCta = (
     <div className="flex flex-col items-center gap-2 pt-1 sm:flex-row">
@@ -114,7 +114,7 @@ export default function FrontDoor() {
               Deal under pressure
             </a>
             <a href="#matrix" className="hidden t-meta text-slate transition-colors hover:text-ink md:inline">
-              Featured deals
+              The AI stack
             </a>
             <a href="#mastery" className="hidden t-meta text-slate transition-colors hover:text-ink md:inline">
               Mastery
@@ -150,14 +150,16 @@ export default function FrontDoor() {
           }}
         />
 
-        {/* Beat 3 — Curated Flagship Deals + Full Catalog Handoff */}
+        {/* Beat 3 — Full 5-Layer AI Stack Showcase + Setup Handoff */}
         <section id="matrix" className="scroll-mt-16 border-t border-hairline bg-coolPaper">
           <div className="mx-auto flex w-full max-w-architect flex-col gap-6 px-4 py-12 lg:gap-8 lg:px-8 lg:py-20">
             <div className="flex flex-col gap-2">
-              <p className="t-eyebrow text-slate">Featured deals · {catalog.deals} live across {catalog.companies} companies</p>
-              <h2 className="t-title text-ink">Preview a live deal. Or pick from all {catalog.companies} companies.</h2>
+              <p className="t-eyebrow text-slate">
+                The full AI stack · {catalog.layers} layers · {catalog.companies} companies · {catalog.deals} live deals
+              </p>
+              <h2 className="t-title text-ink">From compute to vertical agents. Preview any layer.</h2>
             </div>
-            <StackMatrix deals={deals} catalog={catalog} />
+            <StackMatrix layers={layers} catalog={catalog} />
           </div>
         </section>
 
