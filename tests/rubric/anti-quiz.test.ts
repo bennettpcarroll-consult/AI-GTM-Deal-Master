@@ -161,4 +161,17 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
     expect(room).toContain('View full deal board');
     expect(ribbon).toContain('data-ledger-delta');
   });
+
+  it('enforces asymmetric 600ms press-and-hold on Hold the Line defenses with instant concession and reduced-motion collapse (Wave 2)', () => {
+    const root = join(__dirname, '../..');
+    const hold = readFileSync(join(root, 'src/components/reveal/hold-the-line.tsx'), 'utf8');
+    expect(hold).toContain('HOLD_MS = 600');
+    expect(hold).toContain('data-hold-commit');
+    expect(hold).toContain('data-holding');
+    expect(hold).toContain('prefers-reduced-motion: reduce');
+    expect(hold).toContain('requireHold: true');
+    expect(hold).toContain('requireHold: false');
+    expect(hold).toContain('hold-fill-bar');
+    expect(hold).not.toMatch(/setInterval|countdown/i);
+  });
 });

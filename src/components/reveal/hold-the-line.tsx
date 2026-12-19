@@ -1,14 +1,20 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ShieldCheck, AlertTriangle } from 'lucide-react';
 import type { PushbackBeat, PushbackChoice } from '@/lib/anti-quiz';
 import { loadCurriculum } from '@/lib/curriculum/load';
+
+const HOLD_MS = 600;
 
 /**
  * "Hold the Line" 1-beat conviction pushback (Anti-Quiz Step 4B, zero-timer / G07 compliant).
  * Compact 2-column binary decision grid (`lg:grid-cols-2`, P0-2) with speaker attribution
  * and explicit 1-line commercial consequence banner (Lens 5).
+ *
+ * Wave 2 Embodied Tension: defending margin (Hold / Trade) requires a deliberate 600ms press-and-hold
+ * (pointer or key hold), while conceding past band stays an effortless 1-tap — collapsing to instant
+ * activation under `prefers-reduced-motion: reduce` or assistive click (`detail === 0`).
  */
 export function HoldTheLineInline({
   pushback,
@@ -28,29 +34,81 @@ export function HoldTheLineInline({
       .replace('{band}', String(pushback.bandTermPct))
       .replace('{own}', String(pushback.bandOwnPct))
       .replace('{name}', speakerName ?? 'The buyer');
+
   // Three answers to the squeeze (Round 14, T9): hold, trade a term inside the desk's band, or concede past it.
-  const options: { key: string; choice: PushbackChoice; label: string }[] = [
-    { key: '1', choice: 'held', label: pushback.holdLineLabel },
-    { key: '2', choice: 'traded', label: pushback.tradeLabel },
-    { key: '3', choice: 'conceded', label: pushback.concedeLabel }
+  const options: { key: string; choice: PushbackChoice; label: string; requireHold: boolean; hint: string }[] = [
+    { key: '1', choice: 'held', label: pushback.holdLineLabel, requireHold: true, hint: 'Hold to defend' },
+    { key: '2', choice: 'traded', label: pushback.tradeLabel, requireHold: true, hint: 'Hold to trade' },
+    { key: '3', choice: 'conceded', label: pushback.concedeLabel, requireHold: false, hint: 'Instant' }
   ];
+
+  const [holding, setHolding] = useState<PushbackChoice | null>(null);
+  const timerRef = useRef<number | null>(null);
+  const resolvedByHoldRef = useRef(false);
+
+  const isReducedMotion = () =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const cancelHold = useCallback(() => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    setHolding(null);
+  }, []);
+
+  const startHold = useCallback(
+    (decision: PushbackChoice, requireHold: boolean) => {
+      if (choice !== null) return;
+      if (!requireHold || isReducedMotion()) {
+        cancelHold();
+        resolvedByHoldRef.current = true;
+        onResolve(decision);
+        return;
+      }
+      if (timerRef.current !== null && holding === decision) return;
+      cancelHold();
+      resolvedByHoldRef.current = false;
+      setHolding(decision);
+      timerRef.current = window.setTimeout(() => {
+        timerRef.current = null;
+        resolvedByHoldRef.current = true;
+        setHolding(null);
+        onResolve(decision);
+      }, HOLD_MS);
+    },
+    [cancelHold, choice, holding, onResolve]
+  );
+
+  useEffect(() => cancelHold, [cancelHold]);
+
   useEffect(() => {
     if (choice !== null) return;
-    const onKey = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
       if (document.querySelector('[role="dialog"]')) return;
       const option = options.find((candidate) => candidate.key === event.key);
-      if (option) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        onResolve(option.choice);
-      }
+      if (!option) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (event.repeat) return;
+      startHold(option.choice, option.requireHold);
     };
-    window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
-  }, [choice, onResolve]);
+    const onKeyUp = (event: KeyboardEvent) => {
+      const option = options.find((candidate) => candidate.key === event.key);
+      if (option && option.requireHold) cancelHold();
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('keyup', onKeyUp, true);
+    window.addEventListener('blur', cancelHold);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('keyup', onKeyUp, true);
+      window.removeEventListener('blur', cancelHold);
+    };
+  }, [cancelHold, choice, startHold]);
 
   if (choice !== null) {
     const held = choice !== 'conceded';
@@ -87,22 +145,50 @@ export function HoldTheLineInline({
           </span>
           <p className="truncate t-small italic text-ink">“{pushback.buyerChallenge}”</p>
         </div>
-        <span className="text-small font-medium hidden shrink-0 text-slate lg:inline">Keys 1–3</span>
+        <span className="text-small font-medium hidden shrink-0 text-slate lg:inline">Hold 1–2 · Tap 3</span>
       </div>
       <p className="px-1 text-small text-slate">{fill(words.band)}</p>
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-3" role="group" aria-label="Respond to squeeze">
-        {options.map((option) => (
-          <button
-            key={option.key}
-            type="button"
-            data-choice-card=""
-            onClick={() => onResolve(option.choice)}
-            className="choice min-h-14 items-center gap-3 px-4 py-2"
-          >
-            <span className="keycap" aria-hidden="true">{option.key}</span>
-            <span className="t-small leading-snug text-ink">{option.label}</span>
-          </button>
-        ))}
+        {options.map((option) => {
+          const isHolding = holding === option.choice;
+          return (
+            <button
+              key={option.key}
+              type="button"
+              data-choice-card=""
+              data-hold-commit={option.requireHold ? 'true' : undefined}
+              data-holding={isHolding ? 'true' : undefined}
+              onPointerDown={(event) => {
+                if (event.button !== 0 && event.pointerType === 'mouse') return;
+                startHold(option.choice, option.requireHold);
+              }}
+              onPointerUp={cancelHold}
+              onPointerLeave={cancelHold}
+              onPointerCancel={cancelHold}
+              onClick={(event) => {
+                // Assistive/programmatic clicks (detail === 0) or reduced-motion resolve cleanly without requiring a pointer hold.
+                if (resolvedByHoldRef.current) {
+                  resolvedByHoldRef.current = false;
+                  return;
+                }
+                if (!option.requireHold || isReducedMotion() || event.detail === 0) {
+                  cancelHold();
+                  onResolve(option.choice);
+                }
+              }}
+              className="choice relative min-h-14 items-center gap-3 overflow-hidden px-4 py-2"
+            >
+              {option.requireHold && <span aria-hidden="true" className="hold-fill-bar" />}
+              <span className="keycap relative z-10" aria-hidden="true">{option.key}</span>
+              <span className="relative z-10 flex min-w-0 flex-1 flex-col gap-0.5 text-left">
+                <span className="t-small leading-snug text-ink">{option.label}</span>
+                <span className="text-small font-medium text-slate">
+                  {isHolding ? 'Holding…' : option.hint}
+                </span>
+              </span>
+            </button>
+          );
+        })}
       </div>
     </section>
   );

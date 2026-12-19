@@ -127,6 +127,7 @@ export function WideTableStage({
   youPillRef,
   tags = {},
   absentNames = [],
+  targetedSeatKeys = [],
   children,
   asideOverlay,
   sceneAttn,
@@ -166,6 +167,8 @@ export function WideTableStage({
   tags?: Record<string, SeatTagInfo>;
   /** First names of additional account stakeholders not seated at this meeting's 5-seat table. */
   absentNames?: string[];
+  /** Seat keys targeted by the currently hovered/focused move option (Wave 2 spatial focus). */
+  targetedSeatKeys?: string[];
   children: ReactNode;
   asideOverlay?: ReactNode;
 }) {
@@ -250,16 +253,19 @@ export function WideTableStage({
           ? 'table-thought-bubble-right'
           : 'table-thought-bubble-center';
 
+    const isTargeted = targetedSeatKeys.includes(seat.key);
+
     return (
       <div
         key={seat.key}
-        className={`${SLOT_CLASS[slot]} ${isSpeaker ? 'table-seat-active' : 'table-seat-receded group'}`}
+        className={`${SLOT_CLASS[slot]} ${isSpeaker ? 'table-seat-active' : 'table-seat-receded group'}${isTargeted ? ' table-seat-targeted' : ''}`}
         data-attn={isSpeaker ? speakerAttn : sceneAttn}
         data-seat=""
         data-table-seat={seat.key}
         data-speaker-id={seat.key}
         data-speaking={isSpeaker ? 'true' : 'false'}
         data-seat-focused={isSpeaker ? 'true' : undefined}
+        data-targeted={isTargeted ? 'true' : undefined}
       >
         {/* No stock thought bubble: three posture strings read as fake hidden information (UX teardown R1, T1).
             The seat's posture word carries what the buyer made of the move (Round 8: no paraphrase card). */}
