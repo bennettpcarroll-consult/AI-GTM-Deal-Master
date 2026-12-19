@@ -1,15 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Building2, Check, ChevronDown, ChevronRight, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, ShieldAlert, Target, Users, Volume2, VolumeX, X, Zap } from 'lucide-react';
-import { Glyph, IconTile, SignalIcon } from './glyph';
-import { BRAND } from '@/lib/brand';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, Check, ChevronDown, ChevronRight, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, ShieldAlert, Target, Volume2, VolumeX, X, Zap } from 'lucide-react';
+import { SignalIcon } from './glyph';
 import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type ClusterId, type SignalId, type Skill, type Tier, type VerticalId } from '@/lib/curriculum/schema';
 import { challengeHref } from '@/lib/challenge';
-import { carryFrom, chooseMove, committeeSeats, currentBeat, meetingSpeakers, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, seatPostureFor, setUpRoom, trustLabel, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
+import { carryFrom, chooseMove, committeeSeats, currentBeat, meetingSpeakers, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, seatPostureFor, setUpRoom, whoIsNext, type ArcScene, type Beat, type Outcome, type Pick, type Posture, type RoomState } from '@/lib/deal-room';
 import { REVEAL_BEATS, addedTurns, coachingGoal, enterAdvances, splitSpeaker, verdictWord, type RevealBeat } from '@/lib/reveal';
 import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens';
 import { PriorWhisper, RevealAnnouncer, StageLine, WonLine } from './reveal/thinking-bubble';
@@ -45,7 +44,7 @@ import {
   type PushbackBeat
 } from '@/lib/anti-quiz';
 import { deriveDealDebts } from '@/lib/deal-debt';
-import { assignRoomArchetypes, assignmentForRole, castLookup, PORTRAIT_MANIFEST, seatMatchesSpeaker, type ArchetypeAssignment } from '@/lib/role-archetypes';
+import { assignRoomArchetypes, assignmentForRole, castLookup, PORTRAIT_MANIFEST, seatMatchesSpeaker } from '@/lib/role-archetypes';
 import { listenerCues } from '@/lib/listeners';
 import { agendaPhase } from '@/lib/agenda';
 import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
@@ -63,7 +62,7 @@ import { queueMisses } from '@/lib/sharpen';
 import { loadFieldSignals, planForPath, signalKey } from '@/lib/field-signals';
 import { gradeSession, type GradeResult } from '@/lib/grader';
 import { FieldSignalLine } from './field-signal';
-import { beatHref, DEAL_MEETINGS, dealMeeting, drillGlyph, nextStep, pathFor } from '@/lib/path';
+import { beatHref, DEAL_MEETINGS, dealMeeting, nextStep, pathFor } from '@/lib/path';
 import type { Turn } from '@/lib/simulator';
 import { pathDrillSkillIds, pathTierSkillIds, proofCount } from '@/lib/skills';
 import {
@@ -79,7 +78,7 @@ import {
 import { loadAppState, loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
 import { moduleForMeeting, moduleHref, moduleOutcome } from '@/lib/modules';
-import { FocusScreen, PeopleGrid, ProgressBar, ProofMeter, DebriefHeader, SignalState } from './ui';
+import { FocusScreen, ProgressBar, ProofMeter, DebriefHeader, SignalState } from './ui';
 
 interface RoomSessionProps {
   trajectory: Trajectory;
@@ -1790,18 +1789,6 @@ function CatchVerdict({ good, risk, why }: { good: boolean; risk: string; why?: 
   );
 }
 
-function Disclosure({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <details className="group px-4">
-      <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-2 t-body font-medium [&::-webkit-details-marker]:hidden">
-        {label}
-        <ChevronDown className="h-4 w-4 text-slate transition group-open:rotate-180" aria-hidden="true" />
-      </summary>
-      <div className="t-body pb-3 text-charcoal">{children}</div>
-    </details>
-  );
-}
-
 /** "MEDDPICC 3/8" pill. Opens to each signal's state and the buyer's own words. */
 function SignalTracker({
   turns,
@@ -1921,10 +1908,6 @@ function SignalTracker({
   );
 }
 
-function lastBuyerRole(turns: Turn[]): string | undefined {
-  return [...turns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole;
-}
-
 const POSTURE_DOT: Record<Posture, string> = {
   leaning_in: 'bg-profit',
   open: 'bg-rule-strong',
@@ -1983,11 +1966,6 @@ function QuoteDock({ turns }: { turns: Turn[] }) {
   );
 }
 
-/** "Paper", "Paper and Process", "Paper, Process and Pain". */
-function listOf(items: string[]): string {
-  return items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
-}
-
 /** The proof the last drill won, said by the buyer who gave it. It opens drills 2 and 3 and is never graded again. */
 function LastMeeting({ quote }: { quote: { content: string; speakerRole: string } }) {
   return (
@@ -1999,20 +1977,6 @@ function LastMeeting({ quote }: { quote: { content: string; speakerRole: string 
       <blockquote className="t-small text-charcoal">“{quote.content}”</blockquote>
     </figure>
   );
-}
-
-/** The person who speaks first is named first (QA round 4, A-426: the intro named the COO, then the Medical Director opened). */
-function openerFirst(roles: string[], opener: string | undefined): string[] {
-  return opener && roles.includes(opener) ? [opener, ...roles.filter((role) => role !== opener)] : roles;
-}
-
-/** "You'll meet the CMO, the CFO and 2 others." Names at most two roles so the line stays short. */
-function meetLine(roles: string[]): string {
-  if (roles.length === 0) return 'You will meet the buying committee.';
-  if (roles.length === 1) return `You will meet the ${roles[0]}.`;
-  if (roles.length === 2) return `You will meet the ${roles[0]} and the ${roles[1]}.`;
-  const rest = roles.length - 2;
-  return `You will meet the ${roles[0]}, the ${roles[1]} and ${rest} other${rest === 1 ? '' : 's'} from the buying committee.`;
 }
 
 function Debrief({
@@ -2480,37 +2444,6 @@ function sessionMisses(picks: Pick[], scope: string | null): SessionMiss[] {
   }
   return [...misses.values()];
 }
-
-/** The account story and who is in the room, in two short lines. */
-function AccountBrief({ situation, roles }: { situation: string; roles: string[] }) {
-  return (
-    <section className="mt-6 flex flex-col gap-3 pb-2">
-      <p className="flex items-start gap-3 t-body text-charcoal">
-        <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
-        {situation}
-      </p>
-      {roles.length > 0 && (
-        <p className="flex items-start gap-3 t-body text-charcoal">
-          <Users className="mt-0.5 h-5 w-5 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
-          {meetLine(roles)}
-        </p>
-      )}
-    </section>
-  );
-}
-
-/** People in this scene who have not spoken in any earlier drill or pillar of the arc. */
-function newFaces(scene: ArcScene, tier: number, drillIndex: number): { name: string; role: string }[] {
-  const speakers = (beats: ArcScene['beats']) => beats.flatMap((beat) => [beat.speaker, ...beat.options.map((option) => option.reply_by).filter((id): id is string => Boolean(id))]);
-  const earlier = new Set(
-    scene.arc.pillars.flatMap((pillar) =>
-      pillar.tier < tier ? pillar.drills.flatMap((drill) => speakers(drill.beats)) : pillar.tier === tier ? pillar.drills.slice(0, scene.kind === 'drill' ? drillIndex : 3).flatMap((drill) => speakers(drill.beats)) : []
-    )
-  );
-  const ids = [...new Set(speakers(scene.beats))].filter((id) => !earlier.has(id));
-  return ids.map((id) => scene.cast[id]).filter((member): member is NonNullable<typeof member> => Boolean(member)).map(({ name, role }) => ({ name, role }));
-}
-
 
 /** The pillar idea for a drill, or the curveball and variant for a capstone. */
 function ArcBrief({ scene, color, tint, onFullCapstone }: { scene: ArcScene; color: string; tint: string; onFullCapstone?: () => void }) {

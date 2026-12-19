@@ -288,8 +288,7 @@ export const MOTION = {
     /** Rise, morph and unfold. The curve already used on the front door's reasons. */
     settle: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
     /** Critically damped spring (~stiffness 420, damping 34) via Baseline 2026 CSS linear() — 0 KB JS. */
-    spring:
-      'linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.3%, 1.041 21.5%, 1.044 23.3%, 1.031 27.1%, 1.002 35%, 0.996 42.1%, 1.001 58.3%, 1)',
+    spring: 'linear(0, 0.18 6%, 0.78 16%, 1.04 26%, 0.99 48%, 1)',
     /** Fades. */
     out: 'ease-out'
   },
@@ -433,44 +432,3 @@ export const awardTokens = {
     inkMuted: '#68707C'
   }
 } as const;
-
-export const verticalAwardTokens: Record<
-  AiVerticalSlug,
-  {
-    label: string;
-    accent: string;
-    surface: string;
-    border: string;
-  }
-> = {
-  'compute-cloud': {
-    label: 'Compute & Cloud Infra',
-    accent: '#2563EB',
-    surface: '#F4F8FF',
-    border: '#BFDBFE'
-  },
-  'foundation-models': {
-    label: 'Foundation Models',
-    accent: '#7C3AED',
-    surface: '#F9F5FF',
-    border: '#DDD6FE'
-  },
-  'data-context': {
-    label: 'Data & Context',
-    accent: '#0D9488',
-    surface: '#F2FBF9',
-    border: '#99F6E4'
-  },
-  'agentic-harness': {
-    label: 'Agentic Harness',
-    accent: '#4F46E5',
-    surface: '#F5F6FF',
-    border: '#C7D2FE'
-  },
-  'vertical-agents': {
-    label: 'Vertical Agents',
-    accent: '#E11D48',
-    surface: '#FFF5F7',
-    border: '#FECDD3'
-  }
-};
