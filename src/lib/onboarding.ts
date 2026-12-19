@@ -30,7 +30,7 @@ export type CueId = (typeof CUE_IDS)[number];
 
 /** The new-deal brief completes per deal (`seenDeals`), never globally, so it has no `completed` flag. */
 export type CompletableCue = Exclude<CueId, 'onb_new_deal_brief'>;
-export const COMPLETABLE: readonly CompletableCue[] = CUE_IDS.filter((id): id is CompletableCue => id !== 'onb_new_deal_brief');
+export const COMPLETABLE: readonly CompletableCue[] = /*#__PURE__*/ CUE_IDS.filter((id): id is CompletableCue => id !== 'onb_new_deal_brief');
 
 export type CueKind = 'brief' | 'coachmark' | 'strip';
 export const CUE_KIND: Record<CueId, CueKind> = {

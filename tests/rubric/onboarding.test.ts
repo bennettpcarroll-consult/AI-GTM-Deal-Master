@@ -19,7 +19,7 @@ import {
   parseOnboarding,
   winningCue
 } from '../../src/lib/onboarding';
-import { LOCAL_KEYS, loadOnboarding, ONBOARDING_KEY, resetOnboarding, saveOnboarding } from '../../src/lib/persistence';
+import { LOCAL_KEYS, loadOnboarding, ONBOARDING_KEY, saveOnboarding } from '../../src/lib/persistence';
 import { addOrActivateTrajectory, emptyAppState, type AppState, type SessionRecord } from '../../src/lib/store';
 
 /**
@@ -107,9 +107,11 @@ describe('dm_onboarding_v1 store', () => {
     (globalThis as { window?: unknown }).window = { localStorage: local, dispatchEvent: () => true };
     local.setItem(STORAGE_KEY, 'deal');
     saveOnboarding(completeCue(defaultOnboarding(), 'onb_skills_intro'));
-    expect(loadOnboarding()?.completed.onb_skills_intro).toBe(true);
-    resetOnboarding();
-    expect(loadOnboarding()).toEqual(defaultOnboarding());
+    expect(parseOnboarding(loadOnboarding())?.completed.onb_skills_intro).toBe(true);
+    // Settings' reset writes plain defaults (no returning-seller seed) through the same save.
+    expect(read('src/components/onboarding.tsx')).toMatch(/export function resetOnboarding\(\) \{[^}]*saveOnboarding\(defaultOnboarding\(\)\)/);
+    saveOnboarding(defaultOnboarding());
+    expect(parseOnboarding(loadOnboarding())).toEqual(defaultOnboarding());
     expect(local.getItem(STORAGE_KEY)).toBe('deal');
     expect(ONBOARDING_KEY).toBe('dm_onboarding_v1');
     expect(LOCAL_KEYS).toContain(ONBOARDING_KEY);

@@ -25,7 +25,7 @@ export interface PathNode {
  * One deal (Round 12, T3; Benney 2026-12-14: "not some artificial four stage plan"): meetings are numbered across the
  * whole deal, 1 to 12, never restarting at a pillar. Pillars stay the curriculum's unit underneath (unlocks, recaps).
  */
-export const DEAL_MEETINGS = 12;
+export { DEAL_MEETINGS } from './constants';
 export const dealMeeting = (tier: number, drillIndex: number) => (tier - 1) * 3 + drillIndex + 1;
 
 export type PathNodeKind = 'lesson' | 'concept' | 'drill' | 'recap' | 'review';

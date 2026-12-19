@@ -5,9 +5,11 @@ import { X } from 'lucide-react';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import {
   completeCue,
+  defaultOnboarding,
   initialOnboarding,
   isComplete,
   markDealSeen,
+  parseOnboarding,
   winningCue,
   type CompletableCue,
   type CueId,
@@ -30,7 +32,7 @@ const storeListeners = new Set<() => void>();
 
 function read(): OnboardingState {
   if (cached) return cached;
-  const stored = loadOnboarding();
+  const stored = parseOnboarding(loadOnboarding());
   cached = initialOnboarding(stored, loadAppState());
   return cached;
 }
@@ -64,9 +66,15 @@ function subscribe(listener: () => void) {
 export function useOnboardingState(): OnboardingState | null {
   // The first read seeds a returning seller; persist it after render, so the seed holds once more meetings are played.
   useEffect(() => {
-    if (!loadOnboarding()) saveOnboarding(read());
+    if (!parseOnboarding(loadOnboarding())) saveOnboarding(read());
   }, []);
   return useSyncExternalStore(subscribe, read, () => null);
+}
+
+/** Settings' "Reset onboarding tips": back to defaults (no returning-seller seed), deals untouched. */
+export function resetOnboarding() {
+  cached = null;
+  saveOnboarding(defaultOnboarding());
 }
 
 /** Silent organic completion: call from any target control on first use, before or after its cue fired. */

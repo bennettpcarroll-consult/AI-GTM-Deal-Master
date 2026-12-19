@@ -9,7 +9,7 @@ import { DealArena } from '@/components/start/deal-arena';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { completeOnboarding } from '@/components/onboarding';
 import { fillCue } from '@/lib/onboarding';
-import { DEAL_MEETINGS } from '@/lib/path';
+import { DEAL_MEETINGS } from '@/lib/constants';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { caseTracks, casesFor } from '@/lib/cases';
 import { loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';

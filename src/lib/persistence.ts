@@ -1,6 +1,6 @@
 import { CHANGE_EVENT, SELLER_PROFILE_KEY, STORAGE_KEY } from './constants';
 import { emptyAppState, type AppState } from './store';
-import { defaultOnboarding, parseOnboarding, type OnboardingState } from './onboarding';
+import type { OnboardingState } from './onboarding';
 
 function isAppState(value: unknown): value is AppState {
   if (typeof value !== 'object' || value === null) return false;
@@ -101,11 +101,14 @@ export function saveAppState(state: AppState): void {
 export const ONBOARDING_KEY = 'dm_onboarding_v1';
 export const ONBOARDING_EVENT = 'dm:onboarding';
 
-/** The stored signposts, or null when this browser has none yet (the caller seeds a returning seller). */
-export function loadOnboarding(): OnboardingState | null {
+/**
+ * The stored signposts as raw JSON, or null; the caller runs parseOnboarding. Type-only import of the rules, so pages
+ * that only read deals (the front door) do not ship them (perf budget).
+ */
+export function loadOnboarding(): unknown {
   if (typeof window === 'undefined') return null;
   try {
-    return parseOnboarding(JSON.parse(window.localStorage.getItem(ONBOARDING_KEY) ?? 'null'));
+    return JSON.parse(window.localStorage.getItem(ONBOARDING_KEY) ?? 'null');
   } catch {
     return null;
   }
@@ -119,13 +122,6 @@ export function saveOnboarding(state: OnboardingState): void {
     // Storage blocked: the tips still work for this page view.
   }
   window.dispatchEvent(new Event(ONBOARDING_EVENT));
-}
-
-/** Settings' "Reset onboarding tips": back to defaults, deals untouched. */
-export function resetOnboarding(): OnboardingState {
-  const fresh = defaultOnboarding();
-  saveOnboarding(fresh);
-  return fresh;
 }
 
 /** Every key "Clear all data" removes, so a cleared browser is a brand-new learner. */

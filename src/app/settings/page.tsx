@@ -8,13 +8,13 @@ import { AppShell } from '@/components/app-shell';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
 import { Loading, ProofMeter, StatusPill, VendorBadge } from '@/components/ui';
-import { Coachmark, completeOnboarding, useOnboardingCue } from '@/components/onboarding';
+import { Coachmark, completeOnboarding, resetOnboarding, useOnboardingCue } from '@/components/onboarding';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { COLOR } from '@/lib/tokens';
 import type { DifficultyMode } from '@/lib/deal-debt';
 import { forecastFor } from '@/lib/forecast';
 import { snapshotPersonalBest } from '@/lib/forensics';
-import { clearAllData, exportSaveBundle, importSaveBundle, resetOnboarding } from '@/lib/persistence';
+import { clearAllData, exportSaveBundle, importSaveBundle } from '@/lib/persistence';
 import {
   recordPersonalBest,
   resetTrajectory,
