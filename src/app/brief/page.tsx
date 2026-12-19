@@ -75,7 +75,7 @@ export default function BriefAccountPage() {
   ] as (GlanceCell | null | undefined | false | '')[]).filter((cell): cell is GlanceCell => Boolean(cell));
 
   return (
-    <AppShell state={state} trajectory={trajectory}>
+    <AppShell state={state} trajectory={trajectory} readingProgress>
       <WorkspacePage>
         <PageShellHeader title="Brief" />
         <BriefTabs active="account" />

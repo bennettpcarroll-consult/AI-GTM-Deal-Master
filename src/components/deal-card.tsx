@@ -109,7 +109,7 @@ export function DealHairline({
 
   if (onBrief && kpiLabels) {
     return (
-      <div data-deal-bar="" data-deal-spine="" className="flex flex-col gap-5">
+      <div data-deal-bar="" data-deal-spine="" className="vt-spine flex flex-col gap-5">
         {/* Page title & matchup left, Account brief drawer button right */}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-1">

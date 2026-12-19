@@ -97,8 +97,9 @@ export default function FrontDoor() {
   const layers = stackLayers(curriculum, competition);
   const catalog = catalogSummary(competition);
   const heroCta = (
-    <div className="flex flex-col items-center gap-2 pt-1 sm:flex-row">
+    <div className="flex flex-col items-center gap-2 pt-1">
       <PrimaryCta className="btn-primary sm:w-auto sm:px-8" start="Enter the room" arrow />
+      <p className="t-meta text-slate">100% local in your browser · no login · instant save</p>
     </div>
   );
 

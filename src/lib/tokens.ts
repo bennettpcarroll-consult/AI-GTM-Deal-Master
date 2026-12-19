@@ -287,6 +287,9 @@ export const MOTION = {
   ease: {
     /** Rise, morph and unfold. The curve already used on the front door's reasons. */
     settle: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+    /** Critically damped spring (~stiffness 420, damping 34) via Baseline 2026 CSS linear() — 0 KB JS. */
+    spring:
+      'linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.3%, 1.041 21.5%, 1.044 23.3%, 1.031 27.1%, 1.002 35%, 0.996 42.1%, 1.001 58.3%, 1)',
     /** Fades. */
     out: 'ease-out'
   },
