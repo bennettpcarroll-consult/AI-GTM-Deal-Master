@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import { ProvenanceChip } from '@/components/provenance-chip';
 import { QuestionFlow } from '@/components/question-flow';
 import { FocusScreen, Loading } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
@@ -117,11 +118,7 @@ export default function ModulePage() {
               <p className="t-small font-medium text-ink">{line.title}</p>
               <p className="t-body text-ink">{line.text}</p>
               {line.source && (
-                <a href={line.source.url} target="_blank" rel="noreferrer" data-module-source="" className="inline-flex items-center gap-1 self-start t-small text-slate hover:text-ink hover:underline">
-                  {line.source.name}
-                  {line.date ? ` · ${line.date}` : ''}
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                <ProvenanceChip sourceName={line.source.name} date={line.date} url={line.source.url} moduleSource />
               )}
             </li>
           ))}

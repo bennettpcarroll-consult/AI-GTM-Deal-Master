@@ -2,23 +2,27 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Check, ChevronRight, ExternalLink } from 'lucide-react';
+import { Check, ChevronRight } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { BriefTabs } from '@/components/brief/brief-tabs';
 import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
+import { ProvenanceChip } from '@/components/provenance-chip';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import { SeatStrip } from '@/components/seat-strip';
 import { Eyebrow, Loading, PageTitle, SectionTitle, SurfaceCard, VendorBadge } from '@/components/ui';
 import { dealBrief, type DealBrief } from '@/lib/brief';
 import { dealBook } from '@/lib/follow-up';
-import { splitSpeaker } from '@/lib/reveal';
 import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
-import { signalMonth } from '@/lib/field-signals';
 import { nextHref, pathFor } from '@/lib/path';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
 import type { SignalId } from '@/lib/curriculum/schema';
 import { useAppState } from '@/lib/use-app-state';
+
+function splitSpeaker(speakerRole: string): { name: string; role: string } {
+  const comma = speakerRole.indexOf(', ');
+  return comma > 0 ? { name: speakerRole.slice(0, comma), role: speakerRole.slice(comma + 2) } : { name: speakerRole, role: '' };
+}
 
 /**
  * Brief › Account: the pre-call read on every path, open from day one (Benney, 2026-12-06). Who the account is, the
@@ -234,15 +238,16 @@ function CasePlay({
         <summary className="cursor-pointer list-none t-small font-medium text-ink hover:underline [&::-webkit-details-marker]:hidden">
           The evidence · {play.evidence.length} {play.evidence.length === 1 ? 'source' : 'sources'}
         </summary>
+        <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Cited sources">
+          {play.evidence.slice(0, 3).map((fact) => (
+            <ProvenanceChip key={`chip-${fact.text}`} sourceName={fact.source.name} date={fact.date} url={fact.source.url} />
+          ))}
+        </div>
         <ul className="mt-4 flex flex-col gap-3">
           {play.evidence.map((fact) => (
-            <li key={fact.text} className="flex flex-col gap-0.5">
-              <span className="text-small font-medium text-slate">{signalMonth(fact.date)}</span>
+            <li key={fact.text} className="flex flex-col gap-1">
               <span className="t-small text-charcoal">{fact.text}</span>
-              <a href={fact.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-small font-medium text-ink hover:underline">
-                {fact.source.name}
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              </a>
+              <ProvenanceChip sourceName={fact.source.name} date={fact.date} url={fact.source.url} />
             </li>
           ))}
         </ul>
