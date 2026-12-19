@@ -720,6 +720,7 @@
   .btn-primary, .btn-quiet, .btn-icon, .btn-profit, .btn-leak, .btn-ink-cta, .choice { transform: none !important; }
   .vt-nav-desktop, .vt-nav-mobile, .vt-spine { view-transition-name: none !important; }
   .scroll-progress-bar { display: none !important; }
+  .table-seat-targeted .seat-card-compact, .table-seat-targeted .seat-card-active { transform: none !important; }
 }
 
 /* Baseline 2026 Cross-Document View Transitions for static route continuity (0 KB JS).
@@ -776,6 +777,32 @@
       animation-timeline: scroll(root);
     }
   }
+}
+
+/* Wave 2: Asymmetric tactile press-and-hold fill bar on Hold the Line defense choices (0 KB JS animation) */
+.hold-fill-bar {
+  position: absolute;
+  inset: 0;
+  @apply bg-forest-soft;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 140ms ease-out;
+  pointer-events: none;
+}
+[data-holding='true'] .hold-fill-bar {
+  transform: scaleX(1);
+  transition: transform 600ms linear;
+}
+
+/* Wave 2: Spatial hover/focus target-seat lock around the 3D Wide Table */
+.table-seat-targeted {
+  opacity: 1 !important;
+}
+.table-seat-targeted .seat-card-compact,
+.table-seat-targeted .seat-card-active {
+  @apply border-forest ring-2 ring-forest/20;
+  transform: translateY(-2px);
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 160ms ease-out, box-shadow 160ms ease-out;
 }
 
 /* Alive, not busy (Benney, 2026-12-05): one breathing ring on the step to play next, one dot on a live room. Motion only when allowed. */

@@ -107,4 +107,13 @@ describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchanne
     const compactBadge = ui.slice(ui.indexOf("if (variant === 'seat-compact')"), ui.indexOf("if (variant === 'seat-active'"));
     expect(compactBadge).toContain('whitespace-nowrap');
   });
+
+  it('locks targeted table seats on move hover/focus without breaking reduced motion (Wave 2)', () => {
+    expect(wideTable).toContain('targetedSeatKeys');
+    expect(wideTable).toContain('data-targeted={isTargeted');
+    expect(wideTable).toContain('table-seat-targeted');
+    expect(room).toContain('targetedSeatKeys={');
+    expect(css).toContain('.table-seat-targeted');
+    expect(css).toContain('.hold-fill-bar');
+  });
 });

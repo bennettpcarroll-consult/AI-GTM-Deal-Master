@@ -1246,6 +1246,15 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           youPillRef={youPillRef}
           tags={tagsFor(table)}
           absentNames={table.slice(5).map((seat) => roomCast(seat.role)?.firstName ?? seat.name.split(' ')[0])}
+          targetedSeatKeys={
+            youLit && beat && hoveredMoveIdx !== null && beat.moves[hoveredMoveIdx]
+              ? targetStakeholdersForMove(
+                  beat.moves[hoveredMoveIdx]!,
+                  table,
+                  activeSpeaker ? table.find((s) => seatMatchesSpeaker(s, activeSpeaker))?.key : undefined
+                )
+              : []
+          }
           sceneAttn={attn.scene}
           speakerAttn={attn.speaker}
           onTableTap={reveal.busy ? reveal.skip : undefined}
