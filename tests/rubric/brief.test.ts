@@ -135,4 +135,12 @@ describe('brief: one hub, one source, one set of components', () => {
     const trophy = deriveDealTrophy(curriculum, pathState('foundation_models', 'banking_fsi', 'mistral'));
     expect(trophy.plates.map((plate) => plate.pillarTitle)).toEqual(([1, 2, 3, 4] as const).map((tier) => curriculum.rubrics[tier].role_title));
   });
+
+  it('surfaces inline verifiable ProvenanceChip citations on Brief Account, Pitch facts/signals, and Skills modules (Wave 3)', () => {
+    expect(read('src/components/provenance-chip.tsx')).toContain('data-provenance-chip');
+    expect(read('src/app/brief/page.tsx')).toContain('<ProvenanceChip');
+    expect(read('src/app/skills/module/page.tsx')).toContain('<ProvenanceChip');
+    expect(read('src/components/fact-link.tsx')).toContain('data-provenance-chip');
+    expect(read('src/components/field-signal.tsx')).toContain('data-provenance-chip');
+  });
 });

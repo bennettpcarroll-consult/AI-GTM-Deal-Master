@@ -52,4 +52,26 @@ describe('onboarding choice board', () => {
     const step1 = start.slice(start.indexOf('aria-label="AI categories"'), start.indexOf('aria-label="Companies"'));
     expect(step1).not.toContain('layerSeats.map');
   });
+
+  it('exposes the full multi-attribute Deal Arena and Challenge me launcher below guided choices (Wave 3)', async () => {
+    const { loadCompetition } = await import('../../src/lib/competition');
+    const { loadCurriculum } = await import('../../src/lib/curriculum/load');
+    const { buildDealCatalog, pickChallengeDeal } = await import('../../src/lib/deal-catalog');
+    const catalog = buildDealCatalog(loadCurriculum(), loadCompetition());
+    expect(catalog.length).toBeGreaterThanOrEqual(80);
+    expect(new Set(catalog.map((d) => d.clusterId)).size).toBe(5);
+    expect(catalog[0]!.tailored).toBe(true);
+
+    // Challenge me prioritizes unplayed tailored cases and skips played keys.
+    const first = pickChallengeDeal(catalog, new Set(), () => 0);
+    expect(first).not.toBeNull();
+    expect(first!.tailored).toBe(true);
+    const second = pickChallengeDeal(catalog, new Set([first!.key]), () => 0);
+    expect(second).not.toBeNull();
+    expect(second!.key).not.toBe(first!.key);
+
+    expect(start).toContain('data-open-arena');
+    expect(start).toContain('data-challenge-me');
+    expect(start).toContain('<DealArena');
+  });
 });

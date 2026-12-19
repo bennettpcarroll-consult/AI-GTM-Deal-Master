@@ -1,16 +1,18 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, Check, Landmark } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ArrowRight, Check, Landmark, LayoutGrid, Shuffle } from 'lucide-react';
 import { CompanyLogo } from '@/components/company-logo';
 import { Glyph } from '@/components/glyph';
+import { DealArena } from '@/components/start/deal-arena';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { caseTracks, casesFor } from '@/lib/cases';
 import { loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
 import { dealAccount, loadCurriculum, sharedDealName } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type GlyphId, type VerticalId } from '@/lib/curriculum/schema';
+import { buildDealCatalog, pickChallengeDeal, type CatalogDeal } from '@/lib/deal-catalog';
 import { addOrActivateTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
@@ -32,11 +34,22 @@ export default function StartPage() {
   const router = useRouter();
   const { state, update } = useAppState();
   const curriculum = loadCurriculum();
+  const [mode, setMode] = useState<'guided' | 'arena'>('guided');
   const [step, setStep] = useState<Step>('cluster');
   const [clusterId, setClusterId] = useState<ClusterId | null>(null);
   const [seatId, setSeatId] = useState<string | null>(null);
   const [verticalId, setVerticalId] = useState<VerticalId | null>(null);
   const competition = loadCompetition();
+  const catalog = useMemo(() => buildDealCatalog(curriculum, competition), [curriculum, competition]);
+  const playedKeys = useMemo(
+    () =>
+      new Set(
+        (state?.trajectories ?? [])
+          .filter((t) => Boolean(t.seatId))
+          .map((t) => `${t.clusterId}__${t.verticalId}__${t.seatId}`)
+      ),
+    [state?.trajectories]
+  );
 
   const advanceTimerRef = useRef<number | null>(null);
   const clearAdvance = () => {
@@ -48,9 +61,14 @@ export default function StartPage() {
   useEffect(() => clearAdvance, []);
 
   // A layer tapped on the front door ("Which room is yours?") arrives picked, so setup opens on the company step
-  // (Grok teardown HT-018). Back still returns to the layer step.
+  // (Grok teardown HT-018). Back still returns to the layer step. ?mode=arena opens the full multi-attribute catalog.
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('cluster');
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'arena') {
+      setMode('arena');
+      return;
+    }
+    const id = params.get('cluster');
     if (id && (CLUSTER_IDS as readonly string[]).includes(id)) {
       setClusterId(id as ClusterId);
       setStep('seat');
@@ -58,6 +76,7 @@ export default function StartPage() {
   }, []);
 
   if (!state) return <Loading />;
+  const isArena = mode === 'arena';
   const isCluster = step === 'cluster';
   const index = STEPS.indexOf(step);
   // The bar moves on the tap, not 260ms later when the next step slides in (Round 7, B-022).
@@ -96,6 +115,17 @@ export default function StartPage() {
     }, 260);
   };
 
+  const launchDeal = (deal: CatalogDeal) => {
+    clearAdvance();
+    update((current) => addOrActivateTrajectory(current, deal.clusterId, deal.verticalId, [], undefined, deal.seatId));
+    router.push('/path');
+  };
+
+  const launchChallenge = () => {
+    const pick = pickChallengeDeal(catalog, playedKeys);
+    if (pick) launchDeal(pick);
+  };
+
   const finish = () => {
     clearAdvance();
     if (!clusterId || !seatId || !verticalId) return;
@@ -109,26 +139,32 @@ export default function StartPage() {
       pinFooter
       top={
         <StepBar
-          exitHref={isCluster ? (state.trajectories.length > 0 ? '/path' : '/') : undefined}
+          exitHref={isArena || isCluster ? (state.trajectories.length > 0 ? '/path' : '/') : undefined}
           onBack={
-            isCluster
-              ? undefined
-              : () => {
-                  clearAdvance();
-                  setStep(STEPS[index - 1]!);
-                }
+            isArena
+              ? () => setMode('guided')
+              : isCluster
+                ? undefined
+                : () => {
+                    clearAdvance();
+                    setStep(STEPS[index - 1]!);
+                  }
           }
           center={
             // flow-progress holds a real width in the bar's auto-sized centre column; a bare w-full collapsed to 0px
             // there, so the desktop setup showed no progress at all (audit 2026-12-05).
             <div className="flow-progress">
-              <SegmentedProgressBar completed={index + (picked ? 1 : 0)} total={STEPS.length} variant="green" className="flex-1" />
+              {isArena ? (
+                <span className="text-small font-medium tabular-nums text-slate">All {catalog.length} deals</span>
+              ) : (
+                <SegmentedProgressBar completed={index + (picked ? 1 : 0)} total={STEPS.length} variant="green" className="flex-1" />
+              )}
             </div>
           }
         />
       }
       footer={
-        step !== 'vertical' ? undefined : (
+        isArena || step !== 'vertical' ? undefined : (
           <div className="mx-auto w-full max-w-stage sm:flex sm:justify-end">
             <button type="button" className="btn-primary sm:w-auto sm:px-10" disabled={!verticalId} onClick={finish}>
               Start my path <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -137,14 +173,16 @@ export default function StartPage() {
         )
       }
     >
-      <div className="mx-auto flex w-full max-w-stage flex-1 flex-col justify-center py-4 lg:py-8">
+      <div className={`mx-auto flex w-full ${isArena ? 'max-w-options' : 'max-w-stage'} flex-1 flex-col justify-center py-4 lg:py-8`}>
         <div className="lit-set flex flex-col rounded-card border border-tableHairline p-5 shadow-sm lg:p-8">
-          <div key={step} data-measure="" className="flex animate-rise flex-col gap-2">
-            <h1 className="t-title max-w-column">{TITLES[step]}</h1>
-            <p className="t-small max-w-column text-slate">{SUBTITLES[step]}</p>
+          <div key={isArena ? 'arena' : step} data-measure="" className="flex animate-rise flex-col gap-2">
+            <h1 className="t-title max-w-column">{isArena ? `Explore all ${catalog.length} deals` : TITLES[step]}</h1>
+            <p className="t-small max-w-column text-slate">
+              {isArena ? 'Filter by stack layer, industry, or rival — or drop cold into an unplayed room.' : SUBTITLES[step]}
+            </p>
           </div>
 
-          {step === 'vertical' && seat && (
+          {!isArena && step === 'vertical' && seat && (
             <div className="mt-4 flex animate-rise flex-col gap-1.5 rounded-panel border border-hairline bg-deep p-3 xl:flex-row xl:flex-wrap xl:items-baseline xl:gap-x-8" aria-label="Your seat">
               <span className="t-small font-medium text-ink">Your seat · {seat.name}</span>
               <p className="text-body font-medium">{seat.value}</p>
@@ -153,7 +191,15 @@ export default function StartPage() {
             </div>
           )}
 
-          {isCluster ? (
+          {isArena ? (
+            <DealArena
+              catalog={catalog}
+              playedKeys={playedKeys}
+              onLaunch={launchDeal}
+              onChallenge={launchChallenge}
+              onBackToGuided={() => setMode('guided')}
+            />
+          ) : isCluster ? (
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="AI categories">
               {CLUSTER_IDS.map((id, idx) => {
                 const item = curriculum.clusters[id];
@@ -286,6 +332,32 @@ export default function StartPage() {
                   </div>
                 );
               })}
+            </div>
+          )}
+
+          {!isArena && (
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
+              <button
+                type="button"
+                data-open-arena=""
+                onClick={() => {
+                  clearAdvance();
+                  setMode('arena');
+                }}
+                className="btn-quiet btn-small sm:w-auto"
+              >
+                <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+                Explore all {catalog.length} deals
+              </button>
+              <button
+                type="button"
+                data-challenge-me=""
+                onClick={launchChallenge}
+                className="btn-quiet btn-small sm:w-auto"
+              >
+                <Shuffle className="h-4 w-4" aria-hidden="true" />
+                Challenge me
+              </button>
             </div>
           )}
         </div>

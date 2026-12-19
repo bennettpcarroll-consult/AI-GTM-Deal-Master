@@ -17,9 +17,12 @@ export function FieldSignalCard({ signal }: { signal: FieldSignal }) {
     >
       <span className="t-small font-medium">{signalStamp(signal)}</span>
       <span className="t-body font-medium leading-snug text-ink">{signal.headline}</span>
-      <span className="t-small inline-flex items-center gap-1 group-hover:text-ink">
+      <span
+        data-provenance-chip=""
+        className="mt-0.5 inline-flex items-center gap-1 self-start rounded-full border border-hairline bg-deep px-3 py-0.5 text-small font-medium tabular-nums text-slate transition-colors duration-quick group-hover:border-rule-strong group-hover:text-ink"
+      >
         {signal.source.name}
-        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
         <span className="sr-only">(opens in a new tab)</span>
       </span>
     </a>
