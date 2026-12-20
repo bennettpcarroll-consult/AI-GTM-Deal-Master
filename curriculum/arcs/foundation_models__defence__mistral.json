@@ -356,6 +356,7 @@
                   "kind": "elite",
                   "text": "Would you take Anders's accreditation plan to the CIO with you, and put your own name on the recommendation?",
                   "reply": "Yes. If Anders signs the plan, I'll present it to Rafael myself and own the recommendation.",
+                  "proof_span": "If Anders signs the plan, I'll present it to Rafael myself and own the recommendation",
                   "evidence": {
                     "key": "champion",
                     "level": "verbatim"
@@ -659,6 +660,7 @@
                 "kind": "elite",
                 "text": "Two thousand four hundred defects open at eleven days, against a three-day standard. Does that match what you hear?",
                 "reply": "It matches. The deputy secretary asks me about fleet availability every week.",
+                "proof_span": "The deputy secretary asks me about fleet availability every week",
                 "evidence": {
                   "key": "identify_pain",
                   "level": "verbatim"
@@ -1093,6 +1095,7 @@
                   "kind": "elite",
                   "text": "What would rule a model out for risk, even if it won on accuracy and cost?",
                   "reply": "Any model whose version we can't freeze for the life of an accreditation. That rules it out at any price.",
+                  "proof_span": "Any model whose version we can't freeze for the life of an accreditation",
                   "evidence": {
                     "key": "decision_criteria",
                     "level": "verbatim"
@@ -1167,6 +1170,7 @@
                   "kind": "elite",
                   "text": "So free tuning still means a re-accreditation each time they retune. Is that how you'd compare the two?",
                   "reply": "That's the comparison. Free tuning plus forced re-accreditations, against your licence on a version we freeze, delivered by the integrator.",
+                  "proof_span": "Free tuning plus forced re-accreditations, against your licence on a version we freeze",
                   "evidence": {
                     "key": "competition",
                     "level": "verbatim"
@@ -2033,6 +2037,7 @@
                   "kind": "elite",
                   "text": "Then a quarterly true-up at the committed rate, and a second-year step to every fleet if the gates hold. Can you write that in?",
                   "reply": "A quarterly true-up at the committed rate. I can write that in, and finance will accept it.",
+                  "proof_span": "A quarterly true-up at the committed rate",
                   "evidence": {
                     "key": "ramp_commit",
                     "level": "verbatim"
@@ -2110,6 +2115,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: support only through the integrator's cleared staff, on site, logged. Can legal start that clause this week?",
                   "reply": "Cleared, on site, logged. Legal can start this week, so it's ready for board day.",
+                  "proof_span": "Legal can start this week, so it's ready for board day",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -2195,6 +2201,7 @@
                 "kind": "elite",
                 "text": "You should have heard it first. Tuning runs in your enclave, on data you approve. What does your review need from us?",
                 "reply": "The data list, who touches it, and where the tuned weights live. Then I can clear it before board day.",
+                "proof_span": "The data list, who touches it, and where the tuned weights live",
                 "evidence": {
                   "key": "paper_process",
                   "level": "verbatim"
@@ -3027,6 +3034,7 @@
                 "kind": "elite",
                 "text": "Then trade it: twelve percent for the three-year term, with support and exit terms unchanged. Does that keep your numbers whole?",
                 "reply": "Support and exit unchanged, zero forced re-accreditations still the target. That keeps my numbers whole.",
+                "proof_span": "zero forced re-accreditations still the target",
                 "evidence": {
                   "key": "metrics",
                   "level": "verbatim"

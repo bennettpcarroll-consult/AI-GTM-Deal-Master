@@ -645,6 +645,7 @@
                 "kind": "elite",
                 "text": "She's already booked model risk and security for scoping. Would you back her to own the pilot, with Daniel signing off the exit criteria?",
                 "reply": "Yes. Priya owns it, Daniel signs the criteria, and I want an update before Helen's committee.",
+                "proof_span": "Priya owns it, Daniel signs the criteria",
                 "evidence": {
                   "key": "champion",
                   "level": "verbatim"
@@ -1045,6 +1046,7 @@
                   "kind": "elite",
                   "text": "Would you add replayable eval evidence and full trace lineage as must-haves, so every vendor is held to the exam standard?",
                   "reply": "Yes. Replay and lineage go in as must-haves, weighted above price. Anything without them is out.",
+                  "proof_span": "Replay and lineage go in as must-haves, weighted above price",
                   "evidence": {
                     "key": "decision_criteria",
                     "level": "verbatim"
@@ -1286,6 +1288,7 @@
                 "kind": "elite",
                 "text": "It costs nothing to license. Without replay it fails Helen's exam criteria, so the real comparison is us against a year of delay.",
                 "reply": "Helen did say replay is a must-have. So it's you or waiting.",
+                "proof_span": "Helen did say replay is a must-have",
                 "evidence": {
                   "key": "competition",
                   "level": "verbatim"
@@ -1350,6 +1353,7 @@
                 "kind": "elite",
                 "text": "Because waiting costs $3M of benefit this year and a Q3 exam without replayable evidence. That costs more than the platform.",
                 "reply": "Put that way, the exam is the deadline, not our budget cycle.",
+                "proof_span": "the exam is the deadline, not our budget cycle",
                 "evidence": {
                   "key": "identify_pain",
                   "level": "verbatim"
@@ -2904,6 +2908,7 @@
                 "kind": "elite",
                 "text": "Sign the three-year platform. Twelve agents this year, payback by month eight even if it slips, and replayable evidence for Helen's exam.",
                 "reply": "Clear. With Helen's co-sign and Victoria's support, I'll sign.",
+                "proof_span": "With Helen's co-sign and Victoria's support, I'll sign",
                 "evidence": {
                   "key": "economic_buyer",
                   "level": "verbatim"

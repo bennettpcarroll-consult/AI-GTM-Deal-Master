@@ -357,6 +357,7 @@
                   "kind": "elite",
                   "text": "Would you take Ewan's validation plan to the CTO with you, and put your own name on the recommendation?",
                   "reply": "Yes. If Ewan signs the plan, I'll present it to the CTO myself and own the recommendation.",
+                  "proof_span": "If Ewan signs the plan, I'll present it to the CTO myself and own the recommendation",
                   "evidence": {
                     "key": "champion",
                     "level": "verbatim"
@@ -561,6 +562,7 @@
                   "kind": "elite",
                   "text": "Then let's start it now. If the model runs on your hardware, what would your exit test need to show?",
                   "reply": "That we keep running the pinned model if you disappear tomorrow. Show that in writing, and legal can start with the pilot.",
+                  "proof_span": "That we keep running the pinned model if you disappear tomorrow",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -1094,6 +1096,7 @@
                   "kind": "elite",
                   "text": "What would rule a model out for risk, even if it won on accuracy and cost?",
                   "reply": "Any model whose version we can't freeze for the life of a validation. That rules it out at any price.",
+                  "proof_span": "Any model whose version we can't freeze for the life of a validation",
                   "evidence": {
                     "key": "decision_criteria",
                     "level": "verbatim"
@@ -1168,6 +1171,7 @@
                   "kind": "elite",
                   "text": "So free drafting still means a revalidation each time they retire a version. Is that how you'd compare the two?",
                   "reply": "That's the comparison. Free drafting plus forced revalidations, against your licence on a version we freeze.",
+                  "proof_span": "Free drafting plus forced revalidations, against your licence on a version we freeze",
                   "evidence": {
                     "key": "competition",
                     "level": "verbatim"
@@ -2034,6 +2038,7 @@
                   "kind": "elite",
                   "text": "Then a quarterly true-up at the committed rate, and a second-year step to the full book if gates hold. Can you write that in?",
                   "reply": "A quarterly true-up at the committed rate. I can write that in, and finance will accept it.",
+                  "proof_span": "A quarterly true-up at the committed rate",
                   "evidence": {
                     "key": "ramp_commit",
                     "level": "verbatim"
@@ -2111,6 +2116,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: no access without your approval, logged, from named staff. Can legal start that clause this week?",
                   "reply": "Approved, logged, named staff. Legal can start this week, so it's ready for committee day.",
+                  "proof_span": "Legal can start this week, so it's ready for committee day",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -2196,6 +2202,7 @@
                 "kind": "elite",
                 "text": "You should have heard it first. Tuning runs in your environment, on data you approve. What does your assessment need from us?",
                 "reply": "The data list, the purpose, and who can see the tuned model. Then I can sign before committee day.",
+                "proof_span": "The data list, the purpose, and who can see the tuned model",
                 "evidence": {
                   "key": "paper_process",
                   "level": "verbatim"
@@ -3028,6 +3035,7 @@
                 "kind": "elite",
                 "text": "Then trade it: fifteen percent for the three-year term, with support and exit terms unchanged. Does that keep your numbers whole?",
                 "reply": "Support and exit unchanged, zero forced revalidations still the target. That keeps my numbers whole.",
+                "proof_span": "zero forced revalidations still the target",
                 "evidence": {
                   "key": "metrics",
                   "level": "verbatim"

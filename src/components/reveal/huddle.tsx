@@ -98,11 +98,6 @@ export function Huddle({
                 );
               })}
             </div>
-            {reply && (
-              <ol aria-live="polite">
-                <HuddleLine member={se} lines={[reply]} quiet />
-              </ol>
-            )}
             {sheet && <CostSheetCard sheet={sheet} />}
               </>
             ) : undefined
@@ -125,11 +120,13 @@ export function Huddle({
 
           <ol className="flex flex-col gap-4" aria-label="Your team">
             {rvpLines.length > 0 && <HuddleLine member={rvp} lines={rvpLines} />}
-            {ask && <HuddleLine member={se} lines={[ask]} />}
+            {/* Meera once (2026-12-20, redesign spec 4.7): her one bubble asks, and after the pick the same bubble
+                answers, so the question is never said twice and the right column holds only the picks. */}
+            {ask && <HuddleLine member={se} lines={[reply || ask]} live data-se-line={reply ? 'answer' : 'ask'} />}
           </ol>
         </HuddleSplitLayout>
         <div className="mt-6 flex flex-col gap-1 sm:hidden empty:hidden">{footer}</div>
-        <div className="flex flex-col gap-3 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="hidden min-w-0 sm:block">{footer}</div>
           <button type="button" className="btn-primary w-full shrink-0 whitespace-nowrap sm:w-auto sm:px-10" onClick={onWalkIn} disabled={!ready}>
             <span>{walkIn}</span>
@@ -144,9 +141,21 @@ export function Huddle({
 }
 
 /** One teammate speaking: their face, their first name, their words. No chips, no status. */
-function HuddleLine({ member, lines, quiet = false }: { member: PodMember; lines: string[]; quiet?: boolean }) {
+function HuddleLine({
+  member,
+  lines,
+  quiet = false,
+  live = false,
+  'data-se-line': seLine
+}: {
+  member: PodMember;
+  lines: string[];
+  quiet?: boolean;
+  live?: boolean;
+  'data-se-line'?: string;
+}) {
   return (
-    <li className="flex items-start gap-3">
+    <li className="flex items-start gap-3" aria-live={live ? 'polite' : undefined} data-se-line={seLine}>
       <RolePortrait assignment={member.assignment} size="md" />
       <div className="flex min-w-0 flex-col gap-1">
         <p className="text-small font-medium text-slate">
