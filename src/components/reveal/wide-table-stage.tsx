@@ -10,6 +10,8 @@ import { StakeholderBadge } from '@/components/ui';
 import { SeatTag, type SeatTagInfo } from './seat-tag';
 import { RolePortrait } from './role-portrait';
 import { RoomBackdrop } from './room-backdrop';
+import { PaintedRoom } from './painted-room';
+import type { RoomMood, RoomStageManifest } from '@/lib/room-stages';
 
 type SeatSlot = 'left-flank' | 'far-left' | 'far-center' | 'far-right' | 'right-flank';
 
@@ -129,8 +131,11 @@ export function WideTableStage({
   asideOverlay,
   sceneAttn,
   speakerAttn,
-  onTableTap
+  onTableTap,
+  art = null
 }: {
+  /** A painted stage for this room (src/lib/room-stages.ts) and the meeting's mood; null keeps the drawn stage. */
+  art?: { stage: RoomStageManifest; mood: RoomMood; prop?: string | null } | null;
   /** Attention levels for this beat (tokens.ts BEAT_ATTENTION): the table and silent seats, the speaker. */
   sceneAttn?: number;
   speakerAttn?: number;
@@ -365,9 +370,71 @@ export function WideTableStage({
     );
   };
 
+  // The line on the table: the speaker label over the serif quote card. Drawn and painted stages share it.
+  const dialogue = (
+    <div
+      className="tabletop-dialogue flex flex-col items-center justify-center lg:grid"
+      onClick={
+        onTableTap
+          ? (event) => {
+              const target = event.target as HTMLElement | null;
+              if (target?.closest('button, a, [role="button"], [role="dialog"]')) return;
+              onTableTap();
+            }
+          : undefined
+      }
+    >
+      <div
+        data-table-header=""
+        data-speaker-id={activeSpeakerId}
+        className="tabletop-speaker-label flex flex-col items-center justify-center gap-1"
+      >
+        {cutInBadge}
+        {activeSpeakerEyebrow && (
+          <span className={`hidden whitespace-nowrap t-small font-medium text-slate sm:inline ${isUnseatedGuest ? '' : 'lg:hidden'}`}>
+            {activeSpeakerEyebrow}
+          </span>
+        )}
+      </div>
+
+      <div
+        data-dialogue-card=""
+        className={`tabletop-quote-wrap flex w-full items-center justify-center rounded-card border border-tableHairline bg-paper px-4 py-3 shadow-card sm:px-6 lg:py-4 ${onTableTap ? 'cursor-pointer' : ''}`}
+      >
+        {children}
+      </div>
+
+      {/* The slips under the table are gone (Tactical Boardroom wave 2): the proof is underlined in the buyer's line
+          as it lands, and the win chip keeps their words on hover. */}
+    </div>
+  );
+
   const leftFlank = visibleSeats[0];
   const topSeats = isFiveSeatArc ? visibleSeats.slice(1, 4) : visibleSeats.slice(1, 3);
   const rightFlank = isFiveSeatArc ? visibleSeats[4] : visibleSeats[3];
+
+  // The painted boardroom (Pilot #1): the same seats and line, stood in the painting's four chairs.
+  if (art && !isFiveSeatArc) {
+    return (
+      <PaintedRoom
+        stage={art.stage}
+        mood={art.mood}
+        prop={art.prop ?? null}
+        ended={ended}
+        topSpeaker={isTopSpeakerActive}
+        seats={{
+          left: leftFlank ? renderSeat(leftFlank, 0) : null,
+          topLeft: topSeats[0] ? renderSeat(topSeats[0], 1) : null,
+          topRight: topSeats[1] ? renderSeat(topSeats[1], 2) : null,
+          right: rightFlank ? renderSeat(rightFlank, 3) : null
+        }}
+        aside={asideOverlay}
+        absent={absentNames.length > 0 ? `Not in this room: ${absentNames.join(', ')}` : null}
+      >
+        {dialogue}
+      </PaintedRoom>
+    );
+  }
 
   return (
     <section
@@ -488,42 +555,7 @@ export function WideTableStage({
               )}
             </svg>
 
-            {/* Fixed 3-Slot Tabletop Stack: 10px label -> serif quote -> hears pill */}
-            <div
-              className="tabletop-dialogue flex flex-col items-center justify-center lg:grid"
-              onClick={
-                onTableTap
-                  ? (event) => {
-                      const target = event.target as HTMLElement | null;
-                      if (target?.closest('button, a, [role="button"], [role="dialog"]')) return;
-                      onTableTap();
-                    }
-                  : undefined
-              }
-            >
-              <div
-                data-table-header=""
-                data-speaker-id={activeSpeakerId}
-                className="tabletop-speaker-label flex flex-col items-center justify-center gap-1"
-              >
-                {cutInBadge}
-                {activeSpeakerEyebrow && (
-                  <span className={`hidden whitespace-nowrap t-small font-medium text-slate sm:inline ${isUnseatedGuest ? '' : 'lg:hidden'}`}>
-                    {activeSpeakerEyebrow}
-                  </span>
-                )}
-              </div>
-
-              <div
-                data-dialogue-card=""
-                className={`tabletop-quote-wrap flex w-full items-center justify-center rounded-card border border-tableHairline bg-paper px-4 py-3 shadow-card sm:px-6 lg:py-4 ${onTableTap ? 'cursor-pointer' : ''}`}
-              >
-                {children}
-              </div>
-
-              {/* The slips under the table are gone (Tactical Boardroom wave 2): the proof is underlined in the buyer's line
-                  as it lands, and the win chip keeps their words on hover. */}
-            </div>
+            {dialogue}
           </div>
 
           {rightFlank && (
