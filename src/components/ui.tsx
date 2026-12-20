@@ -547,6 +547,7 @@ export function DrawerShell({
   maxWidthClass = 'max-w-column',
   surfaceClass = 'bg-paper',
   bodyClass = 'flex flex-1 flex-col gap-5 overflow-y-auto p-6',
+  side = 'right',
   children
 }: {
   ariaLabel: string;
@@ -557,21 +558,25 @@ export function DrawerShell({
   maxWidthClass?: string;
   surfaceClass?: string;
   bodyClass?: string;
+  /** The edge it slides from: the edge of the control that opens it (2026-12-20: Brief opens from the left). */
+  side?: 'left' | 'right';
   children: ReactNode;
 }) {
+  // A glance down at your notes, not leaving the room (2026-12-20, playthrough audit): a light scrim, no blur, so the
+  // table stays readable behind the drawer.
   return (
-    <div className="fixed inset-0 z-50 flex justify-end" data-no-skip>
+    <div className={`fixed inset-0 z-50 flex ${side === 'left' ? 'justify-start' : 'justify-end'}`} data-no-skip>
       <button
         type="button"
         aria-label={closeLabel}
-        className="absolute inset-0 z-40 bg-ink/25 backdrop-blur-sm"
+        className="absolute inset-0 z-40 bg-ink/10"
         onClick={onClose}
       />
       <aside
         role="dialog"
         aria-modal="true"
         aria-label={ariaLabel}
-        className={`relative z-50 flex h-full w-full ${maxWidthClass} flex-col border-l border-hairline ${surfaceClass} shadow-float`}
+        className={`relative z-50 flex h-full w-full ${maxWidthClass} flex-col ${side === 'left' ? 'border-r' : 'border-l'} border-hairline ${surfaceClass} shadow-float`}
       >
         <div className="flex items-center justify-between gap-3 border-b border-hairline bg-paper px-5 py-3">
           <div className="flex min-w-0 flex-1 items-center gap-2">{header}</div>
