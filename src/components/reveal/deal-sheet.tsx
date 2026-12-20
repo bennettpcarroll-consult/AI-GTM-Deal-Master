@@ -36,6 +36,7 @@ export function DealSheet({
   signalStatuses,
   backchannel = [],
   onlineCount = 3,
+  backchannelEmpty,
   railSlot,
   difficulty = 'standard'
 }: {
@@ -54,6 +55,8 @@ export function DealSheet({
   signalStatuses?: Record<SignalId, SignalLedgerStatus>;
   backchannel?: BackchannelMessage[];
   onlineCount?: number;
+  /** The Team drawer's empty state (onboarding, 2026-12-19): who will write here, before anyone has. */
+  backchannelEmpty?: string;
   railSlot?: ReactNode;
   difficulty?: DifficultyMode;
 }) {
@@ -239,7 +242,15 @@ export function DealSheet({
       </div>
 
       {railSlot}
-      <BackchannelThread messages={backchannel} onlineCount={onlineCount} showOnline={false} />
+      {backchannel.length > 0 ? (
+        <BackchannelThread messages={backchannel} onlineCount={onlineCount} showOnline={false} />
+      ) : (
+        backchannelEmpty && (
+          <p data-backchannel-empty="" className="rounded-panel bg-paper px-4 py-3 t-small text-slate">
+            {backchannelEmpty}
+          </p>
+        )
+      )}
 
       {carryQuote && (
         <details className="group rounded-panel bg-deep/80 px-4 py-3" aria-label="Carried from last meeting">

@@ -530,7 +530,8 @@
       align-items: center;
       justify-content: space-between;
       width: 82%;
-      height: 100%;
+      /* Grows with a long line and its evidence slips, so the You pill below is pushed down, never overlapped (onboarding audit, 2026-12-19). */
+      min-height: 100%;
       padding: 16px 12px 12px;
       text-align: center;
     }

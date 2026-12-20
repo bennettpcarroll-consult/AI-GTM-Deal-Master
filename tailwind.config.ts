@@ -34,7 +34,7 @@ const config: Config = {
     extend: {
       screens: { wide: SCREENS.wide },
       spacing: SPACE_NAMED,
-      width: { popover: WIDTH.popover, 'popover-lg': WIDTH['popover-lg'] },
+      width: { popover: WIDTH.popover, 'popover-lg': WIDTH['popover-lg'], coachmark: WIDTH.coachmark },
       maxHeight: { sheet: '70dvh' },
       borderWidth: { 3: '3px' },
       fontFamily: {

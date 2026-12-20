@@ -18,7 +18,7 @@ describe('UX blueprint fixes', () => {
   it('keeps one top bar from the setup to the last turn', () => {
     const room = read('src/components/room-session.tsx');
     expect(room.match(/\{roomControls\}/g)?.length).toBe(2);
-    expect(room.match(/<BriefSheet trajectory=\{trajectory\} \/>/g)?.length).toBe(2);
+    expect(room.match(/<BriefSheet trajectory=\{trajectory\} tip=\{briefTip\} \/>/g)?.length).toBe(2);
     expect(room).not.toMatch(/<p className="t-label" style=\{\{ color \}\}>\s*\{kicker\}/);
   });
 

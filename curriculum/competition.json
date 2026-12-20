@@ -216,7 +216,7 @@
         ],
         "counters": {
           "openai": "OpenAI's data sits under US jurisdiction by default. Lead with EU ownership and self-hosting, then prove parity on one task.",
-          "anthropic": "Claude reaches Europe through US clouds. Offer weights inside the customer's own data centre, priced per GPU rather than per token.",
+          "anthropic": "Claude reaches Europe through US clouds. Offer weights inside the customer's own data center, priced per GPU rather than per token.",
           "google": "Google bundles; Mistral frees. Position against lock-in: portable weights the customer can move between clouds or on-prem.",
           "cohere": "Both sell private deployment. Win on open weights, European ownership and coding models like Codestral.",
           "open_weights": "Mistral is open weights with a company behind it: support, fine-tuning and an enterprise contract."
@@ -470,7 +470,7 @@
         "usp": "The CUDA standard, plus AI Enterprise software and NIM microservices on any cloud.",
         "wins": "On-prem AI factories, sovereign builds and buyers standardising software across clouds.",
         "exposed": "Sells through clouds it also competes with; scarce GPUs carry a premium price.",
-        "narrative": "Sell the standard: CUDA runs everywhere, so models, tools and skills stay portable across clouds and the customer's own data centre.",
+        "narrative": "Sell the standard: CUDA runs everywhere, so models, tools and skills stay portable across clouds and the customer's own data center.",
         "ask": "If every cloud runs NVIDIA, what does a direct relationship add beyond the hardware?",
         "facts": [
           {

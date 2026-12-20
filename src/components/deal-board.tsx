@@ -34,6 +34,8 @@ export function DealBoard({
     new_tag?: string;
     unlocked_in?: string;
     resolve_in?: string;
+    /** "Meeting {n} target": why a dashed cell is dashed (onboarding, 2026-12-19). */
+    target?: string;
   };
   nameFor: (speakerRole: string) => string;
   highlight?: SignalId[];
@@ -133,9 +135,15 @@ export function DealBoard({
                             <span className={`${PILL} bg-profit-soft text-profit-ink`}>{newLabel}</span>
                           ) : null}
                         </span>
-                        <span data-allow-truncate="" className="truncate t-small text-slate">
-                          {(row.state === 'proven' || isAtRisk) && row.by ? nameFor(row.by) : row.state === 'heard' ? words.heard : words.open}
-                        </span>
+                        {chrome.dashed && !chrome.danger && row.state !== 'proven' && !isAtRisk && activeMeetingNumber && words.target ? (
+                          <span data-target-pill="" className={`${PILL} self-start border border-ink/20 bg-paper text-ink`}>
+                            {fillBoard(words.target, { n: activeMeetingNumber })}
+                          </span>
+                        ) : (
+                          <span data-allow-truncate="" className="truncate t-small text-slate">
+                            {(row.state === 'proven' || isAtRisk) && row.by ? nameFor(row.by) : row.state === 'heard' ? words.heard : words.open}
+                          </span>
+                        )}
                         {row.quote && <span className="sr-only">“{row.quote}”</span>}
                       </button>
                     </li>

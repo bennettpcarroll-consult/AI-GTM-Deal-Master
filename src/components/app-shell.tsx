@@ -16,6 +16,8 @@ import { categoryStyle } from '@/lib/brand';
 import { trajectoryLabel } from '@/lib/views';
 import { COLOR } from '@/lib/tokens';
 import { TopBarControl } from '@/components/ui';
+import { Coachmark, completeOnboarding, useMinWidth, useOnboardingCue } from '@/components/onboarding';
+import { completedMeetings } from '@/lib/onboarding';
 
 export const WORKSPACE_FRAME = 'mx-auto w-full max-w-column lg:max-w-page lg:px-10 xl:px-16';
 
@@ -90,7 +92,29 @@ export function AppShell({
   }, [open]);
 
   const showStreak = engagement.streak > 0 || engagement.lastActiveDay !== null;
-  const toggle = (panel: Panel) => setOpen((current) => (current === panel ? null : panel));
+  const toggle = (panel: Panel) => {
+    // Opening the switcher answers its tip, whether or not the tip has fired yet.
+    if (panel === 'trajectory') completeOnboarding('onb_deal_switcher');
+    setOpen((current) => (current === panel ? null : panel));
+  };
+  // Run parallel deals (onboarding, 2026-12-19): once, on the Deal page after the first meeting, on the switcher.
+  const wideHeader = useMinWidth(1024);
+  const switcherCue = useOnboardingCue(
+    trajectory && !open && pathname?.startsWith('/path') && completedMeetings(state) >= 1 ? 'onb_deal_switcher' : null
+  );
+  const switcherWords = curriculum.room.onboarding.deal_switcher;
+  const switcherTip = (placement: string, arrow: 'left' | 'right', width?: string) =>
+    switcherCue ? (
+      <Coachmark
+        id={switcherCue}
+        title={switcherWords.title}
+        body={switcherWords.body}
+        onDismiss={() => completeOnboarding('onb_deal_switcher')}
+        className={placement}
+        arrow={arrow}
+        {...(width ? { width } : {})}
+      />
+    ) : null;
 
   const trajectoryMenu = (
     <div className="animate-drop rounded-panel border border-rule-strong bg-paper p-2 opacity-100 shadow-float" role="menu">
@@ -306,6 +330,7 @@ export function AppShell({
               <div className="absolute right-0 top-full z-50 mt-2 w-popover">{trajectoryMenu}</div>
             )}
             {statusPopover && <div className="absolute right-0 top-full z-50 mt-2">{statusPopover}</div>}
+            {wideHeader && switcherTip('absolute right-0 top-full mt-2', 'right')}
           </div>
         </div>
         {readingProgress && <span aria-hidden="true" data-scroll-progress="" className="scroll-progress-bar" />}
@@ -352,6 +377,7 @@ export function AppShell({
           {statusPopover && (
             <div className="absolute right-4 top-full z-50 mt-2">{statusPopover}</div>
           )}
+          {!wideHeader && switcherTip('absolute inset-x-4 top-full mt-2', 'left', 'w-auto')}
         </header>
 
         {/* One column on every width (Round 9, T2): the telemetry rail repeated the header. */}
