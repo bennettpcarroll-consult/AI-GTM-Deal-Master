@@ -356,6 +356,7 @@
                   "kind": "elite",
                   "text": "Would you take Valeria's review plan to Darius yourself, with your name on the recommendation?",
                   "reply": "Yes. If Valeria signs the review plan, I'll take it to Darius and own it.",
+                  "proof_span": "I'll take it to Darius",
                   "evidence": {
                     "key": "champion",
                     "level": "verbatim"
@@ -560,6 +561,7 @@
                   "kind": "elite",
                   "text": "Then we'll write it with you: no procedure or answer change without Valeria's sign-off. Sign it before the pilot?",
                   "reply": "Write that, and I'll sign it before the pilot starts. Every change signed.",
+                  "proof_span": "I'll sign it",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -627,6 +629,7 @@
                 "kind": "elite",
                 "text": "Because the penalty came from answers no rule backed. The agent ties every answer to the policy, and never says no. Worth a pilot?",
                 "reply": "If it can't say no on its own, maybe. Keep going.",
+                "proof_span": "say no on its own",
                 "evidence": {
                   "key": "economic_buyer",
                   "level": "verbatim"
@@ -691,6 +694,7 @@
                 "kind": "elite",
                 "text": "She'll back it if five hundred recordings show zero wrong answers. Her review plan is on its way.",
                 "reply": "If Valeria's on side, Darius, it's worth the pilot.",
+                "proof_span": "it's worth the pilot",
                 "reply_by": "nadia",
                 "evidence": {
                   "key": "champion",
@@ -1300,6 +1304,7 @@
                 "kind": "elite",
                 "text": "Anouk set the target: questions answered once, against a control queue. Would the platform's agent face the same test?",
                 "reply": "It should. Same test for both.",
+                "proof_span": "Same test for both",
                 "evidence": {
                   "key": "metrics",
                   "level": "verbatim"
@@ -2110,6 +2115,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: no change goes live unsigned, every version logged, recordings onshore. Does that settle it?",
                   "reply": "Nothing unsigned, everything logged. I can sign that.",
+                  "proof_span": "Nothing unsigned",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -2195,6 +2201,7 @@
                 "kind": "elite",
                 "text": "You should have heard first. The waiting-period check becomes a fixed step before every answer, and Valeria reviews the rerun. Will that do?",
                 "reply": "A fixed step, reviewed by Valeria. That will do.",
+                "proof_span": "reviewed by Valeria",
                 "evidence": {
                   "key": "paper_process",
                   "level": "verbatim"
@@ -2434,6 +2441,7 @@
                   "kind": "elite",
                   "text": "Which figures does the board watch, and are they ones you already report?",
                   "reply": "Cost to serve and benefit complaints. We report both.",
+                  "proof_span": "Cost to serve",
                   "evidence": {
                     "key": "identify_pain",
                     "level": "verbatim"
@@ -2630,6 +2638,7 @@
                   "kind": "elite",
                   "text": "On half the result, the year's fees pay back in the fourth month. Want it month by month?",
                   "reply": "Month by month. And the build cost beside it.",
+                  "proof_span": "Month by month",
                   "evidence": {
                     "key": "metrics",
                     "level": "verbatim"
@@ -2826,6 +2835,7 @@
                   "kind": "elite",
                   "text": "Elena owns it day to day, with Darius as sponsor. Will you name Darius in the kickoff note?",
                   "reply": "Darius sponsors. I'll name him.",
+                  "proof_span": "Darius sponsors",
                   "evidence": {
                     "key": "champion",
                     "level": "verbatim"
@@ -2949,6 +2959,7 @@
                 "kind": "elite",
                 "text": "Three years, hospital first, nine hundred thousand a year against three and a half million on half the result. Darius sponsors. The paper?",
                 "reply": "That's the paper. Darius sponsors, I sign.",
+                "proof_span": "Darius sponsors, I sign",
                 "evidence": {
                   "key": "economic_buyer",
                   "level": "verbatim"
@@ -3027,6 +3038,7 @@
                 "kind": "elite",
                 "text": "Fifteen percent only against the full three-year term. The control queue and engineers stay as piloted. Your numbers hold?",
                 "reply": "Control queue and engineers as piloted. My numbers hold.",
+                "proof_span": "as piloted",
                 "evidence": {
                   "key": "metrics",
                   "level": "verbatim"

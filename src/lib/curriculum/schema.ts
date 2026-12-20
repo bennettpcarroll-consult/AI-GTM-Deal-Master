@@ -903,6 +903,9 @@ const arcOptionSchema = z.object({
   /** What the buyer says back. Spoken by the beat's speaker unless reply_by names another cast member. */
   reply: nonEmpty,
   reply_by: z.string().optional(),
+  /** The exact words in the reply that prove the signal, underlined on the table (room redesign spec 4.5). Optional: a
+   * reply with a number falls back to its first numbered sentence (src/lib/proof-span.ts). */
+  proof_span: z.string().optional(),
   /** Elite options only: the buyer proof this reply earns. key is a signal id or a skill id. */
   evidence: z.object({ key: skillIdSchema, level: z.enum(['partial', 'verbatim']) }).optional(),
   /** Wrong options only: the named failure mode. */

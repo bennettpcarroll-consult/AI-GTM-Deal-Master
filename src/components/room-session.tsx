@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check, ChevronDown, ChevronRight, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, ShieldAlert, Target, Volume2, VolumeX, X, Zap } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ChevronRight, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, ShieldAlert, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { SignalIcon } from './signal-icon';
-import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
+import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type ClusterId, type SignalId, type Skill, type Tier, type VerticalId } from '@/lib/curriculum/schema';
 import { challengeHref } from '@/lib/challenge';
@@ -12,6 +12,7 @@ import { carryFrom, chooseMove, committeeSeats, currentBeat, meetingSpeakers, fi
 import { REVEAL_BEATS, addedTurns, coachingGoal, enterAdvances, splitSpeaker, verdictWord, type RevealBeat } from '@/lib/reveal';
 import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens';
 import { PriorWhisper, RevealAnnouncer, StageLine, WonLine } from './reveal/thinking-bubble';
+import { proofSpan } from '@/lib/proof-span';
 import { DealSheet } from './reveal/deal-sheet';
 import { BriefSheet, openBrief } from './brief/brief-sheet';
 import { RolePortrait } from './reveal/role-portrait';
@@ -107,8 +108,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const vertical = curriculum.verticals[trajectory.verticalId];
   // The company the learner sells for: it plays the account its company really sells to, and its seat deal retells it.
   const seatId = trajectory.seatId;
-  const scenario = scenarioFor(curriculum, cluster.id, vertical.id, seatId);
-  const situation = seatDealFor(curriculum, cluster.id, vertical.id, seatId)?.situation ?? scenario.situation;
   const rubric = curriculum.rubrics[tier];
   const signals = signalDefinitions(curriculum);
   const isBoss = mode === 'boss';
@@ -267,7 +266,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [pushbackUsed, setPushbackUsed] = useState(false);
   const [asideMode, setAsideMode] = useState<TeamAsideMode>('ping');
   const [badgePulseKey, setBadgePulseKey] = useState(0);
-  const [ledgerDelta, setLedgerDelta] = useState<{ count: number; risk: boolean; pulseKey: number }>({ count: 0, risk: false, pulseKey: 0 });
+  const [ledgerDelta, setLedgerDelta] = useState<{ count: number; risk: boolean; pulseKey: number; signal?: SignalId | null }>({ count: 0, risk: false, pulseKey: 0 });
   const countedPickRef = useRef(0);
   const nudgeGuardUntilRef = useRef<number>(0);
   // Backchannel messages the learner has actually seen (nudge shown or drawer opened): the badge counts the rest (L-02).
@@ -338,7 +337,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   useEffect(() => () => director?.stop(), [director]);
 
   const view = room;
-  const sim = room.sim;
   const beat = currentBeat(rc, room);
   const done = roomDone(room);
   useEffect(() => {
@@ -463,7 +461,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     setLedgerDelta((current) => ({
       count: current.count + 1,
       risk: current.risk || Boolean(atRiskSignal),
-      pulseKey: current.pulseKey + 1
+      pulseKey: current.pulseKey + 1,
+      signal: verifiedSignal ?? atRiskSignal ?? null
     }));
   }, [reaction, settledForDelta, room.picks, room.sim.bindings, room.sim.targetSignals, isBoss, debts, asideMode]);
   const activeCutIn = useMemo(() => (!catching && beat ? cutInForBeat(beat, tier) : null), [beat, catching, tier]);
@@ -815,7 +814,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         className={`inline-flex h-8 items-center gap-1.5 rounded-full border border-hairline px-3 text-small font-medium transition hover:border-rule-strong hover:text-ink ${hints ? 'bg-paper text-ink' : 'bg-paper text-slate'}`}
       >
         {hints ? <Lightbulb className="h-4 w-4 shrink-0" aria-hidden="true" /> : <LightbulbOff className="h-4 w-4 shrink-0" aria-hidden="true" />}
-        <span>Hints</span>
+        <span className="hidden xl:inline">Hints</span>
       </button>
       <button
         type="button"
@@ -830,7 +829,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         className={`inline-flex h-8 items-center gap-1.5 rounded-full border border-hairline px-3 text-small font-medium transition hover:border-rule-strong hover:text-ink ${muted ? 'bg-paper text-slate' : 'bg-paper text-ink'}`}
       >
         {muted ? <VolumeX className="h-4 w-4 shrink-0" aria-hidden="true" /> : <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />}
-        <span>Sound</span>
+        <span className="hidden xl:inline">Sound</span>
       </button>
     </div>
   );
@@ -1080,7 +1079,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         ? `${promptSpeaker.name} steps in`
         : promptSpeaker.name
       : null;
-  const goal = beat ? coachingGoal(beat, signalLabel, skillLabel, hints) : null;
   // `next`: the next speaker holds the table and the options have not risen yet (Round 11, T4).
   const revealState = reaction ? (done ? 'ready' : 'sheet') : reveal.showOptions ? 'ready' : 'next';
   // Attention system (UX teardown R1, section E): one beat lights one thing. A reaction plays the reveal's beats in
@@ -1127,19 +1125,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     : allMessages.filter((m) => m.severity !== 'coach' && !m.id.startsWith('bc-beat-'));
   // Until the reply beat the table holds the line you answered: the next turn's prompt never flashes early (R2, AG-UX-15).
   const heldTurn = reaction ? (reaction.prevRoom.sim.turns.at(-1) ?? promptTurn) : promptTurn;
-  // The table as evidence board (R2, T13 / AG-UX-20): what the buyer has put on the table stays there, newest first, max 3.
-  const tableEvidence = roomSignals
-    .filter((signal) => ['verified', 'at_risk', 'opened'].includes(signalStatuses[signal]))
-    .map((signal) => {
-      const turnId = shownBindings[signal].transcript_turn_id;
+  // The buyer's verbatim words for each proven signal: the Win chip shows them on hover (Tactical Boardroom wave 2).
+  const signalProofs: Partial<Record<SignalId, string>> = Object.fromEntries(
+    roomSignals.flatMap((signal) => {
+      const turnId = shownBindings[signal]?.bars === 4 ? shownBindings[signal].transcript_turn_id : null;
       const turn = turnId ? view.sim.turns.find((candidate) => candidate.id === turnId) : undefined;
-      return turn ? { signal, label: signalShort(signal), quote: turn.content, status: signalStatuses[signal], at: view.sim.turns.indexOf(turn) } : null;
+      return turn ? [[signal, turn.content]] : [];
     })
-    .filter((item): item is NonNullable<typeof item> => item !== null)
-    .sort((a, b) => b.at - a.at)
-    // The line you are answering is on the table already; it is never also a slip (Round 8, T6).
-    .filter((item) => item.quote !== (reaction ? reaction.replyTurns.at(-1)?.content : promptTurn?.content))
-    .slice(0, 3);
+  );
   // You speak first (R2, T10 / AG-UX-15): on commit and thinking your line is on the table, then the reply replaces it.
   // Each reply line takes the table in turn (Round 11, T5): a walk-out plays the trap reply before the exit line.
   // After a strong move the next speaker enters on their own line before the options rise (Round 11, T4).
@@ -1151,6 +1144,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     : !reveal.showOptions && spotlit?.speaker === 'buyer'
       ? spotlit
       : heldTurn;
+  // The proof phrase (room redesign spec 4.5): when the reply that verified a signal lands, the words that proved it are
+  // underlined in the quote. Only the turn the signal is bound to, so a miss or a partial never gets a line.
+  const provenSignal = reaction && shown('reply') && reaction.upgraded?.level === 'verified' ? reaction.upgraded.signal : null;
+  const tableProof =
+    provenSignal && tableTurn && tableTurn.speaker === 'buyer' && tableTurn.id === view.sim.bindings[provenSignal]?.transcript_turn_id
+      ? proofSpan(tableTurn.content, tableTurn.proofSpan)
+      : null;
   // Your line stays on the table above the reply, receded, so the exchange reads as one (Round 11, T1).
   const heldLine = reaction?.learnerTurn && tableTurn && tableTurn.id !== reaction.learnerTurn.id ? reaction.learnerTurn : null;
   const replier = (reaction?.replyTurns.find((turn) => turn.id === reveal.spotlightId) ?? reaction?.replyTurns.at(-1))?.speakerRole;
@@ -1204,7 +1204,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const completion = done
     ? { verified: verifiedNow, total: roomSignals.length, forecast: forecastMove }
     : null;
-  const trapTriggered = Boolean(reaction && reactionSettled && reaction.outcome.kind !== 'elite');
 
   const cutInBadge = activeCutIn && !reaction ? (
     <span className="inline-flex animate-rise items-center gap-1.5 whitespace-nowrap rounded-full border border-tableHairline bg-paper py-0.5 pl-1 pr-3 text-small font-medium text-ink shadow-sm">
@@ -1238,6 +1237,29 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   </button>
                 )}
                 <BriefSheet trajectory={trajectory} tip={briefTip} />
+                {/* One spine (2026-12-20, Tactical Boardroom wave 2): the win conditions sit beside Brief, the team beside
+                    Hints and Sound, so the room has one header row instead of two. */}
+                <DealTelemetryRibbon
+                  anchor={headline}
+                  slot="win"
+                  label={curriculum.room.huddle.win}
+                  signals={roomSignals}
+                  signalStatuses={signalStatuses}
+                  signalLabel={signalLabel}
+                  proofs={signalProofs}
+                  deltaSignal={ledgerDelta.signal ?? null}
+                  unreadCount={unreadCount}
+                  attn={attn.hud}
+                  badgePulseKey={badgePulseKey}
+                  ledgerDelta={ledgerDelta.count}
+                  ledgerDeltaRisk={ledgerDelta.risk}
+                  ledgerPulseKey={ledgerDelta.pulseKey}
+                  onOpenLedger={() => handleAsideModeChange('drawer')}
+                  onOpenBackchannel={() => handleAsideModeChange('drawer')}
+                  team={[pod.members.rvp, pod.members.se]}
+                  teamLabel={curriculum.room.huddle.team}
+                  carried={carried}
+                />
               </div>
               <div className="flow-bar-center">
                 <ProgressBar
@@ -1254,6 +1276,37 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 />
               </div>
               <div className="flow-bar-right">
+                <DealTelemetryRibbon
+                  anchor={headline}
+                  slot="team"
+                  label={curriculum.room.huddle.win}
+                  signals={roomSignals}
+                  signalStatuses={signalStatuses}
+                  signalLabel={signalLabel}
+                  proofs={signalProofs}
+                  deltaSignal={ledgerDelta.signal ?? null}
+                  unreadCount={unreadCount}
+                  attn={attn.hud}
+                  badgePulseKey={badgePulseKey}
+                  ledgerDelta={ledgerDelta.count}
+                  ledgerDeltaRisk={ledgerDelta.risk}
+                  ledgerPulseKey={ledgerDelta.pulseKey}
+                  onOpenLedger={() => handleAsideModeChange('drawer')}
+                  onOpenBackchannel={() => handleAsideModeChange('drawer')}
+                  team={[pod.members.rvp, pod.members.se]}
+                  teamLabel={curriculum.room.huddle.team}
+                  carried={carried}
+                  teamTip={
+                    teamCue ? (
+                      <Coachmark
+                        id={teamCue}
+                        title={onboardingWords.team_drawer.title}
+                        body={fillCue(onboardingWords.team_drawer.body, podNames)}
+                        onDismiss={() => completeOnboarding('onb_team_drawer')}
+                      />
+                    ) : null
+                  }
+                />
                 {roomControls}
                 <div className="lg:hidden">
                   <SignalTracker
@@ -1282,37 +1335,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           </div>
         }
       >
-        {/* Row 2: the win conditions (L opens the Deal drawer), what you carried in, and your team (C) (2026-12-15). The
-            deal line and its n of 8 stay on the Deal page and the huddle; in the room they sit behind L. */}
-        <DealTelemetryRibbon
-          anchor={headline}
-          label={curriculum.room.huddle.win}
-          signals={roomSignals}
-          signalStatuses={signalStatuses}
-          signalLabel={signalLabel}
-          unreadCount={unreadCount}
-          attn={attn.hud}
-          badgePulseKey={badgePulseKey}
-          ledgerDelta={ledgerDelta.count}
-          ledgerDeltaRisk={ledgerDelta.risk}
-          ledgerPulseKey={ledgerDelta.pulseKey}
-          onOpenLedger={() => handleAsideModeChange('drawer')}
-          onOpenBackchannel={() => handleAsideModeChange('drawer')}
-          team={[pod.members.rvp, pod.members.se]}
-          teamLabel={curriculum.room.huddle.team}
-          carried={carried}
-          teamTip={
-            teamCue ? (
-              <Coachmark
-                id={teamCue}
-                title={onboardingWords.team_drawer.title}
-                body={fillCue(onboardingWords.team_drawer.body, podNames)}
-                onDismiss={() => completeOnboarding('onb_team_drawer')}
-              />
-            ) : null
-          }
-        />
-
         {!isBoss && <QuoteDock turns={shownRoom.sim.turns} />}
 
         {carry?.quote && (
@@ -1330,7 +1352,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           activeSpeakerEyebrow={activeSpeakerEyebrow}
           cutInBadge={cutInBadge}
           listening={listening}
-          evidence={tableEvidence}
           thinkingSpeaker={thinkingSpeaker}
           silenceCue={silent && beat ? curriculum.room.silence_tell[beat.id.length % 2] : null}
           carriedIn={carry?.quote ?? null}
@@ -1391,12 +1412,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   reduced={reduced}
                   anchor="reply"
                   keep="reply"
+                  proof={tableProof}
                   onTable
                   cast={tableTurn.speaker === 'buyer' ? castLookup(table, accountSeed)(tableTurn.speakerRole) : null}
                 />
               </div>
               {reaction && reaction.outcome.kind !== 'elite' && reactionSettled && (reveal.plan?.pauseAt !== 'sheet' || shown('sheet')) && (
-                <MissLesson key={reaction.learnerTurn?.id ?? 'miss'} outcome={reaction.outcome} />
+                <MissLesson key={reaction.learnerTurn?.id ?? 'miss'} outcome={reaction.outcome} said={heldLine ? null : reaction.learnerTurn?.content} />
               )}
               {reaction && reactionSettled && reaction.upgraded?.level === 'opened' && (
                 <div data-signal-opened={reaction.upgraded.signal} className="animate-rise mt-3 flex items-center gap-1.5 border-t border-tableHairline pt-2 t-small font-medium text-profit-ink">
@@ -1856,7 +1878,7 @@ function YouStatus({ status }: { status: string | null }) {
  * A miss's lesson, under the buyer's line it explains (2026-12-20, playthrough audit: the sting landed on the table and
  * its reason sat at the floor's far edge). One feedback stack: the failure, its rule, and the elite move one tap away (E).
  */
-function MissLesson({ outcome }: { outcome: Outcome }) {
+function MissLesson({ outcome, said }: { outcome: Outcome; said?: string | null }) {
   const [showElite, setShowElite] = useState(false);
   const headline = outcome.failure?.label ?? verdictWord(outcome.verdict);
   const why = outcome.failure?.lesson ?? outcome.why;
@@ -1883,10 +1905,21 @@ function MissLesson({ outcome }: { outcome: Outcome }) {
         </button>
       </div>
       {why && <p className="t-small font-medium text-ink">{why}</p>}
+      {/* The Elite diff (room redesign spec 4.6): what you said, muted, over the move that wins, so the gap reads in one
+          look. Your line is only repeated here when it is not already held above the reply (say it once). */}
       {showElite && (
-        <p className="rounded-tile border border-tableHairline bg-paper px-3 py-1.5 text-small font-medium text-charcoal">
-          <span className="font-medium text-profit-ink">Elite:</span> “{outcome.elite}”
-        </p>
+        <dl data-elite-diff="" className="flex flex-col gap-1 rounded-tile border border-tableHairline bg-paper px-3 py-1.5 text-small">
+          {said && (
+            <div className="flex gap-2">
+              <dt className="w-16 shrink-0 font-medium text-slate">You said</dt>
+              <dd className="line-clamp-2 text-slate">“{said}”</dd>
+            </div>
+          )}
+          <div className="flex gap-2">
+            <dt className="w-16 shrink-0 font-medium text-profit-ink">Elite</dt>
+            <dd className="font-medium text-ink">“{outcome.elite}”</dd>
+          </div>
+        </dl>
       )}
     </div>
   );
@@ -2084,7 +2117,7 @@ function QuoteDock({ turns }: { turns: Turn[] }) {
     return () => window.cancelAnimationFrame(frame);
   }, [turns]);
   if (!flight) return null;
-  const { from, to, landed } = flight;
+  const { to, landed } = flight;
   return (
     <span
       key={flight.key}
@@ -2206,10 +2239,8 @@ function Debrief({
   };
   const missedBeats = [...new Set((record.misses ?? []).map((miss) => miss.beatId))];
   const canRetry = Boolean(scene && isBoss && !grade.passed && missedBeats.length > 0 && onRetry && !room.walkedOut);
-  const consumption = Object.values(grade.skillEvidence);
   const walkoutRole = room.walkedOut ? record.transcript.at(-1)?.speakerRole : undefined;
   // The move that lost the room, so a walkout reads as the learner's own choice, not bad luck.
-  const lostOn = room.walkedOut ? room.picks.filter((pick) => pick.kind !== 'elite').at(-1) : undefined;
   // One more turn: a passed room names the next step and goes straight to it.
   const { state: appState } = useAppState();
   const trajectory = appState?.trajectories.find((candidate) => candidate.id === trajectoryId);
@@ -2627,35 +2658,6 @@ function ArcBrief({ scene, color, tint, onFullCapstone }: { scene: ArcScene; col
             <span className="t-small">Land {scene.beats.length === 1 ? 'it' : 'them'} first time to clear the capstone.</span>
           </p>
         </div>
-      )}
-    </section>
-  );
-}
-
-/** The recap card: the one habit to fix, and what comes back in daily reps. The buyer's words sit under buyer proof. */
-function Recap({ room, record }: { room: RoomState; record: SessionRecord }) {
-  const curriculum = loadCurriculum();
-  const counts = new Map<string, number>();
-  for (const pick of room.picks) if (pick.failure) counts.set(pick.failure, (counts.get(pick.failure) ?? 0) + 1);
-  const top = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
-  const habit = top ? curriculum.failureModes[top] : undefined;
-  const queued = record.misses?.length ?? 0;
-  // A clean run has nothing to fix, so the card does not appear.
-  if (!habit && queued === 0) return null;
-  return (
-    <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Recap">
-      {habit && (
-        <div className="flex flex-col gap-1">
-          <p className="t-small font-medium">Fix</p>
-          <p className="t-body font-medium text-ink">{habit.label}</p>
-          <p className="t-small">{habit.lesson}</p>
-        </div>
-      )}
-      {queued > 0 && (
-        <p className="flex items-center gap-2 t-small font-medium text-ink">
-          <Repeat className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
-          {queued === 1 ? '1 move' : `${queued} moves`} back in reps
-        </p>
       )}
     </section>
   );

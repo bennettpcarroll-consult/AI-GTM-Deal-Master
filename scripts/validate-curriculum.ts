@@ -67,6 +67,19 @@ function main(): number {
   // Field signals: every card must be recent and re-checked against its source within the window.
   const fieldSignals = loadFieldSignals();
   for (const report of staleSignals(fieldSignals, new Date())) problems.push(`field signal ${report.id}: ${report.reason}`);
+  // The proof phrase (room redesign spec 4.5): an authored proof_span is the exact words in its reply, on a reply that
+  // verifies. Checked here rather than in the loader, so the check never ships to the browser.
+  for (const [arcId, arc] of Object.entries(curriculum.arcs)) {
+    for (const pillar of arc.pillars) {
+      for (const beat of [...pillar.drills, pillar.capstone].flatMap((scene) => scene.beats)) {
+        for (const option of beat.options) {
+          if (option.proof_span === undefined) continue;
+          if (!option.reply.includes(option.proof_span)) problems.push(`${arcId} beat ${beat.id}: proof_span is not in its reply: "${option.proof_span}"`);
+          if (option.evidence?.level !== 'verbatim') problems.push(`${arcId} beat ${beat.id}: proof_span only on a reply that verifies`);
+        }
+      }
+    }
+  }
 
   // Competition: every cited fact follows the same freshness gate.
   const competition = loadCompetition();

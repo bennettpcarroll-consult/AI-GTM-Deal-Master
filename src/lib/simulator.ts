@@ -14,6 +14,8 @@ export interface Turn {
   /** Set when the buyer turn is evidence for a non-MEDDPICC skill, such as a usage forecast. */
   skill?: string;
   objection?: boolean;
+  /** The authored proof phrase in `content` (arc proof_span), underlined once the turn verifies a signal. */
+  proofSpan?: string;
   /** The mid-room interrupt: someone new cut in. */
   interrupt?: boolean;
 }

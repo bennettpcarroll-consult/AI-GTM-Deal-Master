@@ -356,6 +356,7 @@
                   "kind": "elite",
                   "text": "Would you take Marcus's assessment plan to the CIO with you, and put your own name on the recommendation?",
                   "reply": "Yes. If Marcus signs the plan, I'll present it to Tariq myself and own the recommendation.",
+                  "proof_span": "I'll present it to Tariq myself",
                   "evidence": {
                     "key": "champion",
                     "level": "verbatim"
@@ -659,6 +660,7 @@
                 "kind": "elite",
                 "text": "Thirty-eight thousand reviews waiting at ninety-two days, against a thirty-day standard. Does that match what you're hearing?",
                 "reply": "It matches. The minister's office asks me about that backlog every week.",
+                "proof_span": "that backlog",
                 "evidence": {
                   "key": "identify_pain",
                   "level": "verbatim"
@@ -1093,6 +1095,7 @@
                   "kind": "elite",
                   "text": "What would rule a model out for risk, even if it won on accuracy and cost?",
                   "reply": "Any model whose version we can't freeze for the life of an impact assessment. That rules it out at any price.",
+                  "proof_span": "version we can't freeze",
                   "evidence": {
                     "key": "decision_criteria",
                     "level": "verbatim"
@@ -1167,6 +1170,7 @@
                   "kind": "elite",
                   "text": "So free drafting still means a reassessment each time they retire a version. Is that how you'd compare the two?",
                   "reply": "That's the comparison. Free drafting plus forced reassessments, against your licence on a version we freeze.",
+                  "proof_span": "forced reassessments",
                   "evidence": {
                     "key": "competition",
                     "level": "verbatim"
@@ -2033,6 +2037,7 @@
                   "kind": "elite",
                   "text": "Then a quarterly true-up at the committed rate, and a second-year step to all reviews if the gates hold. Can you write that in?",
                   "reply": "A quarterly true-up at the committed rate. I can write that in, and finance will accept it.",
+                  "proof_span": "quarterly true-up",
                   "evidence": {
                     "key": "ramp_commit",
                     "level": "verbatim"
@@ -2110,6 +2115,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: no access without your approval, logged, from named and cleared staff. Can legal start that clause this week?",
                   "reply": "Approved, logged, named and cleared. Legal can start this week, so it's ready for board day.",
+                  "proof_span": "Legal can start this week",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -2195,6 +2201,7 @@
                 "kind": "elite",
                 "text": "You should have heard it first. Tuning runs in your environment, on data you approve. What does your assessment need from us?",
                 "reply": "The data list, the purpose, and who can see the tuned model. Then I can sign before board day.",
+                "proof_span": "who can see the tuned model",
                 "evidence": {
                   "key": "paper_process",
                   "level": "verbatim"
@@ -3027,6 +3034,7 @@
                 "kind": "elite",
                 "text": "Then trade it: twelve percent for the three-year term, with support and exit terms unchanged. Does that keep your numbers whole?",
                 "reply": "Support and exit unchanged, zero forced reassessments still the target. That keeps my numbers whole.",
+                "proof_span": "zero forced reassessments",
                 "evidence": {
                   "key": "metrics",
                   "level": "verbatim"

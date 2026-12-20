@@ -1117,6 +1117,7 @@ function chooseArcMove(rc: RoomContext, scene: ArcScene, rs: RoomState, beat: Be
     speaker: 'buyer',
     speakerRole: castLabel(scene.cast[option.reply_by ?? authored.speaker]),
     content: option.reply,
+    ...(option.proof_span ? { proofSpan: option.proof_span } : {}),
     ...(option.evidence ? { reveal: option.evidence.level } : {}),
     ...(signal ? { signal } : evidenceKey ? { skill: evidenceKey } : {})
   };

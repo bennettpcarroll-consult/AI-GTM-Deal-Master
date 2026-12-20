@@ -178,9 +178,9 @@ describe('attention system', () => {
   it('R2 wave 3: evidence lies on the table, the agenda names the part of the meeting, never a clock', () => {
     const room = read('src/components/room-session.tsx');
     const stage = read('src/components/reveal/wide-table-stage.tsx');
-    expect(stage).toContain('data-evidence');
-    expect(room).toContain('evidence={tableEvidence}');
-    // Slips come only from bound buyer turns (the evidence invariant), never from learner text.
+    // The slips retired with Tactical Boardroom wave 2 (Benney's pick, 2026-12-20): the proof is underlined in the buyer's
+    // line and kept on the win chip (room-redesign.test.ts). It still comes only from bound buyer turns, never learner text.
+    expect(stage).not.toContain('data-evidence');
     expect(room).toContain('shownBindings[signal].transcript_turn_id');
     expect(room).toMatch(/curriculum\.room\.agenda\[agendaPhase\(/);
     expect(agendaPhase(0, 7)).toBe('opening');
@@ -439,7 +439,8 @@ describe('Round 8 wave 1: one beat, one voice', () => {
 
   it('the team speaks on the stage only on a cut-in; the line you answer is never a slip', () => {
     expect(room).toContain('visibleMessages.length > 0 && activeCutIn ?');
-    expect(room).toContain("item.quote !== (reaction ? reaction.replyTurns.at(-1)?.content : promptTurn?.content)");
+    // No slips at all since Tactical Boardroom wave 2 (2026-12-20), so the line you answer can never be one.
+    expect(room).not.toContain('tableEvidence');
   });
 
   it('one red per miss: the verdict is ink, the seat holds the red', () => {
@@ -605,7 +606,8 @@ describe('Round 9 wave 3: the huddle speaks the brief', () => {
     expect(room).not.toContain('huddleCopy.rival');
     expect(room).not.toContain('deal.company?.narrative');
     const huddle = read('src/components/reveal/huddle.tsx');
-    expect(huddle).toContain('lines={[ask]}');
+    // Meera's one bubble: the ask, then her answer in its place (Tactical Boardroom wave 2, 2026-12-20).
+    expect(huddle).toContain('lines={[reply || ask]}');
     expect(huddle).not.toContain('seLead');
     // The hero no longer carries the veto paragraph or the rival counter. The brief and Skills do.
     const card = read('src/components/deal-card.tsx');

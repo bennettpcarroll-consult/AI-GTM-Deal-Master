@@ -320,10 +320,6 @@
     .wide-table-stage {
       padding: 16px 12px 12px;
     }
-    .tabletop-hears-slot:empty {
-      margin-top: 0;
-      min-height: 0;
-    }
   }
   /* Tier 1 Active Focus card on Deal progression: crisp paper + 1.5px forest green border, zero purple glow. */
   .path-node-lit {
@@ -412,10 +408,6 @@
   .tabletop-speaker-label {
     margin-bottom: 10px;
   }
-  .tabletop-hears-slot {
-    margin-top: 14px;
-    min-height: 28px;
-  }
   @media (min-width: 1024px) {
     .drill-shell {
       display: flex !important;
@@ -432,7 +424,7 @@
     }
     .drill-row-chrome {
       flex: 0 0 48px;
-      /* Above the telemetry row, so a coachmark under Brief is never covered by the Win strip (2026-12-20). */
+      /* Above the stage, so a coachmark under Brief is never covered by the table (2026-12-20). */
       z-index: 30;
       display: flex;
       align-items: center;
@@ -444,13 +436,6 @@
       padding-bottom: 0;
       min-height: 0;
     }
-    .drill-row-telemetry {
-      flex: 0 0 44px;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      min-height: 0;
-    }
     /* The room fills the frame (Round 7, T10): the stage takes the height the dock does not, the table sits in its middle
        and the moves rest at the bottom edge like cards in hand. */
     .wide-table-stage {
@@ -460,7 +445,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-evenly;
+      /* Anchored to the dock (2026-12-20, redesign spec O7): the table sits on the cards in hand, the spare height goes
+         above the seats, never as a dead floor band between the table and the moves. */
+      justify-content: flex-end;
       padding: 12px 0 18px;
       overflow: visible;
       position: relative;
@@ -624,9 +611,6 @@
       padding: 0 16px 12px !important;
     }
     .drill-row-chrome {
-      flex: 0 0 44px;
-    }
-    .drill-row-telemetry {
       flex: 0 0 44px;
     }
     .wide-table-stage {
@@ -887,4 +871,15 @@
   body * { visibility: hidden; }
   .print-memo, .print-memo * { visibility: visible; }
   .print-memo { position: absolute; inset: 0 0 auto 0; box-shadow: none; border: 0; }
+}
+
+/* One spine (2026-12-20): Brief and the win conditions, the meeting counter, the team. Below xl the sides keep their
+   width and the counter takes what is left, so the win conditions never slide under it at 1024. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .drill-row-chrome .flow-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .drill-row-chrome .flow-progress {
+    min-width: 0;
+  }
 }

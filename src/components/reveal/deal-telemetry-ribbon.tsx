@@ -16,6 +16,9 @@ export interface CarriedPick {
 }
 
 /**
+ * One spine (2026-12-20, Tactical Boardroom wave 2): the room has one header row. `slot="win"` sits beside Brief, the
+ * win conditions with the buyer's verbatim words on hover once proven; `slot="team"` sits beside Hints and Sound.
+ *
  * The room's one HUD line (2026-12-15, Benney: Deal card, huddle and room read as one product). Left: the meeting's win
  * conditions, the same targets the Deal card and the huddle name, in full words, each filling green when the buyer
  * proves it. Right: what you carried in from the huddle, then your team's backchannel with Marcus and Meera's faces.
@@ -23,7 +26,10 @@ export interface CarriedPick {
  * the top bar.
  */
 export function DealTelemetryRibbon({
+  slot,
   anchor,
+  proofs = {},
+  deltaSignal = null,
   label,
   signals,
   signalStatuses,
@@ -41,6 +47,12 @@ export function DealTelemetryRibbon({
   teamTip,
   attn
 }: {
+  /** Which half of the spine this renders. */
+  slot: 'win' | 'team';
+  /** The buyer's verbatim words for each proven signal, shown on hover or focus (replaces the slips under the table). */
+  proofs?: Partial<Record<SignalId, string>>;
+  /** The signal the latest unseen update belongs to: its +1 sits on that chip. */
+  deltaSignal?: SignalId | null;
   /** The Team coachmark (onboarding, 2026-12-19), anchored under the team button. */
   teamTip?: ReactNode;
   /** Attention level for this beat (tokens.ts BEAT_ATTENTION). */
@@ -68,9 +80,23 @@ export function DealTelemetryRibbon({
   // Only verified signals count: the grader passes a drill on 4 bars, so an opened signal never reads as won (UX R1, C7).
   const progressedCount = signals.filter((signal) => signalStatuses[signal] === 'verified').length;
 
-  return (
-    <div aria-label="Deal telemetry ribbon" data-attn={attn} className="drill-row-telemetry hidden w-full lg:flex">
-      <div className="flex w-full items-center justify-between gap-4">
+  const delta =
+    ledgerDelta > 0 ? (
+      <span
+        key={ledgerPulseKey}
+        data-ledger-delta={ledgerDeltaRisk ? 'risk' : 'verified'}
+        className={`animate-badge-pulse inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-small font-medium tabular-nums text-paper ${
+          ledgerDeltaRisk ? 'bg-caution' : 'bg-profit'
+        }`}
+      >
+        {ledgerDeltaRisk ? '!' : `+${ledgerDelta}`}
+      </span>
+    ) : null;
+  const deltaOn = deltaSignal && signals.includes(deltaSignal) ? deltaSignal : null;
+
+  if (slot === 'win') {
+    return (
+      <div aria-label="Deal telemetry ribbon" data-attn={attn} className="hidden min-w-0 items-center lg:flex">
         {/* The win conditions, one per target: tap for the Deal drawer (money line, debts, quotes). */}
         <button
           type="button"
@@ -79,7 +105,7 @@ export function DealTelemetryRibbon({
           aria-label={`${anchor} Signals verified ${progressedCount} of ${signals.length}.${ledgerDelta > 0 ? ` ${ledgerDelta} new update.` : ''} Deal (L)`}
           title="Deal (L)"
           data-win-conditions=""
-          className="inline-flex min-h-tap shrink-0 items-center gap-3 rounded-full border border-tableHairline bg-paper px-4 transition hover:border-ink"
+          className="group/win relative inline-flex min-h-tap min-w-0 shrink items-center gap-3 rounded-full border border-tableHairline bg-paper px-4 transition hover:border-ink"
         >
           <span className="text-small font-medium text-slate">{label}</span>
           {SIGNAL_IDS.filter((signal) => signals.includes(signal)).map((signal) => {
@@ -87,13 +113,14 @@ export function DealTelemetryRibbon({
             const isRisk = st === 'at_risk' || st === 'blocked';
             const isDone = st === 'verified';
             const isOpened = st === 'opened';
+            const proof = isDone ? proofs[signal] : undefined;
             return (
-              <span key={signal} data-signal-pill={signal} className="inline-flex items-center gap-1.5 text-small font-medium">
+              <span key={signal} data-signal-pill={signal} className="group/chip relative inline-flex items-center gap-1.5 whitespace-nowrap text-small font-medium">
                 <span
                   aria-hidden="true"
-                  className={`grid h-4 w-4 place-items-center rounded-full ${
+                  className={`grid h-4 w-4 shrink-0 place-items-center rounded-full ${
                     isRisk
-                      ? 'bg-leak'
+                      ? 'bg-caution'
                       : isDone
                         ? 'bg-profit text-paper'
                         : isOpened
@@ -103,62 +130,67 @@ export function DealTelemetryRibbon({
                 >
                   {isDone && <Check className="h-3 w-3" strokeWidth={3} />}
                 </span>
-                <span className={isDone ? 'text-ink' : 'text-charcoal'}>{signalLabel(signal)}</span>
+                <span className={isDone ? 'text-ink' : 'text-charcoal'}>
+                  {signalLabel(signal)}
+                </span>
+                {deltaOn === signal && delta}
+                {proof && (
+                  <span
+                    role="tooltip"
+                    data-signal-proof={signal}
+                    className="pointer-events-none absolute left-0 top-full z-40 mt-2 hidden w-max max-w-column rounded-tile border border-hairline bg-paper px-3 py-2 text-left t-small font-normal text-ink shadow-float group-hover/chip:block group-focus-visible/win:block"
+                  >
+                    “{proof}”
+                  </span>
+                )}
               </span>
             );
           })}
-          {ledgerDelta > 0 && (
+          {!deltaOn && delta}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="hidden shrink-0 items-center gap-2 lg:flex">
+      {carried?.rows && carried.rows.length > 0 && <CarriedChip carried={carried} />}
+      {/* #call-backchannel (C): the huddle team, by face. */}
+      <span className="relative inline-flex">
+        <button
+          type="button"
+          onClick={onOpenBackchannel}
+          aria-keyshortcuts="C"
+          aria-label={`Open #call-backchannel thread (C)${unreadCount > 0 ? `, ${unreadCount} new` : ''}`}
+          title="#call-backchannel (C)"
+          data-team-backchannel=""
+          className="inline-flex h-8 items-center gap-2 rounded-full border border-hairline bg-paper pl-1 pr-3 text-small font-medium text-ink transition hover:border-rule-strong"
+        >
+          <span className="flex -space-x-2" aria-hidden="true">
+            {team.slice(0, 2).map((member) => (
+              <span key={member.id} className="rounded-tile ring-2 ring-paper">
+                <RolePortrait assignment={member.assignment} size="xs" />
+              </span>
+            ))}
+          </span>
+          <span>{teamLabel}</span>
+          {unreadCount > 0 && (
             <span
-              key={ledgerPulseKey}
-              data-ledger-delta={ledgerDeltaRisk ? 'risk' : 'verified'}
-              className={`animate-badge-pulse inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-small font-medium tabular-nums text-paper ${
-                ledgerDeltaRisk ? 'bg-caution' : 'bg-profit'
-              }`}
+              key={badgePulseKey}
+              className="animate-badge-pulse inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-small font-medium tabular-nums text-paper"
             >
-              {ledgerDeltaRisk ? '!' : `+${ledgerDelta}`}
+              {unreadCount}
             </span>
           )}
         </button>
-
-        <div className="flex shrink-0 items-center gap-2">
-          {carried && <CarriedChip carried={carried} />}
-          {/* #call-backchannel (C): the huddle team, by face. */}
-          <span className="relative inline-flex">
-          <button
-            type="button"
-            onClick={onOpenBackchannel}
-            aria-keyshortcuts="C"
-            aria-label={`Open #call-backchannel thread (C)${unreadCount > 0 ? `, ${unreadCount} new` : ''}`}
-            title="#call-backchannel (C)"
-            data-team-backchannel=""
-            className="inline-flex min-h-tap items-center gap-2 rounded-full border border-tableHairline bg-paper pl-2 pr-4 text-small font-medium text-ink transition hover:border-ink"
-          >
-            <span className="flex -space-x-2" aria-hidden="true">
-              {team.slice(0, 2).map((member) => (
-                <span key={member.id} className="rounded-tile ring-2 ring-paper">
-                  <RolePortrait assignment={member.assignment} size="xs" />
-                </span>
-              ))}
-            </span>
-            <span>{teamLabel}</span>
-            {unreadCount > 0 && (
-              <span
-                key={badgePulseKey}
-                className="animate-badge-pulse inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-small font-medium tabular-nums text-paper"
-              >
-                {unreadCount}
-              </span>
-            )}
-          </button>
-          {teamTip}
-          </span>
-        </div>
-      </div>
+        {teamTip}
+      </span>
     </div>
   );
 }
 
-/** The huddle pick, docked: tap to peek at it mid-turn. Esc or a tap outside closes it. */
+/** An artifact carried in from the huddle (the cost sheet's rows): tap to peek at it mid-turn. A pick that is only a
+ * line is not docked (2026-12-20): its peek repeated Meera's huddle line, a control with nothing new behind it. */
 function CarriedChip({ carried }: { carried: CarriedPick }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);

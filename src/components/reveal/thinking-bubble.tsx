@@ -180,9 +180,12 @@ export function StageLine({
   keep,
   reduced,
   cast,
-  onTable = false
+  onTable = false,
+  proof = null
 }: {
   turn: Turn;
+  /** The words that proved a signal, [start, end) in turn.content: underlined in the quote (src/lib/proof-span.ts). */
+  proof?: [number, number] | null;
   /** On the tabletop your line sits centred, where the buyer's line will land (R2, T10). */
   onTable?: boolean;
   /** The speaker as the table casts them (castLookup), so the phone caption shows the same face and first name. */
@@ -225,7 +228,22 @@ export function StageLine({
       data-turn-id={turn.id}
       className={reduced ? '' : 'animate-rise'}
     >
-      <blockquote className="t-stage max-w-stage font-serif font-normal text-ink">“{turn.content}”</blockquote>
+      <blockquote className="t-stage max-w-stage font-serif font-normal text-ink">
+        “
+        {proof ? (
+          <>
+            {turn.content.slice(0, proof[0])}
+            {/* Proof in their own words (room redesign spec 4.5): the phrase that verified the signal, in the profit ink. */}
+            <mark data-proof-span="" className="bg-transparent text-ink underline decoration-profit-ink decoration-2 underline-offset-4">
+              {turn.content.slice(proof[0], proof[1])}
+            </mark>
+            {turn.content.slice(proof[1])}
+          </>
+        ) : (
+          turn.content
+        )}
+        ”
+      </blockquote>
       {read}
       <figcaption className="mt-2 flex items-center gap-2 t-small font-medium text-ink sm:hidden">
         <RolePortrait assignment={cast ?? assignmentForRole(turn.speakerRole)} size="sm" ringClass="ring-1 ring-ink" />
