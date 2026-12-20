@@ -1,92 +1,145 @@
 import type { VerticalId } from './curriculum/schema';
 
 /**
- * Painted boardroom stages (Pilot #1, Benney's boardroom PRD, 2026-12-20). A stage is a stack of ink-and-wash layers
- * painted on one 2720x1530 camera: the view (one pass per mood), the room shell with its windows and the table cut out,
- * the tabletop in front of the seats, and props. One manifest per room; `WideTableStage` draws any of them, so a new
- * room is data, never room-specific CSS. Images are built by `scripts/build-room-assets.cjs` into `public/rooms/<id>/`.
+ * Boardroom stages (2026-12-20). Pilot #1 painted one room; Benney then asked for a multi-room registry: one painted
+ * background per room, one shared tabletop in front of the seats, and every deal in its own room for all its meetings.
  *
- * Rollout (2026-12-20, Benney: "roll out the new boardroom across the site"): `fsi-glass-boardroom` plays every room,
- * every industry, four or five seats. A room of its own for an industry is one more manifest and one line in
- * `STAGE_FOR_VERTICAL`.
+ * Every background is painted on the same 2720x1530 camera with the table in the same place, so one shared
+ * `_shared/table-foreground` lies on any room without a seam, and the seats stand between the two. Images are built by
+ * `node scripts/build-room-assets.mjs` into `public/rooms/<id>/bg-{1920,960}.webp` and `public/rooms/_shared/`.
+ * Each room has one daylight background: no mood passes, nothing crossfades.
  */
 
-/** The room's weather, read from the meeting, never set for show (see `roomMood`). */
-export type RoomMood = 'neutral' | 'guarded' | 'approved';
+/** Every room with a built background. `scripts/build-room-assets.mjs` fails when this list and the built rooms differ. */
+export const ROOM_IDS = [
+  'fsi-harbor-boardroom',
+  'csuite-deal-desk',
+  'retail-brand-atelier',
+  'tech-architecture-lab',
+  'health-clinical-briefing',
+  'industrial-ops-command'
+] as const;
+export type RoomId = (typeof ROOM_IDS)[number];
+
 /** Where seats stand, in `WideTableStage`'s seat order. `topCenter` is used only by the five-seat table. */
 export type StageSeatSlot = 'left' | 'topLeft' | 'topCenter' | 'topRight' | 'right';
+type Point = { x: number; y: number };
 
 export interface RoomStageManifest {
-  id: 'fsi-glass-boardroom';
-  /** Layer base names; `stageImage` adds the width and extension. */
-  layers: {
-    exterior: Record<RoomMood, string>;
-    roomShell: string;
-    tableForeground: string;
-    props: Record<string, string>;
-  };
+  id: RoomId;
+  /** The room's one background, desktop and phone builds (paths under `public/`). */
+  background: { desktop: string; mobile: string };
   /**
    * Where each seat card stands, in percent of the painted frame: x is the card's centre, y its bottom edge, just above
-   * the chair back, so the tabletop grounds it. Measured on the master at 2720x1530.
+   * the chair back, so the shared tabletop grounds it. Measured on each room's master.
    */
-  seatAnchors: Record<StageSeatSlot, { x: number; y: number }>;
-  /** Five seats: the far chairs spread so the third stands between them, and the flanks step out so the speaker's
-   * larger card never covers a neighbour. */
-  fiveSeatAnchors: Partial<Record<StageSeatSlot, { x: number; y: number }>>;
+  seatAnchors: Record<StageSeatSlot, Point>;
+  /** Five seats: the far chairs spread so the third stands between them, and the flanks step out. */
+  fiveSeatAnchors: Partial<Record<StageSeatSlot, Point>>;
+  /** Where the buyer's line sits on the tabletop (percent of the frame); seats stand above its top edge. */
+  quoteSafeZone: { top: number; left: number; right: number };
   /** Where a carried prop lies on the table (percent of the frame), clear of the line in the middle. */
   propSlot: { x: number; y: number; widthPct: number };
 }
 
-export const ROOM_STAGES: Record<RoomStageManifest['id'], RoomStageManifest> = {
-  'fsi-glass-boardroom': {
-    id: 'fsi-glass-boardroom',
-    layers: {
-      exterior: { neutral: 'exterior-neutral', guarded: 'exterior-guarded', approved: 'exterior-approved' },
-      roomShell: 'room-shell',
-      tableForeground: 'table-foreground',
-      props: { 'cost-sheet': 'prop-cost-sheet' }
-    },
-    seatAnchors: {
-      left: { x: 19, y: 64 },
-      topLeft: { x: 40, y: 60 },
-      topCenter: { x: 50, y: 60 },
-      topRight: { x: 60, y: 60 },
-      right: { x: 81, y: 64 }
-    },
-    fiveSeatAnchors: {
-      left: { x: 14, y: 64 },
-      topLeft: { x: 33, y: 60 },
-      topRight: { x: 67, y: 60 },
-      right: { x: 86, y: 64 }
-    },
-    propSlot: { x: 86, y: 80, widthPct: 12 }
-  }
+/** The tabletop and the props every room shares (same camera, same table). */
+export const SHARED_LAYERS = {
+  tableForeground: { desktop: '/rooms/_shared/table-foreground-1920.webp', mobile: '/rooms/_shared/table-foreground-960.webp' },
+  props: {
+    'cost-sheet': { desktop: '/rooms/_shared/prop-cost-sheet-1920.webp', mobile: '/rooms/_shared/prop-cost-sheet-960.webp' }
+  } as Record<string, { desktop: string; mobile: string }>
 };
 
-/** Rooms of their own, by industry. Every industry not listed plays the glass boardroom. */
-const STAGE_FOR_VERTICAL: Partial<Record<VerticalId, RoomStageManifest['id']>> = {};
+const QUOTE_SAFE_ZONE = { top: 66, left: 26, right: 74 };
+const PROP_SLOT = { x: 86, y: 80, widthPct: 12 };
 
-/** The painted stage for a room. Every room has one; the seat count picks the anchors (`seatAnchor`). */
-export function stageFor(verticalId: VerticalId): RoomStageManifest {
-  return ROOM_STAGES[STAGE_FOR_VERTICAL[verticalId] ?? 'fsi-glass-boardroom'];
+/** One room: its background paths from its id, its chairs measured on its master. */
+function room(id: RoomId, side: { x: number; y: number }, far: { x: number; y: number }): RoomStageManifest {
+  return {
+    id,
+    background: { desktop: `/rooms/${id}/bg-1920.webp`, mobile: `/rooms/${id}/bg-960.webp` },
+    seatAnchors: {
+      left: { x: side.x, y: side.y },
+      topLeft: { x: 50 - far.x, y: far.y },
+      topCenter: { x: 50, y: far.y },
+      topRight: { x: 50 + far.x, y: far.y },
+      right: { x: 100 - side.x, y: side.y }
+    },
+    fiveSeatAnchors: {
+      left: { x: Math.min(side.x, 14), y: side.y },
+      topLeft: { x: 33, y: far.y },
+      topRight: { x: 67, y: far.y },
+      right: { x: 100 - Math.min(side.x, 14), y: side.y }
+    },
+    quoteSafeZone: QUOTE_SAFE_ZONE,
+    propSlot: PROP_SLOT
+  };
 }
 
-/** Where a seat stands: the five-seat table spreads the far side for its third seat. */
-export function seatAnchor(stage: RoomStageManifest, slot: StageSeatSlot, fiveSeats: boolean): { x: number; y: number } {
-  return (fiveSeats && stage.fiveSeatAnchors[slot]) || stage.seatAnchors[slot];
-}
+/** `side` is the near-left chair (the right one mirrors it); `far.x` is each far chair's distance from the centre. */
+export const ROOM_STAGES: Record<RoomId, RoomStageManifest> = {
+  'fsi-harbor-boardroom': room('fsi-harbor-boardroom', { x: 19, y: 64 }, { x: 10, y: 60 }),
+  'csuite-deal-desk': room('csuite-deal-desk', { x: 17, y: 64 }, { x: 8, y: 60 }),
+  'retail-brand-atelier': room('retail-brand-atelier', { x: 15, y: 65 }, { x: 8, y: 60 }),
+  'tech-architecture-lab': room('tech-architecture-lab', { x: 21, y: 63 }, { x: 7, y: 60 }),
+  'health-clinical-briefing': room('health-clinical-briefing', { x: 21, y: 63 }, { x: 7, y: 60 }),
+  'industrial-ops-command': room('industrial-ops-command', { x: 21, y: 63 }, { x: 7, y: 60 })
+};
 
-/** `public/` path of one layer at a built width (1920 for desktop, 960 for phones). */
-export function stageImage(stage: RoomStageManifest, layer: string, width: 1920 | 960): string {
-  return `/rooms/${stage.id}/${layer}-${width}.webp`;
+/** The room nothing else resolves to, and the room of any id this build does not know. */
+export const DEFAULT_ROOM: RoomId = 'fsi-harbor-boardroom';
+
+/**
+ * The rooms that fit each industry, best fit first. A deal plays the best-fit room two times in three, or the second
+ * when its hash says so, so two deals in one industry can meet in different rooms. An industry not listed draws from
+ * every room.
+ */
+const ROOMS_FOR_VERTICAL: Partial<Record<VerticalId, RoomId[]>> = {
+  banking_fsi: ['fsi-harbor-boardroom', 'csuite-deal-desk'],
+  insurance: ['csuite-deal-desk', 'fsi-harbor-boardroom'],
+  law_firms: ['csuite-deal-desk', 'fsi-harbor-boardroom'],
+  consumer_brands: ['retail-brand-atelier', 'csuite-deal-desk'],
+  healthcare: ['health-clinical-briefing', 'tech-architecture-lab'],
+  software_tech: ['tech-architecture-lab', 'industrial-ops-command'],
+  government: ['csuite-deal-desk', 'fsi-harbor-boardroom'],
+  defence: ['industrial-ops-command', 'csuite-deal-desk'],
+  retail: ['retail-brand-atelier', 'industrial-ops-command'],
+  grocery: ['retail-brand-atelier', 'industrial-ops-command'],
+  liquor: ['retail-brand-atelier', 'csuite-deal-desk'],
+  telco: ['tech-architecture-lab', 'industrial-ops-command']
+};
+
+/**
+ * FNV-1a, 32 bit, with a final avalanche (murmur3's fmix32) so ids that differ only early (`compute_infra__x`,
+ * `data_context__x`) still land in different rooms: the same deal id always gives the same number, on every device.
+ */
+export function stableHash(value: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < value.length; i += 1) {
+    hash ^= value.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  hash ^= hash >>> 16;
+  hash = Math.imul(hash, 0x85ebca6b);
+  hash ^= hash >>> 13;
+  hash = Math.imul(hash, 0xc2b2ae35);
+  hash ^= hash >>> 16;
+  return hash >>> 0;
 }
 
 /**
- * The room's weather from the meeting itself. Approved once every win condition is verified; guarded while a signal is
- * at risk or someone at the table is still cold from a miss; neutral otherwise.
+ * The room a deal plays in. It reads only the deal and its industry, never the meeting, so every meeting of a deal
+ * (huddle, room, close) resolves to the same room; distinct deals spread across the industry's rooms by a stable hash.
  */
-export function roomMood(input: { statuses: string[]; coldSeats: number }): RoomMood {
-  if (input.statuses.length > 0 && input.statuses.every((status) => status === 'verified')) return 'approved';
-  if (input.coldSeats > 0 || input.statuses.some((status) => status === 'at_risk' || status === 'blocked')) return 'guarded';
-  return 'neutral';
+export function resolveRoomStage({ dealId, verticalId }: { dealId: string; verticalId: VerticalId }): RoomStageManifest {
+  const fit = ROOMS_FOR_VERTICAL[verticalId];
+  // The best fit holds two of every three draws, so most deals in an industry meet in its own room.
+  const pool = (fit ? [fit[0], ...fit] : [...ROOM_IDS]).filter((id) => id in ROOM_STAGES);
+  const id = pool.length > 0 ? pool[stableHash(dealId) % pool.length] : DEFAULT_ROOM;
+  return ROOM_STAGES[id] ?? ROOM_STAGES[DEFAULT_ROOM];
+}
+
+/** Where a seat stands: the five-seat table spreads the far side for its third seat. */
+export function seatAnchor(stage: RoomStageManifest, slot: StageSeatSlot, fiveSeats: boolean): Point {
+  return (fiveSeats && stage.fiveSeatAnchors[slot]) || stage.seatAnchors[slot];
 }

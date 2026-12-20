@@ -82,7 +82,7 @@ import { FocusScreen, ProgressBar, ProofMeter, DebriefHeader, SignalState } from
 import { Coachmark, completeOnboarding, HintStrip, useMinWidth, useOnboardingCue } from './onboarding';
 import { fillCue } from '@/lib/onboarding';
 import { preload } from 'react-dom';
-import { roomMood, stageFor, stageImage } from '@/lib/room-stages';
+import { resolveRoomStage, SHARED_LAYERS } from '@/lib/room-stages';
 import { publicAsset } from '@/lib/logos';
 
 interface RoomSessionProps {
@@ -839,9 +839,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   if (phase === 'huddle') {
     // The painted room's first three layers load during the huddle, so Walk in lands on a whole room (Pilot #1).
-    const huddleStage = stageFor(vertical.id);
-    for (const layer of [huddleStage.layers.exterior.neutral, huddleStage.layers.roomShell, huddleStage.layers.tableForeground]) {
-      preload(publicAsset(stageImage(huddleStage, layer, 1920)), { as: 'image', fetchPriority: 'low' });
+    // The deal's room and the shared tabletop load during the huddle, so Walk in lands on a whole room.
+    const huddleStage = resolveRoomStage({ dealId: trajectory.id, verticalId: vertical.id });
+    for (const image of [huddleStage.background, SHARED_LAYERS.tableForeground]) {
+      preload(publicAsset(image.desktop), { as: 'image', fetchPriority: 'low', imageSrcSet: `${publicAsset(image.mobile)} 960w, ${publicAsset(image.desktop)} 1920w`, imageSizes: '100vw' });
     }
     const firstRoom = trajectory.sessions.length === 0;
     const retry = !isBoss && trajectory.sessions.some((session) => session.tier === tier && session.drillId === (drill?.id ?? null) && !session.passed);
@@ -1030,8 +1031,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     : allTurns;
   const spoken = spokenTurns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole);
   const table = committeeSeats(scene, payload.personas, [...castSpeakers, ...spoken]);
-  // The painted boardroom (Pilot #1, rolled out to every room 2026-12-20).
-  const paintedStage = stageFor(vertical.id);
+  // The deal's boardroom: one room for every meeting of this deal, the industry's best fit varied across deals.
+  const paintedStage = resolveRoomStage({ dealId: trajectory.id, verticalId: vertical.id });
   const cutInCast = activeCutIn
     ? castLookup(
         table.some((seat) => seat.role === activeCutIn.role)
@@ -1381,7 +1382,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           onTableTap={reveal.busy ? reveal.skip : undefined}
           art={{
             stage: paintedStage,
-            mood: roomMood({ statuses: roomSignals.map((signal) => signalStatuses[signal]), coldSeats: shownRoom.cold?.length ?? 0 }),
             prop: carried?.rows && carried.rows.length > 0 ? 'cost-sheet' : null
           }}
           asideOverlay={
