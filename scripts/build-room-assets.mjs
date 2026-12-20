@@ -7,7 +7,7 @@
  * The raw root (default: the project files' `rooms/`, or $ROOM_RAW) holds one folder per room. The masters stay out
  * of the repo and the site, because public/ ships every file it holds:
  *   _shared/raw/table-foreground.png, _shared/raw/prop-*.png   cut-outs every room shares (real alpha required)
- *   _shared/raw/bg-deal-center.png, _shared/raw/bg-huddle.png   the Deal page and huddle backdrops (any size: trimmed
+ *   _shared/raw/bg-{deal-center,huddle,skills-library,settings-study}.png   the page and huddle backdrops (any size: trimmed
  *                                                               where painted on a paper margin, then cropped to 16:9)
  *   <room id>/raw/bg.png                                        the room's one background (else bg-neutral.png,
  *                                                               else the folder's only .png or .jpg)
@@ -41,7 +41,9 @@ const SCENE_BUDGET_KB = 140;
 /** The Deal page and huddle backdrops: `trim` is the share of each edge cut first (the huddle has a paper margin). */
 const SCENES = [
   { name: 'bg-deal-center', trim: 0 },
-  { name: 'bg-huddle', trim: 0.04 }
+  { name: 'bg-huddle', trim: 0.04 },
+  { name: 'bg-skills-library', trim: 0 },
+  { name: 'bg-settings-study', trim: 0 }
 ];
 const SCENE_SIZES = [
   { suffix: '1920', width: 1920, height: 1080, quality: 0.82, budget: SCENE_BUDGET_KB },

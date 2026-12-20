@@ -39,8 +39,14 @@ function ModuleRow({
         onClick={() => completeOnboarding('onb_skills_intro')}
         data-module-row={module.kind}
         data-done={result ? '' : undefined}
+        data-deal-linked={upNextLabel || module.inDeal ? '' : undefined}
+        // What the live deal needs carries the brand's violet edge (2026-12-20), so high-leverage prep reads first.
         className={`flex min-h-tap items-center justify-between gap-4 rounded-panel px-3 py-3 transition duration-quick ease-settle ${
-          upNextLabel ? 'border border-forest/25 bg-forest-soft/40 hover:bg-forest-soft/70' : 'hover:bg-deep'
+          upNextLabel
+            ? 'border border-l-2 border-forest/25 border-l-brand-ink-violet bg-forest-soft/40 hover:bg-forest-soft/70'
+            : module.inDeal
+              ? 'border-l-2 border-l-brand-ink-violet bg-deep/90 hover:bg-deep'
+              : 'hover:bg-deep'
         }`}
       >
         <span className="flex min-w-0 flex-col gap-0.5">
@@ -157,7 +163,7 @@ export default function SkillsPage() {
   };
 
   return (
-    <AppShell state={state} trajectory={trajectory}>
+    <AppShell state={state} trajectory={trajectory} backdrop="skills">
       <WorkspacePage>
         <PageShellHeader title={words.label} />
         {introCue && <HintStrip id={introCue} title={intro.title} body={intro.body} onDismiss={() => completeOnboarding('onb_skills_intro')} />}
