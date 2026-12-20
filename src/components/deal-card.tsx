@@ -7,7 +7,6 @@ import { briefFaces } from '@/components/brief/brief-people';
 import { ProofMeter, VendorBadge } from '@/components/ui';
 import { VetoBadge } from '@/components/veto-badge';
 import { RolePortrait } from '@/components/reveal/role-portrait';
-import { categoryStyle } from '@/lib/brand';
 import { dealBrief } from '@/lib/brief';
 import { forecastFor, provenOutside } from '@/lib/forecast';
 import { boardSeenSnapshot, dealBoard, signalSignature, unseenBoardCounts } from '@/lib/deal-board';
@@ -357,7 +356,6 @@ export function DealCard({
   const economics = dealEconomics(curriculum, trajectory);
   const cluster = curriculum.clusters[trajectory.clusterId];
   const vertical = curriculum.verticals[trajectory.verticalId];
-  const palette = categoryStyle(cluster?.stack_order);
   const matchup = `${brief.company?.seat.name ?? cluster?.display_name ?? ''} × ${vertical?.display_name ?? ''}`;
 
   const drill = node.kind === 'drill' ? /\/drill-(\d+)$/.exec(node.href) : null;
@@ -404,7 +402,6 @@ export function DealCard({
   const mission = drill ? meetingMission(curriculum, trajectory, tier, drillIndex, nameFor) : null;
   const note = mission?.note ?? null;
   const noteState = { slippedBy: mission?.slippedBy ?? null };
-  const goal = mission?.goal || thesis;
   const bannerGoal = mission?.headline ?? thesis;
 
   const vetoName = veto ? (veto.name === veto.role ? (faces[veto.name]?.firstName ?? veto.role) : veto.name) : '';
