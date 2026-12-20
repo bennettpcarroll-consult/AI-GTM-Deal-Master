@@ -356,7 +356,7 @@
                   "kind": "elite",
                   "text": "Would you take Grace's review plan to Lachlan yourself, with your name on the recommendation?",
                   "reply": "Yes. If Grace signs the review plan, I'll take it to Lachlan and own it.",
-                  "proof_span": "If Grace signs the review plan, I'll take it to Lachlan and own it",
+                  "proof_span": "I'll take it to Lachlan",
                   "evidence": {
                     "key": "champion",
                     "level": "verbatim"
@@ -561,7 +561,7 @@
                   "kind": "elite",
                   "text": "Then we'll draw it with you: hashed member IDs in, labels out, nothing else leaves. Sign it before the pilot?",
                   "reply": "Draw it, and I'll sign it before the pilot starts. Every location named.",
-                  "proof_span": "I'll sign it before the pilot starts",
+                  "proof_span": "I'll sign it",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -629,7 +629,7 @@
                 "kind": "elite",
                 "text": "You don't need another offer engine. Your plan is fewer, deeper offers, and nobody sets the depth per member yet. Worth a pilot?",
                 "reply": "If it's the depth and not the offers, maybe. Keep going.",
-                "proof_span": "If it's the depth and not the offers, maybe",
+                "proof_span": "the depth and not the offers",
                 "evidence": {
                   "key": "economic_buyer",
                   "level": "verbatim"
@@ -694,7 +694,7 @@
                 "kind": "elite",
                 "text": "She'll back it if every offer is defensible on two past campaigns. Her review plan is on its way.",
                 "reply": "If Grace is on side, I'm listening.",
-                "proof_span": "If Grace is on side, I'm listening",
+                "proof_span": "I'm listening",
                 "reply_by": "nadia",
                 "evidence": {
                   "key": "champion",
@@ -1097,7 +1097,7 @@
                   "kind": "elite",
                   "text": "What would rule a tool out for compliance, even if it won on margin and team time?",
                   "reply": "Any offer we can't explain, or any depth a supplier didn't fund. Either rules it out.",
-                  "proof_span": "Any offer we can't explain, or any depth a supplier didn't fund",
+                  "proof_span": "any depth a supplier didn't fund",
                   "evidence": {
                     "key": "decision_criteria",
                     "level": "verbatim"
@@ -2117,7 +2117,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: named locations, no change without your notice, data deleted on exit. Does that settle it?",
                   "reply": "Named, notified, deleted on exit. That settles it.",
-                  "proof_span": "Named, notified, deleted on exit",
+                  "proof_span": "deleted on exit",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -2203,7 +2203,7 @@
                 "kind": "elite",
                 "text": "You should have heard first. The cap goes in the label rules, and your Code team checks the rerun. Will that do?",
                 "reply": "Cap in the rules, Code team on the rerun. That will do.",
-                "proof_span": "Cap in the rules, Code team on the rerun",
+                "proof_span": "Cap in the rules",
                 "evidence": {
                   "key": "paper_process",
                   "level": "verbatim"

@@ -255,7 +255,7 @@
                   "kind": "elite",
                   "text": "Let's write both. What gross profit per member does finance need, and which harm checks must hold on every event?",
                   "reply": "More gross profit per member than a holdout, and depth never rising with volume on any event. Both, or it doesn't ship.",
-                  "proof_span": "More gross profit per member than a holdout, and depth never rising with volume on any event",
+                  "proof_span": "More gross profit per member than a holdout",
                   "evidence": {
                     "key": "metrics",
                     "level": "verbatim"
@@ -357,7 +357,7 @@
                   "kind": "elite",
                   "text": "Would you take Tane's review plan to Rafael yourself, with your name on the recommendation?",
                   "reply": "Yes. If Tane signs the review plan, I'll take it to Rafael and own it.",
-                  "proof_span": "If Tane signs the review plan, I'll take it to Rafael and own it",
+                  "proof_span": "I'll take it to Rafael",
                   "evidence": {
                     "key": "champion",
                     "level": "verbatim"
@@ -562,7 +562,7 @@
                   "kind": "elite",
                   "text": "Then we'll write it with you: hashed member IDs in, labels out, excluded members never scored. Sign it before the pilot?",
                   "reply": "Write it that way and I'll sign before the pilot starts.",
-                  "proof_span": "I'll sign before the pilot starts",
+                  "proof_span": "I'll sign",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -630,7 +630,7 @@
                 "kind": "elite",
                 "text": "Your engine picks the offer. Since shelf prices came down, nobody sets depth per member, safely. Worth a pilot?",
                 "reply": "If it's depth and it's safe, maybe. Keep going.",
-                "proof_span": "If it's depth and it's safe, maybe",
+                "proof_span": "depth and it's safe",
                 "evidence": {
                   "key": "economic_buyer",
                   "level": "verbatim"
@@ -695,7 +695,7 @@
                 "kind": "elite",
                 "text": "He'll back it if depth never rises with volume and flagged members are never scored. His plan is coming.",
                 "reply": "If Tane's on side, I'm listening.",
-                "proof_span": "If Tane's on side, I'm listening",
+                "proof_span": "I'm listening",
                 "reply_by": "nadia",
                 "evidence": {
                   "key": "champion",
@@ -1098,7 +1098,7 @@
                   "kind": "elite",
                   "text": "What would rule a tool out for Tane, even if it won on margin and team time?",
                   "reply": "Any depth that rises with how much a member buys, or any offer to a flagged member. Either ends it.",
-                  "proof_span": "Any depth that rises with how much a member buys, or any offer to a flagged member",
+                  "proof_span": "any offer to a flagged member",
                   "evidence": {
                     "key": "decision_criteria",
                     "level": "verbatim"
@@ -2117,7 +2117,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: named locations, no change without your notice, deletion on exit. Does that settle it?",
                   "reply": "Named, notified, deleted on exit. That settles it.",
-                  "proof_span": "Named, notified, deleted on exit",
+                  "proof_span": "deleted on exit",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -2203,7 +2203,7 @@
                 "kind": "elite",
                 "text": "You should have heard first. Delivery offers stay out of the rerun until your team signs the rules. Will that do?",
                 "reply": "Delivery out until we sign the rules. That will do.",
-                "proof_span": "Delivery out until we sign the rules",
+                "proof_span": "until we sign the rules",
                 "evidence": {
                   "key": "paper_process",
                   "level": "verbatim"
@@ -2639,7 +2639,7 @@
                   "kind": "elite",
                   "text": "On half the lift, the year's fees pay back inside the first two months. Want it month by month?",
                   "reply": "Month by month, with the build cost beside it.",
-                  "proof_span": "Month by month, with the build cost beside it",
+                  "proof_span": "Month by month",
                   "evidence": {
                     "key": "metrics",
                     "level": "verbatim"
@@ -3039,7 +3039,7 @@
                 "kind": "elite",
                 "text": "Ten percent only against the full three-year term. Holdout, harm gates and support stay as piloted. Your numbers hold?",
                 "reply": "Holdout, gates and support as piloted. My numbers hold.",
-                "proof_span": "Holdout, gates and support as piloted",
+                "proof_span": "as piloted",
                 "evidence": {
                   "key": "metrics",
                   "level": "verbatim"

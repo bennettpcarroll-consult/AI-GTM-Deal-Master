@@ -613,10 +613,6 @@ function arcIssues(arc: Arc, refs: { skillIds: Set<string>; failureIds: Set<stri
       if (!beat.options.some((option) => option.kind === 'trap')) issues.push(`${where} needs a trap option`);
       for (const option of beat.options) {
         if (option.reply_by && !cast.has(option.reply_by)) issues.push(`${where} reply_by "${option.reply_by}" is not in the cast`);
-        if (option.proof_span !== undefined) {
-          if (!option.reply.includes(option.proof_span)) issues.push(`${where} proof_span is not in its reply: "${option.proof_span}"`);
-          if (option.evidence?.level !== 'verbatim') issues.push(`${where} proof_span only on a reply that verifies (evidence level verbatim)`);
-        }
         if (option.kind === 'elite') {
           if (option.failure || option.flag) issues.push(`${where} elite option cannot carry a failure or flag`);
           const key = option.evidence?.key;

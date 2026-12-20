@@ -356,7 +356,7 @@
                   "kind": "elite",
                   "text": "Would you take Marisol's review plan to Soren yourself, with your name on the recommendation?",
                   "reply": "Yes. If Marisol signs the review plan, I'll take it to Soren and own it.",
-                  "proof_span": "If Marisol signs the review plan, I'll take it to Soren and own it",
+                  "proof_span": "I'll take it to Soren",
                   "evidence": {
                     "key": "champion",
                     "level": "verbatim"
@@ -561,7 +561,7 @@
                   "kind": "elite",
                   "text": "Then we'll write it with you: no script or procedure change without Marisol's sign-off. Sign it before the pilot?",
                   "reply": "Write that, and I'll sign it before the pilot starts. Every change signed.",
-                  "proof_span": "I'll sign it before the pilot starts",
+                  "proof_span": "I'll sign it",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -629,7 +629,7 @@
                 "kind": "elite",
                 "text": "Because the penalty came from requests that got lost. The agent logs every cue on the call. Worth a pilot?",
                 "reply": "If it logs what our people miss, maybe. Keep going.",
-                "proof_span": "If it logs what our people miss, maybe",
+                "proof_span": "what our people miss",
                 "evidence": {
                   "key": "economic_buyer",
                   "level": "verbatim"
@@ -694,7 +694,7 @@
                 "kind": "elite",
                 "text": "She'll back it if five hundred recordings show zero missed requests. Her review plan is on its way.",
                 "reply": "If Marisol's on side, Soren, it's worth the pilot.",
-                "proof_span": "If Marisol's on side, Soren, it's worth the pilot",
+                "proof_span": "it's worth the pilot",
                 "reply_by": "nadia",
                 "evidence": {
                   "key": "champion",
@@ -2115,7 +2115,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: no change goes live unsigned, every version logged, recordings onshore. Does that settle it?",
                   "reply": "Nothing unsigned, everything logged. I can sign that.",
-                  "proof_span": "Nothing unsigned, everything logged",
+                  "proof_span": "Nothing unsigned",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -2201,7 +2201,7 @@
                 "kind": "elite",
                 "text": "You should have heard first. The register check becomes a fixed step before every dial, and Marisol reviews the rerun. Will that do?",
                 "reply": "A fixed step, reviewed by Marisol. That will do.",
-                "proof_span": "A fixed step, reviewed by Marisol",
+                "proof_span": "reviewed by Marisol",
                 "evidence": {
                   "key": "paper_process",
                   "level": "verbatim"
@@ -2441,7 +2441,7 @@
                   "kind": "elite",
                   "text": "Which figures does the board watch, and are they ones you already report?",
                   "reply": "Consumer arrears and hardship requests met on time. We report both.",
-                  "proof_span": "Consumer arrears and hardship requests met on time",
+                  "proof_span": "hardship requests met on time",
                   "evidence": {
                     "key": "identify_pain",
                     "level": "verbatim"
@@ -3038,7 +3038,7 @@
                 "kind": "elite",
                 "text": "Fifteen percent only against the full three-year term. The control group and engineers stay as piloted. Your numbers hold?",
                 "reply": "Control group and engineers as piloted. My numbers hold.",
-                "proof_span": "Control group and engineers as piloted",
+                "proof_span": "as piloted",
                 "evidence": {
                   "key": "metrics",
                   "level": "verbatim"

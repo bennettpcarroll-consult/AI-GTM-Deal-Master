@@ -356,7 +356,7 @@
                   "kind": "elite",
                   "text": "Would you take Omar's review plan to Mateo yourself, and put your own name on the recommendation?",
                   "reply": "Yes. If Omar signs the review plan, I'll take it to Mateo myself and own the recommendation.",
-                  "proof_span": "If Omar signs the review plan, I'll take it to Mateo myself and own the recommendation",
+                  "proof_span": "I'll take it to Mateo myself",
                   "evidence": {
                     "key": "champion",
                     "level": "verbatim"
@@ -561,7 +561,7 @@
                   "kind": "elite",
                   "text": "Let's write it now. If we model on hashed member IDs only, what must your data-flow clause show?",
                   "reply": "Hashed IDs only, every processing location named, and deletion when we leave. In writing, and legal starts with the pilot.",
-                  "proof_span": "Hashed IDs only, every processing location named, and deletion when we leave",
+                  "proof_span": "every processing location named",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -694,7 +694,7 @@
                 "kind": "elite",
                 "text": "Chloe, with Omar's review plan. Chloe, would you put your name to it in front of Mateo?",
                 "reply": "I will. Omar's plan signed, and my name on the recommendation.",
-                "proof_span": "Omar's plan signed, and my name on the recommendation",
+                "proof_span": "my name on the recommendation",
                 "reply_by": "nadia",
                 "evidence": {
                   "key": "champion",
@@ -932,7 +932,7 @@
                   "kind": "elite",
                   "text": "Say the target is more gross profit per member than the holdout, repeat rate held. Would you sign that?",
                   "reply": "Gross profit above the holdout, repeat rate held. Put that in the paper and I'll sign it.",
-                  "proof_span": "Gross profit above the holdout, repeat rate held",
+                  "proof_span": "Gross profit above the holdout",
                   "evidence": {
                     "key": "metrics",
                     "level": "verbatim"
@@ -1098,7 +1098,7 @@
                   "kind": "elite",
                   "text": "What would rule a tool out for pricing, even if it won on effort and cost?",
                   "reply": "Any tool that sets offer depth without seeing product margin and returns. That rules it out at any price.",
-                  "proof_span": "Any tool that sets offer depth without seeing product margin and returns",
+                  "proof_span": "without seeing product margin",
                   "evidence": {
                     "key": "decision_criteria",
                     "level": "verbatim"
@@ -1173,7 +1173,7 @@
                   "kind": "elite",
                   "text": "So it optimises conversion without seeing margin or returns. Is that how you'd compare the two?",
                   "reply": "That's the comparison. Free decisioning on clicks, against yours on margin per member.",
-                  "proof_span": "Free decisioning on clicks, against yours on margin per member",
+                  "proof_span": "margin per member",
                   "evidence": {
                     "key": "competition",
                     "level": "verbatim"
@@ -1267,7 +1267,7 @@
                   "kind": "elite",
                   "text": "Then it's hers. What would she need from us to run it on your last two member events?",
                   "reply": "Both events' offer files, her margin by category and your holdout design. Then she presents it as hers.",
-                  "proof_span": "Both events' offer files, her margin by category and your holdout design",
+                  "proof_span": "her margin by category",
                   "evidence": {
                     "key": "champion",
                     "level": "verbatim"
@@ -1308,7 +1308,7 @@
                 "kind": "elite",
                 "text": "Freja set the target: gross profit per member above a holdout. Would rebel use that measure too?",
                 "reply": "If pricing signed that target, rebel will use it.",
-                "proof_span": "If pricing signed that target, rebel will use it",
+                "proof_span": "rebel will use it",
                 "evidence": {
                   "key": "metrics",
                   "level": "verbatim"
@@ -1374,7 +1374,7 @@
                 "kind": "elite",
                 "text": "Mateo signs first. Above a million the CFO co-signs. Where does rebel sit in that?",
                 "reply": "I sign off rebel's trading plan. Bring Mateo's signature and I'll back it with the CFO.",
-                "proof_span": "Bring Mateo's signature and I'll back it with the CFO",
+                "proof_span": "I'll back it with the CFO",
                 "evidence": {
                   "key": "economic_buyer",
                   "level": "verbatim"
@@ -2120,7 +2120,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: named locations, no change without your notice, deletion when you leave. Can legal start that clause this week?",
                   "reply": "Named locations, notice of any change, deletion at exit. Legal can start this week, so it's ready for committee.",
-                  "proof_span": "Legal can start this week, so it's ready for committee",
+                  "proof_span": "Legal can start this week",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -2206,7 +2206,7 @@
                 "kind": "elite",
                 "text": "You should have heard it first. We can draft the disclosure from the pilot's own records. What does your committee need from us?",
                 "reply": "What the offers decide, the data behind them and who can override. Then I can sign before committee.",
-                "proof_span": "What the offers decide, the data behind them and who can override",
+                "proof_span": "who can override",
                 "evidence": {
                   "key": "paper_process",
                   "level": "verbatim"
@@ -3039,7 +3039,7 @@
                 "kind": "elite",
                 "text": "Then trade it: twelve percent for the three-year term, holdout and support unchanged. Does that keep your numbers whole?",
                 "reply": "Holdout and support unchanged, gross profit per member still the target. That keeps my numbers whole.",
-                "proof_span": "gross profit per member still the target",
+                "proof_span": "gross profit per member",
                 "evidence": {
                   "key": "metrics",
                   "level": "verbatim"

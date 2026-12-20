@@ -356,7 +356,7 @@
                   "kind": "elite",
                   "text": "Would you take Deepa's assessment plan to Lachlan yourself, with your name on the recommendation?",
                   "reply": "Yes. If Deepa signs the assessment plan, I'll walk it in to Lachlan and own it.",
-                  "proof_span": "If Deepa signs the assessment plan, I'll walk it in to Lachlan and own it",
+                  "proof_span": "I'll walk it in to Lachlan",
                   "evidence": {
                     "key": "champion",
                     "level": "verbatim"
@@ -561,7 +561,7 @@
                   "kind": "elite",
                   "text": "Then we'll list them with you: every model provider named, retention off, no training. Sign it before the pilot?",
                   "reply": "Write that list and I'll sign it before the pilot starts.",
-                  "proof_span": "I'll sign it before the pilot starts",
+                  "proof_span": "I'll sign it",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -694,7 +694,7 @@
                 "kind": "elite",
                 "text": "She'll back it if every pilot run passes her four rules. Her assessment plan is on its way.",
                 "reply": "If Deepa's on side, Lachlan, it's worth the pilot.",
-                "proof_span": "If Deepa's on side, Lachlan, it's worth the pilot",
+                "proof_span": "it's worth the pilot",
                 "reply_by": "nadia",
                 "evidence": {
                   "key": "champion",
@@ -1401,7 +1401,7 @@
                 "kind": "elite",
                 "text": "Every quarter on the mainframe costs about three and a half million. Shall we start the pilot the week the freeze lifts?",
                 "reply": "The week the freeze lifts gives us a clean read. Show me the plan.",
-                "proof_span": "The week the freeze lifts gives us a clean read",
+                "proof_span": "The week the freeze lifts",
                 "evidence": {
                   "key": "identify_pain",
                   "level": "verbatim"
@@ -1565,7 +1565,7 @@
                   "kind": "elite",
                   "text": "What's the mark per gate, and does any one gate fail the pilot whatever it migrates?",
                   "reply": "Every run on our machines, every model approved, every change reviewed, and zero secrets. Any miss, it fails.",
-                  "proof_span": "Every run on our machines, every model approved, every change reviewed, and zero secrets",
+                  "proof_span": "zero secrets",
                   "evidence": {
                     "key": "decision_criteria",
                     "level": "verbatim"
@@ -2117,7 +2117,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: no model goes live unsigned, every change logged, routing pinned to your approved list.",
                   "reply": "Nothing unsigned, routing pinned. I can sign that.",
-                  "proof_span": "Nothing unsigned, routing pinned",
+                  "proof_span": "routing pinned",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -2203,7 +2203,7 @@
                 "kind": "elite",
                 "text": "You should have heard first. Config files are now blocked, secrets are scanned before every run, and Deepa reviews the rerun. Enough?",
                 "reply": "Blocked, scanned, reviewed by Deepa. That will do.",
-                "proof_span": "Blocked, scanned, reviewed by Deepa",
+                "proof_span": "reviewed by Deepa",
                 "evidence": {
                   "key": "paper_process",
                   "level": "verbatim"
@@ -2443,7 +2443,7 @@
                   "kind": "elite",
                   "text": "Which numbers go to the board on this, and does your team already report them?",
                   "reply": "Mainframe exit date and APRA findings closed. We report both.",
-                  "proof_span": "Mainframe exit date and APRA findings closed",
+                  "proof_span": "Mainframe exit date",
                   "evidence": {
                     "key": "identify_pain",
                     "level": "verbatim"
@@ -2640,7 +2640,7 @@
                   "kind": "elite",
                   "text": "On half the result, the first year's fees pay back by month five. Want it month by month?",
                   "reply": "Month by month, with the build cost next to it.",
-                  "proof_span": "Month by month, with the build cost next to it",
+                  "proof_span": "Month by month",
                   "evidence": {
                     "key": "metrics",
                     "level": "verbatim"

@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check, ChevronDown, ChevronRight, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, ShieldAlert, Target, Volume2, VolumeX, X, Zap } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ChevronRight, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, ShieldAlert, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { SignalIcon } from './signal-icon';
-import { loadCurriculum, scenarioFor, seatDealFor, signalDefinitions } from '@/lib/curriculum/load';
+import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type ClusterId, type SignalId, type Skill, type Tier, type VerticalId } from '@/lib/curriculum/schema';
 import { challengeHref } from '@/lib/challenge';
@@ -108,8 +108,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const vertical = curriculum.verticals[trajectory.verticalId];
   // The company the learner sells for: it plays the account its company really sells to, and its seat deal retells it.
   const seatId = trajectory.seatId;
-  const scenario = scenarioFor(curriculum, cluster.id, vertical.id, seatId);
-  const situation = seatDealFor(curriculum, cluster.id, vertical.id, seatId)?.situation ?? scenario.situation;
   const rubric = curriculum.rubrics[tier];
   const signals = signalDefinitions(curriculum);
   const isBoss = mode === 'boss';
@@ -339,7 +337,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   useEffect(() => () => director?.stop(), [director]);
 
   const view = room;
-  const sim = room.sim;
   const beat = currentBeat(rc, room);
   const done = roomDone(room);
   useEffect(() => {
@@ -1082,7 +1079,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         ? `${promptSpeaker.name} steps in`
         : promptSpeaker.name
       : null;
-  const goal = beat ? coachingGoal(beat, signalLabel, skillLabel, hints) : null;
   // `next`: the next speaker holds the table and the options have not risen yet (Round 11, T4).
   const revealState = reaction ? (done ? 'ready' : 'sheet') : reveal.showOptions ? 'ready' : 'next';
   // Attention system (UX teardown R1, section E): one beat lights one thing. A reaction plays the reveal's beats in
@@ -1208,7 +1204,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const completion = done
     ? { verified: verifiedNow, total: roomSignals.length, forecast: forecastMove }
     : null;
-  const trapTriggered = Boolean(reaction && reactionSettled && reaction.outcome.kind !== 'elite');
 
   const cutInBadge = activeCutIn && !reaction ? (
     <span className="inline-flex animate-rise items-center gap-1.5 whitespace-nowrap rounded-full border border-tableHairline bg-paper py-0.5 pl-1 pr-3 text-small font-medium text-ink shadow-sm">
@@ -2122,7 +2117,7 @@ function QuoteDock({ turns }: { turns: Turn[] }) {
     return () => window.cancelAnimationFrame(frame);
   }, [turns]);
   if (!flight) return null;
-  const { from, to, landed } = flight;
+  const { to, landed } = flight;
   return (
     <span
       key={flight.key}
@@ -2244,10 +2239,8 @@ function Debrief({
   };
   const missedBeats = [...new Set((record.misses ?? []).map((miss) => miss.beatId))];
   const canRetry = Boolean(scene && isBoss && !grade.passed && missedBeats.length > 0 && onRetry && !room.walkedOut);
-  const consumption = Object.values(grade.skillEvidence);
   const walkoutRole = room.walkedOut ? record.transcript.at(-1)?.speakerRole : undefined;
   // The move that lost the room, so a walkout reads as the learner's own choice, not bad luck.
-  const lostOn = room.walkedOut ? room.picks.filter((pick) => pick.kind !== 'elite').at(-1) : undefined;
   // One more turn: a passed room names the next step and goes straight to it.
   const { state: appState } = useAppState();
   const trajectory = appState?.trajectories.find((candidate) => candidate.id === trajectoryId);
@@ -2665,35 +2658,6 @@ function ArcBrief({ scene, color, tint, onFullCapstone }: { scene: ArcScene; col
             <span className="t-small">Land {scene.beats.length === 1 ? 'it' : 'them'} first time to clear the capstone.</span>
           </p>
         </div>
-      )}
-    </section>
-  );
-}
-
-/** The recap card: the one habit to fix, and what comes back in daily reps. The buyer's words sit under buyer proof. */
-function Recap({ room, record }: { room: RoomState; record: SessionRecord }) {
-  const curriculum = loadCurriculum();
-  const counts = new Map<string, number>();
-  for (const pick of room.picks) if (pick.failure) counts.set(pick.failure, (counts.get(pick.failure) ?? 0) + 1);
-  const top = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
-  const habit = top ? curriculum.failureModes[top] : undefined;
-  const queued = record.misses?.length ?? 0;
-  // A clean run has nothing to fix, so the card does not appear.
-  if (!habit && queued === 0) return null;
-  return (
-    <section className="flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Recap">
-      {habit && (
-        <div className="flex flex-col gap-1">
-          <p className="t-small font-medium">Fix</p>
-          <p className="t-body font-medium text-ink">{habit.label}</p>
-          <p className="t-small">{habit.lesson}</p>
-        </div>
-      )}
-      {queued > 0 && (
-        <p className="flex items-center gap-2 t-small font-medium text-ink">
-          <Repeat className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
-          {queued === 1 ? '1 move' : `${queued} moves`} back in reps
-        </p>
       )}
     </section>
   );

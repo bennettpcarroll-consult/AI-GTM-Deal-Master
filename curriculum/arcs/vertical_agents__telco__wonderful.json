@@ -356,7 +356,7 @@
                   "kind": "elite",
                   "text": "Would you take Kavita's call-sampling plan to Malcolm yourself, with your name on the recommendation?",
                   "reply": "Yes. If Kavita signs the sampling plan, I'll take it to Malcolm and own it.",
-                  "proof_span": "If Kavita signs the sampling plan, I'll take it to Malcolm and own it",
+                  "proof_span": "I'll take it to Malcolm",
                   "evidence": {
                     "key": "champion",
                     "level": "verbatim"
@@ -561,7 +561,7 @@
                   "kind": "elite",
                   "text": "Then we'll list them with you: each provider, zero retention, no model trained on your calls. Sign it before the pilot?",
                   "reply": "List them, and I'll sign it before the pilot starts. Every provider and location named.",
-                  "proof_span": "I'll sign it before the pilot starts",
+                  "proof_span": "I'll sign it",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -629,7 +629,7 @@
                 "kind": "elite",
                 "text": "Don't. Keep Agentforce in Salesforce, and buy only the billing calls that still need a consultant. Worth a pilot?",
                 "reply": "If it's the calls Agentforce can't finish, maybe. Keep going.",
-                "proof_span": "If it's the calls Agentforce can't finish, maybe",
+                "proof_span": "the calls Agentforce can't finish",
                 "evidence": {
                   "key": "economic_buyer",
                   "level": "verbatim"
@@ -694,7 +694,7 @@
                 "kind": "elite",
                 "text": "She'll back it if five hundred recorded calls show zero breaches. Her sampling plan is on its way.",
                 "reply": "If Kavita's on side, Malcolm, it's worth hearing.",
-                "proof_span": "If Kavita's on side, Malcolm, it's worth hearing",
+                "proof_span": "it's worth hearing",
                 "reply_by": "nadia",
                 "evidence": {
                   "key": "champion",
@@ -2115,7 +2115,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: named providers, no swap without your notice, recordings deleted on exit. Does that settle it?",
                   "reply": "No silent swaps, and deletion at exit. I can sign that.",
-                  "proof_span": "No silent swaps, and deletion at exit",
+                  "proof_span": "No silent swaps",
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -2201,7 +2201,7 @@
                 "kind": "elite",
                 "text": "You should have heard first. The hardship check goes into the procedure, and vulnerability reviews the rerun. Will that do?",
                 "reply": "In the procedure, reviewed by vulnerability. That will do.",
-                "proof_span": "In the procedure, reviewed by vulnerability",
+                "proof_span": "reviewed by vulnerability",
                 "evidence": {
                   "key": "paper_process",
                   "level": "verbatim"
@@ -3037,7 +3037,7 @@
                 "kind": "elite",
                 "text": "Fifteen percent only against the full three-year term. The control queue and engineers stay as piloted. Your numbers hold?",
                 "reply": "Control queue and engineers as piloted. My numbers hold.",
-                "proof_span": "Control queue and engineers as piloted",
+                "proof_span": "as piloted",
                 "evidence": {
                   "key": "metrics",
                   "level": "verbatim"

@@ -144,13 +144,11 @@ export function Huddle({
 function HuddleLine({
   member,
   lines,
-  quiet = false,
   live = false,
   'data-se-line': seLine
 }: {
   member: PodMember;
   lines: string[];
-  quiet?: boolean;
   live?: boolean;
   'data-se-line'?: string;
 }) {
@@ -162,7 +160,7 @@ function HuddleLine({
           <span className="font-medium text-ink">{member.shortName}</span> · {member.roleTag}
         </p>
         {lines.map((line) => (
-          <p key={line} className={`t-body leading-relaxed ${quiet ? 'text-charcoal' : 'text-ink'}`}>
+          <p key={line} className="t-body leading-relaxed text-ink">
             {line}
           </p>
         ))}
