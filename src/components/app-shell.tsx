@@ -1,5 +1,7 @@
 'use client';
 
+import { SceneBackdrop } from '@/components/scene-backdrop';
+import type { SceneBackdropId } from '@/lib/room-stages';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -42,11 +44,14 @@ export function AppShell({
   state,
   trajectory,
   readingProgress = false,
+  backdrop,
   children
 }: {
   state: AppState;
   trajectory?: Trajectory;
   readingProgress?: boolean;
+  /** An ambient scene behind the page (Deal Center). Painted above the shell's ground, below everything else. */
+  backdrop?: SceneBackdropId;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -232,7 +237,8 @@ export function AppShell({
   );
 
   return (
-    <div className="flex min-h-dvh w-full flex-col bg-paper lg:bg-deep">
+    <div className={`flex min-h-dvh w-full flex-col ${backdrop ? 'scene relative isolate bg-deep' : 'bg-paper lg:bg-deep'}`}>
+      {backdrop && <SceneBackdrop scene={backdrop} />}
       {open && (
         <div
           aria-hidden="true"

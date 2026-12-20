@@ -976,3 +976,26 @@
 .painted-room .seat-vector-top {
   display: none;
 }
+/* Folio (2026-12-20): every card over an ambient scene (Deal Center, the huddle) reads as folio: near-solid paper so
+   text keeps its contrast, a light blur so the scene behind reads as atmosphere, never as noise. Scoped to the scene
+   root, so the cards stay plain everywhere else. */
+.scene .rounded-card.bg-paper,
+.scene .lit-set {
+  @apply border-hairline shadow-sm backdrop-blur-sm;
+  background-color: theme('colors.paper / 92%');
+}
+.scene .lit-set {
+  background-color: theme('colors.paper / 94%');
+}
+/* The huddle's veil: ivory at the centre where the card sits, opening to the scene at the edge. */
+.scene-veil-radial {
+  background-image: radial-gradient(ellipse 70% 70% at 50% 45%, theme('colors.deep / 82%') 0%, theme('colors.deep / 35%') 100%);
+}
+/* The huddle's deal bar sits on the scene itself, not on a card: its quiet line steps up to charcoal to hold AA. */
+.scene [data-deal-bar] .text-slate {
+  color: theme('colors.charcoal');
+}
+/* A frame inside a scene gives up its own ground, so the scene shows through (the huddle). */
+.scene > .min-h-dvh {
+  background-color: transparent;
+}

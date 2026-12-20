@@ -7,6 +7,8 @@
  * The raw root (default: the project files' `rooms/`, or $ROOM_RAW) holds one folder per room. The masters stay out
  * of the repo and the site, because public/ ships every file it holds:
  *   _shared/raw/table-foreground.png, _shared/raw/prop-*.png   cut-outs every room shares (real alpha required)
+ *   _shared/raw/bg-deal-center.png, _shared/raw/bg-huddle.png   the Deal page and huddle backdrops (any size: trimmed
+ *                                                               where painted on a paper margin, then cropped to 16:9)
  *   <room id>/raw/bg.png                                        the room's one background (else bg-neutral.png,
  *                                                               else the folder's only .png or .jpg)
  * Folders starting with `_` other than `_shared` are archives and are skipped.
@@ -15,7 +17,8 @@
  *   1. checks every master is the table's exact 16:9 size, so one shared tabletop lies on every room without a seam;
  *   2. writes each background opaque at 1920x1080 (quality 0.82) and 960x540 (0.80) to public/rooms/<id>/bg-*.webp,
  *      stepping the desktop quality down (not below 0.60) until it fits 160 KB, and fails if it still does not;
- *   3. writes the shared tabletop and props to public/rooms/_shared/ (props cropped to their painted pixels);
+ *   3. writes the shared tabletop and props to public/rooms/_shared/ (props cropped to their painted pixels), and the
+ *      two scene backdrops opaque at 1920x1080 and 960x540, the desktop one inside 140 KB;
  *   4. fails fast when the built rooms and `ROOM_IDS` in src/lib/room-stages.ts differ, either way.
  */
 import fs from 'node:fs';
@@ -33,6 +36,16 @@ const BG_BUDGET_KB = 160;
 const BG_SIZES = [
   { suffix: '1920', width: 1920, quality: 0.82, budget: BG_BUDGET_KB },
   { suffix: '960', width: 960, quality: 0.8 }
+];
+const SCENE_BUDGET_KB = 140;
+/** The Deal page and huddle backdrops: `trim` is the share of each edge cut first (the huddle has a paper margin). */
+const SCENES = [
+  { name: 'bg-deal-center', trim: 0 },
+  { name: 'bg-huddle', trim: 0.04 }
+];
+const SCENE_SIZES = [
+  { suffix: '1920', width: 1920, height: 1080, quality: 0.82, budget: SCENE_BUDGET_KB },
+  { suffix: '960', width: 960, height: 540, quality: 0.8 }
 ];
 const SHARED_SIZES = [
   { suffix: '1920', width: 1920, quality: 0.82 },
@@ -55,11 +68,11 @@ function backgroundOf(dir) {
   return images.length === 1 ? path.join(dir, images[0]) : null;
 }
 
-const encode = async (page, file, sizes, { crop = false, opaque = false } = {}) => {
+const encode = async (page, file, sizes, { crop = false, opaque = false, trim = 0 } = {}) => {
   const mime = /\.jpe?g$/i.test(file) ? 'image/jpeg' : 'image/png';
   const dataUrl = `data:${mime};base64,${fs.readFileSync(file).toString('base64')}`;
   return page.evaluate(
-    async ({ dataUrl, sizes, crop, opaque }) => {
+    async ({ dataUrl, sizes, crop, opaque, trim }) => {
       const image = new Image();
       image.src = dataUrl;
       await image.decode();
@@ -81,20 +94,35 @@ const encode = async (page, file, sizes, { crop = false, opaque = false } = {}) 
           if (y > maxY) maxY = y;
         }
       }
-      const box = crop && maxX > minX ? { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 } : { x: 0, y: 0, w: full.width, h: full.height };
+      let box = crop && maxX > minX ? { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 } : { x: 0, y: 0, w: full.width, h: full.height };
+      if (trim > 0) {
+        const dx = Math.round(full.width * trim), dy = Math.round(full.height * trim);
+        box = { x: dx, y: dy, w: full.width - 2 * dx, h: full.height - 2 * dy };
+      }
       const out = [];
-      for (const { width, quality, budget } of sizes) {
-        const scale = width / full.width;
+      for (const { width, height, quality, budget } of sizes) {
         const canvas = document.createElement('canvas');
-        canvas.width = Math.round(box.w * scale);
-        canvas.height = Math.round(box.h * scale);
+        let src = box;
+        if (height) {
+          // Cover a fixed frame: crop the box to its aspect around the centre.
+          const want = width / height;
+          src = box.w / box.h > want
+            ? { x: box.x + Math.round((box.w - box.h * want) / 2), y: box.y, w: Math.round(box.h * want), h: box.h }
+            : { x: box.x, y: box.y + Math.round((box.h - box.w / want) / 2), w: box.w, h: Math.round(box.w / want) };
+          canvas.width = width;
+          canvas.height = height;
+        } else {
+          const scale = width / full.width;
+          canvas.width = Math.round(box.w * scale);
+          canvas.height = Math.round(box.h * scale);
+        }
         const c = canvas.getContext('2d', { alpha: !opaque });
         if (opaque) {
           c.fillStyle = '#fff';
           c.fillRect(0, 0, canvas.width, canvas.height);
         }
         c.imageSmoothingQuality = 'high';
-        c.drawImage(full, box.x, box.y, box.w, box.h, 0, 0, canvas.width, canvas.height);
+        c.drawImage(full, src.x, src.y, src.w, src.h, 0, 0, canvas.width, canvas.height);
         let q = quality;
         let url = canvas.toDataURL('image/webp', q);
         // base64 is 4/3 of the bytes
@@ -106,7 +134,7 @@ const encode = async (page, file, sizes, { crop = false, opaque = false } = {}) 
       }
       return { width: full.width, height: full.height, clear, box, out };
     },
-    { dataUrl, sizes, crop, opaque }
+    { dataUrl, sizes, crop, opaque, trim }
   );
 };
 
@@ -137,7 +165,20 @@ for (const name of sharedNames) {
   console.log(`_shared/${name.padEnd(28)} ${sizes.map((s) => `${s.size} ${s.kb} KB`).join('   ')}`);
 }
 
-// 2. One background per room.
+// 2. The Deal page and huddle backdrops, opaque and full-bleed.
+for (const { name, trim } of SCENES) {
+  const file = path.join(sharedRaw, `${name}.png`);
+  if (!fs.existsSync(file)) {
+    problems.push(`_shared/${name}: missing ${name}.png in ${sharedRaw}`);
+    continue;
+  }
+  const result = await encode(page, file, SCENE_SIZES, { opaque: true, trim });
+  const sizes = write(sharedOut, name, result, SCENE_SIZES);
+  if (sizes[0].kb > SCENE_BUDGET_KB) problems.push(`_shared/${name}: ${sizes[0].kb} KB at quality ${sizes[0].quality}, budget ${SCENE_BUDGET_KB} KB`);
+  console.log(`_shared/${name.padEnd(28)} ${sizes.map((s) => `${s.size} ${s.kb} KB q${s.quality}`).join('   ')}`);
+}
+
+// 3. One background per room.
 const built = [];
 for (const id of fs.readdirSync(RAW_ROOT).sort()) {
   if (id.startsWith('_')) continue;
@@ -159,7 +200,7 @@ for (const id of fs.readdirSync(RAW_ROOT).sort()) {
 }
 await browser.close();
 
-// 3. The registry and the built rooms must agree, both ways.
+// 4. The registry and the built rooms must agree, both ways.
 for (const id of registry) {
   if (!built.includes(id) && !fs.existsSync(path.join(PUBLIC_ROOMS, id, 'bg-1920.webp'))) problems.push(`${id}: in ROOM_IDS but has no master and no built background`);
 }

@@ -6,6 +6,7 @@ import { ArrowRight, Check, ChevronDown, ChevronRight, Repeat } from 'lucide-rea
 import { briefFaces } from '@/components/brief/brief-people';
 import { ProofMeter, VendorBadge } from '@/components/ui';
 import { VetoBadge } from '@/components/veto-badge';
+import { RolePortrait } from '@/components/reveal/role-portrait';
 import { categoryStyle } from '@/lib/brand';
 import { dealBrief } from '@/lib/brief';
 import { forecastFor, provenOutside } from '@/lib/forecast';
@@ -450,7 +451,9 @@ export function DealCard({
   ].filter((line): line is string => Boolean(line));
   if (briefLines.length === 0 && thesis) briefLines.push(thesis);
 
-  const tagLine = tag && (
+  // The face of the named seat (2026-12-20): the veto holder is a person in the room, not only a pill.
+  const tagFace = tag && faces[tag.veto && veto ? veto.name : tag.name];
+  const tagPill = tag && (
     <span
       data-deal-risk={tag.veto ? 'veto' : 'cooled'}
       className={`inline-flex flex-wrap items-center gap-1.5 rounded-sm px-2 py-1 t-small font-medium ${
@@ -471,6 +474,13 @@ export function DealCard({
         </>
       )}
     </span>
+  );
+  // Both rows that show it are flex rows with a gap, so the face sits beside the pill with no wrapper.
+  const tagLine = tagPill && (
+    <>
+      {tagFace && <RolePortrait assignment={tagFace} size="md" />}
+      {tagPill}
+    </>
   );
 
   const dueRow =

@@ -79,6 +79,7 @@ import { loadAppState, loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
 import { moduleForMeeting, moduleHref, moduleOutcome } from '@/lib/modules';
 import { FocusScreen, ProgressBar, ProofMeter, DebriefHeader, SignalState } from './ui';
+import { SceneBackdrop } from './scene-backdrop';
 import { Coachmark, completeOnboarding, HintStrip, useMinWidth, useOnboardingCue } from './onboarding';
 import { fillCue } from '@/lib/onboarding';
 import { preload } from 'react-dom';
@@ -838,7 +839,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   );
 
   if (phase === 'huddle') {
-    // The painted room's first three layers load during the huddle, so Walk in lands on a whole room (Pilot #1).
     // The deal's room and the shared tabletop load during the huddle, so Walk in lands on a whole room.
     const huddleStage = resolveRoomStage({ dealId: trajectory.id, verticalId: vertical.id });
     for (const image of [huddleStage.background, SHARED_LAYERS.tableForeground]) {
@@ -894,88 +894,92 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         : null;
 
     return (
-      <FocusScreen
-        layout="stage"
-        top={
-          <div className="flow-bar border-b border-hairline">
-            <div className="flow-bar-left">
-              <Link href="/path" aria-label="Close" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
-                <X className="h-6 w-6" aria-hidden="true" />
-              </Link>
-              <BriefSheet trajectory={trajectory} tip={briefTip} />
+      // The huddle stands in its own scene: the frame lets the scene show through, cards over it read as folio.
+      <div className="scene relative isolate bg-deep">
+        <SceneBackdrop scene="huddle" />
+        <FocusScreen
+          layout="stage"
+          top={
+            <div className="flow-bar border-b border-hairline">
+              <div className="flow-bar-left">
+                <Link href="/path" aria-label="Close" className="-ml-icon-inset grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate hover:bg-deep lg:hover:bg-paper">
+                  <X className="h-6 w-6" aria-hidden="true" />
+                </Link>
+                <BriefSheet trajectory={trajectory} tip={briefTip} />
+              </div>
+              {/* No progress before the meeting starts (Round 12, C-012): the huddle names which meeting; the bar waits for Walk in. */}
+              <div className="flow-bar-center" />
+              <div className="flow-bar-right">{roomControls}</div>
             </div>
-            {/* No progress before the meeting starts (Round 12, C-012): the huddle names which meeting; the bar waits for Walk in. */}
-            <div className="flow-bar-center" />
-            <div className="flow-bar-right">{roomControls}</div>
+          }
+        >
+          <div className="flex w-full flex-1 flex-col gap-4">
+            <DealHairline
+              account={dealBrief(curriculum, trajectory).account.name}
+              figure={yearOne ? fillBoard(curriculum.room.deal_card.y1, { amount: formatMoneyK(economics.yearOneK) }) : curriculum.room.deal_card.year_open}
+              stage={forecastFor(curriculum, trajectory).label}
+              proven={dealBoard(curriculum, trajectory).filter((row) => row.state === 'proven').length}
+              total={SIGNAL_IDS.length}
+              slipped={Boolean(forecastFor(curriculum, trajectory).slipped)}
+              closedWon={forecastFor(curriculum, trajectory).label === 'Closed won'}
+              ledgerOpen={ledger}
+              onLedger={() => setLedger((open) => !open)}
+            />
+            {ledger && (
+              <DealBoard rows={dealBoard(curriculum, trajectory)} words={curriculum.room.board} nameFor={memoryName} highlight={[]} />
+            )}
+            <Huddle
+              label={fill(huddleCopy.label, { n: dealMeeting(tier, drillIndex) })}
+              anchor={headline}
+              faces={<TableStrip seats={briefSeats} state={setup.state} spoken={[]} preview accountSeed={accountSeed} tags={tagsFor(briefSeats)} />}
+              rvp={pod.members.rvp}
+              rvpLines={rvpLines}
+              se={pod.members.se}
+              ask={ask}
+              options={options}
+              selectedId={isBoss || !huddlePicked ? null : selectedId}
+              onSelect={(id) => {
+                setHuddlePicked(true);
+                if (delegating) {
+                  setSelectedDelegationId(id);
+                  play('tick', effectiveSound);
+                } else selectPreCallPlay(id);
+              }}
+              reply={huddlePicked ? reply : null}
+              sheet={sheet ? { ...sheet, title: curriculum.room.cost_sheet.title, ask: curriculum.room.cost_sheet.ask, right: curriculum.room.cost_sheet.right, notThat: curriculum.room.cost_sheet.not_that } : null}
+              ready={huddlePicked}
+              footer={
+                <>
+                  {meetingModule && !modulePlayed && (
+                    <Link href={moduleHref(meetingModule.id)} data-huddle-module="" className="inline-flex items-center gap-1 t-small font-medium text-ink hover:underline">
+                      <span>{fill(curriculum.room.modules.prep, { title: meetingModule.title })}</span>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
+                    </Link>
+                  )}
+                  {fieldSignal && <FieldSignalLine signal={fieldSignal} />}
+                  {scene && <ArcBrief scene={scene} color={color} tint={tint} onFullCapstone={onFullCapstone} />}
+                  {hints && (firstRoom || retry) && <p className="t-small text-slate">{rules}</p>}
+                  {isBoss && <p className="t-small text-slate">{rules}</p>}
+                </>
+              }
+              walkIn={huddleCopy.walk_in}
+              onWalkIn={walkIn}
+              conditions={(mission?.targets ?? []).map((signal) => ({ signal, label: signalLabel(signal), retest: Boolean(mission?.retest.includes(signal)) }))}
+              retestLabel={curriculum.room.deal_card.retest}
+              hint={
+                huddleCue ? (
+                  <HintStrip
+                    id={huddleCue}
+                    title={onboardingWords.huddle_strategy.title}
+                    body={fillCue(onboardingWords.huddle_strategy.body, podNames)}
+                    onDismiss={() => completeOnboarding('onb_huddle_strategy')}
+                  />
+                ) : null
+              }
+            />
           </div>
-        }
-      >
-        <div className="flex w-full flex-1 flex-col gap-4">
-          <DealHairline
-            account={dealBrief(curriculum, trajectory).account.name}
-            figure={yearOne ? fillBoard(curriculum.room.deal_card.y1, { amount: formatMoneyK(economics.yearOneK) }) : curriculum.room.deal_card.year_open}
-            stage={forecastFor(curriculum, trajectory).label}
-            proven={dealBoard(curriculum, trajectory).filter((row) => row.state === 'proven').length}
-            total={SIGNAL_IDS.length}
-            slipped={Boolean(forecastFor(curriculum, trajectory).slipped)}
-            closedWon={forecastFor(curriculum, trajectory).label === 'Closed won'}
-            ledgerOpen={ledger}
-            onLedger={() => setLedger((open) => !open)}
-          />
-          {ledger && (
-            <DealBoard rows={dealBoard(curriculum, trajectory)} words={curriculum.room.board} nameFor={memoryName} highlight={[]} />
-          )}
-          <Huddle
-            label={fill(huddleCopy.label, { n: dealMeeting(tier, drillIndex) })}
-            anchor={headline}
-            faces={<TableStrip seats={briefSeats} state={setup.state} spoken={[]} preview accountSeed={accountSeed} tags={tagsFor(briefSeats)} />}
-            rvp={pod.members.rvp}
-            rvpLines={rvpLines}
-            se={pod.members.se}
-            ask={ask}
-            options={options}
-            selectedId={isBoss || !huddlePicked ? null : selectedId}
-            onSelect={(id) => {
-              setHuddlePicked(true);
-              if (delegating) {
-                setSelectedDelegationId(id);
-                play('tick', effectiveSound);
-              } else selectPreCallPlay(id);
-            }}
-            reply={huddlePicked ? reply : null}
-            sheet={sheet ? { ...sheet, title: curriculum.room.cost_sheet.title, ask: curriculum.room.cost_sheet.ask, right: curriculum.room.cost_sheet.right, notThat: curriculum.room.cost_sheet.not_that } : null}
-            ready={huddlePicked}
-            footer={
-              <>
-                {meetingModule && !modulePlayed && (
-                  <Link href={moduleHref(meetingModule.id)} data-huddle-module="" className="inline-flex items-center gap-1 t-small font-medium text-ink hover:underline">
-                    <span>{fill(curriculum.room.modules.prep, { title: meetingModule.title })}</span>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
-                  </Link>
-                )}
-                {fieldSignal && <FieldSignalLine signal={fieldSignal} />}
-                {scene && <ArcBrief scene={scene} color={color} tint={tint} onFullCapstone={onFullCapstone} />}
-                {hints && (firstRoom || retry) && <p className="t-small text-slate">{rules}</p>}
-                {isBoss && <p className="t-small text-slate">{rules}</p>}
-              </>
-            }
-            walkIn={huddleCopy.walk_in}
-            onWalkIn={walkIn}
-            conditions={(mission?.targets ?? []).map((signal) => ({ signal, label: signalLabel(signal), retest: Boolean(mission?.retest.includes(signal)) }))}
-            retestLabel={curriculum.room.deal_card.retest}
-            hint={
-              huddleCue ? (
-                <HintStrip
-                  id={huddleCue}
-                  title={onboardingWords.huddle_strategy.title}
-                  body={fillCue(onboardingWords.huddle_strategy.body, podNames)}
-                  onDismiss={() => completeOnboarding('onb_huddle_strategy')}
-                />
-              ) : null
-            }
-          />
-        </div>
-      </FocusScreen>
+        </FocusScreen>
+      </div>
     );
   }
 
