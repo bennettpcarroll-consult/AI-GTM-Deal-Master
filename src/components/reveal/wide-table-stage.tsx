@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode, type RefObject } from 'react';
+import { useState, type ReactNode } from 'react';
 import { assignRoomArchetypes, assignmentForRole, seatMatchesSpeaker, type CastSeat } from '@/lib/role-archetypes';
 import { postureFor, seatPostureFor, type Posture, type RoomState } from '@/lib/deal-room';
 import { COLOR, MOTION } from '@/lib/tokens';
@@ -123,8 +123,6 @@ export function WideTableStage({
   carriedCold = [],
   ended = false,
   youLit = false,
-  youSpeaking = false,
-  youPillRef,
   tags = {},
   absentNames = [],
   targetedSeatKeys = [],
@@ -160,9 +158,6 @@ export function WideTableStage({
   /** The meeting is over: the lamp lowers (Round 7, C-002). */
   ended?: boolean;
   youLit?: boolean;
-  /** True while the learner's own committed line is active on the table before the buyer replies. */
-  youSpeaking?: boolean;
-  youPillRef?: RefObject<HTMLSpanElement | null>;
   /** Carried seat tags by seat key (2026-12-15): Veto and New follow a person from the huddle to the table. */
   tags?: Record<string, SeatTagInfo>;
   /** First names of additional account stakeholders not seated at this meeting's 5-seat table. */
@@ -548,27 +543,15 @@ export function WideTableStage({
           )}
         </div>
 
-        {/* Foreground AE Anchor Pill: straddles the front bevel; Speaking while your line holds the table, Listening when buyer speaks, blooms to Your turn at handoff */}
-        <div className="table-player-anchor mt-3 hidden flex-col items-center gap-1 sm:flex lg:mt-0">
-          <span
-            ref={youPillRef}
-            data-you-pill=""
-            aria-live="polite"
-            className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-small font-medium transition-all duration-rise ${
-              youLit || youSpeaking
-                ? 'border-ink bg-paper text-ink shadow-card'
-                : 'border-tableHairline bg-paper/90 text-slate shadow-sm'
-            }`}
-          >
-            <span className={`h-2 w-2 rounded-full ${youLit || youSpeaking ? 'live-dot bg-profit' : 'bg-slate/60'}`} aria-hidden="true" />
-            {youSpeaking ? 'You · Speaking' : youLit ? 'Your turn · Account Executive' : 'You · Listening'}
-          </span>
-          {absentNames.length > 0 && (
+        {/* The floating "You · Speaking / Listening / Your turn" pill is gone (2026-12-20, playthrough audit): it collided with the
+            evidence slips at Meeting closed and said what the dock says. Your state lives in the dock, beside Skip. */}
+        {absentNames.length > 0 && (
+          <div className="table-player-anchor mt-3 hidden flex-col items-center gap-1 sm:flex lg:mt-0">
             <span data-absent-seats="" className="text-small text-slate">
               Not in this room: {absentNames.join(', ')}
             </span>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Floating #call-backchannel Side Nudge anchored bottom-right (bottom: 16px, right: 16px) */}

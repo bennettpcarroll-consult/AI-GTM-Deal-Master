@@ -364,6 +364,15 @@
     border: 1px solid var(--dm-border-active);
   }
   .room-choice-card:focus-visible { @apply outline outline-2 outline-offset-2 outline-ink; }
+  /* A new turn never opens pre-hovered (2026-12-20, playthrough audit): until the pointer moves, the card under a cursor
+     parked from the last click stays at rest and shows no hint chips. */
+  [data-unarmed] .room-choice-card:hover:not(:disabled) {
+    @apply translate-y-0 border-tableHairline bg-paper;
+    background-image: none;
+    box-shadow: var(--dm-shadow-card);
+  }
+  [data-unarmed] .group:hover [data-hint-chips] { @apply opacity-0; }
+  [data-unarmed] .room-choice-card:hover:not(:disabled) .keycap { @apply border-rule-strong text-slate; }
   /* One option looks active at a time (Round 8, T8; Round 11, C-006 on Catch the line too): while the pointer rests on
      another card, the keyboard ring steps back. */
   :is([aria-label='Your move'], [aria-label='Catch the line']):has(.room-choice-card:hover) .room-choice-card:focus-visible:not(:hover) { @apply outline-0; }
@@ -423,7 +432,8 @@
     }
     .drill-row-chrome {
       flex: 0 0 48px;
-      z-index: 20;
+      /* Above the telemetry row, so a coachmark under Brief is never covered by the Win strip (2026-12-20). */
+      z-index: 30;
       display: flex;
       align-items: center;
       min-height: 0;

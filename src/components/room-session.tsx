@@ -24,7 +24,6 @@ import type { SeatTagInfo } from './reveal/seat-tag';
 import { Huddle } from './reveal/huddle';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
 import { WideTableStage, shortRole } from './reveal/wide-table-stage';
-import { TurnHandoffTether } from './reveal/turn-handoff-tether';
 import { intentTagForMove, targetStakeholdersForMove } from '@/lib/option-metadata';
 import { AudioDirector, CLIP_PATHS, VOICE_ON } from '@/lib/audio-director';
 import { anchorFor } from '@/lib/anchor';
@@ -324,9 +323,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const reveal = useReveal({ coached: !isBoss, soundOn: effectiveSound, reduced });
   const finger = useRef<DOMRect | null>(null);
   const movesRef = useRef<HTMLDivElement>(null);
-  const youPillRef = useRef<HTMLSpanElement>(null);
-  const activeMoveRef = useRef<HTMLButtonElement | null>(null);
   const [hoveredMoveIdx, setHoveredMoveIdx] = useState<number | null>(null);
+  // A new turn never opens pre-hovered (2026-12-20, playthrough audit): the pointer parked where you clicked last turn
+  // lights nothing until it moves.
+  const [movesArmed, setMovesArmed] = useState(false);
+  const parkedPointer = useRef<{ x: number; y: number } | null>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
+  const [dockRest, setDockRest] = useState<number | null>(null);
 
   // No timed title card (2026-12-15, Benney): a screen that leaves on a clock broke reading control and was the
   // product's one timer. The room opens on the table; what the title card said (who joins, what you carried in) is one
@@ -338,6 +341,28 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const sim = room.sim;
   const beat = currentBeat(rc, room);
   const done = roomDone(room);
+  useEffect(() => {
+    setMovesArmed(false);
+    setHoveredMoveIdx(null);
+  }, [beat?.id, room.attempts]);
+  // The dock holds the height of the last set of moves (2026-12-20, playthrough audit): while a line plays it no longer
+  // collapses to a blank slab and drags the table down, then springs back when the moves rise.
+  useEffect(() => {
+    const dock = dockRef.current;
+    if (phase !== 'room' || !dock || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => {
+      // Desktop only: on a phone the dock scrolls in flow, and holding the stacked moves' height would push Continue off screen.
+      if (!window.matchMedia('(min-width: 1024px)').matches) setDockRest(null);
+      else if (dock.querySelector('[aria-label="Your move"]')) {
+        // A first-run hint strip above the moves is not part of their resting height.
+        const strip = dock.querySelector('[data-cue-kind="strip"]');
+        const extra = strip ? strip.getBoundingClientRect().height + 8 : 0;
+        setDockRest(Math.round(dock.getBoundingClientRect().height - extra));
+      }
+    });
+    observer.observe(dock);
+    return () => observer.disconnect();
+  }, [phase]);
   const catching = Boolean(!reaction && beat?.catchLine && beat.catchLine.risk >= 0 && !(caught?.beatId === beat.id && caught.seen));
   const progress = roomProgress(view);
   const drill = rubric.drills[drillIndex];
@@ -1129,8 +1154,22 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // Your line stays on the table above the reply, receded, so the exchange reads as one (Round 11, T1).
   const heldLine = reaction?.learnerTurn && tableTurn && tableTurn.id !== reaction.learnerTurn.id ? reaction.learnerTurn : null;
   const replier = (reaction?.replyTurns.find((turn) => turn.id === reveal.spotlightId) ?? reaction?.replyTurns.at(-1))?.speakerRole;
-  // The person you addressed is thinking while your line sits on the table.
-  const thinkingSpeaker = reaction && !shown('reply') ? (replier ?? null) : null;
+  // The person you addressed thinks once your line has landed, never while you still have the floor (2026-12-20).
+  const thinkingSpeaker = reaction && shown('thinking') && !shown('reply') ? (replier ?? null) : null;
+  // Who has the floor, said once in the dock (the floating table pill retired 2026-12-20): Speaking while your line plays,
+  // Listening while a buyer speaks; nothing once your move, the lesson or the end of the meeting takes the dock.
+  const youStatus =
+    done && (!reaction || reactionSettled)
+      ? null
+      : reaction
+        ? !shown('thinking')
+          ? 'You · Speaking'
+          : reactionSettled && reaction.outcome.kind !== 'elite'
+            ? null
+            : 'You · Listening'
+        : !reveal.showOptions
+          ? 'You · Listening'
+          : null;
   // The rest of the table listens (R2, T9 / AG-UX-21): up to two silent seats whose job the move touched react once settled.
   const lastPick = view.picks.at(-1);
   const listening =
@@ -1186,7 +1225,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         drillShell
         top={
           // Row 1: 48px/44px Utility Chrome (Exit, Kicker, Brief (B), 5-segment Progress, Controls)
-          <div data-room-header className="drill-row-chrome sticky top-0 z-20 -mx-5 -mt-4 border-b border-tableHairline bg-paper px-5 sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:mt-0 lg:border-b-0 lg:bg-transparent lg:px-0">
+          <div data-room-header className="drill-row-chrome sticky top-0 z-30 -mx-5 -mt-4 border-b border-tableHairline bg-paper px-5 sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:mt-0 lg:border-b-0 lg:bg-transparent lg:px-0">
             <div className="flow-bar">
               <div className="flow-bar-left">
                 {room.picks.length === 0 ? (
@@ -1298,8 +1337,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           carriedCold={carry?.cold ?? []}
           ended={done && (!reaction || reactionSettled)}
           youLit={youLit}
-          youSpeaking={tableTurn?.speaker === 'learner'}
-          youPillRef={youPillRef}
           tags={tagsFor(table)}
           absentNames={table.slice(5).map((seat) => roomCast(seat.role)?.firstName ?? seat.name.split(' ')[0])}
           targetedSeatKeys={
@@ -1358,6 +1395,15 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   cast={tableTurn.speaker === 'buyer' ? castLookup(table, accountSeed)(tableTurn.speakerRole) : null}
                 />
               </div>
+              {reaction && reaction.outcome.kind !== 'elite' && reactionSettled && (reveal.plan?.pauseAt !== 'sheet' || shown('sheet')) && (
+                <MissLesson key={reaction.learnerTurn?.id ?? 'miss'} outcome={reaction.outcome} />
+              )}
+              {reaction && reactionSettled && reaction.upgraded?.level === 'opened' && (
+                <div data-signal-opened={reaction.upgraded.signal} className="animate-rise mt-3 flex items-center gap-1.5 border-t border-tableHairline pt-2 t-small font-medium text-profit-ink">
+                  <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.75} aria-hidden="true" />
+                  <span>Opened · {signalLabel(reaction.upgraded.signal)}</span>
+                </div>
+              )}
               {reaction && reactionSettled && (() => {
                 const captured = reaction.upgraded?.level === 'verified' ? reaction.upgraded.signal : null;
                 const retest = !captured && reaction.outcome.kind === 'trap' ? roomSignals.find((s) => signalStatuses[s] === 'at_risk') ?? null : null;
@@ -1411,15 +1457,18 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
         {/* Row 4: Flex-Aware Auto-Height Action Dock (zero internal scrollbars across all beats, P0-2 / P0-3) */}
         <div
+          ref={dockRef}
           data-dock=""
           data-attn={attn.dock}
           onPointerMove={stirred}
           onKeyDown={stirred}
-          className="room-action-dock mt-3 p-3 sm:mt-4 sm:p-4 lg:mt-0 lg:px-5 lg:py-3"
+          className={`room-action-dock mt-3 p-3 sm:mt-4 sm:p-4 lg:mt-0 lg:px-5 lg:py-3 ${!youLit && !catching ? 'justify-center' : ''}`}
+          style={!youLit && !catching && dockRest ? { minHeight: dockRest } : undefined}
         >
           {reaction ? (
             <ReactionCard
               reaction={reaction}
+              status={youStatus}
               settled={reactionSettled}
               speakerName={tableSpeaker?.name ?? null}
               lessonReady={reactionSettled && (reveal.plan?.pauseAt !== 'sheet' || shown('sheet'))}
@@ -1427,7 +1476,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               done={done}
               walkedOut={room.walkedOut}
               reduced={reduced}
-              signalLabel={signalLabel}
               pushbackChoice={pushbackChoice}
               onResolvePushback={resolvePushback}
               onContinue={continueReaction}
@@ -1437,7 +1485,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             <div className="flex flex-col gap-2">
               {/* The next speaker's line holds the table first (Round 11, T4): the options rise once it has been read. */}
               {!reveal.showOptions && !done && (
-                <div data-entrance="" className="flex min-h-tap items-center justify-end">
+                <div data-entrance="" className="flex min-h-tap flex-1 items-center justify-between gap-3">
+                  <YouStatus status={youStatus} />
                   <button
                     type="button"
                     data-skip=""
@@ -1498,6 +1547,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   data-anchor="options"
                   data-moves=""
                   tabIndex={-1}
+                  data-unarmed={movesArmed ? undefined : ''}
+                  onPointerMove={(event) => {
+                    if (movesArmed) return;
+                    const parked = parkedPointer.current;
+                    if (!parked || Math.abs(event.clientX - parked.x) + Math.abs(event.clientY - parked.y) > 4) setMovesArmed(true);
+                  }}
                   className={`flex w-full flex-col gap-2 outline-none ${reduced ? '' : 'animate-rise'} ${!reveal.live ? 'pointer-events-none' : ''}`}
                   role="group"
                   aria-label="Your move"
@@ -1549,22 +1604,22 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                             data-choice-card=""
                             className="group choice room-choice-card flex-col items-stretch justify-between gap-2 text-left transition-transform duration-quick hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
                             style={reduced ? undefined : { animationDelay: `${index * MOTION.beat.stagger}ms` }}
-                            onMouseEnter={(event) => {
-                              activeMoveRef.current = event.currentTarget;
-                              setHoveredMoveIdx(index);
+                            onMouseEnter={() => {
+                              if (movesArmed) setHoveredMoveIdx(index);
+                            }}
+                            onMouseMove={() => {
+                              if (movesArmed && hoveredMoveIdx !== index) setHoveredMoveIdx(index);
                             }}
                             onMouseLeave={() => {
                               setHoveredMoveIdx((prev) => (prev === index ? null : prev));
                             }}
-                            onFocus={(event) => {
-                              activeMoveRef.current = event.currentTarget;
-                              setHoveredMoveIdx(index);
-                            }}
+                            onFocus={() => setHoveredMoveIdx(index)}
                             onBlur={() => {
                               setHoveredMoveIdx((prev) => (prev === index ? null : prev));
                             }}
                             onClick={(event) => {
                               setHoveredMoveIdx(null);
+                              parkedPointer.current = event.detail > 0 ? { x: event.clientX, y: event.clientY } : null;
                               commit(index, event.currentTarget);
                             }}
                           >
@@ -1575,7 +1630,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                               <span className="pt-1 t-small leading-snug text-ink">{move.text}</span>
                             </span>
                             {hints && !isBoss && (
-                              <span className="flex flex-wrap items-center gap-1.5 pl-8 opacity-0 transition-opacity duration-quick group-hover:opacity-100 group-focus-visible:opacity-100">
+                              <span data-hint-chips="" className="flex flex-wrap items-center gap-1.5 pl-8 opacity-0 transition-opacity duration-quick group-hover:opacity-100 group-focus-visible:opacity-100">
                                 <span className="rounded-sm bg-deep px-2 py-0.5 text-small font-medium text-charcoal">
                                   {intentTag}
                                 </span>
@@ -1591,12 +1646,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                       });
                     })()}
                   </div>
-                  <TurnHandoffTether
-                    originRef={youPillRef}
-                    targetRef={activeMoveRef}
-                    isActive={youLit && hoveredMoveIdx !== null}
-                    activeIndex={hoveredMoveIdx}
-                  />
                 </div>
               )}
 
@@ -1666,6 +1715,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
  */
 function ReactionCard({
   reaction,
+  status,
   settled,
   lessonReady,
   speakerName,
@@ -1673,7 +1723,6 @@ function ReactionCard({
   done,
   walkedOut,
   reduced,
-  signalLabel,
   pushbackChoice,
   onResolvePushback,
   onContinue,
@@ -1686,6 +1735,8 @@ function ReactionCard({
     upgraded: { signal: SignalId; level: 'opened' | 'verified' } | null;
     pushback?: PushbackBeat | null;
   };
+  /** Who has the floor while the exchange plays (2026-12-20): the one line the dock says until Continue. */
+  status: string | null;
   /** False while the reveal plays: the learner's line shows, the verdict lands on the `state` beat. */
   settled: boolean;
   /** A miss lands in the room first (the cool reply, the posture), then its lesson and Continue (Round 11, T5). */
@@ -1696,24 +1747,13 @@ function ReactionCard({
   done: boolean;
   walkedOut: boolean;
   reduced: boolean;
-  signalLabel: (signal: SignalId) => string;
   pushbackChoice: PushbackChoice | null;
   onResolvePushback: (decision: PushbackChoice) => void;
   onContinue: () => void;
   onFinish: () => void;
 }) {
-  const { learnerTurn, outcome, upgraded, pushback } = reaction;
-  const [showElite, setShowElite] = useState(false);
+  const { outcome, pushback } = reaction;
   const good = outcome.kind === 'elite';
-  // One feedback stack from one source, the picked option (UX-03). A strong move has no verdict word (Round 11, T3): the
-  // room is the result, and only a signal it moved gets a quiet chip. A miss names its failure, then the lesson.
-  const headline = upgraded
-    ? `${signalLabel(upgraded.signal)} ${upgraded.level === 'verified' ? 'verified' : 'opened'}`
-    : !good
-      ? (outcome.failure?.label ?? verdictWord(outcome.verdict))
-      : null;
-  const showStack = settled && (good || lessonReady);
-  const why = !good ? (outcome.failure?.lesson ?? outcome.why) : null;
   const waitingPushback = Boolean(pushback && pushbackChoice === null);
   const rise = reduced ? '' : 'animate-rise';
 
@@ -1742,49 +1782,10 @@ function ReactionCard({
       )}
 
       <div className="room-reaction-bar flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        {/* The lesson sits under the buyer's line it explains (2026-12-20, playthrough audit); the dock keeps who has the
+            floor and the one action. */}
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
-          {showStack && headline && (
-            <div data-feedback-stack="" className="flex flex-col gap-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  data-verdict=""
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-small font-medium ${
-                    good || upgraded ? 'bg-profit-soft text-profit-ink' : 'bg-deep text-ink'
-                  }`}
-                >
-                  {good || upgraded ? (
-                    <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-                  ) : (
-                    <MessageSquareWarning className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                  {headline}
-                </span>
-                {!good && (
-                  <button
-                    type="button"
-                    data-elite-toggle=""
-                    onClick={() => setShowElite((open) => !open)}
-                    aria-expanded={showElite}
-                    aria-keyshortcuts="E"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 text-small font-medium text-charcoal transition hover:text-ink"
-                  >
-                    {showElite ? 'Hide elite move' : 'Elite move'}
-                    <span className="hidden rounded-xs border border-rule-strong px-1 t-small font-medium text-charcoal lg:inline">E</span>
-                  </button>
-                )}
-              </div>
-              {why && (
-                <p className="line-clamp-2 text-small font-medium text-ink">
-                  {why}
-                </p>
-              )}
-              {!good && showElite && (
-                <p className="line-clamp-2 rounded-tile border border-tableHairline bg-paper px-3 py-1.5 text-small font-medium text-charcoal">
-                  <span className="font-medium text-profit-ink">Elite:</span> “{outcome.elite}”
-                </p>
-              )}
-            </div>
-          )}
+          <YouStatus status={status} />
         </div>
 
         <div className="flex shrink-0 items-center justify-end gap-4">
@@ -1835,6 +1836,58 @@ function ReactionCard({
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Who has the floor, in the dock (2026-12-20): replaces the floating table pill, so the room never says it twice. */
+function YouStatus({ status }: { status: string | null }) {
+  if (!status) return <span aria-hidden="true" />;
+  const speaking = status === 'You · Speaking';
+  return (
+    <p data-you-status="" aria-live="polite" className="inline-flex items-center gap-2 t-small font-medium text-slate">
+      <span className={`h-2 w-2 shrink-0 rounded-full ${speaking ? 'live-dot bg-profit' : 'bg-slate/60'}`} aria-hidden="true" />
+      {status}
+    </p>
+  );
+}
+
+/**
+ * A miss's lesson, under the buyer's line it explains (2026-12-20, playthrough audit: the sting landed on the table and
+ * its reason sat at the floor's far edge). One feedback stack: the failure, its rule, and the elite move one tap away (E).
+ */
+function MissLesson({ outcome }: { outcome: Outcome }) {
+  const [showElite, setShowElite] = useState(false);
+  const headline = outcome.failure?.label ?? verdictWord(outcome.verdict);
+  const why = outcome.failure?.lesson ?? outcome.why;
+  return (
+    <div data-feedback-stack="" className="animate-rise mt-3 flex flex-col gap-1.5 border-t border-tableHairline pt-2 text-left">
+      <div className="flex items-center justify-between gap-2">
+        <span data-verdict="" className="inline-flex items-center gap-1 rounded-full bg-deep px-3 py-1 text-small font-medium text-ink">
+          <MessageSquareWarning className="h-3.5 w-3.5" aria-hidden="true" />
+          {headline}
+        </span>
+        <button
+          type="button"
+          data-elite-toggle=""
+          onClick={(event) => {
+            event.stopPropagation();
+            setShowElite((open) => !open);
+          }}
+          aria-expanded={showElite}
+          aria-keyshortcuts="E"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 text-small font-medium text-charcoal transition hover:text-ink"
+        >
+          {showElite ? 'Hide elite move' : 'Elite move'}
+          <span className="hidden rounded-xs border border-rule-strong px-1 t-small font-medium text-charcoal lg:inline">E</span>
+        </button>
+      </div>
+      {why && <p className="t-small font-medium text-ink">{why}</p>}
+      {showElite && (
+        <p className="rounded-tile border border-tableHairline bg-paper px-3 py-1.5 text-small font-medium text-charcoal">
+          <span className="font-medium text-profit-ink">Elite:</span> “{outcome.elite}”
+        </p>
+      )}
     </div>
   );
 }
