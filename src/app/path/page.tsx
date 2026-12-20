@@ -21,6 +21,8 @@ import { addOrActivateTrajectory, markSignalsSeen, setReviewer } from '@/lib/sto
 import { dayKey } from '@/lib/engagement';
 import { dueSharpen } from '@/lib/sharpen';
 import { useAppState } from '@/lib/use-app-state';
+import { publicAsset } from '@/lib/logos';
+import { resolveRoomStage } from '@/lib/room-stages';
 
 export default function PathPage() {
   const { state, update } = useAppState();
@@ -164,7 +166,22 @@ export default function PathPage() {
                       {activeSlot.goalNode}
                     </div>
                   </div>
-                  <div className="shrink-0 sm:pt-1">{activeSlot.actionButton}</div>
+                  <div className="flex shrink-0 items-center gap-3 sm:pt-1">
+                    {node.kind === 'drill' && (
+                      // The room this meeting is held in (2026-12-20): the same painting the room opens on, so the deal and the room read as one place.
+                      <img
+                        data-room-thumb=""
+                        src={publicAsset(resolveRoomStage({ dealId: trajectory.id, verticalId: trajectory.verticalId }).background.mobile)}
+                        alt=""
+                        aria-hidden="true"
+                        width={80}
+                        height={44}
+                        decoding="async"
+                        className="hidden h-tap w-20 shrink-0 rounded-sm border border-hairline object-cover sm:block"
+                      />
+                    )}
+                    {activeSlot.actionButton}
+                  </div>
                 </div>
                 {activeSlot.prepFooter}
               </div>
@@ -253,7 +270,7 @@ export default function PathPage() {
   );
 
   return (
-    <AppShell state={state} trajectory={trajectory}>
+    <AppShell state={state} trajectory={trajectory} backdrop="dealCenter">
       <WorkspacePage>
         <PageShellHeader title="Deal" hidden={Boolean(upNext)} />
 

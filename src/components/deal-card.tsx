@@ -6,7 +6,7 @@ import { ArrowRight, Check, ChevronDown, ChevronRight, Repeat } from 'lucide-rea
 import { briefFaces } from '@/components/brief/brief-people';
 import { ProofMeter, VendorBadge } from '@/components/ui';
 import { VetoBadge } from '@/components/veto-badge';
-import { categoryStyle } from '@/lib/brand';
+import { RolePortrait } from '@/components/reveal/role-portrait';
 import { dealBrief } from '@/lib/brief';
 import { forecastFor, provenOutside } from '@/lib/forecast';
 import { boardSeenSnapshot, dealBoard, signalSignature, unseenBoardCounts } from '@/lib/deal-board';
@@ -356,7 +356,6 @@ export function DealCard({
   const economics = dealEconomics(curriculum, trajectory);
   const cluster = curriculum.clusters[trajectory.clusterId];
   const vertical = curriculum.verticals[trajectory.verticalId];
-  const palette = categoryStyle(cluster?.stack_order);
   const matchup = `${brief.company?.seat.name ?? cluster?.display_name ?? ''} × ${vertical?.display_name ?? ''}`;
 
   const drill = node.kind === 'drill' ? /\/drill-(\d+)$/.exec(node.href) : null;
@@ -403,7 +402,6 @@ export function DealCard({
   const mission = drill ? meetingMission(curriculum, trajectory, tier, drillIndex, nameFor) : null;
   const note = mission?.note ?? null;
   const noteState = { slippedBy: mission?.slippedBy ?? null };
-  const goal = mission?.goal || thesis;
   const bannerGoal = mission?.headline ?? thesis;
 
   const vetoName = veto ? (veto.name === veto.role ? (faces[veto.name]?.firstName ?? veto.role) : veto.name) : '';
@@ -450,7 +448,9 @@ export function DealCard({
   ].filter((line): line is string => Boolean(line));
   if (briefLines.length === 0 && thesis) briefLines.push(thesis);
 
-  const tagLine = tag && (
+  // The face of the named seat (2026-12-20): the veto holder is a person in the room, not only a pill.
+  const tagFace = tag && faces[tag.veto && veto ? veto.name : tag.name];
+  const tagPill = tag && (
     <span
       data-deal-risk={tag.veto ? 'veto' : 'cooled'}
       className={`inline-flex flex-wrap items-center gap-1.5 rounded-sm px-2 py-1 t-small font-medium ${
@@ -471,6 +471,13 @@ export function DealCard({
         </>
       )}
     </span>
+  );
+  // Both rows that show it are flex rows with a gap, so the face sits beside the pill with no wrapper.
+  const tagLine = tagPill && (
+    <>
+      {tagFace && <RolePortrait assignment={tagFace} size="md" />}
+      {tagPill}
+    </>
   );
 
   const dueRow =

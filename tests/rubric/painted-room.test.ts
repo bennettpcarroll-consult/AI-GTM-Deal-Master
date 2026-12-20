@@ -5,7 +5,7 @@ import { trajectoryId } from '../../src/lib/composer';
 import { CASE_VERTICAL_IDS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { allPaths } from '../../src/lib/paths';
-import { DEFAULT_ROOM, resolveRoomStage, ROOM_IDS, ROOM_STAGES, seatAnchor, SHARED_LAYERS, stableHash } from '../../src/lib/room-stages';
+import { DEFAULT_ROOM, resolveRoomStage, ROOM_IDS, ROOM_STAGES, SCENE_BACKDROPS, seatAnchor, SHARED_LAYERS, stableHash } from '../../src/lib/room-stages';
 
 /**
  * The boardroom stage (2026-12-20). Pilot #1 painted one room; Benney then asked for a multi-room registry: one shared
@@ -101,5 +101,46 @@ describe('boardroom stage, multi-room registry', () => {
     expect(room).toContain('const huddleStage = resolveRoomStage({ dealId: trajectory.id, verticalId: vertical.id });');
     expect(room).toMatch(/for \(const image of \[huddleStage\.background, SHARED_LAYERS\.tableForeground\]\)/);
     expect(room).not.toContain('roomMood');
+  });
+});
+
+/**
+ * One place from the deal to the room (2026-12-20, Benney's backdrop spec): Deal Center and the huddle stand in the
+ * same ink-and-wash world as the room. The scene is decorative and fixed behind the content; cards over it are folio
+ * (near-solid paper, a light blur) so text keeps its contrast (scoped in CSS to the scene root); the veto holder has a face; the active meeting shows its room.
+ */
+describe('scene backdrops, Deal Center and the huddle', () => {
+  it('ships each scene at 1920 and 960, the desktop file within 140 KB', () => {
+    for (const image of Object.values(SCENE_BACKDROPS)) {
+      expect(existsSync(join(ROOT, 'public', image.desktop)), image.desktop).toBe(true);
+      expect(existsSync(join(ROOT, 'public', image.mobile)), image.mobile).toBe(true);
+      expect(kb(image.desktop), image.desktop).toBeLessThanOrEqual(140);
+    }
+    expect(read('scripts/build-room-assets.mjs')).toMatch(/name: 'bg-huddle', trim: 0\.04/);
+  });
+
+  it('keeps the scene behind the page: fixed, inert, hidden from screen readers, veiled in ivory', () => {
+    const backdrop = read('src/components/scene-backdrop.tsx');
+    for (const rule of ['pointer-events-none', 'select-none', 'fixed inset-0 -z-10', 'aria-hidden="true"', 'alt=""', 'opacity-45', 'opacity-50']) {
+      expect(backdrop).toContain(rule);
+    }
+    expect(backdrop).toContain('from-deep/25 via-deep/65 to-deep/95');
+    expect(backdrop).toContain('scene-veil-radial');
+    const css = read('src/app/globals.css');
+    expect(css).toMatch(/\.scene-veil-radial \{\s*background-image: radial-gradient\(/);
+    expect(css).toMatch(/\.scene \.rounded-card\.bg-paper,\s*\.scene \.lit-set \{[^}]*theme\('colors\.paper \/ 92%'\)/);
+    expect(read('src/components/app-shell.tsx')).toContain("backdrop ? 'scene relative isolate bg-deep'");
+    expect(css).toMatch(/\.scene > \.min-h-dvh \{\s*background-color: transparent;/);
+  });
+
+  it('wires Deal Center and the huddle to their scenes, cards over them as folio', () => {
+    const page = read('src/app/path/page.tsx');
+    expect(page).toContain('backdrop="dealCenter"');
+    expect(page).toContain('data-room-thumb=""');
+    expect(page).toContain('resolveRoomStage({ dealId: trajectory.id, verticalId: trajectory.verticalId }).background.mobile');
+    const card = read('src/components/deal-card.tsx');
+    expect(card).toContain('<RolePortrait assignment={tagFace} size="md"');
+    expect(read('src/components/room-session.tsx')).toMatch(/<div className="scene relative isolate bg-deep">\s*<SceneBackdrop scene="huddle" \/>\s*<FocusScreen/);
+    expect(read('src/components/reveal/huddle.tsx')).toContain('className="lit-set ');
   });
 });
