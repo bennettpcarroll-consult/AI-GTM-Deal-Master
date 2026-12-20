@@ -81,6 +81,9 @@ import { moduleForMeeting, moduleHref, moduleOutcome } from '@/lib/modules';
 import { FocusScreen, ProgressBar, ProofMeter, DebriefHeader, SignalState } from './ui';
 import { Coachmark, completeOnboarding, HintStrip, useMinWidth, useOnboardingCue } from './onboarding';
 import { fillCue } from '@/lib/onboarding';
+import { preload } from 'react-dom';
+import { roomMood, stageFor, stageImage } from '@/lib/room-stages';
+import { publicAsset } from '@/lib/logos';
 
 interface RoomSessionProps {
   trajectory: Trajectory;
@@ -835,6 +838,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   );
 
   if (phase === 'huddle') {
+    // The painted room's first three layers load during the huddle, so Walk in lands on a whole room (Pilot #1).
+    const huddleStage = stageFor(vertical.id, 4);
+    if (huddleStage) {
+      for (const layer of [huddleStage.layers.exterior.neutral, huddleStage.layers.roomShell, huddleStage.layers.tableForeground]) {
+        preload(publicAsset(stageImage(huddleStage, layer, 1920)), { as: 'image', fetchPriority: 'low' });
+      }
+    }
     const firstRoom = trajectory.sessions.length === 0;
     const retry = !isBoss && trajectory.sessions.some((session) => session.tier === tier && session.drillId === (drill?.id ?? null) && !session.passed);
     // No percent in the huddle (Round 14, B-018): the rule in words; the deal desk speaks on the debrief.
@@ -980,14 +990,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         firstPass={debrief.firstPass}
         drillIndex={drillIndex}
         room={debrief.room}
-        title={title}
         kicker={kicker}
         isBoss={isBoss}
         tier={tier}
-        skills={skills}
         trajectoryId={trajectory.id}
         signalLabel={signalLabel}
-        color={color}
         onRetake={onRetake}
         scene={scene}
         personas={payload.personas}
@@ -1025,6 +1032,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     : allTurns;
   const spoken = spokenTurns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole);
   const table = committeeSeats(scene, payload.personas, [...castSpeakers, ...spoken]);
+  // The painted boardroom (Pilot #1): banking rooms with the four-seat table; every other room keeps the drawn stage.
+  const paintedStage = stageFor(vertical.id, Math.min(table.length, 5));
   const cutInCast = activeCutIn
     ? castLookup(
         table.some((seat) => seat.role === activeCutIn.role)
@@ -1372,6 +1381,15 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           sceneAttn={attn.scene}
           speakerAttn={attn.speaker}
           onTableTap={reveal.busy ? reveal.skip : undefined}
+          art={
+            paintedStage
+              ? {
+                  stage: paintedStage,
+                  mood: roomMood({ statuses: roomSignals.map((signal) => signalStatuses[signal]), coldSeats: shownRoom.cold?.length ?? 0 }),
+                  prop: carried?.rows && carried.rows.length > 0 ? 'cost-sheet' : null
+                }
+              : null
+          }
           asideOverlay={
             // The team speaks on the stage only when someone cuts in; otherwise its notes wait in the backchannel pill (Round 8, T1).
             visibleMessages.length > 0 && activeCutIn ? (
@@ -2159,14 +2177,11 @@ function Debrief({
   firstPass,
   drillIndex,
   room,
-  title,
   kicker,
   isBoss,
   tier,
-  skills,
   trajectoryId,
   signalLabel,
-  color,
   onRetake,
   scene,
   personas,
@@ -2181,14 +2196,11 @@ function Debrief({
   firstPass: boolean;
   drillIndex: number;
   room: RoomState;
-  title: string;
   kicker: string;
   isBoss: boolean;
   tier: Tier;
-  skills: Skill[];
   trajectoryId: string;
   signalLabel: (signal: SignalId) => string;
-  color: string;
   onRetake: () => void;
   scene: ArcScene | null;
   personas: { role: string }[];

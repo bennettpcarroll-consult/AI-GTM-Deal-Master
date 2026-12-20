@@ -883,3 +883,80 @@
     min-width: 0;
   }
 }
+
+/* The painted boardroom (Pilot #1, 2026-12-20, src/lib/room-stages.ts). Every layer is painted on one 16:9 camera, so
+   each box covers the stage at 16:9 from the bottom edge (the ceiling crops first) and the layers stay in register. */
+.painted-room {
+  position: relative;
+  overflow: hidden;
+}
+.room-art-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+  z-index: 0;
+}
+.room-art-frame[data-meeting-ended] {
+  opacity: 0.6;
+}
+.room-art-seats {
+  z-index: 10;
+}
+.room-art-front {
+  z-index: 20;
+}
+.room-art-box {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: max(100cqw, calc(100cqh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  transform: translateX(-50%);
+}
+.room-art-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+.room-art-seat {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+}
+.room-art-prop {
+  position: absolute;
+  height: auto;
+  transform: translate(-50%, -50%);
+  user-select: none;
+}
+.painted-room-line {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.painted-room .tabletop-dialogue {
+  width: 100%;
+}
+.painted-room .table-corner-left-flank,
+.painted-room .table-corner-right-flank {
+  margin: 0;
+}
+/* Over a painted room a seat must read on its own: solid paper, no see-through recede, and no pointer to a drawn rim. */
+.painted-room .table-seat-receded {
+  opacity: 0.94;
+}
+.painted-room .seat-card-compact {
+  @apply bg-paper shadow-sm;
+}
+.painted-room .seat-vector-left,
+.painted-room .seat-vector-right,
+.painted-room .seat-vector-top {
+  display: none;
+}
