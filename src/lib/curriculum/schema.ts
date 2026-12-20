@@ -618,7 +618,7 @@ export const roomSchema = z.object({
     goal_sized: nonEmpty
   }),
   /** Catch the row (Round 14, T8): the SE's cost sheet in the huddle, one row Finance would send back. */
-  cost_sheet: z.object({ title: nonEmpty, ask: nonEmpty, volume: nonEmpty, year_one: nonEmpty, three_year: nonEmpty, share: nonEmpty, signs: nonEmpty, right: nonEmpty, not_that: nonEmpty, why_cosign: nonEmpty, why_commit: nonEmpty }),
+  cost_sheet: z.object({ title: nonEmpty, chip: nonEmpty, ask: nonEmpty, volume: nonEmpty, year_one: nonEmpty, three_year: nonEmpty, share: nonEmpty, signs: nonEmpty, right: nonEmpty, not_that: nonEmpty, why_cosign: nonEmpty, why_commit: nonEmpty }),
   /** The squeeze (Round 14, T9): the buyer asks past the discount band; hold, trade a term inside it, or concede over it. */
   pushback: z.object({ challenge: nonEmpty, hold: nonEmpty, trade: nonEmpty, concede: nonEmpty, held: nonEmpty, traded: nonEmpty, conceded: nonEmpty, band: nonEmpty }),
   /** The front door's ladder (Round 14, A-016): the five stages, each with its exit criteria. */

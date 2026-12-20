@@ -414,7 +414,7 @@ export function WideTableStage({
   const rightFlank = isFiveSeatArc ? visibleSeats[4] : visibleSeats[3];
 
   // The painted boardroom (Pilot #1): the same seats and line, stood in the painting's four chairs.
-  if (art && !isFiveSeatArc) {
+  if (art) {
     return (
       <PaintedRoom
         stage={art.stage}
@@ -425,8 +425,10 @@ export function WideTableStage({
         seats={{
           left: leftFlank ? renderSeat(leftFlank, 0) : null,
           topLeft: topSeats[0] ? renderSeat(topSeats[0], 1) : null,
-          topRight: topSeats[1] ? renderSeat(topSeats[1], 2) : null,
-          right: rightFlank ? renderSeat(rightFlank, 3) : null
+          ...(isFiveSeatArc
+            ? { topCenter: renderSeat(topSeats[1], 2), topRight: renderSeat(topSeats[2], 3) }
+            : { topRight: topSeats[1] ? renderSeat(topSeats[1], 2) : null }),
+          right: rightFlank ? renderSeat(rightFlank, isFiveSeatArc ? 4 : 3) : null
         }}
         aside={asideOverlay}
         absent={absentNames.length > 0 ? `Not in this room: ${absentNames.join(', ')}` : null}

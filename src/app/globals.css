@@ -873,14 +873,21 @@
   .print-memo { position: absolute; inset: 0 0 auto 0; box-shadow: none; border: 0; }
 }
 
-/* One spine (2026-12-20): Brief and the win conditions, the meeting counter, the team. Below xl the sides keep their
-   width and the counter takes what is left, so the win conditions never slide under it at 1024. */
-@media (min-width: 1024px) and (max-width: 1279px) {
+/* One spine (2026-12-20): Brief and the win conditions, the meeting counter, the team. The sides keep their width and
+   the counter takes what is left, at every desktop width: with three equal columns the right side (cost sheet, team,
+   Hints, Sound) outgrew its third at 1288 and covered the counter. */
+@media (min-width: 1024px) {
   .drill-row-chrome .flow-bar {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
   .drill-row-chrome .flow-progress {
     min-width: 0;
+  }
+}
+/* Below xl the meeting's caption keeps its words and the segment track gives way first. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .drill-row-chrome .flow-progress > [role='progressbar'] {
+    min-width: 2rem;
   }
 }
 
@@ -927,6 +934,14 @@
   position: absolute;
   transform: translate(-50%, -100%);
   pointer-events: auto;
+}
+/* Below xl the painting is cropped tighter while the cards keep their size: five seats would touch, so they stand a
+   little smaller, scaled from the chair so they stay seated. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .room-art-seat {
+    transform-origin: 50% 100%;
+    scale: 0.85;
+  }
 }
 .room-art-prop {
   position: absolute;
