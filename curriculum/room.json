@@ -141,6 +141,7 @@
   },
   "cost_sheet": {
     "title": "Cost sheet · Simulated",
+    "chip": "Cost sheet",
     "ask": "One row is wrong. Which would Finance send back?",
     "volume": "Volume",
     "year_one": "Year 1 commit",

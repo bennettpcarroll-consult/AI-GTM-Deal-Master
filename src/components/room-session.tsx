@@ -817,7 +817,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         className={`inline-flex h-8 items-center gap-1.5 rounded-full border border-hairline px-3 text-small font-medium transition hover:border-rule-strong hover:text-ink ${hints ? 'bg-paper text-ink' : 'bg-paper text-slate'}`}
       >
         {hints ? <Lightbulb className="h-4 w-4 shrink-0" aria-hidden="true" /> : <LightbulbOff className="h-4 w-4 shrink-0" aria-hidden="true" />}
-        <span className="hidden xl:inline">Hints</span>
+        <span className="hidden wide:inline">Hints</span>
       </button>
       <button
         type="button"
@@ -832,18 +832,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         className={`inline-flex h-8 items-center gap-1.5 rounded-full border border-hairline px-3 text-small font-medium transition hover:border-rule-strong hover:text-ink ${muted ? 'bg-paper text-slate' : 'bg-paper text-ink'}`}
       >
         {muted ? <VolumeX className="h-4 w-4 shrink-0" aria-hidden="true" /> : <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />}
-        <span className="hidden xl:inline">Sound</span>
+        <span className="hidden wide:inline">Sound</span>
       </button>
     </div>
   );
 
   if (phase === 'huddle') {
     // The painted room's first three layers load during the huddle, so Walk in lands on a whole room (Pilot #1).
-    const huddleStage = stageFor(vertical.id, 4);
-    if (huddleStage) {
-      for (const layer of [huddleStage.layers.exterior.neutral, huddleStage.layers.roomShell, huddleStage.layers.tableForeground]) {
-        preload(publicAsset(stageImage(huddleStage, layer, 1920)), { as: 'image', fetchPriority: 'low' });
-      }
+    const huddleStage = stageFor(vertical.id);
+    for (const layer of [huddleStage.layers.exterior.neutral, huddleStage.layers.roomShell, huddleStage.layers.tableForeground]) {
+      preload(publicAsset(stageImage(huddleStage, layer, 1920)), { as: 'image', fetchPriority: 'low' });
     }
     const firstRoom = trajectory.sessions.length === 0;
     const retry = !isBoss && trajectory.sessions.some((session) => session.tier === tier && session.drillId === (drill?.id ?? null) && !session.passed);
@@ -1032,8 +1030,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     : allTurns;
   const spoken = spokenTurns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole);
   const table = committeeSeats(scene, payload.personas, [...castSpeakers, ...spoken]);
-  // The painted boardroom (Pilot #1): banking rooms with the four-seat table; every other room keeps the drawn stage.
-  const paintedStage = stageFor(vertical.id, Math.min(table.length, 5));
+  // The painted boardroom (Pilot #1, rolled out to every room 2026-12-20).
+  const paintedStage = stageFor(vertical.id);
   const cutInCast = activeCutIn
     ? castLookup(
         table.some((seat) => seat.role === activeCutIn.role)
@@ -1053,7 +1051,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       ? {
           label: activeDelegatedOption.title,
           title: `${pod.members.se.shortName} · ${pod.members.se.roleTag}`,
-          ...(roomSheet ? { rows: roomSheet.fixed } : { line: activeDelegatedOption.unlocksProofChip?.label ?? activeDelegatedOption.title })
+          ...(roomSheet ? { rows: roomSheet.fixed, short: curriculum.room.cost_sheet.chip } : { line: activeDelegatedOption.unlocksProofChip?.label ?? activeDelegatedOption.title })
         }
       : drillIndex === 0 && huddlePicked
         ? { label: selectedPlay.label, title: `${pod.members.se.shortName} · ${pod.members.se.roleTag}`, line: selectedPlay.preCallNote }
@@ -1381,15 +1379,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           sceneAttn={attn.scene}
           speakerAttn={attn.speaker}
           onTableTap={reveal.busy ? reveal.skip : undefined}
-          art={
-            paintedStage
-              ? {
-                  stage: paintedStage,
-                  mood: roomMood({ statuses: roomSignals.map((signal) => signalStatuses[signal]), coldSeats: shownRoom.cold?.length ?? 0 }),
-                  prop: carried?.rows && carried.rows.length > 0 ? 'cost-sheet' : null
-                }
-              : null
-          }
+          art={{
+            stage: paintedStage,
+            mood: roomMood({ statuses: roomSignals.map((signal) => signalStatuses[signal]), coldSeats: shownRoom.cold?.length ?? 0 }),
+            prop: carried?.rows && carried.rows.length > 0 ? 'cost-sheet' : null
+          }}
           asideOverlay={
             // The team speaks on the stage only when someone cuts in; otherwise its notes wait in the backchannel pill (Round 8, T1).
             visibleMessages.length > 0 && activeCutIn ? (

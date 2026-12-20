@@ -2,10 +2,10 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { publicAsset } from '@/lib/logos';
-import { stageImage, type RoomMood, type RoomStageManifest, type StageSeatSlot } from '@/lib/room-stages';
+import { seatAnchor, stageImage, type RoomMood, type RoomStageManifest, type StageSeatSlot } from '@/lib/room-stages';
 
 const MOODS: RoomMood[] = ['neutral', 'guarded', 'approved'];
-const SLOTS: StageSeatSlot[] = ['left', 'topLeft', 'topRight', 'right'];
+const SLOTS: StageSeatSlot[] = ['left', 'topLeft', 'topCenter', 'topRight', 'right'];
 
 /** The phone build and the desktop build of one layer, as `src` and `srcSet`. */
 function sources(stage: RoomStageManifest, layer: string) {
@@ -52,7 +52,7 @@ export function PaintedRoom({
   prop: string | null;
   ended: boolean;
   topSpeaker: boolean;
-  seats: Record<StageSeatSlot, ReactNode>;
+  seats: Partial<Record<StageSeatSlot, ReactNode>>;
   aside?: ReactNode;
   absent?: string | null;
   children: ReactNode;
@@ -63,6 +63,7 @@ export function PaintedRoom({
     return () => window.clearTimeout(id);
   }, []);
   const propLayer = prop ? stage.layers.props[prop] : undefined;
+  const fiveSeats = Boolean(seats.topCenter);
 
   return (
     <section
@@ -98,7 +99,7 @@ export function PaintedRoom({
               key={slot}
               data-stage-seat={slot}
               className="room-art-seat"
-              style={{ left: `${stage.seatAnchors[slot].x}%`, top: `${stage.seatAnchors[slot].y}%` }}
+              style={{ left: `${seatAnchor(stage, slot, fiveSeats).x}%`, top: `${seatAnchor(stage, slot, fiveSeats).y}%` }}
             >
               {seats[slot]}
             </div>

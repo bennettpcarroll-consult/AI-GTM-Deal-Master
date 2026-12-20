@@ -10,6 +10,8 @@ import { RolePortrait } from './role-portrait';
 /** What you carried in from the huddle (2026-12-15): its label on the chip, its contents one tap away. */
 export interface CarriedPick {
   label: string;
+  /** The chip's words in the header ("Cost sheet"); the full label leads the peek, so the header never runs long. */
+  short?: string;
   title: string;
   rows?: { label: string; value: string }[];
   line?: string;
@@ -107,7 +109,7 @@ export function DealTelemetryRibbon({
           data-win-conditions=""
           className="group/win relative inline-flex min-h-tap min-w-0 shrink items-center gap-3 rounded-full border border-tableHairline bg-paper px-4 transition hover:border-ink"
         >
-          <span className="text-small font-medium text-slate">{label}</span>
+          <span className="hidden text-small font-medium text-slate xl:inline">{label}</span>
           {SIGNAL_IDS.filter((signal) => signals.includes(signal)).map((signal) => {
             const st = signalStatuses[signal] ?? 'pending';
             const isRisk = st === 'at_risk' || st === 'blocked';
@@ -173,7 +175,7 @@ export function DealTelemetryRibbon({
               </span>
             ))}
           </span>
-          <span>{teamLabel}</span>
+          <span className="hidden wide:inline">{teamLabel}</span>
           {unreadCount > 0 && (
             <span
               key={badgePulseKey}
@@ -218,11 +220,13 @@ function CarriedChip({ carried }: { carried: CarriedPick }) {
         type="button"
         data-carried-pick=""
         aria-expanded={open}
+        aria-label={carried.label}
         onClick={() => setOpen((value) => !value)}
         className="inline-flex min-h-tap max-w-column items-center gap-2 rounded-full border border-tableHairline bg-paper px-4 text-small font-medium text-ink transition hover:border-ink"
       >
         <FileText className="h-4 w-4 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
-        <span className="truncate" data-allow-truncate="">{carried.label}</span>
+        {/* Icon only below 1440 (2026-12-20): at 1288 the chip, the team and the counter did not fit on one row. */}
+        <span className="hidden truncate wide:inline" data-allow-truncate="">{carried.short ?? carried.label}</span>
         <ChevronDown className={`h-4 w-4 shrink-0 text-slate transition-transform duration-pop ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       {open && (
@@ -231,6 +235,7 @@ function CarriedChip({ carried }: { carried: CarriedPick }) {
           className="absolute right-0 top-full z-30 mt-2 flex w-max max-w-column flex-col gap-2 rounded-tile border border-hairline bg-paper p-4 shadow-float"
         >
           <p className="text-small font-medium text-slate">{carried.title}</p>
+          {carried.short && <p className="t-small font-medium text-ink">{carried.label}</p>}
           {carried.rows && (
             <ul className="flex flex-col gap-1">
               {carried.rows.map((row) => (

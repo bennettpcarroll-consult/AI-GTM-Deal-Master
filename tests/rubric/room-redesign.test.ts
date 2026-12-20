@@ -43,9 +43,9 @@ describe('Tactical Boardroom wave 2: one spine', () => {
     expect(css).not.toContain('.drill-row-telemetry');
     expect(room).toContain('slot="win"');
     expect(room).toContain('slot="team"');
-    // Icons alone below xl, so the row fits at 1024.
-    expect(room).toContain('<span className="hidden xl:inline">Hints</span>');
-    expect(room).toContain('<span className="hidden xl:inline">Sound</span>');
+    // Icons alone below 1440 (2026-12-20: at 1288 the labelled controls and the cost sheet covered the counter).
+    expect(room).toContain('<span className="hidden wide:inline">Hints</span>');
+    expect(room).toContain('<span className="hidden wide:inline">Sound</span>');
   });
 
   it('the +1 sits on the chip that moved, and a proven chip keeps the buyer\'s words on hover', () => {
