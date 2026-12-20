@@ -10,8 +10,8 @@ import { StakeholderBadge } from '@/components/ui';
 import { SeatTag, type SeatTagInfo } from './seat-tag';
 import { RolePortrait } from './role-portrait';
 import { RoomBackdrop } from './room-backdrop';
-import { PaintedRoom } from './painted-room';
-import type { RoomMood, RoomStageManifest } from '@/lib/room-stages';
+import { BoardroomStage } from './boardroom-stage';
+import type { RoomStageManifest } from '@/lib/room-stages';
 
 type SeatSlot = 'left-flank' | 'far-left' | 'far-center' | 'far-right' | 'right-flank';
 
@@ -135,7 +135,7 @@ export function WideTableStage({
   art = null
 }: {
   /** A painted stage for this room (src/lib/room-stages.ts) and the meeting's mood; null keeps the drawn stage. */
-  art?: { stage: RoomStageManifest; mood: RoomMood; prop?: string | null } | null;
+  art?: { stage: RoomStageManifest; prop?: string | null } | null;
   /** Attention levels for this beat (tokens.ts BEAT_ATTENTION): the table and silent seats, the speaker. */
   sceneAttn?: number;
   speakerAttn?: number;
@@ -413,12 +413,11 @@ export function WideTableStage({
   const topSeats = isFiveSeatArc ? visibleSeats.slice(1, 4) : visibleSeats.slice(1, 3);
   const rightFlank = isFiveSeatArc ? visibleSeats[4] : visibleSeats[3];
 
-  // The painted boardroom (Pilot #1): the same seats and line, stood in the painting's four chairs.
+  // The boardroom stage: the same seats and line, stood in the deal's room (`resolveRoomStage`).
   if (art) {
     return (
-      <PaintedRoom
+      <BoardroomStage
         stage={art.stage}
-        mood={art.mood}
         prop={art.prop ?? null}
         ended={ended}
         topSpeaker={isTopSpeakerActive}
@@ -434,7 +433,7 @@ export function WideTableStage({
         absent={absentNames.length > 0 ? `Not in this room: ${absentNames.join(', ')}` : null}
       >
         {dialogue}
-      </PaintedRoom>
+      </BoardroomStage>
     );
   }
 

@@ -1,0 +1,172 @@
+#!/usr/bin/env node
+/**
+ * Builds every boardroom's web images from its painted masters (multi-room registry, 2026-12-20).
+ *
+ *   node scripts/build-room-assets.mjs [raw root]
+ *
+ * The raw root (default: the project files' `rooms/`, or $ROOM_RAW) holds one folder per room. The masters stay out
+ * of the repo and the site, because public/ ships every file it holds:
+ *   _shared/raw/table-foreground.png, _shared/raw/prop-*.png   cut-outs every room shares (real alpha required)
+ *   <room id>/raw/bg.png                                        the room's one background (else bg-neutral.png,
+ *                                                               else the folder's only .png or .jpg)
+ * Folders starting with `_` other than `_shared` are archives and are skipped.
+ *
+ * It uses the Chromium Playwright already ships (no image dependency) and:
+ *   1. checks every master is the table's exact 16:9 size, so one shared tabletop lies on every room without a seam;
+ *   2. writes each background opaque at 1920x1080 (quality 0.82) and 960x540 (0.80) to public/rooms/<id>/bg-*.webp,
+ *      stepping the desktop quality down (not below 0.60) until it fits 160 KB, and fails if it still does not;
+ *   3. writes the shared tabletop and props to public/rooms/_shared/ (props cropped to their painted pixels);
+ *   4. fails fast when the built rooms and `ROOM_IDS` in src/lib/room-stages.ts differ, either way.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+// Playwright's Chromium is the image encoder (no image dependency); require() resolves it as the earlier .cjs did.
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const RAW_ROOT = process.argv[2] ?? process.env.ROOM_RAW ?? '/mnt/project-files/rooms';
+const PUBLIC_ROOMS = path.join(ROOT, 'public', 'rooms');
+const BG_BUDGET_KB = 160;
+const BG_SIZES = [
+  { suffix: '1920', width: 1920, quality: 0.82, budget: BG_BUDGET_KB },
+  { suffix: '960', width: 960, quality: 0.8 }
+];
+const SHARED_SIZES = [
+  { suffix: '1920', width: 1920, quality: 0.82 },
+  { suffix: '960', width: 960, quality: 0.8 }
+];
+
+if (!fs.existsSync(RAW_ROOT)) {
+  console.error(`No raw root at ${RAW_ROOT}. Usage: node scripts/build-room-assets.mjs <raw root>`);
+  process.exit(1);
+}
+
+const registry = [...fs.readFileSync(path.join(ROOT, 'src/lib/room-stages.ts'), 'utf8').matchAll(/^export const ROOM_IDS = \[([^\]]*)\]/gm)]
+  .flatMap((match) => [...match[1].matchAll(/'([a-z0-9-]+)'/g)].map((id) => id[1]));
+if (registry.length === 0) throw new Error('ROOM_IDS not found in src/lib/room-stages.ts');
+
+/** The room's one background master: bg.png, then bg-neutral.png, then the folder's only image. */
+function backgroundOf(dir) {
+  for (const name of ['bg.png', 'bg-neutral.png']) if (fs.existsSync(path.join(dir, name))) return path.join(dir, name);
+  const images = fs.readdirSync(dir).filter((file) => /\.(png|jpe?g)$/i.test(file));
+  return images.length === 1 ? path.join(dir, images[0]) : null;
+}
+
+const encode = async (page, file, sizes, { crop = false, opaque = false } = {}) => {
+  const mime = /\.jpe?g$/i.test(file) ? 'image/jpeg' : 'image/png';
+  const dataUrl = `data:${mime};base64,${fs.readFileSync(file).toString('base64')}`;
+  return page.evaluate(
+    async ({ dataUrl, sizes, crop, opaque }) => {
+      const image = new Image();
+      image.src = dataUrl;
+      await image.decode();
+      const full = document.createElement('canvas');
+      full.width = image.naturalWidth;
+      full.height = image.naturalHeight;
+      const ctx = full.getContext('2d');
+      ctx.drawImage(image, 0, 0);
+      const { data } = ctx.getImageData(0, 0, full.width, full.height);
+      let clear = 0;
+      let minX = full.width, minY = full.height, maxX = 0, maxY = 0;
+      for (let i = 3, p = 0; i < data.length; i += 4, p += 1) {
+        if (data[i] < 250) clear += 1;
+        if (data[i] > 8) {
+          const x = p % full.width, y = (p / full.width) | 0;
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
+      const box = crop && maxX > minX ? { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 } : { x: 0, y: 0, w: full.width, h: full.height };
+      const out = [];
+      for (const { width, quality, budget } of sizes) {
+        const scale = width / full.width;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(box.w * scale);
+        canvas.height = Math.round(box.h * scale);
+        const c = canvas.getContext('2d', { alpha: !opaque });
+        if (opaque) {
+          c.fillStyle = '#fff';
+          c.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        c.imageSmoothingQuality = 'high';
+        c.drawImage(full, box.x, box.y, box.w, box.h, 0, 0, canvas.width, canvas.height);
+        let q = quality;
+        let url = canvas.toDataURL('image/webp', q);
+        // base64 is 4/3 of the bytes
+        while (budget && (url.length - url.indexOf(',') - 1) * 0.75 > budget * 1024 && q > 0.6) {
+          q = Math.round((q - 0.02) * 100) / 100;
+          url = canvas.toDataURL('image/webp', q);
+        }
+        out.push({ url, quality: q, w: canvas.width, h: canvas.height });
+      }
+      return { width: full.width, height: full.height, clear, box, out };
+    },
+    { dataUrl, sizes, crop, opaque }
+  );
+};
+
+const write = (dir, name, result, sizes) =>
+  result.out.map(({ url, quality, w, h }, i) => {
+    const buffer = Buffer.from(url.split(',')[1], 'base64');
+    fs.writeFileSync(path.join(dir, `${name}-${sizes[i].suffix}.webp`), buffer);
+    return { kb: Math.round(buffer.length / 1024), quality, size: `${w}x${h}` };
+  });
+
+const problems = [];
+const browser = await chromium.launch();
+const page = await browser.newPage();
+
+// 1. The shared tabletop and props: the camera every room is painted on.
+const sharedRaw = path.join(RAW_ROOT, '_shared', 'raw');
+const sharedOut = path.join(PUBLIC_ROOMS, '_shared');
+fs.mkdirSync(sharedOut, { recursive: true });
+const sharedNames = ['table-foreground', ...fs.readdirSync(sharedRaw).filter((f) => /^prop-.*\.png$/.test(f)).map((f) => f.replace(/\.png$/, ''))];
+let camera = null;
+for (const name of sharedNames) {
+  const file = path.join(sharedRaw, `${name}.png`);
+  if (!fs.existsSync(file)) throw new Error(`missing ${name}.png in ${sharedRaw}`);
+  const result = await encode(page, file, SHARED_SIZES, { crop: name.startsWith('prop-') });
+  if (result.clear === 0) problems.push(`_shared/${name}: no transparent pixels; re-export it with real alpha.`);
+  if (name === 'table-foreground') camera = `${result.width}x${result.height}`;
+  const sizes = write(sharedOut, name, result, SHARED_SIZES);
+  console.log(`_shared/${name.padEnd(28)} ${sizes.map((s) => `${s.size} ${s.kb} KB`).join('   ')}`);
+}
+
+// 2. One background per room.
+const built = [];
+for (const id of fs.readdirSync(RAW_ROOT).sort()) {
+  if (id.startsWith('_')) continue;
+  const rawDir = path.join(RAW_ROOT, id, 'raw');
+  if (!fs.existsSync(rawDir)) continue;
+  const file = backgroundOf(rawDir);
+  if (!file) {
+    problems.push(`${id}: no raw/bg.png, raw/bg-neutral.png or single image in ${rawDir}`);
+    continue;
+  }
+  const result = await encode(page, file, BG_SIZES, { opaque: true });
+  if (`${result.width}x${result.height}` !== camera) problems.push(`${id}: ${result.width}x${result.height}; the shared table is ${camera}. Paint it on the same camera.`);
+  const outDir = path.join(PUBLIC_ROOMS, id);
+  fs.mkdirSync(outDir, { recursive: true });
+  const sizes = write(outDir, 'bg', result, BG_SIZES);
+  if (sizes[0].kb > BG_BUDGET_KB) problems.push(`${id}: bg-1920 is ${sizes[0].kb} KB at quality ${sizes[0].quality}, budget ${BG_BUDGET_KB} KB`);
+  built.push(id);
+  console.log(`${id.padEnd(36)} ${sizes.map((s) => `${s.size} ${s.kb} KB q${s.quality}`).join('   ')}`);
+}
+await browser.close();
+
+// 3. The registry and the built rooms must agree, both ways.
+for (const id of registry) {
+  if (!built.includes(id) && !fs.existsSync(path.join(PUBLIC_ROOMS, id, 'bg-1920.webp'))) problems.push(`${id}: in ROOM_IDS but has no master and no built background`);
+}
+for (const id of built) if (!registry.includes(id)) problems.push(`${id}: built but not in ROOM_IDS (src/lib/room-stages.ts)`);
+console.log(`Rooms: ${built.join(', ')}`);
+
+if (problems.length) {
+  for (const problem of problems) console.error(problem);
+  process.exit(1);
+}

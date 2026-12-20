@@ -891,8 +891,9 @@
   }
 }
 
-/* The painted boardroom (Pilot #1, 2026-12-20, src/lib/room-stages.ts). Every layer is painted on one 16:9 camera, so
-   each box covers the stage at 16:9 from the bottom edge (the ceiling crops first) and the layers stay in register. */
+/* The boardroom stage (2026-12-20, src/lib/room-stages.ts, BoardroomStage). Every room and the shared tabletop are painted
+   on one 16:9 camera, so each box covers the stage at 16:9 from the bottom edge (the ceiling crops first) and the layers
+   stay in register: room z 0, seats z 20, tabletop and prop z 30, the line z 40. */
 .painted-room {
   position: relative;
   overflow: hidden;
@@ -909,10 +910,10 @@
   opacity: 0.6;
 }
 .room-art-seats {
-  z-index: 10;
+  z-index: 20;
 }
 .room-art-front {
-  z-index: 20;
+  z-index: 30;
 }
 .room-art-box {
   position: absolute;
@@ -951,7 +952,7 @@
 }
 .painted-room-line {
   position: relative;
-  z-index: 30;
+  z-index: 40;
   display: flex;
   flex-direction: column;
   align-items: center;
