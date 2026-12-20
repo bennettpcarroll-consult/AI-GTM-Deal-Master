@@ -24,6 +24,8 @@ import {
 import { loadSellerProfile, saveSellerProfile } from '@/lib/trophy';
 import { useAppState } from '@/lib/use-app-state';
 import { trajectoryLabel } from '@/lib/views';
+import { publicAsset } from '@/lib/logos';
+import { resolveRoomStage } from '@/lib/room-stages';
 
 export default function SettingsPage() {
   const router = useRouter();
@@ -66,7 +68,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <AppShell state={state} trajectory={active}>
+    <AppShell state={state} trajectory={active} backdrop="settings">
       <WorkspacePage>
         <div className="mx-auto flex w-full max-w-stage flex-col gap-5">
           <PageShellHeader title="Settings" />
@@ -102,6 +104,17 @@ export default function SettingsPage() {
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <VendorBadge id={trajectory.seatId} alt={label} />
+                      {/* The room this deal plays in (2026-12-20): switching paths previews the exact boardroom. */}
+                      <img
+                        data-path-room=""
+                        src={publicAsset(resolveRoomStage({ dealId: trajectory.id, verticalId: trajectory.verticalId }).background.mobile)}
+                        alt=""
+                        aria-hidden="true"
+                        width={44}
+                        height={24}
+                        decoding="async"
+                        className="h-6 w-tap shrink-0 rounded-sm border border-hairline object-cover"
+                      />
                       <div className="flex min-w-0 flex-wrap items-center gap-2">
                         <span className="truncate t-body font-medium text-ink" data-allow-truncate>
                           {label}
@@ -178,6 +191,7 @@ export default function SettingsPage() {
                         setPressureNote(mode === 'hostile_board' ? 'Hostile Board active for new meetings' : 'Standard pressure active');
                         play('tick', soundOn);
                       }}
+                      data-veto={mode === 'hostile_board' ? '' : undefined}
                       className="segmented-item"
                     >
                       {mode === 'standard' ? 'Standard' : 'Hostile Board'}

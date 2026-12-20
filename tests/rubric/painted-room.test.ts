@@ -144,3 +144,30 @@ describe('scene backdrops, Deal Center and the huddle', () => {
     expect(read('src/components/reveal/huddle.tsx')).toContain('className="lit-set ');
   });
 });
+
+/**
+ * The studio around the deal (2026-12-20, Benney's second backdrop spec): Skills and Settings take the same scene
+ * pattern, so all three tabs share one identity. Skills marks what the live deal needs with the brand's violet edge;
+ * Settings previews each path's room and tints Hostile Board in the veto's crimson.
+ */
+describe('scene backdrops, Skills and Settings', () => {
+  it('mounts each tab on its scene with the shared pattern', () => {
+    expect(Object.keys(SCENE_BACKDROPS)).toEqual(['dealCenter', 'huddle', 'skills', 'settings']);
+    expect(read('src/app/skills/page.tsx')).toContain('backdrop="skills"');
+    expect(read('src/app/settings/page.tsx')).toContain('backdrop="settings"');
+  });
+
+  it('marks deal-linked prep with the violet edge on Skills', () => {
+    const skills = read('src/app/skills/page.tsx');
+    expect(skills).toContain("data-deal-linked={upNextLabel || module.inDeal ? '' : undefined}");
+    expect(skills.match(/border-l-2[^']*border-l-brand-ink-violet/g)?.length ?? 0).toBe(2);
+  });
+
+  it('previews each path\'s room and tints Hostile Board as a veto on Settings', () => {
+    const settings = read('src/app/settings/page.tsx');
+    expect(settings).toContain('resolveRoomStage({ dealId: trajectory.id, verticalId: trajectory.verticalId }).background.mobile');
+    expect(settings).toContain('data-path-room=""');
+    expect(settings).toContain("data-veto={mode === 'hostile_board' ? '' : undefined}");
+    expect(read('src/app/globals.css')).toMatch(/\.segmented-item\[data-veto\]\[aria-current='page'\] \{ @apply bg-leak-soft text-leak-ink/);
+  });
+});

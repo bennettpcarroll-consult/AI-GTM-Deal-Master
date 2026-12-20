@@ -50,9 +50,14 @@ export const SHARED_LAYERS = {
   } as Record<string, { desktop: string; mobile: string }>
 };
 
-/** The two ambient scenes around the room (Bridge B ink-and-wash): Deal Center (/path/) and the pre-meeting huddle. */
+/** The ambient scenes around the room (Bridge B ink-and-wash): Deal Center (/path/), the huddle, Skills and Settings. */
 const scene = (name: string) => ({ desktop: `/rooms/_shared/${name}-1920.webp`, mobile: `/rooms/_shared/${name}-960.webp` });
-export const SCENE_BACKDROPS = { dealCenter: scene('bg-deal-center'), huddle: scene('bg-huddle') };
+export const SCENE_BACKDROPS = {
+  dealCenter: scene('bg-deal-center'),
+  huddle: scene('bg-huddle'),
+  skills: scene('bg-skills-library'),
+  settings: scene('bg-settings-study')
+};
 
 export type SceneBackdropId = keyof typeof SCENE_BACKDROPS;
 

@@ -94,6 +94,8 @@
   }
   .segmented-item[aria-selected='true'],
   .segmented-item[aria-current='page'] { @apply bg-forest-soft text-forest-ink shadow-sm; }
+  /* Hostile Board on (2026-12-20): the veto's crimson tint, so the harder board reads as a risk you chose, not a neutral option. */
+  .segmented-item[data-veto][aria-current='page'] { @apply bg-leak-soft text-leak-ink ring-1 ring-inset ring-leak/20; }
   /* Deal intel chips (2026-12-14): reference drawers under the deal card. Paper, hairline, forest ink when open; the chevron turns. */
   .intel-chip {
     @apply inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline bg-paper px-4 t-small font-medium text-ink shadow-sm transition duration-quick ease-settle hover:border-forest active:scale-press;
