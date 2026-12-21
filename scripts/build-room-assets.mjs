@@ -11,7 +11,9 @@
  *                                                               where painted on a paper margin, then cropped to 16:9)
  *   <room id>/raw/bg.png                                        the room's one background (else bg-neutral.png,
  *                                                               else the folder's only .png or .jpg)
- * Folders starting with `_` other than `_shared` are archives and are skipped.
+ *   _art/raw/<name>.{webp,png}                                   painted cut-outs on white (props, Deal Desk stamps, Skills
+ *                                                               spots): the white is cut to transparency here, see ART
+ * Folders starting with `_` other than `_shared` and `_art` are archives and are skipped.
  *
  * It uses the Chromium Playwright already ships (no image dependency) and:
  *   1. checks every master is the table's exact 16:9 size, so one shared tabletop lies on every room without a seam;
@@ -19,7 +21,9 @@
  *      stepping the desktop quality down (not below 0.60) until it fits 160 KB, and fails if it still does not;
  *   3. writes the shared tabletop and props to public/rooms/_shared/ (props cropped to their painted pixels), and the
  *      two scene backdrops opaque at 1920x1080 and 960x540, the desktop one inside 140 KB;
- *   4. fails fast when the built rooms and `ROOM_IDS` in src/lib/room-stages.ts differ, either way.
+ *   4. cuts each `_art` object off its white ground (flood from the edges; stamps stay on white for multiply), crops
+ *      it to its painted pixels and writes two widths inside its budget (see ART);
+ *   5. fails fast when the built rooms and `ROOM_IDS` in src/lib/room-stages.ts differ, either way.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,7 +47,9 @@ const SCENES = [
   { name: 'bg-deal-center', trim: 0 },
   { name: 'bg-huddle', trim: 0.04 },
   { name: 'bg-skills-library', trim: 0 },
-  { name: 'bg-settings-study', trim: 0 }
+  { name: 'bg-settings-study', trim: 0 },
+  { name: 'bg-onboarding-threshold', trim: 0 },
+  { name: 'bg-hero-boardroom', trim: 0 }
 ];
 const SCENE_SIZES = [
   { suffix: '1920', width: 1920, height: 1080, quality: 0.82, budget: SCENE_BUDGET_KB },
@@ -52,6 +58,45 @@ const SCENE_SIZES = [
 const SHARED_SIZES = [
   { suffix: '1920', width: 1920, quality: 0.82 },
   { suffix: '960', width: 960, quality: 0.8 }
+];
+
+/**
+ * Painted cut-outs on white (2026-12-21, Benney's Nano Banana batch). `cut`: 'object' floods the white in from the
+ * edges (paper inside an inked outline stays opaque, soft shadows fade out); 'ink' keeps a stamp on its white, cropped
+ * to the ink, for `mix-blend-multiply` (a stamp has no paper of its own). Two widths each: 2x and 1x of the largest size the page shows.
+ */
+const ART = [
+  ...['cost-sheet-v2', 'security-brief', 'redline-msa', 'competitor-battlecard', 'mutual-action-plan'].map((name) => ({
+    name: `prop-${name}`,
+    out: 'rooms/_shared/props',
+    cut: 'object',
+    sizes: [{ suffix: '480', width: 480, quality: 0.82, budget: 40 }, { suffix: '240', width: 240, quality: 0.8 }]
+  })),
+  ...['approved', 'held', 'slipped'].map((name) => ({
+    name: `stamp-${name}`,
+    out: 'art/stamps',
+    cut: 'ink',
+    sizes: [{ suffix: '560', width: 560, quality: 0.84, budget: 24 }, { suffix: '280', width: 280, quality: 0.82 }]
+  })),
+  ...['competition', 'regulation', 'market', 'cadence-ledger', 'huddle-clip'].map((name) => ({
+    name: `spot-${name}`,
+    out: 'art/spots',
+    cut: 'object',
+    sizes: [{ suffix: '256', width: 256, quality: 0.84, budget: 24 }, { suffix: '128', width: 128, quality: 0.82 }]
+  })),
+  {
+    name: 'spot-brief-crest',
+    out: 'art/spots',
+    cut: 'object',
+    sizes: [{ suffix: '1120', width: 1120, quality: 0.84, budget: 40 }, { suffix: '560', width: 560, quality: 0.82 }]
+  },
+  ...['compute', 'foundation-models', 'data-context', 'agentic-harness', 'vertical-agents'].map((name) => ({
+    name: `emblem-${name}`,
+    out: 'art/emblems',
+    cut: 'object',
+    square: true,
+    sizes: [{ suffix: '96', width: 96, quality: 0.86, budget: 8 }, { suffix: '48', width: 48, quality: 0.84 }]
+  }))
 ];
 
 if (!fs.existsSync(RAW_ROOT)) {
@@ -147,6 +192,95 @@ const write = (dir, name, result, sizes) =>
     return { kb: Math.round(buffer.length / 1024), quality, size: `${w}x${h}` };
   });
 
+/** Cuts a painted master off its white ground (see ART), crops it to what is painted, and encodes each width. */
+const cutOut = async (page, file, sizes, cut, square = false) => {
+  const mime = /\.png$/i.test(file) ? 'image/png' : 'image/webp';
+  const dataUrl = `data:${mime};base64,${fs.readFileSync(file).toString('base64')}`;
+  return page.evaluate(
+    async ({ dataUrl, sizes, cut, square }) => {
+      const image = new Image();
+      image.src = dataUrl;
+      await image.decode();
+      const w = image.naturalWidth, h = image.naturalHeight;
+      const full = document.createElement('canvas');
+      full.width = w;
+      full.height = h;
+      const ctx = full.getContext('2d');
+      ctx.drawImage(image, 0, 0);
+      const img = ctx.getImageData(0, 0, w, h);
+      const d = img.data;
+      const n = w * h;
+      // How far each pixel is from white: the darkest channel's distance.
+      const dev = new Uint8Array(n);
+      for (let p = 0; p < n; p += 1) dev[p] = 255 - Math.min(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]);
+      const FLOOR = 8, EDGE = 18;
+      if (cut === 'ink') {
+        // A stamp keeps its white and is multiplied into the page (`mix-blend-multiply`): white vanishes, ink stays, and
+        // an opaque file is a third of an alpha one. Only the crop needs the ink: paper grain under 40 is not ink.
+        for (let p = 0; p < n; p += 1) d[p * 4 + 3] = dev[p] > 40 ? 255 : 0;
+      } else {
+        // Flood the near-white in from the edges; what it reaches fades out by its distance from white.
+        const ground = new Uint8Array(n);
+        const queue = new Int32Array(n);
+        let head = 0, tail = 0;
+        const seed = (p) => { if (!ground[p] && dev[p] <= EDGE) { ground[p] = 1; queue[tail++] = p; } };
+        for (let x = 0; x < w; x += 1) { seed(x); seed((h - 1) * w + x); }
+        for (let y = 0; y < h; y += 1) { seed(y * w); seed(y * w + w - 1); }
+        while (head < tail) {
+          const p = queue[head++], x = p % w;
+          if (x > 0) seed(p - 1);
+          if (x < w - 1) seed(p + 1);
+          if (p >= w) seed(p - w);
+          if (p < n - w) seed(p + w);
+        }
+        for (let p = 0; p < n; p += 1) {
+          if (!ground[p]) continue;
+          const a = Math.max(0, Math.min(1, (dev[p] - FLOOR) / (EDGE - FLOOR)));
+          for (let c = 0; c < 3; c += 1) d[p * 4 + c] = a > 0 ? Math.max(0, Math.round(255 - (255 - d[p * 4 + c]) / a)) : 255;
+          d[p * 4 + 3] = Math.round(a * 255);
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      let minX = w, minY = h, maxX = 0, maxY = 0;
+      for (let p = 0; p < n; p += 1) {
+        if (d[p * 4 + 3] > 8) {
+          const x = p % w, y = (p / w) | 0;
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
+      const box = { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+      if (cut === 'ink') {
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(image, 0, 0);
+      }
+      const out = [];
+      for (const { width, quality, budget } of sizes) {
+        const canvas = document.createElement('canvas');
+        // An emblem fits a square (a tall server rack and a flat book stack read at one size); the rest keep their width.
+        const scale = square ? width / Math.max(box.w, box.h) : width / box.w;
+        canvas.width = Math.round(box.w * scale);
+        canvas.height = Math.round(box.h * scale);
+        const c = canvas.getContext('2d', { alpha: cut !== 'ink' });
+        c.imageSmoothingQuality = 'high';
+        c.drawImage(full, box.x, box.y, box.w, box.h, 0, 0, canvas.width, canvas.height);
+        let q = quality;
+        let url = canvas.toDataURL('image/webp', q);
+        while (budget && (url.length - url.indexOf(',') - 1) * 0.75 > budget * 1024 && q > 0.6) {
+          q = Math.round((q - 0.02) * 100) / 100;
+          url = canvas.toDataURL('image/webp', q);
+        }
+        out.push({ url, quality: q, w: canvas.width, h: canvas.height });
+      }
+      return { out };
+    },
+    { dataUrl, sizes, cut, square }
+  );
+};
+
 const problems = [];
 const browser = await chromium.launch();
 const page = await browser.newPage();
@@ -200,9 +334,24 @@ for (const id of fs.readdirSync(RAW_ROOT).sort()) {
   built.push(id);
   console.log(`${id.padEnd(36)} ${sizes.map((s) => `${s.size} ${s.kb} KB q${s.quality}`).join('   ')}`);
 }
+// 4. Painted cut-outs: cut off their white, cropped, two widths each.
+const artRaw = path.join(RAW_ROOT, '_art', 'raw');
+for (const { name, out, cut, sizes, square } of ART) {
+  const file = ['webp', 'png'].map((ext) => path.join(artRaw, `${name}.${ext}`)).find((candidate) => fs.existsSync(candidate));
+  if (!file) {
+    problems.push(`_art/${name}: missing ${name}.webp or .png in ${artRaw}`);
+    continue;
+  }
+  const result = await cutOut(page, file, sizes, cut, square);
+  const dir = path.join(ROOT, 'public', out);
+  fs.mkdirSync(dir, { recursive: true });
+  const written = write(dir, name, result, sizes);
+  if (sizes[0].budget && written[0].kb > sizes[0].budget) problems.push(`_art/${name}: ${written[0].kb} KB, budget ${sizes[0].budget} KB`);
+  console.log(`${out}/${name.padEnd(30)} ${written.map((w) => `${w.size} ${w.kb} KB q${w.quality}`).join('   ')}`);
+}
 await browser.close();
 
-// 4. The registry and the built rooms must agree, both ways.
+// 5. The registry and the built rooms must agree, both ways.
 for (const id of registry) {
   if (!built.includes(id) && !fs.existsSync(path.join(PUBLIC_ROOMS, id, 'bg-1920.webp'))) problems.push(`${id}: in ROOM_IDS but has no master and no built background`);
 }

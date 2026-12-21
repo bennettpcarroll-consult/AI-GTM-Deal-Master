@@ -16,7 +16,7 @@ function fail(msg: string) {
   failures += 1;
 }
 
-// 1. Verify all 72 canonical portrait files exist on disk in public/avatars/
+// 1. Verify every canonical portrait file exists on disk in public/avatars/
 for (const portrait of PORTRAIT_MANIFEST) {
   const rel = portrait.src.startsWith('/') ? portrait.src.slice(1) : portrait.src;
   const file = path.join(process.cwd(), 'public', rel);

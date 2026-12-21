@@ -169,7 +169,7 @@ export function HeroSandbox({
         <div aria-hidden="true" className="relative aspect-video overflow-hidden rounded-card border border-tableHairline lg:absolute lg:inset-0 lg:aspect-auto lg:rounded-none lg:border-0">
           <img src={scene.bg} srcSet={scene.bgSet} sizes="(min-width: 1024px) 72rem, 100vw" alt="" fetchPriority="high" decoding="async" draggable={false} data-hero-bg="" className="absolute inset-0 h-full w-full object-cover" />
           <img src={scene.table} srcSet={scene.tableSet} sizes="(min-width: 1024px) 72rem, 100vw" alt="" decoding="async" draggable={false} data-hero-table="" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-x-0 top-0 hidden h-1/2 bg-gradient-to-b from-deep via-deep/80 to-transparent lg:block" />
+          <div className="absolute inset-x-0 top-0 hidden h-1/2 bg-gradient-to-b from-deep via-deep/60 to-transparent lg:block" />
         </div>
 
         <div className="relative z-10 flex flex-col gap-3 lg:absolute lg:inset-x-0 lg:bottom-0 lg:px-8 lg:pb-6">

@@ -5,6 +5,7 @@ import { Check } from 'lucide-react';
 import { BuyerQuote, Eyebrow, StakeholderBadge, SurfaceCard } from '@/components/ui';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
+import { stampArt } from '@/lib/art';
 
 export interface TensionMember {
   role: string;
@@ -239,10 +240,15 @@ export function DealTension({ dealLabel, matchup, yearOne, threeYear, stages, me
                   {current.pinNote}
                 </span>
                 {/* The Deal Desk's verdict, stamped as the deal moves (2026-12-21, Concept B): slipped under the veto, approved once defended. */}
+                {/* The Deal Desk's inked stamp (2026-12-21): slipped under the veto, approved once defended. */}
                 {step !== 'uncover' && (
-                  <span key={step} aria-hidden="true" className={`desk-stamp animate-rise ${current.vetoStatus.tone === 'profit' ? 'text-profit-ink' : 'text-leak-ink'}`}>
-                    {current.vetoStatus.tone === 'profit' ? 'Approved' : 'Slipped'}
-                  </span>
+                  <img
+                    key={step}
+                    {...stampArt(current.vetoStatus.tone === 'profit' ? 'approved' : 'slipped')}
+                    alt=""
+                    aria-hidden="true"
+                    className="desk-stamp-art animate-rise"
+                  />
                 )}
               </span>
             </div>

@@ -18,6 +18,8 @@ import { CLUSTER_IDS, SIGNAL_IDS, type ClusterId, type GlyphId, type VerticalId 
 import { buildDealCatalog, pickChallengeDeal, type CatalogDeal } from '@/lib/deal-catalog';
 import { addOrActivateTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
+import { emblemArt } from '@/lib/art';
+import { SceneBackdrop } from '@/components/scene-backdrop';
 
 type Step = 'cluster' | 'seat' | 'vertical';
 const STEPS: Step[] = ['cluster', 'seat', 'vertical'];
@@ -143,6 +145,9 @@ export default function StartPage() {
   };
 
   return (
+    // Setup opens on the threshold of the building (2026-12-21): the same scene pattern as the huddle.
+    <div className="scene relative isolate bg-deep">
+    <SceneBackdrop scene="start" />
     <FocusScreen
       layout="board"
       pinFooter
@@ -229,7 +234,8 @@ export default function StartPage() {
                     onClick={() => pickCluster(id)}
                   >
                     <ChoiceTile>
-                      <Glyph name={item.glyph} className="h-6 w-6" strokeWidth={1.5} />
+                      {/* The layer's inked emblem (2026-12-21, Benney's Nano Banana batch 2). */}
+                      <img {...emblemArt(id)} alt="" data-emblem={id} className="h-9 w-9 object-contain" />
                     </ChoiceTile>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="t-heading text-ink">{item.display_name}</span>
@@ -378,6 +384,7 @@ export default function StartPage() {
         </div>
       </div>
     </FocusScreen>
+    </div>
   );
 }
 

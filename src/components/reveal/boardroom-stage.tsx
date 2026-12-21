@@ -77,7 +77,8 @@ export function BoardroomStage({
           <img {...sources(SHARED_LAYERS.tableForeground)} sizes="100vw" alt="" decoding="async" fetchPriority="high" draggable={false} data-room-table="" className="room-art-layer" />
           {propImage && (
             <img
-              {...sources(propImage)}
+              src={publicAsset(propImage.mobile)}
+              srcSet={`${publicAsset(propImage.mobile)} 240w, ${publicAsset(propImage.desktop)} 480w`}
               sizes={`${stage.propSlot.widthPct}vw`}
               alt=""
               data-table-prop={prop ?? undefined}

@@ -25,9 +25,8 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS } from '@/lib/curriculum/schema';
 import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
 import { castLookup } from '@/lib/role-archetypes';
-import { trajectoryId } from '@/lib/composer';
 import { publicAsset } from '@/lib/logos';
-import { resolveRoomStage, SHARED_LAYERS } from '@/lib/room-stages';
+import { HERO_BACKDROP, SHARED_LAYERS } from '@/lib/room-stages';
 import type { Trajectory } from '@/lib/store';
 
 /**
@@ -42,8 +41,8 @@ export default function FrontDoor() {
   const [, stage1, stage2] = ['', ...curriculum.room.forecast.stages];
   const signalTotal = SIGNAL_IDS.length;
 
-  // The hero plays in the room the hero's own deal resolves to, so Enter the room walks into the same room (2026-12-21).
-  const heroStage = resolveRoomStage({ dealId: trajectoryId(HERO_CLUSTER, HERO_VERTICAL, HERO_SEAT), verticalId: HERO_VERTICAL });
+  // The hero plays in its own painted boardroom (2026-12-21, Benney's hero art): a calm upper third for the headline,
+  // on the room camera, so the shared table lies on it as in every room.
   const srcSet = (image: { desktop: string; mobile: string }) => `${publicAsset(image.mobile)} 960w, ${publicAsset(image.desktop)} 1920w`;
   const heroCta = (
     <div className="flex flex-col items-center gap-2 pt-1">
@@ -61,8 +60,8 @@ export default function FrontDoor() {
 
   const room: HeroRoomProps = {
     scene: {
-      bg: publicAsset(heroStage.background.mobile),
-      bgSet: srcSet(heroStage.background),
+      bg: publicAsset(HERO_BACKDROP.mobile),
+      bgSet: srcSet(HERO_BACKDROP),
       table: publicAsset(SHARED_LAYERS.tableForeground.mobile),
       tableSet: srcSet(SHARED_LAYERS.tableForeground)
     },

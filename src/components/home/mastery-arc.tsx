@@ -2,6 +2,7 @@ import { Repeat } from 'lucide-react';
 import { PrimaryCta } from '@/components/home/resume-link';
 import { publicAsset } from '@/lib/logos';
 import { SCENE_BACKDROPS } from '@/lib/room-stages';
+import { spotArt, stampArt } from '@/lib/art';
 
 const PILLARS = [
   { step: '01', name: 'Deal Inspector', focus: 'Expose unverified pain and size real volume.' },
@@ -47,10 +48,10 @@ export function MasteryArc() {
           <div className="flex flex-col justify-between gap-4 rounded-card border border-hairline bg-paper p-5 lg:p-6">
             <div className="flex items-center justify-between gap-2">
               <p className="t-eyebrow text-slate">Deal Desk verdict</p>
-              {/* The two rulings a meeting can earn, as the Deal Desk stamps them (type until the inked stamps land) */}
-              <div className="flex items-center gap-3" aria-label="Approved or Slipped">
-                <span aria-hidden="true" className="desk-stamp text-profit-ink">Approved</span>
-                <span aria-hidden="true" className="desk-stamp rotate-2 text-leak-ink">Slipped</span>
+              {/* The two rulings a meeting can earn, in the Deal Desk's own ink (2026-12-21, Benney's stamps) */}
+              <div className="flex items-center gap-3" role="img" aria-label="Approved or Slipped">
+                <img {...stampArt('approved')} alt="" loading="lazy" className="desk-stamp-art" />
+                <img {...stampArt('slipped')} alt="" loading="lazy" className="desk-stamp-art" />
               </div>
             </div>
             <p className="max-w-column t-body text-charcoal">
@@ -68,7 +69,10 @@ export function MasteryArc() {
 
           <div className="flex flex-col justify-between gap-4 rounded-card border border-hairline bg-paper p-5 lg:p-6">
             <div className="flex items-center justify-between gap-2">
-              <p className="t-eyebrow text-slate">Spaced repetition</p>
+              <p className="flex items-center gap-3 t-eyebrow text-slate">
+                <img {...spotArt('cadence-ledger')} alt="" aria-hidden="true" loading="lazy" className="h-12 w-16 shrink-0 object-contain" />
+                Spaced repetition
+              </p>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-caution/50 bg-caution-soft px-3 py-0.5 t-eyebrow tabular-nums text-caution-ink">
                 <Repeat className="h-3 w-3" strokeWidth={2.25} aria-hidden="true" />
                 3 reps due

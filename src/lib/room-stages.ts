@@ -45,17 +45,24 @@ export interface RoomStageManifest {
 /** The tabletop and the props every room shares (same camera, same table). */
 export const SHARED_LAYERS = {
   tableForeground: { desktop: '/rooms/_shared/table-foreground-1920.webp', mobile: '/rooms/_shared/table-foreground-960.webp' },
-  props: {
-    'cost-sheet': { desktop: '/rooms/_shared/prop-cost-sheet-1920.webp', mobile: '/rooms/_shared/prop-cost-sheet-960.webp' }
-  } as Record<string, { desktop: string; mobile: string }>
+  // Painted props (2026-12-21, Benney's Nano Banana batch): 480 and 240 wide, built by scripts/build-room-assets.mjs.
+  props: Object.fromEntries(
+    ['cost-sheet-v2', 'security-brief', 'redline-msa', 'competitor-battlecard', 'mutual-action-plan'].map((name) => [
+      name.replace('-v2', ''),
+      { desktop: `/rooms/_shared/props/prop-${name}-480.webp`, mobile: `/rooms/_shared/props/prop-${name}-240.webp` }
+    ])
+  ) as Record<string, { desktop: string; mobile: string }>
 };
 
 /** The ambient scenes around the room (Bridge B ink-and-wash): Deal Center (/path/), the huddle, Skills and Settings. */
 const scene = (name: string) => ({ desktop: `/rooms/_shared/${name}-1920.webp`, mobile: `/rooms/_shared/${name}-960.webp` });
+/** The front door's boardroom (2026-12-21, Benney's hero art): painted on the room camera, so the shared table sits on it. */
+export const HERO_BACKDROP = scene('bg-hero-boardroom');
 export const SCENE_BACKDROPS = {
   dealCenter: scene('bg-deal-center'),
   huddle: scene('bg-huddle'),
   skills: scene('bg-skills-library'),
+  start: scene('bg-onboarding-threshold'),
   settings: scene('bg-settings-study')
 };
 

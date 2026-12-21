@@ -208,7 +208,10 @@ describe('design system: colour', () => {
     // 2. No fantasy raster trophies on Skills: its art comes only from the editorial ink-and-wash set in
     //    src/lib/awards.ts (2026-12-09, tests/rubric/awards.test.ts), never a hard-coded path or the old badges.
     const skillsText = components.find(({ path }) => path === 'src/app/skills/page.tsx')!.text;
-    expect(skillsText).not.toMatch(/\/awards\/|\.webp/);
+    expect(skillsText).not.toMatch(/\/awards\//);
+    // Its only rasters are painted spots through src/lib/art.ts (2026-12-21), never a hard-coded trophy path.
+    expect(skillsText).not.toMatch(/\.webp/);
+    expect(skillsText).toContain("from '@/lib/art'");
     expect(skillsText).not.toContain('resolveVerticalAwardAsset');
     // Round 13 (T1): Skills carries no award art at all now.
     expect(skillsText).not.toContain("from '@/lib/awards'");

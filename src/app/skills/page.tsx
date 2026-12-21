@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Check, ChevronDown, Landmark, Swords, TrendingUp, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { Loading } from '@/components/ui';
@@ -12,11 +12,12 @@ import { catalogueFor, moduleForMeeting, moduleHref, nextMeeting, type MarketMod
 import { dueSharpen } from '@/lib/sharpen';
 import type { AppState } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
+import { spotArt } from '@/lib/art';
 
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
 
-const SHELF_ICON: Record<ModuleKind, LucideIcon> = { competition: Swords, regulation: Landmark, market: TrendingUp };
+
 
 
 /** One module row: title and subject, optional inline Up Next tag, then done (with the score) or Start. */
@@ -118,14 +119,14 @@ export default function SkillsPage() {
   const label = { done: words.done, start: words.start, inDeal: curriculum.room.deal_intel.in_deal };
 
   const shelf = (kind: ModuleKind, modules: MarketModule[]) => {
-    const Icon = SHELF_ICON[kind];
-    // Rivals are all this path's own; rules and buying lead with this path's industry, the rest fold away.
+        // Rivals are all this path's own; rules and buying lead with this path's industry, the rest fold away.
     const own = kind === 'competition' ? modules : modules.filter((item) => item.id.endsWith(`:${trajectory.verticalId}`));
     const rest = kind === 'competition' ? [] : modules.filter((item) => !own.includes(item));
     return (
       <section key={kind} data-shelf={kind} aria-label={words[kind]} className="flex flex-col gap-2 rounded-card border border-hairline bg-paper p-5 shadow-sm">
-        <h2 className="flex items-center gap-2 t-heading text-ink">
-          <Icon className="h-5 w-5 text-forest-ink" aria-hidden="true" />
+        <h2 className="flex items-center gap-3 t-heading text-ink">
+          {/* Each shelf's painted spot (2026-12-21, Benney's Nano Banana batches). */}
+          <img data-shelf-spot={kind} {...spotArt(kind)} alt="" aria-hidden="true" className="h-12 w-16 shrink-0 object-contain" />
           {words[kind]}
         </h2>
         {kind === 'competition' && own.length === 0 ? (
@@ -170,7 +171,10 @@ export default function SkillsPage() {
 
         {repsOpen && due > 0 && (
           <Link href="/reps" data-due="" className="flex min-h-tap items-center justify-between gap-4 rounded-card border border-forest/25 bg-forest-soft/50 px-5 py-3 shadow-sm transition duration-quick ease-settle hover:bg-forest-soft">
-            <span className="t-body font-medium text-forest-ink">{fill(words.due, { n: due })}</span>
+            <span className="flex min-w-0 items-center gap-3">
+              <img data-reps-spot="" {...spotArt('cadence-ledger')} alt="" aria-hidden="true" className="h-10 w-14 shrink-0 object-contain" />
+              <span className="t-body font-medium text-forest-ink">{fill(words.due, { n: due })}</span>
+            </span>
             <ArrowRight className="h-4 w-4 text-forest-ink" aria-hidden="true" />
           </Link>
         )}

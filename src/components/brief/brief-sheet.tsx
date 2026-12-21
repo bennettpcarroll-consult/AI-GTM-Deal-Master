@@ -11,6 +11,7 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import { TIERS, type Tier } from '@/lib/curriculum/schema';
 import { buildWarRoomFeed, deriveDealDebts } from '@/lib/deal-debt';
 import { tierUnlocked, type Trajectory } from '@/lib/store';
+import { briefCrest } from '@/lib/art';
 
 /**
  * The brief inside the room (outside audit 2026-12-06): a rep checks the account, the veto, rival counter,
@@ -93,6 +94,8 @@ export function BriefSheet({ trajectory, tip }: { trajectory: Trajectory; /** A 
         </div>
       }
     >
+      {/* The Brief's letterhead (2026-12-21, Benney's Nano Banana batch 2): a folder you were handed, not a panel. */}
+      <img data-brief-crest="" {...briefCrest} alt="" aria-hidden="true" className="-mt-2 h-14 w-full select-none object-contain" />
       {pings.length > 0 && (
         <div className="border-b border-hairline pb-3">
           <div className="segmented inline-flex items-center gap-1" role="tablist" aria-label="Brief views">

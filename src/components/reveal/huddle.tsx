@@ -5,6 +5,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import type { PodMember } from '@/lib/account-pod';
 import { Eyebrow, HuddleSplitLayout, PageTitle } from '@/components/ui';
 import { RolePortrait } from './role-portrait';
+import { spotArt } from '@/lib/art';
 
 export interface HuddleOption {
   id: string;
@@ -176,6 +177,8 @@ function CostSheetCard({ sheet }: { sheet: NonNullable<Parameters<typeof Huddle>
     <div data-cost-sheet="" className="flex flex-col gap-2 rounded-tile border border-hairline bg-paper p-3">
       <p className="flex items-center justify-between gap-2 text-small font-medium text-slate">
         <span>{sheet.title}</span>
+        {/* A sheet handed to you in the corridor (2026-12-21, Benney's Nano Banana batch 2). */}
+        <img data-sheet-clip="" {...spotArt('huddle-clip')} alt="" aria-hidden="true" className="-my-2 h-10 w-10 shrink-0 object-contain" />
       </p>
       <p className="t-small font-medium text-ink">{sheet.ask}</p>
       <ul className="flex flex-col gap-1" role="group" aria-label={sheet.ask}>
