@@ -108,7 +108,7 @@
     "gaps": "Still to confirm:",
     "next": "Next step:",
     "money": "Sizing we will work from:",
-    "money_line": "Year 1 {amount} at {pct}% of the forecast, the rest on demand (simulated).",
+    "money_line": "Year 1 {amount} at {pct}% of the forecast{off}, the rest on demand (simulated).",
     "title": "Your follow-up",
     "copy": "Copy for Monday",
     "copied": "Copied",
@@ -147,6 +147,7 @@
     "year_one": "Year 1 commit",
     "three_year": "3-year commit",
     "share": "{pct}% of forecast · {amount}",
+    "off": " after {pct}% off",
     "signs": "{amount} · {name} signs",
     "right": "Right.",
     "not_that": "Not that row.",
@@ -170,6 +171,9 @@
     "none": "No next step",
     "walked": "On hold · {name} walked out",
     "cosign": " · {signer} signs the 3-year {amount}",
+    "conceded": "Held · {pct}% off is past the band",
+    "now": " · Year 1 now {amount}",
+    "traded": " · {pct}% off for a 3-year term",
     "stamp": { "approved": "Approved", "held": "Held", "slipped": "Slipped" }
   },
   "economics": {

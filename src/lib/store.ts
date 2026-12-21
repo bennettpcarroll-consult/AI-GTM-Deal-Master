@@ -1,3 +1,4 @@
+import type { PriceMove } from './meeting-result';
 import { CREDIT_THRESHOLD, DRILL_IDS, STAGES, type Stage } from './constants';
 import { trajectoryId } from './composer';
 import { TIERS, type ClusterId, type SignalId, type Tier, type VerticalId } from './curriculum/schema';
@@ -25,6 +26,10 @@ export interface SessionRecord {
   playedSkills?: string[];
   /** Authored capstones only: the full capstone, the fast track or a targeted retry. */
   variant?: 'full' | 'fast' | 'retry';
+  /** The signals this meeting put in play: only these reopen when it fails. Missing on sessions saved before 2026-12-22. */
+  tested?: SignalId[];
+  /** How the seller answered the buyer's price squeeze, when there was one. */
+  price?: PriceMove;
   /** People the meeting left cooled. The next drill opens with them Guarded. Missing on sessions saved before 2026-12-01. */
   cold?: string[];
 }

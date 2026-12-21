@@ -45,8 +45,8 @@ describe('Wave 1 seams from the walkthrough', () => {
 
   it('stamps the debrief with the Deal Desk verdict', () => {
     const room = read('src/components/room-session.tsx');
-    expect(room).toContain("data-desk-stamp={verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held'}");
-    expect(room).toContain("{...stampArt(verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held')}");
+    expect(room).toContain("data-desk-stamp={stamp}");
+    expect(room).toContain("{...stampArt(stamp)}");
     expect(loadCurriculum().room.deal_desk.stamp).toEqual({ approved: 'Approved', held: 'Held', slipped: 'Slipped' });
     // The type stand-in retired once all three inked stamps landed (2026-12-21).
     expect(css).not.toContain('.desk-stamp {');

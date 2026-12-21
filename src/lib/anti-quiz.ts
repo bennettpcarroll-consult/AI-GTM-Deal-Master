@@ -1,3 +1,4 @@
+import type { PriceAnswer, PriceMove } from './meeting-result';
 import type { AccountPod, DelegationOption, PodRole, PreCallPlay } from './account-pod';
 import type { SignalId, Tier } from './curriculum/schema';
 import type { DealDebt } from './deal-debt';
@@ -65,7 +66,13 @@ export interface PushbackBeat {
   bandTermPct: number;
 }
 
-export type PushbackChoice = 'held' | 'traded' | 'conceded';
+export type PushbackChoice = PriceAnswer;
+
+/** What an answer to the squeeze takes off Year 1: the full ask, the term trade, or nothing. */
+export const priceMoveFor = (answer: PushbackChoice): PriceMove => ({
+  answer,
+  pct: answer === 'conceded' ? DISCOUNT_BAND.askPct : answer === 'traded' ? DISCOUNT_BAND.termPct : 0
+});
 
 /** The deal desk's discount band (Round 14, T9; Grok B-009): 10% alone, 20% with a 3-year term; the buyer asks 22%. */
 export const DISCOUNT_BAND = { ownPct: 10, termPct: 20, askPct: 22 } as const;

@@ -1,14 +1,15 @@
 import type { Curriculum } from './curriculum/load';
 import { SIGNAL_IDS, type SignalId } from './curriculum/schema';
-import type { Trajectory } from './store';
+import { testedSignals } from './meeting-result';
+import type { SessionRecord, Trajectory } from './store';
 
 /**
  * Where the deal stands, as the buyer moves through buying it (Round 14, T5, 3 of 3; Benney: "real deal mechanics and
  * actual tension in the progression"): Discovery, Validation, Business case, Procurement, Closed won. Each stage has
  * named exit criteria (room.json forecast.gates), cumulative: a signal counts once the buyer has stated it in any meeting
  * of this deal (Round 12, T4). The final review closes the deal. A stage can fall back: when the latest meeting ended
- * with no next step (a walk-out or open signals), the deal slips one stage until that meeting is won. Proven signals stay
- * proven, so the evidence invariant is untouched. Time spent, clicks and learner text never move it.
+ * with no next step (a walk-out or open signals), the deal slips one stage until that meeting is won, and the signals that
+ * meeting tested reopen. Signals it never raised stay proven. Time spent, clicks and learner text never move it.
  */
 export interface Forecast {
   /** 0 Discovery, 1 Validation, 2 Business case, 3 Procurement, 4 Closed won. */
@@ -32,10 +33,11 @@ export interface Forecast {
 export function provenSignals(trajectory: Pick<Trajectory, 'sessions'>): Set<SignalId> {
   const active = new Set<SignalId>();
   for (const session of trajectory.sessions.filter((s) => s.mode === 'drill')) {
+    const tested = testedSignals(session);
     for (const binding of Object.values(session.bindings)) {
       if (!binding) continue;
       if (binding.bars === 4) active.add(binding.signal);
-      else if (session.passed === false && active.has(binding.signal)) active.delete(binding.signal);
+      else if (session.passed === false && tested.has(binding.signal)) active.delete(binding.signal);
     }
   }
   return active;
@@ -67,16 +69,15 @@ export function forecastFor(curriculum: Curriculum, trajectory: Trajectory): For
 }
 
 /**
- * The forecast as it would read with this meeting's proof on the books: the climax of a drill shows the stage
- * before and after, so the deal visibly moves when it moves (UX teardown R1, opportunity 2). Same rule as forecastFor.
+ * The forecast with this meeting on the books: the climax of a drill shows the stage before and after, so the deal
+ * visibly moves when it moves (UX teardown R1, opportunity 2). It takes the graded session the debrief will save, so the
+ * room's last beat and the debrief can never name different stages.
  */
 export function forecastWithMeeting(
   curriculum: Curriculum,
   trajectory: Trajectory,
-  tier: Trajectory['sessions'][number]['tier'],
-  bindings: Trajectory['sessions'][number]['bindings']
+  meeting: SessionRecord
 ): Forecast {
-  const meeting = { mode: 'drill', tier, bindings } as Trajectory['sessions'][number];
   return forecastFor(curriculum, { ...trajectory, sessions: [...trajectory.sessions, meeting] });
 }
 

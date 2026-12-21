@@ -39,10 +39,12 @@ import {
   deriveBackchannelThread,
   deriveSignalLedgerStatuses,
   proofChipsForBeat,
+  priceMoveFor,
   pushbackForBeat,
   type PushbackChoice,
   type PushbackBeat
 } from '@/lib/anti-quiz';
+import { standingPrice, type PriceMove } from '@/lib/meeting-result';
 import { deriveDealDebts } from '@/lib/deal-debt';
 import { assignRoomArchetypes, assignmentForRole, castLookup, PORTRAIT_MANIFEST, seatMatchesSpeaker } from '@/lib/role-archetypes';
 import { listenerCues } from '@/lib/listeners';
@@ -66,7 +68,6 @@ import { beatHref, DEAL_MEETINGS, dealMeeting, nextStep, pathFor } from '@/lib/p
 import type { Turn } from '@/lib/simulator';
 import { pathDrillSkillIds, pathTierSkillIds, proofCount } from '@/lib/skills';
 import {
-  adjustPodAlignment,
   drillKey,
   recordSession,
   setPodDelegatedAsset,
@@ -248,6 +249,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       return;
     }
     played.current = [...saved.moves];
+    if (saved.price) {
+      setPrice(saved.price);
+      setPushbackUsed(true);
+    }
     setRoom(rs);
     setPhase('room');
     // Runs once, as the room opens.
@@ -268,7 +273,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   } | null>(null);
   const [pinnedChips, setPinnedChips] = useState<string[]>([]);
   const [pushbackChoice, setPushbackChoice] = useState<PushbackChoice | null>(null);
-  const [pushbackUsed, setPushbackUsed] = useState(false);
+  // The buyer asks for a price once per deal that has not given one: a discount already on the table is not asked for again.
+  const [pushbackUsed, setPushbackUsed] = useState(() => standingPrice(trajectory.sessions, { tier, mode, drillId: rubric.drills[drillIndex]?.id ?? null }) !== null);
+  const [price, setPrice] = useState<PriceMove | null>(null);
   const [asideMode, setAsideMode] = useState<TeamAsideMode>('ping');
   const [badgePulseKey, setBadgePulseKey] = useState(0);
   const [ledgerDelta, setLedgerDelta] = useState<{ count: number; risk: boolean; pulseKey: number; signal?: SignalId | null }>({ count: 0, risk: false, pulseKey: 0 });
@@ -497,13 +504,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const resolvePushback = (decision: PushbackChoice) => {
     if (!reaction?.pushback || pushbackChoice !== null) return;
     setPushbackChoice(decision);
-    if (decision === 'conceded') {
-      play('tension', effectiveSound);
-      update((current) => adjustPodAlignment(current, trajectory.id, -5));
-    } else {
-      play('bell', effectiveSound);
-      update((current) => adjustPodAlignment(current, trajectory.id, 3));
-    }
+    // The answer goes on the meeting's record, and the deal's price is read from there.
+    const move = priceMoveFor(decision);
+    setPrice(move);
+    saveMeeting({ key: meetingKey, moves: played.current, price: move });
+    play(decision === 'conceded' ? 'tension' : 'bell', effectiveSound);
   };
 
   const continueReaction = () => {
@@ -542,7 +547,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     const { state, outcome } = chooseMove(rc, room, index);
     completeOnboarding('onb_room_controls');
     played.current = [...played.current, index];
-    saveMeeting({ key: meetingKey, moves: played.current });
+    saveMeeting({ key: meetingKey, moves: played.current, ...(price ? { price } : {}) });
     const nextBeat = currentBeat(rc, state);
     const added = addedTurns(room, state, outcome);
     const targets = isBoss ? [...SIGNAL_IDS] : state.sim.targetSignals;
@@ -577,8 +582,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     reveal.start({ prev: room, next: state, outcome, goal: goalFor(nextBeat), moves: nextBeat?.moves.length ?? beat.moves.length, hold: Boolean(maybePushback) });
   };
 
-  const finish = () => {
-    saveMeeting(null);
+  // One graded record per meeting: the room's last beat previews it and the debrief saves it.
+  const gradeRoom = (): { result: GradeResult; record: SessionRecord } => {
     const result = gradeSession(rubric, room.sim, isBoss ? undefined : { firstPick: firstPickScore(room), walkedOut: room.walkedOut });
     const record: SessionRecord = {
       id: `s-${Date.now().toString(36)}`,
@@ -588,6 +593,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       score: result.score,
       passed: result.passed,
       autoFailIds: result.autoFails.map((flag) => flag.id),
+      tested: result.targetSignals,
+      ...(price ? { price } : {}),
       bindings: room.sim.bindings,
       transcript: room.sim.turns,
       createdAt: new Date().toISOString(),
@@ -598,6 +605,12 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       ...(scene ? { misses: sessionMisses(room.picks, null), variant: scene.variant } : { misses: sessionMisses(room.picks, `${tier}:${mode}:${drill?.id ?? 'boss'}`) }),
       ...(room.cold?.length ? { cold: room.cold } : {})
     };
+    return { result, record };
+  };
+
+  const finish = () => {
+    saveMeeting(null);
+    const { result, record } = gradeRoom();
     const points = proofCount(record);
     const today = dayKey();
     update((current) => {
@@ -1241,7 +1254,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     done && !isBoss
       ? {
           before: forecastFor(curriculum, trajectory).label,
-          after: forecastWithMeeting(curriculum, trajectory, tier, view.sim.bindings).label
+          after: forecastWithMeeting(curriculum, trajectory, gradeRoom().record).label
         }
       : null;
   const completion = done
@@ -1486,6 +1499,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   ]);
                   const gateDone = gateSignals.filter((s) => provenSet.has(s)).length;
                   const gateCleared = gateSignals.length > 0 && gateDone === gateSignals.length;
+                  // Proven in an earlier meeting: the buyer confirms it, and no gate is announced twice.
+                  const already = priorBoard.some((row) => row.signal === captured && row.state === 'proven');
                   return (
                     <div
                       data-discovery-captured={captured}
@@ -1493,9 +1508,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                     >
                       <span className="inline-flex items-center gap-1.5 text-profit-ink">
                         <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.75} aria-hidden="true" />
-                        <span>Unlocked · {signalLabel(captured)}</span>
+                        <span>{already ? 'Confirmed' : 'Unlocked'} · {signalLabel(captured)}</span>
                       </span>
-                      {gateName && (
+                      {gateName && !already && (
                         <span className="tabular-nums text-slate">
                           {gateName} {gateDone}/{gateSignals.length}
                           {gateCleared ? ' · Stage cleared →' : ''}
@@ -2307,7 +2322,8 @@ function Debrief({
           passed: grade.passed,
           sized: boardRows.find((row) => row.signal === 'metrics')?.state === 'proven',
           signerKnown: boardRows.find((row) => row.signal === 'economic_buyer')?.state === 'proven',
-          walkedOutBy: walkoutRole ? nameOf(walkoutRole) : null
+          walkedOutBy: walkoutRole ? nameOf(walkoutRole) : null,
+          price: record.price
         },
         curriculum.room.deal_desk
       )
@@ -2330,7 +2346,7 @@ function Debrief({
     // The follow-up carries the deal's numbers once the buyer has proven the volume (Round 14, B-022).
     money:
       economics && boardRows.some((row) => row.signal === 'metrics' && row.state === 'proven')
-        ? fillBoard(curriculum.room.follow_up.money_line, { amount: formatMoneyK(economics.yearOneK), pct: economics.yearOneSharePct })
+        ? fillBoard(curriculum.room.follow_up.money_line, { amount: formatMoneyK(economics.yearOneK), pct: economics.yearOneSharePct, off: economics.discountPct > 0 ? fillBoard(curriculum.room.cost_sheet.off, { pct: economics.discountPct }) : '' })
         : null,
     signals: grade.targetSignals,
     bindings: grade.bindings,
@@ -2360,20 +2376,28 @@ function Debrief({
 
   const cardWords = curriculum.room.deal_card;
   const slippedText = after.slipped ? fillBoard(curriculum.room.forecast.slipped, { stage: after.slipped.from, n: after.slipped.meeting }) : null;
-  const verdictBad = Boolean(room.walkedOut || !grade.passed || after.slipped);
-  const verdict = room.walkedOut ? desk : !grade.passed ? (slippedText ?? desk) : desk;
-  const verdictGood = Boolean(grade.passed && !verdictBad && verdict?.includes('Approved'));
+  const conceded = record.price?.answer === 'conceded';
+  const verdictBad = Boolean(room.walkedOut || !grade.passed);
+  const verdict = desk;
+  const verdictGood = Boolean(grade.passed && !conceded && verdict?.includes('Approved'));
+  // Slipped is for a deal that fell a stage. A first meeting lost at Discovery had nowhere to fall: it is on hold.
+  const stamp = after.slipped ? 'slipped' : verdictGood ? 'approved' : 'held';
   const wonHere = new Set(grade.targetSignals.filter((signal) => grade.bindings[signal]?.bars === 4));
   const deltaRows = boardRows.filter((row) => row.moved || wonHere.has(row.signal)).slice(0, 3);
   const hasDeltaQuotes = deltaRows.some((row) => Boolean(row.quote));
-  const nextGateNeeds = after.needs.length > 0 ? after.needs.map(signalLabel) : undefined;
+  // A lost meeting names what it came for and did not get; a won one names what the next stage still needs.
+  const stillOpen = !grade.passed
+    ? grade.targetSignals.filter((signal) => !wonHere.has(signal)).map(signalLabel)
+    : after.needs.length > 0
+      ? after.needs.map(signalLabel)
+      : undefined;
   const soWhat = isBoss
     ? headline
     : meetingDelta(
         boardRows.map((row) => ({ ...row, moved: wonHere.has(row.signal) || row.moved })),
-        slippedText,
+        null,
         { won: cardWords.so_won, won_only: cardWords.so_won_only, slipped: cardWords.so_slipped, none: cardWords.so_none },
-        nextGateNeeds
+        stillOpen
       );
   const troubled = debriefSeats.filter((seat) => {
     if (room.walkedOut) return walkoutRole === seat.key;
@@ -2415,6 +2439,7 @@ function Debrief({
                 max={roomProgress(room).max}
                 label="Drill complete"
                 caption={`${roomProgress(room).max} of ${roomProgress(room).max}`}
+                tone={grade.passed ? 'profit' : 'leak'}
               />
             )}
           </div>
@@ -2452,8 +2477,8 @@ function Debrief({
               {/* The Deal Desk's inked stamp (2026-12-21, Benney's art): an earned verdict, not a caption. Decorative: the
                   status line above says it for screen readers. */}
               <img
-                data-desk-stamp={verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held'}
-                {...stampArt(verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held')}
+                data-desk-stamp={stamp}
+                {...stampArt(stamp)}
                 alt=""
                 aria-hidden="true"
                 className="desk-stamp-art"
@@ -2512,7 +2537,9 @@ function Debrief({
                           ? 'Verified → Re-test'
                           : row.previousState === 'at_risk'
                             ? 'Re-test → Verified'
-                            : 'Open → Verified';
+                            : row.previousState === 'proven'
+                              ? 'Confirmed'
+                              : 'Open → Verified';
                         return (
                           <li
                             key={row.signal}
