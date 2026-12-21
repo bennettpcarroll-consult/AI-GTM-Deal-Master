@@ -99,7 +99,7 @@ export function DealTension({ dealLabel, matchup, stages, members }: TensionProp
     },
     retest: {
       id: 'retest',
-      tab: '2. Re-test (Finance Veto)',
+      tab: '2. Re-test',
       stageLabel: 'Procurement · Re-test',
       stageTone: 'caution',
       provenSummary: '4 of 8 · 1 Re-test',
@@ -120,7 +120,7 @@ export function DealTension({ dealLabel, matchup, stages, members }: TensionProp
     },
     defend: {
       id: 'defend',
-      tab: '3. Defend & Advance',
+      tab: '3. Defend',
       stageLabel: 'Procurement · Approved',
       stageTone: 'profit',
       provenSummary: '7 of 8 proven',
@@ -169,7 +169,7 @@ export function DealTension({ dealLabel, matchup, stages, members }: TensionProp
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex min-w-0 flex-col gap-2">
             <Eyebrow>Deal under pressure</Eyebrow>
-            <h2 className="t-title text-ink">Proven signals can break. Defend them with buyer words.</h2>
+            <h2 className="t-title text-ink">Proof can break. Win it back.</h2>
           </div>
 
           <div className="segmented inline-flex w-full shrink-0 overflow-x-auto lg:w-auto lg:overflow-visible" role="tablist" aria-label="Deal pressure sequence">
