@@ -624,7 +624,7 @@ export const roomSchema = z.object({
   /** The front door's ladder (Round 14, A-016): the five stages, each with its exit criteria. */
   ladder: z.object({ title: nonEmpty, body: nonEmpty, close: nonEmpty }),
   /** One deal desk line on the debrief (Round 14, T3): approved at the Year 1 figure, or why not. Replaces the score line. */
-  deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, unsized: nonEmpty, none: nonEmpty, walked: nonEmpty, cosign: nonEmpty }),
+  deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, unsized: nonEmpty, none: nonEmpty, walked: nonEmpty, cosign: nonEmpty, stamp: z.object({ approved: nonEmpty, held: nonEmpty, slipped: nonEmpty }) }),
   /** The one money line (Round 14, T1): `{amount}` from src/lib/deal-economics.ts once the volume is proven, else `{holder}`. */
   economics: z.object({ sized: nonEmpty, unsized: nonEmpty, simulated: nonEmpty }),
   /** How a meeting ends on screen (Round 7, T2): the top bar, the last beat and the plate of the seat that walked. */

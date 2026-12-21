@@ -169,7 +169,8 @@
     "unsized": "Next meeting set · Year 1 not sized",
     "none": "No next step",
     "walked": "On hold · {name} walked out",
-    "cosign": " · {signer} signs the 3-year {amount}"
+    "cosign": " · {signer} signs the 3-year {amount}",
+    "stamp": { "approved": "Approved", "held": "Held", "slipped": "Slipped" }
   },
   "economics": {
     "sized": "{amount} Year 1 · Simulated",

@@ -156,14 +156,18 @@ export default function SettingsPage() {
           <section aria-label="Simulation controls" className="flex flex-col divide-y divide-hairline rounded-card border border-hairline bg-paper p-5 shadow-sm">
             <div data-pressure-row="" className="relative flex flex-wrap items-center justify-between gap-3 pb-4">
               {powerCue && (
-                <Coachmark
-                  id={powerCue}
-                  title={onboardingWords.settings_power.title}
-                  body={onboardingWords.settings_power.body}
-                  onDismiss={() => completeOnboarding('onb_settings_power')}
-                  className="absolute inset-x-0 top-full mt-1 sm:left-auto"
-                  width="w-auto sm:w-coachmark"
-                />
+                // In the flow under the pressure toggle (2026-12-21): it pushes the rows down instead of covering
+                // the Sound and Hints switches it talks about.
+                <div className="order-last flex basis-full justify-end">
+                  <Coachmark
+                    id={powerCue}
+                    title={onboardingWords.settings_power.title}
+                    body={onboardingWords.settings_power.body}
+                    onDismiss={() => completeOnboarding('onb_settings_power')}
+                    className="relative mt-1"
+                    width="w-full sm:w-coachmark"
+                  />
+                </div>
               )}
               <div className="flex flex-col gap-0.5">
                 <p className="t-body font-medium text-ink">

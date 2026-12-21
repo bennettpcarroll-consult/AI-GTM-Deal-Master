@@ -938,6 +938,14 @@
   transform: translate(-50%, -100%);
   pointer-events: auto;
 }
+/* The far side seats grow away from the middle when they speak (2026-12-21 audit: an active far seat tucked under
+   its neighbour). The quiet card still stands near its chair; the wider speaking card opens outward, never into the next. */
+.room-art-seat[data-stage-seat='topLeft'] {
+  transform: translate(calc(-100% + theme('spacing.20')), -100%);
+}
+.room-art-seat[data-stage-seat='topRight'] {
+  transform: translate(calc(0% - theme('spacing.20')), -100%);
+}
 /* Below xl the painting is cropped tighter while the cards keep their size: five seats would touch, so they stand a
    little smaller, scaled from the chair so they stay seated. */
 @media (min-width: 1024px) and (max-width: 1279px) {
@@ -1000,4 +1008,16 @@
 /* A frame inside a scene gives up its own ground, so the scene shows through (the huddle). */
 .scene > .min-h-dvh {
   background-color: transparent;
+}
+/* The Deal Desk stamp on the debrief (2026-12-21): a double-ruled mark in the verdict's ink, set a few degrees off true
+   and multiplied into the paper like a real stamp. Type stands in until the inked art lands. */
+.desk-stamp {
+  @apply mt-1 inline-flex shrink-0 -rotate-3 items-center rounded-sm border-4 border-double border-current px-3 py-1 t-heading font-medium tracking-wide opacity-90 mix-blend-multiply;
+}
+/* Setup's company grid (2026-12-21): an odd last company spans the row, as the categories do on step 1, never a
+   half-width orphan. */
+@media (min-width: 640px) {
+  .seat-grid > .choice:last-child:nth-child(odd) {
+    grid-column: span 2 / span 2;
+  }
 }

@@ -234,8 +234,16 @@ export function DealTension({ dealLabel, matchup, yearOne, threeYear, stages, me
                 <RolePortrait assignment={activeMember.assignment} size="lg" posture={current.speakerPosture} ringClass={speakerRing} />
                 <StakeholderBadge variant="seat-active" name={activeMember.firstName} role={activeMember.role} />
               </div>
-              <span className="rounded-full border border-hairline bg-coolPaper px-3 py-1 t-meta text-charcoal">
-                {current.pinNote}
+              <span className="flex items-center gap-3">
+                <span className="rounded-full border border-hairline bg-coolPaper px-3 py-1 t-meta text-charcoal">
+                  {current.pinNote}
+                </span>
+                {/* The Deal Desk's verdict, stamped as the deal moves (2026-12-21, Concept B): slipped under the veto, approved once defended. */}
+                {step !== 'uncover' && (
+                  <span key={step} aria-hidden="true" className={`desk-stamp animate-rise ${current.vetoStatus.tone === 'profit' ? 'text-profit-ink' : 'text-leak-ink'}`}>
+                    {current.vetoStatus.tone === 'profit' ? 'Approved' : 'Slipped'}
+                  </span>
+                )}
               </span>
             </div>
             <div key={current.id} className="max-w-stage animate-rise">

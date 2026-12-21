@@ -1,5 +1,7 @@
-import { Check, Repeat, ShieldAlert } from 'lucide-react';
+import { Repeat } from 'lucide-react';
 import { PrimaryCta } from '@/components/home/resume-link';
+import { publicAsset } from '@/lib/logos';
+import { SCENE_BACKDROPS } from '@/lib/room-stages';
 
 const PILLARS = [
   { step: '01', name: 'Deal Inspector', focus: 'Expose unverified pain and size real volume.' },
@@ -17,12 +19,12 @@ export function MasteryArc() {
           <h2 className="t-title text-ink">Four tiers from first discovery to closed workload.</h2>
         </div>
 
-        {/* 4-Pillar Mastery Rail */}
-        <ol className="cascade grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 4-Pillar Mastery Rail: a syllabus set in rules, not boxes (2026-12-21, Concept B) */}
+        <ol className="cascade grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map((pillar, idx) => (
             <li
               key={pillar.step}
-              className="flex flex-col justify-start gap-3 rounded-panel border border-hairline bg-coolPaper p-5"
+              className="flex flex-col justify-start gap-3 border-t-2 border-ink pt-4"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="t-eyebrow tabular-nums text-slate">{pillar.step}</span>
@@ -45,15 +47,10 @@ export function MasteryArc() {
           <div className="flex flex-col justify-between gap-4 rounded-card border border-hairline bg-paper p-5 lg:p-6">
             <div className="flex items-center justify-between gap-2">
               <p className="t-eyebrow text-slate">Deal Desk verdict</p>
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full border border-profit bg-profit-soft px-3 py-0.5 t-eyebrow text-profit-ink">
-                  <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
-                  Approved
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-leak bg-leak-soft px-3 py-0.5 t-eyebrow text-leak-ink">
-                  <ShieldAlert className="h-3 w-3" strokeWidth={2.25} aria-hidden="true" />
-                  Slipped
-                </span>
+              {/* The two rulings a meeting can earn, as the Deal Desk stamps them (type until the inked stamps land) */}
+              <div className="flex items-center gap-3" aria-label="Approved or Slipped">
+                <span aria-hidden="true" className="desk-stamp text-profit-ink">Approved</span>
+                <span aria-hidden="true" className="desk-stamp rotate-2 text-leak-ink">Slipped</span>
               </div>
             </div>
             <p className="max-w-column t-body text-charcoal">
@@ -88,9 +85,20 @@ export function MasteryArc() {
           </div>
         </div>
 
-        {/* Clean Final CTA */}
-        <div className="flex flex-col items-center gap-4 border-t border-hairline pt-8 text-center">
-          <p className="t-heading text-ink">Step into your first buying committee.</p>
+        {/* Closing band: the glass corridor outside the boardroom, where every meeting starts (2026-12-21) */}
+        <div data-closing-band="" className="relative isolate flex flex-col items-center gap-4 overflow-hidden rounded-card border border-hairline px-6 py-12 text-center lg:py-16">
+          <img
+            src={publicAsset(SCENE_BACKDROPS.huddle.mobile)}
+            srcSet={`${publicAsset(SCENE_BACKDROPS.huddle.mobile)} 960w, ${publicAsset(SCENE_BACKDROPS.huddle.desktop)} 1920w`}
+            sizes="(min-width: 1024px) 72rem, 100vw"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 -z-10 h-full w-full object-cover opacity-50"
+          />
+          <div aria-hidden="true" className="scene-veil-radial absolute inset-0 -z-10" />
+          <p className="t-title text-ink">Step into your first buying committee.</p>
           <PrimaryCta className="btn-primary sm:w-auto sm:px-8" start="Start your first deal" arrow />
         </div>
       </div>
