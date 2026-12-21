@@ -67,3 +67,40 @@ describe('Wave 1 seams from the walkthrough', () => {
     expect(start).not.toContain('{pressed && <Tick pressed />}');
   });
 });
+
+/**
+ * Wave 2 (2026-12-21 audit): the studio breathes, the drawers are paper you hold, and the room stays behind the verdict.
+ */
+describe('living boardroom, wave 2', () => {
+  const css = read('src/app/globals.css');
+
+  it('holds the Brief and the backchannel on vellum, not a white panel', () => {
+    expect(css).toMatch(/\.vellum \{\s*background-color: theme\('colors\.deep'\);\s*background-image: radial-gradient\(/);
+    expect(read('src/components/brief/brief-sheet.tsx')).toContain('surfaceClass="vellum"');
+    expect(read('src/components/reveal/team-aside.tsx')).toContain('surfaceClass="vellum"');
+    expect(read('src/components/ui.tsx')).not.toContain('border-b border-hairline bg-paper px-5 py-3');
+  });
+
+  it('keeps the room faintly behind the Deal Desk verdict', () => {
+    const room = read('src/components/room-session.tsx');
+    expect(room).toMatch(/<div aria-hidden="true" data-debrief-room="" className="pointer-events-none fixed inset-0 -z-10 select-none">/);
+    expect(room).toContain('className="h-full w-full object-cover opacity-20"');
+  });
+
+  it('frames room thumbnails in ink with an ivory placeholder, and loads every path\'s room ahead', () => {
+    expect(read('src/app/path/page.tsx')).toContain('border border-tableHairline bg-deep object-cover');
+    expect(read('src/app/settings/page.tsx')).toContain('border border-tableHairline bg-deep object-cover');
+    expect(read('src/app/path/page.tsx')).toMatch(/for \(const candidate of state\.trajectories\) \{\s*preload\(/);
+  });
+
+  it('sets figures in buyer quotes as lining, tabular numerals', () => {
+    expect(css).toContain('.t-spoken { @apply font-serif text-spoken font-normal italic lining-nums tabular-nums; }');
+    expect(css).toContain('.t-stage { @apply font-serif text-stage font-normal lining-nums tabular-nums; }');
+  });
+
+  it('marks first-run tips with a forest rule, not a mint banner', () => {
+    const kit = read('src/components/onboarding.tsx');
+    expect(kit).toContain('border-l-2 border-forest bg-paper/90');
+    expect(kit).not.toContain('bg-forest-soft/50 py-1 pl-3');
+  });
+});

@@ -121,10 +121,10 @@ describe('scene backdrops, Deal Center and the huddle', () => {
 
   it('keeps the scene behind the page: fixed, inert, hidden from screen readers, veiled in ivory', () => {
     const backdrop = read('src/components/scene-backdrop.tsx');
-    for (const rule of ['pointer-events-none', 'select-none', 'fixed inset-0 -z-10', 'aria-hidden="true"', 'alt=""', 'opacity-45', 'opacity-50']) {
+    for (const rule of ['pointer-events-none', 'select-none', 'fixed inset-0 -z-10', 'aria-hidden="true"', 'alt=""', 'opacity-55', 'opacity-50']) {
       expect(backdrop).toContain(rule);
     }
-    expect(backdrop).toContain('from-deep/25 via-deep/65 to-deep/95');
+    expect(backdrop).toContain('from-deep/15 via-deep/50 to-deep/80');
     expect(backdrop).toContain('scene-veil-radial');
     const css = read('src/app/globals.css');
     expect(css).toMatch(/\.scene-veil-radial \{\s*background-image: radial-gradient\(/);
@@ -147,7 +147,7 @@ describe('scene backdrops, Deal Center and the huddle', () => {
 
 /**
  * The studio around the deal (2026-12-20, Benney's second backdrop spec): Skills and Settings take the same scene
- * pattern, so all three tabs share one identity. Skills marks what the live deal needs with the brand's violet edge;
+ * pattern, so all three tabs share one identity. Skills marks what the live deal needs with a forest rule (violet until the 2026-12-21 audit);
  * Settings previews each path's room and tints Hostile Board in the veto's crimson.
  */
 describe('scene backdrops, Skills and Settings', () => {
@@ -157,10 +157,10 @@ describe('scene backdrops, Skills and Settings', () => {
     expect(read('src/app/settings/page.tsx')).toContain('backdrop="settings"');
   });
 
-  it('marks deal-linked prep with the violet edge on Skills', () => {
+  it('marks deal-linked prep with the forest rule on Skills (violet until 2026-12-21)', () => {
     const skills = read('src/app/skills/page.tsx');
     expect(skills).toContain("data-deal-linked={upNextLabel || module.inDeal ? '' : undefined}");
-    expect(skills.match(/border-l-2[^']*border-l-brand-ink-violet/g)?.length ?? 0).toBe(2);
+    expect(skills.match(/border-l-2[^']*border-l-forest\b/g)?.length ?? 0).toBe(2);
   });
 
   it('previews each path\'s room and tints Hostile Board as a veto on Settings', () => {

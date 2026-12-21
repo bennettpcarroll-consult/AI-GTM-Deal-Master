@@ -206,7 +206,7 @@ export function TeamAsideDrawer({
       closeLabel="Close drawer"
       onClose={onClose}
       maxWidthClass="max-w-column sm:max-w-sheet"
-      surfaceClass="bg-deep"
+      surfaceClass="vellum"
       bodyClass="flex-1 overflow-y-auto p-4"
       header={
         <>

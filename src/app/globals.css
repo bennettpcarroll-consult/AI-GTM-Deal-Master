@@ -24,7 +24,7 @@
   .t-stat { @apply font-sans text-stat font-medium tabular-nums; }
   .t-title { @apply font-sans text-title font-medium; }
   .t-heading { @apply font-sans text-heading font-medium; }
-  .t-stage { @apply font-serif text-stage font-normal; }
+  .t-stage { @apply font-serif text-stage font-normal lining-nums tabular-nums; }
   .t-body { @apply text-body font-normal; }
   .t-small { @apply text-small font-normal text-slate; }
   /* Warm Editorial surface and forest-accent variables (zero purple/magenta glow). */
@@ -48,7 +48,7 @@
     --dm-card-pad-x: 1.5rem;
     --dm-control-height: 2.25rem;
   }
-  .t-spoken { @apply font-serif text-spoken font-normal italic; }
+  .t-spoken { @apply font-serif text-spoken font-normal italic lining-nums tabular-nums; }
   .t-page-title { @apply text-page-title font-medium; }
   .t-section-title { @apply text-section-title font-medium; }
   .t-meta { @apply text-meta font-normal; }
@@ -996,6 +996,12 @@
 }
 .scene .lit-set {
   background-color: theme('colors.paper / 94%');
+}
+/* Vellum (2026-12-21 audit): the Brief and the backchannel are paper you hold in the room, not a white app panel.
+   Warm ivory ground with a lighter letterhead at the top; cards inside stay paper. */
+.vellum {
+  background-color: theme('colors.deep');
+  background-image: radial-gradient(ellipse 120% 40% at 50% 0%, theme('colors.paper / 85%') 0%, theme('colors.paper / 0%') 100%);
 }
 /* The huddle's veil: ivory at the centre where the card sits, opening to the scene at the edge. */
 .scene-veil-radial {

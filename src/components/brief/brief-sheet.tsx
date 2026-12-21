@@ -84,6 +84,7 @@ export function BriefSheet({ trajectory, tip }: { trajectory: Trajectory; /** A 
       ariaLabel="Brief"
       closeLabel="Close the brief"
       side="left"
+      surfaceClass="vellum"
       onClose={() => setOpen(false)}
       header={
         <div className="flex min-w-0 flex-col gap-0.5">

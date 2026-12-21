@@ -578,7 +578,7 @@ export function DrawerShell({
         aria-label={ariaLabel}
         className={`relative z-50 flex h-full w-full ${maxWidthClass} flex-col ${side === 'left' ? 'border-r' : 'border-l'} border-hairline ${surfaceClass} shadow-float`}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-hairline bg-paper px-5 py-3">
+        <div className="flex items-center justify-between gap-3 border-b border-tableHairline px-5 py-3">
           <div className="flex min-w-0 flex-1 items-center gap-2">{header}</div>
           <div className="flex shrink-0 items-center gap-2">
             {headerRight}
