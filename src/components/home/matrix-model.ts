@@ -1,3 +1,5 @@
+import { publicAsset } from '@/lib/logos';
+import { resolveRoomStage } from '@/lib/room-stages';
 import { briefFaces } from '@/lib/brief-faces';
 import { dealBrief } from '@/lib/brief';
 import { casesFor, loadCases } from '@/lib/cases';
@@ -98,7 +100,8 @@ export function stackLayers(curriculum: Curriculum, competition: Competition): S
           assignment: vetoFace
         },
         objection,
-        href: `/path/?cluster=${clusterId}&vertical=${verticalId}&seat=${seat.id}`
+        href: `/path/?cluster=${clusterId}&vertical=${verticalId}&seat=${seat.id}`,
+        room: publicAsset(resolveRoomStage({ dealId: `${clusterId}__${verticalId}__${seat.id}`, verticalId }).background.mobile)
       };
     });
 

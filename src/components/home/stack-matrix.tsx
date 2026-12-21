@@ -24,6 +24,8 @@ export interface FeaturedDeal {
   };
   objection: string;
   href: string;
+  /** The painted room this deal plays in (its phone build), shown as the dossier's plate. */
+  room: string;
 }
 
 export interface StackLayerShowcase {
@@ -168,6 +170,19 @@ export function StackMatrix({
           aria-live="polite"
         >
           <div className="flex flex-col gap-4">
+            {/* The room you walk into, as the dossier's plate (2026-12-21, Concept B): the real painting, ink-ruled. */}
+            <img
+              key={selected.room}
+              src={selected.room}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              width={960}
+              height={540}
+              data-dossier-room=""
+              className="animate-rise aspect-video w-full rounded-panel border border-tableHairline object-cover"
+            />
             <div className="flex items-start justify-between gap-4 border-b border-hairline pb-4">
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <Eyebrow>

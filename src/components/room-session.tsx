@@ -745,8 +745,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     }
     // The meeting is over and its last reaction has cleared (a refresh at the end, or a beat with no reaction card):
     // Enter opens the debrief from wherever focus sits, unless it is on another control that Enter should press.
+    // Only a control that opens something keeps Enter (a link, the Brief, a drawer): a toggle that still holds focus
+    // (Hints, Sound, a pin chip, the last card picked) no longer swallows it (2026-12-21 audit: "Enter fails at the end").
     if (done && isAdvanceKey) {
-      const control = target?.closest('a, button');
+      const control = target?.closest('a[href], button[aria-expanded], button[aria-haspopup]');
       if (control && !control.hasAttribute('data-finish')) return;
       event.preventDefault();
       finish();
@@ -2405,12 +2407,21 @@ function Debrief({
               {improvedFrom !== null && <span data-improved=""> · Up from {improvedFrom}% last time</span>}
             </p>
           ) : (
-            <div data-debrief-score="" data-deal-desk="" data-debrief-anchor="">
+            <div data-debrief-score="" data-deal-desk="" data-debrief-anchor="" className="flex items-start justify-between gap-4">
               <DebriefHeader
                 status={`${curriculum.room.deal_desk.label} · ${verdict ?? ''}`}
                 title={soWhat}
                 tone={verdictBad ? 'leak' : verdictGood ? 'profit' : 'ink'}
               />
+              {/* The Deal Desk's stamp (2026-12-21 audit): an earned verdict, not a caption. Set in type until the inked
+                  stamp art lands; the words stay the same. Decorative: the status line above says it for screen readers. */}
+              <span
+                data-desk-stamp={verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held'}
+                aria-hidden="true"
+                className={`desk-stamp ${verdictBad ? 'text-leak-ink' : verdictGood ? 'text-profit-ink' : 'text-charcoal'}`}
+              >
+                {curriculum.room.deal_desk.stamp[verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held']}
+              </span>
             </div>
           )}
           {wonTurn && !hasDeltaQuotes && (

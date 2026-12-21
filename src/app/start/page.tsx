@@ -234,13 +234,13 @@ export default function StartPage() {
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="t-heading text-ink">{item.display_name}</span>
                     </span>
-                    {pressed && <Tick pressed />}
+                    {pressed ? <Tick pressed /> : <span className="h-6 w-6 shrink-0" aria-hidden="true" />}
                   </button>
                 );
               })}
             </div>
           ) : step === 'seat' ? (
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="Companies">
+            <div className="seat-grid mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="Companies">
               {seats.map((player) => {
                 const pressed = seatId === player.id;
                 const industries = seatVerticals(player);
@@ -264,7 +264,7 @@ export default function StartPage() {
                         </span>
                       )}
                     </span>
-                    {pressed && <Tick pressed />}
+                    {pressed ? <Tick pressed /> : <span className="h-6 w-6 shrink-0" aria-hidden="true" />}
                   </button>
                 );
               })}
@@ -398,6 +398,7 @@ const TITLES: Record<Step, string> = {
  * One selection grammar on every pick in setup (audit 2026-12-05): ink border and an ink tick on paper. Ink marks
  * selection everywhere in the app; pillar and category colours are identity only.
  */
+/** The pick's tick. An unpicked card holds an empty slot of the same size, so picking never rewraps the label. */
 function Tick({ pressed }: { pressed: boolean }) {
   return (
     <span
@@ -450,7 +451,7 @@ function IndustryChoice({
         </ChoiceTile>
         <span className="flex items-center gap-2">
           {tailored && <span className="text-small font-medium whitespace-nowrap rounded-full bg-profit-soft px-3 py-1 text-profit-ink">Tailored</span>}
-          {pressed && <Tick pressed />}
+          {pressed ? <Tick pressed /> : <span className="h-6 w-6 shrink-0" aria-hidden="true" />}
         </span>
       </span>
       <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">

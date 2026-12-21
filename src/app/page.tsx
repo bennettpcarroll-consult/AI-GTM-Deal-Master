@@ -25,6 +25,9 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS } from '@/lib/curriculum/schema';
 import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
 import { castLookup } from '@/lib/role-archetypes';
+import { trajectoryId } from '@/lib/composer';
+import { publicAsset } from '@/lib/logos';
+import { resolveRoomStage, SHARED_LAYERS } from '@/lib/room-stages';
 import type { Trajectory } from '@/lib/store';
 
 /**
@@ -39,7 +42,31 @@ export default function FrontDoor() {
   const [, stage1, stage2] = ['', ...curriculum.room.forecast.stages];
   const signalTotal = SIGNAL_IDS.length;
 
+  // The hero plays in the room the hero's own deal resolves to, so Enter the room walks into the same room (2026-12-21).
+  const heroStage = resolveRoomStage({ dealId: trajectoryId(HERO_CLUSTER, HERO_VERTICAL, HERO_SEAT), verticalId: HERO_VERTICAL });
+  const srcSet = (image: { desktop: string; mobile: string }) => `${publicAsset(image.mobile)} 960w, ${publicAsset(image.desktop)} 1920w`;
+  const heroCta = (
+    <div className="flex flex-col items-center gap-2 pt-1">
+      <PrimaryCta className="btn-primary sm:w-auto sm:px-8" start="Enter the room" arrow />
+      <p className="t-meta text-charcoal">100% local in your browser · no login · instant save</p>
+    </div>
+  );
+  const heroIntro = (
+    <div className="mx-auto flex max-w-stage flex-col items-center gap-3 px-4 text-center">
+      <h1 className="t-display text-ink">Own the room where AI gets bought.</h1>
+      <p className="max-w-hero t-body text-charcoal">Close the deal, then close the workload.</p>
+      {heroCta}
+    </div>
+  );
+
   const room: HeroRoomProps = {
+    scene: {
+      bg: publicAsset(heroStage.background.mobile),
+      bgSet: srcSet(heroStage.background),
+      table: publicAsset(SHARED_LAYERS.tableForeground.mobile),
+      tableSet: srcSet(SHARED_LAYERS.tableForeground)
+    },
+    intro: heroIntro,
     label: `${curriculum.clusters[HERO_CLUSTER].display_name} × ${curriculum.verticals[HERO_VERTICAL].display_name}`,
     rival: heroRival(competition, HERO_CLUSTER, HERO_SEAT),
     seats: HERO_SEATS.map((seat) => {
@@ -96,13 +123,6 @@ export default function FrontDoor() {
 
   const layers = stackLayers(curriculum, competition);
   const catalog = catalogSummary(competition);
-  const heroCta = (
-    <div className="flex flex-col items-center gap-2 pt-1">
-      <PrimaryCta className="btn-primary sm:w-auto sm:px-8" start="Enter the room" arrow />
-      <p className="t-meta text-slate">100% local in your browser · no login · instant save</p>
-    </div>
-  );
-
   return (
     <div className="min-h-dvh bg-coolPaper text-ink">
       <header className="sticky top-0 z-30 h-14 border-b border-hairline bg-paper/95 backdrop-blur">
@@ -127,13 +147,7 @@ export default function FrontDoor() {
 
       <main>
         {/* Beat 1 — Above the Fold: Walk Into the Room in 3 Seconds */}
-        <section className="mx-auto flex w-full max-w-architect flex-col gap-6 px-4 pb-12 pt-6 lg:gap-6 lg:px-8 lg:pb-16 lg:pt-8">
-          <div className="mx-auto flex max-w-stage flex-col items-center gap-3 text-center">
-            <h1 className="t-display text-ink">Own the room where AI gets bought.</h1>
-            <p className="max-w-hero t-body text-slate">Close the deal, then close the workload.</p>
-            {heroCta}
-          </div>
-
+        <section className="mx-auto flex w-full max-w-architect flex-col px-4 pb-12 pt-6 lg:px-8 lg:pb-16 lg:pt-6">
           <HeroSandbox {...room} />
         </section>
 
