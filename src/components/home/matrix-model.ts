@@ -6,7 +6,6 @@ import { casesFor, loadCases } from '@/lib/cases';
 import { playerById, rivalsFor, seatsFor, seatVerticals, type Competition } from '@/lib/competition';
 import { scenarioFor, type Curriculum } from '@/lib/curriculum/load';
 import { CLUSTER_IDS, type ClusterId, type MarketVerticalId, type VerticalId } from '@/lib/curriculum/schema';
-import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
 import type { Trajectory } from '@/lib/store';
 import type { CatalogSummary, FeaturedDeal, StackLayerShowcase } from '@/components/home/stack-matrix';
 
@@ -74,7 +73,6 @@ export function stackLayers(curriculum: Curriculum, competition: Competition): S
         sessions: []
       } as unknown as Trajectory;
 
-      const economics = dealEconomics(curriculum, stub);
       const scenario = scenarioFor(curriculum, clusterId, verticalId, seat.id);
       const brief = dealBrief(curriculum, stub);
       const faces = briefFaces(curriculum, stub, brief);
@@ -92,8 +90,6 @@ export function stackLayers(curriculum: Curriculum, competition: Competition): S
         verticalTitle: vertical.short_name,
         caseTag: ownCase?.tag,
         matchup,
-        yearOne: formatMoneyK(economics.yearOneK),
-        threeYear: formatMoneyK(economics.threeYearK),
         veto: {
           firstName: vetoFirstName,
           role: vetoPerson.role,

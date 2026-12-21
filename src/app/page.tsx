@@ -23,11 +23,9 @@ import { StackMatrix } from '@/components/home/stack-matrix';
 import { loadCompetition } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS } from '@/lib/curriculum/schema';
-import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
 import { castLookup } from '@/lib/role-archetypes';
 import { publicAsset } from '@/lib/logos';
 import { HERO_BACKDROP, SHARED_LAYERS } from '@/lib/room-stages';
-import type { Trajectory } from '@/lib/store';
 
 /**
  * DealMaster front door (`/`). Server Component: all cast portraits, deal economics, and the 5-layer
@@ -96,15 +94,6 @@ export default function FrontDoor() {
   const tensionCluster = 'vertical_agents' as const;
   const tensionVertical = 'banking_fsi' as const;
   const tensionSeat = 'factory';
-  const tensionEcon = dealEconomics(curriculum, {
-    id: 'home-tension',
-    clusterId: tensionCluster,
-    verticalId: tensionVertical,
-    seatId: tensionSeat,
-    boss: {},
-    drills: {},
-    signals: {}
-  } as unknown as Trajectory);
   const tensionRoles = [
     'Head of Fraud Operations',
     'Chief Risk Officer',
@@ -154,8 +143,6 @@ export default function FrontDoor() {
         <DealTension
           dealLabel="Tier-1 Banking & FSI"
           matchup={heroRival(competition, tensionCluster, tensionSeat)}
-          yearOne={formatMoneyK(tensionEcon.yearOneK)}
-          threeYear={formatMoneyK(tensionEcon.threeYearK)}
           stages={curriculum.room.forecast.stages}
           members={{
             fraud: memberOf('Head of Fraud Operations', 'Fraud Ops'),

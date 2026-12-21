@@ -190,3 +190,24 @@ describe('living boardroom, painted art batch 3', () => {
     expect(existsSync(join(ROOT, 'public/avatars/cast-85.webp'))).toBe(true);
   });
 });
+
+describe('living boardroom, the AI stack section (2026-12-21)', () => {
+  it('shows no deal value anywhere on the front door', () => {
+    for (const file of ['src/app/page.tsx', 'src/components/home/stack-matrix.tsx', 'src/components/home/matrix-model.ts', 'src/components/home/deal-tension.tsx']) {
+      const text = read(file);
+      expect(text, file).not.toMatch(/yearOne|threeYear|formatMoneyK|dealEconomics|TCV/);
+    }
+  });
+
+  it('lays the stack on one grid: equal layer tabs, a ruled deal list beside the dossier, one Launch', () => {
+    const stack = read('src/components/home/stack-matrix.tsx');
+    expect(stack).toContain('lg:grid lg:grid-cols-5');
+    expect(stack).toContain('lg:col-span-7');
+    expect(stack).toContain('lg:col-span-5');
+    // Rows share the list's height, so no card hangs short beside the dossier.
+    expect(stack).toContain('<li key={deal.id} className="flex flex-1 border-b border-hairline">');
+    // The plate has a fixed height, so the dossier keeps its shape from layer to layer.
+    expect(stack).toContain('h-40 w-full border-b border-tableHairline object-cover');
+    expect(stack.match(/btn-primary/g)).toHaveLength(1);
+  });
+});

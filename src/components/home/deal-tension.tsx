@@ -17,8 +17,6 @@ export interface TensionMember {
 export interface TensionProps {
   dealLabel: string;
   matchup: string;
-  yearOne: string;
-  threeYear: string;
   stages: string[];
   members: {
     fraud: TensionMember;
@@ -75,7 +73,7 @@ const MATRIX_COLS: { stageIdx: number; rows: { id: string; label: string }[] }[]
   }
 ];
 
-export function DealTension({ dealLabel, matchup, yearOne, threeYear, stages, members }: TensionProps) {
+export function DealTension({ dealLabel, matchup, stages, members }: TensionProps) {
   const [step, setStep] = useState<StepKey>('uncover');
 
   const steps: Record<StepKey, StepSpec> = {
@@ -197,16 +195,10 @@ export function DealTension({ dealLabel, matchup, yearOne, threeYear, stages, me
         {/* Unified Living Canvas */}
         <SurfaceCard variant="elevated" pad={false} className="overflow-hidden">
           {/* Executive Telemetry Strip */}
-          <div className="grid grid-cols-2 gap-4 border-b border-hairline bg-coolPaper px-5 py-4 tabular-nums sm:grid-cols-4 lg:px-6">
+          <div className="grid grid-cols-2 gap-4 border-b border-hairline bg-coolPaper px-5 py-4 tabular-nums sm:grid-cols-3 lg:px-6">
             <div className="flex min-w-0 flex-col gap-0.5">
               <span className="t-eyebrow text-slate">{matchup}</span>
               <span className="truncate t-body font-medium text-ink">{dealLabel}</span>
-            </div>
-            <div className="flex min-w-0 flex-col gap-0.5 sm:border-l sm:border-hairline sm:pl-4">
-              <span className="t-eyebrow text-slate">3-Year TCV · Year 1</span>
-              <span className="t-body font-medium text-ink">
-                {threeYear} <span className="t-meta text-slate">({yearOne})</span>
-              </span>
             </div>
             <div className="flex min-w-0 flex-col gap-0.5 sm:border-l sm:border-hairline sm:pl-4">
               <span className="t-eyebrow text-slate">Stage</span>
@@ -215,7 +207,7 @@ export function DealTension({ dealLabel, matchup, yearOne, threeYear, stages, me
                 {current.stageLabel}
               </span>
             </div>
-            <div className="flex min-w-0 flex-col items-start justify-center gap-1 sm:border-l sm:border-hairline sm:pl-4">
+            <div className="col-span-2 flex min-w-0 flex-col items-start justify-center gap-1 sm:col-span-1 sm:border-l sm:border-hairline sm:pl-4">
               <span className="t-eyebrow text-slate">{current.provenSummary}</span>
               <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 t-eyebrow ${vetoBadgeClass}`}>
                 {current.vetoStatus.tone === 'profit' ? (
