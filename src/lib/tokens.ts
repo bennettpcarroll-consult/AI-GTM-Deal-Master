@@ -125,7 +125,7 @@ export const TYPE = {
   small: { min: 13, max: 14, leading: '1.4' },
   body: { min: 16, max: 16, leading: '1.5' },
   /** The spotlight pull-quote only. 27 on a phone, 36 at 1440 (34.6px at 1280): editorial serif italic, 1.33 <= 1.4 growth rule. */
-  stage: { min: 27, max: 36, leading: '1.15', tracking: '-0.015em' },
+  stage: { min: 26, max: 36, leading: '1.15', tracking: '-0.015em' },
   wordmark: { min: 28, max: 32, leading: '1.08', tracking: '-0.03em' },
   heading: { min: 20, max: 22, leading: '1.2', tracking: '-0.02em' },
   title: { min: 28, max: 32, leading: '1.08', tracking: '-0.03em' },

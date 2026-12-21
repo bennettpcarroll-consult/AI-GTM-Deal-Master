@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Check, ChevronDown, ChevronRight, FileText, Lightbulb, LightbulbOff, MessageSquareWarning, Repeat, ShieldAlert, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { SignalIcon } from './signal-icon';
 import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
@@ -20,7 +20,7 @@ import { TableStrip } from './reveal/table-strip';
 import { ProofPinDropBeat, RedlineClauseBeat } from './reveal/tactile-beats';
 import { HoldTheLineInline } from './reveal/hold-the-line';
 import { ProofChipBar } from './reveal/proof-chip-bar';
-import { DealTelemetryRibbon, type CarriedPick } from './reveal/deal-telemetry-ribbon';
+import { CarriedChip, DealTelemetryRibbon, type CarriedPick } from './reveal/deal-telemetry-ribbon';
 import type { SeatTagInfo } from './reveal/seat-tag';
 import { Huddle } from './reveal/huddle';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
@@ -1638,7 +1638,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                       onToggle={toggleProofChip}
                     />
                   )}
-                  <TrayLabel label="Your move" count={beat.moves.length} />
+                  <TrayLabel
+                    label="Your move"
+                    count={beat.moves.length}
+                    // On a phone the carried sheet sits by your moves (2026-12-21 audit): the tabletop prop is desktop art,
+                    // and the header has no room for it beside the meeting counter.
+                    aside={carried?.rows?.length ? <CarriedChip carried={carried} /> : undefined}
+                  />
                   <div className={`grid grid-cols-1 gap-2 lg:gap-3 ${beat.moves.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}>
                     {(() => {
                       const tableArchetypes = assignRoomArchetypes(table, accountSeed);
@@ -1958,7 +1964,7 @@ function MissLesson({ outcome, said }: { outcome: Outcome; said?: string | null 
 }
 
 /** The tray's label (UX-02): what the decision is and the keys that make it, at ink, beside each other on every width with a keyboard. */
-function TrayLabel({ label, detail, count, catching = false }: { label: string; detail?: string; count: number; catching?: boolean }) {
+function TrayLabel({ label, detail, count, catching = false, aside }: { label: string; detail?: string; count: number; catching?: boolean; aside?: ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-2 px-1">
       <p className="flex items-center gap-2 t-small font-medium text-ink">
@@ -1966,6 +1972,7 @@ function TrayLabel({ label, detail, count, catching = false }: { label: string; 
         {label}
         {detail && <span className="font-normal text-slate">· {detail}</span>}
       </p>
+      {aside && <div data-carried-phone="" className="lg:hidden">{aside}</div>}
       <span className="hidden items-center gap-1 text-small font-medium text-slate lg:inline-flex" aria-hidden="true">
         Press
         {Array.from({ length: count }, (_, index) => (
