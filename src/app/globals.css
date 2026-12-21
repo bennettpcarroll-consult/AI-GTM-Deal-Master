@@ -1015,6 +1015,10 @@
 .scene > .min-h-dvh {
   background-color: transparent;
 }
+/* The inked Deal Desk stamp (2026-12-21, painted art): kept on its white and multiplied in, so only the ink shows. */
+.desk-stamp-art {
+  @apply h-16 w-auto shrink-0 select-none mix-blend-multiply lg:h-20;
+}
 /* The Deal Desk stamp on the debrief (2026-12-21): a double-ruled mark in the verdict's ink, set a few degrees off true
    and multiplied into the paper like a real stamp. Type stands in until the inked art lands. */
 .desk-stamp {

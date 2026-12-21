@@ -6,6 +6,8 @@ import { ArrowRight } from 'lucide-react';
 import { BuyerQuote, Eyebrow, StakeholderBadge, SurfaceCard } from '@/components/ui';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
+import { emblemArt } from '@/lib/art';
+import type { ClusterId } from '@/lib/curriculum/schema';
 
 export interface FeaturedDeal {
   id: string;
@@ -87,6 +89,10 @@ export function StackMatrix({
                 }`}
               >
                 <span className={`tabular-nums ${on ? 'text-paper/75' : 'text-slate'}`}>{item.order}</span>
+                {/* The layer's inked emblem on a paper disc, so it reads on the forest tab too (2026-12-21). */}
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-paper" aria-hidden="true">
+                  <img {...emblemArt(item.id as ClusterId)} alt="" loading="lazy" className="h-5 w-5 object-contain" />
+                </span>
                 <span>{item.name}</span>
               </button>
             );

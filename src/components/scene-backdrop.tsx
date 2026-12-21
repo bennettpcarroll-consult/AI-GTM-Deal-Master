@@ -10,7 +10,8 @@ import { SCENE_BACKDROPS, type SceneBackdropId } from '@/lib/room-stages';
 export function SceneBackdrop({ scene }: { scene: SceneBackdropId }) {
   const image = SCENE_BACKDROPS[scene];
   const small = publicAsset(image.mobile);
-  const huddle = scene === 'huddle';
+  // The huddle and the setup threshold open out from an ivory centre where their card sits.
+  const huddle = scene === 'huddle' || scene === 'start';
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 select-none">
       <img

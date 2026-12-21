@@ -2,6 +2,7 @@ import { Repeat } from 'lucide-react';
 import { PrimaryCta } from '@/components/home/resume-link';
 import { publicAsset } from '@/lib/logos';
 import { SCENE_BACKDROPS } from '@/lib/room-stages';
+import { spotArt } from '@/lib/art';
 
 const PILLARS = [
   { step: '01', name: 'Deal Inspector', focus: 'Expose unverified pain and size real volume.' },
@@ -68,7 +69,10 @@ export function MasteryArc() {
 
           <div className="flex flex-col justify-between gap-4 rounded-card border border-hairline bg-paper p-5 lg:p-6">
             <div className="flex items-center justify-between gap-2">
-              <p className="t-eyebrow text-slate">Spaced repetition</p>
+              <p className="flex items-center gap-3 t-eyebrow text-slate">
+                <img {...spotArt('cadence-ledger')} alt="" aria-hidden="true" loading="lazy" className="h-12 w-16 shrink-0 object-contain" />
+                Spaced repetition
+              </p>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-caution/50 bg-caution-soft px-3 py-0.5 t-eyebrow tabular-nums text-caution-ink">
                 <Repeat className="h-3 w-3" strokeWidth={2.25} aria-hidden="true" />
                 3 reps due

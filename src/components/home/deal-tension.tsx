@@ -5,6 +5,7 @@ import { Check } from 'lucide-react';
 import { BuyerQuote, Eyebrow, StakeholderBadge, SurfaceCard } from '@/components/ui';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
+import { publicAsset } from '@/lib/logos';
 
 export interface TensionMember {
   role: string;
@@ -239,11 +240,22 @@ export function DealTension({ dealLabel, matchup, yearOne, threeYear, stages, me
                   {current.pinNote}
                 </span>
                 {/* The Deal Desk's verdict, stamped as the deal moves (2026-12-21, Concept B): slipped under the veto, approved once defended. */}
-                {step !== 'uncover' && (
-                  <span key={step} aria-hidden="true" className={`desk-stamp animate-rise ${current.vetoStatus.tone === 'profit' ? 'text-profit-ink' : 'text-leak-ink'}`}>
-                    {current.vetoStatus.tone === 'profit' ? 'Approved' : 'Slipped'}
-                  </span>
-                )}
+                {step !== 'uncover' &&
+                  (current.vetoStatus.tone === 'profit' ? (
+                    <span key={step} aria-hidden="true" className="desk-stamp animate-rise text-profit-ink">
+                      Approved
+                    </span>
+                  ) : (
+                    // The inked Slipped stamp (2026-12-21); Approved stays in type until its stamp lands.
+                    <img
+                      key={step}
+                      src={publicAsset('/art/stamps/stamp-slipped-280.webp')}
+                      srcSet={`${publicAsset('/art/stamps/stamp-slipped-280.webp')} 1x, ${publicAsset('/art/stamps/stamp-slipped-560.webp')} 2x`}
+                      alt=""
+                      aria-hidden="true"
+                      className="desk-stamp-art animate-rise"
+                    />
+                  ))}
               </span>
             </div>
             <div key={current.id} className="max-w-stage animate-rise">

@@ -1,7 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
+import { SHARED_LAYERS } from '../../src/lib/room-stages';
 
 /**
  * The Living Boardroom (2026-12-21, Benney's homepage audit: Concept A hero, Concept B dossier below, plus the Wave 1
@@ -27,7 +28,7 @@ describe('front door, the Living Boardroom', () => {
   it('sets the sections below as a dossier: room plates, stamps, a ruled syllabus, the corridor band', () => {
     expect(read('src/components/home/matrix-model.ts')).toContain('resolveRoomStage({ dealId: `${clusterId}__${verticalId}__${seat.id}`, verticalId }).background.mobile');
     expect(read('src/components/home/stack-matrix.tsx')).toContain('data-dossier-room=""');
-    expect(read('src/components/home/deal-tension.tsx')).toMatch(/desk-stamp[\s\S]*Approved' : 'Slipped'/);
+    expect(read('src/components/home/deal-tension.tsx')).toMatch(/desk-stamp animate-rise text-profit-ink[\s\S]*\/art\/stamps\/stamp-slipped-280\.webp/);
     const mastery = read('src/components/home/mastery-arc.tsx');
     expect(mastery).toContain('border-t-2 border-ink pt-4');
     expect(mastery).toContain('data-closing-band=""');
@@ -44,7 +45,9 @@ describe('Wave 1 seams from the walkthrough', () => {
 
   it('stamps the debrief with the Deal Desk verdict', () => {
     const room = read('src/components/room-session.tsx');
-    expect(room).toContain("data-desk-stamp={verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held'}");
+    expect(room).toContain('data-desk-stamp="approved"');
+    expect(room).toContain("data-desk-stamp={verdictBad ? 'slipped' : 'held'}");
+    expect(room).toContain("src={publicAsset(`/art/stamps/stamp-${verdictBad ? 'slipped' : 'held'}-280.webp`)}");
     expect(loadCurriculum().room.deal_desk.stamp).toEqual({ approved: 'Approved', held: 'Held', slipped: 'Slipped' });
     expect(css).toMatch(/\.desk-stamp \{\s*@apply [^;]*border-double[^;]*mix-blend-multiply/);
   });
@@ -120,5 +123,56 @@ describe('living boardroom, wave 3', () => {
     expect(room).toContain('aside={carried?.rows?.length ? <CarriedChip carried={carried} /> : undefined}');
     expect(room).toContain('{aside && <div data-carried-phone="" className="lg:hidden">{aside}</div>}');
     expect(read('src/components/reveal/deal-telemetry-ribbon.tsx')).toContain('w-max max-w-coachmark flex-col lg:max-w-column');
+  });
+});
+
+/**
+ * Benney's first Nano Banana batch (2026-12-21): painted props on the table, inked Held and Slipped stamps, and two
+ * Skills spots, all cut and sized by scripts/build-room-assets.mjs.
+ */
+describe('living boardroom, painted art batch 1', () => {
+  const kb = (rel: string) => statSync(join(ROOT, 'public', rel)).size / 1024;
+
+  it('ships every cut-out at two widths inside its budget', () => {
+    const files: [string, number][] = [
+      ...['cost-sheet-v2', 'security-brief', 'redline-msa', 'competitor-battlecard', 'mutual-action-plan'].map((name) => [`rooms/_shared/props/prop-${name}-480.webp`, 40] as [string, number]),
+      ...['held', 'slipped'].map((name) => [`art/stamps/stamp-${name}-560.webp`, 24] as [string, number]),
+      ...['competition', 'regulation', 'market', 'cadence-ledger', 'huddle-clip'].map((name) => [`art/spots/spot-${name}-256.webp`, 24] as [string, number]),
+      ...['compute', 'foundation-models', 'data-context', 'agentic-harness', 'vertical-agents'].map((name) => [`art/emblems/emblem-${name}-96.webp`, 8] as [string, number])
+    ];
+    for (const [file, budget] of files) {
+      expect(kb(file), file).toBeLessThanOrEqual(budget);
+      expect(existsSync(join(ROOT, 'public', file.replace(/-(480|560|256|96)\.webp$/, (_, w) => `-${Number(w) / 2}.webp`))), file).toBe(true);
+    }
+    expect(existsSync(join(ROOT, 'public/rooms/_shared/prop-cost-sheet-1920.webp'))).toBe(false);
+  });
+
+  it('lays the paper the meeting turns on across the table', () => {
+    expect(Object.keys(SHARED_LAYERS.props).sort()).toEqual(['competitor-battlecard', 'cost-sheet', 'mutual-action-plan', 'redline-msa', 'security-brief']);
+    const room = read('src/components/room-session.tsx');
+    expect(room).toContain('prop: tableProp');
+    expect(room).toMatch(/roomSignals\.includes\('paper_process'\)\s*\?\s*'redline-msa'/);
+    expect(room).toMatch(/roomSignals\.includes\('decision_process'\)\s*\?\s*'mutual-action-plan'/);
+  });
+
+  it('multiplies the inked stamps into the page', () => {
+    expect(read('src/app/globals.css')).toMatch(/\.desk-stamp-art \{\s*@apply [^;]*mix-blend-multiply/);
+  });
+});
+
+describe('living boardroom, painted art batch 2', () => {
+  it('opens setup on the threshold and marks each stack layer with its emblem', () => {
+    const start = read('src/app/start/page.tsx');
+    expect(start).toMatch(/<div className="scene relative isolate bg-deep">\s*<SceneBackdrop scene="start" \/>\s*<FocusScreen/);
+    expect(start).toContain('<img {...emblemArt(id)} alt="" data-emblem={id}');
+    expect(read('src/components/home/stack-matrix.tsx')).toContain('emblemArt(item.id as ClusterId)');
+    expect(statSync(join(ROOT, 'public/rooms/_shared/bg-onboarding-threshold-1920.webp')).size / 1024).toBeLessThanOrEqual(140);
+  });
+
+  it('hands the Brief a letterhead, the huddle sheet a clip, and the reps a ledger', () => {
+    expect(read('src/components/brief/brief-sheet.tsx')).toContain('<img data-brief-crest="" {...briefCrest}');
+    expect(read('src/components/reveal/huddle.tsx')).toContain("<img data-sheet-clip=\"\" {...spotArt('huddle-clip')}");
+    expect(read('src/components/home/mastery-arc.tsx')).toContain("{...spotArt('cadence-ledger')}");
+    expect(statSync(join(ROOT, 'public/art/spots/spot-brief-crest-1120.webp')).size / 1024).toBeLessThanOrEqual(40);
   });
 });

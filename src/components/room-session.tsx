@@ -1099,6 +1099,20 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       : undefined;
   const youLit = !reaction && !catching && !done && reveal.showOptions;
   const roomSignals = isBoss ? [...SIGNAL_IDS] : view.sim.targetSignals;
+  // The paper on the table (2026-12-21, painted props): what the SE carried in from the huddle (the cost sheet, the
+  // security and deployment brief), else the document the meeting turns on: the redlined MSA for paper process, the
+  // mutual action plan for decision process, the battlecard when the rival is in play. Desktop art only.
+  const tableProp = carried?.rows?.length
+    ? 'cost-sheet'
+    : activeDelegatedOption?.id.startsWith('del-vpc')
+      ? 'security-brief'
+      : roomSignals.includes('paper_process')
+        ? 'redline-msa'
+        : roomSignals.includes('decision_process')
+          ? 'mutual-action-plan'
+          : roomSignals.includes('competition')
+            ? 'competitor-battlecard'
+            : null;
   const prevBuyerRole = [...priorTurns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole ?? null;
   const promptSpeaker = promptTurn?.speaker === 'buyer' ? splitSpeaker(promptTurn.speakerRole) : null;
   const handoffCue =
@@ -1402,7 +1416,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           onTableTap={reveal.busy ? reveal.skip : undefined}
           art={{
             stage: paintedStage,
-            prop: carried?.rows && carried.rows.length > 0 ? 'cost-sheet' : null
+            prop: tableProp
           }}
           asideOverlay={
             // The team speaks on the stage only when someone cuts in; otherwise its notes wait in the backchannel pill (Round 8, T1).
@@ -2434,15 +2448,22 @@ function Debrief({
                 title={soWhat}
                 tone={verdictBad ? 'leak' : verdictGood ? 'profit' : 'ink'}
               />
-              {/* The Deal Desk's stamp (2026-12-21 audit): an earned verdict, not a caption. Set in type until the inked
-                  stamp art lands; the words stay the same. Decorative: the status line above says it for screen readers. */}
-              <span
-                data-desk-stamp={verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held'}
-                aria-hidden="true"
-                className={`desk-stamp ${verdictBad ? 'text-leak-ink' : verdictGood ? 'text-profit-ink' : 'text-charcoal'}`}
-              >
-                {curriculum.room.deal_desk.stamp[verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held']}
-              </span>
+              {/* The Deal Desk's stamp (2026-12-21 audit): an earned verdict, not a caption. Held and Slipped are inked art;
+                  Approved stays in type until its stamp lands. Decorative: the status line above says it for screen readers. */}
+              {verdictGood ? (
+                <span data-desk-stamp="approved" aria-hidden="true" className="desk-stamp text-profit-ink">
+                  {curriculum.room.deal_desk.stamp.approved}
+                </span>
+              ) : (
+                <img
+                  data-desk-stamp={verdictBad ? 'slipped' : 'held'}
+                  src={publicAsset(`/art/stamps/stamp-${verdictBad ? 'slipped' : 'held'}-280.webp`)}
+                  srcSet={`${publicAsset(`/art/stamps/stamp-${verdictBad ? 'slipped' : 'held'}-280.webp`)} 1x, ${publicAsset(`/art/stamps/stamp-${verdictBad ? 'slipped' : 'held'}-560.webp`)} 2x`}
+                  alt=""
+                  aria-hidden="true"
+                  className="desk-stamp-art"
+                />
+              )}
             </div>
           )}
           {wonTurn && !hasDeltaQuotes && (

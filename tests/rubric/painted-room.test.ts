@@ -152,7 +152,7 @@ describe('scene backdrops, Deal Center and the huddle', () => {
  */
 describe('scene backdrops, Skills and Settings', () => {
   it('mounts each tab on its scene with the shared pattern', () => {
-    expect(Object.keys(SCENE_BACKDROPS)).toEqual(['dealCenter', 'huddle', 'skills', 'settings']);
+    expect(Object.keys(SCENE_BACKDROPS)).toEqual(['dealCenter', 'huddle', 'skills', 'start', 'settings']);
     expect(read('src/app/skills/page.tsx')).toContain('backdrop="skills"');
     expect(read('src/app/settings/page.tsx')).toContain('backdrop="settings"');
   });

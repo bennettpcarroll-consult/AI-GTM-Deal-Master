@@ -54,7 +54,10 @@ describe('trophy cabinet art', () => {
   // it is still drawn.
   it('Skills no longer carries the trophy cabinet', () => {
     const skills = readFileSync(join(ROOT, 'src/app/skills/page.tsx'), 'utf8');
-    expect(skills).not.toMatch(/<img/);
+    // The only images Skills may carry are painted spots (2026-12-21, Benney's Nano Banana batches), never award art.
+    expect(skills.match(/<img/g)?.length ?? 0).toBe(2);
+    expect(skills).toMatch(/<img data-shelf-spot=\{kind\} \{\.\.\.spotArt\(kind\)\}/);
+    expect(skills).toMatch(/<img data-reps-spot="" \{\.\.\.spotArt\('cadence-ledger'\)\}/);
     expect(skills).not.toContain('@/lib/awards');
     expect(skills).not.toContain('MasteryBadge');
     expect(skills).not.toContain("President's Club");
