@@ -56,6 +56,8 @@ export const SHARED_LAYERS = {
 
 /** The ambient scenes around the room (Bridge B ink-and-wash): Deal Center (/path/), the huddle, Skills and Settings. */
 const scene = (name: string) => ({ desktop: `/rooms/_shared/${name}-1920.webp`, mobile: `/rooms/_shared/${name}-960.webp` });
+/** The front door's boardroom (2026-12-21, Benney's hero art): painted on the room camera, so the shared table sits on it. */
+export const HERO_BACKDROP = scene('bg-hero-boardroom');
 export const SCENE_BACKDROPS = {
   dealCenter: scene('bg-deal-center'),
   huddle: scene('bg-huddle'),

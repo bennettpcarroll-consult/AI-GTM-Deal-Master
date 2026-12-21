@@ -14,25 +14,25 @@ const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
 const css = read('src/app/globals.css');
 
 describe('front door, the Living Boardroom', () => {
-  it('opens in the room the hero deal resolves to, with the shared table, not a drawn trapezoid', () => {
+  it('opens in a painted boardroom with the shared table, not a drawn trapezoid', () => {
     const page = read('src/app/page.tsx');
-    expect(page).toContain('resolveRoomStage({ dealId: trajectoryId(HERO_CLUSTER, HERO_VERTICAL, HERO_SEAT), verticalId: HERO_VERTICAL })');
+    expect(page).toContain('bgSet: srcSet(HERO_BACKDROP)');
     expect(page).toContain('SHARED_LAYERS.tableForeground');
     const hero = read('src/components/home/hero-sandbox.tsx');
     for (const hook of ['data-hero-room=""', 'data-hero-bg=""', 'data-hero-table=""', 'lg:aspect-video']) expect(hero).toContain(hook);
     expect(hero).not.toMatch(/TABLE_TOP|<svg/);
-    // The headline keeps its contrast over the ceiling: an ivory veil, not a raw colour.
-    expect(hero).toContain('bg-gradient-to-b from-deep via-deep/80 to-transparent');
+    // The headline keeps its contrast: a lighter ivory veil now the hero art leaves the upper third calm.
+    expect(hero).toContain('bg-gradient-to-b from-deep via-deep/60 to-transparent');
   });
 
   it('sets the sections below as a dossier: room plates, stamps, a ruled syllabus, the corridor band', () => {
     expect(read('src/components/home/matrix-model.ts')).toContain('resolveRoomStage({ dealId: `${clusterId}__${verticalId}__${seat.id}`, verticalId }).background.mobile');
     expect(read('src/components/home/stack-matrix.tsx')).toContain('data-dossier-room=""');
-    expect(read('src/components/home/deal-tension.tsx')).toMatch(/desk-stamp animate-rise text-profit-ink[\s\S]*\/art\/stamps\/stamp-slipped-280\.webp/);
+    expect(read('src/components/home/deal-tension.tsx')).toContain("{...stampArt(current.vetoStatus.tone === 'profit' ? 'approved' : 'slipped')}");
     const mastery = read('src/components/home/mastery-arc.tsx');
     expect(mastery).toContain('border-t-2 border-ink pt-4');
     expect(mastery).toContain('data-closing-band=""');
-    expect(mastery.match(/desk-stamp/g)?.length).toBe(2);
+    expect(mastery.match(/className="desk-stamp-art"/g)?.length).toBe(2);
   });
 });
 
@@ -45,11 +45,11 @@ describe('Wave 1 seams from the walkthrough', () => {
 
   it('stamps the debrief with the Deal Desk verdict', () => {
     const room = read('src/components/room-session.tsx');
-    expect(room).toContain('data-desk-stamp="approved"');
-    expect(room).toContain("data-desk-stamp={verdictBad ? 'slipped' : 'held'}");
-    expect(room).toContain("src={publicAsset(`/art/stamps/stamp-${verdictBad ? 'slipped' : 'held'}-280.webp`)}");
+    expect(room).toContain("data-desk-stamp={verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held'}");
+    expect(room).toContain("{...stampArt(verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held')}");
     expect(loadCurriculum().room.deal_desk.stamp).toEqual({ approved: 'Approved', held: 'Held', slipped: 'Slipped' });
-    expect(css).toMatch(/\.desk-stamp \{\s*@apply [^;]*border-double[^;]*mix-blend-multiply/);
+    // The type stand-in retired once all three inked stamps landed (2026-12-21).
+    expect(css).not.toContain('.desk-stamp {');
   });
 
   it('grows a speaking far seat away from the middle, so it never covers its neighbour', () => {
@@ -136,7 +136,7 @@ describe('living boardroom, painted art batch 1', () => {
   it('ships every cut-out at two widths inside its budget', () => {
     const files: [string, number][] = [
       ...['cost-sheet-v2', 'security-brief', 'redline-msa', 'competitor-battlecard', 'mutual-action-plan'].map((name) => [`rooms/_shared/props/prop-${name}-480.webp`, 40] as [string, number]),
-      ...['held', 'slipped'].map((name) => [`art/stamps/stamp-${name}-560.webp`, 24] as [string, number]),
+      ...['approved', 'held', 'slipped'].map((name) => [`art/stamps/stamp-${name}-560.webp`, 24] as [string, number]),
       ...['competition', 'regulation', 'market', 'cadence-ledger', 'huddle-clip'].map((name) => [`art/spots/spot-${name}-256.webp`, 24] as [string, number]),
       ...['compute', 'foundation-models', 'data-context', 'agentic-harness', 'vertical-agents'].map((name) => [`art/emblems/emblem-${name}-96.webp`, 8] as [string, number])
     ];
@@ -174,5 +174,19 @@ describe('living boardroom, painted art batch 2', () => {
     expect(read('src/components/reveal/huddle.tsx')).toContain("<img data-sheet-clip=\"\" {...spotArt('huddle-clip')}");
     expect(read('src/components/home/mastery-arc.tsx')).toContain("{...spotArt('cadence-ledger')}");
     expect(statSync(join(ROOT, 'public/art/spots/spot-brief-crest-1120.webp')).size / 1024).toBeLessThanOrEqual(40);
+  });
+});
+
+describe('living boardroom, painted art batch 3', () => {
+  it('opens the front door in the painted hero boardroom, on the room camera', () => {
+    const page = read('src/app/page.tsx');
+    expect(page).toContain('bg: publicAsset(HERO_BACKDROP.mobile)');
+    expect(page).not.toContain('resolveRoomStage');
+    expect(statSync(join(ROOT, 'public/rooms/_shared/bg-hero-boardroom-1920.webp')).size / 1024).toBeLessThanOrEqual(140);
+  });
+
+  it('adds the new portrait to the cast pool', () => {
+    expect(read('src/data/cast/cast-registry.ts')).toContain("{ id: 'cast-85', src: '/avatars/cast-85.webp'");
+    expect(existsSync(join(ROOT, 'public/avatars/cast-85.webp'))).toBe(true);
   });
 });

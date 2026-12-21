@@ -85,6 +85,7 @@ import { fillCue } from '@/lib/onboarding';
 import { preload } from 'react-dom';
 import { resolveRoomStage, SHARED_LAYERS } from '@/lib/room-stages';
 import { publicAsset } from '@/lib/logos';
+import { stampArt } from '@/lib/art';
 
 interface RoomSessionProps {
   trajectory: Trajectory;
@@ -2448,22 +2449,15 @@ function Debrief({
                 title={soWhat}
                 tone={verdictBad ? 'leak' : verdictGood ? 'profit' : 'ink'}
               />
-              {/* The Deal Desk's stamp (2026-12-21 audit): an earned verdict, not a caption. Held and Slipped are inked art;
-                  Approved stays in type until its stamp lands. Decorative: the status line above says it for screen readers. */}
-              {verdictGood ? (
-                <span data-desk-stamp="approved" aria-hidden="true" className="desk-stamp text-profit-ink">
-                  {curriculum.room.deal_desk.stamp.approved}
-                </span>
-              ) : (
-                <img
-                  data-desk-stamp={verdictBad ? 'slipped' : 'held'}
-                  src={publicAsset(`/art/stamps/stamp-${verdictBad ? 'slipped' : 'held'}-280.webp`)}
-                  srcSet={`${publicAsset(`/art/stamps/stamp-${verdictBad ? 'slipped' : 'held'}-280.webp`)} 1x, ${publicAsset(`/art/stamps/stamp-${verdictBad ? 'slipped' : 'held'}-560.webp`)} 2x`}
-                  alt=""
-                  aria-hidden="true"
-                  className="desk-stamp-art"
-                />
-              )}
+              {/* The Deal Desk's inked stamp (2026-12-21, Benney's art): an earned verdict, not a caption. Decorative: the
+                  status line above says it for screen readers. */}
+              <img
+                data-desk-stamp={verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held'}
+                {...stampArt(verdictBad ? 'slipped' : verdictGood ? 'approved' : 'held')}
+                alt=""
+                aria-hidden="true"
+                className="desk-stamp-art"
+              />
             </div>
           )}
           {wonTurn && !hasDeltaQuotes && (

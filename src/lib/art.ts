@@ -13,6 +13,9 @@ const pair = (base: string, small: number, large: number) => ({
 /** A shelf or table spot: competition, regulation, market, cadence-ledger, huddle-clip. */
 export const spotArt = (name: string) => pair(`/art/spots/spot-${name}`, 128, 256);
 
+/** The Deal Desk's inked stamps, kept on white and multiplied into the page (`.desk-stamp-art`). */
+export const stampArt = (verdict: 'approved' | 'held' | 'slipped') => pair(`/art/stamps/stamp-${verdict}`, 280, 560);
+
 /** The letterhead band across the top of the Brief. */
 export const briefCrest = pair('/art/spots/spot-brief-crest', 560, 1120);
 

@@ -1,4 +1,4 @@
-// DealMaster Canonical Cast Registry & Anti-Duplication Allocator (cast-13 through cast-84)
+// DealMaster Canonical Cast Registry & Anti-Duplication Allocator (cast-13 through cast-85)
 // Drop into: src/data/cast/cast-registry.ts (or merge PORTRAIT_MANIFEST into role-archetypes.ts)
 
 export type GenderPresentation = 'feminine' | 'masculine';
@@ -107,6 +107,8 @@ export const PORTRAIT_MANIFEST: readonly CastMember[] = [
   { id: 'cast-82', src: '/avatars/cast-82.webp', firstName: 'Tomasz', lastName: 'Nowak', gender: 'masculine', seniority: 'vp', roleArchetypes: ['security_risk_veto', 'finops_procurement'] }, // Eastern European man, closely cropped hair, blazer
   { id: 'cast-83', src: '/avatars/cast-83.webp', firstName: 'Katrin', lastName: 'Bauer', gender: 'feminine', seniority: 'exec', roleArchetypes: ['economic_buyer', 'security_risk_veto'] }, // German woman, platinum bob, dark crew-neck blazer
   { id: 'cast-84', src: '/avatars/cast-84.webp', firstName: 'Hiroshi', lastName: 'Fujimoto', gender: 'masculine', seniority: 'exec', roleArchetypes: ['economic_buyer', 'security_risk_veto'] }, // Japanese man, gray-streaked hair, rimless glasses, jacket
+  // 2026-12-21: Benney's Nano Banana portraits, to thin repeated faces (master in project files cast/raw/).
+  { id: 'cast-85', src: '/avatars/cast-85.webp', firstName: 'Margot', lastName: 'Laurent', gender: 'feminine', seniority: 'exec', roleArchetypes: ['economic_buyer', 'finops_procurement'] }, // European woman, dark hair pulled back, tortoiseshell glasses, charcoal blazer
 ] as const;
 
 export const CAST_BY_ID: Record<string, CastMember> = Object.fromEntries(

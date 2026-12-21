@@ -1019,11 +1019,6 @@
 .desk-stamp-art {
   @apply h-16 w-auto shrink-0 select-none mix-blend-multiply lg:h-20;
 }
-/* The Deal Desk stamp on the debrief (2026-12-21): a double-ruled mark in the verdict's ink, set a few degrees off true
-   and multiplied into the paper like a real stamp. Type stands in until the inked art lands. */
-.desk-stamp {
-  @apply mt-1 inline-flex shrink-0 -rotate-3 items-center rounded-sm border-4 border-double border-current px-3 py-1 t-heading font-medium tracking-wide opacity-90 mix-blend-multiply;
-}
 /* Setup's company grid (2026-12-21): an odd last company spans the row, as the categories do on step 1, never a
    half-width orphan. */
 @media (min-width: 640px) {

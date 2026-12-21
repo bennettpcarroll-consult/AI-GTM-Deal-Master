@@ -48,7 +48,8 @@ const SCENES = [
   { name: 'bg-huddle', trim: 0.04 },
   { name: 'bg-skills-library', trim: 0 },
   { name: 'bg-settings-study', trim: 0 },
-  { name: 'bg-onboarding-threshold', trim: 0 }
+  { name: 'bg-onboarding-threshold', trim: 0 },
+  { name: 'bg-hero-boardroom', trim: 0 }
 ];
 const SCENE_SIZES = [
   { suffix: '1920', width: 1920, height: 1080, quality: 0.82, budget: SCENE_BUDGET_KB },
@@ -71,7 +72,7 @@ const ART = [
     cut: 'object',
     sizes: [{ suffix: '480', width: 480, quality: 0.82, budget: 40 }, { suffix: '240', width: 240, quality: 0.8 }]
   })),
-  ...['held', 'slipped'].map((name) => ({
+  ...['approved', 'held', 'slipped'].map((name) => ({
     name: `stamp-${name}`,
     out: 'art/stamps',
     cut: 'ink',
