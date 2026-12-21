@@ -38,7 +38,6 @@ interface StepSpec {
   speakerKey: 'fraud' | 'risk' | 'mrm';
   speakerPosture: 'open' | 'guarded' | 'leaning_in';
   quote: string;
-  pinNote: string;
   tiles: Record<string, { state: TileState; owner?: string }>;
 }
 
@@ -87,7 +86,6 @@ export function DealTension({ dealLabel, matchup, stages, members }: TensionProp
       speakerKey: 'fraud',
       speakerPosture: 'leaning_in',
       quote: 'Our offshore BPO clears 42,000 Level-1 fraud alerts a month at A$6.80 a ticket. Cut false escalations in half and Year 1 pays for itself.',
-      pinNote: 'Buyer words unlock Metrics in Discovery.',
       tiles: {
         identify_pain: { state: 'proven', owner: members.fraud.firstName },
         metrics: { state: 'new', owner: members.fraud.firstName },
@@ -109,7 +107,6 @@ export function DealTension({ dealLabel, matchup, stages, members }: TensionProp
       speakerKey: 'risk',
       speakerPosture: 'guarded',
       quote: 'If your agent clears an alert that turns out to be fraud, who refunds the customer—you or us? Until MRM signs replayability, procurement is frozen.',
-      pinNote: 'Finance & Risk pull Decision process back into Re-test.',
       tiles: {
         identify_pain: { state: 'proven', owner: members.fraud.firstName },
         metrics: { state: 'proven', owner: members.fraud.firstName },
@@ -131,7 +128,6 @@ export function DealTension({ dealLabel, matchup, stages, members }: TensionProp
       speakerKey: 'mrm',
       speakerPosture: 'leaning_in',
       quote: 'Every disposition replays deterministically for APRA CPS 230 review, and liability stays bounded under the BPO SLA. Send the redlines to legal.',
-      pinNote: 'Pinned proof clears Decision process and opens Paper process.',
       tiles: {
         identify_pain: { state: 'proven', owner: members.fraud.firstName },
         metrics: { state: 'proven', owner: members.fraud.firstName },
@@ -195,7 +191,7 @@ export function DealTension({ dealLabel, matchup, stages, members }: TensionProp
         {/* Unified Living Canvas */}
         <SurfaceCard variant="elevated" pad={false} className="overflow-hidden">
           {/* Executive Telemetry Strip */}
-          <div className="grid grid-cols-2 gap-4 border-b border-hairline bg-coolPaper px-5 py-4 tabular-nums sm:grid-cols-3 lg:px-6">
+          <div className="grid grid-cols-1 gap-4 border-b border-hairline bg-coolPaper px-5 py-4 tabular-nums sm:grid-cols-3 lg:px-6">
             <div className="flex min-w-0 flex-col gap-0.5">
               <span className="t-eyebrow text-slate">{matchup}</span>
               <span className="truncate t-body font-medium text-ink">{dealLabel}</span>
@@ -207,7 +203,7 @@ export function DealTension({ dealLabel, matchup, stages, members }: TensionProp
                 {current.stageLabel}
               </span>
             </div>
-            <div className="col-span-2 flex min-w-0 flex-col items-start justify-center gap-1 sm:col-span-1 sm:border-l sm:border-hairline sm:pl-4">
+            <div className="flex min-w-0 flex-col items-start justify-center gap-1 sm:border-l sm:border-hairline sm:pl-4">
               <span className="t-eyebrow text-slate">{current.provenSummary}</span>
               <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 t-eyebrow ${vetoBadgeClass}`}>
                 {current.vetoStatus.tone === 'profit' ? (
@@ -222,27 +218,21 @@ export function DealTension({ dealLabel, matchup, stages, members }: TensionProp
 
           {/* Buyer Verbatim Moment */}
           <div className="flex flex-col gap-4 border-b border-hairline bg-paper px-5 py-5 lg:px-6 lg:py-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
+            {/* Who is speaking, and the Deal Desk's stamp once the veto bites (2026-12-21: the unlock capsule is gone; the New and Re-test tags below say what moved). */}
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex min-w-0 items-center gap-3">
                 <RolePortrait assignment={activeMember.assignment} size="lg" posture={current.speakerPosture} ringClass={speakerRing} />
                 <StakeholderBadge variant="seat-active" name={activeMember.firstName} role={activeMember.role} />
               </div>
-              <span className="flex items-center gap-3">
-                <span className="rounded-full border border-hairline bg-coolPaper px-3 py-1 t-meta text-charcoal">
-                  {current.pinNote}
-                </span>
-                {/* The Deal Desk's verdict, stamped as the deal moves (2026-12-21, Concept B): slipped under the veto, approved once defended. */}
-                {/* The Deal Desk's inked stamp (2026-12-21): slipped under the veto, approved once defended. */}
-                {step !== 'uncover' && (
-                  <img
-                    key={step}
-                    {...stampArt(current.vetoStatus.tone === 'profit' ? 'approved' : 'slipped')}
-                    alt=""
-                    aria-hidden="true"
-                    className="desk-stamp-art animate-rise"
-                  />
-                )}
-              </span>
+              {step !== 'uncover' && (
+                <img
+                  key={step}
+                  {...stampArt(current.vetoStatus.tone === 'profit' ? 'approved' : 'slipped')}
+                  alt=""
+                  aria-hidden="true"
+                  className="desk-stamp-art animate-rise"
+                />
+              )}
             </div>
             <div key={current.id} className="max-w-stage animate-rise">
               <BuyerQuote embedded>{current.quote}</BuyerQuote>
