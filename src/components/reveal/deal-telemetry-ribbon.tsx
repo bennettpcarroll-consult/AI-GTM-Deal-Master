@@ -193,7 +193,7 @@ export function DealTelemetryRibbon({
 
 /** An artifact carried in from the huddle (the cost sheet's rows): tap to peek at it mid-turn. A pick that is only a
  * line is not docked (2026-12-20): its peek repeated Meera's huddle line, a control with nothing new behind it. */
-function CarriedChip({ carried }: { carried: CarriedPick }) {
+export function CarriedChip({ carried }: { carried: CarriedPick }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -232,7 +232,7 @@ function CarriedChip({ carried }: { carried: CarriedPick }) {
       {open && (
         <div
           data-carried-peek=""
-          className="absolute right-0 top-full z-30 mt-2 flex w-max max-w-column flex-col gap-2 rounded-tile border border-hairline bg-paper p-4 shadow-float"
+          className="absolute right-0 top-full z-30 mt-2 flex w-max max-w-coachmark flex-col lg:max-w-column gap-2 rounded-tile border border-hairline bg-paper p-4 shadow-float"
         >
           <p className="text-small font-medium text-slate">{carried.title}</p>
           {carried.short && <p className="t-small font-medium text-ink">{carried.label}</p>}

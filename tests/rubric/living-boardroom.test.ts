@@ -104,3 +104,21 @@ describe('living boardroom, wave 2', () => {
     expect(kit).not.toContain('bg-forest-soft/50 py-1 pl-3');
   });
 });
+
+/**
+ * Wave 3 (2026-12-21 audit, phone room): a smaller spoken line on a phone, and the carried sheet within reach.
+ * Rejected after checking: per-room object-position (the phone plate is a whole 16:9 frame, nothing is cropped) and
+ * avatar-only seat chips (the phone strip already is).
+ */
+describe('living boardroom, wave 3', () => {
+  it('steps the spotlight line down to 26px on a phone, inside the 40% growth rule', () => {
+    expect(read('src/lib/tokens.ts')).toContain('stage: { min: 26, max: 36,');
+  });
+
+  it('docks the carried sheet by your moves on a phone, its peek inside the screen', () => {
+    const room = read('src/components/room-session.tsx');
+    expect(room).toContain('aside={carried?.rows?.length ? <CarriedChip carried={carried} /> : undefined}');
+    expect(room).toContain('{aside && <div data-carried-phone="" className="lg:hidden">{aside}</div>}');
+    expect(read('src/components/reveal/deal-telemetry-ribbon.tsx')).toContain('w-max max-w-coachmark flex-col lg:max-w-column');
+  });
+});
