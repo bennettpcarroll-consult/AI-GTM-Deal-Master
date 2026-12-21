@@ -36,7 +36,7 @@ export default function FrontDoor() {
   const heroCta = (
     <div className="flex flex-col items-center gap-2 pt-1">
       <PrimaryCta className="btn-primary sm:w-auto sm:px-8" start="Enter the room" arrow />
-      <p className="t-meta text-charcoal">100% local in your browser · no login · instant save</p>
+      <p className="t-meta text-charcoal">No login. Saves in your browser.</p>
     </div>
   );
   const heroIntro = (
@@ -132,10 +132,8 @@ export default function FrontDoor() {
         <section id="matrix" className="scroll-mt-16 border-t border-hairline bg-coolPaper">
           <div className="mx-auto flex w-full max-w-architect flex-col gap-6 px-4 py-12 lg:gap-8 lg:px-8 lg:py-20">
             <div className="flex flex-col gap-2">
-              <p className="t-eyebrow text-slate">
-                The full AI stack · {catalog.layers} layers · {catalog.companies} companies · {catalog.deals} live deals
-              </p>
-              <h2 className="t-title text-ink">From compute to vertical agents. Preview any layer.</h2>
+              <p className="t-eyebrow text-slate">The AI stack</p>
+              <h2 className="t-title text-ink">Pick a layer. Walk into its room.</h2>
             </div>
             <StackMatrix layers={layers} catalog={catalog} />
           </div>

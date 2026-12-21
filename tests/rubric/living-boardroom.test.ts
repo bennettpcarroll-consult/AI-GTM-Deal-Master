@@ -229,3 +229,19 @@ describe('living boardroom, the hero pared back (2026-12-21)', () => {
     expect(page).not.toMatch(/HERO_LEDGER|SET_UP_LINE/);
   });
 });
+
+describe('living boardroom, just the so-what (2026-12-21)', () => {
+  it('says each lower block in a short line: tiers name what they win, cards show and do not explain', () => {
+    const mastery = read('src/components/home/mastery-arc.tsx');
+    // A tier's outcome is three words at most; no sentence under a tier name.
+    for (const focus of [...mastery.matchAll(/focus: '([^']+)'/g)].map((m) => m[1]!)) expect(focus.split(/\s+/).length, focus).toBeLessThanOrEqual(3);
+    expect(mastery).not.toMatch(/Daily craft gym|reps due|Metrics · Proven|never a quiz score|spaced cadence/);
+    // Every visible line on the front door stays short.
+    const home = ['src/app/page.tsx', 'src/components/home/mastery-arc.tsx', 'src/components/home/deal-tension.tsx']
+      .map(read)
+      .join('\n');
+    for (const heading of [...home.matchAll(/<h2 className="t-title text-ink">([^<]+)<\/h2>/g)].map((m) => m[1]!)) {
+      expect(heading.split(/\s+/).length, heading).toBeLessThanOrEqual(7);
+    }
+  });
+});
