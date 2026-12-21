@@ -3,16 +3,10 @@ import { BrandMark } from '@/components/logo';
 import { HeroSandbox, type HeroRoomProps } from '@/components/home/hero-sandbox';
 import {
   CISO,
-  CRO,
   HERO_ACCOUNT_SEED,
-  HERO_CLUSTER,
-  HERO_LEDGER,
   HERO_LINE,
   HERO_MOVES,
-  HERO_SEAT,
   HERO_SEATS,
-  HERO_VERTICAL,
-  SET_UP_LINE,
   SHORT
 } from '@/components/home/hero-script';
 import { DealTension } from '@/components/home/deal-tension';
@@ -22,7 +16,6 @@ import { PrimaryCta, ResumeLink } from '@/components/home/resume-link';
 import { StackMatrix } from '@/components/home/stack-matrix';
 import { loadCompetition } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { SIGNAL_IDS } from '@/lib/curriculum/schema';
 import { castLookup } from '@/lib/role-archetypes';
 import { publicAsset } from '@/lib/logos';
 import { HERO_BACKDROP, SHARED_LAYERS } from '@/lib/room-stages';
@@ -36,8 +29,6 @@ export default function FrontDoor() {
   const competition = loadCompetition();
   const cast = castLookup(HERO_SEATS, HERO_ACCOUNT_SEED);
   const nameOf = (role: string) => cast(role)?.firstName ?? SHORT[role] ?? role;
-  const [, stage1, stage2] = ['', ...curriculum.room.forecast.stages];
-  const signalTotal = SIGNAL_IDS.length;
 
   // The hero plays in its own painted boardroom (2026-12-21, Benney's hero art): a calm upper third for the headline,
   // on the room camera, so the shared table lies on it as in every room.
@@ -64,14 +55,7 @@ export default function FrontDoor() {
       tableSet: srcSet(SHARED_LAYERS.tableForeground)
     },
     intro: heroIntro,
-    label: `${curriculum.clusters[HERO_CLUSTER].display_name} × ${curriculum.verticals[HERO_VERTICAL].display_name}`,
-    rival: heroRival(competition, HERO_CLUSTER, HERO_SEAT),
-    seats: HERO_SEATS.map((seat) => {
-      const assignment = cast(seat.role)!;
-      return { role: seat.role, short: SHORT[seat.role]!, firstName: assignment.firstName, assignment };
-    }),
-    speaker: CISO,
-    setUp: { role: CRO, line: SET_UP_LINE },
+    speaker: { role: CISO, short: SHORT[CISO]!, firstName: cast(CISO)!.firstName, assignment: cast(CISO)! },
     line: HERO_LINE,
     moves: HERO_MOVES.map((move) => ({
       text: move.text,
@@ -80,14 +64,7 @@ export default function FrontDoor() {
       reply: move.reply(nameOf),
       hears: move.hears(nameOf)
     })),
-    posture: curriculum.room.posture,
-    ledger: HERO_LEDGER.map((row) => ({
-      ...row,
-      before: SHORT[row.before] ? nameOf(row.before) : row.before,
-      after: SHORT[row.after] ? nameOf(row.after) : row.after
-    })),
-    forecast: { before: stage1!, after: stage2! },
-    signalTotal
+    posture: curriculum.room.posture
   };
 
   // Beat 2: real enterprise deal (Factory x Tier-1 Banking & FSI)

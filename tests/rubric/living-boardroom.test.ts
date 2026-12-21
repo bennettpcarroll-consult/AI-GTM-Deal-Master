@@ -219,3 +219,13 @@ describe('living boardroom, deal under pressure (2026-12-21)', () => {
     expect(tension).toContain('<div className="flex items-center justify-between gap-4">');
   });
 });
+
+describe('living boardroom, the hero pared back (2026-12-21)', () => {
+  it('is the room, the headline, one person\'s line and two moves: no committee row, set-up line or deal ticket', () => {
+    const hero = read('src/components/home/hero-sandbox.tsx');
+    expect(hero).toContain('data-hero-line=""');
+    expect(hero).not.toMatch(/ProofMeter|MEDDPICC proof|Buying committee|setUp|ledger|forecast|signalTotal/);
+    const page = read('src/app/page.tsx');
+    expect(page).not.toMatch(/HERO_LEDGER|SET_UP_LINE/);
+  });
+});
