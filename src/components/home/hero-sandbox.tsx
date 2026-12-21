@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check } from 'lucide-react';
-import { BuyerQuote, ProofMeter, StakeholderBadge } from '@/components/ui';
+import { ArrowRight } from 'lucide-react';
+import { BuyerQuote } from '@/components/ui';
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
 import { HERO_PATH, HERO_WHISPER } from '@/components/home/hero-script';
@@ -24,17 +24,11 @@ export interface HeroMove {
 }
 
 export interface HeroRoomProps {
-  label: string;
-  rival: string;
-  seats: HeroSeat[];
-  speaker: string;
-  setUp: { role: string; line: string };
+  /** The one person speaking: the veto holder. The rest of the committee waits in the room itself (2026-12-21 cleanup). */
+  speaker: HeroSeat;
   line: string;
   moves: HeroMove[];
   posture: { open: string; guarded: string; leaning_in: string };
-  ledger: { id: string; label: string; before: string; after: string; done: boolean }[];
-  forecast: { before: string; after: string };
-  signalTotal: number;
   /** The painted room this deal plays in, and the shared table in front of it, resolved on the server (2026-12-21). */
   scene: { bg: string; bgSet: string; table: string; tableSet: string };
   /** The headline, set over the room's ceiling on desktop and above it on a phone. */
@@ -45,21 +39,7 @@ type Mood = 'open' | 'guarded' | 'leaning_in';
 /** 4-beat 800ms reaction choreography: waiting -> commit (0ms) -> thinking (220ms) -> reply (600ms) -> settled (800ms). */
 type Phase = 'waiting' | 'commit' | 'thinking' | 'reply' | 'settled';
 
-export function HeroSandbox({
-  label,
-  rival,
-  seats,
-  speaker,
-  setUp,
-  line,
-  moves,
-  posture,
-  ledger,
-  forecast,
-  signalTotal,
-  scene,
-  intro
-}: HeroRoomProps) {
+export function HeroSandbox({ speaker, line, moves, posture, scene, intro }: HeroRoomProps) {
   const [picked, setPicked] = useState<number | null>(null);
   const [phase, setPhase] = useState<Phase>('waiting');
   const timers = useRef<number[]>([]);
@@ -113,50 +93,17 @@ export function HeroSandbox({
   const move = picked !== null ? moves[picked]! : null;
   const reacted = phase === 'reply' || phase === 'settled';
   const settled = phase === 'settled';
-  const proven = Boolean(move?.optimal && reacted);
   const settledProven = Boolean(move?.optimal && settled);
 
-  const cold = reacted && move ? move.cooled : [speaker, seats[1]?.role ?? ''];
-  const spoken = proven ? [setUp.role, speaker] : [setUp.role];
-  const moodOf = (role: string): Mood => (cold.includes(role) ? 'guarded' : spoken.includes(role) ? 'leaning_in' : 'open');
-
-  const active = seats.find((seat) => seat.role === speaker) ?? seats[0]!;
-  const rest = seats.filter((seat) => seat.role !== active.role);
-  const cro = seats.find((seat) => seat.role === setUp.role);
-  const provenCount = ledger.filter((row) => row.done || settledProven).length;
-
-  const signals = ledger.map((row) => {
-    const held = row.done || settledProven;
-    return {
-      id: row.id,
-      dimension: row.label,
-      value: held ? (settledProven && !row.done ? row.after : row.before) : row.before,
-      state: (held ? 'proven' : 'at-risk') as 'open' | 'at-risk' | 'proven'
-    };
-  });
-
-  const activeMood = moodOf(active.role);
+  // The veto holder starts guarded; a strong move brings them in, a weak one leaves them guarded.
+  const mood: Mood = !reacted || !move ? 'guarded' : move.optimal ? 'leaning_in' : 'guarded';
+  const status = phase === 'thinking' ? 'Weighing…' : mood === 'guarded' ? 'Veto' : posture[mood];
+  const ring = mood === 'guarded' ? 'ring-2 ring-leak' : 'ring-2 ring-profit';
   const quoteText = reacted && move ? move.reply : line;
 
-  const verdictPill = settledProven ? (
-    <span className="signal-settled inline-flex shrink-0 items-center gap-1.5 rounded-full border border-profit bg-profit-soft px-3 py-1 t-meta font-medium text-profit-ink">
-      <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
-      Veto cleared
-    </span>
-  ) : reacted && move && !move.optimal ? (
-    <span className="animate-guarded-shake shrink-0 rounded-full border border-leak bg-leak-soft px-3 py-1 t-meta font-medium text-leak-ink">
-      Veto holding
-    </span>
-  ) : (
-    <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-leak bg-leak-soft px-3 py-1 t-meta font-medium text-leak-ink">
-      <span className="live-dot h-2 w-2 rounded-full bg-leak" aria-hidden="true" />
-      Veto · {active.short}
-    </span>
-  );
-
-  // The Living Boardroom (2026-12-21, Concept A): the hero is the deal's own painted room and the shared table, the
-  // committee seated at the far rim, the line on the table and the two moves in front of you. On desktop the headline
-  // sits in the ceiling's light under an ivory veil; on a phone the room is a plate between the headline and the play.
+  // The Living Boardroom, pared back (2026-12-21, Benney: "way too overcrowded ... far more direct and salient"): the
+  // painted room, the headline in its light, one person's line on the table and the two moves in front of you. No
+  // committee row, no set-up line, no deal ticket: the question and the answer are the whole hero.
   return (
     <div
       className="flex flex-col gap-4 text-left"
@@ -173,45 +120,15 @@ export function HeroSandbox({
         </div>
 
         <div className="relative z-10 flex flex-col gap-3 lg:absolute lg:inset-x-0 lg:bottom-0 lg:px-8 lg:pb-6">
-          {/* The buying committee, seated along the far rim */}
-          <div className="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-center" aria-label="Buying committee at the table">
-            <Seat
-              seat={active}
-              mood={activeMood}
-              label={phase === 'thinking' ? 'Thinking…' : activeMood === 'guarded' ? 'Veto' : posture[activeMood]}
-              thinking={phase === 'thinking'}
-              active
-            />
-            <ul className="flex flex-wrap gap-2 lg:flex-nowrap lg:items-end">
-              {rest.map((seat) => (
-                <li key={seat.role} className="min-w-0">
-                  <Seat seat={seat} mood={moodOf(seat.role)} label={posture[moodOf(seat.role)]} />
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* The line on the table */}
-          <div className="mx-auto w-full max-w-stage rounded-panel border border-tableHairline bg-paper/95 px-5 py-3 shadow-card backdrop-blur-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
-              <span className="t-eyebrow text-slate">
-                {reacted ? `${active.firstName} · ${active.short}` : `Cuts in · ${active.firstName} · ${active.short}`}
-              </span>
-              {settledProven && (
-                <span
-                  data-discovery-stamp=""
-                  className="animate-rise inline-flex items-center gap-1.5 rounded-full border border-profit bg-profit-soft px-3 py-0.5 t-eyebrow text-profit-ink"
-                >
-                  <Check className="h-3 w-3" strokeWidth={2.75} aria-hidden="true" />
-                  Discovery Captured · Decision criteria
-                </span>
-              )}
-            </div>
-            {!settledProven && cro && (
-              <p className="mb-1 border-l-2 border-tableHairline pl-3 t-meta text-slate">
-                {cro.firstName} ({cro.short}): “{setUp.line}”
+          {/* One person, one line: the veto holder and what they just said, on the table. */}
+          <div data-hero-line="" className="lit-set mx-auto flex w-full max-w-options flex-col gap-3 rounded-panel border border-tableHairline px-5 py-4 shadow-card">
+            <div className="flex items-center gap-3">
+              <RolePortrait assignment={speaker.assignment} size="md" posture={mood} ringClass={ring} />
+              <p className="t-meta text-slate">
+                <span className="font-medium text-ink">{speaker.firstName}</span> · {speaker.short} ·{' '}
+                <span className={mood === 'guarded' ? 'text-leak-ink' : 'text-profit-ink'}>{status}</span>
               </p>
-            )}
+            </div>
             <div key={quoteText} className="animate-rise">
               <BuyerQuote embedded>{quoteText}</BuyerQuote>
             </div>
@@ -267,48 +184,6 @@ export function HeroSandbox({
         </div>
       )}
 
-      {/* The deal ticket: who, against whom, where the veto stands, and the live MEDDPICC proof */}
-      <div className="lit-set flex flex-wrap items-center justify-between gap-3 rounded-card border border-tableHairline px-4 py-3 lg:px-6" aria-label="MEDDPICC proof">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="t-meta font-medium text-ink">{label}</span>
-          <span className="t-meta text-slate">{rival}</span>
-          <span className="rounded-full border border-hairline bg-coolPaper px-3 py-1 t-eyebrow tabular-nums text-slate">
-            {settledProven ? forecast.after : forecast.before}
-          </span>
-          {verdictPill}
-        </div>
-        <ProofMeter label={`${provenCount} of ${signalTotal} proven`} signals={signals} />
-      </div>
-    </div>
-  );
-}
-
-function Seat({
-  seat,
-  mood,
-  label,
-  active = false,
-  thinking = false
-}: {
-  seat: HeroSeat;
-  mood: Mood;
-  label: string;
-  active?: boolean;
-  thinking?: boolean;
-}) {
-  const ring = mood === 'guarded' ? 'ring-2 ring-leak' : mood === 'leaning_in' ? 'ring-2 ring-profit' : 'ring-1 ring-rule-strong';
-  return (
-    <div
-      className={`flex min-w-0 items-center gap-2 rounded-panel px-3 py-2 transition-colors duration-rise ${
-        active ? 'seat-card-active' : 'border border-tableHairline bg-paper/95 backdrop-blur-sm'
-      }`}
-    >
-      <RolePortrait assignment={seat.assignment} size={active ? 'lg' : 'sm'} posture={mood} ringClass={ring} />
-      <StakeholderBadge
-        variant={active ? 'seat-active' : 'seat-compact'}
-        name={seat.firstName}
-        role={active ? `${seat.short} · ${thinking ? 'Weighing…' : label}` : seat.short}
-      />
     </div>
   );
 }
