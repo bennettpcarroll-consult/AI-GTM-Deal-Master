@@ -211,3 +211,11 @@ describe('living boardroom, the AI stack section (2026-12-21)', () => {
     expect(stack.match(/btn-primary/g)).toHaveLength(1);
   });
 });
+
+describe('living boardroom, deal under pressure (2026-12-21)', () => {
+  it('carries no unlock capsule beside the speaker: the New and Re-test tags say what moved', () => {
+    const tension = read('src/components/home/deal-tension.tsx');
+    expect(tension).not.toMatch(/pinNote|Buyer words unlock/);
+    expect(tension).toContain('<div className="flex items-center justify-between gap-4">');
+  });
+});
