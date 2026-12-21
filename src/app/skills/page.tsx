@@ -40,12 +40,12 @@ function ModuleRow({
         data-module-row={module.kind}
         data-done={result ? '' : undefined}
         data-deal-linked={upNextLabel || module.inDeal ? '' : undefined}
-        // What the live deal needs carries the brand's violet edge (2026-12-20), so high-leverage prep reads first.
+        // What the live deal needs carries a forest editorial rule (2026-12-21 audit; was violet), so high-leverage prep reads first.
         className={`flex min-h-tap items-center justify-between gap-4 rounded-panel px-3 py-3 transition duration-quick ease-settle ${
           upNextLabel
-            ? 'border border-l-2 border-forest/25 border-l-brand-ink-violet bg-forest-soft/40 hover:bg-forest-soft/70'
+            ? 'border border-l-2 border-forest/25 border-l-forest bg-forest-soft/40 hover:bg-forest-soft/70'
             : module.inDeal
-              ? 'border-l-2 border-l-brand-ink-violet bg-deep/90 hover:bg-deep'
+              ? 'border-l-2 border-l-forest bg-deep/90 hover:bg-deep'
               : 'hover:bg-deep'
         }`}
       >

@@ -113,7 +113,7 @@ export default function SettingsPage() {
                         width={44}
                         height={24}
                         decoding="async"
-                        className="h-6 w-tap shrink-0 rounded-sm border border-hairline object-cover"
+                        className="h-6 w-tap shrink-0 rounded-sm border border-tableHairline bg-deep object-cover"
                       />
                       <div className="flex min-w-0 flex-wrap items-center gap-2">
                         <span className="truncate t-body font-medium text-ink" data-allow-truncate>

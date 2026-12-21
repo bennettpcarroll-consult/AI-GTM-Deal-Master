@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { preload } from 'react-dom';
 import { Check, ChevronDown, Flag } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { DealEntryBrief } from '@/components/deal-entry-brief';
@@ -80,6 +81,10 @@ export default function PathPage() {
   // No scroll to the trail's current step: the Deal Center at the top answers "where am I".
   if (!state) return <Loading />;
   const trajectory = state.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
+  // Every path's room thumbnail loads ahead, so switching deals never shows an empty frame (2026-12-21 audit).
+  for (const candidate of state.trajectories) {
+    preload(publicAsset(resolveRoomStage({ dealId: candidate.id, verticalId: candidate.verticalId }).background.mobile), { as: 'image', fetchPriority: 'low' });
+  }
 
   if (!trajectory) {
     return (
@@ -177,7 +182,7 @@ export default function PathPage() {
                         width={80}
                         height={44}
                         decoding="async"
-                        className="hidden h-tap w-20 shrink-0 rounded-sm border border-hairline object-cover sm:block"
+                        className="hidden h-tap w-20 shrink-0 rounded-sm border border-tableHairline bg-deep object-cover sm:block"
                       />
                     )}
                     {activeSlot.actionButton}

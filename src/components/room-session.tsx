@@ -986,7 +986,20 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   }
 
   if (phase === 'debrief' && debrief) {
+    // Step back from the table for the verdict (2026-12-21 audit): the room you just left stays faintly behind the
+    // Deal Desk's card, so huddle, room and debrief read as one place. Decorative, inert, under an ivory veil.
+    const debriefRoom = resolveRoomStage({ dealId: trajectory.id, verticalId: vertical.id }).background;
     return (
+      <div className="scene relative isolate bg-deep">
+        <div aria-hidden="true" data-debrief-room="" className="pointer-events-none fixed inset-0 -z-10 select-none">
+          <img
+            src={publicAsset(debriefRoom.mobile)}
+            srcSet={`${publicAsset(debriefRoom.mobile)} 960w, ${publicAsset(debriefRoom.desktop)} 1920w`}
+            alt=""
+            className="h-full w-full object-cover opacity-20"
+          />
+          <div className="scene-veil-radial absolute inset-0" />
+        </div>
       <Debrief
         grade={debrief.grade}
         record={debrief.record}
@@ -1007,6 +1020,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         accountSeed={`${trajectory.clusterId}__${trajectory.verticalId}`}
         onRetry={onRetry}
       />
+      </div>
     );
   }
 

@@ -246,7 +246,7 @@ export function HintStrip({ id, title, body, onDismiss, className = '' }: { id: 
       data-onboarding-cue={id}
       data-cue-kind="strip"
       data-no-skip=""
-      className={`flex min-w-0 animate-rise items-center gap-2 rounded-panel bg-forest-soft/50 py-1 pl-3 ${className}`}
+      className={`flex min-w-0 animate-rise items-center gap-2 rounded-r-panel border-l-2 border-forest bg-paper/90 py-1 pl-3 ${className}`}
     >
       <p className="min-w-0 flex-1 t-small text-charcoal">
         <span className="font-medium text-forest-ink">{title}</span>
