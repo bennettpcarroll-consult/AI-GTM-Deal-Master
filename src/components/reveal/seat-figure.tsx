@@ -13,6 +13,8 @@ export function SeatFigure({ person, slot, pose, delay }: FigureSeat & { delay: 
           key={item}
           src={publicAsset(figureSrc(person, figureAngle(slot), item))}
           alt=""
+          // Lazy, so a phone never loads the desktop table it does not show.
+          loading="lazy"
           decoding="async"
           fetchPriority={item === pose ? 'high' : 'low'}
           draggable={false}

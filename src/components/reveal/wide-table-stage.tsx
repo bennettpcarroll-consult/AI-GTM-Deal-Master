@@ -98,14 +98,11 @@ export function WideTableStage({
   sceneAttn,
   speakerAttn,
   onTableTap,
-  figures = false,
   candid = false,
   art
 }: {
   /** The deal's painted room (src/lib/room-stages.ts) and the prop the huddle carried in. */
   art: { stage: RoomStageManifest; prop?: string | null };
-  /** Seat the painted people who have poses (living meeting trial, src/lib/figures.ts). */
-  figures?: boolean;
   /** You have left: whoever talks, talks freely, whatever they thought of you. */
   candid?: boolean;
   /** Attention levels for this beat (tokens.ts BEAT_ATTENTION): the table and silent seats, the speaker. */
@@ -183,7 +180,7 @@ export function WideTableStage({
   const stageSlot = (idx: number): StageSeatSlot =>
     (({ 'left-flank': 'left', 'far-left': 'topLeft', 'far-center': 'topCenter', 'far-right': 'topRight', 'right-flank': 'right' }) as const)[slotForIndex(idx)];
   // The speaker first, so if two people would make the same gesture it is a listener who holds still.
-  const order = figures ? visibleSeats.map((_, idx) => idx).sort((a, b) => Number(b === activeSeatIdx) - Number(a === activeSeatIdx)) : [];
+  const order = visibleSeats.map((_, idx) => idx).sort((a, b) => Number(b === activeSeatIdx) - Number(a === activeSeatIdx));
   const figureTable = tableOfFigures(
     order.flatMap((idx): FigureSeat[] => {
       const seat = visibleSeats[idx]!;
@@ -409,7 +406,7 @@ export function WideTableStage({
           : { topRight: topSeats[1] ? renderSeat(topSeats[1], 2) : null }),
         right: rightFlank ? renderSeat(rightFlank, isFiveSeatArc ? 4 : 3) : null
       }}
-      figures={figures ? Object.fromEntries(visibleSeats.map((_, idx) => [stageSlot(idx), figureFor(idx)])) : undefined}
+      figures={figureTable.length > 0 ? Object.fromEntries(visibleSeats.map((_, idx) => [stageSlot(idx), figureFor(idx)])) : undefined}
       phoneFigure={isSeatedSpeaker ? figureFor(activeSeatIdx) : null}
       aside={asideOverlay}
       absent={absentNames.length > 0 ? `Not in this room: ${absentNames.join(', ')}` : null}

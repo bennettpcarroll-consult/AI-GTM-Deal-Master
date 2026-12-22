@@ -3,7 +3,7 @@ import type { Posture } from './deal-room';
 import { seatAnchor, type RoomStageManifest, type StageSeatSlot } from './room-stages';
 
 /**
- * People in the chairs (living meeting trial, 2026-12-22). Each person has their own gesture for each buyer mood, painted
+ * People in the chairs of every deal (Benney, 2026-12-22). Each person has their own gesture for each buyer mood, painted
  * from the front (far seats) and from the side (near seats; the right one is mirrored). `figures.json` is written by
  * `scripts/build-figures.mjs`: one letter per pose in `FIGURE_POSES` order, the same letter meaning the same gesture.
  */
@@ -56,7 +56,7 @@ export function figureFrame(stage: RoomStageManifest, slot: StageSeatSlot, fiveS
 
 /** With a body in the chair the card becomes a nameplate on the table in front of them; near plates stand clear of the line. */
 export function nameplateAt(stage: RoomStageManifest, slot: StageSeatSlot, fiveSeats: boolean): { left: string; top: string } {
-  if (slot === 'left') return { left: '13%', top: '86%' };
-  if (slot === 'right') return { left: '87%', top: '86%' };
-  return { left: `${seatAnchor(stage, slot, fiveSeats).x}%`, top: '73%' };
+  if (slot === 'left') return { left: '11.5%', top: '86%' };
+  if (slot === 'right') return { left: '88.5%', top: '86%' };
+  return { left: `${seatAnchor(stage, slot, fiveSeats).x}%`, top: '70.5%' };
 }

@@ -861,7 +861,7 @@
     scale: 0.85;
   }
 }
-/* People in the chairs (living meeting, 2026-12-22, src/lib/figures.ts): behind the tabletop, so it hides their laps, with
+/* People in the chairs (2026-12-22, src/lib/figures.ts): behind the tabletop, so it hides their laps, with
    nameplates in front of it. The six poses share one head position and fade; the right-hand seat is mirrored. */
 .room-art-figures {
   z-index: 20;
@@ -912,7 +912,7 @@
 }
 @media (max-width: 1023px) {
   .painted-room[data-figures] .painted-room-line {
-    padding-top: theme('spacing.20');
+    padding-top: theme('spacing.16');
   }
 }
 .room-art-prop {

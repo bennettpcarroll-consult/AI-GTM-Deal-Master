@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { chooseMove, currentBeat, meetingSpeakers, roomDone, setUpRoom, type RoomState } from '@/lib/deal-room';
 import { afterDwellMs, afterScene, isLiving, LIVING } from '@/lib/living';
+import { PORTRAIT_MANIFEST } from '@/data/cast/cast-registry';
 import { FIGURE_POSES, FIGURES, figureFits, figurePose, figureSrc, tableOfFigures, type FigureAngle } from '@/lib/figures';
 import copy from '../../curriculum/living_meeting.json';
 
@@ -87,9 +88,11 @@ describe('the living meeting trial', () => {
     expect(tableOfFigures([{ ...twin, pose: 'leaning-in' }, { ...twin, pose: 'leaning-in' }]).map((seat) => seat.pose)).toEqual(['leaning-in', 'listening']);
   });
 
-  it('shows figures in the trial only', () => {
-    const session = readFileSync(join(process.cwd(), 'src/components/room-session.tsx'), 'utf8');
-    expect(session).toContain('figures={living}');
+  it('seats every one of the cast, from the side and from the front, wherever they can sit', () => {
+    // Nobody seats these three on the other side of the table, so that angle was never painted.
+    const unseated = ['34-side', '41-front', '47-front'];
+    const wanted = PORTRAIT_MANIFEST.flatMap(({ id }) => [`${id.replace('cast-', '')}-side`, `${id.replace('cast-', '')}-front`]);
+    expect(wanted.filter((key) => !(key in FIGURES)).sort()).toEqual(unseated);
   });
 
   it('keeps the recording in memory: no upload, no storage, and no other screen opens it', () => {
