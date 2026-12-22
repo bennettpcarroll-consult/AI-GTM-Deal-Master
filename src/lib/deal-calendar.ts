@@ -87,11 +87,16 @@ export function dealCalendar(curriculum: Curriculum, trajectory: Trajectory): De
   };
 }
 
+/** The weeks past the quarter, in words. */
+export function calendarFacts(calendar: Pick<DealCalendar, 'late'>): { late: string } {
+  return { late: calendar.late === 1 ? '1\u00a0week' : `${calendar.late}\u00a0weeks` };
+}
+
 /** "Week 7 of 13 · signature lands week 12": the calendar in one line. */
 export function calendarLine(calendar: DealCalendar, words: Curriculum['room']['calendar']): string {
   const { week, close, signature, late, legalStarted, state } = calendar;
   const fill = (template: string) =>
-    template.replace(/\{(\w+)\}/g, (_, key: string) => String({ week, close, sign: signature ?? week, late: late === 1 ? '1\u00a0week' : `${late}\u00a0weeks` }[key] ?? ''));
+    template.replace(/\{(\w+)\}/g, (_, key: string) => String(({ week, close, sign: signature ?? week, ...calendarFacts(calendar) } as Record<string, string | number>)[key] ?? ''));
   if (state === 'won') return fill(late ? words.signed_late : words.signed);
   const now = fill(week > close ? words.week_past : words.week);
   if (state === 'ended') return now;

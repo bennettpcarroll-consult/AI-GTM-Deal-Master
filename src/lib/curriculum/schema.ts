@@ -693,6 +693,23 @@ export const roomSchema = z.object({
     holds: nonEmpty,
     late: z.object({ test: nonEmpty, legal: nonEmpty, approvals: nonEmpty })
   }),
+  /** The VP's forecast call after meetings 6 and 12 (forecast-call.ts). */
+  forecast_call: z.object({
+    title: nonEmpty,
+    asker: nonEmpty,
+    step: nonEmpty,
+    asks: z.object({ identify_pain: nonEmpty, economic_buyer: nonEmpty, competition: nonEmpty, champion: nonEmpty, decision_process: nonEmpty, paper_process: nonEmpty }),
+    gap: nonEmpty,
+    honest: nonEmpty,
+    question: nonEmpty,
+    options: z.object({ commit: nonEmpty, best_case: nonEmpty, pipeline: nonEmpty }),
+    names: z.object({ commit: nonEmpty, best_case: nonEmpty, pipeline: nonEmpty }),
+    why: z.object({ commit: nonEmpty, late: nonEmpty, undated: nonEmpty, open: nonEmpty, early: nonEmpty, slipped: nonEmpty, warned: nonEmpty }),
+    result: nonEmpty,
+    matched: nonEmpty,
+    backed: nonEmpty,
+    accuracy: nonEmpty
+  }),
   deal_card: z.object({
     position: nonEmpty,
     meeting: nonEmpty,

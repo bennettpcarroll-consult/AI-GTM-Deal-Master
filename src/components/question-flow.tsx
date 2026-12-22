@@ -39,7 +39,7 @@ export function QuestionFlow({
   skip
 }: {
   questions: FlowQuestion[];
-  onDone: (results: Record<string, boolean>, meta: { trustLost: number }) => void;
+  onDone: (results: Record<string, boolean>, meta: { trustLost: number; picks: Record<string, number> }) => void;
   exitHref?: string;
   onBack?: () => void;
   progressLabel: string;
@@ -55,6 +55,7 @@ export function QuestionFlow({
   const [checked, setChecked] = useState(false);
   const [results, setResults] = useState<Record<string, boolean>>({});
   const [trustLost, setTrustLost] = useState(0);
+  const [picks, setPicks] = useState<Record<string, number>>({});
   const question = questions[index];
   const correct = question !== undefined && picked === question.answer;
   const isMove = (question?.kind ?? (question?.speaker ? 'move' : 'fact')) === 'move';
@@ -64,6 +65,7 @@ export function QuestionFlow({
     if (picked === null || !question) return;
     setChecked(true);
     setResults((previous) => ({ ...previous, [question.id]: picked === question.answer }));
+    setPicks((previous) => ({ ...previous, [question.id]: picked }));
     setTrustLost((previous) => previous + (question.trustCost?.[picked] ?? 0));
   };
 
@@ -71,7 +73,7 @@ export function QuestionFlow({
     if (!question) return;
     const finalResults = { ...results, [question.id]: correct };
     if (index + 1 >= questions.length) {
-      onDone(finalResults, { trustLost });
+      onDone(finalResults, { trustLost, picks });
       return;
     }
     setIndex(index + 1);

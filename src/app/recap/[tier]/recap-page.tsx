@@ -5,7 +5,6 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronRight, Download, Flag, Repeat, Swords, X } from 'lucide-react';
 import { challengeHref } from '@/lib/challenge';
-import { RolePortrait } from '@/components/reveal/role-portrait';
 import { FocusScreen, Loading } from '@/components/ui';
 import { BRAND, categoryStyle } from '@/lib/brand';
 import { SECTION_HOME, briefFor, dealBrief, sectionProvenBy } from '@/lib/brief';
@@ -14,9 +13,10 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, TIERS, type Tier } from '@/lib/curriculum/ids';
 import { arcPillar } from '@/lib/deal-room';
 import { beatHref, dealMeeting } from '@/lib/path';
-import { assignmentForRole } from '@/lib/role-archetypes';
 import { queuedSharpen } from '@/lib/sharpen';
-import { completePillar, drillsHeld, type SessionRecord } from '@/lib/store';
+import { CALLS, callDue, callQuestions, evidenceCall, forecastAccuracy } from '@/lib/forecast-call';
+import { QuestionFlow } from '@/components/question-flow';
+import { completePillar, drillsHeld, recordCall, type SessionRecord } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 import { forecastFor, needLabel } from '@/lib/forecast';
 import { dealBoard, fillBoard } from '@/lib/deal-board';
@@ -37,17 +37,19 @@ export function RecapPage() {
   const validTier = (TIERS as readonly number[]).includes(tier);
   const ready = Boolean(trajectory && validTier && drillsHeld(trajectory, tier) === 3);
   const complete = Boolean(trajectory?.boss[String(tier)]?.passed);
+  // The VP's call comes before the review, and the pillar closes once it is made.
+  const due = ready && trajectory ? callDue(trajectory, dealMeeting(tier, 2)) : null;
   const [shared, setShared] = useState(false);
   const [ledger, setLedger] = useState(false);
   const [showAllQuotes, setShowAllQuotes] = useState(false);
 
   useEffect(() => {
-    if (ready && !complete && trajectory) update((current) => completePillar(current, trajectory.id, tier));
-  }, [ready, complete, trajectory?.id, tier, update]);
+    if (ready && !due && !complete && trajectory) update((current) => completePillar(current, trajectory.id, tier));
+  }, [ready, due, complete, trajectory?.id, tier, update]);
 
   // Enter advances Recap's primary CTA directly (matching the Enter keycap on the button).
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || due) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Enter' || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
@@ -59,7 +61,7 @@ export function RecapPage() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [ready]);
+  }, [ready, due]);
 
   if (!state) return <Loading />;
   if (!trajectory || !validTier || !ready) {
@@ -127,18 +129,25 @@ export function RecapPage() {
     const [named, ...rest] = speakerRole.split(', ');
     return rest.length > 0 ? { name: named!.split(' ')[0]!, role: rest.join(', ') } : { name: standingFaces[speakerRole]?.firstName ?? speakerRole, role: speakerRole };
   };
-  const standingRoles = [...new Set(quotes.map((q) => q.speakerRole).filter(Boolean))].slice(0, 4);
-  const coldInPillar = new Set(latestPassed.flatMap((session) => session.cold ?? []));
-  const standingPosture = (role: string) => {
-    const named = role.split(', ')[0] ?? role;
-    if (coldInPillar.has(role) || coldInPillar.has(named)) {
-      return { label: curriculum.room.posture.guarded, dot: 'bg-leak', text: 'text-leak-ink' };
-    }
-    if (quotes.some((q) => q.speakerRole === role)) {
-      return { label: curriculum.room.posture.leaning_in, dot: 'bg-profit', text: 'text-profit-ink' };
-    }
-    return { label: curriculum.room.posture.open, dot: 'bg-slate', text: 'text-slate' };
-  };
+  const callWords = curriculum.room.forecast_call;
+  const call = trajectory.calls?.find((made) => made.meeting === dealMeeting(tier, 2));
+  if (due) {
+    const questions = callQuestions(curriculum, trajectory, due, (role) => speaker(role).name);
+    return (
+      <QuestionFlow
+        questions={questions}
+        exitHref={dealCenterHref}
+        progressLabel={callWords.title}
+        stepLabel={callWords.step}
+        onDone={(answers, { picks }) => {
+          const { call: truth } = evidenceCall(curriculum, trajectory);
+          const { call: _call, ...asked } = answers;
+          update((current) => recordCall(current, trajectory.id, { meeting: due, call: CALLS[picks.call!]!, truth, backed: Object.values(asked).filter(Boolean).length, of: Object.keys(asked).length }));
+          window.scrollTo({ top: 0 });
+        }}
+      />
+    );
+  }
   const visibleQuotes = showAllQuotes ? quotes : quotes.slice(0, 3);
 
   return (
@@ -198,8 +207,8 @@ export function RecapPage() {
             )}
           </div>
 
-          {/* Band B: Continuity Strip (Proven brief section + Room Standing) */}
-          {(Boolean(brief && earned) || standingRoles.length > 0) && (
+          {/* Band B: Continuity Strip (Proven brief section + the forecast call) */}
+          {(Boolean(brief && earned) || call) && (
             <div className="flex flex-col gap-4 border-t border-hairline px-6 py-4 lg:px-8">
               {brief && earned && (
                 <div>
@@ -215,29 +224,17 @@ export function RecapPage() {
                 </div>
               )}
 
-              {standingRoles.length > 0 && (
-                <div>
-                  <p className="t-small font-medium mb-2">Room standing</p>
-                  <ul className="flex flex-wrap items-center gap-3">
-                    {standingRoles.map((role) => {
-                      // The same face and name the brief and the room give this buyer (an arc speaker is "Name, Role").
-                      const named = role.split(', ')[0]!;
-                      const face = standingFaces[named] ?? standingFaces[role];
-                      const posture = standingPosture(role);
-                      return (
-                        <li key={role} className="flex items-center gap-2 rounded-panel border border-hairline bg-paper px-3 py-1.5">
-                          <RolePortrait assignment={face ?? assignmentForRole(role)} size="sm" />
-                          <span className="flex flex-col leading-tight">
-                            <span className="t-small font-medium text-ink">{speaker(role).name}</span>
-                            <span className={`inline-flex items-center gap-1 text-small font-medium ${posture.text}`}>
-                              <span className={`h-1.5 w-1.5 rounded-full ${posture.dot}`} aria-hidden="true" />
-                              {posture.label}
-                            </span>
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
+              {call && (
+                <div data-forecast-call={call.call === call.truth ? 'right' : 'wrong'}>
+                  <p className="t-small font-medium mb-2">{callWords.title}</p>
+                  <div className="flex flex-col gap-1 rounded-panel border border-hairline bg-paper px-4 py-3">
+                    <p className={`t-body font-medium ${call.call === call.truth ? 'text-profit-ink' : 'text-leak-ink'}`}>
+                      {fillBoard(call.call === call.truth ? callWords.matched : callWords.result, { call: callWords.names[call.call], truth: callWords.names[call.truth] })}
+                    </p>
+                    <p className="t-small text-slate">
+                      {fillBoard(callWords.backed, { n: call.backed, of: call.of })} · {fillBoard(callWords.accuracy, forecastAccuracy(state.trajectories))}
+                    </p>
+                  </div>
                 </div>
               )}
             </div>
