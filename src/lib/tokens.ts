@@ -324,6 +324,10 @@ export const MOTION = {
     readBase: 250,
     readPerWord: 55,
     readCap: 1250,
+    /** The buyer's words that prove a signal are what you came for: a full reading pace, never halved by brisk. Tap or Enter skips. */
+    proofBase: 400,
+    proofPerWord: 180,
+    proofCap: 4500,
     /** Your own line is said, not read: brief beat before the buyer responds. */
     speakBase: 100,
     speakPerWord: 8,

@@ -19,7 +19,6 @@ export const CUE_IDS = [
   'onb_deal_switcher',
   'onb_huddle_strategy',
   'onb_room_controls',
-  'onb_pin_proofs',
   'onb_brief_drawer',
   'onb_team_drawer',
   'onb_debrief_delta',
@@ -39,7 +38,6 @@ export const CUE_KIND: Record<CueId, CueKind> = {
   onb_deal_switcher: 'coachmark',
   onb_huddle_strategy: 'strip',
   onb_room_controls: 'strip',
-  onb_pin_proofs: 'strip',
   onb_brief_drawer: 'coachmark',
   onb_team_drawer: 'coachmark',
   onb_debrief_delta: 'strip',
@@ -52,7 +50,6 @@ export const DAY_ZERO: readonly CompletableCue[] = [
   'onb_first_arrival',
   'onb_huddle_strategy',
   'onb_room_controls',
-  'onb_pin_proofs',
   'onb_debrief_delta'
 ];
 

@@ -7,6 +7,15 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 
 const HOLD_MS = 600;
 
+function shuffleBySeed<T extends { choice: string }>(list: T[], seed: string): T[] {
+  const rank = (text: string) => {
+    let hash = 2166136261;
+    for (const char of text) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+    return (hash ^ (hash >>> 15)) >>> 0;
+  };
+  return [...list].sort((a, b) => rank(`${seed}:${a.choice}`) - rank(`${seed}:${b.choice}`));
+}
+
 /**
  * "Hold the Line" 1-beat conviction pushback (Anti-Quiz Step 4B, zero-timer / G07 compliant).
  * Compact 2-column binary decision grid (`lg:grid-cols-2`, P0-2) with speaker attribution
@@ -36,11 +45,13 @@ export function HoldTheLineInline({
       .replace('{name}', speakerName ?? 'The buyer');
 
   // Three answers to the squeeze (Round 14, T9): hold, trade a term inside the desk's band, or concede past it.
-  const options: { key: string; choice: PushbackChoice; label: string; requireHold: boolean; hint: string }[] = [
-    { key: '1', choice: 'held', label: pushback.holdLineLabel, requireHold: true, hint: 'Hold to defend' },
-    { key: '2', choice: 'traded', label: pushback.tradeLabel, requireHold: true, hint: 'Hold to trade' },
-    { key: '3', choice: 'conceded', label: pushback.concedeLabel, requireHold: false, hint: 'Instant' }
+  // Shuffled per beat, the same on every render: the right answer is read, never found by its place.
+  const answers: { choice: PushbackChoice; label: string; requireHold: boolean; hint: string }[] = [
+    { choice: 'held', label: pushback.holdLineLabel, requireHold: true, hint: 'Hold to defend' },
+    { choice: 'traded', label: pushback.tradeLabel, requireHold: true, hint: 'Hold to trade' },
+    { choice: 'conceded', label: pushback.concedeLabel, requireHold: false, hint: 'Tap to give' }
   ];
+  const options = shuffleBySeed(answers, pushback.beatId).map((option, index) => ({ ...option, key: String(index + 1) }));
 
   const [holding, setHolding] = useState<PushbackChoice | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -139,13 +150,12 @@ export function HoldTheLineInline({
       className="flex flex-col gap-2"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <span className="inline-flex shrink-0 items-center rounded-full bg-leak-soft px-2 py-0.5 t-small font-medium text-leak-ink">
             {speakerName ? `${speakerName} · Buyer squeeze` : 'Hold the line · Buyer squeeze'}
           </span>
-          <p className="truncate t-small italic text-ink">“{pushback.buyerChallenge}”</p>
+          <p className="t-small italic text-ink">“{pushback.buyerChallenge}”</p>
         </div>
-        <span className="text-small font-medium hidden shrink-0 text-slate lg:inline">Hold 1–2 · Tap 3</span>
       </div>
       <p className="px-1 text-small text-slate">{fill(words.band)}</p>
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-3" role="group" aria-label="Respond to squeeze">

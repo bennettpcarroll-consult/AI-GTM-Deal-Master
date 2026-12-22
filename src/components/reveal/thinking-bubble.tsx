@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { Check, ChevronRight, History, X } from 'lucide-react';
 import type { SignalId } from '@/lib/curriculum/schema';
 import { splitSpeaker } from '@/lib/reveal';
@@ -181,11 +181,16 @@ export function StageLine({
   reduced,
   cast,
   onTable = false,
-  proof = null
+  proof = null,
+  sentences = null,
+  onSentence
 }: {
   turn: Turn;
   /** The words that proved a signal, [start, end) in turn.content: underlined in the quote (src/lib/proof-span.ts). */
   proof?: [number, number] | null;
+  /** Catch the line: the sentences of this line, each one a choice. */
+  sentences?: readonly string[] | null;
+  onSentence?: (index: number, source?: HTMLElement) => void;
   /** On the tabletop your line sits centred, where the buyer's line will land (R2, T10). */
   onTable?: boolean;
   /** The speaker as the table casts them (castLookup), so the phone caption shows the same face and first name. */
@@ -230,7 +235,36 @@ export function StageLine({
     >
       <blockquote className="t-stage max-w-stage font-serif font-normal text-ink">
         “
-        {proof ? (
+        {sentences ? (
+          sentences.map((sentence, index) => (
+            <Fragment key={sentence}>
+              {index > 0 && ' '}
+              {/* A span, not a button element: a button is a box, and a boxed sentence cannot wrap with the rest of the line. */}
+              <span
+                role="button"
+                tabIndex={0}
+                data-catch-sentence=""
+                aria-keyshortcuts={String(index + 1)}
+                onKeyDown={(event) => {
+                  if (event.key !== 'Enter' && event.key !== ' ') return;
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onSentence?.(index, event.currentTarget);
+                }}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onSentence?.(index, event.currentTarget);
+                }}
+                className="catch-sentence"
+              >
+                <span className="keycap mr-1.5 font-sans" aria-hidden="true">
+                  {index + 1}
+                </span>
+                {sentence}
+              </span>
+            </Fragment>
+          ))
+        ) : proof ? (
           <>
             {turn.content.slice(0, proof[0])}
             {/* Proof in their own words (room redesign spec 4.5): the phrase that verified the signal, in the profit ink. */}

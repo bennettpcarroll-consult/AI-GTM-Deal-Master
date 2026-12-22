@@ -422,16 +422,12 @@
     },
     "huddle_strategy": {
       "title": "Huddle",
-      "body": "Your pick shapes what {se} preps and the proofs you can pin in the room."
+      "body": "Your pick shapes what {se} preps and what you carry into the room."
     },
     "room_controls": {
       "title": "Live room",
       "body": "Seats and the Veto badge react to every move.",
-      "keys": "Keys 1–3 answer, Q–R pin proofs."
-    },
-    "pin_proofs": {
-      "title": "Pin proof",
-      "body": "Pin the two proofs this buyer is testing. {se} flags whether they land."
+      "keys": "Keys 1–3 answer."
     },
     "brief_drawer": {
       "title": "Account brief",

@@ -146,7 +146,12 @@ async function readLayout(page) {
             await sheet.click();
             continue;
           }
-          // The moves only: proof chips share a group role, and clicking one pins a chip instead of making a move.
+          const sentence = page.locator('[data-catch-sentence]');
+          if (await sentence.count()) {
+            await sentence.first().click();
+            await page.waitForTimeout(300);
+            continue;
+          }
           const choices = page.locator('[aria-label="Your move"] button.choice:not([disabled])');
           const count = await choices.count();
           if (count === 0) break;

@@ -43,13 +43,12 @@ export function intentTagForMove(move: Pick<Move, 'text'>, beat?: Pick<Beat, 'id
 }
 
 /**
- * Derive 1+ target stakeholder seat keys that exist in the scene for a move option.
- * Uses neutral name/role matching with deterministic fallback so targeting never leaks the elite option.
+ * The people a move names, by name or by role, as seat keys in this room. A move that names nobody has no target: a guess
+ * would tell the player something the line does not say.
  */
 export function targetStakeholdersForMove(
   move: Pick<Move, 'text'>,
-  seats: Pick<CastSeat, 'key' | 'name' | 'role'>[],
-  activeSpeakerKey?: string
+  seats: Pick<CastSeat, 'key' | 'name' | 'role'>[]
 ): string[] {
   if (seats.length === 0) return [];
   const lower = move.text.toLowerCase();
@@ -69,12 +68,7 @@ export function targetStakeholdersForMove(
     }
   }
 
-  if (matched.length > 0) return matched.slice(0, 2);
-  if (activeSpeakerKey && seats.some((s) => s.key === activeSpeakerKey)) {
-    return [activeSpeakerKey];
-  }
-  const idx = hashText(move.text) % seats.length;
-  return [seats[idx]!.key];
+  return matched.slice(0, 2);
 }
 
 export function isNeutralIntentTag(tag: string): boolean {

@@ -65,10 +65,10 @@ export function useReducedMotion(): boolean {
 
 /**
  * Plays a reveal plan from timestamps. Skip, a hidden tab, or three skips in a row
- * (brisk, for the rest of this drill) all land in here. The engine state is already saved.
+ * (brisk, from then on) all land in here. The engine state is already saved.
  */
-export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: boolean }) {
-  const { coached, soundOn, reduced } = opts;
+export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: boolean; brisk: boolean; onBrisk: () => void }) {
+  const { coached, soundOn, reduced, brisk, onBrisk } = opts;
   const [run, setRun] = useState<Run | null>(null);
   const [beat, setBeat] = useState<RevealBeat>('ready');
   const [live, setLive] = useState(true);
@@ -77,7 +77,13 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
   const [spotlightId, setSpotlightId] = useState<string | null>(null);
   const [reads, setReads] = useState<Record<string, ReadNote>>({});
   const [announcement, setAnnouncement] = useState('');
-  const pace = useRef({ streak: 0, brisk: false });
+  const pace = useRef({ streak: 0, brisk });
+  // The pace is remembered from the last meeting; the saved state can land a tick after the room mounts.
+  useEffect(() => {
+    if (brisk) pace.current = { ...pace.current, brisk: true };
+  }, [brisk]);
+  const tellBrisk = useRef(onBrisk);
+  tellBrisk.current = onBrisk;
   const readyAt = useRef(0);
   const sounded = useRef('');
   const settled = useRef('');
@@ -237,7 +243,9 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
       if (!current || current.skipped) return current;
       const at = beatForElapsed(current.plan, performance.now() - current.startedAt, { resumed: current.resumed });
       if (at === 'ready' || at === 'sheet') return current;
+      const was = pace.current.brisk;
       pace.current = noteReveal(pace.current, true);
+      if (!was && pace.current.brisk) queueMicrotask(() => tellBrisk.current());
       track('reveal_skipped', { atBeat: at, msSinceCommit: Math.round(performance.now() - current.startedAt), brisk: pace.current.brisk });
       return { ...current, skipped: true, hadSkip: true, skipAt: performance.now() };
     });

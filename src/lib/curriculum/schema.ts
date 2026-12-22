@@ -831,7 +831,6 @@ export const roomSchema = z.object({
     deal_switcher: z.object({ title: nonEmpty, body: nonEmpty }),
     huddle_strategy: z.object({ title: nonEmpty, body: nonEmpty }),
     room_controls: z.object({ title: nonEmpty, body: nonEmpty, keys: nonEmpty }),
-    pin_proofs: z.object({ title: nonEmpty, body: nonEmpty }),
     brief_drawer: z.object({ title: nonEmpty, body: nonEmpty }),
     team_drawer: z.object({ title: nonEmpty, body: nonEmpty }),
     debrief_delta: z.object({ title: nonEmpty, body: nonEmpty }),
