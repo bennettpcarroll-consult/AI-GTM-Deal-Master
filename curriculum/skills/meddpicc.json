@@ -28,6 +28,26 @@
           "trap": "Please do not put a number in our mouth. Ours could be very different.",
           "settle": "Later is how this gets stuck. Without a number, it will not get funded.",
           "assume": "Do not write that down. Our number has not been agreed, and it will not be yours."
+        },
+        "replies_by_tier": {
+          "2": {
+            "weak": "My own words are easy. Finance will want them as a figure.",
+            "trap": "Another customer's result will not survive our finance review.",
+            "settle": "We tried firming it up afterwards once. Nobody ever came back to it.",
+            "assume": "Pencil it in and somebody will quote it back at me. Leave it blank."
+          },
+          "3": {
+            "weak": "You have had my words. What we lack is a figure we both measure.",
+            "trap": "That target came from someone else's business. We are past borrowing numbers.",
+            "settle": "No. A commit without a number behind it goes nowhere.",
+            "assume": "If that number ends up in the contract, I will be the one explaining it."
+          },
+          "4": {
+            "weak": "It is late to ask me that. The board will want the result, not a feeling.",
+            "trap": "I cannot take an industry average to my board.",
+            "settle": "There is no later left. The paper goes in with a number or not at all.",
+            "assume": "The board will ask whose number it is. I will not say it was yours."
+          }
         }
       },
       "heard": {
@@ -89,6 +109,26 @@
           "trap": "Leading the evaluation is not signing for it. Commercials come later.",
           "settle": "Up to a point. Above our threshold it is not my call alone.",
           "assume": "Not above the threshold. You would be forecasting the wrong signature."
+        },
+        "replies_by_tier": {
+          "2": {
+            "weak": "Plenty of people have a view. Only one of them has the budget.",
+            "trap": "I can shape the case. The price is agreed above me.",
+            "settle": "Work with me on the case, yes. The money sits with someone else.",
+            "assume": "My name would not get it through. Someone senior has to put theirs to it."
+          },
+          "3": {
+            "weak": "You have met most of them by now. Who approves is the better question.",
+            "trap": "Do that with me and you will do it twice.",
+            "settle": "For the detail, fine. For the approval, you need the person who gives it.",
+            "assume": "Then your forecast has the wrong name on it."
+          },
+          "4": {
+            "weak": "The evaluating is over. What is left is one signature.",
+            "trap": "At this point the commercials belong to whoever signs them.",
+            "settle": "I have taken it as far as I can. The last step is not mine.",
+            "assume": "I would check that before you tell your own boss."
+          }
         }
       },
       "heard": {
@@ -150,6 +190,20 @@
           "trap": "Every vendor tells us they lead on accuracy. We will score on more than that.",
           "settle": "Everyone covers most of it. The weighting is what matters.",
           "assume": "Covering the list gets you on the shortlist. It does not win it."
+        },
+        "replies_by_tier": {
+          "2": {
+            "weak": "Ask five of us and you will get five lists. The scoring sheet is what counts.",
+            "trap": "Your trials are not ours. We will run our own and score them.",
+            "settle": "A mapping tells me what you have. It does not tell me what we need.",
+            "assume": "Nobody is in front yet. We have not scored anything."
+          },
+          "4": {
+            "weak": "We stopped talking about features months ago. We are down to what must be true to sign.",
+            "trap": "The comparison is done. Now we check that you meet the conditions.",
+            "settle": "No more mappings, please. Show me the conditions you have met.",
+            "assume": "There is no front runner in a sign-off. You pass it or you do not."
+          }
         }
       },
       "heard": {
@@ -211,6 +265,14 @@
           "trap": "Month end is not realistic. A good pilot is only the first step here.",
           "settle": "I would not pencil anything in until you know who else has to approve it.",
           "assume": "Please do not forecast that. There are several approvals between a pilot and a signature."
+        },
+        "replies_by_tier": {
+          "3": {
+            "weak": "I would be guessing at a date. It depends on who has to look at it.",
+            "trap": "You are working back from your date. Work forward from our approvals.",
+            "settle": "A quarter is a hope. The committee dates are what decide it.",
+            "assume": "If you forecast that, one of us will have to explain why it slipped."
+          }
         }
       },
       "heard": {
@@ -272,6 +334,14 @@
           "trap": "Nothing moves quickly here. Standard terms are where our reviewers start, not where they finish.",
           "settle": "Someone has to worry about it. Our reviews do not move quickly.",
           "assume": "That is what the last vendor said. Their contract sat with legal for a quarter."
+        },
+        "replies_by_tier": {
+          "3": {
+            "weak": "Send them now and they join a queue. Send them later and they join it later.",
+            "trap": "Our reviewers have never called anyone's terms standard.",
+            "settle": "The pilot can prove itself while legal reads. Do not make one wait for the other.",
+            "assume": "Decide first and paper after is how we lost a whole quarter last time."
+          }
         }
       },
       "heard": {
@@ -333,6 +403,20 @@
           "trap": "You do not know enough about our process to say that yet.",
           "settle": "Before you show me anything, I want to know you understand what this is costing us.",
           "assume": "It is not a non-issue. It is the reason we agreed to this meeting."
+        },
+        "replies_by_tier": {
+          "3": {
+            "weak": "Too long, but time is not what I am asked about. I am asked what it costs.",
+            "trap": "I have seen what it does. I am still working out what this problem is worth.",
+            "settle": "Other people's stories do not pay for this. Our own cost might.",
+            "assume": "Skip over it and the rollout has no reason to exist."
+          },
+          "4": {
+            "weak": "Since before I took this job. The board will ask why now.",
+            "trap": "Everyone here has seen the demo. They have not agreed what waiting costs us.",
+            "settle": "The board does not want to hear about others. They want to hear about us.",
+            "assume": "If it were settled, I would not be asked about it every month."
+          }
         }
       },
       "heard": {
@@ -394,6 +478,14 @@
           "trap": "I can open doors. Procurement will not move until someone senior asks them to.",
           "settle": "On board is one thing. Making the case to the committee is another.",
           "assume": "I can advocate for it. I cannot sell it for you."
+        },
+        "replies_by_tier": {
+          "4": {
+            "weak": "Several do. None of them will have to stand up and defend it.",
+            "trap": "Procurement will see you when there is a case to look at. We still have to write it.",
+            "settle": "Lean on me, but give me something to hold up when they push back.",
+            "assume": "I will be in that room without you. Tell me what I am meant to say."
+          }
         }
       },
       "heard": {
@@ -455,6 +547,14 @@
           "trap": "I would not dismiss them. They know our environment well.",
           "settle": "Features are close across the board. That is not where this will be decided.",
           "assume": "Do not assume that. Building it ourselves is a real option."
+        },
+        "replies_by_tier": {
+          "3": {
+            "weak": "We have made that comparison ourselves. What is left is the choice we could live with.",
+            "trap": "You should worry about the option where we do nothing. It is winning.",
+            "settle": "If it were about features, we would have picked someone by now.",
+            "assume": "It is never just you. Staying as we are is always in the running."
+          }
         }
       },
       "heard": {

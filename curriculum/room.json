@@ -178,7 +178,11 @@
     "conceded": "Held · {pct}% off is past the band",
     "now": " · Year 1 now {amount}",
     "traded": " · {pct}% off for a 3-year term",
-    "stamp": { "approved": "Approved", "held": "Held", "slipped": "Slipped" }
+    "stamp": {
+      "approved": "Approved",
+      "held": "Held",
+      "slipped": "Slipped"
+    }
   },
   "economics": {
     "sized": "{amount} Year 1 · Simulated",
@@ -592,5 +596,152 @@
     "team_empty": "Backchannel notes from {se} and {rvp} appear here during live turns.",
     "reset": "Reset onboarding tips",
     "reset_done": "Onboarding tips reset"
-  }
+  },
+  "hard_stop": [
+    {
+      "line": "My next meeting has moved, so I have ten minutes, not thirty. My team can stay on if that helps. Use the time how you like.",
+      "catch": "My next meeting has moved, so I have ten minutes, not thirty.",
+      "moves": {
+        "elite": "Then I will drop the slides. What do you need to hear from me before you go, in one line?",
+        "weak": "No problem, I will speed up and try to cover everything that is still left on the agenda.",
+        "trap": "Ten minutes is plenty. Could we use them to agree the terms while you are here?"
+      },
+      "replies": {
+        "elite": "One question then, and ask it straight. The rest can go to my team.",
+        "weak": "Faster is not shorter. We will leave the last item.",
+        "trap": "I came to understand this, not to sign it. We will stop short today."
+      },
+      "heard": {
+        "elite": "They cut their own agenda, not mine.",
+        "weak": "The same agenda at double speed.",
+        "trap": "Ten minutes, and they reach for a signature."
+      },
+      "why": "When time shrinks, ask what they need and cut the rest.",
+      "failures": {
+        "weak": "bury_the_answer",
+        "trap": "premature_close"
+      }
+    },
+    {
+      "line": "The board pack is due tonight. I have to drop off early to finish it. Everyone has read your note, so skip the introduction.",
+      "catch": "I have to drop off early to finish it.",
+      "moves": {
+        "elite": "Understood. Which one point would you want settled before you leave?",
+        "weak": "Of course. Shall we find another hour next week to go through all of it properly?",
+        "trap": "Could I add a page about us to that board pack before it goes out tonight?"
+      },
+      "replies": {
+        "elite": "The one my team keeps arguing about. Go there first.",
+        "weak": "Another hour is not something I have. We will drop the last topic.",
+        "trap": "That pack is closed to vendors. I will leave it there, and so will we."
+      },
+      "heard": {
+        "elite": "They asked what I need settled.",
+        "weak": "They want more of my calendar.",
+        "trap": "They want into my board pack."
+      },
+      "why": "Settle one point now rather than asking for more time.",
+      "failures": {
+        "weak": "deferral",
+        "trap": "early_pitch"
+      }
+    },
+    {
+      "line": "I am glad we finally have the right people here. I have a hard stop at twenty past. After that I am travelling until Thursday.",
+      "catch": "I have a hard stop at twenty past.",
+      "moves": {
+        "elite": "Then let us start with what only you can decide. What is that today, and what would make it a yes?",
+        "weak": "We should be fine for time, and I can always send you the recording to watch while you travel.",
+        "trap": "If you are away until Thursday, could your team decide without you so that we keep moving?"
+      },
+      "replies": {
+        "elite": "Whether this is worth my team's next month. Give me a reason.",
+        "weak": "I will not watch a recording. Take the last item off.",
+        "trap": "Nobody decides around me. We finish early."
+      },
+      "heard": {
+        "elite": "They saved my minutes for my decision.",
+        "weak": "A recording. For the plane.",
+        "trap": "They would rather I was not here."
+      },
+      "why": "Spend a decision maker's last minutes on their decision.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "go_around"
+      }
+    },
+    {
+      "line": "Your last few answers were useful. Something has come up with a customer and I need to leave shortly. Please keep going until I stand up.",
+      "catch": "Something has come up with a customer and I need to leave shortly.",
+      "moves": {
+        "elite": "Go when you must. If we only finish one thing now, what should it be?",
+        "weak": "I am sorry to hear that. I will keep going, and please jump in whenever you need to leave us.",
+        "trap": "Customer problems are what we fix. Shall I show you?"
+      },
+      "replies": {
+        "elite": "Finish the point we are on. Then I can go with a clear head.",
+        "weak": "You kept going and I lost the thread. Leave the last topic.",
+        "trap": "You do not know what happened, and you are selling into it. That is enough."
+      },
+      "heard": {
+        "elite": "They let me choose what gets finished.",
+        "weak": "They talked while I packed up.",
+        "trap": "They pitched my bad news back to me."
+      },
+      "why": "Offer one thing to finish, then let them leave.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "early_pitch"
+      }
+    },
+    {
+      "line": "I promised you half an hour. I can only give you half of that now. Someone needs this room after us as well.",
+      "catch": "I can only give you half of that now.",
+      "moves": {
+        "elite": "Half is fine, and I would rather finish one thing well. Which of the topics we have left can we leave out?",
+        "weak": "That is a shame, as the best part was still to come. I will try to fit in as much as I can.",
+        "trap": "Since we are short, shall we skip the hard questions and just agree a start date?"
+      },
+      "replies": {
+        "elite": "The one about process. My team can write that down for you.",
+        "weak": "If the best part comes last, that is your problem. We stop before it.",
+        "trap": "The hard questions are why I came. We will end early."
+      },
+      "heard": {
+        "elite": "They gave up a topic without a fuss.",
+        "weak": "They saved the best for too late.",
+        "trap": "Skip the hard questions. Noted."
+      },
+      "why": "Let the buyer choose what to drop.",
+      "failures": {
+        "weak": "bury_the_answer",
+        "trap": "deferral"
+      }
+    },
+    {
+      "line": "My team will take notes for me. I am due upstairs in ten minutes, and I cannot be late for this one. Carry on.",
+      "catch": "I am due upstairs in ten minutes, and I cannot be late for this one.",
+      "moves": {
+        "elite": "Then I will be brief. If somebody upstairs asks about us, what would you want to say?",
+        "weak": "Your team can fill you in afterwards, so we do not need to rush through anything on your account.",
+        "trap": "Could you mention us while you are upstairs? A word from you would speed this up."
+      },
+      "replies": {
+        "elite": "That it pays for itself, and I can prove it. I cannot say that yet.",
+        "weak": "If I am not needed for it, it can wait. Drop the last item.",
+        "trap": "I do not carry messages for vendors. We are done early."
+      },
+      "heard": {
+        "elite": "They helped me with my next meeting.",
+        "weak": "They just told me I am optional.",
+        "trap": "I am not their messenger."
+      },
+      "why": "Help them with the room they walk into next.",
+      "failures": {
+        "weak": "hand_over_control",
+        "trap": "not_listening"
+      }
+    }
+  ],
+  "taken_back": "Lost this meeting: {signal}"
 }

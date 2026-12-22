@@ -241,6 +241,8 @@ export const skillSchema = z.object({
       settle: nonEmpty.optional(),
       assume: nonEmpty.optional()
     }),
+    /** What the buyer says back in a later pillar, so no reply comes round twice in a deal (rigor audit, wave 6). */
+    replies_by_tier: z.record(z.enum(['2', '3', '4']), z.object({ weak: nonEmpty, trap: nonEmpty, settle: nonEmpty, assume: nonEmpty })).optional(),
     /** The seller drives this beat, so the buyer does not set it up mid-meeting. */
     seller_led: z.boolean().optional()
   }),
@@ -443,7 +445,7 @@ export type PlaysFile = z.infer<typeof playsFileSchema>;
 const moveKindRecord = <T extends z.ZodTypeAny>(item: T) => z.object({ elite: item, weak: item, trap: item });
 
 /**
- * A mid-room interrupt: someone new cuts in on drill 2 of a pillar and changes the frame.
+ * A mid-room interrupt: someone new cuts in on one drill of a pillar and changes the frame.
  * Every move carries its own reply from the person who cut in and its own heard line.
  */
 export const interruptSchema = z.object({
@@ -889,7 +891,11 @@ export const roomSchema = z.object({
     commit: nonEmpty
   }),
   /** The mid-room interrupt (the twist beat): its coaching goal and the tag on its line. */
-  interrupt: z.object({ goal: nonEmpty, tag: nonEmpty })
+  interrupt: z.object({ goal: nonEmpty, tag: nonEmpty }),
+  /** The buyer's hard stop: once a deal the signer has to leave early, and a poor answer ends the meeting one topic short. */
+  hard_stop: z.array(interruptSchema.omit({ speaker: true })).min(3),
+  /** Under a lost cross-examination: what the meeting gave back. {signal} is the signal's label. */
+  taken_back: nonEmpty
 });
 export type RoomRules = z.infer<typeof roomSchema>;
 

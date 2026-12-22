@@ -67,7 +67,8 @@ function baseLines(clusterId: ClusterId, verticalId: VerticalId, seatId?: string
   const skills = curriculum.skills.flatMap((skill) => {
     const override = deal.rep_overrides?.[skill.id];
     const tiers = Object.values(skill.tiers ?? {}).flatMap((own) => [own.buyer_line, ...Object.values(own.replies)]);
-    return [override?.buyer_line ?? skill.rep.buyer_line, ...Object.values(skill.rep.replies), ...tiers];
+    const later = Object.values(skill.rep.replies_by_tier ?? {}).flatMap((replies) => Object.values(replies));
+    return [override?.buyer_line ?? skill.rep.buyer_line, ...Object.values(skill.rep.replies), ...later, ...tiers];
   });
   const tierReveals = Object.values(deal.tier_overrides ?? {}).flatMap((override) => Object.values(override.buyer_reveals));
   const reveals = [...Object.values(deal.buyer_reveals), ...tierReveals].flatMap((reveal) => (reveal ? [reveal.setup, reveal.partial, reveal.verbatim] : []));

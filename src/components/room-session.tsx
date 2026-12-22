@@ -487,7 +487,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         ? replyRole
         : null;
     const maybePushback =
-      !meeting.priceAsked && !state.walkedOut && outcome.kind === 'elite' ? pushbackForBeat(beat, squeeze, curriculum.room.pushback) : null;
+      !meeting.priceAsked && !state.walkedOut && !state.objection && outcome.kind === 'elite' ? pushbackForBeat(beat, squeeze, curriculum.room.pushback) : null;
     if ((state.cold?.length ?? 0) > (room.cold?.length ?? 0)) {
       play('tension', effectiveSound);
     }

@@ -19,8 +19,8 @@ import { moveDomain, roleDomain, type ListenerDomain } from './listeners';
 export type MoveKind = 'elite' | 'weak' | 'trap';
 export type BeatKind = 'rep' | 'open' | 'pin' | 'objection' | 'interrupt';
 
-/** The drill in each pillar that carries the mid-room interrupt: drill 2 of 3, so one room in three twists. */
-export const INTERRUPT_DRILL = 1;
+/** Three strong moves in a row, and the committee stops being polite: it asks a harder question (rigor audit, wave 6). */
+export const STREAK = 3;
 
 export interface Move {
   kind: MoveKind;
@@ -104,6 +104,13 @@ export interface RoomState {
   attempts: number;
   objection: string | null;
   objectionIndex: number;
+  /**
+   * What a trap put at stake (rigor audit, wave 6). The person it alarmed cross-examines: a strong answer brings the
+   * signal back into play, any other loses it for this meeting. `cursor` is set when the trap cost the question itself.
+   */
+  stake?: { signal: SignalId; cursor?: number };
+  /** The topic the meeting lost when a hard stop was answered badly. It still counts against the score. */
+  cut?: PlanItem;
   picks: Pick[];
   walkedOut: boolean;
   /** Authored scenes only: how many beats are in play. */
@@ -140,7 +147,9 @@ export interface RoomContext {
   /** Set when the trajectory has an authored arc. The room then plays these beats instead of the generated plan. */
   arc: ArcScene | null;
   /** Set on the pillar's interrupt drill: someone new cuts in after the midpoint and changes the frame. */
-  interrupt: Interrupt | null;
+  interrupt: (Interrupt & { hardStop?: true }) | null;
+  /** The meeting where a run of strong moves draws a harder question: one a pillar, from Pillar 2. */
+  streak: boolean;
   /** The pillar in play, so a skill practised in two pillars plays this pillar's own lines. */
   tier: Tier;
   /** The company the learner sells for, when this path has its seat deal: its objections and its traps. */
@@ -180,6 +189,8 @@ export interface Outcome {
   /** Authored beats only: the failure mode behind a wrong pick, and what the buyer said back. */
   failure?: { id: string; label: string; lesson: string };
   reply?: string;
+  /** A cross-examination lost: the signal the buyer took back, in words. */
+  lost?: string;
   /** What the buyer actually heard, and who heard it: "CFO hears: ...". */
   heard?: { by: string; thought: string };
   /** The buyer's posture after this move. */
@@ -211,6 +222,8 @@ function skillOf(curriculum: Curriculum, id: string): Skill {
 export function skillAt(curriculum: Curriculum, id: string, tier: Tier): Skill {
   const skill = skillOf(curriculum, id);
   const own = skill.tiers?.[String(tier) as '2' | '3' | '4'];
+  const later = skill.rep.replies_by_tier?.[String(tier) as '2' | '3' | '4'];
+  if (later) return { ...skill, rep: { ...skill.rep, replies: { ...skill.rep.replies, ...later } } };
   if (!own) return skill;
   return {
     ...skill,
@@ -738,7 +751,10 @@ function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: M
   // Play it forward: a move stands. The buyer answers it, the beat closes and the meeting moves on,
   // so no beat is asked twice. An open beat that earns nothing skips its pin, since there is nothing to pin.
   if (beat.kind === 'objection') {
-    next = { ...next, objection: null, attempts: 0, objectionIndex: next.objectionIndex + 1 };
+    next = settleStake(rc, { ...next, objection: null, attempts: 0, objectionIndex: next.objectionIndex + 1 }, move.kind === 'elite');
+    const at = rs.stake ? next.sim.bindings[rs.stake.signal] : undefined;
+    const turn = at && at.bars === 3 && before.bindings[at.signal].bars === 1 ? next.sim.turns.find((candidate) => candidate.id === at.transcript_turn_id) : undefined;
+    if (turn) evidence = { turnId: turn.id, quote: turn.content, level: 'partial', label: rc.labelFor(turn.signal!) };
   } else if (evidence && evidence.level === 'partial') {
     next = { ...next, attempts: 0 };
   } else {
@@ -750,9 +766,13 @@ function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: M
   const cadence = boss && next.picks.length % rules.mood.boss_objection_every === 0;
   const raised = next.sim.turns.some((turn) => turn.objection);
   const text = nextObjection(rc, next);
-  if (!next.objection && beat.kind !== 'objection' && (mood.risk >= rules.mood.objection_risk || cadence) && text && (boss || !raised)) {
+  // In a drill any trap alarms somebody, however well the meeting had gone.
+  const alarmed = mood.risk >= rules.mood.objection_risk || (!boss && move.kind === 'trap');
+  const run = rc.streak && next.cursor < next.plan.length && evidence?.level !== 'partial' && next.picks.length >= STREAK && next.picks.slice(-STREAK).every((made) => made.kind === 'elite');
+  if (!next.objection && beat.kind !== 'objection' && (alarmed || cadence || run) && text && (boss || !raised)) {
     const role = objector(rc, text, next.objectionIndex);
-    next = { ...next, objection: text, sim: addBuyerTurn(next.sim, { speakerRole: role, content: text, objection: true }) };
+    const stake = !boss && move.kind === 'trap' ? stakeOf(rs, next, item) : undefined;
+    next = { ...next, objection: text, ...(stake ? { stake } : {}), sim: addBuyerTurn(next.sim, { speakerRole: role, content: text, objection: true }) };
   }
   // A buyer with no trust left ends the meeting, in a drill as in a boss fight.
   if (mood.trust <= rules.mood.walkout_trust) {
@@ -760,6 +780,7 @@ function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: M
     next = { ...next, objection: null, walkedOut: true, sim: addBuyerTurn(next.sim, { speakerRole: role, content: rules.walkout }) };
   }
   next = settle(rc, cutIn(rc, next));
+  const lost = beat.kind === 'objection' && rs.stake && move.kind !== 'elite' && !next.walkedOut ? rs.stake.signal : undefined;
 
   const skill = beat.skillId ? skillFor(rc, beat.skillId) : undefined;
   const thought = beat.kind === 'objection' ? own!.heard[move.kind] : skill ? heardFor(skill, beat.kind, move.kind) : undefined;
@@ -786,9 +807,36 @@ function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: M
       evidence,
       trust: effect.trust >= 0 ? 'up' : 'down',
       posture: posture(next.mood, next.walkedOut),
+      ...(lost ? { lost: rules.taken_back.replace('{signal}', rc.labelFor(lost)) } : {}),
       ...(thought ? { heard: { by: reactionRole ?? 'Buyer', thought } } : {})
     }
   };
+}
+
+/** What a trap puts at stake: the signal it was asked about, else the last one this meeting had opened or proven. */
+function stakeOf(rs: RoomState, next: RoomState, item: PlanItem | undefined): RoomState['stake'] {
+  const { bindings } = next.sim;
+  if (item?.kind === 'signal') return bindings[item.signal].bars === 1 ? { signal: item.signal, cursor: rs.cursor } : { signal: item.signal };
+  const held = [...next.sim.turns].reverse().find((turn) => turn.signal && bindings[turn.signal].transcript_turn_id === turn.id);
+  return held ? { signal: held.signal! } : undefined;
+}
+
+/** Pays out the stake: a strong answer has the buyer open the lost signal after all, and any other takes the signal back. */
+function settleStake(rc: RoomContext, rs: RoomState, held: boolean): RoomState {
+  const { stake, ...rest } = rs;
+  if (!stake) return rs;
+  const { signal, cursor } = stake;
+  if (!held) return { ...rest, sim: { ...rs.sim, bindings: { ...rs.sim.bindings, [signal]: { signal, bars: 1, transcript_turn_id: null, judge_rationale: 'The buyer took this back when their concern went unanswered.' } } } };
+  if (cursor === undefined) return rest;
+  const line = rc.vertical.buyer_reveals[signal];
+  const id = `turn-${rs.sim.turns.length + 1}`;
+  const sim: SimState = {
+    ...rs.sim,
+    turns: [...rs.sim.turns, { id, speaker: 'buyer', speakerRole: line.speaker, content: line.partial, reveal: 'partial', signal }],
+    bindings: { ...rs.sim.bindings, [signal]: { signal, bars: 3, transcript_turn_id: id, judge_rationale: `Buyer acknowledged the issue without a metric or authority (${id}).` } },
+    probed: [...new Set([...rs.sim.probed, signal])]
+  };
+  return { ...rest, sim, cursor };
 }
 
 /**
@@ -816,7 +864,7 @@ export function firstPickScore(rs: RoomState): number {
     const clean = rs.picks.filter((pick) => pick.kind === 'elite').length;
     return Math.round((100 * clean) / Math.max(1, rs.arcLength + interrupts));
   }
-  const units = rs.plan.reduce((sum, item) => sum + (item.kind === 'rep' || item.kind === 'commit' ? 1 : 2), 0);
+  const units = [...rs.plan, ...(rs.cut ? [rs.cut] : [])].reduce((sum, item) => sum + (item.kind === 'rep' || item.kind === 'commit' ? 1 : 2), 0);
   const objections = rs.sim.turns.filter((turn) => turn.objection).length;
   const clean = rs.picks.filter((pick) => pick.kind === 'elite').length;
   return Math.round((100 * clean) / Math.max(1, units + objections + interrupts));
@@ -1036,6 +1084,7 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
     labelFor,
     arc: arcScene,
     interrupt: interruptFor(curriculum, input),
+    streak: !arcScene && input.mode === 'drill' && input.drillIndex === pressureFor(curriculum, input).streak,
     tier: input.tier,
     ...(seat ? { seat } : {}),
     ...(input.attempt ? { attempt: input.attempt } : {})
@@ -1279,15 +1328,47 @@ function chooseArcMove(rc: RoomContext, scene: ArcScene, rs: RoomState, beat: Be
 }
 
 // ---------------------------------------------------------------------------
-// The mid-room interrupt (the twist beat). On drill 2 of every pillar, once the
+// The mid-room interrupt (the twist beat). On one drill of every pillar, once the
 // meeting passes its midpoint, someone new cuts in and changes the frame. The
 // learner answers them before the meeting goes on. It never carries proof: it
 // tests whether the seller holds the deal when the ground moves.
 // ---------------------------------------------------------------------------
 
+/**
+ * Which drill of a pillar brings which pressure (rigor audit, wave 6: curveballs always landed on the second meeting, so
+ * they surprised nobody). Seeded by the deal, so it holds through a retry and differs between deals. The opening meeting
+ * stays calm, and an authored room's curveball never comes before the scene it follows. A run of strong moves draws its
+ * question in another meeting of the pillar, and the third takes the deal's one hard stop.
+ */
+export function pressureFor(curriculum: Curriculum, input: Omit<RoomInput, 'mode' | 'drillIndex' | 'beatIds' | 'fastTrack'>): { interrupt: number; streak: number | null; hardStop: number | null } {
+  const { clusterId, verticalId, seatId, tier } = input;
+  const id = `${clusterId}__${verticalId}__${seatId ?? ''}`;
+  const authored = arcFor(curriculum, clusterId, verticalId, seatId) !== null;
+  // Someone new changes the frame, so it lands where the person who cuts in is not already answering the questions.
+  const scenario = scenarioFor(curriculum, clusterId, verticalId, seatId);
+  const speaker = curriculum.interrupts[scenario.id]?.[String(tier) as '1' | '2' | '3' | '4']?.speaker;
+  const reveals = { ...scenario.deal.buyer_reveals, ...scenario.deal.tier_overrides?.[String(tier)]?.buyer_reveals };
+  const early = tier === 1 || authored ? [1, 2] : [0, 1, 2];
+  const open = authored ? early : early.filter((index) => !curriculum.rubrics[tier].drills[index]!.target_signals.some((signal) => reveals[signal].speaker === speaker));
+  const pool = open.length > 0 ? open : [1];
+  const interrupt = pool[shuffleKey(id, tier, 'interrupt') % pool.length]!;
+  if (tier === 1 || authored) return { interrupt, streak: null, hardStop: null };
+  const rest = [0, 1, 2].filter((index) => index !== interrupt);
+  const first = shuffleKey(id, tier, 'streak') % 2;
+  return { interrupt, streak: rest[first]!, hardStop: tier === 2 + (shuffleKey(id, 0, 'hard stop') % 3) ? rest[1 - first]! : null };
+}
+
 /** The interrupt for a session, if this is the pillar's interrupt drill and the path has one written. */
-export function interruptFor(curriculum: Curriculum, input: Omit<RoomInput, 'beatIds' | 'fastTrack'>): Interrupt | null {
-  if (input.mode !== 'drill' || input.drillIndex !== INTERRUPT_DRILL) return null;
+export function interruptFor(curriculum: Curriculum, input: Omit<RoomInput, 'beatIds' | 'fastTrack'>): RoomContext['interrupt'] {
+  if (input.mode !== 'drill') return null;
+  const pressure = pressureFor(curriculum, input);
+  if (input.drillIndex === pressure.hardStop) {
+    const sets = curriculum.room.hard_stop;
+    const scenario = scenarioFor(curriculum, input.clusterId, input.verticalId, input.seatId);
+    const speaker = scenario.deal.buyer_reveals.economic_buyer.speaker;
+    return { ...sets[shuffleKey(`${scenario.id}__${input.seatId ?? ''}`, 1, 'hard stop') % sets.length]!, speaker, hardStop: true };
+  }
+  if (input.drillIndex !== pressure.interrupt) return null;
   // The interrupt belongs to the account the path plays, so a company on a play scenario meets that account's people.
   // A company's own arc brings its own interrupts: the people who cut in belong to that account.
   const arc = arcFor(curriculum, input.clusterId, input.verticalId, input.seatId);
@@ -1306,7 +1387,7 @@ function cutIn(rc: RoomContext, rs: RoomState): RoomState {
   return { ...rs, interrupting: true, sim: addBuyerTurn(rs.sim, { speakerRole: rc.interrupt.speaker, content: rc.interrupt.line, interrupt: true }) };
 }
 
-function interruptBeat(rc: RoomContext, interrupt: Interrupt, rs: RoomState): Beat {
+function interruptBeat(rc: RoomContext, interrupt: NonNullable<RoomContext['interrupt']>, rs: RoomState): Beat {
   const id = 'interrupt';
   const moves: Move[] = (['elite', 'weak', 'trap'] as const).map((kind) => ({ kind, text: interrupt.moves[kind] }));
   const sentences = splitSentences(interrupt.line);
@@ -1321,7 +1402,7 @@ function interruptBeat(rc: RoomContext, interrupt: Interrupt, rs: RoomState): Be
   };
 }
 
-function chooseInterruptMove(rc: RoomContext, interrupt: Interrupt, rs: RoomState, beat: Beat, move: Move): { state: RoomState; outcome: Outcome } {
+function chooseInterruptMove(rc: RoomContext, interrupt: NonNullable<RoomContext['interrupt']>, rs: RoomState, beat: Beat, move: Move): { state: RoomState; outcome: Outcome } {
   const rules = rc.rules;
   const before = rs.sim;
   const learner: Turn = { id: `turn-${before.turns.length + 1}`, speaker: 'learner', speakerRole: 'You', content: move.text };
@@ -1336,6 +1417,11 @@ function chooseInterruptMove(rc: RoomContext, interrupt: Interrupt, rs: RoomStat
   const failure = move.kind === 'elite' ? undefined : interrupt.failures[move.kind];
   const pick: Pick = { beatId: beat.id, beatKind: 'interrupt', skillId: null, signal: null, kind: move.kind, text: move.text, elite: interrupt.moves.elite, prompt: interrupt.line, ...(failure ? { failure } : {}) };
   let next: RoomState = { ...rs, sim, mood, picks: [...rs.picks, pick], interrupting: false, interrupted: true };
+  // A hard stop answered badly ends the meeting one topic short, and that topic still counts against it.
+  const last = next.plan.at(-1);
+  if (interrupt.hardStop && move.kind !== 'elite' && last && next.cursor < next.plan.length) {
+    next = { ...next, plan: next.plan.slice(0, -1), cut: last };
+  }
   if (mood.trust <= rules.mood.walkout_trust) {
     next = { ...next, walkedOut: true, sim: addBuyerTurn(next.sim, { speakerRole: interrupt.speaker, content: rules.walkout }) };
   }
@@ -1436,6 +1522,6 @@ function chooseCommitMove(rc: RoomContext, item: CommitItem, rs: RoomState, beat
 /** What the meeting saves: the dated step a buyer agreed, null when one was on offer and not won. */
 export function commitmentOf(rc: RoomContext, rs: RoomState): { signal: SignalId; turnId: string } | null | undefined {
   if (rs.commitment) return rs.commitment;
-  const offered = rs.plan.some((item) => item.kind === 'commit') || rc.arc?.beats.some((beat) => beat.options.some((option) => option.commits));
+  const offered = [...rs.plan, rs.cut].some((item) => item?.kind === 'commit') || rc.arc?.beats.some((beat) => beat.options.some((option) => option.commits));
   return offered ? null : undefined;
 }
