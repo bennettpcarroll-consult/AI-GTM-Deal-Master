@@ -1,7 +1,7 @@
 import type { Curriculum } from '../../src/lib/curriculum/load';
 import type { Tier } from '../../src/lib/curriculum/schema';
 import { trajectoryId } from '../../src/lib/composer';
-import { chooseMove, currentBeat, firstPickScore, roomDone, setUpRoom, type RoomState } from '../../src/lib/deal-room';
+import { chooseMove, commitmentOf, currentBeat, firstPickScore, roomDone, setUpRoom, type RoomState } from '../../src/lib/deal-room';
 import { gradeSession } from '../../src/lib/grader';
 import { nextStep, pathFor } from '../../src/lib/path';
 import type { PathKey } from '../../src/lib/paths';
@@ -20,6 +20,7 @@ export function playMeeting(curriculum: Curriculum, path: PathKey, meeting: numb
     rs = chooseMove(rc, rs, beat.moves.findIndex((move) => move.kind === style)).state;
   }
   const result = gradeSession(curriculum.rubrics[tier], rs.sim, { firstPick: firstPickScore(rs), walkedOut: rs.walkedOut });
+  const commitment = commitmentOf(rc, rs);
   return {
     id: `${meeting}-${style}`,
     tier,
@@ -32,6 +33,7 @@ export function playMeeting(curriculum: Curriculum, path: PathKey, meeting: numb
     bindings: rs.sim.bindings,
     transcript: rs.sim.turns,
     createdAt: '2026-12-22T00:00:00.000Z',
+    ...(commitment !== undefined ? { commitment } : {}),
     live: true,
     ...(rs.walkedOut ? { walkedOut: true as const } : {})
   };

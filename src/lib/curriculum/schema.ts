@@ -318,11 +318,17 @@ const committeeSchema = z
  */
 export const calendarSchema = z.object({ decision_weeks: z.number().int().min(1).max(16), paper_weeks: z.number().int().min(1).max(16) }).strict();
 
+/** `line` is the buyer's own opening, where the ask rests on a fact they have to raise first; without it a shared one plays. */
+const commitmentSchema = z.object({ line: nonEmpty.optional(), ask: nonEmpty, reply: nonEmpty });
+const commitmentsShape = { '9': commitmentSchema, '10': commitmentSchema, '11': commitmentSchema, '12': commitmentSchema };
+
 export const pathDealSchema = z.object({
   buying_committee: committeeSchema,
   veto_holder: z.object({ role: nonEmpty, reason: nonEmpty }),
   signature_objections: z.array(nonEmpty).min(2),
   calendar: calendarSchema,
+  /** The dated step each late meeting asks for, and the buyer's yes, by meeting. An authored arc marks its own (`commits`). */
+  commitments: z.object(commitmentsShape).optional(),
   buyer_reveals: z.object(buyerRevealsShape),
   /** The seller's elite lines for this deal, so a data deal never hears a compute question. */
   talk_tracks: z.object(talkTracksShape),
@@ -513,6 +519,8 @@ export const seatDealSchema = z
     talk_tracks: z.object(talkTracksShape).partial(),
     rep_overrides: z.record(skillIdSchema, z.object({ buyer_line: nonEmpty.optional(), strong: nonEmpty.optional() })).optional(),
     traps: z.record(skillIdSchema, seatTrapSchema),
+    /** The dated steps this company asks for, where its deal differs from the path's. */
+    commitments: z.object(commitmentsShape).partial().optional(),
     /** How this company's deal is bought, when it differs from the path's (Mistral: licensed, on its own servers). */
     fit: z.object({ pricing: z.enum(PRICING_MODELS), deploy: z.enum(DEPLOYS) }).strict().optional(),
     tier_overrides: z
@@ -637,6 +645,19 @@ export const roomSchema = z.object({
     tested: z.record(signalIdSchema, nonEmpty).refine((map) => SIGNAL_IDS.every((id) => Boolean(map[id])), 'every signal needs a tested phrase')
   }),
   /** The deal page's one card (Round 9, T1/T3): our position, the next meeting by its anchor, who can stop it, the rival, one action. */
+  /**
+   * The last beat of meetings 9 to 12: the buyer asks what happens next. The strong answer and the buyer's dated reply
+   * are the account's own (`deal.commitments`); the soft and trap answers come in three sets per meeting.
+   */
+  commitment: z.object({
+    why: nonEmpty,
+    heard: z.object({ elite: nonEmpty, weak: nonEmpty, trap: nonEmpty }),
+    failures: z.object({ weak: skillIdSchema, trap: skillIdSchema }),
+    sets: z.record(
+      z.enum(['9', '10', '11', '12']),
+      z.array(z.object({ line: nonEmpty, weak: nonEmpty, weak_reply: nonEmpty, trap: nonEmpty, trap_reply: nonEmpty })).length(3)
+    )
+  }),
   /** The one calendar line on the Deal page (deal-calendar.ts). */
   calendar: z.object({
     week: nonEmpty,
@@ -794,7 +815,15 @@ export const roomSchema = z.object({
     heard: nonEmpty,
     at_risk: nonEmpty,
     new_tag: nonEmpty,
-    unlocked_in: nonEmpty,
+    /** How strong a proof is (deal-board.ts): said once, proven again in another meeting, or a dated step agreed. */
+    claimed: nonEmpty,
+    corroborated: nonEmpty,
+    committed: nonEmpty,
+    level_in: nonEmpty,
+    /** A stage that needs a signal proven a second time. */
+    again: nonEmpty,
+    /** Procurement's own progress: the dated steps buyers agreed in meetings 9 to 12. */
+    dates: nonEmpty,
     resolve_in: nonEmpty,
     needs: nonEmpty,
     moved: nonEmpty,
@@ -847,7 +876,9 @@ export const roomSchema = z.object({
     weak: nonEmpty,
     trap: nonEmpty,
     /** An elite answer to a mid-room interrupt. */
-    interrupt: nonEmpty
+    interrupt: nonEmpty,
+    /** The buyer agreed to a dated step (meetings 9 to 12). */
+    commit: nonEmpty
   }),
   /** The mid-room interrupt (the twist beat): its coaching goal and the tag on its line. */
   interrupt: z.object({ goal: nonEmpty, tag: nonEmpty })
@@ -872,6 +903,8 @@ const arcOptionSchema = z.object({
   proof_span: z.string().optional(),
   /** Elite options only: the buyer proof this reply earns. key is a signal id or a skill id. */
   evidence: z.object({ key: skillIdSchema, level: z.enum(['partial', 'verbatim']) }).optional(),
+  /** Elite options only: the reply agrees to a dated step, so the signal it proves is committed. */
+  commits: z.literal(true).optional(),
   /** Wrong options only: the named failure mode. */
   failure: skillIdSchema.optional(),
   /** A rubric red flag this option trips in a capstone. */

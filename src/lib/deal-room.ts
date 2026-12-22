@@ -1,7 +1,7 @@
 import { arcFor, scenarioFor, seatDealFor, seatRoomLine, signalDefinitions, type Curriculum } from './curriculum/load';
 import { SIGNAL_IDS, type ClusterId, type SignalId, type Tier, type VerticalId } from './curriculum/ids';
 import { dealVertical } from './curriculum/deal-vertical';
-import type { Arc, ArcBeat, ArcPillar, Interrupt, RoomRules, Rubric, Skill, DealVertical, SeatDeal, SeatObjection } from './curriculum/schema';
+import type { Arc, ArcBeat, ArcPillar, Interrupt, PathDeal, RoomRules, Rubric, Skill, DealVertical, SeatDeal, SeatObjection } from './curriculum/schema';
 import { composeScenario, type ScenarioPayload, type SessionMode } from './composer';
 import { sendLearnerMessage, startSimulation, type SimContext, type SimState, type Turn } from './simulator';
 import { buildSkillProbes } from './skills';
@@ -59,7 +59,13 @@ export function splitSentences(line: string): string[] {
 export type PlanItem =
   | { kind: 'rep'; skillId: string }
   | { kind: 'signal'; skillId: string; signal: SignalId }
-  | { kind: 'evidence'; skillId: string };
+  | { kind: 'evidence'; skillId: string }
+  /** The last beat of meetings 9 to 12: a dated step, asked of the person who owns the signal. */
+  | { kind: 'commit'; skillId: string; signal: SignalId; meeting: CommitMeeting };
+
+export type CommitMeeting = 9 | 10 | 11 | 12;
+/** Whose word each late meeting asks to be backed by a date: the number, the signer, the criteria, then the champion. */
+export const COMMIT_SIGNAL: Record<CommitMeeting, SignalId> = { 9: 'metrics', 10: 'economic_buyer', 11: 'decision_criteria', 12: 'champion' };
 
 export interface Mood {
   trust: number;
@@ -110,6 +116,8 @@ export interface RoomState {
    * reads Guarded until the learner wins them back with a strong move.
    */
   cold?: string[];
+  /** The dated step a buyer agreed in this meeting, and the turn they said it in (meetings 9 to 12). */
+  commitment?: { signal: SignalId; turnId: string };
   /** "Hears" lines already shown in this meeting. Each shows once (QA round 4, A-404). */
   heard?: string[];
 }
@@ -131,6 +139,8 @@ export interface RoomContext {
   tier: Tier;
   /** The company the learner sells for, when this path has its seat deal: its objections and its traps. */
   seat?: SeatDeal;
+  /** This account's dated steps, by meeting (meetings 9 to 12). */
+  commitments?: PathDeal['commitments'];
   /** Which attempt at this meeting this is. A retry turns the order of every beat's moves (QA round 4, A-410). */
   attempt?: number;
 }
@@ -285,7 +295,7 @@ function repLines(rc: RoomContext, skillId: string): { buyer: string; strong: st
 
 /** The buyer who raises a beat is the one who will answer it, so the thread stays with one person. */
 function setupSpeaker(rc: RoomContext, item: PlanItem, cursor: number): string {
-  if (item.kind === 'signal') return rc.vertical.buyer_reveals[item.signal].speaker;
+  if (item.kind === 'signal' || item.kind === 'commit') return rc.vertical.buyer_reveals[item.signal].speaker;
   const probe = item.kind === 'evidence' ? rc.sim.skillProbes?.find((candidate) => candidate.skill === item.skillId) : undefined;
   return probe?.reveal.speaker ?? rc.roles[cursor % rc.roles.length] ?? 'Buyer';
 }
@@ -299,11 +309,11 @@ function settle(rc: RoomContext, rs: RoomState): RoomState {
   }
   const item = next.plan[next.cursor];
   // Every beat opens on a buyer line: the skill's own setup for a rep or a fresh signal, the partial answer for a pin.
-  const fresh = item && (item.kind === 'rep' || (item.kind === 'signal' ? next.sim.bindings[item.signal].bars === 1 : !next.sim.skillEvidence[item.skillId]));
+  const fresh = item && (item.kind === 'rep' || item.kind === 'commit' || (item.kind === 'signal' ? next.sim.bindings[item.signal].bars === 1 : !next.sim.skillEvidence[item.skillId]));
   if (!next.objection && !next.interrupting && !next.walkedOut && item && fresh) {
-    const buyer = item.kind === 'signal' ? rc.vertical.buyer_reveals[item.signal].setup : repLines(rc, item.skillId).buyer;
+    const buyer = item.kind === 'commit' ? commitSet(rc, item).line : item.kind === 'signal' ? rc.vertical.buyer_reveals[item.signal].setup : repLines(rc, item.skillId).buyer;
     // Seller-led beats need no setup once the meeting is under way, and no buyer line is ever said twice.
-    const sellerLed = skillFor(rc, item.skillId).rep.seller_led && next.sim.turns.length > 0;
+    const sellerLed = item.kind !== 'commit' && skillFor(rc, item.skillId).rep.seller_led && next.sim.turns.length > 0;
     if (!sellerLed && !said(next.sim, buyer)) {
       next = { ...next, sim: addBuyerTurn(next.sim, { speakerRole: setupSpeaker(rc, item, next.cursor), content: buyer }) };
     }
@@ -390,6 +400,7 @@ function beatInPlay(rc: RoomContext, rs: RoomState): Beat | null {
   }
   const item = rs.plan[rs.cursor];
   if (!item) return null;
+  if (item.kind === 'commit') return commitBeat(rc, item, rs);
   const skill = skillFor(rc, item.skillId);
   let kind: BeatKind;
   let moves: Move[];
@@ -576,7 +587,7 @@ const withinTwice = (moves: Move[]) => Math.max(...moves.map((move) => move.text
 export function roomProgress(rs: RoomState): { value: number; max: number } {
   // A walk-out stops the bar where the meeting ended (Round 14, A-014): it never fills to look like a finished meeting.
   if (rs.arcLength !== undefined) return { value: Math.min(rs.cursor, rs.arcLength), max: rs.arcLength };
-  const units = (item: PlanItem) => (item.kind === 'rep' ? 1 : 2);
+  const units = (item: PlanItem) => (item.kind === 'rep' || item.kind === 'commit' ? 1 : 2);
   const max = rs.plan.reduce((sum, item) => sum + units(item), 0);
   let value = rs.plan.slice(0, rs.cursor).reduce((sum, item) => sum + units(item), 0);
   const item = rs.plan[rs.cursor];
@@ -603,10 +614,14 @@ export function seatPostureFor(rs: RoomState, role: string): Posture {
 
 export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { state: RoomState; outcome: Outcome } {
   const beat = currentBeat(rc, rs);
+  const planned = rs.plan[rs.cursor];
   const move = beat?.moves[index];
   if (!beat || !move) throw new Error('No move to choose');
   const { state, outcome } =
-    beat.kind === 'interrupt' && rc.interrupt ? chooseInterruptMove(rc, rc.interrupt, rs, beat, move) : rc.arc ? chooseArcMove(rc, rc.arc, rs, beat, move) : chooseGeneratedMove(rc, rs, beat, move);
+    beat.kind === 'interrupt' && rc.interrupt ? chooseInterruptMove(rc, rc.interrupt, rs, beat, move)
+      : rc.arc ? chooseArcMove(rc, rc.arc, rs, beat, move)
+      : planned?.kind === 'commit' && !rs.objection ? chooseCommitMove(rc, planned, rs, beat, move)
+      : chooseGeneratedMove(rc, rs, beat, move);
   // Posture that bites: the person the move answered cools after a miss and warms only after a strong move.
   const by = outcome.heard?.by ?? [...rs.sim.turns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole;
   const cold = new Set(rs.cold ?? []);
@@ -776,7 +791,7 @@ export function firstPickScore(rs: RoomState): number {
     const clean = rs.picks.filter((pick) => pick.kind === 'elite').length;
     return Math.round((100 * clean) / Math.max(1, rs.arcLength + interrupts));
   }
-  const units = rs.plan.reduce((sum, item) => sum + (item.kind === 'rep' ? 1 : 2), 0);
+  const units = rs.plan.reduce((sum, item) => sum + (item.kind === 'rep' || item.kind === 'commit' ? 1 : 2), 0);
   const objections = rs.sim.turns.filter((turn) => turn.objection).length;
   const clean = rs.picks.filter((pick) => pick.kind === 'elite').length;
   return Math.round((100 * clean) / Math.max(1, units + objections + interrupts));
@@ -979,11 +994,16 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
   const labelFor = (key: string) =>
     signals.find((signal) => signal.id === key)?.label ?? curriculum.skills.find((skill) => skill.id === key)?.label ?? key;
   const arcScene = arcSceneFor(curriculum, input);
+  const meeting = (input.tier - 1) * 3 + input.drillIndex + 1;
+  if (!arcScene && input.mode === 'drill' && scenario.deal.commitments && meeting >= 9) {
+    plan.push({ kind: 'commit', skillId: 'next_step_control', signal: COMMIT_SIGNAL[meeting as CommitMeeting], meeting: meeting as CommitMeeting });
+  }
   const rc: RoomContext = {
     sim,
     rules: curriculum.room,
     curriculum,
     vertical,
+    ...(scenario.deal.commitments ? { commitments: { ...scenario.deal.commitments, ...seat?.commitments } } : {}),
     mode: input.mode,
     objections: freshObjections(payload.objection_queue, input.heardObjections ?? []),
     roles,
@@ -1196,7 +1216,7 @@ function chooseArcMove(rc: RoomContext, scene: ArcScene, rs: RoomState, beat: Be
   };
 
   // Play it forward: every pick stands and the scene moves on.
-  let next: RoomState = { ...rs, sim, mood, picks: [...rs.picks, pick], cursor: rs.cursor + 1, attempts: 0 };
+  let next: RoomState = { ...rs, sim, mood, picks: [...rs.picks, pick], cursor: rs.cursor + 1, attempts: 0, ...(option.commits && signal ? { commitment: { signal, turnId: reply.id } } : {}) };
   if (mood.trust <= rules.mood.walkout_trust) {
     const role = castLabel(scene.cast[authored.speaker]);
     next = { ...next, walkedOut: true, sim: addBuyerTurn(next.sim, { speakerRole: role, content: rules.walkout }) };
@@ -1310,4 +1330,86 @@ function chooseInterruptMove(rc: RoomContext, interrupt: Interrupt, rs: RoomStat
       ...(failure && rc.curriculum.failureModes[failure] ? { failure: rc.curriculum.failureModes[failure] } : {})
     }
   };
+}
+
+// ---------------------------------------------------------------------------
+// The dated step (rigor audit 2026-12-21, wave 5). Meetings 9 to 12 end with the
+// buyer asking what happens next. Proof there is no longer something they said:
+// it is something they agreed to do, by a day.
+// ---------------------------------------------------------------------------
+
+type CommitItem = Extract<PlanItem, { kind: 'commit' }>;
+
+/** The buyer's question and the wrong answers to it: the account's own question where it has one, and a stable set of answers. */
+function commitSet(rc: RoomContext, item: CommitItem) {
+  const sets = rc.rules.commitment.sets[String(item.meeting) as '9' | '10' | '11' | '12']!;
+  const own = rc.commitments![item.meeting];
+  const shared = sets[shuffleKey(own.ask, item.meeting, 'commit') % sets.length]!;
+  return own.line ? { ...shared, line: own.line } : shared;
+}
+
+function commitBeat(rc: RoomContext, item: CommitItem, rs: RoomState): Beat {
+  const set = commitSet(rc, item);
+  const id = `${rs.cursor}-commit-${item.meeting}`;
+  const moves: Move[] = [
+    { kind: 'elite', text: rc.commitments![item.meeting].ask },
+    { kind: 'weak', text: set.weak },
+    { kind: 'trap', text: set.trap }
+  ];
+  return { id, kind: 'rep', skillId: item.skillId, signal: item.signal, moves: shuffle(moves, `${id}:${set.line}`, rc.attempt) };
+}
+
+function chooseCommitMove(rc: RoomContext, item: CommitItem, rs: RoomState, beat: Beat, move: Move): { state: RoomState; outcome: Outcome } {
+  const { rules } = rc;
+  const words = rules.commitment;
+  const set = commitSet(rc, item);
+  const own = rc.commitments![item.meeting];
+  const by = setupSpeaker(rc, item, rs.cursor);
+  const said = rs.sim.turns.length;
+  const reply: Turn = { id: `turn-${said + 2}`, speaker: 'buyer', speakerRole: by, content: { elite: own.reply, weak: set.weak_reply, trap: set.trap_reply }[move.kind] };
+  const sim: SimState = {
+    ...rs.sim,
+    turns: [...rs.sim.turns, { id: `turn-${said + 1}`, speaker: 'learner', speakerRole: 'You', content: move.text }, reply],
+    learnerMessages: [...rs.sim.learnerMessages, move.text]
+  };
+  const effect = rules.effects[move.kind];
+  const mood: Mood = { trust: clamp(rs.mood.trust + effect.trust), risk: clamp(rs.mood.risk + effect.risk), urgency: clamp(rs.mood.urgency + effect.urgency) };
+  const failure = move.kind === 'elite' ? undefined : words.failures[move.kind];
+  const pick: Pick = {
+    beatId: beat.id,
+    beatKind: 'rep',
+    skillId: item.skillId,
+    signal: item.signal,
+    kind: move.kind,
+    text: move.text,
+    elite: own.ask,
+    prompt: lastBuyerLine(rs.sim),
+    ...(failure ? { failure } : {})
+  };
+  let next: RoomState = { ...rs, sim, mood, picks: [...rs.picks, pick], cursor: rs.cursor + 1, attempts: 0 };
+  if (move.kind === 'elite') next = { ...next, commitment: { signal: item.signal, turnId: reply.id } };
+  if (mood.trust <= rules.mood.walkout_trust) next = { ...next, walkedOut: true, sim: addBuyerTurn(next.sim, { speakerRole: by, content: rules.walkout }) };
+  const mode = failure ? rc.curriculum.failureModes[failure] : undefined;
+  return {
+    state: next,
+    outcome: {
+      kind: move.kind,
+      beatKind: 'rep',
+      verdict: move.kind === 'elite' ? rules.verdicts.commit : rules.verdicts[move.kind],
+      why: words.why,
+      elite: own.ask,
+      evidence: null,
+      trust: effect.trust >= 0 ? 'up' : 'down',
+      posture: posture(next.mood, next.walkedOut),
+      heard: { by, thought: words.heard[move.kind] },
+      ...(mode ? { failure: mode } : {})
+    }
+  };
+}
+
+/** What the meeting saves: the dated step a buyer agreed, null when one was on offer and not won. */
+export function commitmentOf(rc: RoomContext, rs: RoomState): { signal: SignalId; turnId: string } | null | undefined {
+  if (rs.commitment) return rs.commitment;
+  const offered = rs.plan.some((item) => item.kind === 'commit') || rc.arc?.beats.some((beat) => beat.options.some((option) => option.commits));
+  return offered ? null : undefined;
 }

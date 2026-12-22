@@ -81,6 +81,12 @@
       "Our clients restrict where their data goes. Who checks every engagement letter?"
     ],
     "calendar": { "decision_weeks": 10, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "line": "Forty dollars a lawyer is as far as I'd go. What do you want me to do with that?", "ask": "Can you set the forty-dollar line in this month's report, due on the 28th?", "reply": "It goes in the report on the 28th. Partners read that page." },
+      "10": { "ask": "Will you raise the renewal with the management committee on the 10th, usage first?", "reply": "I'm on the agenda for the 10th. Usage first, write-offs second." },
+      "11": { "ask": "Could your office try to cross a wall on Thursday and tell us what comes back?", "reply": "We'll try three walls on Thursday. Nothing should come back." },
+      "12": { "line": "The partner retreat is coming, and they'll all have opinions. What should they hear?", "ask": "Would you give each practice head their hours by Friday, before the partner retreat?", "reply": "They'll have them Friday. It gives them something to say at the retreat." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Knowledge Management",

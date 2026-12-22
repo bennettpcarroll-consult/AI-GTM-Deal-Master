@@ -80,6 +80,12 @@
       "Every time the embedding model changes we re-index millions of case files. Who pays for those credits?"
     ],
     "calendar": { "decision_weeks": 10, "paper_weeks": 8 },
+    "commitments": {
+      "9": { "line": "Acceptance is the only score my investigators care about. What do you need from us?", "ask": "Can you send twenty real searches by Friday, so we score acceptance on your cases?", "reply": "Twenty by Friday, from three lines. Some of them beat our own analysts." },
+      "10": { "ask": "Will you ask the CFO which tools must go before the budget closes on the 13th?", "reply": "I'll ask this week. You'll have the list before the 13th." },
+      "11": { "ask": "Can we trace one answer back to its source on Wednesday, with your auditor in the room?", "reply": "Wednesday, with my auditor. If the lineage breaks, we stop there." },
+      "12": { "ask": "Which twenty team leads train first, and can you confirm them by the 7th?", "reply": "Twenty names by the 7th. I'm starting with the ones who complain most." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Financial Crime Technology",

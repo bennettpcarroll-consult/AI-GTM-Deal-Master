@@ -81,6 +81,12 @@
       "Our deal documents are the most sensitive files we have. Who can see them?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "ask": "Can you share weekly use by lawyer for this month by Friday?", "reply": "You'll have it Friday. Six of ten so far, and climbing." },
+      "10": { "line": "The last acquisition came with an unflagged licence. The board remembers, so what now?", "ask": "Will you check the last acquisition for unflagged licences before the board on the 17th?", "reply": "The check is done before the 17th. I'd rather find one than be told." },
+      "11": { "ask": "Could your team follow one deal document through the system on Wednesday?", "reply": "One document on Wednesday, every hop logged. It stays in region or we stop." },
+      "12": { "ask": "Can each lead have hours saved and outside spend by the 30th?", "reply": "Each lead has both by the 30th. Mergers will want theirs sooner." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "General Counsel",

@@ -1,5 +1,6 @@
 import { arcFor, scenarioFor, type Curriculum } from './curriculum/load';
 import { countedMeetings, outcomeOf, sessionMeeting } from './deal-life';
+import { datedSteps } from './forecast';
 import type { SignalId } from './curriculum/ids';
 import type { Trajectory } from './store';
 
@@ -70,7 +71,9 @@ export function dealCalendar(curriculum: Curriculum, trajectory: Trajectory): De
   const approvals = stated.get('decision_process');
   const legal = stated.get('paper_process');
   const approved = approvals === undefined ? null : approvals + lost + lead.decision_weeks;
-  const signature = approved === null ? null : Math.max(elapsed + MEETINGS - held.size, approved, (legal === undefined ? approved : legal + lost) + lead.paper_weeks);
+  // Every late meeting that ends without a dated step leaves the signature waiting another week.
+  const undated = datedSteps(trajectory)?.missed ?? 0;
+  const signature = approved === null ? null : Math.max(elapsed + MEETINGS - held.size, approved, (legal === undefined ? approved : legal + lost) + lead.paper_weeks) + undated;
   const state = trajectory.ending ? 'ended' : trajectory.finalReview?.passed ? 'won' : 'open';
   return {
     week: state === 'ended' ? Math.max(elapsed, 1) : state === 'won' ? (signature ?? elapsed) : elapsed + 1,

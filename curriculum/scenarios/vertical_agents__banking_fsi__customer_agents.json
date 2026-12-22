@@ -83,6 +83,12 @@
       "Our outsourced partner already runs a voice bot. What does yours do that theirs cannot?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 8 },
+    "commitments": {
+      "9": { "ask": "Can we time every vulnerable-caller handover from Monday, on one line?", "reply": "Service calls start on Monday. I'll have the times each evening." },
+      "10": { "ask": "Will you give the partner notice on minimum seats before the board meets on the 24th?", "reply": "Notice goes before the 24th, dated to the day your volume starts." },
+      "11": { "line": "I'd want forty calls in front of my team before I say yes. How do we do that?", "ask": "Could your team score forty agent calls for conduct by Thursday?", "reply": "Forty calls by Thursday. My team scores them blind." },
+      "12": { "ask": "Can the month of handover scores start on the 1st, in time for the board pack?", "reply": "It starts on the 1st. The page is already in the pack's index." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

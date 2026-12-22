@@ -85,6 +85,12 @@
       "Every engineer already has a code assistant licence. What is left to buy?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 10 },
+    "commitments": {
+      "9": { "ask": "Can you count reverted changes on cards for last month by Wednesday?", "reply": "Wednesday. I'd guess four percent, and I'd like to be wrong." },
+      "10": { "line": "The integrator thinks phase three is already theirs. What do you need from me?", "ask": "Will you agree phase three's last day with the integrator before the committee on the 20th?", "reply": "I meet them on the 11th. The committee sees one date on the 20th." },
+      "11": { "ask": "Could your team trace one agent change from ticket to merge on Friday?", "reply": "One change on Friday, and we choose it." },
+      "12": { "ask": "Can the principals from all three platforms start their review month on the 1st?", "reply": "All three start on the 1st. I'll log the hours per change." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Technology Officer",

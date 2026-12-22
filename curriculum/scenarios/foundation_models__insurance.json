@@ -81,6 +81,12 @@
       "Your next model version will read submissions differently. Who pays to retest our prompts?"
     ],
     "calendar": { "decision_weeks": 9, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "ask": "Can you fix today's hit ratio for one line by Tuesday, before the drafts start?", "reply": "Property's ratio is fixed by Tuesday. It's under twenty, and we both know it." },
+      "10": { "line": "The CFO reads the business case, not the demo. What should be in it?", "ask": "Will you get hit ratio into the CFO's business case before the 12th?", "reply": "My team adds it before the 12th. That's the page the CFO turns to." },
+      "11": { "line": "A new version means a retest, or I don't sign. What do you want from my team?", "ask": "Could you write the retest you'd accept for a version change by Friday?", "reply": "It'll be written by Friday. Two pages, and every line is a test." },
+      "12": { "ask": "Can your twenty underwriters start on the 1st, with time per quote running from day one?", "reply": "They start on the 1st. The dashboard goes up in the team room." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Underwriting Officer",

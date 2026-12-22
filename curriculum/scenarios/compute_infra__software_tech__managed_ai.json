@@ -84,6 +84,12 @@
       "AI costs could eat our gross margin. How do we keep cost per account down?"
     ],
     "calendar": { "decision_weeks": 8, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "ask": "Can you add cost per account to Monday's report, so two dollars is watched weekly?", "reply": "It's on Monday's report from now on. I'll flag the first account over two." },
+      "10": { "ask": "Will you give the CFO the paid-tier numbers and the commit together on the 15th?", "reply": "Together, on the 15th. The growth pays for the commit." },
+      "11": { "ask": "Could your team test region routing on Friday with one account that has strict terms?", "reply": "Friday, with our strictest account. I'll read the logs myself." },
+      "12": { "line": "Each head will ask about churn in their own area. What do I give them?", "ask": "Can each head see usage and churn for their area before planning on the 20th?", "reply": "They'll have it by the 19th. Planning goes better with fewer surprises." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of AI Product",

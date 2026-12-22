@@ -2115,7 +2115,8 @@
                 {
                   "kind": "elite",
                   "text": "Then we write it in: named providers, no swap without your notice, recordings deleted on exit. Does that settle it?",
-                  "reply": "No silent swaps, and deletion at exit. I can sign that.",
+                  "reply": "No silent swaps, and deletion at exit. I can sign that. It'll be signed by Wednesday.",
+                  "commits": true,
                   "proof_span": "No silent swaps",
                   "evidence": {
                     "key": "paper_process",
@@ -2518,7 +2519,8 @@
                 {
                   "kind": "elite",
                   "text": "What does he need beyond the pilot: a haircut on the savings, or the Agentforce build cost beside it?",
-                  "reply": "Both. Half the savings, and the build cost next to it.",
+                  "reply": "Both. Half the savings, and the build cost next to it. I'll get you thirty minutes on Friday.",
+                  "commits": true,
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "verbatim"
@@ -2716,6 +2718,7 @@
                   "kind": "elite",
                   "text": "Papers in by the thirteenth: Kavita's report, the halved case and the terms. Can Lucia own them?",
                   "reply": "Lucia owns them. Thirteenth.",
+                  "commits": true,
                   "evidence": {
                     "key": "decision_process",
                     "level": "verbatim"
@@ -2913,6 +2916,7 @@
                   "kind": "elite",
                   "text": "Settle it now: agents, procedures and logs are yours, exported on exit, recordings deleted in thirty days. Redline by the eighth?",
                   "reply": "Ours, exported, deleted in thirty days. Redline by the eighth, before the committee papers.",
+                  "commits": true,
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"

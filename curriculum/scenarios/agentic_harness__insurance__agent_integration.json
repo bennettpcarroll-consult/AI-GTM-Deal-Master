@@ -79,6 +79,12 @@
       "If a broker agent reads data it should not, the regulator holds the insurer to account, not the vendor."
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "ask": "Can we begin logging flagged reads on the 1st, before the storms arrive?", "reply": "Logging begins on the 1st. We'll review each flag inside a day." },
+      "10": { "ask": "Will you give the old support vendor its end date before renewal on the 15th?", "reply": "The letter goes before the 15th. Six months, as we agreed." },
+      "11": { "ask": "Could you set the first scope review for the 20th, with my team in the room?", "reply": "The 20th is set. Bring whoever built the scopes." },
+      "12": { "ask": "Can you count last year's reused APIs for one line by Wednesday?", "reply": "Motor will be counted by Wednesday. It's the easiest line to check." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

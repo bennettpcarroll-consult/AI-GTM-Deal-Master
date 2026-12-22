@@ -79,6 +79,12 @@
       "Launch season doubles our copy volume. Does the token bill double with it?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "ask": "Can you choose ten product pages by Friday for the conversion test?", "reply": "Ten pages by Friday, and I'll leave ten untouched to compare." },
+      "10": { "line": "The CMO sees the agency retainer every month. How does this sit next to it?", "ask": "Will you put the smaller retainer in the CMO's paper by the 15th?", "reply": "Both numbers go in by the 15th. The agency hears that week." },
+      "11": { "ask": "Could you review the first market's claims on Wednesday, before any copy goes live?", "reply": "Germany on Wednesday. If it passes there, the rest is easier." },
+      "12": { "ask": "Can the ten marketers start on the 3rd, each with one live campaign?", "reply": "All ten start on the 3rd. I've asked each for their messiest brief." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Content Operations",

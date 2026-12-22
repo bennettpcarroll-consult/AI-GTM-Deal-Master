@@ -119,6 +119,11 @@
       "strong": "My recommendation: start with your longest submissions, bought through Bedrock under the AWS commit. Three reasons."
     }
   },
+  "commitments": {
+    "9": { "ask": "Which long files do we count first, and can you send them by Friday?", "reply": "Ten marine files, sent by Friday. If those move, I'll believe the rest." },
+    "10": { "line": "The CFO will ask how this fits the AWS commitment. What do you need from me?", "ask": "Will you show the CFO the AWS spend and hit ratio on one page by the 12th?", "reply": "One page, before the 12th. The CFO likes seeing both numbers fight." },
+    "11": { "ask": "Could your team check fifty figures against their pages on Tuesday?", "reply": "Fifty on Tuesday. A figure without a page is a failure, not a warning." }
+  },
   "traps": {
     "commercial_insight": {
       "off_move": "Claude leads the coding and agent benchmarks right now. Let me show you the latest results.",

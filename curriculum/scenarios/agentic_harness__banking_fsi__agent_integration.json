@@ -79,6 +79,12 @@
       "Our API gateway already authenticates traffic. What does an agent layer add on top?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 7 },
+    "commitments": {
+      "9": { "ask": "Can your team send me the first blocked-call log by Friday, so we agree what clean looks like?", "reply": "Yes. The first log reaches you Friday, with every block marked reviewed or open." },
+      "10": { "ask": "Will you put the connector licences and their end dates on the committee agenda for the 20th?", "reply": "They're going on the agenda for the 20th. I'll ask vendor management for the dates today." },
+      "11": { "ask": "Could your team run the first agent registry check on Thursday, with ours beside it?", "reply": "Thursday works. My team runs it, and I read the result myself." },
+      "12": { "ask": "Can you have the first line's connection count on that page by the 14th?", "reply": "You'll have the first line by the 14th. The other two follow a week later." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Information Officer",

@@ -7,7 +7,7 @@ import { ArrowRight, Check, Lightbulb, LightbulbOff, Volume2, VolumeX, X } from 
 import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Tier } from '@/lib/curriculum/ids';
-import { carryFrom, chooseMove, committeeSeats, currentBeat, meetingSpeakers, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, whoIsNext, type Beat } from '@/lib/deal-room';
+import { carryFrom, chooseMove, commitmentOf, committeeSeats, currentBeat, meetingSpeakers, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, whoIsNext, type Beat } from '@/lib/deal-room';
 import { REVEAL_BEATS, addedTurns, coachingGoal, enterAdvances, splitSpeaker, type RevealBeat } from '@/lib/reveal';
 import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens';
 import { PriorWhisper, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
@@ -500,6 +500,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // One graded record per meeting: the room's last beat previews it and the debrief saves it.
   const gradeRoom = (): { result: GradeResult; record: SessionRecord } => {
     const result = gradeSession(rubric, room.sim, isBoss ? undefined : { firstPick: firstPickScore(room), walkedOut: room.walkedOut });
+    const commitment = isBoss ? undefined : commitmentOf(rc, room);
     const record: SessionRecord = {
       id: `s-${Date.now().toString(36)}`,
       tier,
@@ -520,6 +521,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       ...(scene ? { misses: sessionMisses(room.picks, null), variant: scene.variant } : { misses: sessionMisses(room.picks, `${tier}:${mode}:${drill?.id ?? 'boss'}`) }),
       ...(room.cold?.length ? { cold: room.cold } : {}),
       ...(room.walkedOut ? { walkedOut: true as const } : {}),
+      ...(commitment !== undefined ? { commitment } : {}),
       live: true
     };
     return { result, record };

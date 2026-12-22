@@ -82,6 +82,12 @@
       "If the agent approves a refund outside policy, who pays for it?"
     ],
     "calendar": { "decision_weeks": 4, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "ask": "Can your team pull every refund outside policy from last month by Friday?", "reply": "You'll have them Friday, split by chat, voice and the app." },
+      "10": { "ask": "Will you draft the BPO notice this week, so both letters go on the 28th?", "reply": "The draft reaches me Thursday. Both letters leave on the 28th." },
+      "11": { "ask": "Could internal audit take a hundred agent refunds on the 9th?", "reply": "Internal audit starts on the 9th. I'll read the exceptions first." },
+      "12": { "ask": "Which thirty care agents move first, and can you tell them by the 5th?", "reply": "They'll hear from me by the 5th. Most of them asked for harder cases." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Customer Care",

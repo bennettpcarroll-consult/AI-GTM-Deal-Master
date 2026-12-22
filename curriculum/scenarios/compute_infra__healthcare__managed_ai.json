@@ -84,6 +84,12 @@
       "Validation takes months. How does a model that changes every quarter stay validated?"
     ],
     "calendar": { "decision_weeks": 10, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "ask": "Could you send cost per request for last quarter by Tuesday, as the number we hold?", "reply": "It'll be with you Tuesday. That's the number I'll hold you to." },
+      "10": { "ask": "Will you ask one trial lead to time a regulator answer before the 15th?", "reply": "The oncology lead will time the next one, before the 15th." },
+      "11": { "ask": "Can we walk through one model change and its revalidation on the 9th?", "reply": "The 9th works. Bring the change record, not a slide about it." },
+      "12": { "ask": "Can every head see their first quarter of hours saved by the 30th?", "reply": "They'll have it by the 30th, with the answers traced beside it." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Director of Clinical Operations",

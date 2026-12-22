@@ -82,6 +82,12 @@
       "Do we pay for a ticket the agent attempted but a person had to redo?"
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "ask": "Can each product group report escaped defects from last month by Friday?", "reply": "They'll report by Friday. Flat is the least I'll accept." },
+      "10": { "ask": "Will you draft the contractor notice now, ready for renewal on the 30th?", "reply": "It's drafted this week and served on the 30th." },
+      "11": { "line": "Anything merged without a reviewer is my problem. What do you want from my team?", "ask": "Could we audit ten merged agent changes on Tuesday, with your reviewers' names beside them?", "reply": "Ten on Tuesday. Any without a reviewer and we stop." },
+      "12": { "ask": "Which ten staff engineers begin the review month, and can they start on the 2nd?", "reply": "All ten start on the 2nd. I had to turn two away." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "CTO",

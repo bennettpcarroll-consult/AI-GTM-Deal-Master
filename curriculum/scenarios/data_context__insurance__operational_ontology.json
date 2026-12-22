@@ -81,6 +81,12 @@
       "If our claims operation runs on your platform, what happens when we want to leave?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "ask": "Can we explain ten proposals to an adjuster by Friday, in plain words?", "reply": "Friday, with our toughest adjuster. If it lands there, it lands anywhere." },
+      "10": { "ask": "Will you confirm the reporting licence end date with procurement by the 17th?", "reply": "Procurement will confirm it by the 17th. I've already warned the owner." },
+      "11": { "ask": "Could you put one proposal through a mock regulator review on the 9th?", "reply": "The 9th, with two of my examiners. We'll ask what a regulator asks." },
+      "12": { "ask": "Can one region's drive time be measured by Wednesday, before the season starts?", "reply": "The coast will be measured by Wednesday. That's where the hours go." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

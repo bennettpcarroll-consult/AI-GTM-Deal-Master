@@ -2120,6 +2120,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: named locations, no change without your notice, deletion when you leave. Can legal start that clause this week?",
                   "reply": "Named locations, notice of any change, deletion at exit. Legal can start this week, so it's ready for committee.",
+                  "commits": true,
                   "proof_span": "Legal can start this week",
                   "evidence": {
                     "key": "paper_process",
@@ -2523,6 +2524,7 @@
                   "kind": "elite",
                   "text": "What will Andre need to see before he signs, and by which executive meeting?",
                   "reply": "A case he can audit from finance's own numbers. February executive meeting, papers by the first.",
+                  "commits": true,
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "verbatim"
@@ -2719,6 +2721,7 @@
                   "kind": "elite",
                   "text": "When does the risk committee meet, and what does it need that Lucia's assessment doesn't already hold?",
                   "reply": "April. It needs the disclosure Marisol signed and the data-flow clause. Executive team in February, risk in April, contract in May.",
+                  "commits": true,
                   "evidence": {
                     "key": "decision_process",
                     "level": "verbatim"
@@ -2915,6 +2918,7 @@
                   "kind": "elite",
                   "text": "Settle it first: labels are yours, exported on exit, member data deleted in thirty days. Redline by the fifteenth?",
                   "reply": "Ours, exported on exit, deleted in thirty days. We'll redline by the fifteenth, in time for the committee papers.",
+                  "commits": true,
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"

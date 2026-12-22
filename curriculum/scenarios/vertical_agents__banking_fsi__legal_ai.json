@@ -81,6 +81,12 @@
       "Lawyers here bill nobody. How do you show savings when nothing is invoiced internally?"
     ],
     "calendar": { "decision_weeks": 8, "paper_weeks": 8 },
+    "commitments": {
+      "9": { "ask": "Can you send weekly use for the first market by Friday, lawyer by lawyer?", "reply": "You'll have it Friday. Names stay with me, numbers go to you." },
+      "10": { "ask": "Will you give finance last year's outside counsel spend on routine matters by the 13th?", "reply": "Finance will have it by the 13th. A quarter off is my own target." },
+      "11": { "ask": "Could your team search the vendor's model for one planted document on Tuesday?", "reply": "We'll plant it Monday and search on Tuesday." },
+      "12": { "ask": "Can the first market's page be ready by the 30th, with hours saved and what outside counsel cost?", "reply": "Singapore's page will be ready by the 30th." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Group General Counsel",

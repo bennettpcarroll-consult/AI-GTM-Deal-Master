@@ -82,6 +82,12 @@
       "Big cases arrive with no warning. Will capacity be there the week we need it?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "ask": "Can billing send us last quarter's reduced invoices by Wednesday, for one practice?", "reply": "Billing will send them Wednesday. Start with antitrust, where it hurts." },
+      "10": { "line": "The managing partner won't pay for two sets of servers. What do you suggest?", "ask": "Will you put the server retirement date in the managing partner's paper by the 14th?", "reply": "It'll be in the paper by the 14th. One decision, one signature." },
+      "11": { "line": "Some clients audit the location of their data every spring. What would you want from me?", "ask": "Could you name three clients for a location check by Monday?", "reply": "Three clients by Monday. One of them audits us every spring." },
+      "12": { "ask": "Can the ten review managers be off their matters for training on the 3rd?", "reply": "I've cleared the 3rd with their partners. All ten will be there." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Director of Litigation Support",

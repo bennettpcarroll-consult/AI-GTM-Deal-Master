@@ -81,6 +81,12 @@
       "We are a small legal team. Who keeps the playbooks current?"
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "ask": "Can you mark last week's drafts as kept or rewritten by Tuesday?", "reply": "Every draft marked by Tuesday. I already know the two we rewrote." },
+      "10": { "ask": "Will you show finance what routine agreements cost outside last year, by the 12th?", "reply": "Finance gets it by the 12th. Half is a number they'll like." },
+      "11": { "ask": "Could your office check where five agreements are stored on Thursday?", "reply": "Five on Thursday. I'll ask your team for nothing beforehand." },
+      "12": { "ask": "Can each group have its page before the holiday run starts on the 20th?", "reply": "Each group has its page by the 19th. Sponsorship goes first." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "General Counsel",

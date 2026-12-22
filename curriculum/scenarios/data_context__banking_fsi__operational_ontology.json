@@ -81,6 +81,12 @@
       "If we build our operation on your platform, how do we ever leave?"
     ],
     "calendar": { "decision_weeks": 8, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "line": "Cases rise every spring, and so do the examiner's questions. How do we get ready?", "ask": "Could you choose ten live cases by Tuesday, so we trace each decision before the spring rise?", "reply": "Ten cases by Tuesday. I'll include one an examiner has already asked about." },
+      "10": { "ask": "Will you give the consultancy its end date at the review on the 18th?", "reply": "They hear it on the 18th. Our engineers sit beside them until then." },
+      "11": { "line": "If nobody can explain a decision, I can't pass it. What would you want from my team?", "ask": "Can we explain one decision to your team on Friday, with no preparation?", "reply": "Friday, and I choose the case. No preparation is the point." },
+      "12": { "line": "Gathering takes longer than deciding on every line. What do you want me to carry?", "ask": "Can the gathering time for one line be measured by the 12th, before anything changes?", "reply": "Mortgages will be measured by the 12th. I'll put my name on the figure." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

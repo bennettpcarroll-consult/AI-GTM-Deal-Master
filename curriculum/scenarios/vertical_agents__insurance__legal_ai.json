@@ -81,6 +81,12 @@
       "Lawyers here are measured on advice, not volume. Who changes how they work?"
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "ask": "Can your reviewers go through last week's flags by Tuesday and mark each one right or wrong?", "reply": "Every flag marked by Tuesday. Re-reads get a reason beside them." },
+      "10": { "ask": "Will you give finance the consultant spend on reviews before the 15th?", "reply": "Finance has it before the 15th. Half is a promise I'll make." },
+      "11": { "ask": "Could you trace ten contracts on Wednesday, down to the server?", "reply": "Ten on Wednesday, down to the server. Then I'll sign the record." },
+      "12": { "ask": "Can each team have its page before the quarter closes on the 31st?", "reply": "All of them by the 31st. Reinsurance goes first." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Legal Counsel",

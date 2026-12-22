@@ -83,6 +83,12 @@
       "Supplier data is messy. Who checks what the model fills in?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "ask": "Can you set the two-cent alert before the holiday test on the 18th?", "reply": "The alert goes live before the 18th. It pages me first." },
+      "10": { "ask": "Will you take the usage plan to the board on the 22nd, with returns beside it?", "reply": "Both numbers go to the board on the 22nd. Returns is the one they'll read." },
+      "11": { "ask": "Can your team list the certified claims for one category by Monday?", "reply": "Cots and high chairs by Monday. Start where a wrong claim hurts most." },
+      "12": { "ask": "Would you send each category head their finished pages by Friday?", "reply": "They'll have the count by Friday. Furniture will ask why it isn't first." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Digital Officer",

@@ -81,6 +81,12 @@
       "Our clinics already submit requests online. Why would they call an agent?"
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 7 },
+    "commitments": {
+      "9": { "ask": "Can we count appeals weekly from Monday, for one service?", "reply": "Imaging, from Monday. If appeals move, I'll see it first." },
+      "10": { "ask": "Will you write the January seat plan before the CFO's review on the 22nd?", "reply": "The seat plan is written before the 22nd. Your term sits under it." },
+      "11": { "ask": "Could you audit twenty-five approvals against the rules on Thursday?", "reply": "Twenty-five on Thursday. I'll choose the borderline ones." },
+      "12": { "ask": "Can nurse hours be split into routine and hard cases by the 5th?", "reply": "The split will be ready by the 5th, for all three services." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

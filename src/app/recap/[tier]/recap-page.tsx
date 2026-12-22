@@ -18,7 +18,7 @@ import { assignmentForRole } from '@/lib/role-archetypes';
 import { queuedSharpen } from '@/lib/sharpen';
 import { completePillar, drillsHeld, type SessionRecord } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
-import { forecastFor } from '@/lib/forecast';
+import { forecastFor, needLabel } from '@/lib/forecast';
 import { dealBoard, fillBoard } from '@/lib/deal-board';
 import { DealHairline } from '@/components/deal-card';
 import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
@@ -185,7 +185,7 @@ export function RecapPage() {
                 onLedger={() => setLedger((open) => !open)}
               />
               <p data-review-stage="" className="t-small font-medium text-slate">
-                {forecast.needs.length > 0 ? fillBoard(curriculum.room.board.needs, { signals: forecast.needs.map((signal) => board.find((row) => row.signal === signal)?.label ?? signal).join(', ') }) : ''}
+                {forecast.needs.length > 0 ? fillBoard(curriculum.room.board.needs, { signals: forecast.needs.map((signal) => needLabel(forecast, signal, board.find((row) => row.signal === signal)?.label ?? signal, curriculum.room.board)).join(', ') }) : ''}
               </p>
               {ledger && <DealBoard rows={board} words={curriculum.room.board} nameFor={nameFor} highlight={rubric.drills.flatMap((drill) => drill.target_signals)} />}
             </div>

@@ -79,6 +79,12 @@
       "We bill most deals as fixed fees. How do token costs not eat the margin on a long agreement?"
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "line": "Fixed-fee write-offs are what my partners feel. What do you need to see?", "ask": "Can finance pull last quarter's fixed-fee write-offs for one practice by Monday?", "reply": "Finance will send real estate's by Monday. Four percent would be a relief." },
+      "10": { "line": "The managing partner says we have one legal application too many. What do I do?", "ask": "Will you settle which legal application goes before the managing partner meets on the 16th?", "reply": "I'll settle it before the 16th. Nobody defends that one anyway." },
+      "11": { "ask": "Could you ask one client's question from another matter on Wednesday and see what returns?", "reply": "I'll ask it Wednesday. The right answer is nothing at all." },
+      "12": { "ask": "Can thirty associates start on the 4th, with partner edits counted from the first draft?", "reply": "Thirty start on the 4th. I'll count the edits myself for a week." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Corporate Practice Chair",

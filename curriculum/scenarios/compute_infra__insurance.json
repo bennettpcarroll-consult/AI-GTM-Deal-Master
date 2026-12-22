@@ -80,6 +80,12 @@
       "Our primary cloud commit has GPUs in it already. Why spend outside it before June?"
     ],
     "calendar": { "decision_weeks": 10, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "ask": "Can you pull last year's treaty terms by Friday, so four percent has a starting point?", "reply": "Last year's terms will be with you Friday. Handle them carefully." },
+      "10": { "ask": "Will you get the cluster retirement date in writing before the CFO reads the paper on the 17th?", "reply": "I'll have it in writing by the 16th. The CFO checks that line first." },
+      "11": { "ask": "Can we book the certification run for the week the next vendor update lands, the 24th?", "reply": "It's booked for the 24th. My team certifies, yours watches." },
+      "12": { "ask": "Could the ten modelers start on last year's event set on Monday?", "reply": "They start Monday. I'll have a reproduction report in three weeks." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Catastrophe Modeling",

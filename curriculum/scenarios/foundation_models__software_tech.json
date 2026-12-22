@@ -79,6 +79,12 @@
       "Questions double after every major release. Does the token bill double with them?"
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "line": "Every release brings a wave of tickets. How will we know this helped?", "ask": "Can we measure ticket volume through the next release, starting on the 7th?", "reply": "We'll count from the 7th, across chat, email and the app." },
+      "10": { "line": "The board wants support headcount flat while we grow. What do I show them?", "ask": "Will you show the board flat support headcount beside customer growth on the 21st?", "reply": "Both lines, on one chart, on the 21st." },
+      "11": { "ask": "Could you choose fifty answers by Thursday and mark each one right or wrong?", "reply": "Fifty by Thursday. I wrote half those docs, so I'll know." },
+      "12": { "ask": "Can the twenty engineers begin their review week on Monday?", "reply": "They begin Monday. I've told them to be harsh." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "VP Customer Support",

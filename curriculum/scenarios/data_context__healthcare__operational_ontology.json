@@ -79,6 +79,12 @@
       "If our capacity operation runs on your platform, how do we ever leave?"
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "ask": "Can we log who approved each move from the 1st, through the whole winter?", "reply": "From the 1st, every move carries a clinician's name." },
+      "10": { "ask": "Will you set the dashboard's last day with IT before the 14th?", "reply": "I'll have its last day before the 14th. Few people will miss it." },
+      "11": { "ask": "Could two of your clinicians review last night's proposals on Thursday?", "reply": "Two of them will, on Thursday. If they disagree, I want to know why." },
+      "12": { "line": "Every placement takes a string of calls. What do you want me to take from here?", "ask": "Can one hospital count its calls per placement by Friday?", "reply": "The main campus will have it Friday. Eleven calls is my guess." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

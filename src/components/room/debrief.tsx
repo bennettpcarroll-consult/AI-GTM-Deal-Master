@@ -15,7 +15,7 @@ import { shortRole } from '../reveal/wide-table-stage';
 import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
 import { coachRead } from '@/lib/coach-read';
 import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
-import { type Forecast } from '@/lib/forecast';
+import { needLabel, type Forecast } from '@/lib/forecast';
 import { dealWarned, outcomeOf } from '@/lib/deal-life';
 import { dealBoard, fillBoard, meetingDelta } from '@/lib/deal-board';
 import { dealEconomics, deskLine, formatMoneyK } from '@/lib/deal-economics';
@@ -201,12 +201,14 @@ export function Debrief({
   const stamp = after.slipped ? 'slipped' : verdictGood ? 'approved' : 'held';
   const wonHere = new Set(grade.targetSignals.filter((signal) => grade.bindings[signal]?.bars === 4));
   const deltaRows = boardRows.filter((row) => row.moved || wonHere.has(row.signal)).slice(0, 3);
+  const committedHere = record.commitment?.signal ?? null;
   const hasDeltaQuotes = deltaRows.some((row) => Boolean(row.quote));
+  const needOf = (signal: SignalId) => needLabel(after, signal, signalLabel(signal), curriculum.room.board);
   // A lost meeting names what it came for and did not get; a won one names what the next stage still needs.
   const stillOpen = !grade.passed
     ? grade.targetSignals.filter((signal) => !wonHere.has(signal)).map(signalLabel)
     : after.needs.length > 0
-      ? after.needs.map(signalLabel)
+      ? after.needs.map(needOf)
       : undefined;
   const soWhat = isBoss
     ? headline
@@ -244,10 +246,12 @@ export function Debrief({
     price: record.price
   });
   const coachWords = curriculum.room.coach;
+  // In Procurement the deal moves on dated steps, one a meeting, until the last one is agreed.
+  const dated = after.dates && after.dates.agreed < after.dates.total ? `${after.label} · ${fillBoard(curriculum.room.board.dates, { n: after.dates.agreed, total: after.dates.total })}` : null;
   const stageAdvanced = after.stage > before.stage;
   const gateReadout = stageAdvanced
     ? `${before.label} complete → Deal advanced to ${after.label}`
-    : (slippedText ?? (after.needs.length > 0 ? `Held in ${after.label} · needs ${after.needs.map(signalLabel).join(' and ')}` : `${after.label} cleared`));
+    : (slippedText ?? (after.needs.length > 0 ? `Held in ${after.label} · needs ${after.needs.map(needOf).join(' and ')}` : (dated ?? `${after.label} cleared`)));
 
   return (
     <FocusScreen
@@ -349,7 +353,7 @@ export function Debrief({
                   ) : (
                     <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={2.75} aria-hidden="true" />
                   )}
-                  {row.label} · {transitionOf(row)}
+                  {row.label} · {transitionOf(row, committedHere === row.signal ? curriculum.room.board.committed : null)}
                 </li>
               ))}
             </ul>
@@ -469,7 +473,7 @@ export function Debrief({
                               isRisk ? 'bg-caution-soft text-caution-ink' : 'bg-profit-soft text-profit-ink'
                             }`}
                           >
-                            {transitionOf(row)}
+                            {transitionOf(row, committedHere === row.signal ? curriculum.room.board.committed : null)}
                           </span>
                         </div>
                         {row.quote && (
@@ -540,7 +544,9 @@ export function Debrief({
 }
 
 /** How a signal moved in this meeting, in two or three words. */
-function transitionOf(row: { state: string; previousState?: string }): string {
+function transitionOf(row: { state: string; previousState?: string }, committed: string | null): string {
+  // A dated step outranks a quote: it is what the buyer agreed to do.
+  if (committed) return committed;
   if (row.state === 'at_risk') return 'Re-test';
   if (row.previousState === 'at_risk') return 'Verified again';
   return row.previousState === 'proven' ? 'Confirmed' : 'Verified';

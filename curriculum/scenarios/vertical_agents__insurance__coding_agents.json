@@ -81,6 +81,12 @@
       "Our engineers already have an assistant in the editor. What changes if an agent writes the rating code?"
     ],
     "calendar": { "decision_weeks": 4, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "ask": "Can you count fixes after release for one state by Wednesday?", "reply": "Texas by Wednesday. It had the most fixes last year." },
+      "10": { "ask": "Will you get the actuary's agreement in writing before the CFO meets the vendor on the 19th?", "reply": "You'll have it in writing by the 18th. Then the vendor hears." },
+      "11": { "ask": "Could your team recalculate one agent change by hand on Friday?", "reply": "One change, by hand, on Friday. We'll match it to the cent." },
+      "12": { "ask": "Can the three teams log check time and build time from the 1st?", "reply": "They'll log both from the 1st. I'll share the page weekly." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Technology Officer",

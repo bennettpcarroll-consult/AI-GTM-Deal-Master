@@ -82,6 +82,12 @@
       "If an agent sees more of a chart than it needs, the privacy breach is ours, not the vendor's."
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "ask": "Can we start the flagged-read log on the 2nd, so a full January counts?", "reply": "The log starts on the 2nd. My team reviews every flag within a day." },
+      "10": { "ask": "Will you bring the list of interface fees to the committee on the 18th, with an end date for each?", "reply": "I'll bring the list on the 18th. Two of those vendors already know." },
+      "11": { "ask": "Could your office run the first access review before the pilot ends on the 30th?", "reply": "We'll run it on the 28th. If a full chart was opened, you'll hear that day." },
+      "12": { "line": "My people spend their weeks patching interfaces. What would help you make this case?", "ask": "Can you count patching hours for one service line by Friday, before anything changes?", "reply": "Cardiology's hours reach you Friday. They patch more than anyone." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Digital Officer",
