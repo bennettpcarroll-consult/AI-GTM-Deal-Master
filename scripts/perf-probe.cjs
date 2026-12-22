@@ -19,7 +19,7 @@ const OUT = path.join(ROOT, 'out');
 const BUDGET_FILE = path.join(ROOT, 'tests', 'rubric', 'perf-budget.json');
 
 /** The routes a learner meets first. Same list the 10x briefs name as surfaces. */
-const ROUTES = ['/', '/connect/', '/start/', '/path/', '/brief/', '/skills/', '/room/1/drill-1/'];
+const ROUTES = ['/', '/connect/', '/start/', '/path/', '/brief/', '/skills/', '/deal/', '/room/1/drill-1/'];
 
 function gzipBytes(file) {
   return zlib.gzipSync(fs.readFileSync(file), { level: 9 }).length;

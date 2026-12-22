@@ -278,6 +278,11 @@ export default function PathPage() {
             {calendarLine(dealCalendar(curriculum, trajectory), curriculum.room.calendar)}
           </p>
         )}
+        {(trajectory.finalReview?.passed || trajectory.ending) && (
+          <Link href="/deal" data-deal-brief="" className="self-start t-small font-medium text-forest-ink underline-offset-2 hover:underline">
+            {curriculum.room.deal_brief.open}
+          </Link>
+        )}
       </div>
       {done.length > 0 && fold(done, 'done', `${span(done)} · Done`)}
       {trail(now, activeSlot)}

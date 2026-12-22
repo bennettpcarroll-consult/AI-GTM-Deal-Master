@@ -442,5 +442,64 @@
       "legal": "The terms sat unread. Signature moves back a week.",
       "rival": "{target} took the rival's meeting, and opens yours guarded."
     }
+  },
+  "deal_brief": {
+    "title": "Deal brief",
+    "open": "Deal brief",
+    "export": "Export PDF",
+    "back": "Back to the deal",
+    "empty": "Hold a meeting first. The brief is written from what your buyers say.",
+    "practise_title": "Practise next",
+    "seen": "Seen in meeting {list}",
+    "seen_many": "Seen in meetings {list}",
+    "needed": "Still open in this deal",
+    "clean": "No repeated miss. Give this seller a harder deal.",
+    "practise": {
+      "price": {
+        "label": "Giving price away"
+      },
+      "plan": {
+        "label": "Planning back from go-live",
+        "next": "Start the test and legal together. Approvals wait for the test, and nobody signs before both."
+      },
+      "call": {
+        "label": "Calling the deal",
+        "next": "Call it on dated steps and the week signature lands, not on how the meeting felt."
+      }
+    },
+    "price_title": "Price",
+    "price": "{year} Year 1 · {three} over 3 years",
+    "held": "Price held {n} of {of} times",
+    "off": "{pct}% given away on Year 1",
+    "simulated": "Simulated",
+    "unsized": "No buyer has sized this yet.",
+    "signers_title": "Signers",
+    "signs": "{name}, {role}, signs",
+    "signs_role": "The {role} signs",
+    "limit": " up to {limit} a year",
+    "cosign": "The 3-year figure is above that limit, so the {signer} signs too.",
+    "no_signer": "No signer has been named yet.",
+    "veto": "{name} can stop it",
+    "veto_role": "The {role} can stop it",
+    "plan_title": "Plan to go-live",
+    "unsaid": "Nobody has said this yet.",
+    "said_title": "In the buyers' words",
+    "calls_title": "Forecast calls",
+    "call": "Meeting {n}: called {call}, evidence said {truth}",
+    "film_title": "Deal film",
+    "won": "Won",
+    "soft": "Soft",
+    "lost": "Lost",
+    "proved": "Proved {signals}",
+    "missed": "Missed: {label}",
+    "later": "Signature moves out to week {week}",
+    "sooner": "Signature comes in to week {week}",
+    "between": "Before meeting {n}",
+    "picked": {
+      "champion": "Three things landed. The champion got the time.",
+      "legal": "Three things landed. Legal got the time.",
+      "rival": "Three things landed. The buyer a rival called got the time."
+    },
+    "call_frame": "Forecast call after meeting {n}"
   }
 }
