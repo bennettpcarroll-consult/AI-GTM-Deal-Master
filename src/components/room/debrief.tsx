@@ -201,6 +201,7 @@ export function Debrief({
   const stamp = after.slipped ? 'slipped' : verdictGood ? 'approved' : 'held';
   const wonHere = new Set(grade.targetSignals.filter((signal) => grade.bindings[signal]?.bars === 4));
   const deltaRows = boardRows.filter((row) => row.moved || wonHere.has(row.signal)).slice(0, 3);
+  const committedHere = record.commitment?.signal ?? null;
   const hasDeltaQuotes = deltaRows.some((row) => Boolean(row.quote));
   const needOf = (signal: SignalId) => needLabel(after, signal, signalLabel(signal), curriculum.room.board);
   // A lost meeting names what it came for and did not get; a won one names what the next stage still needs.
@@ -352,7 +353,7 @@ export function Debrief({
                   ) : (
                     <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={2.75} aria-hidden="true" />
                   )}
-                  {row.label} · {transitionOf(row)}
+                  {row.label} · {transitionOf(row, committedHere === row.signal ? curriculum.room.board.committed : null)}
                 </li>
               ))}
             </ul>
@@ -472,7 +473,7 @@ export function Debrief({
                               isRisk ? 'bg-caution-soft text-caution-ink' : 'bg-profit-soft text-profit-ink'
                             }`}
                           >
-                            {transitionOf(row)}
+                            {transitionOf(row, committedHere === row.signal ? curriculum.room.board.committed : null)}
                           </span>
                         </div>
                         {row.quote && (
@@ -543,7 +544,9 @@ export function Debrief({
 }
 
 /** How a signal moved in this meeting, in two or three words. */
-function transitionOf(row: { state: string; previousState?: string }): string {
+function transitionOf(row: { state: string; previousState?: string }, committed: string | null): string {
+  // A dated step outranks a quote: it is what the buyer agreed to do.
+  if (committed) return committed;
   if (row.state === 'at_risk') return 'Re-test';
   if (row.previousState === 'at_risk') return 'Verified again';
   return row.previousState === 'proven' ? 'Confirmed' : 'Verified';

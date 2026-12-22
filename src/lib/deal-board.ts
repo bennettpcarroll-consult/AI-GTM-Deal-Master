@@ -93,6 +93,7 @@ export function dealBoard(curriculum: Curriculum, trajectory: Pick<Trajectory, '
       retestReason: null
     });
   }
+  const dated = new Set<SignalId>();
   meetings.forEach((meeting, index) => {
     const last = index === meetings.length - 1;
     const n = meetingNumberOf(curriculum, meeting);
@@ -110,11 +111,13 @@ export function dealBoard(curriculum: Curriculum, trajectory: Pick<Trajectory, '
       if (binding.bars === 4) {
         const turn = meeting.transcript.find((candidate) => candidate.id === binding.transcript_turn_id);
         const before = row.state;
+        // Hearing the signal again never replaces the dated step already agreed on it.
+        const kept = dated.has(binding.signal);
         Object.assign(row, {
           state: 'proven' as BoardState,
-          by: turn?.speakerRole ?? row.by,
-          quote: turn?.content ?? row.quote,
-          meetingNumber: n ?? row.meetingNumber ?? null,
+          by: (kept ? null : turn?.speakerRole) ?? row.by,
+          quote: (kept ? null : turn?.content) ?? row.quote,
+          meetingNumber: (kept ? null : n) ?? row.meetingNumber ?? null,
           retestReason: null,
           moved: last && before !== 'proven'
         });
@@ -133,6 +136,7 @@ export function dealBoard(curriculum: Curriculum, trajectory: Pick<Trajectory, '
     const agreed = meeting.commitment;
     const promised = agreed && rows.get(agreed.signal);
     const promise = agreed && meeting.transcript.find((candidate) => candidate.id === agreed.turnId);
+    if (agreed) dated.add(agreed.signal);
     if (promised?.state === 'proven' && promise) Object.assign(promised, { by: promise.speakerRole, quote: promise.content, meetingNumber: n ?? promised.meetingNumber });
   });
   const strength = proofLevels(meetings);

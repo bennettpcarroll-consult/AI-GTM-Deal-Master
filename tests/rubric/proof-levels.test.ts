@@ -52,6 +52,11 @@ describe('three levels of proof', () => {
       const turn = last.transcript.find((item) => item.id === last.commitment!.turnId)!;
       expect(turn.speaker).toBe('buyer');
       expect(row, path.where).toMatchObject({ level: 'committed', quote: turn.content, by: turn.speakerRole, meetingNumber: 12 });
+      // A later meeting that hears a committed signal again keeps the dated step on the board.
+      for (const held of dealBoard(curriculum, deal).filter((item) => item.level === 'committed')) {
+        const steps = deal.sessions.filter((session) => session.commitment?.signal === held.signal).map((session) => session.transcript.find((item) => item.id === session.commitment!.turnId)!.content);
+        expect(steps, `${path.where} ${held.signal}`).toContain(held.quote);
+      }
     }
   });
 });
