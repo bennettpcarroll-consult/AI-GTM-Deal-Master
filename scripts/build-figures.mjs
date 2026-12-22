@@ -1,77 +1,109 @@
 #!/usr/bin/env node
 /**
- * Builds the seated figures (living meeting, 2026-12-22) from their transparent 3:4 masters.
+ * Builds the seated figures from their transparent 3:4 masters (living meeting, 2026-12-22; whole cast, 2026-12-23).
  *
- *   node scripts/build-figures.mjs <dir with cast-<n>-<pose>.png>
+ *   node scripts/build-figures.mjs <work dir> [--trial]
  *
- * Each person's six poses share one shift, measured on their listening pose, so every head sits at the same point of the
- * frame: a mood change swaps the pose without a jump, and one seat fits anyone. Writes public/figures/cast-<n>/<pose>.webp.
+ * The work dir (project files `cast/figures/work`) holds `<n>-<side|front>-<pose>@<gesture>.webp`, the plain listening base
+ * of each angle, and `assign.json`: which gesture each person uses for each mood. Heads share one place in the frame, so a
+ * mood change never jumps. Writes public/figures/cast-<n>/<angle>-<pose>.webp and src/data/cast/figures.json.
+ * A person is built only when every pose of an angle is painted. `--trial` builds only the living meeting's four.
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const POSES = ['listening', 'speaking', 'leaning-in', 'guarded', 'checking-out', 'leaving'];
-const BUDGET_KB = 70;
+const POSES = ['listening', 'leaning-in', 'guarded', 'checking-out', 'speaking'];
+const TRIAL = ['14-side', '39-front', '53-front', '33-side'];
+const BUDGET_KB = 60;
 const source = process.argv[2];
-if (!source) throw new Error('Pass the folder of masters.');
-const files = readdirSync(source);
-const people = [...new Set(files.map((file) => file.match(/^(cast-\d+)-/)?.[1]).filter(Boolean))];
+if (!source) throw new Error('Pass the work folder.');
+const { poses, exit } = JSON.parse(readFileSync(join(source, 'assign.json'), 'utf8'));
+const file = (name) => join(source, `${name}.webp`);
+const gestures = POSES.map((pose) => [...new Set(Object.values(poses).map((set) => set[pose]))].sort());
+const exits = [...new Set(Object.values(exit))].sort();
+const letter = (index) => String.fromCharCode(97 + index);
+const exitFile = (person) => ['front', 'side'].map((angle) => file(`${person}-${angle}-leaving@${exit[person]}`)).find(existsSync);
 
+const jobs = Object.keys(poses)
+  .filter((key) => !process.argv.includes('--trial') || TRIAL.includes(key))
+  .filter((key) => exitFile(key.split('-')[0]) && POSES.every((pose) => existsSync(file(`${key}-${pose}@${poses[key][pose]}`))));
+
+rmSync('public/figures', { recursive: true, force: true });
+const manifest = {};
 const browser = await chromium.launch();
-const page = await browser.newPage();
-for (const person of people) {
-  const missing = POSES.filter((pose) => !files.includes(`${person}-${pose}.png`));
-  if (missing.length > 0) throw new Error(`${person} is missing ${missing.join(', ')}`);
-  let shift = null;
-  for (const pose of POSES) {
-    const data = `data:image/png;base64,${readFileSync(join(source, `${person}-${pose}.png`)).toString('base64')}`;
-    const built = await page.evaluate(
-      async ({ data, shift, budget }) => {
-        const W = 600;
-        const H = 800;
-        const image = new Image();
-        image.src = data;
-        await image.decode();
-        const draw = (dx, dy) => {
-          const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
-          const context = canvas.getContext('2d');
-          context.imageSmoothingQuality = 'high';
-          context.drawImage(image, dx, dy, W, H);
-          const pixels = context.getImageData(0, 0, W, H);
-          // A generated cut-out leaves a faint film on the empty ground; it would show as a box over the window.
-          for (let i = 3; i < pixels.data.length; i += 4) if (pixels.data[i] < 12) pixels.data[i] = 0;
-          context.putImageData(pixels, 0, 0);
-          return { canvas, pixels: pixels.data };
-        };
-        let used = shift;
-        if (!used) {
-          const { pixels } = draw(0, 0);
-          const solid = (x, y) => pixels[(y * W + x) * 4 + 3] > 128;
-          const row = (y) => Array.from({ length: W }, (_, x) => x).filter((x) => solid(x, y));
-          let top = 0;
-          while (row(top).length < 4) top += 1;
-          const head = Array.from({ length: Math.round(H * 0.12) }, (_, i) => row(top + i)).flat();
-          used = { dx: Math.round(W / 2 - (Math.min(...head) + Math.max(...head)) / 2), dy: Math.round(H * 0.245 - top) };
-        }
-        const { canvas } = draw(used.dx, used.dy);
-        let quality = 0.84;
-        let url = canvas.toDataURL('image/webp', quality);
-        while ((url.length * 0.75) / 1024 > budget && quality > 0.6) {
-          quality -= 0.04;
-          url = canvas.toDataURL('image/webp', quality);
-        }
-        return { url, shift: used };
-      },
-      { data, shift, budget: BUDGET_KB }
-    );
-    shift = built.shift;
-    const bytes = Buffer.from(built.url.split(',')[1], 'base64');
-    if (bytes.length / 1024 > BUDGET_KB) throw new Error(`${person} ${pose} is over ${BUDGET_KB} KB`);
-    mkdirSync(join('public/figures', person), { recursive: true });
-    writeFileSync(join('public/figures', person, `${pose}.webp`), bytes);
-    console.log(`${person} ${pose} ${Math.round(bytes.length / 1024)} KB`);
-  }
-}
+await Promise.all(
+  [0, 1, 2].map(async (worker) => {
+    const page = await browser.newPage();
+    for (const key of jobs.filter((_, index) => index % 3 === worker)) {
+      const [person, angle] = key.split('-');
+      const wanted = [
+        ...POSES.map((pose) => ({ name: `${angle}-${pose}`, from: file(`${key}-${pose}@${poses[key][pose]}`), standing: false })),
+        { name: `${angle}-leaving`, from: exitFile(person), standing: true }
+      ];
+      const url = (path) => `data:image/webp;base64,${readFileSync(path).toString('base64')}`;
+      const built = await page.evaluate(
+        async ({ base, wanted, budget }) => {
+          const W = 600;
+          const H = 800;
+          const draw = async (src, place) => {
+            const image = new Image();
+            image.src = src;
+            await image.decode();
+            const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
+            const context = canvas.getContext('2d', { willReadFrequently: true });
+            context.imageSmoothingQuality = 'high';
+            context.drawImage(image, place.x, place.y, W * place.scale, H * place.scale);
+            const pixels = context.getImageData(0, 0, W, H);
+            // A generated cut-out leaves a faint film on the empty ground; it would show as a box over the window.
+            for (let i = 3; i < pixels.data.length; i += 4) if (pixels.data[i] < 12) pixels.data[i] = 0;
+            context.putImageData(pixels, 0, 0);
+            return { canvas, data: pixels.data };
+          };
+          // The crown: hair only, above any hand, so its width is the head's size.
+          const crown = (data) => {
+            const row = (y) => Array.from({ length: W }, (_, x) => x).filter((x) => data[(y * W + x) * 4 + 3] > 128);
+            let top = 0;
+            while (top < H - 40 && row(top).length < 6) top += 1;
+            const band = row(top + 26);
+            return { top, width: band.at(-1) - band[0], middle: (band[0] + band.at(-1)) / 2 };
+          };
+          const plain = { x: 0, y: 0, scale: 1 };
+          const head = crown((await draw(base, plain)).data);
+          const target = { middle: W / 2, top: Math.round(H * 0.245) };
+          const out = [];
+          for (const item of wanted) {
+            const own = crown((await draw(item.src, plain)).data);
+            const ratio = head.width / own.width;
+            // A pose painted closer or further away than its base is brought back to the same head size.
+            const drifted = Math.abs(1 - ratio) > 0.07 && ratio > 0.65 && ratio < 1.5;
+            const scale = drifted ? ratio : 1;
+            const recentre = drifted || item.standing || Math.abs(own.top - head.top) > H * 0.05;
+            const from = recentre ? own : head;
+            const top = item.standing ? H * 0.1 : target.top;
+            const { canvas } = await draw(item.src, { scale, x: target.middle - from.middle * scale, y: top - from.top * scale });
+            let quality = 0.82;
+            let url = canvas.toDataURL('image/webp', quality);
+            while ((url.length * 0.75) / 1024 > budget && quality > 0.6) url = canvas.toDataURL('image/webp', (quality -= 0.04));
+            out.push({ name: item.name, url, scale });
+          }
+          return out;
+        },
+        { base: url(file(`${key}-listening`)), wanted: wanted.map((item) => ({ ...item, src: url(item.from) })), budget: BUDGET_KB }
+      );
+      mkdirSync(`public/figures/cast-${person}`, { recursive: true });
+      for (const { name, url: data, scale } of built) {
+        const bytes = Buffer.from(data.split(',')[1], 'base64');
+        if (bytes.length / 1024 > BUDGET_KB) throw new Error(`${person} ${name} is over ${BUDGET_KB} KB`);
+        writeFileSync(`public/figures/cast-${person}/${name}.webp`, bytes);
+        if (scale !== 1) console.log(`cast-${person} ${name} rescaled ${scale.toFixed(2)}`);
+      }
+      const code = POSES.map((pose, index) => letter(gestures[index].indexOf(poses[key][pose]))).join('') + letter(exits.indexOf(exit[person]));
+      manifest[key] = code;
+    }
+  })
+);
 await browser.close();
+writeFileSync('src/data/cast/figures.json', `${JSON.stringify(Object.fromEntries(Object.entries(manifest).sort()), null, 0)}\n`);
+console.log(`${jobs.length} of ${Object.keys(poses).length} seated angles built`);

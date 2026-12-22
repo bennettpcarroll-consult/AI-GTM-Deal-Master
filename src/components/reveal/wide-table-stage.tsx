@@ -11,7 +11,7 @@ import { SeatTag, type SeatTagInfo } from './seat-tag';
 import { RolePortrait } from './role-portrait';
 import { BoardroomStage } from './boardroom-stage';
 import type { RoomStageManifest, StageSeatSlot } from '@/lib/room-stages';
-import { figureFits, figurePose } from '@/lib/figures';
+import { figureFits, figurePose, tableOfFigures, type FigureSeat } from '@/lib/figures';
 import { SeatFigure } from './seat-figure';
 
 type SeatSlot = 'left-flank' | 'far-left' | 'far-center' | 'far-right' | 'right-flank';
@@ -182,12 +182,21 @@ export function WideTableStage({
 
   const stageSlot = (idx: number): StageSeatSlot =>
     (({ 'left-flank': 'left', 'far-left': 'topLeft', 'far-center': 'topCenter', 'far-right': 'topRight', 'right-flank': 'right' }) as const)[slotForIndex(idx)];
+  // The speaker first, so if two people would make the same gesture it is a listener who holds still.
+  const order = figures ? visibleSeats.map((_, idx) => idx).sort((a, b) => Number(b === activeSeatIdx) - Number(a === activeSeatIdx)) : [];
+  const figureTable = tableOfFigures(
+    order.flatMap((idx): FigureSeat[] => {
+      const seat = visibleSeats[idx]!;
+      const person = archetypes[seat.key]?.avatarIndex;
+      const slot = stageSlot(idx);
+      if (person === undefined || !figureFits(person, slot)) return [];
+      const speaking = idx === activeSeatIdx && !thinkingSpeaker;
+      return [{ person, slot, pose: candid && speaking ? 'speaking' : figurePose(seatPostureFor(state, seat.key), speaking) }];
+    })
+  );
   const figureFor = (idx: number) => {
-    const seat = visibleSeats[idx];
-    const castId = `cast-${seat ? archetypes[seat.key]?.avatarIndex : ''}`;
-    if (!figures || !seat || !figureFits(castId, stageSlot(idx))) return null;
-    const speaking = idx === activeSeatIdx && !thinkingSpeaker;
-    return <SeatFigure castId={castId} pose={candid && speaking ? 'speaking' : figurePose(seatPostureFor(state, seat.key), speaking)} />;
+    const turn = figureTable.findIndex((item) => item.slot === stageSlot(idx));
+    return turn < 0 ? null : <SeatFigure {...figureTable[turn]!} delay={turn * MOTION.beat.stagger} />;
   };
 
   const renderSeat = (seat: CastSeat, idx: number) => {
