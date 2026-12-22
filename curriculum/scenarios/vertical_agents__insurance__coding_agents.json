@@ -80,6 +80,7 @@
       "If an agent misprices a state, the regulator orders refunds from us, not you. Who answers for that?",
       "Our engineers already have an assistant in the editor. What changes if an agent writes the rating code?"
     ],
+    "calendar": { "decision_weeks": 4, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Technology Officer",

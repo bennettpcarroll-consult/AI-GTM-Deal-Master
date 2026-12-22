@@ -78,6 +78,7 @@
       "If the agent marks a change-of-control clause as clear and it is not, who carries that?",
       "What counts as one resolution when a single contract has forty amendments?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "M&A Practice Chair",

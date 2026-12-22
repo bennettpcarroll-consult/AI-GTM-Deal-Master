@@ -83,6 +83,7 @@
       "If an answer cites an old protocol version, the inspector holds us responsible, not the cloud.",
       "Validation takes months. How does a model that changes every quarter stay validated?"
     ],
+    "calendar": { "decision_weeks": 10, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Director of Clinical Operations",

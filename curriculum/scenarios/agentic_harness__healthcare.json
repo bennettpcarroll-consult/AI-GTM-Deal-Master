@@ -78,6 +78,7 @@
       "Our clearinghouse already logs every submission. Why another log?",
       "Traces will carry clinical notes. Who can read them, and where do they sit?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Director of AI Engineering",

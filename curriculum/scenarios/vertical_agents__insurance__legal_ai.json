@@ -80,6 +80,7 @@
       "If a flagged contract passes review and the supervisor disagrees, we answer for it, not the vendor.",
       "Lawyers here are measured on advice, not volume. Who changes how they work?"
     ],
+    "calendar": { "decision_weeks": 7, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Legal Counsel",

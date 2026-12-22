@@ -81,6 +81,7 @@
       "If the provider updates a model, who tells model risk before staff see different answers?",
       "Our commit is meant for the core banking migration. Why spend it on an assistant?"
     ],
+    "calendar": { "decision_weeks": 8, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Service Operations",

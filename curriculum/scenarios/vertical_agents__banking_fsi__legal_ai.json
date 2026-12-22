@@ -80,6 +80,7 @@
       "If the tool misstates a regulation in a response, the regulator holds the bank to it, not you.",
       "Lawyers here bill nobody. How do you show savings when nothing is invoiced internally?"
     ],
+    "calendar": { "decision_weeks": 8, "paper_weeks": 8 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Group General Counsel",

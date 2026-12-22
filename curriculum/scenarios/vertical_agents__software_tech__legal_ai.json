@@ -80,6 +80,7 @@
       "If the tool misses a licence issue, we own the problem after closing, not the vendor.",
       "Our deal documents are the most sensitive files we have. Who can see them?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "General Counsel",

@@ -78,6 +78,7 @@
       "If a registered agent still does something it should not, the regulator asks the bank, not you.",
       "Our API gateway already authenticates traffic. What does an agent layer add on top?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 7 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Information Officer",

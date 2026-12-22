@@ -79,6 +79,7 @@
       "If your index shows an investigator a record outside their entitlements, who explains that to the regulator?",
       "Every time the embedding model changes we re-index millions of case files. Who pays for those credits?"
     ],
+    "calendar": { "decision_weeks": 10, "paper_weeks": 8 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Financial Crime Technology",

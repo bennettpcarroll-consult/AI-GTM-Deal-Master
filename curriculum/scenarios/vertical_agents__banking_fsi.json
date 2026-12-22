@@ -77,6 +77,7 @@
       "Our BPO contract has a minimum volume until next June. Why would we pay for alerts twice?",
       "Paying for each closed alert sounds fine until November volume doubles. What stops the bill doubling too?"
     ],
+    "calendar": { "decision_weeks": 13, "paper_weeks": 8 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Fraud Operations",

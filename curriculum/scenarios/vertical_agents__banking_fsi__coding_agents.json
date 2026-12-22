@@ -84,6 +84,7 @@
       "If an agent's change takes authorisations down, the regulator asks us, not you. Who answers?",
       "Every engineer already has a code assistant licence. What is left to buy?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 10 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Technology Officer",

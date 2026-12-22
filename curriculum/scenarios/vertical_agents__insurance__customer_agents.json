@@ -80,6 +80,7 @@
       "If the agent approves something the plan does not cover, we pay for it, not you.",
       "Our clinics already submit requests online. Why would they call an agent?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 7 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

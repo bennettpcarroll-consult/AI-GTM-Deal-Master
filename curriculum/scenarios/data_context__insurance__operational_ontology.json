@@ -80,6 +80,7 @@
       "Five days is not enough to connect claims, policies and weather.",
       "If our claims operation runs on your platform, what happens when we want to leave?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

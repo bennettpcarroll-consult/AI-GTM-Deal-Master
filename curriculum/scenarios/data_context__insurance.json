@@ -79,6 +79,7 @@
       "We are replacing the policy system in two years. Why index data that is about to move?",
       "After a big storm, coverage searches jump tenfold. Do your credits jump with them?"
     ],
+    "calendar": { "decision_weeks": 8, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Coverage Counsel",

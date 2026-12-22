@@ -78,6 +78,7 @@
       "Our EHR data is messy. Five days will not untangle it.",
       "If our capacity operation runs on your platform, how do we ever leave?"
     ],
+    "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

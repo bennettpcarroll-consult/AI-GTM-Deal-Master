@@ -78,6 +78,7 @@
       "Retailer feeds arrive three to ten days late. How does the forecast know what it is missing?",
       "Before the summer buy, planners rerun forecasts all week. Do credits spike with every rerun?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "VP Demand Planning",

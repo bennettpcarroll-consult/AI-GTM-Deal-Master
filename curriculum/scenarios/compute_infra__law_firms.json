@@ -81,6 +81,7 @@
       "Half our clients restrict where their documents can be processed. Can you prove where every document ran?",
       "Big cases arrive with no warning. Will capacity be there the week we need it?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Director of Litigation Support",

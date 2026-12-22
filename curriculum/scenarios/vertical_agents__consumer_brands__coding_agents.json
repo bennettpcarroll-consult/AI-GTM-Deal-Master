@@ -81,6 +81,7 @@
       "If an agent's change takes checkout down in peak week, the board asks me, not you.",
       "Half the team already writes with an assistant in the editor. Why pay again for software that writes code?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Technology Officer",

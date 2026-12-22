@@ -81,6 +81,7 @@
       "If an agent's change corrupts trial data, the study can be thrown out. Who carries that?",
       "Our validation consultancy already has templates for all of this. What does an agent add?"
     ],
+    "calendar": { "decision_weeks": 7, "paper_weeks": 8 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Technology Officer",

@@ -83,6 +83,7 @@
       "If the AI gives finance a different revenue figure than the board deck, who fixes the trust?",
       "We could plug a chatbot into the warehouse ourselves. What do we gain buying it from you?"
     ],
+    "calendar": { "decision_weeks": 4, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Data Officer",

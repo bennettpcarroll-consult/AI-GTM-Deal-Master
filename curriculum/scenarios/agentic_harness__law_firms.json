@@ -81,6 +81,7 @@
       "Our research vendor already checks citations inside its own tool. What does tracing add on top?",
       "Research memos carry privileged strategy. Who on your side can open a trace?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Legal Engineering",

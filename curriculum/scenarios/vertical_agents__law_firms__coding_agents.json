@@ -82,6 +82,7 @@
       "If an agent's change shows one client's file to another, the bar asks us, not you.",
       "We could hire four more engineers. Why is an agent better than people who know how our lawyers work?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Managing Partner",

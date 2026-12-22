@@ -81,6 +81,7 @@
       "Trace data holds customer account details. Where does it live, and who can read it?",
       "Month-end runs triple our agent volume. Does your trace bill triple with it?"
     ],
+    "calendar": { "decision_weeks": 8, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Conversational AI",

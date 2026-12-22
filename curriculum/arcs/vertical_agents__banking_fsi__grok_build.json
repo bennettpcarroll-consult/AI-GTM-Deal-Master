@@ -12,6 +12,7 @@
       "APRA AI letter: test AI exits, enforce shadow-AI controls (Apr 2026)",
       "Simulated: 3,000 COBOL programs, about A$14M a year on the mainframe"
     ],
+    "calendar": { "decision_weeks": 10, "paper_weeks": 3 },
     "veto": "owen",
     "veto_reason": "No agent touches the bank's code unless it stays in the bank, runs approved models and never sees a secret.",
     "badge": "ANZ case",

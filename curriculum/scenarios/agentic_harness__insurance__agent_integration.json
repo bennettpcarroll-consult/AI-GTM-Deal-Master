@@ -78,6 +78,7 @@
       "An integration layer is one more system to fail in a storm week, exactly when we need claims flowing.",
       "If a broker agent reads data it should not, the regulator holds the insurer to account, not the vendor."
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

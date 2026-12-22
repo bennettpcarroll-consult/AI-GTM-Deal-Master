@@ -312,10 +312,17 @@ const committeeSchema = z
  * customer conversation). A compute deal turns on capacity and commits, a data deal on data gravity and
  * retrieval, so the buyers, their lines, the seller's elite questions and the objections live here, per path.
  */
+/**
+ * How long this deal's approvals and its paperwork take, in weeks, as the buyers' own lines say (deal-calendar.ts).
+ * A line that gives no number (a list of terms, not a review) is tagged with a short review of its own.
+ */
+export const calendarSchema = z.object({ decision_weeks: z.number().int().min(1).max(16), paper_weeks: z.number().int().min(1).max(16) }).strict();
+
 export const pathDealSchema = z.object({
   buying_committee: committeeSchema,
   veto_holder: z.object({ role: nonEmpty, reason: nonEmpty }),
   signature_objections: z.array(nonEmpty).min(2),
+  calendar: calendarSchema,
   buyer_reveals: z.object(buyerRevealsShape),
   /** The seller's elite lines for this deal, so a data deal never hears a compute question. */
   talk_tracks: z.object(talkTracksShape),
@@ -569,11 +576,14 @@ export const roomSchema = z.object({
     from: nonEmpty,
     /** The one plain warning before a deal can end (deal-life.ts). */
     warning: nonEmpty,
+    /** Two meetings in a row fell short, so the next one moves back a week (deal-calendar.ts). */
+    postponed: nonEmpty,
     slipped: nonEmpty,
     cosign: nonEmpty,
     sized: nonEmpty,
     /** The meeting goal that answers each note (Deal Pulse): the same person or ask. `{n}` plus the note's own fields. */
     goal_warning: nonEmpty,
+    goal_postponed: nonEmpty,
     goal_slipped: nonEmpty,
     goal_cosign: nonEmpty,
     goal_sized: nonEmpty
@@ -627,6 +637,17 @@ export const roomSchema = z.object({
     tested: z.record(signalIdSchema, nonEmpty).refine((map) => SIGNAL_IDS.every((id) => Boolean(map[id])), 'every signal needs a tested phrase')
   }),
   /** The deal page's one card (Round 9, T1/T3): our position, the next meeting by its anchor, who can stop it, the rival, one action. */
+  /** The one calendar line on the Deal page (deal-calendar.ts). */
+  calendar: z.object({
+    week: nonEmpty,
+    week_past: nonEmpty,
+    unknown: nonEmpty,
+    serial: nonEmpty,
+    lands: nonEmpty,
+    late: nonEmpty,
+    signed: nonEmpty,
+    signed_late: nonEmpty
+  }),
   deal_card: z.object({
     position: nonEmpty,
     meeting: nonEmpty,
@@ -895,6 +916,8 @@ export const arcSchema = z.object({
     summary: nonEmpty,
     /** Account intel shown before every room of this arc, in place of the layer scenario's situation. */
     intel: z.array(nonEmpty).min(2).max(4).optional(),
+    /** Lead times the arc's own people quote, where they differ from the account underneath. */
+    calendar: calendarSchema.optional(),
     /** The cast id (pillar 1) of the person who holds the veto, shown on the path and at setup. */
     veto: z.string().optional(),
     /** Why the veto holder can stop this deal, in the account's own terms (Round 9, B-009): shown on the deal card and the Brief. */

@@ -78,6 +78,7 @@
       "If the assistant tells an admin to delete the wrong setting, who answers for it?",
       "Questions double after every major release. Does the token bill double with them?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "VP Customer Support",

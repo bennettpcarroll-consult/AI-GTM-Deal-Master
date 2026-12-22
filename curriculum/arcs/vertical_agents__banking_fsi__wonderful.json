@@ -12,6 +12,7 @@
       "AI engineering partnership with Amp (Aug 2026)",
       "Simulated: about 1.1M early-arrears calls a year"
     ],
+    "calendar": { "decision_weeks": 9, "paper_weeks": 3 },
     "veto": "owen",
     "veto_reason": "An agent on a collections call must hear hardship, log it as a request and stop collecting.",
     "badge": "ANZ case",

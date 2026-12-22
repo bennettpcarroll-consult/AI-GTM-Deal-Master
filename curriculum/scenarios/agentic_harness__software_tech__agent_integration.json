@@ -81,6 +81,7 @@
       "Teams buy agents because IT is slow. A layer that slows them down just pushes them back to the card.",
       "We are a software company. Our engineers can build this in a sprint."
     ],
+    "calendar": { "decision_weeks": 4, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Information Officer",

@@ -82,6 +82,7 @@
       "If the agent books a routine slot for someone with urgent symptoms, the harm is ours, not yours.",
       "Our patient app already books appointments. Why add a voice agent?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

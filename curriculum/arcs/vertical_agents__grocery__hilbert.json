@@ -12,6 +12,7 @@
       "Online sales up 26.4% to $5.6B (FY26)",
       "Simulated: about A$90M a year in targeted member offers"
     ],
+    "calendar": { "decision_weeks": 10, "paper_weeks": 3 },
     "veto": "owen",
     "veto_reason": "Every targeted offer must sit below the shelf price, with a reason for each member.",
     "badge": "ANZ case",

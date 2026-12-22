@@ -82,6 +82,7 @@
       "If a page claims a fire rating the supplier never certified, the retailer is liable, not the model.",
       "Supplier data is messy. Who checks what the model fills in?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Digital Officer",

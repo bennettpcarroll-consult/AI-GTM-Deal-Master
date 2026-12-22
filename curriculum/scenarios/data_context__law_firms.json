@@ -81,6 +81,7 @@
       "If search shows a walled lawyer a document from the other side of a conflict, who answers to the client?",
       "Every September our new associates double search volume. Do your credits double too?"
     ],
+    "calendar": { "decision_weeks": 7, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Practice Group Leader",

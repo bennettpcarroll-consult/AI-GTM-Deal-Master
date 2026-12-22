@@ -80,6 +80,7 @@
       "Five days is a demo. Real fraud data takes months to connect.",
       "If we build our operation on your platform, how do we ever leave?"
     ],
+    "calendar": { "decision_weeks": 8, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

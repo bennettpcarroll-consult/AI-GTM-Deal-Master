@@ -80,6 +80,7 @@
       "Distributor data arrives late and messy. Five days will not fix that.",
       "If our supply operation runs on your platform, what happens when the contract ends?"
     ],
+    "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",
