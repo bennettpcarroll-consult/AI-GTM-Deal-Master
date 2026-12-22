@@ -6,6 +6,7 @@ import { CASE_VERTICAL_IDS, VERTICAL_IDS } from '../../src/lib/curriculum/schema
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { allPaths } from '../../src/lib/paths';
 import { DEFAULT_ROOM, resolveRoomStage, ROOM_IDS, ROOM_STAGES, SCENE_BACKDROPS, seatAnchor, SHARED_LAYERS, stableHash } from '../../src/lib/room-stages';
+import { roomSource } from '../helpers/room';
 
 /**
  * The boardroom stage (2026-12-20). Pilot #1 painted one room; Benney then asked for a multi-room registry: one shared
@@ -96,7 +97,7 @@ describe('boardroom stage, multi-room registry', () => {
   });
 
   it('resolves the room from the deal and loads it with the tabletop during the huddle', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).toContain('const paintedStage = resolveRoomStage({ dealId: trajectory.id, verticalId: vertical.id });');
     expect(room).toContain('const huddleStage = resolveRoomStage({ dealId: trajectory.id, verticalId: vertical.id });');
     expect(room).toMatch(/for \(const image of \[huddleStage\.background, SHARED_LAYERS\.tableForeground\]\)/);
@@ -140,7 +141,7 @@ describe('scene backdrops, Deal Center and the huddle', () => {
     expect(page).toContain('resolveRoomStage({ dealId: trajectory.id, verticalId: trajectory.verticalId }).background.mobile');
     const card = read('src/components/deal-card.tsx');
     expect(card).toContain('<RolePortrait assignment={tagFace} size="md"');
-    expect(read('src/components/room-session.tsx')).toMatch(/<div className="scene relative isolate bg-deep">\s*<SceneBackdrop scene="huddle" \/>\s*<FocusScreen/);
+    expect(roomSource()).toMatch(/<div className="scene relative isolate bg-deep">\s*<SceneBackdrop scene="huddle" \/>\s*<FocusScreen/);
     expect(read('src/components/reveal/huddle.tsx')).toContain('className="lit-set ');
   });
 });

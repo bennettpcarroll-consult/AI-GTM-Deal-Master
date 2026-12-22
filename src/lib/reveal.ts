@@ -166,6 +166,13 @@ export function beatForElapsed(plan: RevealPlan, elapsedMs: number, opts?: { ski
   return current;
 }
 
+/** The next moment anything on the plan changes, so the reveal sleeps between beats instead of polling every frame. */
+export function nextRevealChange(plan: RevealPlan, elapsedMs: number): number | null {
+  const moments = [...Object.values(plan.at), ...plan.spots.map((spot) => spot.at), plan.setupAt, plan.optionsAt, plan.plannedMs];
+  const ahead = moments.filter((at): at is number => typeof at === 'number' && Number.isFinite(at) && at > elapsedMs);
+  return ahead.length > 0 ? Math.min(...ahead) : null;
+}
+
 /** Null means every turn. Otherwise only these ids are in the transcript. */
 export function visibleTurnIds(all: { id: string }[], plan: RevealPlan, beat: RevealBeat, showSetup: boolean): string[] | null {
   if (beat === 'ready') return null;

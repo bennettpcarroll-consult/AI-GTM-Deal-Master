@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { roomSource } from '../helpers/room';
 
 const root = join(__dirname, '../..');
 const stage = readFileSync(join(root, 'src/components/reveal/thinking-bubble.tsx'), 'utf8');
-const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8');
+const room = roomSource();
 const sheet = readFileSync(join(root, 'src/components/reveal/deal-sheet.tsx'), 'utf8');
 const strip = readFileSync(join(root, 'src/components/reveal/table-strip.tsx'), 'utf8');
 const presences = readFileSync(join(root, 'src/components/reveal/presences.tsx'), 'utf8');
@@ -63,7 +64,7 @@ describe('deal room conversation workspace (U1–U9 Iteration 2)', () => {
     // Reaction branch and Prompt branch are mutually exclusive (reaction ? <ReactionCard ... /> : <>...</>)
     const reactionBranch = room.slice(room.indexOf('{reaction ? ('), room.lastIndexOf('<DealSheet'));
     expect(reactionBranch).toContain('<ReactionCard');
-    expect(reactionBranch).toContain('aria-label="Your move"');
+    expect(reactionBranch).toContain('<YourMoves');
     // Calm colour system: baseline Leaning in stays neutral slate (not persistent profit green)
     expect(presences).not.toContain("leaning_in: 'ring-2 ring-profit'");
   });

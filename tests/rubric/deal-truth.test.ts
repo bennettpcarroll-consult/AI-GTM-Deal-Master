@@ -11,6 +11,7 @@ import { priceMoveFor, type PushbackChoice } from '../../src/lib/anti-quiz';
 import { allPaths, type PathKey } from '../../src/lib/paths';
 import type { SessionRecord, Trajectory } from '../../src/lib/store';
 import { trajectoryId } from '../../src/lib/composer';
+import { roomSource } from '../helpers/room';
 
 /**
  * Deal truth (rigor audit 2026-12-21, wave 1): the state every screen reads never contradicts itself. The audit found the
@@ -139,7 +140,7 @@ describe('deal truth: a price given away is gone', () => {
 });
 
 describe('deal truth: the words match the state', () => {
-  const room = read('src/components/room-session.tsx');
+  const room = roomSource();
   it('the room previews the record the debrief saves', () => {
     expect(room).toContain('forecastWithMeeting(curriculum, trajectory, gradeRoom().record)');
     expect(room).toContain('const { result, record } = gradeRoom();');

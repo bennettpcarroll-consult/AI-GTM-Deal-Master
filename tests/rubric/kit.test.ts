@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { RAMP, TYPE } from '@/lib/tokens';
+import { roomSource } from '../helpers/room';
 
 /**
  * One kit (Round 10, Benney 2026-12-13: "50 different fonts... a streamlined system framework"; docs/flywheel/round-10-synthesis.md).
@@ -42,7 +43,7 @@ describe('one kit: type', () => {
     expect(users).toEqual(['src/components/deal-card.tsx', 'src/components/reveal/thinking-bubble.tsx']);
     // One dialogue face (2026-12-15, Benney): the line on the table is roman, like the champion's note.
     expect(read('src/components/reveal/thinking-bubble.tsx')).toContain('<blockquote className="t-stage max-w-stage font-serif font-normal text-ink">');
-    expect(read('src/components/room-session.tsx')).not.toContain('[&_blockquote]:italic');
+    expect(roomSource()).not.toContain('[&_blockquote]:italic');
   });
 
   it('loads one self-hosted sans and one self-hosted serif, nothing dead and nothing remote', () => {

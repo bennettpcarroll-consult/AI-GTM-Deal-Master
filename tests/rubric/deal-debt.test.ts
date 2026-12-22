@@ -31,6 +31,7 @@ import {
   setTargetFocus,
   type SessionRecord
 } from '@/lib/store';
+import { roomSource } from '../helpers/room';
 
 function emptyBindings(): Record<SignalId, Binding> {
   return Object.fromEntries(
@@ -209,7 +210,7 @@ describe('deal debt, delayed detonation, pressure & forensics engine', () => {
     const dealSheet = readFileSync(join(root, 'src/components/reveal/deal-sheet.tsx'), 'utf8');
     const briefSheet = readFileSync(join(root, 'src/components/brief/brief-sheet.tsx'), 'utf8');
     const tactile = readFileSync(join(root, 'src/components/reveal/tactile-beats.tsx'), 'utf8');
-    const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8');
+    const room = roomSource();
     const sound = readFileSync(join(root, 'src/components/sound.ts'), 'utf8');
     const skills = readFileSync(join(root, 'src/app/skills/page.tsx'), 'utf8');
     const settings = readFileSync(join(root, 'src/app/settings/page.tsx'), 'utf8');

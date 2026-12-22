@@ -15,6 +15,7 @@ import { allPaths } from '@/lib/paths';
 import { dealBrief } from '@/lib/brief';
 import { setUpRoom } from '@/lib/deal-room';
 import { addOrActivateTrajectory, emptyAppState } from '@/lib/store';
+import { roomSource } from '../helpers/room';
 
 /**
  * Attention system (UX teardown R1, docs/ux-teardown-r1-output.md section E and I). One beat lights one thing:
@@ -44,13 +45,13 @@ describe('attention system', () => {
     const config = read('tailwind.config.ts');
     expect(config).toMatch(/\[data-attn='0'\]/);
     expect(config).toMatch(/ATTENTION\.levels/);
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).toMatch(/BEAT_ATTENTION\[attnBeat\]/);
     expect(room).toMatch(/data-attn=\{attn\.dock\}/);
   });
 
   it('plays the reveal: a move never starts its reveal and skips it in the same breath', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).not.toMatch(/reveal\.start\([^)]*\);\s*reveal\.skip\(\);/);
   });
 
@@ -59,15 +60,15 @@ describe('attention system', () => {
     expect(ribbon).toMatch(/progressedCount = signals\.filter\(\(signal\) => signalStatuses\[signal\] === 'verified'\)/);
     expect(read('src/lib/anti-quiz.ts')).not.toMatch(/Too passive|Focus on \$\{skillLabel/);
     expect(read('src/components/reveal/wide-table-stage.tsx')).not.toMatch(/Waiting for hard proof|Measuring how this fits/);
-    expect(read('src/components/room-session.tsx')).not.toMatch(/'Committee aligned'/);
+    expect(roomSource()).not.toMatch(/'Committee aligned'/);
   });
 
   it('never repeats a question: the debrief has no rewind to a missed beat (Benney, 2026-12-12)', () => {
-    expect(read('src/components/room-session.tsx')).not.toMatch(/Rewind to missed beat|onRewind|data-rewind-btn/);
+    expect(roomSource()).not.toMatch(/Rewind to missed beat|onRewind|data-rewind-btn/);
   });
 
   it('wave 2: one feedback stack, the delta at the eye, the hears layer, posture on the state beat, a climax', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     const stage = read('src/components/reveal/wide-table-stage.tsx');
     expect(room).toContain('data-feedback-stack');
     // The floor chip left the dock on Benney's Round 11 brief (2026-12-13): one lesson in the dock, the floor in the header.
@@ -90,7 +91,7 @@ describe('attention system', () => {
   });
 
   it('wave 3: keyboard starts at the hot element, carried-in sits on the seat, phone names match the table', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).toContain("focus({ preventScroll: true })");
     expect(room).toMatch(/event\.key === 'Escape' && room\.picks\.length > 0/);
     expect(room).toContain('carriedIn={carry?.quote ?? null}');
@@ -102,7 +103,7 @@ describe('attention system', () => {
   });
 
   it('R2 wave 1: no spoiler, no early CTA, no answer tells, a flat coach that never covers the table', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     // The table holds the answered line until the reply beat: the next prompt never flashes (AG-UX-15).
     expect(room).toContain('const heldTurn = reaction ?');
     expect(room).not.toMatch(/shown\('reply'\) \? \(reaction\.replyTurns\.at\(-1\) \?\? promptTurn\) : promptTurn/);
@@ -136,7 +137,7 @@ describe('attention system', () => {
   });
 
   it('R2 wave 2: one posture vocabulary, you speak first, the table listens', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     const stage = read('src/components/reveal/wide-table-stage.tsx');
     // One vocabulary: seats and debrief read room.json, no second word list.
     expect(stage).not.toMatch(/'Engaged'|'Skeptical'/);
@@ -174,7 +175,7 @@ describe('attention system', () => {
   });
 
   it('R2 wave 3: evidence lies on the table, the agenda names the part of the meeting, never a clock', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     const stage = read('src/components/reveal/wide-table-stage.tsx');
     // The slips retired with Tactical Boardroom wave 2 (Benney's pick, 2026-12-20): the proof is underlined in the buyer's
     // line and kept on the win chip (room-redesign.test.ts). It still comes only from bound buyer turns, never learner text.
@@ -188,7 +189,7 @@ describe('attention system', () => {
   });
 
   it('R2 wave 4: the debrief leads with the deal, the call opens move by move, the follow-up quotes only the buyer', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     // Round 14, T3: the deal desk line replaced "Next meeting earned." and the percent on a meeting's debrief.
     expect(room).toContain('curriculum.room.deal_desk');
     expect(room).not.toContain('Move by move');
@@ -227,7 +228,7 @@ describe('attention system', () => {
 
   it('R2 wave 4b: the Deal Book keeps each meeting\'s notes, and a retry shows how far it moved', () => {
     expect(read('src/app/brief/page.tsx')).toContain('<CallNotes');
-    expect(read('src/components/room-session.tsx')).toContain('data-improved');
+    expect(roomSource()).toContain('data-improved');
     const bindings = (bars: number, id: string | null) =>
       ({ metrics: { bars, transcript_turn_id: id }, economic_buyer: { bars: 0, transcript_turn_id: null } }) as unknown as Parameters<typeof dealBook>[0][number]['bindings'];
     const transcript = [{ id: 't1', speaker: 'buyer', speakerRole: 'Gemma, Chief Credit Officer', content: 'Four hundred memos a week.' }];
@@ -253,7 +254,7 @@ describe('attention system', () => {
  * here was filed by two or three models independently.
  */
 describe('Round 7 wave 1: the meeting ends cleanly, one miss is one red', () => {
-  const room = read('src/components/room-session.tsx');
+  const room = roomSource();
 
   it('T2: the pod stops coaching the next turn once the meeting is over, and listeners stay quiet on a walkout', async () => {
     const { deriveBackchannelThread } = await import('@/lib/anti-quiz');
@@ -308,7 +309,7 @@ describe('Round 7 wave 1: the meeting ends cleanly, one miss is one red', () => 
 
 /** Round 7 wave 2 (T1, filed by all three models): the deal remembers, with a way back. */
 describe('Round 7 wave 2: the deal remembers', () => {
-  const room = read('src/components/room-session.tsx');
+  const room = roomSource();
   const stage = read('src/components/reveal/wide-table-stage.tsx');
 
   it('a pillar\'s first meeting carries the last meeting of the pillar before it', async () => {
@@ -343,7 +344,7 @@ describe('Round 7 wave 2: the deal remembers', () => {
 
 /** Round 7 wave 3 (T4, T5, T6): pull and share. */
 describe('Round 7 wave 3: pull and share', () => {
-  const room = read('src/components/room-session.tsx');
+  const room = roomSource();
   const path = read('src/app/path/page.tsx');
   const skills = read('src/app/skills/page.tsx');
 
@@ -411,13 +412,13 @@ describe('Voice off (Benney, 2026-12-13)', () => {
   it('nothing speaks a buyer line, and no control offers to: the voice layer is deleted (2026-12-22)', () => {
     expect(existsSync(join(ROOT, 'src/lib/audio-director.ts'))).toBe(false);
     expect(existsSync(join(ROOT, 'public/audio'))).toBe(false);
-    expect(read('src/components/room-session.tsx')).not.toMatch(/speechSynthesis|SpokenLine|Playback speed/);
+    expect(roomSource()).not.toMatch(/speechSynthesis|SpokenLine|Playback speed/);
   });
 });
 
 /** Round 8 wave 1 (T1, T4, T6, T8, filed by all three models): one beat, one voice. */
 describe('Round 8 wave 1: one beat, one voice', () => {
-  const room = read('src/components/room-session.tsx');
+  const room = roomSource();
   const stage = read('src/components/reveal/wide-table-stage.tsx');
 
   it('no paraphrase card and no echo of your own line', () => {
@@ -459,7 +460,7 @@ describe('Round 8 wave 2: one huddle, one anchor', () => {
   });
 
   it('the Deal card, the huddle and the room carry one mission (2026-12-15)', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).toContain('anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss, provenElsewhere)');
     // The huddle's headline is the Deal card's goal (meetingMission), and its targets ride into the room as win conditions.
     expect(room).toContain('meetingMission(curriculum, trajectory, tier, drillIndex, memoryName)');
@@ -474,7 +475,7 @@ describe('Round 8 wave 2: one huddle, one anchor', () => {
   // Round 12, T7 (Grok A-020, Claude C-006, 2 of 2): the anchor is said three times before the first move, so the room's
   // top line keeps only its signals; the sentence rides on the pill for screen readers.
   it('the room\'s top line is the anchor\'s signals: no fourth anchor, no ACV, floor, debt or hostile chip on the stage', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     const ribbon = read('src/components/reveal/deal-telemetry-ribbon.tsx');
     expect(room).toMatch(/<DealTelemetryRibbon\s+anchor=\{headline\}/);
     expect(ribbon).not.toContain('data-room-anchor');
@@ -487,7 +488,7 @@ describe('Round 8 wave 2: one huddle, one anchor', () => {
 });
 
 describe('Round 8 wave 3: the debrief answers first', () => {
-  const room = read('src/components/room-session.tsx');
+  const room = roomSource();
   const huddle = loadCurriculum().room.huddle;
 
   it('the first line answers the anchor and names every signal still missing', () => {
@@ -512,7 +513,7 @@ describe('Round 8 wave 3: the debrief answers first', () => {
 });
 
 describe('Round 9 wave 1: subtract the hub duplicates, tell the truth in the huddle', () => {
-  const room = read('src/components/room-session.tsx');
+  const room = roomSource();
   it('T2: no left rail on any hub; streak and forecast sit once in the header', () => {
     const shell = read('src/components/app-shell.tsx');
     for (const gone of ['Run telemetry', 'railExtra', 'Pressure']) expect(shell, gone).not.toContain(gone);
@@ -552,7 +553,7 @@ describe('Round 9 wave 2: one deal page', () => {
     expect(card).not.toContain('data-deal-memory');
     expect(card).not.toContain('data-veto-reason');
     expect(card).not.toContain('data-rival-pivot');
-    expect(read('src/components/room-session.tsx')).toContain('meetingDelta(');
+    expect(roomSource()).toContain('meetingDelta(');
     // Round 13, T5: our position and the market left the Deal page for Skills modules.
     expect(read('src/app/path/page.tsx')).not.toContain('<DealIntel');
     // The goal's words come from the one mission (2026-12-15), which the huddle shares.
@@ -589,7 +590,7 @@ describe('Round 9 wave 3: the huddle speaks the brief', () => {
   });
 
   it('T4 (superseded by Round 10, A-023 and B-007): the Deal page carries the position, the veto and the pivot, so the huddle says only what is new', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).not.toContain('huddleCopy.veto');
     expect(room).not.toContain('huddleCopy.rival');
     expect(room).not.toContain('deal.company?.narrative');

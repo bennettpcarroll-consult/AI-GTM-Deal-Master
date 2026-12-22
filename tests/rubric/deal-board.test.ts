@@ -10,6 +10,7 @@ import { setUpRoom } from '../../src/lib/deal-room';
 import { allPaths } from '../../src/lib/paths';
 import { SIGNAL_IDS, TIERS, type SignalId } from '../../src/lib/curriculum/schema';
 import { addOrActivateTrajectory, emptyAppState, type SessionRecord, type Trajectory } from '../../src/lib/store';
+import { roomSource } from '../helpers/room';
 
 /**
  * One deal board (Round 12, T1 and T2, Grok and Claude 2 of 2; docs/flywheel/round-12-synthesis.md). The eight
@@ -97,14 +98,14 @@ describe('one deal board', () => {
     expect(recovered).toMatchObject({ label: 'Validation', slipped: null });
     // The words say it once: on the Deal card and the debrief.
     expect(read('src/components/deal-card.tsx')).toContain('forecast.slipped');
-    expect(read('src/components/room-session.tsx')).toContain('after.slipped');
+    expect(roomSource()).toContain('after.slipped');
   });
 
   it('every deal screen reads the 4-stage board, supports inline pillar dossier & Beat 3 return auto-peek, and keeps retired counts gone', () => {
     const card = read('src/components/deal-card.tsx');
     const boardUi = read('src/components/deal-board.tsx');
     const shell = read('src/components/app-shell.tsx');
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     const recap = read('src/app/recap/[tier]/recap-page.tsx');
     for (const source of [card, room, recap]) expect(source).toContain('<DealBoard');
     expect(boardUi).toContain('data-stage-column');
@@ -148,7 +149,7 @@ describe('never asked twice', () => {
 
   it('every screen passes what was proven elsewhere, and the follow-up and pushback use the buyer\'s words', () => {
     const card = read('src/components/deal-card.tsx');
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(card.match(/provenOutside\(/g)?.length).toBeGreaterThanOrEqual(2);
     expect(room).toContain('anchorFor(curriculum.room.huddle, setup.state.sim.targetSignals, isBoss, provenElsewhere)');
     expect(room).toContain('signals: setup.state.sim.targetSignals.filter((signal) => !provenElsewhere.has(signal))');
@@ -258,7 +259,7 @@ describe('the debrief says each thing once', () => {
   });
 
   it('the move count and the board each render once, and the so-what comes from that board on every path', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     const debrief = room.slice(room.indexOf('function Debrief'), room.indexOf('function sessionMisses'));
     expect(debrief.match(/<DealBoard/g)?.length).toBe(1);
     expect(debrief.match(/<ProgressBar/g)?.length).toBe(1);
@@ -296,7 +297,7 @@ describe('the debrief says each thing once', () => {
     const actionAt = card.indexOf('data-deal-action');
     expect(card.slice(actionAt, actionAt + 500)).toContain('ArrowRight');
     expect(card).toContain('ChevronRight');
-    const debrief = read('src/components/room-session.tsx');
+    const debrief = roomSource();
     const body = debrief.slice(debrief.indexOf('function Debrief'), debrief.indexOf('function sessionMisses'));
     expect(body.match(/<DealBoard/g)?.length).toBe(1);
   });

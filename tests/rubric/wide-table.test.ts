@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { roomSource } from '../helpers/room';
 
 const root = join(__dirname, '../..');
 const ribbon = readFileSync(join(root, 'src/components/reveal/deal-telemetry-ribbon.tsx'), 'utf8');
@@ -9,7 +10,7 @@ const aside = readFileSync(join(root, 'src/components/reveal/team-aside.tsx'), '
 const briefSheet = readFileSync(join(root, 'src/components/brief/brief-sheet.tsx'), 'utf8');
 const holdLine = readFileSync(join(root, 'src/components/reveal/hold-the-line.tsx'), 'utf8');
 const backchannel = readFileSync(join(root, 'src/components/reveal/backchannel-thread.tsx'), 'utf8');
-const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8');
+const room = roomSource();
 const css = readFileSync(join(root, 'src/app/globals.css'), 'utf8');
 
 describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchannel Deal Room', () => {
@@ -54,7 +55,8 @@ describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchanne
     expect(room).toContain('data-dock=');
     expect(room).toContain('data-choice-card=');
     // Individual choice cards inside YOUR MOVE must not have internal overflow-y-auto
-    const yourMoveSection = room.slice(room.indexOf('aria-label="Your move"'), room.indexOf('{done && !beat'));
+    const yourMoveSection = room.slice(room.indexOf('export function YourMoves('), room.indexOf('export function Debrief('));
+    expect(yourMoveSection).toContain('aria-label="Your move"');
     expect(yourMoveSection).not.toContain('overflow-y-auto');
   });
 

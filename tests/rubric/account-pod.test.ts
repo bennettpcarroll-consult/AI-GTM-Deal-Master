@@ -18,6 +18,7 @@ import {
   setPodDelegatedAsset,
   setPodPreCallPlay
 } from '@/lib/store';
+import { roomSource } from '../helpers/room';
 
 const ROOT = join(__dirname, '../..');
 const manifestIds = new Set(PORTRAIT_MANIFEST.map((m) => m.id));
@@ -204,12 +205,12 @@ describe('Account Pod (`SellerTeam`) system', () => {
   });
 
   it('one huddle replaces the briefing and the Strategy Room (Round 8, T2): the pod talks, one pick, walk in, no gauge', () => {
-    const room = readFileSync(join(ROOT, 'src/components/room-session.tsx'), 'utf8');
+    const room = roomSource();
     const backchannel = readFileSync(join(ROOT, 'src/components/reveal/backchannel-thread.tsx'), 'utf8');
     const huddle = readFileSync(join(ROOT, 'src/components/reveal/huddle.tsx'), 'utf8');
 
     expect(room).toContain('<Huddle');
-    expect(room).toContain("type Phase = 'huddle' | 'room' | 'debrief';");
+    expect(room).toContain("phase: 'huddle' | 'room' | 'debrief';");
     // One stop before each meeting: the second brief and the alignment gauge are gone for good.
     for (const gone of ['<StrategyBreakout', '<DealPodCard', '<PreCallPlaySelector', '<PodAlignmentCard', 'Pod alignment', 'Enter meeting']) {
       expect(room).not.toContain(gone);

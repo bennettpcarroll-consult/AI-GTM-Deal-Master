@@ -6,6 +6,7 @@ import { costSheet, dealEconomics } from '../../src/lib/deal-economics';
 import { meetingMission } from '../../src/lib/deal-mission';
 import { allPaths } from '../../src/lib/paths';
 import { addOrActivateTrajectory, emptyAppState } from '../../src/lib/store';
+import { roomSource } from '../helpers/room';
 
 /**
  * One journey (Benney, 2026-12-15, from an outside teardown of Deal page -> huddle -> room, filtered in the thread): the
@@ -17,7 +18,7 @@ import { addOrActivateTrajectory, emptyAppState } from '../../src/lib/store';
 const ROOT = join(__dirname, '../..');
 const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
 const curriculum = loadCurriculum();
-const room = read('src/components/room-session.tsx');
+const room = roomSource();
 const ribbon = read('src/components/reveal/deal-telemetry-ribbon.tsx');
 const trajectoryFor = (path: ReturnType<typeof allPaths>[number]) =>
   addOrActivateTrajectory(emptyAppState(), path.clusterId, path.verticalId, [], '2026-12-15T00:00:00.000Z', path.seatId).trajectories[0]!;
@@ -40,7 +41,8 @@ describe('one journey: one mission from the Deal card to the room', () => {
 
   it('the room has one counter and the win conditions in full words; the deal line stays outside the room', () => {
     expect(room).toContain('caption={`${meetingLabel} · ');
-    const roomPhase = room.slice(room.indexOf('<FocusScreen\n        layout="stage"\n        drillShell'), room.indexOf('function ReactionCard('));
+    const roomPhase = room.slice(room.indexOf('<FocusScreen\n        layout="stage"\n        drillShell'), room.indexOf('export function HuddleView('));
+    expect(roomPhase.length).toBeGreaterThan(1000);
     expect(roomPhase).not.toContain('{kicker}');
     expect(roomPhase).not.toContain('<DealHairline');
     expect(ribbon).toContain('signalLabel(signal)');

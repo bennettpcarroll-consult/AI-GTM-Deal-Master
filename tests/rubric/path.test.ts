@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { beatHref, courseProgress, drillGlyph, nextHref, pathFor, progressBeat, roomRoute } from '../../src/lib/path';
 import { finalReviewQuestions, FINAL_REVIEW_SIZE } from '../../src/lib/review';
 import { addOrActivateTrajectory, completePillar, drillKey, emptyAppState, resetTrajectory, skipBriefing, tierUnlocked, type AppState } from '../../src/lib/store';
+import { roomSource } from '../helpers/room';
 
 /**
  * Benney's rule: no end-of-pillar session that replays the drills. A pillar is three drills and a
@@ -212,6 +213,6 @@ describe('progress beat after every step', () => {
     expect(read('app/briefing/page.tsx')).toContain("beatHref('/briefing')");
     expect(read('app/concept/[tier]/concept-page.tsx')).toContain('beatHref(`/concept/${tier}`)');
     expect(read('app/recap/[tier]/recap-page.tsx')).toContain('beatHref(`/recap/${tier}`)');
-    expect(read('components/room-session.tsx')).toContain('beatHref(`/room/${tier}/drill-${drillIndex + 1}`)');
+    expect(roomSource()).toContain('beatHref(`/room/${tier}/drill-${drillIndex + 1}`)');
   });
 });

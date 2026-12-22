@@ -11,6 +11,7 @@ import { allPaths, allSessions } from '../../src/lib/paths';
 import { PROBE_STRATEGIES, pathRepetition, playPath } from '../../src/lib/qa';
 import type { Trajectory } from '../../src/lib/store';
 import ratchet from './qa-ratchet.json';
+import { roomSource } from '../helpers/room';
 
 /**
  * QA themes (docs/qa-method.md). Each block turns a theme that outside reviewers found on 2026-11-30 into a check
@@ -239,7 +240,7 @@ describe('QA theme: grades and badges mean what they say [A-040, A-041, B-009]',
   });
 
   it('records missed skills on every saved session', () => {
-    expect(read('src/components/room-session.tsx')).toContain('missedSkills: missedSkillIds(room.picks)');
+    expect(roomSource()).toContain('missedSkills: missedSkillIds(room.picks)');
   });
 });
 

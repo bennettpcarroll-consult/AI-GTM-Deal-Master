@@ -6,6 +6,7 @@ import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { allPaths } from '../../src/lib/paths';
 import { addOrActivateTrajectory, emptyAppState } from '../../src/lib/store';
 import { deriveDealTrophy } from '../../src/lib/trophy';
+import { roomSource } from '../helpers/room';
 
 /**
  * The Brief (Benney, 2026-12-06, after an outside VP-of-sales walkthrough: "we want to enable our sellers to know the
@@ -78,7 +79,7 @@ describe('brief: one hub, one source, one set of components', () => {
   it('draws every deal-intel surface from dealBrief: Brief, the deal card and the room sheet', () => {
     for (const file of ['src/app/brief/page.tsx', 'src/components/deal-card.tsx', 'src/components/brief/brief-sheet.tsx']) expect(read(file), file).toContain('dealBrief(');
     expect(read('src/app/path/page.tsx')).toContain('<DealCard');
-    expect(read('src/components/room-session.tsx')).toContain('<BriefSheet');
+    expect(roomSource()).toContain('<BriefSheet');
     // The room sheet holds the room's keys while open, so reading never plays a move.
     expect(read('src/components/brief/brief-sheet.tsx')).toContain('stopImmediatePropagation');
   });

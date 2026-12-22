@@ -21,6 +21,7 @@ import {
 } from '../../src/lib/onboarding';
 import { LOCAL_KEYS, loadOnboarding, ONBOARDING_KEY, saveOnboarding } from '../../src/lib/persistence';
 import { addOrActivateTrajectory, emptyAppState, type AppState, type SessionRecord } from '../../src/lib/store';
+import { ROOM_FILES, roomSource } from '../helpers/room';
 
 /**
  * First-run signposts (Benney, 2026-12-19, onboarding audit): one store apart from deal progress, at most one cue on
@@ -151,7 +152,7 @@ describe('signpost copy', () => {
 
 describe('signposts are wired where their controls live', () => {
   const kit = read('src/components/onboarding.tsx');
-  const room = read('src/components/room-session.tsx');
+  const room = roomSource();
 
   it('uses three patterns, no dialog role and no stolen focus', () => {
     expect(kit).toMatch(/export function MicroBrief/);
@@ -165,7 +166,7 @@ describe('signposts are wired where their controls live', () => {
   });
 
   it('places every cue through the one mutex', () => {
-    const sources = ['src/components/deal-entry-brief.tsx', 'src/components/app-shell.tsx', 'src/components/room-session.tsx', 'src/app/skills/page.tsx', 'src/app/settings/page.tsx']
+    const sources = ['src/components/deal-entry-brief.tsx', 'src/components/app-shell.tsx', ...ROOM_FILES, 'src/app/skills/page.tsx', 'src/app/settings/page.tsx']
       .map(read)
       .join('\n');
     for (const id of CUE_IDS.filter((cue) => cue !== 'onb_first_arrival' && cue !== 'onb_new_deal_brief')) {
@@ -209,7 +210,7 @@ describe('signposts are wired where their controls live', () => {
 });
 
 describe('room keys and layout from the audit', () => {
-  const room = read('src/components/room-session.tsx');
+  const room = roomSource();
   it('opens the debrief on Enter once the meeting is over, before any reveal check', () => {
     const handler = room.slice(room.indexOf('keyHandlerRef.current = (event'), room.indexOf('useEffect(() => {\n    const onKey = (event: KeyboardEvent) => keyHandlerRef.current(event);'));
     expect(handler.indexOf('if (done && isAdvanceKey)')).toBeGreaterThan(0);

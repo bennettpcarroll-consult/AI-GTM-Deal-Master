@@ -6,6 +6,7 @@ import { chooseMove, currentBeat, roomDone, roomProgress, setUpRoom, type RoomSt
 import { championNote, costSheet, dealEconomics, deskLine, formatMoneyK, moneyLine } from '../../src/lib/deal-economics';
 import { allPaths } from '../../src/lib/paths';
 import { addOrActivateTrajectory, emptyAppState } from '../../src/lib/store';
+import { roomSource } from '../helpers/room';
 
 /**
  * One deal model (Round 14, W1; docs/flywheel/round-14-synthesis.md). Benney, 2026-12-14: "real deal mechanics and actual
@@ -76,7 +77,7 @@ describe('the deal desk replaces the floor and the percentages (Round 14, T2, T3
   });
 
   it('the screens draw it: debrief desk line, Deal card money, drawer money line; no floor, no "Sim ·", no percent in the huddle', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).toContain('data-deal-desk');
     expect(room).toContain('deskLine(');
     expect(room).not.toMatch(/core_gate_pass_min\}%/);
@@ -102,7 +103,7 @@ describe('a walk-out reads as a walk-out (Round 14, A-014)', () => {
     expect(rs.walkedOut).toBe(true);
     const { value, max } = roomProgress(rs);
     expect(value).toBeLessThan(max);
-    expect(read('src/components/room-session.tsx')).toContain("tone={view.walkedOut");
+    expect(roomSource()).toContain("tone={view.walkedOut");
   });
 });
 
@@ -170,6 +171,6 @@ describe('between meetings and on paper (Round 14, W3)', () => {
     expect(hold).toContain("choice: 'traded'");
     expect(curriculum.room.pushback.trade).toContain('3-year term');
     expect(read('src/lib/follow-up.ts')).toContain('money');
-    expect(read('src/components/room-session.tsx')).toContain('data-follow-up-money');
+    expect(roomSource()).toContain('data-follow-up-money');
   });
 });
