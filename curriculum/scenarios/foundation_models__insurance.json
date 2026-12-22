@@ -44,7 +44,8 @@
           "Quote turnaround",
           "Hit ratio on quoted risks"
         ],
-        "primary_fear": "A summary misstates an exposure and we bind a risk at the wrong price."
+        "primary_fear": "A summary misstates an exposure and we bind a risk at the wrong price.",
+        "link": {"kind": "trusts", "to": "Head of Underwriting Operations", "why": "Judges summaries by the hours operations wins back."}
       },
       {
         "role": "Head of Underwriting Operations",
@@ -52,7 +53,8 @@
           "Submissions triaged per day",
           "Underwriter hours per quote"
         ],
-        "primary_fear": "Underwriters double-check every summary and the hours never come back."
+        "primary_fear": "Underwriters double-check every summary and the hours never come back.",
+        "link": {"kind": "reports_to", "to": "Chief Underwriting Officer", "why": "Answers for every hour underwriters lose."}
       },
       {
         "role": "Head of AI",
@@ -60,7 +62,8 @@
           "Cost per submission",
           "Model versions in use"
         ],
-        "primary_fear": "We tune prompts for one model and the next version breaks them."
+        "primary_fear": "We tune prompts for one model and the next version breaks them.",
+        "link": {"kind": "blocks", "to": "Head of Underwriting Operations", "why": "Slows new prompts until the last version is stable."}
       },
       {
         "role": "Chief Actuary",
@@ -68,7 +71,8 @@
           "Pricing adequacy",
           "Model documentation"
         ],
-        "primary_fear": "Summaries feed pricing without documentation an actuary can defend."
+        "primary_fear": "Summaries feed pricing without documentation an actuary can defend.",
+        "link": {"kind": "blocks", "to": "Chief Underwriting Officer", "why": "Rejects pricing inputs without documentation."}
       }
     ],
     "veto_holder": {

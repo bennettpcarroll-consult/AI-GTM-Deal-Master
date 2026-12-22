@@ -47,7 +47,8 @@
           "Net revenue retention",
           "Feature adoption"
         ],
-        "primary_fear": "Competitors ship AI first and our renewals slip."
+        "primary_fear": "Competitors ship AI first and our renewals slip.",
+        "link": {"kind": "trusts", "to": "Head of AI Product", "why": "Bets the roadmap on the AI product team."}
       },
       {
         "role": "Director of Cloud Cost",
@@ -55,7 +56,8 @@
           "Gross margin",
           "Cost per active account"
         ],
-        "primary_fear": "AI costs grow faster than the price uplift and margin falls."
+        "primary_fear": "AI costs grow faster than the price uplift and margin falls.",
+        "link": {"kind": "blocks", "to": "Head of AI Product", "why": "Pushes back when a feature costs more than its uplift."}
       },
       {
         "role": "Head of Trust",
@@ -63,7 +65,8 @@
           "Customer security reviews passed",
           "Data residency commitments met"
         ],
-        "primary_fear": "A customer's data is processed outside the region we promised."
+        "primary_fear": "A customer's data is processed outside the region we promised.",
+        "link": {"kind": "blocks", "to": "Chief Product Officer", "why": "Delays launches that leave the promised region."}
       },
       {
         "role": "Head of AI Product",
@@ -71,7 +74,8 @@
           "Weekly active use of AI features",
           "Answer quality ratings"
         ],
-        "primary_fear": "We launch an AI feature customers try once and ignore."
+        "primary_fear": "We launch an AI feature customers try once and ignore.",
+        "link": {"kind": "reports_to", "to": "Chief Product Officer", "why": "Ships what the product chief promised customers."}
       }
     ],
     "veto_holder": {

@@ -45,7 +45,8 @@
           "Agent incidents",
           "Platform run cost"
         ],
-        "primary_fear": "Our home-grown logging falls over at month-end and we lose the evidence."
+        "primary_fear": "Our home-grown logging falls over at month-end and we lose the evidence.",
+        "link": {"kind": "trusts", "to": "Head of Operational Risk", "why": "Will not run agents security has not cleared."}
       },
       {
         "role": "Head of Conversational AI",
@@ -53,7 +54,8 @@
           "Containment rate",
           "Release cadence"
         ],
-        "primary_fear": "A prompt change ships and quietly breaks complaint handling."
+        "primary_fear": "A prompt change ships and quietly breaks complaint handling.",
+        "link": {"kind": "reports_to", "to": "VP Platform Engineering", "why": "Needs platform time for every release."}
       },
       {
         "role": "Head of Operational Risk",
@@ -61,7 +63,8 @@
           "Complaint findings",
           "Incident replay time"
         ],
-        "primary_fear": "We cannot show a regulator why an agent told a customer something."
+        "primary_fear": "We cannot show a regulator why an agent told a customer something.",
+        "link": {"kind": "blocks", "to": "Head of Conversational AI", "why": "Stops any prompt change that skips the evidence file."}
       },
       {
         "role": "CISO",
@@ -69,7 +72,8 @@
           "Agent permissions",
           "Trace data exposure"
         ],
-        "primary_fear": "An agent calls a tool it should never touch and nobody sees it."
+        "primary_fear": "An agent calls a tool it should never touch and nobody sees it.",
+        "link": {"kind": "trusts", "to": "Head of Operational Risk", "why": "Checks each other's findings before a committee."}
       }
     ],
     "veto_holder": {

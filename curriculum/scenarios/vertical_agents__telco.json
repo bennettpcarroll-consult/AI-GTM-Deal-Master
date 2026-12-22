@@ -45,7 +45,8 @@
           "Cost per billing call",
           "Repeat calls within seven days"
         ],
-        "primary_fear": "Another bot that hands the hard calls back to her consultants."
+        "primary_fear": "Another bot that hands the hard calls back to her consultants.",
+        "link": {"kind": "reports_to", "to": "Executive Director, Customer Service", "why": "Brings repeat-call results to customer service."}
       },
       {
         "role": "Head of Consumer Compliance",
@@ -53,7 +54,8 @@
           "Hardship breaches",
           "Recordings sampled on time"
         ],
-        "primary_fear": "An agent that keeps a customer in hardship on a payment plan."
+        "primary_fear": "An agent that keeps a customer in hardship on a payment plan.",
+        "link": {"kind": "blocks", "to": "Head of Consumer Contact Centres", "why": "Stops hardship calls going to an agent."}
       },
       {
         "role": "Executive Director, Customer Service",
@@ -61,7 +63,8 @@
           "Cost to serve per customer",
           "Platform roadmap delivered"
         ],
-        "primary_fear": "A second agent platform beside the one he just rolled out."
+        "primary_fear": "A second agent platform beside the one he just rolled out.",
+        "link": {"kind": "trusts", "to": "Head of Consumer Contact Centres", "why": "Backs the contact centres when callers stay."}
       },
       {
         "role": "General Counsel, Consumer",
@@ -69,7 +72,8 @@
           "Privacy complaints",
           "Contract cycle time"
         ],
-        "primary_fear": "A model provider nobody named hearing customer calls."
+        "primary_fear": "A model provider nobody named hearing customer calls.",
+        "link": {"kind": "blocks", "to": "Head of Consumer Contact Centres", "why": "Holds launch until call recording terms are clear."}
       }
     ],
     "veto_holder": {

@@ -43,7 +43,8 @@
           "Scenario runs finished on time",
           "Model run time"
         ],
-        "primary_fear": "Runs are still queued when the reinsurance brokers need results."
+        "primary_fear": "Runs are still queued when the reinsurance brokers need results.",
+        "link": {"kind": "reports_to", "to": "Chief Reinsurance Officer", "why": "Owes the reinsurance chief results before June."}
       },
       {
         "role": "Chief Reinsurance Officer",
@@ -51,7 +52,8 @@
           "Reinsurance cost",
           "Renewal terms secured"
         ],
-        "primary_fear": "We go into June renewals with half the scenarios and pay for it in price."
+        "primary_fear": "We go into June renewals with half the scenarios and pay for it in price.",
+        "link": {"kind": "trusts", "to": "Head of Catastrophe Modeling", "why": "Prices renewals on the modelers' scenarios."}
       },
       {
         "role": "Head of Infrastructure",
@@ -59,7 +61,8 @@
           "Cluster utilization",
           "Cloud spend"
         ],
-        "primary_fear": "We buy a cluster for six weeks of peak that idles the rest of the year."
+        "primary_fear": "We buy a cluster for six weeks of peak that idles the rest of the year.",
+        "link": {"kind": "blocks", "to": "Head of Catastrophe Modeling", "why": "Will not buy a cluster for six busy weeks."}
       },
       {
         "role": "FinOps Lead",
@@ -67,7 +70,8 @@
           "Committed spend draw-down",
           "Unit cost per run"
         ],
-        "primary_fear": "Burst capacity lands outside the commit at list price."
+        "primary_fear": "Burst capacity lands outside the commit at list price.",
+        "link": {"kind": "blocks", "to": "Chief Reinsurance Officer", "why": "Flags burst runs billed at list price."}
       }
     ],
     "veto_holder": {

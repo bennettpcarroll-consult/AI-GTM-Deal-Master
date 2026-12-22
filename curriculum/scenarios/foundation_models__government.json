@@ -44,7 +44,8 @@
           "Use cases in production",
           "Time to assessment"
         ],
-        "primary_fear": "Review summaries stay a pilot for another year."
+        "primary_fear": "Review summaries stay a pilot for another year.",
+        "link": {"kind": "trusts", "to": "Head of AI Assurance", "why": "Moves when assurance has finished its assessment."}
       },
       {
         "role": "Head of AI Assurance",
@@ -52,7 +53,8 @@
           "Impact assessments completed",
           "Reassessments per year"
         ],
-        "primary_fear": "A provider changes the model and the assessment no longer holds."
+        "primary_fear": "A provider changes the model and the assessment no longer holds.",
+        "link": {"kind": "blocks", "to": "Chief AI Officer", "why": "Reopens the assessment after any model change."}
       },
       {
         "role": "Chief Information Officer",
@@ -60,7 +62,8 @@
           "Platforms run",
           "Cost per service"
         ],
-        "primary_fear": "A second serving stack the team has to run for years."
+        "primary_fear": "A second serving stack the team has to run for years.",
+        "link": {"kind": "trusts", "to": "Head of AI Assurance", "why": "Hosts only what assurance has cleared."}
       },
       {
         "role": "General Counsel",
@@ -68,7 +71,8 @@
           "Register complete",
           "Contract cycle time"
         ],
-        "primary_fear": "A supplier incident the agency hears about late."
+        "primary_fear": "A supplier incident the agency hears about late.",
+        "link": {"kind": "blocks", "to": "Chief Information Officer", "why": "Holds hosting terms until incident notice is agreed."}
       }
     ],
     "veto_holder": {

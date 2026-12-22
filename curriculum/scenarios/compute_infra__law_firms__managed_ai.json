@@ -44,7 +44,8 @@
           "Lawyers using AI weekly",
           "Matters drawing on firm knowledge"
         ],
-        "primary_fear": "We build our own assistant and lawyers prefer a vendor's."
+        "primary_fear": "We build our own assistant and lawyers prefer a vendor's.",
+        "link": {"kind": "trusts", "to": "Head of Knowledge Management", "why": "Lets knowledge management judge the answers."}
       },
       {
         "role": "Director of IT Finance",
@@ -52,7 +53,8 @@
           "Commit drawdown on plan",
           "Cost per lawyer per month"
         ],
-        "primary_fear": "AI usage lands outside the commit and partners see a surprise bill."
+        "primary_fear": "AI usage lands outside the commit and partners see a surprise bill.",
+        "link": {"kind": "blocks", "to": "Chief Innovation Officer", "why": "Questions pilots that arrive without a cost code."}
       },
       {
         "role": "Firm General Counsel",
@@ -60,7 +62,8 @@
           "Ethical wall breaches",
           "Client consent on file"
         ],
-        "primary_fear": "An answer pulls from a matter the lawyer is walled off from."
+        "primary_fear": "An answer pulls from a matter the lawyer is walled off from.",
+        "link": {"kind": "blocks", "to": "Head of Knowledge Management", "why": "Closes any search that crosses an ethical wall."}
       },
       {
         "role": "Head of Knowledge Management",
@@ -68,7 +71,8 @@
           "Precedents reused",
           "Time to find a precedent"
         ],
-        "primary_fear": "Lawyers trust an answer that cites a precedent we retired."
+        "primary_fear": "Lawyers trust an answer that cites a precedent we retired.",
+        "link": {"kind": "reports_to", "to": "Chief Innovation Officer", "why": "Curates precedents for the innovation office."}
       }
     ],
     "veto_holder": {

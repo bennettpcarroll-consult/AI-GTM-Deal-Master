@@ -45,7 +45,8 @@
           "Documents reviewed per day",
           "Production deadlines met"
         ],
-        "primary_fear": "A large case lands and review cannot finish before the court's deadline."
+        "primary_fear": "A large case lands and review cannot finish before the court's deadline.",
+        "link": {"kind": "reports_to", "to": "Head of Litigation", "why": "Staffs review around the litigators' deadlines."}
       },
       {
         "role": "Firm CIO",
@@ -53,7 +54,8 @@
           "Infrastructure cost",
           "Data center footprint"
         ],
-        "primary_fear": "We buy servers for one mega-case that sit idle afterwards."
+        "primary_fear": "We buy servers for one mega-case that sit idle afterwards.",
+        "link": {"kind": "blocks", "to": "Director of Litigation Support", "why": "Refuses servers bought for a single case."}
       },
       {
         "role": "Head of Litigation",
@@ -61,7 +63,8 @@
           "Matters won on schedule",
           "Client cost complaints"
         ],
-        "primary_fear": "A client refuses to pay for review costs it never agreed to."
+        "primary_fear": "A client refuses to pay for review costs it never agreed to.",
+        "link": {"kind": "trusts", "to": "Director of Litigation Support", "why": "Counts on litigation support when a case explodes."}
       },
       {
         "role": "Firm General Counsel",
@@ -69,7 +72,8 @@
           "Client guideline breaches",
           "Data handling incidents"
         ],
-        "primary_fear": "A client's documents end up in a region its guidelines forbid."
+        "primary_fear": "A client's documents end up in a region its guidelines forbid.",
+        "link": {"kind": "blocks", "to": "Head of Litigation", "why": "Overrules case teams on where documents may sit."}
       }
     ],
     "veto_holder": {

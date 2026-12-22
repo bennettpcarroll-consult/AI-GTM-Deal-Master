@@ -45,7 +45,8 @@
           "Hit rate on quoted risks",
           "Loss ratio"
         ],
-        "primary_fear": "We bind a risk with an exposure nobody read."
+        "primary_fear": "We bind a risk with an exposure nobody read.",
+        "link": {"kind": "trusts", "to": "Head of Underwriting Operations", "why": "Depends on operations to clear the renewal pile."}
       },
       {
         "role": "Head of Cloud Platform",
@@ -53,7 +54,8 @@
           "Commit drawdown on plan",
           "Cost per submission"
         ],
-        "primary_fear": "A new AI vendor sits outside the commit and the bill surprises finance."
+        "primary_fear": "A new AI vendor sits outside the commit and the bill surprises finance.",
+        "link": {"kind": "blocks", "to": "Head of Underwriting Operations", "why": "Turns away any AI vendor outside the commit."}
       },
       {
         "role": "Head of AI Governance",
@@ -61,7 +63,8 @@
           "Models with a usage record",
           "Policy exceptions closed"
         ],
-        "primary_fear": "We cannot show how a model influenced an underwriting decision."
+        "primary_fear": "We cannot show how a model influenced an underwriting decision.",
+        "link": {"kind": "blocks", "to": "Chief Underwriting Officer", "why": "Wants proof of how each risk was scored."}
       },
       {
         "role": "Head of Underwriting Operations",
@@ -69,7 +72,8 @@
           "Hours from submission to quote",
           "Submissions handled per assistant"
         ],
-        "primary_fear": "Renewal season buries the team again and brokers go elsewhere."
+        "primary_fear": "Renewal season buries the team again and brokers go elsewhere.",
+        "link": {"kind": "reports_to", "to": "Chief Underwriting Officer", "why": "Works to the underwriting chief's service targets."}
       }
     ],
     "veto_holder": {

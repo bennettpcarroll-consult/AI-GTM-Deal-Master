@@ -42,7 +42,8 @@
           "Combined ratio",
           "Quote-to-bind time"
         ],
-        "primary_fear": "Automated pricing drifts, and we find out only after a bad loss year."
+        "primary_fear": "Automated pricing drifts, and we find out only after a bad loss year.",
+        "link": {"kind": "trusts", "to": "Chief Actuary", "why": "Prices nothing the actuary has not seen."}
       },
       {
         "role": "Head of Claims",
@@ -51,7 +52,8 @@
           "Severity leakage",
           "Policyholder satisfaction"
         ],
-        "primary_fear": "Automation denies a valid claim and triggers a regulatory complaint."
+        "primary_fear": "Automation denies a valid claim and triggers a regulatory complaint.",
+        "link": {"kind": "trusts", "to": "General Counsel", "why": "Checks denial wording with counsel."}
       },
       {
         "role": "General Counsel",
@@ -59,7 +61,8 @@
           "Regulatory exam outcomes",
           "Litigation exposure"
         ],
-        "primary_fear": "We cannot explain a denial to a regulator in plain language."
+        "primary_fear": "We cannot explain a denial to a regulator in plain language.",
+        "link": {"kind": "blocks", "to": "Head of Claims", "why": "Reopens denials that cannot be put plainly."}
       },
       {
         "role": "Chief Actuary",
@@ -67,7 +70,8 @@
           "Reserve adequacy",
           "Model documentation"
         ],
-        "primary_fear": "A model change goes live without actuarial sign-off."
+        "primary_fear": "A model change goes live without actuarial sign-off.",
+        "link": {"kind": "blocks", "to": "Chief Underwriting Officer", "why": "Stops model changes that skip sign-off."}
       }
     ],
     "veto_holder": {

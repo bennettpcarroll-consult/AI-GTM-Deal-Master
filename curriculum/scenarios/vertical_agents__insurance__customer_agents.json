@@ -44,7 +44,8 @@
           "Cost per authorisation",
           "Regulatory turnaround times met"
         ],
-        "primary_fear": "We pay for the agent and nurse reviewers are still buried in routine calls."
+        "primary_fear": "We pay for the agent and nurse reviewers are still buried in routine calls.",
+        "link": {"kind": "trusts", "to": "Head of Medical Authorisations", "why": "Follows the nurses' workload week by week."}
       },
       {
         "role": "Head of Medical Authorisations",
@@ -52,7 +53,8 @@
           "Authorisations answered same day",
           "Nurse hours on routine requests"
         ],
-        "primary_fear": "The agent approves something outside the rules and my nurses spend weeks unwinding it."
+        "primary_fear": "The agent approves something outside the rules and my nurses spend weeks unwinding it.",
+        "link": {"kind": "reports_to", "to": "Chief Operating Officer", "why": "Reports review backlogs to operations."}
       },
       {
         "role": "Medical Director",
@@ -60,7 +62,8 @@
           "Inappropriate approvals",
           "Appeals overturned"
         ],
-        "primary_fear": "The agent tells a member no and we face a complaint about a denial no clinician made."
+        "primary_fear": "The agent tells a member no and we face a complaint about a denial no clinician made.",
+        "link": {"kind": "blocks", "to": "Head of Medical Authorisations", "why": "Forbids an agent from telling a member no."}
       },
       {
         "role": "Head of Provider Relations",
@@ -68,7 +71,8 @@
           "Clinic satisfaction scores",
           "Clinic calls per authorisation"
         ],
-        "primary_fear": "Clinics get conflicting answers from the agent and the nurses and stop trusting us."
+        "primary_fear": "Clinics get conflicting answers from the agent and the nurses and stop trusting us.",
+        "link": {"kind": "trusts", "to": "Head of Medical Authorisations", "why": "Passes clinic complaints to medical authorisations."}
       }
     ],
     "veto_holder": {

@@ -42,7 +42,8 @@
           "Backtest run time",
           "Grid utilization"
         ],
-        "primary_fear": "The grid runs out of room in March and validation slips behind the stress test."
+        "primary_fear": "The grid runs out of room in March and validation slips behind the stress test.",
+        "link": {"kind": "trusts", "to": "Head of Model Risk (MRM)", "why": "Plans the grid around model risk's calendar."}
       },
       {
         "role": "FinOps Director",
@@ -50,7 +51,8 @@
           "Commit draw-down",
           "Effective GPU-hour rate"
         ],
-        "primary_fear": "We sign a reservation that sits half empty for nine months."
+        "primary_fear": "We sign a reservation that sits half empty for nine months.",
+        "link": {"kind": "blocks", "to": "Head of Risk Technology", "why": "Questions any reservation that will sit empty."}
       },
       {
         "role": "Head of Model Risk (MRM)",
@@ -58,7 +60,8 @@
           "Validations on time",
           "Reproducible results"
         ],
-        "primary_fear": "A model gives a different answer on new hardware and we cannot explain why."
+        "primary_fear": "A model gives a different answer on new hardware and we cannot explain why.",
+        "link": {"kind": "trusts", "to": "Head of Risk Technology", "why": "Relies on risk technology for repeatable runs."}
       },
       {
         "role": "Head of Third-Party Risk",
@@ -66,7 +69,8 @@
           "Concentration risk",
           "Exit plans tested"
         ],
-        "primary_fear": "A critical risk workload depends on one provider with no tested way out."
+        "primary_fear": "A critical risk workload depends on one provider with no tested way out.",
+        "link": {"kind": "blocks", "to": "FinOps Director", "why": "Rejects savings that leave one provider in charge."}
       }
     ],
     "veto_holder": {

@@ -43,7 +43,8 @@
           "Data platform run cost",
           "BCBS 239 lineage findings"
         ],
-        "primary_fear": "A second copy of customer data that nobody can trace back to source."
+        "primary_fear": "A second copy of customer data that nobody can trace back to source.",
+        "link": {"kind": "trusts", "to": "Data Governance Lead", "why": "Signs once governance has checked the entitlements."}
       },
       {
         "role": "Head of Financial Crime Technology",
@@ -51,7 +52,8 @@
           "Investigation cycle time",
           "Alerts past review deadline"
         ],
-        "primary_fear": "Investigators act on stale or partial records and miss a linked account."
+        "primary_fear": "Investigators act on stale or partial records and miss a linked account.",
+        "link": {"kind": "reports_to", "to": "Chief Data Officer", "why": "Asks the data office for every new feed."}
       },
       {
         "role": "Data Governance Lead",
@@ -59,7 +61,8 @@
           "Entitlement exceptions",
           "Lineage coverage"
         ],
-        "primary_fear": "Search shows an investigator a record their entitlements forbid."
+        "primary_fear": "Search shows an investigator a record their entitlements forbid.",
+        "link": {"kind": "blocks", "to": "Head of Financial Crime Technology", "why": "Locks investigators out of records they may not see."}
       },
       {
         "role": "Enterprise Architect",
@@ -67,7 +70,8 @@
           "Platform count",
           "Egress spend"
         ],
-        "primary_fear": "Our embeddings end up locked in a vector store we cannot leave."
+        "primary_fear": "Our embeddings end up locked in a vector store we cannot leave.",
+        "link": {"kind": "blocks", "to": "Chief Data Officer", "why": "Objects to stores the bank cannot leave."}
       }
     ],
     "veto_holder": {

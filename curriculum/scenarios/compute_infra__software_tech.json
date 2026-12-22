@@ -45,7 +45,8 @@
           "Gross margin",
           "Cost of revenue per customer"
         ],
-        "primary_fear": "AI features push gross margin below what investors expect."
+        "primary_fear": "AI features push gross margin below what investors expect.",
+        "link": {"kind": "trusts", "to": "VP Infrastructure", "why": "Reads margin from infrastructure's capacity plan."}
       },
       {
         "role": "VP Infrastructure",
@@ -53,7 +54,8 @@
           "GPU utilization",
           "Latency at peak"
         ],
-        "primary_fear": "A big customer's AI feature times out on a Monday morning."
+        "primary_fear": "A big customer's AI feature times out on a Monday morning.",
+        "link": {"kind": "reports_to", "to": "CFO", "why": "Explains every GPU invoice to finance."}
       },
       {
         "role": "Head of AI Product",
@@ -61,7 +63,8 @@
           "Feature adoption",
           "AI features shipped per quarter"
         ],
-        "primary_fear": "We ration a feature because GPUs ran out."
+        "primary_fear": "We ration a feature because GPUs ran out.",
+        "link": {"kind": "blocks", "to": "CFO", "why": "Fights cost caps that ration the feature."}
       },
       {
         "role": "Head of Trust",
@@ -69,7 +72,8 @@
           "Security questionnaires closed",
           "EU residency commitments"
         ],
-        "primary_fear": "An EU customer's requests run in a US region, against their contract."
+        "primary_fear": "An EU customer's requests run in a US region, against their contract.",
+        "link": {"kind": "blocks", "to": "VP Infrastructure", "why": "Blocks overflow that sends EU requests abroad."}
       }
     ],
     "veto_holder": {

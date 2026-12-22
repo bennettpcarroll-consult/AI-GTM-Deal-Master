@@ -44,7 +44,8 @@
           "External consultant spend",
           "Regulatory deadlines met"
         ],
-        "primary_fear": "The supervisor finds an ICT contract we marked compliant that is not."
+        "primary_fear": "The supervisor finds an ICT contract we marked compliant that is not.",
+        "link": {"kind": "trusts", "to": "Head of Legal Transformation", "why": "Gives legal transformation room to change habits."}
       },
       {
         "role": "Head of Legal Transformation",
@@ -52,7 +53,8 @@
           "Contracts reviewed per lawyer",
           "Backlog of open ICT contracts"
         ],
-        "primary_fear": "Lawyers keep a parallel spreadsheet because they do not trust the flags."
+        "primary_fear": "Lawyers keep a parallel spreadsheet because they do not trust the flags.",
+        "link": {"kind": "reports_to", "to": "Chief Legal Counsel", "why": "Runs the legal change plan for the chief counsel."}
       },
       {
         "role": "Group Data Protection Officer",
@@ -60,7 +62,8 @@
           "Personal data kept inside the EU",
           "Processor agreements in place"
         ],
-        "primary_fear": "Policyholder data in a contract annex ends up outside the EU."
+        "primary_fear": "Policyholder data in a contract annex ends up outside the EU.",
+        "link": {"kind": "blocks", "to": "Head of Legal Transformation", "why": "Objects when files cross a border unrecorded."}
       },
       {
         "role": "Head of IT Procurement",
@@ -68,7 +71,8 @@
           "ICT suppliers with compliant contracts",
           "Renegotiation cycle time"
         ],
-        "primary_fear": "We renegotiate hundreds of supplier contracts twice because the first review missed clauses."
+        "primary_fear": "We renegotiate hundreds of supplier contracts twice because the first review missed clauses.",
+        "link": {"kind": "blocks", "to": "Chief Legal Counsel", "why": "Questions seats bought outside the tender."}
       }
     ],
     "veto_holder": {

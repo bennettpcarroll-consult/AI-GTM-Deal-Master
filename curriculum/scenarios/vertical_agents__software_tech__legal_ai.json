@@ -44,7 +44,8 @@
           "Outside counsel spend",
           "Deals closed on schedule"
         ],
-        "primary_fear": "An acquisition closes with a licence problem nobody flagged."
+        "primary_fear": "An acquisition closes with a licence problem nobody flagged.",
+        "link": {"kind": "trusts", "to": "Director of Legal Operations", "why": "Lets legal operations test before buying."}
       },
       {
         "role": "Director of Legal Operations",
@@ -52,7 +53,8 @@
           "Hours saved per lawyer",
           "Tools actually used"
         ],
-        "primary_fear": "We pick the tool that demos well and lawyers stop using it."
+        "primary_fear": "We pick the tool that demos well and lawyers stop using it.",
+        "link": {"kind": "reports_to", "to": "General Counsel", "why": "Runs contract volume for the general counsel."}
       },
       {
         "role": "Chief Information Security Officer",
@@ -60,7 +62,8 @@
           "Deal documents kept in our region",
           "Vendor security reviews passed"
         ],
-        "primary_fear": "Deal documents or customer contracts end up outside our region."
+        "primary_fear": "Deal documents or customer contracts end up outside our region.",
+        "link": {"kind": "blocks", "to": "Director of Legal Operations", "why": "Blocks uploads of unreleased deal files."}
       },
       {
         "role": "VP Corporate Development",
@@ -68,7 +71,8 @@
           "Weeks from data room to signing",
           "Price held at signing"
         ],
-        "primary_fear": "Slow diligence gives a seller room to reopen the price."
+        "primary_fear": "Slow diligence gives a seller room to reopen the price.",
+        "link": {"kind": "trusts", "to": "Director of Legal Operations", "why": "Asks legal operations when a deal will clear."}
       }
     ],
     "veto_holder": {

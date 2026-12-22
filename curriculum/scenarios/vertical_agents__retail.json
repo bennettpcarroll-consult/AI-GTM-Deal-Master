@@ -44,7 +44,8 @@
           "Repeat rate",
           "Member share of sales"
         ],
-        "primary_fear": "The pilot stalls before finance believes a number."
+        "primary_fear": "The pilot stalls before finance believes a number.",
+        "link": {"kind": "reports_to", "to": "Chief Customer Officer", "why": "Takes loyalty plans to the customer chief."}
       },
       {
         "role": "Head of Privacy and Data Governance",
@@ -52,7 +53,8 @@
           "Privacy reviews closed",
           "Member complaints"
         ],
-        "primary_fear": "An offer nobody can explain to the member who got it."
+        "primary_fear": "An offer nobody can explain to the member who got it.",
+        "link": {"kind": "blocks", "to": "Head of Loyalty and CRM", "why": "Limits which member details an offer may use."}
       },
       {
         "role": "Chief Customer Officer",
@@ -60,7 +62,8 @@
           "Gross profit per member",
           "Team effort per campaign"
         ],
-        "primary_fear": "One more system the CRM team feeds by hand."
+        "primary_fear": "One more system the CRM team feeds by hand.",
+        "link": {"kind": "trusts", "to": "Head of Loyalty and CRM", "why": "Supports loyalty when repeat visits rise."}
       },
       {
         "role": "General Counsel",
@@ -68,7 +71,8 @@
           "Disclosures current",
           "Contract cycle time"
         ],
-        "primary_fear": "Member data processed somewhere nobody named."
+        "primary_fear": "Member data processed somewhere nobody named.",
+        "link": {"kind": "blocks", "to": "Head of Loyalty and CRM", "why": "Slows contracts with vague data duties."}
       }
     ],
     "veto_holder": {

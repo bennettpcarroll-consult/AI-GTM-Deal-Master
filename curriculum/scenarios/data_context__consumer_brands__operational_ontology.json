@@ -44,7 +44,8 @@
           "Restaurants out of a menu item",
           "Food cost as a share of sales"
         ],
-        "primary_fear": "We pay for a platform and planners still phone distributors from a spreadsheet."
+        "primary_fear": "We pay for a platform and planners still phone distributors from a spreadsheet.",
+        "link": {"kind": "trusts", "to": "VP Supply Chain", "why": "Acts when supply chain calls a shortage."}
       },
       {
         "role": "VP Supply Chain",
@@ -52,7 +53,8 @@
           "Shortages resolved within a day",
           "Distributor fill rate"
         ],
-        "primary_fear": "A supplier misses and my planners spend two days on the phone while restaurants run out."
+        "primary_fear": "A supplier misses and my planners spend two days on the phone while restaurants run out.",
+        "link": {"kind": "reports_to", "to": "Chief Operating Officer", "why": "Owes the COO a plan for every missed delivery."}
       },
       {
         "role": "VP Food Safety and Quality",
@@ -60,7 +62,8 @@
           "Substitutions approved before shipping",
           "Temperature and shelf-life breaches"
         ],
-        "primary_fear": "AI reallocates product that is near its shelf life or swaps in an ingredient we never approved."
+        "primary_fear": "AI reallocates product that is near its shelf life or swaps in an ingredient we never approved.",
+        "link": {"kind": "blocks", "to": "VP Supply Chain", "why": "Vetoes swaps near the end of shelf life."}
       },
       {
         "role": "Chief Franchise Officer",
@@ -68,7 +71,8 @@
           "Franchisee satisfaction",
           "Sales lost to out-of-stocks"
         ],
-        "primary_fear": "Franchisees lose sales to shortages and blame corporate."
+        "primary_fear": "Franchisees lose sales to shortages and blame corporate.",
+        "link": {"kind": "trusts", "to": "Chief Operating Officer", "why": "Tells franchisees what operations has promised."}
       }
     ],
     "veto_holder": {
@@ -83,7 +87,7 @@
     "objection_answers": [
       {"by": "VP Supply Chain", "moves": {"elite": "Then this has to do something it does not. When a distributor runs short, where do planners go after they close that tool?", "weak": "Planning tools look backwards. A live operation helps your planners to see what is really going on. It should settle within the first season.", "trap": "They would not use both, so shall we plan to replace it? We could have it switched off by summer."}, "replies": {"elite": "To the phone, and a spreadsheet one of them keeps.", "weak": "They look forwards, in fact. That is what plan means.", "trap": "I just finished training people on it."}, "heard": {"elite": "They followed my planners after the tool closed.", "weak": "They got our tool wrong.", "trap": "Replace it, in the first meeting."}, "why": "Look at what people do when the current tool runs out."},
       {"by": "Chief Operating Officer", "moves": {"elite": "It will not, so leave most of it alone. Which one item hurts when it runs out?", "weak": "Our platform handles messy data well, and we have a team who can clean it up for you as we go.", "trap": "Late data is the distributors' fault. Could you hold back payment until they send it on time?"}, "replies": {"elite": "Chicken. Two distributors, and I can get both on a call.", "weak": "As we go is how the last project took a year.", "trap": "I need them more than they need me in a shortage."}, "heard": {"elite": "They agreed it would not and chose one item.", "weak": "A team to clean it. For how long?", "trap": "Hold back payment, in a shortage."}, "why": "Narrow to one item where late data costs the most."},
-      {"by": "VP Food Safety and Quality", "moves": {"elite": "You keep running on the last day, and that has to be tested. Which records must you still show an inspector a year later?", "weak": "You can export your data at any time, and our team would help you with moving over if it came to that.", "trap": "Most customers renew, so it hardly comes up. Would a longer term with a price lock ease the worry?"}, "replies": {"elite": "Lot traces and holds. For two years, readable without your software.", "weak": "An export at any time is a file nobody can open.", "trap": "I ask what happens at the end and you offer a longer one."}, "heard": {"elite": "They thought of the inspector, not the contract.", "weak": "Export. In what form?", "trap": "A longer contract, to calm my fear of the contract."}, "why": "Name the records that must outlive the contract."}
+      {"by": "VP Food Safety and Quality", "moves": {"elite": "You keep running on the last day, and that has to be tested. Which records must you still show an inspector a year later?", "weak": "You can export your data at any time, and our team would help you with moving over if it came to that.", "trap": "Most customers stay, so it hardly comes up. Would a longer term with a price lock ease the worry?"}, "replies": {"elite": "Lot traces and holds. For two years, readable without your software.", "weak": "An export at any time is a file nobody can open.", "trap": "I ask what happens at the end and you offer a longer one."}, "heard": {"elite": "They thought of the inspector, not the contract.", "weak": "Export. In what form?", "trap": "A longer contract, to calm my fear of the contract."}, "why": "Name the records that must outlive the contract."}
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
     "commitments": {

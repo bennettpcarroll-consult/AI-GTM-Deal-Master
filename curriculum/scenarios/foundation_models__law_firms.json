@@ -42,7 +42,8 @@
           "Fixed-fee margin",
           "Associate hours per draft"
         ],
-        "primary_fear": "A draft goes to a client with a broken cross-reference and a partner's name on it."
+        "primary_fear": "A draft goes to a client with a broken cross-reference and a partner's name on it.",
+        "link": {"kind": "trusts", "to": "Knowledge Management Director", "why": "Relies on knowledge management for current precedents."}
       },
       {
         "role": "Chief Innovation Officer",
@@ -50,7 +51,8 @@
           "Cost per draft",
           "Models in production"
         ],
-        "primary_fear": "We build our drafting on a model that changes behavior every few months."
+        "primary_fear": "We build our drafting on a model that changes behavior every few months.",
+        "link": {"kind": "blocks", "to": "Corporate Practice Chair", "why": "Resists drafting tools tied to one model."}
       },
       {
         "role": "Knowledge Management Director",
@@ -58,7 +60,8 @@
           "Precedent reuse",
           "Template currency"
         ],
-        "primary_fear": "The model drafts from an outdated precedent nobody would sign today."
+        "primary_fear": "The model drafts from an outdated precedent nobody would sign today.",
+        "link": {"kind": "trusts", "to": "Chief Innovation Officer", "why": "Works with innovation on what gets retired."}
       },
       {
         "role": "Firm General Counsel",
@@ -66,7 +69,8 @@
           "Client confidentiality incidents",
           "Outside counsel guideline breaches"
         ],
-        "primary_fear": "A client's deal terms leak into a prompt that another client's draft can see."
+        "primary_fear": "A client's deal terms leak into a prompt that another client's draft can see.",
+        "link": {"kind": "blocks", "to": "Corporate Practice Chair", "why": "Stops drafts that could mix two clients' terms."}
       }
     ],
     "veto_holder": {

@@ -46,7 +46,8 @@
           "Agent incidents",
           "Time to find a regression"
         ],
-        "primary_fear": "A model upgrade breaks tool calls for one customer segment and nobody sees it for a week."
+        "primary_fear": "A model upgrade breaks tool calls for one customer segment and nobody sees it for a week.",
+        "link": {"kind": "trusts", "to": "Head of Applied AI", "why": "Backs the evals that applied AI believes in."}
       },
       {
         "role": "Head of Applied AI",
@@ -54,7 +55,8 @@
           "Model upgrades shipped per quarter",
           "Eval coverage"
         ],
-        "primary_fear": "We stay on an old model for months because nobody trusts the evals."
+        "primary_fear": "We stay on an old model for months because nobody trusts the evals.",
+        "link": {"kind": "reports_to", "to": "VP Platform Engineering", "why": "Needs platform to approve each model upgrade."}
       },
       {
         "role": "CFO",
@@ -62,7 +64,8 @@
           "Gross margin",
           "Tooling cost per agent run"
         ],
-        "primary_fear": "Trace storage costs more than the agents."
+        "primary_fear": "Trace storage costs more than the agents.",
+        "link": {"kind": "blocks", "to": "VP Platform Engineering", "why": "Challenges storage bills that grow faster than agents."}
       },
       {
         "role": "Head of Trust",
@@ -70,7 +73,8 @@
           "Customer data in traces",
           "Customer data requests"
         ],
-        "primary_fear": "One customer's traces show up where another customer can see them."
+        "primary_fear": "One customer's traces show up where another customer can see them.",
+        "link": {"kind": "blocks", "to": "Head of Applied AI", "why": "Stops releases when tenants could see each other."}
       }
     ],
     "veto_holder": {

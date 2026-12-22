@@ -45,7 +45,8 @@
           "Patient inquiries resolved by agents",
           "Cost to stand up a new agent"
         ],
-        "primary_fear": "We fund a platform and the contact centre queue stays where it is."
+        "primary_fear": "We fund a platform and the contact centre queue stays where it is.",
+        "link": {"kind": "trusts", "to": "Director of Interoperability", "why": "Leaves every EHR question to interoperability."}
       },
       {
         "role": "Director of Interoperability",
@@ -53,7 +54,8 @@
           "Interfaces retired",
           "APIs reused across agents"
         ],
-        "primary_fear": "Each vendor builds its own interface into the EHR and my team supports every one through every upgrade."
+        "primary_fear": "Each vendor builds its own interface into the EHR and my team supports every one through every upgrade.",
+        "link": {"kind": "reports_to", "to": "Chief Digital Officer", "why": "Runs the interfaces the digital office funds."}
       },
       {
         "role": "Chief Medical Information Officer",
@@ -61,7 +63,8 @@
           "Agents limited to the minimum necessary patient data",
           "Writes to the clinical record by agents"
         ],
-        "primary_fear": "An agent sees a whole chart to book a flu shot, or writes something into the clinical record no clinician checked."
+        "primary_fear": "An agent sees a whole chart to book a flu shot, or writes something into the clinical record no clinician checked.",
+        "link": {"kind": "blocks", "to": "VP Patient Access", "why": "Pauses access work until a clinician has checked it."}
       },
       {
         "role": "VP Patient Access",
@@ -69,7 +72,8 @@
           "Contact centre wait time",
           "Calls abandoned"
         ],
-        "primary_fear": "Patients hang up after twelve minutes on hold while agents cannot reach the schedule."
+        "primary_fear": "Patients hang up after twelve minutes on hold while agents cannot reach the schedule.",
+        "link": {"kind": "reports_to", "to": "Chief Digital Officer", "why": "Has to win the digital office's support first."}
       }
     ],
     "veto_holder": {

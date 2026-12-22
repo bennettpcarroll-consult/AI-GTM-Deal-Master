@@ -42,7 +42,8 @@
           "Brand voice score",
           "Assets approved first time"
         ],
-        "primary_fear": "Copy that sounds like every other brand ships on a hero product page."
+        "primary_fear": "Copy that sounds like every other brand ships on a hero product page.",
+        "link": {"kind": "trusts", "to": "Head of Content Operations", "why": "Counts on content operations to hit launch day."}
       },
       {
         "role": "Head of Content Operations",
@@ -50,7 +51,8 @@
           "Assets per week",
           "Agency spend"
         ],
-        "primary_fear": "Launches slip because copy waits in agency queues."
+        "primary_fear": "Launches slip because copy waits in agency queues.",
+        "link": {"kind": "reports_to", "to": "Brand Director", "why": "Writes to the voice the brand team sets."}
       },
       {
         "role": "Product Claims Counsel",
@@ -58,7 +60,8 @@
           "Claims substantiation",
           "Regulator inquiries"
         ],
-        "primary_fear": "The model adds a clinical claim to a page and a regulator asks for the study."
+        "primary_fear": "The model adds a clinical claim to a page and a regulator asks for the study.",
+        "link": {"kind": "blocks", "to": "Head of Content Operations", "why": "Pulls copy with a clinical claim in it."}
       },
       {
         "role": "Head of Marketing Technology",
@@ -66,7 +69,8 @@
           "Cost per asset",
           "Tools in the content stack"
         ],
-        "primary_fear": "A model update changes the brand voice the week before a launch."
+        "primary_fear": "A model update changes the brand voice the week before a launch.",
+        "link": {"kind": "blocks", "to": "Brand Director", "why": "Freezes voice changes near a launch."}
       }
     ],
     "veto_holder": {

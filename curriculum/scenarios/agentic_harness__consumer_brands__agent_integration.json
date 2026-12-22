@@ -44,7 +44,8 @@
           "Weeks to launch a guest agent",
           "Integration spend per property"
         ],
-        "primary_fear": "We add a layer and every property still connects its agents its own way."
+        "primary_fear": "We add a layer and every property still connects its agents its own way.",
+        "link": {"kind": "trusts", "to": "Director of Integration Architecture", "why": "Follows integration's advice on every vendor."}
       },
       {
         "role": "Director of Integration Architecture",
@@ -52,7 +53,8 @@
           "Direct connections retired",
           "APIs reused across properties"
         ],
-        "primary_fear": "Each vendor connects its agent its own way and we lose control of our own infrastructure."
+        "primary_fear": "Each vendor connects its agent its own way and we lose control of our own infrastructure.",
+        "link": {"kind": "reports_to", "to": "Chief Technology Officer", "why": "Defends the estate on the CTO's behalf."}
       },
       {
         "role": "Chief Privacy Officer",
@@ -60,7 +62,8 @@
           "Agents scoped away from card data",
           "Guest data incidents"
         ],
-        "primary_fear": "A concierge agent sees a guest's stored card or moves loyalty points it was never approved to touch."
+        "primary_fear": "A concierge agent sees a guest's stored card or moves loyalty points it was never approved to touch.",
+        "link": {"kind": "blocks", "to": "Chief Guest Experience Officer", "why": "Stops agents that touch guest profiles early."}
       },
       {
         "role": "Chief Guest Experience Officer",
@@ -68,7 +71,8 @@
           "Guest requests resolved without staff",
           "Guest satisfaction score"
         ],
-        "primary_fear": "Guests get a booking agent that cannot see their loyalty tier, and we look like three companies."
+        "primary_fear": "Guests get a booking agent that cannot see their loyalty tier, and we look like three companies.",
+        "link": {"kind": "reports_to", "to": "Chief Technology Officer", "why": "Needs the CTO's budget for the booking agent."}
       }
     ],
     "veto_holder": {

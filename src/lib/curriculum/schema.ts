@@ -316,7 +316,9 @@ const committeeSchema = z
     z.object({
       role: nonEmpty,
       kpis: z.array(nonEmpty).min(1),
-      primary_fear: nonEmpty
+      primary_fear: nonEmpty,
+      /** Who this person listens to, answers to or stands in the way of, and why (rigor audit, wave 6). `to` is a role. */
+      link: z.object({ kind: z.enum(['trusts', 'reports_to', 'blocks']), to: nonEmpty, why: nonEmpty }).strict()
     })
   )
   .min(3);
@@ -894,6 +896,15 @@ export const roomSchema = z.object({
   interrupt: z.object({ goal: nonEmpty, tag: nonEmpty }),
   /** The buyer's hard stop: once a deal the signer has to leave early, and a poor answer ends the meeting one topic short. */
   hard_stop: z.array(interruptSchema.omit({ speaker: true })).min(3),
+  /**
+   * The second signer, once a deal, when the 3-year commit passes the first signer's limit and nobody else gives them a
+   * voice. {amount} is that commit. The speaker comes from the deal.
+   */
+  co_sign: z.array(interruptSchema.omit({ speaker: true })).min(3),
+  /** Under a strong move that cooled somebody else. {name} is who. */
+  cools: nonEmpty,
+  /** How the brief states each person's link. {name} is the other person. */
+  influence: z.object({ trusts: nonEmpty, reports_to: nonEmpty, blocks: nonEmpty }),
   /** Under a lost cross-examination: what the meeting gave back. {signal} is the signal's label. */
   taken_back: nonEmpty
 });

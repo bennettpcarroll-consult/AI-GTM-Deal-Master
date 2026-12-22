@@ -117,9 +117,10 @@ export interface BriefPerson {
   /** The pillar they first sit in. 1: in the first meeting. */
   pillar: number;
   veto: boolean;
-  /** A generated deal's committee carries what each person is measured on and fears. */
-  kpis?: string[];
+  /** A generated deal's committee carries what each person fears. */
   fear?: string;
+  /** Who they listen to, answer to or stand in the way of: `to` is a role. */
+  link?: { kind: 'trusts' | 'reports_to' | 'blocks'; to: string; why: string };
 }
 
 export interface DealBrief {
@@ -178,12 +179,14 @@ export function dealBrief(curriculum: Curriculum, trajectory: Trajectory, compet
     arc.pillars.forEach((pillar, index) => {
       for (const member of pillar.cast) {
         if (people.some((person) => person.name === member.name)) continue;
-        people.push({ name: member.name, role: member.role, pillar: index + 1, veto: member.name === account.veto.name });
+        const own = scenario.deal.buying_committee.find((seat) => seat.role === member.role)?.link;
+        const link = own ? { link: own } : {};
+        people.push({ name: member.name, role: member.role, pillar: index + 1, veto: member.name === account.veto.name, ...link });
       }
     });
   } else {
     for (const member of scenario.deal.buying_committee ?? []) {
-      people.push({ name: member.role, role: member.role, pillar: 1, veto: member.role === account.veto.role, kpis: member.kpis, fear: member.primary_fear });
+      people.push({ name: member.role, role: member.role, pillar: 1, veto: member.role === account.veto.role, fear: member.primary_fear, link: member.link });
     }
     if (!people.some((person) => person.veto)) people.push({ name: account.veto.role, role: account.veto.role, pillar: 1, veto: true });
   }

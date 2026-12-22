@@ -44,7 +44,8 @@
           "Offer redemption",
           "Member engagement"
         ],
-        "primary_fear": "Deeper offers that finance cannot tie to margin."
+        "primary_fear": "Deeper offers that finance cannot tie to margin.",
+        "link": {"kind": "reports_to", "to": "Chief Customer Officer", "why": "Presents offer results to the customer chief."}
       },
       {
         "role": "Head of Pricing Compliance",
@@ -52,7 +53,8 @@
           "Campaigns checked on time",
           "Pricing complaints"
         ],
-        "primary_fear": "A targeted offer nobody can defend to a regulator."
+        "primary_fear": "A targeted offer nobody can defend to a regulator.",
+        "link": {"kind": "blocks", "to": "Head of Personalisation", "why": "Stops targeted offers nobody could defend."}
       },
       {
         "role": "Chief Customer Officer",
@@ -60,7 +62,8 @@
           "Gross profit per member",
           "Data science roadmap delivered"
         ],
-        "primary_fear": "A vendor competing with his own data science team."
+        "primary_fear": "A vendor competing with his own data science team.",
+        "link": {"kind": "trusts", "to": "Head of Personalisation", "why": "Backs personalisation when the margin holds."}
       },
       {
         "role": "General Counsel, Commercial",
@@ -68,7 +71,8 @@
           "Partner terms honoured",
           "Contract cycle time"
         ],
-        "primary_fear": "Loyalty data processed somewhere nobody named."
+        "primary_fear": "Loyalty data processed somewhere nobody named.",
+        "link": {"kind": "blocks", "to": "Head of Personalisation", "why": "Holds loyalty data until its location is named."}
       }
     ],
     "veto_holder": {

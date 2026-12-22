@@ -45,7 +45,8 @@
           "Approved agents in use",
           "Business systems spend"
         ],
-        "primary_fear": "We buy a layer and teams keep buying agents on a card anyway."
+        "primary_fear": "We buy a layer and teams keep buying agents on a card anyway.",
+        "link": {"kind": "trusts", "to": "VP Business Systems", "why": "Knows who gets the call at quarter close."}
       },
       {
         "role": "VP Business Systems",
@@ -53,7 +54,8 @@
           "Service accounts retired",
           "Days to connect an agent"
         ],
-        "primary_fear": "Thirty agents with thirty service accounts, and my team on call for every one at quarter close."
+        "primary_fear": "Thirty agents with thirty service accounts, and my team on call for every one at quarter close.",
+        "link": {"kind": "reports_to", "to": "Chief Information Officer", "why": "Owns the service accounts the CIO worries about."}
       },
       {
         "role": "Chief Information Security Officer",
@@ -61,7 +63,8 @@
           "Agents with an owner and scoped access",
           "Unapproved agents found"
         ],
-        "primary_fear": "An unapproved agent edits a customer contract or a renewal price and auditors find it first."
+        "primary_fear": "An unapproved agent edits a customer contract or a renewal price and auditors find it first.",
+        "link": {"kind": "blocks", "to": "Chief Revenue Officer", "why": "Shuts off sales agents nobody approved."}
       },
       {
         "role": "Chief Revenue Officer",
@@ -69,7 +72,8 @@
           "Seller hours spent in the CRM",
           "Forecast accuracy"
         ],
-        "primary_fear": "My sales agent waits months on IT while competitors' sellers move faster."
+        "primary_fear": "My sales agent waits months on IT while competitors' sellers move faster.",
+        "link": {"kind": "reports_to", "to": "Chief Information Officer", "why": "Lobbies the CIO for a faster sales agent."}
       }
     ],
     "veto_holder": {

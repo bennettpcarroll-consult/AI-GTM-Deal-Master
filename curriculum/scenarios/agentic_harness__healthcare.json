@@ -42,7 +42,8 @@
           "Denial rate",
           "Days to authorization"
         ],
-        "primary_fear": "An agent submits the wrong codes and a payer denies a week of surgeries."
+        "primary_fear": "An agent submits the wrong codes and a payer denies a week of surgeries.",
+        "link": {"kind": "reports_to", "to": "CFO", "why": "Defends denial rates in the monthly finance review."}
       },
       {
         "role": "Director of AI Engineering",
@@ -50,7 +51,8 @@
           "Agent releases per month",
           "Payer rule regressions caught"
         ],
-        "primary_fear": "A payer changes its rules in January and our agents keep submitting the old way."
+        "primary_fear": "A payer changes its rules in January and our agents keep submitting the old way.",
+        "link": {"kind": "reports_to", "to": "VP Revenue Cycle", "why": "Fixes whatever the revenue cycle team flags."}
       },
       {
         "role": "CFO",
@@ -58,7 +60,8 @@
           "Cost to collect",
           "Write-offs from denials"
         ],
-        "primary_fear": "We pay for agents and still write off denials."
+        "primary_fear": "We pay for agents and still write off denials.",
+        "link": {"kind": "trusts", "to": "VP Revenue Cycle", "why": "Believes the denial numbers when they come from billing."}
       },
       {
         "role": "Chief Compliance Officer",
@@ -66,7 +69,8 @@
           "Payer audit findings",
           "False claims exposure"
         ],
-        "primary_fear": "An agent attaches notes that overstate medical necessity, and a false claims inquiry follows."
+        "primary_fear": "An agent attaches notes that overstate medical necessity, and a false claims inquiry follows.",
+        "link": {"kind": "blocks", "to": "VP Revenue Cycle", "why": "Holds claims when supporting notes look inflated."}
       }
     ],
     "veto_holder": {

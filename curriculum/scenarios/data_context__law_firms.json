@@ -45,7 +45,8 @@
           "Precedent reuse",
           "Know-how currency"
         ],
-        "primary_fear": "Lawyers find a draft that was never signed and treat it as precedent."
+        "primary_fear": "Lawyers find a draft that was never signed and treat it as precedent.",
+        "link": {"kind": "reports_to", "to": "Firm CIO", "why": "Runs the collections the CIO's systems hold."}
       },
       {
         "role": "Firm CIO",
@@ -53,7 +54,8 @@
           "Platform cost",
           "Systems to support"
         ],
-        "primary_fear": "We build an index beside the document system that drifts out of sync."
+        "primary_fear": "We build an index beside the document system that drifts out of sync.",
+        "link": {"kind": "blocks", "to": "Practice Group Leader", "why": "Resists a second index beside the document system."}
       },
       {
         "role": "Risk and Conflicts Counsel",
@@ -61,7 +63,8 @@
           "Ethical wall breaches",
           "Conflict clearance time"
         ],
-        "primary_fear": "Search shows a lawyer a document from a matter they are walled off from."
+        "primary_fear": "Search shows a lawyer a document from a matter they are walled off from.",
+        "link": {"kind": "blocks", "to": "Knowledge Management Director", "why": "Hides matters from lawyers who are walled off."}
       },
       {
         "role": "Practice Group Leader",
@@ -69,7 +72,8 @@
           "Associate ramp time",
           "Realization"
         ],
-        "primary_fear": "New associates spend their first year rebuilding precedents we already have."
+        "primary_fear": "New associates spend their first year rebuilding precedents we already have.",
+        "link": {"kind": "trusts", "to": "Knowledge Management Director", "why": "Sends new associates to knowledge management."}
       }
     ],
     "veto_holder": {

@@ -45,7 +45,8 @@
           "Report turnaround",
           "Critical findings flagged on time"
         ],
-        "primary_fear": "A stroke scan sits in the queue because the AI read did not run."
+        "primary_fear": "A stroke scan sits in the queue because the AI read did not run.",
+        "link": {"kind": "trusts", "to": "Director of Imaging Informatics", "why": "Asks informatics before adding an algorithm."}
       },
       {
         "role": "CIO",
@@ -53,7 +54,8 @@
           "Data center footprint",
           "Infrastructure cost"
         ],
-        "primary_fear": "We buy GPUs for the reading room that sit idle overnight."
+        "primary_fear": "We buy GPUs for the reading room that sit idle overnight.",
+        "link": {"kind": "blocks", "to": "Chair of Radiology", "why": "Resists hardware that sits dark overnight."}
       },
       {
         "role": "CFO",
@@ -61,7 +63,8 @@
           "Operating margin",
           "Imaging revenue per scanner"
         ],
-        "primary_fear": "Capacity spend grows faster than imaging revenue."
+        "primary_fear": "Capacity spend grows faster than imaging revenue.",
+        "link": {"kind": "trusts", "to": "CIO", "why": "Funds imaging only through the CIO's plan."}
       },
       {
         "role": "Director of Imaging Informatics",
@@ -69,7 +72,8 @@
           "PACS uptime",
           "Imaging algorithms in production"
         ],
-        "primary_fear": "Every new imaging algorithm needs its own server."
+        "primary_fear": "Every new imaging algorithm needs its own server.",
+        "link": {"kind": "reports_to", "to": "CIO", "why": "Runs the servers the CIO pays for."}
       }
     ],
     "veto_holder": {

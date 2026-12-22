@@ -47,7 +47,8 @@
           "Questions answered without the data team",
           "Warehouse spend per user"
         ],
-        "primary_fear": "We pay for AI credits on top of the warehouse and people still file tickets to the data team."
+        "primary_fear": "We pay for AI credits on top of the warehouse and people still file tickets to the data team.",
+        "link": {"kind": "trusts", "to": "Head of Data Platform", "why": "Stakes the numbers on the platform team."}
       },
       {
         "role": "Head of Data Platform",
@@ -55,7 +56,8 @@
           "Request backlog",
           "Metric definitions in one semantic layer"
         ],
-        "primary_fear": "The AI invents its own revenue number and finance stops trusting the warehouse."
+        "primary_fear": "The AI invents its own revenue number and finance stops trusting the warehouse.",
+        "link": {"kind": "reports_to", "to": "Chief Data Officer", "why": "Guards the metric definitions the data chief set."}
       },
       {
         "role": "Chief Information Security Officer",
@@ -63,7 +65,8 @@
           "Customer data access findings",
           "SOC 2 exceptions"
         ],
-        "primary_fear": "An answer shows one customer's usage to someone who should not see that tenant."
+        "primary_fear": "An answer shows one customer's usage to someone who should not see that tenant.",
+        "link": {"kind": "blocks", "to": "Chief Customer Officer", "why": "Stops usage sharing across tenants."}
       },
       {
         "role": "Chief Customer Officer",
@@ -71,7 +74,8 @@
           "Net revenue retention",
           "Accounts reviewed before renewal"
         ],
-        "primary_fear": "My managers walk into renewals without the usage story because the data team is buried."
+        "primary_fear": "My managers walk into renewals without the usage story because the data team is buried.",
+        "link": {"kind": "reports_to", "to": "Chief Data Officer", "why": "Queues with everyone else for the data office."}
       }
     ],
     "veto_holder": {

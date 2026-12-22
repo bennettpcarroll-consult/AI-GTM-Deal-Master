@@ -42,7 +42,8 @@
           "Ticket deflection",
           "Customer satisfaction"
         ],
-        "primary_fear": "The assistant gives a confident wrong answer and the account escalates."
+        "primary_fear": "The assistant gives a confident wrong answer and the account escalates.",
+        "link": {"kind": "trusts", "to": "Head of Documentation", "why": "Knows the docs decide whether an answer is right."}
       },
       {
         "role": "CTO",
@@ -50,7 +51,8 @@
           "Cost per answer",
           "Models in production"
         ],
-        "primary_fear": "A model version change rewrites how answers sound mid-quarter."
+        "primary_fear": "A model version change rewrites how answers sound mid-quarter.",
+        "link": {"kind": "blocks", "to": "VP Customer Support", "why": "Resists answer changes in the middle of a quarter."}
       },
       {
         "role": "Head of Documentation",
@@ -58,7 +60,8 @@
           "Docs coverage per release",
           "Answers citing current docs"
         ],
-        "primary_fear": "The assistant answers from last release's docs."
+        "primary_fear": "The assistant answers from last release's docs.",
+        "link": {"kind": "reports_to", "to": "CTO", "why": "Publishes on the CTO's release dates."}
       },
       {
         "role": "Data Protection Officer",
@@ -66,7 +69,8 @@
           "Customer data in prompts",
           "Data processing terms"
         ],
-        "primary_fear": "One customer's answer draws on another customer's tickets."
+        "primary_fear": "One customer's answer draws on another customer's tickets.",
+        "link": {"kind": "blocks", "to": "CTO", "why": "Blocks any model route that mixes tenants' tickets."}
       }
     ],
     "veto_holder": {

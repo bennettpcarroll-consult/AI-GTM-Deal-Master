@@ -42,7 +42,8 @@
           "Physician inbox time",
           "Draft acceptance rate"
         ],
-        "primary_fear": "A draft gives advice the physician did not intend, and it goes out in a hurry."
+        "primary_fear": "A draft gives advice the physician did not intend, and it goes out in a hurry.",
+        "link": {"kind": "trusts", "to": "Chief Nursing Officer", "why": "Hears from nursing which drafts get sent unchanged."}
       },
       {
         "role": "Chief Nursing Officer",
@@ -50,7 +51,8 @@
           "Nurse inbox time",
           "Message response time"
         ],
-        "primary_fear": "Nurses spend longer fixing drafts than writing replies."
+        "primary_fear": "Nurses spend longer fixing drafts than writing replies.",
+        "link": {"kind": "reports_to", "to": "CMIO", "why": "Raises draft quality with the CMIO."}
       },
       {
         "role": "Chief Privacy Officer",
@@ -58,7 +60,8 @@
           "Business associate agreements",
           "Reportable breaches"
         ],
-        "primary_fear": "Patient messages end up training a provider's model."
+        "primary_fear": "Patient messages end up training a provider's model.",
+        "link": {"kind": "blocks", "to": "CMIO", "why": "Stops message tools with unclear data terms."}
       },
       {
         "role": "Director of Patient Experience",
@@ -66,7 +69,8 @@
           "Portal satisfaction",
           "Replies within one business day"
         ],
-        "primary_fear": "A cold, generic reply goes to a frightened patient."
+        "primary_fear": "A cold, generic reply goes to a frightened patient.",
+        "link": {"kind": "blocks", "to": "CMIO", "why": "Objects when a reply reads cold to a patient."}
       }
     ],
     "veto_holder": {

@@ -44,7 +44,8 @@
           "Systems in production",
           "Time to accreditation"
         ],
-        "primary_fear": "Defect reports stay a trial for another year."
+        "primary_fear": "Defect reports stay a trial for another year.",
+        "link": {"kind": "trusts", "to": "Chief Information Officer", "why": "Goes to the CIO before promising a date."}
       },
       {
         "role": "Head of ICT Accreditation",
@@ -52,7 +53,8 @@
           "Accreditations completed",
           "Re-accreditations per year"
         ],
-        "primary_fear": "A supplier changes the model and the accreditation no longer holds."
+        "primary_fear": "A supplier changes the model and the accreditation no longer holds.",
+        "link": {"kind": "blocks", "to": "Director, Sustainment Digital", "why": "Restarts accreditation when a supplier changes the model."}
       },
       {
         "role": "Chief Information Officer",
@@ -60,7 +62,8 @@
           "Systems run on the network",
           "Cost per service"
         ],
-        "primary_fear": "Another stack the team has to run on an air-gapped network."
+        "primary_fear": "Another stack the team has to run on an air-gapped network.",
+        "link": {"kind": "trusts", "to": "Head of ICT Accreditation", "why": "Runs only what accreditation has passed."}
       },
       {
         "role": "Chief Counsel, Commercial",
@@ -68,7 +71,8 @@
           "Supplier checks complete",
           "Variation cycle time"
         ],
-        "primary_fear": "A supply chain incident the department hears about late."
+        "primary_fear": "A supply chain incident the department hears about late.",
+        "link": {"kind": "blocks", "to": "Director, Sustainment Digital", "why": "Holds signature until incident duties are written."}
       }
     ],
     "veto_holder": {

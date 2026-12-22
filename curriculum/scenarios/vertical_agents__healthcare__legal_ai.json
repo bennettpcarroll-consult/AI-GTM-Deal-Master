@@ -44,7 +44,8 @@
           "Outside counsel spend",
           "Time to answer a rule question"
         ],
-        "primary_fear": "An answer cites a rule that has already changed."
+        "primary_fear": "An answer cites a rule that has already changed.",
+        "link": {"kind": "trusts", "to": "Associate General Counsel, Regulatory", "why": "Wants regulatory counsel's check on every answer."}
       },
       {
         "role": "SVP Corporate Affairs",
@@ -52,7 +53,8 @@
           "Statements issued on time",
           "Launches cleared by legal"
         ],
-        "primary_fear": "A public statement goes out citing the wrong rule."
+        "primary_fear": "A public statement goes out citing the wrong rule.",
+        "link": {"kind": "reports_to", "to": "Chief Legal Officer", "why": "Clears public statements with the legal chief."}
       },
       {
         "role": "HIPAA Privacy Officer",
@@ -60,7 +62,8 @@
           "Patient information kept in approved systems",
           "Business associate agreements in place"
         ],
-        "primary_fear": "Patient information in a legal file ends up in a vendor's system."
+        "primary_fear": "Patient information in a legal file ends up in a vendor's system.",
+        "link": {"kind": "blocks", "to": "Associate General Counsel, Regulatory", "why": "Keeps patient files out of research tools."}
       },
       {
         "role": "Associate General Counsel, Regulatory",
@@ -68,7 +71,8 @@
           "Days to a state survey",
           "Surveys per lawyer"
         ],
-        "primary_fear": "My lawyers spend more time checking answers than doing the research."
+        "primary_fear": "My lawyers spend more time checking answers than doing the research.",
+        "link": {"kind": "reports_to", "to": "Chief Legal Officer", "why": "Prepares rule surveys for the legal chief."}
       }
     ],
     "veto_holder": {

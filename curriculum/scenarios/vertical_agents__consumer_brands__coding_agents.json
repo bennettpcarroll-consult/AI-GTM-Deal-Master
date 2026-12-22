@@ -45,7 +45,8 @@
           "Engineering time spent on new features",
           "Site availability in peak season"
         ],
-        "primary_fear": "We pay for agents and engineers still lose half their sprints to framework upgrades."
+        "primary_fear": "We pay for agents and engineers still lose half their sprints to framework upgrades.",
+        "link": {"kind": "trusts", "to": "Director of Storefront Engineering", "why": "Lets storefront engineering call the freeze."}
       },
       {
         "role": "Director of Storefront Engineering",
@@ -53,7 +54,8 @@
           "Page load time",
           "Storefront release frequency"
         ],
-        "primary_fear": "An agent's change breaks product pages the week before Black Friday."
+        "primary_fear": "An agent's change breaks product pages the week before Black Friday.",
+        "link": {"kind": "reports_to", "to": "Chief Technology Officer", "why": "Plans upgrades to the CTO's headcount."}
       },
       {
         "role": "Chief Information Security Officer",
@@ -61,7 +63,8 @@
           "PCI audit findings",
           "Outside access to source code"
         ],
-        "primary_fear": "An agent edits checkout inside our card-data scope and we fail the next PCI audit."
+        "primary_fear": "An agent edits checkout inside our card-data scope and we fail the next PCI audit.",
+        "link": {"kind": "blocks", "to": "Director of Storefront Engineering", "why": "Keeps agents out of checkout."}
       },
       {
         "role": "Chief Product Officer",
@@ -69,7 +72,8 @@
           "Roadmap items shipped",
           "Site conversion rate"
         ],
-        "primary_fear": "My roadmap waits another year behind an upgrade shoppers never see."
+        "primary_fear": "My roadmap waits another year behind an upgrade shoppers never see.",
+        "link": {"kind": "trusts", "to": "Chief Technology Officer", "why": "Waits for the CTO to free up the roadmap."}
       }
     ],
     "veto_holder": {

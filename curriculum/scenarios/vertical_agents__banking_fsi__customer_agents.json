@@ -46,7 +46,8 @@
           "Cost to serve per customer",
           "Complaints to the ombudsman"
         ],
-        "primary_fear": "We pay for the agent and the outsourced partner's bill does not fall."
+        "primary_fear": "We pay for the agent and the outsourced partner's bill does not fall.",
+        "link": {"kind": "trusts", "to": "Head of Contact Centre", "why": "Watches the contact centre's repeat calls."}
       },
       {
         "role": "Head of Contact Centre",
@@ -54,7 +55,8 @@
           "Calls answered in twenty seconds",
           "First-contact resolution"
         ],
-        "primary_fear": "Callers loop with the agent, give up and land in my queue angrier."
+        "primary_fear": "Callers loop with the agent, give up and land in my queue angrier.",
+        "link": {"kind": "reports_to", "to": "Chief Operating Officer", "why": "Explains queue times to operations."}
       },
       {
         "role": "Chief Compliance Officer",
@@ -62,7 +64,8 @@
           "Conduct breaches",
           "Vulnerable customer outcomes"
         ],
-        "primary_fear": "The agent pressures a vulnerable customer on a missed payment and the regulator calls it unfair treatment."
+        "primary_fear": "The agent pressures a vulnerable customer on a missed payment and the regulator calls it unfair treatment.",
+        "link": {"kind": "blocks", "to": "Head of Collections", "why": "Stops scripts that press vulnerable customers."}
       },
       {
         "role": "Head of Collections",
@@ -70,7 +73,8 @@
           "Promises to pay kept",
           "Accounts rolling into arrears"
         ],
-        "primary_fear": "The agent agrees payment plans we cannot honour and arrears grow."
+        "primary_fear": "The agent agrees payment plans we cannot honour and arrears grow.",
+        "link": {"kind": "reports_to", "to": "Chief Operating Officer", "why": "Carries an arrears target from operations."}
       }
     ],
     "veto_holder": {

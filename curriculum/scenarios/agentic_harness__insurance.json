@@ -44,7 +44,8 @@
           "Agent incidents",
           "Platform cost per claim"
         ],
-        "primary_fear": "A triage agent misroutes claims for days before anyone notices."
+        "primary_fear": "A triage agent misroutes claims for days before anyone notices.",
+        "link": {"kind": "trusts", "to": "Head of AI Engineering", "why": "Leans on engineering for the severity scores."}
       },
       {
         "role": "Head of AI Engineering",
@@ -52,7 +53,8 @@
           "Prompt releases per month",
           "Regressions caught before release"
         ],
-        "primary_fear": "A prompt change ships on Friday and breaks severity scoring by Monday."
+        "primary_fear": "A prompt change ships on Friday and breaks severity scoring by Monday.",
+        "link": {"kind": "reports_to", "to": "VP Claims Technology", "why": "Ships on the claims technology calendar."}
       },
       {
         "role": "Chief Compliance Officer",
@@ -60,7 +62,8 @@
           "Market conduct findings",
           "Complaint ratio"
         ],
-        "primary_fear": "We cannot show a state examiner why an agent routed a claim the way it did."
+        "primary_fear": "We cannot show a state examiner why an agent routed a claim the way it did.",
+        "link": {"kind": "blocks", "to": "VP Claims Technology", "why": "Freezes routing changes that lack an examiner trail."}
       },
       {
         "role": "CISO",
@@ -68,7 +71,8 @@
           "Agent tool permissions",
           "Claimant data exposure"
         ],
-        "primary_fear": "A triage agent gains access to payment tools it was never meant to touch."
+        "primary_fear": "A triage agent gains access to payment tools it was never meant to touch.",
+        "link": {"kind": "blocks", "to": "Head of AI Engineering", "why": "Refuses tools an agent has no business touching."}
       }
     ],
     "veto_holder": {
