@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { chooseMove, currentBeat, meetingSpeakers, roomDone, setUpRoom, type RoomState } from '@/lib/deal-room';
 import { afterDwellMs, afterScene, isLiving, LIVING } from '@/lib/living';
-import { FIGURE_POSES, FIGURES, figureFits, figurePose, figureSrc } from '@/lib/figures';
+import { FIGURE_POSES, FIGURES, figureFits, figurePose, figureSrc, tableOfFigures, type FigureAngle } from '@/lib/figures';
 import copy from '../../curriculum/living_meeting.json';
 
 const id = 'foundation_models__banking_fsi__openai';
@@ -61,19 +61,30 @@ describe('the living meeting trial', () => {
   });
 
   it('seats people whose every pose is painted, and lets the body say what the engine knows', () => {
-    for (const person of Object.keys(FIGURES)) {
+    for (const key of Object.keys(FIGURES)) {
+      const [person, angle] = key.split('-') as [string, FigureAngle];
       for (const pose of FIGURE_POSES) {
-        const file = join(process.cwd(), 'public', figureSrc(person, pose));
+        const file = join(process.cwd(), 'public', figureSrc(Number(person), angle, pose));
         expect(existsSync(file), file).toBe(true);
-        expect(statSync(file).size, file).toBeLessThan(70 * 1024);
+        expect(statSync(file).size, file).toBeLessThan(60 * 1024);
       }
     }
-    expect(figureFits('cast-14', 'left')).toBe(true);
-    expect(figureFits('cast-14', 'right')).toBe(false);
-    expect(figureFits('cast-16', 'left')).toBe(false);
+    expect(figureFits(14, 'left')).toBe(true);
+    expect(figureFits(999, 'left')).toBe(false);
     expect([figurePose('open', false), figurePose('open', true), figurePose('leaning_in', false)]).toEqual(['listening', 'speaking', 'leaning-in']);
     // A cold buyer stays cold while they talk, and a walk-out stands up.
     expect([figurePose('guarded', true), figurePose('checking_out', true), figurePose('gone', true)]).toEqual(['guarded', 'checking-out', 'leaving']);
+  });
+
+  it('never lets two people at one table make the same gesture in the same mood', () => {
+    const seats = [14, 39, 53, 33].map((person, idx) => ({ person, slot: (['left', 'topLeft', 'topRight', 'right'] as const)[idx]! }));
+    for (const pose of FIGURE_POSES) {
+      const table = tableOfFigures(seats.map((seat) => ({ ...seat, pose })));
+      expect(table.map((seat) => seat.pose), pose).toEqual(seats.map(() => pose));
+    }
+    // The same person twice stands in for two people who share a gesture: the second holds a quieter pose.
+    const twin = { person: 14, slot: 'left' as const };
+    expect(tableOfFigures([{ ...twin, pose: 'leaning-in' }, { ...twin, pose: 'leaning-in' }]).map((seat) => seat.pose)).toEqual(['leaning-in', 'listening']);
   });
 
   it('shows figures in the trial only', () => {

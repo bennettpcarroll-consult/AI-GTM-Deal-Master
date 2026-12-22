@@ -1,28 +1,23 @@
+import built from '@/data/cast/figures.json';
 import type { Posture } from './deal-room';
 import { seatAnchor, type RoomStageManifest, type StageSeatSlot } from './room-stages';
 
-/** People in the chairs (living meeting trial, 2026-12-22): who has painted poses, and the pose each buyer mood shows. */
-export const FIGURE_POSES = ['listening', 'speaking', 'leaning-in', 'guarded', 'checking-out', 'leaving'] as const;
+/**
+ * People in the chairs (living meeting trial, 2026-12-22). Each person has their own gesture for each buyer mood, painted
+ * from the front (far seats) and from the side (near seats; the right one is mirrored). `figures.json` is written by
+ * `scripts/build-figures.mjs`: one letter per pose in `FIGURE_POSES` order, the same letter meaning the same gesture.
+ */
+export const FIGURE_POSES = ['listening', 'leaning-in', 'guarded', 'checking-out', 'speaking', 'leaving'] as const;
 export type FigurePose = (typeof FIGURE_POSES)[number];
+export type FigureAngle = 'side' | 'front';
+export const FIGURES = built as Record<string, string>;
 
-/** Cast members built by `scripts/build-figures.mjs`, and the way they face: a side seat needs a body turned to the table. */
-export const FIGURES: Record<string, 'left' | 'right' | 'front'> = {
-  'cast-14': 'right',
-  'cast-39': 'front',
-  'cast-53': 'front',
-  'cast-33': 'left'
-};
+export const figureAngle = (slot: StageSeatSlot): FigureAngle => (slot === 'left' || slot === 'right' ? 'side' : 'front');
 
-const FACING: Record<StageSeatSlot, 'left' | 'right' | 'front'> = { left: 'right', topLeft: 'front', topCenter: 'front', topRight: 'front', right: 'left' };
+/** A figure sits only where their every pose is painted for that seat; anyone else keeps their portrait card. */
+export const figureFits = (person: number, slot: StageSeatSlot): boolean => `${person}-${figureAngle(slot)}` in FIGURES;
 
-/** A figure sits only where their body faces the table; anyone else keeps their portrait card. */
-export function figureFits(castId: string, slot: StageSeatSlot): boolean {
-  return FIGURES[castId] === FACING[slot];
-}
-
-export function figureSrc(castId: string, pose: FigurePose): string {
-  return `/figures/${castId}/${pose}.webp`;
-}
+export const figureSrc = (person: number, angle: FigureAngle, pose: FigurePose): string => `/figures/cast-${person}/${angle}-${pose}.webp`;
 
 /** Mood first: a buyer who has gone cold stays cold while they talk, so the body never says less than the engine knows. */
 export function figurePose(posture: Posture, speaking: boolean): FigurePose {
@@ -33,9 +28,29 @@ export function figurePose(posture: Posture, speaking: boolean): FigurePose {
   return posture === 'leaning_in' ? 'leaning-in' : 'listening';
 }
 
+export interface FigureSeat {
+  person: number;
+  slot: StageSeatSlot;
+  pose: FigurePose;
+}
+
+const CALMER: Partial<Record<FigurePose, FigurePose>> = { 'leaning-in': 'listening', guarded: 'listening', 'checking-out': 'guarded' };
+
+/** Nobody mirrors the person beside them: a second seat about to make the same gesture holds a quieter pose instead. */
+export function tableOfFigures(seats: FigureSeat[]): FigureSeat[] {
+  const shown = new Set<string>();
+  const gesture = ({ person, slot }: FigureSeat, pose: FigurePose) => `${pose}:${FIGURES[`${person}-${figureAngle(slot)}`]?.[FIGURE_POSES.indexOf(pose)]}`;
+  return seats.map((seat) => {
+    let pose = seat.pose;
+    while (shown.has(gesture(seat, pose)) && CALMER[pose]) pose = CALMER[pose]!;
+    shown.add(gesture(seat, pose));
+    return { ...seat, pose };
+  });
+}
+
 /** Where a figure's 3:4 frame stands, in percent of the painted room: near seats larger, far seats behind the table edge. */
 export function figureFrame(stage: RoomStageManifest, slot: StageSeatSlot, fiveSeats: boolean): { left: string; top: string; width: string } {
-  const near = slot === 'left' || slot === 'right';
+  const near = figureAngle(slot) === 'side';
   return { left: `${seatAnchor(stage, slot, fiveSeats).x}%`, top: near ? '25.7%' : '31.6%', width: near ? '27.9%' : '19.9%' };
 }
 
