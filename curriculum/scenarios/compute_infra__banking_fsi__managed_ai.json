@@ -395,5 +395,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "CIO, Retail Banking",
+      "line": "Tokens are billed by use, but our commit is planned by quarter. If one busy month burns the quarter's AI budget, the forecast is wrong in front of the CFO.",
+      "catch": "If one busy month burns the quarter's AI budget, the forecast is wrong in front of the CFO.",
+      "moves": {
+        "elite": "Then usage needs a ceiling per quarter. What monthly limit would you set, and who gets alerted near it?",
+        "weak": "Usage this size is small next to your commit, so a busy month will not matter.",
+        "trap": "Shall I show you the dashboard where you can watch token usage live?"
+      },
+      "replies": {
+        "elite": "A third of the quarter per month. Alert FinOps at eighty percent.",
+        "weak": "Small is not the same as planned.",
+        "trap": "Watching it overrun does not help the forecast."
+      },
+      "heard": {
+        "elite": "They asked for a limit and an alert.",
+        "weak": "Too small to matter. Missed it.",
+        "trap": "A dashboard, not my point."
+      },
+      "why": "Put a quarterly ceiling and an alert on AI usage so drawdown stays on the forecast finance signed.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Head of Service Operations",
+      "line": "The pilot answers are good. When the assistant does not know, it still gives an answer, and staff repeat it to customers.",
+      "catch": "When the assistant does not know, it still gives an answer, and staff repeat it to customers.",
+      "moves": {
+        "elite": "Then it should say when it does not know. Which topics must always go to a supervisor?",
+        "weak": "Accuracy in the pilot was high, so those cases are rare.",
+        "trap": "Could staff check every answer against the intranet for now?"
+      },
+      "replies": {
+        "elite": "Complaints, hardship and anything about fees. Send those to a supervisor.",
+        "weak": "Rare is still a customer told the wrong thing.",
+        "trap": "Then we are back to eight minutes."
+      },
+      "heard": {
+        "elite": "Topics that always go to a supervisor.",
+        "weak": "Rare enough. Wrong.",
+        "trap": "Handing the checking back to staff."
+      },
+      "why": "Make the assistant say when it does not know and route named topics to a supervisor.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "lower_the_bar"
+      }
+    },
+    "3": {
+      "speaker": "Head of Model Risk",
+      "line": "Wealth wants the newer model the provider released last month. Every new version means a full validation, and my team can do four a year.",
+      "catch": "Every new version means a full validation, and my team can do four a year.",
+      "moves": {
+        "elite": "Then versions need a schedule. Which uses truly need the newer model, and can the rest stay pinned?",
+        "weak": "The newer model scores better everywhere, so validation should be quick.",
+        "trap": "Could wealth try the new model in a pilot before validation?"
+      },
+      "replies": {
+        "elite": "Only portfolio summaries. Everything else stays pinned until autumn.",
+        "weak": "Better scores do not shorten my process.",
+        "trap": "An unvalidated model with clients is a finding."
+      },
+      "heard": {
+        "elite": "A version schedule my team can keep.",
+        "weak": "Quick validation. Wrong.",
+        "trap": "Skipping validation for a pilot."
+      },
+      "why": "Schedule model upgrades around model risk's capacity and keep every other use pinned.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    },
+    "4": {
+      "speaker": "Head of Service Operations",
+      "line": "The CFO likes the drawdown. If the region goes down during a rate change, branches lose the assistant on the busiest day of the year.",
+      "catch": "If the region goes down during a rate change, branches lose the assistant on the busiest day of the year.",
+      "moves": {
+        "elite": "Then the busiest days need a fallback. Which days carry the most questions, and would a second EU region cover them?",
+        "weak": "The cloud's uptime is very high, so an outage that day is unlikely.",
+        "trap": "Should we add service credits so you are paid back if it happens?"
+      },
+      "replies": {
+        "elite": "Rate change days and year end. A second EU region would do.",
+        "weak": "Unlikely is not a plan for rate day.",
+        "trap": "Credits do not answer a customer."
+      },
+      "heard": {
+        "elite": "A fallback for the busiest days.",
+        "weak": "Trust the uptime. No plan.",
+        "trap": "Money back, branches still stuck."
+      },
+      "why": "Cover the busiest days with a second EU region instead of leaning on uptime or credits.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

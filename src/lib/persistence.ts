@@ -22,6 +22,13 @@ export function loadAppState(): AppState {
   }
 }
 
+/** Changes the saved state and tells every open screen. */
+export function updateAppState(change: (state: AppState) => AppState): AppState {
+  const next = change(loadAppState());
+  saveAppState(next);
+  return next;
+}
+
 /**
  * Whether this browser already holds a path, read without building the app state, so the front door can offer
  * "Resume" without loading the store.

@@ -397,5 +397,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Head of AI Product",
+      "line": "Our largest customers write in five languages. If summaries are good only in English, the accounts that pay most get the worst feature.",
+      "catch": "If summaries are good only in English, the accounts that pay most get the worst feature.",
+      "moves": {
+        "elite": "Then early access should include those languages. Which ones matter most?",
+        "weak": "Most of your users read English, so the feature still works for the majority.",
+        "trap": "Shall I show you how good the English summaries read?"
+      },
+      "replies": {
+        "elite": "German, Japanese and French. Twelve large accounts would test them.",
+        "weak": "The majority is not where the revenue is.",
+        "trap": "English is not my worry."
+      },
+      "heard": {
+        "elite": "They asked which languages matter.",
+        "weak": "English is enough. Missed it.",
+        "trap": "A demo, not my point."
+      },
+      "why": "Put the largest customers' languages into early access before the feature is judged.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Head of AI Product",
+      "line": "Early access loves it. Ten accounts generate half the usage, and on a flat price they cost more than they pay.",
+      "catch": "Ten accounts generate half the usage, and on a flat price they cost more than they pay.",
+      "moves": {
+        "elite": "Then heavy use needs a price. What usage should the paid tier include?",
+        "weak": "Heavy users become advocates, so the cost pays back in renewals.",
+        "trap": "Could we throttle those ten accounts quietly?"
+      },
+      "replies": {
+        "elite": "A monthly allowance per seat, then usage pricing above it.",
+        "weak": "Margin does not wait for renewals.",
+        "trap": "They would notice in a week."
+      },
+      "heard": {
+        "elite": "A price for heavy use.",
+        "weak": "Pays back later. Wrong.",
+        "trap": "Throttling in secret."
+      },
+      "why": "Price heavy use with an allowance and overage so cost per account stays under plan.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "lower_the_bar"
+      }
+    },
+    "3": {
+      "speaker": "Head of Trust",
+      "line": "The agent can delete records when a customer asks it to. One mistaken delete in a customer's workspace becomes our incident, not theirs.",
+      "catch": "One mistaken delete in a customer's workspace becomes our incident, not theirs.",
+      "moves": {
+        "elite": "Then deletes need a confirm step and an undo window. Which actions must always ask a person first?",
+        "weak": "The agent follows instructions well, so mistaken deletes should be rare.",
+        "trap": "Could the terms say customers own any agent mistakes?"
+      },
+      "replies": {
+        "elite": "Deletes, permission changes and anything billed. Thirty days to undo.",
+        "weak": "Rare is still an incident report.",
+        "trap": "Terms do not restore a customer's data."
+      },
+      "heard": {
+        "elite": "Confirm and undo for risky actions.",
+        "weak": "Rare enough. Wrong.",
+        "trap": "Pushing it onto customers."
+      },
+      "why": "Make risky agent actions ask a person and keep an undo window.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    },
+    "4": {
+      "speaker": "Head of AI Product",
+      "line": "Finance likes the drawdown. If the provider retires the model we built on, every prompt and quality rating we tuned has to be redone.",
+      "catch": "If the provider retires the model we built on, every prompt and quality rating we tuned has to be redone.",
+      "moves": {
+        "elite": "Then model changes need a tested path. How much notice would you need, and who reruns the quality ratings?",
+        "weak": "Newer models are better, so a retirement is really an upgrade.",
+        "trap": "Should we sign a long contract so the model never changes?"
+      },
+      "replies": {
+        "elite": "Six months. My team reruns them on a fixed test set.",
+        "weak": "Better is not the same as tuned.",
+        "trap": "No contract stops a retirement."
+      },
+      "heard": {
+        "elite": "A tested path for model changes.",
+        "weak": "Retirement is an upgrade. Wrong.",
+        "trap": "Freezing the model on paper."
+      },
+      "why": "Agree notice and a fixed test set so a model retirement is a planned switch.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

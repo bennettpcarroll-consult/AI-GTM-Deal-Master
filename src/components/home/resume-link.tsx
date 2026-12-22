@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { warmActiveDeal } from '@/lib/deal-intent';
 import { hasSavedPath } from '@/lib/persistence';
 
 /**
@@ -29,7 +30,7 @@ export function PrimaryCta({ className, start, arrow = false }: { className: str
   const [saved, setSaved] = useState(false);
   useEffect(() => setSaved(hasSavedPath()), []);
   return (
-    <Link href={saved ? '/path' : '/start'} className={className} data-primary-cta={saved ? 'resume' : 'start'}>
+    <Link href={saved ? '/path' : '/start'} className={className} onPointerEnter={warmActiveDeal} onFocus={warmActiveDeal} data-primary-cta={saved ? 'resume' : 'start'}>
       {saved ? 'Resume my deal' : start}
       {!saved && arrow && <span aria-hidden="true">→</span>}
     </Link>

@@ -1,8 +1,9 @@
 import { z } from 'zod';
 import registry from '../../curriculum/field_signals.json';
 import type { Curriculum } from './curriculum/load';
-import { ALL_VERTICAL_IDS, CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Tier, type VerticalId } from './curriculum/schema';
+import { ALL_VERTICAL_IDS, CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Tier, type VerticalId } from './curriculum/ids';
 import { pathDrillSkillIds } from './skills';
+import { checked } from './curriculum/checked';
 
 /**
  * Field signals: real, dated, cited customer proof from public announcements.
@@ -74,7 +75,7 @@ export function newestFirst(a: FieldSignal, b: FieldSignal): number {
 
 let cached: FieldSignalRegistry | undefined;
 export function loadFieldSignals(): FieldSignalRegistry {
-  cached ??= fieldSignalRegistrySchema.parse(registry);
+  cached ??= checked(fieldSignalRegistrySchema, registry);
   return cached;
 }
 

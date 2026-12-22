@@ -1,4 +1,4 @@
-import { TIERS } from '@/lib/curriculum/schema';
+import { TIERS } from '@/lib/curriculum/ids';
 import { RecapPage } from './recap-page';
 
 /** Pre-renders each pillar recap so the app also works as a static export. */

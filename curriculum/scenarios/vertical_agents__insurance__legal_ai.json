@@ -394,5 +394,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Head of Outsourcing Governance",
+      "line": "A third of our ICT contracts sit with brokers and managing agents, not with us. Your review will mark those compliant when we cannot even change them.",
+      "catch": "Your review will mark those compliant when we cannot even change them.",
+      "moves": {
+        "elite": "Then those need their own label. Which suppliers sit behind brokers, and should the first month leave them out of the backlog?",
+        "weak": "The checklist reads any contract, so broker contracts will be reviewed like the rest.",
+        "trap": "Shall I show you how quickly the review runs on a sample contract?"
+      },
+      "replies": {
+        "elite": "About three hundred. Leave them out, and I build the label with you.",
+        "weak": "Reviewed like the rest is the problem.",
+        "trap": "Speed on a contract we cannot change helps nobody."
+      },
+      "heard": {
+        "elite": "They asked which suppliers sit behind brokers.",
+        "weak": "Like the rest. Missed it.",
+        "trap": "A demo, not my point."
+      },
+      "why": "Let the outsourcing owner separate contracts the insurer cannot change before the backlog is counted.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Head of Operational Resilience",
+      "line": "The pilot flagged gaps, and lawyers fixed the wording. A clause on paper is not an exit plan, and the supervisor tests whether we could actually leave.",
+      "catch": "A clause on paper is not an exit plan, and the supervisor tests whether we could actually leave.",
+      "moves": {
+        "elite": "Then each flag should point to a plan, not just a clause. Who owns exit plans today, and could critical suppliers be linked first?",
+        "weak": "Once the clause is fixed, the supervisor will see the contract is compliant.",
+        "trap": "Could we leave exit plans to your resilience team and keep the review to wording?"
+      },
+      "replies": {
+        "elite": "My team owns them. Link the forty critical ones first.",
+        "weak": "Compliant wording is not a tested exit.",
+        "trap": "Then the review proves nothing to the supervisor."
+      },
+      "heard": {
+        "elite": "Flags tied to real exit plans.",
+        "weak": "Wording equals compliance. Wrong.",
+        "trap": "Handing the hard part back to me."
+      },
+      "why": "Tie each contract flag to the exit plan the supervisor will test, starting with critical suppliers.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "lower_the_bar"
+      }
+    },
+    "3": {
+      "speaker": "Legal Controller",
+      "line": "We licensed sixty seats and consultant hours fell, but only by a fifth. Lawyers still send the hard contracts out because the flags miss non-standard annexes.",
+      "catch": "Lawyers still send the hard contracts out because the flags miss non-standard annexes.",
+      "moves": {
+        "elite": "Then annexes decide the saving. Which annex types get missed, and how many hard contracts went out last month because of them?",
+        "weak": "A fifth in the first months is a good start, and it grows as lawyers get used to it.",
+        "trap": "Would a lower seat price this year help while the annex checks improve?"
+      },
+      "replies": {
+        "elite": "Mostly data processing and subcontractor annexes. Thirty went out.",
+        "weak": "It grows only if the annexes get caught.",
+        "trap": "A discount does not catch an annex."
+      },
+      "heard": {
+        "elite": "They asked which annexes get missed.",
+        "weak": "Wait and see. Not a plan.",
+        "trap": "Price, when the problem is annexes."
+      },
+      "why": "Find the annex types that push work back to consultants before defending progress or cutting the price.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "Group Chief Risk Officer",
+      "line": "The board likes the consultant savings, and the supervisor closed our ICT finding. If your service goes down during a supervisory request, we miss a legal deadline.",
+      "catch": "If your service goes down during a supervisory request, we miss a legal deadline.",
+      "moves": {
+        "elite": "Then that deadline belongs in the contract. Which requests have the shortest deadlines, and what fallback would satisfy you?",
+        "weak": "Our uptime has been excellent all year, so an outage during a request is unlikely.",
+        "trap": "Should we add a service credit so you are paid back if it ever happens?"
+      },
+      "replies": {
+        "elite": "Seventy-two hours on incident reports. An export and offline checklist would do.",
+        "weak": "Unlikely is not a plan for a legal deadline.",
+        "trap": "A credit does not meet the supervisor's deadline."
+      },
+      "heard": {
+        "elite": "A fallback sized to the deadline.",
+        "weak": "Trust our uptime. No fallback.",
+        "trap": "Money back, deadline still missed."
+      },
+      "why": "Size a written fallback to the shortest supervisory deadline instead of leaning on uptime or credits.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

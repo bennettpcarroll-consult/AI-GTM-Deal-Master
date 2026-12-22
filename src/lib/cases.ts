@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import registry from '../../curriculum/cases.json';
 import { competitionFactSchema } from './competition';
-import { ALL_VERTICAL_IDS, CLUSTER_IDS, GLYPH_IDS } from './curriculum/schema';
+import { ALL_VERTICAL_IDS, CLUSTER_IDS, GLYPH_IDS } from './curriculum/ids';
+import { checked } from './curriculum/checked';
 
 /**
  * Case files (Benney, 2026-12-05): a company's bespoke deals, shown up front so a reviewer sees in one glance what was
@@ -61,7 +62,7 @@ export const casesSchema = z
 
 let cached: CaseFile[] | null = null;
 export function loadCases(): CaseFile[] {
-  cached ??= casesSchema.parse(registry).cases;
+  cached ??= checked(casesSchema, registry).cases;
   return cached;
 }
 

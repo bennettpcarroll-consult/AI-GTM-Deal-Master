@@ -392,5 +392,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Head of Engineering",
+      "line": "My engineers already log every agent run themselves. Replaying a bad run still takes them a while. What does a harness add that we lack?",
+      "moves": {
+        "elite": "Good test. When an agent run goes wrong today, how long does it take your engineers to replay exactly what it did?",
+        "weak": "Home-built logging is a great start. A harness just makes it a bit more polished for the team.",
+        "trap": "Our harness replaces all of that in a day. Can I show you a demo of the replay view right now?"
+      },
+      "replies": {
+        "elite": "Days, honestly. Sometimes we never reconstruct it.",
+        "weak": "Polished is not worth a budget line.",
+        "trap": "I did not ask for a demo. I asked what we lack."
+      },
+      "heard": {
+        "elite": "They asked about our worst day, not our logging.",
+        "weak": "A bit more polished. So, not much.",
+        "trap": "A demo instead of an answer."
+      },
+      "why": "Find the gap in the home-built option by asking about its worst day.",
+      "failures": {
+        "weak": "generic_value",
+        "trap": "over_promise"
+      },
+      "catch": "Replaying a bad run still takes them a while."
+    },
+    "2": {
+      "speaker": "CIO",
+      "line": "Our cloud provider bundles agent tracing for free now. My team likes having one less contract. Why would we pay you separately?",
+      "moves": {
+        "elite": "Worth a fair look. Does the bundled tracing meet your audit needs, and who on your side has checked that?",
+        "weak": "Bundled tools are usually quite basic, so most teams outgrow them within a year or so of going live.",
+        "trap": "We will price below the bundle for the first year if you sign now. Would that settle it for you?"
+      },
+      "replies": {
+        "elite": "Nobody has checked it against audit yet. I will get that answered.",
+        "weak": "Usually is not my situation.",
+        "trap": "Below free is not a business model I trust."
+      },
+      "heard": {
+        "elite": "They want the bundle tested against our audit needs.",
+        "weak": "They called the bundle basic. Every vendor does.",
+        "trap": "Pricing below free. Something is off."
+      },
+      "why": "Test a free bundle against the requirement that justifies paying.",
+      "failures": {
+        "weak": "trash_competitor",
+        "trap": "discount_before_value"
+      },
+      "catch": "Our cloud provider bundles agent tracing for free now."
+    },
+    "3": {
+      "speaker": "Head of Finance",
+      "line": "The two new agents are working well. Trace volume tripled when we added them. At ten more, what happens to our tracing bill?",
+      "moves": {
+        "elite": "Let's model it on your runs. How many steps does a typical run take, and would sampling routine runs keep it in budget?",
+        "weak": "Volume usually levels off once the agents stabilize, so ten more probably will not triple it again.",
+        "trap": "We can cap your bill at today's price for unlimited agents. Shall I write that into the renewal?"
+      },
+      "replies": {
+        "elite": "About thirty steps. Sampling routine runs would cut it a lot.",
+        "weak": "Probably is not a forecast.",
+        "trap": "Unlimited at today's price sounds like a trap in year two."
+      },
+      "heard": {
+        "elite": "They want to model it, and they offered sampling.",
+        "weak": "Probably will not triple. That is a guess.",
+        "trap": "Unlimited now, a bill shock later."
+      },
+      "why": "Forecast from runs and steps, and offer a lever that bends the cost.",
+      "failures": {
+        "weak": "accept_vague",
+        "trap": "max_commit"
+      },
+      "catch": "Trace volume tripled when we added them."
+    },
+    "4": {
+      "speaker": "Chief Audit Executive",
+      "line": "Everything else in the contract works for me. If an agent makes a bad call, I need the trace kept for seven years. Can you do that?",
+      "moves": {
+        "elite": "Let's be precise. Which agent decisions need seven years, and could routine runs keep a shorter retention to control cost?",
+        "weak": "Retention is configurable, so I am sure we can set something up that works for your team.",
+        "trap": "Seven years is no problem at all, and we can include it free. Could we sign today, then?"
+      },
+      "replies": {
+        "elite": "Only decisions that touch customers. Routine runs can drop after a year.",
+        "weak": "Sure is not a retention policy.",
+        "trap": "Free seven-year storage. I will need that in writing, and I doubt it."
+      },
+      "heard": {
+        "elite": "They split retention by risk. That I can approve.",
+        "weak": "Configurable, they are sure. Not specific.",
+        "trap": "Free, and sign today. Too easy."
+      },
+      "why": "Scope a retention demand by risk so it is compliant and affordable.",
+      "failures": {
+        "weak": "deferral",
+        "trap": "over_promise"
+      },
+      "catch": "If an agent makes a bad call, I need the trace kept for seven years."
+    }
   }
 }

@@ -402,5 +402,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Policy Admin Platform Lead",
+      "line": "Our policy admin system batches overnight, so half of what an agent reads at noon is yesterday's data. Agents will quote on stale cover.",
+      "catch": "Agents will quote on stale cover.",
+      "moves": {
+        "elite": "That changes the design. Which fields go stale overnight, and should agents be told the data's age before they quote?",
+        "weak": "The layer caches data smartly, so freshness should not be a problem.",
+        "trap": "Liberty saved fourteen thousand claims hours with us. Shall I send you that story?"
+      },
+      "replies": {
+        "elite": "Cover limits and endorsements. Flag their age, and quoting waits on those.",
+        "weak": "Should not be a problem is how a wrong quote gets issued.",
+        "trap": "Their claims system is not our policy admin."
+      },
+      "heard": {
+        "elite": "They asked which fields go stale.",
+        "weak": "Caches smartly. A guess.",
+        "trap": "Another insurer's hours."
+      },
+      "why": "Let the platform lead who knows the batch cycle decide which fields agents can trust before they quote.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Data Protection Officer",
+      "line": "Your pilot ran on masked claims, and in production a claims agent will see injury details. I have not seen how you stop the broker agent seeing the same.",
+      "catch": "I have not seen how you stop the broker agent seeing the same.",
+      "moves": {
+        "elite": "Fair. Which fields should only the claims agent see, and who on your side approves a change to that list?",
+        "weak": "Access policies are configured in the platform, so the broker agent will not see them.",
+        "trap": "Could we go live with claims and broker on one policy, and split them next quarter?"
+      },
+      "replies": {
+        "elite": "Injury and medical fields, claims only. My office approves changes.",
+        "weak": "Will not see them is a promise, not a control I can show.",
+        "trap": "One shared policy is the breach I am here to prevent."
+      },
+      "heard": {
+        "elite": "They let us own the field list.",
+        "weak": "Configured somewhere. No detail.",
+        "trap": "Share now, split later. No."
+      },
+      "why": "Let the data protection owner set which agent sees injury data before production.",
+      "failures": {
+        "weak": "dodge_governance",
+        "trap": "work_around_veto"
+      }
+    },
+    "3": {
+      "speaker": "Head of IT Finance",
+      "line": "The storm in October pushed us up a credit tier, and claims volume fell back in November. Nobody mentioned the tier stays.",
+      "catch": "Nobody mentioned the tier stays.",
+      "moves": {
+        "elite": "That should have been said up front. Could we set the tier on a normal month, with storm weeks priced as a separate burst?",
+        "weak": "Storms are part of insurance, so a higher tier is the safe place to sit.",
+        "trap": "We can credit one month. Shall we lock you on the top tier so storms never move it?"
+      },
+      "replies": {
+        "elite": "A normal-month tier with a storm burst I can budget. Write it up.",
+        "weak": "The safe place for you is not the safe place for my budget.",
+        "trap": "Locking the top tier is paying for storms every month."
+      },
+      "heard": {
+        "elite": "They priced the storm separately.",
+        "weak": "Sit high, stay safe. For whom?",
+        "trap": "Credit, then upsell."
+      },
+      "why": "Fix how storm weeks are priced before you defend the tier or sell a bigger one.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "Chief Actuary",
+      "line": "The board likes the settlement numbers, and reserves look cleaner than they have in years. Settling faster on wrong data hits our loss ratio later.",
+      "catch": "Settling faster on wrong data hits our loss ratio later.",
+      "moves": {
+        "elite": "The right worry. Which claim types should agents never settle alone, and what check would your reserving team want on the rest?",
+        "weak": "Agents only act on governed APIs, so the data they settle on is correct.",
+        "trap": "Faster settlement usually improves loss ratio. Could we review that at the renewal?"
+      },
+      "replies": {
+        "elite": "Bodily injury stays with handlers. A weekly sample on the rest.",
+        "weak": "Governed access is not the same as correct data.",
+        "trap": "Usually is not a reserve I can sign."
+      },
+      "heard": {
+        "elite": "They let us decide what agents settle.",
+        "weak": "Governed means correct. It does not.",
+        "trap": "Settle fast, check later."
+      },
+      "why": "Let the actuary decide which claims agents can settle before the board signs.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

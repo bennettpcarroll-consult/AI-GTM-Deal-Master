@@ -393,5 +393,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Head of Data Engineering",
+      "line": "Half the data behind KYC and AML investigation search still sits in systems your platform cannot read yet. The other half is clean and already in our warehouse.",
+      "moves": {
+        "elite": "That matters. Which sources hold that half, and which of them would the work actually fail without on day one?",
+        "weak": "We have connectors for most systems, so I am sure we can cover the gaps as we go.",
+        "trap": "Then the fastest route is to copy everything into our platform first. Shall we scope that migration now?"
+      },
+      "replies": {
+        "elite": "Two of them really matter. The rest is nice to have.",
+        "weak": "Sure is not a plan for the two we cannot live without.",
+        "trap": "Copying everything is a year-long project, not a fast route."
+      },
+      "heard": {
+        "elite": "They want to know which gaps actually matter.",
+        "weak": "They will cover gaps as they go. Vague.",
+        "trap": "A migration pitch before they know the data."
+      },
+      "why": "Separate the data needed on day one from the data that can wait.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      },
+      "catch": "Half the data behind KYC and AML investigation search still sits in systems your platform cannot read yet."
+    },
+    "2": {
+      "speaker": "CIO",
+      "line": "Our warehouse vendor says they can cover KYC and AML investigation search in their next release. It would come inside our existing contract. Why buy something new?",
+      "moves": {
+        "elite": "Worth checking. What date have they committed to, and would it meet your criteria on access controls?",
+        "weak": "Their roadmap tends to slip, so we would not rely on it if we were in your position right now.",
+        "trap": "We are cheaper than their add-on will be anyway. Shall I put a side-by-side quote together for you?"
+      },
+      "replies": {
+        "elite": "No date, and access controls were not mentioned. I will ask them.",
+        "weak": "You would say that about a competitor.",
+        "trap": "I asked why buy something new, not for a quote."
+      },
+      "heard": {
+        "elite": "They tested the roadmap against our criteria.",
+        "weak": "They are knocking the competitor. Predictable.",
+        "trap": "A quote, when I asked about need."
+      },
+      "why": "Test a roadmap promise against a date and the buyer's criteria.",
+      "failures": {
+        "weak": "trash_competitor",
+        "trap": "rate_card"
+      },
+      "catch": "Our warehouse vendor says they can cover KYC and AML investigation search in their next release."
+    },
+    "3": {
+      "speaker": "Head of Finance",
+      "line": "Credits for KYC and AML investigation search ran out three weeks early. The results themselves were good. Finance wants to know if this will happen every quarter.",
+      "moves": {
+        "elite": "Let's check before we answer. Which queries burned the credits early, and would a monthly cap per team keep it inside plan?",
+        "weak": "Running out early shows strong adoption. Is that not exactly what you wanted from the rollout?",
+        "trap": "We can top up the credits now at a discount, so nobody notices the overrun this quarter."
+      },
+      "replies": {
+        "elite": "A few heavy queries from one team. A cap per team would keep it in plan.",
+        "weak": "Strong adoption that blows the budget is still a problem for me.",
+        "trap": "Nobody noticing is exactly what worries finance."
+      },
+      "heard": {
+        "elite": "They want the cause and a cap, not praise.",
+        "weak": "They framed an overrun as a win.",
+        "trap": "Hide the overrun with a discount. No."
+      },
+      "why": "Explain an overrun and propose a control before you sell more credits.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      },
+      "catch": "Credits for KYC and AML investigation search ran out three weeks early."
+    },
+    "4": {
+      "speaker": "Chief Privacy Officer",
+      "line": "The security review went well. Before anyone signs, I need to know where the indexed copies of our data live and who can delete them.",
+      "moves": {
+        "elite": "That should be in writing. Where would you need them hosted, and would a deletion clause with a 30-day deadline cover it?",
+        "weak": "Our standard security documentation covers that in detail, so I can send it across after the meeting.",
+        "trap": "It is all encrypted, so where it lives does not really matter. Could we sign today and confirm details later?"
+      },
+      "replies": {
+        "elite": "In our region, with deletion inside 30 days, written into the agreement. Then I sign off.",
+        "weak": "Documentation is not a commitment.",
+        "trap": "Where it lives is the whole question."
+      },
+      "heard": {
+        "elite": "They offered the clause I would have asked for.",
+        "weak": "Send documentation later. Still no answer.",
+        "trap": "Encrypted, so sign now. That is not an answer."
+      },
+      "why": "Turn a data question into a written term with a deadline.",
+      "failures": {
+        "weak": "deferral",
+        "trap": "dodge_governance"
+      },
+      "catch": "Before anyone signs, I need to know where the indexed copies of our data live and who can delete them."
+    }
   }
 }

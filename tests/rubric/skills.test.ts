@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildCurriculum, CurriculumError, CURRICULUM_SOURCES, loadCurriculum, pathVertical, scenarioFor, signalDefinitions } from '../../src/lib/curriculum/load';
+import { buildCurriculum, CurriculumError, CURRICULUM_SOURCES } from '../../src/lib/curriculum/full';
+import { loadCurriculum, pathVertical, scenarioFor, signalDefinitions } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, SIGNAL_IDS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { composeScenario } from '../../src/lib/composer';
 import { sendLearnerMessage, startSimulation, type SimContext } from '../../src/lib/simulator';

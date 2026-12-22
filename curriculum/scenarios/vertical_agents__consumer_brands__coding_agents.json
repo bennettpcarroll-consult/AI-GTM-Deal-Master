@@ -405,5 +405,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Staff Engineer, Product Pages",
+      "line": "Our product pages carry years of A/B test leftovers. Half of those branches still drive revenue for some brand. An agent will see dead code and delete it.",
+      "catch": "Half of those branches still drive revenue for some brand.",
+      "moves": {
+        "elite": "That is the real risk. Which experiment branches still earn revenue, and could we mark those for your review before the agent touches them?",
+        "weak": "The agent checks usage before it removes anything, so live branches should be safe.",
+        "trap": "Our agent has upgraded big storefronts before. Shall I send you the Halfords story?"
+      },
+      "replies": {
+        "elite": "About sixty branches. Mark them, and I review every change near them.",
+        "weak": "Should be safe is how a brand loses a week of sales.",
+        "trap": "Another retailer's story does not know our experiments."
+      },
+      "heard": {
+        "elite": "They asked which branches still earn.",
+        "weak": "Should be safe. A guess.",
+        "trap": "Someone else's site, not ours."
+      },
+      "why": "Let the engineer who knows the revenue paths mark them before the agent changes anything.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Head of Payments Security",
+      "line": "Your pilot never went near checkout. Upgrading checkout means the agent reads code inside card-data scope. I have not seen how you keep it out of the payment vault.",
+      "catch": "I have not seen how you keep it out of the payment vault.",
+      "moves": {
+        "elite": "Fair. Which repositories would you let it read, and who on your side approves each checkout change?",
+        "weak": "The agent never sees card numbers, so checkout should not change your PCI scope.",
+        "trap": "Could we upgrade checkout on the pilot's access now and have the assessor review it after peak?"
+      },
+      "replies": {
+        "elite": "Checkout front end only, never the vault. My team approves. Put that in writing.",
+        "weak": "Should not change is not something an assessor signs.",
+        "trap": "Review after peak. That is a finding, not a plan."
+      },
+      "heard": {
+        "elite": "They let us draw the boundary.",
+        "weak": "Never sees card numbers. No detail.",
+        "trap": "Ask the assessor later. No."
+      },
+      "why": "Let the payments security owner set the boundary and the approver before checkout is touched.",
+      "failures": {
+        "weak": "dodge_governance",
+        "trap": "work_around_veto"
+      }
+    },
+    "3": {
+      "speaker": "Finance Director, Technology",
+      "line": "Agent credits came in thirty-five percent over plan in September. The upgrades landed. Nobody said the bill would jump right before the freeze.",
+      "catch": "Nobody said the bill would jump right before the freeze.",
+      "moves": {
+        "elite": "Let's find the cause. Was the jump from teams rushing services before the freeze, or from agents rerunning failed builds?",
+        "weak": "Usage always peaks before a freeze, and it drops back to normal over the winter.",
+        "trap": "We can credit September this once. Shall we lift the October budget so it does not happen again?"
+      },
+      "replies": {
+        "elite": "Rushed services. Twelve teams queued work the same fortnight.",
+        "weak": "Drops back is not a forecast I can send the CFO.",
+        "trap": "Lifting the budget is how it happens again."
+      },
+      "heard": {
+        "elite": "They went after the cause first.",
+        "weak": "It drops back. Trust me.",
+        "trap": "Credit it, then raise the budget. No."
+      },
+      "why": "Find what drove the jump before you defend the bill or ask for more budget.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "Chief Digital Officer",
+      "line": "The board likes the dates, and this peak carries the largest traffic forecast we have ever planned for. If an agent change breaks search on Black Friday, how fast is it rolled back?",
+      "catch": "If an agent change breaks search on Black Friday, how fast is it rolled back?",
+      "moves": {
+        "elite": "The right question for peak. What rollback time would you need, and should agent merges stop for the last two weeks before the freeze?",
+        "weak": "Agent changes go through the same tests as yours, so a break on Black Friday is very unlikely.",
+        "trap": "Breaks are rare with our agents. Could we leave a rollback plan out until after the holidays?"
+      },
+      "replies": {
+        "elite": "Five minutes, and yes, no agent merges the last two weeks. That is the plan.",
+        "weak": "Very unlikely is not a peak plan.",
+        "trap": "After the holidays is too late for a rollback plan."
+      },
+      "heard": {
+        "elite": "They let us set rollback and the stop date.",
+        "weak": "Very unlikely. Not a plan.",
+        "trap": "Trust the agent, skip rollback."
+      },
+      "why": "Let the peak owner set the rollback time and the merge stop before the board signs.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

@@ -404,5 +404,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Lead Fraud Investigator",
+      "line": "Half our confirmed fraud last year came from brokers we already suspected, and that suspicion lives in investigators' notes, not any system. The bootcamp will model the systems and miss the notes.",
+      "catch": "The bootcamp will model the systems and miss the notes.",
+      "moves": {
+        "elite": "That changes what we model. Where do those notes live, and could the bootcamp bring broker suspicion in as its own object?",
+        "weak": "The platform connects to any source, so the notes will come in with the rest.",
+        "trap": "Fannie Mae built a crime detection unit on our platform. Shall I send you their story?"
+      },
+      "replies": {
+        "elite": "A shared spreadsheet and case comments. Model brokers first, and I will help.",
+        "weak": "Will come in is how notes get lost again.",
+        "trap": "Their brokers are not our brokers."
+      },
+      "heard": {
+        "elite": "They asked where the notes live.",
+        "weak": "Any source. A guess.",
+        "trap": "Another lender's unit."
+      },
+      "why": "Let the investigator who holds the unwritten knowledge shape what the bootcamp models.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Model Validation Lead",
+      "line": "Your bootcamp model scored alerts on test data, and production means it decides which loans get held. I have not seen how a validator can rerun a flag a year from now.",
+      "catch": "I have not seen how a validator can rerun a flag a year from now.",
+      "moves": {
+        "elite": "Fair. What would a validator need to rerun a flag, and who on your side signs off a model change?",
+        "weak": "Every decision is logged in the platform, so rerunning it should be easy.",
+        "trap": "Could we go live on the bootcamp model and document it for validation next quarter?"
+      },
+      "replies": {
+        "elite": "Data snapshot, model version, reason. My team signs changes. Write it down.",
+        "weak": "Should be easy is not a validation standard.",
+        "trap": "Document later is the exam finding."
+      },
+      "heard": {
+        "elite": "They let us set what a rerun needs.",
+        "weak": "Logged somewhere. No detail.",
+        "trap": "Live now, validate later. No."
+      },
+      "why": "Let the validator define what a rerun needs before the model holds a real loan.",
+      "failures": {
+        "weak": "dodge_governance",
+        "trap": "work_around_veto"
+      }
+    },
+    "3": {
+      "speaker": "Finance Business Partner, Operations",
+      "line": "Year one was priced for one use case, and appraisal fraud quietly started using the platform in month nine. Nobody told us a second use case changes the agreement.",
+      "catch": "Nobody told us a second use case changes the agreement.",
+      "moves": {
+        "elite": "That should have been raised in month nine. Could appraisal stay at the year-one rate, with a rule for adding use cases?",
+        "weak": "More use cases mean more value, so the agreement was always going to grow.",
+        "trap": "We can waive appraisal this year. Shall we move you to the enterprise agreement now so it never comes up?"
+      },
+      "replies": {
+        "elite": "Year-one rate, and a written rule for adding use cases. I can take that to the CFO.",
+        "weak": "Always going to grow is not a forecast.",
+        "trap": "Waive it, then lock us in bigger. No."
+      },
+      "heard": {
+        "elite": "They fixed the rule, not just the bill.",
+        "weak": "More value, pay more. Unplanned.",
+        "trap": "Waive, then upsell."
+      },
+      "why": "Agree how new use cases get priced before you defend the bill or sell the bigger agreement.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "Chief Compliance Officer",
+      "line": "The board likes the fraud numbers, and the examiner's last letter was the cleanest in years. If a flag holds a loan because of a borrower's neighbourhood, that is fair lending, not fraud.",
+      "catch": "If a flag holds a loan because of a borrower's neighbourhood, that is fair lending, not fraud.",
+      "moves": {
+        "elite": "That is the test that matters. Which data should never drive a flag, and how often would compliance want to check outcomes by group?",
+        "weak": "The model only uses fraud signals, so fair lending should not be affected.",
+        "trap": "Bias is unlikely with fraud data. Could we run a fair lending review at renewal?"
+      },
+      "replies": {
+        "elite": "No location below county. A monthly outcome check by group. That I can sign.",
+        "weak": "Should not be affected is what every fair lending case starts with.",
+        "trap": "Renewal is after the exam."
+      },
+      "heard": {
+        "elite": "They let compliance set the rule.",
+        "weak": "Fraud only, so fine. No.",
+        "trap": "Unlikely, so wait."
+      },
+      "why": "Let compliance decide which data can never drive a flag before the board signs.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

@@ -15,6 +15,8 @@ import { catalogSummary, heroRival, stackLayers } from '@/components/home/matrix
 import { PrimaryCta, ResumeLink } from '@/components/home/resume-link';
 import { StackMatrix } from '@/components/home/stack-matrix';
 import { loadCompetition } from '@/lib/competition';
+// Built once on the server from every deal; none of it ships to the browser.
+import '@/lib/curriculum/full';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { castLookup } from '@/lib/role-archetypes';
 import { publicAsset } from '@/lib/logos';

@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NAME_ONLY_LINE, loadCurriculum, signalDefinitions } from '../../src/lib/curriculum/load';
+import { NAME_ONLY_LINE } from '../../src/lib/curriculum/full';
+import { loadCurriculum, signalDefinitions } from '../../src/lib/curriculum/load';
 import type { SignalId } from '../../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, roomDone, setUpRoom, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import { allSessions } from '../../src/lib/paths';

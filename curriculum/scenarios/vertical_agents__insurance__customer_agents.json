@@ -404,5 +404,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Senior Nurse Reviewer",
+      "line": "Some requests look routine, but the member already hit an annual limit last month. Our limits sit in a separate system. The agent will approve them anyway.",
+      "catch": "The agent will approve them anyway.",
+      "moves": {
+        "elite": "That is the risk that matters. Where do annual limits live today, and could we send any member near a limit to your nurses first?",
+        "weak": "The agent checks the coverage rules on each request, so limits should be caught.",
+        "trap": "Our agent already handles authorisation calls for an insurer in Colombia. Shall I send you that story?"
+      },
+      "replies": {
+        "elite": "Limits are in the benefits system. Route anyone within ten percent of a limit to us.",
+        "weak": "Should be caught is how we pay for something twice.",
+        "trap": "Another insurer's story does not know our limits."
+      },
+      "heard": {
+        "elite": "They asked where limits live.",
+        "weak": "Should be caught. A guess.",
+        "trap": "Someone else's plan, not ours."
+      },
+      "why": "Let the nurse who knows where limits hide route those members before the agent approves anything.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Head of Compliance",
+      "line": "Your pilot only answered members. Clinic calls mean the agent speaks for us on coverage to providers. I have not seen how it records why each request was approved.",
+      "catch": "I have not seen how it records why each request was approved.",
+      "moves": {
+        "elite": "Fair. What would you need recorded for each approval, and who on your side checks a sample each week?",
+        "weak": "Every call is logged on our side, so the reasons should be easy to pull later.",
+        "trap": "Could we open clinic calls on the pilot's logging now and add approval reasons after January?"
+      },
+      "replies": {
+        "elite": "The rule it applied and the request details. My team samples weekly. Write that down.",
+        "weak": "Easy to pull later is not an audit trail.",
+        "trap": "Reasons after January. That is a finding, not a plan."
+      },
+      "heard": {
+        "elite": "They let us set the record and the check.",
+        "weak": "Logged on their side. No detail.",
+        "trap": "Go live, record later. No."
+      },
+      "why": "Let the compliance owner set what each approval records before the agent speaks to clinics.",
+      "failures": {
+        "weak": "dodge_governance",
+        "trap": "work_around_veto"
+      }
+    },
+    "3": {
+      "speaker": "Finance Director, Health Operations",
+      "line": "Resolutions came in a third over plan in January. Members were happy. Nobody said a call about two procedures would bill as two resolutions.",
+      "catch": "Nobody said a call about two procedures would bill as two resolutions.",
+      "moves": {
+        "elite": "Let's find the cause. How many calls carried two requests, and were those clinics batching requests or members asking twice?",
+        "weak": "January is always heavy, and resolutions settle back to plan by spring.",
+        "trap": "We can credit January once. Shall we raise February's budget to cover the peak?"
+      },
+      "replies": {
+        "elite": "Clinics batching. A quarter of their calls carried two or more.",
+        "weak": "Settle back is not a number I can file.",
+        "trap": "Raising the budget is how this repeats."
+      },
+      "heard": {
+        "elite": "They went after the cause first.",
+        "weak": "It settles. Trust me.",
+        "trap": "Credit it, then spend more. No."
+      },
+      "why": "Find what drove the overrun before you defend the bill or ask for more budget.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "Chief Actuary",
+      "line": "The board likes the turnaround, and appeals are the lowest we have recorded in five years. If approvals creep up a little each month, who sees it before medical cost does?",
+      "catch": "If approvals creep up a little each month, who sees it before medical cost does?",
+      "moves": {
+        "elite": "The right test. What approval rate by request type should trigger a review, and who on your side should get that report monthly?",
+        "weak": "The agent only approves what the rules allow, so a creep in approvals is very unlikely.",
+        "trap": "Drift like that is rare with our agent. Could we set up the reporting after the first year?"
+      },
+      "replies": {
+        "elite": "Two points above last year's rate by type. My team gets it monthly. That is the plan.",
+        "weak": "Very unlikely is not something I can price.",
+        "trap": "After a year, medical cost has already told us."
+      },
+      "heard": {
+        "elite": "They let us set the trigger and the report.",
+        "weak": "Very unlikely. Not a plan.",
+        "trap": "Trust the agent, report later."
+      },
+      "why": "Let the actuary set the drift trigger and the report before the board signs.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

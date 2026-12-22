@@ -395,5 +395,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "VP Cloud Engineering",
+      "line": "Our cloud team says they can reserve GPU capacity for radiology imaging inference themselves. They think next quarter is realistic. Why would we need you?",
+      "moves": {
+        "elite": "Fair challenge. What would your cloud team have to guarantee on capacity and timing, and what if next quarter slips?",
+        "weak": "That could work for a while. We would still love to stay close as a backup option for you, just in case.",
+        "trap": "Our reserved pricing beats anything your cloud team can get. Shall I send you a quote for next quarter today?"
+      },
+      "replies": {
+        "elite": "They cannot guarantee anything before the next budget cycle. If it slips, that lands on me.",
+        "weak": "A backup vendor is not something I fund.",
+        "trap": "I did not ask for a quote. I asked why we need you."
+      },
+      "heard": {
+        "elite": "They asked what our own team can actually promise.",
+        "weak": "They will settle for being the backup.",
+        "trap": "Straight to a quote. They did not answer me."
+      },
+      "why": "Test the alternative against what it must guarantee before you argue against it.",
+      "failures": {
+        "weak": "hand_over_control",
+        "trap": "over_promise"
+      },
+      "catch": "They think next quarter is realistic."
+    },
+    "2": {
+      "speaker": "CFO",
+      "line": "The board approved this year's budget without a question. If spend on radiology imaging inference doubles next year, this stops being a rounding error. What protects us?",
+      "moves": {
+        "elite": "Which number would you need capped, the monthly spend or the cost per run, before you would let it scale?",
+        "weak": "Usage tends to settle once teams get used to it, so the forecast is probably on the high side.",
+        "trap": "We can lock a two-year rate today, so any growth in spend stays at this year's price for you. Shall we?"
+      },
+      "replies": {
+        "elite": "Cost per run. If that holds, I can defend the total growing.",
+        "weak": "Probably is not a control. I need something I can enforce.",
+        "trap": "A locked rate on volume we cannot forecast is a bet, not protection."
+      },
+      "heard": {
+        "elite": "They asked which cost I actually have to defend.",
+        "weak": "They are guessing our usage will settle.",
+        "trap": "They want a two-year lock before the facts."
+      },
+      "why": "Find the one number finance must control, then design the deal around it.",
+      "failures": {
+        "weak": "accept_vague",
+        "trap": "max_commit"
+      },
+      "catch": "If spend on radiology imaging inference doubles next year, this stops being a rounding error."
+    },
+    "3": {
+      "speaker": "VP Finance",
+      "line": "Last month's GPU bill came in 40 percent over plan. Usage across the rest of our estate stayed flat. Before anything expands, I need to know what drove it.",
+      "moves": {
+        "elite": "Let's find it together. Which jobs drove the spike, and would a per-team budget alert have caught it in the first week?",
+        "weak": "I will ask our team to look into the bill and come back to you with an explanation next week.",
+        "trap": "We can credit back part of last month so the bill lands on plan. Shall we move on to the expansion?"
+      },
+      "replies": {
+        "elite": "Two teams reran jobs nobody had capped. An alert in week one would have stopped it.",
+        "weak": "Next week, the expansion vote has already happened.",
+        "trap": "Credits hide the problem. I need to know what drove it."
+      },
+      "heard": {
+        "elite": "They want the cause and a guardrail, not an excuse.",
+        "weak": "They will look into it. So, nothing yet.",
+        "trap": "Credits, to make the problem disappear before the vote."
+      },
+      "why": "Diagnose a bill shock and add a guardrail before you ask for more spend.",
+      "failures": {
+        "weak": "deferral",
+        "trap": "discount_before_value"
+      },
+      "catch": "Last month's GPU bill came in 40 percent over plan."
+    },
+    "4": {
+      "speaker": "General Counsel",
+      "line": "I have read the order form, and the pricing works for me. There is no exit clause if your capacity falls short. I will not sign it like that.",
+      "moves": {
+        "elite": "That is fair. What exit terms would you need if capacity falls short, and can we draft them with your team this week?",
+        "weak": "Capacity shortfalls are very rare for us, so in practice that clause has never been needed by a customer.",
+        "trap": "Could we sign as it stands and add an exit side letter after, so the order still lands this quarter?"
+      },
+      "replies": {
+        "elite": "Ninety days to exit, with credits if capacity misses two months running. Send your draft by Friday.",
+        "weak": "Rare is not a contract term.",
+        "trap": "A side letter after signature is the clause I asked for, only weaker."
+      },
+      "heard": {
+        "elite": "They asked for my terms and offered a date.",
+        "weak": "Rare, so they will not write it down.",
+        "trap": "Sign now, fix later. That is how we get burned."
+      },
+      "why": "Treat a late redline as a term to draft, not an obstacle to route around.",
+      "failures": {
+        "weak": "defensive",
+        "trap": "sequential_paper"
+      },
+      "catch": "There is no exit clause if your capacity falls short."
+    }
   }
 }

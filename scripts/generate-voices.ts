@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import '../src/lib/curriculum/full';
 import { loadCurriculum } from '../src/lib/curriculum/load';
 import { archetypeForRole, type RoleArchetype } from '../src/lib/role-archetypes';
 

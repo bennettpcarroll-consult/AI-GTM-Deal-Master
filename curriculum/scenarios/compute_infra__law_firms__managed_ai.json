@@ -394,5 +394,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Head of Knowledge Management",
+      "line": "Half our best precedents sit in partners' own folders, not the document system. If the assistant only reads the system, it misses the work partners trust most.",
+      "catch": "If the assistant only reads the system, it misses the work partners trust most.",
+      "moves": {
+        "elite": "Then those folders decide the pilot. Which partners hold the most-used precedents, and would they share them?",
+        "weak": "The document system holds most of the firm's work, so coverage is already good.",
+        "trap": "Shall I show you how fast it searches the document system?"
+      },
+      "replies": {
+        "elite": "Six partners in litigation. They will share if we credit them.",
+        "weak": "Most is not the work partners trust.",
+        "trap": "Fast on the wrong folders helps nobody."
+      },
+      "heard": {
+        "elite": "They asked whose folders matter.",
+        "weak": "Coverage is fine. Missed it.",
+        "trap": "A search demo, not my point."
+      },
+      "why": "Bring the partner folders that hold trusted precedents into the pilot before it is judged.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Chief Innovation Officer",
+      "line": "The pilot is popular. Lawyers now ask it to read whole data rooms, and IT finance says one matter used a month of the group's budget in a day.",
+      "catch": "Lawyers now ask it to read whole data rooms, and IT finance says one matter used a month of the group's budget in a day.",
+      "moves": {
+        "elite": "Then large matters need their own budget line. Which matters justify one?",
+        "weak": "That matter will bill the client, so the cost evens out.",
+        "trap": "Could we block questions over a certain length?"
+      },
+      "replies": {
+        "elite": "Deals over fifty million. The practice head approves going over.",
+        "weak": "Most clients cap what we can pass on.",
+        "trap": "Then the big matters go back to associates."
+      },
+      "heard": {
+        "elite": "A budget line for large matters.",
+        "weak": "The client pays. Wrong.",
+        "trap": "Blocking the useful questions."
+      },
+      "why": "Give large matters their own approved budget line so drawdown stays on plan.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "lower_the_bar"
+      }
+    },
+    "3": {
+      "speaker": "Firm General Counsel",
+      "line": "Corporate wants to use the assistant on a client's own documents during a live deal. That client's engagement letter bars any new subprocessor.",
+      "catch": "That client's engagement letter bars any new subprocessor.",
+      "moves": {
+        "elite": "Then that client stays out until consent is in. Which clients have that clause, and who asks them?",
+        "weak": "Everything stays in your tenant, so the clause should not apply.",
+        "trap": "Could corporate use it on that deal and tell the client afterwards?"
+      },
+      "replies": {
+        "elite": "About forty clients. The relationship partner asks, I approve the wording.",
+        "weak": "The clause names the provider, not the tenant.",
+        "trap": "That is a breach of the letter."
+      },
+      "heard": {
+        "elite": "Consent first, client by client.",
+        "weak": "Tenant equals consent. Wrong.",
+        "trap": "Asking forgiveness on a live deal."
+      },
+      "why": "Keep restricted clients out until their relationship partner gets written consent.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    },
+    "4": {
+      "speaker": "Head of Knowledge Management",
+      "line": "The committee likes the drawdown. If a new model version phrases precedents differently, partners will think the firm's language changed and stop trusting it.",
+      "catch": "If a new model version phrases precedents differently, partners will think the firm's language changed and stop trusting it.",
+      "moves": {
+        "elite": "Then model changes need your team's review first. How many test questions would you rerun before a switch?",
+        "weak": "Newer models write better, so partners will welcome the change.",
+        "trap": "Should we switch models quietly and watch for complaints?"
+      },
+      "replies": {
+        "elite": "Two hundred, from our precedent bank. My team signs off.",
+        "weak": "Better is not the firm's language.",
+        "trap": "Complaints from partners are the expensive kind."
+      },
+      "heard": {
+        "elite": "A review before any model switch.",
+        "weak": "Newer is better. Wrong.",
+        "trap": "Switching quietly."
+      },
+      "why": "Rerun a fixed set of precedent questions and get knowledge sign-off before any model switch.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { TIERS } from '@/lib/curriculum/schema';
+import { TIERS } from '@/lib/curriculum/ids';
 import { RoomPage } from './room-page';
 
 const MODES = ['drill-1', 'drill-2', 'drill-3', 'boss'] as const;

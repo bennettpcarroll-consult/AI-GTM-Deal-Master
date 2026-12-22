@@ -15,7 +15,7 @@ import { categoryStyle, type CategoryPalette } from '@/lib/brand';
 import { casesFor } from '@/lib/cases';
 import { loadCompetition, seatsFor, seatVerticals } from '@/lib/competition';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { ALL_VERTICAL_IDS, CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type MarketVerticalId, type Tier, type VerticalId } from '@/lib/curriculum/schema';
+import { ALL_VERTICAL_IDS, CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type MarketVerticalId, type Tier, type VerticalId } from '@/lib/curriculum/ids';
 import { drillIdOf, meetingState, meetingStateWord } from '@/lib/meeting-state';
 import { dealMeeting, pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
 import { addOrActivateTrajectory, markSignalsSeen, setReviewer } from '@/lib/store';

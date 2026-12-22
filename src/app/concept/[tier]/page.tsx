@@ -1,4 +1,4 @@
-import { TIERS } from '@/lib/curriculum/schema';
+import { TIERS } from '@/lib/curriculum/ids';
 import { ConceptPage } from './concept-page';
 
 /** Pre-renders each pillar's concept card so the app also works as a static export. */

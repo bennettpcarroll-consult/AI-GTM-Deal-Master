@@ -405,5 +405,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Principal Engineer, eConsent",
+      "line": "Our consent flows carry rules from a dozen ethics committees. Some differ by country for reasons nobody wrote down. An agent will make them all the same.",
+      "catch": "Some differ by country for reasons nobody wrote down.",
+      "moves": {
+        "elite": "That is the risk that matters. Which country rules came from an ethics committee ruling, and could we flag those for your review first?",
+        "weak": "The agent reads the existing flows closely, so it should keep the country differences intact.",
+        "trap": "Our agent has worked on GxP systems before. Shall I send you the Evinova story?"
+      },
+      "replies": {
+        "elite": "Nine countries. Flag them, and I review every change near them.",
+        "weak": "Should keep them is how a consent form gets withdrawn.",
+        "trap": "Another company's story does not know our ethics committees."
+      },
+      "heard": {
+        "elite": "They asked which rules carry a ruling.",
+        "weak": "Should keep them. A guess.",
+        "trap": "Someone else's trial, not ours."
+      },
+      "why": "Let the engineer who knows why the rules differ flag them before the agent changes anything.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Head of Computer System Validation",
+      "line": "Your pilot ran on a test environment. In production the agent writes into validated systems. I have not seen how each change is tied to an approved change request.",
+      "catch": "I have not seen how each change is tied to an approved change request.",
+      "moves": {
+        "elite": "Fair. What link to the change request would you accept per change, and who on your side approves it before the agent starts?",
+        "weak": "Every change is logged on our side, so the link to change requests should be easy to show.",
+        "trap": "Could we run production on the pilot's setup now and add the change request link after the study wave?"
+      },
+      "replies": {
+        "elite": "Change request number in every commit. My team approves first. Write that down.",
+        "weak": "Should be easy to show is not a validation record.",
+        "trap": "Add it after. That is an inspection finding, not a plan."
+      },
+      "heard": {
+        "elite": "They let us set the link and the approver.",
+        "weak": "Logged on their side. No detail.",
+        "trap": "Fix the records later. No."
+      },
+      "why": "Let the validation owner set how each change ties to an approved request before production.",
+      "failures": {
+        "weak": "dodge_governance",
+        "trap": "work_around_veto"
+      }
+    },
+    "3": {
+      "speaker": "Finance Director, Digital Health",
+      "line": "Agent credits ran thirty percent over plan last quarter. The releases were fine. Nobody told me reruns of validation tests would bill every time.",
+      "catch": "Nobody told me reruns of validation tests would bill every time.",
+      "moves": {
+        "elite": "Let's find the cause. Were the reruns from requirements changing mid-change, or from flaky test environments?",
+        "weak": "Reruns are part of validation, and the cost should level off as the agent learns your systems.",
+        "trap": "We can credit last quarter once. Shall we raise next quarter's budget to cover the reruns?"
+      },
+      "replies": {
+        "elite": "Flaky environments. Half the reruns were the same three systems.",
+        "weak": "Level off is not a forecast I can file.",
+        "trap": "Raising the budget is how this repeats."
+      },
+      "heard": {
+        "elite": "They went after the cause first.",
+        "weak": "It levels off. Trust me.",
+        "trap": "Credit it, then spend more. No."
+      },
+      "why": "Find what drove the reruns before you defend the bill or ask for more budget.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "Chief Medical Officer",
+      "line": "The committee likes the dates, and three studies opened early this year for the first time ever. If an agent change sends a dose reminder at the wrong time, how fast do we know?",
+      "catch": "If an agent change sends a dose reminder at the wrong time, how fast do we know?",
+      "moves": {
+        "elite": "The right question. What detection time would you need, and should anything that touches dosing stay with your own engineers?",
+        "weak": "Every agent change passes your validation tests, so a wrong reminder is very unlikely to reach a patient.",
+        "trap": "Errors like that are rare with our agents. Could we agree the monitoring plan after go-live?"
+      },
+      "replies": {
+        "elite": "Within the hour, and yes, dosing stays with us. That is the plan.",
+        "weak": "Very unlikely is not a patient safety plan.",
+        "trap": "After go-live is too late for patients."
+      },
+      "heard": {
+        "elite": "They let us set detection and keep dosing.",
+        "weak": "Very unlikely. Not a plan.",
+        "trap": "Trust the agent, monitor later."
+      },
+      "why": "Let the patient safety owner set detection time and what stays human before the committee signs.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

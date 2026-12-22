@@ -1,11 +1,12 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { ArrowRight, Check, Lightbulb, LightbulbOff, Volume2, VolumeX, X } from 'lucide-react';
 import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
-import { SIGNAL_IDS, type SignalId, type Tier } from '@/lib/curriculum/schema';
+import { SIGNAL_IDS, type SignalId, type Tier } from '@/lib/curriculum/ids';
 import { carryFrom, chooseMove, committeeSeats, currentBeat, meetingSpeakers, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, whoIsNext, type Beat } from '@/lib/deal-room';
 import { REVEAL_BEATS, addedTurns, coachingGoal, enterAdvances, splitSpeaker, type RevealBeat } from '@/lib/reveal';
 import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens';
@@ -50,18 +51,21 @@ import { drillKey, recordSession, setPodDelegatedAsset, setPodPreCallPlay, type 
 import { loadAppState, loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
 import { moduleForMeeting } from '@/lib/modules';
-import { FocusScreen, ProgressBar } from './ui';
+import { FocusScreen, Loading, ProgressBar } from './ui';
 import { Coachmark, completeOnboarding, HintStrip, useMinWidth, useOnboardingCue } from './onboarding';
 import { fillCue } from '@/lib/onboarding';
 import { resolveRoomStage } from '@/lib/room-stages';
 import { publicAsset } from '@/lib/logos';
 
-import { Debrief } from './room/debrief';
 import { CatchVerdict, MissLesson, ReactionCard, YouStatus } from './room/dock';
 import { HuddleView } from './room/huddle-view';
 import { meetingReducer, openMeeting, sessionMisses } from './room/meeting';
 import { CatchTheLine, YourMoves } from './room/moves';
 import { LastMeeting, QuoteDock, SignalTracker, SignalVerdict } from './room/table';
+
+/** The debrief is its own download, fetched while the meeting plays, so the room opens sooner. */
+const loadDebrief = () => import('./room/debrief').then((module) => module.Debrief);
+const Debrief = dynamic(loadDebrief, { loading: () => <Loading /> });
 
 interface RoomSessionProps {
   trajectory: Trajectory;
@@ -538,6 +542,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
   // Keyboard order starts at the hot element (UX-13): when a move waits, focus sits on its first choice, so the
   // first Tab never lands on Exit. Esc and the top bar stay reachable. preventScroll keeps the stage still.
+  useEffect(() => {
+    if (phase === 'room') loadDebrief().catch(() => undefined);
+  }, [phase]);
   const waitingBeatId = phase === 'room' && !reaction && beat ? `${beat.id}:${catching ? 'catch' : 'move'}:${room.attempts}` : null;
   useEffect(() => {
     if (!waitingBeatId) return;

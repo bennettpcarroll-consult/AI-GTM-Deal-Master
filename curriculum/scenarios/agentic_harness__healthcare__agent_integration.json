@@ -405,5 +405,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "EHR Application Manager",
+      "line": "Our EHR vendor caps how many API calls each organisation can make per minute, and the scheduling agent already hits it on Monday mornings. More agents means more throttling.",
+      "catch": "More agents means more throttling.",
+      "moves": {
+        "elite": "That changes the plan. What is the cap, and should the layer queue lower-priority agents on Monday mornings so scheduling never waits?",
+        "weak": "The layer handles vendor rate limits for you, so the Monday throttling should stop.",
+        "trap": "Rush expects agents to handle fifteen percent of inquiries with us. Shall I send you that?"
+      },
+      "replies": {
+        "elite": "Six hundred a minute. Scheduling first, the rest queue. That works.",
+        "weak": "Should stop is not how a vendor cap works.",
+        "trap": "Their EHR contract is not ours."
+      },
+      "heard": {
+        "elite": "They asked what the cap is.",
+        "weak": "Handled for us. A guess.",
+        "trap": "Another hospital's number."
+      },
+      "why": "Let the person who knows the EHR cap set which agents wait before more go live.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Chief Privacy Officer",
+      "line": "Your pilot used synthetic patients, and production means real charts behind every call. I have not seen how you stop the messaging agent pulling a full chart.",
+      "catch": "I have not seen how you stop the messaging agent pulling a full chart.",
+      "moves": {
+        "elite": "Fair. Which fields does the messaging agent truly need, and who on your side approves adding one?",
+        "weak": "Agents only request what they need, so full charts should not come through.",
+        "trap": "Could the messaging agent go live with full access, and we trim the fields next quarter?"
+      },
+      "replies": {
+        "elite": "Name, appointments and portal messages. My office approves any addition.",
+        "weak": "Should not come through is not minimum necessary.",
+        "trap": "Trim later is the breach report I would sign."
+      },
+      "heard": {
+        "elite": "They let us set the fields.",
+        "weak": "They only ask for what they need. Trust me.",
+        "trap": "Full access now. No."
+      },
+      "why": "Let the privacy owner set the fields each agent sees before production.",
+      "failures": {
+        "weak": "dodge_governance",
+        "trap": "work_around_veto"
+      }
+    },
+    "3": {
+      "speaker": "Director of IT Finance",
+      "line": "January pushed us up a credit tier, and February dropped back to normal. Nobody told us the January peak sets the price all year.",
+      "catch": "Nobody told us the January peak sets the price all year.",
+      "moves": {
+        "elite": "That should have been explained. Could we set the tier on a normal month and price January and flu season as bursts?",
+        "weak": "January is your busiest month, so the tier just reflects demand.",
+        "trap": "We can credit February. Shall we lock the top tier so January never moves you again?"
+      },
+      "replies": {
+        "elite": "Normal-month tier, with January and flu priced as bursts. I can budget that.",
+        "weak": "One month is not a year of demand.",
+        "trap": "The top tier is paying for January all year."
+      },
+      "heard": {
+        "elite": "They priced the peaks apart.",
+        "weak": "Busy month, pay all year.",
+        "trap": "Credit, then upsell."
+      },
+      "why": "Fix how seasonal peaks are priced before you defend the tier or sell a bigger one.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "Chief Nursing Officer",
+      "line": "The board likes the shorter hold times, and nurses get fewer callbacks to return. When an agent books the wrong visit type, a nurse finds out at the bedside.",
+      "catch": "When an agent books the wrong visit type, a nurse finds out at the bedside.",
+      "moves": {
+        "elite": "That is the risk to manage. Which visit types should an agent never book alone, and who checks the rest each week?",
+        "weak": "Agents only book through approved APIs, so the visit type will be right.",
+        "trap": "Wrong bookings are rare. Could we set up a clinical check at renewal?"
+      },
+      "replies": {
+        "elite": "Procedures and new-patient visits go to a nurse. My leads sample the rest.",
+        "weak": "Approved APIs do not know the patient.",
+        "trap": "Rare is still a patient in the wrong room."
+      },
+      "heard": {
+        "elite": "They let nursing decide what agents book.",
+        "weak": "Approved means right. No.",
+        "trap": "Rare, so wait."
+      },
+      "why": "Let nursing decide which visits an agent can book before the board signs.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

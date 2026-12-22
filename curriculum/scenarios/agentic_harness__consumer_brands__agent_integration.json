@@ -404,5 +404,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Director of Property Systems",
+      "line": "Two older hotels run a property system that locks a room record while anyone edits it, so agents will collide with the front desk at check-in. Agents will lock out my front desk.",
+      "catch": "Agents will lock out my front desk.",
+      "moves": {
+        "elite": "That matters at check-in. Which hotels run the older system, and should agents there only read until it is replaced?",
+        "weak": "The layer queues requests, so record locking should sort itself out.",
+        "trap": "Wynn keeps its infrastructure under control with our platform. Want their story?"
+      },
+      "replies": {
+        "elite": "Two hotels. Read only there until the upgrade, and I sign off.",
+        "weak": "Sort itself out is how a guest waits at the desk.",
+        "trap": "Their property system is not ours."
+      },
+      "heard": {
+        "elite": "They asked which hotels.",
+        "weak": "Queues fix it. A guess.",
+        "trap": "Another resort's story."
+      },
+      "why": "Let the person who knows the older property systems decide where agents may only read.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Payments Security Lead",
+      "line": "Your pilot used test cards, and production means real stored cards sit one call away from the concierge agent. Show me what stops that call.",
+      "catch": "Show me what stops that call.",
+      "moves": {
+        "elite": "Fair. Which card calls should no agent make at all, and who on your side approves an exception?",
+        "weak": "Card data is tokenised upstream, so agents never really see it.",
+        "trap": "Could the concierge launch with card calls open, and we lock them before the compliance assessment?"
+      },
+      "replies": {
+        "elite": "All stored card calls, no exceptions. I approve any change. Write that down.",
+        "weak": "Never really see it is not what an assessor accepts.",
+        "trap": "Open now, lock later is the finding."
+      },
+      "heard": {
+        "elite": "They let us block the calls.",
+        "weak": "Tokenised somewhere. No proof.",
+        "trap": "Launch open, fix later. No."
+      },
+      "why": "Let the payments owner block card calls outright before the concierge agent goes live.",
+      "failures": {
+        "weak": "dodge_governance",
+        "trap": "work_around_veto"
+      }
+    },
+    "3": {
+      "speaker": "Director of Technology Finance",
+      "line": "The New Year weekend pushed us into a higher subscription tier, and January was quiet after that. Nobody told us one weekend sets the tier for a year.",
+      "catch": "Nobody told us one weekend sets the tier for a year.",
+      "moves": {
+        "elite": "That should have been clear at signing. Could we set the tier on a typical month and price event weekends on their own?",
+        "weak": "Event weekends are your busiest, so the higher tier reflects real use.",
+        "trap": "We can credit January. Shall we move you to the top tier so events never move it again?"
+      },
+      "replies": {
+        "elite": "Typical month, with events priced apart. That I can forecast.",
+        "weak": "One weekend is not a year of real use.",
+        "trap": "The top tier is paying for New Year every month."
+      },
+      "heard": {
+        "elite": "They split the events out.",
+        "weak": "Busy weekend, pay all year.",
+        "trap": "Credit, then upsell."
+      },
+      "why": "Fix how event weekends are priced before you defend the tier or sell a bigger one.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "General Counsel",
+      "line": "The board likes the guest scores, and loyalty complaints are down a third since spring. When an agent moves points wrongly, who tells the guest?",
+      "catch": "When an agent moves points wrongly, who tells the guest?",
+      "moves": {
+        "elite": "Good question for the board. Which point moves should a person confirm, and who owns telling the guest when one goes wrong?",
+        "weak": "Approved actions block wrong moves, so that should not come up.",
+        "trap": "Wrong moves are rare. Could we draft the guest process at renewal?"
+      },
+      "replies": {
+        "elite": "Transfers over a thousand points get a person. Guest relations owns the call.",
+        "weak": "Should not come up is not a process.",
+        "trap": "Rare is when it reaches the press."
+      },
+      "heard": {
+        "elite": "They let us own the guest call.",
+        "weak": "Blocked, so ignore it.",
+        "trap": "Rare, so wait."
+      },
+      "why": "Let legal decide who confirms large point moves and who tells the guest before the board signs.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

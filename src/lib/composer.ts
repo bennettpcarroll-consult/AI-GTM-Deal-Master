@@ -1,14 +1,5 @@
-import {
-  SIGNAL_IDS,
-  type Cluster,
-  type ClusterId,
-  type Rubric,
-  type SignalId,
-  type Tier,
-  type DealVertical,
-  type VerticalId,
-  type SeatDeal
-} from './curriculum/schema';
+import { SIGNAL_IDS, type ClusterId, type SignalId, type Tier, type VerticalId } from './curriculum/ids';
+import type { Cluster, Rubric, DealVertical, SeatDeal } from './curriculum/schema';
 
 export type SessionMode = 'drill' | 'boss';
 

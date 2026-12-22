@@ -394,5 +394,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "General Counsel",
+      "line": "Our supplier playbook says one thing, but our biggest suppliers sign on their own paper. Your drafts start from ours, and half the time we never get to use it.",
+      "catch": "Your drafts start from ours, and half the time we never get to use it.",
+      "moves": {
+        "elite": "Then the first month should cover their paper too. Which suppliers insist on their own terms?",
+        "weak": "Drafting from your own paper is where the time goes, so that is still the bigger win.",
+        "trap": "Shall I show you how fast a first draft comes back from your template?"
+      },
+      "replies": {
+        "elite": "The top twenty. Mark up their paper against our playbook and I will judge it on those.",
+        "weak": "Half our volume says otherwise.",
+        "trap": "Fast on paper we cannot use helps nobody."
+      },
+      "heard": {
+        "elite": "They asked which suppliers bring their own terms.",
+        "weak": "Our paper anyway. Missed it.",
+        "trap": "A demo, not my point."
+      },
+      "why": "Cover the supplier paper the team actually receives, not only the template it rarely gets to send.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Chief Privacy Officer",
+      "line": "The pilot drafts look good. Influencer agreements let creators reuse shopper photos, and nothing flagged that the photos carry personal data.",
+      "catch": "Influencer agreements let creators reuse shopper photos, and nothing flagged that the photos carry personal data.",
+      "moves": {
+        "elite": "Then image rights need a privacy check in the playbook. Which agreements reuse shopper content, and who should approve that clause?",
+        "weak": "The playbook covers data terms, so the photo clause should be caught next time.",
+        "trap": "Could the marketing lawyers check photo clauses by hand while we focus on drafting?"
+      },
+      "replies": {
+        "elite": "Every creator agreement. My team approves that clause.",
+        "weak": "Should be caught is what failed here.",
+        "trap": "Then the risk stays exactly where it was."
+      },
+      "heard": {
+        "elite": "A privacy check on shopper content.",
+        "weak": "Next time. No change.",
+        "trap": "Handing the hard part back to us."
+      },
+      "why": "Put the shopper-content privacy check into the playbook with the privacy team as its owner.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "lower_the_bar"
+      }
+    },
+    "3": {
+      "speaker": "VP Marketing Partnerships",
+      "line": "Drafts come back in a day now, so my team asks legal for more. The queue moved from drafting to sign-off, and campaigns still wait.",
+      "catch": "The queue moved from drafting to sign-off, and campaigns still wait.",
+      "moves": {
+        "elite": "Then sign-off is the new bottleneck. Which agreements could contract managers approve without a lawyer?",
+        "weak": "A day to first draft is already a big gain, and sign-off will speed up as people adjust.",
+        "trap": "Would adding a few more seats for sign-off clear the queue?"
+      },
+      "replies": {
+        "elite": "Standard partner agreements under fifty thousand. That is most of them.",
+        "weak": "Campaigns still launch late while people adjust.",
+        "trap": "More seats just make more drafts to sign."
+      },
+      "heard": {
+        "elite": "Who can approve inside the playbook.",
+        "weak": "Wait and see. Missed it.",
+        "trap": "Selling seats into my queue."
+      },
+      "why": "Follow the bottleneck to sign-off and agree which agreements the playbook lets contract managers approve.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "feature_dump"
+      }
+    },
+    "4": {
+      "speaker": "General Counsel",
+      "line": "The CFO likes the outside counsel savings. If a drafted clause ever contradicts a law that changed last month, the business will blame legal, not you.",
+      "catch": "If a drafted clause ever contradicts a law that changed last month, the business will blame legal, not you.",
+      "moves": {
+        "elite": "Then playbook updates need an owner and a date. Who tracks law changes today, and how fast should a change reach every draft?",
+        "weak": "Our models are updated often, so recent law changes are already reflected.",
+        "trap": "Should we add a contract term that makes us liable if a clause is out of date?"
+      },
+      "replies": {
+        "elite": "My legal operations lead. Within a week, logged.",
+        "weak": "Often is not our playbook.",
+        "trap": "A term after the fact does not protect the business."
+      },
+      "heard": {
+        "elite": "An owner and a deadline for updates.",
+        "weak": "Trust the model. No owner.",
+        "trap": "Liability talk, not a fix."
+      },
+      "why": "Give playbook updates a named owner and a deadline instead of leaning on model updates or liability terms.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

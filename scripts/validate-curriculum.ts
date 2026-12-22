@@ -1,4 +1,5 @@
-import { buildCurriculum, CurriculumError, pathVertical, type Curriculum } from '../src/lib/curriculum/load';
+import { buildCurriculum, CurriculumError } from '../src/lib/curriculum/full';
+import { pathVertical, type Curriculum } from '../src/lib/curriculum/load';
 import { composeScenario, trajectoryId } from '../src/lib/composer';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../src/lib/curriculum/schema';
 import { loadCases, staleCaseFacts } from '../src/lib/cases';

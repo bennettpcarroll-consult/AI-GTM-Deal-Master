@@ -5,7 +5,7 @@ import { dealBrief } from '@/lib/brief';
 import { casesFor, loadCases } from '@/lib/cases';
 import { playerById, rivalsFor, seatsFor, seatVerticals, type Competition } from '@/lib/competition';
 import { scenarioFor, type Curriculum } from '@/lib/curriculum/load';
-import { CLUSTER_IDS, type ClusterId, type MarketVerticalId, type VerticalId } from '@/lib/curriculum/schema';
+import { CLUSTER_IDS, type ClusterId, type MarketVerticalId, type VerticalId } from '@/lib/curriculum/ids';
 import type { Trajectory } from '@/lib/store';
 import type { CatalogSummary, FeaturedDeal, StackLayerShowcase } from '@/components/home/stack-matrix';
 
@@ -96,6 +96,7 @@ export function stackLayers(curriculum: Curriculum, competition: Competition): S
           assignment: vetoFace
         },
         objection,
+        deal: { clusterId, verticalId, seatId: seat.id },
         href: `/path/?cluster=${clusterId}&vertical=${verticalId}&seat=${seat.id}`,
         room: publicAsset(resolveRoomStage({ dealId: `${clusterId}__${verticalId}__${seat.id}`, verticalId }).background.mobile)
       };

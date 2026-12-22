@@ -1,4 +1,4 @@
-import { SIGNAL_IDS, type SignalId, type Tier } from './curriculum/schema';
+import { SIGNAL_IDS, type SignalId, type Tier } from './curriculum/ids';
 import type { SessionRecord } from './store';
 
 /**

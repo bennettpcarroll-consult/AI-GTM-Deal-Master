@@ -406,5 +406,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Team Leader, Collections",
+      "line": "Some customers in arrears have hardship agreements that only show on the old account screen. The agent reads the new screen. It will call them anyway.",
+      "catch": "It will call them anyway.",
+      "moves": {
+        "elite": "That is the risk that matters. Where do hardship agreements live today, and could we block calls to those customers until the agent can read them?",
+        "weak": "The agent checks the account before every call, so it should see the hardship status.",
+        "trap": "Our agent already runs collections at Banco Caja Social. Shall I send you that story?"
+      },
+      "replies": {
+        "elite": "About six thousand accounts. Block them, and I clear them in batches.",
+        "weak": "Should see it is how a customer in hardship gets chased.",
+        "trap": "Another bank's story does not know our hardship cases."
+      },
+      "heard": {
+        "elite": "They asked where hardship lives.",
+        "weak": "Should see it. A guess.",
+        "trap": "Someone else's bank, not ours."
+      },
+      "why": "Let the team leader who knows the hardship cases fence them off before the agent calls anyone.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Head of Information Security",
+      "line": "Your pilot only answered questions. Blocking a card means the agent acts on accounts. I have not seen how it authenticates the caller first.",
+      "catch": "I have not seen how it authenticates the caller first.",
+      "moves": {
+        "elite": "Fair. Which authentication steps would you require before the agent acts, and who on your side can switch actions off?",
+        "weak": "The agent uses the same checks as your people, so authentication should not be an issue.",
+        "trap": "Could we let it block cards on the pilot's checks now and add stronger authentication after January?"
+      },
+      "replies": {
+        "elite": "One-time passcode before any action. My team holds the switch. Write that down.",
+        "weak": "Should not be an issue is not a control.",
+        "trap": "Stronger checks after January. That is a finding, not a plan."
+      },
+      "heard": {
+        "elite": "They let us set the checks and the switch.",
+        "weak": "Same checks. No detail.",
+        "trap": "Act now, secure later. No."
+      },
+      "why": "Let the security owner set authentication and who can switch actions off before the agent touches accounts.",
+      "failures": {
+        "weak": "dodge_governance",
+        "trap": "work_around_veto"
+      }
+    },
+    "3": {
+      "speaker": "Finance Director, Operations",
+      "line": "Resolutions came in thirty percent over plan in January. Collections went well. Nobody said every partial payment plan would count as a resolution.",
+      "catch": "Nobody said every partial payment plan would count as a resolution.",
+      "moves": {
+        "elite": "Let's find the cause. Were the extra resolutions plans customers later kept, or plans that broke within a month?",
+        "weak": "January is always heavy, and resolutions settle back to plan by spring.",
+        "trap": "We can credit January once. Shall we raise the February budget to cover the extra plans?"
+      },
+      "replies": {
+        "elite": "A third broke within a month. Those should not have billed.",
+        "weak": "Settle back is not a number I can file.",
+        "trap": "Raising the budget is how this repeats."
+      },
+      "heard": {
+        "elite": "They went after the cause first.",
+        "weak": "It settles. Trust me.",
+        "trap": "Credit it, then spend more. No."
+      },
+      "why": "Find what drove the overrun before you defend the bill or ask for more budget.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "Chief Risk Officer",
+      "line": "The board likes the savings, and complaints fell this year for the first time in three years. If the agent agrees payment plans customers cannot afford, who sees it first?",
+      "catch": "If the agent agrees payment plans customers cannot afford, who sees it first?",
+      "moves": {
+        "elite": "The right test. What affordability check would you need before any plan, and which of your teams should review the plans weekly?",
+        "weak": "The agent follows your affordability rules, so unaffordable plans are very unlikely.",
+        "trap": "Plans like that are rare with our agent. Could we agree the review process after go-live?"
+      },
+      "replies": {
+        "elite": "Income and spending check first, and collections reviews weekly. That is the plan.",
+        "weak": "Very unlikely is not something I report to the board.",
+        "trap": "After go-live is too late for the customer."
+      },
+      "heard": {
+        "elite": "They let us set the check and the review.",
+        "weak": "Very unlikely. Not a plan.",
+        "trap": "Trust the agent, review later."
+      },
+      "why": "Let the risk owner set the affordability check and the review before the board signs.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

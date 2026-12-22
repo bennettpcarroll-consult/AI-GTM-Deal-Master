@@ -404,5 +404,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Distributor Relations Manager",
+      "line": "Two of our nine distributors send stock levels once a week by email, and those two cover the whole Southeast. The bootcamp will reallocate around stock it cannot see.",
+      "catch": "The bootcamp will reallocate around stock it cannot see.",
+      "moves": {
+        "elite": "Then the Southeast is blind. Could those two send daily, and until they do, should proposals there wait for a planner's check?",
+        "weak": "The platform connects to email feeds too, so weekly data is still usable for proposals.",
+        "trap": "Wendy's works with us on supply chain already. Shall I send you their story to share around?"
+      },
+      "replies": {
+        "elite": "I can get daily from one. The other waits for a planner. Agreed.",
+        "weak": "Weekly data in a daily shortage is not usable.",
+        "trap": "Their distributors are not ours."
+      },
+      "heard": {
+        "elite": "They asked about the two blind spots.",
+        "weak": "Email works. It does not.",
+        "trap": "Another chain's story."
+      },
+      "why": "Let the person who knows the distributors decide where proposals need a human check.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Food Safety Manager",
+      "line": "Your bootcamp moved dry goods, and live reallocation will move chilled product between restaurants. I have not seen how a proposal knows a case's remaining shelf life.",
+      "catch": "I have not seen how a proposal knows a case's remaining shelf life.",
+      "moves": {
+        "elite": "Fair. Where is shelf life recorded per case today, and who on your side sets the minimum days for a move?",
+        "weak": "Shelf life can be added as a field, so chilled product will be handled the same way.",
+        "trap": "Could we go live on dry goods and frozen, and bring chilled in after the summer menu?"
+      },
+      "replies": {
+        "elite": "Distributor lot codes. My team sets the minimum. Build that in first.",
+        "weak": "Can be added is not the same as added.",
+        "trap": "Summer is when chilled product spoils."
+      },
+      "heard": {
+        "elite": "They let us set the minimum.",
+        "weak": "A field. No detail.",
+        "trap": "Skip chilled for now. No."
+      },
+      "why": "Let food safety set shelf-life rules before chilled product moves.",
+      "failures": {
+        "weak": "dodge_governance",
+        "trap": "work_around_veto"
+      }
+    },
+    "3": {
+      "speaker": "Supply Chain Finance Manager",
+      "line": "The first year covered reallocation, and in October marketing started building promotion plans in the platform. Nobody told us that triggers a second use case fee.",
+      "catch": "Nobody told us that triggers a second use case fee.",
+      "moves": {
+        "elite": "That should have been flagged in October. Could promotions stay at the year-one rate, with a written rule for new use cases?",
+        "weak": "Promotions save more than they cost, so the fee pays for itself.",
+        "trap": "We can waive October to December. Shall we sign the enterprise agreement now so it never comes up?"
+      },
+      "replies": {
+        "elite": "Year-one rate, written rule. I can take that to the CFO.",
+        "weak": "Pays for itself is not in this year's budget.",
+        "trap": "Waive it, then lock us in. No."
+      },
+      "heard": {
+        "elite": "They fixed the rule.",
+        "weak": "It pays back. Trust us.",
+        "trap": "Waive, then upsell."
+      },
+      "why": "Agree how new use cases get priced before you defend the fee or sell the bigger agreement.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "Franchise Advisory Council Chair",
+      "line": "The board likes the out-of-stock numbers, and food cost came down for the first time in years. Franchisees own their stock, so moving it between restaurants is moving their money.",
+      "catch": "Franchisees own their stock, so moving it between restaurants is moving their money.",
+      "moves": {
+        "elite": "That is the question to settle. Which moves need the franchisee's consent, and how should they be paid back for stock they give up?",
+        "weak": "Moves only happen when they help the network, so franchisees benefit overall.",
+        "trap": "Most franchisees will welcome it. Could we agree the payback rules with the council at renewal?"
+      },
+      "replies": {
+        "elite": "Consent above a hundred cases, paid at cost next day. The council will sign that.",
+        "weak": "Overall is not how a franchisee reads their own P&L.",
+        "trap": "Renewal is after the first lawsuit."
+      },
+      "heard": {
+        "elite": "They let franchisees decide.",
+        "weak": "Good for the network. Not for me.",
+        "trap": "Welcome it, settle later."
+      },
+      "why": "Let franchisees agree consent and payback before the board signs.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

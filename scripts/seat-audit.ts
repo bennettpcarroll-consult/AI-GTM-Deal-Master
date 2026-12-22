@@ -9,6 +9,7 @@
  * Run: pnpm seats:audit [--json out.json]
  */
 import { appendFileSync, writeFileSync } from 'node:fs';
+import '../src/lib/curriculum/full';
 import { loadCurriculum } from '../src/lib/curriculum/load';
 import { TIERS } from '../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, roomDone, setUpRoom, type MoveKind } from '../src/lib/deal-room';

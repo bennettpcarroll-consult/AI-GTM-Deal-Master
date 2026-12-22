@@ -9,7 +9,7 @@ import { QuestionFlow } from '@/components/question-flow';
 import { FocusScreen, Loading, StepBar } from '@/components/ui';
 import { categoryStyle } from '@/lib/brand';
 import { arcFor, loadCurriculum } from '@/lib/curriculum/load';
-import { TIERS, type Tier } from '@/lib/curriculum/schema';
+import { TIERS, type Tier } from '@/lib/curriculum/ids';
 import { arcPillar } from '@/lib/deal-room';
 import { recordActivity } from '@/lib/engagement';
 import { beatHref } from '@/lib/path';

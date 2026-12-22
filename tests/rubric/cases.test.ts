@@ -5,7 +5,6 @@ import { arcFor, loadCurriculum } from '../../src/lib/curriculum/load';
 import { CASE_VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { loadFieldSignals } from '../../src/lib/field-signals';
 import { PORTRAIT_MANIFEST } from '../../src/data/cast/cast-registry';
-import interrupts from '../../curriculum/interrupts.json';
 
 const curriculum = loadCurriculum();
 const competition = loadCompetition();
@@ -57,7 +56,7 @@ describe('case files: bespoke deals up front, every claim cited (Benney, 2026-12
 
   it('names every company-arc person after a portrait, so face, name strip and lines agree', () => {
     const portraits = new Set(PORTRAIT_MANIFEST.map((portrait) => portrait.firstName));
-    const paths = (interrupts as { paths: Record<string, Record<string, { speaker: string }>> }).paths;
+    const paths = loadCurriculum().interrupts as Record<string, Record<string, { speaker: string }>>;
     for (const arc of Object.values(curriculum.arcs).filter((item) => item.seat)) {
       for (const pillar of arc.pillars) for (const person of pillar.cast) expect(portraits.has(person.name.split(' ')[0]), `${arc.id}: ${person.name}`).toBe(true);
       for (const interrupt of Object.values(paths[arc.id] ?? {})) expect(portraits.has(interrupt.speaker.split(' ')[0]), `${arc.id}: ${interrupt.speaker}`).toBe(true);

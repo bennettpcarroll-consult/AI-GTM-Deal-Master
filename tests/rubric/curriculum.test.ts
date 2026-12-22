@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildCurriculum, CurriculumError, CURRICULUM_SOURCES, loadCurriculum, pathVertical } from '../../src/lib/curriculum/load';
+import { buildCurriculum, CurriculumError, CURRICULUM_SOURCES } from '../../src/lib/curriculum/full';
+import { loadCurriculum, pathVertical } from '../../src/lib/curriculum/load';
 import { CASE_VERTICAL_IDS, CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../../src/lib/curriculum/schema';
 import { composeScenario, interleave, trajectoryId } from '../../src/lib/composer';
 

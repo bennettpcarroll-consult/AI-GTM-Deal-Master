@@ -5,6 +5,7 @@
  * pnpm fit:audit --md FILE  write the full matrix as Markdown (for the outside QA desk audit)
  */
 import { writeFileSync } from 'node:fs';
+import '../src/lib/curriculum/full';
 import { loadCurriculum } from '../src/lib/curriculum/load';
 import { loadCompetition } from '../src/lib/competition';
 import { loadFieldSignals } from '../src/lib/field-signals';

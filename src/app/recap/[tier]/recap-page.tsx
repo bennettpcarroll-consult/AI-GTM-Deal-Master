@@ -11,7 +11,7 @@ import { BRAND, categoryStyle } from '@/lib/brand';
 import { SECTION_HOME, briefFor, dealBrief, sectionProvenBy } from '@/lib/brief';
 import { briefFaces } from '@/components/brief/brief-people';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { SIGNAL_IDS, TIERS, type Tier } from '@/lib/curriculum/schema';
+import { SIGNAL_IDS, TIERS, type Tier } from '@/lib/curriculum/ids';
 import { arcPillar } from '@/lib/deal-room';
 import { beatHref, dealMeeting } from '@/lib/path';
 import { assignmentForRole } from '@/lib/role-archetypes';

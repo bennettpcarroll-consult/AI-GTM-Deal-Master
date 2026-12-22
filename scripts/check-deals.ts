@@ -4,6 +4,7 @@
  * Checks that each elite open question earns a partial and its pin a verified answer, that every account word in
  * a question was raised first by the buyer, lengths, speakers, and repeats inside the path.
  */
+import '../src/lib/curriculum/full';
 import { loadCurriculum, pathVertical, signalDefinitions, scenarioFor } from '../src/lib/curriculum/load';
 import { CLUSTER_IDS, SIGNAL_IDS, TIERS, VERTICAL_IDS } from '../src/lib/curriculum/schema';
 

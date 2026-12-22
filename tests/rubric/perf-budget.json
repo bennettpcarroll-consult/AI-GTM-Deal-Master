@@ -1,12 +1,12 @@
 {
-  "note": "Gzip JS each route ships on first load, in KB, from node scripts/perf-probe.cjs on the static export. Ratchet: lower a number in the PR that makes the route lighter; raise one only with the reason in the PR. Baseline 2026-12-09: one 621 KB chunk (curriculum data) ships on every app route. 2026-12-09 front door rebuild: / is a server component with two small islands, 844 to 171 KB. 2026-12-20 (PR 341, Benney approved): first-run onboarding cues (kit, store, copy) raise / to 181 and the room to 868; lazy-loading the kit made the room heavier.",
+  "note": "Gzip JS each route ships on first load, in KB, from node scripts/perf-probe.cjs on the static export. Ratchet: lower a number in the PR that makes the route lighter; raise one only with the reason in the PR. Baseline 2026-12-09: one 621 KB chunk (curriculum data) ships on every app route. 2026-12-09 front door rebuild: / is a server component with two small islands, 844 to 171 KB. 2026-12-20 (PR 341, Benney approved): first-run onboarding cues (kit, store, copy) raise / to 181 and the room to 868; lazy-loading the kit made the room heavier. 2026-12-22 (wave 3, one deal per download): a deal's lines load when it is opened, so the room fell from 868 to 350 and every app route with it.",
   "jsGzipKb": {
-    "/": 181,
-    "/connect/": 175,
-    "/start/": 850,
-    "/path/": 880,
-    "/brief/": 870,
-    "/skills/": 865,
-    "/room/1/drill-1/": 868
+    "/": 170,
+    "/connect/": 165,
+    "/start/": 310,
+    "/path/": 345,
+    "/brief/": 330,
+    "/skills/": 330,
+    "/room/1/drill-1/": 350
   }
 }

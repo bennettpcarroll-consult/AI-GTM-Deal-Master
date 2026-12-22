@@ -8,6 +8,7 @@
  * Run: pnpm tsx scripts/duplication-audit.ts [--json out.json]
  */
 import { writeFileSync } from 'node:fs';
+import '../src/lib/curriculum/full';
 import { loadCurriculum } from '../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type VerticalId } from '../src/lib/curriculum/schema';
 import { NEAR_DUPLICATE, overlap } from '../src/lib/curriculum/similarity';

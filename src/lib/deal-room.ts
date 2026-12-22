@@ -1,5 +1,7 @@
 import { arcFor, scenarioFor, seatDealFor, seatRoomLine, signalDefinitions, type Curriculum } from './curriculum/load';
-import { SIGNAL_IDS, type Arc, type ArcBeat, type ArcPillar, type ClusterId, type Interrupt, type RoomRules, type Rubric, type SignalId, type Skill, type Tier, type DealVertical, type VerticalId, type SeatDeal, type SeatObjection, dealVertical } from './curriculum/schema';
+import { SIGNAL_IDS, type ClusterId, type SignalId, type Tier, type VerticalId } from './curriculum/ids';
+import { dealVertical } from './curriculum/deal-vertical';
+import type { Arc, ArcBeat, ArcPillar, Interrupt, RoomRules, Rubric, Skill, DealVertical, SeatDeal, SeatObjection } from './curriculum/schema';
 import { composeScenario, type ScenarioPayload, type SessionMode } from './composer';
 import { sendLearnerMessage, startSimulation, type SimContext, type SimState, type Turn } from './simulator';
 import { buildSkillProbes } from './skills';

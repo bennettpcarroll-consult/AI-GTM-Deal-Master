@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, ChevronDown, FileText } from 'lucide-react';
 import type { SignalLedgerStatus } from '@/lib/anti-quiz';
 import type { PodMember } from '@/lib/account-pod';
-import { SIGNAL_IDS, type SignalId } from '@/lib/curriculum/schema';
+import { SIGNAL_IDS, type SignalId } from '@/lib/curriculum/ids';
 import { RolePortrait } from './role-portrait';
 
 /** What you carried in from the huddle (2026-12-15): its label on the chip, its contents one tap away. */

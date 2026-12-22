@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import acumenData from '../../curriculum/acumen.json';
 import type { FlowQuestion } from '@/components/question-flow';
-import { ALL_VERTICAL_IDS, CLUSTER_IDS, type ClusterId, type VerticalId } from './curriculum/schema';
+import { ALL_VERTICAL_IDS, CLUSTER_IDS, type ClusterId, type VerticalId } from './curriculum/ids';
+import { checked } from './curriculum/checked';
 
 export const ACUMEN_DOMAINS = ['regulatory', 'industry_pnl', 'market_context', 'competitor_dynamics'] as const;
 export type AcumenDomain = (typeof ACUMEN_DOMAINS)[number];
@@ -48,7 +49,7 @@ let cached: AcumenPack | null = null;
 
 export function loadAcumen(): AcumenPack {
   if (cached) return cached;
-  cached = acumenPackSchema.parse(acumenData);
+  cached = checked(acumenPackSchema, acumenData);
   return cached;
 }
 

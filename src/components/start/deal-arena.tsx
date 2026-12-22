@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, Shuffle } from 'lucide-react';
 import { CompanyLogo } from '@/components/company-logo';
 import type { CatalogDeal } from '@/lib/deal-catalog';
-import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/schema';
+import { CLUSTER_IDS, type ClusterId, type VerticalId } from '@/lib/curriculum/ids';
 
 interface DealArenaProps {
   catalog: readonly CatalogDeal[];
