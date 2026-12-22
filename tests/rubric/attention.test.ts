@@ -113,9 +113,8 @@ describe('attention system', () => {
     expect(card).toMatch(/!settled \|\| \(!good && !done && !lessonReady\) \? \(/);
     expect(card).toContain('data-skip');
     // Mechanics that map one fixed control to the elite move are gone, and nothing previews a move's grade on hover.
-    const tactile = read('src/components/reveal/tactile-beats.tsx');
-    expect(tactile).not.toContain('StanceTargetBeat');
-    expect(tactile).not.toContain('RampSliderBeat');
+    expect(room).not.toContain('StanceTargetBeat');
+    expect(room).not.toContain('RampSliderBeat');
     expect(room).not.toContain('hoveredMoveIndex');
     // The shared-responsibility board showed the same three ops lanes after every interrupt (a CFO's budget, a team's job
     // worries), with a grade-keyed hover preview: retired in R2 wave 3; the evidence slips are the table's artifacts.
@@ -293,7 +292,7 @@ describe('Round 7 wave 1: the meeting ends cleanly, one miss is one red', () => 
     expect(read('src/components/app-shell.tsx')).toContain('{forecast.label}');
     expect(read('src/components/app-shell.tsx')).toContain("forecast.verified > 0 && !pathname?.startsWith('/path')");
     expect(read('src/components/deal-card.tsx')).toContain('forecastFor(');
-    expect(read('src/components/reveal/tactile-beats.tsx')).not.toContain('§ 9.2');
+    expect(roomSource()).not.toContain('§ 9.2');
     const bindings = { metrics: { bars: 0, transcript_turn_id: null }, economic_buyer: { bars: 0, transcript_turn_id: null } } as unknown as Parameters<typeof dealBook>[0][number]['bindings'];
     const book = dealBook([{ tier: 1, mode: 'drill', drillId: 'd1', createdAt: '2026-12-01', bindings, transcript: [] }], () => 0, (signal) => signal, (role) => role, () => ['metrics', 'economic_buyer']);
     expect(book[0]!.gaps.map((gap) => gap.signal)).toEqual(['metrics', 'economic_buyer']);

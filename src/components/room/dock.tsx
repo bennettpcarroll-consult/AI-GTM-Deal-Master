@@ -27,6 +27,7 @@ export function ReactionCard({
   completion,
   done,
   walkedOut,
+  finishLabel = 'See your debrief',
   reduced,
   pushbackChoice,
   onResolvePushback,
@@ -51,6 +52,8 @@ export function ReactionCard({
   completion: { verified: number; total: number; forecast: { before: string; after: string } | null } | null;
   done: boolean;
   walkedOut: boolean;
+  /** What the last button opens: the debrief, or the plan the champion asks for first. */
+  finishLabel?: string;
   reduced: boolean;
   pushbackChoice: PushbackChoice | null;
   onResolvePushback: (decision: PushbackChoice) => void;
@@ -128,7 +131,7 @@ export function ReactionCard({
             </button>
           ) : done ? (
             <button type="button" data-finish="" onClick={onFinish} className="btn-ink-cta">
-              <span>{walkedOut ? 'See what went wrong' : 'See your debrief'}</span>
+              <span>{walkedOut ? 'See what went wrong' : finishLabel}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
               <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 text-small font-medium text-paper sm:inline">Enter</span>
             </button>

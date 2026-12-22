@@ -3,6 +3,7 @@ import type { PushbackBeat } from '@/lib/anti-quiz';
 import type { SignalId } from '@/lib/curriculum/schema';
 import type { Outcome, Pick, RoomState } from '@/lib/deal-room';
 import type { Forecast } from '@/lib/forecast';
+import type { MutualPlan } from '@/lib/mutual-plan';
 import type { GradeResult } from '@/lib/grader';
 import type { Turn } from '@/lib/simulator';
 import type { SessionMiss, SessionRecord } from '@/lib/store';
@@ -38,26 +39,30 @@ export interface MeetingState {
   priceAsked: boolean;
   priceAnswer: PriceAnswer | null;
   price: PriceMove | null;
+  /** The plan to go-live: asked for as meeting 7 closes, before the debrief. */
+  planning: boolean;
+  plan: MutualPlan | null;
   debrief: DebriefState | null;
 }
 
 export type MeetingAction =
-  | { type: 'resume'; room: RoomState; price: PriceMove | null }
+  | { type: 'resume'; room: RoomState; price: PriceMove | null; plan?: MutualPlan | null }
   | { type: 'enter' }
   | { type: 'caught'; beatId: string }
   | { type: 'play'; room: RoomState; reaction: Reaction }
   | { type: 'price'; move: PriceMove }
+  | { type: 'plan'; plan: MutualPlan | null }
   | { type: 'continue' }
   | { type: 'finish'; debrief: DebriefState };
 
 export function openMeeting(room: RoomState, priceAsked: boolean): MeetingState {
-  return { phase: 'huddle', room, reaction: null, caughtBeat: null, priceAsked, priceAnswer: null, price: null, debrief: null };
+  return { phase: 'huddle', room, reaction: null, caughtBeat: null, priceAsked, priceAnswer: null, price: null, planning: false, plan: null, debrief: null };
 }
 
 export function meetingReducer(state: MeetingState, action: MeetingAction): MeetingState {
   switch (action.type) {
     case 'resume':
-      return { ...state, phase: 'room', room: action.room, price: action.price ?? state.price, priceAsked: state.priceAsked || action.price !== null };
+      return { ...state, phase: 'room', room: action.room, price: action.price ?? state.price, plan: action.plan ?? null, planning: Boolean(action.plan), priceAsked: state.priceAsked || action.price !== null };
     case 'enter':
       return { ...state, phase: 'room' };
     case 'caught':
@@ -66,6 +71,8 @@ export function meetingReducer(state: MeetingState, action: MeetingAction): Meet
       return { ...state, room: action.room, reaction: action.reaction, priceAnswer: null, priceAsked: state.priceAsked || Boolean(action.reaction.pushback) };
     case 'price':
       return { ...state, price: action.move, priceAnswer: action.move.answer };
+    case 'plan':
+      return { ...state, planning: true, plan: action.plan };
     case 'continue':
       return { ...state, reaction: null, priceAnswer: null };
     case 'finish':

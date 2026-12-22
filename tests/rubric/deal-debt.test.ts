@@ -203,13 +203,12 @@ describe('deal debt, delayed detonation, pressure & forensics engine', () => {
     expect(low.risk).toBe(80);
   });
 
-  it('wires Deal Debt exposure, War Room Comms, RedlineClauseBeat, and haptics in the Deal Room', async () => {
+  it('wires Deal Debt exposure, War Room Comms, the mutual plan, and haptics in the Deal Room', async () => {
     const { readFileSync } = await import('node:fs');
     const { join } = await import('node:path');
     const root = join(__dirname, '../..');
     const dealSheet = readFileSync(join(root, 'src/components/reveal/deal-sheet.tsx'), 'utf8');
     const briefSheet = readFileSync(join(root, 'src/components/brief/brief-sheet.tsx'), 'utf8');
-    const tactile = readFileSync(join(root, 'src/components/reveal/tactile-beats.tsx'), 'utf8');
     const room = roomSource();
     const sound = readFileSync(join(root, 'src/components/sound.ts'), 'utf8');
     const skills = readFileSync(join(root, 'src/app/skills/page.tsx'), 'utf8');
@@ -220,8 +219,8 @@ describe('deal debt, delayed detonation, pressure & forensics engine', () => {
     // Round 14 (T1, T2): the drawer's money is the one Year 1 line; the ACV floor fallback is retired.
     expect(dealSheet).toContain('data-money-line');
     expect(briefSheet).toContain('Comms (');
-    expect(tactile).toContain('export function RedlineClauseBeat');
-    expect(room).toContain('<RedlineClauseBeat');
+    // Wave 7 of the rigor audit: the redline list became the mutual plan.
+    expect(room).toContain('<PlanBeat');
     expect(sound).toContain('HAPTIC_PATTERN');
     // Round 13 (T1): the forensics chart, six axes and dossier left Skills, which holds only the market.
     expect(skills).not.toContain('<DealEquityChart');

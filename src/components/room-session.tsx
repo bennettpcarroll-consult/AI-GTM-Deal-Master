@@ -15,7 +15,6 @@ import { proofSpan } from '@/lib/proof-span';
 import { DealSheet } from './reveal/deal-sheet';
 import { BriefSheet } from './brief/brief-sheet';
 import { RolePortrait } from './reveal/role-portrait';
-import { RedlineClauseBeat } from './reveal/tactile-beats';
 import { CarriedChip, DealTelemetryRibbon, type CarriedPick } from './reveal/deal-telemetry-ribbon';
 import type { SeatTagInfo } from './reveal/seat-tag';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
@@ -47,6 +46,7 @@ import { gradeSession, type GradeResult } from '@/lib/grader';
 import { DEAL_MEETINGS, dealMeeting } from '@/lib/path';
 import { proofCount } from '@/lib/skills';
 import { drillKey, recordSession, setPodDelegatedAsset, setPodPreCallPlay, type SessionRecord, type Trajectory } from '@/lib/store';
+import { gradePlan, planDue, planRows, type PlanStep } from '@/lib/mutual-plan';
 import { loadAppState, loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
 import { moduleForMeeting } from '@/lib/modules';
@@ -60,6 +60,7 @@ import { CatchVerdict, MissLesson, ReactionCard, YouStatus } from './room/dock';
 import { HuddleView } from './room/huddle-view';
 import { meetingReducer, openMeeting, sessionMisses } from './room/meeting';
 import { CatchTheLine, YourMoves } from './room/moves';
+import { PlanBeat } from './room/plan-beat';
 import { LastMeeting, QuoteDock, SignalTracker, SignalVerdict } from './room/table';
 
 /** The debrief is its own download, fetched while the meeting plays, so the room opens sooner. */
@@ -218,7 +219,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [meeting, dispatch] = useReducer(meetingReducer, null, () =>
     openMeeting(setup.state, squeeze === null)
   );
-  const { phase, room, reaction, price, debrief } = meeting;
+  const { phase, room, reaction, price, plan, planning, debrief } = meeting;
   const pushbackChoice = meeting.priceAnswer;
   // A refresh mid-meeting resumes at the same turn: every move stands, so replaying the picks rebuilds the room exactly.
   const meetingKey = `${trajectory.id}:${tier}:${mode}:${drillIndex}:${fastTrack ? 'fast' : ''}:${beatIds?.join(',') ?? ''}:${attempt}`;
@@ -237,7 +238,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       return;
     }
     played.current = [...saved.moves];
-    dispatch({ type: 'resume', room: rs, price: saved.price ?? null });
+    dispatch({ type: 'resume', room: rs, price: saved.price ?? null, plan: saved.plan ?? null });
     // Runs once, as the room opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -523,6 +524,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       autoFailIds: result.autoFails.map((flag) => flag.id),
       tested: result.targetSignals,
       ...(price ? { price } : {}),
+      ...(plan ? { plan } : {}),
       bindings: room.sim.bindings,
       transcript: room.sim.turns,
       createdAt: new Date().toISOString(),
@@ -539,7 +541,20 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     return { result, record };
   };
 
+  // Once a deal, before the debrief: the champion asks for the plan to go-live. A buyer who walked out asks for nothing.
+  const asksPlan = !isBoss && !room.walkedOut && planDue(trajectory, dealMeeting(tier, drillIndex));
+  const placePlan = (order: PlanStep[]) => {
+    const graded = gradePlan(curriculum, trajectory, order);
+    dispatch({ type: 'plan', plan: graded });
+    saveMeeting({ key: meetingKey, moves: played.current, ...(price ? { price } : {}), plan: graded });
+    play(graded.late ? 'tension' : 'bell', effectiveSound);
+  };
+
   const finish = () => {
+    if (asksPlan && !plan) {
+      dispatch({ type: 'plan', plan: null });
+      return;
+    }
     saveMeeting(null);
     const { result, record } = gradeRoom();
     const points = proofCount(record);
@@ -1313,7 +1328,16 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             onKeyDown={stirred}
             className={`room-action-dock p-3 sm:p-4 lg:px-5 lg:py-3 ${!youLit && !catching ? 'justify-center' : ''}`}
           >
-            {reaction ? (
+            {planning && done ? (
+              <PlanBeat
+                rows={planRows(trajectory, [...trajectory.sessions, gradeRoom().record])}
+                nameFor={memoryName}
+                champion={memoryName(rc.vertical.buyer_reveals.champion.speaker)}
+                plan={plan}
+                onPlan={placePlan}
+                onFinish={finish}
+              />
+            ) : reaction ? (
               <ReactionCard
                 reaction={reaction}
                 status={youStatus}
@@ -1323,6 +1347,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 completion={completion}
                 done={done}
                 walkedOut={room.walkedOut}
+                finishLabel={asksPlan ? curriculum.room.plan.cta : undefined}
                 reduced={reduced}
                 pushbackChoice={pushbackChoice}
                 onResolvePushback={resolvePushback}
@@ -1357,9 +1382,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
 
                 {/* The slider and stance mechanics were retired in R2: each mapped one fixed control to the elite move on every
                     path, and the player committed a line they never read (docs/ux-teardown-r2-output.md, I.1). */}
-                {!reveal.showOptions ? null : beat && !catching && tier === 4 && beat.signal === 'paper_process' ? (
-                  <RedlineClauseBeat beat={beat} onCommit={(index) => commit(index)} />
-                ) : beat && !catching && (
+                {!reveal.showOptions ? null : beat && !catching && (
                   <YourMoves
                     key={`${beat.id}-${room.attempts}`}
                     beat={beat}
@@ -1393,7 +1416,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 {done && !beat && (
                   <div className="flex items-center justify-end py-2">
                     <button type="button" data-finish="" onClick={finish} className="btn-ink-cta">
-                      {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
+                      {room.walkedOut ? 'See what went wrong' : asksPlan ? curriculum.room.plan.cta : 'See your debrief'}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       <span className="rounded-xs bg-paper/15 px-1.5 py-0.5 text-small font-medium text-paper">Enter</span>
                     </button>
