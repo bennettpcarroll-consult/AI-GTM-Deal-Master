@@ -36,6 +36,7 @@ export function Presences({
   seats,
   active,
   youLit,
+  youLeft = false,
   state,
   spoken,
   accountSeed,
@@ -46,6 +47,8 @@ export function Presences({
   accountSeed?: string;
   active?: string;
   youLit: boolean;
+  /** The scene after you leave: your seat is gone from the strip. */
+  youLeft?: boolean;
   state: RoomState;
   spoken: string[];
   tags?: Record<string, SeatTagInfo>;
@@ -77,9 +80,11 @@ export function Presences({
           </li>
         );
       })}
-      <li className="ml-auto flex shrink-0 flex-col items-center pr-1">
-        <Presence name="You" role="" mood="open" word="" lit={youLit} you />
-      </li>
+      {!youLeft && (
+        <li className="ml-auto flex shrink-0 flex-col items-center pr-1">
+          <Presence name="You" role="" mood="open" word="" lit={youLit} you />
+        </li>
+      )}
     </ul>
   );
 }

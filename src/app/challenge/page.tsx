@@ -39,7 +39,9 @@ export default function ChallengePage() {
   const deal = [seat?.name, account.name ?? curriculum.verticals[challenge.verticalId].display_name].filter(Boolean).join(' · ');
   const accept = () => {
     update((current) => addOrActivateTrajectory(current, challenge.clusterId, challenge.verticalId, [], undefined, challenge.seatId));
-    router.push(`/room/${challenge.tier}/drill-1`);
+    // The living meeting trial travels on its own link (src/app/living/page.tsx).
+    const living = new URLSearchParams(window.location.search).get('living') === '1';
+    router.push(`/room/${challenge.tier}/drill-1${living ? '?living=1' : ''}`);
   };
   return (
     <FocusScreen
