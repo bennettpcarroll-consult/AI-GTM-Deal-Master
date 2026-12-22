@@ -1,5 +1,6 @@
 import { CHANGE_EVENT, SELLER_PROFILE_KEY, STORAGE_KEY } from './constants';
 import { emptyAppState, type AppState } from './store';
+import type { PriceMove } from './meeting-result';
 import type { OnboardingState } from './onboarding';
 
 function isAppState(value: unknown): value is AppState {
@@ -43,6 +44,8 @@ export const MEETING_KEY = 'deal-master:meeting';
 export interface SavedMeeting {
   key: string;
   moves: number[];
+  /** The answer already given to the price squeeze, so a refresh cannot take it back. */
+  price?: PriceMove;
 }
 
 export function loadMeeting(): SavedMeeting | null {

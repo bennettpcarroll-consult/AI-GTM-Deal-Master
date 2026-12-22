@@ -2,6 +2,7 @@ import { dealBrief } from './brief';
 import type { Curriculum } from './curriculum/load';
 import { scenarioFor } from './curriculum/load';
 import type { ClusterId, VerticalId } from './curriculum/schema';
+import { standingPrice, type PriceMove } from './meeting-result';
 import type { Trajectory } from './store';
 
 /**
@@ -43,11 +44,13 @@ const GROWTH_CAP_PCT = 50;
 export type DealEconomics = {
   /** The full forecast at today's volume, a year (thousands, A$). */
   runRateK: number;
-  /** What the buyer commits in year one (thousands, A$). The deal figure. */
+  /** What the buyer commits in year one, after any discount given (thousands, A$). The deal figure. */
   yearOneK: number;
   /** Year 1 plus two years of the full forecast at the stated growth (thousands, A$). */
   threeYearK: number;
   yearOneSharePct: number;
+  /** Percent off Year 1 the seller has given away across the deal. */
+  discountPct: number;
   growthPct: number;
   /** The title of the buyer who holds the volume (the forecast line's speaker). */
   volumeHolder: string;
@@ -79,7 +82,8 @@ export function dealEconomics(curriculum: Curriculum, trajectory: Trajectory): D
   const profile = scenario.consumption_profile;
   const authored = authoredRunRateK(dealBrief(curriculum, trajectory).account.value?.amount);
   const runRateK = authored ?? Math.round(((LAYER_BASE_K[trajectory.clusterId] ?? 400) * (VERTICAL_MULTIPLIER[trajectory.verticalId] ?? 1)) / 10) * 10;
-  const yearOneK = Math.round((runRateK * profile.year_one_share_pct) / 100);
+  const discountPct = standingPrice(trajectory.sessions)?.pct ?? 0;
+  const yearOneK = Math.round((runRateK * profile.year_one_share_pct * (100 - discountPct)) / 10_000);
   const growth = Math.min(profile.growth_pct, GROWTH_CAP_PCT) / 100;
   const threeYearK = Math.round(yearOneK + runRateK * (1 + growth) + runRateK * (1 + growth) ** 2);
   return {
@@ -87,6 +91,7 @@ export function dealEconomics(curriculum: Curriculum, trajectory: Trajectory): D
     yearOneK,
     threeYearK,
     yearOneSharePct: profile.year_one_share_pct,
+    discountPct,
     growthPct: profile.growth_pct,
     volumeHolder: profile.reveals.forecast.speaker,
     signingLimitK: profile.signing_limit_k ?? null,
@@ -111,12 +116,18 @@ export function moneyLine(
 /** The deal desk's one line on the debrief (Round 14, T3): deterministic, from the meeting's outcome and the model. */
 export function deskLine(
   economics: DealEconomics,
-  outcome: { passed: boolean; sized: boolean; walkedOutBy: string | null; signerKnown?: boolean },
-  words: { approved: string; unsized: string; none: string; walked: string; cosign: string }
+  outcome: { passed: boolean; sized: boolean; walkedOutBy: string | null; signerKnown?: boolean; price?: PriceMove },
+  words: { approved: string; unsized: string; none: string; walked: string; cosign: string; conceded: string; now: string; traded: string }
 ): string {
   if (outcome.walkedOutBy) return words.walked.replace('{name}', outcome.walkedOutBy);
   if (!outcome.passed) return words.none;
-  if (!outcome.sized) return words.unsized;
+  // A price past the desk's band is never approved, whatever else the meeting won.
+  if (outcome.price?.answer === 'conceded') {
+    return `${words.conceded.replace('{pct}', String(outcome.price.pct))}${outcome.sized ? words.now.replace('{amount}', formatMoneyK(economics.yearOneK)) : ''}`;
+  }
+  const traded = outcome.price?.answer === 'traded' ? words.traded.replace('{pct}', String(outcome.price.pct)) : '';
+  if (!outcome.sized) return `${words.unsized}${traded}`;
+  if (traded) return `${words.approved.replace('{amount}', formatMoneyK(economics.yearOneK))}${traded}`;
   const approved = words.approved.replace('{amount}', formatMoneyK(economics.yearOneK));
   // The signing limit is deal state (Round 14, T6): once the economic buyer has named it, a 3-year commit above it
   // says who must still sign.
@@ -192,12 +203,15 @@ export interface CostSheet {
 export function costSheet(
   economics: DealEconomics,
   ebName: string,
-  words: { volume: string; year_one: string; three_year: string; share: string; signs: string; why_cosign: string; why_commit: string }
+  words: { volume: string; year_one: string; three_year: string; share: string; off: string; signs: string; why_cosign: string; why_commit: string }
 ): CostSheet {
   const fillWords = (template: string, values: Record<string, string | number>) => template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
+  // A discounted figure says so, or the share and the amount would not add up.
+  const off = economics.discountPct > 0 ? fillWords(words.off, { pct: economics.discountPct }) : '';
+  const committed = `${fillWords(words.share, { pct: economics.yearOneSharePct, amount: formatMoneyK(economics.yearOneK) })}${off}`;
   const signerWrong = economics.overLimit && economics.signingLimitK !== null;
   const yearOne = signerWrong
-    ? fillWords(words.share, { pct: economics.yearOneSharePct, amount: formatMoneyK(economics.yearOneK) })
+    ? committed
     : fillWords(words.share, { pct: 100, amount: formatMoneyK(economics.runRateK) });
   const threeYear = fillWords(words.signs, { amount: formatMoneyK(economics.threeYearK), name: signerWrong ? ebName : economics.overLimit ? economics.coSigner : ebName });
   const rows = [
@@ -207,7 +221,7 @@ export function costSheet(
   ];
   const fixed = rows.map((row, index) =>
     index === 1 && !signerWrong
-      ? { ...row, value: fillWords(words.share, { pct: economics.yearOneSharePct, amount: formatMoneyK(economics.yearOneK) }) }
+      ? { ...row, value: committed }
       : index === 2 && signerWrong
         ? { ...row, value: fillWords(words.signs, { amount: formatMoneyK(economics.threeYearK), name: economics.coSigner }) }
         : row

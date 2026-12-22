@@ -1,5 +1,6 @@
 import { SIGNAL_IDS, type SignalId, type Tier } from './curriculum/schema';
 import type { Binding, Turn } from './simulator';
+import { testedSignals } from './meeting-result';
 import type { Trajectory } from './store';
 import { signalDefinitions, type Curriculum } from './curriculum/load';
 
@@ -33,6 +34,7 @@ interface Meeting {
   tier?: Tier;
   drillId?: string | null;
   passed?: boolean;
+  tested?: SignalId[];
   bindings: Partial<Record<SignalId, Binding>>;
   transcript: Turn[];
 }
@@ -72,6 +74,7 @@ export function dealBoard(curriculum: Curriculum, trajectory: Pick<Trajectory, '
         row.moved = false;
       }
     }
+    const tested = testedSignals(meeting);
     for (const binding of Object.values(meeting.bindings)) {
       if (!binding) continue;
       const row = rows.get(binding.signal);
@@ -87,7 +90,7 @@ export function dealBoard(curriculum: Curriculum, trajectory: Pick<Trajectory, '
           retestReason: null,
           moved: last && before !== 'proven'
         });
-      } else if (meeting.passed === false && row.state === 'proven') {
+      } else if (meeting.passed === false && row.state === 'proven' && tested.has(binding.signal)) {
         // Qualification decay: a failed meeting that challenged a previously proven signal reopens it for re-test.
         Object.assign(row, {
           state: 'at_risk' as BoardState,
