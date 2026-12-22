@@ -8,6 +8,7 @@ export const ROOM_FILES = [
   'src/components/room/table.tsx',
   'src/components/room/dock.tsx',
   'src/components/room/moves.tsx',
+  'src/components/room/plan-beat.tsx',
   'src/components/room/debrief.tsx',
   'src/components/room/meeting.ts'
 ] as const;

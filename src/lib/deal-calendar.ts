@@ -73,7 +73,9 @@ export function dealCalendar(curriculum: Curriculum, trajectory: Trajectory): De
   const approved = approvals === undefined ? null : approvals + lost + lead.decision_weeks;
   // Every late meeting that ends without a dated step leaves the signature waiting another week.
   const undated = datedSteps(trajectory)?.missed ?? 0;
-  const signature = approved === null ? null : Math.max(elapsed + MEETINGS - held.size, approved, (legal === undefined ? approved : legal + lost) + lead.paper_weeks) + undated;
+  // A plan with a step placed too late keeps costing what it cost the day it was agreed.
+  const slip = trajectory.sessions.find((session) => session.plan)?.plan?.slip ?? 0;
+  const signature = approved === null ? null : Math.max(elapsed + MEETINGS - held.size, approved, (legal === undefined ? approved : legal + lost) + lead.paper_weeks) + undated + slip;
   const state = trajectory.ending ? 'ended' : trajectory.finalReview?.passed ? 'won' : 'open';
   return {
     week: state === 'ended' ? Math.max(elapsed, 1) : state === 'won' ? (signature ?? elapsed) : elapsed + 1,

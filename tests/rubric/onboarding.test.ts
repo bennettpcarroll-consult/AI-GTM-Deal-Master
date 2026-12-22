@@ -209,7 +209,8 @@ describe('room keys and layout from the audit', () => {
     const handler = room.slice(room.indexOf('keyHandlerRef.current = (event'), room.indexOf('useEffect(() => {\n    const onKey = (event: KeyboardEvent) => keyHandlerRef.current(event);'));
     expect(handler.indexOf('if (done && isAdvanceKey)')).toBeGreaterThan(0);
     expect(handler.indexOf('if (done && isAdvanceKey)')).toBeLessThan(handler.indexOf('if (!reveal.showOptions)'));
-    expect(room.match(/data-finish=""/g)?.length).toBe(2);
+    // The end of the meeting, a meeting with no reaction card left, and the finished mutual plan (wave 7).
+    expect(room.match(/data-finish=""/g)?.length).toBe(3);
   });
 
   it('closes the Brief and Team drawers on Esc', () => {

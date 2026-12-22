@@ -681,6 +681,18 @@ export const roomSchema = z.object({
     signed: nonEmpty,
     signed_late: nonEmpty
   }),
+  /** The mutual plan built as meeting 7 closes (mutual-plan.ts). */
+  plan: z.object({
+    title: nonEmpty,
+    cta: nonEmpty,
+    ask: nonEmpty,
+    before: nonEmpty,
+    steps: z.object({ test: nonEmpty, legal: nonEmpty, approvals: nonEmpty, signature: nonEmpty }),
+    go_live: nonEmpty,
+    unknown: nonEmpty,
+    holds: nonEmpty,
+    late: z.object({ test: nonEmpty, legal: nonEmpty, approvals: nonEmpty })
+  }),
   deal_card: z.object({
     position: nonEmpty,
     meeting: nonEmpty,

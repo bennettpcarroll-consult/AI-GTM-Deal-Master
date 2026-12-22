@@ -1,4 +1,5 @@
 import type { PriceMove } from './meeting-result';
+import type { MutualPlan } from './mutual-plan';
 import { endingOf, outcomeOf, type Ending } from './deal-life';
 import { CREDIT_THRESHOLD, DRILL_IDS, STAGES, type Stage } from './constants';
 import { trajectoryId } from './composer';
@@ -37,6 +38,8 @@ export interface SessionRecord {
   live?: true;
   /** Meetings 9 to 12: the dated step a buyer agreed and the turn they said it in; null when one was on offer and not won. */
   commitment?: { signal: SignalId; turnId: string } | null;
+  /** Meeting 7: the plan to go-live the seller built, and the weeks it cost when a step was placed too late. */
+  plan?: MutualPlan;
   /** A buyer ended the meeting. */
   walkedOut?: true;
 }

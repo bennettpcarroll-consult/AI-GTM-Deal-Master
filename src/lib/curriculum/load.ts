@@ -71,11 +71,13 @@ export interface DealPack {
   scenarios?: Scenario[];
   arcs?: Arc[];
   seatDeals?: SeatDeal[];
+  /** What buyers say in any deal's room (curriculum/room_lines.json): fetched with the first deal opened. */
+  roomLines?: Partial<RoomRules>;
 }
 
 const byId = <T extends { id: string }>(list: readonly unknown[]): Record<string, T> => Object.fromEntries((list as T[]).map((item) => [item.id, item]));
 
-/** Which deal files are in: `scenarios/<id>`, `arcs/<id>`, `seat_deals/<id>`. */
+/** Which deal files are in: `room_lines`, `scenarios/<id>`, `arcs/<id>`, `seat_deals/<id>`. */
 const loaded = new Set<string>();
 
 function browserCurriculum(): Curriculum {
@@ -112,11 +114,13 @@ export function registerDeal(pack: DealPack): void {
   const now = loadCurriculum();
   cached = {
     ...now,
+    room: { ...now.room, ...pack.roomLines },
     scenarios: { ...now.scenarios, ...byId<Scenario>(pack.scenarios ?? []) },
     arcs: { ...now.arcs, ...byId<Arc>(pack.arcs ?? []) },
     seatDeals: { ...now.seatDeals, ...byId<SeatDeal>(pack.seatDeals ?? []) },
     interrupts: { ...now.interrupts, ...Object.fromEntries([...(pack.scenarios ?? []), ...(pack.arcs ?? [])].flatMap((item) => (item.interrupts ? [[item.id, item.interrupts]] : []))) }
   };
+  if (pack.roomLines) loaded.add('room_lines');
   for (const item of pack.scenarios ?? []) loaded.add(`scenarios/${item.id}`);
   for (const item of pack.arcs ?? []) loaded.add(`arcs/${item.id}`);
   for (const item of pack.seatDeals ?? []) loaded.add(`seat_deals/${item.id}`);
@@ -125,6 +129,7 @@ export function registerDeal(pack: DealPack): void {
 /** Node reads everything at once (`./full.ts`). */
 export function registerCurriculum(full: Curriculum): void {
   cached = full;
+  loaded.add('room_lines');
   for (const file of allDealFiles(full)) loaded.add(file);
 }
 
@@ -143,7 +148,7 @@ export function missingDealFiles(deal: { clusterId: ClusterId; verticalId: Verti
   const scenario = scenarioFor(curriculum, deal.clusterId, deal.verticalId, deal.seatId);
   const arc = arcFor(curriculum, deal.clusterId, deal.verticalId, deal.seatId);
   const seat = seatDealFor(curriculum, deal.clusterId, deal.verticalId, deal.seatId);
-  return [`scenarios/${scenario.id}`, ...(arc ? [`arcs/${arc.id}`] : []), ...(seat ? [`seat_deals/${seat.id}`] : [])].filter((file) => !loaded.has(file));
+  return ['room_lines', `scenarios/${scenario.id}`, ...(arc ? [`arcs/${arc.id}`] : []), ...(seat ? [`seat_deals/${seat.id}`] : [])].filter((file) => !loaded.has(file));
 }
 
 export function signalDefinitions(curriculum: Curriculum): SignalDefinition[] {

@@ -50,7 +50,7 @@ export interface CurriculumSource {
 
 const ROOT = join(process.cwd(), 'curriculum');
 const FOLDERS = ['clusters', 'verticals', 'frameworks', 'rubrics', 'skills', 'arcs', 'scenarios', 'seat_deals'] as const;
-const FILES = ['diagnostic.json', 'room.json', 'failure_modes.json', 'plays.json'] as const;
+const FILES = ['diagnostic.json', 'room.json', 'room_lines.json', 'failure_modes.json', 'plays.json'] as const;
 const source = (file: string): CurriculumSource => ({ file, data: JSON.parse(readFileSync(join(ROOT, file), 'utf8')) });
 
 export const CURRICULUM_SOURCES: CurriculumSource[] = [
@@ -162,7 +162,11 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
     } else if (source.file === 'diagnostic.json') {
       diagnosticPack = parseSource(source, diagnosticSchema, issues);
     } else if (source.file === 'room.json') {
-      roomPack = parseSource(source, roomSchema, issues);
+      // The browser fetches the room's spoken lines with the deal (room_lines.json); here they are one file again.
+      const { id: _id, ...lines } = (sources.find((other) => other.file === 'room_lines.json')?.data ?? {}) as Record<string, unknown>;
+      roomPack = parseSource({ file: source.file, data: { ...(source.data as object), ...lines } }, roomSchema, issues);
+    } else if (source.file === 'room_lines.json') {
+      continue;
     } else if (source.file === 'failure_modes.json') {
       failurePack = parseSource(source, failureModesSchema, issues)?.modes ?? null;
     } else if (source.file === 'plays.json') {

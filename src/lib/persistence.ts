@@ -1,5 +1,6 @@
 import { CHANGE_EVENT, SELLER_PROFILE_KEY, STORAGE_KEY } from './constants';
 import { emptyAppState, type AppState } from './store';
+import type { MutualPlan } from './mutual-plan';
 import type { PriceMove } from './meeting-result';
 import type { OnboardingState } from './onboarding';
 
@@ -53,6 +54,8 @@ export interface SavedMeeting {
   moves: number[];
   /** The answer already given to the price squeeze, so a refresh cannot take it back. */
   price?: PriceMove;
+  /** The plan already agreed in this meeting: it stands too. */
+  plan?: MutualPlan;
 }
 
 export function loadMeeting(): SavedMeeting | null {

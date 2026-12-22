@@ -1,5 +1,5 @@
 import { missingDealFiles, registerDeal, type DealPack } from './load';
-import type { Arc, ClusterId, Scenario, SeatDeal, VerticalId } from './schema';
+import type { Arc, ClusterId, RoomRules, Scenario, SeatDeal, VerticalId } from './schema';
 
 /** One deal's own files, fetched when it is opened. Each JSON file is its own download, cached by the browser. */
 export interface DealKey {
@@ -11,6 +11,10 @@ export interface DealKey {
 type Json = { default: unknown };
 
 async function fetchFile(file: string): Promise<DealPack> {
+  if (file === 'room_lines') {
+    const { id: _id, ...roomLines } = ((await import('../../../curriculum/room_lines.json')) as Json).default as Partial<RoomRules>;
+    return { roomLines };
+  }
   const [folder, id] = file.split('/') as [string, string];
   if (folder === 'scenarios') return { scenarios: [((await import(`../../../curriculum/scenarios/${id}.json`)) as Json).default as Scenario] };
   if (folder === 'arcs') return { arcs: [((await import(`../../../curriculum/arcs/${id}.json`)) as Json).default as Arc] };
@@ -32,7 +36,8 @@ export async function loadDeals(deals: readonly DealKey[]): Promise<void> {
   registerDeal({
     scenarios: packs.flatMap((pack) => pack.scenarios ?? []),
     arcs: packs.flatMap((pack) => pack.arcs ?? []),
-    seatDeals: packs.flatMap((pack) => pack.seatDeals ?? [])
+    seatDeals: packs.flatMap((pack) => pack.seatDeals ?? []),
+    roomLines: packs.find((pack) => pack.roomLines)?.roomLines
   });
 }
 
