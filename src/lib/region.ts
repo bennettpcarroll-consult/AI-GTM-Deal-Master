@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import au from '../../curriculum/regions/au.json';
-import { ALL_VERTICAL_IDS, type VerticalId } from './curriculum/schema';
+import { ALL_VERTICAL_IDS, type VerticalId } from './curriculum/ids';
+import { checked } from './curriculum/checked';
 
 /**
  * The region pack (Round 13, T7: Benney 2026-12-14, "systematically across all of the verticals"). Each industry's own
@@ -44,7 +45,7 @@ export type RegionPack = z.infer<typeof regionPackSchema>;
 let cached: RegionPack | undefined;
 /** The pack every path plays in today: Australia. */
 export function loadRegion(): RegionPack {
-  cached ??= regionPackSchema.parse(au);
+  cached ??= checked(regionPackSchema, au);
   return cached;
 }
 

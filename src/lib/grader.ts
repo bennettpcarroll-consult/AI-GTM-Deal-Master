@@ -1,4 +1,5 @@
-import { SIGNAL_IDS, type Detector, type Rubric, type SignalId } from './curriculum/schema';
+import { SIGNAL_IDS, type SignalId } from './curriculum/ids';
+import type { Detector, Rubric } from './curriculum/schema';
 import { matchesAny } from './patterns';
 import type { Binding, SimState, SkillEvidence, Turn } from './simulator';
 

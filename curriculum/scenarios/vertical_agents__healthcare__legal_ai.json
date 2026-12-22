@@ -394,5 +394,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Chief Legal Officer",
+      "line": "Corporate affairs speaks to the public, not to lawyers. A cited survey written for lawyers still gets rewritten by their team before anything goes out.",
+      "catch": "A cited survey written for lawyers still gets rewritten by their team before anything goes out.",
+      "moves": {
+        "elite": "Then the survey needs a public version too. Which statements go out most, and who signs off on the plain wording?",
+        "weak": "The citations are what make it accurate, so the lawyer version is the right one to keep.",
+        "trap": "Shall I show you how the survey looks with every citation linked?"
+      },
+      "replies": {
+        "elite": "Pharmacy rule changes, mostly. Their director signs, with my team checking the facts.",
+        "weak": "Accurate and unusable is still late.",
+        "trap": "More citations is the opposite of my point."
+      },
+      "heard": {
+        "elite": "They asked who signs the plain version.",
+        "weak": "Lawyers only. Missed it.",
+        "trap": "A demo, not my point."
+      },
+      "why": "Give corporate affairs a plain version with a named sign-off, built from the same cited survey.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Associate General Counsel, Regulatory",
+      "line": "The pilot surveys read well. Half our questions turn on state board guidance and past decisions, not statutes, and none of those get cited.",
+      "catch": "Half our questions turn on state board guidance and past decisions, not statutes, and none of those get cited.",
+      "moves": {
+        "elite": "Then guidance belongs in the sources. Which boards matter most, and can your team load their decisions first?",
+        "weak": "Statutes are the binding law, so the survey still answers the core question.",
+        "trap": "Could your lawyers add the guidance by hand while we cover statutes?"
+      },
+      "replies": {
+        "elite": "Pharmacy boards in twelve states. We can load those in a week.",
+        "weak": "The board decides what binding means for us.",
+        "trap": "Then half the work stays with us."
+      },
+      "heard": {
+        "elite": "Board guidance loaded as a source.",
+        "weak": "Statutes are enough. Wrong.",
+        "trap": "Handing half back to us."
+      },
+      "why": "Load the state board guidance the answers really turn on, starting with the boards that matter most.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "lower_the_bar"
+      }
+    },
+    "3": {
+      "speaker": "HIPAA Privacy Officer",
+      "line": "Corporate affairs wants to paste draft statements in. Some drafts quote patient complaint letters with names still in them.",
+      "catch": "Some drafts quote patient complaint letters with names still in them.",
+      "moves": {
+        "elite": "Then those drafts need a privacy step first. Who removes names today, and should statements wait for that check?",
+        "weak": "Everything stays in your tenant, so names in a draft are already protected.",
+        "trap": "Would a reminder banner asking people not to paste names be enough?"
+      },
+      "replies": {
+        "elite": "My team removes them. Yes, statements wait for us.",
+        "weak": "In our tenant does not mean the right people see it.",
+        "trap": "A banner is not a control."
+      },
+      "heard": {
+        "elite": "A privacy step before drafts go in.",
+        "weak": "Tenant equals safe. Wrong.",
+        "trap": "A banner instead of a control."
+      },
+      "why": "Put the privacy team's name-removal step ahead of any statement draft that quotes a patient.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    },
+    "4": {
+      "speaker": "Associate General Counsel, Regulatory",
+      "line": "The CFO likes the survey savings. If an emergency rule lands overnight and the tool misses it, my lawyers stop trusting it within a week.",
+      "catch": "If an emergency rule lands overnight and the tool misses it, my lawyers stop trusting it within a week.",
+      "moves": {
+        "elite": "Then emergency rules need their own watch. Who tracks them today, and how fast must a new one reach every answer?",
+        "weak": "Sources refresh regularly, so an emergency rule would show up soon enough.",
+        "trap": "Should we add a disclaimer that answers may miss very recent rules?"
+      },
+      "replies": {
+        "elite": "One paralegal, by email alerts. Same day, flagged on every open survey.",
+        "weak": "Soon enough is how trust breaks.",
+        "trap": "A disclaimer tells my lawyers to check everything again."
+      },
+      "heard": {
+        "elite": "A same-day watch on emergency rules.",
+        "weak": "Regular refresh. No owner.",
+        "trap": "A disclaimer, not a fix."
+      },
+      "why": "Give emergency rules a named watcher and a same-day path into every open survey.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

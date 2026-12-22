@@ -1,5 +1,5 @@
 import type { Curriculum } from './curriculum/load';
-import { SIGNAL_IDS, type SignalId } from './curriculum/schema';
+import { SIGNAL_IDS, type SignalId } from './curriculum/ids';
 import { testedSignals } from './meeting-result';
 import type { SessionRecord, Trajectory } from './store';
 

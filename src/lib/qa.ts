@@ -1,5 +1,5 @@
 import type { Curriculum } from './curriculum/load';
-import { TIERS } from './curriculum/schema';
+import { TIERS } from './curriculum/ids';
 import { chooseMove, currentBeat, roomDone, setUpRoom, type MoveKind, type RoomInput } from './deal-room';
 import type { PathKey } from './paths';
 

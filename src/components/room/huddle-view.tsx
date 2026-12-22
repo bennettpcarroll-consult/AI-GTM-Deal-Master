@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import { ChevronRight, MessageSquareWarning, Repeat, X, Zap } from 'lucide-react';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { SIGNAL_IDS, type SignalId, type Tier } from '@/lib/curriculum/schema';
+import { SIGNAL_IDS, type SignalId, type Tier } from '@/lib/curriculum/ids';
 import { carryFrom, committeeSeats, setUpRoom, whoIsNext, type ArcScene } from '@/lib/deal-room';
 import { BriefSheet } from '../brief/brief-sheet';
 import { TableStrip } from '../reveal/table-strip';

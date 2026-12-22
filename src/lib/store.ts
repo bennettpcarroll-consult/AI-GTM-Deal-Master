@@ -1,7 +1,7 @@
 import type { PriceMove } from './meeting-result';
 import { CREDIT_THRESHOLD, DRILL_IDS, STAGES, type Stage } from './constants';
 import { trajectoryId } from './composer';
-import { TIERS, type ClusterId, type SignalId, type Tier, type VerticalId } from './curriculum/schema';
+import { TIERS, type ClusterId, type SignalId, type Tier, type VerticalId } from './curriculum/ids';
 import type { Binding, SkillEvidence, Turn } from './simulator';
 
 export interface SessionRecord {

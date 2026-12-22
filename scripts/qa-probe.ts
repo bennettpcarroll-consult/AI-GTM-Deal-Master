@@ -6,6 +6,7 @@
  *
  * Run: pnpm qa:probe [--top 20]
  */
+import '../src/lib/curriculum/full';
 import { loadCurriculum } from '../src/lib/curriculum/load';
 import { allPaths } from '../src/lib/paths';
 import { pathRepetition } from '../src/lib/qa';

@@ -1,6 +1,7 @@
 import { dayKey } from './engagement';
 import { arcFor, type Curriculum } from './curriculum/load';
-import { TIERS, type Rubric, type Scenario, type Skill, type Tier } from './curriculum/schema';
+import { TIERS, type Tier } from './curriculum/ids';
+import type { Rubric, Scenario, Skill } from './curriculum/schema';
 import type { SkillProbe } from './simulator';
 import { drillKey, type AppState, type Trajectory } from './store';
 

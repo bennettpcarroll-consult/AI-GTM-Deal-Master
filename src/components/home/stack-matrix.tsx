@@ -7,7 +7,9 @@ import { BuyerQuote, Eyebrow, StakeholderBadge, SurfaceCard } from '@/components
 import { RolePortrait } from '@/components/reveal/role-portrait';
 import type { ArchetypeAssignment } from '@/lib/role-archetypes';
 import { emblemArt } from '@/lib/art';
+import type { DealKey } from '@/lib/curriculum/deals';
 import type { ClusterId } from '@/lib/curriculum/schema';
+import { warmDeal } from '@/lib/deal-intent';
 
 export interface FeaturedDeal {
   id: string;
@@ -23,6 +25,8 @@ export interface FeaturedDeal {
     assignment: ArchetypeAssignment;
   };
   objection: string;
+  /** Fetched when the visitor points at Launch. */
+  deal: DealKey;
   href: string;
   /** The painted room this deal plays in (its phone build), shown as the dossier's plate. */
   room: string;
@@ -202,7 +206,7 @@ export function StackMatrix({
               <BuyerQuote embedded>{selected.objection}</BuyerQuote>
             </div>
 
-            <Link href={selected.href} className="btn-primary min-h-tap w-full">
+            <Link href={selected.href} onPointerEnter={() => warmDeal(selected.deal)} onFocus={() => warmDeal(selected.deal)} className="btn-primary min-h-tap w-full">
               Launch this deal
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

@@ -1,4 +1,4 @@
-import { SIGNAL_IDS, type SignalId } from './curriculum/schema';
+import { SIGNAL_IDS, type SignalId } from './curriculum/ids';
 
 /**
  * The Deal hero's one list (the signals this meeting can prove). The chips, the Needs line and the

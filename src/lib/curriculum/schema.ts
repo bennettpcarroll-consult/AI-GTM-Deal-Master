@@ -1,44 +1,7 @@
 import { z } from 'zod';
+import { ALL_VERTICAL_IDS, CLUSTER_IDS, FAMILY_IDS, GLYPH_IDS, ICON_IDS, SIGNAL_IDS, VERTICAL_IDS, SCENARIO_REVEAL_IDS, type SignalId } from './ids';
 
-export const CLUSTER_IDS = ['compute_infra', 'foundation_models', 'data_context', 'agentic_harness', 'vertical_agents'] as const;
-/** The market industries: every layer and company plays each of these, and every gate iterates them. */
-export const VERTICAL_IDS = ['banking_fsi', 'insurance', 'law_firms', 'consumer_brands', 'healthcare', 'software_tech'] as const;
-/**
- * Case industries: played only where a company has its own case and arc (Mistral ANZ Public Sector, 2026-12-06).
- * They never show as a market industry; a case track opens them. Every gate reaches them through allPaths.
- */
-export const CASE_VERTICAL_IDS = ['government', 'defence', 'retail', 'grocery', 'liquor', 'telco'] as const;
-export const ALL_VERTICAL_IDS = [...VERTICAL_IDS, ...CASE_VERTICAL_IDS] as const;
-export const SIGNAL_IDS = ['metrics', 'economic_buyer', 'decision_criteria', 'decision_process', 'paper_process', 'identify_pain', 'champion', 'competition'] as const;
-export const TIERS = [1, 2, 3, 4] as const;
-export const ICON_IDS = ['target', 'node-graph', 'users', 'layers'] as const;
-/**
- * Presentation symbols, one thin-stroke set. Rendered by src/components/glyph.tsx.
- * Markets, verticals, skill families, skills and path modules all draw from this list.
- */
-export const GLYPH_IDS = [
-  // Markets, verticals and skill families
-  'cpu', 'sparkles', 'database', 'workflow', 'bot', 'landmark', 'shopping-bag', 'phone', 'umbrella', 'scale', 'stethoscope', 'code', 'compass', 'target', 'gauge', 'briefcase',
-  // Skills and drill topics
-  'chart-line', 'wallet', 'list-checks', 'route', 'pen-line', 'signature', 'flame', 'user-check', 'swords',
-  'search', 'message-circle-question', 'ear', 'handshake', 'shield', 'shield-check', 'calendar-check',
-  'presentation', 'users', 'message-square-text', 'calculator', 'hourglass',
-  'coins', 'milestone', 'trending-up', 'receipt', 'sprout',
-  // Path steps that are not drills
-  'newspaper', 'lightbulb', 'flag', 'graduation-cap'
-] as const;
-export type GlyphId = (typeof GLYPH_IDS)[number];
-export const FAMILY_IDS = ['fundamentals', 'meddpicc', 'consumption', 'executive'] as const;
-export const SCENARIO_REVEAL_IDS = ['forecast', 'ramp'] as const;
-
-export type ClusterId = (typeof CLUSTER_IDS)[number];
-export type VerticalId = (typeof ALL_VERTICAL_IDS)[number];
-export type MarketVerticalId = (typeof VERTICAL_IDS)[number];
-export type SignalId = (typeof SIGNAL_IDS)[number];
-export type Tier = (typeof TIERS)[number];
-export type IconId = (typeof ICON_IDS)[number];
-export type FamilyId = (typeof FAMILY_IDS)[number];
-export type ScenarioRevealId = (typeof SCENARIO_REVEAL_IDS)[number];
+export * from './ids';
 
 const isValidRegex = (pattern: string): boolean => {
   try {
@@ -447,6 +410,31 @@ export const playsFileSchema = z
   .strict();
 export type PlaysFile = z.infer<typeof playsFileSchema>;
 
+const moveKindRecord = <T extends z.ZodTypeAny>(item: T) => z.object({ elite: item, weak: item, trap: item });
+
+/**
+ * A mid-room interrupt: someone new cuts in on drill 2 of a pillar and changes the frame.
+ * Every move carries its own reply from the person who cut in and its own heard line.
+ */
+export const interruptSchema = z.object({
+  speaker: nonEmpty,
+  line: nonEmpty,
+  /** The one sentence of `line` that puts the deal at risk: the answer to "Catch the line". */
+  catch: nonEmpty,
+  moves: moveKindRecord(nonEmpty),
+  replies: moveKindRecord(nonEmpty),
+  heard: moveKindRecord(nonEmpty),
+  /** One line on why the elite move holds the deal. */
+  why: nonEmpty,
+  /** The named failure mode behind each wrong move (curriculum/failure_modes.json). */
+  failures: z.object({ weak: skillIdSchema, trap: skillIdSchema })
+});
+export type Interrupt = z.infer<typeof interruptSchema>;
+
+/** One deal's interrupts, one per pillar: they sit in the deal's own scenario or arc file. */
+export const interruptsSchema = z.object({ '1': interruptSchema, '2': interruptSchema, '3': interruptSchema, '4': interruptSchema });
+export type Interrupts = z.infer<typeof interruptsSchema>;
+
 /**
  * A scenario is one account. `<cluster>__<vertical>` is the layer's account in the industry; `<cluster>__<vertical>__<play>`
  * is a play scenario: the account a company that sells that play really works in the industry, when the layer's account
@@ -474,7 +462,8 @@ export const scenarioSchema = z.object({
     reveals: z.object({ forecast: revealLineSchema, ramp: revealLineSchema })
   }),
   fit: scenarioFitSchema,
-  deal: pathDealSchema
+  deal: pathDealSchema,
+  interrupts: interruptsSchema.optional()
 });
 export type Scenario = z.infer<typeof scenarioSchema>;
 
@@ -530,40 +519,6 @@ export type SeatDeal = z.infer<typeof seatDealSchema>;
 /** The industry facts plus the deal this layer plays there, as one pillar plays it. Everything the room needs. */
 export type DealVertical = Omit<Vertical, 'buying_committee' | 'veto_holder'> & PathDeal;
 
-/**
- * The deal as one pillar plays it. With a company seat, the seat's lines sit over the path's at each level
- * (base, pillar, drill). A path override still beats the seat's line one level up, so the loader requires a
- * seat to fork a signal again at every override where the path plays it: a forked signal never falls back.
- */
-export function dealVertical(vertical: Vertical, scenario: Scenario, tier: number, drillIndex?: number, seat?: SeatDeal, rivalLine?: string): DealVertical {
-  const { deal } = scenario;
-  const pillarKey = String(tier);
-  const drillKey = drillIndex === undefined ? undefined : `${tier}.${drillIndex + 1}`;
-  const pillar = deal.tier_overrides?.[pillarKey];
-  const drill = drillKey ? deal.tier_overrides?.[drillKey] : undefined;
-  const seatPillar = seat?.tier_overrides?.[pillarKey];
-  const seatDrill = drillKey ? seat?.tier_overrides?.[drillKey] : undefined;
-  return {
-    ...vertical,
-    ...deal,
-    // Per skill: a seat's strong line replaces the path's, while the path's account buyer line stays unless the seat writes its own.
-    rep_overrides: Object.fromEntries(
-      [...new Set([...Object.keys(deal.rep_overrides ?? {}), ...Object.keys(seat?.rep_overrides ?? {})])].map((key) => [key, { ...deal.rep_overrides?.[key], ...seat?.rep_overrides?.[key] }])
-    ),
-    buyer_reveals: withRival({ ...deal.buyer_reveals, ...seat?.buyer_reveals, ...pillar?.buyer_reveals, ...seatPillar?.buyer_reveals, ...drill?.buyer_reveals, ...seatDrill?.buyer_reveals }, rivalLine),
-    talk_tracks: { ...deal.talk_tracks, ...seat?.talk_tracks, ...pillar?.talk_tracks, ...seatPillar?.talk_tracks, ...drill?.talk_tracks, ...seatDrill?.talk_tracks }
-  };
-}
-
-/**
- * On a company path the buyer opens the Competition beat by naming the rival tagged "In this deal" (QA round 2, A-206),
- * so the Competition tab and the room never disagree about who the deal is against.
- */
-function withRival<T extends { competition?: { setup: string } }>(reveals: T, rivalLine?: string): T {
-  if (!rivalLine || !reveals.competition || reveals.competition.setup.startsWith(rivalLine)) return reveals;
-  return { ...reveals, competition: { ...reveals.competition, setup: `${rivalLine} ${reveals.competition.setup}` } };
-}
-
 export const diagnosticSchema = z.object({
   id: nonEmpty,
   title: nonEmpty,
@@ -573,7 +528,6 @@ export const diagnosticSchema = z.object({
 export type Diagnostic = z.infer<typeof diagnosticSchema>;
 
 const effectSchema = z.object({ trust: z.number(), risk: z.number(), urgency: z.number() });
-const moveKindRecord = <T extends z.ZodTypeAny>(item: T) => z.object({ elite: item, weak: item, trap: item });
 
 /** Deal-room rules: the hidden buyer state and the generic objection moves with their replies. */
 const listenerCue = z.object({ up: z.tuple([nonEmpty, nonEmpty]), down: z.tuple([nonEmpty, nonEmpty]) });
@@ -866,31 +820,6 @@ export const roomSchema = z.object({
 });
 export type RoomRules = z.infer<typeof roomSchema>;
 
-/**
- * A mid-room interrupt: someone new cuts in on drill 2 of a pillar and changes the frame.
- * Every move carries its own reply from the person who cut in and its own heard line.
- */
-export const interruptSchema = z.object({
-  speaker: nonEmpty,
-  line: nonEmpty,
-  /** The one sentence of `line` that puts the deal at risk: the answer to "Catch the line". */
-  catch: nonEmpty,
-  moves: moveKindRecord(nonEmpty),
-  replies: moveKindRecord(nonEmpty),
-  heard: moveKindRecord(nonEmpty),
-  /** One line on why the elite move holds the deal. */
-  why: nonEmpty,
-  /** The named failure mode behind each wrong move (curriculum/failure_modes.json). */
-  failures: z.object({ weak: skillIdSchema, trap: skillIdSchema })
-});
-export type Interrupt = z.infer<typeof interruptSchema>;
-
-/** Interrupts by scenario id (<cluster>__<vertical>, or <cluster>__<vertical>__<play> for a play scenario), one per pillar. */
-export const interruptsSchema = z.object({
-  id: z.literal('interrupts'),
-  paths: z.record(z.string().regex(/^[a-z_]+__[a-z_]+(__[a-z_]+)?$/), z.object({ '1': interruptSchema, '2': interruptSchema, '3': interruptSchema, '4': interruptSchema }))
-});
-
 /** Named ways a seller loses a buyer. Every wrong option in an authored arc points at one. */
 export const failureModesSchema = z.object({
   id: z.literal('failure_modes'),
@@ -976,7 +905,8 @@ export const arcSchema = z.object({
         capstone: arcSceneSchema.extend({ curveball: nonEmpty })
       })
     )
-    .length(4)
+    .length(4),
+  interrupts: interruptsSchema.optional()
 });
 export type Arc = z.infer<typeof arcSchema>;
 export type ArcPillar = Arc['pillars'][number];

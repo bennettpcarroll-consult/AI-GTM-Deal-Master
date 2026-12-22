@@ -1,6 +1,6 @@
 import { phraseFor } from '@/lib/anchor';
 import type { Curriculum } from '@/lib/curriculum/load';
-import { SIGNAL_IDS, type SignalId, type Tier } from '@/lib/curriculum/schema';
+import { SIGNAL_IDS, type SignalId, type Tier } from '@/lib/curriculum/ids';
 import { dealBoard } from '@/lib/deal-board';
 import { championGoal, championNote, dealEconomics } from '@/lib/deal-economics';
 import { meetingGoal } from '@/lib/deal-header';

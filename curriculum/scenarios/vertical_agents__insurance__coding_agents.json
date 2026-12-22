@@ -404,5 +404,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Senior Pricing Engineer",
+      "line": "Our rating engine has factor overrides for coastal counties. Some came from regulator settlements nobody documented in the code. An agent will tidy them away.",
+      "catch": "Some came from regulator settlements nobody documented in the code.",
+      "moves": {
+        "elite": "That is the risk that matters. Which overrides came from a settlement, and could we lock those for your review before the agent touches them?",
+        "weak": "The agent compares every change against the filed tables, so it should keep the overrides.",
+        "trap": "Our agent already works on insurance code at Hippo. Shall I send you that story?"
+      },
+      "replies": {
+        "elite": "Twenty-three overrides. Lock them, and I review every change near them.",
+        "weak": "Should keep them is how we refund a county.",
+        "trap": "Another insurer's code does not know our settlements."
+      },
+      "heard": {
+        "elite": "They asked which overrides carry a settlement.",
+        "weak": "Should keep them. A guess.",
+        "trap": "Someone else's engine, not ours."
+      },
+      "why": "Let the engineer who knows the settlements lock that code before the agent touches it.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Head of Model Risk",
+      "line": "Your pilot ran on copies of three states. In production the agent changes live rating code. I have not seen how a change is blocked if it differs from the filing.",
+      "catch": "I have not seen how a change is blocked if it differs from the filing.",
+      "moves": {
+        "elite": "Fair. What check against the filed tables would you require before merge, and who on your side can block a release?",
+        "weak": "Our agent tests against the tables already, so a change that differs from the filing is unlikely.",
+        "trap": "Could we go live on the pilot's checks this quarter and add a blocking gate next quarter?"
+      },
+      "replies": {
+        "elite": "Every rate compared to the filed exhibit before merge. Actuarial can block. Write that down.",
+        "weak": "Unlikely is not a control I can show a regulator.",
+        "trap": "A gate next quarter. That is a finding, not a plan."
+      },
+      "heard": {
+        "elite": "They let us own the block.",
+        "weak": "Unlikely. No control.",
+        "trap": "Go live, add the gate later. No."
+      },
+      "why": "Let the model risk owner set the pre-merge check and who can block before production.",
+      "failures": {
+        "weak": "dodge_governance",
+        "trap": "work_around_veto"
+      }
+    },
+    "3": {
+      "speaker": "Finance Director, Technology",
+      "line": "Agent credits ran forty percent over plan in March. The states went live. Nobody warned me the bill would spike before effective dates.",
+      "catch": "Nobody warned me the bill would spike before effective dates.",
+      "moves": {
+        "elite": "Let's find the cause. Was it more states than planned before the dates, or agents rebuilding changes after failed rate checks?",
+        "weak": "Filing work always peaks before effective dates, and it evens out across the year.",
+        "trap": "We can credit March once. Shall we raise the budget for every quarter's peak?"
+      },
+      "replies": {
+        "elite": "Failed rate checks. One state's tables were loaded wrong twice.",
+        "weak": "Evens out is not a forecast I can give the CFO.",
+        "trap": "Raising the budget is how it happens again."
+      },
+      "heard": {
+        "elite": "They went after the cause first.",
+        "weak": "It evens out. Trust me.",
+        "trap": "Credit it, then spend more. No."
+      },
+      "why": "Find what drove the spike before you defend the bill or ask for more budget.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "Chief Risk Officer",
+      "line": "The board likes the dates, and it likes that actuaries signed every state this quarter without rework. My concern is reliance. If the vendor goes away, can our people still change agent-written rating code?",
+      "catch": "If the vendor goes away, can our people still change agent-written rating code?",
+      "moves": {
+        "elite": "The right test. What would your exit plan need to prove: that your engineers can file a state unaided each year, or more?",
+        "weak": "Agent changes are ordinary code in your repository, so your people can always maintain them.",
+        "trap": "We are growing fast, so going away is not a real risk. Could we leave exit terms for the renewal?"
+      },
+      "replies": {
+        "elite": "One state a year filed without agents. That is the proof I need.",
+        "weak": "Can always maintain is not evidence for the board.",
+        "trap": "Leaving exit to renewal is how reliance builds."
+      },
+      "heard": {
+        "elite": "They let us define the exit proof.",
+        "weak": "Ordinary code. Not proof.",
+        "trap": "Trust our growth, skip exit."
+      },
+      "why": "Let the risk owner define the exit proof before the board signs on reliance.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

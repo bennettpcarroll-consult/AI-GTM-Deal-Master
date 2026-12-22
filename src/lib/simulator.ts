@@ -1,4 +1,5 @@
-import { SIGNAL_IDS, type SignalDefinition, type SignalId, type DealVertical } from './curriculum/schema';
+import { SIGNAL_IDS, type SignalId } from './curriculum/ids';
+import type { SignalDefinition, DealVertical } from './curriculum/schema';
 import type { SessionMode } from './composer';
 import { matchesAny, matchingIndices } from './patterns';
 

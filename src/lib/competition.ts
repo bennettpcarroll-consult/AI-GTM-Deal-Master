@@ -1,8 +1,9 @@
 import { z } from 'zod';
 import registry from '../../curriculum/competition.json';
 import plays from '../../curriculum/plays.json';
-import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from './curriculum/schema';
+import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from './curriculum/ids';
 import { loadFieldSignals, monthsBetween, newestFirst, type FieldSignal } from './field-signals';
+import { checked } from './curriculum/checked';
 
 /**
  * Competition: the competitive map for each layer of the AI stack (Benney, 2026-11-30).
@@ -91,7 +92,7 @@ export type Competition = z.infer<typeof competitionSchema>;
 
 let cached: Competition | undefined;
 export function loadCompetition(): Competition {
-  cached ??= competitionSchema.parse(registry);
+  cached ??= checked(competitionSchema, registry);
   return cached;
 }
 

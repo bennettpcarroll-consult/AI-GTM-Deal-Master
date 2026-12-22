@@ -1,5 +1,5 @@
 import { scenarioFor, type Curriculum } from './curriculum/load';
-import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Tier, type VerticalId } from './curriculum/schema';
+import { CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Tier, type VerticalId } from './curriculum/ids';
 
 /**
  * Every playable path: the 30 layer x industry paths, plus each company's own version of a path once its

@@ -13,8 +13,9 @@ import { DEAL_MEETINGS } from '@/lib/constants';
 import { SegmentedProgressBar } from '@/components/segmented-progress-bar';
 import { caseTracks, casesFor } from '@/lib/cases';
 import { loadCompetition, playerById, seatsFor, seatVerticals } from '@/lib/competition';
+import { preloadDeal } from '@/lib/curriculum/deals';
 import { dealAccount, loadCurriculum, sharedDealName } from '@/lib/curriculum/load';
-import { CLUSTER_IDS, SIGNAL_IDS, type ClusterId, type GlyphId, type VerticalId } from '@/lib/curriculum/schema';
+import { CLUSTER_IDS, SIGNAL_IDS, type ClusterId, type GlyphId, type VerticalId } from '@/lib/curriculum/ids';
 import { buildDealCatalog, pickChallengeDeal, type CatalogDeal } from '@/lib/deal-catalog';
 import { addOrActivateTrajectory } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -79,6 +80,11 @@ export default function StartPage() {
       setStep('seat');
     }
   }, []);
+
+  // The deal is fetched as its industry is picked, so Start my path opens on it.
+  useEffect(() => {
+    if (clusterId && seatId && verticalId) preloadDeal({ clusterId, seatId, verticalId });
+  }, [clusterId, seatId, verticalId]);
 
   // A seller who already runs a deal and opens setup has found parallel deals: the switcher tip never needs to fire.
   const hasDeal = Boolean(state && state.trajectories.length > 0);

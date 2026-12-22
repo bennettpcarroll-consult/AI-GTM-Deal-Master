@@ -1,5 +1,5 @@
 import type { Curriculum } from './curriculum/load';
-import { ALL_VERTICAL_IDS, CLUSTER_IDS, TIERS, type ClusterId, type Tier, type VerticalId } from './curriculum/schema';
+import { ALL_VERTICAL_IDS, CLUSTER_IDS, TIERS, type ClusterId, type Tier, type VerticalId } from './curriculum/ids';
 import { allPaths } from './paths';
 
 /** A challenge link names a playable path and a pillar; anything else is ignored. */

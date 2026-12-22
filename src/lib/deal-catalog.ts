@@ -1,7 +1,7 @@
 import { caseTracks, casesFor } from './cases';
 import { playerById, seatsFor, seatVerticals, type Competition } from './competition';
 import { dealAccount, scenarioFor, type Curriculum } from './curriculum/load';
-import { CLUSTER_IDS, type ClusterId, type VerticalId } from './curriculum/schema';
+import { CLUSTER_IDS, type ClusterId, type VerticalId } from './curriculum/ids';
 
 const LAYER_BASE_K: Record<ClusterId, number> = {
   compute_infra: 850,

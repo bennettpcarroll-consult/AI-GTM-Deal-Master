@@ -396,5 +396,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Head of Product Compliance",
+      "line": "Many supplier sheets list materials in the supplier's own language. If the model translates them, fire-retardant foam can turn into fireproof foam on our page.",
+      "catch": "If the model translates them, fire-retardant foam can turn into fireproof foam on our page.",
+      "moves": {
+        "elite": "Then safety terms need a fixed list. Which terms must match the certificate word for word?",
+        "weak": "The model translates well, so the meaning should come through.",
+        "trap": "Shall I show you how natural the translated descriptions read?"
+      },
+      "replies": {
+        "elite": "Fire, child safety and food contact. My team owns that list.",
+        "weak": "Should is how a fireproof claim gets printed.",
+        "trap": "Natural is not what a regulator checks."
+      },
+      "heard": {
+        "elite": "A fixed list for safety terms.",
+        "weak": "Translation is fine. Missed it.",
+        "trap": "Smooth copy, not my point."
+      },
+      "why": "Lock safety terms to the certificate wording so translation never upgrades a claim.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "VP Merchandising",
+      "line": "The pilot pages look good. Category managers now approve every page by hand, and the queue is longer than when we wrote them.",
+      "catch": "Category managers now approve every page by hand, and the queue is longer than when we wrote them.",
+      "moves": {
+        "elite": "Then approval should follow risk. Which pages carry safety claims?",
+        "weak": "Approvals will speed up as managers trust the output.",
+        "trap": "Could we let pages go live and fix complaints afterwards?"
+      },
+      "replies": {
+        "elite": "About one in ten. Spot check the rest weekly.",
+        "weak": "The spring range will not wait for trust.",
+        "trap": "Compliance will stop the whole thing."
+      },
+      "heard": {
+        "elite": "Approvals sized to risk.",
+        "weak": "Wait for trust. No plan.",
+        "trap": "Ship now, fix later."
+      },
+      "why": "Send only pages with safety claims to full approval and spot check the rest.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "lower_the_bar"
+      }
+    },
+    "3": {
+      "speaker": "Head of Product Compliance",
+      "line": "In testing, the assistant told a shopper a cot mattress suits newborns. That claim is not on the supplier's certificate.",
+      "catch": "That claim is not on the supplier's certificate.",
+      "moves": {
+        "elite": "Then baby and safety products need a hard rule. Which categories must never get a claim beyond the certificate?",
+        "weak": "It was one test answer, and the model will improve with more data.",
+        "trap": "Could we add a disclaimer under the assistant's answers?"
+      },
+      "replies": {
+        "elite": "Baby, electrical and anything with a fire rating.",
+        "weak": "One answer like that is a recall notice.",
+        "trap": "A disclaimer does not undo a claim."
+      },
+      "heard": {
+        "elite": "A hard rule for safety categories.",
+        "weak": "It will improve. Wrong.",
+        "trap": "A disclaimer instead of a rule."
+      },
+      "why": "Block the assistant from any claim beyond the certificate in baby and safety categories.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    },
+    "4": {
+      "speaker": "Chief Digital Officer",
+      "line": "The CFO likes the drawdown. If holiday traffic hits a regional quota limit, the assistant stops on the busiest weekend of the year.",
+      "catch": "If holiday traffic hits a regional quota limit, the assistant stops on the busiest weekend of the year.",
+      "moves": {
+        "elite": "Then holiday peak needs reserved quota. What traffic do you expect at peak, and should we reserve it now?",
+        "weak": "The cloud scales automatically, so quotas will not be an issue.",
+        "trap": "Should we turn the assistant off for the peak weekend to be safe?"
+      },
+      "replies": {
+        "elite": "Five times a normal week. Reserve it by October.",
+        "weak": "Quotas are exactly what stopped us last year.",
+        "trap": "Off on the busiest weekend defeats the point."
+      },
+      "heard": {
+        "elite": "Reserved quota for the peak.",
+        "weak": "It scales. Wrong.",
+        "trap": "Switching it off."
+      },
+      "why": "Reserve quota for holiday peak traffic before October instead of trusting autoscale.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "lower_the_bar"
+      }
+    }
   }
 }

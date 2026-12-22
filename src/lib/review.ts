@@ -1,6 +1,6 @@
 import type { FlowQuestion } from '@/components/question-flow';
 import { arcFor, type Curriculum } from './curriculum/load';
-import { TIERS } from './curriculum/schema';
+import { TIERS } from './curriculum/ids';
 import { repToQuestion, sharpenQuestion } from './questions';
 import { buildCurveball, familyOf, tierSkillIds } from './skills';
 import type { Trajectory } from './store';

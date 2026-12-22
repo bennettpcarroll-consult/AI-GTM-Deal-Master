@@ -405,5 +405,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Head of Operations",
+      "line": "My team leads are worried this agent will cost them their jobs. The pilot numbers do not matter to them. I need an answer for them.",
+      "moves": {
+        "elite": "That is the right worry. Which part of the work do your leads most want off their desks, and which must stay with them?",
+        "weak": "Most teams find the agent just takes the boring work. Can we reassure them on that?",
+        "trap": "The savings come from fewer people, so it is better to be upfront with them about cuts now."
+      },
+      "replies": {
+        "elite": "The repetitive checks. Judgment calls stay with them. That I can tell them.",
+        "weak": "Reassurance is not something I can give forty people.",
+        "trap": "Then you have just lost my team's support."
+      },
+      "heard": {
+        "elite": "They let my leads choose what the agent takes.",
+        "weak": "Do not worry. That will not reassure anyone.",
+        "trap": "They just told me to announce cuts."
+      },
+      "why": "Let the people affected define what the agent takes and what stays.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "over_promise"
+      },
+      "catch": "My team leads are worried this agent will cost them their jobs."
+    },
+    "2": {
+      "speaker": "Chief Procurement Officer",
+      "line": "A rival agent vendor offered code migrations and bug fixes by coding agents on a pure outcome price. Their sales team wants to close this month. Why should we pay your pricing model?",
+      "moves": {
+        "elite": "Fair question. How do they define an outcome, and who on your side decides when one counts?",
+        "weak": "Outcome pricing sounds attractive, but it usually costs more once the definitions get settled.",
+        "trap": "We can switch to outcome pricing too and undercut them on the definition. Shall I draft that today?"
+      },
+      "replies": {
+        "elite": "Their outcome is whatever their agent marks as done. Nobody on our side checks it.",
+        "weak": "Usually again. Show me where it costs more.",
+        "trap": "Undercut on the definition. That is a race to the bottom."
+      },
+      "heard": {
+        "elite": "They asked who decides what counts.",
+        "weak": "Usually costs more. No numbers.",
+        "trap": "Matching their model sight unseen. Desperate."
+      },
+      "why": "Probe how the rival defines an outcome before you compete on price.",
+      "failures": {
+        "weak": "trash_competitor",
+        "trap": "negotiate_against_self"
+      },
+      "catch": "A rival agent vendor offered code migrations and bug fixes by coding agents on a pure outcome price."
+    },
+    "3": {
+      "speaker": "Head of Finance",
+      "line": "The agent handled twice the volume we planned for code migrations and bug fixes by coding agents last month. Quality held up fine. But the bill doubled, and nobody agreed to that.",
+      "moves": {
+        "elite": "Let's check what drove it. Were those all cases you wanted the agent to handle, or did some fall outside the agreed scope?",
+        "weak": "Higher volume means the agent is doing more of the work, which is a good sign for the program.",
+        "trap": "We can waive last month's overage this once. Shall we raise the volume cap for next quarter?"
+      },
+      "replies": {
+        "elite": "Some were outside scope. A routing rule would have kept them with the team.",
+        "weak": "A good sign that I did not budget for.",
+        "trap": "Raising the cap is how this happens again."
+      },
+      "heard": {
+        "elite": "They checked scope before defending the bill.",
+        "weak": "A good sign, they say. I see a bill.",
+        "trap": "Waive it, then raise the cap. No."
+      },
+      "why": "Check volume against agreed scope before you defend or expand it.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      },
+      "catch": "But the bill doubled, and nobody agreed to that."
+    },
+    "4": {
+      "speaker": "Head of Internal Audit",
+      "line": "Your accuracy numbers look strong. When your agent gets a case wrong, how do we find out, and how fast?",
+      "moves": {
+        "elite": "Fair. How quickly would you need to know, and would a daily sample reviewed by your team meet that standard?",
+        "weak": "Our accuracy is very high, so errors are rare and usually caught by our own quality checks.",
+        "trap": "Errors are on us, so you will not need your own review at all. Could we sign this week?"
+      },
+      "replies": {
+        "elite": "Within a day. A daily sample my team reviews would meet it.",
+        "weak": "Rare and usually is not how I sign off a control.",
+        "trap": "No review on our side is exactly what I cannot sign."
+      },
+      "heard": {
+        "elite": "They let us set the detection standard.",
+        "weak": "Very high accuracy, usually caught. Not enough.",
+        "trap": "Skip our review and sign. That is a no."
+      },
+      "why": "Agree how errors surface and how fast before you ask for signature.",
+      "failures": {
+        "weak": "defensive",
+        "trap": "dodge_governance"
+      },
+      "catch": "When your agent gets a case wrong, how do we find out, and how fast?"
+    }
   }
 }

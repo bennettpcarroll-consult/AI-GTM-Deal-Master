@@ -1,5 +1,6 @@
 import type { Curriculum } from './curriculum/load';
-import { TIERS, type ArcPillar, type GlyphId, type Tier } from './curriculum/schema';
+import { TIERS, type GlyphId, type Tier } from './curriculum/ids';
+import type { ArcPillar } from './curriculum/schema';
 import { arcPillar } from './deal-room';
 import { pathDrillSkillIds } from './skills';
 import { drillKey, drillsPassed, tierUnlocked, type AppState, type Trajectory } from './store';

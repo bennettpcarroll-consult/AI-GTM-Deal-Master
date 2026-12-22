@@ -404,5 +404,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Catastrophe Response Manager",
+      "line": "After a big storm we bring in independent adjusters from three firms, and none of them are in our systems until they invoice. The bootcamp will route only the staff adjusters.",
+      "catch": "The bootcamp will route only the staff adjusters.",
+      "moves": {
+        "elite": "Then routing misses half the field. How do the three firms tell you who is available, and could the bootcamp take that in?",
+        "weak": "Any adjuster can be added to the platform, so independents will be covered.",
+        "trap": "GNP Seguros scaled across its operation with us. Shall I send you their story?"
+      },
+      "replies": {
+        "elite": "Daily rosters by email. Bring those in and I will get the firms on board.",
+        "weak": "Can be added is not the same as added by Monday.",
+        "trap": "Their adjusters are not our adjusters."
+      },
+      "heard": {
+        "elite": "They asked how the firms report.",
+        "weak": "Any adjuster. A guess.",
+        "trap": "Another insurer's story."
+      },
+      "why": "Let the person who runs storm response bring the independents into the model.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Head of Claims Compliance",
+      "line": "Your bootcamp routed last season's closed claims, and live claims include vulnerable customers our rules say go first. I have not seen how routing knows who is vulnerable.",
+      "catch": "I have not seen how routing knows who is vulnerable.",
+      "moves": {
+        "elite": "Fair. How do you flag vulnerable customers today, and who on your side approves a change to that rule?",
+        "weak": "Routing can prioritise any field, so vulnerability is easy to add.",
+        "trap": "Could we go live on damage severity first, and add vulnerability next season?"
+      },
+      "replies": {
+        "elite": "A flag at first notice of loss. My team owns the rule. Build it in.",
+        "weak": "Easy to add is not added.",
+        "trap": "Next season is after the regulator asks."
+      },
+      "heard": {
+        "elite": "They let us own the rule.",
+        "weak": "Any field. No detail.",
+        "trap": "Severity now, people later. No."
+      },
+      "why": "Let compliance set how vulnerable customers are prioritised before live claims are routed.",
+      "failures": {
+        "weak": "dodge_governance",
+        "trap": "work_around_veto"
+      }
+    },
+    "3": {
+      "speaker": "Claims Finance Lead",
+      "line": "Year one covered routing, and in September subrogation started pulling recovery cases from the platform. Nobody told us that counts as a second use case.",
+      "catch": "Nobody told us that counts as a second use case.",
+      "moves": {
+        "elite": "That should have been raised in September. Could subrogation run at the year-one rate, with a rule for adding use cases?",
+        "weak": "Subrogation recovers money, so a second use case pays for itself.",
+        "trap": "We can waive this year. Shall we sign the enterprise agreement now so it never comes up?"
+      },
+      "replies": {
+        "elite": "Year-one rate and a written rule. That I can defend.",
+        "weak": "Pays for itself is not in my budget yet.",
+        "trap": "Waive, then lock us in. No."
+      },
+      "heard": {
+        "elite": "They fixed the rule.",
+        "weak": "It pays for itself. Trust me.",
+        "trap": "Waive, then upsell."
+      },
+      "why": "Agree how new use cases get priced before you defend the bill or sell the bigger agreement.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "Chief Actuary",
+      "line": "The board likes settlement times, and reserves after the last storm landed within two percent. If routing sends easy claims first, early reserves will look better than reality.",
+      "catch": "If routing sends easy claims first, early reserves will look better than reality.",
+      "moves": {
+        "elite": "That is the right worry. Which claims must be seen early for reserving, and how would you want routing to show the mix each week?",
+        "weak": "Routing follows severity, so the claim mix should not skew reserves.",
+        "trap": "Skew is unlikely with severity routing. Could we add a reserving check together at renewal?"
+      },
+      "replies": {
+        "elite": "Total losses and commercial claims first. A weekly mix report. That works.",
+        "weak": "Should not skew is not a reserve.",
+        "trap": "Renewal is after year-end reserves."
+      },
+      "heard": {
+        "elite": "They let reserving set the order.",
+        "weak": "Severity fixes it. No.",
+        "trap": "Unlikely, so wait."
+      },
+      "why": "Let the actuary decide which claims reserving needs early before the board signs.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

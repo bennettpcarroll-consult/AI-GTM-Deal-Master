@@ -8,7 +8,7 @@ import { DrawerShell, VendorBadge } from '@/components/ui';
 import { completeOnboarding } from '@/components/onboarding';
 import { dealBrief } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { TIERS, type Tier } from '@/lib/curriculum/schema';
+import { TIERS, type Tier } from '@/lib/curriculum/ids';
 import { buildWarRoomFeed, deriveDealDebts } from '@/lib/deal-debt';
 import { tierUnlocked, type Trajectory } from '@/lib/store';
 import { briefCrest } from '@/lib/art';

@@ -395,5 +395,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Head of Underwriting Operations",
+      "line": "Many brokers send loss runs as scanned images. If the summary reads text only, the loss history never reaches the underwriter.",
+      "catch": "If the summary reads text only, the loss history never reaches the underwriter.",
+      "moves": {
+        "elite": "Then scanned loss runs need their own test. How many submissions carry scans, and can we run fifty first?",
+        "weak": "The model handles most document types, so scans should come through fine.",
+        "trap": "Shall I show you a summary built from a clean text submission?"
+      },
+      "replies": {
+        "elite": "About a third. I can send fifty from last December.",
+        "weak": "Should is not a loss history.",
+        "trap": "Clean text is not what brokers send."
+      },
+      "heard": {
+        "elite": "They asked to test our real scans.",
+        "weak": "Scans are fine. Missed it.",
+        "trap": "A clean demo, not my point."
+      },
+      "why": "Test the scanned loss runs brokers actually send before the pilot counts.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Head of Underwriting Operations",
+      "line": "The pilot summaries are good. Underwriters paste the same submission three times to ask follow-ups, and the platform team says cost per submission tripled.",
+      "catch": "Underwriters paste the same submission three times to ask follow-ups, and the platform team says cost per submission tripled.",
+      "moves": {
+        "elite": "Then follow-ups should reuse the first read. How many questions does an underwriter ask per submission?",
+        "weak": "Model prices keep falling, so the extra cost will shrink on its own.",
+        "trap": "Could we limit underwriters to one question per submission?"
+      },
+      "replies": {
+        "elite": "Three or four. Read it once and keep it for those.",
+        "weak": "Falling prices do not fix tripled usage.",
+        "trap": "Then they go back to reading it themselves."
+      },
+      "heard": {
+        "elite": "Read once, reuse for follow-ups.",
+        "weak": "Prices will fix it. Wrong.",
+        "trap": "Rationing the questions."
+      },
+      "why": "Reuse the first read for follow-up questions so cost per submission stays on the drawdown plan.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "lower_the_bar"
+      }
+    },
+    "3": {
+      "speaker": "Head of AI Governance",
+      "line": "Energy underwriters want the model to suggest a price, not just summarise. Our policy says pricing models need their own approval and a yearly review.",
+      "catch": "Our policy says pricing models need their own approval and a yearly review.",
+      "moves": {
+        "elite": "Then pricing stays out until it is approved. Who owns that approval, and can summaries go live meanwhile?",
+        "weak": "Suggesting a price is a small step from summarising, so the same approval should cover it.",
+        "trap": "Could the price show only as a hint so it skips the pricing review?"
+      },
+      "replies": {
+        "elite": "The pricing committee. Summaries can go live now.",
+        "weak": "A small step is exactly what the policy covers.",
+        "trap": "A hint that moves a price is a pricing model."
+      },
+      "heard": {
+        "elite": "Pricing waits for its own approval.",
+        "weak": "Same approval. Wrong.",
+        "trap": "Dodging the pricing review."
+      },
+      "why": "Keep price suggestions out until the pricing committee approves them, and ship summaries now.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    },
+    "4": {
+      "speaker": "Head of Underwriting Operations",
+      "line": "The CFO likes the drawdown. Two of our largest brokers say they will ask hard questions at renewal if their submissions go to a model provider.",
+      "catch": "Two of our largest brokers say they will ask hard questions at renewal if their submissions go to a model provider.",
+      "moves": {
+        "elite": "Then they should hear it from you first. What would those brokers need to see about where their data goes?",
+        "weak": "Brokers use AI themselves now, so they are unlikely to object.",
+        "trap": "Should we leave the model provider out of the broker notice?"
+      },
+      "replies": {
+        "elite": "Where it runs and that nothing trains on it. A one-page note would do.",
+        "weak": "Unlikely is not what they told me.",
+        "trap": "Hiding it is how we lose them."
+      },
+      "heard": {
+        "elite": "Brokers hear it from us first.",
+        "weak": "They will not mind. Wrong.",
+        "trap": "Hiding the provider."
+      },
+      "why": "Brief the largest brokers on where their data runs before renewal, in writing.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

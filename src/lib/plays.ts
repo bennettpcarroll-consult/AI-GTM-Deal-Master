@@ -1,6 +1,7 @@
 import type { Curriculum } from './curriculum/load';
 import { scenarioFor, seatDealFor } from './curriculum/load';
-import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type Scenario, type SeatPlay, type VerticalId } from './curriculum/schema';
+import { CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type VerticalId } from './curriculum/ids';
+import type { Scenario, SeatPlay } from './curriculum/schema';
 import { seatsFor, seatVerticals, type Competition, type Player } from './competition';
 import type { FieldSignal } from './field-signals';
 

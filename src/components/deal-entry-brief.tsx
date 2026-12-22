@@ -4,7 +4,7 @@ import { briefFaces } from '@/components/brief/brief-people';
 import { completeOnboarding, markOnboardingDeal, MicroBrief, useOnboardingCue, useOnboardingState } from '@/components/onboarding';
 import { dealBrief } from '@/lib/brief';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { SIGNAL_IDS } from '@/lib/curriculum/schema';
+import { SIGNAL_IDS } from '@/lib/curriculum/ids';
 import { entryCue, fillCue } from '@/lib/onboarding';
 import { DEAL_MEETINGS } from '@/lib/path';
 import type { AppState, Trajectory } from '@/lib/store';

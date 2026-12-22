@@ -394,5 +394,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "VP Corporate Development",
+      "line": "Our next target is in Germany and Japan, and half its data room is not in English. If the trial only uses English documents, the result means nothing to us.",
+      "catch": "If the trial only uses English documents, the result means nothing to us.",
+      "moves": {
+        "elite": "Then the trial should include those documents. Which languages matter most, and can we add a sample from the target?",
+        "weak": "Most of the legal work is in English, so the trial still tells you what you need.",
+        "trap": "Shall I show you the list of languages the platform supports?"
+      },
+      "replies": {
+        "elite": "German and Japanese. I can share two hundred redacted files.",
+        "weak": "Most is not the half that worries me.",
+        "trap": "A list is not proof on our documents."
+      },
+      "heard": {
+        "elite": "They asked to test our real languages.",
+        "weak": "English is enough. Missed it.",
+        "trap": "A feature list, not my point."
+      },
+      "why": "Put the target's real non-English documents into the trial so the result counts for the next deal.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "VP Corporate Development",
+      "line": "The trial scores look good. The lawyers say the tool answers confidently even when the licence text is ambiguous, and that is what scares them.",
+      "catch": "The lawyers say the tool answers confidently even when the licence text is ambiguous, and that is what scares them.",
+      "moves": {
+        "elite": "Then ambiguity should be flagged, not answered. Which licence questions are truly open, and who decides them today?",
+        "weak": "The answers have been right in the trial, so the confidence is earned.",
+        "trap": "Could lawyers just double-check every licence answer for now?"
+      },
+      "replies": {
+        "elite": "About a tenth. Our open source counsel decides those.",
+        "weak": "Right so far is not right on the hard ones.",
+        "trap": "Then the hours saved disappear."
+      },
+      "heard": {
+        "elite": "Flag the open ones for our counsel.",
+        "weak": "Trust the scores. Wrong.",
+        "trap": "Handing the checking back to us."
+      },
+      "why": "Have the tool flag ambiguous licence questions and route them to the counsel who decides them.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "lower_the_bar"
+      }
+    },
+    "3": {
+      "speaker": "Chief Information Security Officer",
+      "line": "Commercial wants to upload customer contracts in bulk. Some customers forbid us from sending their contracts to any new subprocessor without notice.",
+      "catch": "Some customers forbid us from sending their contracts to any new subprocessor without notice.",
+      "moves": {
+        "elite": "Then those contracts need a notice step first. Which customers have that clause, and who sends the notice?",
+        "weak": "Everything stays in your region, so customers are protected anyway.",
+        "trap": "Would leaving those customers out of the upload for now be easier?"
+      },
+      "replies": {
+        "elite": "About forty customers. Commercial sends it, I approve the wording.",
+        "weak": "Protected is not the same as notified.",
+        "trap": "Then commercial works from two systems."
+      },
+      "heard": {
+        "elite": "A notice step before upload.",
+        "weak": "Region equals consent. Wrong.",
+        "trap": "Leaving out the hard part."
+      },
+      "why": "Find the contracts with subprocessor notice clauses and send the notice before bulk upload.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    },
+    "4": {
+      "speaker": "VP Corporate Development",
+      "line": "The CFO likes the outside counsel savings. If the firm is off the deal and we miss something, nobody else carries the liability.",
+      "catch": "If the firm is off the deal and we miss something, nobody else carries the liability.",
+      "moves": {
+        "elite": "Then decide where the firm still belongs. Which findings should go to the firm for sign-off, and at what deal size?",
+        "weak": "First-pass review has been reliable, so the risk of missing something is low.",
+        "trap": "Should we add a clause where we share liability for misses?"
+      },
+      "replies": {
+        "elite": "Anything over fifty million, and every licence red flag.",
+        "weak": "Low is not zero on a deal this size.",
+        "trap": "No vendor cap covers a missed licence."
+      },
+      "heard": {
+        "elite": "The firm kept where it matters.",
+        "weak": "Low risk. No plan.",
+        "trap": "Liability talk, not a fix."
+      },
+      "why": "Keep the firm on the findings and deal sizes where its sign-off and liability still matter.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }

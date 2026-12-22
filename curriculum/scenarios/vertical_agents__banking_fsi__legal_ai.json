@@ -394,5 +394,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Head of Privilege and Conflicts",
+      "line": "Half our matters sit behind ethical walls between the markets desk and the advisory team. If one lawyer's search can surface the other side's drafts, we lose privilege on both.",
+      "catch": "If one lawyer's search can surface the other side's drafts, we lose privilege on both.",
+      "moves": {
+        "elite": "That decides the rollout. Which matters sit behind walls today, and could the first group start only on matters with no wall?",
+        "weak": "Access is permission-based, so the walls should carry over without any extra work.",
+        "trap": "Big banks already use us across legal. Shall I send over a reference call?"
+      },
+      "replies": {
+        "elite": "About forty walled matters. Start outside them, and I map the walls with you.",
+        "weak": "Should carry over is what a privilege challenge cross-examines.",
+        "trap": "Their walls are not our walls."
+      },
+      "heard": {
+        "elite": "They asked which matters sit behind walls.",
+        "weak": "Should carry over. A guess.",
+        "trap": "Another bank's walls, not ours."
+      },
+      "why": "Let the owner of ethical walls fence walled matters out of the first group before privilege is at stake.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Chief Compliance Officer",
+      "line": "Your pilot drafted regulatory responses for one market. Each regulator reads our answers as the bank's formal position, so a drafted line nobody checked becomes our policy.",
+      "catch": "Each regulator reads our answers as the bank's formal position, so a drafted line nobody checked becomes our policy.",
+      "moves": {
+        "elite": "Then a named lawyer signs every regulatory draft. Who signs today, and should the tool block filing until they do?",
+        "weak": "Every answer shows its source, so the lawyers can trust what it drafts for regulators.",
+        "trap": "Could we leave regulatory responses out and keep the first group on contracts only?"
+      },
+      "replies": {
+        "elite": "Each market's head of regulatory affairs. Block filing until they sign.",
+        "weak": "A source is not a signature on our position.",
+        "trap": "Contracts only drops the reason finance funded this."
+      },
+      "heard": {
+        "elite": "A named signer before any filing.",
+        "weak": "Trust the sources. Not a control.",
+        "trap": "Leaving out what we bought it for."
+      },
+      "why": "Put a named signer and a filing block on regulatory drafts, rather than relying on citations or shrinking the scope.",
+      "failures": {
+        "weak": "dodge_governance",
+        "trap": "lower_the_bar"
+      }
+    },
+    "3": {
+      "speaker": "Legal Finance Lead",
+      "line": "We bought two hundred and fifty seats in March. Ninety lawyers have not logged in since April, and finance asks why we pay for them while outside counsel spend has not moved.",
+      "catch": "Ninety lawyers have not logged in since April, and finance asks why we pay for them while outside counsel spend has not moved.",
+      "moves": {
+        "elite": "Those ninety tell us more than the averages. Which teams are they in, and which matters still go to outside counsel there?",
+        "weak": "Most seats are busy every week, so overall adoption is healthy and the savings will follow.",
+        "trap": "Shall we move those ninety seats to another market at no charge this year?"
+      },
+      "replies": {
+        "elite": "Mostly disputes, where outside counsel runs the matters. Let us check those.",
+        "weak": "Healthy overall still pays for ninety idle seats.",
+        "trap": "Moving idle seats hides why nobody uses them."
+      },
+      "heard": {
+        "elite": "They asked which teams and matters.",
+        "weak": "Averages, not the ninety.",
+        "trap": "Shuffling seats instead of finding out why."
+      },
+      "why": "Find out where idle seats sit and what still goes outside, before defending averages or giving seats away.",
+      "failures": {
+        "weak": "vanity_metric",
+        "trap": "discount_before_value"
+      }
+    },
+    "4": {
+      "speaker": "Chief Risk Officer",
+      "line": "The committee likes the outside counsel numbers, and no regulator has flagged a late response this year. Three years of privileged drafts on one vendor is a concentration risk I have to explain.",
+      "catch": "Three years of privileged drafts on one vendor is a concentration risk I have to explain.",
+      "moves": {
+        "elite": "Then the exit should be in the contract. What would you need: a full export of drafts and playbooks, and a tested handover?",
+        "weak": "We are well funded and growing fast, so concentration on us is not a real risk.",
+        "trap": "Could we sign one year at a time so the committee never faces a long commitment?"
+      },
+      "replies": {
+        "elite": "A yearly export test and playbooks in our format. Write it in.",
+        "weak": "Every vendor said that before it was sold.",
+        "trap": "One year at a time loses the price that funded this."
+      },
+      "heard": {
+        "elite": "A tested exit, written in.",
+        "weak": "Trust our funding. No plan.",
+        "trap": "Avoiding the term instead of the risk."
+      },
+      "why": "Answer concentration risk with a tested exit written into the contract, not reassurance or a shorter term.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "negotiate_against_self"
+      }
+    }
   }
 }

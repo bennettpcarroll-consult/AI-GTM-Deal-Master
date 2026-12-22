@@ -397,5 +397,107 @@
         }
       }
     }
+  },
+  "interrupts": {
+    "1": {
+      "speaker": "Director of Clinical Operations",
+      "line": "Half the regulator letters we need are scans from years ago. If the assistant cannot read those, it misses the questions regulators repeat most.",
+      "catch": "If the assistant cannot read those, it misses the questions regulators repeat most.",
+      "moves": {
+        "elite": "Then old scans decide the pilot. How many letters are scans, and can we run a hundred first?",
+        "weak": "Recent documents matter most, so the scans can wait.",
+        "trap": "Shall I show you an answer built from a clean recent report?"
+      },
+      "replies": {
+        "elite": "About four thousand. I can pull a hundred from oncology.",
+        "weak": "Regulators ask the old questions again.",
+        "trap": "Clean reports are not what we search."
+      },
+      "heard": {
+        "elite": "They asked to test the old scans.",
+        "weak": "Scans can wait. Missed it.",
+        "trap": "A clean demo, not my point."
+      },
+      "why": "Test the scanned regulator letters the teams really search before the pilot counts.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "feature_dump"
+      }
+    },
+    "2": {
+      "speaker": "Director of Clinical Operations",
+      "line": "The pilot answers are good. Study leads paste them straight into regulator responses, and nobody marks which text the assistant wrote.",
+      "catch": "Study leads paste them straight into regulator responses, and nobody marks which text the assistant wrote.",
+      "moves": {
+        "elite": "Then drafted text needs a mark. Where should that be recorded, and who signs it off?",
+        "weak": "The answers are traced, so it does not matter who wrote the sentence.",
+        "trap": "Could we keep it informal until the pilot ends?"
+      },
+      "replies": {
+        "elite": "In the response tracker. The study lead signs each one.",
+        "weak": "Quality will ask exactly that.",
+        "trap": "Informal is how we got the last finding."
+      },
+      "heard": {
+        "elite": "A mark and a sign-off for drafted text.",
+        "weak": "Authorship does not matter. Wrong.",
+        "trap": "Leaving it informal."
+      },
+      "why": "Mark assistant-drafted text in regulator responses and have the study lead sign it off.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "lower_the_bar"
+      }
+    },
+    "3": {
+      "speaker": "Head of GxP Quality",
+      "line": "Medical writing wants the newest model because it writes better. Moving models means revalidating the drafting use, and that takes eight weeks.",
+      "catch": "Moving models means revalidating the drafting use, and that takes eight weeks.",
+      "moves": {
+        "elite": "Then the switch needs a plan. Which documents justify the newer model, and can drafting stay on the validated one?",
+        "weak": "The newer model is clearly better, so revalidation should be a formality.",
+        "trap": "Could medical writing try it on a few documents before revalidation?"
+      },
+      "replies": {
+        "elite": "Only the summaries. The rest stays on the validated model until spring.",
+        "weak": "Better writing does not shorten validation.",
+        "trap": "A few documents in a submission is a finding."
+      },
+      "heard": {
+        "elite": "A planned switch, validated first.",
+        "weak": "A formality. Wrong.",
+        "trap": "Skipping validation for a trial."
+      },
+      "why": "Plan model switches around revalidation and keep drafting on the validated model meanwhile.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    },
+    "4": {
+      "speaker": "Director of Clinical Operations",
+      "line": "The CFO likes the drawdown. If an inspector asks how a past answer was produced, we need the exact question and model version from months ago.",
+      "catch": "If an inspector asks how a past answer was produced, we need the exact question and model version from months ago.",
+      "moves": {
+        "elite": "Then every answer needs a kept record. How long must records stay, and who retrieves them for an inspector?",
+        "weak": "The answers cite their sources, so that should satisfy an inspector.",
+        "trap": "Should we keep records only for answers that reached a regulator?"
+      },
+      "replies": {
+        "elite": "For the life of the product. Quality retrieves them.",
+        "weak": "Sources are half of what an inspector asks.",
+        "trap": "Inspectors ask about the drafts too."
+      },
+      "heard": {
+        "elite": "A kept record for every answer.",
+        "weak": "Sources are enough. Wrong.",
+        "trap": "Keeping only some records."
+      },
+      "why": "Keep the question, model version and answer for every use, retrievable by quality for inspectors.",
+      "failures": {
+        "weak": "over_promise",
+        "trap": "dodge_governance"
+      }
+    }
   }
 }
