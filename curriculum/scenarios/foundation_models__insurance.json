@@ -80,6 +80,7 @@
       "If the model drops a location from a schedule of values and we bind it, who carries that?",
       "Your next model version will read submissions differently. Who pays to retest our prompts?"
     ],
+    "calendar": { "decision_weeks": 9, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Underwriting Officer",

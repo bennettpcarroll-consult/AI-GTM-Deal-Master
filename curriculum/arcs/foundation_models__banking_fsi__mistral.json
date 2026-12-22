@@ -12,6 +12,7 @@
       "Simulated: 6,000 credit memos a month, still drafted by hand",
       "Simulated: model risk re-approves every model version change"
     ],
+    "calendar": { "decision_weeks": 10, "paper_weeks": 6 },
     "veto": "owen",
     "veto_reason": "Every model change lands on their desk as a new validation.",
     "badge": "ANZ case",

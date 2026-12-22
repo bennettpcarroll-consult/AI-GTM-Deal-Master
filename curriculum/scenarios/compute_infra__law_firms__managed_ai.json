@@ -80,6 +80,7 @@
       "If an answer crosses an ethical wall, the firm faces the client, not the cloud.",
       "Our clients restrict where their data goes. Who checks every engagement letter?"
     ],
+    "calendar": { "decision_weeks": 10, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Knowledge Management",

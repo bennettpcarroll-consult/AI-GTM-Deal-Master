@@ -82,6 +82,7 @@
       "If the index shows an item we cannot deliver tonight, the shopper blames us, not you.",
       "Our cloud database already has vector search built in. Why pay for a separate one?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Digital Officer",

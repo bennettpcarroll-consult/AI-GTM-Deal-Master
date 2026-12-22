@@ -12,6 +12,7 @@
       "Tailored app offers credited with a 29% sales boost (2024)",
       "Simulated: about A$60M a year in member-only offers"
     ],
+    "calendar": { "decision_weeks": 8, "paper_weeks": 3 },
     "veto": "owen",
     "veto_reason": "Every personalised offer goes through responsible service, and some members can't be marketed to at all.",
     "badge": "ANZ case",

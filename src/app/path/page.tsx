@@ -20,6 +20,7 @@ import { ALL_VERTICAL_IDS, CLUSTER_IDS, VERTICAL_IDS, type ClusterId, type Marke
 import { drillIdOf, meetingState, meetingStateWord } from '@/lib/meeting-state';
 import { dealMeeting, pathFor, progressBeat, type PathNode, type ProgressBeat } from '@/lib/path';
 import { addOrActivateTrajectory, markSignalsSeen, setReviewer } from '@/lib/store';
+import { calendarLine, dealCalendar } from '@/lib/deal-calendar';
 import { dayKey } from '@/lib/engagement';
 import { dueSharpen } from '@/lib/sharpen';
 import { useAppState } from '@/lib/use-app-state';
@@ -270,7 +271,14 @@ export default function PathPage() {
 
   const renderTimeline = (activeSlot?: DealActiveStepSlot) => (
     <SurfaceCard data-deal-timeline="" aria-label={dealWords.sequence_title} className="flex flex-col gap-4 py-6 shadow-sm">
-      <h2 className="t-heading text-ink">{dealWords.sequence_title}</h2>
+      <div className="flex flex-col gap-1">
+        <h2 className="t-heading text-ink">{dealWords.sequence_title}</h2>
+        {trajectory.finalReview?.passed && (
+          <p data-deal-calendar="" className="t-small font-medium tabular-nums text-slate">
+            {calendarLine(dealCalendar(curriculum, trajectory), curriculum.room.calendar)}
+          </p>
+        )}
+      </div>
       {done.length > 0 && fold(done, 'done', `${span(done)} · Done`)}
       {trail(now, activeSlot)}
       {ahead.length > 0 && fold(ahead, 'ahead', `${span(ahead)} · Final review`)}

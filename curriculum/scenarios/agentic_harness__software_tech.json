@@ -82,6 +82,7 @@
       "Every model test spikes our agent runs tenfold. Does the bill spike with it?",
       "Traces hold customer data under our customer agreements. Who can see them?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Applied AI",

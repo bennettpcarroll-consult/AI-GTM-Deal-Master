@@ -78,6 +78,7 @@
       "Agents will query this thousands of times a day. Do credits scale with agent calls?",
       "During a migration, code changes hourly. How stale is an answer?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Developer Experience",

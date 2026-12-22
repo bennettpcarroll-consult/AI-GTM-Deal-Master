@@ -80,6 +80,7 @@
       "If an answer cites the wrong rule, regulators hold us responsible, not the vendor.",
       "Patient information sits in our legal files. How do we know it stays ours?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Legal Officer",

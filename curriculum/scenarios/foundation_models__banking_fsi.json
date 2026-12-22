@@ -78,6 +78,7 @@
       "You will retire this model version within a year. Who pays for our revalidation?",
       "An open-weight model on our own GPUs costs a fraction of your token rate. Why pay the difference?"
     ],
+    "calendar": { "decision_weeks": 12, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Credit Officer",

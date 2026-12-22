@@ -79,6 +79,7 @@
       "Black Friday is one week. Why pay for capacity the other fifty-one?",
       "If recommendations slow down at midnight on Black Friday, how fast can you add GPUs?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Personalization Engineering",

@@ -79,6 +79,7 @@
       "We need capacity for six weeks a year. Why should we pay for a reservation all year?",
       "Our primary cloud commit has GPUs in it already. Why spend outside it before June?"
     ],
+    "calendar": { "decision_weeks": 10, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Catastrophe Modeling",

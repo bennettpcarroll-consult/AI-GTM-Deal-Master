@@ -81,6 +81,7 @@
       "Every interface we add is one more thing that breaks during an EHR upgrade.",
       "If an agent sees more of a chart than it needs, the privacy breach is ours, not the vendor's."
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Digital Officer",

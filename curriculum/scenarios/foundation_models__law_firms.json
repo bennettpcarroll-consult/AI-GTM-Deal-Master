@@ -78,6 +78,7 @@
       "If the model invents a defined term and a partner misses it, whose name is on the malpractice claim?",
       "We bill most deals as fixed fees. How do token costs not eat the margin on a long agreement?"
     ],
+    "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Corporate Practice Chair",

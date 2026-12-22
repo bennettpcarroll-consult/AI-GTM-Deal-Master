@@ -80,6 +80,7 @@
       "We keep guest data on our own infrastructure. A layer that runs in someone else's cloud is a non-starter.",
       "If an agent moves loyalty points it should not, guests blame us, not the vendor."
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Technology Officer",

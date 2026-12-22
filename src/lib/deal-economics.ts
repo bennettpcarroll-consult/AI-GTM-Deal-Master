@@ -147,12 +147,13 @@ export function signerPhrase(coSigner: string): string {
  * deal state, never a live agent (G08). A slip asks for the next step in writing; a 3-year commit over the signing limit
  * warns that the co-signer wants the 3-year view; a sized deal asks what Year 1 buys. Nothing new, no note.
  */
-export type ChampionNoteKind = 'warning' | 'slipped' | 'cosign' | 'sized';
-type NoteState = { warned?: boolean; slippedBy: string | null; sized: boolean; signerKnown: boolean; beforeProcurement: boolean };
+export type ChampionNoteKind = 'warning' | 'postponed' | 'slipped' | 'cosign' | 'sized';
+type NoteState = { warned?: boolean; postponed?: boolean; slippedBy: string | null; sized: boolean; signerKnown: boolean; beforeProcurement: boolean };
 
-/** Which note the champion sends, in order: the last warning, a slip, the co-signer's 3-year view, then what Year 1 buys. */
+/** Which note the champion sends, in order: the last warning, a meeting moved back, a slip, the co-signer's 3-year view, then what Year 1 buys. */
 export function championNoteKind(economics: DealEconomics, state: NoteState): ChampionNoteKind | null {
   if (state.warned) return 'warning';
+  if (state.postponed) return 'postponed';
   if (state.slippedBy) return 'slipped';
   if (state.signerKnown && economics.overLimit && state.beforeProcurement) return 'cosign';
   if (state.sized) return 'sized';
@@ -165,7 +166,7 @@ const fillNote = (template: string, economics: DealEconomics, state: NoteState) 
     .replace('{signer}', economics.coSigner)
     .replace('{amount}', formatMoneyK(economics.threeYearK));
 
-export function championNote(economics: DealEconomics, state: NoteState, words: { warning: string; slipped: string; cosign: string; sized: string }): string | null {
+export function championNote(economics: DealEconomics, state: NoteState, words: { warning: string; postponed: string; slipped: string; cosign: string; sized: string }): string | null {
   const kind = championNoteKind(economics, state);
   if (kind === 'sized') return words.sized.replace('{amount}', formatMoneyK(economics.yearOneK));
   return kind ? fillNote(words[kind], economics, state) : null;
@@ -179,11 +180,11 @@ export function championGoal(
   economics: DealEconomics,
   state: NoteState,
   n: number,
-  words: { goal_warning: string; goal_slipped: string; goal_cosign: string; goal_sized: string }
+  words: { goal_warning: string; goal_postponed: string; goal_slipped: string; goal_cosign: string; goal_sized: string }
 ): string | null {
   const kind = championNoteKind(economics, state);
   if (!kind) return null;
-  const template = { warning: words.goal_warning, slipped: words.goal_slipped, cosign: words.goal_cosign, sized: words.goal_sized }[kind].replace('{n}', String(n));
+  const template = { warning: words.goal_warning, postponed: words.goal_postponed, slipped: words.goal_slipped, cosign: words.goal_cosign, sized: words.goal_sized }[kind].replace('{n}', String(n));
   if (kind === 'sized') return template.replace('{amount}', formatMoneyK(economics.yearOneK));
   return fillNote(template, economics, state);
 }

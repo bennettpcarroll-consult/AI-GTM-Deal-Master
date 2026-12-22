@@ -10,6 +10,7 @@ import { RolePortrait } from '@/components/reveal/role-portrait';
 import { dealBrief } from '@/lib/brief';
 import { forecastFor, provenOutside } from '@/lib/forecast';
 import { boardSeenSnapshot, dealBoard, signalSignature, unseenBoardCounts } from '@/lib/deal-board';
+import { calendarLine, dealCalendar } from '@/lib/deal-calendar';
 import { dealEconomics, formatMoneyK } from '@/lib/deal-economics';
 import { meetingMission, meetingTargets } from '@/lib/deal-mission';
 import { dealHeader } from '@/lib/deal-header';
@@ -45,7 +46,8 @@ export function DealHairline({
   briefOpen = false,
   meter,
   centerTitle,
-  matchup,
+  calendar,
+  late = false,
   kpiLabels,
   threeYear,
   threeYearSub,
@@ -73,7 +75,10 @@ export function DealHairline({
   meter?: { key: string; proven: boolean; fresh?: boolean; risk?: boolean }[];
   /** Telemetry header & cells (only on `/path`). */
   centerTitle?: string;
-  matchup?: string;
+  /** The deal calendar's one line, under the title. */
+  calendar?: string;
+  /** The signature lands after the quarter closes: an amber dot. */
+  late?: boolean;
   kpiLabels?: {
     segment: string;
     yearOne: string;
@@ -111,11 +116,16 @@ export function DealHairline({
   if (onBrief && kpiLabels) {
     return (
       <div data-deal-bar="" data-deal-spine="" className="vt-spine flex flex-col gap-5">
-        {/* Page title & matchup left, Account brief drawer button right */}
+        {/* Page title & calendar line left, Account brief drawer button right */}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-1">
             <h1 className="t-title text-ink">{centerTitle}</h1>
-            {matchup && <p className="t-small font-medium text-slate">{matchup}</p>}
+            {calendar && (
+              <p data-deal-calendar="" className="flex items-center gap-2 t-small font-medium tabular-nums text-slate">
+                {late && <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-caution" />}
+                <span>{calendar}</span>
+              </p>
+            )}
           </div>
           <button
             type="button"
@@ -354,9 +364,7 @@ export function DealCard({
   const forecast = forecastFor(curriculum, trajectory);
   const boardWords = curriculum.room.board;
   const economics = dealEconomics(curriculum, trajectory);
-  const cluster = curriculum.clusters[trajectory.clusterId];
-  const vertical = curriculum.verticals[trajectory.verticalId];
-  const matchup = `${brief.company?.seat.name ?? cluster?.display_name ?? ''} × ${vertical?.display_name ?? ''}`;
+  const calendar = dealCalendar(curriculum, trajectory);
 
   const drill = node.kind === 'drill' ? /\/drill-(\d+)$/.exec(node.href) : null;
   const drillIndex = drill ? Number(drill[1]) - 1 : -1;
@@ -516,7 +524,8 @@ export function DealCard({
       briefOpen={drawer === 'brief'}
       onBrief={() => toggle('brief')}
       centerTitle={words.center_title}
-      matchup={matchup}
+      calendar={calendarLine(calendar, curriculum.room.calendar)}
+      late={calendar.late > 0}
       kpiLabels={{
         segment: brief.account.name !== curriculum.verticals[trajectory.verticalId]?.display_name ? 'Account' : words.kpi_segment,
         yearOne: words.kpi_year_one,

@@ -81,6 +81,7 @@
       "If an agent's change breaks production, who carries the incident?",
       "Do we pay for a ticket the agent attempted but a person had to redo?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "CTO",

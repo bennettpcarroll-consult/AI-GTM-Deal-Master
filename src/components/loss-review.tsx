@@ -9,6 +9,7 @@ import { dealBrief } from '@/lib/brief';
 import type { Curriculum } from '@/lib/curriculum/load';
 import { signalDefinitions } from '@/lib/curriculum/load';
 import { fillBoard } from '@/lib/deal-board';
+import { calendarLine, dealCalendar } from '@/lib/deal-calendar';
 import { formatMoneyK } from '@/lib/deal-economics';
 import type { Ending } from '@/lib/deal-life';
 import { lossReview } from '@/lib/loss-review';
@@ -28,7 +29,7 @@ export function LossReview({ curriculum, trajectory, ending }: { curriculum: Cur
     <SurfaceCard data-loss-review={ending.kind} aria-label={curriculum.room.forecast[ending.kind]} className="flex flex-col gap-6 py-6 shadow-sm lg:p-8">
       <div className="flex flex-col gap-2">
         <Eyebrow className="tabular-nums text-leak-ink">
-          {brief.account.name} · Meeting {ending.meeting}
+          {brief.account.name} · Meeting {ending.meeting} · {calendarLine(dealCalendar(curriculum, trajectory), curriculum.room.calendar)}
         </Eyebrow>
         <h1 className="t-page-title font-medium text-ink">{curriculum.room.forecast[ending.kind]}</h1>
         <p data-loss-cost="" className="t-body font-medium tabular-nums text-charcoal">

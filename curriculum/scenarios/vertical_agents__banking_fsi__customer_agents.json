@@ -82,6 +82,7 @@
       "If the agent mishandles a vulnerable customer, the regulator fines us, not you.",
       "Our outsourced partner already runs a voice bot. What does yours do that theirs cannot?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 8 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

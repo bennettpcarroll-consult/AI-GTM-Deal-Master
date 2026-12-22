@@ -79,6 +79,7 @@
       "Our research warehouse already holds the records. Why index them again?",
       "When a new oncology trial opens, searches spike for a week. Do credits spike with them?"
     ],
+    "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Director of Clinical Research",

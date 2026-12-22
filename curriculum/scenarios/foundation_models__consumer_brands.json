@@ -78,6 +78,7 @@
       "If the model writes dermatologist tested on a product that was not, who answers to the regulator?",
       "Launch season doubles our copy volume. Does the token bill double with it?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Content Operations",

@@ -80,6 +80,7 @@
       "Our engineers already log agent calls to our own data lake. Why pay for another place to look?",
       "Traces will hold claimant medical details. Where do they live, and who can read them?"
     ],
+    "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of AI Engineering",

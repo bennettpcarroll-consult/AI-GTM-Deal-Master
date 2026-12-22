@@ -83,6 +83,7 @@
       "If a customer's data leaves its region, we breach our contract, not the cloud's.",
       "AI costs could eat our gross margin. How do we keep cost per account down?"
     ],
+    "calendar": { "decision_weeks": 8, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of AI Product",

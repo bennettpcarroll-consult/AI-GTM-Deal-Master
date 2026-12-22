@@ -81,6 +81,7 @@
       "If a summary misses an exclusion, the loss is ours, not the platform's.",
       "Brokers send client data. How do we prove it stays where we promised?"
     ],
+    "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Underwriting Officer",

@@ -81,6 +81,7 @@
       "Imaging peaks in the fourth quarter. Will burst capacity be there in December?",
       "Every algorithm vendor wants its own server today. Why would one platform be cheaper?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chair of Radiology",

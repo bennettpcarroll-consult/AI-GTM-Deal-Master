@@ -78,6 +78,7 @@
       "If your region runs out of capacity in March, what happens to our stress-test submission?",
       "Regulators expect an exit plan for critical workloads. How would we leave you in ninety days?"
     ],
+    "calendar": { "decision_weeks": 12, "paper_weeks": 10 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Risk Technology",

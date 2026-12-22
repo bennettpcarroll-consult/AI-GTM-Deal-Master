@@ -79,6 +79,7 @@
       "When a claim gets denied by your model, what does the adjuster tell the policyholder?",
       "Catastrophe season triples our claim volume for six weeks. Does your pricing spike with it?"
     ],
+    "calendar": { "decision_weeks": 9, "paper_weeks": 6 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Underwriting Officer",

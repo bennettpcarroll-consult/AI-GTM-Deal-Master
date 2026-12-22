@@ -81,6 +81,7 @@
       "Our session replay tool already shows every conversation. Why add traces?",
       "When a shopper asks us to delete their data, how do traces forget them too?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of AI Platform Engineering",

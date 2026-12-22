@@ -80,6 +80,7 @@
       "Your next release will retire the version we assessed. Who pays for the reassessment?",
       "Open weights on our own GPUs cost nothing. Why pay for yours?"
     ],
+    "calendar": { "decision_weeks": 12, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief AI Officer",

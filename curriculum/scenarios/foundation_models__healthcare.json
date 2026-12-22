@@ -78,6 +78,7 @@
       "If a draft suggests stopping a medication and the physician sends it, who carries that?",
       "Respiratory season doubles our messages. Does the token bill double too?"
     ],
+    "calendar": { "decision_weeks": 6, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "CMIO",

@@ -81,6 +81,7 @@
       "Usage peaks on US weekday mornings. Why pay for capacity at night?",
       "Our EU customers contracted for EU processing. Can you prove where each request ran?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "CFO",

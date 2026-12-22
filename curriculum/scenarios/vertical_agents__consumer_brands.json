@@ -81,6 +81,7 @@
       "If a customer comes back two days later with the same problem, do we still pay for the first resolution?",
       "If the agent approves a refund outside policy, who pays for it?"
     ],
+    "calendar": { "decision_weeks": 4, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Customer Care",

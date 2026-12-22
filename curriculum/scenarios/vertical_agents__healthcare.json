@@ -78,6 +78,7 @@
       "If a note records an exam that did not happen and the physician signs it, who carries that?",
       "Does an encounter count if the physician deletes the draft and writes the note anyway?"
     ],
+    "calendar": { "decision_weeks": 7, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "CMIO",

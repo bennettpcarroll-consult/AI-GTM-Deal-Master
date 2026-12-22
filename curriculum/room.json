@@ -134,10 +134,12 @@
   "champion_note": {
     "from": "{name}, by email",
     "warning": "I can defend one more meeting. If it ends like the last one, this goes on the shelf.",
+    "postponed": "I moved our next meeting back a week. The last two left too much open.",
     "slipped": "{name} wants the next step in writing before we meet again.",
     "cosign": "The {signer} will want the 3-year {amount} view before Procurement.",
     "sized": "Finance asked what {amount} in Year 1 buys us. Bring the cost sheet.",
     "goal_warning": "Meeting {n}: win it, or the deal ends here.",
+    "goal_postponed": "Meeting {n}: win the proof, or lose more weeks.",
     "goal_slipped": "Meeting {n}: leave with the next step in writing for {name}.",
     "goal_cosign": "Meeting {n}: put the 3-year {amount} view in front of the {signer}.",
     "goal_sized": "Meeting {n}: show Finance what {amount} in Year 1 buys."
@@ -310,6 +312,16 @@
       "champion": "someone who will sell it inside",
       "competition": "who else they are weighing"
     }
+  },
+  "calendar": {
+    "week": "Week {week} of {close}",
+    "week_past": "Week {week}, past the quarter",
+    "unknown": "approval path not known yet",
+    "serial": "signature lands week {sign}, legal not started",
+    "lands": "signature lands week {sign}",
+    "late": "signature lands week {sign}, {late} late",
+    "signed": "Signed in week {sign} of {close}",
+    "signed_late": "Signed in week {sign}, {late} past the quarter"
   },
   "deal_card": {
     "position": "Our position",

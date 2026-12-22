@@ -5,6 +5,7 @@ import { dealBoard } from '@/lib/deal-board';
 import { championGoal, championNote, dealEconomics } from '@/lib/deal-economics';
 import { meetingGoal } from '@/lib/deal-header';
 import { setUpRoom } from '@/lib/deal-room';
+import { dealPostponed } from '@/lib/deal-calendar';
 import { dealWarned } from '@/lib/deal-life';
 import { forecastFor, provenOutside } from '@/lib/forecast';
 import { dealMeeting } from '@/lib/path';
@@ -82,6 +83,7 @@ export function meetingMission(
   const slippedRole = forecast.slipped && latestDrill && !latestDrill.passed ? lastVoice : null;
   const noteState = {
     warned,
+    postponed: dealPostponed(trajectory),
     slippedBy: slippedRole ? nameFor(slippedRole) : null,
     sized,
     signerKnown: ebRow?.state === 'proven',

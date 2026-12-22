@@ -80,6 +80,7 @@
       "If a drafted clause gives away a position, the business holds us to it, not the vendor.",
       "We are a small legal team. Who keeps the playbooks current?"
     ],
+    "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {
         "speaker": "General Counsel",
