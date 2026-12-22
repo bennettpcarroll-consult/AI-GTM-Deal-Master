@@ -85,7 +85,7 @@ export interface Trajectory {
   boss: Record<string, BossProgress>;
   /** The one bigger review at the end of the course. */
   finalReview?: BossProgress;
-  /** Persistent Account Pod selections (Pre-Call Plays, Delegated Breakout assets, alignment delta). */
+  /** Persistent Account Pod selections (Pre-Call Plays, Delegated Breakout assets). */
   pod?: TrajectoryPodState;
   /** Last inspected MEDDPICC signal signatures keyed by SignalId, so New / Re-test badges clear once viewed. */
   seenSignals?: Partial<Record<SignalId, string>>;
@@ -96,8 +96,6 @@ export interface TrajectoryPodState {
   selectedPlays?: Record<string, string>;
   /** Delegated breakout option id keyed by `${tier}:${drillIndex}` (carries into that drill's ProofChipBar). */
   delegatedAssets?: Record<string, string>;
-  /** Cumulative alignment bonus/penalty from Hold-the-Line and Strategy Breakouts. */
-  alignmentBonus?: number;
 }
 
 /** Result of the starting diagnostic: skill id to whether the learner picked the strongest reply. */
@@ -447,30 +445,7 @@ export function setPodDelegatedAsset(
             ...trajectory,
             pod: {
               ...trajectory.pod,
-              delegatedAssets: { ...trajectory.pod?.delegatedAssets, [slotKey]: delegationId },
-              alignmentBonus: (trajectory.pod?.alignmentBonus ?? 0) + 2
-            }
-          }
-        : trajectory
-    )
-  };
-}
-
-/** Applies a conviction bonus/penalty to a trajectory's Pod Alignment score. */
-export function adjustPodAlignment(
-  state: AppState,
-  trajectoryIdToUpdate: string,
-  delta: number
-): AppState {
-  return {
-    ...state,
-    trajectories: state.trajectories.map((trajectory) =>
-      trajectory.id === trajectoryIdToUpdate
-        ? {
-            ...trajectory,
-            pod: {
-              ...trajectory.pod,
-              alignmentBonus: Math.max(-25, Math.min(20, (trajectory.pod?.alignmentBonus ?? 0) + delta))
+              delegatedAssets: { ...trajectory.pod?.delegatedAssets, [slotKey]: delegationId }
             }
           }
         : trajectory

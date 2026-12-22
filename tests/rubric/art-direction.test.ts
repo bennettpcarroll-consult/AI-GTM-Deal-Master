@@ -7,7 +7,6 @@ const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
 
 describe('art direction: ink and lamplight (docs/art-direction.md)', () => {
   const stage = read('src/components/reveal/wide-table-stage.tsx');
-  const backdrop = read('src/components/reveal/room-backdrop.tsx');
   const presences = read('src/components/reveal/presences.tsx');
   const css = read('src/app/globals.css');
 
@@ -20,19 +19,13 @@ describe('art direction: ink and lamplight (docs/art-direction.md)', () => {
     expect(css).not.toMatch(/\.seat-card-active \{[^}]*dm-surface-lit/);
   });
 
-  it('draws a place: a static backdrop behind the seats and a table with an edge and grain, its top clear for the line', () => {
-    expect(stage).toContain('<RoomBackdrop />');
-    expect(backdrop).toContain('data-room-backdrop');
-    expect(backdrop).toContain('aria-hidden="true"');
-    expect(backdrop).not.toMatch(/animate-|data-attn|<animate/);
-    for (const part of ['TABLE_TOP', 'TABLE_EDGE', 'TABLE_GRAIN', 'table-speaker-light']) expect(stage).toContain(part);
+  it('draws a place: the painted room behind the seats, its table clear for the line', () => {
+    const painted = read('src/components/reveal/boardroom-stage.tsx');
+    expect(stage).toContain('<BoardroomStage');
+    expect(painted).toContain('data-room-bg');
+    expect(painted).toContain('data-room-table');
     // No papers under the words (2026-12-15, Benney): the line owns the tabletop.
     expect(stage).not.toContain('<TableProps');
-  });
-
-  it('dims the scene detail on a beat, never the wood or the light', () => {
-    expect(stage).not.toMatch(/<svg\s+data-attn=\{sceneAttn\}/);
-    expect(stage).toMatch(/<g data-attn=\{sceneAttn\}>/);
   });
 
   it('puts faces first: a large speaker portrait and portraits on the phone strip', () => {

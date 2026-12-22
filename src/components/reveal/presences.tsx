@@ -122,11 +122,17 @@ function Presence({
       >
         {cast && !you ? (
           <span className={`rounded-tile ${lit ? 'shadow-lit' : 'opacity-90'}`}>
-            <RolePortrait assignment={cast} size="lg" ringClass={lit ? 'ring-2 ring-ink' : mood === 'open' || mood === 'leaning_in' ? 'ring-1 ring-rule-strong' : RING[mood]} />
+            <RolePortrait assignment={cast} size="md" ringClass={lit ? 'ring-2 ring-ink' : mood === 'open' || mood === 'leaning_in' ? 'ring-1 ring-rule-strong' : RING[mood]} />
           </span>
         ) : (
           <span className={`grid h-10 w-10 place-items-center rounded-full text-small font-medium lg:h-presence lg:w-presence ${you ? 'ring-2 ring-slate' : RING[mood]} ${lit ? 'bg-ink text-white' : 'bg-deep text-ink'}`} aria-hidden="true">
             {you ? 'You' : firstName ? firstName.charAt(0) : initials(name)}
+          </span>
+        )}
+        {/* The tag sits on the foot of the portrait, so a tagged seat adds no row to a phone's sticky header. */}
+        {!you && tag && (
+          <span className="relative -mt-3 inline-flex">
+            <SeatTag tag={tag} newLabel={newLabel} />
           </span>
         )}
         {firstName && !you ? (
@@ -134,7 +140,6 @@ function Presence({
         ) : (
           word && <span className="text-small font-medium text-ink">{word}</span>
         )}
-        {!you && tag && <SeatTag tag={tag} newLabel={newLabel} />}
         {!you && <span className="hidden w-full sm:block">
           <span className={`block t-small font-medium ${lit ? 'text-ink' : 'text-slate'}`}>{name}</span>
           {role && role !== name ? <span className="block text-small font-medium text-slate">{role}</span> : null}

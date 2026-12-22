@@ -68,7 +68,8 @@ async function settle(page) {
         await sheet.click();
         continue;
       }
-      const choices = page.locator('[role=group] button');
+      // The moves only: a hint strip's close button shares the group but is not an option.
+      const choices = page.locator('[data-dock] [data-choice-card]');
       const count = await choices.count();
       if (count === 0) break;
       const header = await page.locator('.sticky').first().boundingBox();

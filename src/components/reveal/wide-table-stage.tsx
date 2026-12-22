@@ -1,50 +1,18 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { assignRoomArchetypes, assignmentForRole, seatMatchesSpeaker, type CastSeat } from '@/lib/role-archetypes';
-import { postureFor, seatPostureFor, type Posture, type RoomState } from '@/lib/deal-room';
-import { COLOR, MOTION } from '@/lib/tokens';
+import { assignRoomArchetypes, assignmentForRole, castLookup, seatMatchesSpeaker, type CastSeat } from '@/lib/role-archetypes';
+import { seatPostureFor, type Posture, type RoomState } from '@/lib/deal-room';
+import { MOTION } from '@/lib/tokens';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import type { ListenerCue } from '@/lib/listeners';
 import { StakeholderBadge } from '@/components/ui';
 import { SeatTag, type SeatTagInfo } from './seat-tag';
 import { RolePortrait } from './role-portrait';
-import { RoomBackdrop } from './room-backdrop';
 import { BoardroomStage } from './boardroom-stage';
 import type { RoomStageManifest } from '@/lib/room-stages';
 
 type SeatSlot = 'left-flank' | 'far-left' | 'far-center' | 'far-right' | 'right-flank';
-
-const SLOT_CLASS: Record<SeatSlot, string> = {
-  'left-flank': 'table-corner-left-flank',
-  'far-left': 'table-corner-far-left',
-  'far-center': 'table-corner-far-center',
-  'far-right': 'table-corner-far-right',
-  'right-flank': 'table-corner-right-flank'
-};
-
-// SVG viewBox is 0 0 1000 356; trapezoid is points="105,4 895,4 996,294 4,294"
-// Left edge midpoint: ((105+4)/2, (4+294)/2) = (54.5, 149)
-// Right edge midpoint: ((895+996)/2, (4+294)/2) = (945.5, 149)
-const RIM_ANCHORS: Record<SeatSlot, { cx: number; cy: number; gx: string; gy: string }> = {
-  'left-flank': { cx: 54.5, cy: 150, gx: '8%', gy: '50%' },
-  'far-left': { cx: 310, cy: 4, gx: '31%', gy: '8%' },
-  'far-center': { cx: 500, cy: 4, gx: '50%', gy: '8%' },
-  'far-right': { cx: 690, cy: 4, gx: '69%', gy: '8%' },
-  'right-flank': { cx: 945.5, cy: 150, gx: '92%', gy: '50%' }
-};
-
-/* The table, drawn once: a soft boat-shaped top in perspective, its near edge, pedestal base, inlay and four grain lines. */
-const TABLE_TOP = 'M 136,4 L 864,4 Q 893,4 902,30 L 990,268 Q 999,294 970,294 L 30,294 Q 1,294 10,268 L 98,30 Q 107,4 136,4 Z';
-const TABLE_EDGE = 'M 30,290 L 970,290 Q 998,290 997,300 Q 996,308 968,308 L 32,308 Q 4,308 3,300 Q 2,290 30,290 Z';
-const TABLE_PEDESTAL = 'M 190,308 L 810,308 L 810,342 Q 810,348 800,348 L 200,348 Q 190,348 190,342 Z';
-const TABLE_INLAY = 'M 146,15 L 854,15 Q 880,15 888,38 L 970,262 Q 976,280 954,280 L 46,280 Q 24,280 30,262 L 112,38 Q 120,15 146,15 Z';
-const TABLE_GRAIN = [
-  'M 150,58 C 360,44 620,70 860,54',
-  'M 118,120 C 330,104 650,136 890,116',
-  'M 80,190 C 320,176 660,206 930,186',
-  'M 48,248 C 300,236 700,262 960,244'
-];
 
 /** One posture vocabulary everywhere (R2, T16): the seat, the strip and the debrief all read `room.json` words. */
 function postureMeta(posture: Posture): {
@@ -103,12 +71,8 @@ function sentenceCase(words: string): string {
  * - Dynamic Focus-Scale: active speaker zooms to 240–254px with 48px avatar & 1.5px COLOR.tableInkBorder border;
  *   non-speaking stakeholders contract to sleek 150–160px × 44px pills (opacity 0.78, 28px avatar,
  *   abbreviated role + status dot, hover/focus tooltip with zero layout shift).
- * - Zero Floating Gap & Exact Symmetry: top seats 14px behind far edge, flank seats 14px off angled
- *   trapezoid edges at identical y-coordinate, hairline pointer directly connecting seat to rim dot.
- * - Strict Speaker-Seat Binding: off-table speakers render an explicit `Remote / Dialed-In` badge
- *   on the far edge rather than highlighting any seated person.
- * - Expanded Trapezoid: far edge 58–64% of stage, near edge 72–78% of stage, 270–310px height,
- *   1.5px COLOR.tableInkBorder border, subtle inner hairline inlay, 12px near-edge bevel.
+ * - Strict speaker-seat binding: an off-table speaker is named as dialled in, above their line; no seated person lights up.
+ * - The room, the tabletop and the seats' anchors are painted art (BoardroomStage).
  */
 export function WideTableStage({
   seats,
@@ -132,10 +96,10 @@ export function WideTableStage({
   sceneAttn,
   speakerAttn,
   onTableTap,
-  art = null
+  art
 }: {
-  /** A painted stage for this room (src/lib/room-stages.ts) and the meeting's mood; null keeps the drawn stage. */
-  art?: { stage: RoomStageManifest; prop?: string | null } | null;
+  /** The deal's painted room (src/lib/room-stages.ts) and the prop the huddle carried in. */
+  art: { stage: RoomStageManifest; prop?: string | null };
   /** Attention levels for this beat (tokens.ts BEAT_ATTENTION): the table and silent seats, the speaker. */
   sceneAttn?: number;
   speakerAttn?: number;
@@ -200,17 +164,7 @@ export function WideTableStage({
   };
 
   const activeSlot: SeatSlot | null = isSeatedSpeaker ? slotForIndex(activeSeatIdx) : null;
-  const rim = activeSlot ? RIM_ANCHORS[activeSlot] : null;
   const activeSpeakerId = isSeatedSpeaker ? visibleSeats[activeSeatIdx]!.key : (activeSpeaker ?? '');
-
-  const activePosture = postureFor(state, activeSpeaker);
-  // One miss, one red (Round 7, T3: A-011, B-008, C-001). Red is the verdict and the cooled seat's own posture word;
-  // the rim dot and the pointer stay ink, so a miss no longer lights the table red as well.
-  const tensionColor = activePosture === 'leaning_in' ? COLOR.profit.DEFAULT : COLOR.tableInkBorder;
-  const washOpacity =
-    activePosture === 'leaning_in' || activePosture === 'guarded' || activePosture === 'checking_out'
-      ? 0.055
-      : 0.025;
 
   const isTopSpeakerActive =
     activeSlot === 'far-left' || activeSlot === 'far-center' || activeSlot === 'far-right';
@@ -236,13 +190,6 @@ export function WideTableStage({
     const cue = listening.find((item) => item.key === seat.key) ?? null;
     const thinking = Boolean(thinkingSpeaker && seatMatchesSpeaker(seat, thinkingSpeaker));
 
-    const vectorClass =
-      slot === 'left-flank'
-        ? 'seat-vector-left'
-        : slot === 'right-flank'
-          ? 'seat-vector-right'
-          : 'seat-vector-top';
-
     const bubbleAlignClass =
       slot === 'left-flank'
         ? 'table-thought-bubble-left'
@@ -255,7 +202,7 @@ export function WideTableStage({
     return (
       <div
         key={seat.key}
-        className={`${SLOT_CLASS[slot]} ${isSpeaker ? 'table-seat-active' : 'table-seat-receded group'}${isTargeted ? ' table-seat-targeted' : ''}`}
+        className={`${isSpeaker ? 'table-seat-active' : 'table-seat-receded group'}${isTargeted ? ' table-seat-targeted' : ''}`}
         data-attn={isSpeaker ? speakerAttn : sceneAttn}
         data-seat=""
         data-table-seat={seat.key}
@@ -283,15 +230,6 @@ export function WideTableStage({
               {postureLabel}
             </p>
           </div>
-        )}
-
-        {/* Hairline pointer connecting active seat edge directly to table rim dot */}
-        {isSpeaker && (
-          <span
-            aria-hidden="true"
-            className={vectorClass}
-            style={{ backgroundColor: tensionColor, opacity: 0.8 }}
-          />
         )}
 
         {isSpeaker ? (
@@ -370,7 +308,7 @@ export function WideTableStage({
     );
   };
 
-  // The line on the table: the speaker label over the serif quote card. Drawn and painted stages share it.
+  // The line on the table: the speaker label over the serif quote card.
   const dialogue = (
     <div
       className="tabletop-dialogue flex flex-col items-center justify-center lg:grid"
@@ -390,11 +328,19 @@ export function WideTableStage({
         className="tabletop-speaker-label flex flex-col items-center justify-center gap-1"
       >
         {cutInBadge}
-        {activeSpeakerEyebrow && (
-          <span className={`hidden whitespace-nowrap t-small font-medium text-slate sm:inline ${isUnseatedGuest ? '' : 'lg:hidden'}`}>
-            {activeSpeakerEyebrow}
+        {activeSpeakerEyebrow && isUnseatedGuest ? (
+          <span
+            data-remote-speaker=""
+            className="inline-flex items-center gap-2 rounded-full border border-tableInkBorder bg-paper py-0.5 pl-1 pr-3 t-small font-medium text-ink shadow-sm"
+          >
+            <RolePortrait assignment={castLookup(seats, accountSeed)(activeSpeaker) ?? assignmentForRole(activeSpeaker ?? activeSpeakerEyebrow)} size="xs" />
+            <span>
+              {loadCurriculum().room.dialled_in} · {activeSpeakerEyebrow}
+            </span>
           </span>
-        )}
+        ) : activeSpeakerEyebrow ? (
+          <span className="hidden whitespace-nowrap t-small font-medium text-slate sm:inline lg:hidden">{activeSpeakerEyebrow}</span>
+        ) : null}
       </div>
 
       <div
@@ -414,176 +360,25 @@ export function WideTableStage({
   const rightFlank = isFiveSeatArc ? visibleSeats[4] : visibleSeats[3];
 
   // The boardroom stage: the same seats and line, stood in the deal's room (`resolveRoomStage`).
-  if (art) {
-    return (
-      <BoardroomStage
-        stage={art.stage}
-        prop={art.prop ?? null}
-        ended={ended}
-        topSpeaker={isTopSpeakerActive}
-        seats={{
-          left: leftFlank ? renderSeat(leftFlank, 0) : null,
-          topLeft: topSeats[0] ? renderSeat(topSeats[0], 1) : null,
-          ...(isFiveSeatArc
-            ? { topCenter: renderSeat(topSeats[1], 2), topRight: renderSeat(topSeats[2], 3) }
-            : { topRight: topSeats[1] ? renderSeat(topSeats[1], 2) : null }),
-          right: rightFlank ? renderSeat(rightFlank, isFiveSeatArc ? 4 : 3) : null
-        }}
-        aside={asideOverlay}
-        absent={absentNames.length > 0 ? `Not in this room: ${absentNames.join(', ')}` : null}
-      >
-        {dialogue}
-      </BoardroomStage>
-    );
-  }
-
   return (
-    <section
-      aria-label="Wide table deal room stage"
-      data-top-speaker={isTopSpeakerActive ? 'true' : 'false'}
-      className="wide-table-stage mt-2 lg:mt-0"
+    <BoardroomStage
+      stage={art.stage}
+      prop={art.prop ?? null}
+      ended={ended}
+      topSpeaker={isTopSpeakerActive}
+      seats={{
+        left: leftFlank ? renderSeat(leftFlank, 0) : null,
+        topLeft: topSeats[0] ? renderSeat(topSeats[0], 1) : null,
+        ...(isFiveSeatArc
+          ? { topCenter: renderSeat(topSeats[1], 2), topRight: renderSeat(topSeats[2], 3) }
+          : { topRight: topSeats[1] ? renderSeat(topSeats[1], 2) : null }),
+        right: rightFlank ? renderSeat(rightFlank, isFiveSeatArc ? 4 : 3) : null
+      }}
+      aside={asideOverlay}
+      absent={absentNames.length > 0 ? `Not in this room: ${absentNames.join(', ')}` : null}
     >
-      {/* The lamp lowers when the meeting is over (Round 7, C-002): the backdrop fades back, the table keeps its light. */}
-      <div
-        data-meeting-ended={ended ? '' : undefined}
-        className={`pointer-events-none absolute inset-0 overflow-hidden rounded-card transition-opacity duration-scene ease-settle lg:rounded-none ${ended ? 'opacity-60' : 'opacity-100'}`}
-      >
-        <RoomBackdrop />
-      </div>
-      <div className="boardroom-cluster w-full">
-        {/* Top Row: anchored 14px behind the far table edge */}
-        <div
-          className={`${isFiveSeatArc ? 'table-top-row-arc' : 'table-top-row'} hidden lg:flex`}
-          aria-label="Far side of the table"
-        >
-          {topSeats.map((seat, idx) => renderSeat(seat, idx + 1))}
-        </div>
-
-        {/* Middle Row: Left-flank + Expanded Trapezoid Table + Right-flank (exact y-symmetry) */}
-        <div className="table-mid-row">
-          {leftFlank && (
-            <div className="hidden lg:block" aria-label="Left flank seat">
-              {renderSeat(leftFlank, 0)}
-            </div>
-          )}
-
-          {/* Central Warm Linen Executive Conference Table + Fixed 3-Slot Focal Dialogue */}
-          <div className="table-center-stage" data-table-surface="">
-            {/* Off-table Remote / Dialed-In badge on the far edge when an unseated stakeholder speaks */}
-            {isUnseatedGuest && activeSpeakerEyebrow && (
-              <div
-                data-remote-speaker=""
-                className="table-remote-badge inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-tableInkBorder bg-paper py-0.5 pl-1 pr-3 text-small font-medium text-tableInkBorder shadow-sm"
-              >
-                <RolePortrait assignment={assignmentForRole(activeSpeaker ?? activeSpeakerEyebrow)} size="xs" />
-                <span className="live-dot h-1.5 w-1.5 rounded-full bg-profit" aria-hidden="true" />
-                <span>Remote / Dialed-In · {activeSpeakerEyebrow}</span>
-              </div>
-            )}
-
-            <svg
-              viewBox="0 0 1000 356"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
-              role="presentation"
-              aria-hidden="true"
-            >
-              {/* Art direction "Ink and lamplight": a drawn architectural table under one warm key light with a sculpted pedestal. */}
-              <defs>
-                <linearGradient id="table-wood" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={COLOR.tableSurface} />
-                  <stop offset="100%" stopColor={COLOR.tableNear} />
-                </linearGradient>
-                <linearGradient id="table-pedestal-grad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={COLOR.tableEdge} stopOpacity="0.85" />
-                  <stop offset="100%" stopColor={COLOR.tableBevel} stopOpacity="0.95" />
-                </linearGradient>
-                <radialGradient id="table-lamp" cx="50%" cy="34%" r="52%">
-                  <stop offset="0%" stopColor={COLOR.lamp} stopOpacity="0.95" />
-                  <stop offset="100%" stopColor={COLOR.lamp} stopOpacity="0" />
-                </radialGradient>
-                <radialGradient id="table-cast" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor={COLOR.tableInkBorder} stopOpacity="0.14" />
-                  <stop offset="100%" stopColor={COLOR.tableInkBorder} stopOpacity="0" />
-                </radialGradient>
-                <clipPath id="table-top-clip">
-                  <path d={TABLE_TOP} />
-                </clipPath>
-                {rim && (
-                  <radialGradient id="table-temp-wash" cx={rim.gx} cy={rim.gy} r="58%">
-                    <stop offset="0%" stopColor={tensionColor} stopOpacity={washOpacity} />
-                    <stop offset="100%" stopColor={tensionColor} stopOpacity="0" />
-                  </radialGradient>
-                )}
-                {rim && (
-                  <radialGradient id="table-speaker-light" cx={rim.gx} cy={rim.gy} r="40%">
-                    <stop offset="0%" stopColor={COLOR.lamp} stopOpacity="0.9" />
-                    <stop offset="100%" stopColor={COLOR.lamp} stopOpacity="0" />
-                  </radialGradient>
-                )}
-              </defs>
-
-              {/* Floor cast shadow, solid architectural pedestal base, then the near-edge bevel of the table. */}
-              <ellipse cx="500" cy="348" rx="420" ry="8" fill="url(#table-cast)" />
-              <path d={TABLE_PEDESTAL} fill="url(#table-pedestal-grad)" stroke={COLOR.tableEdge} strokeWidth="1" strokeLinejoin="round" />
-              <path d={TABLE_EDGE} fill={COLOR.tableBevel} stroke={COLOR.tableEdge} strokeWidth="1.2" strokeLinejoin="round" />
-
-              {/* The tabletop: warm architectural linen/wood under the lamp, the speaker's side in the light. */}
-              <path data-table-top="" d={TABLE_TOP} fill="url(#table-wood)" stroke={COLOR.tableEdge} strokeWidth="1.2" strokeLinejoin="round" />
-              <g clipPath="url(#table-top-clip)">
-                <rect x="0" y="0" width="1000" height="308" fill="url(#table-lamp)" />
-                {rim && <rect x="0" y="0" width="1000" height="308" fill="url(#table-speaker-light)" />}
-                {rim && <rect x="0" y="0" width="1000" height="308" fill="url(#table-temp-wash)" />}
-              </g>
-
-              {/* The scene dims its detail on a beat, never the wood or the light: house lights down, not a grey table. */}
-              <g data-attn={sceneAttn}>
-                <g clipPath="url(#table-top-clip)">
-                  {TABLE_GRAIN.map((d) => (
-                    <path key={d} d={d} fill="none" stroke={COLOR.grain} strokeWidth="0.9" opacity="0.45" />
-                  ))}
-                </g>
-                <path d={TABLE_INLAY} fill="none" stroke={COLOR.tableEdge} strokeWidth="1" strokeLinejoin="round" opacity="0.65" />
-                {/* No papers on the table (2026-12-15): the line owns the wood; the props sat under the words and muddied them. */}
-              </g>
-
-              {/* Rim indicator dot directly opposite the active seated speaker */}
-              {rim && (
-                <>
-                  <circle cx={rim.cx} cy={rim.cy} r="9" fill={tensionColor} opacity="0.14" />
-                  <circle cx={rim.cx} cy={rim.cy} r="4" fill={tensionColor} />
-                </>
-              )}
-            </svg>
-
-            {dialogue}
-          </div>
-
-          {rightFlank && (
-            <div className="hidden lg:block" aria-label="Right flank seat">
-              {renderSeat(rightFlank, isFiveSeatArc ? 4 : 3)}
-            </div>
-          )}
-        </div>
-
-        {/* The floating "You · Speaking / Listening / Your turn" pill is gone (2026-12-20, playthrough audit): it collided with the
-            evidence slips at Meeting closed and said what the dock says. Your state lives in the dock, beside Skip. */}
-        {absentNames.length > 0 && (
-          <div className="table-player-anchor mt-3 hidden flex-col items-center gap-1 sm:flex lg:mt-0">
-            <span data-absent-seats="" className="text-small text-slate">
-              Not in this room: {absentNames.join(', ')}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Floating #call-backchannel Side Nudge anchored bottom-right (bottom: 16px, right: 16px) */}
-      {asideOverlay && (
-        <div className="table-aside-slot mt-2 flex justify-end sm:mt-4 lg:mt-0">
-          {asideOverlay}
-        </div>
-      )}
-    </section>
+      {dialogue}
+    </BoardroomStage>
   );
 }
 

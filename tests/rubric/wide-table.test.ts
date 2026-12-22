@@ -13,12 +13,10 @@ const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8')
 const css = readFileSync(join(root, 'src/app/globals.css'), 'utf8');
 
 describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchannel Deal Room', () => {
-  it('uses flex-aware 100dvh .drill-shell, Focus-Scale seats (opacity 0.78, 240ms ease), and zero-void boardroom cluster', () => {
+  it('uses flex-aware 100dvh .drill-shell, Focus-Scale seats (opacity 0.78, 240ms ease)', () => {
     expect(css).toContain('.drill-shell');
     expect(css).toContain('flex-direction: column');
     expect(css).toContain('height: 100dvh');
-    expect(css).toContain('.boardroom-cluster');
-    expect(css).toContain('.table-center-stage');
     expect(css).toContain('.room-action-dock');
     expect(css).toContain('.room-choice-card');
     expect(css).toContain('.room-reaction-bar');
@@ -34,18 +32,19 @@ describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchanne
     expect(room).toContain('lg:grid-cols-3');
   });
 
-  it('enforces strict speaker parity & Focus-Scale seating: unseated Remote / Dialed-In badge and 5-seat arc support', () => {
+  it('enforces strict speaker parity & Focus-Scale seating: an unseated speaker is named as dialled in, on the painted stage, and five seats fit', () => {
     expect(wideTable).toContain('isUnseatedGuest');
-    expect(wideTable).toContain('Remote / Dialed-In');
+    // The badge lived only in the drawn table, which no room reached: 43 authored meetings had a speaker with no seat and no
+    // word about it (2026-12-22). It now sits over the line in the one stage every room uses.
+    expect(wideTable).toMatch(/isUnseatedGuest \? \(\s*<span\s+data-remote-speaker=""/);
+    expect(wideTable).toContain('loadCurriculum().room.dialled_in');
     expect(wideTable).toContain('isFiveSeatArc');
-    expect(wideTable).toContain('table-top-row-arc');
     expect(wideTable).toContain('data-speaking={isSpeaker');
     expect(wideTable).toContain('data-table-header=');
-    expect(wideTable).toContain('table-temp-wash');
-    expect(wideTable).toContain('COLOR.tableSurface');
-    expect(wideTable).toContain('COLOR.tableInkBorder');
-    expect(wideTable).toContain('COLOR.tableEdge');
-    expect(wideTable).toContain('COLOR.tableBevel');
+    // One stage: the painted room. The drawn table is gone.
+    expect(wideTable).not.toMatch(/<svg|TABLE_TOP/);
+    // The line never rises over the sticky header on a phone.
+    expect(css).toMatch(/\.wide-table-stage \{\s*@apply relative isolate/);
     expect(wideTable).not.toContain('resolvedSpeakerIdx = activeSeatIdx >= 0 ? activeSeatIdx : 0');
   });
 
@@ -96,7 +95,7 @@ describe('Principal Spatial UI Architecture: Focus-Scale, Proximity & Backchanne
   });
 
   it('keeps receded seat capsules auto-height, aligns listener cues by slot, and never splits compact seat names', () => {
-    const compactBlock = css.slice(css.indexOf('.seat-card-compact {'), css.indexOf('.table-remote-badge'));
+    const compactBlock = css.slice(css.indexOf('.seat-card-compact {'), css.indexOf('}', css.indexOf('.seat-card-compact {')));
     expect(compactBlock).toContain('height: auto;');
     expect(compactBlock).not.toMatch(/max-height:\s*4\dpx/);
     expect(compactBlock).not.toMatch(/^\s*height:\s*4\dpx/m);

@@ -36,7 +36,7 @@ export function ProgressBar({
       <div
         className={
           segmented
-            ? 'flex h-2 min-w-16 flex-1 items-center gap-1.5'
+            ? 'flex h-2 min-w-12 flex-1 items-center gap-1 sm:min-w-16 sm:gap-1.5'
             : 'h-2 min-w-16 flex-1 overflow-hidden rounded-full bg-muted ring-1 ring-inset ring-rule'
         }
         role="progressbar"

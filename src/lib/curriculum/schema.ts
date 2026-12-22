@@ -599,6 +599,8 @@ export const roomSchema = z.object({
   /** What a silent listener does when a move touches their job (UX teardown R2, T9): two cues per job and tone. */
   listener_cues: z.object({ risk: listenerCue, money: listenerCue, tech: listenerCue, business: listenerCue }),
   /** The meeting's agenda, in three parts (R2, T14): what the top bar names as the meeting moves. Never a clock. */
+  /** Shown above the line of a speaker who has no seat at the table. */
+  dialled_in: nonEmpty,
   agenda: z.object({ opening: nonEmpty, value: nonEmpty, next: nonEmpty }),
   /** What the speaker does when you go quiet on your move (R2 silence tell): two lines, one per beat. */
   silence_tell: z.tuple([nonEmpty, nonEmpty]),

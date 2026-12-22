@@ -299,8 +299,9 @@
   }
 
   /* Principal Spatial UI Spec: Focus-Scale, Proximity & Backchannel Deal Room Stage. */
+  /* Isolated, so nothing on the table can rise over the room's sticky header on a phone. */
   .wide-table-stage {
-    @apply relative rounded-card border border-tableHairline bg-stagePaper p-4 shadow-sm lg:rounded-none lg:border-transparent lg:shadow-none;
+    @apply relative isolate rounded-card border border-tableHairline bg-stagePaper p-4 shadow-sm lg:rounded-none lg:border-transparent lg:shadow-none;
     background-color: var(--dm-surface-stage);
     background-image: var(--dm-aura-stage), radial-gradient(ellipse 60% 70% at 50% 12%, theme('colors.lamp') 0%, transparent 70%);
     box-shadow: var(--dm-shadow-stage-inset);
@@ -400,13 +401,6 @@
     min-height: 48px;
     height: auto;
   }
-  .table-remote-badge {
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 25;
-  }
   .tabletop-speaker-label {
     margin-bottom: 10px;
   }
@@ -463,64 +457,6 @@
       height: auto;
       overflow: visible;
     }
-    .boardroom-cluster {
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      width: 100%;
-      position: relative;
-    }
-    .table-top-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-evenly;
-      gap: 20px;
-      width: 66%;
-      margin-bottom: 10px;
-      z-index: 20;
-      min-width: 0;
-    }
-    .table-top-row-arc {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 14px;
-      width: 74%;
-      margin-bottom: 10px;
-      z-index: 20;
-      min-width: 0;
-    }
-    .table-mid-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      position: relative;
-    }
-    .table-corner-left-flank {
-      position: relative;
-      margin-right: -42px;
-    }
-    .table-corner-right-flank {
-      position: relative;
-      margin-left: -42px;
-    }
-    .table-corner-far-left,
-    .table-corner-far-center,
-    .table-corner-far-right {
-      position: relative;
-    }
-    .table-center-stage {
-      flex: 0 0 73%;
-      width: 73%;
-      min-height: 256px;
-      position: relative;
-      display: grid;
-      place-items: center;
-      z-index: 10;
-    }
     .tabletop-dialogue {
       position: relative;
       z-index: 20;
@@ -538,48 +474,12 @@
       flex: 1 1 auto;
       max-width: 100%;
     }
-    .table-player-anchor {
-      margin-top: 8px;
-      z-index: 25;
-      position: relative;
-    }
     /* The coach docks in flow under the table, one row wide: it never covers a seat or the table (R2, AG-UX-16). */
     .table-aside-slot {
       position: relative;
       width: 100%;
       margin-top: 8px;
     }
-  }
-  /* Hairline pointer connecting active seat edge directly to the table rim dot (14px exact span). */
-  .seat-vector-left {
-    position: absolute;
-    top: 50%;
-    left: 100%;
-    width: 14px;
-    height: 1.5px;
-    transform: translateY(-50%);
-    pointer-events: none;
-    z-index: 15;
-  }
-  .seat-vector-right {
-    position: absolute;
-    top: 50%;
-    right: 100%;
-    width: 14px;
-    height: 1.5px;
-    transform: translateY(-50%);
-    pointer-events: none;
-    z-index: 15;
-  }
-  .seat-vector-top {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    width: 1.5px;
-    height: 14px;
-    transform: translateX(-50%);
-    pointer-events: none;
-    z-index: 15;
   }
   /* Dynamic Speaker Focus-Scale ("Zoom In / Contract Out") with 240ms cubic-bezier(0.22, 1, 0.36, 1). */
   .table-seat-active {
@@ -620,17 +520,6 @@
     }
     .wide-table-stage[data-top-speaker='true'] {
       padding-top: 44px;
-    }
-    .table-center-stage {
-      flex: 0 0 66%;
-      width: 66%;
-      height: 244px;
-    }
-    .table-corner-left-flank {
-      margin-right: -37px;
-    }
-    .table-corner-right-flank {
-      margin-left: -37px;
     }
     .table-seat-active {
       width: 240px;
@@ -970,21 +859,12 @@
 .painted-room .tabletop-dialogue {
   width: 100%;
 }
-.painted-room .table-corner-left-flank,
-.painted-room .table-corner-right-flank {
-  margin: 0;
-}
-/* Over a painted room a seat must read on its own: solid paper, no see-through recede, and no pointer to a drawn rim. */
+/* Over a painted room a seat must read on its own: solid paper, no see-through recede. */
 .painted-room .table-seat-receded {
   opacity: 0.94;
 }
 .painted-room .seat-card-compact {
   @apply bg-paper shadow-sm;
-}
-.painted-room .seat-vector-left,
-.painted-room .seat-vector-right,
-.painted-room .seat-vector-top {
-  display: none;
 }
 /* Folio (2026-12-20): every card over an ambient scene (Deal Center, the huddle) reads as folio: near-solid paper so
    text keeps its contrast, a light blur so the scene behind reads as atmosphere, never as noise. Scoped to the scene

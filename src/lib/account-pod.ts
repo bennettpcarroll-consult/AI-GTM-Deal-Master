@@ -372,24 +372,3 @@ export function deriveDelegationOptions({
 
   return [first, second];
 }
-
-/**
- * Computes internal Pod Alignment (`0..100`) from trajectory session discipline.
- * Clean passes and verified signals lift alignment; failed rooms and red flags compress it.
- */
-export function computePodAlignment(sessions: SessionRecord[], bonus = 0): {
-  score: number;
-  label: 'High conviction' | 'Aligned' | 'Under scrutiny';
-} {
-  let score = 84 + bonus;
-  for (const session of sessions) {
-    if (session.passed && session.score >= 90) score += 4;
-    else if (session.passed) score += 2;
-    else score -= 6;
-    if (session.autoFailIds.length > 0) score -= 5;
-  }
-  const clamped = Math.max(45, Math.min(100, Math.round(score)));
-  const label =
-    clamped >= 85 ? 'High conviction' : clamped >= 70 ? 'Aligned' : 'Under scrutiny';
-  return { score: clamped, label };
-}
