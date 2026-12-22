@@ -41,7 +41,8 @@
           "Cost per alert cleared",
           "Alerts past SLA"
         ],
-        "primary_fear": "The agent clears a real fraud case and the customer loses money."
+        "primary_fear": "The agent clears a real fraud case and the customer loses money.",
+        "link": {"kind": "trusts", "to": "Chief Risk Officer", "why": "Clears nothing the risk chief would dispute."}
       },
       {
         "role": "Chief Risk Officer",
@@ -49,7 +50,8 @@
           "Fraud losses",
           "Regulatory exam findings"
         ],
-        "primary_fear": "An unexplained alert closure becomes an exam finding."
+        "primary_fear": "An unexplained alert closure becomes an exam finding.",
+        "link": {"kind": "blocks", "to": "Head of Fraud Operations", "why": "Challenges alert closures that lack a reason."}
       },
       {
         "role": "Head of Model Risk (MRM)",
@@ -57,7 +59,8 @@
           "Validation cycle time",
           "Disposition accuracy"
         ],
-        "primary_fear": "We approve an agent whose closure logic we cannot replay for examiners."
+        "primary_fear": "We approve an agent whose closure logic we cannot replay for examiners.",
+        "link": {"kind": "reports_to", "to": "Chief Risk Officer", "why": "Validates on the risk chief's behalf."}
       },
       {
         "role": "Head of Vendor Management",
@@ -65,7 +68,8 @@
           "BPO contract cost",
           "Vendor concentration"
         ],
-        "primary_fear": "We pay the BPO's minimum volume and the agent's per-alert fee at once."
+        "primary_fear": "We pay the BPO's minimum volume and the agent's per-alert fee at once.",
+        "link": {"kind": "blocks", "to": "Head of Fraud Operations", "why": "Objects to paying two suppliers for one alert."}
       }
     ],
     "veto_holder": {

@@ -45,7 +45,8 @@
           "Member engagement",
           "Offer redemption"
         ],
-        "primary_fear": "Offers that cost margin nobody can trace."
+        "primary_fear": "Offers that cost margin nobody can trace.",
+        "link": {"kind": "reports_to", "to": "Chief Customer and Digital Officer", "why": "Shows member results to the digital chief."}
       },
       {
         "role": "Head of Responsible Service",
@@ -53,7 +54,8 @@
           "Offers reviewed on time",
           "Harm complaints"
         ],
-        "primary_fear": "An offer that rewards a member for drinking more."
+        "primary_fear": "An offer that rewards a member for drinking more.",
+        "link": {"kind": "blocks", "to": "Head of My Dan's and Personalisation", "why": "Stops offers that push heavy drinkers."}
       },
       {
         "role": "Chief Customer and Digital Officer",
@@ -61,7 +63,8 @@
           "Gross profit per member",
           "Engine roadmap delivered"
         ],
-        "primary_fear": "A second engine next to the one his team built."
+        "primary_fear": "A second engine next to the one his team built.",
+        "link": {"kind": "trusts", "to": "Head of My Dan's and Personalisation", "why": "Backs offers when basket growth is real."}
       },
       {
         "role": "General Counsel, Retail",
@@ -69,7 +72,8 @@
           "Licence conditions met",
           "Contract cycle time"
         ],
-        "primary_fear": "Member data processed somewhere nobody named."
+        "primary_fear": "Member data processed somewhere nobody named.",
+        "link": {"kind": "blocks", "to": "Head of My Dan's and Personalisation", "why": "Holds member data to what customers agreed."}
       }
     ],
     "veto_holder": {

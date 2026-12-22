@@ -46,7 +46,8 @@
           "Revenue per lawyer",
           "Matters handled per lawyer"
         ],
-        "primary_fear": "We fund agents and lawyers still do by hand what our tools should do."
+        "primary_fear": "We fund agents and lawyers still do by hand what our tools should do.",
+        "link": {"kind": "trusts", "to": "Chief Operating Officer", "why": "Leaves software spending to operations."}
       },
       {
         "role": "Head of Engineering",
@@ -54,7 +55,8 @@
           "On-call pages per week",
           "Lawyer requests shipped"
         ],
-        "primary_fear": "Agents ship faster than eight engineers can review, and the portal breaks during a client signing."
+        "primary_fear": "Agents ship faster than eight engineers can review, and the portal breaks during a client signing.",
+        "link": {"kind": "reports_to", "to": "Chief Operating Officer", "why": "Gets engineering headcount from operations."}
       },
       {
         "role": "Firm General Counsel",
@@ -62,7 +64,8 @@
           "Client confidentiality incidents",
           "Client security audit findings"
         ],
-        "primary_fear": "A client document lands in an agent's context and we breach privilege."
+        "primary_fear": "A client document lands in an agent's context and we breach privilege.",
+        "link": {"kind": "blocks", "to": "Head of Engineering", "why": "Bars client matter data from test systems."}
       },
       {
         "role": "Chief Operating Officer",
@@ -70,7 +73,8 @@
           "Cost per matter",
           "Lawyer hiring plan"
         ],
-        "primary_fear": "We keep hiring lawyers to do steps our software should handle."
+        "primary_fear": "We keep hiring lawyers to do steps our software should handle.",
+        "link": {"kind": "blocks", "to": "Head of Engineering", "why": "Cuts engineering work that partners never see."}
       }
     ],
     "veto_holder": {

@@ -42,7 +42,8 @@
           "Time to an answer",
           "Index freshness"
         ],
-        "primary_fear": "Engineers and agents act on a stale answer from last month's code."
+        "primary_fear": "Engineers and agents act on a stale answer from last month's code.",
+        "link": {"kind": "trusts", "to": "Head of Developer Experience", "why": "Learns from developer experience where people get stuck."}
       },
       {
         "role": "CISO",
@@ -50,7 +51,8 @@
           "Source code exposure",
           "Repository access findings"
         ],
-        "primary_fear": "Search shows code from a restricted repository to someone without access."
+        "primary_fear": "Search shows code from a restricted repository to someone without access.",
+        "link": {"kind": "blocks", "to": "VP Platform Engineering", "why": "Shuts search over restricted repositories."}
       },
       {
         "role": "CTO",
@@ -58,7 +60,8 @@
           "Engineering productivity",
           "Tools to maintain"
         ],
-        "primary_fear": "We run a second index beside the code host that nobody owns."
+        "primary_fear": "We run a second index beside the code host that nobody owns.",
+        "link": {"kind": "trusts", "to": "VP Platform Engineering", "why": "Asks platform who will own anything new."}
       },
       {
         "role": "Head of Developer Experience",
@@ -66,7 +69,8 @@
           "Onboarding time",
           "Developer satisfaction"
         ],
-        "primary_fear": "New engineers spend weeks asking where things live."
+        "primary_fear": "New engineers spend weeks asking where things live.",
+        "link": {"kind": "reports_to", "to": "VP Platform Engineering", "why": "Shares a backlog with platform engineering."}
       }
     ],
     "veto_holder": {

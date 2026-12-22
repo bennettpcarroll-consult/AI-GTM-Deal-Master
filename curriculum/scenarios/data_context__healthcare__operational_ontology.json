@@ -42,7 +42,8 @@
           "Emergency boarding hours",
           "Average length of stay"
         ],
-        "primary_fear": "We buy a platform and the morning huddle still runs from a whiteboard."
+        "primary_fear": "We buy a platform and the morning huddle still runs from a whiteboard.",
+        "link": {"kind": "trusts", "to": "VP Patient Flow", "why": "Runs the morning huddle on patient flow's count."}
       },
       {
         "role": "VP Patient Flow",
@@ -50,7 +51,8 @@
           "Time from bed request to placement",
           "Transfers accepted"
         ],
-        "primary_fear": "Patients board in corridors while beds sit empty across town."
+        "primary_fear": "Patients board in corridors while beds sit empty across town.",
+        "link": {"kind": "reports_to", "to": "Chief Operating Officer", "why": "Reports boarding hours to operations each day."}
       },
       {
         "role": "Chief Medical Information Officer",
@@ -58,7 +60,8 @@
           "Proposals clinicians can check",
           "Clinical decisions left with clinicians"
         ],
-        "primary_fear": "AI suggests a discharge or a bed move and a clinician feels pushed to accept it."
+        "primary_fear": "AI suggests a discharge or a bed move and a clinician feels pushed to accept it.",
+        "link": {"kind": "blocks", "to": "VP Patient Flow", "why": "Resists bed moves that a clinician did not choose."}
       },
       {
         "role": "Chief Nursing Officer",
@@ -66,7 +69,8 @@
           "Nurse-to-patient ratios held",
           "Overtime hours"
         ],
-        "primary_fear": "Beds get filled faster than we can staff them safely."
+        "primary_fear": "Beds get filled faster than we can staff them safely.",
+        "link": {"kind": "blocks", "to": "VP Patient Flow", "why": "Slows bed moves when a ward is short of nurses."}
       }
     ],
     "veto_holder": {

@@ -45,7 +45,8 @@
           "Assisted revenue",
           "Conversations that end in a basket"
         ],
-        "primary_fear": "The assistant recommends an out-of-stock product all promotion day."
+        "primary_fear": "The assistant recommends an out-of-stock product all promotion day.",
+        "link": {"kind": "trusts", "to": "Head of AI Platform Engineering", "why": "Lets engineering decide what is ready to ship."}
       },
       {
         "role": "Head of AI Platform Engineering",
@@ -53,7 +54,8 @@
           "Agent releases per week",
           "Regressions caught before release"
         ],
-        "primary_fear": "A prompt change on Thursday breaks promo logic for the weekend sale."
+        "primary_fear": "A prompt change on Thursday breaks promo logic for the weekend sale.",
+        "link": {"kind": "reports_to", "to": "Head of Conversational Commerce", "why": "Builds what the commerce team asks for."}
       },
       {
         "role": "Director of Pricing and Promotions",
@@ -61,7 +63,8 @@
           "Promotion margin",
           "Pricing complaints"
         ],
-        "primary_fear": "The assistant stacks two promo codes and sells a hero product below cost."
+        "primary_fear": "The assistant stacks two promo codes and sells a hero product below cost.",
+        "link": {"kind": "blocks", "to": "Head of Conversational Commerce", "why": "Blocks promotion logic that can stack codes."}
       },
       {
         "role": "Privacy Officer",
@@ -69,7 +72,8 @@
           "Deletion requests met on time",
           "Shopper consent"
         ],
-        "primary_fear": "Traces keep a shopper's conversation after the shopper asked us to delete it."
+        "primary_fear": "Traces keep a shopper's conversation after the shopper asked us to delete it.",
+        "link": {"kind": "blocks", "to": "Head of AI Platform Engineering", "why": "Slows any trace that keeps shopper details."}
       }
     ],
     "veto_holder": {

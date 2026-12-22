@@ -10,7 +10,7 @@ import { contentWords, NEAR_DUPLICATE, overlap } from '../../src/lib/curriculum/
  * and a path never says the same line twice across its pillars.
  */
 const curriculum = loadCurriculum();
-const NAME_KEYS = new Set(['speaker', 'role', 'kpis', 'by', 'id', 'cluster_id', 'vertical_id']);
+const NAME_KEYS = new Set(['speaker', 'role', 'kpis', 'by', 'to', 'kind', 'id', 'cluster_id', 'vertical_id']);
 
 function strings(value: unknown, out: string[] = [], key = ''): string[] {
   if (NAME_KEYS.has(key)) return out;

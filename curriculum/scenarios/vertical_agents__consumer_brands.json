@@ -45,7 +45,8 @@
           "Cost per contact",
           "Customer satisfaction"
         ],
-        "primary_fear": "Holiday temps answer badly for six weeks and customers remember it."
+        "primary_fear": "Holiday temps answer badly for six weeks and customers remember it.",
+        "link": {"kind": "trusts", "to": "Head of Returns Operations", "why": "Learns from returns which answers cost money."}
       },
       {
         "role": "CFO",
@@ -53,7 +54,8 @@
           "Refund leakage",
           "Contact center spend"
         ],
-        "primary_fear": "The agent hands out refunds outside the returns policy."
+        "primary_fear": "The agent hands out refunds outside the returns policy.",
+        "link": {"kind": "blocks", "to": "Head of Customer Care", "why": "Caps what customer care may refund."}
       },
       {
         "role": "CMO",
@@ -61,7 +63,8 @@
           "Brand sentiment",
           "Social mentions"
         ],
-        "primary_fear": "A screenshot of the agent arguing with a customer goes viral."
+        "primary_fear": "A screenshot of the agent arguing with a customer goes viral.",
+        "link": {"kind": "blocks", "to": "Head of Customer Care", "why": "Pauses anything that could embarrass the brand."}
       },
       {
         "role": "Head of Returns Operations",
@@ -69,7 +72,8 @@
           "Return processing time",
           "Return fraud rate"
         ],
-        "primary_fear": "The agent approves refunds on items that were never sent back."
+        "primary_fear": "The agent approves refunds on items that were never sent back.",
+        "link": {"kind": "reports_to", "to": "CFO", "why": "Explains refund leakage to finance."}
       }
     ],
     "veto_holder": {

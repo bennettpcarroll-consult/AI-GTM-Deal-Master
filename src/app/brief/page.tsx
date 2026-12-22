@@ -60,6 +60,10 @@ export default function BriefAccountPage() {
   const rival = brief.company?.rival;
   const first = brief.people.filter((person) => person.pillar === 1);
   const later = brief.people.filter((person) => person.pillar > 1);
+  const nameOf = (role: string) => {
+    const person = brief.people.find((candidate) => candidate.role === role);
+    return person ? (person.name === person.role ? (faces[person.name]?.firstName ?? role) : person.name.split(' ')[0]!) : role;
+  };
   const pillarStates = pathFor(curriculum, state, trajectory).map(({ nodes }) => {
     const done = nodes.every((node) => node.state === 'done');
     const active = nodes.some((node) => node.state === 'current');
@@ -123,7 +127,7 @@ export default function BriefAccountPage() {
           <p className="t-small font-medium text-slate">In the first meeting</p>
           <ul className="cascade grid grid-cols-1 gap-4 sm:grid-cols-2">
             {first.map((person) => (
-              <PersonRow key={person.name} person={person} face={faces[person.name]} detail />
+              <PersonRow key={person.name} person={person} face={faces[person.name]} nameOf={nameOf} detail />
             ))}
           </ul>
           {later.length > 0 && (
@@ -133,7 +137,7 @@ export default function BriefAccountPage() {
               </summary>
               <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {later.map((person) => (
-                  <PersonRow key={person.name} person={person} face={faces[person.name]} />
+                  <PersonRow key={person.name} person={person} face={faces[person.name]} nameOf={nameOf} />
                 ))}
               </ul>
             </details>

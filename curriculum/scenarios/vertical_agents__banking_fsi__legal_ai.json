@@ -44,7 +44,8 @@
           "Outside counsel spend",
           "Turnaround on regulatory responses"
         ],
-        "primary_fear": "A lawyer files an answer the tool invented and the regulator sees it first."
+        "primary_fear": "A lawyer files an answer the tool invented and the regulator sees it first.",
+        "link": {"kind": "trusts", "to": "Deputy General Counsel, Markets", "why": "Turns to markets counsel on hard drafting points."}
       },
       {
         "role": "Head of Legal Operations",
@@ -52,7 +53,8 @@
           "Matters handled in-house",
           "Lawyer hours on routine drafting"
         ],
-        "primary_fear": "We buy seats and lawyers go back to their old templates within a month."
+        "primary_fear": "We buy seats and lawyers go back to their old templates within a month.",
+        "link": {"kind": "reports_to", "to": "Group General Counsel", "why": "Runs seats and budgets for the general counsel."}
       },
       {
         "role": "Chief Information Security Officer",
@@ -60,7 +62,8 @@
           "Client data kept inside approved controls",
           "Third-party risk findings"
         ],
-        "primary_fear": "Privileged client data ends up training somebody else's model."
+        "primary_fear": "Privileged client data ends up training somebody else's model.",
+        "link": {"kind": "blocks", "to": "Head of Legal Operations", "why": "Refuses rollouts that expose privileged files."}
       },
       {
         "role": "Deputy General Counsel, Markets",
@@ -68,7 +71,8 @@
           "Time to agree an ISDA",
           "Negotiation positions held"
         ],
-        "primary_fear": "The tool drafts off the market standard instead of our approved playbook."
+        "primary_fear": "The tool drafts off the market standard instead of our approved playbook.",
+        "link": {"kind": "reports_to", "to": "Group General Counsel", "why": "Signs drafts under the general counsel's authority."}
       }
     ],
     "veto_holder": {

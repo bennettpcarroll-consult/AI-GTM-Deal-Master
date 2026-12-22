@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadCurriculum, type Curriculum } from '../../src/lib/curriculum/load';
 import { CASE_VERTICAL_IDS, CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Interrupt, type Tier, type VerticalId } from '../../src/lib/curriculum/schema';
 import { trajectoryId } from '../../src/lib/composer';
-import { chooseMove, currentBeat, firstPickScore, pressureFor, roomDone, roomProgress, setUpRoom, splitSentences, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
+import { chooseMove, currentBeat, firstPickScore, pressureFor, roomDone, roomProgress, setUpRoom, silentCoSigner, splitSentences, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import { nextStep, pathFor } from '../../src/lib/path';
 import { addOrActivateTrajectory, drillKey, emptyAppState } from '../../src/lib/store';
 import { allPaths, allSessions } from '../../src/lib/paths';
@@ -26,6 +26,8 @@ function pickIndex(rc: RoomContext, rs: RoomState, kind: MoveKind): number {
 
 /** The drill that brings this pillar's curveball, and the one that brings the deal's hard stop: each deal picks its own (wave 6). */
 const cutsIn = (session: (typeof SESSIONS)[number], from: Curriculum = curriculum) => pressureFor(from, session).interrupt === session.drillIndex;
+/** Meeting 10 where the second signer has no other voice: their question takes the pressure slot. */
+const signsSecond = (session: (typeof SESSIONS)[number], from: Curriculum = curriculum) => session.tier === 4 && session.drillIndex === 0 && silentCoSigner(from, session) !== null;
 const stopsHard = (session: (typeof SESSIONS)[number], from: Curriculum = curriculum) => pressureFor(from, session).hardStop === session.drillIndex;
 
 describe('feedback parity (Koster, hard gate)', () => {
@@ -301,7 +303,7 @@ describe('interest curve and the twist beat (Schell, Miyamoto)', () => {
     for (const session of SESSIONS) {
       for (const strategy of ['elite', 'weak', 'trap'] as MoveKind[]) {
         const { rc, state } = setUpRoom(fixture, { ...session, mode: 'drill' });
-        expect(Boolean(rc.interrupt), session.where).toBe(cutsIn(session, fixture) || stopsHard(session, fixture));
+        expect(Boolean(rc.interrupt), session.where).toBe(cutsIn(session, fixture) || stopsHard(session, fixture) || signsSecond(session, fixture));
         let rs = state;
         let firedAt: { value: number; max: number } | null = null;
         let picks = 0;
@@ -313,7 +315,7 @@ describe('interest curve and the twist beat (Schell, Miyamoto)', () => {
           picks += 1;
         }
         const cuts = rs.sim.turns.filter((turn) => turn.interrupt);
-        if (stopsHard(session, fixture)) continue;
+        if (stopsHard(session, fixture) || signsSecond(session, fixture)) continue;
         if (!cutsIn(session, fixture)) {
           expect(cuts.length, session.where).toBe(0);
           continue;

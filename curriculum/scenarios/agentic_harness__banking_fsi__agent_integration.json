@@ -42,7 +42,8 @@
           "Time to put a new agent in production",
           "Integration spend per business line"
         ],
-        "primary_fear": "We buy another layer and every agent still gets wired by hand."
+        "primary_fear": "We buy another layer and every agent still gets wired by hand.",
+        "link": {"kind": "trusts", "to": "Head of Enterprise Architecture", "why": "Takes architecture's word on what joins the estate."}
       },
       {
         "role": "Head of Enterprise Architecture",
@@ -50,7 +51,8 @@
           "Point-to-point connections retired",
           "APIs with a named owner"
         ],
-        "primary_fear": "Three agent vendors each build their own connectors and the bank ends up with three integration estates."
+        "primary_fear": "Three agent vendors each build their own connectors and the bank ends up with three integration estates.",
+        "link": {"kind": "reports_to", "to": "Chief Information Officer", "why": "Sets the standards the CIO signs."}
       },
       {
         "role": "Chief Information Security Officer",
@@ -58,7 +60,8 @@
           "Agent credentials with least privilege",
           "Unregistered access to core systems"
         ],
-        "primary_fear": "An agent nobody registered moves money through a core API with a shared service account."
+        "primary_fear": "An agent nobody registered moves money through a core API with a shared service account.",
+        "link": {"kind": "blocks", "to": "Head of Retail Digital", "why": "Holds back any agent that is not registered."}
       },
       {
         "role": "Head of Retail Digital",
@@ -66,7 +69,8 @@
           "Digital journeys launched",
           "Customer requests completed without a branch"
         ],
-        "primary_fear": "My agent roadmap waits a quarter per agent on integration tickets."
+        "primary_fear": "My agent roadmap waits a quarter per agent on integration tickets.",
+        "link": {"kind": "reports_to", "to": "Chief Information Officer", "why": "Waits in the CIO's queue for connectors."}
       }
     ],
     "veto_holder": {

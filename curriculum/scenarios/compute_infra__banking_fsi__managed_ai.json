@@ -45,7 +45,8 @@
           "Undrawn commit used on priority work",
           "Time to launch new services"
         ],
-        "primary_fear": "We pay for a commit we never use, and the next negotiation goes badly."
+        "primary_fear": "We pay for a commit we never use, and the next negotiation goes badly.",
+        "link": {"kind": "trusts", "to": "Head of Cloud FinOps", "why": "Lets FinOps settle what the commit covers."}
       },
       {
         "role": "Head of Cloud FinOps",
@@ -53,7 +54,8 @@
           "Commit drawdown on plan",
           "Cost per answered question"
         ],
-        "primary_fear": "AI usage runs past the commit and lands as unplanned spend."
+        "primary_fear": "AI usage runs past the commit and lands as unplanned spend.",
+        "link": {"kind": "reports_to", "to": "CIO, Retail Banking", "why": "Answers to the CIO for commit drawdown."}
       },
       {
         "role": "Head of Model Risk",
@@ -61,7 +63,8 @@
           "Models validated before use",
           "Findings closed on time"
         ],
-        "primary_fear": "A model version changes underneath us and nobody revalidated it."
+        "primary_fear": "A model version changes underneath us and nobody revalidated it.",
+        "link": {"kind": "blocks", "to": "Head of Service Operations", "why": "Halts staff tools when a model version moves."}
       },
       {
         "role": "Head of Service Operations",
@@ -69,7 +72,8 @@
           "Time to answer a staff question",
           "Answers right the first time"
         ],
-        "primary_fear": "Staff give a customer a wrong answer because the intranet was out of date."
+        "primary_fear": "Staff give a customer a wrong answer because the intranet was out of date.",
+        "link": {"kind": "reports_to", "to": "CIO, Retail Banking", "why": "Needs the CIO to fund the intranet fix."}
       }
     ],
     "veto_holder": {

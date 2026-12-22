@@ -42,7 +42,8 @@
           "Claims handling hours",
           "Cost to deliver a new integration"
         ],
-        "primary_fear": "We pay for a platform and handlers still rekey claims by hand."
+        "primary_fear": "We pay for a platform and handlers still rekey claims by hand.",
+        "link": {"kind": "trusts", "to": "Claims Director", "why": "Listens to claims before anyone in technology."}
       },
       {
         "role": "Head of Integration",
@@ -50,7 +51,8 @@
           "Integrations reused across agents",
           "Weeks to deliver an integration"
         ],
-        "primary_fear": "Every agent vendor builds its own path into policy admin and my team supports all of them."
+        "primary_fear": "Every agent vendor builds its own path into policy admin and my team supports all of them.",
+        "link": {"kind": "reports_to", "to": "Chief Operating Officer", "why": "Reports integration backlog straight to operations."}
       },
       {
         "role": "Group Chief Information Security Officer",
@@ -58,7 +60,8 @@
           "Agents with scoped access to policyholder data",
           "Data access findings from the regulator"
         ],
-        "primary_fear": "A broker agent reads medical details on a life policy it was never approved to see."
+        "primary_fear": "A broker agent reads medical details on a life policy it was never approved to see.",
+        "link": {"kind": "blocks", "to": "Head of Integration", "why": "Rejects broker connections that expose medical details."}
       },
       {
         "role": "Claims Director",
@@ -66,7 +69,8 @@
           "Days to settle a claim",
           "Claims handled per handler"
         ],
-        "primary_fear": "After the next storm my handlers drown in rekeying while the agents wait on integrations."
+        "primary_fear": "After the next storm my handlers drown in rekeying while the agents wait on integrations.",
+        "link": {"kind": "reports_to", "to": "Chief Operating Officer", "why": "Carries the COO's storm targets."}
       }
     ],
     "veto_holder": {

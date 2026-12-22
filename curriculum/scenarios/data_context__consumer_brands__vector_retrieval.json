@@ -46,7 +46,8 @@
           "Revenue per search",
           "App conversion rate"
         ],
-        "primary_fear": "We pay for a new index and shoppers still type chicken and scroll."
+        "primary_fear": "We pay for a new index and shoppers still type chicken and scroll.",
+        "link": {"kind": "trusts", "to": "Head of Search", "why": "Leaves relevance to the search team."}
       },
       {
         "role": "Head of Search",
@@ -54,7 +55,8 @@
           "Search latency at peak",
           "Searches that find nothing useful"
         ],
-        "primary_fear": "The index falls behind the nightly price and stock changes and shows items we cannot deliver."
+        "primary_fear": "The index falls behind the nightly price and stock changes and shows items we cannot deliver.",
+        "link": {"kind": "reports_to", "to": "Chief Digital Officer", "why": "Demonstrates search wins to the digital chief."}
       },
       {
         "role": "Chief Privacy Officer",
@@ -62,7 +64,8 @@
           "Deletion requests met on time",
           "Shopper data leaving the region"
         ],
-        "primary_fear": "Shopper search history ends up in a vendor index we cannot delete from."
+        "primary_fear": "Shopper search history ends up in a vendor index we cannot delete from.",
+        "link": {"kind": "blocks", "to": "Head of Search", "why": "Objects to an index that cannot forget a shopper."}
       },
       {
         "role": "VP Merchandising",
@@ -70,7 +73,8 @@
           "Basket size",
           "Supplier-funded promotion revenue"
         ],
-        "primary_fear": "Semantic search buries the promoted products suppliers pay us to show."
+        "primary_fear": "Semantic search buries the promoted products suppliers pay us to show.",
+        "link": {"kind": "blocks", "to": "Head of Search", "why": "Defends paid placements against smarter ranking."}
       }
     ],
     "veto_holder": {

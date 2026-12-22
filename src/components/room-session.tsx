@@ -1296,7 +1296,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 </div>
               )}
               {reaction && reactionSettled && (
-                <SignalVerdict reaction={reaction} roomSignals={roomSignals} signalStatuses={signalStatuses} shownBindings={shownBindings} priorBoard={priorBoard} signalLabel={signalLabel} />
+                <SignalVerdict reaction={reaction} roomSignals={roomSignals} signalStatuses={signalStatuses} shownBindings={shownBindings} priorBoard={priorBoard} signalLabel={signalLabel} nameFor={memoryName} />
               )}
             </section>
           )}

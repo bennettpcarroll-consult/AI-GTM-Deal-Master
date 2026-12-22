@@ -47,7 +47,8 @@
           "Days from readout to submission",
           "Study team hours per regulator question"
         ],
-        "primary_fear": "A slow answer to a regulator question delays an approval."
+        "primary_fear": "A slow answer to a regulator question delays an approval.",
+        "link": {"kind": "trusts", "to": "Director of Clinical Operations", "why": "Hears trial problems from clinical operations first."}
       },
       {
         "role": "IT Finance Director",
@@ -55,7 +56,8 @@
           "Commit drawdown on plan",
           "Cost per answered question"
         ],
-        "primary_fear": "AI spend lands outside the commit as a surprise."
+        "primary_fear": "AI spend lands outside the commit as a surprise.",
+        "link": {"kind": "reports_to", "to": "SVP R&D Operations", "why": "Tracks what R&D spends on the commit."}
       },
       {
         "role": "Head of GxP Quality",
@@ -63,7 +65,8 @@
           "Validated systems in use",
           "Inspection findings"
         ],
-        "primary_fear": "An unvalidated tool shapes a regulatory document and an inspector finds it."
+        "primary_fear": "An unvalidated tool shapes a regulatory document and an inspector finds it.",
+        "link": {"kind": "blocks", "to": "Director of Clinical Operations", "why": "Stops protocol answers from an unvalidated tool."}
       },
       {
         "role": "Director of Clinical Operations",
@@ -71,7 +74,8 @@
           "Hours to answer a study question",
           "Answers traced to source documents"
         ],
-        "primary_fear": "My teams copy an answer that cites the wrong protocol version."
+        "primary_fear": "My teams copy an answer that cites the wrong protocol version.",
+        "link": {"kind": "reports_to", "to": "SVP R&D Operations", "why": "Escalates protocol confusion to R&D operations."}
       }
     ],
     "veto_holder": {

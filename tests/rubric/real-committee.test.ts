@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { discountBand, squeezeFor } from '../../src/lib/anti-quiz';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS } from '../../src/lib/curriculum/schema';
+import { dealBrief } from '../../src/lib/brief';
 import { dealEconomics } from '../../src/lib/deal-economics';
-import { chooseMove, committeeSeats, currentBeat, firstPickScore, meetingSpeakers, pressureFor, roomDone, setUpRoom, splitSentences, STREAK, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
+import { chooseMove, committeeSeats, currentBeat, firstPickScore, meetingSpeakers, pressureFor, roomDone, setUpRoom, silentCoSigner, splitSentences, STREAK, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import { allPaths, type PathKey } from '../../src/lib/paths';
+import { planReveal, proofDwellMs } from '../../src/lib/reveal';
 import type { Trajectory } from '../../src/lib/store';
 
 /**
@@ -228,6 +230,110 @@ describe('real committee: pressure nobody can predict', () => {
       const lengths = Object.values(moves).map((move) => move.length);
       expect(Math.max(...lengths) / Math.min(...lengths), line).toBeLessThanOrEqual(2);
       expect(/\?/.test(moves.weak + moves.trap), line).toBe(true);
+      for (const thought of Object.values(heard)) expect(words(thought), thought).toBeLessThanOrEqual(12);
+      ranks[[moves.weak, moves.trap].filter((move) => move.length < moves.elite.length).length]! += 1;
+    }
+    expect(Math.max(...ranks) / sets.length).toBeLessThanOrEqual(0.5);
+  });
+});
+
+describe('real committee: people who affect each other', () => {
+  const pick = (rc: RoomContext, rs: RoomState, kind: MoveKind) => chooseMove(rc, rs, currentBeat(rc, rs)!.moves.findIndex((move) => move.kind === kind));
+
+  it('gives every person one link to a colleague, with a reason of its own, and every deal someone who can block', () => {
+    const reasons = new Set<string>();
+    for (const scenario of Object.values(curriculum.scenarios)) {
+      const committee = scenario.deal.buying_committee;
+      for (const { role, link } of committee) {
+        expect(link.to, `${scenario.id}: ${role}`).not.toBe(role);
+        expect(committee.map((member) => member.role), `${scenario.id}: ${role}`).toContain(link.to);
+        expect(words(link.why), link.why).toBeLessThanOrEqual(12);
+        expect(/[!—]/.test(link.why), link.why).toBe(false);
+        expect(reasons.has(link.why), `reused: ${link.why}`).toBe(false);
+        reasons.add(link.why);
+      }
+      expect(committee.some(({ link }) => link.kind === 'blocks'), scenario.id).toBe(true);
+    }
+  });
+
+  it('cools somebody only for a link the brief already showed, at most once a meeting, never in Pillar 1', () => {
+    const cooledOn = new Set<string>();
+    for (const path of paths) for (const tier of TIERS) for (const drillIndex of [0, 1, 2]) {
+      const where = `${path.where}, tier ${tier} drill ${drillIndex + 1}`;
+      const { rc, state } = setUpRoom(curriculum, { ...path, tier, mode: 'drill', drillIndex });
+      const brief = dealBrief(curriculum, deal(path));
+      let rs = state;
+      let count = 0;
+      while (!roomDone(rs)) {
+        const { state: next, outcome } = pick(rc, rs, 'elite');
+        if (outcome.cooled) {
+          count += 1;
+          const { role, why } = outcome.cooled;
+          expect(tier, where).toBeGreaterThan(1);
+          expect(outcome.evidence?.level, `${where}: only won proof cools anyone`).toBe('verbatim');
+          expect(next.cold, where).toContain(role);
+          const shown = brief.people.find((person) => role === person.role || role.endsWith(`, ${person.role}`));
+          expect(shown?.link, `${where}: ${role} cooled with nothing in the brief to foresee it`).toMatchObject({ kind: 'blocks', why });
+          const plan = planReveal({ prev: rs, next, outcome, goal: null, coached: true, reduced: false, brisk: true });
+          expect(plan.at.next ?? plan.plannedMs, `${where}: gone before anyone could read it`).toBeGreaterThanOrEqual(plan.at.state! + proofDwellMs(words(why)));
+          cooledOn.add(path.where);
+        }
+        rs = next;
+      }
+      expect(count, where).toBeLessThanOrEqual(1);
+    }
+    expect(cooledOn.size / paths.length, 'most deals carry a trade-off').toBeGreaterThan(0.8);
+  });
+
+  it('warms the people who trust whoever was won over', () => {
+    let warmed = 0;
+    for (const path of paths) {
+      const { rc, state } = setUpRoom(curriculum, { ...path, tier: 2, mode: 'drill', drillIndex: 0 });
+      if (rc.arc) continue;
+      const { state: after, outcome } = pick(rc, { ...state, cold: [...rc.roles] }, 'elite');
+      const by = state.sim.turns.at(-1)!.speakerRole;
+      expect(after.cold, path.where).not.toContain(by);
+      for (const { role, link } of rc.vertical.buying_committee) {
+        if (link.to !== by) continue;
+        if (link.kind === 'blocks') expect(after.cold, path.where).toContain(role);
+        else {
+          expect(after.cold, path.where).not.toContain(role);
+          warmed += 1;
+        }
+      }
+      expect(outcome.kind).toBe('elite');
+    }
+    expect(warmed).toBeGreaterThan(20);
+  });
+
+  it('has the second signer speak wherever they must sign, in the meeting that asks for a date', () => {
+    let silent = 0;
+    for (const path of paths) {
+      const second = silentCoSigner(curriculum, path);
+      const { overLimit } = dealEconomics(curriculum, deal(path));
+      if (!second) continue;
+      silent += 1;
+      expect(overLimit, path.where).toBe(true);
+      expect(`${second.line}${second.catch}`, path.where).not.toMatch(/[{}]/);
+      expect(second.line, path.where).toMatch(/A\$/);
+      const { rc, state } = setUpRoom(curriculum, { ...path, tier: 4, mode: 'drill', drillIndex: 0 });
+      let rs = state;
+      while (!roomDone(rs)) rs = pick(rc, rs, 'elite').state;
+      expect(rs.sim.turns.some((turn) => turn.interrupt && turn.speakerRole === second.speaker), `${path.where}: ${second.speaker} never spoke`).toBe(true);
+    }
+    // The audit counted 33: three authored rooms already seat the second signer under a full title.
+    expect(silent).toBe(30);
+  });
+
+  it('writes the second signer with a real decoy, no tell and short lines', () => {
+    const ranks = [0, 0, 0];
+    const sets = curriculum.room.co_sign;
+    for (const { line, catch: risk, moves, replies, heard } of sets) {
+      expect(splitSentences(line).filter((sentence) => sentence === risk).length, line).toBe(1);
+      const lengths = Object.values(moves).map((move) => move.length);
+      expect(Math.max(...lengths) / Math.min(...lengths), line).toBeLessThanOrEqual(2);
+      expect(/\?/.test(moves.weak + moves.trap), `${line}: the strong move is the only question`).toBe(true);
+      for (const text of [line, ...Object.values(moves), ...Object.values(replies)]) expect(words(text), text).toBeLessThanOrEqual(35);
       for (const thought of Object.values(heard)) expect(words(thought), thought).toBeLessThanOrEqual(12);
       ranks[[moves.weak, moves.trap].filter((move) => move.length < moves.elite.length).length]! += 1;
     }

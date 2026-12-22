@@ -743,5 +743,157 @@
       }
     }
   ],
+  "co_sign": [
+    {
+      "line": "Three years of this comes to {amount}. That is more than one person here can approve, so it needs my name too. I have read nothing yet.",
+      "catch": "That is more than one person here can approve, so it needs my name too.",
+      "moves": {
+        "elite": "Then let me earn it. What would you need to see before you put your name to this?",
+        "weak": "We have shared everything with the team, so they should be able to bring you up to speed.",
+        "trap": "The first year alone is much smaller. Could we sign that now and come back to you on the rest?"
+      },
+      "replies": {
+        "elite": "One page: what we pay, what we get, and how we get out.",
+        "weak": "If they could do that, I would not be asking you.",
+        "trap": "Splitting it to stay under a limit is the first thing audit looks for."
+      },
+      "heard": {
+        "elite": "They asked what I need, not when I can sign.",
+        "weak": "Ask the team. I was asking them.",
+        "trap": "They want to slip under the limit."
+      },
+      "why": "Give the second signer their own case, in their terms.",
+      "failures": {
+        "weak": "hand_over_control",
+        "trap": "dodge_governance"
+      }
+    },
+    {
+      "line": "I sign second on anything this size, and {amount} is this size. The team speaks well of you. I was not told about it until this week.",
+      "catch": "I was not told about it until this week.",
+      "moves": {
+        "elite": "That is late, and it should not have been. What would your first question have been, had we met at the start?",
+        "weak": "I am sorry about that. I think you will find that everybody else is very comfortable with it.",
+        "trap": "Since the team has already agreed, could we treat your signature as more of a formality?"
+      },
+      "replies": {
+        "elite": "What happens to the cost if nobody uses it. Nobody has said.",
+        "weak": "Everybody else does not answer for it. I do.",
+        "trap": "My signature has never been a formality. Now I will read every page."
+      },
+      "heard": {
+        "elite": "They want my questions, late as they are.",
+        "weak": "Comfortable. That is not a number.",
+        "trap": "A formality. We will see."
+      },
+      "why": "Let a late signer ask what they would have asked early.",
+      "failures": {
+        "weak": "not_listening",
+        "trap": "assumed_authority"
+      }
+    },
+    {
+      "line": "My office only sees a deal like this once. You have me for a few minutes. {amount} is a long promise for a tool that is new to us.",
+      "catch": "{amount} is a long promise for a tool that is new to us.",
+      "moves": {
+        "elite": "It is, so it should not rest on trust. Which result would have to show up before each year's spend goes ahead?",
+        "weak": "Most of our customers sign for three years, and it is generally the best value for everyone involved.",
+        "trap": "If it is the total that bothers you, could we leave it off the summary page and show it per month?"
+      },
+      "replies": {
+        "elite": "The first result by month six, or we stop paying. Put that in.",
+        "weak": "Most customers are not mine to answer for.",
+        "trap": "You would hide the number from the person signing it."
+      },
+      "heard": {
+        "elite": "They tied the years to results.",
+        "weak": "Best value. For whom?",
+        "trap": "They offered to hide the total."
+      },
+      "why": "Tie each year of a long promise to a result.",
+      "failures": {
+        "weak": "average_customer",
+        "trap": "dodge_governance"
+      }
+    },
+    {
+      "line": "The business case reads well. I have signed good business cases before and paid for them twice. Who answers to me for {amount} when this is live?",
+      "catch": "I have signed good business cases before and paid for them twice.",
+      "moves": {
+        "elite": "One named person, on your side. What went wrong the last time you paid twice?",
+        "weak": "We have a strong customer success team, and they will be there for you at every stage of this.",
+        "trap": "That will not happen with us. Can I have the order form with you by tomorrow morning?"
+      },
+      "replies": {
+        "elite": "Nobody owned it after launch. Give me a name and a date to check on them.",
+        "weak": "A team is not a name. I asked who.",
+        "trap": "That is what the last one said, word for word."
+      },
+      "heard": {
+        "elite": "They asked about the time it went wrong.",
+        "weak": "Everyone is there for me. So nobody is.",
+        "trap": "An order form. Before an answer."
+      },
+      "why": "Ask what went wrong last time before you promise this time.",
+      "failures": {
+        "weak": "generic_value",
+        "trap": "premature_close"
+      }
+    },
+    {
+      "line": "I had planned to approve this without a meeting. Then I saw the length of it. {amount} over three years leaves me very little room if things change.",
+      "catch": "{amount} over three years leaves me very little room if things change.",
+      "moves": {
+        "elite": "Then the room should be in the contract. What kind of change are you most worried about?",
+        "weak": "Our customers rarely need to change anything, as the plan is designed to be quite flexible already.",
+        "trap": "Prices will only go up from here. Would you like to lock it in before the quarter ends?"
+      },
+      "replies": {
+        "elite": "A merger, or a budget cut. I want a way to shrink it for either.",
+        "weak": "If it is flexible, show me the clause.",
+        "trap": "I asked for room and you offered me a deadline."
+      },
+      "heard": {
+        "elite": "They asked what might change for me.",
+        "weak": "Quite flexible. No clause.",
+        "trap": "Lock it in. I said the opposite."
+      },
+      "why": "Turn a fear of change into a clause.",
+      "failures": {
+        "weak": "defensive",
+        "trap": "fake_urgency"
+      }
+    },
+    {
+      "line": "I will be asked about this one in public. The team can explain the technology. I need to explain why {amount} was the careful choice.",
+      "catch": "I need to explain why {amount} was the careful choice.",
+      "moves": {
+        "elite": "Then we should write that answer together. Who will ask you, and what would they not accept?",
+        "weak": "We can send over some case studies and awards that show how well regarded we are in the market.",
+        "trap": "You can tell them we are the market leader. Does anyone question a choice like that?"
+      },
+      "replies": {
+        "elite": "My own auditors. They will not accept a saving nobody measured.",
+        "weak": "Awards will not help me with that question.",
+        "trap": "They question that choice more than any other."
+      },
+      "heard": {
+        "elite": "They are helping me answer for it.",
+        "weak": "Awards. For my auditors.",
+        "trap": "Market leader is not an answer."
+      },
+      "why": "Help the second signer defend the decision.",
+      "failures": {
+        "weak": "generic_value",
+        "trap": "generic_value"
+      }
+    }
+  ],
+  "cools": "{name} cools",
+  "influence": {
+    "trusts": "Trusts {name}",
+    "reports_to": "Answers to {name}",
+    "blocks": "Can block {name}"
+  },
   "taken_back": "Lost this meeting: {signal}"
 }

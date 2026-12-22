@@ -274,7 +274,12 @@ export function planReveal(input: RevealInput): RevealPlan {
       });
     }
     if (beat === 'read') spans.push({ beat, motion: MOTION.dur.rise, dwell: replyDwellMs(input.catchWords ?? 0) });
-    if (beat === 'state') spans.push({ beat, motion: MOTION.dur.pop, dwell: miss ? MOTION.beat.missHold : MOTION.beat.settle });
+    if (beat === 'state') {
+      // Somebody cooling is new information, so the room holds for the time it takes to read who and why.
+      const cooled = input.outcome?.cooled;
+      const settle = cooled ? proofDwellMs(countWords(cooled.why) + 2) : MOTION.beat.settle;
+      spans.push({ beat, motion: MOTION.dur.pop, dwell: miss ? MOTION.beat.missHold : settle, full: Boolean(cooled) });
+    }
     if (beat === 'sheet') spans.push({ beat, motion: MOTION.dur.rise, dwell: 0 });
     if (beat === 'next') {
       // Streamlined handoff (Wave 2, P1-1): next speaker takes the table immediately and options rise 160ms later

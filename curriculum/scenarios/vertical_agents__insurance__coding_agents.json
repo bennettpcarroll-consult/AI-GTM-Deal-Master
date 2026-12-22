@@ -44,7 +44,8 @@
           "Rate changes live on the effective date",
           "Engineering cost per filing"
         ],
-        "primary_fear": "We buy agents and rate changes still miss their effective dates."
+        "primary_fear": "We buy agents and rate changes still miss their effective dates.",
+        "link": {"kind": "trusts", "to": "Head of Pricing Engineering", "why": "Goes by pricing engineering's release notes."}
       },
       {
         "role": "Head of Pricing Engineering",
@@ -52,7 +53,8 @@
           "Rating defects found after release",
           "Weeks per state rate change"
         ],
-        "primary_fear": "An agent's change misprices a state for a month before anyone notices."
+        "primary_fear": "An agent's change misprices a state for a month before anyone notices.",
+        "link": {"kind": "reports_to", "to": "Chief Technology Officer", "why": "Commits rate dates to the CTO."}
       },
       {
         "role": "Chief Actuary",
@@ -60,7 +62,8 @@
           "Premium charged matches filed rates",
           "Regulator findings on rating"
         ],
-        "primary_fear": "We charge a rate that was never filed and the regulator orders refunds across a state."
+        "primary_fear": "We charge a rate that was never filed and the regulator orders refunds across a state.",
+        "link": {"kind": "blocks", "to": "Head of Pricing Engineering", "why": "Stops any rate that was not filed."}
       },
       {
         "role": "Head of Product, Homeowners",
@@ -68,7 +71,8 @@
           "Written premium growth",
           "New products launched on time"
         ],
-        "primary_fear": "Our new products wait another year because engineers are stuck on rate filings."
+        "primary_fear": "Our new products wait another year because engineers are stuck on rate filings.",
+        "link": {"kind": "trusts", "to": "Head of Pricing Engineering", "why": "Plans products around pricing engineering's queue."}
       }
     ],
     "veto_holder": {

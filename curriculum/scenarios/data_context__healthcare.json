@@ -43,7 +43,8 @@
           "Trials enrolled on time",
           "Screening hours per enrollment"
         ],
-        "primary_fear": "An oncology trial closes early because we could not find eligible patients."
+        "primary_fear": "An oncology trial closes early because we could not find eligible patients.",
+        "link": {"kind": "trusts", "to": "Oncology Service Line Chief", "why": "Finds patients through the oncology clinic."}
       },
       {
         "role": "Chief Research Information Officer",
@@ -51,7 +52,8 @@
           "Research data platform cost",
           "Data sources in the warehouse"
         ],
-        "primary_fear": "We build a second copy of the record that drifts from the warehouse."
+        "primary_fear": "We build a second copy of the record that drifts from the warehouse.",
+        "link": {"kind": "blocks", "to": "Director of Clinical Research", "why": "Resists research extracts that drift from the record."}
       },
       {
         "role": "IRB Chair",
@@ -59,7 +61,8 @@
           "Protocol deviations",
           "Consent issues"
         ],
-        "primary_fear": "A coordinator sees records of patients the protocol did not cover."
+        "primary_fear": "A coordinator sees records of patients the protocol did not cover.",
+        "link": {"kind": "blocks", "to": "Director of Clinical Research", "why": "Limits screening to what the protocol covers."}
       },
       {
         "role": "Oncology Service Line Chief",
@@ -67,7 +70,8 @@
           "Patients offered a trial",
           "New patient referrals"
         ],
-        "primary_fear": "Our patients go to a rival center for trials we also run."
+        "primary_fear": "Our patients go to a rival center for trials we also run.",
+        "link": {"kind": "trusts", "to": "Director of Clinical Research", "why": "Sends patients to trials the research office opens."}
       }
     ],
     "veto_holder": {
@@ -81,7 +85,7 @@
     ],
     "objection_answers": [
       {"by": "Director of Clinical Research", "moves": {"elite": "We read the note and show the sentence that matched. How would your coordinators want to confirm it before a patient is called?", "weak": "Our models are trained on medical language, so they handle free text in pathology notes very well. It copes with most of the odd phrasing as well.", "trap": "It reads them better than your coordinators can. Could you let it call the match without a review?"}, "replies": {"elite": "The sentence, the date and one click to reject it.", "weak": "Very well is for me to judge, on our notes.", "trap": "Nobody is contacted without a person deciding."}, "heard": {"elite": "They showed the sentence, not a score.", "weak": "Trained on medical language. Tested on what?", "trap": "They took the coordinator out."}, "why": "Show the evidence and keep the person who decides."},
-      {"by": "Chief Research Information Officer", "moves": {"elite": "If the warehouse can search the notes, you do not need to. How long does a new trial wait for its first list of patients today?", "weak": "A warehouse is built for reporting. Search across patient records really needs a different kind of index.", "trap": "Send us a full copy and we will take care of it. Could we get that extract started this week?"}, "replies": {"elite": "Three weeks, and most of that is people reading.", "weak": "I built it. I know what it is for.", "trap": "A full copy of patient records, this week. No."}, "heard": {"elite": "They asked how long a trial waits.", "weak": "They explained my own warehouse to me.", "trap": "A full copy, before any approval."}, "why": "Use the wait for a first list to show the gap."},
+      {"by": "Chief Research Information Officer", "moves": {"elite": "If the warehouse can search the notes, you do not need to. How long does a new trial wait for its first list of patients today?", "weak": "A warehouse is built for reporting. Search across patient records really needs its own kind of index.", "trap": "Send us a full copy and we will take care of it. Could we get that extract started this week?"}, "replies": {"elite": "Three weeks, and most of that is people reading.", "weak": "I built it. I know what it is for.", "trap": "A full copy of patient records, this week. No."}, "heard": {"elite": "They asked how long a trial waits.", "weak": "They explained my own warehouse to me.", "trap": "A full copy, before any approval."}, "why": "Use the wait for a first list to show the gap."},
       {"by": "Oncology Service Line Chief", "moves": {"elite": "They would, for that week. If one trial's searches had a cap, who should be told when it gets close, you or the study team?", "weak": "Interest in a new trial is a good sign, and the credits even out across the rest of the year anyway. That pattern has held for most of our customers.", "trap": "Buy next year's credits now at this year's price and the spike disappears. Does your budget allow for that?"}, "replies": {"elite": "The study team first, then me. They can narrow the search.", "weak": "My grant does not even out.", "trap": "My budget comes trial by trial."}, "heard": {"elite": "A cap and a person. I can work with that.", "weak": "A good sign, on my grant.", "trap": "Next year's credits, from this year's grant."}, "why": "Cap the spike at the level that pays for it."}
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 5 },

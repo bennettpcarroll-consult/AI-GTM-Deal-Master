@@ -45,7 +45,8 @@
           "Roadmap delivered",
           "Engineering time on maintenance"
         ],
-        "primary_fear": "We pay for agent changes that seniors take longer to review than to write."
+        "primary_fear": "We pay for agent changes that seniors take longer to review than to write.",
+        "link": {"kind": "trusts", "to": "VP Platform Engineering", "why": "Wants platform's view before funding seats."}
       },
       {
         "role": "VP Platform Engineering",
@@ -53,7 +54,8 @@
           "Change failure rate",
           "Review time per change"
         ],
-        "primary_fear": "An agent's change passes review and breaks production at quarter-end."
+        "primary_fear": "An agent's change passes review and breaks production at quarter-end.",
+        "link": {"kind": "reports_to", "to": "CTO", "why": "Rolls out tools when the CTO agrees."}
       },
       {
         "role": "CFO",
@@ -61,7 +63,8 @@
           "Contractor spend",
           "R&D as a share of revenue"
         ],
-        "primary_fear": "We pay agent credits and keep paying the migration contractor."
+        "primary_fear": "We pay agent credits and keep paying the migration contractor.",
+        "link": {"kind": "blocks", "to": "CTO", "why": "Asks which hires the agent spend replaces."}
       },
       {
         "role": "CISO",
@@ -69,7 +72,8 @@
           "Agent access to repositories",
           "Secrets exposure"
         ],
-        "primary_fear": "An agent with write access commits a secret or touches a repository it should not."
+        "primary_fear": "An agent with write access commits a secret or touches a repository it should not.",
+        "link": {"kind": "blocks", "to": "VP Platform Engineering", "why": "Bars agents from repositories with secrets."}
       }
     ],
     "veto_holder": {

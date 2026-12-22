@@ -44,7 +44,8 @@
           "Fraud losses",
           "Cost per investigated alert"
         ],
-        "primary_fear": "Another two-year programme that ends in dashboards nobody acts on."
+        "primary_fear": "Another two-year programme that ends in dashboards nobody acts on.",
+        "link": {"kind": "trusts", "to": "Head of Financial Crime", "why": "Judges the platform by how fraud holds are cleared."}
       },
       {
         "role": "Head of Financial Crime",
@@ -52,7 +53,8 @@
           "Alerts closed per investigator",
           "Confirmed fraud caught before funding"
         ],
-        "primary_fear": "Investigators keep copying between six screens and fraud funds before anyone decides."
+        "primary_fear": "Investigators keep copying between six screens and fraud funds before anyone decides.",
+        "link": {"kind": "reports_to", "to": "Chief Operating Officer", "why": "Has a fraud target the COO checks weekly."}
       },
       {
         "role": "Chief Model Risk Officer",
@@ -60,7 +62,8 @@
           "Models validated before use",
           "Decisions with a traceable reason"
         ],
-        "primary_fear": "An AI flag stops a loan and nobody can explain why to the examiner."
+        "primary_fear": "An AI flag stops a loan and nobody can explain why to the examiner.",
+        "link": {"kind": "blocks", "to": "Head of Financial Crime", "why": "Reopens decisions nobody can explain to an examiner."}
       },
       {
         "role": "Head of Mortgage Operations",
@@ -68,7 +71,8 @@
           "Days from application to funding",
           "Good loans delayed by fraud holds"
         ],
-        "primary_fear": "Fraud holds pile up and honest borrowers walk to another lender."
+        "primary_fear": "Fraud holds pile up and honest borrowers walk to another lender.",
+        "link": {"kind": "blocks", "to": "Head of Financial Crime", "why": "Wants honest borrowers released before more checks."}
       }
     ],
     "veto_holder": {

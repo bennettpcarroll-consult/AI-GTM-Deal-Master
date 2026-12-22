@@ -44,7 +44,8 @@
           "Days to settle after a storm",
           "Loss adjustment expense"
         ],
-        "primary_fear": "Another transformation programme that ends in reports and the same phone calls."
+        "primary_fear": "Another transformation programme that ends in reports and the same phone calls.",
+        "link": {"kind": "trusts", "to": "Head of Claims Transformation", "why": "Lets claims transformation set the storm plan."}
       },
       {
         "role": "Head of Claims Transformation",
@@ -52,7 +53,8 @@
           "Claims routed to the right adjuster first time",
           "Adjuster hours on travel"
         ],
-        "primary_fear": "Adjusters crisscross a storm zone while the worst claims wait."
+        "primary_fear": "Adjusters crisscross a storm zone while the worst claims wait.",
+        "link": {"kind": "reports_to", "to": "Chief Operating Officer", "why": "Has the COO's name on the adjuster programme."}
       },
       {
         "role": "Chief Risk Officer",
@@ -60,7 +62,8 @@
           "Claims decisions with a reviewable reason",
           "Reserve accuracy"
         ],
-        "primary_fear": "AI routes or settles claims and nobody can show the regulator why."
+        "primary_fear": "AI routes or settles claims and nobody can show the regulator why.",
+        "link": {"kind": "blocks", "to": "Head of Claims Transformation", "why": "Questions claims that were settled without a trail."}
       },
       {
         "role": "Head of Underwriting",
@@ -68,7 +71,8 @@
           "Exposure known per storm",
           "Renewals repriced on time"
         ],
-        "primary_fear": "After a storm we still do not know our exposure until the claims are in."
+        "primary_fear": "After a storm we still do not know our exposure until the claims are in.",
+        "link": {"kind": "trusts", "to": "Chief Operating Officer", "why": "Waits for operations to share the exposure picture."}
       }
     ],
     "veto_holder": {

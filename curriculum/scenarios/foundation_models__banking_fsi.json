@@ -42,7 +42,8 @@
           "Memo turnaround",
           "Mid-market win rate"
         ],
-        "primary_fear": "A drafted memo with a wrong figure gets approved and becomes a loss."
+        "primary_fear": "A drafted memo with a wrong figure gets approved and becomes a loss.",
+        "link": {"kind": "trusts", "to": "Head of Model Risk (MRM)", "why": "Will not approve credit on an unvalidated memo."}
       },
       {
         "role": "Head of AI Platform",
@@ -50,7 +51,8 @@
           "Cost per memo",
           "Models in production"
         ],
-        "primary_fear": "We build on a model version that is retired before it pays back."
+        "primary_fear": "We build on a model version that is retired before it pays back.",
+        "link": {"kind": "trusts", "to": "Chief Credit Officer", "why": "Builds what credit is willing to use."}
       },
       {
         "role": "Head of Model Risk (MRM)",
@@ -58,7 +60,8 @@
           "Validation cycle time",
           "Version changes per year"
         ],
-        "primary_fear": "A provider changes the model under us and our validation no longer holds."
+        "primary_fear": "A provider changes the model under us and our validation no longer holds.",
+        "link": {"kind": "blocks", "to": "Chief Credit Officer", "why": "Sends memos back when the model has moved."}
       },
       {
         "role": "Chief Procurement Officer",
@@ -66,7 +69,8 @@
           "Contract cycle time",
           "Rate card variance"
         ],
-        "primary_fear": "We sign a token commitment that the market undercuts within a year."
+        "primary_fear": "We sign a token commitment that the market undercuts within a year.",
+        "link": {"kind": "blocks", "to": "Head of AI Platform", "why": "Resists token commitments the market may undercut."}
       }
     ],
     "veto_holder": {

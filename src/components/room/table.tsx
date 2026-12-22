@@ -211,7 +211,8 @@ export function SignalVerdict({
   signalStatuses,
   shownBindings,
   priorBoard,
-  signalLabel
+  signalLabel,
+  nameFor
 }: {
   reaction: Reaction;
   roomSignals: SignalId[];
@@ -219,8 +220,10 @@ export function SignalVerdict({
   shownBindings: RoomState['sim']['bindings'];
   priorBoard: ReturnType<typeof dealBoard>;
   signalLabel: (signal: SignalId) => string;
+  nameFor: (role: string) => string;
 }) {
   const curriculum = loadCurriculum();
+  const { cooled } = reaction.outcome;
   const captured = reaction.upgraded?.level === 'verified' ? reaction.upgraded.signal : null;
   const retest = !captured && reaction.outcome.kind === 'trap' ? roomSignals.find((s) => signalStatuses[s] === 'at_risk') ?? null : null;
   if (captured) {
@@ -244,7 +247,16 @@ export function SignalVerdict({
           <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.75} aria-hidden="true" />
           <span>{already ? 'Confirmed' : 'Unlocked'} · {signalLabel(captured)}</span>
         </span>
-        {gateName && !already && (
+        {/* Winning one person can cool another. It takes the stage count's place, so the row never grows. */}
+        {cooled && (
+          <span data-cooled={cooled.role} className="inline-flex items-center gap-1.5 text-charcoal">
+            <span className={`h-2 w-2 shrink-0 rounded-full ${POSTURE_DOT.guarded}`} aria-hidden="true" />
+            <span>
+              {curriculum.room.cools.replace('{name}', nameFor(cooled.role))} · {cooled.why}
+            </span>
+          </span>
+        )}
+        {gateName && !already && !cooled && (
           <span className="tabular-nums text-slate">
             {gateName} {gateDone}/{gateSignals.length}
             {gateCleared ? ' · Stage cleared →' : ''}

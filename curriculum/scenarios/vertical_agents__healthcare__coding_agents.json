@@ -45,7 +45,8 @@
           "Time from change request to validated release",
           "Cost per validated release"
         ],
-        "primary_fear": "We buy agents to write code faster and every release still waits weeks for validation paperwork."
+        "primary_fear": "We buy agents to write code faster and every release still waits weeks for validation paperwork.",
+        "link": {"kind": "trusts", "to": "Head of Trial Platforms", "why": "Follows trial platforms on what is safe to release."}
       },
       {
         "role": "Head of Trial Platforms",
@@ -53,7 +54,8 @@
           "Study start-up time",
           "Defects found in validation"
         ],
-        "primary_fear": "An agent's change to eConsent fails validation mid-study and we stop enrolling patients."
+        "primary_fear": "An agent's change to eConsent fails validation mid-study and we stop enrolling patients.",
+        "link": {"kind": "reports_to", "to": "Chief Technology Officer", "why": "Asks the CTO for validation capacity."}
       },
       {
         "role": "Head of Quality Assurance",
@@ -61,7 +63,8 @@
           "Inspection findings",
           "Validation packs accepted first time"
         ],
-        "primary_fear": "An inspector finds validation evidence that no qualified person wrote or checked."
+        "primary_fear": "An inspector finds validation evidence that no qualified person wrote or checked.",
+        "link": {"kind": "blocks", "to": "Head of Trial Platforms", "why": "Rejects evidence no qualified person wrote."}
       },
       {
         "role": "VP Clinical Operations",
@@ -69,7 +72,8 @@
           "Studies opened on schedule",
           "Patient enrolment rate"
         ],
-        "primary_fear": "Studies keep opening late because the software change they need sits in a validation queue."
+        "primary_fear": "Studies keep opening late because the software change they need sits in a validation queue.",
+        "link": {"kind": "reports_to", "to": "Chief Technology Officer", "why": "Presses the CTO when a study opens late."}
       }
     ],
     "veto_holder": {

@@ -46,7 +46,8 @@
           "Cost per member served",
           "Clinic slots left empty"
         ],
-        "primary_fear": "We pay for the agent and clinics still run with empty slots."
+        "primary_fear": "We pay for the agent and clinics still run with empty slots.",
+        "link": {"kind": "trusts", "to": "Director of Member Services", "why": "Reads member complaints before the numbers."}
       },
       {
         "role": "Director of Member Services",
@@ -54,7 +55,8 @@
           "Calls abandoned before answer",
           "Member satisfaction"
         ],
-        "primary_fear": "Older members get stuck with the agent and complain to the regulator about access."
+        "primary_fear": "Older members get stuck with the agent and complain to the regulator about access.",
+        "link": {"kind": "reports_to", "to": "Chief Operating Officer", "why": "Defends the access targets operations sets."}
       },
       {
         "role": "Chief Medical Officer",
@@ -62,7 +64,8 @@
           "Patient safety incidents",
           "Urgent cases seen on time"
         ],
-        "primary_fear": "The agent books a routine slot for someone reporting chest pain."
+        "primary_fear": "The agent books a routine slot for someone reporting chest pain.",
+        "link": {"kind": "blocks", "to": "Director of Member Services", "why": "Overrides booking rules that miss a symptom."}
       },
       {
         "role": "Chief Information Officer",
@@ -70,7 +73,8 @@
           "Systems integrated without new risk",
           "Health record access audits"
         ],
-        "primary_fear": "The agent gets broad access to health records just to book appointments."
+        "primary_fear": "The agent gets broad access to health records just to book appointments.",
+        "link": {"kind": "blocks", "to": "Chief Operating Officer", "why": "Narrows record access before anything goes live."}
       }
     ],
     "veto_holder": {

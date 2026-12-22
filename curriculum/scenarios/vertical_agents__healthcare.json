@@ -42,7 +42,8 @@
           "After-hours charting per physician",
           "Note accuracy"
         ],
-        "primary_fear": "A note records an exam that never happened, and the physician signs it."
+        "primary_fear": "A note records an exam that never happened, and the physician signs it.",
+        "link": {"kind": "trusts", "to": "Chief Privacy Officer", "why": "Agrees consent wording with privacy first."}
       },
       {
         "role": "CFO",
@@ -50,7 +51,8 @@
           "Physician turnover cost",
           "Scribe service spend"
         ],
-        "primary_fear": "We pay per encounter and keep paying the scribe service."
+        "primary_fear": "We pay per encounter and keep paying the scribe service.",
+        "link": {"kind": "trusts", "to": "VP Revenue Integrity", "why": "Takes the visit-level numbers from revenue integrity."}
       },
       {
         "role": "VP Revenue Integrity",
@@ -58,7 +60,8 @@
           "Coding accuracy",
           "Payer audit findings on visit levels"
         ],
-        "primary_fear": "Drafted notes push visit levels up, and a payer audit claws the revenue back."
+        "primary_fear": "Drafted notes push visit levels up, and a payer audit claws the revenue back.",
+        "link": {"kind": "blocks", "to": "CMIO", "why": "Questions notes that lift a visit level."}
       },
       {
         "role": "Chief Privacy Officer",
@@ -66,7 +69,8 @@
           "Recording consent",
           "Recording retention"
         ],
-        "primary_fear": "A visit is recorded without the patient agreeing to it."
+        "primary_fear": "A visit is recorded without the patient agreeing to it.",
+        "link": {"kind": "blocks", "to": "CMIO", "why": "Pauses recording when consent is unclear."}
       }
     ],
     "veto_holder": {

@@ -42,7 +42,8 @@
           "Forecast accuracy by item and store",
           "Planner hours per cycle"
         ],
-        "primary_fear": "Planners override the forecast by hand because they do not trust last week's data."
+        "primary_fear": "Planners override the forecast by hand because they do not trust last week's data.",
+        "link": {"kind": "trusts", "to": "VP Merchandising", "why": "Plans volume with merchandising every Monday."}
       },
       {
         "role": "Chief Data Officer",
@@ -50,7 +51,8 @@
           "Warehouse cost",
           "One version of sales data"
         ],
-        "primary_fear": "Another copy of retailer sales drifts from the warehouse."
+        "primary_fear": "Another copy of retailer sales drifts from the warehouse.",
+        "link": {"kind": "blocks", "to": "VP Demand Planning", "why": "Refuses another copy of retailer sales."}
       },
       {
         "role": "VP Merchandising",
@@ -58,7 +60,8 @@
           "Sell-through",
           "Markdown spend"
         ],
-        "primary_fear": "We overbuy for summer on a stale forecast and clear it at forty percent off."
+        "primary_fear": "We overbuy for summer on a stale forecast and clear it at forty percent off.",
+        "link": {"kind": "reports_to", "to": "Chief Data Officer", "why": "Buys on numbers the data office publishes."}
       },
       {
         "role": "Head of Retail Partnerships",
@@ -66,7 +69,8 @@
           "Retailer data agreements",
           "Scorecard ratings"
         ],
-        "primary_fear": "We use a retailer's sales feed in a way its data agreement forbids."
+        "primary_fear": "We use a retailer's sales feed in a way its data agreement forbids.",
+        "link": {"kind": "blocks", "to": "Chief Data Officer", "why": "Guards how far a retailer's feed may travel."}
       }
     ],
     "veto_holder": {

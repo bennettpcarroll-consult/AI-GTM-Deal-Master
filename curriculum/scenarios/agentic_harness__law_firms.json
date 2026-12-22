@@ -45,7 +45,8 @@
           "Agent updates per month",
           "Research agent incidents"
         ],
-        "primary_fear": "An agent update quietly starts citing overruled cases."
+        "primary_fear": "An agent update quietly starts citing overruled cases.",
+        "link": {"kind": "reports_to", "to": "Head of Litigation", "why": "Builds tools the litigators have to accept."}
       },
       {
         "role": "Director of Research Services",
@@ -53,7 +54,8 @@
           "Cite-check hours",
           "Citation error rate"
         ],
-        "primary_fear": "Librarians spend longer checking agent memos than writing them by hand."
+        "primary_fear": "Librarians spend longer checking agent memos than writing them by hand.",
+        "link": {"kind": "trusts", "to": "Head of Legal Engineering", "why": "Works beside legal engineering on every memo check."}
       },
       {
         "role": "Firm General Counsel",
@@ -61,7 +63,8 @@
           "Court sanctions",
           "Malpractice claims"
         ],
-        "primary_fear": "A brief cites a case the agent misread, and a judge sanctions the firm."
+        "primary_fear": "A brief cites a case the agent misread, and a judge sanctions the firm.",
+        "link": {"kind": "blocks", "to": "Head of Litigation", "why": "Will not let a brief rely on unchecked citations."}
       },
       {
         "role": "Head of Litigation",
@@ -69,7 +72,8 @@
           "Briefs filed on time",
           "Client cost complaints"
         ],
-        "primary_fear": "A filing slips because nobody trusts the agent's research."
+        "primary_fear": "A filing slips because nobody trusts the agent's research.",
+        "link": {"kind": "trusts", "to": "Director of Research Services", "why": "Believes a memo once the librarians have read it."}
       }
     ],
     "veto_holder": {

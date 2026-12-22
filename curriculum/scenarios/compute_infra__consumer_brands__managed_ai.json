@@ -46,7 +46,8 @@
           "Online conversion",
           "Searches ending with no result"
         ],
-        "primary_fear": "Shoppers filter for a product we sell and never see it."
+        "primary_fear": "Shoppers filter for a product we sell and never see it.",
+        "link": {"kind": "trusts", "to": "VP Merchandising", "why": "Goes with merchandising on what shoppers search for."}
       },
       {
         "role": "Director of Cloud Economics",
@@ -54,7 +55,8 @@
           "Commit drawdown on plan",
           "Cost per product enriched"
         ],
-        "primary_fear": "We pay an agency outside the commit while the commit sits idle."
+        "primary_fear": "We pay an agency outside the commit while the commit sits idle.",
+        "link": {"kind": "reports_to", "to": "Chief Digital Officer", "why": "Moves agency spend when the digital office says so."}
       },
       {
         "role": "Head of Product Compliance",
@@ -62,7 +64,8 @@
           "Product claims verified",
           "Complaints on wrong claims"
         ],
-        "primary_fear": "A page claims a material or safety rating the supplier never certified."
+        "primary_fear": "A page claims a material or safety rating the supplier never certified.",
+        "link": {"kind": "blocks", "to": "VP Merchandising", "why": "Holds pages with claims a supplier never proved."}
       },
       {
         "role": "VP Merchandising",
@@ -70,7 +73,8 @@
           "Products live on time",
           "Attribute completeness"
         ],
-        "primary_fear": "New ranges launch with empty pages because the team cannot keep up."
+        "primary_fear": "New ranges launch with empty pages because the team cannot keep up.",
+        "link": {"kind": "reports_to", "to": "Chief Digital Officer", "why": "Launches ranges on the digital office's dates."}
       }
     ],
     "veto_holder": {

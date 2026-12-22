@@ -43,7 +43,8 @@
           "Revenue per session",
           "Conversion on peak days"
         ],
-        "primary_fear": "Pages slow down on Black Friday and shoppers leave."
+        "primary_fear": "Pages slow down on Black Friday and shoppers leave.",
+        "link": {"kind": "trusts", "to": "Head of Personalization Engineering", "why": "Trusts the team that keeps pages fast."}
       },
       {
         "role": "Head of Personalization Engineering",
@@ -51,7 +52,8 @@
           "Recommendation latency",
           "Cost per thousand recommendations"
         ],
-        "primary_fear": "Recommendations time out and every shopper sees the same bestsellers."
+        "primary_fear": "Recommendations time out and every shopper sees the same bestsellers.",
+        "link": {"kind": "reports_to", "to": "VP E-Commerce", "why": "Tunes recommendations for the store's peak weeks."}
       },
       {
         "role": "CFO",
@@ -59,7 +61,8 @@
           "Gross margin",
           "Cloud spend as a share of revenue"
         ],
-        "primary_fear": "We pay for peak capacity that sits idle eleven months a year."
+        "primary_fear": "We pay for peak capacity that sits idle eleven months a year.",
+        "link": {"kind": "blocks", "to": "Head of Personalization Engineering", "why": "Turns down peak capacity that idles all year."}
       },
       {
         "role": "Head of Cloud Platform",
@@ -67,7 +70,8 @@
           "Cloud commit drawdown",
           "GPU utilization"
         ],
-        "primary_fear": "Spend outside our cloud commit leaves the commit short at renewal."
+        "primary_fear": "Spend outside our cloud commit leaves the commit short at renewal.",
+        "link": {"kind": "trusts", "to": "CFO", "why": "Protects the commit that finance negotiated."}
       }
     ],
     "veto_holder": {
