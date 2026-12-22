@@ -26,6 +26,8 @@ export interface DealLife {
 
 /** Room for a slow start: two soft meetings and a loss, or four soft ones, before anyone worries. */
 export const MOMENTUM = { start: 3, max: 4, recovered: 2, warnAt: 1, won: 1, soft: -1, lost: -2 } as const;
+/** What a champion who was left alone between meetings can no longer cover for. */
+const COVER = 1;
 /** The champion can warn once this meeting is over, so no deal ends before the next one. */
 export const WARN_FROM = 6;
 
@@ -56,11 +58,14 @@ export function countedMeetings<T extends Played>(sessions: readonly T[]): T[] {
   });
 }
 
-export function dealLife(sessions: readonly Played[]): DealLife {
+export function dealLife(sessions: readonly Played[], between: Trajectory['between'] = []): DealLife {
+  // A champion left alone before a meeting has less cover going into it.
+  const alone = new Set<number>(between.filter((made) => made.picked !== 'champion').map((made) => made.meeting));
   const life: DealLife = { momentum: MOMENTUM.start, warned: false, ending: null };
   for (const session of countedMeetings(sessions)) {
     const outcome = outcomeOf(session);
     const n = sessionMeeting(session);
+    if (alone.delete(n)) life.momentum = Math.max(0, life.momentum - COVER);
     if (life.warned && outcome === 'won') {
       life.momentum = MOMENTUM.recovered;
       life.warned = false;
@@ -77,12 +82,12 @@ export function dealLife(sessions: readonly Played[]): DealLife {
 }
 
 /** The ending this deal has once these sessions are on the books. A deal that closed, or ended, stays as it was. */
-export function endingOf(trajectory: Pick<Trajectory, 'ending' | 'finalReview' | 'sessions'>): Ending | null {
+export function endingOf(trajectory: Pick<Trajectory, 'ending' | 'finalReview' | 'sessions' | 'between'>): Ending | null {
   if (trajectory.ending) return trajectory.ending;
-  return trajectory.finalReview?.passed ? null : dealLife(trajectory.sessions).ending;
+  return trajectory.finalReview?.passed ? null : dealLife(trajectory.sessions, trajectory.between).ending;
 }
 
 /** True when the champion's warning stands: the deal is open and the next meeting decides it. */
-export function dealWarned(trajectory: Pick<Trajectory, 'ending' | 'finalReview' | 'sessions'>): boolean {
-  return !trajectory.ending && !trajectory.finalReview?.passed && dealLife(trajectory.sessions).warned;
+export function dealWarned(trajectory: Pick<Trajectory, 'ending' | 'finalReview' | 'sessions' | 'between'>): boolean {
+  return !trajectory.ending && !trajectory.finalReview?.passed && dealLife(trajectory.sessions, trajectory.between).warned;
 }
