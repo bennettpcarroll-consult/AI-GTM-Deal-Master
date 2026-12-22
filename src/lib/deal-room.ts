@@ -82,6 +82,11 @@ export interface Pick {
   /** The options as the learner saw them and who had just spoken, so a missed beat can come back in daily reps. */
   options?: string[];
   speaker?: string;
+  /** What the buyer took from the move, who took it, and what to do instead: the debrief's read of the meeting. */
+  heard?: { by: string; thought: string };
+  next?: string;
+  /** The buyer turn this move earned as word-for-word proof. */
+  provenBy?: string;
 }
 
 export interface RoomState {
@@ -615,7 +620,16 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
   // The pick keeps the beat as it was seen, so a miss can be replayed word for word in daily reps (QA round 5, LU-19).
   const speaker = [...rs.sim.turns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole;
   const picks = state.picks.map((pick, index) =>
-    index === state.picks.length - 1 && index === rs.picks.length ? { ...pick, options: beat.moves.map((option) => option.text), ...(speaker ? { speaker } : {}) } : pick
+    index === state.picks.length - 1 && index === rs.picks.length
+      ? {
+          ...pick,
+          options: beat.moves.map((option) => option.text),
+          ...(speaker ? { speaker } : {}),
+          ...(outcome.heard ? { heard: outcome.heard } : {}),
+          next: (pick.failure ? rc.curriculum.failureModes[pick.failure]?.next_time : undefined) ?? outcome.why,
+          ...(outcome.evidence?.level === 'verbatim' ? { provenBy: outcome.evidence.turnId } : {})
+        }
+      : pick
   );
   const next = { ...state, picks, cold: [...cold], heard: thought && !repeat ? [...(rs.heard ?? []), thought] : (rs.heard ?? []) };
   const { heard, ...rest } = outcome;

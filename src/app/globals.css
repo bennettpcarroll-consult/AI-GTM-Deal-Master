@@ -926,7 +926,7 @@
 }
 /* The inked Deal Desk stamp (2026-12-21, painted art): kept on its white and multiplied in, so only the ink shows. */
 .desk-stamp-art {
-  @apply h-16 w-auto shrink-0 select-none mix-blend-multiply lg:h-20;
+  @apply h-10 w-auto sm:h-16 shrink-0 select-none mix-blend-multiply lg:h-20;
 }
 /* Setup's company grid (2026-12-21): an odd last company spans the row, as the categories do on step 1, never a
    half-width orphan. */

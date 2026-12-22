@@ -580,6 +580,8 @@ export const roomSchema = z.object({
   /** The front door's ladder (Round 14, A-016): the five stages, each with its exit criteria. */
   ladder: z.object({ title: nonEmpty, body: nonEmpty, close: nonEmpty }),
   /** One deal desk line on the debrief (Round 14, T3): approved at the Year 1 figure, or why not. Replaces the score line. */
+  /** The debrief's three lines (rigor audit 2026-12-21, wave 4): the move, what the buyer heard, what to do next time. */
+  coach: z.object({ title: nonEmpty, earned: nonEmpty, turned: nonEmpty, heard: z.string().includes('{name}'), next: nonEmpty, returns: z.string().includes('{name}'), conceded: nonEmpty, record: nonEmpty }),
   deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, unsized: nonEmpty, none: nonEmpty, walked: nonEmpty, cosign: nonEmpty, conceded: nonEmpty, now: nonEmpty, traded: nonEmpty, stamp: z.object({ approved: nonEmpty, held: nonEmpty, slipped: nonEmpty }) }),
   /** The one money line (Round 14, T1): `{amount}` from src/lib/deal-economics.ts once the volume is proven, else `{holder}`. */
   economics: z.object({ sized: nonEmpty, unsized: nonEmpty, simulated: nonEmpty }),
@@ -823,7 +825,7 @@ export type RoomRules = z.infer<typeof roomSchema>;
 /** Named ways a seller loses a buyer. Every wrong option in an authored arc points at one. */
 export const failureModesSchema = z.object({
   id: z.literal('failure_modes'),
-  modes: z.array(z.object({ id: skillIdSchema, label: nonEmpty, lesson: nonEmpty })).min(1)
+  modes: z.array(z.object({ id: skillIdSchema, label: nonEmpty, lesson: nonEmpty, /** What to do instead, as one instruction: the debrief's last line. */ next_time: nonEmpty.max(80) })).min(1)
 });
 export type FailureMode = z.infer<typeof failureModesSchema>['modes'][number];
 

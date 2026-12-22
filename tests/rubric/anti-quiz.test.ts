@@ -136,7 +136,8 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
     expect(room).toContain('data-retest-triggered');
     expect(room).toContain('data-debrief-delta');
     expect(room).toContain('data-stage-gate-readout');
-    expect(room).toContain('View full deal board');
+    // The full board folded into the meeting record (wave 4, 2026-12-22).
+    expect(room).toContain('data-meeting-record');
     expect(ribbon).toContain('data-ledger-delta');
   });
 
