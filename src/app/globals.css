@@ -861,6 +861,62 @@
     scale: 0.85;
   }
 }
+/* People in the chairs (living meeting, 2026-12-22, src/lib/figures.ts): behind the tabletop, so it hides their laps, with
+   nameplates in front of it. The six poses share one head position and fade; leaning in comes a little closer. */
+.room-art-figures {
+  z-index: 20;
+}
+.painted-room[data-figures] .room-art-seats {
+  z-index: 35;
+}
+.room-figure,
+.room-figure-phone {
+  position: absolute;
+  aspect-ratio: 3 / 4;
+  transform: translateX(-50%);
+}
+.room-figure-poses {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transition: transform theme('transitionDuration.rise') theme('transitionTimingFunction.settle');
+}
+.room-figure-poses[data-pose='leaning-in'] {
+  transform: scale(1.04);
+}
+.room-figure-poses img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity theme('transitionDuration.rise');
+}
+.room-figure-poses img[data-shown] {
+  opacity: 1;
+}
+.room-art-seat[data-nameplate] {
+  transform: translate(-50%, -100%);
+}
+.room-art-seat[data-nameplate] [data-seat] {
+  width: max-content;
+}
+/* The coaching card is taller and would leave slivers of the far plates showing: only the speaker's stays. */
+.painted-room[data-figures]:has([data-verdict]) .room-art-seat[data-stage-seat^='top'] [data-speaking='false'] {
+  visibility: hidden;
+}
+/* Phones: the speaker sits behind their own line. */
+.room-figure-phone {
+  left: 50%;
+  top: calc(-1 * theme('spacing.10'));
+  width: theme('spacing.44');
+  z-index: 20;
+}
+@media (max-width: 1023px) {
+  .painted-room[data-figures] .painted-room-line {
+    padding-top: theme('spacing.20');
+  }
+}
 .room-art-prop {
   position: absolute;
   height: auto;

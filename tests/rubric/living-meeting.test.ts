@@ -1,9 +1,10 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { chooseMove, currentBeat, meetingSpeakers, roomDone, setUpRoom, type RoomState } from '@/lib/deal-room';
 import { afterDwellMs, afterScene, isLiving, LIVING } from '@/lib/living';
+import { FIGURE_POSES, FIGURES, figureFits, figurePose, figureSrc } from '@/lib/figures';
 import copy from '../../curriculum/living_meeting.json';
 
 const id = 'foundation_models__banking_fsi__openai';
@@ -57,6 +58,27 @@ describe('the living meeting trial', () => {
     const longest = (part: Record<string, string>) => Math.max(...Object.entries(part).filter(([key]) => key !== 'speaker').map(([, line]) => afterDwellMs(line)));
     const { open, metrics, veto, economic_buyer, close } = copy.after;
     expect([open, metrics, veto, economic_buyer, close].reduce((sum, part) => sum + longest(part), 0)).toBeLessThan(30_000);
+  });
+
+  it('seats people whose every pose is painted, and lets the body say what the engine knows', () => {
+    for (const person of Object.keys(FIGURES)) {
+      for (const pose of FIGURE_POSES) {
+        const file = join(process.cwd(), 'public', figureSrc(person, pose));
+        expect(existsSync(file), file).toBe(true);
+        expect(statSync(file).size, file).toBeLessThan(70 * 1024);
+      }
+    }
+    expect(figureFits('cast-14', 'left')).toBe(true);
+    expect(figureFits('cast-14', 'right')).toBe(false);
+    expect(figureFits('cast-16', 'left')).toBe(false);
+    expect([figurePose('open', false), figurePose('open', true), figurePose('leaning_in', false)]).toEqual(['listening', 'speaking', 'leaning-in']);
+    // A cold buyer stays cold while they talk, and a walk-out stands up.
+    expect([figurePose('guarded', true), figurePose('checking_out', true), figurePose('gone', true)]).toEqual(['guarded', 'checking-out', 'leaving']);
+  });
+
+  it('shows figures in the trial only', () => {
+    const session = readFileSync(join(process.cwd(), 'src/components/room-session.tsx'), 'utf8');
+    expect(session).toContain('figures={living}');
   });
 
   it('keeps the recording in memory: no upload, no storage, and no other screen opens it', () => {
