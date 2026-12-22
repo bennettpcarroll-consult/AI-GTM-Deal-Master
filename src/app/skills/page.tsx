@@ -8,6 +8,7 @@ import { Loading } from '@/components/ui';
 import { completeOnboarding, HintStrip, useOnboardingCue } from '@/components/onboarding';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { dayKey } from '@/lib/engagement';
+import { forecastAccuracy } from '@/lib/forecast-call';
 import { catalogueFor, moduleForMeeting, moduleHref, nextMeeting, type MarketModule, type ModuleKind } from '@/lib/modules';
 import { dueSharpen } from '@/lib/sharpen';
 import type { AppState } from '@/lib/store';
@@ -112,6 +113,8 @@ export default function SkillsPage() {
     );
   }
 
+  // The headline skill: calls that matched the evidence, across every deal.
+  const accuracy = forecastAccuracy(state.trajectories);
   const catalogue = catalogueFor(curriculum, trajectory);
   const meeting = nextMeeting(curriculum, state, trajectory);
   const next = meeting ? moduleForMeeting(curriculum, trajectory, meeting.targets) : undefined;
@@ -166,7 +169,10 @@ export default function SkillsPage() {
   return (
     <AppShell state={state} trajectory={trajectory} backdrop="skills">
       <WorkspacePage>
-        <PageShellHeader title={words.label} />
+        <PageShellHeader
+          title={words.label}
+          actions={accuracy.of > 0 && <span data-forecast-accuracy="" className="t-body font-medium tabular-nums text-ink">{fill(curriculum.room.forecast_call.accuracy, accuracy)}</span>}
+        />
         {introCue && <HintStrip id={introCue} title={intro.title} body={intro.body} onDismiss={() => completeOnboarding('onb_skills_intro')} />}
 
         {repsOpen && due > 0 && (

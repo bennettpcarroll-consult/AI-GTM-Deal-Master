@@ -1,4 +1,5 @@
 import type { PriceMove } from './meeting-result';
+import type { ForecastCall } from './forecast-call';
 import type { MutualPlan } from './mutual-plan';
 import { endingOf, outcomeOf, type Ending } from './deal-life';
 import { CREDIT_THRESHOLD, DRILL_IDS, STAGES, type Stage } from './constants';
@@ -97,6 +98,8 @@ export interface Trajectory {
   boss: Record<string, BossProgress>;
   /** The one bigger review at the end of the course. */
   finalReview?: BossProgress;
+  /** The seller's forecast calls after meetings 6 and 12, each beside what the evidence said (forecast-call.ts). */
+  calls?: ForecastCall[];
   /** The deal is over and was not won (deal-life.ts). Written once, by the meeting that ended it. */
   ending?: Ending;
   /** Persistent Account Pod selections (Pre-Call Plays, Delegated Breakout assets). */
@@ -316,7 +319,7 @@ export function resetTrajectory(state: AppState, trajectoryIdToReset: string): A
     sharpen: state.sharpen?.filter((item) => item.trajectoryId !== target.id),
     trajectories: state.trajectories.map((trajectory) => {
       if (trajectory.id !== target.id) return trajectory;
-      const { finalReview: _finalReview, ending: _ending, ...rest } = trajectory;
+      const { finalReview: _finalReview, ending: _ending, calls: _calls, ...rest } = trajectory;
       return { ...rest, sessions: [], drills: {}, boss: {} };
     })
   };
@@ -405,6 +408,16 @@ export function recordFinalReview(state: AppState, trajectoryIdToUpdate: string,
       trajectory.id === trajectoryIdToUpdate && !trajectory.ending
         ? { ...trajectory, finalReview: { passed: (trajectory.finalReview?.passed ?? false) || passed, bestScore: Math.max(trajectory.finalReview?.bestScore ?? 0, score) } }
         : trajectory
+    )
+  };
+}
+
+/** Puts a forecast call on the deal. One a meeting: a call stands. */
+export function recordCall(state: AppState, trajectoryIdToUpdate: string, call: ForecastCall): AppState {
+  return {
+    ...state,
+    trajectories: state.trajectories.map((trajectory) =>
+      trajectory.id === trajectoryIdToUpdate && !trajectory.calls?.some((made) => made.meeting === call.meeting) ? { ...trajectory, calls: [...(trajectory.calls ?? []), call] } : trajectory
     )
   };
 }

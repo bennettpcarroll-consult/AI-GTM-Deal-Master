@@ -517,5 +517,44 @@
       "legal": "Signature moves {n} weeks. Legal could have started beside the test.",
       "approvals": "Signature moves {n} weeks. Nobody signs before the approvals are in."
     }
+  },
+  "forecast_call": {
+    "title": "Forecast call",
+    "asker": "Your regional VP",
+    "step": "Forecast call",
+    "asks": {
+      "identify_pain": "Why would they buy this year?",
+      "economic_buyer": "Who signs, and where does their limit stop?",
+      "competition": "What are we up against?",
+      "champion": "Who sells this when we are not in the room?",
+      "decision_process": "What has to happen before they can say yes?",
+      "paper_process": "What does legal still need?"
+    },
+    "gap": "Nothing I can stand behind yet.",
+    "honest": "Nobody has proven it in this deal. Say so before your VP finds out.",
+    "question": "So where do you call it?",
+    "options": {
+      "commit": "Commit. It signs this quarter.",
+      "best_case": "Best case. It could sign this quarter, but something is still in the way.",
+      "pipeline": "Pipeline. It is too early to put a date on it."
+    },
+    "names": {
+      "commit": "Commit",
+      "best_case": "Best case",
+      "pipeline": "Pipeline"
+    },
+    "why": {
+      "commit": "Every late step has a date, and signature lands in week {sign} of {close}.",
+      "late": "The proof is there, but signature lands {late} past the quarter.",
+      "undated": "{n} of {total} late steps have a date. The rest are hopes.",
+      "open": "The champion is proven. Still needed: {signals}.",
+      "early": "Still needed: {signals}.",
+      "slipped": "Meeting {n} left proof open, so the deal slipped a stage.",
+      "warned": "Your champion has said the next meeting decides it."
+    },
+    "result": "You called {call}. The evidence says {truth}.",
+    "matched": "You called {call}, and the evidence agrees.",
+    "backed": "{n} of {of} answers held up",
+    "accuracy": "Forecast accuracy: {right} of {of} calls"
   }
 }

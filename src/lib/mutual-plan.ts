@@ -2,6 +2,7 @@ import type { Curriculum } from './curriculum/load';
 import type { SignalId } from './curriculum/ids';
 import { leadTimes } from './deal-calendar';
 import { sessionMeeting } from './deal-life';
+import type { Turn } from './simulator';
 import type { SessionRecord, Trajectory } from './store';
 
 /**
@@ -46,20 +47,25 @@ export function planOf(trajectory: Pick<Trajectory, 'sessions'>): MutualPlan | n
   return trajectory.sessions.find((session) => session.plan)?.plan ?? null;
 }
 
+/** The first time a buyer pinned a signal down in this deal: who said it, and what they said. */
+export function firstWords(sessions: readonly SessionRecord[], signal: SignalId): Turn | undefined {
+  return [...sessions]
+    .filter((session) => session.mode === 'drill')
+    .sort((a, b) => sessionMeeting(a) - sessionMeeting(b))
+    .flatMap((session) => {
+      const binding = session.bindings[signal];
+      const turn = binding?.bars === 4 ? session.transcript.find((candidate) => candidate.id === binding.transcript_turn_id) : undefined;
+      return turn ? [turn] : [];
+    })[0];
+}
+
 /**
  * The four steps, each in the words its owner first pinned it down with, in an order that is this deal's own. The first
  * statement is the one the deal's calendar counts from, so a row never quotes other weeks than a late step costs.
  */
 export function planRows(trajectory: Pick<Trajectory, 'id'>, sessions: readonly SessionRecord[]): PlanRow[] {
   const rows = PLAN_STEPS.map((step): PlanRow => {
-    const said = [...sessions]
-      .filter((session) => session.mode === 'drill')
-      .sort((a, b) => sessionMeeting(a) - sessionMeeting(b))
-      .flatMap((session) => {
-        const binding = session.bindings[SIGNAL[step]];
-        const turn = binding?.bars === 4 ? session.transcript.find((candidate) => candidate.id === binding.transcript_turn_id) : undefined;
-        return turn ? [turn] : [];
-      })[0];
+    const said = firstWords(sessions, SIGNAL[step]);
     return { step, owner: said?.speakerRole ?? null, quote: said?.content ?? null };
   });
   const rank = (step: PlanStep) => [...`${trajectory.id}:${step}`].reduce((hash, char) => Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0, 2166136261) % 997;
