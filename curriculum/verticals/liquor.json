@@ -52,5 +52,9 @@
   "veto_holder": {
     "role": "Head of Responsible Service",
     "reason": "No personalised depth ships if it rises with how much a member buys, reaches a flagged member, or cannot be explained."
+  },
+  "loss_reviews": {
+    "no_decision": "Christmas trading starts soon and the offer rules are still not agreed. We are leaving the program as it is.",
+    "closed_lost": "Responsible Service would not approve offers they could not check. We picked the vendor who showed them how."
   }
 }

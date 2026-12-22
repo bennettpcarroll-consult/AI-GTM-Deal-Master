@@ -5,6 +5,7 @@ import { dealBoard } from '@/lib/deal-board';
 import { championGoal, championNote, dealEconomics } from '@/lib/deal-economics';
 import { meetingGoal } from '@/lib/deal-header';
 import { setUpRoom } from '@/lib/deal-room';
+import { dealWarned } from '@/lib/deal-life';
 import { forecastFor, provenOutside } from '@/lib/forecast';
 import { dealMeeting } from '@/lib/path';
 import type { Trajectory } from '@/lib/store';
@@ -31,6 +32,10 @@ export interface MeetingMission {
   headline: string;
   /** The champion's note the goal answers, when there is one. */
   note: string | null;
+  /** Who sent the note, as the transcript names them. */
+  from: string | null;
+  /** The note is the champion's last warning: the next meeting decides the deal. */
+  warned: boolean;
   /** The person the note names when the deal slipped (the Deal card tags them). */
   slippedBy: string | null;
   /** The meeting's win conditions, in board order. */
@@ -69,10 +74,14 @@ export function meetingMission(
   const latestDrill = trajectory.sessions.filter((session) => session.mode === 'drill').at(-1);
   const sized = board.some((row) => row.signal === 'metrics' && row.state === 'proven');
   const rowBy = (signal: string) => board.find((row) => row.signal === signal && row.state === 'proven')?.by ?? null;
-  const sender = rowBy('champion') ?? rowBy('economic_buyer') ?? rowBy('metrics');
+  const warned = dealWarned(trajectory);
+  const lastVoice = latestDrill?.transcript.filter((turn) => turn.speaker === 'buyer').at(-1)?.speakerRole ?? null;
+  // A warning is always sent, even on a deal that has proven nothing: the last person you met sends it.
+  const sender = rowBy('champion') ?? rowBy('economic_buyer') ?? rowBy('metrics') ?? (warned ? lastVoice : null);
   const ebRow = board.find((row) => row.signal === 'economic_buyer');
-  const slippedRole = forecast.slipped && latestDrill && !latestDrill.passed ? (latestDrill.transcript.filter((turn) => turn.speaker === 'buyer').at(-1)?.speakerRole ?? null) : null;
+  const slippedRole = forecast.slipped && latestDrill && !latestDrill.passed ? lastVoice : null;
   const noteState = {
+    warned,
     slippedBy: slippedRole ? nameFor(slippedRole) : null,
     sized,
     signerKnown: ebRow?.state === 'proven',
@@ -92,6 +101,8 @@ export function meetingMission(
     goal,
     headline: bare.charAt(0).toUpperCase() + bare.slice(1),
     note,
+    from: note ? sender : null,
+    warned,
     slippedBy: noteState.slippedBy,
     targets,
     retest: targets.filter((signal) => provenBefore.has(signal))

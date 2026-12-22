@@ -52,5 +52,9 @@
   "veto_holder": {
     "role": "Head of Pricing Compliance",
     "reason": "No targeted depth ships unless every offer sits below shelf price, has a reason on file, and stays within what the supplier agreed to fund."
+  },
+  "loss_reviews": {
+    "no_decision": "The range review came first. Nobody agreed how deep an offer should go, so nothing changes this half.",
+    "closed_lost": "Pricing Compliance could not explain the offers to a regulator. We have gone with the vendor who could."
   }
 }

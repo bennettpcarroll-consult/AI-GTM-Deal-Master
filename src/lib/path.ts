@@ -3,7 +3,10 @@ import { TIERS, type GlyphId, type Tier } from './curriculum/ids';
 import type { ArcPillar } from './curriculum/schema';
 import { arcPillar } from './deal-room';
 import { pathDrillSkillIds } from './skills';
-import { drillKey, drillsPassed, tierUnlocked, type AppState, type Trajectory } from './store';
+import { SIGNAL_IDS } from './curriculum/ids';
+import { provenSignals } from './forecast';
+import { testedSignals } from './meeting-result';
+import { drillHeld, drillKey, drillsHeld, tierUnlocked, type AppState, type Trajectory } from './store';
 
 /**
  * The learner's path. Each pillar runs: the big idea for
@@ -20,6 +23,8 @@ export interface PathNode {
   state: NodeState;
   /** The topic icon. Drills show what they teach; other steps show what they are. */
   glyph: GlyphId;
+  /** The meeting stands but was not won: its proof is still open. */
+  soft?: boolean;
 }
 
 /**
@@ -80,9 +85,10 @@ export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Tra
       title: pillar?.drills[index]?.title ?? drill.title,
       kind: 'drill',
       glyph: drillGlyph(curriculum, trajectory, tier, index),
-      state: !unlocked ? 'locked' : trajectory.drills[drillKey(tier, drill.id)]?.passed ? 'done' : 'open'
+      state: !unlocked ? 'locked' : drillHeld(trajectory, tier, drill.id) ? 'done' : 'open',
+      ...(drillHeld(trajectory, tier, drill.id) && !trajectory.drills[drillKey(tier, drill.id)]?.passed ? { soft: true } : {})
     }));
-    const allDrills = drillsPassed(trajectory, tier) === rubric.drills.length;
+    const allDrills = drillsHeld(trajectory, tier) === rubric.drills.length;
     const complete = trajectory.boss[String(tier)]?.passed === true;
     const recap: PathNode = {
       key: 'recap',
@@ -103,9 +109,21 @@ export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Tra
   // an earlier step left behind never pulls the learner back. Steps after it stay locked until they
   // are reached, so the order is taught, not implied. Reviewer mode keeps everything open.
   const nodes = pillars.flatMap((pillar) => pillar.nodes);
+  // A deal that ended has no next step: what was played stays open to read, the rest is shut.
+  if (trajectory.ending) {
+    for (const node of nodes) if (node.state === 'open') node.state = 'locked';
+    return pillars;
+  }
+  // Nobody signs on open proof: at the end of the deal, the last soft meeting that left a signal open comes back
+  // before the final review.
+  const gap = trajectory.finalReview?.passed || trajectory.boss['4']?.passed !== true ? undefined : openMeeting(trajectory, pillars);
+  if (gap) {
+    gap.state = 'open';
+    for (const node of nodes) if (node.kind === 'review' && !state.reviewer) node.state = 'locked';
+  }
   const lastDone = nodes.map((node) => node.state).lastIndexOf('done');
   const candidates = nodes.filter((node) => node.state === 'open');
-  const current = candidates.find((node) => nodes.indexOf(node) > lastDone) ?? candidates[0];
+  const current = gap ?? candidates.find((node) => nodes.indexOf(node) > lastDone) ?? candidates[0];
   if (current) {
     current.state = 'current';
     if (!state.reviewer) {
@@ -113,6 +131,21 @@ export function pathFor(curriculum: Curriculum, state: AppState, trajectory: Tra
     }
   }
   return pillars;
+}
+
+/** The latest soft meeting that came for a signal nobody has proven since. */
+function openMeeting(trajectory: Trajectory, pillars: PillarPath[]): PathNode | undefined {
+  const proven = provenSignals(trajectory);
+  const open = SIGNAL_IDS.filter((signal) => !proven.has(signal));
+  if (open.length === 0) return undefined;
+  return pillars
+    .flatMap(({ tier, nodes }) => nodes.filter((node) => node.soft).map((node) => ({ tier, node })))
+    .filter(({ tier, node }) => {
+      const run = trajectory.sessions.filter((session) => session.mode === 'drill' && session.tier === tier && session.drillId === node.key).at(-1);
+      const tested = run ? testedSignals(run) : new Set();
+      return open.some((signal) => tested.has(signal));
+    })
+    .at(-1)?.node;
 }
 
 /** The step the learner plays next: the one current node, if the course is not finished. */

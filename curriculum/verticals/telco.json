@@ -52,5 +52,9 @@
   "veto_holder": {
     "role": "Head of Consumer Compliance",
     "reason": "No agent changes an account before ID passes, and every hardship cue goes to a person on the same call."
+  },
+  "loss_reviews": {
+    "no_decision": "The billing release took every team we needed. The calls still go to consultants, and nobody is funding a change.",
+    "closed_lost": "Consumer Compliance could not sign off on what the bot might promise. We went with another vendor."
   }
 }

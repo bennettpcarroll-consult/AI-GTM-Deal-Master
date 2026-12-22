@@ -1,5 +1,6 @@
 import type { Curriculum } from './curriculum/load';
 import { SIGNAL_IDS, type SignalId } from './curriculum/ids';
+import { endingOf, type Ending } from './deal-life';
 import { testedSignals } from './meeting-result';
 import type { SessionRecord, Trajectory } from './store';
 
@@ -8,7 +9,7 @@ import type { SessionRecord, Trajectory } from './store';
  * actual tension in the progression"): Discovery, Validation, Business case, Procurement, Closed won. Each stage has
  * named exit criteria (room.json forecast.gates), cumulative: a signal counts once the buyer has stated it in any meeting
  * of this deal (Round 12, T4). The final review closes the deal. A stage can fall back: when the latest meeting ended
- * with no next step (a walk-out or open signals), the deal slips one stage until that meeting is won, and the signals that
+ * with a walk-out or open signals, the deal slips one stage until a meeting is won, and the signals that
  * meeting tested reopen. Signals it never raised stay proven. Time spent, clicks and learner text never move it.
  */
 export interface Forecast {
@@ -22,6 +23,8 @@ export interface Forecast {
   needs: SignalId[];
   /** Set when the latest meeting had no next step: the stage it fell from and that meeting's number on the deal. */
   slipped: { from: string; meeting: number } | null;
+  /** The deal is over and was not won: No decision or Closed lost. The label says which. */
+  ended: Ending | null;
 }
 
 /**
@@ -55,16 +58,18 @@ export function forecastFor(curriculum: Curriculum, trajectory: Trajectory): For
   // The latest meeting of the deal, if it ended with no next step, costs one stage until it is won.
   const latest = trajectory.sessions.filter((session) => session.mode === 'drill').at(-1);
   const drillIndex = latest?.drillId ? curriculum.rubrics[latest.tier].drills.findIndex((drill) => drill.id === latest.drillId) : -1;
-  const slips = Boolean(latest && !latest.passed && earned > 0 && earned < 4);
+  const ended = trajectory.ending ?? null;
+  const slips = Boolean(!ended && latest && !latest.passed && earned > 0 && earned < 4);
   const stage = (slips ? earned - 1 : earned) as Forecast['stage'];
-  const needs = stage >= 4 ? [] : missing(gates.slice(0, Math.min(stage + 1, gates.length)).flat());
+  const needs = stage >= 4 || ended ? [] : missing(gates.slice(0, Math.min(stage + 1, gates.length)).flat());
   return {
     stage,
-    label: stages[stage],
+    label: ended ? curriculum.room.forecast[ended.kind] : stages[stage],
     verified: SIGNAL_IDS.filter((signal) => proven.has(signal)).length,
     slots: SIGNAL_IDS.length,
     needs,
-    slipped: slips && latest ? { from: stages[earned], meeting: (latest.tier - 1) * 3 + Math.max(drillIndex, 0) + 1 } : null
+    slipped: slips && latest ? { from: stages[earned], meeting: (latest.tier - 1) * 3 + Math.max(drillIndex, 0) + 1 } : null,
+    ended
   };
 }
 
@@ -78,7 +83,9 @@ export function forecastWithMeeting(
   trajectory: Trajectory,
   meeting: SessionRecord
 ): Forecast {
-  return forecastFor(curriculum, { ...trajectory, sessions: [...trajectory.sessions, meeting] });
+  const next = { ...trajectory, sessions: [...trajectory.sessions, meeting] };
+  const ending = endingOf(next);
+  return forecastFor(curriculum, ending ? { ...next, ending } : next);
 }
 
 /**

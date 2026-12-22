@@ -57,5 +57,9 @@
   "veto_holder": {
     "role": "Head of Model Risk",
     "reason": "No model reaches production without a validation pack they can defend to examiners."
+  },
+  "loss_reviews": {
+    "no_decision": "The credit committee ran out of agenda. Nobody could say what waiting costs us, so it moves to next year's budget.",
+    "closed_lost": "Model risk would not put their name on it, and I could not answer for you. The committee chose the option they could defend."
   }
 }

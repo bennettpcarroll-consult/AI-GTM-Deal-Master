@@ -7,6 +7,7 @@ import { Check, ChevronDown, Flag } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { DealEntryBrief } from '@/components/deal-entry-brief';
 import { DealCard, type DealActiveStepSlot } from '@/components/deal-card';
+import { LossReview } from '@/components/loss-review';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { play } from '@/components/sound';
 import { SeatStrip } from '@/components/seat-strip';
@@ -145,7 +146,7 @@ export default function PathPage() {
         const currentWord = isCurrent
           ? meetingStateWord(dealWords, meetingState(trajectory, tier, drillIdOf(curriculum, tier, node), fresh))
           : null;
-        const statusLabel = isDone ? dealWords.status_complete : isCurrent ? currentWord : dealWords.status_upcoming;
+        const statusLabel = isDone ? (sNode.soft ? curriculum.room.loss_review.open : dealWords.status_complete) : isCurrent ? currentWord : dealWords.status_upcoming;
 
         if (isCurrent && activeSlot) {
           return (
@@ -233,7 +234,9 @@ export default function PathPage() {
                 <span
                   className={`shrink-0 whitespace-nowrap rounded-sm px-3 py-1 t-small font-medium ${
                     isDone
-                      ? 'bg-profit-soft text-profit-ink'
+                      ? sNode.soft
+                        ? 'bg-caution-soft text-caution-ink'
+                        : 'bg-profit-soft text-profit-ink'
                       : isCurrent
                         ? 'bg-forest-soft text-forest-ink'
                         : 'bg-deep text-slate'
@@ -277,7 +280,7 @@ export default function PathPage() {
   return (
     <AppShell state={state} trajectory={trajectory} backdrop="dealCenter">
       <WorkspacePage>
-        <PageShellHeader title="Deal" hidden={Boolean(upNext)} />
+        <PageShellHeader title="Deal" hidden={Boolean(upNext || trajectory.ending)} />
 
         {state.reviewer && (
           <p className="t-small flex items-center justify-between gap-3 rounded-full bg-deep px-4 py-2 font-medium text-ink lg:border lg:border-hairline lg:bg-paper">
@@ -291,8 +294,13 @@ export default function PathPage() {
         <div className="path-grid">
           <div className="flex min-w-0 flex-col gap-4">
             <DealEntryBrief state={state} trajectory={trajectory} />
-            <SeatStrip trajectory={trajectory} update={update} />
-            {upNext ? (
+            {!trajectory.ending && <SeatStrip trajectory={trajectory} update={update} />}
+            {trajectory.ending ? (
+              <>
+                <LossReview curriculum={curriculum} trajectory={trajectory} ending={trajectory.ending} />
+                {renderTimeline()}
+              </>
+            ) : upNext ? (
               <DealCard
                 curriculum={curriculum}
                 trajectory={trajectory}
@@ -351,8 +359,8 @@ function PathButton({
   if (node.state === 'done') {
     return (
       <Link href={node.href} aria-label={`${label}, practice again`} className={`group block ${size} ${beat === 'done' ? 'animate-pop' : ''}`}>
-        <span className={`relative grid h-full w-full place-items-center bg-profit-soft text-profit-ink transition duration-quick ease-settle group-hover:opacity-90 active:scale-press ${size}`}>
-          <Check className="h-4 w-4" strokeWidth={2.25} />
+        <span className={`relative grid h-full w-full place-items-center ${node.soft ? 'bg-caution-soft text-caution-ink' : 'bg-profit-soft text-profit-ink'} transition duration-quick ease-settle group-hover:opacity-90 active:scale-press ${size}`}>
+          {node.soft && meetingNumber !== null ? badgeContent : <Check className="h-4 w-4" strokeWidth={2.25} />}
         </span>
       </Link>
     );

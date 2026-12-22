@@ -1,4 +1,5 @@
 import type { PriceMove } from './meeting-result';
+import { endingOf, outcomeOf, type Ending } from './deal-life';
 import { CREDIT_THRESHOLD, DRILL_IDS, STAGES, type Stage } from './constants';
 import { trajectoryId } from './composer';
 import { TIERS, type ClusterId, type SignalId, type Tier, type VerticalId } from './curriculum/ids';
@@ -32,6 +33,10 @@ export interface SessionRecord {
   price?: PriceMove;
   /** People the meeting left cooled. The next drill opens with them Guarded. Missing on sessions saved before 2026-12-01. */
   cold?: string[];
+  /** Played since deals can be lost (wave 5): only these move momentum, so an older save is never lost by a new rule. */
+  live?: true;
+  /** A buyer ended the meeting. */
+  walkedOut?: true;
 }
 
 export interface SessionMiss {
@@ -57,6 +62,8 @@ export interface SharpenItem {
 
 export interface DrillProgress {
   passed: boolean;
+  /** A soft meeting: it was not won, but it stands and the deal moved on without its proof. */
+  held?: boolean;
   bestScore: number;
   credited: boolean;
 }
@@ -85,6 +92,8 @@ export interface Trajectory {
   boss: Record<string, BossProgress>;
   /** The one bigger review at the end of the course. */
   finalReview?: BossProgress;
+  /** The deal is over and was not won (deal-life.ts). Written once, by the meeting that ended it. */
+  ending?: Ending;
   /** Persistent Account Pod selections (Pre-Call Plays, Delegated Breakout assets). */
   pod?: TrajectoryPodState;
   /** Last inspected MEDDPICC signal signatures keyed by SignalId, so New / Re-test badges clear once viewed. */
@@ -242,13 +251,17 @@ function applySession(trajectory: Trajectory, record: SessionRecord): Trajectory
   if (record.mode === 'drill' && record.drillId) {
     const key = drillKey(record.tier, record.drillId);
     const previous = trajectory.drills[key];
+    const held = previous?.held || (record.live === true && outcomeOf(record) === 'soft');
+    const ending = endingOf({ ...trajectory, sessions });
     return {
       ...trajectory,
       sessions,
+      ...(ending ? { ending } : {}),
       drills: {
         ...trajectory.drills,
         [key]: {
           passed: (previous?.passed ?? false) || record.passed,
+          ...(held ? { held } : {}),
           bestScore: Math.max(previous?.bestScore ?? 0, record.score),
           credited: previous?.credited ?? false
         }
@@ -298,7 +311,7 @@ export function resetTrajectory(state: AppState, trajectoryIdToReset: string): A
     sharpen: state.sharpen?.filter((item) => item.trajectoryId !== target.id),
     trajectories: state.trajectories.map((trajectory) => {
       if (trajectory.id !== target.id) return trajectory;
-      const { finalReview: _finalReview, ...rest } = trajectory;
+      const { finalReview: _finalReview, ending: _ending, ...rest } = trajectory;
       return { ...rest, sessions: [], drills: {}, boss: {} };
     })
   };
@@ -312,6 +325,16 @@ export function skipBriefing(state: AppState, clusterId: ClusterId): AppState {
 
 export function drillsPassed(trajectory: Trajectory, tier: Tier): number {
   return DRILL_IDS.filter((drillId) => trajectory.drills[drillKey(tier, drillId)]?.passed).length;
+}
+
+/** The meeting is behind the deal: won, or soft and moved on from. */
+export function drillHeld(trajectory: Trajectory, tier: Tier, drillId: string): boolean {
+  const drill = trajectory.drills[drillKey(tier, drillId)];
+  return Boolean(drill?.passed || drill?.held);
+}
+
+export function drillsHeld(trajectory: Trajectory, tier: Tier): number {
+  return DRILL_IDS.filter((drillId) => drillHeld(trajectory, tier, drillId)).length;
 }
 
 export function bossesPassed(trajectory: Trajectory): number {
@@ -355,13 +378,13 @@ export function drillsCleared(trajectory: Trajectory, tier: Tier, drillIds: stri
   );
 }
 
-/** Marks a pillar complete once all its drills pass. Unlocks the next pillar. No replay session is needed. */
+/** Marks a pillar complete once all its meetings are behind the deal, won or soft. Unlocks the next pillar. No replay session is needed. */
 export function completePillar(state: AppState, trajectoryIdToUpdate: string, tier: Tier): AppState {
   return {
     ...state,
     trajectories: state.trajectories.map((trajectory) => {
       if (trajectory.id !== trajectoryIdToUpdate || trajectory.boss[String(tier)]?.passed) return trajectory;
-      if (drillsPassed(trajectory, tier) < DRILL_IDS.length) return trajectory;
+      if (drillsHeld(trajectory, tier) < DRILL_IDS.length) return trajectory;
       const scores = DRILL_IDS.map((drillId) => trajectory.drills[drillKey(tier, drillId)]?.bestScore ?? 0);
       const bestScore = Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length);
       return { ...trajectory, boss: { ...trajectory.boss, [String(tier)]: { passed: true, bestScore } } };
@@ -374,7 +397,7 @@ export function recordFinalReview(state: AppState, trajectoryIdToUpdate: string,
   return {
     ...state,
     trajectories: state.trajectories.map((trajectory) =>
-      trajectory.id === trajectoryIdToUpdate
+      trajectory.id === trajectoryIdToUpdate && !trajectory.ending
         ? { ...trajectory, finalReview: { passed: (trajectory.finalReview?.passed ?? false) || passed, bestScore: Math.max(trajectory.finalReview?.bestScore ?? 0, score) } }
         : trajectory
     )

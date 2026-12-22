@@ -56,5 +56,9 @@
   "veto_holder": {
     "role": "General Counsel",
     "reason": "A vendor without zero retention and matter-level ethical walls is out, whatever the price."
+  },
+  "loss_reviews": {
+    "no_decision": "The partners' meeting ran long and nobody spoke for this. It is off the agenda until the new financial year.",
+    "closed_lost": "A client asked where their documents would go, and we had no answer. The partners chose another firm's tool."
   }
 }

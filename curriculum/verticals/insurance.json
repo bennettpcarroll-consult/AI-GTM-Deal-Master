@@ -57,5 +57,9 @@
   "veto_holder": {
     "role": "General Counsel",
     "reason": "Every automated claim decision needs a reason an adjuster can read to a policyholder."
+  },
+  "loss_reviews": {
+    "no_decision": "Renewal season is here and the case never got to the actuaries. We will keep handling claims the way we do.",
+    "closed_lost": "Our General Counsel could not see how we would explain a denial. The panel signed with someone else."
   }
 }

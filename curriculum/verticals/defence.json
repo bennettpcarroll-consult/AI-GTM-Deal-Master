@@ -53,5 +53,9 @@
   "veto_holder": {
     "role": "Head of ICT Accreditation",
     "reason": "No model touches the air-gapped network until accreditation holds, and a model change re-opens it."
+  },
+  "loss_reviews": {
+    "no_decision": "The accreditation window closed without a request from us. The program stays as it is until the next review.",
+    "closed_lost": "Accreditation asked questions we could not answer. The program office has gone with another supplier."
   }
 }

@@ -59,5 +59,9 @@
   "veto_holder": {
     "role": "CMIO",
     "reason": "Nothing writes to the chart until it is validated on the system's own notes and a physician signs every output."
+  },
+  "loss_reviews": {
+    "no_decision": "The clinical governance meeting passed without this on the list. With margins this thin, no case means no change.",
+    "closed_lost": "The CMIO could not tell the clinicians it was safe. They backed another tool, and I could not argue."
   }
 }
