@@ -56,7 +56,7 @@ export function Presences({
   const litKey = youLit ? null : active;
   const castOf = accountSeed ? castLookup(seats, accountSeed) : null;
   return (
-    <ul className="seat-row max-w-full overflow-x-auto pb-1 lg:hidden" aria-label="At the table">
+    <ul className="seat-row max-w-full overflow-x-auto pb-1 pt-1 lg:hidden" aria-label="At the table">
       {seats.map((seat) => {
         const hasSpoken = spoken.some((role) => role === seat.key || role === seat.role || (seat.role && role.endsWith(`, ${seat.role}`)) || (seat.name && role.startsWith(`${seat.name},`)));
         const mood = presencePosture(state, seat.key, hasSpoken);
@@ -77,7 +77,7 @@ export function Presences({
           </li>
         );
       })}
-      <li className="ml-auto flex shrink-0 flex-col items-center">
+      <li className="ml-auto flex shrink-0 flex-col items-center pr-1">
         <Presence name="You" role="" mood="open" word="" lit={youLit} you />
       </li>
     </ul>

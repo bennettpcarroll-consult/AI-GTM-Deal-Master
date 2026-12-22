@@ -94,7 +94,7 @@ export interface Trajectory {
 export interface TrajectoryPodState {
   /** Selected Pre-Call Play id keyed by `${tier}:${drillIndex}`. */
   selectedPlays?: Record<string, string>;
-  /** Delegated breakout option id keyed by `${tier}:${drillIndex}` (carries into that drill's ProofChipBar). */
+  /** Delegated breakout option id keyed by `${tier}:${drillIndex}` (goes into that meeting on the table). */
   delegatedAssets?: Record<string, string>;
 }
 
@@ -138,6 +138,8 @@ export interface AppState {
   sound?: boolean;
   /** Coach hints before a pick (the move's goal and the SE's private ping). On unless the learner turns them off; feedback after a pick always shows. */
   coach?: boolean;
+  /** The player skipped three reveals in a row once: rooms open at their brisk pace. */
+  brisk?: boolean;
   /** The company the learner sells for on the Competition tab, per layer. */
   seats?: Partial<Record<ClusterId, string>>;
   /** Solo simulation pressure mode: standard or hostile_board (veto holders start guarded, 1.5x Deal Debt compression). */

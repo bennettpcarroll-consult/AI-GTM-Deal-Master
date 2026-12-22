@@ -14,8 +14,7 @@ import { proofSpan } from '@/lib/proof-span';
 import { DealSheet } from './reveal/deal-sheet';
 import { BriefSheet } from './brief/brief-sheet';
 import { RolePortrait } from './reveal/role-portrait';
-import { ProofPinDropBeat, RedlineClauseBeat } from './reveal/tactile-beats';
-import { ProofChipBar } from './reveal/proof-chip-bar';
+import { RedlineClauseBeat } from './reveal/tactile-beats';
 import { CarriedChip, DealTelemetryRibbon, type CarriedPick } from './reveal/deal-telemetry-ribbon';
 import type { SeatTagInfo } from './reveal/seat-tag';
 import { TeamAside, TeamAsideDrawer, type TeamAsideMode } from './reveal/team-aside';
@@ -28,7 +27,7 @@ import {
   deriveDelegationOptions,
   derivePreCallPlays
 } from '@/lib/account-pod';
-import { cutInForBeat, deriveBackchannelThread, deriveSignalLedgerStatuses, proofChipsForBeat, priceMoveFor, pushbackForBeat, type PushbackChoice } from '@/lib/anti-quiz';
+import { cutInForBeat, deriveBackchannelThread, deriveSignalLedgerStatuses, priceMoveFor, pushbackForBeat, type PushbackChoice } from '@/lib/anti-quiz';
 import { standingPrice } from '@/lib/meeting-result';
 import { deriveDealDebts } from '@/lib/deal-debt';
 import { assignmentForRole, castLookup, seatMatchesSpeaker } from '@/lib/role-archetypes';
@@ -228,7 +227,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   }, []);
   // "Catch the line": on an interrupt, the learner taps the risky sentence first. Not scored, so it never changes a grade.
   const [leaving, setLeaving] = useState(false);
-  const [pinnedChips, setPinnedChips] = useState<string[]>([]);
   const [asideMode, setAsideMode] = useState<TeamAsideMode>('ping');
   const [badgePulseKey, setBadgePulseKey] = useState(0);
   const [ledgerDelta, setLedgerDelta] = useState<{ count: number; risk: boolean; pulseKey: number; signal?: SignalId | null }>({ count: 0, risk: false, pulseKey: 0 });
@@ -282,7 +280,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   }, [soundOn]);
   const effectiveSound = soundOn && !muted;
   const reduced = useReducedMotion();
-  const reveal = useReveal({ coached: !isBoss, soundOn: effectiveSound, reduced });
+  const reveal = useReveal({
+    coached: !isBoss,
+    soundOn: effectiveSound,
+    reduced,
+    // Three skips in a row set a brisk pace, and the next meeting opens at it.
+    brisk: appState?.brisk === true,
+    onBrisk: () => update((current) => ({ ...current, brisk: true }))
+  });
   const finger = useRef<DOMRect | null>(null);
   const [hoveredMoveIdx, setHoveredMoveIdx] = useState<number | null>(null);
   const parkedPointer = useRef<{ x: number; y: number } | null>(null);
@@ -388,26 +393,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   };
 
   const priorBoard = useMemo(() => dealBoard(curriculum, trajectory), [curriculum, trajectory]);
-  const provenByMeeting = useMemo(() => {
-    const map: Partial<Record<SignalId, number>> = {};
-    for (const row of priorBoard) {
-      if (row.state === 'proven' && row.meetingNumber) map[row.signal] = row.meetingNumber;
-    }
-    return map;
-  }, [priorBoard]);
-
-  const activeProofChips = useMemo(
-    () =>
-      !catching && beat && beat.skillId !== 'C4' && beat.skillId !== 'C3' && beat.skillId !== 'C5' && beat.skillId !== 'E3' && !(tier === 4 && beat.signal === 'paper_process')
-        ? proofChipsForBeat(beat, meetingKey, {
-            delegatedOption: activeDelegatedOption,
-            playKeywords: selectedPlay.chipKeywords,
-            provenByMeeting
-          })
-        : null,
-    [beat, catching, meetingKey, tier, activeDelegatedOption, selectedPlay.chipKeywords, provenByMeeting]
-  );
-
   // Beat 1 HUD Rail Unread Counter: pulse +1 (emerald) or ! (amber) once the reaction settles on the state beat.
   const settledForDelta = Boolean(reaction && REVEAL_BEATS.indexOf(reveal.beat) >= REVEAL_BEATS.indexOf('state'));
   useEffect(() => {
@@ -428,30 +413,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       signal: verifiedSignal ?? atRiskSignal ?? null
     }));
   }, [reaction, settledForDelta, room.picks, room.sim.bindings, room.sim.targetSignals, isBoss, debts, asideMode]);
-  const activeCutIn = useMemo(() => (!catching && beat ? cutInForBeat(beat, tier) : null), [beat, catching, tier]);
-  const proofStatus: 'aligned' | 'off_target' | null =
-    activeProofChips && pinnedChips.length === 2
-      ? pinnedChips.every((id) => activeProofChips.find((c) => c.id === id)?.isTargetProof)
-        ? 'aligned'
-        : 'off_target'
-      : null;
-
-  const toggleProofChip = (chipId: string) => {
-    setPinnedChips((prev) => {
-      if (prev.includes(chipId)) return prev.filter((id) => id !== chipId);
-      if (prev.length >= 2) return [prev[1]!, chipId];
-      const next = [...prev, chipId];
-      if (next.length === 2) completeOnboarding('onb_pin_proofs');
-      if (next.length === 2 && activeProofChips) {
-        const aligned = next.every((id) => activeProofChips.find((c) => c.id === id)?.isTargetProof);
-        play(aligned ? 'tick' : 'miss', effectiveSound);
-      } else {
-        play('tick', effectiveSound);
-      }
-      return next;
-    });
-  };
-
+  const activeCutIn = useMemo(() => (!catching && beat ? cutInForBeat(beat, tier, castSpeakers) : null), [beat, catching, tier, castSpeakers]);
   const resolvePushback = (decision: PushbackChoice) => {
     if (!reaction?.pushback || pushbackChoice !== null) return;
     // The answer goes on the meeting's record, and the deal's price is read from there.
@@ -470,7 +432,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     }
     if (reaction.pushback && pushbackChoice === null) return;
     dispatch({ type: 'continue' });
-    setPinnedChips([]);
     handleAsideModeChange('pill');
     if (reveal.sheet) reveal.continueSheet();
   };
@@ -741,7 +702,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const movesUp = phase === 'room' && !reaction && reveal.showOptions && Boolean(beat) && !catching && !roomDone(room);
   const huddleCue = useOnboardingCue(phase === 'huddle' && !isBoss ? 'onb_huddle_strategy' : null);
   const roomCue = useOnboardingCue(movesUp && room.picks.length === 0 ? 'onb_room_controls' : null);
-  const pinCue = useOnboardingCue(movesUp && activeProofChips ? 'onb_pin_proofs' : null);
   const briefCue = useOnboardingCue(phase === 'room' && meetingNumber === 1 && room.picks.length >= 2 && briefAnchorShown ? 'onb_brief_drawer' : null);
   const teamCue = useOnboardingCue(phase === 'room' && meetingNumber === 2 && teamAnchorShown ? 'onb_team_drawer' : null);
   const podNames = { se: pod.members.se.shortName, rvp: pod.members.rvp.shortName };
@@ -920,7 +880,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       ? {
           label: activeDelegatedOption.title,
           title: `${pod.members.se.shortName} · ${pod.members.se.roleTag}`,
-          ...(roomSheet ? { rows: roomSheet.fixed, short: curriculum.room.cost_sheet.chip } : { line: activeDelegatedOption.unlocksProofChip?.label ?? activeDelegatedOption.title })
+          ...(roomSheet ? { rows: roomSheet.fixed, short: curriculum.room.cost_sheet.chip } : { line: activeDelegatedOption.proof })
         }
       : drillIndex === 0 && huddlePicked
         ? { label: selectedPlay.label, title: `${pod.members.se.shortName} · ${pod.members.se.roleTag}`, line: selectedPlay.preCallNote }
@@ -999,7 +959,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     skillLabel,
     tier,
     cutIn: reaction ? null : activeCutIn,
-    proofStatus: reaction ? null : proofStatus,
     pushbackOutcome: pushbackChoice,
     pod,
     selectedPlay,
@@ -1156,7 +1115,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   // A walk-out counts moves, as the debrief does ("Walked out at move 3"), never bar units, and its bar is red
                   // where it stopped (Round 14, A-014).
                   // One counter in the room (2026-12-15): the meeting and its phase here; the deal's 12 meetings live on the Deal page.
-                  caption={`${meetingLabel} · ${done && (!reaction || reactionSettled) ? (view.walkedOut ? `${curriculum.room.meeting_end.walked_out} at move ${view.picks.length}` : curriculum.room.meeting_end.closed) : curriculum.room.agenda[agendaPhase(progress.value, progress.max)]}`}
+                  lead={meetingLabel}
+                  caption={`${done && (!reaction || reactionSettled) ? (view.walkedOut ? `${curriculum.room.meeting_end.walked_out} at move ${view.picks.length}` : curriculum.room.meeting_end.closed) : curriculum.room.agenda[agendaPhase(progress.value, progress.max)]}`}
                   detail={`${progress.value} of ${progress.max}`}
                   tone={view.walkedOut && done && (!reaction || reactionSettled) ? 'leak' : 'profit'}
                 />
@@ -1223,7 +1183,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       >
         {!isBoss && <QuoteDock turns={shownRoom.sim.turns} />}
 
-        {carry?.quote && (
+        {/* On a phone the quote you walked in on opens the meeting, then gives its space to the table. */}
+        {carry?.quote && shownRoom.sim.turns.every((turn) => turn.speaker !== 'learner') && (
           <div className="mt-3 lg:hidden">
             <LastMeeting quote={carry.quote} />
           </div>
@@ -1250,8 +1211,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
             youLit && beat && hoveredMoveIdx !== null && beat.moves[hoveredMoveIdx]
               ? targetStakeholdersForMove(
                   beat.moves[hoveredMoveIdx]!,
-                  table,
-                  activeSpeaker ? table.find((s) => seatMatchesSpeaker(s, activeSpeaker))?.key : undefined
+                  table
                 )
               : []
           }
@@ -1283,7 +1243,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 </p>
               )}
               {heldLine && (
-                <p data-your-line="held" className="mb-3 line-clamp-1 border-l-2 border-tableHairline pl-4 t-small text-slate lg:line-clamp-2">
+                <p data-your-line="held" className="mb-3 border-l-2 border-tableHairline pl-4 text-left t-small text-slate">
                   <span className="font-medium">You:</span> {heldLine.content}
                 </p>
               )}
@@ -1295,6 +1255,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                   anchor="reply"
                   keep="reply"
                   proof={tableProof}
+                  // Catch the line: the risky sentence is tapped where the buyer said it, never on a reprint of it.
+                  sentences={catching && reveal.showOptions && beat?.catchLine ? beat.catchLine.sentences : null}
+                  onSentence={reveal.live ? commit : undefined}
                   onTable
                   cast={tableTurn.speaker === 'buyer' ? castLookup(table, accountSeed)(tableTurn.speakerRole) : null}
                 />
@@ -1316,122 +1279,105 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         </WideTableStage>
 
         {/* Row 4: Flex-Aware Auto-Height Action Dock (zero internal scrollbars across all beats, P0-2 / P0-3) */}
-        <div
-          ref={dockRef}
-          data-dock=""
-          data-attn={attn.dock}
-          onPointerMove={stirred}
-          onKeyDown={stirred}
-          className={`room-action-dock mt-3 p-3 sm:mt-4 sm:p-4 lg:mt-0 lg:px-5 lg:py-3 ${!youLit && !catching ? 'justify-center' : ''}`}
-          style={!youLit && !catching && dockRest ? { minHeight: dockRest } : undefined}
-        >
-          {reaction ? (
-            <ReactionCard
-              reaction={reaction}
-              status={youStatus}
-              settled={reactionSettled}
-              speakerName={tableSpeaker?.name ?? null}
-              lessonReady={reactionSettled && (reveal.plan?.pauseAt !== 'sheet' || shown('sheet'))}
-              completion={completion}
-              done={done}
-              walkedOut={room.walkedOut}
-              reduced={reduced}
-              pushbackChoice={pushbackChoice}
-              onResolvePushback={resolvePushback}
-              onContinue={continueReaction}
-              onFinish={reactionSettled ? finish : reveal.skip}
-            />
-          ) : (
-            <div className="flex flex-col gap-2">
-              {/* The next speaker's line holds the table first (Round 11, T4): the options rise once it has been read. */}
-              {!reveal.showOptions && !done && (
-                <div data-entrance="" className="flex min-h-tap flex-1 items-center justify-between gap-3">
-                  <YouStatus status={youStatus} />
-                  <button
-                    type="button"
-                    data-skip=""
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      reveal.skip();
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-small font-medium text-slate transition hover:text-ink"
+        {/* While a line plays the dock is one slim row. The space its cards need stays reserved, so the table never moves. */}
+        <div className="mt-3 sm:mt-4 lg:mt-0" style={dockRest ? { minHeight: dockRest } : undefined}>
+          <div
+            ref={dockRef}
+            data-dock=""
+            data-attn={attn.dock}
+            onPointerMove={stirred}
+            onKeyDown={stirred}
+            className={`room-action-dock p-3 sm:p-4 lg:px-5 lg:py-3 ${!youLit && !catching ? 'justify-center' : ''}`}
+          >
+            {reaction ? (
+              <ReactionCard
+                reaction={reaction}
+                status={youStatus}
+                settled={reactionSettled}
+                speakerName={tableSpeaker?.name ?? null}
+                lessonReady={reactionSettled && (reveal.plan?.pauseAt !== 'sheet' || shown('sheet'))}
+                completion={completion}
+                done={done}
+                walkedOut={room.walkedOut}
+                reduced={reduced}
+                pushbackChoice={pushbackChoice}
+                onResolvePushback={resolvePushback}
+                onContinue={continueReaction}
+                onFinish={reactionSettled ? finish : reveal.skip}
+              />
+            ) : (
+              <div className="flex flex-col gap-2">
+                {/* The next speaker's line holds the table first (Round 11, T4): the options rise once it has been read. */}
+                {!reveal.showOptions && !done && (
+                  <div data-entrance="" className="flex min-h-tap flex-1 items-center justify-between gap-3">
+                    <YouStatus status={youStatus} />
+                    <button
+                      type="button"
+                      data-skip=""
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        reveal.skip();
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-small font-medium text-slate transition hover:text-ink"
+                    >
+                      Skip
+                      <span className="hidden rounded-xs border border-rule-strong px-1 t-small font-medium text-slate lg:inline">Enter</span>
+                    </button>
+                  </div>
+                )}
+                {reveal.showOptions && beat?.catchLine && catching && <CatchTheLine key={`catch-${beat.id}`} count={beat.catchLine.sentences.length} reduced={reduced} />}
+
+                {reveal.showCatch && reveal.catchNote && (
+                  <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />
+                )}
+
+                {/* The slider and stance mechanics were retired in R2: each mapped one fixed control to the elite move on every
+                    path, and the player committed a line they never read (docs/ux-teardown-r2-output.md, I.1). */}
+                {!reveal.showOptions ? null : beat && !catching && tier === 4 && beat.signal === 'paper_process' ? (
+                  <RedlineClauseBeat beat={beat} onCommit={(index) => commit(index)} />
+                ) : beat && !catching && (
+                  <YourMoves
+                    key={`${beat.id}-${room.attempts}`}
+                    beat={beat}
+                    table={table}
+                    accountSeed={accountSeed}
+                    hints={hints && !isBoss}
+                    reduced={reduced}
+                    live={reveal.live}
+                    hovered={hoveredMoveIdx}
+                    onHover={setHoveredMoveIdx}
+                    parkedPointer={parkedPointer}
+                    aside={carried?.rows?.length ? <CarriedChip carried={carried} /> : undefined}
+                    onCommit={commit}
                   >
-                    Skip
-                    <span className="hidden rounded-xs border border-rule-strong px-1 t-small font-medium text-slate lg:inline">Enter</span>
-                  </button>
-                </div>
-              )}
-              {reveal.showOptions && beat?.catchLine && catching && (
-                <CatchTheLine key={`catch-${beat.id}`} line={beat.catchLine} reduced={reduced} live={reveal.live} onCommit={commit} />
-              )}
+                    {roomCue ? (
+                      <HintStrip
+                        id={roomCue}
+                        title={onboardingWords.room_controls.title}
+                        body={
+                          <>
+                            {onboardingWords.room_controls.body}
+                            <span className="hidden lg:inline"> {onboardingWords.room_controls.keys}</span>
+                          </>
+                        }
+                        onDismiss={() => completeOnboarding('onb_room_controls')}
+                      />
+                    ) : null}
+                  </YourMoves>
+                )}
 
-              {reveal.showCatch && reveal.catchNote && (
-                <CatchVerdict good={reveal.catchNote.good} risk={reveal.catchNote.risk} why={reveal.catchNote.why} />
-              )}
-
-              {/* The slider and stance mechanics were retired in R2: each mapped one fixed control to the elite move on every
-                  path, and the player committed a line they never read (docs/ux-teardown-r2-output.md, I.1). */}
-              {!reveal.showOptions ? null : beat && !catching && (beat.skillId === 'C3' || beat.skillId === 'C5') ? (
-                <ProofPinDropBeat beat={beat} onCommit={(index) => commit(index)} />
-              ) : beat && !catching && tier === 4 && beat.signal === 'paper_process' ? (
-                <RedlineClauseBeat beat={beat} onCommit={(index) => commit(index)} />
-              ) : beat && !catching && (
-                <YourMoves
-                  key={`${beat.id}-${room.attempts}`}
-                  beat={beat}
-                  table={table}
-                  activeSpeaker={activeSpeaker}
-                  accountSeed={accountSeed}
-                  hints={hints && !isBoss}
-                  reduced={reduced}
-                  live={reveal.live}
-                  hovered={hoveredMoveIdx}
-                  onHover={setHoveredMoveIdx}
-                  parkedPointer={parkedPointer}
-                  aside={carried?.rows?.length ? <CarriedChip carried={carried} /> : undefined}
-                  onCommit={commit}
-                >
-                  {roomCue ? (
-                    <HintStrip
-                      id={roomCue}
-                      title={onboardingWords.room_controls.title}
-                      body={
-                        <>
-                          {onboardingWords.room_controls.body}
-                          <span className="hidden lg:inline"> {onboardingWords.room_controls.keys}</span>
-                        </>
-                      }
-                      onDismiss={() => completeOnboarding('onb_room_controls')}
-                    />
-                  ) : pinCue ? (
-                    <HintStrip
-                      id={pinCue}
-                      title={onboardingWords.pin_proofs.title}
-                      body={fillCue(onboardingWords.pin_proofs.body, podNames)}
-                      onDismiss={() => completeOnboarding('onb_pin_proofs')}
-                    />
-                  ) : null}
-                  {activeProofChips && (
-                    <ProofChipBar
-                      chips={activeProofChips}
-                      pinnedIds={pinnedChips}
-                      onToggle={toggleProofChip}
-                    />
-                  )}
-                </YourMoves>
-              )}
-
-              {done && !beat && (
-                <div className="flex items-center justify-end py-2">
-                  <button type="button" data-finish="" onClick={finish} className="btn-ink-cta">
-                    {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    <span className="rounded-xs bg-paper/15 px-1.5 py-0.5 text-small font-medium text-paper">Enter</span>
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
+                {done && !beat && (
+                  <div className="flex items-center justify-end py-2">
+                    <button type="button" data-finish="" onClick={finish} className="btn-ink-cta">
+                      {room.walkedOut ? 'See what went wrong' : 'See your debrief'}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <span className="rounded-xs bg-paper/15 px-1.5 py-0.5 text-small font-medium text-paper">Enter</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Leaving confirmation modal overlay (fixed z-50 so stage & dock never shift) */}

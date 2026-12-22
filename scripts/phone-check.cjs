@@ -69,6 +69,13 @@ async function settle(page) {
         continue;
       }
       // The moves only: a hint strip's close button shares the group but is not an option.
+      // Catch the line is played in the buyer's own line: tap a sentence, then the moves rise.
+      const sentence = page.locator('[data-catch-sentence]');
+      if (await sentence.count()) {
+        await sentence.first().click();
+        await page.waitForTimeout(300);
+        continue;
+      }
       const choices = page.locator('[data-dock] [data-choice-card]');
       const count = await choices.count();
       if (count === 0) break;

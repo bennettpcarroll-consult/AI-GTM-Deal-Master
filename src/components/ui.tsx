@@ -13,6 +13,7 @@ export function ProgressBar({
   value,
   max,
   label,
+  lead,
   caption,
   detail,
   tone = 'profit'
@@ -20,6 +21,8 @@ export function ProgressBar({
   value: number;
   max: number;
   label: string;
+  /** Said before the caption from sm up: a phone keeps the caption alone, so nothing clips. */
+  lead?: string;
   caption?: string;
   detail?: string;
   /** `leak` paints the filled part red: a meeting that ended on a walk-out (Round 14, A-014). */
@@ -63,6 +66,7 @@ export function ProgressBar({
       </div>
       {count && (
         <span className="text-small font-medium shrink-0 whitespace-nowrap font-medium tabular-nums text-ink">
+          {lead && <span className="hidden sm:inline">{lead} · </span>}
           {count}
           {detail && tone !== 'leak' && <span className="hidden font-normal text-slate lg:inline"> · {detail}</span>}
         </span>

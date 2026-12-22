@@ -43,10 +43,6 @@ describe('option neutrality (PRD v2 N5)', () => {
             const beat = currentBeat(setup.rc, state);
             if (!beat) break;
 
-            const activeKey = beat.speaker?.role
-              ? seats.find((s) => s.role === beat.speaker?.role || s.name === beat.speaker?.name)?.key
-              : undefined;
-
             if (beat.moves.length === 3) {
               const eliteIdx = beat.moves.findIndex((m) => m.kind === 'elite');
               if (eliteIdx >= 0 && eliteIdx < 3) {
@@ -59,8 +55,9 @@ describe('option neutrality (PRD v2 N5)', () => {
               const tag = intentTagForMove(move, beat);
               expect(isNeutralIntentTag(tag), `${path.clusterId}/${path.verticalId} T${tier}D${drillIndex + 1}: "${tag}"`).toBe(true);
 
-              const targets = targetStakeholdersForMove(move, seats, activeKey);
-              expect(targets.length, `${path.clusterId}/${path.verticalId} T${tier}D${drillIndex + 1} targets`).toBeGreaterThanOrEqual(1);
+              const targets = targetStakeholdersForMove(move, seats);
+              // Only people the move names, never a guess (2026-12-22): most moves name nobody.
+              expect(targets.length).toBeLessThanOrEqual(2);
               for (const id of targets) {
                 expect(seatKeys.has(id), `target "${id}" must exist in scene seats`).toBe(true);
               }

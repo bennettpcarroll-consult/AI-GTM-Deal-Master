@@ -86,18 +86,18 @@ export function ReactionCard({
         />
       )}
 
-      <div className="room-reaction-bar flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="room-reaction-bar flex flex-wrap items-center justify-between gap-3">
         {/* The lesson sits under the buyer's line it explains (2026-12-20, playthrough audit); the dock keeps who has the
             floor and the one action. */}
-        <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
+        <div className="flex min-w-0 flex-col justify-center gap-1.5">
           <YouStatus status={status} />
         </div>
 
-        <div className="flex shrink-0 items-center justify-end gap-4">
+        <div className={`flex items-center gap-4 ${settled && completion ? 'w-full justify-between sm:justify-end' : 'ml-auto shrink-0 justify-end'}`}>
           {settled && completion && (
             <div
               data-drill-complete=""
-              className={`flex flex-col items-end border-l border-tableHairline pl-4 text-right ${rise}`}
+              className={`flex min-w-0 flex-col sm:items-end sm:border-l sm:border-tableHairline sm:pl-4 sm:text-right ${rise}`}
               style={reduced ? undefined : { animationDelay: `${MOTION.beat.stagger * 2}ms` }}
             >
               <p className="t-small font-medium text-ink">{walkedOut ? loadCurriculum().room.meeting_end.walked_out : loadCurriculum().room.meeting_end.closed}</p>
@@ -167,11 +167,13 @@ export function MissLesson({ outcome, said }: { outcome: Outcome; said?: string 
   const why = outcome.failure?.lesson ?? outcome.why;
   return (
     <div data-feedback-stack="" className="animate-rise mt-3 flex flex-col gap-1.5 border-t border-tableHairline pt-2 text-left">
-      <div className="flex items-center justify-between gap-2">
-        <span data-verdict="" className="inline-flex items-center gap-1 rounded-full bg-deep px-3 py-1 text-small font-medium text-ink">
+      {/* One row on a desktop, so a long lesson never pushes the card over the people behind it. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 lg:flex-nowrap">
+        <span data-verdict="" className="inline-flex shrink-0 items-center gap-1 rounded-full bg-deep px-3 py-1 text-small font-medium text-ink">
           <MessageSquareWarning className="h-3.5 w-3.5" aria-hidden="true" />
           {headline}
         </span>
+        {why && <p className="order-last w-full t-small font-medium text-ink lg:order-none lg:w-auto lg:flex-1">{why}</p>}
         <button
           type="button"
           data-elite-toggle=""
@@ -187,7 +189,6 @@ export function MissLesson({ outcome, said }: { outcome: Outcome; said?: string 
           <span className="hidden rounded-xs border border-rule-strong px-1 t-small font-medium text-charcoal lg:inline">E</span>
         </button>
       </div>
-      {why && <p className="t-small font-medium text-ink">{why}</p>}
       {/* The Elite diff (room redesign spec 4.6): what you said, muted, over the move that wins, so the gap reads in one
           look. Your line is only repeated here when it is not already held above the reply (say it once). */}
       {showElite && (

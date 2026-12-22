@@ -147,6 +147,9 @@ export function WideTableStage({
   const isSeatedSpeaker = activeSeatIdx >= 0;
   const isUnseatedGuest = Boolean(activeSpeaker && !isSeatedSpeaker);
 
+  const guest = isUnseatedGuest ? castLookup(seats, accountSeed)(activeSpeaker) : undefined;
+  const guestName = activeSpeaker?.includes(', ') ? activeSpeaker : guest ? `${guest.firstName}, ${activeSpeaker}` : activeSpeaker;
+
   // Seat layout mapping:
   // 4-seat horseshoe: [0: left-flank, 1: far-left, 2: far-right, 3: right-flank]
   // 5-seat arc:       [0: left-flank, 1: far-left, 2: far-center, 3: far-right, 4: right-flank]
@@ -333,9 +336,9 @@ export function WideTableStage({
             data-remote-speaker=""
             className="inline-flex items-center gap-2 rounded-full border border-tableInkBorder bg-paper py-0.5 pl-1 pr-3 t-small font-medium text-ink shadow-sm"
           >
-            <RolePortrait assignment={castLookup(seats, accountSeed)(activeSpeaker) ?? assignmentForRole(activeSpeaker ?? activeSpeakerEyebrow)} size="xs" />
+            <RolePortrait assignment={guest ?? assignmentForRole(activeSpeaker ?? activeSpeakerEyebrow)} size="xs" />
             <span>
-              {loadCurriculum().room.dialled_in} · {activeSpeakerEyebrow}
+              {loadCurriculum().room.dialled_in} · {guestName}
             </span>
           </span>
         ) : activeSpeakerEyebrow ? (

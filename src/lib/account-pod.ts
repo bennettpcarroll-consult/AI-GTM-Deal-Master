@@ -1,7 +1,6 @@
 import { PORTRAIT_MANIFEST, type CastMember } from '@/data/cast/cast-registry';
 import type { SignalId, Tier } from './curriculum/schema';
 import { assignRoomArchetypes, type ArchetypeAssignment, type CastSeat } from './role-archetypes';
-import type { SessionRecord } from './store';
 import { MINERAL_WASH } from './tokens';
 
 /**
@@ -45,20 +44,14 @@ export interface PreCallPlay {
   focusTag: PreCallFocusTag;
   openingBackchannelHint: string;
   preCallNote: string;
-  /** Keywords matched against ProofChip labels to highlight the aligned chip on entry. */
-  chipKeywords: string[];
 }
 
 export interface DelegationOption {
   id: string;
   title: string;
-  effectSummary: string;
+  /** What the asset proves, in a few words: shown when the carried pick is opened in the room. */
+  proof: string;
   assignedTo: PodRole;
-  unlocksProofChip: {
-    id: string;
-    label: string;
-    isTargetProof: true;
-  };
 }
 
 function hashSeed(input: string): number {
@@ -279,8 +272,7 @@ export function derivePreCallPlays({
         openingBackchannelHint: yearOne
           ? `Opening play locked: find the signing limit before ${yearOne} Year 1 goes to Finance, and hold price until then.`
           : 'Opening play locked: pin the volume first, then who signs above the cap.',
-        preCallNote: `I've prepped the cost sheet. Push early on who signs above the cap. ${rvpName} is on the backchannel with you.`,
-        chipKeywords: ['CFO', 'payback', 'cap', 'baseline', 'ACV', 'P&L', 'budget']
+        preCallNote: `I've prepped the cost sheet. Push early on who signs above the cap. ${rvpName} is on the backchannel with you.`
       }
     : {
         id: `play-consumption-t${tier}`,
@@ -289,8 +281,7 @@ export function derivePreCallPlays({
         openingBackchannelHint: yearOne
           ? `Opening play locked: tie the ${yearOne} Year 1 commit to measured throughput so Finance approves it.`
           : 'Opening play locked: get the volume and how much of it they commit in year one.',
-        preCallNote: `Let's pin a hard workload baseline in the first two turns. Once they name the volume, ${rvpName} and I have the pricing frame ready.`,
-        chipKeywords: ['baseline', 'volume', 'payback', 'throughput', 'cost', 'CFO', 'metric']
+        preCallNote: `Let's pin a hard workload baseline in the first two turns. Once they name the volume, ${rvpName} and I have the pricing frame ready.`
       };
 
   const technicalPlay: PreCallPlay = hasPaperOrComp
@@ -299,16 +290,14 @@ export function derivePreCallPlays({
         label: 'Lead with zero-retention & audit architecture',
         focusTag: 'security',
         openingBackchannelHint: `Opening play locked: neutralize InfoSec and incumbent FUD early with zero-data-retention and sovereign deployment proof.`,
-        preCallNote: `I've staged the zero-retention and VPC deployment brief. Put compliance on the table early so Legal doesn't ambush us at close.`,
-        chipKeywords: ['SOC2', 'VPC', 'retention', 'audit', 'InfoSec', 'security', 'self-hosted']
+        preCallNote: `I've staged the zero-retention and VPC deployment brief. Put compliance on the table early so Legal doesn't ambush us at close.`
       }
     : {
         id: `play-model-risk-t${tier}`,
         label: 'Lead with production accuracy and audit proof',
         focusTag: 'model_risk',
         openingBackchannelHint: `Opening play locked: ground evaluation criteria in audited production accuracy and frozen version governance, not demo polish.`,
-        preCallNote: `I've staged the production accuracy brief. Anchor them on audit gates before they compare list prices.`,
-        chipKeywords: ['accuracy', 'audit', 'benchmark', 'eval', 'latency', 'VPC', 'production']
+        preCallNote: `I've staged the production accuracy brief. Anchor them on audit gates before they compare list prices.`
       };
 
   return [commercialPlay, technicalPlay];
@@ -317,7 +306,7 @@ export function derivePreCallPlays({
 /**
  * Generates 2 side-by-side Delegation Options for the Internal Strategy Breakout Room
  * between Drill 1->2 and Drill 2->3. The chosen option persists per trajectory+drill and
- * unlocks a target Proof Chip inside the next drill's `ProofChipBar`.
+ * goes into the next meeting on the table.
  */
 export function deriveDelegationOptions({
   nextSignals,
@@ -338,36 +327,21 @@ export function deriveDelegationOptions({
     ? {
         id: `del-vpc-t${tier}-d${nextDrillNumber}`,
         title: 'Security and deployment brief',
-        effectSummary: `Unlocks an “Audited VPC & zero-retention proof” chip in Drill ${nextDrillNumber}.`,
         assignedTo: 'se',
-        unlocksProofChip: {
-          id: `delegated-vpc-t${tier}-d${nextDrillNumber}`,
-          label: 'Audited VPC & zero-retention proof',
-          isTargetProof: true
-        }
+        proof: 'Audited VPC & zero-retention proof'
       }
     : {
         id: `del-eval-t${tier}-d${nextDrillNumber}`,
         title: 'Production eval and latency dossier',
-        effectSummary: `Unlocks a “Production accuracy & SLA proof” chip in Drill ${nextDrillNumber}.`,
         assignedTo: 'se',
-        unlocksProofChip: {
-          id: `delegated-eval-t${tier}-d${nextDrillNumber}`,
-          label: 'Production accuracy & SLA proof',
-          isTargetProof: true
-        }
+        proof: 'Production accuracy & SLA proof'
       };
 
   const second: DelegationOption = {
     id: `del-roi-t${tier}-d${nextDrillNumber}`,
     title: sheet,
-    effectSummary: `Unlocks a “${sheet}” chip in Drill ${nextDrillNumber}.`,
     assignedTo: 'se',
-    unlocksProofChip: {
-      id: `delegated-roi-t${tier}-d${nextDrillNumber}`,
-      label: sheet,
-      isTargetProof: true
-    }
+    proof: sheet
   };
 
   return [first, second];

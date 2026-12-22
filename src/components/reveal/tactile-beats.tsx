@@ -1,49 +1,6 @@
 'use client';
 
-import { Pin } from 'lucide-react';
 import type { Beat } from '@/lib/deal-room';
-
-/**
- * Wave 2 Tactile Deal-Table Mechanic 2: Proof Pin-Drop (C3 / C5).
- * Tap a proof chip to pin it onto the buyer's blocker.
- */
-export function ProofPinDropBeat({
-  beat,
-  onCommit
-}: {
-  beat: Beat;
-  onCommit: (moveIndex: number) => void;
-}) {
-  return (
-    <div
-      data-anchor="options"
-      className="flex w-full flex-col gap-3 rounded-card border border-hairline bg-paper p-5 shadow-sm lg:p-6"
-    >
-      <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-2 t-small font-medium">
-          <Pin className="h-3.5 w-3.5 text-slate" aria-hidden="true" />
-          Drop proof on the table
-        </span>
-        <span className="text-small font-medium text-slate">Keys 1–{beat.moves.length}</span>
-      </div>
-      <div className="grid grid-cols-1 gap-2">
-        {beat.moves.map((move, index) => (
-          <button
-            key={move.text}
-            type="button"
-            onClick={() => onCommit(index)}
-            className="choice flex items-center gap-3 text-left"
-          >
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-sm border border-hairline bg-deep text-small font-medium text-slate">
-              {index + 1}
-            </span>
-            <span className="t-body text-ink">{move.text}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /**
  * Tactile Deal-Table Mechanic 4: MSA Paper-Process Redline Clause Card (Pillar 04).

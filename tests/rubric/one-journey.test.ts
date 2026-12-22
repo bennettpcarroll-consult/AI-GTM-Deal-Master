@@ -40,7 +40,7 @@ describe('one journey: one mission from the Deal card to the room', () => {
   });
 
   it('the room has one counter and the win conditions in full words; the deal line stays outside the room', () => {
-    expect(room).toContain('caption={`${meetingLabel} · ');
+    expect(room).toContain('lead={meetingLabel}');
     const roomPhase = room.slice(room.indexOf('<FocusScreen\n        layout="stage"\n        drillShell'), room.indexOf('export function HuddleView('));
     expect(roomPhase.length).toBeGreaterThan(1000);
     expect(roomPhase).not.toContain('{kicker}');

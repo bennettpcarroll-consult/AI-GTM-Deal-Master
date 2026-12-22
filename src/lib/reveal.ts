@@ -69,6 +69,8 @@ interface Span {
   mark?: 'setup-show' | 'options';
   /** The spoken line that takes the table when this span starts. */
   spot?: string;
+  /** Proof keeps its full reading time whatever the player's pace. */
+  full?: boolean;
 }
 
 /** The coaching line beside "Your move". One word verdicts never repeat it. */
@@ -126,6 +128,11 @@ export function lineOnStage(spots: { id: string; at: number }[], elapsedMs: numb
 /** Reading dwell before any pace scale. Capped per line, and never below the base. */
 export function replyDwellMs(words: number): number {
   return Math.min(MOTION.beat.readCap, MOTION.beat.readBase + MOTION.beat.readPerWord * Math.max(0, words));
+}
+
+/** The line that proves a signal stays up long enough to read in full. */
+export function proofDwellMs(words: number): number {
+  return Math.min(MOTION.beat.proofCap, MOTION.beat.proofBase + MOTION.beat.proofPerWord * Math.max(0, words));
 }
 
 /** How long your own line sits on the table before the room answers: said, not read, so quicker than a buyer's line. */
@@ -261,7 +268,9 @@ export function planReveal(input: RevealInput): RevealPlan {
       // Each speaker's line plays on its own, in order: a walk-out plays the trap reply before the exit line.
       added.replies.forEach((turn, index) => {
         if (index > 0) spans.push({ beat, motion: 0, dwell: MOTION.beat.handoff });
-        spans.push({ beat, motion: MOTION.dur.rise, dwell: replyDwellMs(countWords(turn.content)), spot: turn.id });
+        const words = countWords(turn.content);
+        const proves = input.outcome?.evidence?.level === 'verbatim' && input.outcome.evidence.turnId === turn.id;
+        spans.push({ beat, motion: MOTION.dur.rise, dwell: proves ? proofDwellMs(words) : replyDwellMs(words), full: proves, spot: turn.id });
       });
     }
     if (beat === 'read') spans.push({ beat, motion: MOTION.dur.rise, dwell: replyDwellMs(input.catchWords ?? 0) });
@@ -299,7 +308,7 @@ export function planReveal(input: RevealInput): RevealPlan {
     if (span.mark === 'setup-show' && setupAt === null) setupAt = Math.round(cursor);
     if (span.mark === 'options') optionsAt = Math.round(cursor);
     if (span.spot) spots.push({ id: span.spot, at: Math.round(cursor) });
-    cursor += span.motion * motion + span.dwell * dwell;
+    cursor += span.motion * motion + span.dwell * (span.full ? Math.max(1, dwell) : dwell);
   }
   const end = Math.round(cursor);
   if (order.includes('ready')) at.ready = Math.min(MOTION.beat.cap, end + Math.round(guard * motion));

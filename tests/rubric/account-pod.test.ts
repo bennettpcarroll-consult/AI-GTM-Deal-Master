@@ -7,7 +7,7 @@ import {
   deriveDelegationOptions,
   derivePreCallPlays
 } from '@/lib/account-pod';
-import { deriveBackchannelThread, proofChipsForBeat } from '@/lib/anti-quiz';
+import { deriveBackchannelThread } from '@/lib/anti-quiz';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { setUpRoom } from '@/lib/deal-room';
 import { allPaths } from '@/lib/paths';
@@ -82,7 +82,7 @@ describe('Account Pod (`SellerTeam`) system', () => {
     }
   });
 
-  it('derives Pre-Call Plays and Strategy Breakout Delegation Options that inject delegated target Proof Chips into the next drill', () => {
+  it('derives Pre-Call Plays and Strategy Breakout Delegation Options that say what each asset proves', () => {
     const pod = allocateAccountPod({
       accountSeed: 'foundation_models__banking_fsi',
       buyerSeats: [{ key: 'CFO', name: 'CFO', role: 'CFO' }],
@@ -107,23 +107,7 @@ describe('Account Pod (`SellerTeam`) system', () => {
     });
     expect(delegations).toHaveLength(2);
 
-    const chips = proofChipsForBeat(
-      {
-        id: 'open-paper',
-        kind: 'open',
-        signal: 'paper_process',
-        skillId: 'M5',
-        moves: []
-      },
-      'seed-pod',
-      { delegatedOption: delegations[0], playKeywords: plays[0].chipKeywords }
-    );
-    expect(chips).not.toBeNull();
-    expect(chips).toHaveLength(4);
-    const delegatedChip = chips!.find((c) => c.delegated);
-    expect(delegatedChip).toBeDefined();
-    expect(delegatedChip!.isTargetProof).toBe(true);
-    expect(delegatedChip!.label).toBe(delegations[0].unlocksProofChip.label);
+    for (const option of delegations) expect(option.proof.length).toBeGreaterThan(5);
   });
 
   it('routes multi-person #call-backchannel coaching across named SE, RVP, and Deal Desk pod members', () => {

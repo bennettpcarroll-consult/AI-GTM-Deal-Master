@@ -97,9 +97,9 @@ describe('dm_onboarding_v1 store', () => {
 
   it('lets one cue win at a time, in priority order', () => {
     expect(winningCue([])).toBeNull();
-    expect(winningCue(['onb_pin_proofs', 'onb_room_controls'])).toBe('onb_room_controls');
+    expect(winningCue(['onb_brief_drawer', 'onb_room_controls'])).toBe('onb_room_controls');
     expect(winningCue(['onb_settings_power', 'onb_first_arrival'])).toBe('onb_first_arrival');
-    expect(CUE_IDS.length).toBe(11);
+    expect(CUE_IDS.length).toBe(10);
     expect(Object.values(CUE_KIND).filter((kind) => kind === 'coachmark').length).toBe(4);
   });
 
@@ -129,7 +129,6 @@ describe('signpost copy', () => {
     ['deal_switcher', words.deal_switcher.body],
     ['huddle_strategy', words.huddle_strategy.body],
     ['room_controls', `${words.room_controls.body} ${words.room_controls.keys}`],
-    ['pin_proofs', words.pin_proofs.body],
     ['brief_drawer', words.brief_drawer.body],
     ['team_drawer', words.team_drawer.body],
     ['debrief_delta', words.debrief_delta.body],
@@ -143,10 +142,6 @@ describe('signpost copy', () => {
       expect(cueWords(filled), `${id}: ${filled}`).toBeLessThanOrEqual(MAX_CUE_WORDS);
       expect(filled, id).not.toMatch(/—|\{\w+\}/);
     }
-  });
-
-  it('never claims pinning is scored: the SE flags fit, the grade comes from buyer proof', () => {
-    expect(words.pin_proofs.body).not.toMatch(/score|trust|points/i);
   });
 });
 
@@ -184,7 +179,6 @@ describe('signposts are wired where their controls live', () => {
     expect(card).toMatch(/completeOnboarding\('onb_brief_drawer'\)/);
     expect(card).toMatch(/completeOnboarding\('onb_first_arrival'\);\s*markOnboardingDeal\(trajectory\.id\)/);
     expect(room).toMatch(/if \(next === 'drawer'\) \{\s*completeOnboarding\('onb_team_drawer'\)/);
-    expect(room).toMatch(/if \(next\.length === 2\) completeOnboarding\('onb_pin_proofs'\)/);
     expect(room).toMatch(/chooseMove\(rc, room, index\);\s*completeOnboarding\('onb_room_controls'\)/);
     expect(room).toMatch(/if \(!huddlePicked\) return;\s*completeOnboarding\('onb_huddle_strategy'\)/);
     expect(room.match(/completeOnboarding\('onb_debrief_delta'\)/g)?.length).toBeGreaterThanOrEqual(4);

@@ -34,18 +34,6 @@ export interface BackchannelMessage {
   isUnread: boolean;
 }
 
-export interface ProofChip {
-  id: string;
-  label: string;
-  isTargetProof: boolean;
-  /** True when this chip was carried in via a Stage 3 Internal Strategy Breakout delegation. */
-  delegated?: boolean;
-  /** True when this chip matches the Stage 1 Pre-Call Play focus. */
-  playAligned?: boolean;
-  /** Deal meeting number (1–12) where an earlier MEDDPICC pillar unlocked this proof as ammunition. */
-  verifiedInMeeting?: number;
-}
-
 export interface StakeholderCutIn {
   role: string;
   displayRole: string;
@@ -147,7 +135,6 @@ export function deriveBackchannelThread({
   skillLabel,
   tier,
   cutIn,
-  proofStatus,
   pushbackOutcome,
   pod,
   selectedPlay,
@@ -162,7 +149,6 @@ export function deriveBackchannelThread({
   skillLabel: (skillId: string) => string;
   tier: Tier;
   cutIn?: StakeholderCutIn | null;
-  proofStatus?: 'aligned' | 'off_target' | null;
   pushbackOutcome?: PushbackChoice | null;
   pod?: AccountPod;
   selectedPlay?: PreCallPlay | null;
@@ -217,7 +203,7 @@ export function deriveBackchannelThread({
       ...senderFor(openingRole),
       timestampLabel: 'Opening',
       body: delegatedOption
-        ? `Carried in your ${delegatedOption.title} — look for the “${delegatedOption.unlocksProofChip.label}” chip when proof opens.`
+        ? `Your ${delegatedOption.title} is on the table: ${delegatedOption.proof}.`
         : selectedPlay!.openingBackchannelHint,
       severity: 'coach',
       tag: delegatedOption ? 'Delegated asset' : 'Pre-call play',
@@ -302,31 +288,7 @@ export function deriveBackchannelThread({
     }
   }
 
-  // 4. Live tactical feedback from Proof Pinning or Hold-the-Line resolution.
-  if (proofStatus === 'aligned') {
-    messages.push({
-      id: `bc-proof-ok-${beat?.id ?? picks.length}`,
-      turnIndex: picks.length + 2,
-      ...senderFor('se'),
-      timestampLabel: 'Just now',
-      body: 'Both proofs answered the buyer blocker.',
-      severity: 'coach',
-      tag: '+Proof aligned',
-      isUnread: true
-    });
-  } else if (proofStatus === 'off_target') {
-    messages.push({
-      id: `bc-proof-off-${beat?.id ?? picks.length}`,
-      turnIndex: picks.length + 2,
-      ...senderFor('se'),
-      timestampLabel: 'Just now',
-      body: 'Those proof chips miss what Finance and InfoSec are testing—watch for skepticism on your next move.',
-      severity: 'warning',
-      tag: 'Off-target proof',
-      isUnread: true
-    });
-  }
-
+  // 4. The RVP on how you answered the price squeeze.
   if (pushbackOutcome === 'held') {
     messages.push({
       id: `bc-hold-ok-${picks.length}`,
@@ -366,99 +328,17 @@ export function deriveBackchannelThread({
   return messages.slice(-2);
 }
 
-function hashText(text: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i += 1) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-/**
- * Generates 4 concise Proof Chips (2 aligned targets + 2 plausible distractors) for high-stakes
- * open beats (`metrics`, `competition`, `paper_process`), deterministically shuffled.
- * When a delegated asset from a prior Strategy Breakout is active, it replaces one default
- * target chip as a tagged `delegated` proof chip.
- */
-export function proofChipsForBeat(
-  beat: Beat | null,
-  seed: string,
-  options?: {
-    delegatedOption?: DelegationOption | null;
-    playKeywords?: string[];
-    provenByMeeting?: Partial<Record<SignalId, number>>;
-  }
-): ProofChip[] | null {
-  if (!beat || beat.kind !== 'open' || !beat.signal) return null;
-  if (!['metrics', 'competition', 'paper_process'].includes(beat.signal)) return null;
-
-  const bank: Record<'metrics' | 'competition' | 'paper_process', ProofChip[]> = {
-    metrics: [
-      { id: 'm1', label: 'Baseline cost audit', isTargetProof: true },
-      { id: 'm2', label: '90-day payback gate', isTargetProof: true },
-      { id: 'm3', label: 'UI feature checklist', isTargetProof: false },
-      { id: 'm4', label: 'Seat-count discount', isTargetProof: false }
-    ],
-    competition: [
-      { id: 'c1', label: 'Production edge evals', isTargetProof: true },
-      { id: 'c2', label: 'Maintenance TCO gap', isTargetProof: true },
-      { id: 'c3', label: 'Competitor press quote', isTargetProof: false },
-      { id: 'c4', label: 'Roadmap promise list', isTargetProof: false }
-    ],
-    paper_process: [
-      { id: 'p1', label: 'Zero-retention clause', isTargetProof: true },
-      { id: 'p2', label: 'VPC key boundary', isTargetProof: true },
-      { id: 'p3', label: 'Generic slide deck', isTargetProof: false },
-      { id: 'p4', label: 'Verbal SLA assurance', isTargetProof: false }
-    ]
-  };
-
-  const signalKey = beat.signal as 'metrics' | 'competition' | 'paper_process';
-  const base = bank[signalKey].map((chip) => ({ ...chip }));
-
-  if (options?.delegatedOption) {
-    base[0] = {
-      id: options.delegatedOption.unlocksProofChip.id,
-      label: options.delegatedOption.unlocksProofChip.label,
-      isTargetProof: true,
-      delegated: true
-    };
-  }
-
-  const proven = options?.provenByMeeting;
-  const backingFor = (idx: number): number | undefined => {
-    if (!proven) return undefined;
-    if (signalKey === 'metrics') {
-      return idx === 0 ? (proven.identify_pain ?? proven.metrics) : (proven.metrics ?? proven.economic_buyer);
-    }
-    if (signalKey === 'competition') {
-      return idx === 0 ? (proven.decision_criteria ?? proven.competition) : (proven.metrics ?? proven.identify_pain);
-    }
-    return idx === 0 ? (proven.decision_criteria ?? proven.paper_process) : (proven.decision_process ?? proven.paper_process);
-  };
-
-  const keywords = (options?.playKeywords ?? []).map((kw) => kw.toLowerCase());
-  const annotated = base.map((chip, idx) => {
-    const verifiedInMeeting = chip.isTargetProof ? backingFor(idx) : undefined;
-    return {
-      ...chip,
-      playAligned:
-        chip.isTargetProof &&
-        keywords.length > 0 &&
-        keywords.some((kw) => chip.label.toLowerCase().includes(kw)),
-      ...(verifiedInMeeting ? { verifiedInMeeting } : {})
-    };
-  });
-
-  return [...annotated].sort((a, b) => hashText(`${seed}:${beat.id}:${a.id}`) - hashText(`${seed}:${beat.id}:${b.id}`));
-}
-
 /**
  * Deterministic stakeholder cut-in metadata for Pillar 2–4 high-stakes beats.
- * Always maps to role titles (never real named executives — G10).
+ * Always maps to role titles (never real named executives — G10). Only someone who speaks in this meeting cuts in: a
+ * "joined" badge for a person who never says a word promised a voice the room did not have (2026-12-22).
  */
-export function cutInForBeat(beat: Beat | null, tier: Tier): StakeholderCutIn | null {
+export function cutInForBeat(beat: Beat | null, tier: Tier, speakers: readonly string[]): StakeholderCutIn | null {
+  const cutIn = cutInRole(beat, tier);
+  return cutIn && speakers.some((role) => role.includes(cutIn.role) || role.includes(cutIn.displayRole)) ? cutIn : null;
+}
+
+function cutInRole(beat: Beat | null, tier: Tier): StakeholderCutIn | null {
   if (!beat || tier < 2 || !beat.signal) return null;
   if (beat.signal === 'paper_process') {
     return {
