@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REVEAL_BEATS } from '@/lib/reveal';
@@ -135,7 +135,7 @@ describe('attention system', () => {
     expect(room).toContain('data-next-meeting');
   });
 
-  it('R2 wave 2: one posture vocabulary, you speak first, the table listens, voices on the sound switch', () => {
+  it('R2 wave 2: one posture vocabulary, you speak first, the table listens', () => {
     const room = read('src/components/room-session.tsx');
     const stage = read('src/components/reveal/wide-table-stage.tsx');
     // One vocabulary: seats and debrief read room.json, no second word list.
@@ -149,8 +149,6 @@ describe('attention system', () => {
     // Listeners: display only, from room.json words.
     expect(stage).toContain('data-listener-cue');
     expect(room).toContain('listenerCues(curriculum.room.listener_cues');
-    // Voices: spoken through the AudioDirector, gated on the room's sound switch.
-    expect(room).toMatch(/<SpokenLine[\s\S]*?enabled=\{effectiveSound\}/);
   });
 
   it('R2 wave 2: listener cues never come from the speaker, cap at two, and repeat the same way', () => {
@@ -289,21 +287,12 @@ describe('Round 7 wave 1: the meeting ends cleanly, one miss is one red', () => 
     expect(room).toContain('detail={`${progress.value} of ${progress.max}`}');
   });
 
-  it('truth fixes: forecast label on the Brief card, missed signals stay in call notes, no stock redline, voices by face', async () => {
+  it('truth fixes: forecast label on the Brief card, missed signals stay in call notes, no stock redline', async () => {
     // Round 9 T2, Round 10 B-014: the forecast label reads once per screen: the deal page's pulse, the header elsewhere.
     expect(read('src/components/app-shell.tsx')).toContain('{forecast.label}');
     expect(read('src/components/app-shell.tsx')).toContain("forecast.verified > 0 && !pathname?.startsWith('/path')");
     expect(read('src/components/deal-card.tsx')).toContain('forecastFor(');
     expect(read('src/components/reveal/tactile-beats.tsx')).not.toContain('§ 9.2');
-    const { pickVoice } = await import('@/lib/audio-director');
-    const voices = [
-      { name: 'Samantha', lang: 'en-US' },
-      { name: 'Daniel', lang: 'en-GB' },
-      { name: 'Thomas', lang: 'fr-FR' }
-    ];
-    expect(pickVoice(voices, 'Gemma, CFO', 'feminine')!.name).toBe('Samantha');
-    expect(pickVoice(voices, 'Malcolm, Procurement', 'masculine')!.name).toBe('Daniel');
-    expect(pickVoice(voices, 'Anyone', undefined)!.lang.startsWith('en')).toBe(true);
     const bindings = { metrics: { bars: 0, transcript_turn_id: null }, economic_buyer: { bars: 0, transcript_turn_id: null } } as unknown as Parameters<typeof dealBook>[0][number]['bindings'];
     const book = dealBook([{ tier: 1, mode: 'drill', drillId: 'd1', createdAt: '2026-12-01', bindings, transcript: [] }], () => 0, (signal) => signal, (role) => role, () => ['metrics', 'economic_buyer']);
     expect(book[0]!.gaps.map((gap) => gap.signal)).toEqual(['metrics', 'economic_buyer']);
@@ -345,7 +334,7 @@ describe('Round 7 wave 2: the deal remembers', () => {
   });
 
   it('the meeting closes: the lamp lowers, and a failed debrief leads with what is still to win', () => {
-    expect(stage).toContain('data-meeting-ended');
+    expect(read('src/components/reveal/boardroom-stage.tsx')).toContain('data-meeting-ended');
     // Round 8 (T7): what is still to win is said once, in the anchor's own words, right under the headline.
     expect(room).toContain('data-debrief-anchor');
     expect(loadCurriculum().room.huddle.still_missing).toContain('{a}');
@@ -419,10 +408,10 @@ describe('Round 7 wave 4: one studio', () => {
 });
 
 describe('Voice off (Benney, 2026-12-13)', () => {
-  it('buyer lines are not spoken until a voice is worth hearing', async () => {
-    const { VOICE_ON } = await import('@/lib/audio-director');
-    expect(VOICE_ON).toBe(false);
-    expect(read('src/lib/audio-director.ts')).toContain('if (!VOICE_ON ||');
+  it('nothing speaks a buyer line, and no control offers to: the voice layer is deleted (2026-12-22)', () => {
+    expect(existsSync(join(ROOT, 'src/lib/audio-director.ts'))).toBe(false);
+    expect(existsSync(join(ROOT, 'public/audio'))).toBe(false);
+    expect(read('src/components/room-session.tsx')).not.toMatch(/speechSynthesis|SpokenLine|Playback speed/);
   });
 });
 
@@ -455,9 +444,8 @@ describe('Round 8 wave 1: one beat, one voice', () => {
     expect(stage).toContain('seatPostureFor(state, seat.key)');
   });
 
-  it('one option looks active at a time, and no speed control while the voice is off', () => {
+  it('one option looks active at a time', () => {
     expect(read('src/app/globals.css')).toContain(".room-choice-card:focus-visible:not(:hover) { @apply outline-0; }");
-    expect(room).toContain('{VOICE_ON && <button');
   });
 });
 

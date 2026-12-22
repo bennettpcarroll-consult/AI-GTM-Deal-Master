@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import { PORTRAIT_MANIFEST } from '@/data/cast/cast-registry';
 import {
   allocateAccountPod,
-  computePodAlignment,
   deriveDelegationOptions,
   derivePreCallPlays
 } from '@/lib/account-pod';
@@ -15,7 +14,6 @@ import { allPaths } from '@/lib/paths';
 import { assignRoomArchetypes, type CastSeat } from '@/lib/role-archetypes';
 import {
   addOrActivateTrajectory,
-  adjustPodAlignment,
   emptyAppState,
   setPodDelegatedAsset,
   setPodPreCallPlay
@@ -189,7 +187,7 @@ describe('Account Pod (`SellerTeam`) system', () => {
     expect(legalThread.at(-1)?.senderName).toBe(pod.members.deal_desk.shortName);
   });
 
-  it('persists Pre-Call Plays, Delegated Breakout Assets, and Pod Alignment with strict trajectory isolation', () => {
+  it('persists Pre-Call Plays, and Delegated Breakout Assets with strict trajectory isolation', () => {
     let state = addOrActivateTrajectory(emptyAppState(), 'compute_infra', 'banking_fsi', []);
     const firstId = state.activeTrajectoryId!;
     state = addOrActivateTrajectory(state, 'foundation_models', 'healthcare', []);
@@ -197,17 +195,12 @@ describe('Account Pod (`SellerTeam`) system', () => {
 
     state = setPodPreCallPlay(state, firstId, '1:0', 'play-commercial-t1');
     state = setPodDelegatedAsset(state, firstId, '1:1', 'del-vpc-t1-d2');
-    state = adjustPodAlignment(state, firstId, 3);
 
     const first = state.trajectories.find((t) => t.id === firstId)!;
     const second = state.trajectories.find((t) => t.id === secondId)!;
     expect(first.pod?.selectedPlays?.['1:0']).toBe('play-commercial-t1');
     expect(first.pod?.delegatedAssets?.['1:1']).toBe('del-vpc-t1-d2');
     expect(second.pod).toBeUndefined();
-
-    const alignment = computePodAlignment([], first.pod?.alignmentBonus ?? 0);
-    expect(alignment.score).toBe(89);
-    expect(alignment.label).toBe('High conviction');
   });
 
   it('one huddle replaces the briefing and the Strategy Room (Round 8, T2): the pod talks, one pick, walk in, no gauge', () => {

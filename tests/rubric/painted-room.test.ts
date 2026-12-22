@@ -91,7 +91,7 @@ describe('boardroom stage, multi-room registry', () => {
     expect(stageFile).toContain('aria-hidden="true"');
     for (const retired of ['mood', 'exterior', 'transition-opacity']) expect(stageFile).not.toContain(retired);
     const wide = read('src/components/reveal/wide-table-stage.tsx');
-    expect(wide).toContain('if (art) {');
+    expect(wide).toContain('<BoardroomStage');
     expect(wide).toContain('topCenter: renderSeat(topSeats[1], 2)');
   });
 

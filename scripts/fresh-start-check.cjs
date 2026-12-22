@@ -65,10 +65,9 @@ async function clearFromSettings(page) {
     await page.goto(`${base}/`);
     for (let key = 1; key <= 4; key += 1) {
       await page.keyboard.press(String(key));
-      await page.waitForTimeout(200);
-      const next = heroCta(page);
-      if (await page.getByText('Next rung').count()) {
-        await next.click();
+      await page.waitForTimeout(1200);
+      if (await page.locator('[data-outcome="proven"]').count()) {
+        await heroCta(page).click();
         break;
       }
     }
