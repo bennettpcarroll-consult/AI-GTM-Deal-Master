@@ -7,6 +7,7 @@ import { enterAdvances } from '@/lib/reveal';
 import { publicAsset } from '@/lib/logos';
 import { RADIUS } from '@/lib/tokens';
 import { BRAND_NAME } from '@/components/logo';
+import { roomSource } from '../helpers/room';
 
 /**
  * Outside UX/UI audit, 2026-12-05 (docs/qa/2026-12-05-ux-ui-audit.md). Each block guards one verified finding so the
@@ -21,7 +22,7 @@ function tsx(dir: string): string[] {
   });
 }
 const sources = tsx('src').map((path) => ({ path, text: read(path) }));
-const room = read('src/components/room-session.tsx');
+const room = roomSource();
 
 describe('P0: one cast from room to debrief', () => {
   it('names every buyer in the debrief from the room table, never from a separate name hash', () => {

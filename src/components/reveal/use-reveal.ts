@@ -7,6 +7,7 @@ import {
   beatForElapsed,
   countWords,
   lineOnStage,
+  nextRevealChange,
   noteReveal,
   planReveal,
   skipLandsOn,
@@ -84,7 +85,7 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
 
   useEffect(() => {
     if (!run) return;
-    let frame = 0;
+    let timer = 0;
     const tick = () => {
       const elapsed = run.skipped ? run.plan.plannedMs : performance.now() - run.startedAt;
       const next = beatForElapsed(run.plan, elapsed, { skipped: run.skipped, resumed: run.resumed });
@@ -103,10 +104,15 @@ export function useReveal(opts: { coached: boolean; soundOn: boolean; reduced: b
       const unlocked = next === 'ready' && performance.now() >= unlockAt;
       setLive((current) => (current === unlocked ? current : unlocked));
       const holding = next !== 'ready' && !(next === 'sheet' && !run.resumed);
-      if (holding || (next === 'ready' && performance.now() < unlockAt)) frame = requestAnimationFrame(tick);
+      const waiting = holding || (next === 'ready' && performance.now() < unlockAt);
+      if (!waiting) return;
+      // Sleep until the next beat, line or unlock: the plan already says when each lands.
+      const change = run.skipped ? null : nextRevealChange(run.plan, elapsed);
+      const wait = change === null ? unlockAt - performance.now() : change - elapsed;
+      timer = window.setTimeout(tick, Math.max(1, Math.ceil(wait)));
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    timer = window.setTimeout(tick, 0);
+    return () => window.clearTimeout(timer);
   }, [run]);
 
   useEffect(() => {

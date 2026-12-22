@@ -6,6 +6,7 @@ import { catalogueFor, moduleForMeeting, moduleOutcome } from '../../src/lib/mod
 import { allPaths } from '../../src/lib/paths';
 import { loadRegion, rulesFor } from '../../src/lib/region';
 import type { Trajectory } from '../../src/lib/store';
+import { roomSource } from '../helpers/room';
 
 /**
  * Round 13 (Benney, 2026-12-14): Skills is the market. Regulation, competition and how each industry buys are
@@ -83,7 +84,7 @@ describe('Round 13: Skills is the market', () => {
   it('wires the module both ways: the deal card and huddle name it, the debrief credits it or sends you back to it', () => {
     const card = readFileSync('src/components/deal-card.tsx', 'utf8');
     expect(card).toContain('moduleForMeeting(');
-    const room = readFileSync('src/components/room-session.tsx', 'utf8');
+    const room = roomSource();
     for (const mark of ['data-huddle-module', 'huddle_carry', 'data-module-paid', 'data-module-replay', 'moduleOutcome(']) expect(room, mark).toContain(mark);
   });
 

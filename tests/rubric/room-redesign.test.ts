@@ -6,6 +6,7 @@ import { SIGNAL_IDS } from '../../src/lib/curriculum/schema';
 import { chooseMove, currentBeat, roomDone, setUpRoom } from '../../src/lib/deal-room';
 import { allPaths } from '../../src/lib/paths';
 import { proofSpan } from '../../src/lib/proof-span';
+import { roomSource } from '../helpers/room';
 
 /**
  * Tactical Boardroom, wave 2 (Benney picked the direction on 2026-12-20; spec docs/room-redesign-spec.md): one header row
@@ -15,7 +16,7 @@ import { proofSpan } from '../../src/lib/proof-span';
  */
 const ROOT = join(__dirname, '../..');
 const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
-const room = read('src/components/room-session.tsx');
+const room = roomSource();
 const ribbon = read('src/components/reveal/deal-telemetry-ribbon.tsx');
 const huddle = read('src/components/reveal/huddle.tsx');
 const stage = read('src/components/reveal/wide-table-stage.tsx');

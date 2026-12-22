@@ -24,6 +24,7 @@ import { anchorDelta, foldCompensation, scrollCameFromUser } from '../../src/com
 import { remember, type TrackEvent } from '../../src/lib/telemetry';
 import { MOTION } from '../../src/lib/tokens';
 import ratchet from './qa-ratchet.json';
+import { roomSource } from '../helpers/room';
 
 const curriculum = loadCurriculum();
 const signals = signalDefinitions(curriculum);
@@ -259,7 +260,7 @@ describe('reveal: scroll follows the newest beat', () => {
 });
 
 describe('reveal: the room plays it as a conversation (Round 11)', () => {
-  const room = readFileSync(join(__dirname, '../../src/components/room-session.tsx'), 'utf8');
+  const room = roomSource();
   it('keeps your line on the table, moves on after a strong move, and lets the next speaker enter first', () => {
     expect(room).toContain('data-your-line="held"');
     expect(room).toMatch(/reaction\.outcome\.kind !== 'elite' \|\| reaction\.pushback\) return;\s*if \(reveal\.beat === 'next' \|\| reveal\.beat === 'ready'\) continueReaction\(\);/);

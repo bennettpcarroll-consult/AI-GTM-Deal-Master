@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CATEGORY_COLOR, COLOR, HERO, MOTION, RADIUS, RAMP, SPACE_NAMED, SPACE_STEPS, TYPE, WIDTH, fluid } from '@/lib/tokens';
+import { roomSource } from '../helpers/room';
 
 /**
  * The design system gate (docs/design-system.md). Benney, 2026-11-29: one clear descending hierarchy.
@@ -169,7 +170,7 @@ describe('design system: colour', () => {
     const start = components.find(({ path }) => path.endsWith('app/start/page.tsx'))!.text;
     const logo = components.find(({ path }) => path.endsWith('components/company-logo.tsx'))!.text;
     const pathPage = components.find(({ path }) => path.endsWith('app/path/page.tsx'))!.text;
-    const room = components.find(({ path }) => path.endsWith('components/room-session.tsx'))!.text;
+    const room = roomSource();
     const concept = components.find(({ path }) => path.endsWith('app/concept/[tier]/concept-page.tsx'))!.text;
     const recap = components.find(({ path }) => path.endsWith('app/recap/[tier]/recap-page.tsx'))!.text;
     const skills = components.find(({ path }) => path.endsWith('app/skills/page.tsx'))!.text;
@@ -300,7 +301,7 @@ describe('brand identity hierarchy (system PRD section 6.2)', () => {
 
   it('shares one proof meter between the deal page and the debrief', () => {
     expect(read(join(ROOT, 'src/components/deal-card.tsx')).text).toContain('<ProofMeter');
-    expect(read(join(ROOT, 'src/components/room-session.tsx')).text).toContain('<ProofMeter');
+    expect(roomSource()).toContain('<ProofMeter');
     expect(read(join(ROOT, 'src/components/ui.tsx')).text).toContain('function ProofMeter');
   });
 
@@ -333,7 +334,7 @@ describe('brand identity hierarchy (system PRD section 6.2)', () => {
     expect(header).toContain('<TopBarControl');
     expect(read(join(ROOT, 'src/components/ui.tsx')).text).toContain('h-control');
     expect(read(join(ROOT, 'src/components/ui.tsx')).text).toContain('whitespace-nowrap');
-    const debrief = read(join(ROOT, 'src/components/room-session.tsx')).text;
+    const debrief = roomSource();
     expect(debrief).toContain('<DebriefHeader');
     expect(debrief).toContain('data-debrief-anchor');
   });

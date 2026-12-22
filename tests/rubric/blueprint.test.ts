@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { roomSource } from '../helpers/room';
 
 /**
  * Gates from the outside end-to-end UX blueprint (2026-12-09, ledger docs/qa/2026-12-09-ux-blueprint.md):
@@ -10,14 +11,16 @@ const read = (file: string) => readFileSync(join(__dirname, '../..', file), 'utf
 
 describe('UX blueprint fixes', () => {
   it('keeps the room neutral: a layer colour is never a room accent', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).not.toContain('categoryStyle');
     expect(room).toMatch(/const color = COLOR\.ink;/);
   });
 
   it('keeps one top bar from the setup to the last turn', () => {
-    const room = read('src/components/room-session.tsx');
-    expect(room.match(/\{roomControls\}/g)?.length).toBe(2);
+    const room = roomSource();
+    expect(room.match(/(?<!=)\{roomControls\}/g)?.length).toBe(2);
+    // Built once, shown in both phases: the huddle takes the same controls the room shows.
+    expect(room.match(/const roomControls = /g)?.length).toBe(1);
     expect(room.match(/<BriefSheet trajectory=\{trajectory\} tip=\{briefTip\} \/>/g)?.length).toBe(2);
     expect(room).not.toMatch(/<p className="t-label" style=\{\{ color \}\}>\s*\{kicker\}/);
   });

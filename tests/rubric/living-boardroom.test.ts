@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { SHARED_LAYERS } from '../../src/lib/room-stages';
+import { roomSource } from '../helpers/room';
 
 /**
  * The Living Boardroom (2026-12-21, Benney's homepage audit: Concept A hero, Concept B dossier below, plus the Wave 1
@@ -38,13 +39,13 @@ describe('front door, the Living Boardroom', () => {
 
 describe('Wave 1 seams from the walkthrough', () => {
   it('lets Enter open the debrief unless focus sits on a control that opens something', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).toContain("target?.closest('a[href], button[aria-expanded], button[aria-haspopup]')");
     expect(room).not.toContain("const control = target?.closest('a, button');");
   });
 
   it('stamps the debrief with the Deal Desk verdict', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).toContain("data-desk-stamp={stamp}");
     expect(room).toContain("{...stampArt(stamp)}");
     expect(loadCurriculum().room.deal_desk.stamp).toEqual({ approved: 'Approved', held: 'Held', slipped: 'Slipped' });
@@ -85,7 +86,7 @@ describe('living boardroom, wave 2', () => {
   });
 
   it('keeps the room faintly behind the Deal Desk verdict', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).toMatch(/<div aria-hidden="true" data-debrief-room="" className="pointer-events-none fixed inset-0 -z-10 select-none">/);
     expect(room).toContain('className="h-full w-full object-cover opacity-20"');
   });
@@ -119,7 +120,7 @@ describe('living boardroom, wave 3', () => {
   });
 
   it('docks the carried sheet by your moves on a phone, its peek inside the screen', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).toContain('aside={carried?.rows?.length ? <CarriedChip carried={carried} /> : undefined}');
     expect(room).toContain('{aside && <div data-carried-phone="" className="lg:hidden">{aside}</div>}');
     expect(read('src/components/reveal/deal-telemetry-ribbon.tsx')).toContain('w-max max-w-coachmark flex-col lg:max-w-column');
@@ -149,7 +150,7 @@ describe('living boardroom, painted art batch 1', () => {
 
   it('lays the paper the meeting turns on across the table', () => {
     expect(Object.keys(SHARED_LAYERS.props).sort()).toEqual(['competitor-battlecard', 'cost-sheet', 'mutual-action-plan', 'redline-msa', 'security-brief']);
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(room).toContain('prop: tableProp');
     expect(room).toMatch(/roomSignals\.includes\('paper_process'\)\s*\?\s*'redline-msa'/);
     expect(room).toMatch(/roomSignals\.includes\('decision_process'\)\s*\?\s*'mutual-action-plan'/);

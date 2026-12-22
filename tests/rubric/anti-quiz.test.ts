@@ -12,6 +12,7 @@ import { loadCurriculum } from '@/lib/curriculum/load';
 import { SIGNAL_IDS, type SignalId } from '@/lib/curriculum/schema';
 import type { Pick } from '@/lib/deal-room';
 import type { Binding } from '@/lib/simulator';
+import { roomSource } from '../helpers/room';
 
 function emptyBindings(): Record<SignalId, Binding> {
   return Object.fromEntries(
@@ -114,7 +115,7 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
     const root = join(__dirname, '../..');
     const sheet = readFileSync(join(root, 'src/components/reveal/deal-sheet.tsx'), 'utf8');
     const thread = readFileSync(join(root, 'src/components/reveal/backchannel-thread.tsx'), 'utf8');
-    const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8');
+    const room = roomSource();
     const chips = readFileSync(join(root, 'src/components/reveal/proof-chip-bar.tsx'), 'utf8');
     const hold = readFileSync(join(root, 'src/components/reveal/hold-the-line.tsx'), 'utf8');
 
@@ -152,7 +153,7 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
     expect(chips!.filter((c) => !c.isTargetProof).every((c) => c.verifiedInMeeting === undefined)).toBe(true);
 
     const root = join(__dirname, '../..');
-    const room = readFileSync(join(root, 'src/components/room-session.tsx'), 'utf8');
+    const room = roomSource();
     const ribbon = readFileSync(join(root, 'src/components/reveal/deal-telemetry-ribbon.tsx'), 'utf8');
     expect(room).toContain('data-discovery-captured');
     expect(room).toContain('data-retest-triggered');

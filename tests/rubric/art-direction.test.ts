@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { COLOR, SHADOW } from '../../src/lib/tokens';
+import { roomSource } from '../helpers/room';
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
 
@@ -34,7 +35,7 @@ describe('art direction: ink and lamplight (docs/art-direction.md)', () => {
   });
 
   it('opens each meeting on the table, at your pace, and ends it with the room in its final light', () => {
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     // The timed title card is retired (2026-12-15, Benney: it left on a clock before it could be read). What it said
     // stands as one opening line above the first buyer line until the first move.
     expect(room).not.toContain('MeetingTitleCard');

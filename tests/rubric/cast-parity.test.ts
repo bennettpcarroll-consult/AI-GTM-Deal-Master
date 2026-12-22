@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { assignRoomArchetypes } from '@/lib/role-archetypes';
+import { roomSource } from '../helpers/room';
 
 describe('cast parity: /path vs /room vs Debrief', () => {
   const curriculum = loadCurriculum();
@@ -34,13 +35,8 @@ describe('cast parity: /path vs /room vs Debrief', () => {
     }
   });
 
-  it('never falls back to firstNameForRole("default", ...) in room-session.tsx', async () => {
-    const fs = await import('node:fs');
-    const path = await import('node:path');
-    const roomSession = fs.readFileSync(
-      path.join(process.cwd(), 'src/components/room-session.tsx'),
-      'utf8'
-    );
+  it('never falls back to firstNameForRole("default", ...) in the room', () => {
+    const roomSession = roomSource();
     expect(roomSession).not.toContain("firstNameForRole('default'");
     expect(roomSession).not.toContain('firstNameForRole("default"');
   });

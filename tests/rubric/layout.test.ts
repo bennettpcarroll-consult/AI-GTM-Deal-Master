@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { RAMP, SCREENS, TYPE, WIDTH } from '@/lib/tokens';
+import { roomSource } from '../helpers/room';
 
 /**
  * The desktop frame (docs/design-system.md §1). The 560 column stays the reading measure.
@@ -96,7 +97,7 @@ describe('layout: frame and measures', () => {
   it('centers and tethers flow progress on a 3-column desktop grid across StepBar and the Deal Room (U5)', () => {
     const css = read('src/app/globals.css');
     const ui = read('src/components/ui.tsx');
-    const room = read('src/components/room-session.tsx');
+    const room = roomSource();
     expect(css).toContain('.flow-bar');
     expect(css).toContain('.flow-progress');
     expect(css).toContain('grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)');
