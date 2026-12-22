@@ -104,7 +104,14 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const [attempt] = useState(() => trajectory.sessions.filter((session) => session.tier === tier && session.mode === mode && (mode === 'boss' || session.drillId === (rubric.drills[drillIndex]?.id ?? null))).length);
   // The next meeting remembers (QA round 4, selection 4): the last drill's proof opens this one, and anyone it left cold
   // walks in Guarded. Read once as the room opens, like the objections.
-  const [carry] = useState(() => (mode === 'drill' ? carryFrom(trajectory.sessions, tier, rubric.drills.map((candidate) => candidate.id), drillIndex) : undefined));
+  const [between] = useState(() => (mode === 'drill' ? trajectory.between?.find((made) => made.meeting === dealMeeting(tier, drillIndex)) : undefined));
+  const [carry] = useState(() => {
+    if (mode !== 'drill') return undefined;
+    const last = carryFrom(trajectory.sessions, tier, rubric.drills.map((candidate) => candidate.id), drillIndex);
+    // An event left unanswered since then leaves its buyer guarded too.
+    const cold = [...new Set([...(last?.cold ?? []), ...(between?.cold ?? [])])];
+    return cold.length > 0 ? { ...last, cold } : last;
+  });
   const [difficulty] = useState(() => loadAppState().difficulty ?? 'standard');
   const setup = useMemo(
     () => setUpRoom(curriculum, { clusterId: cluster.id, verticalId: vertical.id, seatId, tier, mode, drillIndex, beatIds, fastTrack, heardObjections, attempt, carry, difficulty }),
@@ -796,6 +803,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         isBoss={isBoss}
         coldName={coldName}
         carry={carry}
+        between={between}
         memoryName={memoryName}
         lastMeeting={lastMeeting}
         meetingModule={meetingModule}

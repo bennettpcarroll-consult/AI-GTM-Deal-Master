@@ -27,6 +27,8 @@ import { FieldSignalLine } from '../field-signal';
 import { dealMeeting } from '@/lib/path';
 import { type Trajectory } from '@/lib/store';
 import { moduleForMeeting, moduleHref } from '@/lib/modules';
+import type { BetweenMeetings as BetweenMade } from '@/lib/between';
+import { betweenLines } from './between-meetings';
 import { FocusScreen } from '../ui';
 import { SceneBackdrop } from '../scene-backdrop';
 import { completeOnboarding, HintStrip, useOnboardingCue } from '../onboarding';
@@ -43,6 +45,7 @@ export function HuddleView({
   isBoss,
   coldName,
   carry,
+  between,
   memoryName,
   lastMeeting,
   meetingModule,
@@ -82,6 +85,8 @@ export function HuddleView({
   /** Who the last meeting left guarded, by first name. */
   coldName: string | null;
   carry: ReturnType<typeof carryFrom>;
+  /** The event answered just before this meeting, when there was one. */
+  between?: BetweenMade;
   memoryName: (role: string) => string;
   lastMeeting: { targets: SignalId[]; next: ReturnType<typeof whoIsNext> } | null;
   meetingModule: ReturnType<typeof moduleForMeeting>;
@@ -147,6 +152,9 @@ export function HuddleView({
   // Round 7); before the first meeting the SE's one question is the whole huddle.
   const rvpLines = isBoss
     ? [rubric.boss_fight.learner_brief]
+    : between
+    ? // What waited is the risk today, so the RVP says that and nothing about the meeting before it.
+      betweenLines(trajectory, between)
     : [
         coldName
           ? fill(curriculum.room.memory.breakout, { name: coldName, n: dealMeeting(tier, drillIndex) - 1 })

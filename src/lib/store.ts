@@ -1,4 +1,5 @@
 import type { PriceMove } from './meeting-result';
+import type { BetweenMeetings } from './between';
 import type { ForecastCall } from './forecast-call';
 import type { MutualPlan } from './mutual-plan';
 import { endingOf, outcomeOf, type Ending } from './deal-life';
@@ -100,6 +101,8 @@ export interface Trajectory {
   finalReview?: BossProgress;
   /** The seller's forecast calls after meetings 6 and 12, each beside what the evidence said (forecast-call.ts). */
   calls?: ForecastCall[];
+  /** What landed before meetings 5 and 9, and the one event the seller answered (between.ts). */
+  between?: BetweenMeetings[];
   /** The deal is over and was not won (deal-life.ts). Written once, by the meeting that ended it. */
   ending?: Ending;
   /** Persistent Account Pod selections (Pre-Call Plays, Delegated Breakout assets). */
@@ -319,7 +322,7 @@ export function resetTrajectory(state: AppState, trajectoryIdToReset: string): A
     sharpen: state.sharpen?.filter((item) => item.trajectoryId !== target.id),
     trajectories: state.trajectories.map((trajectory) => {
       if (trajectory.id !== target.id) return trajectory;
-      const { finalReview: _finalReview, ending: _ending, calls: _calls, ...rest } = trajectory;
+      const { finalReview: _finalReview, ending: _ending, calls: _calls, between: _between, ...rest } = trajectory;
       return { ...rest, sessions: [], drills: {}, boss: {} };
     })
   };
@@ -408,6 +411,16 @@ export function recordFinalReview(state: AppState, trajectoryIdToUpdate: string,
       trajectory.id === trajectoryIdToUpdate && !trajectory.ending
         ? { ...trajectory, finalReview: { passed: (trajectory.finalReview?.passed ?? false) || passed, bestScore: Math.max(trajectory.finalReview?.bestScore ?? 0, score) } }
         : trajectory
+    )
+  };
+}
+
+/** Records the one event answered before a meeting. It stands. */
+export function recordBetween(state: AppState, trajectoryIdToUpdate: string, made: BetweenMeetings): AppState {
+  return {
+    ...state,
+    trajectories: state.trajectories.map((trajectory) =>
+      trajectory.id === trajectoryIdToUpdate && !trajectory.between?.some((other) => other.meeting === made.meeting) ? { ...trajectory, between: [...(trajectory.between ?? []), made] } : trajectory
     )
   };
 }

@@ -4,11 +4,13 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Lock } from 'lucide-react';
+import { BetweenMeetings } from '@/components/room/between-meetings';
 import { RoomSession } from '@/components/room-session';
 import { FocusScreen, Loading } from '@/components/ui';
 import type { Tier } from '@/lib/curriculum/schema';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { roomRoute } from '@/lib/path';
+import { dealMeeting, roomRoute } from '@/lib/path';
+import { eventsDue, type EventMeeting } from '@/lib/between';
 import { tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 
@@ -25,6 +27,7 @@ export function RoomPage() {
   // A deal that ended holds no more meetings. The one that ended it still shows its debrief, so this is read on arrival.
   const arrived = useRef<string | null>(null);
   const over = useRef(false);
+  const open = useRef<EventMeeting | null>(null);
   if (trajectory && arrived.current !== trajectory.id) {
     arrived.current = trajectory.id;
     over.current = Boolean(trajectory.ending);
@@ -45,6 +48,25 @@ export function RoomPage() {
   }
   if (!tierUnlocked(trajectory, tier as Tier, state.reviewer)) {
     return <Notice title="Meeting locked" text={`Finish meeting ${(tier - 1) * 3} and its deal review first.`} />;
+  }
+
+  // Three things land before some meetings; the huddle waits until one is answered, and its result has been read.
+  const meeting = dealMeeting(tier, route.drillIndex);
+  const landed = eventsDue(trajectory, meeting);
+  if (landed) open.current = landed;
+  if (open.current && open.current === meeting) {
+    return (
+      <BetweenMeetings
+        key={`${trajectory.id}-${meeting}`}
+        trajectory={trajectory}
+        meeting={open.current}
+        update={update}
+        onDone={() => {
+          open.current = null;
+          setAttempt((count) => count + 1);
+        }}
+      />
+    );
   }
 
   return (

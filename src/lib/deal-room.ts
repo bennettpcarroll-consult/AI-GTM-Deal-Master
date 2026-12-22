@@ -1120,7 +1120,10 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
   };
   // A person the last drill left cold opens this one Guarded (QA round 4, selection 4).
   const carried = (state: RoomState): RoomState => {
-    const cold = input.mode === 'drill' ? (input.carry?.cold ?? []).filter((role) => rc.roles.includes(role) || Object.values(rc.arc?.cast ?? {}).some((member) => member.role === role)) : [];
+    const left = input.mode === 'drill' ? (input.carry?.cold ?? []) : [];
+    // In this meeting: seated, cast in its arc, or someone who only speaks (a finance lead who joins for one line).
+    const voices = left.length > 0 ? speakers(rc, state) : [];
+    const cold = left.filter((role) => rc.roles.includes(role) || voices.includes(role) || Object.values(rc.arc?.cast ?? {}).some((member) => member.role === role));
     const mood = hostileInitialMood(state.mood, input.difficulty);
     return {
       ...state,

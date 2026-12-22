@@ -397,5 +397,50 @@
         "trap": "generic_value"
       }
     }
-  ]
+  ],
+  "between": {
+    "label": "Before meeting {n}",
+    "title": "Three things landed. You have time for one.",
+    "sent_title": "One handled. Two waited.",
+    "send": "Spend the time",
+    "on": "To the huddle",
+    "unnamed": {
+      "champion": "Your champion",
+      "legal": "Their legal team",
+      "target": "your next buyer"
+    },
+    "notes": {
+      "first": {
+        "champion": "{champion} has gone quiet. Two emails, no answer.",
+        "legal": "{legal} sent your data terms back with six changes.",
+        "rival": "A rival asked {target} for half an hour this week."
+      },
+      "handled": {
+        "champion": "{champion} has a new boss, and has stopped replying.",
+        "legal": "{legal} has a new question on liability.",
+        "rival": "A rival is back, with a free pilot for {target}."
+      },
+      "left": {
+        "champion": "{champion} missed your call. A colleague says this project has moved down the list.",
+        "legal": "{legal} stopped work on your terms. The six changes are still unanswered.",
+        "rival": "A rival has already run a demo for {target}. Now there is a free pilot on offer."
+      }
+    },
+    "answer": {
+      "champion": "Call {champion} today",
+      "legal": "Work through the terms today",
+      "rival": "See {target} first"
+    },
+    "done": {
+      "champion": "{champion} picked up. You still have a champion in the building.",
+      "legal": "The terms went back the same day. No week lost.",
+      "rival": "{target} heard your case first."
+    },
+    "cost": {
+      "champion": "{champion} felt left alone with this. Expect a guarded start, and less cover if the meeting goes badly.",
+      "champion_away": "{champion} felt left alone with this. There is less cover if a meeting goes badly.",
+      "legal": "The terms sat unread. Signature moves back a week.",
+      "rival": "{target} took the rival's meeting, and opens yours guarded."
+    }
+  }
 }

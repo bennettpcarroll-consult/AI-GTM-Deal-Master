@@ -693,6 +693,19 @@ export const roomSchema = z.object({
     holds: nonEmpty,
     late: z.object({ test: nonEmpty, legal: nonEmpty, approvals: nonEmpty })
   }),
+  /** Three events before meetings 5 and 9, and time for one (between.ts). */
+  between: z.object({
+    label: nonEmpty,
+    title: nonEmpty,
+    sent_title: nonEmpty,
+    send: nonEmpty,
+    on: nonEmpty,
+    unnamed: z.object({ champion: nonEmpty, legal: nonEmpty, target: nonEmpty }),
+    notes: z.object({ first: z.object({ champion: nonEmpty, legal: nonEmpty, rival: nonEmpty }), handled: z.object({ champion: nonEmpty, legal: nonEmpty, rival: nonEmpty }), left: z.object({ champion: nonEmpty, legal: nonEmpty, rival: nonEmpty }) }),
+    answer: z.object({ champion: nonEmpty, legal: nonEmpty, rival: nonEmpty }),
+    done: z.object({ champion: nonEmpty, legal: nonEmpty, rival: nonEmpty }),
+    cost: z.object({ champion: nonEmpty, champion_away: nonEmpty, legal: nonEmpty, rival: nonEmpty })
+  }),
   /** The VP's forecast call after meetings 6 and 12 (forecast-call.ts). */
   forecast_call: z.object({
     title: nonEmpty,
