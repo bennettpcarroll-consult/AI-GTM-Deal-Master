@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { allPaths } from '../../src/lib/paths';
+import { loadCompetition, seatsFor, seatVerticals } from '../../src/lib/competition';
+import { hiddenCells } from '../../src/lib/plays';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS } from '../../src/lib/curriculum/schema';
 import { bots, playBot, playLearner } from './tell-bots';
@@ -263,6 +265,19 @@ describe('LU-20 challenge links (QA round 5)', () => {
     expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=${path.seatId}&t=1&to=path`)).toMatchObject({ open: 'path' });
     expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=${path.seatId}&t=1&to=room`)).not.toHaveProperty('open');
     expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=made_up&t=1`)).toBeNull();
+    // Every company the setup screen offers can send its deal, and one hidden there still cannot be opened by a link.
+    const competition = loadCompetition();
+    for (const clusterId of CLUSTER_IDS) {
+      for (const seat of seatsFor(competition, clusterId)) {
+        for (const verticalId of seatVerticals(seat)) {
+          const link = challengeHref({ clusterId, verticalId, seatId: seat.id, tier: 1 });
+          expect(readChallenge(curriculum, link.split('?')[1]!), link).toMatchObject({ seatId: seat.id });
+        }
+      }
+    }
+    for (const cell of hiddenCells(competition)) {
+      expect(readChallenge(curriculum, `c=${cell.clusterId}&v=${cell.verticalId}&s=${cell.seatId}&t=1`), JSON.stringify(cell)).toBeNull();
+    }
     expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=${path.seatId}&t=9`)).toBeNull();
     expect(readChallenge(curriculum, `c=${path.clusterId}&v=${path.verticalId}&s=${path.seatId}&t=1&f=7`)).not.toHaveProperty('firstTime');
   });

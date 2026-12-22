@@ -1,0 +1,45 @@
+{
+  "say": {
+    "label": "Say it to {name}",
+    "record": "Record",
+    "stop": "Stop",
+    "again": "Say it again",
+    "take": "Take {n}",
+    "send": "Use this take",
+    "skip": "Skip",
+    "private": "Stays in this tab. Never uploaded or graded.",
+    "blocked": "No microphone. Say it aloud, then carry on.",
+    "done": "Said it"
+  },
+  "after": {
+    "title": "After you leave",
+    "next": "Next",
+    "skip": "Skip",
+    "finish": "See your debrief",
+    "open": { "speaker": "Chief Procurement Officer", "met": "The lift has gone. Do they get another meeting?", "walked_out": "That was short. Do I tell them no?" },
+    "metrics": {
+      "speaker": "Chief Credit Officer",
+      "proven": "They pinned me on the measure. First draft in two hours, no wrong figures. I can take that to the committee.",
+      "partial": "They asked about turnaround, then moved on. I can repeat the question. I have no answer to go with it.",
+      "missing": "They were pleasant. I still can't tell you what they would fix, or by how much."
+    },
+    "veto": {
+      "speaker": "Head of Model Risk (MRM)",
+      "proven": "No wrong figures is my line too. Now ask who re-tests it when the model changes.",
+      "partial": "Then I have half a claim to validate. I don't validate halves.",
+      "missing": "Then there is nothing for me to validate, and you know what I sign when there is nothing."
+    },
+    "economic_buyer": {
+      "speaker": "Head of AI Platform",
+      "proven": "They know my cap, and who signs above it. Nobody will be surprised by the paperwork.",
+      "partial": "I told them I have a cap. They never asked what happens above it.",
+      "missing": "They never found out who signs. Whatever they price, they will price it for the wrong person."
+    },
+    "close": {
+      "speaker": "Chief Procurement Officer",
+      "both": "Then I'll book them. The other bidder gets the same questions.",
+      "one": "One more meeting, then. They come back with the half they missed.",
+      "none": "Then we see the other bidder first."
+    }
+  }
+}

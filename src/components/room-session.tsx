@@ -50,6 +50,7 @@ import { gradePlan, planDue, planRows, type PlanStep } from '@/lib/mutual-plan';
 import { loadAppState, loadMeeting, saveMeeting } from '@/lib/persistence';
 import { useAppState, type UpdateAppState } from '@/lib/use-app-state';
 import { moduleForMeeting } from '@/lib/modules';
+import { isLiving, LIVING } from '@/lib/living';
 import { FocusScreen, Loading, ProgressBar } from './ui';
 import { Coachmark, completeOnboarding, HintStrip, useMinWidth, useOnboardingCue } from './onboarding';
 import { fillCue } from '@/lib/onboarding';
@@ -66,6 +67,9 @@ import { LastMeeting, QuoteDock, SignalTracker, SignalVerdict } from './room/tab
 /** The debrief is its own download, fetched while the meeting plays, so the room opens sooner. */
 const loadDebrief = () => import('./room/debrief').then((module) => module.Debrief);
 const Debrief = dynamic(loadDebrief, { loading: () => <Loading /> });
+/** The living meeting trial (src/lib/living.ts): fetched only on that one meeting. */
+const SayIt = dynamic(() => import('./room/say-it').then((module) => module.SayIt));
+const AfterScene = dynamic(() => import('./room/after-scene').then((module) => module.AfterScene), { loading: () => <Loading /> });
 
 interface RoomSessionProps {
   trajectory: Trajectory;
@@ -251,6 +255,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   }, []);
   // "Catch the line": on an interrupt, the learner taps the risky sentence first. Not scored, so it never changes a grade.
   const [leaving, setLeaving] = useState(false);
+  // Living meeting trial: the move waiting to be said aloud, and the scene once you have left. Neither changes a grade.
+  const [living] = useState(() => mode === 'drill' && isLiving(trajectory.id, dealMeeting(tier, drillIndex), window.location.search));
+  const [saying, setSaying] = useState<number | null>(null);
+  const [left, setLeft] = useState(false);
   const [asideMode, setAsideMode] = useState<TeamAsideMode>('ping');
   const [badgePulseKey, setBadgePulseKey] = useState(0);
   const [ledgerDelta, setLedgerDelta] = useState<{ count: number; risk: boolean; pulseKey: number; signal?: SignalId | null }>({ count: 0, risk: false, pulseKey: 0 });
@@ -478,6 +486,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       reveal.startCatch({ prev: room, goal: goalFor(beat), note: { good: index === beat.catchLine.risk, risk: beat.catchLine.sentences[beat.catchLine.risk] ?? '', why: beat.catchLine.why }, moves: beat.moves.length });
       return;
     }
+    if (living && beat.id === LIVING.sayBeat && saying === null) {
+      setSaying(index);
+      return;
+    }
+    setSaying(null);
     const { state, outcome } = chooseMove(rc, room, index);
     completeOnboarding('onb_room_controls');
     played.current = [...played.current, index];
@@ -562,6 +575,11 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       dispatch({ type: 'plan', plan: null });
       return;
     }
+    if (living && !left) {
+      setLeft(true);
+      window.scrollTo({ top: 0 });
+      return;
+    }
     saveMeeting(null);
     const { result, record } = gradeRoom();
     const points = proofCount(record);
@@ -641,7 +659,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // Stabilized via ref so the window listener binds once instead of churning on every reveal rAF tick.
   const keyHandlerRef = useRef<(event: KeyboardEvent) => void>(() => {});
   keyHandlerRef.current = (event: KeyboardEvent) => {
-    if (leaving) return;
+    if (leaving || saying !== null || left) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const target = event.target as HTMLElement | null;
     if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
@@ -1108,6 +1126,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     </span>
   ) : null;
 
+  if (left && phase === 'room') {
+    return <AfterScene room={room} seats={table} accountSeed={accountSeed} stage={paintedStage} reduced={reduced} onFinish={finish} />;
+  }
+
   return (
     <div data-reveal={revealState} data-input={reaction ? 'locked' : 'live'} data-beat={attnBeat}>
       <RevealAnnouncer text={reveal.announcement} />
@@ -1345,6 +1367,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 onPlan={placePlan}
                 onFinish={finish}
               />
+            ) : saying !== null && beat ? (
+              <SayIt line={beat.moves[saying]!.text} name={activeSpeaker ? memoryName(activeSpeaker) : ''} onDone={() => commit(saying)} />
             ) : reaction ? (
               <ReactionCard
                 reaction={reaction}
