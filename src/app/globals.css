@@ -777,7 +777,9 @@
 @media print {
   body * { visibility: hidden; }
   .print-memo, .print-memo * { visibility: visible; }
-  .print-memo { position: absolute; inset: 0 0 auto 0; box-shadow: none; border: 0; }
+  /* Set a size smaller, so the longest deal still fits one page inside the margins. */
+  .print-memo { position: absolute; inset: 0 0 auto 0; box-shadow: none; border: 0; padding: 0; zoom: 0.9; }
+  @page { margin: 12mm; }
 }
 
 /* One spine (2026-12-20): Brief and the win conditions, the meeting counter, the team. The sides keep their width and

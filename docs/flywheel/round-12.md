@@ -315,6 +315,7 @@ Only these routes exist. Anything else is not the product. Dynamic segments are 
 - `/concept/[tier]`
 - `/connect`
 - `/dashboard` (forwards to `/path`; don't review)
+- `/deal`
 - `/path`
 - `/recap/[tier]`
 - `/reps`

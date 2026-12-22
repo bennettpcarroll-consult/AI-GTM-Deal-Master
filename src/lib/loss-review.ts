@@ -1,8 +1,8 @@
 import { dealAccount, type Curriculum } from './curriculum/load';
-import { SIGNAL_IDS, type SignalId, type Tier } from './curriculum/ids';
+import { SIGNAL_IDS, type SignalId } from './curriculum/ids';
 import { dealBoard } from './deal-board';
 import { dealEconomics } from './deal-economics';
-import { arcPillar } from './deal-room';
+import { habitOf, meetingTitle } from './deal-proof';
 import { countedMeetings, outcomeOf, sessionMeeting, type Ending } from './deal-life';
 import { testedSignals } from './meeting-result';
 import { drillKey, type Trajectory } from './store';
@@ -34,12 +34,6 @@ function callerFor(curriculum: Curriculum, trajectory: Trajectory, said: string,
   return candidates.find((speaker): speaker is string => Boolean(speaker) && !about(speaker!)) ?? null;
 }
 
-/** The meeting's title as the path shows it: the authored arc's own, else the rubric's. */
-function titleOf(curriculum: Curriculum, trajectory: Trajectory, tier: Tier, drillId: string): string {
-  const index = curriculum.rubrics[tier].drills.findIndex((drill) => drill.id === drillId);
-  return arcPillar(curriculum, trajectory.clusterId, trajectory.verticalId, tier, trajectory.seatId)?.drills[index]?.title ?? curriculum.rubrics[tier].drills[index]?.title ?? '';
-}
-
 export function lossReview(curriculum: Curriculum, trajectory: Trajectory, ending: Ending): LossReview {
   const counted = countedMeetings(trajectory.sessions);
   const board = dealBoard(curriculum, trajectory);
@@ -55,24 +49,19 @@ export function lossReview(curriculum: Curriculum, trajectory: Trajectory, endin
     const tested = testedSignals(session);
     open.set(sessionMeeting(session), {
       meeting: sessionMeeting(session),
-      title: titleOf(curriculum, trajectory, session.tier, session.drillId),
+      title: meetingTitle(curriculum, trajectory, session.tier, session.drillId),
       outcome,
       open: SIGNAL_IDS.filter((signal) => tested.has(signal) && session.bindings[signal]?.bars !== 4)
     });
   }
 
-  const count = new Map<string, number>();
-  for (const miss of counted.flatMap((session) => session.misses ?? [])) if (miss.failure) count.set(miss.failure, (count.get(miss.failure) ?? 0) + 1);
-  const worst = [...count].sort((a, b) => b[1] - a[1])[0]?.[0];
-  const mode = worst ? curriculum.failureModes[worst] : undefined;
-  const skillId = counted.flatMap((session) => session.missedSkills ?? []).at(-1);
-  const skill = curriculum.skills.find((item) => item.id === skillId);
+  const habit = habitOf(curriculum, counted);
 
   return {
     from: callerFor(curriculum, trajectory, said, [proven('champion')?.by, ...met.reverse()]),
     said,
     lostK: proven('metrics') ? dealEconomics(curriculum, trajectory).yearOneK : null,
     turned: [...open.values()].sort((a, b) => a.meeting - b.meeting).slice(-3),
-    habit: mode ? { label: mode.label, next: mode.next_time } : skill ? { label: skill.label, next: skill.talk_track.move } : null
+    habit: habit && { label: habit.label, next: habit.next }
   };
 }

@@ -3,20 +3,20 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronDown, ChevronRight, Download, Flag, Repeat, Swords, X } from 'lucide-react';
+import { ArrowRight, ChevronRight, FileText, Flag, Repeat, Swords, X } from 'lucide-react';
 import { challengeHref } from '@/lib/challenge';
 import { FocusScreen, Loading } from '@/components/ui';
-import { BRAND, categoryStyle } from '@/lib/brand';
+import { categoryStyle } from '@/lib/brand';
 import { SECTION_HOME, briefFor, dealBrief, sectionProvenBy } from '@/lib/brief';
 import { briefFaces } from '@/components/brief/brief-people';
 import { loadCurriculum } from '@/lib/curriculum/load';
-import { SIGNAL_IDS, TIERS, type Tier } from '@/lib/curriculum/ids';
+import { TIERS, type Tier } from '@/lib/curriculum/ids';
 import { arcPillar } from '@/lib/deal-room';
 import { beatHref, dealMeeting } from '@/lib/path';
 import { queuedSharpen } from '@/lib/sharpen';
 import { CALLS, callDue, callQuestions, evidenceCall, forecastAccuracy } from '@/lib/forecast-call';
 import { QuestionFlow } from '@/components/question-flow';
-import { completePillar, drillsHeld, recordCall, type SessionRecord } from '@/lib/store';
+import { completePillar, drillsHeld, recordCall } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 import { forecastFor, needLabel } from '@/lib/forecast';
 import { dealBoard, fillBoard } from '@/lib/deal-board';
@@ -41,7 +41,6 @@ export function RecapPage() {
   const due = ready && trajectory ? callDue(trajectory, dealMeeting(tier, 2)) : null;
   const [shared, setShared] = useState(false);
   const [ledger, setLedger] = useState(false);
-  const [showAllQuotes, setShowAllQuotes] = useState(false);
 
   useEffect(() => {
     if (ready && !due && !complete && trajectory) update((current) => completePillar(current, trajectory.id, tier));
@@ -82,18 +81,6 @@ export function RecapPage() {
   const color = catStyle.ink;
   const tint = catStyle.tint;
   const sessions = trajectory.sessions.filter((session) => session.tier === tier && session.mode === 'drill');
-  const latestPassed = rubric.drills
-    .map((drill) => [...sessions].reverse().find((session) => session.drillId === drill.id && session.passed))
-    .filter((session): session is SessionRecord => Boolean(session));
-  // One quote per signal verified in the passing runs, so the tile and the list count the same thing (R2/A-207).
-  const quotes = latestPassed.flatMap((session) => {
-    const verified = session.transcript.filter((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim');
-    return SIGNAL_IDS.flatMap((signal) => {
-      if (session.bindings[signal]?.bars !== 4) return [];
-      const turn = [...verified].reverse().find((candidate) => candidate.signal === signal);
-      return turn ? [turn] : [];
-    });
-  });
   // Honest progress (QA round 4, A-421): the recap counts drills passed on the first attempt, not the best retry.
   const firstTime = rubric.drills.filter((drill) => sessions.find((session) => session.drillId === drill.id)?.passed).length;
   const queued = queuedSharpen(state, trajectory.id).filter((item) => item.beatId.startsWith(`t${tier}-`) || item.beatId.startsWith(`${tier}:`)).length;
@@ -148,7 +135,6 @@ export function RecapPage() {
       />
     );
   }
-  const visibleQuotes = showAllQuotes ? quotes : quotes.slice(0, 3);
 
   return (
     <FocusScreen
@@ -167,7 +153,7 @@ export function RecapPage() {
         </div>
       }
     >
-      <div className="room-grid flex-1 items-start py-6">
+      <div className="mx-auto w-full max-w-stage flex-1 py-6">
         <div className="cascade min-w-0 overflow-hidden rounded-card border border-hairline bg-paper shadow-sm">
           {/* Band A: Headline + Unified 3-Column Metric Strip */}
           <div className="p-6 lg:p-8">
@@ -193,9 +179,11 @@ export function RecapPage() {
                 ledgerOpen={ledger}
                 onLedger={() => setLedger((open) => !open)}
               />
+              {forecast.needs.length > 0 && (
               <p data-review-stage="" className="t-small font-medium text-slate">
-                {forecast.needs.length > 0 ? fillBoard(curriculum.room.board.needs, { signals: forecast.needs.map((signal) => needLabel(forecast, signal, board.find((row) => row.signal === signal)?.label ?? signal, curriculum.room.board)).join(', ') }) : ''}
+                {fillBoard(curriculum.room.board.needs, { signals: forecast.needs.map((signal) => needLabel(forecast, signal, board.find((row) => row.signal === signal)?.label ?? signal, curriculum.room.board)).join(', ') })}
               </p>
+              )}
               {ledger && <DealBoard rows={board} words={curriculum.room.board} nameFor={nameFor} highlight={rubric.drills.flatMap((drill) => drill.target_signals)} />}
             </div>
 
@@ -242,13 +230,7 @@ export function RecapPage() {
 
           {/* Band C: Anchored Action Footer */}
           <div className="flex flex-col gap-3 border-t border-hairline bg-deep/50 px-6 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-            <div className="flex flex-wrap items-center gap-2 print:hidden">
-              <Link
-                href={dealCenterHref}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-medium text-charcoal transition hover:bg-deep"
-              >
-                Back to Deal Center
-              </Link>
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={challenge}
@@ -257,15 +239,13 @@ export function RecapPage() {
               >
                 <Swords className="h-4 w-4" aria-hidden="true" /> {shared ? 'Link copied' : 'Challenge a colleague'}
               </button>
-              {quotes.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-medium text-charcoal transition hover:bg-deep"
-                >
-                  <Download className="h-4 w-4" aria-hidden="true" /> Export PDF
-                </button>
-              )}
+              <Link
+                href="/deal"
+                data-deal-brief=""
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-hairline bg-paper px-4 py-2 t-small font-medium text-charcoal transition hover:bg-deep"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" /> {curriculum.room.deal_brief.open}
+              </Link>
             </div>
 
             <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
@@ -280,40 +260,6 @@ export function RecapPage() {
             </div>
           </div>
         </div>
-
-        <aside aria-label="Pillar deal memo" className="cascade flex flex-col gap-4">
-          {quotes.length > 0 && (
-            <section className="print-memo flex flex-col gap-3 rounded-panel border border-hairline bg-paper p-5 shadow-sm" aria-label="Deal memo">
-              <div className="flex items-center justify-between gap-3">
-                <p className="t-small font-medium">Deal memo</p>
-                <span className="text-small font-medium tabular-nums text-slate">{quotes.length} quotes</span>
-              </div>
-              <p className="hidden t-small print:block">
-                {curriculum.clusters[trajectory.clusterId].display_name} · {curriculum.verticals[trajectory.verticalId].display_name} · Deal review after meeting {dealMeeting(tier, 2)} · Deal Master
-              </p>
-              <ul className="cascade flex flex-col gap-3">
-                {visibleQuotes.map((turn) => (
-                  <li key={`${turn.id}-${turn.content}`} className="flex flex-col gap-0.5 border-l-2 pl-3" style={{ borderColor: BRAND.profit }}>
-                    <span className="t-small text-charcoal">“{turn.content}”</span>
-                    <span className="text-small font-medium text-slate">
-                      {speaker(turn.speakerRole).name} · {speaker(turn.speakerRole).role}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              {quotes.length > 3 && (
-                <button
-                  type="button"
-                  onClick={() => setShowAllQuotes((prev) => !prev)}
-                  className="inline-flex items-center gap-1 self-start text-small font-medium text-slate hover:text-ink print:hidden"
-                >
-                  {showAllQuotes ? 'Show fewer quotes' : `Show all ${quotes.length} quotes`}
-                  <ChevronDown className={`h-3.5 w-3.5 transition ${showAllQuotes ? 'rotate-180' : ''}`} aria-hidden="true" />
-                </button>
-              )}
-            </section>
-          )}
-        </aside>
       </div>
     </FocusScreen>
   );
