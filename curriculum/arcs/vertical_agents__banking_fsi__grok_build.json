@@ -2117,7 +2117,8 @@
                 {
                   "kind": "elite",
                   "text": "Then we write it in: no model goes live unsigned, every change logged, routing pinned to your approved list.",
-                  "reply": "Nothing unsigned, routing pinned. I can sign that.",
+                  "reply": "Nothing unsigned, routing pinned. I can sign that. I'll do it on Friday.",
+                  "commits": true,
                   "proof_span": "routing pinned",
                   "evidence": {
                     "key": "paper_process",
@@ -2521,7 +2522,8 @@
                 {
                   "kind": "elite",
                   "text": "What does he need beyond the pilot: a haircut on the months saved, or the build cost beside it?",
-                  "reply": "Both. Half the months saved, and the build cost next to it.",
+                  "reply": "Both. Half the months saved, and the build cost next to it. The co-sign meeting is Monday.",
+                  "commits": true,
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "verbatim"
@@ -2719,6 +2721,7 @@
                   "kind": "elite",
                   "text": "Papers in by the twelfth: Deepa's report, the halved case and the terms. Can Meera own them?",
                   "reply": "Meera owns them, due the twelfth.",
+                  "commits": true,
                   "evidence": {
                     "key": "decision_process",
                     "level": "verbatim"
@@ -2916,6 +2919,7 @@
                   "kind": "elite",
                   "text": "Settle it now: no training on CBA code, retention off with every provider, code and builds on your machines. Redline by the fifth?",
                   "reply": "No training, no retention, our machines. Redline by the fifth, before the committee papers.",
+                  "commits": true,
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"

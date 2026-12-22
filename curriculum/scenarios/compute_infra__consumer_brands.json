@@ -80,6 +80,12 @@
       "If recommendations slow down at midnight on Black Friday, how fast can you add GPUs?"
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "ask": "Which sale day do we measure first, and can you freeze today's revenue per session by then?", "reply": "The spring sale, on the 14th. We freeze the baseline the night before." },
+      "10": { "line": "The board wants a smaller cloud commit, not just a new one. How do we handle that?", "ask": "Can the smaller commit be in the board plan when papers close on the 10th?", "reply": "It will be in there by the 10th, next to your three years." },
+      "11": { "ask": "Would your team run a fallback drill at Friday's peak, so we see it before Black Friday?", "reply": "We'll run it this Friday at eight. I want to watch it fail over." },
+      "12": { "ask": "Which three teams move in month one, and can you confirm them by Wednesday?", "reply": "Home page, search and email. I'll confirm it with their leads by Wednesday." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Personalization Engineering",

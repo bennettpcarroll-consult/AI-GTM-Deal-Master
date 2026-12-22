@@ -81,6 +81,12 @@
       "Traces will hold claimant medical details. Where do they live, and who can read them?"
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "line": "A misroute spike would end this fast. What do you need from my team?", "ask": "Can you share the misroute count for your last three releases by Tuesday?", "reply": "Tuesday's fine. All three counts, including the one we don't like to mention." },
+      "10": { "line": "The CIO won't pay for this and the data lake logging. How do we settle that?", "ask": "Would you ask the CIO this week for the date the data lake logging retires?", "reply": "I see the CIO on Thursday. I'll leave with a date for that paper." },
+      "11": { "ask": "Can you name ten routing decisions by Friday, so we time the replay before the exam does?", "reply": "Ten decisions by Friday. I'll hold the stopwatch myself." },
+      "12": { "ask": "Which ten engineers start in week one, and can you confirm their names by the 6th?", "reply": "You'll get ten names by the 6th. Two of them already asked to join." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of AI Engineering",

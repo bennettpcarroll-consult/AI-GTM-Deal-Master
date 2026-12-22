@@ -2067,6 +2067,7 @@
                   "kind": "elite",
                   "text": "How long does Tier 2 take, and could legal redline the DPA in parallel so both finish before Helen's committee?",
                   "reply": "Four weeks for Tier 2 and three for the DPA if legal starts now. In parallel, both finish before the committee on the 28th.",
+                  "commits": true,
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"
@@ -2469,6 +2470,7 @@
                   "kind": "elite",
                   "text": "When does the committee vote, and what does James need on the page to sign in that meeting?",
                   "reply": "The June committee. James signs if payback is inside twelve months and Helen confirms the exam evidence.",
+                  "commits": true,
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "verbatim"
@@ -2665,6 +2667,7 @@
                   "kind": "elite",
                   "text": "Then could we target signature by October 1st, with redlines done before audit committee so it votes on final terms?",
                   "reply": "October 1st works if legal finishes redlines by the end of August. I'll put it in the plan.",
+                  "commits": true,
                   "evidence": {
                     "key": "decision_process",
                     "level": "verbatim"
@@ -2862,6 +2865,7 @@
                   "kind": "elite",
                   "text": "Could we date each one: redlines by June 15, liability by August 15, exit terms by September 1, so audit committee sees final paper?",
                   "reply": "June 15, August 15, September 1. If you hit those, audit committee gets final terms. I'll hold my team to it.",
+                  "commits": true,
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"

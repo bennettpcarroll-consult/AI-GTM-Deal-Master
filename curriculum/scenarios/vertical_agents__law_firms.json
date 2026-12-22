@@ -79,6 +79,12 @@
       "What counts as one resolution when a single contract has forty amendments?"
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "ask": "Can one deal team count its re-reads from Monday, finding by finding?", "reply": "The deal that signed last week starts Monday. We'll count every one." },
+      "10": { "line": "The committee wants the provider's termination letter attached. What do you need from me?", "ask": "Will you get the provider's termination notice attached before the committee on the 11th?", "reply": "It's attached before the 11th. I'll carry the paper in." },
+      "11": { "line": "I trust closed deals, because we know what was in them. What would you want from me?", "ask": "Could you choose one closed deal on Friday and check each finding against its clause?", "reply": "I'll choose it Friday. Change of control comes first." },
+      "12": { "line": "I have twelve associates in mind for this. What's left to do?", "ask": "Which twelve associates go on the next deal, and can you name them by the 3rd?", "reply": "You'll have twelve names by the 3rd, each with a partner beside them." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "M&A Practice Chair",

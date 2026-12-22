@@ -2117,6 +2117,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: no access without your approval, logged, from named staff. Can legal start that clause this week?",
                   "reply": "Approved, logged, named staff. Legal can start this week, so it's ready for committee day.",
+                  "commits": true,
                   "proof_span": "Legal can start this week",
                   "evidence": {
                     "key": "paper_process",
@@ -2520,6 +2521,7 @@
                   "kind": "elite",
                   "text": "What will Wei need to see before he signs, and by which committee date?",
                   "reply": "A case he can audit from our own numbers. December committee, papers by the first.",
+                  "commits": true,
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "verbatim"
@@ -2716,6 +2718,7 @@
                   "kind": "elite",
                   "text": "When does board risk meet, and what does it need from us that Eleni's register doesn't already have?",
                   "reply": "February. It needs the tested exit plan and Harriet's sign-off. Committee in December, board risk in February, contract in March.",
+                  "commits": true,
                   "evidence": {
                     "key": "decision_process",
                     "level": "verbatim"
@@ -2912,6 +2915,7 @@
                   "kind": "elite",
                   "text": "Settle it first: the tuned model stays under your control, perpetually licensed for the pinned version. Redline by the fifteenth?",
                   "reply": "Under our control, perpetual for the pinned version. We'll redline by the fifteenth, in time for board risk papers.",
+                  "commits": true,
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"

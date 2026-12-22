@@ -1,6 +1,7 @@
 import type { Curriculum } from './curriculum/load';
 import { SIGNAL_IDS, type SignalId } from './curriculum/ids';
-import { endingOf, type Ending } from './deal-life';
+import { proofLevels } from './deal-board';
+import { endingOf, sessionMeeting, type Ending } from './deal-life';
 import { testedSignals } from './meeting-result';
 import type { SessionRecord, Trajectory } from './store';
 
@@ -21,6 +22,10 @@ export interface Forecast {
   slots: number;
   /** What the next stage still needs, in board order. Empty at Closed won. */
   needs: SignalId[];
+  /** The needs already proven once: the stage asks for them again from another meeting. */
+  again: SignalId[];
+  /** Procurement moves on dated steps, one for each of meetings 9 to 12: how many are agreed. Null before it, and on deals saved without them. */
+  dates: { agreed: number; total: number } | null;
   /** Set when the latest meeting had no next step: the stage it fell from and that meeting's number on the deal. */
   slipped: { from: string; meeting: number } | null;
   /** The deal is over and was not won: No decision or Closed lost. The label says which. */
@@ -46,10 +51,36 @@ export function provenSignals(trajectory: Pick<Trajectory, 'sessions'>): Set<Sig
   return active;
 }
 
+/** Business case: its signals open Procurement, so they must hold in two meetings. */
+const TWICE_GATE = 2;
+const DATED = { from: 9, to: 12 } as const;
+
+/** The dated steps buyers agreed across meetings 9 to 12. A meeting that missed one can still win it when it is held again. */
+export function datedSteps(trajectory: Pick<Trajectory, 'sessions'>): { agreed: number; total: number; missed: number } | null {
+  const held = new Map<number, boolean>();
+  for (const session of trajectory.sessions) {
+    const n = sessionMeeting(session);
+    if (session.mode !== 'drill' || n < DATED.from) continue;
+    // A late meeting saved before dated steps existed never offered one, so this deal is not scored on them.
+    if (session.commitment === undefined) return null;
+    held.set(n, Boolean(session.commitment) || Boolean(held.get(n)));
+  }
+  const agreed = [...held.values()].filter(Boolean).length;
+  return { agreed, total: DATED.to - DATED.from + 1, missed: held.size - agreed };
+}
+
+/** What a stage still needs, in words: "Competition", or "Competition again" when one meeting is not enough. */
+export function needLabel(forecast: Pick<Forecast, 'again'>, signal: SignalId, label: string, words: { again: string }): string {
+  return forecast.again.includes(signal) ? words.again.replace('{signal}', label) : label;
+}
+
 export function forecastFor(curriculum: Curriculum, trajectory: Trajectory): Forecast {
   const proven = provenSignals(trajectory);
   const { stages, gates } = curriculum.room.forecast;
-  const missing = (need: readonly SignalId[]) => SIGNAL_IDS.filter((signal) => need.includes(signal) && !proven.has(signal));
+  const levels = proofLevels(trajectory.sessions.filter((session) => session.mode === 'drill'));
+  // Procurement opens only on proof that held twice: each signal of the gate before it, from a second meeting.
+  const once = (signal: SignalId) => Boolean(gates[TWICE_GATE]?.includes(signal)) && proven.has(signal) && levels.get(signal) === 'claimed';
+  const missing = (need: readonly SignalId[]) => SIGNAL_IDS.filter((signal) => need.includes(signal) && (!proven.has(signal) || once(signal)));
   // Cumulative gates in buying order: Discovery -> Validation -> Business case -> Procurement.
   let earned = 0;
   while (earned < gates.length && missing(gates.slice(0, earned + 1).flat()).length === 0) earned += 1;
@@ -68,6 +99,8 @@ export function forecastFor(curriculum: Curriculum, trajectory: Trajectory): For
     verified: SIGNAL_IDS.filter((signal) => proven.has(signal)).length,
     slots: SIGNAL_IDS.length,
     needs,
+    again: needs.filter(once),
+    dates: stage === 3 && !ended ? datedSteps(trajectory) : null,
     slipped: slips && latest ? { from: stages[earned], meeting: (latest.tier - 1) * 3 + Math.max(drillIndex, 0) + 1 } : null,
     ended
   };

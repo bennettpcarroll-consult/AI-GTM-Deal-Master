@@ -2117,7 +2117,8 @@
                 {
                   "kind": "elite",
                   "text": "Then we write it in: named locations, no change without your notice, deletion on exit. Does that settle it?",
-                  "reply": "Named, notified, deleted on exit. That settles it.",
+                  "reply": "Named, notified, deleted on exit. That settles it. I'll pass it to legal on Monday.",
+                  "commits": true,
                   "proof_span": "deleted on exit",
                   "evidence": {
                     "key": "paper_process",
@@ -2520,7 +2521,8 @@
                 {
                   "kind": "elite",
                   "text": "What does he need beyond the pilot: a haircut on the lift, or the build cost beside it?",
-                  "reply": "Both. Half the lift, and the build cost next to it.",
+                  "reply": "Both. Half the lift, and the build cost next to it. We'll go through it on Thursday.",
+                  "commits": true,
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "verbatim"
@@ -2718,6 +2720,7 @@
                   "kind": "elite",
                   "text": "Papers in by the eleventh: Tane's report, the halved case and the terms. Can Jisoo own them?",
                   "reply": "Jisoo owns them. The eleventh.",
+                  "commits": true,
                   "evidence": {
                     "key": "decision_process",
                     "level": "verbatim"
@@ -2915,6 +2918,7 @@
                   "kind": "elite",
                   "text": "Settle it now: labels are yours, exported on exit, member data deleted within thirty days. Redline by the sixth?",
                   "reply": "Ours, exported, deleted in thirty days. Redline by the sixth, before the committee papers.",
+                  "commits": true,
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"

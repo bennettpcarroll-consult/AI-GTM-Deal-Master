@@ -82,6 +82,12 @@
       "Research memos carry privileged strategy. Who on your side can open a trace?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "ask": "Would you time cite-checks on ten memos by Friday, so the three hours is a measured number?", "reply": "Ten memos, timed by Friday. I suspect it's worse than three hours." },
+      "10": { "line": "The managing partner will ask when the chat logs go. What do I tell them?", "ask": "Can you give the managing partner a switch-off date for the chat logs on the 11th?", "reply": "I'll put a date in the paper for the 11th. That's what gets it signed." },
+      "11": { "ask": "Will you choose the first memo for audit on Monday, without telling us which?", "reply": "I'll pick it Monday. You'll find out when I ask for the trace." },
+      "12": { "ask": "When does the next trial's drafting start, and can both checks run from that day?", "reply": "It starts on the 17th. Both checks run from the first memo." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Legal Engineering",

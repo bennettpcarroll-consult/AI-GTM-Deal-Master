@@ -15,7 +15,7 @@ import { shortRole } from '../reveal/wide-table-stage';
 import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
 import { coachRead } from '@/lib/coach-read';
 import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
-import { type Forecast } from '@/lib/forecast';
+import { needLabel, type Forecast } from '@/lib/forecast';
 import { dealWarned, outcomeOf } from '@/lib/deal-life';
 import { dealBoard, fillBoard, meetingDelta } from '@/lib/deal-board';
 import { dealEconomics, deskLine, formatMoneyK } from '@/lib/deal-economics';
@@ -202,11 +202,12 @@ export function Debrief({
   const wonHere = new Set(grade.targetSignals.filter((signal) => grade.bindings[signal]?.bars === 4));
   const deltaRows = boardRows.filter((row) => row.moved || wonHere.has(row.signal)).slice(0, 3);
   const hasDeltaQuotes = deltaRows.some((row) => Boolean(row.quote));
+  const needOf = (signal: SignalId) => needLabel(after, signal, signalLabel(signal), curriculum.room.board);
   // A lost meeting names what it came for and did not get; a won one names what the next stage still needs.
   const stillOpen = !grade.passed
     ? grade.targetSignals.filter((signal) => !wonHere.has(signal)).map(signalLabel)
     : after.needs.length > 0
-      ? after.needs.map(signalLabel)
+      ? after.needs.map(needOf)
       : undefined;
   const soWhat = isBoss
     ? headline
@@ -244,10 +245,12 @@ export function Debrief({
     price: record.price
   });
   const coachWords = curriculum.room.coach;
+  // In Procurement the deal moves on dated steps, one a meeting, until the last one is agreed.
+  const dated = after.dates && after.dates.agreed < after.dates.total ? `${after.label} · ${fillBoard(curriculum.room.board.dates, { n: after.dates.agreed, total: after.dates.total })}` : null;
   const stageAdvanced = after.stage > before.stage;
   const gateReadout = stageAdvanced
     ? `${before.label} complete → Deal advanced to ${after.label}`
-    : (slippedText ?? (after.needs.length > 0 ? `Held in ${after.label} · needs ${after.needs.map(signalLabel).join(' and ')}` : `${after.label} cleared`));
+    : (slippedText ?? (after.needs.length > 0 ? `Held in ${after.label} · needs ${after.needs.map(needOf).join(' and ')}` : (dated ?? `${after.label} cleared`)));
 
   return (
     <FocusScreen

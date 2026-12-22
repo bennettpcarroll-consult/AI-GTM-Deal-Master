@@ -80,6 +80,12 @@
       "After a big storm, coverage searches jump tenfold. Do your credits jump with them?"
     ],
     "calendar": { "decision_weeks": 8, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "line": "Policyholders challenged a lot of our positions this quarter. What do you need?", "ask": "Can you list the positions challenged this quarter by Friday, so we score the search on them?", "reply": "You'll have the list Friday. Three of them we should have won." },
+      "10": { "ask": "Will you ask records for the archive's closing date before the CFO sees the paper on the 12th?", "reply": "I'll have it before the 12th. That date is half of the case." },
+      "11": { "line": "The wrong edition loses cases. What would you want my team to check?", "ask": "Could we test ten old endorsements on Tuesday, with your lawyers picking the editions?", "reply": "Ten on Tuesday. My lawyers will pick the ones people get wrong." },
+      "12": { "ask": "Which ten lawyers start in week one, and can I have their names by the 5th?", "reply": "Ten names by the 5th. Two are the ones who still use the folders." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Coverage Counsel",

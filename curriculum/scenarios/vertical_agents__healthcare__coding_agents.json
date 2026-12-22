@@ -82,6 +82,12 @@
       "Our validation consultancy already has templates for all of this. What does an agent add?"
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 8 },
+    "commitments": {
+      "9": { "ask": "Can you share last quarter's validation failures for one system by Friday?", "reply": "The randomisation system's failures reach you Friday." },
+      "10": { "ask": "Will you get Quality's agreement in writing before the committee sits on the 17th?", "reply": "I'll have it in writing by the 16th. No agreement, no paper." },
+      "11": { "ask": "Could one of your auditors run a mock inspection on an agent change on the 10th?", "reply": "The 10th. I'll send the auditor who failed us last time." },
+      "12": { "line": "All three functions think their validation packs are the slow ones. What do I carry?", "ask": "Can the three functions time each validation pack from Monday?", "reply": "From Monday, both numbers. Review time and writing time, side by side." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Technology Officer",

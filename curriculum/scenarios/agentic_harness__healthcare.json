@@ -79,6 +79,12 @@
       "Traces will carry clinical notes. Who can read them, and where do they sit?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "line": "I hear about imaging, surgery and pharmacy denials every week. What do you want first?", "ask": "Can your team pull this month's first-pass rate for imaging by the 10th, as our baseline?", "reply": "Imaging will be with you by the 10th. Surgery and pharmacy follow that week." },
+      "10": { "line": "We still pay the clearinghouse for logging. The board won't fund both, so what now?", "ask": "Will you serve notice on the clearinghouse contract this month, so both dates match?", "reply": "I'll have notice drafted by the 15th, dated to the day yours begins." },
+      "11": { "ask": "Could you choose one old payer audit by Thursday, so we answer it from traces together?", "reply": "You'll have last spring's audit by Thursday. It was the hard one." },
+      "12": { "ask": "Can you run the December rule update through the gate this week and send me the catches?", "reply": "It runs Wednesday. The catches go to you and the CFO on the same day." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Director of AI Engineering",

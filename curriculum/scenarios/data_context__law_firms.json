@@ -82,6 +82,12 @@
       "Every September our new associates double search volume. Do your credits double too?"
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "line": "We write off hours on precedents we've rebuilt before. What do you want from me?", "ask": "Can you send last quarter's rebuilt-precedent write-offs for one group by Monday?", "reply": "Corporate's will be with you Monday. Please don't quote them in the lift." },
+      "10": { "line": "The managing partner thinks the wiki does this already. What do I put in front of them?", "ask": "Will you put the wiki's closing date in the paper for the managing partner by the 13th?", "reply": "It'll be in the paper by the 13th. One decision, as I said." },
+      "11": { "line": "One partner on the wrong side of a wall is enough. What do you want from my team?", "ask": "Could you test three ethical walls on Thursday, before any partner logs in?", "reply": "I'll pick them Wednesday night. My associates would love to beat you." },
+      "12": { "ask": "Which twenty partners go first, and can you ask them before the 1st?", "reply": "I'll ask them this week. Twenty precedents in the system by the 1st." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Practice Group Leader",

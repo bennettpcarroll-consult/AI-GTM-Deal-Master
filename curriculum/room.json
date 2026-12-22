@@ -203,7 +203,12 @@
     "heard": "Heard",
     "at_risk": "Re-test",
     "new_tag": "New",
-    "unlocked_in": "Unlocked in meeting {n}",
+    "claimed": "Claimed",
+    "corroborated": "Corroborated",
+    "committed": "Committed",
+    "level_in": "{level} in meeting {n}",
+    "again": "{signal} again",
+    "dates": "{n} of {total} dated steps agreed",
     "resolve_in": "Resolve in meeting {n}",
     "needs": "Needs {signals}",
     "moved": "Up from {stage}",
@@ -262,7 +267,8 @@
     "objection": "Handled.",
     "weak": "Soft.",
     "trap": "Flagged.",
-    "interrupt": "Held."
+    "interrupt": "Held.",
+    "commit": "Dated."
   },
   "objection_replies": {
     "elite": "That is the main one. If we can get comfortable there, the rest is workable.",
@@ -311,6 +317,112 @@
       "identify_pain": "the pain, in their words",
       "champion": "someone who will sell it inside",
       "competition": "who else they are weighing"
+    }
+  },
+  "commitment": {
+    "why": "A buyer who agrees to do something by a date has committed. Ask one person, for one action, on one day.",
+    "heard": {
+      "elite": "One thing, by one day. I can do that.",
+      "weak": "Nothing for me to do, so this can wait.",
+      "trap": "They want my signature, not my help."
+    },
+    "failures": {
+      "weak": "accept_vague",
+      "trap": "premature_close"
+    },
+    "sets": {
+      "9": [
+        {
+          "line": "We've covered a lot today. What happens after this?",
+          "weak": "I'll write up what we agreed and send it round, and your team can add anything I missed.",
+          "weak_reply": "A write-up nobody owns. That tells me nothing by next week.",
+          "trap": "The numbers are clear now. Could you confirm the full rollout by Friday, so we keep momentum?",
+          "trap_reply": "I haven't measured anything yet, and you want the rollout."
+        },
+        {
+          "line": "Before you go, what do you need from my side?",
+          "weak": "Nothing for now. We'll set up the tracking and come back once there's something worth your time.",
+          "weak_reply": "Then I'll wait to hear from you. I won't hold my breath.",
+          "trap": "Could you sign the larger volume this week? The measuring can wait until later.",
+          "trap_reply": "You'd have me sign first and count later. No."
+        },
+        {
+          "line": "So where does this leave us?",
+          "weak": "In a good place, I think. Shall we speak again when your team has had time to digest it?",
+          "weak_reply": "We'll be busy. If it isn't in the diary, it won't happen.",
+          "trap": "If you commit to the full forecast by Friday, I can hold today's rate for you.",
+          "trap_reply": "I asked where we stand, and you quoted me a deadline."
+        }
+      ],
+      "10": [
+        {
+          "line": "I have another meeting in five minutes. What do you need from me?",
+          "weak": "Only your support. My team will put together some materials and share them when they're ready.",
+          "weak_reply": "You have my support. I'm not sure what you'll do with it.",
+          "trap": "Can you sign ahead of the review this Friday? It would save everyone a month.",
+          "trap_reply": "Going round the review would cost me more than a month."
+        },
+        {
+          "line": "What are you asking me to do next?",
+          "weak": "Could you have a think about the options, and tell me which one feels right when you're ready?",
+          "weak_reply": "I came for a recommendation. Now I have homework with no due date.",
+          "trap": "Tell the committee the decision's made, and we'll get the paperwork to them on Monday.",
+          "trap_reply": "It isn't made until they make it. Don't put me in that spot."
+        },
+        {
+          "line": "Fine. Who does what after today?",
+          "weak": "We'll take most of it from here. I'll keep you posted as things move along.",
+          "weak_reply": "So I'm waiting for news. That usually means nothing happens.",
+          "trap": "Could you push it through this week, if I find you another ten percent?",
+          "trap_reply": "Now I wonder what the price was yesterday."
+        }
+      ],
+      "11": [
+        {
+          "line": "What should I expect from you now?",
+          "weak": "A full summary of today, with our standard security pack. Is that useful, whenever you have time?",
+          "weak_reply": "I have a shelf of security packs. What do you want me to do?",
+          "trap": "A contract on Monday. We can fold your conditions into the renewal next year.",
+          "trap_reply": "My conditions come first. Next year is too late for them."
+        },
+        {
+          "line": "And what would you want from my team?",
+          "weak": "Any feedback at all would be great. There's no rush, so whatever suits them.",
+          "weak_reply": "If there's no rush, it goes to the bottom of their list.",
+          "trap": "Could they sign off by Friday? We passed this check at every other customer.",
+          "trap_reply": "Every other customer isn't my problem. My team hasn't checked anything."
+        },
+        {
+          "line": "So what's the next step here?",
+          "weak": "I'd suggest another session like this one, with a few more people, once calendars allow.",
+          "weak_reply": "Another session, no date and more people. That isn't a step.",
+          "trap": "Can we agree today that you won't object, and sort the details after signature?",
+          "trap_reply": "You're asking me to give up my say before I've used it."
+        }
+      ],
+      "12": [
+        {
+          "line": "We're nearly there. What's left to do?",
+          "weak": "Not much on your side. We'll line up onboarding and be in touch about dates.",
+          "weak_reply": "Then my teams hear about it last. That's how the previous one died.",
+          "trap": "Could you just get the signature by Friday? Adoption tends to look after itself after that.",
+          "trap_reply": "It didn't look after itself last time."
+        },
+        {
+          "line": "What do you want me to carry from here?",
+          "weak": "Just the enthusiasm. If people ask, could you point them to our site for the details?",
+          "weak_reply": "Enthusiasm won't survive the first hard question.",
+          "trap": "Tell them it's approved already, so the teams start using it on Monday.",
+          "trap_reply": "It isn't approved, and they'd find out by lunchtime."
+        },
+        {
+          "line": "What happens between now and signature?",
+          "weak": "Only paperwork. Shall I check in every so often to see how it's going on your side?",
+          "weak_reply": "Checking in isn't a plan. Things slip in between.",
+          "trap": "Nothing should. If a doubt comes up, could you send it to me before Friday? I'll handle it.",
+          "trap_reply": "Then they'd ask why I couldn't answer it myself."
+        }
+      ]
     }
   },
   "calendar": {

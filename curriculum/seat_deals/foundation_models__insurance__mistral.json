@@ -119,6 +119,11 @@
       "strong": "My recommendation: run a self-hosted test on your hardest submissions before anything else. Three reasons."
     }
   },
+  "commitments": {
+    "9": { "ask": "Can London and Paris each fix their starting hit ratio by Friday?", "reply": "Both books by Friday. Paris will be the harder one to move." },
+    "10": { "line": "The CFO will hear from our reinsurers before the committee does. What do you need?", "ask": "Will you get the reinsurers' yes on data location before papers close on the 15th?", "reply": "I'll call both reinsurers this week. Their answers go in before the 15th." },
+    "11": { "ask": "Could your team watch one submission from arrival to deletion on Thursday, inside your environment?", "reply": "One submission on Thursday. If it leaves our environment, we're finished." }
+  },
   "traps": {
     "commercial_insight": {
       "off_move": "Our models are open weights and European. Let me walk you through our model family first.",

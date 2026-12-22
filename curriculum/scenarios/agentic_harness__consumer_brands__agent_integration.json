@@ -81,6 +81,12 @@
       "If an agent moves loyalty points it should not, guests blame us, not the vendor."
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "ask": "Which event weekend do we measure first, and can your team log every transfer from that Friday?", "reply": "The long weekend. Logging starts that Friday, and you'll see every blocked transfer." },
+      "10": { "ask": "Can you ask finance for the end date on each connection fee before the 12th?", "reply": "I'll ask today. You'll have the list, with dates, before the 12th." },
+      "11": { "ask": "Would your office run the first card scope check on Monday, before dining goes live?", "reply": "Monday it is. My office runs the check and signs what it finds." },
+      "12": { "ask": "Can the first property's pages be on that sheet by Friday, with the engineer's name on each?", "reply": "The first property is on the sheet Friday. I'll add the names tonight." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Technology Officer",

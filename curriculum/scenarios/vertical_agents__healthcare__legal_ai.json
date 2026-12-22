@@ -81,6 +81,12 @@
       "Patient information sits in our legal files. How do we know it stays ours?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "ask": "Can you check the citations on ten answers by Wednesday and tell me how many stand?", "reply": "Ten answers by Wednesday. Nine have to stand." },
+      "10": { "ask": "Will you give the committee last year's state survey spend on the 18th?", "reply": "They'll see it on the 18th, with your price under it." },
+      "11": { "ask": "Could your office search the logs for one patient identifier on Friday?", "reply": "We'll search on Friday. One hit and I end it there." },
+      "12": { "line": "Every group will want its own scorecard, and they'll all compare. What's left to do?", "ask": "Can each group have its first scorecard by the end of the quarter, the 31st?", "reply": "Every group gets one by the 31st. Launches on time goes at the top." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Legal Officer",

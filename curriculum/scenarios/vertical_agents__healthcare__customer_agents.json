@@ -83,6 +83,12 @@
       "Our patient app already books appointments. Why add a voice agent?"
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "ask": "Can your nurses time every urgent handoff next week, starting on Monday?", "reply": "Every one from Monday. A minute is the limit, not the average." },
+      "10": { "ask": "Will you put the smaller overflow contract in the committee paper by the 13th?", "reply": "It's in the paper by the 13th. Winter cover only." },
+      "11": { "ask": "Could you listen to thirty calls on Thursday and mark any the agent should have passed on?", "reply": "Thirty on Thursday. I'll listen for what the caller didn't say." },
+      "12": { "line": "Repeat calls wear my team down more than new ones. What's left for me to do?", "ask": "Can all three services start counting repeat calls on the 1st?", "reply": "Counting starts on the 1st. Pharmacy will need the most help." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

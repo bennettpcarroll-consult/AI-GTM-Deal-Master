@@ -79,6 +79,12 @@
       "Before the summer buy, planners rerun forecasts all week. Do credits spike with every rerun?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "ask": "Can you give us last summer's markdowns for one category by Friday?", "reply": "Swimwear by Friday. It was our worst, so there's room to move." },
+      "10": { "ask": "Will you ask IT for the date the old engine switches off before the budget on the 16th?", "reply": "I'll have the date by the 16th. Two engines won't get through finance." },
+      "11": { "ask": "Would you check one retailer's feed against its agreement on Monday, with us?", "reply": "Monday, starting with the largest retailer. They'd be the first to notice." },
+      "12": { "ask": "Can the fifteen planners begin without overrides on the 4th, in one category?", "reply": "They begin on the 4th, in beverages. I'll keep a log of who's tempted." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "VP Demand Planning",

@@ -79,6 +79,12 @@
       "Regulators expect an exit plan for critical workloads. How would we leave you in ninety days?"
     ],
     "calendar": { "decision_weeks": 12, "paper_weeks": 10 },
+    "commitments": {
+      "9": { "ask": "Which model has the nearest deadline, and can we time a full run on it by Friday?", "reply": "The stress model is due first. We'll run it at full volume on Friday." },
+      "10": { "ask": "Will you get the grid retirement date from infrastructure before the capital papers close on the 12th?", "reply": "I'll have the date by the 12th. Without it, there's no paper." },
+      "11": { "ask": "Can we book the first exit test for the 21st, with your team choosing the workload?", "reply": "The 21st is booked. We'll choose the workload that morning." },
+      "12": { "ask": "Can you name the ten validators by Monday, so training is ready for week one?", "reply": "Ten names by Monday. I'm putting two sceptics on the list." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Risk Technology",

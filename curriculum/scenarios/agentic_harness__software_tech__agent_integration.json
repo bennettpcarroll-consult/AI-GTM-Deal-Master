@@ -82,6 +82,12 @@
       "We are a software company. Our engineers can build this in a sprint."
     ],
     "calendar": { "decision_weeks": 4, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "line": "A blocked action during quarter close is my worst day. How do we prepare for it?", "ask": "Can the blocked-action log run through this quarter close, starting on the 25th?", "reply": "It starts on the 25th. We'll clear every blocked action the same day." },
+      "10": { "ask": "Would you send the CFO the renewal dates for each old licence by Friday?", "reply": "The dates go over on Friday. Three of them renew within weeks." },
+      "11": { "ask": "Can every agent near billing have a named owner by the 8th?", "reply": "By the 8th, yes. Any agent without an owner is switched off that day." },
+      "12": { "line": "Someone will ask how many pages we counted before this. What do you need from me?", "ask": "Can support's on-call pages be counted by Tuesday, so there's a before to compare?", "reply": "Tuesday works. I'll pull the pages from the last ninety days." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Information Officer",

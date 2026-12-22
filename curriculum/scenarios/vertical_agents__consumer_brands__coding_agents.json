@@ -82,6 +82,12 @@
       "Half the team already writes with an assistant in the editor. Why pay again for software that writes code?"
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "line": "One crash on a sale day and everyone knows my name. What do you want from us?", "ask": "Can you publish rollback and crash rates for each team by Monday?", "reply": "They go on the team board Monday. Checkout won't enjoy it." },
+      "10": { "ask": "Will you line up the contractor's last day with the CFO before the 14th?", "reply": "I'll have the CFO's yes before the 14th. One ends, one starts." },
+      "11": { "ask": "Could your assessor trace five agent changes on Wednesday, before the audit does?", "reply": "The assessor's in on Wednesday. Five changes, start to finish." },
+      "12": { "ask": "Can all three teams record review minutes from the 1st?", "reply": "They'll record from the 1st. You'll walk through the page with me first." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Technology Officer",

@@ -82,6 +82,12 @@
       "When a shopper asks us to delete their data, how do traces forget them too?"
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "ask": "Will you replay last weekend's sale through the gate by Wednesday, so we both start from one number?", "reply": "Wednesday is fine. I'll replay all of Saturday and send you every wrong discount." },
+      "10": { "line": "The CFO keeps asking when the old dashboards go dark. What should I say?", "ask": "Can you give the CFO a switch-off date for the dashboards at your meeting on the 9th?", "reply": "I'll take a date in on the 9th. The dashboards go dark the week after the sale." },
+      "11": { "ask": "Would you pick fifty Black Friday quotes by Tuesday for a trial replay audit?", "reply": "Fifty quotes, picked by Tuesday. I'll choose the ugly ones." },
+      "12": { "ask": "Can you book the CFO for the week after the promotion, before we run it?", "reply": "It's booked for the 23rd. The promo bugs will be on one page by then." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of AI Platform Engineering",

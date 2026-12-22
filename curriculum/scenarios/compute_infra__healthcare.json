@@ -82,6 +82,12 @@
       "Every algorithm vendor wants its own server today. Why would one platform be cheaper?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "line": "Every department says it reads faster than the next. How would we find out?", "ask": "Can we count studies per shift in one department next week, starting on Monday?", "reply": "Neuro starts counting on Monday. I'll post the sheet in the reading room." },
+      "10": { "line": "Finance wants a decommission date for our old servers. Where does that leave you?", "ask": "Will you set a decommission date for the oldest server before the committee on the 13th?", "reply": "I'll have a date for each one by the 13th. The oldest goes first." },
+      "11": { "ask": "Could we time every stroke flag for a week, starting on Thursday?", "reply": "Every flag from Thursday. If one passes two minutes, I'll call you." },
+      "12": { "ask": "Which ten radiologists start on the 1st, and will you ask them this week?", "reply": "I'm asking them tomorrow. Ten names, ready to read on the 1st." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chair of Radiology",

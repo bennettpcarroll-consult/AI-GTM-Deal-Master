@@ -119,6 +119,11 @@
       "strong": "My recommendation: put Gemini on submission attachments first, inside the Workspace you already pay for. Three reasons."
     }
   },
+  "commitments": {
+    "9": { "line": "Scanned files are half my inbox, and nobody counts them. What do you need?", "ask": "Can you choose twenty scanned files by Wednesday, so they count from the start?", "reply": "Twenty scans by Wednesday. The faded ones go in first." },
+    "10": { "ask": "Will you put Gemini's underwriting numbers beside the Workspace renewal by the 14th?", "reply": "They'll sit side by side by the 14th. The bundle price can go last." },
+    "11": { "ask": "Could you set the weekly active report to reach you every Monday, starting on the 3rd?", "reply": "The first one reaches me on the 3rd. If it dips, you'll get a call." }
+  },
   "traps": {
     "commercial_insight": {
       "off_move": "Gemini handles a million tokens of context. Let me show you a full submission in one prompt.",

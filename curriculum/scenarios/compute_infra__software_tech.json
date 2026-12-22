@@ -82,6 +82,12 @@
       "Our EU customers contracted for EU processing. Can you prove where each request ran?"
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "ask": "Can you lock today's add-on revenue and margin by Friday, for all three features?", "reply": "Locked by Friday, signed off by finance. No moving the start line." },
+      "10": { "line": "The board wants inference under eight percent of revenue. What do you need from me?", "ask": "Will you put the eight percent target in the board pack that closes on the 11th?", "reply": "It goes in on the 11th. If I sign it, they should see it." },
+      "11": { "ask": "Could we trace one EU tenant's requests end to end on Tuesday, with your team watching?", "reply": "Tuesday, end to end. I'll choose the tenant that morning." },
+      "12": { "line": "A gateway that slows every feature at once would sink this. What now?", "ask": "Which two features sit behind the gateway first, and can the month start on the 1st?", "reply": "Summaries and search. The month starts on the 1st, latency logged daily." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "CFO",

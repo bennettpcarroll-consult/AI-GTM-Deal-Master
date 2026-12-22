@@ -119,6 +119,11 @@
       "strong": "My recommendation: govern the ChatGPT use you already have before adding any new workflow. Three reasons."
     }
   },
+  "commitments": {
+    "9": { "ask": "Can your analytics team split hit ratio by line before the 10th?", "reply": "You'll have it by line before the 10th. Casualty will look the worst." },
+    "10": { "ask": "Will you get hit ratio into the renewal paper before the CFO reads it on the 16th?", "reply": "It goes in before the 16th. Seat price moves to the last page." },
+    "11": { "line": "A model retired in the middle of renewals would hurt us. What do you want from me?", "ask": "Could you send us the test you'd run after a retirement by Thursday?", "reply": "It'll be with you Thursday. You're paying for it, so read it closely." }
+  },
   "traps": {
     "commercial_insight": {
       "off_move": "Eight hundred million people use ChatGPT every week. Your underwriters clearly want it, so shall we roll it out?",

@@ -83,6 +83,12 @@
       "We could hire four more engineers. Why is an agent better than people who know how our lawyers work?"
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "ask": "Can you publish on-call pages for the last month by Monday, before merges triple?", "reply": "They'll be published Monday. Three engineers will be glad someone looked." },
+      "10": { "line": "The partners will ask about next year's hiring before they ask about you. What now?", "ask": "Will you take next year's hiring plan and this to the vote on the 16th?", "reply": "Both go to the vote on the 16th. The hires come out that day." },
+      "11": { "line": "If I can't explain a change to a client, it didn't happen. What do you want from me?", "ask": "Could you explain one agent change to a client's auditor on Thursday, using our record?", "reply": "I'll try it Thursday, on our strictest client." },
+      "12": { "ask": "Can the month of agent changes begin on the 1st for all three teams?", "reply": "It begins on the 1st. The partners get the page a month later." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Managing Partner",

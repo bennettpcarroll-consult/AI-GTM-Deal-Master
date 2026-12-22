@@ -35,6 +35,8 @@ export interface SessionRecord {
   cold?: string[];
   /** Played since deals can be lost (wave 5): only these move momentum, so an older save is never lost by a new rule. */
   live?: true;
+  /** Meetings 9 to 12: the dated step a buyer agreed and the turn they said it in; null when one was on offer and not won. */
+  commitment?: { signal: SignalId; turnId: string } | null;
   /** A buyer ended the meeting. */
   walkedOut?: true;
 }

@@ -13,6 +13,8 @@ import { signalDefinitions, type Curriculum } from './curriculum/load';
  */
 export type BoardState = 'open' | 'heard' | 'proven' | 'at_risk';
 
+export type ProofLevel = 'claimed' | 'corroborated' | 'committed';
+
 export interface BoardRow {
   signal: SignalId;
   label: string;
@@ -26,6 +28,8 @@ export interface BoardRow {
   previousState?: BoardState;
   /** Deal meeting number (1–12) where this signal was most recently proven. */
   meetingNumber?: number | null;
+  /** How strong the proof is: said once, proven again in another meeting, or backed by a dated step. Null until proven. */
+  level: ProofLevel | null;
   /** Why a previously proven signal was reopened for re-test. */
   retestReason?: string | null;
 }
@@ -35,6 +39,8 @@ interface Meeting {
   drillId?: string | null;
   passed?: boolean;
   tested?: SignalId[];
+  live?: boolean;
+  commitment?: { signal: SignalId; turnId: string } | null;
   bindings: Partial<Record<SignalId, Binding>>;
   transcript: Turn[];
 }
@@ -45,6 +51,27 @@ function meetingNumberOf(curriculum: Curriculum, meeting: Meeting): number | nul
   if (!rubric) return null;
   const idx = meeting.drillId ? rubric.drills.findIndex((drill) => drill.id === meeting.drillId) : -1;
   return (meeting.tier - 1) * 3 + Math.max(idx, 0) + 1;
+}
+
+/**
+ * How strong each signal's proof is across the deal (rigor audit 2026-12-21, wave 5). One meeting is a claim, a second
+ * meeting corroborates it, and a dated step commits it. A proof saved before levels existed counts as corroborated, so
+ * no saved deal falls back.
+ */
+export function proofLevels(meetings: readonly Pick<Meeting, 'tier' | 'drillId' | 'bindings' | 'live' | 'commitment'>[]): Map<SignalId, ProofLevel> {
+  const seen = new Map<SignalId, Set<string>>();
+  const levels = new Map<SignalId, ProofLevel>();
+  for (const meeting of meetings) {
+    for (const binding of Object.values(meeting.bindings)) {
+      if (binding?.bars !== 4) continue;
+      const where = (seen.get(binding.signal) ?? new Set<string>()).add(`${meeting.tier}-${meeting.drillId}`);
+      seen.set(binding.signal, where);
+      const before = levels.get(binding.signal);
+      if (before !== 'committed') levels.set(binding.signal, before === 'corroborated' || where.size > 1 || !meeting.live ? 'corroborated' : 'claimed');
+    }
+    if (meeting.commitment) levels.set(meeting.commitment.signal, 'committed');
+  }
+  return levels;
 }
 
 /** The board after every drill of this deal, plus an optional meeting not yet saved (the debrief's own). */
@@ -62,6 +89,7 @@ export function dealBoard(curriculum: Curriculum, trajectory: Pick<Trajectory, '
       moved: false,
       previousState: 'open',
       meetingNumber: null,
+      level: null,
       retestReason: null
     });
   }
@@ -101,7 +129,16 @@ export function dealBoard(curriculum: Curriculum, trajectory: Pick<Trajectory, '
         row.state = 'heard';
       }
     }
+    // A dated step is the buyer's strongest word on its signal, so the board quotes it.
+    const agreed = meeting.commitment;
+    const promised = agreed && rows.get(agreed.signal);
+    const promise = agreed && meeting.transcript.find((candidate) => candidate.id === agreed.turnId);
+    if (promised?.state === 'proven' && promise) Object.assign(promised, { by: promise.speakerRole, quote: promise.content, meetingNumber: n ?? promised.meetingNumber });
   });
+  const strength = proofLevels(meetings);
+  for (const row of rows.values()) {
+    if (row.state === 'proven') row.level = strength.get(row.signal) ?? 'claimed';
+  }
   return SIGNAL_IDS.map((signal) => rows.get(signal)!);
 }
 

@@ -83,6 +83,12 @@
       "Our cloud database already has vector search built in. Why pay for a separate one?"
     ],
     "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "line": "Thanksgiving is the day search has to hold. What do we do before then?", "ask": "Can your team replay last Thanksgiving's peak by Wednesday, so we time every query?", "reply": "We'll replay it Wednesday night. You'll have the slowest hundred by morning." },
+      "10": { "ask": "Will you get the keyword renewal date to the CFO by Friday?", "reply": "The CFO will have it Friday, next to your peak price." },
+      "11": { "ask": "Could you send one real deletion request through on Tuesday and time it?", "reply": "One goes through Tuesday. I'll check the index myself the next day." },
+      "12": { "line": "Clicks on things we don't have in stock annoy all three teams. What's left to do?", "ask": "Can the three teams start counting out-of-stock clicks on Monday?", "reply": "Counting starts Monday for all three. We meet when the month is up." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Digital Officer",

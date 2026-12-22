@@ -78,6 +78,12 @@
       "Paying for each closed alert sounds fine until November volume doubles. What stops the bill doubling too?"
     ],
     "calendar": { "decision_weeks": 13, "paper_weeks": 8 },
+    "commitments": {
+      "9": { "line": "An overturned closure is the thing I get asked about. Where do we begin?", "ask": "Can you record overturned closures for one queue from Monday, so one percent has a baseline?", "reply": "Card fraud records them from Monday. My team samples the rest." },
+      "10": { "ask": "Will you set the BPO exit date with vendor management before the risk papers close on the 15th?", "reply": "The date is set before the 15th. The CFO won't open the paper without it." },
+      "11": { "ask": "Could you ask for twenty closure replays on Friday, chosen by your own validators?", "reply": "Twenty on Friday. My validators will choose without telling you." },
+      "12": { "ask": "Which twenty investigators begin in week one, and can I have the list by the 8th?", "reply": "You'll have it by the 8th. I'm putting my best sceptic first." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Fraud Operations",

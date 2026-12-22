@@ -79,6 +79,12 @@
       "Does an encounter count if the physician deletes the draft and writes the note anyway?"
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 4 },
+    "commitments": {
+      "9": { "line": "The emergency department is where notes run latest, from door to signature. Where do we start?", "ask": "Can we time door to note in the emergency department for one week, starting Monday?", "reply": "The charge physician starts the clock Monday. We'll have a full week by the 12th." },
+      "10": { "ask": "Will you prepare notice for the scribe service, ready to go the week the board votes on the 20th?", "reply": "Notice is drafted before the 20th. It leaves the week they vote." },
+      "11": { "ask": "Could you code thirty drafted notes yourself on Thursday, without seeing ours?", "reply": "Thirty notes on Thursday. I'll compare after, not before." },
+      "12": { "ask": "Which fifty physicians go without scribes, and can they start on the 1st?", "reply": "Fifty have agreed, and they start on the 1st. I'm one of them." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "CMIO",

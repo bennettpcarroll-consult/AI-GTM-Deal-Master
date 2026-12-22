@@ -2115,6 +2115,7 @@
                   "kind": "elite",
                   "text": "Then we write it in: support only through the integrator's cleared staff, on site, logged. Can legal start that clause this week?",
                   "reply": "Cleared, on site, logged. Legal can start this week, so it's ready for board day.",
+                  "commits": true,
                   "proof_span": "Legal can start this week",
                   "evidence": {
                     "key": "paper_process",
@@ -2518,6 +2519,7 @@
                   "kind": "elite",
                   "text": "What will Hiroshi need to see before he signs, and by which committee date?",
                   "reply": "A case he can audit from our own numbers. March investment committee, papers by the first.",
+                  "commits": true,
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "verbatim"
@@ -2714,6 +2716,7 @@
                   "kind": "elite",
                   "text": "When does audit and risk meet, and what does it need from us that Linh's file doesn't already hold?",
                   "reply": "May. It needs the tested exit plan and Katrin's sign-off. Committee in March, audit and risk in May, variation in June.",
+                  "commits": true,
                   "evidence": {
                     "key": "decision_process",
                     "level": "verbatim"
@@ -2910,6 +2913,7 @@
                   "kind": "elite",
                   "text": "Settle it first: the tuned model stays on your network, licensed in perpetuity for the pinned version. Redline by the fifteenth?",
                   "reply": "On our network, perpetual for the pinned version. We'll redline by the fifteenth, in time for the committee papers.",
+                  "commits": true,
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"

@@ -81,6 +81,12 @@
       "If our supply operation runs on your platform, what happens when the contract ends?"
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "ask": "Can we log every blocked move from the 1st, so summer starts with a clean count?", "reply": "From the 1st, every one. The regional leads already know." },
+      "10": { "ask": "Will you tell the planning tool vendor its end date before the 20th?", "reply": "They'll have the letter before the 20th. Our planners start training that week." },
+      "11": { "ask": "Could your team audit five proposed moves on Thursday, before any truck rolls?", "reply": "Five moves on Thursday. One unsafe one and we go no further." },
+      "12": { "line": "Every shortage means a morning of phone calls. What should I take to the regions?", "ask": "Can one region count its calls per shortage by Friday?", "reply": "The southern region will have it Friday. They take the most calls." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",

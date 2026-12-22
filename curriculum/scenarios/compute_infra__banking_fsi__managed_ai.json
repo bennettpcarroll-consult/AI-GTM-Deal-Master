@@ -82,6 +82,12 @@
       "Our commit is meant for the core banking migration. Why spend it on an assistant?"
     ],
     "calendar": { "decision_weeks": 8, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "line": "If usage triples, so might the bill. What do you want to see from me?", "ask": "Could you pull last month's cost per question by Thursday, before usage triples?", "reply": "You'll have it Thursday, split by branch and by hour." },
+      "10": { "ask": "Will you show the committee the drawdown and staff time together on the 16th?", "reply": "Both go on one slide for the 16th. I'll present it myself." },
+      "11": { "ask": "Can we agree by Friday which model changes come to you before production?", "reply": "I'll send the list Friday. Expect it to say all of them." },
+      "12": { "ask": "Would you send each head a first page of minutes saved by the 5th?", "reply": "The first pages go out by the 5th. They'll argue with the numbers, which helps." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Service Operations",

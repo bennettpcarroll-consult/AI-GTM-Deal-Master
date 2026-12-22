@@ -79,6 +79,12 @@
       "During a migration, code changes hourly. How stale is an answer?"
     ],
     "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "ask": "Can we time the next incident from first alert to runbook, starting on Monday?", "reply": "The on-call lead starts timing on Monday. We'll have five incidents by month end." },
+      "10": { "line": "I present this, so the board will ask me about the wiki. What do I tell them?", "ask": "Will you give the board the wiki's end date when you present on the 18th?", "reply": "The date's on my last slide for the 18th." },
+      "11": { "line": "We have restricted repositories even I can't open. What would you want my team to do?", "ask": "Could your team try a restricted repository through search on Wednesday?", "reply": "They'll try on Wednesday, with an agent's account too." },
+      "12": { "line": "Nobody has ever counted the questions my senior people answer in chat. What's next?", "ask": "Can the fifty engineers start on the 2nd, with their chat questions counted from today?", "reply": "Counting starts today, and all fifty are on it by the 2nd." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Head of Developer Experience",

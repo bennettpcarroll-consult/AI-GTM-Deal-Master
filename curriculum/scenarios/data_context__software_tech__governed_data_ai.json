@@ -84,6 +84,12 @@
       "We could plug a chatbot into the warehouse ourselves. What do we gain buying it from you?"
     ],
     "calendar": { "decision_weeks": 4, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "line": "Question volume doubles every time we add a team. What do you need from mine?", "ask": "Can you write the hundred test questions by Friday, before the volume doubles?", "reply": "You'll have a hundred by Friday. Finance wrote the hard ones." },
+      "10": { "ask": "Will you ask the CFO this week which BI seats go at renewal on the 30th?", "reply": "I'm asking on Wednesday. Half the seats, in writing, before the 30th." },
+      "11": { "ask": "Could your team try one cross-tenant question on Thursday, with us watching?", "reply": "Thursday. We'll ask it six different ways." },
+      "12": { "ask": "Can all three teams start their ticket count on the 1st?", "reply": "The count starts on the 1st. I'll share the page as it fills." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Data Officer",

@@ -32,7 +32,10 @@ export function DealBoard({
     heard: string;
     at_risk?: string;
     new_tag?: string;
-    unlocked_in?: string;
+    claimed: string;
+    corroborated: string;
+    committed: string;
+    level_in: string;
     resolve_in?: string;
     /** "Meeting {n} target": why a dashed cell is dashed (onboarding, 2026-12-19). */
     target?: string;
@@ -141,7 +144,7 @@ export function DealBoard({
                           </span>
                         ) : (
                           <span data-allow-truncate="" className="truncate t-small text-slate">
-                            {(row.state === 'proven' || isAtRisk) && row.by ? nameFor(row.by) : row.state === 'heard' ? words.heard : words.open}
+                            {(row.state === 'proven' || isAtRisk) && row.by ? `${nameFor(row.by)}${row.level ? ` · ${words[row.level]}` : ''}` : row.state === 'heard' ? words.heard : words.open}
                           </span>
                         )}
                         {row.quote && <span className="sr-only">“{row.quote}”</span>}
@@ -163,7 +166,7 @@ export function DealBoard({
               {selectedStageName && <span className={`${PILL} border border-hairline bg-paper text-slate`}>{selectedStageName}</span>}
               {selectedRow.state === 'proven' && selectedRow.meetingNumber ? (
                 <span className={`${PILL} bg-profit-soft text-profit-ink`}>
-                  {fillBoard(words.unlocked_in ?? 'Unlocked in meeting {n}', { n: selectedRow.meetingNumber })}
+                  {fillBoard(words.level_in, { level: words[selectedRow.level ?? 'claimed'], n: selectedRow.meetingNumber })}
                 </span>
               ) : selectedRow.state === 'at_risk' ? (
                 <span className={`${PILL} bg-caution-soft text-caution-ink`}>{atRiskLabel}</span>

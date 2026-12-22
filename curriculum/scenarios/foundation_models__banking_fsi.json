@@ -79,6 +79,12 @@
       "An open-weight model on our own GPUs costs a fraction of your token rate. Why pay the difference?"
     ],
     "calendar": { "decision_weeks": 12, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "line": "Seventy percent unedited is my line. How do we find out where we are?", "ask": "Can one lending line log every edited memo from Monday, so seventy percent is measured?", "reply": "Mid-market starts logging on Monday. I'll see the edits every Friday." },
+      "10": { "ask": "Will you list the contracts this replaces before the committee papers close on the 14th?", "reply": "All of them, listed before the 14th. The CFO will count them too." },
+      "11": { "ask": "Could you put the ninety-day notice wording to legal by Thursday?", "reply": "Legal will have my wording by Thursday. I won't soften it." },
+      "12": { "ask": "Which thirty relationship managers go first, and can you name them by the 6th?", "reply": "You'll have thirty names by the 6th. I'm calling the branch heads today." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Credit Officer",

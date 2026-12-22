@@ -82,6 +82,12 @@
       "Brokers send client data. How do we prove it stays where we promised?"
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "ask": "Can we fix the cost per submission for one line by Thursday, before July volume hits?", "reply": "Marine is fixed by Thursday. It's the messiest line, so it's a fair test." },
+      "10": { "line": "The steering group decides this, and they're a hard room. What should I bring?", "ask": "Will you show the steering group quote times and usage together on the 19th?", "reply": "They'll see both on the 19th. Four hours is the line I'll draw." },
+      "11": { "ask": "Could your team trace five live quotes to their model records by Friday?", "reply": "Five quotes, traced by Friday. I'll choose the lines." },
+      "12": { "ask": "Can each line see its hours saved before the renewals meeting on the 26th?", "reply": "Each line gets its page by the 25th. I want the arguments done before we meet." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Underwriting Officer",

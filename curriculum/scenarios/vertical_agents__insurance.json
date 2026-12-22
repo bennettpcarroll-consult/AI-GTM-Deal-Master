@@ -80,6 +80,12 @@
       "Catastrophe season triples our claim volume for six weeks. Does your pricing spike with it?"
     ],
     "calendar": { "decision_weeks": 9, "paper_weeks": 6 },
+    "commitments": {
+      "9": { "line": "Property has the worst cycle time, and reopened claims hide in it. What do you need?", "ask": "Can you share property cycle time and reopened claims for last month by Friday?", "reply": "Both will be with you Friday. The reopened ones matter more to me." },
+      "10": { "ask": "Will you agree the agency adjuster cut with the CFO before the 14th?", "reply": "I'll agree it before the 14th. It goes in the same paper as yours." },
+      "11": { "line": "A policyholder should understand a denial without a lawyer. What do you want from me?", "ask": "Could you read twenty denial reasons on Tuesday, as a policyholder would?", "reply": "Twenty on Tuesday. If I need a lawyer to read one, it fails." },
+      "12": { "line": "I can free forty adjusters, and not one more. What's left to do?", "ask": "Which forty adjusters start in week one, and can you tell them by the 7th?", "reply": "They'll know by the 7th. I'm telling them in person." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Underwriting Officer",

@@ -2115,7 +2115,8 @@
                 {
                   "kind": "elite",
                   "text": "Then we write it in: no change goes live unsigned, every version logged, recordings onshore. Does that settle it?",
-                  "reply": "Nothing unsigned, everything logged. I can sign that.",
+                  "reply": "Nothing unsigned, everything logged. I can sign that. Send it over and I will, on Monday.",
+                  "commits": true,
                   "proof_span": "Nothing unsigned",
                   "evidence": {
                     "key": "paper_process",
@@ -2519,7 +2520,8 @@
                 {
                   "kind": "elite",
                   "text": "What does he need beyond the pilot: a haircut on the repeat work avoided, or the build cost beside it?",
-                  "reply": "Both. Half the repeat work avoided, and the build cost next to it.",
+                  "reply": "Both. Half the repeat work avoided, and the build cost next to it. You'll meet the co-signer on Wednesday.",
+                  "commits": true,
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "verbatim"
@@ -2717,6 +2719,7 @@
                   "kind": "elite",
                   "text": "Papers in by the fourteenth: Valeria's report, the halved case and the terms. Can Nadia own them?",
                   "reply": "Nadia owns them. Fourteenth.",
+                  "commits": true,
                   "evidence": {
                     "key": "decision_process",
                     "level": "verbatim"
@@ -2914,6 +2917,7 @@
                   "kind": "elite",
                   "text": "Settle it now: agents, procedures and logs are yours, exported on exit, recordings deleted in thirty days. Redline by the seventh?",
                   "reply": "Ours, exported, deleted in thirty days. Redline by the seventh, before the committee papers.",
+                  "commits": true,
                   "evidence": {
                     "key": "paper_process",
                     "level": "verbatim"

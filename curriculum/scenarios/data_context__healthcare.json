@@ -80,6 +80,12 @@
       "When a new oncology trial opens, searches spike for a week. Do credits spike with them?"
     ],
     "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
+    "commitments": {
+      "9": { "line": "Too few eligible patients ever hear about a trial. How do we start to show that?", "ask": "Can we count how many eligible patients were offered a trial last month, by the 10th?", "reply": "My office will have the count by the 10th. I expect it to sting." },
+      "10": { "line": "The dean will ask about the abstraction contract we already pay for. What do I say?", "ask": "Will you give the dean the abstraction contract's end date at your meeting on the 21st?", "reply": "I'm seeing the dean on the 21st. Both contracts will be on one page." },
+      "11": { "ask": "Would you choose twenty matches on Friday and check each against its protocol?", "reply": "Twenty matches on Friday. I'll look hardest at the ones near the edge." },
+      "12": { "line": "I have eight coordinators, and the spring openings are close. What's left to do?", "ask": "Can the eight coordinators be on search before the spring openings on the 3rd?", "reply": "All eight will be on it by the 3rd. I've moved their other work." }
+    },
     "buyer_reveals": {
       "metrics": {
         "speaker": "Director of Clinical Research",
