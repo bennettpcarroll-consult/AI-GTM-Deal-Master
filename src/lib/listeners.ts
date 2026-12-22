@@ -17,7 +17,7 @@ export interface ListenerCue {
 
 const ROLE_DOMAINS: Array<[RegExp, ListenerDomain]> = [
   [/risk|security|ciso|counsel|legal|litigation|compliance|privacy|trust|governance|accreditation|irb|claims counsel/i, 'risk'],
-  [/cfo|financ|procurement|vendor management|finops|cloud cost|cloud economics|actuary|commercial/i, 'money'],
+  [/cfo|financ(?!ial crime)|procurement|vendor management|finops|cloud cost|cloud economics|actuary|commercial/i, 'money'],
   [/cio|cto|technolog|platform|engineer|architect|data|cloud|informatics|ai product|applied ai|ai engineering|search|digital|information|marketing technology/i, 'tech']
 ];
 

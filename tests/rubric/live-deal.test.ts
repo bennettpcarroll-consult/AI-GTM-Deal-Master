@@ -35,7 +35,6 @@ describe('live deal: what the buyer heard', () => {
         seen.set(line, skill.id);
       }
     }
-    for (const line of Object.values(curriculum.room.objection_heard)) expect(seen.has(line)).toBe(false);
   });
 
   it('shows a heard line and a posture after every generated move on every path', () => {

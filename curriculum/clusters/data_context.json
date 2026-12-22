@@ -32,6 +32,10 @@
     "Our warehouse already has vector search. Why add another meter to our bill?",
     "Consumption is hard to forecast. How do we keep credits from spiking at quarter close?"
   ],
+  "objection_answers": [
+    {"asks": "tech", "moves": {"elite": "If the search you have gives the right answer, do not. Which questions does it get wrong?", "weak": "A dedicated service is built for search, so the quality and the speed are generally going to be better.", "trap": "The meter is tiny next to your warehouse bill. Would anybody in finance even notice it?"}, "replies": {"elite": "The ones worded differently from the document. People give up and ask a colleague.", "weak": "Generally better. On whose data?", "trap": "Finance notices every meter. I have to explain them."}, "heard": {"elite": "They told me when not to buy.", "weak": "Built for search. So they say.", "trap": "They hope finance will not notice."}, "why": "Earn the second meter with the questions the first gets wrong."},
+    {"asks": "money", "moves": {"elite": "By limiting what can run in those days. Which jobs have to finish at quarter close?", "weak": "You can set up alerts, so your team will know straight away when usage begins to climb.", "trap": "Buy a buffer of credits and the spike will not hurt. How large a cushion would you be happy with?"}, "replies": {"elite": "Three have to finish. The other forty are habit.", "weak": "An alert tells me I have already spent it.", "trap": "A cushion is money I cannot use elsewhere."}, "heard": {"elite": "They asked which jobs matter that week.", "weak": "An alert. After the fact.", "trap": "Buy more, to worry less."}, "why": "Limit what runs at the peak before buying more."}
+  ],
   "marquee_lineage": [
     {
       "label": "Databricks Field Engineering playbook",

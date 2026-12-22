@@ -32,6 +32,10 @@
     "Our platform team already built an agent framework. Why would we pay you to replace it?",
     "How do we stop every business unit from spinning up its own agents with no trace data to audit?"
   ],
+  "objection_answers": [
+    {"asks": "tech", "moves": {"elite": "We should not replace what works. What does that framework still leave you doing by hand when an agent fails in production?", "weak": "In-house frameworks are a good first step, but most teams outgrow them as the number of agents goes up. That is what most platform teams tell us they see.", "trap": "Yours will be out of date within a year. Could we start moving the agents off it one by one?"}, "replies": {"elite": "Finding out why. That takes an engineer a day each time.", "weak": "Most teams outgrow it. Ours has not told me so.", "trap": "We are not moving anything because a vendor says a year."}, "heard": {"elite": "They left our framework alone.", "weak": "A good first step. A pat on the head.", "trap": "They wrote off two years of our work."}, "why": "Respect what was built and find the job it leaves by hand."},
+    {"asks": "risk", "moves": {"elite": "By making the traced way the only way to production. Who can put an agent live today without telling you?", "weak": "A central policy usually helps, and a good platform makes it easier for people to do the right thing. It takes most of the policing off your hands.", "trap": "Freeze every new agent until this is in place. Could you get that order out this week?"}, "replies": {"elite": "Anyone with a card and an afternoon.", "weak": "We have a policy. Nobody has read it.", "trap": "A freeze lasts until the first complaint from a revenue team."}, "heard": {"elite": "They asked who can go around me.", "weak": "A policy. That is what I have now.", "trap": "They want me to be the one who says no."}, "why": "Control the way into production, not the enthusiasm."}
+  ],
   "marquee_lineage": [
     {
       "label": "SPICED and Bowtie standard",

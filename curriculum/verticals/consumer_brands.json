@@ -16,6 +16,7 @@
     "Annual budget cycle that locks seasonal support capacity"
   ],
   "dominant_friction": "A brand failure can go viral in an afternoon, and seasonal spikes make variable costs swing sharply.",
+  "squeezes": {"budget": "Our margin on a sale is thinner than your fee. {ask}% off Year 1 and the numbers work for me.", "terms": "Every supplier gives us a season-one price. Yours should be {ask}% lower for Year 1.", "cosign": "{signer} cut two projects last week. {ask}% off Year 1 keeps this one off that list."},
   "value_frame": "Anchor on conversion lift, brand-safe guardrails, elastic outcome-based pricing during seasonal spikes, and a 14-day time to value.",
   "buying_committee": [
     {

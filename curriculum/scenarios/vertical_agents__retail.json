@@ -80,6 +80,7 @@
       "If a member asks why a neighbour got twenty percent off and they got nothing, who explains it?",
       "My data scientists could build a propensity model on our warehouse. Why buy one?"
     ],
+    "objection_answers": [],
     "calendar": { "decision_weeks": 10, "paper_weeks": 3 },
     "buyer_reveals": {
       "metrics": {

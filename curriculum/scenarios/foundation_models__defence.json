@@ -80,6 +80,7 @@
       "Your next release will retire the version we accredited. Who pays to re-accredit?",
       "The integrator will tune open weights inside our support contract. Why pay for yours?"
     ],
+    "objection_answers": [],
     "calendar": { "decision_weeks": 14, "paper_weeks": 4 },
     "buyer_reveals": {
       "metrics": {

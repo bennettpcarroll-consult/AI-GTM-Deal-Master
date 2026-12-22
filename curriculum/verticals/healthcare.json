@@ -17,6 +17,7 @@
     "A slot in the quarterly Epic build queue"
   ],
   "dominant_friction": "Margins run near one percent and clinicians distrust anything that touches the chart, so every tool must prove safety and pay back fast.",
+  "squeezes": {"budget": "We run on a one percent margin. I need {ask}% off Year 1 before I can call this affordable.", "terms": "Our purchasing group gets better than this on almost everything. {ask}% off Year 1 is where they would start.", "cosign": "{signer} weighs every request against nurses and beds. At {ask}% off Year 1 I can defend it."},
   "value_frame": "Lead with clinician time returned, physician retention and revenue captured per encounter, inside the EHR workflow and under a signed business associate agreement.",
   "buying_committee": [
     {

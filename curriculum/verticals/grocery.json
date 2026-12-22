@@ -14,6 +14,7 @@
     "Loyalty data is shared under partner terms, so legal reviews every new use"
   ],
   "dominant_friction": "Targeted offers are getting deeper, but nobody can say how deep each should go per member, so every new depth model stalls in pricing compliance.",
+  "squeezes": {"budget": "We sell milk for cents of profit. {ask}% off Year 1 is the only way this fits my budget.", "terms": "Suppliers fund most of what we do with offers. Give us {ask}% off Year 1 and treat it as your share.", "cosign": "{signer} negotiates with suppliers all day and will try you too. Start with {ask}% off Year 1 and save us the week."},
   "value_frame": "Lead with the depth decision: how deep each targeted offer goes for each member, measured against a holdout on finance's numbers and defensible to pricing compliance.",
   "buying_committee": [
     {

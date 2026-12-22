@@ -17,7 +17,7 @@ const STOP = new Set(
 const words = (text: string) =>
   text.toLowerCase().replace(/[^a-z0-9' -]/g, ' ').split(/[\s-]+/).map((w) => w.replace(/'s$/, '').replace(/^'|'$/g, '')).filter((w) => w.length > 3 && !STOP.has(w) && !/^\d+$/.test(w));
 const sellerWords = new Set(
-  [...curriculum.skills.map((s) => [s.talk_track.strong, s.talk_track.weak, s.talk_track.pin, s.talk_track.settle, s.talk_track.assume, s.rep.off_move].join(' ')), ...Object.values(curriculum.room.objection_moves)].flatMap(words)
+  [...curriculum.skills.map((s) => [s.talk_track.strong, s.talk_track.weak, s.talk_track.pin, s.talk_track.settle, s.talk_track.assume, s.rep.off_move].join(' '))].flatMap(words)
 );
 const COMMON = new Set(['without', 'raising', 'keeps', 'keep', 'while', 'beyond', 'hold', 'staffed', 'handled', 'question', 'start', 'finish', 'improve']);
 const known = (ctx: Set<string>, w: string) => [...ctx].some((seen) => seen.startsWith(w.slice(0, Math.min(5, w.length))));
@@ -69,7 +69,7 @@ for (const { clusterId, verticalId, id, seatId } of accounts) {
       }
      }
     }
-    lines.push(...scenario.deal.signature_objections);
+    lines.push(...scenario.deal.signature_objections, ...scenario.deal.objection_answers.flatMap((answer) => Object.values(answer.replies)));
     for (const [k, o] of Object.entries(scenario.deal.rep_overrides ?? {})) [o.buyer_line, o.strong].forEach((x) => x && lines.push(x));
     for (const line of new Set(lines)) {
       const n = line.split(/\s+/).length;

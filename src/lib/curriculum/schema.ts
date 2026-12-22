@@ -35,6 +35,11 @@ const lessonSchema = z.object({
 });
 export type Lesson = z.infer<typeof lessonSchema>;
 
+const moveTriple = z.object({ elite: nonEmpty, weak: nonEmpty, trap: nonEmpty });
+/** Three ways to answer an objection, the buyer's reply to each, what they heard, and the lesson. */
+const objectionAnswerShape = { moves: moveTriple, replies: moveTriple, heard: moveTriple, why: nonEmpty };
+const squeezeLine = z.string().includes('{ask}');
+
 export const clusterSchema = z.object({
   id: z.enum(CLUSTER_IDS),
   display_name: nonEmpty,
@@ -52,6 +57,8 @@ export const clusterSchema = z.object({
   }),
   core_competitive_threats: z.array(nonEmpty).min(1),
   cluster_objections: z.array(nonEmpty).min(1),
+  /** The answers to each of the layer's objections, in the same order. `asks` is the job of the person who raises it. */
+  objection_answers: z.array(z.object({ asks: z.enum(['risk', 'money', 'tech', 'business']), ...objectionAnswerShape }).strict()),
   marquee_lineage: z.array(z.object({ label: nonEmpty, url: z.string().url() })).min(1),
   priority_skills: z.array(skillIdSchema).min(2).max(5),
   /** One line on how the key players compete, shown on the onboarding market map. */
@@ -81,6 +88,11 @@ export const verticalSchema = z.object({
   regulatory_and_risk_profile: z.array(nonEmpty).min(1),
   paper_process_blockers: z.array(nonEmpty).min(1),
   dominant_friction: nonEmpty,
+  /**
+   * The three price squeezes a deal can meet, one per pillar from the second (rigor audit, wave 6): the signer's budget,
+   * the money seat's terms, then the co-signer's question. `{ask}` and `{signer}` are filled in.
+   */
+  squeezes: z.object({ budget: squeezeLine, terms: squeezeLine, cosign: squeezeLine }).strict(),
   value_frame: nonEmpty,
   buying_committee: z
     .array(
@@ -326,6 +338,9 @@ export const pathDealSchema = z.object({
   buying_committee: committeeSchema,
   veto_holder: z.object({ role: nonEmpty, reason: nonEmpty }),
   signature_objections: z.array(nonEmpty).min(2),
+  /** The answers to each objection, in the same order, and who on the committee raises it (rigor audit, wave 6).
+   * An account that only plays as an authored arc raises none, so it writes none. */
+  objection_answers: z.array(z.object({ by: nonEmpty, ...objectionAnswerShape }).strict()),
   calendar: calendarSchema,
   /** The dated step each late meeting asks for, and the buyer's yes, by meeting. An authored arc marks its own (`commits`). */
   commitments: z.object(commitmentsShape).optional(),
@@ -482,15 +497,14 @@ export const scenarioSchema = z.object({
 });
 export type Scenario = z.infer<typeof scenarioSchema>;
 
-const moveTriple = z.object({ elite: nonEmpty, weak: nonEmpty, trap: nonEmpty });
 
 /**
  * A buyer objection aimed at the company the learner sells for, with its own three answers, the buyer's
- * reply to each and what the buyer heard. It replaces the generic objection moves in room.json, so an
+ * reply to each and what the buyer heard. It replaces the path's own objections, so an
  * OpenAI rep and a Mistral rep never answer the same objection with the same line.
  */
 export const seatObjectionSchema = z
-  .object({ line: nonEmpty, moves: moveTriple, replies: moveTriple, heard: moveTriple, why: nonEmpty })
+  .object({ line: nonEmpty, ...objectionAnswerShape })
   .strict();
 export type SeatObjection = z.infer<typeof seatObjectionSchema>;
 
@@ -546,7 +560,7 @@ export type Diagnostic = z.infer<typeof diagnosticSchema>;
 
 const effectSchema = z.object({ trust: z.number(), risk: z.number(), urgency: z.number() });
 
-/** Deal-room rules: the hidden buyer state and the generic objection moves with their replies. */
+/** Deal-room rules: the hidden buyer state and the words every room shares. */
 const listenerCue = z.object({ up: z.tuple([nonEmpty, nonEmpty]), down: z.tuple([nonEmpty, nonEmpty]) });
 
 export const roomSchema = z.object({
@@ -558,12 +572,6 @@ export const roomSchema = z.object({
     boss_objection_every: z.number().int().min(2)
   }),
   effects: moveKindRecord(effectSchema),
-  /** The buyer's answer to each generic objection move. */
-  objection_replies: moveKindRecord(nonEmpty),
-  objection_moves: moveKindRecord(nonEmpty),
-  objection_why: nonEmpty,
-  /** What the buyer heard in each generic objection move. */
-  objection_heard: moveKindRecord(nonEmpty),
   walkout: nonEmpty,
   /** The buyer's posture in one word, read from the hidden state after every move. */
   posture: z.object({ leaning_in: nonEmpty, open: nonEmpty, guarded: nonEmpty, checking_out: nonEmpty, gone: nonEmpty }),
@@ -599,7 +607,7 @@ export const roomSchema = z.object({
   /** Catch the row (Round 14, T8): the SE's cost sheet in the huddle, one row Finance would send back. */
   cost_sheet: z.object({ title: nonEmpty, chip: nonEmpty, ask: nonEmpty, volume: nonEmpty, year_one: nonEmpty, three_year: nonEmpty, share: nonEmpty, off: nonEmpty, signs: nonEmpty, right: nonEmpty, not_that: nonEmpty, why_cosign: nonEmpty, why_commit: nonEmpty }),
   /** The squeeze (Round 14, T9): the buyer asks past the discount band; hold, trade a term inside it, or concede over it. */
-  pushback: z.object({ challenge: nonEmpty, hold: nonEmpty, trade: nonEmpty, concede: nonEmpty, held: nonEmpty, traded: nonEmpty, conceded: nonEmpty, band: nonEmpty }),
+  pushback: z.object({ hold: nonEmpty, trade: nonEmpty, concede: nonEmpty, held: nonEmpty, traded: nonEmpty, conceded: nonEmpty, band: nonEmpty }),
   /** The front door's ladder (Round 14, A-016): the five stages, each with its exit criteria. */
   ladder: z.object({ title: nonEmpty, body: nonEmpty, close: nonEmpty }),
   /** One deal desk line on the debrief (Round 14, T3): approved at the Year 1 figure, or why not. Replaces the score line. */

@@ -33,6 +33,10 @@
     "What happens to our bill when volume spikes, and who pays when the agent gets it wrong?",
     "We have been burned by three automation pilots. Why is this one different?"
   ],
+  "objection_answers": [
+    {"asks": "money", "moves": {"elite": "Set a cap for the volume, and a rule for the mistakes. Which error would cost you the most?", "weak": "You only pay for work that is completed, and errors are uncommon enough that it rarely becomes an issue.", "trap": "We could put a first-year discount against any mistakes. Can we get the paperwork going?"}, "replies": {"elite": "A wrong payment. Today a supervisor catches it, on a good day.", "weak": "Uncommon and rarely. I asked who pays.", "trap": "A discount does not tell me who pays."}, "heard": {"elite": "A cap and a rule. Two answers.", "weak": "Rarely an issue. For them.", "trap": "A price cut, not an answer."}, "why": "Answer volume with a cap and errors with an owner."},
+    {"asks": "business", "moves": {"elite": "It may not be, so let us look at how those ended. Did they fail on the work itself, on getting used, or on who owned them?", "weak": "The technology has moved on a great deal since then, so what was not possible before really is now.", "trap": "Those vendors oversold it. Would you give us thirty days to prove that we are nothing like them?"}, "replies": {"elite": "On getting used. Nobody's day got shorter.", "weak": "The technology was not what failed.", "trap": "They said thirty days as well."}, "heard": {"elite": "They wanted to know how it died.", "weak": "It is better now. It always is.", "trap": "Nothing like them, in the same words."}, "why": "Learn how the last one ended before you promise a difference."}
+  ],
   "marquee_lineage": [
     {
       "label": "Palantir AIP bootcamps",

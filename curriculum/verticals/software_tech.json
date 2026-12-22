@@ -17,6 +17,7 @@
     "Architecture review board sign-off for anything in the product path"
   ],
   "dominant_friction": "Engineers would rather build it themselves, and the CFO measures every AI dollar against operating margin and gross margin.",
+  "squeezes": {"budget": "We buy software for a living, so I know nobody pays list. What about {ask}% off for Year 1?", "terms": "I have your quote beside two others and yours is the highest. {ask}% off Year 1 puts you back in it.", "cosign": "{signer} measures this against gross margin. I am {ask}% short on Year 1, so I need you to find it."},
   "value_frame": "Lead with roadmap delivered per engineer, gross margin on AI features and a security posture that never puts source code or customer data at risk.",
   "buying_committee": [
     {

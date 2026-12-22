@@ -1,4 +1,5 @@
-import type { PriceAnswer, PriceMove } from './meeting-result';
+import { signerPhrase } from './deal-economics';
+import { standingPrice, type PriceAnswer, type PriceMove, type PricedSession } from './meeting-result';
 import type { AccountPod, DelegationOption, PodRole, PreCallPlay } from './account-pod';
 import type { SignalId, Tier } from './curriculum/schema';
 import type { DealDebt } from './deal-debt';
@@ -42,6 +43,8 @@ export interface StakeholderCutIn {
 
 export interface PushbackBeat {
   beatId: string;
+  /** Who asks, by seat key or role: the signer, or the seat that guards the money. */
+  asker: string;
   buyerChallenge: string;
   holdLineLabel: string;
   /** Inside the band: the discount the desk allows with a 3-year term (Round 14, T9). */
@@ -57,13 +60,67 @@ export interface PushbackBeat {
 export type PushbackChoice = PriceAnswer;
 
 /** What an answer to the squeeze takes off Year 1: the full ask, the term trade, or nothing. */
-export const priceMoveFor = (answer: PushbackChoice): PriceMove => ({
+export const priceMoveFor = (answer: PushbackChoice, band: DiscountBand): PriceMove => ({
   answer,
-  pct: answer === 'conceded' ? DISCOUNT_BAND.askPct : answer === 'traded' ? DISCOUNT_BAND.termPct : 0
+  pct: answer === 'conceded' ? band.askPct : answer === 'traded' ? band.termPct : 0
 });
 
-/** The deal desk's discount band (Round 14, T9; Grok B-009): 10% alone, 20% with a 3-year term; the buyer asks 22%. */
-export const DISCOUNT_BAND = { ownPct: 10, termPct: 20, askPct: 22 } as const;
+/** What the seller can give alone, what a 3-year term allows, and what the buyer asks for: always just past the band. */
+export interface DiscountBand {
+  ownPct: number;
+  termPct: number;
+  askPct: number;
+}
+
+/** The deal desk's discount band by the size of Year 1 (thousands, A$): a bigger commit earns more room (wave 6). */
+export function discountBand(yearOneK: number): DiscountBand {
+  if (yearOneK < 150) return { ownPct: 5, termPct: 12, askPct: 15 };
+  if (yearOneK < 350) return { ownPct: 10, termPct: 20, askPct: 22 };
+  return { ownPct: 12, termPct: 25, askPct: 28 };
+}
+
+type SqueezeKind = 'budget' | 'terms' | 'cosign';
+/** One squeeze a pillar, from the second: the signer's budget, the money seat's terms, then the co-signer's question. */
+const SQUEEZES: Partial<Record<Tier, SqueezeKind>> = { 2: 'budget', 3: 'terms', 4: 'cosign' };
+const MONEY_SEAT = /cfo|financ(?!ial crime)|procurement|vendor management|finops|cloud cost|cloud economics/i;
+
+/**
+ * The price squeeze this meeting can bring, if any (rigor audit, wave 6: one line came back six or seven times a deal).
+ * At most one a pillar, so three a deal. None once the pillar has had its own or a discount is already given, and none
+ * in the co-signer's name unless the deal is over the signer's limit.
+ */
+export function squeezeFor(
+  { tier, sessions, meeting, seats, signer, coSigner, overLimit, yearOneK, lines }: {
+    tier: Tier;
+    sessions: PricedSession[];
+    meeting: Omit<PricedSession, 'price'>;
+    seats: { key: string; role: string }[];
+    signer: string;
+    coSigner: string;
+    overLimit: boolean;
+    yearOneK: number;
+    lines: Record<SqueezeKind, string>;
+  }
+): Squeeze | null {
+  const kind = SQUEEZES[tier];
+  if (!kind || (kind === 'cosign' && !overLimit) || standingPrice(sessions, meeting)) return null;
+  const had = sessions.some((session) => session.price && session.tier === tier && !(session.mode === meeting.mode && session.drillId === meeting.drillId));
+  if (had) return null;
+  const titled = (seat: { key: string; role: string }) => seat.role || seat.key;
+  const money = seats.find((seat) => MONEY_SEAT.test(titled(seat)));
+  const asker = (kind === 'terms' ? money : undefined) ?? seats.find((seat) => titled(seat) === signer) ?? money;
+  if (!asker) return null;
+  const band = discountBand(yearOneK);
+  const who = signerPhrase(coSigner);
+  const line = lines[kind].replace('{signer}', who).replace('{ask}', String(band.askPct));
+  return { asker: asker.key, band, line: line.charAt(0).toUpperCase() + line.slice(1) };
+}
+
+export interface Squeeze {
+  asker: string;
+  band: DiscountBand;
+  line: string;
+}
 
 /**
  * Derives reversible UI ledger statuses for every target signal without mutating
@@ -136,6 +193,7 @@ export function deriveBackchannelThread({
   tier,
   cutIn,
   pushbackOutcome,
+  band = discountBand(0),
   pod,
   selectedPlay,
   delegatedOption,
@@ -150,6 +208,8 @@ export function deriveBackchannelThread({
   tier: Tier;
   cutIn?: StakeholderCutIn | null;
   pushbackOutcome?: PushbackChoice | null;
+  /** The band this deal's size allows, for what the RVP says about the answer. */
+  band?: DiscountBand;
   pod?: AccountPod;
   selectedPlay?: PreCallPlay | null;
   delegatedOption?: DelegationOption | null;
@@ -306,7 +366,7 @@ export function deriveBackchannelThread({
       turnIndex: picks.length + 3,
       ...senderFor('rvp'),
       timestampLabel: 'Just now',
-      body: `Good trade. ${DISCOUNT_BAND.termPct}% for three years is inside the band; the desk signs it.`,
+      body: `Good trade. ${band.termPct}% for three years is inside the band; the desk signs it.`,
       severity: 'coach',
       tag: 'Inside the band',
       isUnread: true
@@ -317,9 +377,9 @@ export function deriveBackchannelThread({
       turnIndex: picks.length + 3,
       ...senderFor('rvp'),
       timestampLabel: 'Just now',
-      body: `You gave ${DISCOUNT_BAND.askPct}% under pressure, past the ${DISCOUNT_BAND.termPct}% band. The deal desk will block it.`,
+      body: `You gave ${band.askPct}% under pressure, past the ${band.termPct}% band. The deal desk will block it.`,
       severity: 'critical',
-      tag: `-${DISCOUNT_BAND.askPct}% Year 1`,
+      tag: `-${band.askPct}% Year 1`,
       isUnread: true
     });
   }
@@ -370,22 +430,24 @@ function cutInRole(beat: Beat | null, tier: Tier): StakeholderCutIn | null {
  */
 export function pushbackForBeat(
   beat: Beat | null,
-  tier: Tier,
-  words: { challenge: string; hold: string; trade: string; concede: string }
+  squeeze: Squeeze | null,
+  words: { hold: string; trade: string; concede: string }
 ): PushbackBeat | null {
-  if (!beat || tier < 2) return null;
+  if (!beat || !squeeze) return null;
   if (beat.signal !== 'metrics' && beat.signal !== 'paper_process' && beat.signal !== 'competition') return null;
+  const { band } = squeeze;
   const fill = (template: string) =>
-    template.replace('{ask}', String(DISCOUNT_BAND.askPct)).replace('{band}', String(DISCOUNT_BAND.termPct)).replace('{own}', String(DISCOUNT_BAND.ownPct));
+    template.replace('{ask}', String(band.askPct)).replace('{band}', String(band.termPct)).replace('{own}', String(band.ownPct));
   return {
     beatId: beat.id,
+    asker: squeeze.asker,
     // The ask comes from the band, just past it (Round 14, T9): no Friday promise, no flat 15%.
-    buyerChallenge: fill(words.challenge),
+    buyerChallenge: squeeze.line,
     holdLineLabel: fill(words.hold),
     tradeLabel: fill(words.trade),
     concedeLabel: fill(words.concede),
-    acvConcessionPct: DISCOUNT_BAND.askPct / 100,
-    bandOwnPct: DISCOUNT_BAND.ownPct,
-    bandTermPct: DISCOUNT_BAND.termPct
+    acvConcessionPct: band.askPct / 100,
+    bandOwnPct: band.ownPct,
+    bandTermPct: band.termPct
   };
 }

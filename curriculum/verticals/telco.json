@@ -14,6 +14,7 @@
     "Technology risk reviews any vendor that writes into the billing system"
   ],
   "dominant_friction": "Bots can explain a bill, but the calls that need a change in the billing system still go to a consultant, so containment reports look good while the cost stays.",
+  "squeezes": {"budget": "Cost per call is the number I am judged on. {ask}% off Year 1 gets you under it.", "terms": "The platform we already own will do some of this next year. {ask}% off Year 1 is the price of not waiting.", "cosign": "{signer} has a savings target with this project's name on it. I need {ask}% off Year 1 to hit it."},
   "value_frame": "Lead with the finished call: billing changes made on the call, measured against a control queue, with every hardship cue handed to a person.",
   "buying_committee": [
     {

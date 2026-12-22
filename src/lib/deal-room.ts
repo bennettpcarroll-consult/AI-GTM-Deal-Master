@@ -1,11 +1,12 @@
 import { arcFor, scenarioFor, seatDealFor, seatRoomLine, signalDefinitions, type Curriculum } from './curriculum/load';
 import { SIGNAL_IDS, type ClusterId, type SignalId, type Tier, type VerticalId } from './curriculum/ids';
 import { dealVertical } from './curriculum/deal-vertical';
-import type { Arc, ArcBeat, ArcPillar, Interrupt, PathDeal, RoomRules, Rubric, Skill, DealVertical, SeatDeal, SeatObjection } from './curriculum/schema';
+import type { Arc, ArcBeat, ArcPillar, Cluster, Interrupt, PathDeal, RoomRules, Rubric, Skill, DealVertical, SeatDeal, SeatObjection } from './curriculum/schema';
 import { composeScenario, type ScenarioPayload, type SessionMode } from './composer';
 import { sendLearnerMessage, startSimulation, type SimContext, type SimState, type Turn } from './simulator';
 import { buildSkillProbes } from './skills';
 import { hostileInitialMood } from './deal-debt';
+import { moveDomain, roleDomain, type ListenerDomain } from './listeners';
 
 /**
  * The zero-typing deal room. Each beat offers three moves: one elite, one weak and one trap.
@@ -122,6 +123,9 @@ export interface RoomState {
   heard?: string[];
 }
 
+/** An objection's own answers, from the account, the layer or the learner's company. */
+export type ObjectionAnswer = Omit<SeatObjection, 'line'> & { by?: string; asks?: ListenerDomain };
+
 export interface RoomContext {
   sim: SimContext;
   rules: RoomRules;
@@ -129,6 +133,8 @@ export interface RoomContext {
   vertical: DealVertical;
   mode: SessionMode;
   objections: string[];
+  /** Who raises each objection and how it can be answered, by its line. */
+  answers: Record<string, ObjectionAnswer>;
   roles: string[];
   labelFor: (key: string) => string;
   /** Set when the trajectory has an authored arc. The room then plays these beats instead of the generated plan. */
@@ -222,9 +228,28 @@ export function skillFor(rc: { curriculum: Curriculum; tier: Tier; seat?: SeatDe
   return { ...skill, rep: { ...skill.rep, off_move: trap.off_move, replies: { ...skill.rep.replies, trap: trap.reply } }, heard: { ...skill.heard, trap: trap.heard } };
 }
 
-/** The company's own answers to the objection on the table, if the seat deal wrote it. */
-function seatObjection(rc: RoomContext, line: string | null): SeatObjection | undefined {
-  return line ? rc.seat?.objections.find((objection) => objection.line === line) : undefined;
+/** Every objection this room can raise, with its answers: a company brings its own, a path its account's and its layer's. */
+function objectionAnswers(cluster: Cluster, vertical: DealVertical, seat?: SeatDeal): Record<string, ObjectionAnswer> {
+  if (seat) return Object.fromEntries(seat.objections.map(({ line, ...answer }) => [line, answer]));
+  return Object.fromEntries([
+    ...cluster.cluster_objections.map((line, index) => [line, cluster.objection_answers[index]!]),
+    ...vertical.signature_objections.map((line, index) => [line, vertical.objection_answers[index]!])
+  ]);
+}
+
+/** Who raises an objection: the person it belongs to, else whoever at the table guards that job, else the next in turn. */
+function objector(rc: RoomContext, line: string, index: number): string {
+  const { by, asks } = rc.answers[line] ?? {};
+  if (by && rc.roles.includes(by)) return by;
+  return (asks && rc.roles.find((role) => roleDomain(role) === asks)) ?? rc.roles[index % rc.roles.length] ?? 'Buyer';
+}
+
+/** The next objection nobody has voiced: from someone whose job the move just touched, else the next in the queue. */
+function nextObjection(rc: RoomContext, rs: RoomState): string | undefined {
+  const fresh = rc.objections.filter((line) => !said(rs.sim, line));
+  const pick = rs.picks.at(-1);
+  const touched = pick ? moveDomain(pick) : null;
+  return (touched && fresh.find((line) => roleDomain(objector(rc, line, rs.objectionIndex)) === touched)) || fresh[0];
 }
 
 export function buildPlan(curriculum: Curriculum, rubric: Rubric, mode: SessionMode, drillIndex: number): PlanItem[] {
@@ -381,7 +406,7 @@ function beatInPlay(rc: RoomContext, rs: RoomState): Beat | null {
   if (rc.arc) return arcBeat(rc.arc, rs, rc.attempt);
   if (rs.objection) {
     const id = `objection-${rs.objectionIndex}`;
-    const lines = seatObjection(rc, rs.objection)?.moves ?? rc.rules.objection_moves;
+    const lines = rc.answers[rs.objection]!.moves;
     return {
       id,
       kind: 'objection',
@@ -656,8 +681,8 @@ function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: M
   const rules = rc.rules;
   const before = rs.sim;
   // The buyer answers the exact line the learner chose, and the person who was just speaking answers it.
-  const own = beat.kind === 'objection' ? seatObjection(rc, rs.objection) : undefined;
-  const written = beat.kind === 'objection' ? (own?.replies ?? rules.objection_replies)[move.kind] : beat.skillId ? replyTo(skillFor(rc, beat.skillId), beat.kind, move.kind) : undefined;
+  const own = beat.kind === 'objection' ? rc.answers[rs.objection!] : undefined;
+  const written = beat.kind === 'objection' ? own!.replies[move.kind] : beat.skillId ? replyTo(skillFor(rc, beat.skillId), beat.kind, move.kind) : undefined;
   const reaction = written && !said(before, written) ? written : '';
   const reactionRole = [...before.turns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole;
   const planned = rs.plan[rs.cursor];
@@ -724,9 +749,9 @@ function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: M
   // An objection is raised once: the next one nobody has voiced yet, and a drill never stacks a second.
   const cadence = boss && next.picks.length % rules.mood.boss_objection_every === 0;
   const raised = next.sim.turns.some((turn) => turn.objection);
-  const text = rc.objections.find((candidate) => !said(next.sim, candidate));
+  const text = nextObjection(rc, next);
   if (!next.objection && beat.kind !== 'objection' && (mood.risk >= rules.mood.objection_risk || cadence) && text && (boss || !raised)) {
-    const role = rc.roles[next.objectionIndex % rc.roles.length] ?? 'Buyer';
+    const role = objector(rc, text, next.objectionIndex);
     next = { ...next, objection: text, sim: addBuyerTurn(next.sim, { speakerRole: role, content: text, objection: true }) };
   }
   // A buyer with no trust left ends the meeting, in a drill as in a boss fight.
@@ -737,7 +762,7 @@ function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: M
   next = settle(rc, cutIn(rc, next));
 
   const skill = beat.skillId ? skillFor(rc, beat.skillId) : undefined;
-  const thought = beat.kind === 'objection' ? (own?.heard ?? rules.objection_heard)[move.kind] : skill ? heardFor(skill, beat.kind, move.kind) : undefined;
+  const thought = beat.kind === 'objection' ? own!.heard[move.kind] : skill ? heardFor(skill, beat.kind, move.kind) : undefined;
   const verdict =
     move.kind === 'weak'
       ? rules.verdicts.weak
@@ -756,7 +781,7 @@ function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: M
       kind: move.kind,
       beatKind: beat.kind,
       verdict,
-      why: beat.kind === 'objection' ? (own?.why ?? rules.objection_why) : (skill?.talk_track.move ?? ''),
+      why: beat.kind === 'objection' ? own!.why : (skill?.talk_track.move ?? ''),
       elite,
       evidence,
       trust: effect.trust >= 0 ? 'up' : 'down',
@@ -1005,6 +1030,7 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
     vertical,
     ...(scenario.deal.commitments ? { commitments: { ...scenario.deal.commitments, ...seat?.commitments } } : {}),
     mode: input.mode,
+    answers: objectionAnswers(cluster, vertical, seat),
     objections: freshObjections(payload.objection_queue, input.heardObjections ?? []),
     roles,
     labelFor,

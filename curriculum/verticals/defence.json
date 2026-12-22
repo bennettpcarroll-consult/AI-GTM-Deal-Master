@@ -15,6 +15,7 @@
     "Legal needs incident notice and a tested exit plan in the contract"
   ],
   "dominant_friction": "Every model change means a new accreditation and a new media transfer, so a model nobody can pin never leaves the enclave trial.",
+  "squeezes": {"budget": "The sustainment budget is spoken for until the next cycle. {ask}% off Year 1 is what I can cover now.", "terms": "The integrator has offered to fold this into their rate. You need to be {ask}% lower in Year 1 to stay separate.", "cosign": "{signer} will ask why this is not inside the support contract. {ask}% off Year 1 helps me answer."},
   "value_frame": "Lead with control the department can accredit: weights on its own air-gapped network, a pinned version, and delivery through the integrator it already trusts.",
   "buying_committee": [
     {
