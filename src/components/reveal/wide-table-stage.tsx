@@ -10,7 +10,9 @@ import { StakeholderBadge } from '@/components/ui';
 import { SeatTag, type SeatTagInfo } from './seat-tag';
 import { RolePortrait } from './role-portrait';
 import { BoardroomStage } from './boardroom-stage';
-import type { RoomStageManifest } from '@/lib/room-stages';
+import type { RoomStageManifest, StageSeatSlot } from '@/lib/room-stages';
+import { figureFits, figurePose } from '@/lib/figures';
+import { SeatFigure } from './seat-figure';
 
 type SeatSlot = 'left-flank' | 'far-left' | 'far-center' | 'far-right' | 'right-flank';
 
@@ -96,10 +98,16 @@ export function WideTableStage({
   sceneAttn,
   speakerAttn,
   onTableTap,
+  figures = false,
+  candid = false,
   art
 }: {
   /** The deal's painted room (src/lib/room-stages.ts) and the prop the huddle carried in. */
   art: { stage: RoomStageManifest; prop?: string | null };
+  /** Seat the painted people who have poses (living meeting trial, src/lib/figures.ts). */
+  figures?: boolean;
+  /** You have left: whoever talks, talks freely, whatever they thought of you. */
+  candid?: boolean;
   /** Attention levels for this beat (tokens.ts BEAT_ATTENTION): the table and silent seats, the speaker. */
   sceneAttn?: number;
   speakerAttn?: number;
@@ -172,6 +180,16 @@ export function WideTableStage({
   const isTopSpeakerActive =
     activeSlot === 'far-left' || activeSlot === 'far-center' || activeSlot === 'far-right';
 
+  const stageSlot = (idx: number): StageSeatSlot =>
+    (({ 'left-flank': 'left', 'far-left': 'topLeft', 'far-center': 'topCenter', 'far-right': 'topRight', 'right-flank': 'right' }) as const)[slotForIndex(idx)];
+  const figureFor = (idx: number) => {
+    const seat = visibleSeats[idx];
+    const castId = `cast-${seat ? archetypes[seat.key]?.avatarIndex : ''}`;
+    if (!figures || !seat || !figureFits(castId, stageSlot(idx))) return null;
+    const speaking = idx === activeSeatIdx && !thinkingSpeaker;
+    return <SeatFigure castId={castId} pose={candid && speaking ? 'speaking' : figurePose(seatPostureFor(state, seat.key), speaking)} />;
+  };
+
   const renderSeat = (seat: CastSeat, idx: number) => {
     const slot = slotForIndex(idx);
     const assignment = archetypes[seat.key];
@@ -201,6 +219,7 @@ export function WideTableStage({
           : 'table-thought-bubble-center';
 
     const isTargeted = targetedSeatKeys.includes(seat.key);
+    const seated = figureFor(idx) !== null;
 
     return (
       <div
@@ -243,9 +262,11 @@ export function WideTableStage({
             aria-label={`${displayName}, ${displayRole}, ${postureLabel}${carried ? ', carried in from last meeting' : ''}, speaking`}
             className="seat-card-active flex w-full items-center gap-3 rounded-panel px-3 py-2 text-left"
           >
-            <div className="shrink-0">
-              <RolePortrait assignment={assignment} size="xl" posture={meta.portrait} />
-            </div>
+            {!seated && (
+              <div className="shrink-0">
+                <RolePortrait assignment={assignment} size="xl" posture={meta.portrait} />
+              </div>
+            )}
             <div className="min-w-0 flex-1">
               <div className="flex items-start gap-2">
                 <StakeholderBadge variant="seat-active" name={seatName} role={carried ? `${displayRole} · carried in` : displayRole} />
@@ -285,9 +306,11 @@ export function WideTableStage({
               aria-label={`${displayName}, ${displayRole}, ${postureLabel}${carried ? ', carried in from last meeting' : ''}`}
               className="seat-card-compact flex w-full items-center gap-2 rounded-panel border border-tableHairline bg-paper/80 px-2 py-1.5 text-left transition-colors duration-rise hover:border-rule-strong hover:bg-paper"
             >
-              <div className="shrink-0">
-                <RolePortrait assignment={assignment} size="md" posture={meta.portrait} />
-              </div>
+              {!seated && (
+                <div className="shrink-0">
+                  <RolePortrait assignment={assignment} size="md" posture={meta.portrait} />
+                </div>
+              )}
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   <StakeholderBadge variant="seat-compact" name={seatName} />
@@ -377,6 +400,8 @@ export function WideTableStage({
           : { topRight: topSeats[1] ? renderSeat(topSeats[1], 2) : null }),
         right: rightFlank ? renderSeat(rightFlank, isFiveSeatArc ? 4 : 3) : null
       }}
+      figures={figures ? Object.fromEntries(visibleSeats.map((_, idx) => [stageSlot(idx), figureFor(idx)])) : undefined}
+      phoneFigure={isSeatedSpeaker ? figureFor(activeSeatIdx) : null}
       aside={asideOverlay}
       absent={absentNames.length > 0 ? `Not in this room: ${absentNames.join(', ')}` : null}
     >

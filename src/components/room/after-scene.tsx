@@ -31,6 +31,8 @@ export function AfterScene({
   const words = copy.after;
   const [lines] = useState(() => afterScene(room, words));
   const [at, setAt] = useState(0);
+  // You are out of the room, so nobody is on their phone or gone: whoever you lost is guarded, the rest are listening.
+  const seated: RoomState = { ...room, walkedOut: false, mood: { ...room.mood, trust: Math.max(room.mood.trust, 30) } };
   const line = lines[at]!;
   const last = at === lines.length - 1;
   const next = () => (last ? onFinish() : setAt(at + 1));
@@ -61,11 +63,11 @@ export function AfterScene({
         top={
           <div className="flex flex-col gap-2 py-2">
             <h1 className="t-heading text-center text-ink">{words.title}</h1>
-            <Presences seats={seats} active={line.speaker} youLit={false} youLeft state={room} spoken={[]} accountSeed={accountSeed} />
+            <Presences seats={seats} active={line.speaker} youLit={false} youLeft state={seated} spoken={[]} accountSeed={accountSeed} />
           </div>
         }
       >
-        <WideTableStage seats={seats} activeSpeaker={line.speaker} state={room} accountSeed={accountSeed} art={{ stage }}>
+        <WideTableStage figures candid seats={seats} activeSpeaker={line.speaker} state={seated} accountSeed={accountSeed} art={{ stage }}>
           <section aria-label="Active statement" aria-live="polite" className="mx-auto max-w-stage">
             <StageLine
               key={at}

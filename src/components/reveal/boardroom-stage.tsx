@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { publicAsset } from '@/lib/logos';
+import { figureFrame, nameplateAt } from '@/lib/figures';
 import { seatAnchor, SHARED_LAYERS, type RoomStageManifest, type StageSeatSlot } from '@/lib/room-stages';
 
 const SLOTS: StageSeatSlot[] = ['left', 'topLeft', 'topCenter', 'topRight', 'right'];
@@ -25,6 +26,8 @@ export function BoardroomStage({
   ended,
   topSpeaker,
   seats,
+  figures,
+  phoneFigure,
   aside,
   absent,
   children
@@ -35,6 +38,10 @@ export function BoardroomStage({
   ended: boolean;
   topSpeaker: boolean;
   seats: Partial<Record<StageSeatSlot, ReactNode>>;
+  /** People painted in their chairs (living meeting trial). A seat with a figure keeps only a nameplate on the table edge. */
+  figures?: Partial<Record<StageSeatSlot, ReactNode>>;
+  /** Phones have no seats on the stage: the speaker alone sits behind their line. */
+  phoneFigure?: ReactNode;
   aside?: ReactNode;
   absent?: string | null;
   children: ReactNode;
@@ -47,6 +54,7 @@ export function BoardroomStage({
       aria-label="Wide table deal room stage"
       data-room-art={stage.id}
       data-top-speaker={topSpeaker ? 'true' : 'false'}
+      data-figures={figures ? '' : undefined}
       className="wide-table-stage painted-room mt-2 lg:mt-0"
     >
       <div className="room-art-frame" aria-hidden="true" data-meeting-ended={ended ? '' : undefined}>
@@ -54,6 +62,21 @@ export function BoardroomStage({
           <img {...sources(stage.background)} sizes="100vw" alt="" decoding="async" fetchPriority="high" draggable={false} data-room-bg="" className="room-art-layer" />
         </div>
       </div>
+
+      {figures && (
+        <div className="room-art-frame room-art-figures hidden lg:block" aria-hidden="true">
+          <div className="room-art-box">
+            {SLOTS.map((slot) =>
+              figures[slot] ? (
+                <div key={slot} className="room-figure" style={figureFrame(stage, slot, fiveSeats)}>
+                  {figures[slot]}
+                </div>
+              ) : null
+            )}
+          </div>
+        </div>
+      )}
+      {phoneFigure && <div className="room-figure-phone lg:hidden">{phoneFigure}</div>}
 
       {/* Seats stand at the room's chairs; the shared tabletop is drawn in front of them, so it grounds each card. */}
       <div className="room-art-frame room-art-seats hidden lg:block">
@@ -64,7 +87,8 @@ export function BoardroomStage({
                 key={slot}
                 data-stage-seat={slot}
                 className="room-art-seat"
-                style={{ left: `${seatAnchor(stage, slot, fiveSeats).x}%`, top: `${seatAnchor(stage, slot, fiveSeats).y}%` }}
+                style={figures?.[slot] ? nameplateAt(stage, slot, fiveSeats) : { left: `${seatAnchor(stage, slot, fiveSeats).x}%`, top: `${seatAnchor(stage, slot, fiveSeats).y}%` }}
+                data-nameplate={figures?.[slot] ? '' : undefined}
               >
                 {seats[slot]}
               </div>
