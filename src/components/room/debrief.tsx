@@ -13,11 +13,10 @@ import { WonLine } from '../reveal/thinking-bubble';
 import { RolePortrait } from '../reveal/role-portrait';
 import { shortRole } from '../reveal/wide-table-stage';
 import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
+import { coachRead } from '@/lib/coach-read';
 import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
 import { type Forecast } from '@/lib/forecast';
 import { dealBoard, fillBoard, meetingDelta } from '@/lib/deal-board';
-import { dealBrief } from '@/lib/brief';
-import { DealHairline } from '../deal-card';
 import { dealEconomics, deskLine, formatMoneyK } from '@/lib/deal-economics';
 import { DealBoard } from '../deal-board';
 import { type GradeResult } from '@/lib/grader';
@@ -224,8 +223,23 @@ export function Debrief({
   const roomLine = mover && !roomBase.includes(mover) ? `${roomBase} · ${fillBoard(cardWords.room_moved, { name: mover })}` : roomBase;
   const barBoard = boardRows;
   const barProven = barBoard.filter((row) => row.state === 'proven').length;
-  const barAccount = trajectory ? dealBrief(curriculum, trajectory).account.name : '';
-  const barFigure = economics && barBoard.some((row) => row.signal === 'metrics' && row.state === 'proven') ? fillBoard(cardWords.y1, { amount: formatMoneyK(economics.yearOneK) }) : cardWords.year_open;
+  // Why, and what next: three lines from the picks this meeting recorded (wave 4, 2026-12-22).
+  const coach = coachRead(curriculum, {
+    passed: grade.passed,
+    walkedOut: room.walkedOut,
+    picks: room.picks,
+    transcript: record.transcript,
+    targets: grade.targetSignals,
+    won: wonHere,
+    needs: after.needs,
+    missedBeats,
+    price: record.price
+  });
+  const coachWords = curriculum.room.coach;
+  const stageAdvanced = after.stage > before.stage;
+  const gateReadout = stageAdvanced
+    ? `${before.label} complete → Deal advanced to ${after.label}`
+    : (slippedText ?? (after.needs.length > 0 ? `Held in ${after.label} · needs ${after.needs.map(signalLabel).join(' and ')}` : `${after.label} cleared`));
 
   return (
     <FocusScreen
@@ -258,19 +272,6 @@ export function Debrief({
       }
     >
       <div className="mx-auto flex w-full flex-1 flex-col gap-4 py-4">
-        {trajectory && (
-          <DealHairline
-            account={barAccount}
-            figure={barFigure}
-            stage={after.label}
-            proven={barProven}
-            total={barBoard.length}
-            slipped={Boolean(after.slipped)}
-            closedWon={after.label === 'Closed won'}
-            ledgerOpen={ledger}
-            onLedger={() => setLedger((open) => !open)}
-          />
-        )}
         <section data-debrief="" aria-label="Debrief" className="lit-set flex flex-col gap-4 rounded-card border border-tableHairline bg-paper p-5 shadow-sm lg:p-8">
           {isBoss ? (
             <p data-debrief-score="" className={`t-small font-medium ${grade.passed ? 'text-profit-ink' : 'text-leak-ink'}`}>
@@ -295,186 +296,78 @@ export function Debrief({
               />
             </div>
           )}
-          {wonTurn && !hasDeltaQuotes && (
-            <WonLine turn={wonTurn} name={nameOf(wonTurn.speakerRole)} role={shortRole(splitSpeaker(wonTurn.speakerRole).role || wonTurn.speakerRole)} cast={castOf(wonTurn.speakerRole) ?? null} />
-          )}
-          {debriefModule && outcome === 'paid' && (
-            <p data-module-paid="" className="t-small font-medium text-profit-ink">
-              {fillBoard(curriculum.room.modules.paid, { title: debriefModule.title })}
-            </p>
-          )}
-          {debriefModule && outcome === 'replay' && (
-            <Link href={moduleHref(debriefModule.id)} data-module-replay="" className="inline-flex t-small font-medium text-ink hover:underline">
-              {fillBoard(curriculum.room.modules.replay, { title: debriefModule.title })}
-            </Link>
-          )}
-          <div data-debrief-deal="" className="flex flex-col gap-3">
-            {(() => {
-              const stageAdvanced = after.stage > before.stage;
-              const gateReadout = stageAdvanced
-                ? `${before.label} complete → Deal advanced to ${after.label}`
-                : slippedText
-                  ? slippedText
-                  : after.needs.length > 0
-                    ? `Held in ${after.label} · needs ${after.needs.map(signalLabel).join(' and ')}`
-                    : `${after.label} cleared`;
-              if (deltaRows.length === 0 && !stageAdvanced && !slippedText) return null;
-              return (
-                <div data-debrief-delta="" className="flex flex-col gap-3 rounded-panel border border-hairline bg-coolPaper p-4">
-                  {deltaCue && (
-                    <HintStrip id={deltaCue} title={deltaWords.title} body={deltaWords.body} onDismiss={() => completeOnboarding('onb_debrief_delta')} />
-                  )}
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="t-small font-medium text-ink">MEDDPICC delta</span>
-                    <span
-                      data-stage-gate-readout=""
-                      className={`rounded-full px-3 py-1 text-small font-medium ${
-                        stageAdvanced
-                          ? 'bg-profit-soft text-profit-ink'
-                          : slippedText
-                            ? 'bg-caution-soft text-caution-ink'
-                            : 'border border-hairline bg-paper text-charcoal'
-                      }`}
-                    >
-                      {gateReadout}
-                    </span>
-                  </div>
-                  {deltaRows.length > 0 && (
-                    <ul className="flex flex-col gap-2">
-                      {deltaRows.map((row) => {
-                        const isRisk = row.state === 'at_risk';
-                        const transition = isRisk
-                          ? 'Verified → Re-test'
-                          : row.previousState === 'at_risk'
-                            ? 'Re-test → Verified'
-                            : row.previousState === 'proven'
-                              ? 'Confirmed'
-                              : 'Open → Verified';
-                        return (
-                          <li
-                            key={row.signal}
-                            data-debrief-signal={row.signal}
-                            className={`flex flex-col gap-1 rounded-tile border px-3 py-2 ${
-                              isRisk ? 'border-caution/40 bg-caution-soft/40' : 'border-profit/30 bg-paper'
-                            }`}
-                          >
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-1.5 t-small font-medium text-ink">
-                                {isRisk ? (
-                                  <span className="h-2 w-2 shrink-0 rounded-full bg-caution" aria-hidden="true" />
-                                ) : (
-                                  <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={2.75} aria-hidden="true" />
-                                )}
-                                <span>{row.label}</span>
-                              </span>
-                              <span
-                                className={`rounded-full px-2 py-0.5 text-small font-medium ${
-                                  isRisk ? 'bg-caution-soft text-caution-ink' : 'bg-profit-soft text-profit-ink'
-                                }`}
-                              >
-                                {transition}
-                              </span>
-                            </div>
-                            {row.quote && (
-                              <div className="flex flex-col gap-0.5">
-                                <p className="t-spoken text-ink">“{row.quote}”</p>
-                                {row.by && <p className="t-small font-medium text-slate">— {nameOf(row.by)}</p>}
-                              </div>
-                            )}
-                            {isRisk && row.retestReason && (
-                              <p className="t-small font-medium text-caution-ink">{row.retestReason}</p>
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                </div>
-              );
-            })()}
-            <details open={ledger} data-board-strip="" className="group">
-              <summary
-                data-deal-pulse=""
-                onClick={(event) => {
-                  event.preventDefault();
-                  setLedger((open) => !open);
-                }}
-                className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2 transition hover:border-forest"
-              >
-                <span className="t-small font-medium text-charcoal">View full deal board</span>
-                <span className="inline-flex items-center gap-2">
-                  <ProofMeter
-                    bar
-                    accent={COLOR.forest.DEFAULT}
-                    label={fillBoard(cardWords.proven_of, { n: barProven, total: barBoard.length })}
-                    dots={boardRows.map((row) => ({
-                      key: row.signal,
-                      proven: row.state === 'proven',
-                      fresh: Boolean(row.moved && row.state === 'proven')
-                    }))}
-                  />
-                  <ChevronDown className="h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
-                </span>
-              </summary>
-              <div className="pt-4">
-                <DealBoard rows={boardRows} words={curriculum.room.board} nameFor={nameOf} highlight={grade.targetSignals} />
-              </div>
-            </details>
-          </div>
-          {debriefSeats.length > 0 && (
-            <div className="flex flex-col gap-3">
-              <p data-room-line="" className="t-small font-medium text-ink">{roomLine}</p>
-              {troubled.length > 0 && (
-                <ul className="flex flex-wrap items-end gap-3">
-                  {troubled.map((seat) => {
-                    const walked = room.walkedOut && walkoutRole === seat.key;
-                    const posture = walked ? 'gone' : seatPostureFor(room, seat.key);
-                    const postureLabel = walked ? curriculum.room.meeting_end.walked_out : curriculum.room.posture[posture];
-                    return (
-                      <li key={seat.key} data-light="cool" className="debrief-plate flex items-center gap-3 rounded-panel border border-tableHairline bg-stagePaper px-3 py-2">
-                        <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size="md" posture={posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture} />
-                        <div className="min-w-0">
-                          <p className="t-small font-medium text-ink">{nameOf(seat.key)}</p>
-                          <p className="text-small font-medium text-slate">{shortRole(seat.role || seat.key)}</p>
-                          <p className="text-small font-medium text-leak-ink">{postureLabel}</p>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
-          )}
+          {/* Red flags are part of the result: they fail a meeting at any score. */}
           {grade.autoFails.length > 0 && (
-            <section className="rounded-panel border border-leak bg-leak-soft p-4" aria-label="Red flags">
-              <p className="t-small font-medium">Red flags</p>
-              <ul className="mt-2 flex flex-col gap-2">
-                {grade.autoFails.map((flag) => (
-                  <li key={flag.id} className="flex items-start gap-2 t-body text-leak-ink">
-                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span className="font-medium">{flag.label}</span>
-                  </li>
-                ))}
-              </ul>
+            <ul data-red-flags="" aria-label="Red flags" className="flex flex-col gap-1">
+              {grade.autoFails.map((flag) => (
+                <li key={flag.id} className="flex items-start gap-2 t-small font-medium text-leak-ink">
+                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  {flag.label}
+                </li>
+              ))}
+            </ul>
+          )}
+          {/* What moved: the stage, then each signal in one chip. Their quotes are in the meeting record. */}
+          <div data-debrief-delta="" className="flex flex-col gap-3">
+            {deltaCue && (
+              <HintStrip id={deltaCue} title={deltaWords.title} body={deltaWords.body} onDismiss={() => completeOnboarding('onb_debrief_delta')} />
+            )}
+            <ul className="flex flex-wrap items-center gap-2" aria-label="What moved">
+              <li
+                data-stage-gate-readout=""
+                className={`rounded-full px-3 py-1 text-small font-medium ${
+                  stageAdvanced ? 'bg-profit-soft text-profit-ink' : slippedText ? 'bg-caution-soft text-caution-ink' : 'border border-hairline bg-paper text-charcoal'
+                }`}
+              >
+                {gateReadout}
+              </li>
+              {deltaRows.map((row) => (
+                <li
+                  key={row.signal}
+                  data-debrief-signal={row.signal}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1 text-small font-medium text-ink"
+                >
+                  {row.state === 'at_risk' ? (
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-caution" aria-hidden="true" />
+                  ) : (
+                    <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={2.75} aria-hidden="true" />
+                  )}
+                  {row.label} · {transitionOf(row)}
+                </li>
+              ))}
+            </ul>
+          </div>
+          {coach && (
+            <section data-coach-read="" aria-label={coachWords.title} className="flex flex-col gap-3 rounded-panel border border-hairline bg-coolPaper p-4 lg:p-5">
+              <h2 className="t-small font-medium text-ink">{coachWords.title}</h2>
+              <dl className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
+                <div className="flex flex-col gap-1">
+                  <dt className="text-small font-medium text-slate">{coach.won ? coachWords.earned : coachWords.turned}</dt>
+                  <dd className="t-body text-ink">“{coach.move}”</dd>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <dt className="text-small font-medium text-slate">{fillBoard(coachWords.heard, { name: nameOf(coach.by) })}</dt>
+                  <dd className="t-body text-ink">{coach.heard}</dd>
+                </div>
+                <div data-coach-next="" className="flex flex-col gap-1">
+                  <dt className="text-small font-medium text-slate">{coachWords.next}</dt>
+                  <dd className="t-body font-medium text-ink">
+                    {coach.next}
+                    {coach.returnsWith && <span data-coach-returns="" className="mt-1 block t-small font-medium text-caution-ink">{fillBoard(coachWords.returns, { name: nameOf(coach.returnsWith) })}</span>}
+                  </dd>
+                </div>
+              </dl>
             </section>
           )}
           <div className="flex flex-col gap-3 border-t border-hairline pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-4">
-              {!isBoss && <FollowUpCard followUp={followUp} compact />}
-              {grade.passed && !isBoss ? (
-                <button type="button" data-challenge-share="" onClick={() => void shareMeeting()} className="t-small font-medium text-ink hover:underline">
-                  {shared ? curriculum.room.share.done : cardWords.share_label}
-                </button>
-              ) : !grade.passed ? (
-                <Link href="/path" className="t-small font-medium text-ink hover:underline">Back to my path</Link>
-              ) : null}
-            </div>
+            {grade.passed && !canRetry ? (
+              <p data-next-meeting="" className="t-small font-medium text-charcoal">
+                {fillBoard(cardWords.up_next, { title: upNext?.title ?? 'Deal review' })}
+              </p>
+            ) : (
+              <Link href="/path" className="t-small font-medium text-ink hover:underline">Back to my path</Link>
+            )}
             <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
-              {grade.passed && !canRetry && (
-                <span data-next-meeting="" className="t-small font-medium text-slate">
-                  {fillBoard(cardWords.up_next, { title: upNext?.title ?? 'Deal review' })}
-                </span>
-              )}
               {canRetry ? (
                 <button type="button" data-debrief-cta="" onClick={() => { completeOnboarding('onb_debrief_delta'); onRetry?.(missedBeats); }} className="btn-primary sm:w-auto sm:px-8">
                   <Repeat className="h-4 w-4" aria-hidden="true" /> Retry {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
@@ -491,10 +384,136 @@ export function Debrief({
               )}
             </div>
           </div>
+          {/* Everything else about the meeting, folded: the quotes, the room, the board, the email and the share link. */}
+          <details open={ledger} data-meeting-record="" data-board-strip="" className="group">
+            <summary
+              data-deal-pulse=""
+              onClick={(event) => {
+                event.preventDefault();
+                setLedger((open) => !open);
+              }}
+              className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 rounded-tile border border-hairline bg-paper px-4 py-2 transition hover:border-forest"
+            >
+              <span className="t-small font-medium text-charcoal">{coachWords.record}</span>
+              <span className="inline-flex items-center gap-2">
+                <ProofMeter
+                  bar
+                  accent={COLOR.forest.DEFAULT}
+                  label={fillBoard(cardWords.proven_of, { n: barProven, total: barBoard.length })}
+                  dots={boardRows.map((row) => ({
+                    key: row.signal,
+                    proven: row.state === 'proven',
+                    fresh: Boolean(row.moved && row.state === 'proven')
+                  }))}
+                />
+                <ChevronDown className="h-4 w-4 shrink-0 text-slate transition duration-quick ease-settle group-open:rotate-180" aria-hidden="true" />
+              </span>
+            </summary>
+            <div className="flex flex-col gap-4 pt-4">
+              {wonTurn && !hasDeltaQuotes && (
+                <WonLine turn={wonTurn} name={nameOf(wonTurn.speakerRole)} role={shortRole(splitSpeaker(wonTurn.speakerRole).role || wonTurn.speakerRole)} cast={castOf(wonTurn.speakerRole) ?? null} />
+              )}
+              {deltaRows.length > 0 && (
+                <ul className="flex flex-col gap-2">
+                  {deltaRows.map((row) => {
+                    const isRisk = row.state === 'at_risk';
+                    return (
+                      <li
+                        key={row.signal}
+                        data-debrief-signal={row.signal}
+                        className={`flex flex-col gap-1 rounded-tile border px-3 py-2 ${
+                          isRisk ? 'border-caution/40 bg-caution-soft/40' : 'border-profit/30 bg-paper'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 t-small font-medium text-ink">
+                            {isRisk ? (
+                              <span className="h-2 w-2 shrink-0 rounded-full bg-caution" aria-hidden="true" />
+                            ) : (
+                              <Check className="h-3.5 w-3.5 shrink-0 text-profit-ink" strokeWidth={2.75} aria-hidden="true" />
+                            )}
+                            <span>{row.label}</span>
+                          </span>
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-small font-medium ${
+                              isRisk ? 'bg-caution-soft text-caution-ink' : 'bg-profit-soft text-profit-ink'
+                            }`}
+                          >
+                            {transitionOf(row)}
+                          </span>
+                        </div>
+                        {row.quote && (
+                          <div className="flex flex-col gap-0.5">
+                            <p className="t-spoken text-ink">“{row.quote}”</p>
+                            {row.by && <p className="t-small font-medium text-slate">— {nameOf(row.by)}</p>}
+                          </div>
+                        )}
+                        {isRisk && row.retestReason && (
+                          <p className="t-small font-medium text-caution-ink">{row.retestReason}</p>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              {debriefSeats.length > 0 && (
+                <div className="flex flex-col gap-3">
+                  <p data-room-line="" className="t-small font-medium text-ink">{roomLine}</p>
+                  {troubled.length > 0 && (
+                    <ul className="flex flex-wrap items-end gap-3">
+                      {troubled.map((seat) => {
+                        const walked = room.walkedOut && walkoutRole === seat.key;
+                        const posture = walked ? 'gone' : seatPostureFor(room, seat.key);
+                        const postureLabel = walked ? curriculum.room.meeting_end.walked_out : curriculum.room.posture[posture];
+                        return (
+                          <li key={seat.key} data-light="cool" className="debrief-plate flex items-center gap-3 rounded-panel border border-tableHairline bg-stagePaper px-3 py-2">
+                            <RolePortrait assignment={castOf(seat.key) ?? assignmentForRole(seat.key)} size="md" posture={posture === 'checking_out' || posture === 'gone' ? 'guarded' : posture} />
+                            <div className="min-w-0">
+                              <p className="t-small font-medium text-ink">{nameOf(seat.key)}</p>
+                              <p className="text-small font-medium text-slate">{shortRole(seat.role || seat.key)}</p>
+                              <p className="text-small font-medium text-leak-ink">{postureLabel}</p>
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              )}
+              {debriefModule && outcome === 'paid' && (
+                <p data-module-paid="" className="t-small font-medium text-profit-ink">
+                  {fillBoard(curriculum.room.modules.paid, { title: debriefModule.title })}
+                </p>
+              )}
+              {debriefModule && outcome === 'replay' && (
+                <Link href={moduleHref(debriefModule.id)} data-module-replay="" className="inline-flex t-small font-medium text-ink hover:underline">
+                  {fillBoard(curriculum.room.modules.replay, { title: debriefModule.title })}
+                </Link>
+              )}
+              <DealBoard rows={boardRows} words={curriculum.room.board} nameFor={nameOf} highlight={grade.targetSignals} />
+              {!isBoss && (
+                <div className="flex flex-wrap items-start gap-4 border-t border-hairline pt-4">
+                  <FollowUpCard followUp={followUp} compact />
+                  {grade.passed && (
+                    <button type="button" data-challenge-share="" onClick={() => void shareMeeting()} className="t-small font-medium text-ink hover:underline">
+                      {shared ? curriculum.room.share.done : cardWords.share_label}
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          </details>
         </section>
       </div>
     </FocusScreen>
   );
+}
+
+/** How a signal moved in this meeting, in two or three words. */
+function transitionOf(row: { state: string; previousState?: string }): string {
+  if (row.state === 'at_risk') return 'Re-test';
+  if (row.previousState === 'at_risk') return 'Verified again';
+  return row.previousState === 'proven' ? 'Confirmed' : 'Verified';
 }
 
 /** One line on why a drill did not pass: the open signals first, since they block a pass at any score. */

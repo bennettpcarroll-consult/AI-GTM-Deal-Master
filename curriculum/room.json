@@ -165,6 +165,16 @@
     "conceded": "{ask}% off Year 1 · over the {band}% band; the deal desk will block it",
     "band": "Desk band: {own}% alone, {band}% with a 3-year term"
   },
+  "coach": {
+    "title": "The CRO's read",
+    "earned": "The move that earned it",
+    "turned": "The move that turned it",
+    "heard": "What {name} heard",
+    "next": "Next time",
+    "returns": "{name} will raise this again.",
+    "conceded": "Trade the discount for a longer term. Never give it for nothing.",
+    "record": "Meeting record"
+  },
   "deal_desk": {
     "label": "Deal desk",
     "approved": "Approved at {amount} Year 1",
