@@ -91,7 +91,7 @@
     "commitments": {
       "9": { "ask": "Can one agent move to the newest model by the 19th, so we time the three weeks?", "reply": "The support agent moves by the 19th. I'll write down every day it takes." },
       "10": { "line": "My team built the pipeline we run today, and they're proud of it. What's next?", "ask": "Will you set the shutdown date for the home-built pipeline with your team this week?", "reply": "We'll set it Thursday. I want it in the quarterly plan, not in a chat." },
-      "11": { "ask": "Could your team try to open one tenant's traces from another by Friday?", "reply": "They'll try on Friday. If they get in, this conversation changes." },
+      "11": { "ask": "Could your team try to reach one tenant's data from another by Friday?", "reply": "They'll try on Friday. If they get in, this conversation changes." },
       "12": { "ask": "Which two teams go first, and can the month start on Monday?", "reply": "Search and billing go first. Their month starts Monday." }
     },
     "buyer_reveals": {

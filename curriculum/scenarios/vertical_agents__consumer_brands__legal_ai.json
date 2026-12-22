@@ -460,7 +460,7 @@
     },
     "3": {
       "speaker": "VP Marketing Partnerships",
-      "line": "Drafts come back in a day now, so my team asks legal for more. The queue moved from drafting to sign-off, and campaigns still wait.",
+      "line": "Drafting takes a day now, so my team asks legal for more. The queue moved from drafting to sign-off, and campaigns still wait.",
       "catch": "The queue moved from drafting to sign-off, and campaigns still wait.",
       "moves": {
         "elite": "Then sign-off is the new bottleneck. Which agreements could contract managers approve without a lawyer?",

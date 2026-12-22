@@ -163,7 +163,7 @@ export function YouStatus({ status }: { status: string | null }) {
  */
 export function MissLesson({ outcome, said }: { outcome: Outcome; said?: string | null }) {
   const [showElite, setShowElite] = useState(false);
-  const headline = outcome.failure?.label ?? verdictWord(outcome.verdict);
+  const headline = outcome.lost ?? outcome.failure?.label ?? verdictWord(outcome.verdict);
   const why = outcome.failure?.lesson ?? outcome.why;
   return (
     <div data-feedback-stack="" className="animate-rise mt-3 flex flex-col gap-1.5 border-t border-tableHairline pt-2 text-left">

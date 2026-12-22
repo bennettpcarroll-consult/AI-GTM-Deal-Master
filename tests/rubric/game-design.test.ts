@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadCurriculum, type Curriculum } from '../../src/lib/curriculum/load';
 import { CASE_VERTICAL_IDS, CLUSTER_IDS, TIERS, VERTICAL_IDS, type ClusterId, type Interrupt, type Tier, type VerticalId } from '../../src/lib/curriculum/schema';
 import { trajectoryId } from '../../src/lib/composer';
-import { chooseMove, currentBeat, firstPickScore, INTERRUPT_DRILL, roomDone, roomProgress, setUpRoom, splitSentences, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
+import { chooseMove, currentBeat, firstPickScore, pressureFor, roomDone, roomProgress, setUpRoom, splitSentences, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import { nextStep, pathFor } from '../../src/lib/path';
 import { addOrActivateTrajectory, drillKey, emptyAppState } from '../../src/lib/store';
 import { allPaths, allSessions } from '../../src/lib/paths';
@@ -23,6 +23,10 @@ function pickIndex(rc: RoomContext, rs: RoomState, kind: MoveKind): number {
   const index = moves.findIndex((move) => move.kind === kind);
   return index >= 0 ? index : moves.findIndex((move) => move.kind === 'elite');
 }
+
+/** The drill that brings this pillar's curveball, and the one that brings the deal's hard stop: each deal picks its own (wave 6). */
+const cutsIn = (session: (typeof SESSIONS)[number], from: Curriculum = curriculum) => pressureFor(from, session).interrupt === session.drillIndex;
+const stopsHard = (session: (typeof SESSIONS)[number], from: Curriculum = curriculum) => pressureFor(from, session).hardStop === session.drillIndex;
 
 describe('feedback parity (Koster, hard gate)', () => {
   it('answers every pick on every path with a verdict, a reason, what the buyer heard or the failure, and a posture', () => {
@@ -97,11 +101,14 @@ describe('heuristic invalidation (Koster)', () => {
     for (const { clusterId, verticalId, seatId, where } of allPaths(curriculum)) {
       {
         const pillarOf = new Map<string, Tier>();
+        // Objections raised earlier in the deal are spent, as in the app.
+        const heard: string[] = [];
         for (const tier of TIERS) {
           for (const drillIndex of [0, 1, 2]) {
-            const { rc, state } = setUpRoom(curriculum, { clusterId, verticalId, seatId, tier, mode: 'drill', drillIndex });
+            const { rc, state } = setUpRoom(curriculum, { clusterId, verticalId, seatId, tier, mode: 'drill', drillIndex, heardObjections: [...heard] });
             let rs = state;
             while (!roomDone(rs)) {
+              if (rs.objection && !heard.includes(rs.objection)) heard.push(rs.objection);
               const elite = currentBeat(rc, rs)!.moves.find((move) => move.kind === 'elite')!.text;
               const earlier = pillarOf.get(elite);
               if (earlier !== undefined) expect(earlier, `${where}: "${elite}" wins in Pillar 0${earlier} and again in Pillar 0${tier}`).toBe(tier);
@@ -143,8 +150,8 @@ describe('the twist beat on every path (Schell, Miyamoto)', () => {
     }
   });
 
-  it('plays the interrupt in drill 2 of every pillar on every path, from someone other than the last speaker', () => {
-    for (const session of SESSIONS.filter((candidate) => candidate.drillIndex === INTERRUPT_DRILL)) {
+  it('plays the interrupt in one drill of every pillar on every path, from someone other than the last speaker', () => {
+    for (const session of SESSIONS.filter((session) => cutsIn(session))) {
       const { rc, state } = setUpRoom(curriculum, { ...session, mode: 'drill' });
       let rs = state;
       while (!roomDone(rs)) rs = chooseMove(rc, rs, pickIndex(rc, rs, 'elite')).state;
@@ -181,7 +188,7 @@ describe('catch the line (listening, zero typing)', () => {
   });
 
   it('offers the catch on the interrupt beat of every path', () => {
-    for (const session of SESSIONS.filter((candidate) => candidate.drillIndex === INTERRUPT_DRILL)) {
+    for (const session of SESSIONS.filter((session) => cutsIn(session))) {
       const { rc, state } = setUpRoom(curriculum, { ...session, mode: 'drill' });
       let rs = state;
       let found = false;
@@ -290,11 +297,11 @@ function withFixtureInterrupts(base: Curriculum): Curriculum {
 describe('interest curve and the twist beat (Schell, Miyamoto)', () => {
   const fixture = withFixtureInterrupts(curriculum);
 
-  it('cuts in once on drill 2 of every pillar, past the midpoint, never on the first or last beat', () => {
+  it('cuts in once in every pillar, in the drill the deal picks, past the midpoint, never on the first or last beat', () => {
     for (const session of SESSIONS) {
       for (const strategy of ['elite', 'weak', 'trap'] as MoveKind[]) {
         const { rc, state } = setUpRoom(fixture, { ...session, mode: 'drill' });
-        expect(Boolean(rc.interrupt), session.where).toBe(session.drillIndex === INTERRUPT_DRILL);
+        expect(Boolean(rc.interrupt), session.where).toBe(cutsIn(session, fixture) || stopsHard(session, fixture));
         let rs = state;
         let firedAt: { value: number; max: number } | null = null;
         let picks = 0;
@@ -306,7 +313,8 @@ describe('interest curve and the twist beat (Schell, Miyamoto)', () => {
           picks += 1;
         }
         const cuts = rs.sim.turns.filter((turn) => turn.interrupt);
-        if (session.drillIndex !== INTERRUPT_DRILL) {
+        if (stopsHard(session, fixture)) continue;
+        if (!cutsIn(session, fixture)) {
           expect(cuts.length, session.where).toBe(0);
           continue;
         }
@@ -329,7 +337,7 @@ describe('interest curve and the twist beat (Schell, Miyamoto)', () => {
   });
 
   it('counts the interrupt as a move the meeting offered, so a miss on it costs the score', () => {
-    const session = SESSIONS.find((candidate) => candidate.drillIndex === INTERRUPT_DRILL && candidate.clusterId === 'compute_infra')!;
+    const session = SESSIONS.find((candidate) => cutsIn(candidate, fixture) && candidate.clusterId === 'compute_infra')!;
     const play = (kind: MoveKind) => {
       const { rc, state } = setUpRoom(fixture, { ...session, mode: 'drill' });
       let rs = state;

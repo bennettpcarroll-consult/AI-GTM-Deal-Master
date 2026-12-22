@@ -3134,7 +3134,7 @@
       "moves": {
         "elite": "Free on the shared platform, yes. Does it run in your own environment, and will Marcus reassess each version change it brings?",
         "weak": "Our models score well on public leaderboards, so quality should hold up against any newer model.",
-        "trap": "We can match free. Would you take our models at no cost for a year if you sign a platform deal now?"
+        "trap": "Free is no problem. Would you take our models at no cost for a year if you sign a platform deal now?"
       },
       "replies": {
         "elite": "No, it runs on the shared platform. Marcus reassesses every version.",

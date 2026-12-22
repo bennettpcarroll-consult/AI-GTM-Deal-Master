@@ -3,7 +3,7 @@ import { discountBand, squeezeFor } from '../../src/lib/anti-quiz';
 import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS } from '../../src/lib/curriculum/schema';
 import { dealEconomics } from '../../src/lib/deal-economics';
-import { chooseMove, committeeSeats, currentBeat, meetingSpeakers, roomDone, setUpRoom } from '../../src/lib/deal-room';
+import { chooseMove, committeeSeats, currentBeat, firstPickScore, meetingSpeakers, pressureFor, roomDone, setUpRoom, splitSentences, STREAK, type MoveKind, type RoomContext, type RoomState } from '../../src/lib/deal-room';
 import { allPaths, type PathKey } from '../../src/lib/paths';
 import type { Trajectory } from '../../src/lib/store';
 
@@ -118,5 +118,119 @@ describe('real committee: the price squeeze', () => {
     }
     expect(bands.map((band) => band.termPct)).toEqual([...new Set(bands.map((band) => band.termPct))].sort((a, b) => a - b));
     expect(new Set(paths.map((path) => discountBand(dealEconomics(curriculum, deal(path)).yearOneK).askPct)).size).toBeGreaterThan(1);
+  });
+});
+
+describe('real committee: a trap has a consequence', () => {
+  const pick = (rc: RoomContext, rs: RoomState, kind: MoveKind) => chooseMove(rc, rs, currentBeat(rc, rs)!.moves.findIndex((move) => move.kind === kind));
+  const rooms = paths.flatMap((path) => TIERS.flatMap((tier) => [0, 1, 2].map((drillIndex) => ({ where: `${path.where}, tier ${tier} drill ${drillIndex + 1}`, ...setUpRoom(curriculum, { ...path, tier, mode: 'drill', drillIndex }) })))).filter(({ rc }) => !rc.arc);
+
+  /** Trap the first question that opens a signal, then answer the alarmed person with `answer`, and play strongly to the end. */
+  const crossed = ({ rc, state }: (typeof rooms)[number], answer: MoveKind) => {
+    let rs = state;
+    while (!roomDone(rs) && currentBeat(rc, rs)!.kind !== 'open') rs = pick(rc, rs, 'elite').state;
+    const signal = currentBeat(rc, rs)?.signal;
+    if (!signal || rs.sim.turns.some((turn) => turn.objection)) return null;
+    rs = pick(rc, rs, 'trap').state;
+    if (rs.walkedOut) return null;
+    expect(rs.objection, 'every trap draws a question').toBeTruthy();
+    const asked = rs.sim.turns.filter((turn) => turn.objection).length;
+    const { state: after, outcome } = pick(rc, rs, answer);
+    let end = after;
+    while (!roomDone(end)) end = pick(rc, end, 'elite').state;
+    return { signal, asked, after, outcome, end };
+  };
+
+  it('brings one hard question: a strong answer wins the signal back, any other loses it for the meeting', () => {
+    let played = 0;
+    for (const room of rooms) {
+      const won = crossed(room, 'elite');
+      if (!won) continue;
+      played += 1;
+      expect(won.asked, room.where).toBe(1);
+      expect(won.after.sim.bindings[won.signal].bars, `${room.where}: back in play`).toBe(3);
+      expect(won.outcome.lost, room.where).toBeUndefined();
+      expect(won.end.sim.bindings[won.signal].bars, `${room.where}: can still be proven`).toBe(4);
+      expect(won.end.sim.turns.filter((turn) => turn.objection).length, `${room.where}: once a meeting`).toBe(1);
+      expect(firstPickScore(won.end), `${room.where}: the trap still counts`).toBeLessThan(100);
+      const missed = crossed(room, 'weak')!;
+      if (missed.after.walkedOut) continue;
+      expect(missed.outcome.lost, room.where).toBeTruthy();
+      expect(missed.end.sim.bindings[missed.signal].bars, room.where).toBe(1);
+    }
+    expect(played).toBeGreaterThan(300);
+  });
+
+  it('draws a harder question after a run of strong moves, at most once a pillar, and never in the first', () => {
+    const drawn = new Map<string, number>();
+    for (const { where, rc, state } of rooms) {
+      let rs = state;
+      let run = 0;
+      while (!roomDone(rs)) {
+        rs = pick(rc, rs, 'elite').state;
+        run += 1;
+        if (!rs.objection) continue;
+        expect(rc.streak, where).toBe(true);
+        expect(rc.tier, where).toBeGreaterThan(1);
+        expect(run, where).toBeGreaterThanOrEqual(STREAK);
+        const key = where.replace(/ drill \d$/, '');
+        drawn.set(key, (drawn.get(key) ?? 0) + 1);
+        rs = pick(rc, rs, 'elite').state;
+      }
+      expect(firstPickScore(rs), `${where}: strong play stays perfect`).toBe(100);
+    }
+    expect(Math.max(...drawn.values())).toBe(1);
+    expect(drawn.size).toBeGreaterThan(80);
+  });
+});
+
+describe('real committee: pressure nobody can predict', () => {
+  it('lands curveballs in different meetings from deal to deal, never in the opening one', () => {
+    const where = (path: PathKey) => TIERS.map((tier) => (tier - 1) * 3 + pressureFor(curriculum, { ...path, tier }).interrupt + 1);
+    const all = paths.map(where);
+    for (const meetings of all) expect(meetings).not.toContain(1);
+    for (const tier of TIERS) {
+      const share = [0, 1, 2].map((index) => all.filter((meetings) => meetings[tier - 1] === (tier - 1) * 3 + index + 1).length / all.length);
+      expect(Math.max(...share), `pillar ${tier}: a curveball keeps landing on one meeting`).toBeLessThanOrEqual(0.65);
+    }
+  });
+
+  it('stops one meeting short per deal: a strong answer keeps the agenda, a poor one costs the last topic', () => {
+    for (const path of paths) {
+      const stops = TIERS.flatMap((tier) => { const { hardStop } = pressureFor(curriculum, { ...path, tier }); return hardStop === null ? [] : [{ tier, drillIndex: hardStop }]; });
+      const authored = setUpRoom(curriculum, { ...path, tier: 1, mode: 'drill', drillIndex: 0 }).rc.arc !== null;
+      expect(stops.length, path.where).toBe(authored ? 0 : 1);
+      for (const stop of stops) {
+        const plans = (['elite', 'weak', 'trap'] as const).map((kind) => {
+          const { rc, state } = setUpRoom(curriculum, { ...path, ...stop, mode: 'drill' });
+          let rs = state;
+          while (!roomDone(rs)) {
+            const beat = currentBeat(rc, rs)!;
+            rs = chooseMove(rc, rs, beat.moves.findIndex((move) => move.kind === (beat.kind === 'interrupt' ? kind : 'elite'))).state;
+          }
+          expect(rs.interrupted, `${path.where}: the hard stop never came`).toBe(true);
+          return { left: rs.plan.length, score: firstPickScore(rs) };
+        });
+        expect(plans[1]!.left, path.where).toBe(plans[0]!.left - 1);
+        expect(plans[2]!.left, path.where).toBe(plans[0]!.left - 1);
+        expect(plans[0]!.score, path.where).toBe(100);
+        expect(plans[1]!.score, `${path.where}: the lost topic still counts`).toBeLessThan(100);
+      }
+    }
+  });
+
+  it('writes each hard stop with a real decoy and no tell', () => {
+    const sets = curriculum.room.hard_stop;
+    const ranks = [0, 0, 0];
+    for (const { line, catch: risk, moves, heard } of sets) {
+      expect(splitSentences(line).filter((sentence) => sentence === risk).length, line).toBe(1);
+      expect(splitSentences(line).length, line).toBeGreaterThanOrEqual(2);
+      const lengths = Object.values(moves).map((move) => move.length);
+      expect(Math.max(...lengths) / Math.min(...lengths), line).toBeLessThanOrEqual(2);
+      expect(/\?/.test(moves.weak + moves.trap), line).toBe(true);
+      for (const thought of Object.values(heard)) expect(words(thought), thought).toBeLessThanOrEqual(12);
+      ranks[[moves.weak, moves.trap].filter((move) => move.length < moves.elite.length).length]! += 1;
+    }
+    expect(Math.max(...ranks) / sets.length).toBeLessThanOrEqual(0.5);
   });
 });
