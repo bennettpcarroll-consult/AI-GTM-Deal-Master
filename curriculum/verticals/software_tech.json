@@ -59,5 +59,9 @@
   "veto_holder": {
     "role": "CISO",
     "reason": "No vendor touches source code or customer data without a no-training clause, a clean security review and customer notice."
+  },
+  "loss_reviews": {
+    "no_decision": "Engineering wants to try building it first. Nobody gave the CFO a reason to stop them.",
+    "closed_lost": "The CISO blocked it on Friday, and the team already had another vendor cleared. That is who we signed."
   }
 }

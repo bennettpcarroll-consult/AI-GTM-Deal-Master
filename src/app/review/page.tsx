@@ -7,7 +7,7 @@ import { QuestionFlow } from '@/components/question-flow';
 import { FocusScreen, Loading } from '@/components/ui';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { dayKey, recordActivity } from '@/lib/engagement';
-import { FINAL_REVIEW_PASS } from '@/lib/path';
+import { FINAL_REVIEW_PASS, pathFor } from '@/lib/path';
 import { finalReviewQuestions } from '@/lib/review';
 import { findArcBeat, queueMisses } from '@/lib/sharpen';
 import { bossesPassed, recordFinalReview } from '@/lib/store';
@@ -23,7 +23,9 @@ export default function ReviewPage() {
   const questions = useMemo(() => (trajectory ? finalReviewQuestions(curriculum, trajectory) : []), [curriculum, trajectory?.id]);
 
   if (!state) return <Loading />;
-  if (!trajectory || bossesPassed(trajectory) < 4) {
+  // Nobody signs on open proof, or after the deal has ended (deal-life.ts): the path says what comes first.
+  const reviewStep = trajectory ? pathFor(curriculum, state, trajectory).flatMap(({ nodes }) => nodes).find((node) => node.kind === 'review') : undefined;
+  if (!trajectory || trajectory.ending || bossesPassed(trajectory) < 4 || (!result && reviewStep?.state === 'locked')) {
     return (
       <FocusScreen
         layout="board"
@@ -37,7 +39,7 @@ export default function ReviewPage() {
         <div className="mx-auto flex w-full max-w-options flex-1 flex-col py-6">
           <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-card bg-paper text-center lg:my-auto lg:flex-none lg:border lg:border-hairline lg:p-10 lg:shadow-sm">
             <h1 className="t-title">Final review is locked</h1>
-            <p className="t-body text-slate">Finish all four pillars.</p>
+            <p className="t-body text-slate">{trajectory?.ending ? curriculum.room.loss_review.locked : trajectory && bossesPassed(trajectory) >= 4 ? curriculum.room.deal_desk.soft : 'Finish all four pillars.'}</p>
           </div>
         </div>
       </FocusScreen>

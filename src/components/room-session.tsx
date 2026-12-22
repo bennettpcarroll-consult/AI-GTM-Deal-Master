@@ -518,7 +518,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       missedSkills: missedSkillIds(room.picks),
       playedSkills: playedSkillIds(room.picks),
       ...(scene ? { misses: sessionMisses(room.picks, null), variant: scene.variant } : { misses: sessionMisses(room.picks, `${tier}:${mode}:${drill?.id ?? 'boss'}`) }),
-      ...(room.cold?.length ? { cold: room.cold } : {})
+      ...(room.cold?.length ? { cold: room.cold } : {}),
+      ...(room.walkedOut ? { walkedOut: true as const } : {}),
+      live: true
     };
     return { result, record };
   };
@@ -533,7 +535,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       return record.misses ? queueMisses(recorded, trajectory.id, record.misses, today) : recorded;
     });
     const before = forecastFor(curriculum, trajectory);
-    const after = forecastFor(curriculum, { ...trajectory, sessions: [...trajectory.sessions, record] });
+    const after = forecastWithMeeting(curriculum, trajectory, record);
     if (after.stage > before.stage) play('bell', soundOn);
     const firstPass = record.passed && !isBoss && Boolean(drill) && !trajectory.drills[drillKey(tier, drill!.id)]?.passed;
     dispatch({ type: 'finish', debrief: { grade: result, record, room, before, after, firstPass } });

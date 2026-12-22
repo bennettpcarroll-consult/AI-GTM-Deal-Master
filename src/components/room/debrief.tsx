@@ -16,6 +16,7 @@ import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
 import { coachRead } from '@/lib/coach-read';
 import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
 import { type Forecast } from '@/lib/forecast';
+import { dealWarned, outcomeOf } from '@/lib/deal-life';
 import { dealBoard, fillBoard, meetingDelta } from '@/lib/deal-board';
 import { dealEconomics, deskLine, formatMoneyK } from '@/lib/deal-economics';
 import { DealBoard } from '../deal-board';
@@ -116,7 +117,12 @@ export function Debrief({
   // One more turn: a passed room names the next step and goes straight to it.
   const { state: appState } = useAppState();
   const trajectory = appState?.trajectories.find((candidate) => candidate.id === trajectoryId);
-  const upNext = grade.passed && appState && trajectory ? nextStep(pathFor(curriculum, appState, trajectory)) : undefined;
+  // Won or soft, the meeting stands and the deal moves on; a walk-out has to be won back; an ending has no next step.
+  const ended = after.ended;
+  const soft = !isBoss && outcomeOf(record) === 'soft';
+  const advances = (grade.passed || soft) && !ended;
+  const warned = Boolean(trajectory && !ended && dealWarned(trajectory));
+  const upNext = advances && appState && trajectory ? nextStep(pathFor(curriculum, appState, trajectory)) : undefined;
   const proofTurn = (id: string | null | undefined) => (id ? record.transcript.find((turn) => turn.id === id && turn.speaker === 'buyer') : undefined);
   const headline = grade.passed ? (scene ? 'Capstone cleared.' : 'Boss defeated.') : curriculum.room.deal_desk.none;
   // The deal desk (Round 14, T3, 3 of 3): one line from the deal model replaces the score and the percent. It approves
@@ -129,6 +135,8 @@ export function Debrief({
         economics,
         {
           passed: grade.passed,
+          soft,
+          ended: ended ? after.label : null,
           sized: boardRows.find((row) => row.signal === 'metrics')?.state === 'proven',
           signerKnown: boardRows.find((row) => row.signal === 'economic_buyer')?.state === 'proven',
           walkedOutBy: walkoutRole ? nameOf(walkoutRole) : null,
@@ -181,7 +189,7 @@ export function Debrief({
   // The room pays it back (Round 13, T4): the module this meeting named paid off, or comes back before the retry.
   const debriefModule = !isBoss && trajectory ? moduleForMeeting(curriculum, trajectory, grade.targetSignals) : undefined;
   const outcome = moduleOutcome(debriefModule, grade.targetSignals, (signal) => grade.bindings[signal]?.bars === 4, Boolean(debriefModule && appState?.modules?.[debriefModule.id]));
-  const continueHref = firstPass ? beatHref(`/room/${tier}/drill-${drillIndex + 1}`) : (upNext?.href ?? '/path');
+  const continueHref = firstPass || soft ? beatHref(`/room/${tier}/drill-${drillIndex + 1}`) : (upNext?.href ?? '/path');
 
   const cardWords = curriculum.room.deal_card;
   const slippedText = after.slipped ? fillBoard(curriculum.room.forecast.slipped, { stage: after.slipped.from, n: after.slipped.meeting }) : null;
@@ -285,15 +293,18 @@ export function Debrief({
                 title={soWhat}
                 tone={verdictBad ? 'leak' : verdictGood ? 'profit' : 'ink'}
               />
+              {/* An ended deal carries no stamp: there is nothing left for the desk to approve, hold or slip. */}
               {/* The Deal Desk's inked stamp (2026-12-21, Benney's art): an earned verdict, not a caption. Decorative: the
                   status line above says it for screen readers. */}
-              <img
-                data-desk-stamp={stamp}
-                {...stampArt(stamp)}
-                alt=""
-                aria-hidden="true"
-                className="desk-stamp-art"
-              />
+              {!ended && (
+                <img
+                  data-desk-stamp={stamp}
+                  {...stampArt(stamp)}
+                  alt=""
+                  aria-hidden="true"
+                  className="desk-stamp-art"
+                />
+              )}
             </div>
           )}
           {/* Red flags are part of the result: they fail a meeting at any score. */}
@@ -313,14 +324,20 @@ export function Debrief({
               <HintStrip id={deltaCue} title={deltaWords.title} body={deltaWords.body} onDismiss={() => completeOnboarding('onb_debrief_delta')} />
             )}
             <ul className="flex flex-wrap items-center gap-2" aria-label="What moved">
-              <li
+              {/* An ended deal says so in the deal desk line above, once. */}
+              {!ended && <li
                 data-stage-gate-readout=""
                 className={`rounded-full px-3 py-1 text-small font-medium ${
                   stageAdvanced ? 'bg-profit-soft text-profit-ink' : slippedText ? 'bg-caution-soft text-caution-ink' : 'border border-hairline bg-paper text-charcoal'
                 }`}
               >
                 {gateReadout}
-              </li>
+              </li>}
+              {warned && (
+                <li data-deal-warned="" className="rounded-full bg-leak-soft px-3 py-1 text-small font-medium text-leak-ink">
+                  {curriculum.room.forecast.at_risk}
+                </li>
+              )}
               {deltaRows.map((row) => (
                 <li
                   key={row.signal}
@@ -353,17 +370,19 @@ export function Debrief({
                   <dt className="text-small font-medium text-slate">{coachWords.next}</dt>
                   <dd className="t-body font-medium text-ink">
                     {coach.next}
-                    {coach.returnsWith && <span data-coach-returns="" className="mt-1 block t-small font-medium text-caution-ink">{fillBoard(coachWords.returns, { name: nameOf(coach.returnsWith) })}</span>}
+                    {coach.returnsWith && !ended && <span data-coach-returns="" className="mt-1 block t-small font-medium text-caution-ink">{fillBoard(coachWords.returns, { name: nameOf(coach.returnsWith) })}</span>}
                   </dd>
                 </div>
               </dl>
             </section>
           )}
           <div className="flex flex-col gap-3 border-t border-hairline pt-4 sm:flex-row sm:items-center sm:justify-between">
-            {grade.passed && !canRetry ? (
+            {advances && !canRetry ? (
               <p data-next-meeting="" className="t-small font-medium text-charcoal">
                 {fillBoard(cardWords.up_next, { title: upNext?.title ?? 'Deal review' })}
               </p>
+            ) : ended ? (
+              <span />
             ) : (
               <Link href="/path" className="t-small font-medium text-ink hover:underline">Back to my path</Link>
             )}
@@ -372,11 +391,22 @@ export function Debrief({
                 <button type="button" data-debrief-cta="" onClick={() => { completeOnboarding('onb_debrief_delta'); onRetry?.(missedBeats); }} className="btn-primary sm:w-auto sm:px-8">
                   <Repeat className="h-4 w-4" aria-hidden="true" /> Retry {missedBeats.length === 1 ? 'missed move' : `${missedBeats.length} missed moves`}
                 </button>
-              ) : grade.passed ? (
-                <Link href={continueHref} data-debrief-cta="" onClick={() => completeOnboarding('onb_debrief_delta')} className="btn-primary w-full sm:w-auto sm:px-8">
-                  Continue <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper sm:inline">Enter</span>
+              ) : ended ? (
+                <Link href="/path" data-debrief-cta="" className="btn-primary w-full sm:w-auto sm:px-8">
+                  {curriculum.room.loss_review.see} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
+              ) : advances ? (
+                <>
+                  <Link href={continueHref} data-debrief-cta="" onClick={() => completeOnboarding('onb_debrief_delta')} className="btn-primary w-full sm:order-2 sm:w-auto sm:px-8">
+                    Continue <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper sm:inline">Enter</span>
+                  </Link>
+                  {soft && (
+                    <button type="button" data-meet-again="" onClick={() => { completeOnboarding('onb_debrief_delta'); onRetake(); }} className="btn-quiet w-full sm:order-1 sm:w-auto">
+                      {curriculum.room.loss_review.again}
+                    </button>
+                  )}
+                </>
               ) : (
                 <button type="button" data-debrief-cta="" onClick={() => { completeOnboarding('onb_debrief_delta'); onRetake(); }} className="btn-primary sm:w-auto sm:px-8">
                   <Repeat className="h-4 w-4" aria-hidden="true" /> Try again

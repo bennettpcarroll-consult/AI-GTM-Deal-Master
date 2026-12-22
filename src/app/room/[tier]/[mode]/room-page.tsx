@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Lock } from 'lucide-react';
 import { RoomSession } from '@/components/room-session';
 import { FocusScreen, Loading } from '@/components/ui';
 import type { Tier } from '@/lib/curriculum/schema';
+import { loadCurriculum } from '@/lib/curriculum/load';
 import { roomRoute } from '@/lib/path';
 import { tierUnlocked } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -21,6 +22,14 @@ export function RoomPage() {
   const route = roomRoute(tier, params.mode);
   const trajectory = state?.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
 
+  // A deal that ended holds no more meetings. The one that ended it still shows its debrief, so this is read on arrival.
+  const arrived = useRef<string | null>(null);
+  const over = useRef(false);
+  if (trajectory && arrived.current !== trajectory.id) {
+    arrived.current = trajectory.id;
+    over.current = Boolean(trajectory.ending);
+  }
+
   // The old end-of-pillar boss fight is retired: its route forwards to the pillar recap.
   useEffect(() => {
     if (route?.kind === 'redirect') router.replace(route.href);
@@ -30,6 +39,10 @@ export function RoomPage() {
   if (!state) return <Loading text="Opening the deal room…" />;
   if (!trajectory) return <Notice title="No active path" text="Pick what you sell and who you sell to first." href="/start" cta="Get started" />;
   if (!route) return <Notice title="Unknown meeting" text="That meeting is not in this deal." />;
+  if (over.current) {
+    const words = loadCurriculum().room.loss_review;
+    return <Notice title={words.locked} text={loadCurriculum().room.forecast[trajectory.ending?.kind ?? 'no_decision']} cta={words.see} />;
+  }
   if (!tierUnlocked(trajectory, tier as Tier, state.reviewer)) {
     return <Notice title="Meeting locked" text={`Finish meeting ${(tier - 1) * 3} and its deal review first.`} />;
   }

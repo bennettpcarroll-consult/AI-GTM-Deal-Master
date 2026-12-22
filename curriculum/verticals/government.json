@@ -53,5 +53,9 @@
   "veto_holder": {
     "role": "Head of AI Assurance",
     "reason": "No model touches a review file until the impact assessment holds, and a model change re-opens it."
+  },
+  "loss_reviews": {
+    "no_decision": "The assessment never started, and the funding round has closed. We will look again next financial year.",
+    "closed_lost": "AI Assurance would not clear it on what we had. The panel has selected another supplier."
   }
 }

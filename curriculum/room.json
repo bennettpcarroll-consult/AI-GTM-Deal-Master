@@ -133,9 +133,11 @@
   },
   "champion_note": {
     "from": "{name}, by email",
+    "warning": "I can defend one more meeting. If it ends like the last one, this goes on the shelf.",
     "slipped": "{name} wants the next step in writing before we meet again.",
     "cosign": "The {signer} will want the 3-year {amount} view before Procurement.",
     "sized": "Finance asked what {amount} in Year 1 buys us. Bring the cost sheet.",
+    "goal_warning": "Meeting {n}: win it, or the deal ends here.",
     "goal_slipped": "Meeting {n}: leave with the next step in writing for {name}.",
     "goal_cosign": "Meeting {n}: put the 3-year {amount} view in front of the {signer}.",
     "goal_sized": "Meeting {n}: show Finance what {amount} in Year 1 buys."
@@ -180,6 +182,7 @@
     "approved": "Approved at {amount} Year 1",
     "unsized": "Next meeting set · Year 1 not sized",
     "none": "No next step",
+    "soft": "Next meeting set · proof still open",
     "walked": "On hold · {name} walked out",
     "cosign": " · {signer} signs the 3-year {amount}",
     "conceded": "Held · {pct}% off is past the band",
@@ -230,7 +233,25 @@
         "paper_process"
       ]
     ],
-    "slipped": "Slipped from {stage}: meeting {n} has no next step"
+    "slipped": "Slipped from {stage}: meeting {n} left proof open",
+    "no_decision": "No decision",
+    "closed_lost": "Closed lost",
+    "at_risk": "At risk: the next meeting decides it"
+  },
+  "loss_review": {
+    "from": "{name}, the last call",
+    "cost": "{amount} Year 1 lost",
+    "unsized": "Year 1 never sized",
+    "turned": "Where it turned",
+    "soft": "Soft",
+    "lost": "Walked out",
+    "missed": "{signals} left open",
+    "next": "On the next deal",
+    "cta": "Start a new account",
+    "locked": "This deal is over",
+    "open": "Proof open",
+    "again": "Meet them again",
+    "see": "See the loss review"
   },
   "verdicts": {
     "proven": "Verified.",

@@ -92,7 +92,9 @@ export const verticalSchema = z.object({
     )
     .min(3),
   /** The person who can kill the deal, shown on onboarding as "What you will face". */
-  veto_holder: z.object({ role: nonEmpty, reason: nonEmpty })
+  veto_holder: z.object({ role: nonEmpty, reason: nonEmpty }),
+  /** The buyer's last call when a deal is not won, one per ending (deal-life.ts): what happened inside the account. */
+  loss_reviews: z.object({ no_decision: nonEmpty, closed_lost: nonEmpty })
 });
 export type Vertical = z.infer<typeof verticalSchema>;
 
@@ -565,10 +567,13 @@ export const roomSchema = z.object({
   /** Between meetings (Round 14, T7): one note from the inside, chosen from deal state; `{name}`, `{signer}`, `{amount}` filled in. */
   champion_note: z.object({
     from: nonEmpty,
+    /** The one plain warning before a deal can end (deal-life.ts). */
+    warning: nonEmpty,
     slipped: nonEmpty,
     cosign: nonEmpty,
     sized: nonEmpty,
     /** The meeting goal that answers each note (Deal Pulse): the same person or ask. `{n}` plus the note's own fields. */
+    goal_warning: nonEmpty,
     goal_slipped: nonEmpty,
     goal_cosign: nonEmpty,
     goal_sized: nonEmpty
@@ -582,7 +587,7 @@ export const roomSchema = z.object({
   /** One deal desk line on the debrief (Round 14, T3): approved at the Year 1 figure, or why not. Replaces the score line. */
   /** The debrief's three lines (rigor audit 2026-12-21, wave 4): the move, what the buyer heard, what to do next time. */
   coach: z.object({ title: nonEmpty, earned: nonEmpty, turned: nonEmpty, heard: z.string().includes('{name}'), next: nonEmpty, returns: z.string().includes('{name}'), conceded: nonEmpty, record: nonEmpty }),
-  deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, unsized: nonEmpty, none: nonEmpty, walked: nonEmpty, cosign: nonEmpty, conceded: nonEmpty, now: nonEmpty, traded: nonEmpty, stamp: z.object({ approved: nonEmpty, held: nonEmpty, slipped: nonEmpty }) }),
+  deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, unsized: nonEmpty, none: nonEmpty, soft: nonEmpty, walked: nonEmpty, cosign: nonEmpty, conceded: nonEmpty, now: nonEmpty, traded: nonEmpty, stamp: z.object({ approved: nonEmpty, held: nonEmpty, slipped: nonEmpty }) }),
   /** The one money line (Round 14, T1): `{amount}` from src/lib/deal-economics.ts once the volume is proven, else `{holder}`. */
   economics: z.object({ sized: nonEmpty, unsized: nonEmpty, simulated: nonEmpty }),
   /** How a meeting ends on screen (Round 7, T2): the top bar, the last beat and the plate of the seat that walked. */
@@ -804,9 +809,15 @@ export const roomSchema = z.object({
     stages: z.tuple([nonEmpty, nonEmpty, nonEmpty, nonEmpty, nonEmpty]),
     /** The exit criteria of each stage before Closed won: the signals the buyer must have stated, in any meeting. */
     gates: z.tuple([z.array(signalIdSchema).min(1), z.array(signalIdSchema).min(1), z.array(signalIdSchema).min(1), z.array(signalIdSchema).min(1)]),
-    /** A stage can fall back: the latest meeting ended with no next step. `{stage}`, `{n}` are filled in. */
-    slipped: nonEmpty
+    /** A stage can fall back: the latest meeting left proof open. `{stage}`, `{n}` are filled in. */
+    slipped: nonEmpty,
+    /** How a deal ends when it is not won (deal-life.ts). */
+    no_decision: nonEmpty,
+    closed_lost: nonEmpty,
+    at_risk: nonEmpty
   }),
+  /** The one-page loss review on the Deal page. */
+  loss_review: z.object({ from: nonEmpty, cost: nonEmpty, unsized: nonEmpty, turned: nonEmpty, soft: nonEmpty, lost: nonEmpty, missed: nonEmpty, next: nonEmpty, cta: nonEmpty, locked: nonEmpty, open: nonEmpty, again: nonEmpty, see: nonEmpty }),
   verdicts: z.object({
     proven: nonEmpty,
     partial: nonEmpty,

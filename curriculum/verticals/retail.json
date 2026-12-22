@@ -52,5 +52,9 @@
   "veto_holder": {
     "role": "Head of Privacy and Data Governance",
     "reason": "No member data feeds an offer engine until the privacy review holds, and every offer must be explainable to the member who got it."
+  },
+  "loss_reviews": {
+    "no_decision": "The loyalty calendar is locked for the season. Nobody could show which offers earned their discount, so we wait.",
+    "closed_lost": "The privacy review found questions nobody had prepared for. We have signed with a vendor who had."
   }
 }

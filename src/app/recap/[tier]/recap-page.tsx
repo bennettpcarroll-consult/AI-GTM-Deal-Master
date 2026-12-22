@@ -16,7 +16,7 @@ import { arcPillar } from '@/lib/deal-room';
 import { beatHref, dealMeeting } from '@/lib/path';
 import { assignmentForRole } from '@/lib/role-archetypes';
 import { queuedSharpen } from '@/lib/sharpen';
-import { completePillar, drillsPassed, type SessionRecord } from '@/lib/store';
+import { completePillar, drillsHeld, type SessionRecord } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
 import { forecastFor } from '@/lib/forecast';
 import { dealBoard, fillBoard } from '@/lib/deal-board';
@@ -35,7 +35,7 @@ export function RecapPage() {
   const tier = Number(params.tier) as Tier;
   const trajectory = state?.trajectories.find((candidate) => candidate.id === state.activeTrajectoryId);
   const validTier = (TIERS as readonly number[]).includes(tier);
-  const ready = Boolean(trajectory && validTier && drillsPassed(trajectory, tier) === 3);
+  const ready = Boolean(trajectory && validTier && drillsHeld(trajectory, tier) === 3);
   const complete = Boolean(trajectory?.boss[String(tier)]?.passed);
   const [shared, setShared] = useState(false);
   const [ledger, setLedger] = useState(false);
@@ -67,7 +67,7 @@ export function RecapPage() {
       <FocusScreen top={<span />} footer={<Link href="/path" className="btn-primary">Back to my path</Link>}>
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
           <h1 className="t-title">Deal review locked</h1>
-          <p className="t-body text-slate">Pass meetings {dealMeeting(tier, 0)} to {dealMeeting(tier, 2)}.</p>
+          <p className="t-body text-slate">Play meetings {dealMeeting(tier, 0)} to {dealMeeting(tier, 2)}.</p>
         </div>
       </FocusScreen>
     );
@@ -101,7 +101,7 @@ export function RecapPage() {
   const earned = brief ? sectionProvenBy(tier) : undefined;
   const dealCenterHref = beatHref(`/recap/${tier}`);
   // Prep meeting X enters the next meeting directly (no double-click bounce to Deal Center); Back to Deal Center plays the progress beat.
-  const nextHref = last ? '/review' : `/room/${nextTier}/drill-1`;
+  const nextHref = trajectory.ending ? '/path' : last ? '/review' : `/room/${nextTier}/drill-1`;
   // A colleague gets the same deal on this pillar's first drill, with your first-time count and nothing else (LU-20).
   const challenge = async () => {
     const href = challengeHref({ clusterId: trajectory.clusterId, verticalId: trajectory.verticalId, ...(trajectory.seatId ? { seatId: trajectory.seatId } : {}), tier, firstTime });
@@ -277,7 +277,7 @@ export function RecapPage() {
                 data-recap-cta=""
                 className="btn-primary w-full sm:w-auto sm:px-10"
               >
-                {last ? 'Take the final review' : `Prep meeting ${dealMeeting(tier + 1, 0)}`} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                {trajectory.ending ? curriculum.room.loss_review.see : last ? 'Take the final review' : `Prep meeting ${dealMeeting(tier + 1, 0)}`} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 <span className="hidden rounded-xs bg-paper/15 px-1.5 py-0.5 t-small font-medium text-paper sm:inline">Enter</span>
               </Link>
             </div>

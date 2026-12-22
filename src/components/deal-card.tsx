@@ -394,13 +394,12 @@ export function DealCard({
     financeScrutiny: sized
   });
 
-  const rowBy = (signal: string) => board.find((row) => row.signal === signal && row.state === 'proven')?.by ?? null;
-  const sender = rowBy('champion') ?? rowBy('economic_buyer') ?? rowBy('metrics');
   const ebRow = board.find((row) => row.signal === 'economic_buyer');
   // One mission, hub to huddle to room: the huddle's headline and the room's win conditions read this.
   const thesis = brief.company?.narrative ?? brief.account.situation.split(/(?<=\.)\s/)[0] ?? brief.account.situation;
   const mission = drill ? meetingMission(curriculum, trajectory, tier, drillIndex, nameFor) : null;
   const note = mission?.note ?? null;
+  const sender = mission?.from ?? null;
   const noteState = { slippedBy: mission?.slippedBy ?? null };
   const bannerGoal = mission?.headline ?? thesis;
 

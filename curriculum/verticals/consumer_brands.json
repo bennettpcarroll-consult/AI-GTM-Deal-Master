@@ -56,5 +56,9 @@
   "veto_holder": {
     "role": "CMO",
     "reason": "One off-brand answer in public ends the program, so brand safety outranks price."
+  },
+  "loss_reviews": {
+    "no_decision": "Peak season planning took the budget. Without a number for what delay costs, marketing kept the current tools.",
+    "closed_lost": "The CMO saw a brand risk nobody had answered. We signed with a vendor the team already trusts."
   }
 }
