@@ -17,6 +17,7 @@
     "Partnership vote on firm-wide technology spend"
   ],
   "dominant_friction": "Billable hours fund the partnership, so tools that speed up work can look like a threat to revenue, and no single leader decides alone.",
+  "squeezes": {"budget": "The partners pay for this out of their own profit share. {ask}% off Year 1 and I can get it past them.", "terms": "We cannot bill this to a client, so it is all overhead. Take {ask}% off Year 1 and we can stop discussing it.", "cosign": "{signer} will ask what I got you down to. Let me say {ask}% off Year 1."},
   "value_frame": "Frame around realization rates, fixed-fee margin expansion, zero-retention ethical walls, and peer-firm competitive pressure.",
   "buying_committee": [
     {

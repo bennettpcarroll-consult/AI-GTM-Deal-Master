@@ -81,6 +81,7 @@
       "If your label gives our heaviest buyers the deepest discount, who answers for it?",
       "We cut shelf prices to lead on price. Why would we spend more on member offers?"
     ],
+    "objection_answers": [],
     "calendar": { "decision_weeks": 2, "paper_weeks": 3 },
     "buyer_reveals": {
       "metrics": {

@@ -28,8 +28,7 @@ import {
   deriveDelegationOptions,
   derivePreCallPlays
 } from '@/lib/account-pod';
-import { cutInForBeat, deriveBackchannelThread, deriveSignalLedgerStatuses, priceMoveFor, pushbackForBeat, type PushbackChoice } from '@/lib/anti-quiz';
-import { standingPrice } from '@/lib/meeting-result';
+import { cutInForBeat, deriveBackchannelThread, deriveSignalLedgerStatuses, discountBand, priceMoveFor, pushbackForBeat, squeezeFor, type PushbackChoice } from '@/lib/anti-quiz';
 import { deriveDealDebts } from '@/lib/deal-debt';
 import { assignmentForRole, castLookup, seatMatchesSpeaker } from '@/lib/role-archetypes';
 import { listenerCues } from '@/lib/listeners';
@@ -201,10 +200,23 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       : null;
 
   // One stop before every meeting (Round 8, T2): the huddle replaces the Strategy Room and the briefing.
-  // Everything the meeting itself changes moves through one reducer (src/components/room/meeting.ts). The buyer asks for a
-  // price once per deal that has not given one: a discount already on the table is not asked for again.
+  // The one price squeeze this meeting can bring (wave 6): one a pillar, from the signer or the seat that guards the money.
+  const [squeeze] = useState(() =>
+    squeezeFor({
+      tier,
+      sessions: trajectory.sessions,
+      meeting: { tier, mode, drillId: rubric.drills[drillIndex]?.id ?? null },
+      seats: briefSeats,
+      signer: rc.vertical.buyer_reveals.economic_buyer.speaker,
+      coSigner: economics.coSigner,
+      overLimit: economics.overLimit,
+      yearOneK: economics.yearOneK,
+      lines: rc.vertical.squeezes
+    })
+  );
+  // Everything the meeting itself changes moves through one reducer (src/components/room/meeting.ts).
   const [meeting, dispatch] = useReducer(meetingReducer, null, () =>
-    openMeeting(setup.state, standingPrice(trajectory.sessions, { tier, mode, drillId: rubric.drills[drillIndex]?.id ?? null }) !== null)
+    openMeeting(setup.state, squeeze === null)
   );
   const { phase, room, reaction, price, debrief } = meeting;
   const pushbackChoice = meeting.priceAnswer;
@@ -421,7 +433,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const resolvePushback = (decision: PushbackChoice) => {
     if (!reaction?.pushback || pushbackChoice !== null) return;
     // The answer goes on the meeting's record, and the deal's price is read from there.
-    const move = priceMoveFor(decision);
+    const move = priceMoveFor(decision, squeeze?.band ?? discountBand(economics.yearOneK));
     dispatch({ type: 'price', move });
     saveMeeting({ key: meetingKey, moves: played.current, price: move });
     play(decision === 'conceded' ? 'tension' : 'bell', effectiveSound);
@@ -475,7 +487,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         ? replyRole
         : null;
     const maybePushback =
-      !meeting.priceAsked && !state.walkedOut && outcome.kind === 'elite' ? pushbackForBeat(beat, tier, curriculum.room.pushback) : null;
+      !meeting.priceAsked && !state.walkedOut && outcome.kind === 'elite' ? pushbackForBeat(beat, squeeze, curriculum.room.pushback) : null;
     if ((state.cold?.length ?? 0) > (room.cold?.length ?? 0)) {
       play('tension', effectiveSound);
     }
@@ -971,6 +983,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     tier,
     cutIn: reaction ? null : activeCutIn,
     pushbackOutcome: pushbackChoice,
+    ...(squeeze ? { band: squeeze.band } : {}),
     pod,
     selectedPlay,
     delegatedOption: activeDelegatedOption,
@@ -1305,7 +1318,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
                 reaction={reaction}
                 status={youStatus}
                 settled={reactionSettled}
-                speakerName={tableSpeaker?.name ?? null}
+                speakerName={reaction.pushback ? memoryName(reaction.pushback.asker) : (tableSpeaker?.name ?? null)}
                 lessonReady={reactionSettled && (reveal.plan?.pauseAt !== 'sheet' || shown('sheet'))}
                 completion={completion}
                 done={done}

@@ -81,6 +81,7 @@
       "If a caller in hardship gets a payment plan from your agent, who answers to the regulator?",
       "Our bots already contain most billing calls. Why would finance need a control queue to believe it?"
     ],
+    "objection_answers": [],
     "calendar": { "decision_weeks": 2, "paper_weeks": 3 },
     "buyer_reveals": {
       "metrics": {

@@ -33,6 +33,10 @@
     "Open-weight models are nearly as good for our workload. Why should we pay your rate card?",
     "Which model version will we be on in twelve months, and who pays for the migration when you retire it?"
   ],
+  "objection_answers": [
+    {"asks": "tech", "moves": {"elite": "If they pass, you should not. Who would run, patch and check one, and is that team free this year?", "weak": "Nearly as good is still a gap, and on important work it is usually worth paying for the best model. Most customers come back to that.", "trap": "Our rate card is only a starting point. What number would make the open option look less attractive?"}, "replies": {"elite": "Two engineers, and they are booked until autumn.", "weak": "Usually worth it is not a business case.", "trap": "So the rate card was never the price."}, "heard": {"elite": "They asked who would do the work.", "weak": "Pay for the best. Says the best.", "trap": "They started bidding against themselves."}, "why": "Weigh the people an open model needs, not only its price."},
+    {"asks": "risk", "moves": {"elite": "A newer one, almost certainly. How much notice would let you test before the switch?", "weak": "We give notice before any retirement, and moving to a new version is normally a fairly simple change.", "trap": "We can keep you on this one for as long as you like. Shall we note that and carry on?"}, "replies": {"elite": "Six months, and my team says yes in writing.", "weak": "Fairly simple, for the people who are not retesting it.", "trap": "As long as we like. I doubt that."}, "heard": {"elite": "Almost certainly newer. At least that was honest.", "weak": "Normally simple. I have done two.", "trap": "A promise they cannot keep."}, "why": "Tell the truth about change and agree the notice."}
+  ],
   "marquee_lineage": [
     {
       "label": "Snowflake MEDDPICC playbook",

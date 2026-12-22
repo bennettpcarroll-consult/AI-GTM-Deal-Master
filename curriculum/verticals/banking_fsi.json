@@ -17,6 +17,7 @@
     "Model Risk Management must sign off on any model used in credit or fraud decisions"
   ],
   "dominant_friction": "Risk committees block anything they cannot audit, even when the business case is strong.",
+  "squeezes": {"budget": "My budget was set before anybody mentioned this. Take {ask}% off Year 1 and I can fund it without going back to committee.", "terms": "We run a rate check on every new supplier, and you came out high. {ask}% off Year 1 brings you level.", "cosign": "This has to go past {signer} too, and the first question will be price. Give me {ask}% off Year 1 to walk in with."},
   "value_frame": "Lead with deterministic auditability, private VPC or ZDR architecture, and parallel InfoSec timelines before the proof of value completes.",
   "buying_committee": [
     {

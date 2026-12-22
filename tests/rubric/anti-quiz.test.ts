@@ -5,6 +5,7 @@ import {
   cutInForBeat,
   deriveBackchannelThread,
   deriveSignalLedgerStatuses,
+  discountBand,
   pushbackForBeat
 } from '@/lib/anti-quiz';
 import { loadCurriculum } from '@/lib/curriculum/load';
@@ -100,7 +101,9 @@ describe('anti-quiz deal room immersion (steps 1 & 2)', () => {
     expect(cutIn!.role).toBe('CFO');
 
     // Round 14, T9 (3 of 3): the squeeze asks just past the desk's band, and a 3-year term trades inside it.
-    const pushback = pushbackForBeat(beat, 2, curriculum.room.pushback);
+    const pushback = pushbackForBeat(beat, { asker: 'Dana, CFO', band: discountBand(200), line: 'Take 22% off Year 1.' }, curriculum.room.pushback);
+    expect(pushback!.buyerChallenge).toBe('Take 22% off Year 1.');
+    expect(pushbackForBeat(beat, null, curriculum.room.pushback)).toBeNull();
     expect(pushback).not.toBeNull();
     expect(pushback!.acvConcessionPct).toBe(0.22);
     expect(pushback!.bandTermPct).toBeLessThan(22);

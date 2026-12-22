@@ -34,6 +34,10 @@
     "If we commit to a three-year spend floor and our GPU utilization drops below plan, what happens to that commitment?",
     "Your price per token looks fine, but how do we compare it with the committed-use discount we already have elsewhere?"
   ],
+  "objection_answers": [
+    {"asks": "money", "moves": {"elite": "You would still owe it, so do not set the floor at the plan. What was your lowest quarter last year?", "weak": "Utilization normally climbs over time, so most customers find that they grow into the floor quite easily.", "trap": "We can add a break clause to make it feel safer. Would that be enough to sign at the full number?"}, "replies": {"elite": "Sixty percent of plan. Size it there and I can defend it.", "weak": "Most customers grow into it. We shrank.", "trap": "Feel safer is not the same as being safer."}, "heard": {"elite": "Our worst quarter set the floor.", "weak": "We grow into it. Or we pay.", "trap": "A clause to help me sign too much."}, "why": "Set a floor on the worst quarter, not the best plan."},
+    {"asks": "money", "moves": {"elite": "On the same job, start to finish. Could we run one of yours on both, and count idle hours and egress as well as the rate?", "weak": "Our pricing is very transparent, so it should be simple to line the two up against each other.", "trap": "Whatever their discount is, we can go five points lower. Do you have their rate card to hand?"}, "replies": {"elite": "One real job, with the full bill at the end. Fine.", "weak": "Simple to line up is what I just asked you to do.", "trap": "Five points off a number I cannot compare."}, "heard": {"elite": "The whole bill, not the rate.", "weak": "Transparent. Then show me.", "trap": "They undercut a price they have not seen."}, "why": "Compare one real job on its whole bill."}
+  ],
   "marquee_lineage": [
     {
       "label": "AWS Cloud Economics and Marketplace Co-Sell",

@@ -27,7 +27,7 @@ export interface PriceMove {
   pct: number;
 }
 
-type PricedSession = Pick<SessionRecord, 'tier' | 'mode' | 'drillId' | 'price'>;
+export type PricedSession = Pick<SessionRecord, 'tier' | 'mode' | 'drillId' | 'price'>;
 const meetingOf = (session: Pick<SessionRecord, 'tier' | 'mode' | 'drillId'>) => `${session.tier}:${session.mode}:${session.drillId ?? ''}`;
 
 /**

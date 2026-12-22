@@ -27,17 +27,6 @@
       "urgency": -4
     }
   },
-  "objection_moves": {
-    "elite": "That is a fair concern. Before I answer, is that the main thing holding you back, or is there something else?",
-    "weak": "That is a common concern. Most of our customers had the same worry, and it worked out fine.",
-    "trap": "Understood. Would a first-year discount help offset that risk?"
-  },
-  "objection_why": "Acknowledge it, isolate it, then answer it. A discount or a dismissal tells the buyer the concern was real.",
-  "objection_heard": {
-    "elite": "They checked this is the real blocker before answering it.",
-    "weak": "Everyone worried, it worked out. So my concern was brushed off.",
-    "trap": "A discount? My concern was not price."
-  },
   "walkout": "I think we will leave it there for today. Send me something in writing.",
   "posture": {
     "leaning_in": "Leaning in",
@@ -160,7 +149,6 @@
     "why_commit": "They commit {pct}% in year one; the rest runs on demand."
   },
   "pushback": {
-    "challenge": "Every vendor promises that. Take {ask}% off Year 1 and I will take it to the committee this cycle.",
     "hold": "Hold price; tie it to the validation exit",
     "trade": "Trade: {band}% off for a 3-year term",
     "concede": "Give {ask}% to get it on the agenda",
@@ -269,11 +257,6 @@
     "trap": "Flagged.",
     "interrupt": "Held.",
     "commit": "Dated."
-  },
-  "objection_replies": {
-    "elite": "That is the main one. If we can get comfortable there, the rest is workable.",
-    "weak": "It is a real problem for us, and I need more than reassurance.",
-    "trap": "This is not about price. A discount does not answer the question."
   },
   "interrupt": {
     "goal": "Hold the deal",

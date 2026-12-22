@@ -7,7 +7,7 @@ import { dealBoard } from '../../src/lib/deal-board';
 import { dealEconomics, deskLine } from '../../src/lib/deal-economics';
 import { forecastFor, forecastWithMeeting, provenSignals } from '../../src/lib/forecast';
 import { gradeSession } from '../../src/lib/grader';
-import { priceMoveFor, type PushbackChoice } from '../../src/lib/anti-quiz';
+import { discountBand, priceMoveFor, type PushbackChoice } from '../../src/lib/anti-quiz';
 import { allPaths, type PathKey } from '../../src/lib/paths';
 import type { SessionRecord, Trajectory } from '../../src/lib/store';
 import { trajectoryId } from '../../src/lib/composer';
@@ -37,6 +37,8 @@ function deal(path: PathKey, sessions: SessionRecord[] = []): Trajectory {
 }
 
 /** One meeting played with one kind of move throughout, graded and recorded the way the room records it. */
+const BAND = discountBand(200);
+
 function play(path: PathKey, tier: Tier, drillIndex: number, kind: 'elite' | 'weak', price?: PushbackChoice): SessionRecord {
   const { rc, state } = setUpRoom(curriculum, { ...path, tier, mode: 'drill', drillIndex });
   let rs: RoomState = state;
@@ -54,7 +56,7 @@ function play(path: PathKey, tier: Tier, drillIndex: number, kind: 'elite' | 'we
     passed: result.passed,
     autoFailIds: [],
     tested: result.targetSignals,
-    ...(price ? { price: priceMoveFor(price) } : {}),
+    ...(price ? { price: priceMoveFor(price, BAND) } : {}),
     bindings: rs.sim.bindings,
     transcript: rs.sim.turns,
     createdAt: '2026-12-22T00:00:00.000Z'
@@ -110,7 +112,7 @@ describe('deal truth: a price given away is gone', () => {
   it('holding keeps Year 1, a trade costs 20% and a concession 22%, on every path', () => {
     for (const [path, records] of won) {
       const list = dealEconomics(curriculum, deal(path)).yearOneK;
-      const after = (answer: PushbackChoice) => dealEconomics(curriculum, deal(path, [{ ...records[3]!, price: priceMoveFor(answer) }]));
+      const after = (answer: PushbackChoice) => dealEconomics(curriculum, deal(path, [{ ...records[3]!, price: priceMoveFor(answer, BAND) }]));
       expect(after('held').yearOneK, path.where).toBe(list);
       expect(after('traded').yearOneK, path.where).toBeLessThan(list);
       expect(after('conceded').yearOneK, path.where).toBeLessThan(after('traded').yearOneK);
@@ -120,21 +122,21 @@ describe('deal truth: a price given away is gone', () => {
 
   it('the discount stays with the deal, and only a new run of that meeting can take it back', () => {
     const [path, records] = [...won][0]!;
-    const given = { ...records[3]!, price: priceMoveFor('conceded') };
+    const given = { ...records[3]!, price: priceMoveFor('conceded', BAND) };
     expect(dealEconomics(curriculum, deal(path, [given, records[4]!])).discountPct).toBe(22);
-    expect(dealEconomics(curriculum, deal(path, [given, { ...records[3]!, price: priceMoveFor('held') }])).discountPct).toBe(0);
+    expect(dealEconomics(curriculum, deal(path, [given, { ...records[3]!, price: priceMoveFor('held', BAND) }])).discountPct).toBe(0);
   });
 
   it('the deal desk never approves a price past the band', () => {
     const words = curriculum.room.deal_desk;
     for (const [path, records] of won) {
-      const economics = dealEconomics(curriculum, deal(path, [{ ...records[3]!, price: priceMoveFor('conceded') }]));
+      const economics = dealEconomics(curriculum, deal(path, [{ ...records[3]!, price: priceMoveFor('conceded', BAND) }]));
       for (const sized of [true, false]) {
-        const line = deskLine(economics, { passed: true, sized, signerKnown: true, walkedOutBy: null, price: priceMoveFor('conceded') }, words);
+        const line = deskLine(economics, { passed: true, sized, signerKnown: true, walkedOutBy: null, price: priceMoveFor('conceded', BAND) }, words);
         expect(line, path.where).toMatch(/^Held · 22%/);
         expect(line, path.where).not.toContain('Approved');
       }
-      expect(deskLine(economics, { passed: true, sized: true, walkedOutBy: null, price: priceMoveFor('traded') }, words)).toContain('3-year term');
+      expect(deskLine(economics, { passed: true, sized: true, walkedOutBy: null, price: priceMoveFor('traded', BAND) }, words)).toContain('3-year term');
     }
   });
 });

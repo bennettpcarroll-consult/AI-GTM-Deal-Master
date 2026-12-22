@@ -17,6 +17,7 @@
     "Change requests to the core policy system"
   ],
   "dominant_friction": "Combined-ratio pressure makes every change look expensive, and every denial must be explainable to a regulator.",
+  "squeezes": {"budget": "Every line in my plan has to earn its place in the combined ratio. At {ask}% off Year 1 this one does.", "terms": "Our panel suppliers all give a volume rate. {ask}% off Year 1 and I can treat you as one of them.", "cosign": "{signer} will put this next to rate increases we just asked customers to accept. I need {ask}% off Year 1."},
   "value_frame": "Anchor on loss-ratio compression, claims cycle-time reduction, human-in-the-loop audit trails, and elastic peak-volume pricing.",
   "buying_committee": [
     {

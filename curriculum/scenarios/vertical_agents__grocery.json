@@ -80,6 +80,7 @@
       "If a supplier funded ten percent and your label pushed fifteen, who answers for the gap?",
       "Deeper offers already lift redemption. Why would finance need a holdout to believe it?"
     ],
+    "objection_answers": [],
     "calendar": { "decision_weeks": 2, "paper_weeks": 3 },
     "buyer_reveals": {
       "metrics": {

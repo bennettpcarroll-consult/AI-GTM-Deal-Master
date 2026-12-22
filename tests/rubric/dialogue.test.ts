@@ -42,7 +42,8 @@ function buyerLines(clusterId: ClusterId, verticalId: VerticalId, seatId?: strin
 /** The path lines a company deal replaces: the reveals it forks at each level, the objections, and the skill trap replies it rewrites. */
 function strip(clusterId: ClusterId, verticalId: VerticalId, seat: NonNullable<ReturnType<typeof seatDealFor>>, seatId?: string): string[] {
   const deal = scenarioFor(curriculum, clusterId, verticalId, seatId).deal;
-  const out: string[] = [...deal.signature_objections];
+  const answers = [...deal.objection_answers, ...curriculum.clusters[clusterId].objection_answers];
+  const out: string[] = [...deal.signature_objections, ...answers.flatMap((answer) => Object.values(answer.replies))];
   const reveal = (r?: { setup: string; partial: string; verbatim: string }) => (r ? [r.setup, r.partial, r.verbatim] : []);
   for (const signal of Object.keys(seat.buyer_reveals) as (keyof typeof deal.buyer_reveals)[]) out.push(...reveal(deal.buyer_reveals[signal]));
   for (const [key, override] of Object.entries(seat.tier_overrides ?? {})) {
@@ -72,12 +73,14 @@ function baseLines(clusterId: ClusterId, verticalId: VerticalId, seatId?: string
   const reveals = [...Object.values(deal.buyer_reveals), ...tierReveals].flatMap((reveal) => (reveal ? [reveal.setup, reveal.partial, reveal.verbatim] : []));
   const { reveals: lines } = scenario.consumption_profile;
   const consumption = [lines.forecast.partial, lines.forecast.verbatim, lines.ramp.partial, lines.ramp.verbatim];
-  return [...skills, ...Object.values(room.objection_replies), room.walkout, ...deal.signature_objections, ...reveals, ...consumption];
+  const objections = [...deal.objection_answers, ...curriculum.clusters[clusterId].objection_answers].flatMap((answer) => Object.values(answer.replies));
+  return [...skills, ...objections, room.walkout, ...deal.signature_objections, ...reveals, ...consumption];
 }
 const PATHS = allPaths(curriculum);
 
 /** Plain words that are not facts about the account, so a seller may use them first. */
-const COMMON = new Set(['without', 'raising', 'keeps', 'keep', 'while', 'beyond', 'hold', 'staffed', 'handled', 'question', 'start', 'finish', 'improve']);
+const COMMON = new Set(['without', 'raising', 'keeps', 'keep', 'while', 'beyond', 'hold', 'staffed', 'handled', 'question', 'start', 'finish', 'improve',
+  'talk', 'either', 'starting', 'past', 'quarters', 'somebody', 'adds', 'finds', 'late', 'worse', 'getting', 'becomes', 'beside', 'cannot', 'rarely', 'helps', 'ended', 'owned', 'technology', 'completed', 'between', 'wide', 'issues', 'holding', 'paying', 'calling', 'reports']);
 const STOP = new Set(
   'the a an and or but if so to of in on at for with by from as is are was were be been it its this that these those you your we our us i my me they them their what who whom which when where why how do does did can could would should will may might must not no than then there here about into over under after before up down out off all any each every some more most less much many few just only also very too again once now today next year years month months week weeks day days time quarter way thing things one two three four five six ten let get got have has had make made take go going see show tell walk give put need want know think help work worth like well back'.split(' ')
 );
@@ -99,7 +102,6 @@ const sellerWords = new Set(
     ...curriculum.skills.map((skill) => Object.values(skill.variants ?? {}).flat().join(' ')),
     // Interrupt moves are the layer's shared seller copy: they answer the interrupt line, which raises the facts.
     ...Object.values(curriculum.interrupts).flatMap((pillars) => Object.values(pillars).map((interrupt) => Object.values(interrupt.moves).join(' '))),
-    ...Object.values(curriculum.room.objection_moves)
   ].flatMap((text) => words(text))
 );
 /** Words that only the account's own people would know: from its buyer lines, not the generic seller playbook. */

@@ -15,6 +15,7 @@
     "Legal needs incident notice and a tested exit plan in the contract"
   ],
   "dominant_friction": "Every model change re-opens the impact assessment, so a model the agency cannot pin never leaves the pilot.",
+  "squeezes": {"budget": "My appropriation is fixed, and it does not stretch to this. {ask}% off Year 1 brings it under the line.", "terms": "The panel rates I have seen are lower. I would need {ask}% off Year 1 to show value for money.", "cosign": "{signer} has to certify the spend. {ask}% off Year 1 would make that a short conversation."},
   "value_frame": "Lead with control the agency can evidence: weights in its own environment, a pinned version, and the register entry written into the pilot.",
   "buying_committee": [
     {
