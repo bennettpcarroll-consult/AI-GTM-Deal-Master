@@ -1262,7 +1262,6 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         {/* Row 3: Boardroom Gravity Well Stage (flex-1, exact 24–28px orbital proximity, zero clipping) */}
         <WideTableStage
           seats={table}
-          figures={living}
           activeSpeaker={activeSpeaker}
           state={shownRoom}
           accountSeed={accountSeed}

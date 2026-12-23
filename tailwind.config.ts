@@ -49,6 +49,8 @@ const config: Config = {
         rise: `${MOTION.dur.rise}ms`,
         nudge: `${MOTION.dur.nudge}ms`,
         pop: `${MOTION.dur.pop}ms`,
+        gesture: `${MOTION.dur.gesture}ms`,
+        dissolve: `${MOTION.dur.dissolve}ms`,
         dock: `${MOTION.dur.dock}ms`,
         bar: `${MOTION.dur.bar}ms`,
         scene: `${MOTION.dur.scene}ms`
@@ -56,6 +58,7 @@ const config: Config = {
       scale: { press: String(MOTION.choreo.press) },
       transitionTimingFunction: {
         settle: MOTION.ease.settle,
+        body: MOTION.ease.body,
         spring: MOTION.ease.spring
       },
       keyframes: {

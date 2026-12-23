@@ -67,7 +67,7 @@ export function AfterScene({
           </div>
         }
       >
-        <WideTableStage figures candid seats={seats} activeSpeaker={line.speaker} state={seated} accountSeed={accountSeed} art={{ stage }}>
+        <WideTableStage candid seats={seats} activeSpeaker={line.speaker} state={seated} accountSeed={accountSeed} art={{ stage }}>
           <section aria-label="Active statement" aria-live="polite" className="mx-auto max-w-stage">
             <StageLine
               key={at}

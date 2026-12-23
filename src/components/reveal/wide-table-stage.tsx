@@ -11,7 +11,7 @@ import { SeatTag, type SeatTagInfo } from './seat-tag';
 import { RolePortrait } from './role-portrait';
 import { BoardroomStage } from './boardroom-stage';
 import type { RoomStageManifest, StageSeatSlot } from '@/lib/room-stages';
-import { figureFits, figurePose, tableOfFigures, type FigureSeat } from '@/lib/figures';
+import { figurePose, tableOfFigures, type FigureSeat } from '@/lib/figures';
 import { SeatFigure } from './seat-figure';
 
 type SeatSlot = 'left-flank' | 'far-left' | 'far-center' | 'far-right' | 'right-flank';
@@ -98,14 +98,11 @@ export function WideTableStage({
   sceneAttn,
   speakerAttn,
   onTableTap,
-  figures = false,
   candid = false,
   art
 }: {
   /** The deal's painted room (src/lib/room-stages.ts) and the prop the huddle carried in. */
   art: { stage: RoomStageManifest; prop?: string | null };
-  /** Seat the painted people who have poses (living meeting trial, src/lib/figures.ts). */
-  figures?: boolean;
   /** You have left: whoever talks, talks freely, whatever they thought of you. */
   candid?: boolean;
   /** Attention levels for this beat (tokens.ts BEAT_ATTENTION): the table and silent seats, the speaker. */
@@ -183,21 +180,23 @@ export function WideTableStage({
   const stageSlot = (idx: number): StageSeatSlot =>
     (({ 'left-flank': 'left', 'far-left': 'topLeft', 'far-center': 'topCenter', 'far-right': 'topRight', 'right-flank': 'right' }) as const)[slotForIndex(idx)];
   // The speaker first, so if two people would make the same gesture it is a listener who holds still.
-  const order = figures ? visibleSeats.map((_, idx) => idx).sort((a, b) => Number(b === activeSeatIdx) - Number(a === activeSeatIdx)) : [];
+  const order = visibleSeats.map((_, idx) => idx).sort((a, b) => Number(b === activeSeatIdx) - Number(a === activeSeatIdx));
   const figureTable = tableOfFigures(
-    order.flatMap((idx): FigureSeat[] => {
+    order.map((idx): FigureSeat => {
       const seat = visibleSeats[idx]!;
-      const person = archetypes[seat.key]?.avatarIndex;
+      const person = archetypes[seat.key]?.avatarIndex ?? 0;
       const slot = stageSlot(idx);
-      if (person === undefined || !figureFits(person, slot)) return [];
       const speaking = idx === activeSeatIdx && !thinkingSpeaker;
-      return [{ person, slot, pose: candid && speaking ? 'speaking' : figurePose(seatPostureFor(state, seat.key), speaking) }];
+      return { person, slot, pose: candid && speaking ? 'speaking' : figurePose(seatPostureFor(state, seat.key), speaking) };
     })
   );
   const figureFor = (idx: number) => {
     const turn = figureTable.findIndex((item) => item.slot === stageSlot(idx));
-    return turn < 0 ? null : <SeatFigure {...figureTable[turn]!} delay={turn * MOTION.beat.stagger} />;
+    return turn < 0 ? null : <SeatFigure {...figureTable[turn]!} delay={turn * 2 * MOTION.beat.stagger} />;
   };
+  // On a phone the last person who spoke stays in view while you answer them; a new speaker fades in over them.
+  const [phoneSeat, setPhoneSeat] = useState(Math.max(activeSeatIdx, 0));
+  if (isSeatedSpeaker && phoneSeat !== activeSeatIdx) setPhoneSeat(activeSeatIdx);
 
   const renderSeat = (seat: CastSeat, idx: number) => {
     const slot = slotForIndex(idx);
@@ -409,8 +408,10 @@ export function WideTableStage({
           : { topRight: topSeats[1] ? renderSeat(topSeats[1], 2) : null }),
         right: rightFlank ? renderSeat(rightFlank, isFiveSeatArc ? 4 : 3) : null
       }}
-      figures={figures ? Object.fromEntries(visibleSeats.map((_, idx) => [stageSlot(idx), figureFor(idx)])) : undefined}
-      phoneFigure={isSeatedSpeaker ? figureFor(activeSeatIdx) : null}
+      figures={figureTable.length > 0 ? Object.fromEntries(visibleSeats.map((_, idx) => [stageSlot(idx), figureFor(idx)])) : undefined}
+      phoneFigure={figureTable.map((item) => (
+        <SeatFigure key={item.slot} {...item} delay={0} hidden={item.slot !== stageSlot(phoneSeat)} />
+      ))}
       aside={asideOverlay}
       absent={absentNames.length > 0 ? `Not in this room: ${absentNames.join(', ')}` : null}
     >

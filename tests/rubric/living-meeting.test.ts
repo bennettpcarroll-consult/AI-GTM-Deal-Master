@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { chooseMove, currentBeat, meetingSpeakers, roomDone, setUpRoom, type RoomState } from '@/lib/deal-room';
 import { afterDwellMs, afterScene, isLiving, LIVING } from '@/lib/living';
-import { FIGURE_POSES, FIGURES, figureFits, figurePose, figureSrc, tableOfFigures, type FigureAngle } from '@/lib/figures';
+import { carryHead, FIGURE_POSES, FIGURES, figureFits, figurePose, figureSrc, tableOfFigures, type FigureAngle } from '@/lib/figures';
 import copy from '../../curriculum/living_meeting.json';
 
 const id = 'foundation_models__banking_fsi__openai';
@@ -87,9 +87,22 @@ describe('the living meeting trial', () => {
     expect(tableOfFigures([{ ...twin, pose: 'leaning-in' }, { ...twin, pose: 'leaning-in' }]).map((seat) => seat.pose)).toEqual(['leaning-in', 'listening']);
   });
 
-  it('shows figures in the trial only', () => {
-    const session = readFileSync(join(process.cwd(), 'src/components/room-session.tsx'), 'utf8');
-    expect(session).toContain('figures={living}');
+  it('moves a body from pose to pose: one head travels, and the fade never shows the window through a person', () => {
+    expect(carryHead(14, 'side', 'listening', 'listening').transform).toBe('translate(0.00%, 0.00%) rotate(0deg)');
+    // Going out and coming in are each other's mirror, so both heads are in one place at every moment of the change.
+    const numbers = (value: string) => value.match(/-?[\d.]+/g)!.map(Number);
+    const out = numbers(carryHead(33, 'side', 'guarded', 'checking-out').transform);
+    expect(out.some((value) => value !== 0)).toBe(true);
+    expect(numbers(carryHead(33, 'side', 'checking-out', 'guarded').transform).map((value) => 0 - value)).toEqual(out);
+    const css = readFileSync(join(process.cwd(), 'src/app/globals.css'), 'utf8');
+    expect(css).toMatch(/\.room-figure-poses img \{[^}]*mix-blend-mode: plus-lighter/);
+    expect(readFileSync(join(process.cwd(), 'src/components/reveal/seat-figure.tsx'), 'utf8')).toContain('decode');
+  });
+
+  it('seats a whole table or nobody: painted people never sit beside portrait cards', () => {
+    const painted = { person: 14, slot: 'left' as const, pose: 'listening' as const };
+    expect(tableOfFigures([painted])).toHaveLength(1);
+    expect(tableOfFigures([painted, { ...painted, person: 999 }])).toEqual([]);
   });
 
   it('keeps the recording in memory: no upload, no storage, and no other screen opens it', () => {
