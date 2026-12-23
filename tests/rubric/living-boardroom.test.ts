@@ -7,35 +7,12 @@ import { roomSource } from '../helpers/room';
 
 /**
  * The Living Boardroom (2026-12-21, Benney's homepage audit: Concept A hero, Concept B dossier below, plus the Wave 1
- * defects it caught). The front door opens inside the hero deal's own painted room; the sections below read as an
- * editorial dossier; the room, Settings, Start and the debrief lose the seams the walkthrough found.
+ * defects it caught). The room, Settings, Start and the debrief lose the seams the walkthrough found. The front door it
+ * once held was rebuilt on 2026-12-23: see front-door.test.ts.
  */
 const ROOT = join(__dirname, '../..');
 const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
 const css = read('src/app/globals.css');
-
-describe('front door, the Living Boardroom', () => {
-  it('opens in a painted boardroom with the shared table, not a drawn trapezoid', () => {
-    const page = read('src/app/page.tsx');
-    expect(page).toContain('bgSet: srcSet(HERO_BACKDROP)');
-    expect(page).toContain('SHARED_LAYERS.tableForeground');
-    const hero = read('src/components/home/hero-sandbox.tsx');
-    for (const hook of ['data-hero-room=""', 'data-hero-bg=""', 'data-hero-table=""', 'lg:aspect-video']) expect(hero).toContain(hook);
-    expect(hero).not.toMatch(/TABLE_TOP|<svg/);
-    // The headline keeps its contrast: a lighter ivory veil now the hero art leaves the upper third calm.
-    expect(hero).toContain('bg-gradient-to-b from-deep via-deep/60 to-transparent');
-  });
-
-  it('sets the sections below as a dossier: room plates, stamps, a ruled syllabus, the corridor band', () => {
-    expect(read('src/components/home/matrix-model.ts')).toContain('resolveRoomStage({ dealId: `${clusterId}__${verticalId}__${seat.id}`, verticalId }).background.mobile');
-    expect(read('src/components/home/stack-matrix.tsx')).toContain('data-dossier-room=""');
-    expect(read('src/components/home/deal-tension.tsx')).toContain("{...stampArt(current.vetoStatus.tone === 'profit' ? 'approved' : 'slipped')}");
-    const mastery = read('src/components/home/mastery-arc.tsx');
-    expect(mastery).toContain('border-t-2 border-ink pt-4');
-    expect(mastery).toContain('data-closing-band=""');
-    expect(mastery.match(/className="desk-stamp-art"/g)?.length).toBe(2);
-  });
-});
 
 describe('Wave 1 seams from the walkthrough', () => {
   it('lets Enter open the debrief unless focus sits on a control that opens something', () => {
@@ -166,83 +143,20 @@ describe('living boardroom, painted art batch 2', () => {
     const start = read('src/app/start/page.tsx');
     expect(start).toMatch(/<div className="scene relative isolate bg-deep">\s*<SceneBackdrop scene="start" \/>\s*<FocusScreen/);
     expect(start).toContain('<img {...emblemArt(id)} alt="" data-emblem={id}');
-    expect(read('src/components/home/stack-matrix.tsx')).toContain('emblemArt(item.id as ClusterId)');
     expect(statSync(join(ROOT, 'public/rooms/_shared/bg-onboarding-threshold-1920.webp')).size / 1024).toBeLessThanOrEqual(140);
   });
 
   it('hands the Brief a letterhead, the huddle sheet a clip, and the reps a ledger', () => {
     expect(read('src/components/brief/brief-sheet.tsx')).toContain('<img data-brief-crest="" {...briefCrest}');
     expect(read('src/components/reveal/huddle.tsx')).toContain("<img data-sheet-clip=\"\" {...spotArt('huddle-clip')}");
-    expect(read('src/components/home/mastery-arc.tsx')).toContain("{...spotArt('cadence-ledger')}");
+    expect(read('src/app/skills/page.tsx')).toContain("cadence-ledger");
     expect(statSync(join(ROOT, 'public/art/spots/spot-brief-crest-1120.webp')).size / 1024).toBeLessThanOrEqual(40);
   });
 });
 
 describe('living boardroom, painted art batch 3', () => {
-  it('opens the front door in the painted hero boardroom, on the room camera', () => {
-    const page = read('src/app/page.tsx');
-    expect(page).toContain('bg: publicAsset(HERO_BACKDROP.mobile)');
-    expect(page).not.toContain('resolveRoomStage');
-    expect(statSync(join(ROOT, 'public/rooms/_shared/bg-hero-boardroom-1920.webp')).size / 1024).toBeLessThanOrEqual(140);
-  });
-
   it('adds the new portrait to the cast pool', () => {
     expect(read('src/data/cast/cast-registry.ts')).toContain("{ id: 'cast-85', src: '/avatars/cast-85.webp'");
     expect(existsSync(join(ROOT, 'public/avatars/cast-85.webp'))).toBe(true);
-  });
-});
-
-describe('living boardroom, the AI stack section (2026-12-21)', () => {
-  it('shows no deal value anywhere on the front door', () => {
-    for (const file of ['src/app/page.tsx', 'src/components/home/stack-matrix.tsx', 'src/components/home/matrix-model.ts', 'src/components/home/deal-tension.tsx']) {
-      const text = read(file);
-      expect(text, file).not.toMatch(/yearOne|threeYear|formatMoneyK|dealEconomics|TCV/);
-    }
-  });
-
-  it('lays the stack on one grid: equal layer tabs, a ruled deal list beside the dossier, one Launch', () => {
-    const stack = read('src/components/home/stack-matrix.tsx');
-    expect(stack).toContain('lg:grid lg:grid-cols-5');
-    expect(stack).toContain('lg:col-span-7');
-    expect(stack).toContain('lg:col-span-5');
-    // Rows share the list's height, so no card hangs short beside the dossier.
-    expect(stack).toContain('<li key={deal.id} className="flex flex-1 border-b border-hairline">');
-    // The plate has a fixed height, so the dossier keeps its shape from layer to layer.
-    expect(stack).toContain('h-40 w-full border-b border-tableHairline object-cover');
-    expect(stack.match(/btn-primary/g)).toHaveLength(1);
-  });
-});
-
-describe('living boardroom, deal under pressure (2026-12-21)', () => {
-  it('carries no unlock capsule beside the speaker: the New and Re-test tags say what moved', () => {
-    const tension = read('src/components/home/deal-tension.tsx');
-    expect(tension).not.toMatch(/pinNote|Buyer words unlock/);
-    expect(tension).toContain('<div className="flex items-center justify-between gap-4">');
-  });
-});
-
-describe('living boardroom, the hero pared back (2026-12-21)', () => {
-  it('is the room, the headline, one person\'s line and two moves: no committee row, set-up line or deal ticket', () => {
-    const hero = read('src/components/home/hero-sandbox.tsx');
-    expect(hero).toContain('data-hero-line=""');
-    expect(hero).not.toMatch(/ProofMeter|MEDDPICC proof|Buying committee|setUp|ledger|forecast|signalTotal/);
-    const page = read('src/app/page.tsx');
-    expect(page).not.toMatch(/HERO_LEDGER|SET_UP_LINE/);
-  });
-});
-
-describe('living boardroom, just the so-what (2026-12-21)', () => {
-  it('says each lower block in a short line: tiers name what they win, cards show and do not explain', () => {
-    const mastery = read('src/components/home/mastery-arc.tsx');
-    // A tier's outcome is three words at most; no sentence under a tier name.
-    for (const focus of [...mastery.matchAll(/focus: '([^']+)'/g)].map((m) => m[1]!)) expect(focus.split(/\s+/).length, focus).toBeLessThanOrEqual(3);
-    expect(mastery).not.toMatch(/Daily craft gym|reps due|Metrics · Proven|never a quiz score|spaced cadence/);
-    // Every visible line on the front door stays short.
-    const home = ['src/app/page.tsx', 'src/components/home/mastery-arc.tsx', 'src/components/home/deal-tension.tsx']
-      .map(read)
-      .join('\n');
-    for (const heading of [...home.matchAll(/<h2 className="t-title text-ink">([^<]+)<\/h2>/g)].map((m) => m[1]!)) {
-      expect(heading.split(/\s+/).length, heading).toBeLessThanOrEqual(7);
-    }
   });
 });

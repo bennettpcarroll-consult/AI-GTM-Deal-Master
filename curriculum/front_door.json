@@ -1,0 +1,190 @@
+{
+  "category": "Enterprise AI Deal Simulator",
+  "headline": ["Own the room", "where AI gets bought."],
+  "enter": "Enter the room",
+  "room": {
+    "people": {
+      "elena": { "person": 31, "role": "VP Logistics" },
+      "malcolm": { "person": 30, "role": "CISO", "veto": "Holds the veto" },
+      "denise": { "person": 29, "role": "CFO" },
+      "hiroshi": { "person": 84, "role": "COO" }
+    },
+    "blocker": "malcolm",
+    "start_here": "Start here",
+    "start_with": "Let’s start with {name}.",
+    "beats": [
+      {
+        "who": "hiroshi",
+        "line": "The pilot worked. Six months later, it still isn’t live.",
+        "task": ["Map the room.", "Who is the deal waiting on?"],
+        "mood": { "hiroshi": "speaking", "malcolm": "checking-out", "denise": "listening", "elena": "listening" },
+        "think": {
+          "elena": "It still runs on my login.",
+          "malcolm": "It’s using someone’s login.",
+          "denise": "If Malcolm signs, I sign.",
+          "hiroshi": "Security signed off. Didn’t they?"
+        },
+        "map": {
+          "elena": {
+            "says": "It rerouted 400 late shipments. My team loves it.",
+            "reply": "You had me in week one. I just can’t sign for it.",
+            "lesson": "A champion opens doors. Malcolm can close them."
+          },
+          "malcolm": {
+            "says": "I haven’t seen a request.",
+            "reply": "You’re the first person to ask me.",
+            "lesson": "The quietest seat can stop the deal. You went there first."
+          },
+          "denise": {
+            "says": "I’ll fund it once someone owns the risk.",
+            "reply": "Bring me Malcolm’s yes, then we’ll talk.",
+            "lesson": "The money is waiting on the risk. See Malcolm first."
+          },
+          "hiroshi": {
+            "says": "I want it in every port by spring.",
+            "reply": "I’m already sold. I thought the others were too.",
+            "lesson": "The most senior seat isn’t the one holding this up."
+          }
+        }
+      },
+      {
+        "who": "malcolm",
+        "enter": "Sit down with Malcolm",
+        "line": "An AI agent has been moving our freight on someone’s login. For six months.",
+        "task": ["Diagnose it.", "What do you need to learn?"],
+        "mood": { "malcolm": "guarded", "elena": "checking-out", "hiroshi": "listening", "denise": "leaning-in" },
+        "think": {
+          "elena": "Mine. It’s mine.",
+          "malcolm": "I’m not against it. Nobody asked.",
+          "denise": "Now we’re getting somewhere.",
+          "hiroshi": "Whose login?"
+        },
+        "moves": [
+          {
+            "text": "Can I take you through our security certifications?",
+            "by": "malcolm",
+            "reply": "Those cover your company. This is running in mine.",
+            "mood": { "malcolm": "checking-out", "denise": "guarded" },
+            "lesson": "Credentials answer a question he never asked."
+          },
+          {
+            "strong": true,
+            "text": "What must it prove before you’d put your name to it?",
+            "by": "malcolm",
+            "reply": "Its own login, a spending limit, and a log I can read.",
+            "mood": { "malcolm": "leaning-in", "denise": "leaning-in", "elena": "leaning-in" },
+            "lesson": "Now you have the decision criteria, in his words."
+          }
+        ]
+      },
+      {
+        "who": "denise",
+        "enter": "Bring it back to the room",
+        "line": "So what do you recommend?",
+        "task": ["Set the strategy.", "What gets all four to yes?"],
+        "mood": { "denise": "speaking", "malcolm": "listening", "hiroshi": "leaning-in", "elena": "listening" },
+        "think": {
+          "elena": "Let it be my port.",
+          "malcolm": "Three things. I said three things.",
+          "denise": "Please don’t say discount.",
+          "hiroshi": "Spring. Tell me spring."
+        },
+        "moves": [
+          {
+            "strong": true,
+            "text": "One port live in 30 days, on Malcolm’s three terms. Then the rest.",
+            "by": "malcolm",
+            "reply": "Write it up like that and I’ll sign it.",
+            "mood": { "malcolm": "speaking", "denise": "leaning-in", "hiroshi": "leaning-in", "elena": "leaning-in" },
+            "lesson": "His terms became your plan. The veto now owns the yes."
+          },
+          {
+            "text": "Every port now, at a better price.",
+            "by": "denise",
+            "reply": "A better price on a risk we haven’t closed?",
+            "mood": { "denise": "guarded", "hiroshi": "checking-out", "elena": "guarded", "malcolm": "guarded" },
+            "lesson": "A discount can’t fix a trust problem.",
+            "walks": true
+          }
+        ]
+      }
+    ],
+    "end": {
+      "show": "See how you did",
+      "again": "Run it back",
+      "won": "You owned the room.",
+      "held": "Still in the room.",
+      "lost": "You brought a price. They needed a plan.",
+      "won_note": "You mapped it, diagnosed it, then set the strategy.",
+      "some_note": "{wins} of 3 landed. Run it again and follow the risk.",
+      "none_note": "Run it again. This time, follow the risk."
+    }
+  },
+  "stack": {
+    "headline": "Evolve as fast as AI does.",
+    "sub": "The full AI stack, from compute to vertical agents.",
+    "labels": { "pays": "Buyers pay for", "learn": "You learn to", "companies": "You sell for" },
+    "start": "Start on this layer",
+    "layers": {
+      "vertical_agents": {
+        "what": "Agents that do a whole job, end to end.",
+        "pays": "Work completed",
+        "learn": "Agree what done means before the pilot",
+        "room": "retail-brand-atelier",
+        "people": [39, 76, 36, 14]
+      },
+      "agentic_harness": {
+        "what": "Where teams build, run and monitor agents.",
+        "pays": "Seats first, then usage",
+        "learn": "Land small, then grow with every agent",
+        "room": "tech-architecture-lab",
+        "people": [63, 79, 40, 78]
+      },
+      "data_context": {
+        "what": "The right information, at the right time.",
+        "pays": "Only what they use",
+        "learn": "Win the usage, not just the signature",
+        "room": "csuite-deal-desk",
+        "people": [62, 51, 73, 15]
+      },
+      "foundation_models": {
+        "what": "The models apps and agents are built on.",
+        "pays": "Tokens and seats",
+        "learn": "Hold value when switching is cheap",
+        "room": "fsi-harbor-boardroom",
+        "people": [23, 68, 75, 82]
+      },
+      "compute_infra": {
+        "what": "The GPUs and cloud capacity it all runs on.",
+        "pays": "Capacity, committed years ahead",
+        "learn": "Size a commit they will really use",
+        "room": "health-clinical-briefing",
+        "people": [29, 54, 46, 28]
+      }
+    }
+  },
+  "sentence": {
+    "headline": "One sentence apart.",
+    "slider": "Move between the two meetings",
+    "people": [78, 33, 16],
+    "line": "If the agent books a routine slot for someone with urgent symptoms, the harm is ours, not yours.",
+    "weak": { "you": "It’s 98% accurate.", "then": "{name} reaches for the door." },
+    "strong": { "you": "Which symptoms should it never touch?", "then": "{name} starts a list." }
+  },
+  "behaviours": {
+    "headline": ["Change how you sell.", "Watch them change."],
+    "choose": "Choose how you sell",
+    "people": [79, 16, 39, 36, 51],
+    "ways": [
+      { "name": "Pitch first", "pose": "checking-out", "then": "They check out. It was about you." },
+      { "name": "Ask first", "pose": "leaning-in", "then": "They lean in. It’s about them." },
+      { "name": "Name the risk", "pose": "speaking", "then": "They open up. You said it first." }
+    ]
+  },
+  "close": {
+    "headline": "Your seat is ready.",
+    "cta": "Take your seat",
+    "note": "Free. No login. Simulated buyers.",
+    "people": [48, 53, 57]
+  }
+}

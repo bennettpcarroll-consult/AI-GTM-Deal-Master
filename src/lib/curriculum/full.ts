@@ -40,7 +40,7 @@ import {
 } from './schema';
 
 /**
- * The whole curriculum, read from disk and validated: for tests, scripts and the static front door, never the browser.
+ * The whole curriculum, read from disk and validated: for tests and scripts, never the browser.
  * Importing this file puts every deal in `loadCurriculum()`. A new deal file needs no import line: it is read by folder.
  */
 export interface CurriculumSource {

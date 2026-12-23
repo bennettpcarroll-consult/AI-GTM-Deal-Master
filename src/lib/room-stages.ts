@@ -56,8 +56,14 @@ export const SHARED_LAYERS = {
 
 /** The ambient scenes around the room (Bridge B ink-and-wash): Deal Center (/path/), the huddle, Skills and Settings. */
 const scene = (name: string) => ({ desktop: `/rooms/_shared/${name}-1920.webp`, mobile: `/rooms/_shared/${name}-960.webp` });
-/** The front door's boardroom (2026-12-21, Benney's hero art): painted on the room camera, so the shared table sits on it. */
-export const HERO_BACKDROP = scene('bg-hero-boardroom');
+/**
+ * Rooms softened for text (Benney, 2026-12-23: "you dont have to strain your eyes"): the 960 plate at 960x540, blurred by
+ * 9px and lightened 42% to white. Large type never sits on a sharp painting; the people in front stay sharp.
+ */
+export const SOFT_ROOMS = {
+  meeting: '/rooms/_shared/industrial-ops-command-soft.webp',
+  clinic: '/rooms/_shared/health-clinical-briefing-soft.webp'
+};
 export const SCENE_BACKDROPS = {
   dealCenter: scene('bg-deal-center'),
   huddle: scene('bg-huddle'),

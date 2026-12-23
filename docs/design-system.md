@@ -41,7 +41,7 @@ Outside the ramp, one job each:
 
 **No uppercase kickers.** A section names itself in sentence case with `t-small font-medium` or a title, or not at all. Colour never decorates a label; a badge (veto, proven) keeps its tint.
 
-**Hero (front door only).** `text-hero` (marque) and `text-hero-sub` cap on viewport *height* as well as width: `clamp(56px, min(8.5vw, 12.5vh), 128px)`, with the subhead exactly half. A short, wide laptop keeps the marque, the CTA and the three reasons above the fold. Ratio marque : subhead : reason = 4 : 2 : 1.
+**Front door only (`HERO` in tokens.ts).** `marque` (the headline, one size for the whole line), `scene` (a scene's headline), `scene-phone` (both on a phone), `category` (what this is, in the header) and `line` (the words said). Each caps on viewport *height* as well as width, `clamp(rem, min(vw, vh), rem)`, so a short laptop keeps the words, the people and the moves on one screen.
 
 Rules the tests enforce (`design-system.test.ts`, `kit.test.ts`): the ramp display > title > heading > body > small descends at both ends; no retired role, no uppercase, the serif only where words are spoken; no role grows more than 40% from phone to laptop; every fluid size is capped; no `text-[…]` or Tailwind default size anywhere.
 
