@@ -187,7 +187,7 @@
       },
       "account_research": {
         "buyer_line": "What have you picked up about how the grid is run?",
-        "strong": "I read that risk technology took over the stress-test grid from central IT last year. What prompted that?",
+        "strong": "I hear risk technology took over the stress-test grid from central IT last year. What prompted that?",
         "reply": "The grid missed a stress-test deadline and central IT had other fires. Risk now owns the hardware and the blame."
       },
       "discovery_questioning": {

@@ -2,11 +2,11 @@
   "id": "data_context__healthcare__operational_ontology",
   "cluster_id": "data_context",
   "vertical_id": "healthcare",
-  "situation": "A twelve-hospital health system runs bed management from a morning huddle and a whiteboard: admissions, discharges, staffing and transfers sit in separate systems. Emergency patients board in corridors for hours while beds sit empty waiting for discharge paperwork. The system wants a live capacity operation on its own data, where AI proposes bed and transfer moves and clinicians decide, proven in a five-day bootcamp before an enterprise agreement.",
+  "situation": "A six-hospital health system runs bed management from a morning huddle and a whiteboard: admissions, discharges, staffing and transfers sit in separate systems. Emergency patients board in corridors for hours while beds sit empty waiting for discharge paperwork. The system wants a live capacity operation on its own data, where AI proposes bed and transfer moves and clinicians decide, proven in a five-day bootcamp before an enterprise agreement.",
   "workload": "a live hospital capacity operation built on the system's own data",
   "consumption_profile": {
     "unit": "operational use cases live on the platform",
-    "current_volume": "one use case in the bootcamp: bed placement across 12 hospitals and 3,100 beds",
+    "current_volume": "one use case in the bootcamp: bed placement across 6 hospitals and 1,354 beds",
     "growth": "three more use cases planned: discharge planning, nurse staffing and operating room scheduling",
     "seasonality": "occupancy peaks in winter with flu and respiratory illness",
     "year_one_share_pct": 25,
@@ -18,7 +18,7 @@
       "forecast": {
         "speaker": "VP Patient Flow",
         "partial": "Bed placement first. Discharge planning and staffing are waiting on it.",
-        "verbatim": "One use case now, three thousand one hundred beds across twelve hospitals. Three more within two years if the huddle actually runs from it."
+        "verbatim": "One use case now, thirteen hundred beds across six hospitals. Three more within two years if the huddle actually runs from it."
       },
       "ramp": {
         "speaker": "Chief Operating Officer",
@@ -129,7 +129,7 @@
       "identify_pain": {
         "speaker": "VP Patient Flow",
         "setup": "The morning huddle places patients from a whiteboard, and the dashboard shows yesterday.",
-        "partial": "Twelve hospitals, three thousand beds, and nobody sees an empty bed across town until someone phones.",
+        "partial": "Six hospitals, thirteen hundred beds, and nobody sees an empty bed across town until someone phones.",
         "verbatim": "Emergency patients board for an average of nine hours, and last winter we diverted ambulances on forty days."
       },
       "champion": {
@@ -142,7 +142,7 @@
         "speaker": "Chief Operating Officer",
         "setup": "Our EHR vendor says its capacity module will do this next year.",
         "partial": "Its module sees its own hospitals. Two of ours run a different EHR.",
-        "verbatim": "The EHR vendor's module is the benchmark. You win on all twelve hospitals in one picture before flu season."
+        "verbatim": "The EHR vendor's module is the benchmark. You win on all six hospitals in one picture before flu season."
       }
     },
     "talk_tracks": {
@@ -187,7 +187,7 @@
       },
       "account_research": {
         "buyer_line": "What do you know about how we run beds today?",
-        "strong": "I read your morning huddle runs from a whiteboard. What happens to a bed request after it ends?",
+        "strong": "I hear your morning huddle runs from a whiteboard. What happens to a bed request after it ends?",
         "reply": "It goes on the whiteboard, and by ten it's wrong. After that it's phone calls."
       },
       "discovery_questioning": {
@@ -205,9 +205,9 @@
         "reply": "Across town? Every hospital tells me it's full. How would you know that?"
       },
       "value_messaging": {
-        "strong": "Today, the huddle works from a whiteboard. After, it sees all twelve hospitals, and a clinician approves each move.",
+        "strong": "Today, the huddle works from a whiteboard. After, it sees all six hospitals, and a clinician approves each move.",
         "buyer_line": "Nurses have been given screens that didn't help before. Why trust this AI?",
-        "reply": "Twelve hospitals on one view, and a clinician still decides. Show me last February."
+        "reply": "Six hospitals on one view, and a clinician still decides. Show me last February."
       },
       "answer_first": {
         "buyer_line": "Winter planning starts now and nursing wants to see something real. What do we do?",
@@ -241,8 +241,8 @@
         "reply": "Last winter's placements for four weeks, clinical rules first. Agreed."
       },
       "pricing_unit_fluency": {
-        "buyer_line": "We have twelve hospitals and one budget. How does your price work across them?",
-        "reply": "Cost by use case, shared across twelve. The hospitals will accept that."
+        "buyer_line": "We have six hospitals and one budget. How does your price work across them?",
+        "reply": "Cost by use case, shared across six. The hospitals will accept that."
       },
       "cost_to_serve": {
         "buyer_line": "A bed board came with our records system. It's 20 percent less than you.",
@@ -354,8 +354,8 @@
           },
           "competition": {
             "speaker": "Chief Operating Officer",
-            "setup": "Our EHR vendor heard about placement and offered its module free for a year across all twelve hospitals.",
-            "partial": "Twelve hospitals at no cost will tempt the board. Separately, my analysts think they can build discharge themselves.",
+            "setup": "Our EHR vendor heard about placement and offered its module free for a year across all six hospitals.",
+            "partial": "Six hospitals at no cost will tempt the board. Separately, my analysts think they can build discharge themselves.",
             "verbatim": "The free module and our own analysts. You win only if discharge lands as fast as placement did."
           },
           "metrics": {
@@ -385,7 +385,7 @@
             "pin": "If nursing funds staffing, whose budget does this come from?"
           },
           "competition": {
-            "open": "Would the free module across twelve hospitals do, or do nothing?",
+            "open": "Would the free module across six hospitals do, or do nothing?",
             "pin": "What are you comparing us against: the module, or your own analysts?"
           },
           "metrics": {

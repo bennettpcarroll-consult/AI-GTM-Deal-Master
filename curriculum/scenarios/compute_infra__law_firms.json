@@ -190,7 +190,7 @@
       },
       "account_research": {
         "buyer_line": "I run the firm's systems. What do you know about them?",
-        "strong": "I read that litigation support moved under the Head of Litigation last year. What prompted that?",
+        "strong": "I hear litigation support moved under the Head of Litigation last year. What prompted that?",
         "reply": "A client refused to pay for review that finished late. The Head of Litigation wanted one person to call the next time."
       },
       "discovery_questioning": {

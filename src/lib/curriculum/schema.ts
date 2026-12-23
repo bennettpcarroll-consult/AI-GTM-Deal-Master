@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { citedFactSchema } from './cited-fact';
 import { ALL_VERTICAL_IDS, CLUSTER_IDS, FAMILY_IDS, GLYPH_IDS, ICON_IDS, SIGNAL_IDS, VERTICAL_IDS, SCENARIO_REVEAL_IDS, type SignalId } from './ids';
 
 export * from './ids';
@@ -1062,6 +1063,23 @@ const arcSceneSchema = z.object({
   proof: z.string().optional(),
   beats: z.array(arcBeatSchema).min(3)
 });
+
+/**
+ * A real company a deal is played on (Benney, 2026-12-23: no invented accounts). `facts` are its public record, cited
+ * and dated. `premise` is the simulated setup in its name and says so. `seats` names the companies that meet this
+ * account on that scenario; without it, the account is everyone else's.
+ */
+export const accountSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9_]+$/),
+    name: nonEmpty,
+    facts: z.array(citedFactSchema).min(2).max(4),
+    deals: z.array(z.object({ scenario: nonEmpty, seats: z.array(z.string().regex(/^[a-z_]+$/)).min(1).optional(), premise: z.string().startsWith('In this simulation, ') }).strict()).min(1)
+  })
+  .strict();
+export type Account = z.infer<typeof accountSchema>;
+
+export const accountsFileSchema = z.object({ id: z.literal('accounts'), note: nonEmpty, accounts: z.array(accountSchema).min(1) }).strict();
 
 export const arcSchema = z.object({
   id: nonEmpty,

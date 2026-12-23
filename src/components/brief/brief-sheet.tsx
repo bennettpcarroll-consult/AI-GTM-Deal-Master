@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { FileText, MessageSquareWarning } from 'lucide-react';
+import { OnRecord } from '@/components/brief/on-record';
 import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { DrawerShell, VendorBadge } from '@/components/ui';
 import { completeOnboarding } from '@/components/onboarding';
@@ -152,6 +153,7 @@ export function BriefSheet({ trajectory, tip }: { trajectory: Trajectory; /** A 
       ) : (
         <>
           <p className="t-small text-charcoal">{brief.account.situation}</p>
+          <OnRecord facts={brief.account.record} className="border-t border-hairline pt-4" />
           {veto && (
             <section aria-label="Veto" className="flex flex-col gap-2 border-t border-hairline pt-4">
               <ul>
@@ -182,6 +184,7 @@ export function BriefSheet({ trajectory, tip }: { trajectory: Trajectory; /** A 
               </div>
             </section>
           )}
+          {brief.account.disclosure && <p className="border-t border-hairline pt-4 text-small font-medium italic text-slate">{brief.account.disclosure}</p>}
         </>
       )}
     </DrawerShell>

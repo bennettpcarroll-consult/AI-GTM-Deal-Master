@@ -44,7 +44,7 @@ All domain content lives in `curriculum/`, not in React components:
 | `curriculum/skills/` | 24 skills in 4 families (fundamentals, MEDDPICC, consumption, executive), each with a talk track, proof rule and 2-minute rep |
 | `curriculum/scenarios/` | 20 cluster x vertical scenarios, each with a consumption profile (unit, volume, growth, forecast and ramp reveals) |
 | `curriculum/diagnostic.json` | the 12-item starting diagnostic, 3 per skill family |
-| `curriculum/arcs/` | authored deal arcs: one account through all four pillars, with a cast, concept cards, drills and capstone scenes used in the final review. Agentic Harness x Banking (Northbridge) is the reference arc |
+| `curriculum/arcs/` | authored deal arcs: one account through all four pillars, with a cast, concept cards, drills and capstone scenes used in the final review. Agentic Harness x Banking (National Australia Bank) is the reference arc |
 | `curriculum/failure_modes.json` | named ways a seller loses a buyer; every wrong option in an arc points at one |
 
 To fork the academy for your own market, edit or add JSON, then run `pnpm curriculum:validate`. The validator checks every file against the Zod schemas in `src/lib/curriculum/schema.ts` and cross-checks references.

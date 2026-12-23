@@ -191,7 +191,7 @@
       },
       "account_research": {
         "buyer_line": "My team ships the agents. What do you know about them?",
-        "strong": "I saw you shipped agents into three product lines this year. What prompted the push?",
+        "strong": "I hear you shipped agents into three product lines this year. What prompted the push?",
         "reply": "Sales promised it in one account, and then the other two product lines wanted it. We never agreed how to test them."
       },
       "discovery_questioning": {

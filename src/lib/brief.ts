@@ -125,7 +125,7 @@ export interface BriefPerson {
 
 export interface DealBrief {
   account: {
-    /** The named account (Commonwealth Bank), or the industry for a generated deal. */
+    /** The company the deal is played on (Commonwealth Bank). */
     name: string;
     summary: string | null;
     disclosure: string | null;
@@ -134,6 +134,8 @@ export interface DealBrief {
     industry: string;
     situation: string;
     intel: string[];
+    /** The company's public record, cited and dated, newest first. Empty where the case file below carries it. */
+    record: CompetitionFact[];
   };
   veto: { name: string | null; role: string; reason: string | null };
   people: BriefPerson[];
@@ -169,7 +171,7 @@ export const newestFact = (a: CompetitionFact, b: CompetitionFact) => b.date.loc
 export function dealBrief(curriculum: Curriculum, trajectory: Trajectory, competition: Competition = loadCompetition()): DealBrief {
   const seatId = trajectory.seatId ?? undefined;
   const account = dealAccount(curriculum, trajectory.clusterId, trajectory.verticalId, seatId);
-  const arc = account.name ? arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, seatId) : null;
+  const arc = arcFor(curriculum, trajectory.clusterId, trajectory.verticalId, seatId);
   const vertical = curriculum.verticals[trajectory.verticalId]!;
   const scenario = account.scenario;
   const pathCase = casesFor(seatId, trajectory.verticalId)[0];
@@ -200,7 +202,8 @@ export function dealBrief(curriculum: Curriculum, trajectory: Trajectory, compet
       layer: curriculum.clusters[trajectory.clusterId]!.display_name,
       industry: vertical.short_name,
       situation: pathCase?.situation ?? account.situation ?? scenario.situation,
-      intel: newIntel(pathCase?.situation ?? account.situation ?? scenario.situation, account.intel ?? [])
+      intel: newIntel(pathCase?.situation ?? account.situation ?? scenario.situation, account.intel ?? []),
+      record: pathCase ? [] : [...account.facts].sort(newestFact)
     },
     veto: { name: account.veto.name, role: account.veto.role, reason: arc ? (arc.account.veto_reason ?? (arc.account.veto ? null : (scenario.deal.veto_holder.reason ?? null))) : (scenario.deal.veto_holder.reason ?? null) },
     people,

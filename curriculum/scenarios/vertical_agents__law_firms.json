@@ -187,7 +187,7 @@
       },
       "account_research": {
         "buyer_line": "What do you already know about how the firm works?",
-        "strong": "I saw two of your largest clients moved M&A work to fixed fees this year. What prompted that?",
+        "strong": "I hear two of your largest clients moved M&A work to fixed fees this year. What prompted that?",
         "reply": "They'd had one invoice too many for associates reading leases. Now the overrun is ours."
       },
       "discovery_questioning": {

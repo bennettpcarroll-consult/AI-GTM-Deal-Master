@@ -2,7 +2,7 @@
   "id": "vertical_agents__law_firms__coding_agents",
   "cluster_id": "vertical_agents",
   "vertical_id": "law_firms",
-  "situation": "A fast-growing law firm runs on its own software: intake, drafting tools and the client portal. Its legal staff grew fivefold in two years while its engineering team stayed at eight, and lawyers wait months for the tools they ask for. Coding agents would build and maintain that software, if no client document ever reaches an agent and the firm's engineers review every change.",
+  "situation": "A fast-growing law firm runs on its own software: intake, drafting tools and the client portal. Its legal staff grew fivefold in two years while its engineering team stayed at twelve, and lawyers wait months for the tools they ask for. Coding agents would build and maintain that software, if no client document ever reaches an agent and the firm's engineers review every change.",
   "workload": "law firm software built and maintained by coding agents",
   "consumption_profile": {
     "unit": "agent credits",
@@ -56,7 +56,7 @@
           "On-call pages per week",
           "Lawyer requests shipped"
         ],
-        "primary_fear": "Agents ship faster than eight engineers can review, and the portal breaks during a client signing.",
+        "primary_fear": "Agents ship faster than twelve engineers can review, and the portal breaks during a client signing.",
         "link": {"kind": "reports_to", "to": "Chief Operating Officer", "why": "Gets engineering headcount from operations."}
       },
       {
@@ -83,12 +83,12 @@
       "reason": "No agent works on firm software unless client documents never enter its context, it reads only code and test data, and a firm engineer approves each change."
     },
     "signature_objections": [
-      "We are a law firm with eight engineers. How would we even review what an agent writes at that pace?",
+      "We are a law firm with twelve engineers. How would we even review what an agent writes at that pace?",
       "If an agent's change shows one client's file to another, the bar asks us, not you.",
       "We could hire four more engineers. Why is an agent better than people who know how our lawyers work?"
     ],
     "objection_answers": [
-      {"by": "Head of Engineering", "moves": {"elite": "You would not, at full pace. How many changes can eight people review well in a week, and should that number set the speed?", "weak": "The agent explains each of its changes, so reviewing them is much quicker than writing them would be.", "trap": "Review the important ones and let the rest go through. Could your team decide which are which?"}, "replies": {"elite": "Twenty. After that we are only clicking approve.", "weak": "Quicker to read is not the same as understood.", "trap": "The one we let through is the one we would hear about."}, "heard": {"elite": "They let my team set the speed.", "weak": "It explains itself. So did the last contractor.", "trap": "They want us to look away."}, "why": "Set the pace by what people can review."},
+      {"by": "Head of Engineering", "moves": {"elite": "You would not, at full pace. How many changes can twelve people review well in a week, and should that number set the speed?", "weak": "The agent explains each of its changes, so reviewing them is much quicker than writing them would be.", "trap": "Review the important ones and let the rest go through. Could your team decide which are which?"}, "replies": {"elite": "Twenty. After that we are only clicking approve.", "weak": "Quicker to read is not the same as understood.", "trap": "The one we let through is the one we would hear about."}, "heard": {"elite": "They let my team set the speed.", "weak": "It explains itself. So did the last contractor.", "trap": "They want us to look away."}, "why": "Set the pace by what people can review."},
       {"by": "Firm General Counsel", "moves": {"elite": "It does, so a change near client files should fail unless a test proves the wall holds. Who would write that test with us?", "weak": "Access rules stay in place whichever code is written, so an agent should not be able to get round them. That is how it works with other firms too.", "trap": "The agent never sees client files, so the bar would have no reason to ask. Is that enough comfort?"}, "replies": {"elite": "My conflicts lead. They know where the walls are thin.", "weak": "Should not be able to is not a test result.", "trap": "The code decides who sees them. That is the reason."}, "heard": {"elite": "A test that has to pass first.", "weak": "Rules stay in place. Until code moves them.", "trap": "They missed how it could happen."}, "why": "Prove the wall with a test on every change."},
       {"by": "Chief Operating Officer", "moves": {"elite": "For knowing your lawyers, people win. If you hired four, how long until they shipped?", "weak": "Four engineers cost a lot more than this would, and good ones are very hard to find at the moment.", "trap": "Agents do not resign or ask for a raise. Would your partners rather pay salaries or a licence?"}, "replies": {"elite": "Nine months. And they would not touch the old billing code.", "weak": "I know what an engineer costs.", "trap": "My partners like people. So do I."}, "heard": {"elite": "They gave people their due.", "weak": "Expensive and scarce. I know.", "trap": "That is how they talk about staff."}, "why": "Compare on time and on the work no one wants."}
     ],
@@ -132,7 +132,7 @@
       },
       "identify_pain": {
         "speaker": "Head of Engineering",
-        "setup": "Lawyers send more requests every week than eight engineers can build in a month.",
+        "setup": "Lawyers send more requests every week than twelve engineers can build in a month.",
         "partial": "We ship the urgent ones. Everything else waits, and lawyers build workarounds in spreadsheets.",
         "verbatim": "Nineteen hundred open requests. Lawyers spend about six hours a week each on manual steps our tools should do."
       },
@@ -171,7 +171,7 @@
         "pin": "How long will security take, with the client notices?"
       },
       "identify_pain": {
-        "open": "What does it cost you that eight engineers cannot keep up?",
+        "open": "What does it cost you that twelve engineers cannot keep up?",
         "pin": "What happens if you do nothing and lawyers keep building workarounds in spreadsheets?"
       },
       "champion": {
@@ -185,13 +185,13 @@
     },
     "rep_overrides": {
       "upfront_contract": {
-        "buyer_line": "Our lawyers wait four months for a form. My eight engineers are very good, and very tired. What do you need?",
+        "buyer_line": "Our lawyers wait four months for a form. My twelve engineers are very good, and very tired. What do you need?",
         "strong": "What's in the queue, and which parts touch client documents. Those stay out. If nothing is left, we stop. Is that fair?",
         "reply": "It is. You'd be surprised how much is left."
       },
       "account_research": {
         "buyer_line": "What do you already know about the firm's software?",
-        "strong": "I read your legal staff grew fivefold in two years while engineering stayed at eight. How is that holding up?",
+        "strong": "I hear your legal staff grew fivefold in two years while engineering stayed at twelve. How is that holding up?",
         "reply": "We fix what's broken and say no to the rest. The lawyers have stopped asking, which worries me more."
       },
       "discovery_questioning": {
@@ -201,7 +201,7 @@
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is lawyers doing by hand what our tools should do, not engineering cost.",
         "strong": "So the real cost is lawyers doing by hand what your tools should do, not engineering cost. Did I get that right?",
-        "reply": "Yes. Eight engineers cost what they cost. Four hundred lawyers retyping costs more."
+        "reply": "Yes. Twelve engineers cost what they cost. Fifty lawyers retyping costs more."
       },
       "commercial_insight": {
         "buyer_line": "The firm has grown fivefold on the software we have. It can't be that bad.",

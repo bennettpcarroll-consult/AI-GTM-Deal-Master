@@ -2,7 +2,7 @@
   "id": "compute_infra__software_tech__managed_ai",
   "cluster_id": "compute_infra",
   "vertical_id": "software_tech",
-  "situation": "A B2B software company with 9,000 business customers wants AI summaries and answers inside its product, and its gross margin target leaves little room for AI costs. It has a cloud commit with a quarter still undrawn. A managed AI platform on the same cloud would serve the features, drawn against the commit, if customer data stays in each customer's contracted region and cost per active account keeps gross margin on target.",
+  "situation": "A B2B software company wants AI summaries and answers inside its product, starting with 9,000 business customers, and its gross margin target leaves little room for AI costs. It has a cloud commit with a quarter still undrawn. A managed AI platform on the same cloud would serve the features, drawn against the commit, if customer data stays in each customer's contracted region and cost per active account keeps gross margin on target.",
   "workload": "in-product AI features served against the cloud commit",
   "consumption_profile": {
     "unit": "tokens drawn against the cloud commit",
@@ -192,7 +192,7 @@
       },
       "account_research": {
         "buyer_line": "What do you know about what our customers do with our reports?",
-        "strong": "I read that your customers export reports and write summaries for their executives by hand. Which customer segment does it most?",
+        "strong": "I hear your customers export reports and write summaries for their executives by hand. Which customer segment does it most?",
         "reply": "Mid-size accounts. They have the reports and nobody to read them."
       },
       "discovery_questioning": {

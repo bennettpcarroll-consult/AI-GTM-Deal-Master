@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Swords } from 'lucide-react';
 import { FocusScreen, Loading } from '@/components/ui';
 import { loadCompetition, playerById } from '@/lib/competition';
+import { loadDeals } from '@/lib/curriculum/deals';
 import { dealAccount, loadCurriculum } from '@/lib/curriculum/load';
 import { readChallenge, type Challenge } from '@/lib/challenge';
 import { addOrActivateTrajectory } from '@/lib/store';
@@ -19,6 +20,11 @@ export default function ChallengePage() {
   const { state, update } = useAppState();
   const [challenge, setChallenge] = useState<Challenge | null | undefined>(undefined);
   useEffect(() => setChallenge(readChallenge(loadCurriculum(), window.location.search)), []);
+  // The deal's own words come in before it is shown. If they can't, the offer still opens: the room asks again.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (challenge) loadDeals([challenge]).catch(() => undefined).finally(() => setReady(true));
+  }, [challenge]);
   // A broken or edited link starts setup instead.
   useEffect(() => {
     if (challenge === null) router.replace('/start');
@@ -31,7 +37,7 @@ export default function ChallengePage() {
     router.replace(challenge.open === 'path' ? '/path' : `/brief?meeting=${challenge.tier}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [toBrief]);
-  if (!state || !challenge || toBrief) return <Loading />;
+  if (!state || !challenge || toBrief || !ready) return <Loading />;
   const curriculum = loadCurriculum();
   const seat = playerById(loadCompetition(), challenge.clusterId, challenge.seatId);
   // A company's own case names its account (Commonwealth Bank), so the link says exactly which deal it opens.
@@ -62,7 +68,7 @@ export default function ChallengePage() {
           </span>
           <p className="t-small font-medium">A colleague sent you a deal</p>
           <h1 className="t-title">{deal}</h1>
-          {account.summary && <p className="t-body text-charcoal">{account.summary}</p>}
+          {(account.summary ?? account.situation) && <p className="t-body text-charcoal">{account.summary ?? account.situation}</p>}
           <p className="t-body text-charcoal">
             Meeting {(challenge.tier - 1) * 3 + 1}. {challenge.firstTime !== undefined ? `They passed ${challenge.firstTime} of 3 meetings first time.` : 'Pass it first time.'}
           </p>

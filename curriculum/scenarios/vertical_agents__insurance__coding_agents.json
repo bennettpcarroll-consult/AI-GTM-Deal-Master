@@ -189,7 +189,7 @@
       },
       "account_research": {
         "buyer_line": "What do you already know about our rate filings?",
-        "strong": "I read reinsurance costs pushed you to refile in fourteen states this year. How is that landing on engineering?",
+        "strong": "I hear reinsurance costs pushed you to refile in fourteen states this year. How is that landing on engineering?",
         "reply": "Hard. Every state is its own tables, and we test each one as if it were new."
       },
       "discovery_questioning": {

@@ -189,7 +189,7 @@
       },
       "account_research": {
         "buyer_line": "Tell me what you know about how we handle legal work here.",
-        "strong": "I read that your legal team handles acquisitions and open source licence questions in-house. Which waits longest on outside counsel?",
+        "strong": "I hear your legal team handles acquisitions and open source licence questions in-house. Which waits longest on outside counsel?",
         "reply": "Diligence, always. The deal team needs an answer in days, and the firm needs weeks."
       },
       "discovery_questioning": {

@@ -3,11 +3,12 @@ import registry from '../../curriculum/cases.json';
 import { competitionFactSchema } from './competition';
 import { ALL_VERTICAL_IDS, CLUSTER_IDS, GLYPH_IDS } from './curriculum/ids';
 import { checked } from './curriculum/checked';
+import { staleCitedFacts } from './curriculum/cited-fact';
 
 /**
  * Case files (Benney, 2026-12-05): a company's bespoke deals, shown up front so a reviewer sees in one glance what was
- * built for that seat and what it rests on. Each case carries cited, dated facts under the competition fact rules. A
- * fictional account says what it is modelled on and that its people are invented. A live case opens its own deal room.
+ * built for that seat and what it rests on. Each case carries cited, dated facts under the competition fact rules. Every
+ * account is a real company or agency and says that its people are invented. A live case opens its own deal room.
  */
 export const caseSchema = z
   .object({
@@ -82,15 +83,5 @@ export function caseTracks(seatId?: string | null): { track: string; cases: Case
 
 /** Rules facts are re-checked by: a stale or future source fails the curriculum check, like a competition fact. */
 export function staleCaseFacts(cases: CaseFile[], today: Date, recheckDays: number): { id: string; reason: string }[] {
-  const reports: { id: string; reason: string }[] = [];
-  for (const item of cases) {
-    item.facts.forEach((fact, index) => {
-      const id = `${item.id}#${index + 1}`;
-      if (Date.parse(fact.date.length === 7 ? `${fact.date}-01` : fact.date) > today.getTime()) reports.push({ id, reason: `dated ${fact.date}, in the future` });
-      const sinceCheck = Math.floor((today.getTime() - Date.parse(`${fact.checked}T00:00:00Z`)) / 86_400_000);
-      if (sinceCheck > recheckDays) reports.push({ id, reason: `source last checked ${sinceCheck} days ago` });
-      if (sinceCheck < 0) reports.push({ id, reason: `checked date ${fact.checked} is in the future` });
-    });
-  }
-  return reports;
+  return cases.flatMap((item) => staleCitedFacts(item.id, item.facts, today, recheckDays));
 }

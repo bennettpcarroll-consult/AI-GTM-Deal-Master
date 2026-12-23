@@ -190,7 +190,7 @@
       },
       "account_research": {
         "buyer_line": "Tell me what you already know about our patient-facing agents.",
-        "strong": "I read your scheduling, messaging and referral agents each came from a different place. Who decides how they reach the EHR?",
+        "strong": "I hear your scheduling, messaging and referral agents each came from a different place. Who decides how they reach the EHR?",
         "reply": "Each vendor asks the EHR team, and the EHR team decides one at a time. There's no single owner."
       },
       "discovery_questioning": {

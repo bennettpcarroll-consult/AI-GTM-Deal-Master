@@ -192,7 +192,7 @@
       },
       "account_research": {
         "buyer_line": "What do you already know about our data team?",
-        "strong": "I read you doubled headcount last year while the data team stayed at twelve. How is the queue holding?",
+        "strong": "I hear you doubled headcount last year while the data team stayed at twelve. How is the queue holding?",
         "reply": "It isn't. Simple questions wait behind hard ones, so people build their own spreadsheets."
       },
       "discovery_questioning": {

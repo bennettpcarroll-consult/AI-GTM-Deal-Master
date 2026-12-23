@@ -182,7 +182,7 @@
     "rep_overrides": {
       "account_research": {
         "buyer_line": "What do you already know about our agents?",
-        "strong": "I read your retail, lending and service teams each launched agents with a different vendor this year. Who holds the list?"
+        "strong": "I hear your retail, lending and service teams each launched agents with a different vendor this year. Who holds the list?"
       },
       "discovery_questioning": {
         "strong": "Walk me through how a new agent gets connected to core banking today, step by step."

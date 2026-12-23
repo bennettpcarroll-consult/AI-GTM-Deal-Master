@@ -187,7 +187,7 @@
       },
       "account_research": {
         "buyer_line": "Engineering has opinions about this. What do you know about our setup?",
-        "strong": "I saw you moved to a monthly release train this year. What prompted that?",
+        "strong": "I hear you moved to a monthly release train this year. What prompted that?",
         "reply": "Customers wanted fixes sooner than a quarter. The docs never got the same upgrade, so they trail every release."
       },
       "discovery_questioning": {

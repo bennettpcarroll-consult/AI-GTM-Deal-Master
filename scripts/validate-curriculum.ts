@@ -3,6 +3,7 @@ import { pathVertical, type Curriculum } from '../src/lib/curriculum/load';
 import { composeScenario, trajectoryId } from '../src/lib/composer';
 import { CLUSTER_IDS, TIERS, VERTICAL_IDS } from '../src/lib/curriculum/schema';
 import { loadCases, staleCaseFacts } from '../src/lib/cases';
+import { staleCitedFacts } from '../src/lib/curriculum/cited-fact';
 import { loadCompetition, staleFacts } from '../src/lib/competition';
 import { loadFieldSignals, staleSignals } from '../src/lib/field-signals';
 
@@ -90,6 +91,10 @@ function main(): number {
   const cases = loadCases();
   for (const report of staleCaseFacts(cases, new Date(), competition.recheck_days)) problems.push(`case fact ${report.id}: ${report.reason}`);
 
+  // The companies the deals are played on: the same window again.
+  const accounts = Object.values(curriculum.accounts);
+  for (const account of accounts) for (const report of staleCitedFacts(account.id, account.facts, new Date(), competition.recheck_days)) problems.push(`account fact ${report.id}: ${report.reason}`);
+
   if (problems.length > 0) {
     console.error(`Curriculum check failed with ${problems.length} problem(s):`);
     for (const problem of problems) console.error(`- ${problem}`);
@@ -102,6 +107,7 @@ function main(): number {
   console.log(`Field signals OK: ${fieldSignals.signals.length} cited cards, none stale.`);
   console.log(`Competition OK: ${Object.values(competition.layers).flat().length} players, none stale.`);
   console.log(`Case files OK: ${cases.length} cases, none stale.`);
+  console.log(`Accounts OK: ${accounts.length} companies, ${accounts.flatMap((account) => account.facts).length} cited facts, none stale.`);
   console.log(`Composed ${scenarios} scenarios across ${trajectories.size} cluster x vertical trajectories.`);
   return 0;
 }

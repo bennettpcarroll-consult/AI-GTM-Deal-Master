@@ -7,7 +7,7 @@
   "consumption_profile": {
     "unit": "resolutions",
     "current_volume": "1.4 million calls a month",
-    "growth": "about 15 percent a year as branches close",
+    "growth": "about 15 percent a year as membership grows",
     "seasonality": "collections calls double every January after holiday spending",
     "year_one_share_pct": 40,
     "growth_pct": 15,
@@ -17,8 +17,8 @@
     "reveals": {
       "forecast": {
         "speaker": "Head of Contact Centre",
-        "partial": "Over a million calls a month, and more every time a branch closes. Workforce planning has the exact split.",
-        "verbatim": "One point four million calls a month, up fifteen percent a year as branches close. Collections calls double every January."
+        "partial": "Over a million calls a month, and more every time membership grows. Workforce planning has the exact split.",
+        "verbatim": "One point four million calls a month, up fifteen percent a year as membership grows. Collections calls double every January."
       },
       "ramp": {
         "speaker": "Chief Operating Officer",
@@ -102,7 +102,7 @@
     "buyer_reveals": {
       "metrics": {
         "speaker": "Chief Operating Officer",
-        "setup": "The board wants cost to serve down as branches close, without complaints rising.",
+        "setup": "The board wants cost to serve down as membership grows, without complaints rising.",
         "partial": "Cost alone is easy. Doing it while complaints fall is the hard part.",
         "verbatim": "Half of card and balance calls resolved without a person within a year, with complaints flat or lower."
       },
@@ -110,7 +110,7 @@
         "speaker": "Chief Operating Officer",
         "setup": "The outsourced partner is paid from my operations budget, by the minute.",
         "partial": "Moving per-minute spend to resolutions is my call. Anything new goes to the CFO.",
-        "verbatim": "Inside the eighteen million partner contract, I sign. New money goes to the CFO with the branch closure plan."
+        "verbatim": "Inside the eighteen million partner contract, I sign. New money goes to the CFO with the membership growth plan."
       },
       "decision_criteria": {
         "speaker": "Chief Compliance Officer",
@@ -191,8 +191,8 @@
       },
       "account_research": {
         "buyer_line": "What do you already know about our contact centre?",
-        "strong": "I read you closed forty branches this year and calls rose. How is the contact centre absorbing that?",
-        "reply": "It isn't. The people who used a branch now ring us, and their calls run longer."
+        "strong": "I hear membership jumped this year and calls rose with it. How is the contact centre absorbing that?",
+        "reply": "It isn't. New members ring us about everything, and their calls run longer."
       },
       "discovery_questioning": {
         "strong": "Walk me through a card block call today, step by step.",
@@ -205,8 +205,8 @@
       },
       "commercial_insight": {
         "buyer_line": "The partner answers the phones and the price per minute is fair. I've got bigger problems.",
-        "strong": "Banks closing branches usually see calls rise faster than they plan for. Here is the split we see.",
-        "reply": "Calls rise when branches close? We planned for the opposite. What did other banks see?"
+        "strong": "Banks growing membership usually see calls rise faster than they plan for. Here is the split we see.",
+        "reply": "Calls outrun membership? We planned for the opposite. What did other banks see?"
       },
       "value_messaging": {
         "strong": "Today, a card block waits eleven minutes. After, under one, and collections calls follow your conduct script every time.",
@@ -253,7 +253,7 @@
         "reply": "Cards and balances only. Collections stays with people. Ask me again on that."
       },
       "usage_forecast": {
-        "buyer_line": "Every branch we close adds calls, and there's a list of closures coming."
+        "buyer_line": "Every new member adds calls, and there's a card launch coming."
       },
       "ramp_commit": {
         "buyer_line": "Procurement will compare year one with the partner's contract. What's in yours?"

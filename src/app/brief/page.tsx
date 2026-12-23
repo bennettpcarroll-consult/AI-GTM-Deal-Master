@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Check, ChevronRight } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
 import { BriefTabs } from '@/components/brief/brief-tabs';
+import { OnRecord } from '@/components/brief/on-record';
 import { PersonRow, briefFaces } from '@/components/brief/brief-people';
 import { PageShellHeader, WorkspacePage } from '@/components/layout/workspace-page';
 import { ProvenanceChip } from '@/components/provenance-chip';
@@ -104,6 +105,7 @@ export default function BriefAccountPage() {
                 ))}
               </ul>
             )}
+            <OnRecord facts={brief.account.record} className="mt-2" />
           </div>
           {glance.length > 0 && (
             <dl className="grid grid-cols-1 divide-y divide-hairline border-t border-hairline sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0">

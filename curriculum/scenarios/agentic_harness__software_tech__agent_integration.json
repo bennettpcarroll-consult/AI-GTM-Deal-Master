@@ -190,7 +190,7 @@
       },
       "account_research": {
         "buyer_line": "Go on. What do you already know about the agents our teams use?",
-        "strong": "I saw your sales, support and finance teams each run a different agent. Who knows how many there are?",
+        "strong": "I hear your sales, support and finance teams each run a different agent. Who knows how many there are?",
         "reply": "Thirty is my best guess. Last quarter I'd have said twenty-six."
       },
       "discovery_questioning": {

@@ -3,13 +3,13 @@
   "cluster": "agentic_harness",
   "vertical": "banking_fsi",
   "account": {
-    "situation": "Northbridge, a tier-one retail and commercial bank, has forty-one agent prototypes and three in production. Thirty-seven wait fourteen weeks each for model risk, and the examiners arrive in the third quarter.",
+    "situation": "In this simulation, NAB has forty-one agent prototypes and three in production. Thirty-seven wait fourteen weeks each for model risk, and the examiners arrive in the third quarter.",
     "veto": "helen",
     "veto_reason": "The Chief Risk Officer co-signs anything model risk flags, and she can veto it.",
     "value": {"amount": "About A$310k a year", "basis": "Simulated: 20,000 agent runs a day at thirty steps, priced per trace unit."},
     "signing": {"limit_k": 250, "co_signer": "CFO", "volume_holder": "Grace Kim, Head of FinOps", "volume": "20,000 agent runs a day", "year_one_share_pct": 60, "growth_pct": 25},
-    "name": "Northbridge",
-    "summary": "A tier-one retail and commercial bank with dozens of AI agents built and only a handful in production."
+    "name": "National Australia Bank",
+    "summary": "In this simulation, NAB has dozens of AI agents built and only a handful in production."
   },
   "pillars": [
     {
@@ -2025,7 +2025,7 @@
             },
             {
               "speaker": "elena",
-              "line": "Before production, traces with customer data must stay inside Northbridge.",
+              "line": "Before production, traces with customer data must stay inside NAB.",
               "skill": "paper_process",
               "why": "Asking which deployment changes the risk tier, and who reviews it, finds the shortest compliant path instead of arguing the control.",
               "options": [
@@ -2054,7 +2054,7 @@
                   "kind": "trap",
                   "failure": "dodge_governance",
                   "text": "Could we start production on our cloud and move into your VPC later on?",
-                  "reply": "No customer data leaves Northbridge."
+                  "reply": "No customer data leaves NAB."
                 }
               ],
               "goal": "Open the residency path",
