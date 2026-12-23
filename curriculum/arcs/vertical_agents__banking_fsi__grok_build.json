@@ -4,6 +4,7 @@
   "vertical": "banking_fsi",
   "seat": "grok_build",
   "account": {
+    "signing": {"limit_k": 250, "co_signer": "CFO", "volume_holder": "Meera Kapoor, Finance Director, Technology", "volume": "1,500 engineers on pooled seats", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Commonwealth Bank",
     "summary": "Copilot is on every desk and OpenAI is a strategic partner, yet the home loan platform still runs on the mainframe. APRA has told banks to test their AI exits and enforce controls on shadow AI. Security won't let an agent near the code on a demo.",
     "intel": [
@@ -60,7 +61,7 @@
           "id": "d1",
           "title": "Find the stalled work and the number",
           "glyph": "chart-line",
-          "setting": "Linh's office at Commonwealth Bank Place in Sydney. She took the meeting after NAB's engineers spoke at a meetup. Deepa from security joins for twenty minutes.",
+          "setting": "Linh's office at Commonwealth Bank Place in Sydney. She took the meeting after NAB's engineers spoke at a meetup. Deepa from security is already there.",
           "beats": [
             {
               "id": "gb-t1-d1-1",
@@ -614,7 +615,7 @@
       ],
       "capstone": {
         "title": "The engineering chief walks in",
-        "setting": "The monthly technology review. Lachlan Reid, Chief Engineering Officer, sits in for the last fifteen minutes.",
+        "setting": "The monthly technology review. Lachlan Reid, Chief Engineering Officer, is in the chair this month.",
         "curveball": "The Chief Engineering Officer joins unannounced and asks why the bank should add a coding vendor that renamed itself a week ago.",
         "beats": [
           {
@@ -793,7 +794,7 @@
           "id": "d1",
           "title": "Teach the insight",
           "glyph": "presentation",
-          "setting": "Siobhan Gallagher, Head of Core Modernisation, gives you twenty minutes before the quarterly migration review.",
+          "setting": "Siobhan Gallagher, Head of Core Modernisation, sees you ahead of the quarterly migration review.",
           "beats": [
             {
               "id": "gb-t2-d1-1",
@@ -2357,12 +2358,12 @@
           "id": "d1",
           "title": "Answer first to the executive",
           "glyph": "message-square-text",
-          "setting": "Gemma Whitaker, Group Chief Technology Officer, gives you ten minutes before the half-year results briefing.",
+          "setting": "Gemma Whitaker, Group Chief Technology Officer, sees you the week of the half-year results.",
           "beats": [
             {
               "id": "gb-t4-d1-1",
               "speaker": "kate",
-              "line": "I've read Deepa's report. You have ten minutes. What's the ask?",
+              "line": "I've read Deepa's report twice. She doesn't hand out clean ones. What's the ask?",
               "skill": "answer_first",
               "goal": "Answer first",
               "why": "Answer first: term, scope, proof and price in one breath.",
@@ -2375,7 +2376,7 @@
                 {
                   "kind": "weak",
                   "text": "Can I start with some background on Grok Build, the rebrand and how the agents work?",
-                  "reply": "Ten minutes. Skip the history.",
+                  "reply": "I know what it is, I've read the report. What's the ask?",
                   "failure": "bury_the_answer"
                 },
                 {

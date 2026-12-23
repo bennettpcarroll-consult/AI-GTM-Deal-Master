@@ -12,7 +12,8 @@
     "year_one_share_pct": 25,
     "growth_pct": 50,
     "signing_limit_k": 3000,
-    "co_signer": "CFO",
+    "co_signer": "executive committee",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Claims Transformation",
@@ -181,24 +182,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "After the last hurricane my managers ran the response from their kitchens, on their own phones. Never again. What do you want to know?",
+        "strong": "What they knew on day two, and what they were guessing. If they had what they needed, I'll go. Shall we start there?",
+        "reply": "Start there. They were guessing about most of it."
+      },
       "account_research": {
         "buyer_line": "So what do you know about how we run a storm season?",
-        "strong": "I read your transformation programme produced reports. What changed for adjusters on the ground after it?"
+        "strong": "I read your transformation programme produced reports. What changed for adjusters on the ground after it?",
+        "reply": "Nothing changed on the ground. We can now read about last season in more detail."
       },
       "discovery_questioning": {
-        "strong": "Walk me through the first days after a storm, from the first claim to the first adjuster visit."
+        "strong": "Walk me through the first days after a storm, from the first claim to the first adjuster visit.",
+        "reply": "Claims arrive by the thousand, managers sort them by postcode, and adjusters drive. Two of them can pass each other on the same road."
       },
       "listening_summarizing": {
         "buyer_line": "Wait. Settlement time is the symptom. Nobody seeing the whole picture is the problem.",
         "strong": "So the problem is nobody seeing the whole picture, and settlement time is the symptom. Right?"
       },
       "commercial_insight": {
+        "buyer_line": "We got through last season. People worked hard and claims were paid.",
         "strong": "Insurers that route adjusters on one live picture usually find drive time, not headcount, is the constraint after a storm. Here is the pattern."
       },
       "value_messaging": {
         "strong": "Today, managers route by phone from spreadsheets. After, they route from one live picture, and a handler decides every claim."
       },
       "answer_first": {
+        "buyer_line": "The season opens in June and risk hasn't said yes. What would you put to them?",
         "strong": "My recommendation: run the bootcamp on last season's catastrophe claims, and let risk set the bar first. Three reasons."
       },
       "identify_pain": {

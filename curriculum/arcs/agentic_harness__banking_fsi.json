@@ -3,6 +3,11 @@
   "cluster": "agentic_harness",
   "vertical": "banking_fsi",
   "account": {
+    "situation": "Northbridge, a tier-one retail and commercial bank, has forty-one agent prototypes and three in production. Thirty-seven wait fourteen weeks each for model risk, and the examiners arrive in the third quarter.",
+    "veto": "helen",
+    "veto_reason": "The Chief Risk Officer co-signs anything model risk flags, and she can veto it.",
+    "value": {"amount": "About A$310k a year", "basis": "Simulated: 20,000 agent runs a day at thirty steps, priced per trace unit."},
+    "signing": {"limit_k": 250, "co_signer": "CFO", "volume_holder": "Grace Kim, Head of FinOps", "volume": "20,000 agent runs a day", "year_one_share_pct": 60, "growth_pct": 25},
     "name": "Northbridge",
     "summary": "A tier-one retail and commercial bank with dozens of AI agents built and only a handful in production."
   },
@@ -20,7 +25,7 @@
       "cast": [
         {
           "id": "priya",
-          "name": "Priya Shah",
+          "name": "Ananya Shah",
           "role": "Head of AI Platform"
         },
         {
@@ -44,7 +49,7 @@
           "id": "d1",
           "title": "Find the pain and the number",
           "glyph": "chart-line",
-          "setting": "First meeting. Priya asked for it after her team trialled your tracing. Daniel from model risk joins for twenty minutes.",
+          "setting": "First meeting. Ananya asked for it after her team trialled your tracing. Daniel from model risk has asked to sit in.",
           "beats": [
             {
               "speaker": "priya",
@@ -131,7 +136,7 @@
               "goal": "Open the pain",
               "signal": "identify_pain",
               "id": "t1-d1-3",
-              "whisper": "Priya owns the backlog, not the P&L. Get her to price one stalled week before you talk platform."
+              "whisper": "Ananya owns the backlog, not the P&L. Get her to price one stalled week before you talk platform."
             },
             {
               "speaker": "priya",
@@ -229,7 +234,7 @@
               "goal": "Pin the metric",
               "signal": "metrics",
               "id": "t1-d1-6",
-              "whisper": "Daniel will accept soft metrics; lock an unchanged evidence bar and a hard date while Priya is in the room."
+              "whisper": "Daniel will accept soft metrics; lock an unchanged evidence bar and a hard date while Ananya is in the room."
             }
           ]
         },
@@ -237,7 +242,7 @@
           "id": "d2",
           "title": "Coach or champion",
           "glyph": "user-check",
-          "setting": "A week later. Priya has been talking you up internally and wants to move.",
+          "setting": "A week later. Ananya has been talking you up internally and wants to move.",
           "beats": [
             {
               "speaker": "priya",
@@ -341,7 +346,7 @@
                 {
                   "kind": "elite",
                   "text": "Whose budget would a platform like this come out of, and who signs at this size?",
-                  "reply": "Probably Marcus's platform budget. Though anything touching model risk, Helen in risk usually has a say.",
+                  "reply": "Probably Marcus's platform budget. Though anything touching model risk, Katrin in risk usually has a say.",
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "partial"
@@ -366,14 +371,14 @@
             },
             {
               "speaker": "priya",
-              "line": "Helen getting involved could slow us down.",
+              "line": "Katrin getting involved could slow us down.",
               "skill": "economic_buyer",
               "why": "Co-sign or veto, and above what amount: that one question tells you exactly who must be in the room and when.",
               "options": [
                 {
                   "kind": "elite",
                   "text": "Does the CRO co-sign or can she veto, and above what amount does that kick in?",
-                  "reply": "Marcus signs up to $250K alone. Above that, or anything model risk flags, Helen co-signs, and she can veto.",
+                  "reply": "Marcus signs up to A$250k alone. Above that, or anything model risk flags, Katrin co-signs, and she can veto.",
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "verbatim"
@@ -382,20 +387,20 @@
                 {
                   "kind": "weak",
                   "failure": "single_threading",
-                  "text": "Let's keep Helen out of it for now and take it through the CIO. We can loop her in later.",
-                  "reply": "If Helen hears about it late, it's dead."
+                  "text": "Let's keep Katrin out of it for now and take it through the CIO. We can loop her in later.",
+                  "reply": "If Katrin hears about it late, it's dead."
                 },
                 {
                   "kind": "trap",
                   "failure": "work_around_veto",
-                  "text": "Sounds like Helen's the blocker. What's the fastest way around her?",
-                  "reply": "There is no way around Helen."
+                  "text": "Sounds like Katrin's the blocker. What's the fastest way around her?",
+                  "reply": "There is no way around Katrin."
                 }
               ],
               "goal": "Pin the signer and the limit",
               "signal": "economic_buyer",
               "id": "t1-d2-5",
-              "whisper": "Find the exact dollar threshold where Priya loses signature authority and needs a co-sign."
+              "whisper": "Find the exact dollar threshold where Ananya loses signature authority and needs a co-sign."
             }
           ]
         },
@@ -403,7 +408,7 @@
           "id": "d3",
           "title": "Map the path to signature",
           "glyph": "signature",
-          "setting": "Priya has the CIO's interest. Ingrid, the CISO, joins to talk about what happens after a pilot.",
+          "setting": "Ananya has the CIO's interest. Ingrid, the CISO, joins to talk about what happens after a pilot.",
           "beats": [
             {
               "speaker": "priya",
@@ -538,7 +543,7 @@
             },
             {
               "speaker": "priya",
-              "line": "This was useful. What happens next?",
+              "line": "You have my attention. Where do we take this from here?",
               "skill": "next_step_control",
               "why": "A named meeting with a date, an owner and a purpose keeps control of the deal. Information sent by email does not.",
               "options": [
@@ -568,19 +573,19 @@
       ],
       "capstone": {
         "title": "The CIO walks in",
-        "setting": "A week later you're expecting Priya. Marcus Webb, the CIO, joins instead and has ten minutes.",
+        "setting": "A week later you're expecting Ananya. Marcus Webb, the CIO, walks in instead.",
         "curveball": "The person who signs joins unannounced and asks why this is on his desk.",
         "beats": [
           {
             "speaker": "marcus",
-            "line": "I have ten minutes. Why is this on my desk and not in the platform team's budget?",
+            "line": "Ananya's been called away, so you get me. Why is this on my desk and not in the platform team's budget?",
             "skill": "economic_buyer",
-            "why": "You named why it needs him and checked the sign-off in one breath, which is what a CIO with ten minutes wants.",
+            "why": "You named why it needs him and checked the sign-off in one breath, which is what a CIO reading it cold wants.",
             "options": [
               {
                 "kind": "elite",
-                "text": "Because it unblocks 37 agents your sponsors are waiting on, and it touches model risk, so it needs you and Helen. Is that how you see the sign-off?",
-                "reply": "Yes. It's my budget up to $250K, and Helen co-signs on model risk. Keep the pilot under that.",
+                "text": "Because it unblocks 37 agents your sponsors are waiting on, and it touches model risk, so it needs you and Katrin. Is that how you see the sign-off?",
+                "reply": "Yes. It's my budget up to A$250k, and Katrin co-signs on model risk. Keep the pilot under that.",
                 "evidence": {
                   "key": "economic_buyer",
                   "level": "verbatim"
@@ -589,13 +594,13 @@
               {
                 "kind": "weak",
                 "failure": "hand_over_control",
-                "text": "Before the details, could you tell me your priorities for the year, and then Priya can walk you through the agents and the numbers behind them in more detail?",
-                "reply": "I have ten minutes."
+                "text": "Before the details, could you tell me your priorities for the year, and then Ananya can walk you through the agents and the numbers behind them in more detail?",
+                "reply": "My priorities are on our website. Why me?"
               },
               {
                 "kind": "trap",
                 "failure": "assumed_authority",
-                "text": "It's a small pilot, so honestly it could sit in Priya's budget if that's easier for you.",
+                "text": "It's a small pilot, so honestly it could sit in Ananya's budget if that's easier for you.",
                 "reply": "Then why am I in this meeting?"
               }
             ],
@@ -607,7 +612,7 @@
             "speaker": "marcus",
             "line": "Everyone tells me their tool saves time.",
             "skill": "identify_pain",
-            "why": "Restating the pain in Daniel's and Priya's own numbers is evidence a CIO cannot wave away.",
+            "why": "Restating the pain in Daniel's and Ananya's own numbers is evidence a CIO cannot wave away.",
             "options": [
               {
                 "kind": "elite",
@@ -637,14 +642,14 @@
           },
           {
             "speaker": "marcus",
-            "line": "Priya is keen. Is she the right person to run this?",
+            "line": "Ananya is keen. Is she the right person to run this?",
             "skill": "champion",
-            "why": "You showed Priya acting like a champion and asked Marcus to back her with clear roles. That converts a coach into an owner.",
+            "why": "You showed Ananya acting like a champion and asked Marcus to back her with clear roles. That converts a coach into an owner.",
             "options": [
               {
                 "kind": "elite",
                 "text": "She's already booked model risk and security for scoping. Would you back her to own the pilot, with Daniel signing off the exit criteria?",
-                "reply": "Yes. Priya owns it, Daniel signs the criteria, and I want an update before Helen's committee.",
+                "reply": "Yes. Ananya owns it, Daniel signs the criteria, and I want an update before Katrin's committee.",
                 "proof_span": "Daniel signs the criteria",
                 "evidence": {
                   "key": "champion",
@@ -660,8 +665,8 @@
               {
                 "kind": "trap",
                 "failure": "coach_as_champion",
-                "text": "Priya's our champion, so we'd run everything through her, including the pilot budget, the order form and the paperwork with legal and procurement.",
-                "reply": "Priya can't sign anything.",
+                "text": "Ananya's our champion, so we'd run everything through her, including the pilot budget, the order form and the paperwork with legal and procurement.",
+                "reply": "Ananya can't sign anything.",
                 "flag": "coach_as_champion"
               }
             ],
@@ -677,7 +682,7 @@
             "options": [
               {
                 "kind": "elite",
-                "text": "Agreement that if the pilot clears Daniel's four-week target, it goes to Helen's committee in Q2. Is that the right path?",
+                "text": "Agreement that if the pilot clears Daniel's four-week target, it goes to Katrin's committee in Q2. Is that the right path?",
                 "reply": "That's the path. The committee meets in May. Get it there with Daniel's sign-off.",
                 "evidence": {
                   "key": "decision_process",
@@ -687,7 +692,7 @@
               {
                 "kind": "weak",
                 "failure": "accept_vague",
-                "text": "Nothing today, really. Is it all right if we keep working with Priya on the pilot and loop you in later, once there are results?",
+                "text": "Nothing today, really. Is it all right if we keep working with Ananya on the pilot and loop you in later, once there are results?",
                 "reply": "Fine."
               },
               {
@@ -711,17 +716,17 @@
         "title": "Banks don't lose to bad agents. They lose to agents that never ship.",
         "body": "A commercial insight reframes the buyer's problem in money they have not measured. Lead with it, tailor it to each person on the committee, and keep the cost of inaction in view before price comes up. Discounting before value is agreed is the most common way to lose a reframe.",
         "weak": "Our platform has the deepest agent tracing on the market.",
-        "strong": "Your 37 stalled agents hold about $9M a year of value nobody is collecting."
+        "strong": "Your 37 stalled agents hold about A$9M a year of value nobody is collecting."
       },
       "cast": [
         {
           "id": "helen",
-          "name": "Helen Brandt",
+          "name": "Katrin Brandt",
           "role": "Chief Risk Officer"
         },
         {
           "id": "tom",
-          "name": "Tom Reyes",
+          "name": "Rafael Reyes",
           "role": "Head of Procurement"
         },
         {
@@ -731,12 +736,12 @@
         },
         {
           "id": "priya",
-          "name": "Priya Shah",
+          "name": "Ananya Shah",
           "role": "Head of AI Platform"
         },
         {
           "id": "aisha",
-          "name": "Aisha Rahman",
+          "name": "Farah Rahman",
           "role": "Deputy CFO"
         }
       ],
@@ -745,7 +750,7 @@
           "id": "d1",
           "title": "Teach the insight",
           "glyph": "presentation",
-          "setting": "Marcus has put you in front of Helen Brandt, the CRO. She thinks observability is a tooling line item.",
+          "setting": "Marcus has put you in front of Katrin Brandt, the CRO. She thinks observability is a tooling line item.",
           "beats": [
             {
               "speaker": "helen",
@@ -815,7 +820,7 @@
                 {
                   "kind": "elite",
                   "text": "If KYC alone is 300 analyst hours a week, what's the cost across all 37 agents, and whose P&L carries it?",
-                  "reply": "Priya's estimate is around $9M a year in benefits we haven't realised, sitting with operations and fraud. That gets attention.",
+                  "reply": "Ananya's estimate is around A$9M a year in benefits we haven't realised, sitting with operations and fraud. That gets attention.",
                   "evidence": {
                     "key": "identify_pain",
                     "level": "verbatim"
@@ -837,7 +842,7 @@
               "goal": "Pin the business cost",
               "signal": "identify_pain",
               "id": "t2-d1-3",
-              "whisper": "Helen thinks in portfolio risk, not engineering hours. Scale Priya’s single-agent number to the full queue."
+              "whisper": "Katrin thinks in portfolio risk, not engineering hours. Scale Ananya’s single-agent number to the full queue."
             },
             {
               "speaker": "helen",
@@ -879,8 +884,8 @@
               "options": [
                 {
                   "kind": "elite",
-                  "text": "How many agents in production by December, and how much of the $9M would that need to unlock, for you to stand behind it?",
-                  "reply": "Twelve agents in production by December, unlocking at least $3M, with zero repeat findings. I'd stand behind that.",
+                  "text": "How many agents in production by December, and how much of the A$9M would that need to unlock, for you to stand behind it?",
+                  "reply": "Twelve agents in production by December, unlocking at least A$3M, with zero repeat findings. I'd stand behind that.",
                   "evidence": {
                     "key": "metrics",
                     "level": "verbatim"
@@ -910,17 +915,17 @@
           "id": "d2",
           "title": "Tailor value to the committee",
           "glyph": "users",
-          "setting": "Helen and Marcus are both in, and each cares about something different. Procurement is drafting an RFP.",
+          "setting": "Katrin and Marcus are both in, and each cares about something different. Procurement is drafting an RFP.",
           "beats": [
             {
               "speaker": "marcus",
-              "line": "Helen cares about risk. I care about not adding another platform my team has to babysit.",
+              "line": "Katrin cares about risk. I care about not adding another platform my team has to babysit.",
               "skill": "value_messaging",
               "why": "One before-and-after per person, with proof, tells each buyer you understood their job and not only the deal.",
               "options": [
                 {
                   "kind": "elite",
-                  "text": "For you, one harness replaces the four tracing tools your teams built. For Helen, every agent decision becomes replayable for the examiners.",
+                  "text": "For you, one harness replaces the four tracing tools your teams built. For Katrin, every agent decision becomes replayable for the examiners.",
                   "reply": "That's the first time someone has addressed both of us."
                 },
                 {
@@ -932,7 +937,7 @@
                 {
                   "kind": "trap",
                   "failure": "over_promise",
-                  "text": "It's fully managed, so your team will never need to touch it at all, and Helen gets the same dashboards as engineering.",
+                  "text": "It's fully managed, so your team will never need to touch it at all, and Katrin gets the same dashboards as engineering.",
                   "reply": "Every platform needs touching."
                 }
               ],
@@ -970,7 +975,7 @@
               "goal": "Find the buyer's personal win",
               "signal": "economic_buyer",
               "id": "t2-d2-2",
-              "whisper": "Helen will not sponsor a tool; she will sponsor an exam-ready control she can present to the board."
+              "whisper": "Katrin will not sponsor a tool; she will sponsor an exam-ready control she can present to the board."
             },
             {
               "speaker": "helen",
@@ -1076,7 +1081,7 @@
           "id": "d3",
           "title": "Hold the cost of inaction",
           "glyph": "hourglass",
-          "setting": "Tom Reyes from procurement joins. The platform group already licenses a hyperscaler that includes agent tracing.",
+          "setting": "Rafael Reyes from procurement joins. The platform group already licenses a hyperscaler that includes agent tracing.",
           "beats": [
             {
               "speaker": "tom",
@@ -1120,7 +1125,7 @@
                 {
                   "kind": "elite",
                   "text": "If you extend the wrapper, who maintains evals and replay in two years, and what happens to the exam evidence if they leave?",
-                  "reply": "That's the issue. Two engineers built it, and one has resigned. The bundle has no replay, so Helen won't accept it.",
+                  "reply": "That's the issue. Two engineers built it, and one has resigned. The bundle has no replay, so Katrin won't accept it.",
                   "evidence": {
                     "key": "competition",
                     "level": "verbatim"
@@ -1142,7 +1147,7 @@
               "goal": "Stress the build option",
               "signal": "competition",
               "id": "t2-d3-2",
-              "whisper": "Tom is pricing build vs. buy on year-one licences. Expose the two-year maintenance headcount."
+              "whisper": "Rafael is pricing build vs. buy on year-one licences. Expose the two-year maintenance headcount."
             },
             {
               "speaker": "tom",
@@ -1174,14 +1179,14 @@
             },
             {
               "speaker": "priya",
-              "line": "Tom is taking this to finance. I can help.",
+              "line": "Rafael is taking this to finance. I can help.",
               "skill": "champion",
-              "why": "Asking what finance needs to hear from Priya, not from you, tests whether she can carry the case in rooms you are not in.",
+              "why": "Asking what finance needs to hear from Ananya, not from you, tests whether she can carry the case in rooms you are not in.",
               "options": [
                 {
                   "kind": "elite",
                   "text": "Thank you. What would finance need to hear from you, not from us, for this to clear?",
-                  "reply": "Probably the business case in my words. Tom trusts numbers he didn't get from a vendor.",
+                  "reply": "Probably the business case in my words. Rafael trusts numbers he didn't get from a vendor.",
                   "evidence": {
                     "key": "champion",
                     "level": "partial"
@@ -1196,14 +1201,14 @@
                 {
                   "kind": "trap",
                   "failure": "coach_as_champion",
-                  "text": "Perfect. As our champion, can you push Tom to approve before quarter end?",
-                  "reply": "That isn't how Tom works."
+                  "text": "Perfect. As our champion, can you push Rafael to approve before quarter end?",
+                  "reply": "That isn't how Rafael works."
                 }
               ],
               "goal": "Test the champion's reach",
               "signal": "champion",
               "id": "t2-d3-4",
-              "whisper": "Test whether Priya can carry the cost-of-waiting math to finance without you in the room."
+              "whisper": "Test whether Ananya can carry the cost-of-waiting math to finance without you in the room."
             },
             {
               "speaker": "priya",
@@ -1213,7 +1218,7 @@
               "options": [
                 {
                   "kind": "elite",
-                  "text": "Would you present the cost-of-waiting case to Tom and finance yourself on Thursday, with Daniel's validation numbers behind it?",
+                  "text": "Would you present the cost-of-waiting case to Rafael and finance yourself on Thursday, with Daniel's validation numbers behind it?",
                   "reply": "Yes. I'll present Thursday with Daniel. If finance pushes back, I'll take it to Marcus myself.",
                   "evidence": {
                     "key": "champion",
@@ -1229,7 +1234,7 @@
                 {
                   "kind": "trap",
                   "failure": "vendor_template",
-                  "text": "Great. I'll build the full deck for you tonight, and you can present it to Tom and finance on Thursday exactly as it stands, word for word.",
+                  "text": "Great. I'll build the full deck for you tonight, and you can present it to Rafael and finance on Thursday exactly as it stands, word for word.",
                   "reply": "Finance will smell a vendor deck."
                 }
               ],
@@ -1242,7 +1247,7 @@
       ],
       "capstone": {
         "title": "The deputy CFO's discount",
-        "setting": "Committee pre-read. Aisha Rahman, the Deputy CFO, joins unannounced and opens with price.",
+        "setting": "Committee pre-read. Farah Rahman, the Deputy CFO, joins unannounced and opens with price.",
         "curveball": "Finance asks for 25 percent off before anyone has agreed the value.",
         "beats": [
           {
@@ -1253,8 +1258,8 @@
             "options": [
               {
                 "kind": "elite",
-                "text": "Before price, can we agree the outcome? Helen's target is twelve agents and $3M by December. Is that the number finance holds us to?",
-                "reply": "If Helen has signed up to twelve and $3M, yes. That's the number.",
+                "text": "Before price, can we agree the outcome? Katrin's target is twelve agents and A$3M by December. Is that the number finance holds us to?",
+                "reply": "If Katrin has signed up to twelve and A$3M, yes. That's the number.",
                 "evidence": {
                   "key": "metrics",
                   "level": "verbatim"
@@ -1282,12 +1287,12 @@
             "speaker": "aisha",
             "line": "The bundled option costs us nothing.",
             "skill": "competition",
-            "why": "Using the criteria Helen already set reframes the comparison as you against delay, not you against free.",
+            "why": "Using the criteria Katrin already set reframes the comparison as you against delay, not you against free.",
             "options": [
               {
                 "kind": "elite",
-                "text": "It costs nothing to license. Without replay it fails Helen's exam criteria, so the real comparison is us against a year of delay.",
-                "reply": "Helen did say replay is a must-have. So it's you or waiting.",
+                "text": "It costs nothing to license. Without replay it fails Katrin's exam criteria, so the real comparison is us against a year of delay.",
+                "reply": "Katrin did say replay is a must-have. So it's you or waiting.",
                 "proof_span": "replay is a must-have",
                 "evidence": {
                   "key": "competition",
@@ -1319,8 +1324,8 @@
             "options": [
               {
                 "kind": "elite",
-                "text": "Marcus signs, Helen co-signs on model risk, and finance approves the term. Is there anyone else who can stop it at committee?",
-                "reply": "No. Marcus and Helen, with my sign-off on the term. If the three of us agree, it passes.",
+                "text": "Marcus signs, Katrin co-signs on model risk, and finance approves the term. Is there anyone else who can stop it at committee?",
+                "reply": "No. Marcus and Katrin, with my sign-off on the term. If the three of us agree, it passes.",
                 "evidence": {
                   "key": "economic_buyer",
                   "level": "verbatim"
@@ -1329,8 +1334,8 @@
               {
                 "kind": "weak",
                 "failure": "single_threading",
-                "text": "We've mainly been working with Priya. Would she be best placed to answer that one?",
-                "reply": "Priya doesn't sign anything."
+                "text": "We've mainly been working with Ananya. Would she be best placed to answer that one?",
+                "reply": "Ananya doesn't sign anything."
               },
               {
                 "kind": "trap",
@@ -1351,7 +1356,7 @@
             "options": [
               {
                 "kind": "elite",
-                "text": "Because waiting costs $3M of benefit this year and a Q3 exam without replayable evidence. That costs more than the platform.",
+                "text": "Because waiting costs A$3M of benefit this year and a Q3 exam without replayable evidence. That costs more than the platform.",
                 "reply": "Put that way, the exam is the deadline, not our budget cycle.",
                 "proof_span": "the exam is the deadline",
                 "evidence": {
@@ -1391,7 +1396,7 @@
       "cast": [
         {
           "id": "sam",
-          "name": "Sam Lee",
+          "name": "Ren Lee",
           "role": "Platform Engineering Lead"
         },
         {
@@ -1406,12 +1411,12 @@
         },
         {
           "id": "helen",
-          "name": "Helen Brandt",
+          "name": "Katrin Brandt",
           "role": "Chief Risk Officer"
         },
         {
           "id": "priya",
-          "name": "Priya Shah",
+          "name": "Ananya Shah",
           "role": "Head of AI Platform"
         },
         {
@@ -1421,7 +1426,7 @@
         },
         {
           "id": "leo",
-          "name": "Leo Marsh",
+          "name": "Callum Marsh",
           "role": "Data Protection Officer"
         }
       ],
@@ -1430,7 +1435,7 @@
           "id": "d1",
           "title": "Set the exit gates",
           "glyph": "milestone",
-          "setting": "Helen's committee approved a proof of value. Daniel and Sam Lee, who runs platform engineering, want to scope it.",
+          "setting": "Katrin's committee approved a proof of value. Daniel and Ren Lee, who runs platform engineering, want to scope it.",
           "beats": [
             {
               "speaker": "sam",
@@ -1553,7 +1558,7 @@
                 {
                   "kind": "elite",
                   "text": "Great. Between day one and day thirty, which checkpoint tells us we're on track, and who decides to go to signature?",
-                  "reply": "A mid-point review with Daniel, I suppose. Signature is Marcus and Helen.",
+                  "reply": "A mid-point review with Daniel, I suppose. Signature is Marcus and Katrin.",
                   "evidence": {
                     "key": "decision_process",
                     "level": "partial"
@@ -1590,8 +1595,8 @@
               "options": [
                 {
                   "kind": "elite",
-                  "text": "Then let's make day 14 a go or no-go gate on your three criteria, with signature on day 30 if it passes. Can you and Helen hold those dates?",
-                  "reply": "Day 14 gate with me, day 30 signature with Marcus and Helen. Helen's committee sits on the 28th, so that works.",
+                  "text": "Then let's make day 14 a go or no-go gate on your three criteria, with signature on day 30 if it passes. Can you and Katrin hold those dates?",
+                  "reply": "Day 14 gate with me, day 30 signature with Marcus and Katrin. Katrin's committee sits on the 28th, so that works.",
                   "evidence": {
                     "key": "decision_process",
                     "level": "verbatim"
@@ -1601,13 +1606,13 @@
                   "kind": "weak",
                   "failure": "accept_vague",
                   "text": "Let's play the dates by ear and see how the team gets on in the first fortnight.",
-                  "reply": "Then Helen won't put it on her agenda."
+                  "reply": "Then Katrin won't put it on her agenda."
                 },
                 {
                   "kind": "weak",
                   "failure": "single_threading",
-                  "text": "Sam can run the day 14 review on his own with our team, so we don't have to take up your time or Helen's until the signature is actually ready.",
-                  "reply": "Sam can't sign off model risk."
+                  "text": "Ren can run the day 14 review on his own with our team, so we don't have to take up your time or Katrin's until the signature is actually ready.",
+                  "reply": "Ren can't sign off model risk."
                 },
                 {
                   "kind": "trap",
@@ -1627,7 +1632,7 @@
           "id": "d2",
           "title": "Forecast and price the usage",
           "glyph": "gauge",
-          "setting": "The pilot is scoped. Grace Kim, Head of FinOps, needs a forecast before Helen's committee will price it.",
+          "setting": "The pilot is scoped. Grace Kim, Head of FinOps, needs a forecast before Katrin's committee will price it.",
           "beats": [
             {
               "speaker": "grace",
@@ -1653,7 +1658,7 @@
                 {
                   "kind": "weak",
                   "failure": "average_customer",
-                  "text": "Most banks your size spend about $400K a year with us. That's a safe estimate.",
+                  "text": "Most banks your size spend about A$400k a year with us. That's a safe estimate.",
                   "reply": "We aren't most banks."
                 },
                 {
@@ -1675,7 +1680,7 @@
                 {
                   "kind": "elite",
                   "text": "At 20,000 runs and thirty steps, that's 600,000 trace units a day. Is about four cents per KYC case something you can check against your unit costs?",
-                  "reply": "Four cents a case against $11 of analyst time. I can model that. Call it $310K in year one.",
+                  "reply": "Four cents a case against A$11 of analyst time. I can model that. Call it A$310k in year one.",
                   "evidence": {
                     "key": "usage_forecast",
                     "level": "verbatim"
@@ -1705,14 +1710,14 @@
             },
             {
               "speaker": "grace",
-              "line": "$310K is over Marcus's signing limit.",
+              "line": "A$310k is over Marcus's signing limit.",
               "skill": "economic_buyer",
               "why": "When the price crosses a limit, asking who carries it to the co-signer keeps the deal inside the bank's controls.",
               "options": [
                 {
                   "kind": "elite",
-                  "text": "Right, above $250K Helen co-signs. Would you take the forecast to her with Marcus, or should Priya and I walk her through it?",
-                  "reply": "I'll take it with Marcus. Helen wants numbers from finance, not from vendors.",
+                  "text": "Right, above A$250k Katrin co-signs. Would you take the forecast to her with Marcus, or should Ananya and I walk her through it?",
+                  "reply": "I'll take it with Marcus. Katrin wants numbers from finance, not from vendors.",
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "partial"
@@ -1727,13 +1732,13 @@
                 {
                   "kind": "weak",
                   "failure": "single_threading",
-                  "text": "Let's keep it with Marcus for now and tell Helen once the price is final.",
-                  "reply": "Helen hates surprises."
+                  "text": "Let's keep it with Marcus for now and tell Katrin once the price is final.",
+                  "reply": "Katrin hates surprises."
                 },
                 {
                   "kind": "trap",
                   "failure": "work_around_veto",
-                  "text": "Could we split it into two orders under $250K each, so Marcus can sign both on his own and we keep Helen's committee out of it?",
+                  "text": "Could we split it into two orders under A$250k each, so Marcus can sign both on his own and we keep Katrin's committee out of it?",
                   "reply": "That's exactly what our controls are built to catch."
                 }
               ],
@@ -1751,7 +1756,7 @@
                 {
                   "kind": "elite",
                   "text": "Thank you. What would make you comfortable co-signing year one, and what would you need to see before year two?",
-                  "reply": "Year one at $310K with a usage cap I can see. Year two only if the exam goes cleanly. I'll co-sign on those terms.",
+                  "reply": "Year one at A$310k with a usage cap I can see. Year two only if the exam goes cleanly. I'll co-sign on those terms.",
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "verbatim"
@@ -1828,7 +1833,7 @@
                 {
                   "kind": "elite",
                   "text": "Then let's compare the full cost: runs, storage and the engineers who maintain it. Who on your side would own their build in year two?",
-                  "reply": "Nobody, honestly. Their option needs two engineers to maintain the evals. Grace put that at $380K a year.",
+                  "reply": "Nobody, honestly. Their option needs two engineers to maintain the evals. Grace put that at A$380k a year.",
                   "evidence": {
                     "key": "competition",
                     "level": "verbatim"
@@ -1856,7 +1861,7 @@
               "goal": "Pin the full cost to serve",
               "signal": "competition",
               "id": "t3-d2-6",
-              "whisper": "Sam is comparing raw licence cost—put the internal engineering cost-to-serve on the same sheet."
+              "whisper": "Ren is comparing raw licence cost—put the internal engineering cost-to-serve on the same sheet."
             }
           ]
         },
@@ -1874,8 +1879,8 @@
               "options": [
                 {
                   "kind": "elite",
-                  "text": "Let's split it: a leading metric you'll see by week two, validation cycle time, and the lagging one Helen owns, agents live with value unlocked.",
-                  "reply": "Cycle time is the one my team can move first. Helen's twelve agents is the lagging one.",
+                  "text": "Let's split it: a leading metric you'll see by week two, validation cycle time, and the lagging one Katrin owns, agents live with value unlocked.",
+                  "reply": "Cycle time is the one my team can move first. Katrin's twelve agents is the lagging one.",
                   "evidence": {
                     "key": "metrics",
                     "level": "partial"
@@ -1890,7 +1895,7 @@
                 {
                   "kind": "weak",
                   "failure": "accept_vague",
-                  "text": "Success is really whatever Marcus and Helen decide it should be in the end.",
+                  "text": "Success is really whatever Marcus and Katrin decide it should be in the end.",
                   "reply": "They'll ask you."
                 },
                 {
@@ -1972,8 +1977,8 @@
                 {
                   "kind": "trap",
                   "failure": "commit_without_forecast",
-                  "text": "Let's just pick a round number for the commit, say $500K, and adjust it next year.",
-                  "reply": "Where does $500K come from?",
+                  "text": "Let's just pick a round number for the commit, say A$500k, and adjust it next year.",
+                  "reply": "Where does A$500k come from?",
                   "flag": "commit_without_forecast"
                 }
               ],
@@ -1990,7 +1995,7 @@
                 {
                   "kind": "elite",
                   "text": "Agreed. Should the true-up be tied to the cycle-time target Daniel signed, so the commit grows only when the value does?",
-                  "reply": "Yes. $186K committed, true-up at month six against Daniel's three-week target. I'll take that to Helen.",
+                  "reply": "Yes. A$186k committed, true-up at month six against Daniel's three-week target. I'll take that to Katrin.",
                   "evidence": {
                     "key": "ramp_commit",
                     "level": "verbatim"
@@ -2065,7 +2070,7 @@
               "options": [
                 {
                   "kind": "elite",
-                  "text": "How long does Tier 2 take, and could legal redline the DPA in parallel so both finish before Helen's committee?",
+                  "text": "How long does Tier 2 take, and could legal redline the DPA in parallel so both finish before Katrin's committee?",
                   "reply": "Four weeks for Tier 2 and three for the DPA if legal starts now. In parallel, both finish before the committee on the 28th.",
                   "commits": true,
                   "evidence": {
@@ -2101,7 +2106,7 @@
       ],
       "capstone": {
         "title": "Model risk pulls the plug",
-        "setting": "Day 14 review. Daniel's report shows eval coverage at 98 percent, and Leo Marsh, the Data Protection Officer, has joined.",
+        "setting": "Day 14 review. Daniel's report shows eval coverage at 98 percent, and Callum Marsh, the Data Protection Officer, has joined.",
         "curveball": "The pilot misses one exit gate, and a stakeholder nobody briefed raises data protection.",
         "beats": [
           {
@@ -2183,14 +2188,14 @@
           },
           {
             "speaker": "priya",
-            "line": "Helen's committee is on the 28th. Do we still make it?",
+            "line": "Katrin's committee is on the 28th. Do we still make it?",
             "skill": "decision_process",
             "why": "Replanning out loud, with each owner confirming their own date, shows control of the deal at the moment it could slip.",
             "options": [
               {
                 "kind": "elite",
-                "text": "Let's replan: gate rerun on day 21, DPIA done by day 25, committee on the 28th. Daniel, Leo, can you both hold those dates?",
-                "reply": "Day 21 for the rerun works. Leo says day 25 for the DPIA. The 28th still holds.",
+                "text": "Let's replan: gate rerun on day 21, DPIA done by day 25, committee on the 28th. Daniel, Callum, can you both hold those dates?",
+                "reply": "Day 21 for the rerun works. Callum says day 25 for the DPIA. The 28th still holds.",
                 "reply_by": "daniel",
                 "evidence": {
                   "key": "decision_process",
@@ -2206,13 +2211,13 @@
               {
                 "kind": "weak",
                 "failure": "hand_over_control",
-                "text": "Priya, could you work out a new plan with Daniel and Leo and let me know?",
+                "text": "Ananya, could you work out a new plan with Daniel and Callum and let me know?",
                 "reply": "You're the one with the plan."
               },
               {
                 "kind": "trap",
                 "failure": "premature_close",
-                "text": "Could Helen approve it on the 28th, before the gate rerun, to save time?",
+                "text": "Could Katrin approve it on the 28th, before the gate rerun, to save time?",
                 "reply": "Not without Daniel's sign-off."
               }
             ],
@@ -2222,25 +2227,25 @@
           },
           {
             "speaker": "grace",
-            "line": "Do the misses change the forecast I gave Helen?",
+            "line": "Do the misses change the forecast I gave Katrin?",
             "skill": "usage_forecast",
             "why": "Answering first, with the numbers unchanged and the fix at your cost, keeps finance's trust when the plan moves.",
             "options": [
               {
                 "kind": "elite",
-                "text": "No. Volumes are the same, so year one stays at $310K with $186K committed. Fixing the four tests is on us, at no cost.",
-                "reply": "Good. Then the numbers I gave Helen still stand."
+                "text": "No. Volumes are the same, so year one stays at A$310k with A$186k committed. Fixing the four tests is on us, at no cost.",
+                "reply": "Good. Then the numbers I gave Katrin still stand."
               },
               {
                 "kind": "weak",
                 "failure": "bury_the_answer",
                 "text": "It's hard to say from here. Let me rerun the full model with Grace's volumes and send it over after the committee meets.",
-                "reply": "Helen needs it before."
+                "reply": "Katrin needs it before."
               },
               {
                 "kind": "weak",
                 "failure": "negotiate_against_self",
-                "text": "To make up for the miss, we could take $30K off year one for you.",
+                "text": "To make up for the miss, we could take A$30k off year one for you.",
                 "reply": "I didn't ask for that."
               },
               {
@@ -2269,17 +2274,17 @@
       "cast": [
         {
           "id": "victoria",
-          "name": "Victoria Hale",
+          "name": "Harriet Hale",
           "role": "Chief Operating Officer"
         },
         {
           "id": "james",
-          "name": "James Moreau",
+          "name": "Andre Moreau",
           "role": "Chief Financial Officer"
         },
         {
           "id": "nina",
-          "name": "Nina Ford",
+          "name": "Claire Ford",
           "role": "Deputy General Counsel"
         },
         {
@@ -2289,17 +2294,17 @@
         },
         {
           "id": "priya",
-          "name": "Priya Shah",
+          "name": "Ananya Shah",
           "role": "Head of AI Platform"
         },
         {
           "id": "helen",
-          "name": "Helen Brandt",
+          "name": "Katrin Brandt",
           "role": "Chief Risk Officer"
         },
         {
           "id": "rachel",
-          "name": "Rachel Stone",
+          "name": "Denise Stone",
           "role": "Head of Payments"
         }
       ],
@@ -2308,24 +2313,24 @@
           "id": "d1",
           "title": "Answer first to the COO",
           "glyph": "message-square-text",
-          "setting": "The pilot cleared every gate. Victoria Hale, the COO, has five minutes before the executive committee pre-read.",
+          "setting": "The pilot cleared every gate. Harriet Hale, the COO, sees you ahead of the executive committee pre-read.",
           "beats": [
             {
               "speaker": "victoria",
-              "line": "I have five minutes. What are you asking me for?",
+              "line": "Three people have told me to back this and none of them said what it is. What are you asking me for?",
               "skill": "answer_first",
               "why": "The ask, then three reasons in the executive's terms. Context can follow if she asks for it, and usually she won't.",
               "options": [
                 {
                   "kind": "elite",
-                  "text": "Back a three-year platform at committee. It ships twelve agents this year, pays back by month five, and gives Helen replayable exam evidence.",
+                  "text": "Back a three-year platform at committee. It ships twelve agents this year, pays back by month five, and gives Katrin replayable exam evidence.",
                   "reply": "That's clear. Why should operations care?"
                 },
                 {
                   "kind": "weak",
                   "failure": "bury_the_answer",
-                  "text": "Some context first: the pilot ran for thirty days on two agents, with three exit gates that Daniel wrote and Helen's team reviewed in full last month.",
-                  "reply": "I said five minutes."
+                  "text": "Some context first: the pilot ran for thirty days on two agents, with three exit gates that Daniel wrote and Katrin's team reviewed in full last month.",
+                  "reply": "That's how you tested it. What are you asking for?"
                 },
                 {
                   "kind": "weak",
@@ -2381,7 +2386,7 @@
               "goal": "Find the operating pain",
               "signal": "identify_pain",
               "id": "t4-d1-2",
-              "whisper": "Victoria cares about stalled headcount and missed quarterlies, not model architecture."
+              "whisper": "Harriet cares about stalled headcount and missed quarterlies, not model architecture."
             },
             {
               "speaker": "victoria",
@@ -2392,7 +2397,7 @@
                 {
                   "kind": "elite",
                   "text": "What happens to those contractor costs if the agents aren't live by the January freeze?",
-                  "reply": "We'd have to keep them through next year. That's $2M I'd rather not explain to the board.",
+                  "reply": "We'd have to keep them through next year. That's A$2M I'd rather not explain to the board.",
                   "evidence": {
                     "key": "identify_pain",
                     "level": "verbatim"
@@ -2423,14 +2428,14 @@
             },
             {
               "speaker": "victoria",
-              "line": "If I back it, Helen and James need to be with me.",
+              "line": "If I back it, Katrin and Andre need to be with me.",
               "skill": "economic_buyer",
               "why": "Asking who decides if the executives disagree, and what that person needs, finds the real signer of a multi-year deal.",
               "options": [
                 {
                   "kind": "elite",
-                  "text": "Who has final say at committee if you, Helen and James disagree, and what would James need before he votes?",
-                  "reply": "James chairs the committee. He'll want the business case to clear our hurdle rate.",
+                  "text": "Who has final say at committee if you, Katrin and Andre disagree, and what would Andre need before he votes?",
+                  "reply": "Andre chairs the committee. He'll want the business case to clear our hurdle rate.",
                   "evidence": {
                     "key": "economic_buyer",
                     "level": "partial"
@@ -2446,7 +2451,7 @@
                   "kind": "weak",
                   "failure": "single_threading",
                   "text": "Let's not complicate it. If you back it, I'm sure the others will follow.",
-                  "reply": "You don't know James."
+                  "reply": "You don't know Andre."
                 },
                 {
                   "kind": "trap",
@@ -2462,14 +2467,14 @@
             },
             {
               "speaker": "victoria",
-              "line": "James is careful. He'll ask what happens if it slips.",
+              "line": "Andre is careful. He'll ask what happens if it slips.",
               "skill": "economic_buyer",
               "why": "The vote date and what must be on the page are the two facts that let you build the exact case the signer needs.",
               "options": [
                 {
                   "kind": "elite",
-                  "text": "When does the committee vote, and what does James need on the page to sign in that meeting?",
-                  "reply": "The June committee. James signs if payback is inside twelve months and Helen confirms the exam evidence.",
+                  "text": "When does the committee vote, and what does Andre need on the page to sign in that meeting?",
+                  "reply": "The June committee. Andre signs if payback is inside twelve months and Katrin confirms the exam evidence.",
                   "commits": true,
                   "evidence": {
                     "key": "economic_buyer",
@@ -2479,7 +2484,7 @@
                 {
                   "kind": "weak",
                   "failure": "accept_vague",
-                  "text": "Shall we make sure James has everything he needs well before the vote?",
+                  "text": "Shall we make sure Andre has everything he needs well before the vote?",
                   "reply": "Which is what?"
                 },
                 {
@@ -2491,8 +2496,8 @@
                 {
                   "kind": "trap",
                   "failure": "fake_urgency",
-                  "text": "If James can sign before June, we can lock in this year's pricing for you.",
-                  "reply": "James doesn't buy deadlines."
+                  "text": "If Andre can sign before June, we can lock in this year's pricing for you.",
+                  "reply": "Andre doesn't buy deadlines."
                 }
               ],
               "goal": "Pin the signer's conditions",
@@ -2505,7 +2510,7 @@
           "id": "d2",
           "title": "Build the CFO business case",
           "glyph": "calculator",
-          "setting": "James Moreau, the CFO, has the business case on his desk. Grace from FinOps sits in.",
+          "setting": "Andre Moreau, the CFO, has the business case on his desk. Grace from FinOps sits in.",
           "beats": [
             {
               "speaker": "james",
@@ -2515,7 +2520,7 @@
               "options": [
                 {
                   "kind": "elite",
-                  "text": "$310K in year one unlocks $3M of benefit this year, pays back in month five, and returns an NPV of $11M over three years.",
+                  "text": "A$310k in year one unlocks A$3M of benefit this year, pays back in month five, and returns an NPV of A$11M over three years.",
                   "reply": "One line I can check. Go on."
                 },
                 {
@@ -2588,7 +2593,7 @@
               "options": [
                 {
                   "kind": "elite",
-                  "text": "Then payback moves to month eight and NPV falls to $8M, still well over your 9 percent hurdle. Would you sign on that downside?",
+                  "text": "Then payback moves to month eight and NPV falls to A$8M, still well over your 9 percent hurdle. Would you sign on that downside?",
                   "reply": "If the downside clears 9 percent, yes. That's the number I'll present.",
                   "evidence": {
                     "key": "metrics",
@@ -2611,13 +2616,13 @@
                   "kind": "trap",
                   "failure": "over_promise",
                   "text": "We'll guarantee the timeline with service credits on every missed quarter, so slippage isn't your risk to carry at the committee.",
-                  "reply": "Credits don't cover $2M of contractors."
+                  "reply": "Credits don't cover A$2M of contractors."
                 }
               ],
               "goal": "Pin the downside case",
               "signal": "metrics",
               "id": "t4-d2-3",
-              "whisper": "James will stress-test your downside. Show him the conservative case still clears his hurdle."
+              "whisper": "Andre will stress-test your downside. Show him the conservative case still clears his hurdle."
             },
             {
               "speaker": "james",
@@ -2682,8 +2687,8 @@
                 {
                   "kind": "weak",
                   "failure": "single_threading",
-                  "text": "I'll work out the dates with Tom in procurement and send you a plan, so you don't need to worry about the audit calendar at all.",
-                  "reply": "Tom doesn't set the audit calendar."
+                  "text": "I'll work out the dates with Rafael in procurement and send you a plan, so you don't need to worry about the audit calendar at all.",
+                  "reply": "Rafael doesn't set the audit calendar."
                 },
                 {
                   "kind": "trap",
@@ -2703,7 +2708,7 @@
           "id": "d3",
           "title": "Adoption and the paper critical path",
           "glyph": "route",
-          "setting": "James is in. Victoria wants proof the frontline will use it, and Nina Ford, Deputy General Counsel, owns the contract.",
+          "setting": "Andre is in. Harriet wants proof the frontline will use it, and Claire Ford, Deputy General Counsel, owns the contract.",
           "beats": [
             {
               "speaker": "victoria",
@@ -2713,7 +2718,7 @@
               "options": [
                 {
                   "kind": "elite",
-                  "text": "Fair. Each agent gets a business owner, a 30-day usage target and a weekly review with Priya. Who in operations should own the first three?",
+                  "text": "Fair. Each agent gets a business owner, a 30-day usage target and a weekly review with Ananya. Who in operations should own the first three?",
                   "reply": "Owen in retail ops. He's been pushing for the KYC agent since spring."
                 },
                 {
@@ -2748,7 +2753,7 @@
                 {
                   "kind": "elite",
                   "text": "Would Owen share his KYC numbers at the next ops leadership meeting, in his own words, before we're ever in the room?",
-                  "reply": "He'd do that. He presents to Victoria's leadership team on the 3rd.",
+                  "reply": "He'd do that. He presents to Harriet's leadership team on the 3rd.",
                   "evidence": {
                     "key": "champion",
                     "level": "partial"
@@ -2853,7 +2858,7 @@
               "goal": "Open the paper critical path",
               "signal": "paper_process",
               "id": "t4-d3-4",
-              "whisper": "Nina knows which legal redlines take 30 days. Surface them now while you still have calendar."
+              "whisper": "Claire knows which legal redlines take 30 days. Surface them now while you still have calendar."
             },
             {
               "speaker": "nina",
@@ -2899,7 +2904,7 @@
       ],
       "capstone": {
         "title": "The executive committee",
-        "setting": "June executive committee. Victoria, James and Helen are in the room. Rachel Stone, Head of Payments, was not on the invite but has joined.",
+        "setting": "June executive committee. Harriet, Andre and Katrin are in the room. Denise Stone, Head of Payments, was not on the invite but has joined.",
         "curveball": "A business head the deal never touched asks why payments goes last, and procurement wants 15 percent off.",
         "beats": [
           {
@@ -2910,8 +2915,8 @@
             "options": [
               {
                 "kind": "elite",
-                "text": "Sign the three-year platform. Twelve agents this year, payback by month eight even if it slips, and replayable evidence for Helen's exam.",
-                "reply": "Clear. With Helen's co-sign and Victoria's support, I'll sign.",
+                "text": "Sign the three-year platform. Twelve agents this year, payback by month eight even if it slips, and replayable evidence for Katrin's exam.",
+                "reply": "Clear. With Katrin's co-sign and Harriet's support, I'll sign.",
                 "proof_span": "I'll sign",
                 "evidence": {
                   "key": "economic_buyer",
@@ -2960,7 +2965,7 @@
               {
                 "kind": "weak",
                 "failure": "defensive",
-                "text": "The rollout order was agreed with Victoria's team a few months ago, based on who asked first. Was that not shared with payments?",
+                "text": "The rollout order was agreed with Harriet's team a few months ago, based on who asked first. Was that not shared with payments?",
                 "reply": "Not with me."
               },
               {
@@ -2983,14 +2988,14 @@
           },
           {
             "speaker": "helen",
-            "line": "Tom says he won't recommend it without 15 percent off.",
+            "line": "Rafael says he won't recommend it without 15 percent off.",
             "skill": "cost_to_serve",
             "why": "Trading price for something of equal value, here term and scope, keeps the value case intact. A free discount says the price was padded.",
             "options": [
               {
                 "kind": "elite",
-                "text": "We can trade: 15 percent off if the term is three years and payments joins in year one. Does that still clear $3M?",
-                "reply": "With payments in year one it clears $3M with room. Tom can live with that trade.",
+                "text": "We can trade: 15 percent off if the term is three years and payments joins in year one. Does that still clear A$3M?",
+                "reply": "With payments in year one it clears A$3M with room. Rafael can live with that trade.",
                 "evidence": {
                   "key": "metrics",
                   "level": "verbatim"
@@ -3000,7 +3005,7 @@
                 "kind": "weak",
                 "failure": "negotiate_against_self",
                 "text": "Would 10 percent work instead, if that helps get it over the line today?",
-                "reply": "Tom asked for fifteen."
+                "reply": "Rafael asked for fifteen."
               },
               {
                 "kind": "weak",
@@ -3027,7 +3032,7 @@
             "options": [
               {
                 "kind": "elite",
-                "text": "Priya runs the platform, Owen and Rachel own the agents, and you get a monthly scorecard: cycle time, agents live, contractor hours.",
+                "text": "Ananya runs the platform, Owen and Denise own the agents, and you get a monthly scorecard: cycle time, agents live, contractor hours.",
                 "reply": "That I can take to the board. You have my vote."
               },
               {
@@ -3055,5 +3060,107 @@
         ]
       }
     }
-  ]
+  ],
+  "interrupts": {
+    "1": {
+      "speaker": "Kenji Takahashi, Head of Engineering",
+      "line": "We built our own wrapper for agent logs last year. When an agent fails, someone digs through it by hand. What would yours show me that it can't?",
+      "catch": "When an agent fails, someone digs through it by hand.",
+      "moves": {
+        "elite": "Take the last agent that failed. How long did the digging take, and could Daniel's team use what came out as evidence?",
+        "weak": "A wrapper is a strong start. We add dashboards and better search, so your engineers would find things a little faster.",
+        "trap": "Ours would replace the wrapper by Friday. Want to see replay running on one of your own agents right now?"
+      },
+      "replies": {
+        "elite": "Four days. And no, Daniel's team started again from scratch.",
+        "weak": "Faster search won't get an agent past model risk.",
+        "trap": "By Friday? You haven't seen our network yet."
+      },
+      "heard": {
+        "elite": "They went to the last failure, not to our logging.",
+        "weak": "Dashboards. We have dashboards.",
+        "trap": "A date before they'd asked one question."
+      },
+      "why": "Ask about the last failure, and let the wrapper's owner find its limit.",
+      "failures": {
+        "weak": "generic_value",
+        "trap": "over_promise"
+      }
+    },
+    "2": {
+      "speaker": "Devon Campbell, Head of Fraud Operations",
+      "line": "I lost a quarter to the last platform this team bought. Now you want Katrin to back another one. Why would this one ship?",
+      "catch": "I lost a quarter to the last platform this team bought.",
+      "moves": {
+        "elite": "What held that one up, and what would you need to see working before you'd stand behind this one?",
+        "weak": "Every rollout has its bumps. Ours tends to go more smoothly, because customers find it easy to use.",
+        "trap": "This one ships in thirty days, guaranteed. Can I put you down as a supporter at the committee?"
+      },
+      "replies": {
+        "elite": "Validation held it up. Get two agents through model risk and I'll stand behind it.",
+        "weak": "The last vendor said the same thing.",
+        "trap": "Guaranteed by whom? You don't run our committee."
+      },
+      "heard": {
+        "elite": "They asked what went wrong last time. Nobody does.",
+        "weak": "Bumps cost me a quarter.",
+        "trap": "Thirty days, and they want my name on it."
+      },
+      "why": "A past failure is a test in disguise. Ask what broke, then agree what would prove it fixed.",
+      "failures": {
+        "weak": "generic_value",
+        "trap": "over_promise"
+      }
+    },
+    "3": {
+      "speaker": "Rohan Pillai, Head of Infrastructure",
+      "line": "Every one of those agent runs writes a trace. My storage was bought for a quarter of that volume. Who pays when it fills up?",
+      "catch": "My storage was bought for a quarter of that volume.",
+      "moves": {
+        "elite": "Which runs does Daniel need kept whole, and for how long? We could store the routine ones as summaries and size it with you.",
+        "weak": "Storage gets cheaper every year, so it shouldn't be a big part of the cost over the life of the contract.",
+        "trap": "We'll host all of it for you at no charge. Shall we start moving the traces to our cloud this week?"
+      },
+      "replies": {
+        "elite": "Customer decisions, whole. The rest can go after thirty days, and that fits what I have.",
+        "weak": "Cheaper next year doesn't help me in March.",
+        "trap": "Customer data leaves our network? Ingrid would stop that today."
+      },
+      "heard": {
+        "elite": "They sized my problem before their own bill.",
+        "weak": "So it lands on my budget.",
+        "trap": "Free, and outside our walls."
+      },
+      "why": "A storage bill is a retention question. Settle what must be kept, then size it.",
+      "failures": {
+        "weak": "accept_vague",
+        "trap": "over_promise"
+      }
+    },
+    "4": {
+      "speaker": "Keiko Sato, Chief Audit Executive",
+      "line": "My auditors pull agent decisions years after they were made. Your contract ends in three. What happens to the evidence on the day we leave you?",
+      "catch": "Your contract ends in three.",
+      "moves": {
+        "elite": "You'd need to read it without us. Which decisions must you keep, and what file format do your auditors open today?",
+        "weak": "Most customers renew, so it rarely comes up, but I'm sure our team could help you with an export.",
+        "trap": "We'll keep all of it for you forever, free of charge. Does that mean audit is happy for us to sign?"
+      },
+      "replies": {
+        "elite": "Anything that touched a customer, in plain files. Put that in the exit terms.",
+        "weak": "Rarely isn't an answer I can file.",
+        "trap": "Audit doesn't sign contracts, and forever isn't a term."
+      },
+      "heard": {
+        "elite": "They planned for the day we leave. That's what I check.",
+        "weak": "They hope we never go.",
+        "trap": "Free forever, in exchange for a nod."
+      },
+      "why": "Answer an exit question with what must be kept and who can read it.",
+      "failures": {
+        "weak": "deferral",
+        "trap": "over_promise"
+      }
+    }
+  }
 }

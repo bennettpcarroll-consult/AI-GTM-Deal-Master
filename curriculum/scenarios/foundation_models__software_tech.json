@@ -13,6 +13,7 @@
     "growth_pct": 45,
     "signing_limit_k": 1000,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "CTO",
@@ -90,7 +91,7 @@
     "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
     "commitments": {
       "9": { "line": "Every release brings a wave of tickets. How will we know this helped?", "ask": "Can we measure ticket volume through the next release, starting on the 7th?", "reply": "We'll count from the 7th, across chat, email and the app." },
-      "10": { "line": "The board wants support headcount flat while we grow. What do I show them?", "ask": "Will you show the board flat support headcount beside customer growth on the 21st?", "reply": "Both lines, on one chart, on the 21st." },
+      "10": { "line": "The CFO wants support headcount flat while we grow. What do I show them?", "ask": "Will you show the CFO flat support headcount beside customer growth on the 21st?", "reply": "Both lines, on one chart, on the 21st." },
       "11": { "ask": "Could you choose fifty answers by Thursday and mark each one right or wrong?", "reply": "Fifty by Thursday. I wrote half those docs, so I'll know." },
       "12": { "ask": "Can the twenty engineers begin their review week on Monday?", "reply": "They begin Monday. I've told them to be harsh." }
     },
@@ -179,16 +180,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Last month a customer pasted a wrong answer from our own bot into a complaint. So support, engineering and docs are all here. Where do we begin?",
+        "strong": "With that answer, and why nobody caught it. If it was a one-off, we leave it there. If it wasn't, we fix the cause. Fair?",
+        "reply": "Fair. I have the ticket open right now."
+      },
       "account_research": {
-        "strong": "I saw you moved to a monthly release train this year. What prompted that?"
+        "buyer_line": "Engineering has opinions about this. What do you know about our setup?",
+        "strong": "I saw you moved to a monthly release train this year. What prompted that?",
+        "reply": "Customers wanted fixes sooner than a quarter. The docs never got the same upgrade, so they trail every release."
+      },
+      "discovery_questioning": {
+        "reply": "A customer searches the docs, doesn't find it, and opens a ticket. For two weeks after a release the queue doubles."
       },
       "commercial_insight": {
+        "buyer_line": "Support scores are fine. Release weeks are always rough, and then they pass.",
         "strong": "SaaS companies like yours lose more to release-week ticket spikes than to everyday support volume. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, two days to a first response after a release. After, answers in seconds from that version's docs."
       },
       "answer_first": {
+        "buyer_line": "The next release is already dated. What do you want me to do before it?",
         "strong": "My recommendation: answer in the web app first, where release questions land. Three reasons."
       },
       "listening_summarizing": {
@@ -339,9 +352,9 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "CTO",
-            "setup": "The CFO takes three years of model spend to the board with the annual plan.",
-            "partial": "The board wants support headcount growth capped in the same plan.",
-            "verbatim": "I present it. The board approves three years only with support headcount flat while customers grow."
+            "setup": "The CFO decides on three years of model spend with the annual plan.",
+            "partial": "The CFO wants support headcount growth capped in the same plan.",
+            "verbatim": "I present it. The CFO signs three years only with support headcount flat while customers grow."
           },
           "metrics": {
             "speaker": "VP Customer Support",

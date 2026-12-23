@@ -6,7 +6,7 @@ import { loadCurriculum } from '../../src/lib/curriculum/load';
 import { CLUSTER_IDS, TIERS } from '../../src/lib/curriculum/schema';
 import { bots, playBot, playLearner } from './tell-bots';
 import { challengeHref, readChallenge } from '../../src/lib/challenge';
-import { carryFrom, chooseMove, committeeSeats, currentBeat, meetingSpeakers, postureFor, roomDone, seatSpeaks, setUpRoom, whoIsNext, type MoveKind } from '../../src/lib/deal-room';
+import { carryFrom, chooseMove, committeeSeats, seated, currentBeat, meetingSpeakers, postureFor, roomDone, seatSpeaks, setUpRoom, whoIsNext, type MoveKind } from '../../src/lib/deal-room';
 import { castLookup } from '../../src/lib/role-archetypes';
 
 /**
@@ -200,8 +200,9 @@ describe('selection 4: the next meeting remembers', () => {
       const next = whoIsNext(curriculum, input)!;
       const at = `${path.clusterId}/${path.verticalId}/${path.seatId ?? '-'} pillar ${tier} drill ${drillIndex + 1}`;
       const here = setUpRoom(curriculum, input);
-      const seated = committeeSeats(here.rc.arc, here.payload.personas, meetingSpeakers(here.rc, here.state));
-      expect(seated.some((seat) => seatSpeaks(seat, next.role)), `${at} ${next.role}`).toBe(!next.joins);
+      // Someone the others talk about as absent has no chair here, so walking in next time is news.
+      const seatedHere = seated(committeeSeats(here.rc.arc, here.payload.personas, meetingSpeakers(here.rc, here.state), here.rc.away));
+      expect(seatedHere.some((seat) => seatSpeaks(seat, next.role)), `${at} ${next.role}`).toBe(!next.joins);
       if (next.joins) joins += 1;
       // The next room seats the same people from its first frame, so the face the debrief shows is the face in the huddle.
       const there = setUpRoom(curriculum, { ...input, drillIndex: drillIndex + 1 });

@@ -103,7 +103,7 @@ describe('layout: frame and measures', () => {
     expect(css).toContain('grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)');
     expect(ui).toContain('className="flow-bar border-b border-hairline"');
     expect(ui).toContain('className="flow-progress"');
-    expect(ui).toContain('const segmented = max > 0 && max <= 6');
+    expect(ui).toContain('const segmented = (max > 0 && max <= 6)');
     expect(room).toContain('className="flow-bar"');
     expect(room).toContain('className="flow-bar-center"');
   });

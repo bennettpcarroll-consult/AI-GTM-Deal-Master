@@ -25,7 +25,7 @@ function play(path: PathKey, tier: 1 | 2 | 3 | 4, drillIndex: number, pick: (tur
   const targets = room.sim.targetSignals as SignalId[];
   const won = new Set(targets.filter((signal) => room.sim.bindings[signal]?.bars === 4));
   const missedBeats = sessionMisses(room.picks, null).map((miss) => miss.beatId);
-  return { room, input: { walkedOut: room.walkedOut, picks: room.picks, transcript: room.sim.turns, targets, won, needs: [], missedBeats } };
+  return { room, input: { walkedOut: room.walkedOut, picks: room.picks, transcript: room.sim.turns, targets, won, needs: [], upcoming: [], missedBeats } };
 }
 
 describe('the coach read', () => {

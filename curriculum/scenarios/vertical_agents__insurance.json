@@ -12,6 +12,7 @@
     "year_one_share_pct": 50,
     "growth_pct": 10,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Claims",
@@ -180,24 +181,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "I price the risk, claims pays for it, and legal explains it. We've never bought anything together before. What do you need from the three of us?",
+        "strong": "One claim you all remember, and where it sat. If an agent wouldn't have helped, I'll say so. Can we do that?",
+        "reply": "We can. Claims will have one. They always do."
+      },
       "account_research": {
         "buyer_line": "What do you already know about how we run claims here?",
-        "strong": "I saw your simple auto claims now route through a new triage desk. What prompted that?"
+        "strong": "I saw your simple auto claims now route through a new triage desk. What prompted that?",
+        "reply": "Adjusters were choosing the easy ones first. The desk decides now, and the simple claims still pile up."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how a claim gets handled today, start to finish."
+        "strong": "Walk me through how a claim gets handled today, start to finish.",
+        "reply": "First notice, then documents, then an adjuster sets severity and pays or questions it. A missing estimate can hold it for days."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is the backlog on simple claims, not the complex ones.",
         "strong": "So the real cost is the simple-claim backlog, not the complex claims. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Our loss ratio is close to plan and claims get paid. I don't see the emergency.",
         "strong": "Carriers like yours lose more to severity leakage on simple claims than to fraud. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, twenty-one days per simple claim. After, seven, proven with a carrier your size."
       },
       "answer_first": {
+        "buyer_line": "I have to tell the executive committee where we start, and I only want to say it once. Where?",
         "strong": "My recommendation: start with simple auto claims. Three reasons."
       },
       "identify_pain": {
@@ -350,7 +360,7 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "Head of Claims",
-            "setup": "The CFO decides on the three-year claims contract in five minutes.",
+            "setup": "The CFO decides on the three-year claims contract this month, and claims has to speak for it.",
             "partial": "The CFO wants agency adjuster spend cut in the same decision, not added on top.",
             "verbatim": "I bring the contract. The CFO signs it only if the agency adjuster cut is in the same paper."
           },

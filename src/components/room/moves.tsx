@@ -3,7 +3,7 @@
 import { useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react';
 import { type Beat } from '@/lib/deal-room';
 import { MOTION } from '@/lib/tokens';
-import { intentTagForMove, targetStakeholdersForMove } from '@/lib/option-metadata';
+import { targetStakeholdersForMove } from '@/lib/option-metadata';
 import { assignRoomArchetypes, type CastSeat } from '@/lib/role-archetypes';
 import { TrayLabel } from './dock';
 
@@ -81,8 +81,7 @@ export function YourMoves({
         {(() => {
           const tableArchetypes = assignRoomArchetypes(table, accountSeed);
             return beat.moves.map((move, index) => {
-            const intentTag = intentTagForMove(move, beat);
-            const targetIds = targetStakeholdersForMove(move, table);
+            const targetIds = targetStakeholdersForMove(move, table.filter((seat) => !seat.away));
             const targetNames = targetIds
               .map((id) => tableArchetypes[id]?.firstName ?? table.find((s) => s.key === id)?.name.split(' ')[0])
               .filter((name): name is string => Boolean(name));
@@ -118,16 +117,11 @@ export function YourMoves({
                   </span>
                   <span className="pt-1 t-small leading-snug text-ink">{move.text}</span>
                 </span>
-                {hints && (
+                {hints && targetNames.length > 0 && (
                   <span data-hint-chips="" className="flex flex-wrap items-center gap-1.5 pl-8">
-                    <span className="rounded-sm bg-deep px-2 py-0.5 text-small font-medium text-charcoal">
-                      {intentTag}
+                    <span className="rounded-sm bg-deep px-2 py-0.5 text-small font-medium text-slate">
+                      Target: {targetNames.join(' & ')}
                     </span>
-                    {targetNames.length > 0 && (
-                      <span className="rounded-sm bg-deep px-2 py-0.5 text-small font-medium text-slate">
-                        Target: {targetNames.join(' & ')}
-                      </span>
-                    )}
                   </span>
                 )}
               </button>

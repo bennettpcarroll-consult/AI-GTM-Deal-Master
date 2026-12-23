@@ -4,6 +4,7 @@
   "vertical": "telco",
   "seat": "wonderful",
   "account": {
+    "signing": {"limit_k": 300, "co_signer": "CFO", "volume_holder": "Lucia Herrera, Finance Director, Consumer", "volume": "about 1.6 million billing calls a year", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Telstra",
     "summary": "Agentforce already supports more than a thousand contact centre staff, and billing and payments is next on its roadmap. Most consumer service is digital now. The billing calls left are the ones that need a change in the billing system.",
     "intel": [
@@ -60,7 +61,7 @@
           "id": "d1",
           "title": "Find the calls and the number",
           "glyph": "chart-line",
-          "setting": "First meeting at the Melbourne head office. Moana asked for it after Wonderful's Australian launch. Kavita from consumer compliance joins for twenty minutes.",
+          "setting": "First meeting at the Melbourne head office. Moana asked for it after Wonderful's Australian launch. Kavita from consumer compliance has asked to sit in.",
           "beats": [
             {
               "id": "ts-t1-d1-1",
@@ -614,7 +615,7 @@
       ],
       "capstone": {
         "title": "The customer service chief walks in",
-        "setting": "The weekly contact centre review. Malcolm Grant, Executive Director of Customer Service, sits in for the last fifteen minutes.",
+        "setting": "The weekly contact centre review. Malcolm Grant, Executive Director of Customer Service, is in the chair this week.",
         "curveball": "The Executive Director joins unannounced and asks why Telstra needs a second agent platform when Agentforce is already live.",
         "beats": [
           {
@@ -793,7 +794,7 @@
           "id": "d1",
           "title": "Teach the insight",
           "glyph": "presentation",
-          "setting": "Camila Vargas, General Manager of Billing and Payments, gives you twenty minutes before the weekly billing review.",
+          "setting": "Camila Vargas, General Manager of Billing and Payments, sees you ahead of the weekly billing review.",
           "beats": [
             {
               "id": "ts-t2-d1-1",
@@ -2355,12 +2356,12 @@
           "id": "d1",
           "title": "Answer first to the executive",
           "glyph": "message-square-text",
-          "setting": "Ingrid Lindholm, Chief Executive of Consumer, gives you ten minutes before the quarterly results briefing.",
+          "setting": "Ingrid Lindholm, Chief Executive of Consumer, sees you the week of the quarterly results.",
           "beats": [
             {
               "id": "ts-t4-d1-1",
               "speaker": "kate",
-              "line": "I've seen Kavita's report. You have ten minutes. What's the ask?",
+              "line": "Kavita's report says callers got their answer without a transfer. What do you want to do with that?",
               "skill": "answer_first",
               "goal": "Answer first",
               "why": "Answer first: term, scope, proof and price in one breath.",
@@ -2373,7 +2374,7 @@
                 {
                   "kind": "weak",
                   "text": "Can I start with some background on Wonderful and how our AI OS works?",
-                  "reply": "Ten minutes. No.",
+                  "reply": "I've met plenty of platforms. Tell me what you'd like Telstra to do.",
                   "failure": "bury_the_answer"
                 },
                 {

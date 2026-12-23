@@ -1,6 +1,6 @@
 import { dealBrief } from './brief';
 import type { Curriculum } from './curriculum/load';
-import { scenarioFor } from './curriculum/load';
+import { dealAccount } from './curriculum/load';
 import type { ClusterId, VerticalId } from './curriculum/schema';
 import { standingPrice, type PriceMove } from './meeting-result';
 import type { Trajectory } from './store';
@@ -58,8 +58,8 @@ export type DealEconomics = {
   signingLimitK: number | null;
   /** Who signs above it, in the economic buyer's words. */
   coSigner: string;
-  /** The 3-year commit passes the signing limit, so the co-signer must sign (Round 14, T6). */
-  overLimit: boolean;
+  /** A 3-year term goes to the co-signer. The limit is a yearly one, so it is never compared with a 3-year total. */
+  coSigned: boolean;
   /** Today's volume, in the buyer's words. */
   volume: string;
 };
@@ -78,26 +78,38 @@ function authoredRunRateK(amount: string | undefined): number | null {
 }
 
 export function dealEconomics(curriculum: Curriculum, trajectory: Trajectory): DealEconomics {
-  const scenario = scenarioFor(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined);
-  const profile = scenario.consumption_profile;
+  const { scenario, signing } = dealAccount(curriculum, trajectory.clusterId, trajectory.verticalId, trajectory.seatId ?? undefined);
+  const { consumption_profile: account } = scenario;
+  // An authored arc states its own signers and volume; every other deal reads its scenario's.
+  const profile = signing
+    ? { share: signing.year_one_share_pct, growth: signing.growth_pct, holder: signing.volume_holder, volume: signing.volume, limit: signing.limit_k, coSigner: signing.co_signer, coSigned: true }
+    : {
+        share: account.year_one_share_pct,
+        growth: account.growth_pct,
+        holder: account.reveals.forecast.speaker,
+        volume: account.current_volume,
+        limit: account.signing_limit_k ?? null,
+        coSigner: account.co_signer,
+        coSigned: account.term_signer === 'co_signer'
+      };
   const authored = authoredRunRateK(dealBrief(curriculum, trajectory).account.value?.amount);
   const runRateK = authored ?? Math.round(((LAYER_BASE_K[trajectory.clusterId] ?? 400) * (VERTICAL_MULTIPLIER[trajectory.verticalId] ?? 1)) / 10) * 10;
   const discountPct = standingPrice(trajectory.sessions)?.pct ?? 0;
-  const yearOneK = Math.round((runRateK * profile.year_one_share_pct * (100 - discountPct)) / 10_000);
-  const growth = Math.min(profile.growth_pct, GROWTH_CAP_PCT) / 100;
+  const yearOneK = Math.round((runRateK * profile.share * (100 - discountPct)) / 10_000);
+  const growth = Math.min(profile.growth, GROWTH_CAP_PCT) / 100;
   const threeYearK = Math.round(yearOneK + runRateK * (1 + growth) + runRateK * (1 + growth) ** 2);
   return {
     runRateK,
     yearOneK,
     threeYearK,
-    yearOneSharePct: profile.year_one_share_pct,
+    yearOneSharePct: profile.share,
     discountPct,
-    growthPct: profile.growth_pct,
-    volumeHolder: profile.reveals.forecast.speaker,
-    signingLimitK: profile.signing_limit_k ?? null,
-    coSigner: profile.co_signer,
-    overLimit: profile.signing_limit_k !== undefined && threeYearK > profile.signing_limit_k,
-    volume: profile.current_volume
+    growthPct: profile.growth,
+    volumeHolder: profile.holder,
+    signingLimitK: profile.limit,
+    coSigner: profile.coSigner,
+    coSigned: profile.coSigned,
+    volume: profile.volume
   };
 }
 
@@ -113,28 +125,68 @@ export function moneyLine(
     : words.unsized.replace('{holder}', holderName ?? economics.volumeHolder);
 }
 
+/** The last stage before the deal closes: every exit criterion before Procurement is proven. */
+export const PROCUREMENT = 3;
+
+export interface DeskOutcome {
+  passed: boolean;
+  soft?: boolean;
+  ended?: string | null;
+  sized: boolean;
+  /** The deal's stage after this meeting (src/lib/forecast.ts). */
+  stage: number;
+  /** The first thing the next stage still needs, as the deal board names it. */
+  need?: string | null;
+  walkedOutBy: string | null;
+  signerKnown?: boolean;
+  price?: PriceMove;
+}
+
+/**
+ * What the deal desk decides. It approves a commit only once the deal has cleared its gates: a volume heard in meeting 2
+ * is a size, not an approval (progression audit, 2026-12-23: the desk approved money no signer had been asked for).
+ */
+export type DeskVerdict = 'ended' | 'walked' | 'none' | 'soft' | 'conceded' | 'unsized' | 'sized' | 'approved';
+
+export function deskVerdict(outcome: DeskOutcome): DeskVerdict {
+  if (outcome.ended) return 'ended';
+  if (outcome.walkedOutBy) return 'walked';
+  if (!outcome.passed) return outcome.soft ? 'soft' : 'none';
+  // A price past the desk's band is never approved, whatever else the meeting won.
+  if (outcome.price?.answer === 'conceded') return 'conceded';
+  if (!outcome.sized) return 'unsized';
+  return outcome.stage >= PROCUREMENT ? 'approved' : 'sized';
+}
+
+/** The desk's stamp on the debrief. A won meeting on a deal that is not qualified yet gets none: nothing was decided. */
+export function deskStamp(verdict: DeskVerdict, slipped: boolean): 'approved' | 'held' | 'slipped' | null {
+  if (verdict === 'ended') return null;
+  if (slipped) return 'slipped';
+  if (verdict === 'approved') return 'approved';
+  return verdict === 'unsized' || verdict === 'sized' ? null : 'held';
+}
+
 /** The deal desk's one line on the debrief (Round 14, T3): deterministic, from the meeting's outcome and the model. */
 export function deskLine(
   economics: DealEconomics,
-  outcome: { passed: boolean; soft?: boolean; ended?: string | null; sized: boolean; walkedOutBy: string | null; signerKnown?: boolean; price?: PriceMove },
-  words: { approved: string; unsized: string; none: string; soft: string; walked: string; cosign: string; conceded: string; now: string; traded: string }
+  outcome: DeskOutcome,
+  words: { approved: string; sized: string; need: string; unsized: string; none: string; soft: string; walked: string; cosign: string; conceded: string; now: string; traded: string }
 ): string {
-  if (outcome.ended) return outcome.ended;
-  if (outcome.walkedOutBy) return words.walked.replace('{name}', outcome.walkedOutBy);
-  if (!outcome.passed) return outcome.soft ? words.soft : words.none;
-  // A price past the desk's band is never approved, whatever else the meeting won.
-  if (outcome.price?.answer === 'conceded') {
-    return `${words.conceded.replace('{pct}', String(outcome.price.pct))}${outcome.sized ? words.now.replace('{amount}', formatMoneyK(economics.yearOneK)) : ''}`;
-  }
+  const verdict = deskVerdict(outcome);
+  const amount = formatMoneyK(economics.yearOneK);
+  if (verdict === 'ended') return outcome.ended!;
+  if (verdict === 'walked') return words.walked.replace('{name}', outcome.walkedOutBy!);
+  if (verdict === 'conceded') return `${words.conceded.replace('{pct}', String(outcome.price!.pct))}${outcome.sized ? words.now.replace('{amount}', amount) : ''}`;
+  if (verdict === 'none' || verdict === 'soft') return words[verdict];
   const traded = outcome.price?.answer === 'traded' ? words.traded.replace('{pct}', String(outcome.price.pct)) : '';
-  if (!outcome.sized) return `${words.unsized}${traded}`;
-  if (traded) return `${words.approved.replace('{amount}', formatMoneyK(economics.yearOneK))}${traded}`;
-  const approved = words.approved.replace('{amount}', formatMoneyK(economics.yearOneK));
-  // The signing limit is deal state (Round 14, T6): once the economic buyer has named it, a 3-year commit above it
-  // says who must still sign.
-  return outcome.signerKnown && economics.overLimit
-    ? `${approved}${words.cosign.replace('{signer}', economics.coSigner).replace('{amount}', formatMoneyK(economics.threeYearK))}`
-    : approved;
+  if (verdict === 'unsized') return `${words.unsized}${traded}`;
+  const line = words[verdict].replace('{amount}', amount);
+  if (traded) return `${line}${traded}`;
+  if (verdict === 'sized') return outcome.need ? `${line}${words.need.replace('{need}', outcome.need)}` : line;
+  // Who signs is deal state (Round 14, T6): once the economic buyer has named them, a 3-year commit says who must still sign.
+  return outcome.signerKnown && economics.coSigned
+    ? `${line}${words.cosign.replace('{signer}', economics.coSigner).replace('{amount}', formatMoneyK(economics.threeYearK))}`
+    : line;
 }
 
 /** "the CFO", "the management committee": a title reads with "the", a name-like role ("Executive Director") too. */
@@ -144,7 +196,7 @@ export function signerPhrase(coSigner: string): string {
 
 /**
  * The champion's note between meetings (Round 14, T7, 3 of 3): one line from the inside, chosen deterministically from
- * deal state, never a live agent (G08). A slip asks for the next step in writing; a 3-year commit over the signing limit
+ * deal state, never a live agent (G08). A slip asks for the next step in writing; a 3-year commit that needs a second signature
  * warns that the co-signer wants the 3-year view; a sized deal asks what Year 1 buys. Nothing new, no note.
  */
 export type ChampionNoteKind = 'warning' | 'postponed' | 'slipped' | 'cosign' | 'sized';
@@ -155,7 +207,7 @@ export function championNoteKind(economics: DealEconomics, state: NoteState): Ch
   if (state.warned) return 'warning';
   if (state.postponed) return 'postponed';
   if (state.slippedBy) return 'slipped';
-  if (state.signerKnown && economics.overLimit && state.beforeProcurement) return 'cosign';
+  if (state.signerKnown && economics.coSigned && state.beforeProcurement) return 'cosign';
   if (state.sized) return 'sized';
   return null;
 }
@@ -200,7 +252,7 @@ export interface CostSheet {
 
 /**
  * Catch the row (Round 14, T8, 3 of 3): the SE's cost sheet, three rows from the deal model, one of them wrong the way
- * a rushed sheet is. Over the signing limit, the 3-year row names the wrong signer; otherwise the Year 1 row prices the
+ * a rushed sheet is. Where a co-signer signs the term, the 3-year row names the wrong signer; otherwise the Year 1 row prices the
  * full forecast instead of the share the buyer committed. Deterministic, one tap, unscored, every path.
  */
 export function costSheet(
@@ -212,11 +264,11 @@ export function costSheet(
   // A discounted figure says so, or the share and the amount would not add up.
   const off = economics.discountPct > 0 ? fillWords(words.off, { pct: economics.discountPct }) : '';
   const committed = `${fillWords(words.share, { pct: economics.yearOneSharePct, amount: formatMoneyK(economics.yearOneK) })}${off}`;
-  const signerWrong = economics.overLimit && economics.signingLimitK !== null;
+  const signerWrong = economics.coSigned;
   const yearOne = signerWrong
     ? committed
     : fillWords(words.share, { pct: 100, amount: formatMoneyK(economics.runRateK) });
-  const threeYear = fillWords(words.signs, { amount: formatMoneyK(economics.threeYearK), name: signerWrong ? ebName : economics.overLimit ? economics.coSigner : ebName });
+  const threeYear = fillWords(words.signs, { amount: formatMoneyK(economics.threeYearK), name: ebName });
   const rows = [
     { label: words.volume, value: economics.volume },
     { label: words.year_one, value: yearOne },
@@ -234,7 +286,7 @@ export function costSheet(
     fixed,
     wrong: signerWrong ? 2 : 1,
     why: signerWrong
-      ? fillWords(words.why_cosign, { limit: formatMoneyK(economics.signingLimitK!), signer: economics.coSigner, name: ebName })
+      ? fillWords(words.why_cosign, { signer: economics.coSigner, name: ebName })
       : fillWords(words.why_commit, { pct: economics.yearOneSharePct })
   };
 }

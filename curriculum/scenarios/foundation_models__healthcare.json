@@ -13,6 +13,7 @@
     "growth_pct": 25,
     "signing_limit_k": 250,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "CMIO",
@@ -90,7 +91,7 @@
     "calendar": { "decision_weeks": 6, "paper_weeks": 4 },
     "commitments": {
       "9": { "ask": "Can you share turnover for the first three clinics by the 10th, as the starting point?", "reply": "You'll have it by the 10th. Those three clinics lose the most nurses." },
-      "10": { "line": "The board already pays a vendor for refill messages. What do I say about them?", "ask": "Will you take the refill contract's end date to the board on the 19th?", "reply": "It's in my board paper for the 19th, beside your three years." },
+      "10": { "line": "The CFO already pays a vendor for refill messages. What do I say about them?", "ask": "Will you take the refill contract's end date to the CFO on the 19th?", "reply": "It's in my paper for the 19th, beside your three years." },
       "11": { "ask": "Could two of your nurses review a hundred drafts on Thursday?", "reply": "Two charge nurses, on Thursday. They'll mark anything they wouldn't send." },
       "12": { "line": "I could find forty physicians who hate their inbox. What do you want from me?", "ask": "Can the first forty physicians be named by Friday, with today's inbox hours beside them?", "reply": "Forty names by Friday. I'll pull the inbox hours myself." }
     },
@@ -179,16 +180,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Nursing and privacy both asked to be here, and neither came to be sold to. What do you need from us?",
+        "strong": "The inbox as your nurses live it. If drafts wouldn't make it safer, we end there. Can we agree on that?",
+        "reply": "We can. Safer first, faster second. In that order."
+      },
       "account_research": {
-        "strong": "I saw nursing leadership named the portal inbox in this year's retention plan. What prompted that?"
+        "buyer_line": "My nurses answer most of those messages. What do you know about it?",
+        "strong": "I saw nursing leadership named the portal inbox in this year's retention plan. What prompted that?",
+        "reply": "Exit interviews. The inbox came up more than pay did."
+      },
+      "discovery_questioning": {
+        "reply": "A message arrives, a nurse sorts it between patients, and the hard ones wait for a physician at night. In winter they wait longer."
       },
       "commercial_insight": {
+        "buyer_line": "Messages get answered. Patients can always call if it's urgent.",
         "strong": "Health systems like yours lose more to nurse turnover from the inbox than they spend on the portal. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, two days to answer a portal message in winter. After, same day, with a clinician signing every reply."
       },
       "answer_first": {
+        "buyer_line": "Respiratory season is coming whether we're ready or not. What should we do first?",
         "strong": "My recommendation: start with primary care messages before respiratory season. Three reasons."
       },
       "listening_summarizing": {
@@ -339,9 +352,9 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "CMIO",
-            "setup": "The board approves the three-year digital health plan next month, and portal drafting is in it.",
-            "partial": "The board wants the separate refill and scheduling vendor ended in the same plan.",
-            "verbatim": "I bring it. The board approves three years only if the refill vendor's contract ends in the same plan."
+            "setup": "The CFO decides on the three-year digital health plan next month, and portal drafting is in it.",
+            "partial": "The CFO wants the separate refill and scheduling vendor ended in the same plan.",
+            "verbatim": "I bring it. The CFO signs three years only if the refill vendor's contract ends in the same plan."
           },
           "metrics": {
             "speaker": "Director of Patient Experience",

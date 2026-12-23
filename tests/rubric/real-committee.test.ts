@@ -82,7 +82,7 @@ describe('real committee: the price squeeze', () => {
         const { rc, state, payload } = setUpRoom(curriculum, { ...path, tier, mode: 'drill', drillIndex });
         const drillId = curriculum.rubrics[tier].drills[drillIndex]!.id;
         const seats = committeeSeats(rc.arc, payload.personas, meetingSpeakers(rc, state));
-        const squeeze = squeezeFor({ tier, sessions, meeting: { tier, mode: 'drill', drillId }, seats, signer: rc.vertical.buyer_reveals.economic_buyer.speaker, coSigner: economics.coSigner, overLimit: economics.overLimit, yearOneK: economics.yearOneK, lines: rc.vertical.squeezes });
+        const squeeze = squeezeFor({ tier, sessions, meeting: { tier, mode: 'drill', drillId }, seats, signer: rc.vertical.buyer_reveals.economic_buyer.speaker, coSigner: economics.coSigner, coSigned: economics.coSigned, yearOneK: economics.yearOneK, lines: rc.vertical.squeezes });
         return { tier, drillId, seats, squeeze };
       })
     );
@@ -310,10 +310,10 @@ describe('real committee: people who affect each other', () => {
     let silent = 0;
     for (const path of paths) {
       const second = silentCoSigner(curriculum, path);
-      const { overLimit } = dealEconomics(curriculum, deal(path));
+      const { coSigned } = dealEconomics(curriculum, deal(path));
       if (!second) continue;
       silent += 1;
-      expect(overLimit, path.where).toBe(true);
+      expect(coSigned, path.where).toBe(true);
       expect(`${second.line}${second.catch}`, path.where).not.toMatch(/[{}]/);
       expect(second.line, path.where).toMatch(/A\$/);
       const { rc, state } = setUpRoom(curriculum, { ...path, tier: 4, mode: 'drill', drillIndex: 0 });
@@ -321,8 +321,8 @@ describe('real committee: people who affect each other', () => {
       while (!roomDone(rs)) rs = pick(rc, rs, 'elite').state;
       expect(rs.sim.turns.some((turn) => turn.interrupt && turn.speakerRole === second.speaker), `${path.where}: ${second.speaker} never spoke`).toBe(true);
     }
-    // The audit counted 33: three authored rooms already seat the second signer under a full title.
-    expect(silent).toBe(30);
+    // A 3-year term always goes to its second signer (2026-12-23), whatever the total, so more deals hear from them.
+    expect(silent).toBe(39);
   });
 
   it('writes the second signer with a real decoy, no tell and short lines', () => {

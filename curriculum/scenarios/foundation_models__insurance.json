@@ -13,6 +13,7 @@
     "growth_pct": 12,
     "signing_limit_k": 800,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Underwriting Operations",
@@ -181,16 +182,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Underwriters are split on this. Half say it will save them and half say it will miss something. How do you want to do this?",
+        "strong": "Start with the submission that went wrong, then what a fair test looks like. If you wouldn't trust any test, we stop. Agreed?",
+        "reply": "Agreed. There's one from the spring we can use."
+      },
       "account_research": {
-        "strong": "I read that underwriting operations moved under the Chief Underwriting Officer this year. What prompted that?"
+        "buyer_line": "I run the desk that reads them. What do you know about it?",
+        "strong": "I read that underwriting operations moved under the Chief Underwriting Officer this year. What prompted that?",
+        "reply": "Each line had its own way of reading a submission. Brokers noticed, and they sent the good risks elsewhere."
+      },
+      "discovery_questioning": {
+        "reply": "The broker emails a submission, an assistant pulls out the schedule, and an underwriter reads it all again to be safe. Then they quote."
       },
       "commercial_insight": {
+        "buyer_line": "My underwriters read every page before they quote. I'm not sure that's a problem.",
         "strong": "Insurers like yours lose more business to slow broker follow-up than to price. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, six days to quote a submission. After, two, proven at an insurer your size."
       },
       "answer_first": {
+        "buyer_line": "The line heads all want to go first. Where should I start?",
         "strong": "My recommendation: start with property schedules, where extraction is checkable. Three reasons."
       },
       "listening_summarizing": {
@@ -341,7 +354,7 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "Chief Underwriting Officer",
-            "setup": "You have five minutes before the executive committee reviews our model agreement.",
+            "setup": "The executive committee reviews our model agreement next, and they still remember the last pilot.",
             "partial": "The committee wants underwriting results tied to the agreement, not just token cost.",
             "verbatim": "I sponsor it. The CFO approves the agreement at the executive committee only if hit ratio is in the business case."
           },

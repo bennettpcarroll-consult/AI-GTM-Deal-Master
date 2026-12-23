@@ -31,6 +31,8 @@ interface CoachInput {
   won: ReadonlySet<SignalId>;
   /** What the deal's stage still needs, most urgent first. */
   needs: readonly SignalId[];
+  /** What the next meeting is there to win. Advice for next time is advice for that meeting (progression audit, 2026-12-23). */
+  upcoming: readonly SignalId[];
   /** Beats saved to come back, by id (an id may carry the meeting's scope in front). */
   missedBeats: readonly string[];
   price?: PriceMove;
@@ -64,7 +66,8 @@ export function coachRead(curriculum: Curriculum, input: CoachInput): CoachRead 
 
   // A win still has a lesson: a price given away, then a move it missed, then what the deal needs next.
   const miss = input.passed ? (input.picks.filter((item) => item.kind === 'trap').at(-1) ?? input.picks.filter((item) => item.kind === 'weak').at(-1)) : pick.kind === 'elite' ? undefined : pick;
-  const need = [...input.needs, ...SIGNAL_IDS].find((signal) => !input.won.has(signal));
+  const open = input.upcoming.filter((signal) => !input.won.has(signal));
+  const need = open.find((signal) => input.needs.includes(signal)) ?? open[0] ?? [...input.needs, ...SIGNAL_IDS].find((signal) => !input.won.has(signal));
   const needMove = curriculum.skills.find((skill) => skill.signal === need)?.talk_track.move;
   const next = (input.price?.answer === 'conceded' ? curriculum.room.coach.conceded : undefined) ?? miss?.next ?? needMove ?? pick.next ?? '';
   const saved = miss && input.missedBeats.some((id) => id === miss.beatId || id.endsWith(`:${miss.beatId}`));

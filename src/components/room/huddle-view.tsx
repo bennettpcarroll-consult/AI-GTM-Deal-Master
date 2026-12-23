@@ -157,7 +157,7 @@ export function HuddleView({
       betweenLines(trajectory, between)
     : [
         coldName
-          ? fill(curriculum.room.memory.breakout, { name: coldName, n: dealMeeting(tier, drillIndex) - 1 })
+          ? fill(curriculum.room.memory.breakout, { name: coldName, n: carry?.meeting ?? dealMeeting(tier, drillIndex) - 1 })
           : carry?.quote
             ? `${fill(curriculum.room.memory.won, { name: memoryName(carry.quote.speakerRole) })} “${carry.quote.content}”`
             : null,

@@ -12,6 +12,7 @@
     "year_one_share_pct": 40,
     "growth_pct": 50,
     "co_signer": "board's tech committee",
+    "term_signer": "buyer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Underwriting Operations",
@@ -182,24 +183,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "A broker told me we're the last to quote and the first to ask for the form again. How do you want to begin?",
+        "strong": "With that broker's last submission, start to quote. If people thinking is the delay, keep it. If it's the steps, we talk. Fair?",
+        "reply": "Fair. I'd hate to learn it was mostly typing."
+      },
       "account_research": {
         "buyer_line": "What do you know about how submissions reach our underwriters?",
-        "strong": "I read that your commercial underwriters re-key broker submissions before they can quote. Which lines wait longest?"
+        "strong": "I read that your commercial underwriters re-key broker submissions before they can quote. Which lines wait longest?",
+        "reply": "Marine and construction. They have the longest schedules and the least patient brokers."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how a broker submission reaches a quote today."
+        "strong": "Walk me through how a broker submission reaches a quote today.",
+        "reply": "It arrives by email, an assistant types it in again, and an underwriter opens the PDF anyway to check. Then we quote, if the broker is still waiting."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. Missing an exclusion worries me more than being slow.",
         "strong": "So the real risk is a missed exclusion, more than being slow. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Our underwriters are careful, and careful takes a while. Brokers know that.",
         "strong": "Specialty insurers usually lose more premium to slow quotes than to price. Here is the pattern we see."
       },
       "value_messaging": {
         "strong": "Today, half a day of re-keying per submission. After, a checked summary in minutes, drawn on the commit you already have."
       },
       "answer_first": {
+        "buyer_line": "July renewals are close and each line wants to be first. What's your advice?",
         "strong": "My recommendation: start with one line of business before the July renewals, then the rest. Three reasons."
       },
       "identify_pain": {

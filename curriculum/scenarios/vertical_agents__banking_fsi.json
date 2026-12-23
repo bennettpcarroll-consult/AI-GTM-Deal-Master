@@ -12,6 +12,7 @@
     "year_one_share_pct": 60,
     "growth_pct": 15,
     "co_signer": "Chief Risk Officer",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Fraud Operations",
@@ -89,7 +90,7 @@
     "calendar": { "decision_weeks": 13, "paper_weeks": 8 },
     "commitments": {
       "9": { "line": "An overturned closure is the thing I get asked about. Where do we begin?", "ask": "Can you record overturned closures for one queue from Monday, so one percent has a baseline?", "reply": "Card fraud records them from Monday. My team samples the rest." },
-      "10": { "ask": "Will you set the BPO exit date with vendor management before the risk papers close on the 15th?", "reply": "The date is set before the 15th. The CFO won't open the paper without it." },
+      "10": { "ask": "Will you set the BPO exit date with vendor management before the risk papers close on the 15th?", "reply": "The date is set before the 15th. The committee won't open the paper without it." },
       "11": { "ask": "Could you ask for twenty closure replays on Friday, chosen by your own validators?", "reply": "Twenty on Friday. My validators will choose without telling you." },
       "12": { "ask": "Which twenty investigators begin in week one, and can I have the list by the 8th?", "reply": "You'll have it by the 8th. I'm putting my best sceptic first." }
     },
@@ -178,16 +179,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "The last vendor closed a fraud alert that wasn't noise. The Chief Risk Officer joined today because of it. What should we expect from you?",
+        "strong": "Questions first. Who owns a wrong closure, and what an alert costs you now. If I can't beat it, I'll say so. Fair?",
+        "reply": "Fair. Ownership is the one nobody answers."
+      },
       "account_research": {
-        "strong": "I read that fraud operations took over the BPO contract from procurement last quarter. What prompted that?"
+        "buyer_line": "I read every wrong closure myself. What do you know about how we work?",
+        "strong": "I read that fraud operations took over the BPO contract from procurement last quarter. What prompted that?",
+        "reply": "Procurement bought it on price per head. Nobody was asking whether the alerts were closed correctly."
+      },
+      "discovery_questioning": {
+        "reply": "The alert goes to the BPO, they clear it or send it up, and my team reopens some of those. Four days is normal."
       },
       "commercial_insight": {
+        "buyer_line": "The BPO clears the queue most weeks and it's cheap. I've had worse.",
         "strong": "Banks like yours spend more clearing noise alerts than they lose to missed fraud. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, four days per alert through the BPO. After, minutes, proven at a bank your size."
       },
       "answer_first": {
+        "buyer_line": "The BPO contract is up and they've offered me a lower rate. What would you do?",
         "strong": "My recommendation: start with card alerts, where the BPO is furthest behind. Three reasons."
       },
       "listening_summarizing": {
@@ -338,9 +351,9 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "Chief Risk Officer",
-            "setup": "You have five minutes before the risk committee votes on ending the BPO contract.",
+            "setup": "The risk committee votes on ending the BPO contract, and it is my paper they will be reading.",
             "partial": "The committee wants the BPO exit and the agent contract in one decision, not two.",
-            "verbatim": "I bring both to the risk committee. The CFO signs the agent contract only if the BPO exit date is in the same paper."
+            "verbatim": "I bring both to the risk committee. I sign the agent contract only if the BPO exit date is in the same paper."
           },
           "metrics": {
             "speaker": "Chief Risk Officer",

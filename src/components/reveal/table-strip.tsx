@@ -46,7 +46,7 @@ export function TableStrip({
       {/* Faces first on the phone too (Round 7, B-020): before the meeting, one compact row of who is in the room. */}
       {preview && (
         <ul data-brief-faces className="flex gap-3 overflow-x-auto pb-1 lg:hidden">
-          {seats.map((seat) => (
+          {seats.filter((seat) => !seat.away).map((seat) => (
             <li key={seat.key} className="flex w-16 shrink-0 flex-col items-center gap-1 text-center">
               <RolePortrait assignment={archetypes[seat.key]!} size="md" posture="open" ringClass="ring-1 ring-rule-strong" />
               <span className="line-clamp-1 w-full text-small font-medium text-ink">{archetypes[seat.key]!.firstName}</span>
@@ -54,8 +54,8 @@ export function TableStrip({
           ))}
         </ul>
       )}
-      <ul className={`${preview && seats.length > 5 ? 'lg:grid-cols-4' : 'table-strip'} hidden gap-3 lg:grid`}>
-        {seats.map((seat) => {
+      <ul className={`${preview && seats.filter((seat) => !seat.away).length > 5 ? 'lg:grid-cols-4' : 'table-strip'} hidden gap-3 lg:grid`}>
+        {seats.filter((seat) => !seat.away).map((seat) => {
           const hasSpoken = spoken.some((role) => matchesSpeaker(seat, role));
           const mood: Posture = presencePosture(state, seat.key, hasSpoken);
           const lit = !preview && Boolean(active && matchesSpeaker(seat, active));

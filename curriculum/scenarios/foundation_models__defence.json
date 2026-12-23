@@ -13,6 +13,7 @@
     "growth_pct": 8,
     "signing_limit_k": 600,
     "co_signer": "CIO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Director, Sustainment Digital",

@@ -13,6 +13,7 @@
     "growth_pct": 10,
     "signing_limit_k": 1000,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Claims Litigation",
@@ -180,16 +181,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "We argued a coverage case for a month before finding an endorsement that settled it. It wasn't in our favor. Can you help with that?",
+        "strong": "I'd like to find out how often it happens. If that case was a one-off, we're done. If not, we look at one line. Agreed?",
+        "reply": "Agreed. I suspect you won't enjoy the answer any more than I did."
+      },
       "account_research": {
-        "strong": "I read that coverage counsel moved into the claims organization this year. What prompted that?"
+        "buyer_line": "The archive is my problem. What do you know about it?",
+        "strong": "I read that coverage counsel moved into the claims organization this year. What prompted that?",
+        "reply": "Claims was settling before counsel had seen the wording. Sitting together was meant to stop that, and it mostly has."
+      },
+      "discovery_questioning": {
+        "reply": "A dispute comes in, a paralegal digs through the archive for the form in force that day, and counsel waits. Endorsements turn up last."
       },
       "commercial_insight": {
+        "buyer_line": "We find the wording in the end. We always have.",
         "strong": "Insurers like yours lose more to late endorsements than to weak coverage arguments. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, five days to a coverage position. After, one day, proven at an insurer your size."
       },
       "answer_first": {
+        "buyer_line": "Litigation wants everything searchable by summer. I doubt that's wise. What do you think?",
         "strong": "My recommendation: index property wordings first, where disputes cost most. Three reasons."
       },
       "listening_summarizing": {
@@ -340,7 +353,7 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "Chief Data Officer",
-            "setup": "You have five minutes before the CFO signs the three-year data budget.",
+            "setup": "The CFO signs one data budget for three years, and it closes at the end of the month.",
             "partial": "The CFO wants the archive retired in the same plan, not kept alongside the index.",
             "verbatim": "I bring the data budget. The CFO signs it only if retiring the archive is in the same paper."
           },

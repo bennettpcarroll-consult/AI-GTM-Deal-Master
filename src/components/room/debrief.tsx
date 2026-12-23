@@ -6,7 +6,7 @@ import { ArrowRight, Check, ChevronDown, Repeat, ShieldAlert, X } from 'lucide-r
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { type ClusterId, type SignalId, type Tier, type VerticalId } from '@/lib/curriculum/schema';
 import { challengeHref } from '@/lib/challenge';
-import { committeeSeats, roomProgress, seatPostureFor, type ArcScene, type RoomState } from '@/lib/deal-room';
+import { committeeSeats, meetingTargets, seated, seatPostureFor, type ArcScene, type RoomState } from '@/lib/deal-room';
 import { splitSpeaker } from '@/lib/reveal';
 import { COLOR, MOTION } from '@/lib/tokens';
 import { WonLine } from '../reveal/thinking-bubble';
@@ -14,14 +14,15 @@ import { RolePortrait } from '../reveal/role-portrait';
 import { shortRole } from '../reveal/wide-table-stage';
 import { assignmentForRole, castLookup } from '@/lib/role-archetypes';
 import { coachRead } from '@/lib/coach-read';
+import { DEAL_MEETINGS } from '@/lib/constants';
 import { compileFollowUp, followUpText, type FollowUp } from '@/lib/follow-up';
 import { needLabel, type Forecast } from '@/lib/forecast';
 import { dealWarned, outcomeOf } from '@/lib/deal-life';
 import { dealBoard, fillBoard, meetingDelta } from '@/lib/deal-board';
-import { dealEconomics, deskLine, formatMoneyK } from '@/lib/deal-economics';
+import { dealEconomics, deskLine, deskStamp, deskVerdict, formatMoneyK, type DeskOutcome } from '@/lib/deal-economics';
 import { DealBoard } from '../deal-board';
 import { type GradeResult } from '@/lib/grader';
-import { beatHref, nextStep, pathFor } from '@/lib/path';
+import { dealMeeting, beatHref, nextStep, pathFor } from '@/lib/path';
 import type { Turn } from '@/lib/simulator';
 import { type SessionRecord } from '@/lib/store';
 import { useAppState } from '@/lib/use-app-state';
@@ -47,6 +48,7 @@ export function Debrief({
   scene,
   personas,
   castSpeakers,
+  away,
   accountSeed,
   onRetry
 }: {
@@ -67,6 +69,8 @@ export function Debrief({
   personas: { role: string }[];
   /** Who speaks in this meeting played well: the same seats the room's table drew from its first frame. */
   castSpeakers: string[];
+  /** Committee members who were not in this meeting. */
+  away: string[];
   accountSeed: string;
   onRetry?: (beatIds: string[]) => void;
 }) {
@@ -130,21 +134,18 @@ export function Debrief({
   const priorSessions = (trajectory?.sessions ?? []).filter((session) => session.id !== record.id);
   const boardRows = dealBoard(curriculum, { sessions: priorSessions }, record);
   const economics = trajectory ? dealEconomics(curriculum, trajectory) : null;
-  const desk = economics
-    ? deskLine(
-        economics,
-        {
-          passed: grade.passed,
-          soft,
-          ended: ended ? after.label : null,
-          sized: boardRows.find((row) => row.signal === 'metrics')?.state === 'proven',
-          signerKnown: boardRows.find((row) => row.signal === 'economic_buyer')?.state === 'proven',
-          walkedOutBy: walkoutRole ? nameOf(walkoutRole) : null,
-          price: record.price
-        },
-        curriculum.room.deal_desk
-      )
-    : null;
+  const needOf = (signal: SignalId) => needLabel(after, signal, signalLabel(signal), curriculum.room.board);
+  const deskOutcome: DeskOutcome = {
+    passed: grade.passed,
+    soft,
+    ended: ended ? after.label : null,
+    sized: boardRows.find((row) => row.signal === 'metrics')?.state === 'proven',
+    stage: after.stage,
+    need: after.needs[0] ? needOf(after.needs[0]) : null,
+    signerKnown: boardRows.find((row) => row.signal === 'economic_buyer')?.state === 'proven',
+    walkedOutBy: walkoutRole ? nameOf(walkoutRole) : null,
+    price: record.price
+  };
   // The key win (Round 11, T6): the last buyer line that verified a signal you came for, in their words.
   const wonTurn = grade.targetSignals
     .filter((signal) => grade.bindings[signal].bars === 4)
@@ -165,7 +166,9 @@ export function Debrief({
       economics && boardRows.some((row) => row.signal === 'metrics' && row.state === 'proven')
         ? fillBoard(curriculum.room.follow_up.money_line, { amount: formatMoneyK(economics.yearOneK), pct: economics.yearOneSharePct, off: economics.discountPct > 0 ? fillBoard(curriculum.room.cost_sheet.off, { pct: economics.discountPct }) : '' })
         : null,
-    signals: grade.targetSignals,
+    // Who backs us, who signs and who we are up against stay in our notes. No seller mails those back to the buyer.
+    signals: grade.targetSignals.filter((signal) => !OURS_ALONE.has(signal)),
+    kept: grade.passed,
     bindings: grade.bindings,
     transcript: record.transcript,
     label: signalLabel,
@@ -173,18 +176,18 @@ export function Debrief({
     // The next step in the email is what the buyer agreed, in their words (Round 12, T5, A-022): the steps or the paper
     // they set out in this meeting. A label like "Linh joins the next meeting" never goes to a buyer.
     next: (() => {
-      const step = (['paper_process', 'decision_process'] as const)
-        .map((signal) => (grade.bindings[signal]?.bars === 4 ? proofTurn(grade.bindings[signal].transcript_turn_id) : undefined))
-        .find(Boolean);
+      const paper = grade.bindings.paper_process;
+      const step = proofTurn(record.commitment?.turnId) ?? (paper?.bars === 4 ? proofTurn(paper.transcript_turn_id) : undefined);
       return step ? `“${step.content}” (${nameOf(step.speakerRole)})` : null;
     })()
   });
 
-  const debriefSeats = committeeSeats(
+  const debriefSeats = seated(committeeSeats(
     scene,
     personas,
-    [...castSpeakers, ...record.transcript.filter((t) => t.speaker === 'buyer' && t.speakerRole).map((t) => t.speakerRole)]
-  ).slice(0, 5);
+    [...castSpeakers, ...record.transcript.filter((t) => t.speaker === 'buyer' && t.speakerRole).map((t) => t.speakerRole)],
+    away
+  )).slice(0, 5);
 
   // The room pays it back (Round 13, T4): the module this meeting named paid off, or comes back before the retry.
   const debriefModule = !isBoss && trajectory ? moduleForMeeting(curriculum, trajectory, grade.targetSignals) : undefined;
@@ -193,17 +196,15 @@ export function Debrief({
 
   const cardWords = curriculum.room.deal_card;
   const slippedText = after.slipped ? fillBoard(curriculum.room.forecast.slipped, { stage: after.slipped.from, n: after.slipped.meeting }) : null;
-  const conceded = record.price?.answer === 'conceded';
   const verdictBad = Boolean(room.walkedOut || !grade.passed);
-  const verdict = desk;
-  const verdictGood = Boolean(grade.passed && !conceded && verdict?.includes('Approved'));
+  const verdict = economics ? deskLine(economics, deskOutcome, curriculum.room.deal_desk) : null;
+  const approved = deskVerdict(deskOutcome) === 'approved';
   // Slipped is for a deal that fell a stage. A first meeting lost at Discovery had nowhere to fall: it is on hold.
-  const stamp = after.slipped ? 'slipped' : verdictGood ? 'approved' : 'held';
+  const stamp = deskStamp(deskVerdict(deskOutcome), Boolean(after.slipped));
   const wonHere = new Set(grade.targetSignals.filter((signal) => grade.bindings[signal]?.bars === 4));
   const deltaRows = boardRows.filter((row) => row.moved || wonHere.has(row.signal)).slice(0, 3);
   const committedHere = record.commitment?.signal ?? null;
   const hasDeltaQuotes = deltaRows.some((row) => Boolean(row.quote));
-  const needOf = (signal: SignalId) => needLabel(after, signal, signalLabel(signal), curriculum.room.board);
   // A lost meeting names what it came for and did not get; a won one names what the next stage still needs.
   const stillOpen = !grade.passed
     ? grade.targetSignals.filter((signal) => !wonHere.has(signal)).map(signalLabel)
@@ -223,16 +224,22 @@ export function Debrief({
     const posture = seatPostureFor(room, seat.key);
     return posture === 'guarded' || posture === 'checking_out' || posture === 'gone';
   });
+  const wonOver = room.walkedOut ? [] : debriefSeats.filter((seat) => seatPostureFor(room, seat.key) === 'leaning_in');
   const allIn = !room.walkedOut && debriefSeats.length > 0 && debriefSeats.every((seat) => seatPostureFor(room, seat.key) === 'leaning_in');
   const mover = wonTurn ? nameOf(wonTurn.speakerRole) : walkoutRole ? nameOf(walkoutRole) : null;
   const roomBase = allIn
     ? fillBoard(cardWords.room_all, { n: debriefSeats.length })
     : fillBoard(cardWords.room_some, {
-        detail: troubled.map((seat) => `${nameOf(seat.key)} ${room.walkedOut && walkoutRole === seat.key ? curriculum.room.meeting_end.walked_out : curriculum.room.posture[seatPostureFor(room, seat.key)]}`).join(', ') || cardWords.so_slipped.replace('{what}', 'The room')
+        detail: [...wonOver, ...troubled].map((seat) => `${nameOf(seat.key)} ${room.walkedOut && walkoutRole === seat.key ? curriculum.room.meeting_end.walked_out : curriculum.room.posture[seatPostureFor(room, seat.key)]}`).join(', ') || cardWords.room_open
       });
   const roomLine = mover && !roomBase.includes(mover) ? `${roomBase} · ${fillBoard(cardWords.room_moved, { name: mover })}` : roomBase;
   const barBoard = boardRows;
   const barProven = barBoard.filter((row) => row.state === 'proven').length;
+  // Every move by its own result: a lost meeting still shows the ones that worked.
+  const strong = room.picks.map((pick) => pick.kind === 'elite');
+  // What the seller walks into next: this same meeting when it was lost, else the one that follows.
+  const nextUp = grade.passed || soft ? dealMeeting(tier, drillIndex) + 1 : dealMeeting(tier, drillIndex);
+  const upcoming = isBoss || !trajectory || nextUp > DEAL_MEETINGS ? [] : meetingTargets(curriculum, trajectory, nextUp);
   // Why, and what next: three lines from the picks this meeting recorded (wave 4, 2026-12-22).
   const coach = coachRead(curriculum, {
     passed: grade.passed,
@@ -242,6 +249,7 @@ export function Debrief({
     targets: grade.targetSignals,
     won: wonHere,
     needs: after.needs,
+    upcoming,
     missedBeats,
     price: record.price
   });
@@ -271,11 +279,11 @@ export function Debrief({
               </p>
             ) : (
               <ProgressBar
-                value={roomProgress(room).max}
-                max={roomProgress(room).max}
-                label="Drill complete"
-                caption={`${roomProgress(room).max} of ${roomProgress(room).max}`}
-                tone={grade.passed ? 'profit' : 'leak'}
+                value={room.picks.length}
+                max={room.picks.length}
+                label="Moves in this meeting"
+                caption={fillBoard(curriculum.room.coach.strong, { n: strong.filter(Boolean).length, total: strong.length })}
+                marks={strong}
               />
             )}
           </div>
@@ -295,12 +303,12 @@ export function Debrief({
               <DebriefHeader
                 status={`${curriculum.room.deal_desk.label} · ${verdict ?? ''}`}
                 title={soWhat}
-                tone={verdictBad ? 'leak' : verdictGood ? 'profit' : 'ink'}
+                tone={verdictBad ? 'leak' : approved ? 'profit' : 'ink'}
               />
-              {/* An ended deal carries no stamp: there is nothing left for the desk to approve, hold or slip. */}
+              {/* No stamp where the desk decided nothing: an ended deal, or a won meeting on a deal it has not qualified yet. */}
               {/* The Deal Desk's inked stamp (2026-12-21, Benney's art): an earned verdict, not a caption. Decorative: the
                   status line above says it for screen readers. */}
-              {!ended && (
+              {stamp && (
                 <img
                   data-desk-stamp={stamp}
                   {...stampArt(stamp)}
@@ -529,7 +537,7 @@ export function Debrief({
                 <div className="flex flex-wrap items-start gap-4 border-t border-hairline pt-4">
                   <FollowUpCard followUp={followUp} compact />
                   {grade.passed && (
-                    <button type="button" data-challenge-share="" onClick={() => void shareMeeting()} className="t-small font-medium text-ink hover:underline">
+                    <button type="button" data-challenge-share="" onClick={() => void shareMeeting()} className="inline-flex min-h-tap items-center t-small font-medium text-ink hover:underline">
                       {shared ? curriculum.room.share.done : cardWords.share_label}
                     </button>
                   )}
@@ -559,6 +567,8 @@ export function failReason(grade: { score: number; verifiedCount: number; target
   return grade.score < 75 ? 'Score 75% to pass.' : 'Score higher to pass.';
 }
 
+const OURS_ALONE: ReadonlySet<SignalId> = new Set<SignalId>(['champion', 'economic_buyer', 'competition', 'decision_process']);
+
 /** The follow-up a seller sends after the call, ready to copy (zero typing). */
 function FollowUpCard({ followUp, compact = false }: { followUp: FollowUp; compact?: boolean }) {
   const words = loadCurriculum().room.follow_up;
@@ -584,7 +594,7 @@ function FollowUpCard({ followUp, compact = false }: { followUp: FollowUp; compa
         data-follow-up-toggle=""
         aria-expanded={open}
         onClick={toggle}
-        className="t-small font-medium text-ink hover:underline"
+        className="inline-flex min-h-tap items-center t-small font-medium text-ink hover:underline"
       >
         {copied ? words.copied : compact ? loadCurriculum().room.deal_card.follow_email : words.title}
       </button>
@@ -595,10 +605,12 @@ function FollowUpCard({ followUp, compact = false }: { followUp: FollowUp; compa
             <span className="font-medium text-ink">{item.label}:</span> <span className="italic">“{item.quote}”</span> <span className="text-slate">({item.by})</span>
           </p>
         ))}
-        {followUp.confirmed.length === 0 && <p className="text-slate">{words.none}</p>}
+        {followUp.confirmed.length === 0 && <p className="text-slate">{followUp.kept ? words.kept : words.none}</p>}
         {followUp.money && (
           <p data-follow-up-money="">
             {words.money} {followUp.money}
+            {/* Our label, not the seller's words: it is never copied into the note. */}
+            <span className="text-slate"> {loadCurriculum().room.economics.simulated}</span>
           </p>
         )}
         {followUp.gaps.length > 0 && (

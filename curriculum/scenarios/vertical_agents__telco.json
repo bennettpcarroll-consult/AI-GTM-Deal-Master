@@ -13,6 +13,7 @@
     "growth_pct": 0,
     "signing_limit_k": 300,
     "co_signer": "Executive Director",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Finance Director, Consumer",

@@ -94,11 +94,12 @@
   },
   "follow_up": {
     "open": "Thanks for the time today. What I heard:",
+    "kept": "That was useful, and I have what I came for. The next step follows separately.",
     "none": "I would value ten minutes to pick up where we left it.",
     "gaps": "Still to confirm:",
     "next": "Next step:",
     "money": "Sizing we will work from:",
-    "money_line": "Year 1 {amount} at {pct}% of the forecast{off}, the rest on demand (simulated).",
+    "money_line": "Year 1 {amount} at {pct}% of the forecast{off}, the rest on demand.",
     "title": "Your follow-up",
     "copy": "Copy for Monday",
     "copied": "Copied",
@@ -145,17 +146,8 @@
     "signs": "{amount} · {name} signs",
     "right": "Right.",
     "not_that": "Not that row.",
-    "why_cosign": "Above {limit}, the {signer} signs, not {name}.",
+    "why_cosign": "A 3-year term goes to the {signer}, not {name}.",
     "why_commit": "They commit {pct}% in year one; the rest runs on demand."
-  },
-  "pushback": {
-    "hold": "Hold price; tie it to the validation exit",
-    "trade": "Trade: {band}% off for a 3-year term",
-    "concede": "Give {ask}% to get it on the agenda",
-    "held": "Price held · {name} accepts the terms",
-    "traded": "{band}% for a 3-year term · inside the band",
-    "conceded": "{ask}% off Year 1 · over the {band}% band; the deal desk will block it",
-    "band": "Desk band: {own}% alone, {band}% with a 3-year term"
   },
   "coach": {
     "title": "The CRO's read",
@@ -165,24 +157,8 @@
     "next": "Next time",
     "returns": "{name} will raise this again.",
     "conceded": "Trade the discount for a longer term. Never give it for nothing.",
-    "record": "Meeting record"
-  },
-  "deal_desk": {
-    "label": "Deal desk",
-    "approved": "Approved at {amount} Year 1",
-    "unsized": "Next meeting set · Year 1 not sized",
-    "none": "No next step",
-    "soft": "Next meeting set · proof still open",
-    "walked": "On hold · {name} walked out",
-    "cosign": " · {signer} signs the 3-year {amount}",
-    "conceded": "Held · {pct}% off is past the band",
-    "now": " · Year 1 now {amount}",
-    "traded": " · {pct}% off for a 3-year term",
-    "stamp": {
-      "approved": "Approved",
-      "held": "Held",
-      "slipped": "Slipped"
-    }
+    "record": "Meeting record",
+    "strong": "{n} of {total} strong"
   },
   "economics": {
     "sized": "{amount} Year 1 · Simulated",
@@ -195,10 +171,10 @@
     "heard": "Heard",
     "at_risk": "Re-test",
     "new_tag": "New",
-    "claimed": "Claimed",
-    "corroborated": "Corroborated",
-    "committed": "Committed",
-    "level_in": "{level} in meeting {n}",
+    "claimed": "Said once",
+    "corroborated": "Confirmed twice",
+    "committed": "Dated step",
+    "level_in": "{level} · meeting {n}",
     "again": "{signal} again",
     "dates": "{n} of {total} dated steps agreed",
     "resolve_in": "Resolve in meeting {n}",
@@ -333,7 +309,7 @@
     "last_label": "Last meeting",
     "joins": "{name} joins",
     "signs": "Signs",
-    "signs_sub": "Above {name}'s {limit} · 3-year {amount} · Simulated",
+    "signs_sub": "The {signer} signs the 3-year {amount} · Simulated",
     "cooled": "{name} cooled.",
     "goal_one": "Meeting {n}: win {a}.",
     "goal_two": "Meeting {n}: win {a} and {b}.",
@@ -353,6 +329,7 @@
     "so_none": "Nothing won. {open} still open.",
     "room_all": "Room: all {n} leaning in",
     "room_some": "Room: {detail}",
+    "room_open": "nobody has moved yet",
     "room_moved": "{name} moved most",
     "follow_email": "Follow-up email",
     "up_next": "Up next: {title}",
@@ -462,7 +439,7 @@
     },
     "room_controls": {
       "title": "Live room",
-      "body": "Seats and the Veto badge react to every move.",
+      "body": "People react one by one, so watch who you answer.",
       "keys": "Keys 1–3 answer."
     },
     "brief_drawer": {

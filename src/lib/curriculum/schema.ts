@@ -338,6 +338,9 @@ export const calendarSchema = z.object({ decision_weeks: z.number().int().min(1)
 const commitmentSchema = z.object({ line: nonEmpty.optional(), ask: nonEmpty, reply: nonEmpty });
 const commitmentsShape = { '9': commitmentSchema, '10': commitmentSchema, '11': commitmentSchema, '12': commitmentSchema };
 
+/** A deal's own lines for a skill's beat: what the buyer opens with, the strong move and the buyer's answer to it. */
+const repOverrideSchema = z.object({ buyer_line: nonEmpty.optional(), strong: nonEmpty.optional(), reply: nonEmpty.optional() }).strict();
+
 export const pathDealSchema = z.object({
   buying_committee: committeeSchema,
   veto_holder: z.object({ role: nonEmpty, reason: nonEmpty }),
@@ -352,7 +355,7 @@ export const pathDealSchema = z.object({
   /** The seller's elite lines for this deal, so a data deal never hears a compute question. */
   talk_tracks: z.object(talkTracksShape),
   /** This deal's version of a skill's buyer line or strong reply, used in deal-room beats. */
-  rep_overrides: z.record(skillIdSchema, z.object({ buyer_line: nonEmpty.optional(), strong: nonEmpty.optional() })).optional(),
+  rep_overrides: z.record(skillIdSchema, repOverrideSchema).optional(),
   /**
    * Pillar-specific buyer lines and ladders, keyed by tier ("2"), or by tier and drill ("2.3") when two drills
    * in one pillar play the same signal. A pillar that revisits a signal plays a new situation (Pillar 03 is
@@ -493,6 +496,12 @@ export const scenarioSchema = z.object({
     signing_limit_k: z.number().int().positive().optional(),
     /** Who signs above that limit, in the economic buyer's own words ("CFO", "management committee"). */
     co_signer: nonEmpty,
+    /**
+     * Who puts their name to a multi-year term (progression audit, 2026-12-23). The limit above is a yearly one, so a 3-year
+     * total never says who signs: the buyers' own lines do. Nearly always the co-signer; `buyer` where the term draws on a
+     * commitment the economic buyer already holds.
+     */
+    term_signer: z.enum(['co_signer', 'buyer']),
     reveals: z.object({ forecast: revealLineSchema, ramp: revealLineSchema })
   }),
   fit: scenarioFitSchema,
@@ -535,7 +544,7 @@ export const seatDealSchema = z
     objections: z.array(seatObjectionSchema).min(2),
     buyer_reveals: z.object(buyerRevealsShape).partial(),
     talk_tracks: z.object(talkTracksShape).partial(),
-    rep_overrides: z.record(skillIdSchema, z.object({ buyer_line: nonEmpty.optional(), strong: nonEmpty.optional() })).optional(),
+    rep_overrides: z.record(skillIdSchema, repOverrideSchema).optional(),
     traps: z.record(skillIdSchema, seatTrapSchema),
     /** The dated steps this company asks for, where its deal differs from the path's. */
     commitments: z.object(commitmentsShape).partial().optional(),
@@ -589,7 +598,7 @@ export const roomSchema = z.object({
   silence_tell: z.tuple([nonEmpty, nonEmpty]),
   /** The Monday follow-up's fixed words (R2, C14); every other line is the buyer's own, from bound turns. */
   share: z.object({ cta: nonEmpty, done: nonEmpty, title: nonEmpty }),
-  follow_up: z.object({ open: nonEmpty, open_none: nonEmpty, none: nonEmpty, gaps: nonEmpty, next: nonEmpty, money: nonEmpty, money_line: nonEmpty, title: nonEmpty, copy: nonEmpty, copied: nonEmpty, book: nonEmpty }),
+  follow_up: z.object({ kept: nonEmpty, open: nonEmpty, open_none: nonEmpty, none: nonEmpty, gaps: nonEmpty, next: nonEmpty, money: nonEmpty, money_line: nonEmpty, title: nonEmpty, copy: nonEmpty, copied: nonEmpty, book: nonEmpty }),
   /** The debrief leads with the deal (R2, C13 / AG-UX-23): did the meeting earn the next one. */
   /** Between meetings (Round 14, T7): one note from the inside, chosen from deal state; `{name}`, `{signer}`, `{amount}` filled in. */
   champion_note: z.object({
@@ -616,8 +625,8 @@ export const roomSchema = z.object({
   ladder: z.object({ title: nonEmpty, body: nonEmpty, close: nonEmpty }),
   /** One deal desk line on the debrief (Round 14, T3): approved at the Year 1 figure, or why not. Replaces the score line. */
   /** The debrief's three lines (rigor audit 2026-12-21, wave 4): the move, what the buyer heard, what to do next time. */
-  coach: z.object({ title: nonEmpty, earned: nonEmpty, turned: nonEmpty, heard: z.string().includes('{name}'), next: nonEmpty, returns: z.string().includes('{name}'), conceded: nonEmpty, record: nonEmpty }),
-  deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, unsized: nonEmpty, none: nonEmpty, soft: nonEmpty, walked: nonEmpty, cosign: nonEmpty, conceded: nonEmpty, now: nonEmpty, traded: nonEmpty, stamp: z.object({ approved: nonEmpty, held: nonEmpty, slipped: nonEmpty }) }),
+  coach: z.object({ title: nonEmpty, earned: nonEmpty, turned: nonEmpty, heard: z.string().includes('{name}'), next: nonEmpty, returns: z.string().includes('{name}'), conceded: nonEmpty, record: nonEmpty, strong: z.string().includes('{total}') }),
+  deal_desk: z.object({ label: nonEmpty, approved: nonEmpty, sized: nonEmpty, need: nonEmpty, unsized: nonEmpty, none: nonEmpty, soft: nonEmpty, walked: nonEmpty, cosign: nonEmpty, conceded: nonEmpty, now: nonEmpty, traded: nonEmpty, stamp: z.object({ approved: nonEmpty, held: nonEmpty, slipped: nonEmpty }) }),
   /** The one money line (Round 14, T1): `{amount}` from src/lib/deal-economics.ts once the volume is proven, else `{holder}`. */
   economics: z.object({ sized: nonEmpty, unsized: nonEmpty, simulated: nonEmpty }),
   /** How a meeting ends on screen (Round 7, T2): the top bar, the last beat and the plate of the seat that walked. */
@@ -815,6 +824,7 @@ export const roomSchema = z.object({
     so_none: nonEmpty,
     room_all: nonEmpty,
     room_some: nonEmpty,
+    room_open: nonEmpty,
     room_moved: nonEmpty,
     follow_email: nonEmpty,
     up_next: nonEmpty,
@@ -987,6 +997,8 @@ export const roomSchema = z.object({
    * voice. {amount} is that commit. The speaker comes from the deal.
    */
   co_sign: z.array(interruptSchema.omit({ speaker: true })).min(3),
+  /** The first line of a meeting held again (progression audit, 2026-12-23): how the last try ended, from the person it lost. */
+  repair: z.object({ walked_out: z.array(nonEmpty).min(3), no_step: z.array(nonEmpty).min(3) }),
   /** Under a strong move that cooled somebody else. {name} is who. */
   cools: nonEmpty,
   /** How the brief states each person's link. {name} is the other person. */
@@ -1071,7 +1083,24 @@ export const arcSchema = z.object({
     /** A real company played as a simulation says so wherever the account appears (Benney, 2026-12-06: name CBA, people simulated). */
     disclosure: z.string().optional(),
     /** The deal's size from the arc's own economics, shown beside the forecast stage. basis says how it was reached. */
-    value: z.object({ amount: z.string().max(24), basis: z.string().max(90) }).optional()
+    value: z.object({ amount: z.string().max(24), basis: z.string().max(90) }).optional(),
+    /** The account's position in a sentence or two, where no case file tells it: the Deal page and the Brief open on it. */
+    situation: nonEmpty.optional(),
+    /**
+     * Who signs and who holds the volume, as this arc's own people say it (progression audit, 2026-12-23). The scenario
+     * underneath belongs to another committee, so an arc that leaned on it named signers nobody in the deal had met.
+     */
+    signing: z
+      .object({
+        limit_k: z.number().int().positive(),
+        co_signer: nonEmpty,
+        /** "Name, Role", from the arc's cast. */
+        volume_holder: nonEmpty,
+        volume: nonEmpty,
+        year_one_share_pct: z.number().int().min(5).max(100),
+        growth_pct: z.number().int().min(0).max(200)
+      })
+      .strict()
   }),
   pillars: z
     .array(

@@ -4,6 +4,7 @@
   "vertical": "banking_fsi",
   "seat": "mistral",
   "account": {
+    "signing": {"limit_k": 750, "co_signer": "CFO", "volume_holder": "Deepa Nair, Head of Cloud FinOps", "volume": "6,000 credit memos a month", "year_one_share_pct": 40, "growth_pct": 15},
     "name": "Commonwealth Bank",
     "summary": "Australia's largest bank: ChatGPT Enterprise on 50,000 desks, its own AI compute coming online, and credit memos stuck in pilot.",
     "intel": [
@@ -60,7 +61,7 @@
           "id": "d1",
           "title": "Find the workload and the number",
           "glyph": "chart-line",
-          "setting": "First meeting in Sydney. Nadia asked for it after her team tested Mistral weights on old credit memos. Ewan from model risk joins for twenty minutes.",
+          "setting": "First meeting in Sydney. Nadia asked for it after her team tested Mistral weights on old credit memos. Ewan from model risk has asked to sit in.",
           "beats": [
             {
               "id": "hb-t1-d1-1",
@@ -615,7 +616,7 @@
       ],
       "capstone": {
         "title": "The CTO walks in",
-        "setting": "The weekly AI review. Callum Fraser, Chief Technology Officer, sits in for the last fifteen minutes.",
+        "setting": "The weekly AI review. Callum Fraser, Chief Technology Officer, is in the chair this week.",
         "curveball": "The CTO joins unannounced and asks why the bank needs a second AI lab at all.",
         "beats": [
           {
@@ -792,7 +793,7 @@
           "id": "d1",
           "title": "Teach the insight",
           "glyph": "presentation",
-          "setting": "Harriet Aldridge, Chief Risk Officer, gives you twenty minutes before her risk committee.",
+          "setting": "Harriet Aldridge, Chief Risk Officer, sees you ahead of her risk committee.",
           "beats": [
             {
               "id": "hb-t2-d1-1",
@@ -2356,12 +2357,12 @@
           "id": "d1",
           "title": "Answer first to the COO",
           "glyph": "message-square-text",
-          "setting": "Gemma Whitaker, Chief Operating Officer, gives you ten minutes between board papers.",
+          "setting": "Gemma Whitaker, Chief Operating Officer, sees you between board papers.",
           "beats": [
             {
               "id": "hb-t4-d1-1",
               "speaker": "kate",
-              "line": "I've read the pilot summary. Ten minutes. What are you asking for?",
+              "line": "I've read the pilot summary, so I know what it did. What do you want from the bank?",
               "skill": "answer_first",
               "goal": "Answer first",
               "why": "Executives decide in the first sentence. Lead with the ask and the outcome; background buries it.",
@@ -2374,7 +2375,7 @@
                 {
                   "kind": "weak",
                   "text": "Let me start with some background on the pilot and how Ewan's three gates were set and passed.",
-                  "reply": "I said ten minutes.",
+                  "reply": "That's in the summary. I asked what you want.",
                   "failure": "bury_the_answer"
                 },
                 {

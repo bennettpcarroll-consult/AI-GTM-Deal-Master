@@ -13,6 +13,7 @@
     "growth_pct": 60,
     "signing_limit_k": 1500,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Director of Interoperability",
@@ -182,24 +183,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "A patient told our agent about a new allergy. It never reached the chart. The CMIO noticed. What do you want to cover?",
+        "strong": "That allergy, step by step. If your current interfaces can fix it, use them. If not, we look at one layer. Fair?",
+        "reply": "Fair. The CMIO will correct you if you skip a step."
+      },
       "account_research": {
         "buyer_line": "Tell me what you already know about our patient-facing agents.",
-        "strong": "I read your scheduling, messaging and referral agents each came from a different place. Who decides how they reach the EHR?"
+        "strong": "I read your scheduling, messaging and referral agents each came from a different place. Who decides how they reach the EHR?",
+        "reply": "Each vendor asks the EHR team, and the EHR team decides one at a time. There's no single owner."
       },
       "discovery_questioning": {
-        "strong": "Walk me through what happens when a patient asks an agent something only the EHR can answer."
+        "strong": "Walk me through what happens when a patient asks an agent something only the EHR can answer.",
+        "reply": "The agent tries its own interface, and if the answer isn't there it hands the patient to the contact centre. Then a person looks it up."
       },
       "listening_summarizing": {
         "buyer_line": "Before you go on. Interfaces are a symptom. The real worry is agents seeing more of a chart than they should.",
         "strong": "So the real worry is agents seeing more of a chart than they should, and interfaces are the symptom. Is that it?"
       },
       "commercial_insight": {
+        "buyer_line": "Patients get an answer in the end, even if it's from a person. I can defend that.",
         "strong": "Most health systems we see pay three vendors to build one EHR interface. Here is the bill for that duplication."
       },
       "value_messaging": {
         "strong": "Today, each agent needs its own EHR interface. After, one governed set of APIs, with each agent seeing only what its task needs."
       },
       "answer_first": {
+        "buyer_line": "Two more vendors want access to the EHR this quarter. What's your recommendation?",
         "strong": "My recommendation: put scheduling and messaging on first, and hold billing until the CMIO signs off. Three reasons."
       },
       "identify_pain": {

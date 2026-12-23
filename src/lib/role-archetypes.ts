@@ -195,7 +195,8 @@ export function assignRoomArchetypes<T extends { key: string; name: string; role
 }
 
 /** A seat at the table, as the room's table strip draws it. */
-export type CastSeat = { key: string; name: string; role: string };
+/** `away`: on the committee, not in this meeting. They keep their name and face and are not drawn (deal-room.ts, seated). */
+export type CastSeat = { key: string; name: string; role: string; away?: boolean };
 
 /** True when a transcript speaker ("Eleni, Head of …" or a bare role) sits in this seat. */
 export function seatMatchesSpeaker(seat: CastSeat, speaker?: string | null): boolean {

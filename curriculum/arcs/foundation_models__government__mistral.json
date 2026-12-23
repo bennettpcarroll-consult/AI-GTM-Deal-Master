@@ -4,6 +4,7 @@
   "vertical": "government",
   "seat": "mistral",
   "account": {
+    "signing": {"limit_k": 500, "co_signer": "CFO", "volume_holder": "Grace Liu, Director, ICT Finance", "volume": "12,000 reviews a month", "year_one_share_pct": 40, "growth_pct": 10},
     "name": "Federal agency",
     "summary": "A federal service-delivery agency: GovAI and GovAI Chat for every officer, its own GPUs coming online, and review summaries stuck in pilot.",
     "intel": [
@@ -59,7 +60,7 @@
           "id": "d1",
           "title": "Find the workload and the number",
           "glyph": "chart-line",
-          "setting": "First meeting in Canberra. Kavita asked for it after her team ran Mistral weights on old review files in a test enclave. Marcus from AI assurance joins for twenty minutes.",
+          "setting": "First meeting in Canberra. Kavita asked for it after her team ran Mistral weights on old review files in a test enclave. Marcus from AI assurance has asked to sit in.",
           "beats": [
             {
               "id": "fa-t1-d1-1",
@@ -612,7 +613,7 @@
       ],
       "capstone": {
         "title": "The CIO walks in",
-        "setting": "The monthly AI steering meeting. Tariq Haddad, Chief Information Officer, sits in for the last fifteen minutes.",
+        "setting": "The monthly AI steering meeting. Tariq Haddad, Chief Information Officer, is in the chair this month.",
         "curveball": "The CIO joins unannounced and asks why the agency needs models of its own when GovAI already exists.",
         "beats": [
           {
@@ -790,7 +791,7 @@
           "id": "d1",
           "title": "Teach the insight",
           "glyph": "presentation",
-          "setting": "Ingrid Lowe, Chief Risk Officer, gives you twenty minutes before her risk committee.",
+          "setting": "Ingrid Lowe, Chief Risk Officer, sees you ahead of her risk committee.",
           "beats": [
             {
               "id": "fa-t2-d1-1",
@@ -2354,12 +2355,12 @@
           "id": "d1",
           "title": "Answer first to the deputy secretary",
           "glyph": "message-square-text",
-          "setting": "Sofia Marchetti, Deputy Secretary, Service Delivery, gives you ten minutes between briefings for the minister.",
+          "setting": "Sofia Marchetti, Deputy Secretary, Service Delivery, sees you between briefings for the minister.",
           "beats": [
             {
               "id": "fa-t4-d1-1",
               "speaker": "kate",
-              "line": "I've read the pilot summary. Ten minutes. What are you asking for?",
+              "line": "Marcus passed all three gates, and he doesn't pass much. What decision do you need from me?",
               "skill": "answer_first",
               "goal": "Answer first",
               "why": "Executives decide in the first sentence. Lead with the ask and the outcome; background buries it.",
@@ -2372,7 +2373,7 @@
                 {
                   "kind": "weak",
                   "text": "Let me start with some background on the pilot, and how Marcus's three gates were set and passed.",
-                  "reply": "I said ten minutes.",
+                  "reply": "I've read how Marcus ran it. What's the decision?",
                   "failure": "bury_the_answer"
                 },
                 {

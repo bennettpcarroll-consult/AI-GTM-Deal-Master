@@ -13,6 +13,7 @@
     "growth_pct": 50,
     "signing_limit_k": 2500,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "VP Supply Chain",
@@ -181,24 +182,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "We ran out of lettuce in four hundred restaurants with a full warehouse two states away. Where do you want to start?",
+        "strong": "With that week. If your planners couldn't have known, that's one problem. If they could, it's another. Can we find out which?",
+        "reply": "Let's find out. I've heard both versions."
+      },
       "account_research": {
         "buyer_line": "What do you know about how we handle a supplier miss?",
-        "strong": "I read your planners work from weekly spreadsheets. What happens on the day a supplier misses?"
+        "strong": "I read your planners work from weekly spreadsheets. What happens on the day a supplier misses?",
+        "reply": "Phones. My planners start at the top of the distributor list and work down."
       },
       "discovery_questioning": {
-        "strong": "Walk me through the last supplier miss, from the call to the restaurants that ran out."
+        "strong": "Walk me through the last supplier miss, from the call to the restaurants that ran out.",
+        "reply": "The supplier calls, planning rings round, and some restaurants hear in time. Others find out when the delivery is short."
       },
       "listening_summarizing": {
         "buyer_line": "Hang on. Speed is not it. Planners do not trust any number that is not theirs.",
         "strong": "So it is planners trusting the numbers, more than speed. Have I got that right?"
       },
       "commercial_insight": {
+        "buyer_line": "We run six thousand restaurants and most days they have everything. That's not luck.",
         "strong": "Chains that reallocate on one live picture usually find the stock already exists, just at the wrong distributor. Here is the pattern."
       },
       "value_messaging": {
         "strong": "Today, planners phone distributors one by one. After, they see every distributor at once and approve a move in minutes."
       },
       "answer_first": {
+        "buyer_line": "Franchisees want a promise from me before summer. What can I promise?",
         "strong": "My recommendation: run the bootcamp on last summer's shortages, and let food safety set the rules first. Three reasons."
       },
       "identify_pain": {

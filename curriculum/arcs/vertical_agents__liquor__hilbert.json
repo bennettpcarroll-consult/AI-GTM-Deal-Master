@@ -4,6 +4,7 @@
   "vertical": "liquor",
   "seat": "hilbert",
   "account": {
+    "signing": {"limit_k": 150, "co_signer": "CFO", "volume_holder": "Jisoo Park, Finance Director, Retail", "volume": "about 2.5 million members on personalised offers", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Dan Murphy's",
     "summary": "Price leadership won share and cost 86 bps of retail margin. My Dan's offers already run on in-house machine learning. The open question is how deep each offer goes, and for whom.",
     "intel": [
@@ -60,7 +61,7 @@
           "id": "d1",
           "title": "Find the decision and the number",
           "glyph": "chart-line",
-          "setting": "First meeting in Melbourne. Meera asked for it after hearing how discount-sensitivity labels work. Tane from responsible service joins for twenty minutes.",
+          "setting": "First meeting in Melbourne. Meera asked for it after hearing how discount-sensitivity labels work. Tane from responsible service has asked to sit in.",
           "beats": [
             {
               "id": "dm-t1-d1-1",
@@ -615,7 +616,7 @@
       ],
       "capstone": {
         "title": "The digital chief walks in",
-        "setting": "The monthly My Dan's review. Rafael Ortega, Chief Customer and Digital Officer, sits in for the last fifteen minutes.",
+        "setting": "The monthly My Dan's review. Rafael Ortega, Chief Customer and Digital Officer, is in the chair this month.",
         "curveball": "The digital chief joins unannounced and asks why Dan Murphy's needs a vendor when its own engine already personalises offers.",
         "beats": [
           {
@@ -794,7 +795,7 @@
           "id": "d1",
           "title": "Teach the insight",
           "glyph": "presentation",
-          "setting": "Chidinma Eze, General Manager of Pricing and Promotions, gives you twenty minutes between price-check reviews.",
+          "setting": "Chidinma Eze, General Manager of Pricing and Promotions, sees you between price-check reviews.",
           "beats": [
             {
               "id": "dm-t2-d1-1",
@@ -2357,12 +2358,12 @@
           "id": "d1",
           "title": "Answer first to the CEO",
           "glyph": "message-square-text",
-          "setting": "Haruka Watanabe, Chief Executive of Retail, gives you ten minutes before the trading update.",
+          "setting": "Haruka Watanabe, Chief Executive of Retail, sees you ahead of the trading update.",
           "beats": [
             {
               "id": "dm-t4-d1-1",
               "speaker": "kate",
-              "line": "I've read the pilot summary. Ten minutes. What are you asking for?",
+              "line": "Tane signed this off, and he's stopped bigger things than you. What are you here to ask for?",
               "skill": "answer_first",
               "goal": "Answer first",
               "why": "Answer first: term, scope, proof and price in one breath.",
@@ -2375,7 +2376,7 @@
                 {
                   "kind": "weak",
                   "text": "Could I start with some background on Hilbert and how the platform works?",
-                  "reply": "Ten minutes. No.",
+                  "reply": "I didn't ask how it works. I asked what you're here for.",
                   "failure": "bury_the_answer"
                 },
                 {

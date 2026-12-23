@@ -13,6 +13,7 @@
     "growth_pct": 50,
     "signing_limit_k": 300,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Director of Commercial Contracts",
@@ -181,24 +182,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Marketing signed an influencer before we'd sent the contract. They got tired of waiting for us. So marketing is here too. What do you need?",
+        "strong": "The two weeks, day by day. If most of it is lawyers thinking, leave it alone. If it's drafting, we can help with that. Agreed?",
+        "reply": "Agreed. Marketing will tell you it's all us."
+      },
       "account_research": {
         "buyer_line": "What do you know about how our legal team works?",
-        "strong": "I read your team drafts supplier, marketing and influencer agreements in-house. Which type waits longest?"
+        "strong": "I read your team drafts supplier, marketing and influencer agreements in-house. Which type waits longest?",
+        "reply": "Influencer agreements. They're small, they're urgent, and they're always last in line."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how a supplier agreement goes from a business request to a first draft today."
+        "strong": "Walk me through how a supplier agreement goes from a business request to a first draft today.",
+        "reply": "They email us, someone hunts for a template, drafts it by hand, and I change the liability clause. Most of it is waiting for a person."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. Speed matters less to me than whether a draft keeps our liability and data positions.",
         "strong": "So what matters most is whether a draft keeps your liability and data positions, more than speed. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Every contract that leaves here is right. If that takes two weeks, it takes two weeks.",
         "strong": "Retail legal teams usually lose more time finding the right template than drafting. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, two weeks to a first draft. After, a playbook draft in a day that your contract manager checks."
       },
       "answer_first": {
+        "buyer_line": "The holiday supplier contracts are landing and I have the same forty-five people. What do I do?",
         "strong": "My recommendation: start with supplier agreements before the holiday run, then marketing. Three reasons."
       },
       "identify_pain": {

@@ -16,7 +16,8 @@ export function ProgressBar({
   lead,
   caption,
   detail,
-  tone = 'profit'
+  tone = 'profit',
+  marks
 }: {
   value: number;
   max: number;
@@ -27,11 +28,13 @@ export function ProgressBar({
   detail?: string;
   /** `leak` paints the filled part red: a meeting that ended on a walk-out (Round 14, A-014). */
   tone?: 'profit' | 'leak';
+  /** One result a segment, in order, so a mixed meeting shows which moves worked (progression audit, 2026-12-23). */
+  marks?: readonly boolean[];
 }) {
   const fill = tone === 'leak' ? 'bg-leak' : 'bg-profit';
   const clamped = max <= 0 ? 0 : Math.max(0, Math.min(max, value));
   const percent = max === 0 ? 0 : Math.min(100, Math.round((clamped / max) * 100));
-  const segmented = max > 0 && max <= 6;
+  const segmented = (max > 0 && max <= 6) || (max > 0 && marks?.length === max);
   const count = caption ?? (max > 0 ? `${clamped} of ${max}` : undefined);
 
   return (
@@ -55,7 +58,7 @@ export function ProgressBar({
               <span
                 key={idx}
                 className={`h-full flex-1 rounded-full transition-colors duration-bar ease-out ${
-                  filled ? fill : 'bg-muted ring-1 ring-inset ring-rule'
+                  filled ? (marks ? (marks[idx] ? 'bg-profit' : 'bg-leak') : fill) : 'bg-muted ring-1 ring-inset ring-rule'
                 }`}
               />
             );

@@ -4,6 +4,7 @@
   "vertical": "retail",
   "seat": "hilbert",
   "account": {
+    "signing": {"limit_k": 200, "co_signer": "CFO", "volume_holder": "Siti Rahman, Finance Director, Customer", "volume": "about 4 million rebel club members", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Super Retail Group",
     "summary": "Four brands and 13.1 million active club members who drive 85.5% of sales. Member offers go out every week, and nobody can say which ones earned their discount.",
     "intel": [
@@ -59,7 +60,7 @@
           "id": "d1",
           "title": "Find the decision and the number",
           "glyph": "chart-line",
-          "setting": "First meeting in Brisbane. Chloe asked for it after a demo of discount-sensitivity labels. Omar from privacy joins for twenty minutes.",
+          "setting": "First meeting in Brisbane. Chloe asked for it after a demo of discount-sensitivity labels. Omar from privacy has asked to sit in.",
           "beats": [
             {
               "id": "sr-t1-d1-1",
@@ -613,7 +614,7 @@
       ],
       "capstone": {
         "title": "The Chief Customer Officer walks in",
-        "setting": "The monthly loyalty review. Mateo Ruiz, Chief Customer Officer, sits in for the last fifteen minutes.",
+        "setting": "The monthly loyalty review. Mateo Ruiz, Chief Customer Officer, is in the chair this month.",
         "curveball": "The Chief Customer Officer joins unannounced and asks why the club needs another AI vendor when the CRM already personalises offers.",
         "beats": [
           {
@@ -792,7 +793,7 @@
           "id": "d1",
           "title": "Teach the insight",
           "glyph": "presentation",
-          "setting": "Freja Lund, General Manager of Pricing and Promotions, gives you twenty minutes before the weekly trading meeting.",
+          "setting": "Freja Lund, General Manager of Pricing and Promotions, sees you ahead of the weekly trading meeting.",
           "beats": [
             {
               "id": "sr-t2-d1-1",
@@ -816,7 +817,7 @@
                 {
                   "kind": "trap",
                   "text": "What would you most like to know about where AI in retail pricing is heading?",
-                  "reply": "You're asking me? I gave you twenty minutes to tell me.",
+                  "reply": "You're asking me? You came here to tell me.",
                   "failure": "hand_over_control"
                 }
               ]
@@ -2359,12 +2360,12 @@
           "id": "d1",
           "title": "Answer first to the CEO",
           "glyph": "message-square-text",
-          "setting": "Camila Reyes, Group Chief Executive, gives you ten minutes before the half-year results briefing.",
+          "setting": "Camila Reyes, Group Chief Executive, sees you the week of the half-year results.",
           "beats": [
             {
               "id": "sr-t4-d1-1",
               "speaker": "kate",
-              "line": "I've read the pilot summary. Ten minutes. What are you asking for?",
+              "line": "rebel's members bought more at full price. I want that in every brand. What are you asking us to sign?",
               "skill": "answer_first",
               "goal": "Answer first",
               "why": "Executives decide in the first sentence. Lead with the ask and the outcome; background buries it.",
@@ -2377,7 +2378,7 @@
                 {
                   "kind": "weak",
                   "text": "Let me start with some background on the pilot, and how Omar's gates were set and passed.",
-                  "reply": "I said ten minutes.",
+                  "reply": "I've seen the results. What would we be signing?",
                   "failure": "bury_the_answer"
                 },
                 {

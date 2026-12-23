@@ -13,6 +13,7 @@
     "growth_pct": 90,
     "signing_limit_k": 1500,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "VP Business Systems",
@@ -182,24 +183,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "IT found four agents nobody had approved. One of them could edit customer contracts. I don't want a fifth. What do you need from us?",
+        "strong": "To know how those four got in. If a policy would stop the next one, write the policy. If not, we look further. Fair?",
+        "reply": "Fair. We had a policy. That's the uncomfortable part."
+      },
       "account_research": {
         "buyer_line": "Go on. What do you already know about the agents our teams use?",
-        "strong": "I saw your sales, support and finance teams each run a different agent. Who knows how many there are?"
+        "strong": "I saw your sales, support and finance teams each run a different agent. Who knows how many there are?",
+        "reply": "Thirty is my best guess. Last quarter I'd have said twenty-six."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how a team's new agent gets connected to the CRM today."
+        "strong": "Walk me through how a team's new agent gets connected to the CRM today.",
+        "reply": "The team asks for a service account, someone in systems says yes, and it can see more than it should. We find out in the access review."
       },
       "listening_summarizing": {
         "buyer_line": "Stop there. Connection time is not the worry. Agents nobody approved are.",
         "strong": "So the worry is agents nobody approved, more than connection time. Is that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Teams move fast and nothing serious has happened. I'm wary of slowing them down.",
         "strong": "SaaS companies usually find a third more agents than IT approved once they register them. Here is where they hide."
       },
       "value_messaging": {
         "strong": "Today, every team connects its own way. After, every agent has an owner, its own credential and governed APIs."
       },
       "answer_first": {
+        "buyer_line": "The audit committee has asked me for a plan on this. What's in it?",
         "strong": "My recommendation: register sales and support agents first, and hold finance until the control test passes. Three reasons."
       },
       "identify_pain": {

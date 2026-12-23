@@ -13,6 +13,7 @@
     "growth_pct": 25,
     "signing_limit_k": 6000,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Chief Technology Officer",
@@ -182,24 +183,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "A third of every sprint goes on a framework our customers have never heard of. Product is angry about it. What's your question?",
+        "strong": "Which upgrades need a person to decide, and which don't. If it's most of them, agents won't help and I'll say so. Fair?",
+        "reply": "Fair. Product would settle for half."
+      },
       "account_research": {
         "buyer_line": "What do you already know about our storefront?",
-        "strong": "I read the framework upgrade moved from the contractors into your own platform budget. What prompted that?"
+        "strong": "I read the framework upgrade moved from the contractors into your own platform budget. What prompted that?",
+        "reply": "The contractors upgraded forty services and broke checkout twice. After that I wanted it in house."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how one storefront service gets upgraded today, step by step."
+        "strong": "Walk me through how one storefront service gets upgraded today, step by step.",
+        "reply": "An engineer takes a service, fixes what the new version breaks, runs the tests, and waits for review. Then the next team starts from nothing."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is the roadmap stuck behind the upgrade, not the contractors' rate.",
         "strong": "So the real cost is the roadmap stuck behind the upgrade, not the contractors' rate. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "The site is up and sales are fine. Upgrades are just the cost of doing business.",
         "strong": "Retailers your size lose more feature time to framework upgrades than to new builds. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, one service takes two sprints to upgrade. After, days, through your review and outside card-data scope."
       },
       "answer_first": {
+        "buyer_line": "The code freeze is coming and I can't finish everything before it. What goes first?",
         "strong": "My recommendation: upgrade browse and search pages first, and leave checkout until security signs. Three reasons."
       },
       "identify_pain": {

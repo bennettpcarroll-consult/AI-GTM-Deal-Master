@@ -199,8 +199,8 @@ export function dealBrief(curriculum: Curriculum, trajectory: Trajectory, compet
       value: account.value ?? null,
       layer: curriculum.clusters[trajectory.clusterId]!.display_name,
       industry: vertical.short_name,
-      situation: pathCase?.situation ?? scenario.situation,
-      intel: newIntel(pathCase?.situation ?? scenario.situation, account.intel ?? [])
+      situation: pathCase?.situation ?? account.situation ?? scenario.situation,
+      intel: newIntel(pathCase?.situation ?? account.situation ?? scenario.situation, account.intel ?? [])
     },
     veto: { name: account.veto.name, role: account.veto.role, reason: arc ? (arc.account.veto_reason ?? (arc.account.veto ? null : (scenario.deal.veto_holder.reason ?? null))) : (scenario.deal.veto_holder.reason ?? null) },
     people,

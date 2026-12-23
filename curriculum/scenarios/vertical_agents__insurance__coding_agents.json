@@ -13,6 +13,7 @@
     "growth_pct": 20,
     "signing_limit_k": 3000,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Chief Technology Officer",
@@ -181,24 +182,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "We have fourteen states, new rates in all of them, and engineers who can do one every six weeks. What do you want to ask?",
+        "strong": "Where the six weeks go. If it's the actuary's checking, that should stay. If it's building and testing, we can talk. Fair?",
+        "reply": "Fair. The Chief Actuary is listening, so choose your words."
+      },
       "account_research": {
         "buyer_line": "What do you already know about our rate filings?",
-        "strong": "I read reinsurance costs pushed you to refile in fourteen states this year. How is that landing on engineering?"
+        "strong": "I read reinsurance costs pushed you to refile in fourteen states this year. How is that landing on engineering?",
+        "reply": "Hard. Every state is its own tables, and we test each one as if it were new."
       },
       "discovery_questioning": {
-        "strong": "Walk me through one state's rate change today, step by step."
+        "strong": "Walk me through one state's rate change today, step by step.",
+        "reply": "The filing arrives, an engineer changes the engine, we test it against the tables, and one cell is always wrong. Then we find out why."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is premium written below cost while we wait, not the vendor's fees.",
         "strong": "So the real cost is premium written below cost while you wait, not the vendor's fees. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "We've filed rates in these states for decades. The process is slow because it's careful.",
         "strong": "Insurers refiling in many states usually lose more to late effective dates than to engineering cost. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, one state takes six weeks. After, about one, with every rate matched to the filing before actuarial signs."
       },
       "answer_first": {
+        "buyer_line": "The effective dates are set and we'll miss some of them. Which states do I save?",
         "strong": "My recommendation: start with the states whose filings changed only base rates, not factors. Three reasons."
       },
       "identify_pain": {

@@ -141,9 +141,9 @@ export function WideTableStage({
   const [inspectedKey, setInspectedKey] = useState<string | null>(null);
   const newLabel = loadCurriculum().room.huddle.seat_new;
 
-  const visibleSeats = seats.slice(0, 5);
+  const visibleSeats = seats.filter((seat) => !seat.away).slice(0, 5);
   const isFiveSeatArc = visibleSeats.length === 5;
-  const archetypes = assignRoomArchetypes(visibleSeats, accountSeed);
+  const archetypes = assignRoomArchetypes(seats, accountSeed);
 
   // Strict speaker-seat binding assertion: never fall back to seats[0] when activeSpeaker is off-table.
   const activeSeatIdx = activeSpeaker

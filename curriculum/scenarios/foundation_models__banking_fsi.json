@@ -13,6 +13,7 @@
     "growth_pct": 15,
     "signing_limit_k": 1000,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Chief Credit Officer",
@@ -179,16 +180,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "My analysts have seen four demos this quarter and trust none. Model risk is here so nobody gets carried away. How is yours different?",
+        "strong": "No demo. I'd like to find where a memo loses time, then agree a test you'd believe. If there isn't one, we stop. Fair?",
+        "reply": "Fair. Model risk will write the test, so you know."
+      },
       "account_research": {
-        "strong": "I read that credit analysts moved under the Chief Credit Officer this year. What prompted that?"
+        "buyer_line": "My platform would have to run this. What do you know about it?",
+        "strong": "I read that credit analysts moved under the Chief Credit Officer this year. What prompted that?",
+        "reply": "Relationship teams were writing their own memos and grading their own homework. I moved the analysts to stop that."
+      },
+      "discovery_questioning": {
+        "reply": "An analyst spreads the financials, writes the memo, credit sends it back with questions, and it goes round again. The second round is where days go."
       },
       "commercial_insight": {
+        "buyer_line": "We've written credit memos this way for years and our loss record is good.",
         "strong": "Banks like yours lose more mid-market deals to memo rework than to pricing. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, three days to a reviewed memo. After, one day, proven at a lender your size."
       },
       "answer_first": {
+        "buyer_line": "Relationship heads want a date and model risk wants a limit. What do I put in front of the committee?",
         "strong": "My recommendation: start with renewals, where memos follow a pattern. Three reasons."
       },
       "listening_summarizing": {
@@ -339,7 +352,7 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "Head of AI Platform",
-            "setup": "You have five minutes before the executive committee reviews our enterprise AI agreement.",
+            "setup": "Our enterprise AI agreement is in front of the executive committee this month, and I am the one explaining it.",
             "partial": "The committee wants one model strategy that consolidates the other contracts each business line signed.",
             "verbatim": "I bring the agreement. The CFO approves it at the executive committee only if it consolidates the other model contracts."
           },

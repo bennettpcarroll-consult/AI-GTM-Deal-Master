@@ -13,6 +13,7 @@
     "growth_pct": 15,
     "signing_limit_k": 600,
     "co_signer": "management committee",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Chief Innovation Officer",
@@ -90,7 +91,7 @@
     "calendar": { "decision_weeks": 7, "paper_weeks": 5 },
     "commitments": {
       "9": { "line": "Fixed-fee write-offs are what my partners feel. What do you need to see?", "ask": "Can finance pull last quarter's fixed-fee write-offs for one practice by Monday?", "reply": "Finance will send real estate's by Monday. Four percent would be a relief." },
-      "10": { "line": "The managing partner says we have one legal application too many. What do I do?", "ask": "Will you settle which legal application goes before the managing partner meets on the 16th?", "reply": "I'll settle it before the 16th. Nobody defends that one anyway." },
+      "10": { "line": "The committee says we have one legal application too many. What do I do?", "ask": "Will you settle which legal application goes before the management committee meets on the 16th?", "reply": "I'll settle it before the 16th. Nobody defends that one anyway." },
       "11": { "ask": "Could you ask one client's question from another matter on Wednesday and see what returns?", "reply": "I'll ask it Wednesday. The right answer is nothing at all." },
       "12": { "ask": "Can thirty associates start on the 4th, with partner edits counted from the first draft?", "reply": "Thirty start on the 4th. I'll count the edits myself for a week." }
     },
@@ -179,16 +180,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Partners in this firm don't agree on much, and they don't agree on this. What are you hoping we'll say by the end?",
+        "strong": "Only where drafting loses money on a fixed fee. If you don't see it, I won't sell it to you. Is that fair?",
+        "reply": "It is. The partner who says no today is the one worth listening to."
+      },
       "account_research": {
-        "strong": "I read that knowledge management moved under the Chief Innovation Officer this year. What prompted that?"
+        "buyer_line": "I brought this to the firm. What have you heard about how we work?",
+        "strong": "I read that knowledge management moved under the Chief Innovation Officer this year. What prompted that?",
+        "reply": "Every practice kept its own precedents and guarded them. Putting it under one person was the only way to get a single bank."
+      },
+      "discovery_questioning": {
+        "reply": "An associate asks around for a precedent, marks it up, and a partner corrects the defined terms late at night. Then we do it again."
       },
       "commercial_insight": {
+        "buyer_line": "Our drafts are good. Clients pay for judgment, and they get it.",
         "strong": "Firms like yours lose more fixed-fee margin to the wrong starting precedent than to slow typing. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, two days to a first draft. After, four hours, proven at a firm your size."
       },
       "answer_first": {
+        "buyer_line": "The partnership meets soon and half of them want a pilot in their own practice. Which do I pick?",
         "strong": "My recommendation: start with share purchase agreements, where precedents are strongest. Three reasons."
       },
       "listening_summarizing": {
@@ -339,9 +352,9 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "Corporate Practice Chair",
-            "setup": "You have five minutes before the management committee reviews our model agreement.",
+            "setup": "The management committee has our model agreement on its next agenda, under my name.",
             "partial": "The committee wants the legal application consolidated into one agreement, not two vendors.",
-            "verbatim": "I sponsor it. The managing partner signs only if consolidating the legal application is in the same paper."
+            "verbatim": "I sponsor it. The committee signs only if consolidating the legal application is in the same paper."
           },
           "metrics": {
             "speaker": "Corporate Practice Chair",

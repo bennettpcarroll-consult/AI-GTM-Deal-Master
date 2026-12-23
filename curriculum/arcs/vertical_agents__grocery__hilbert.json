@@ -4,6 +4,7 @@
   "vertical": "grocery",
   "seat": "hilbert",
   "account": {
+    "signing": {"limit_k": 250, "co_signer": "CFO", "volume_holder": "Deepa Nair, Finance Director, Commercial", "volume": "about 4 million members on targeted offers", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Coles Supermarkets",
     "summary": "Over ten million active Flybuys members and a plan for fewer, deeper, more targeted promotions. Coles already scales its own AI offers. Nobody can yet say how deep each one should go.",
     "intel": [
@@ -60,7 +61,7 @@
           "id": "d1",
           "title": "Find the decision and the number",
           "glyph": "chart-line",
-          "setting": "First meeting in Hawthorn East. Yasmin asked for it after reading about discount-sensitivity labels. Grace from pricing compliance joins for twenty minutes.",
+          "setting": "First meeting in Hawthorn East. Yasmin asked for it after reading about discount-sensitivity labels. Grace from pricing compliance has asked to sit in.",
           "beats": [
             {
               "id": "co-t1-d1-1",
@@ -614,7 +615,7 @@
       ],
       "capstone": {
         "title": "The Chief Customer Officer walks in",
-        "setting": "The monthly Flybuys review. Lachlan Reid, Chief Customer Officer, sits in for the last fifteen minutes.",
+        "setting": "The monthly Flybuys review. Lachlan Reid, Chief Customer Officer, is in the chair this month.",
         "curveball": "The Chief Customer Officer joins unannounced and asks why Coles needs a vendor when its own team already scales AI offers.",
         "beats": [
           {
@@ -793,7 +794,7 @@
           "id": "d1",
           "title": "Teach the insight",
           "glyph": "presentation",
-          "setting": "Anouk de Vries, General Manager of Promotions, gives you twenty minutes before the weekly promotions review.",
+          "setting": "Anouk de Vries, General Manager of Promotions, sees you ahead of the weekly promotions review.",
           "beats": [
             {
               "id": "co-t2-d1-1",
@@ -2357,12 +2358,12 @@
           "id": "d1",
           "title": "Answer first to the CEO",
           "glyph": "message-square-text",
-          "setting": "Sofia Castillo, Chief Executive of Supermarkets, gives you ten minutes before the quarterly sales briefing.",
+          "setting": "Sofia Castillo, Chief Executive of Supermarkets, sees you the week of the quarterly sales result.",
           "beats": [
             {
               "id": "co-t4-d1-1",
               "speaker": "kate",
-              "line": "I've read the pilot summary. Ten minutes. What are you asking for?",
+              "line": "The pilot made money and nobody complained about the offers. What would you have us do next?",
               "skill": "answer_first",
               "goal": "Answer first",
               "why": "Answer first: term, scope, proof and price in one breath.",
@@ -2375,7 +2376,7 @@
                 {
                   "kind": "weak",
                   "text": "Can I start with some background on Hilbert and how our platform works?",
-                  "reply": "Ten minutes. No.",
+                  "reply": "I've had the platform tour. What do we do next?",
                   "failure": "bury_the_answer"
                 },
                 {

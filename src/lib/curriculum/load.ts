@@ -37,7 +37,7 @@ import plays from '../../../curriculum/plays.json';
 import competitionRegistry from '../../../curriculum/competition.json';
 import { FAMILY_IDS, type ClusterId, type Tier, type VerticalId } from './ids';
 import { dealVertical } from './deal-vertical';
-import type { Arc, Cluster, DealVertical, Diagnostic, FailureMode, Framework, Interrupt, PlaysFile, RoomRules, Rubric, Scenario, SeatDeal, SignalDefinition, Skill, SkillFamily, Vertical } from './schema';
+import type { Arc, Cluster, DealVertical, Diagnostic, FailureMode, Framework, Interrupt, Interrupts, PlaysFile, RoomRules, Rubric, Scenario, SeatDeal, SignalDefinition, Skill, SkillFamily, Vertical } from './schema';
 
 /**
  * What the browser loads (rigor audit 2026-12-21, wave 3): the platform (layers, industries, skills, room copy) plus a
@@ -118,7 +118,7 @@ export function registerDeal(pack: DealPack): void {
     scenarios: { ...now.scenarios, ...byId<Scenario>(pack.scenarios ?? []) },
     arcs: { ...now.arcs, ...byId<Arc>(pack.arcs ?? []) },
     seatDeals: { ...now.seatDeals, ...byId<SeatDeal>(pack.seatDeals ?? []) },
-    interrupts: { ...now.interrupts, ...Object.fromEntries([...(pack.scenarios ?? []), ...(pack.arcs ?? [])].flatMap((item) => (item.interrupts ? [[item.id, item.interrupts]] : []))) }
+    interrupts: { ...now.interrupts, ...Object.fromEntries([...(pack.scenarios ?? []).map((item) => [item.id, item.interrupts] as const), ...(pack.arcs ?? []).map((item) => [arcInterrupts(item), item.interrupts] as const)].filter((entry): entry is readonly [string, Interrupts] => entry[1] !== undefined)) }
   };
   if (pack.roomLines) loaded.add('room_lines');
   for (const item of pack.scenarios ?? []) loaded.add(`scenarios/${item.id}`);
@@ -131,6 +131,11 @@ export function registerCurriculum(full: Curriculum): void {
   cached = full;
   loaded.add('room_lines');
   for (const file of allDealFiles(full)) loaded.add(file);
+}
+
+/** Where an arc's cut-ins are kept. A path's own arc shares its id with the account underneath, whose cut-ins every company still plays. */
+export function arcInterrupts(arc: Pick<Arc, 'id' | 'seat'>): string {
+  return arc.seat ? arc.id : `${arc.id}__arc`;
 }
 
 export function allDealFiles(curriculum: Curriculum): string[] {
@@ -214,8 +219,9 @@ export function seatArcPlays(plays: PlaysFile | null, scenarioId: string, pathId
 export function dealAccount(curriculum: Curriculum, clusterId: ClusterId, verticalId: VerticalId, seatId?: string) {
   const scenario = scenarioFor(curriculum, clusterId, verticalId, seatId);
   const arc = arcFor(curriculum, clusterId, verticalId, seatId);
-  const own = arc?.seat ? arc : null;
-  const vetoMember = own?.account.veto ? own.pillars[0]?.cast.find((member) => member.id === own.account.veto) : undefined;
+  // An arc is its own account, a company's or not: its people, its veto and its position, never the scenario's underneath.
+  const own = arc;
+  const vetoMember = own?.account.veto ? own.pillars.flatMap((pillar) => pillar.cast).find((member) => member.id === own.account.veto) : undefined;
   return {
     name: own?.account.name ?? null,
     summary: own?.account.summary ?? null,
@@ -223,6 +229,8 @@ export function dealAccount(curriculum: Curriculum, clusterId: ClusterId, vertic
     disclosure: own?.account.disclosure ?? null,
     intel: own?.account.intel ?? null,
     value: own?.account.value ?? null,
+    situation: own?.account.situation ?? null,
+    signing: own?.account.signing ?? null,
     veto: vetoMember ? { name: vetoMember.name, role: vetoMember.role } : { name: null, role: scenario.deal.veto_holder.role },
     scenario
   };

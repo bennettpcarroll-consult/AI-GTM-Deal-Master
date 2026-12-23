@@ -23,7 +23,7 @@
         "replies": {
           "elite": "Mostly accountability. It sat across three teams and nobody owned the outcome end to end.",
           "weak": "Those are in our annual report. I was hoping you would come in with a view.",
-          "trap": "You are fitting us to your slide before you know how we work."
+          "trap": "You are fitting us to your slide before you have seen how we work."
         }
       },
       "heard": {
@@ -148,13 +148,13 @@
       "definition": "Agree the agenda, the time and the possible outcomes at the start.",
       "evidence": "The buyer agrees to the agenda and how the call will end.",
       "talk_track": {
-        "move": "Set time, agenda and outcome, and give the buyer permission to say no.",
-        "strong": "We have 20 minutes. If this is useful we agree a next step. If not, we say so. Fair?",
+        "move": "Set the agenda and the outcome, and give the buyer permission to say no.",
+        "strong": "I would like us to decide one thing: is this worth a second meeting? If not, we say so. Can we try that?",
         "weak": "Thanks for the time. I will give a quick overview, then take questions at the end.",
         "proof": "Buyer agrees to the agenda and outcome"
       },
       "rep": {
-        "buyer_line": "Thanks for making time. We have about twenty minutes.",
+        "buyer_line": "You asked for this meeting, so you go first. What do you want from it?",
         "off_move": "Great. I have prepared a tailored demo. Shall I dive straight in?",
         "replies": {
           "elite": "Fair. If it is not a fit, I would rather hear it today than in three months.",

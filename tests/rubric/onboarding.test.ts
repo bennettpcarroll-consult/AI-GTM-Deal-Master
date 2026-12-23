@@ -187,7 +187,7 @@ describe('signposts are wired where their controls live', () => {
   });
 
   it('stages the coachmarks: Brief in meeting 1 from turn 3, Team in meeting 2, the switcher after meeting 1', () => {
-    expect(room).toMatch(/meetingNumber === 1 && room\.picks\.length >= 2/);
+    expect(room).toMatch(/meetingNumber === 1 && room\.picks\.length === 2/);
     expect(room).toMatch(/meetingNumber === 2 && teamAnchorShown/);
     expect(read('src/components/app-shell.tsx')).toMatch(/completedMeetings\(state\) >= 1 \? 'onb_deal_switcher'/);
   });

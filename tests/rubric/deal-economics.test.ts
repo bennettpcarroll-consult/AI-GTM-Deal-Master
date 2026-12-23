@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { loadCurriculum, scenarioFor } from '../../src/lib/curriculum/load';
+import { dealAccount, loadCurriculum, scenarioFor } from '../../src/lib/curriculum/load';
 import { chooseMove, currentBeat, roomDone, roomProgress, setUpRoom, type RoomState } from '../../src/lib/deal-room';
 import { championNote, costSheet, dealEconomics, deskLine, formatMoneyK, moneyLine } from '../../src/lib/deal-economics';
 import { allPaths } from '../../src/lib/paths';
@@ -46,8 +46,9 @@ describe('one deal model from the buyers\' own lines (Round 14, T1)', () => {
       expect(economics.yearOneK, path.where).toBeLessThanOrEqual(economics.runRateK);
       expect(economics.threeYearK, path.where).toBeGreaterThan(economics.yearOneK);
       expect(formatMoneyK(economics.yearOneK), path.where).toMatch(/^A\$\d+(\.\d)?[kM]$/);
-      const scenario = scenarioFor(curriculum, path.clusterId, path.verticalId, path.seatId);
-      expect(economics.volumeHolder, path.where).toBe(scenario.consumption_profile.reveals.forecast.speaker);
+      // An authored arc names the holder in its own cast; every other deal reads its scenario's forecast line.
+      const { scenario, signing } = dealAccount(curriculum, path.clusterId, path.verticalId, path.seatId);
+      expect(economics.volumeHolder, path.where).toBe(signing?.volume_holder ?? scenario.consumption_profile.reveals.forecast.speaker);
     }
   });
 
@@ -70,10 +71,10 @@ describe('the deal desk replaces the floor and the percentages (Round 14, T2, T3
   const words = curriculum.room.deal_desk;
 
   it('one deterministic line: approved at Year 1, not sized, no next step, or on hold after a walk-out', () => {
-    expect(deskLine(economics, { passed: true, sized: true, walkedOutBy: null }, words)).toBe(`Approved at ${formatMoneyK(economics.yearOneK)} Year 1`);
-    expect(deskLine(economics, { passed: true, sized: false, walkedOutBy: null }, words)).toBe(words.unsized);
-    expect(deskLine(economics, { passed: false, sized: true, walkedOutBy: null }, words)).toBe(words.none);
-    expect(deskLine(economics, { passed: false, sized: true, walkedOutBy: 'Gemma' }, words)).toContain('Gemma walked out');
+    expect(deskLine(economics, { passed: true, sized: true, stage: 3, walkedOutBy: null }, words)).toBe(`Approved at ${formatMoneyK(economics.yearOneK)} Year 1`);
+    expect(deskLine(economics, { passed: true, sized: false, stage: 3, walkedOutBy: null }, words)).toBe(words.unsized);
+    expect(deskLine(economics, { passed: false, sized: true, stage: 3, walkedOutBy: null }, words)).toBe(words.none);
+    expect(deskLine(economics, { passed: false, sized: true, stage: 3, walkedOutBy: 'Gemma' }, words)).toContain('Gemma walked out');
   });
 
   it('the screens draw it: debrief desk line, Deal card money, drawer money line; no floor, no "Sim ·", no percent in the huddle', () => {
@@ -121,8 +122,8 @@ describe('the signing limit is deal state, and the stages can fall back (Round 1
   it('the banking deal passes Jisoo\'s one million over three years, so the desk names the CFO', () => {
     const banking = allPaths(curriculum).find((path) => path.clusterId === 'foundation_models' && path.verticalId === 'banking_fsi' && !path.seatId)!;
     const economics = dealEconomics(curriculum, trajectoryFor(banking));
-    expect(economics).toMatchObject({ signingLimitK: 1000, coSigner: 'CFO', overLimit: true });
-    expect(deskLine(economics, { passed: true, sized: true, signerKnown: true, walkedOutBy: null }, curriculum.room.deal_desk)).toBe('Approved at A$336k Year 1 · CFO signs the 3-year A$2.4M');
+    expect(economics).toMatchObject({ signingLimitK: 1000, coSigner: 'CFO', coSigned: true });
+    expect(deskLine(economics, { passed: true, sized: true, signerKnown: true, stage: 3, walkedOutBy: null }, curriculum.room.deal_desk)).toBe('Approved at A$336k Year 1 · CFO signs the 3-year A$2.4M');
     expect(read('src/components/deal-card.tsx')).toContain('words.signs');
   });
 
@@ -157,7 +158,7 @@ describe('between meetings and on paper (Round 14, W3)', () => {
     }
     const sheet = costSheet(banking(), 'Jisoo', curriculum.room.cost_sheet);
     expect(sheet.rows[2]!.value).toBe('A$2.4M · Jisoo signs');
-    expect(sheet.why).toBe('Above A$1M, the CFO signs, not Jisoo.');
+    expect(sheet.why).toBe('A 3-year term goes to the CFO, not Jisoo.');
     expect(read('src/components/reveal/huddle.tsx')).toContain('data-cost-sheet');
   });
 

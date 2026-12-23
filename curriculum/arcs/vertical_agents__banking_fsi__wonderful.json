@@ -4,6 +4,7 @@
   "vertical": "banking_fsi",
   "seat": "wonderful",
   "account": {
+    "signing": {"limit_k": 250, "co_signer": "CFO", "volume_holder": "Ananya Desai, Finance Director, Consumer Lending", "volume": "about 1.1 million arrears calls a year", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Westpac",
     "summary": "A court fined Westpac $26M for leaving hundreds of online hardship requests unanswered. Collections calls still run through an outsourcer. The bank wants more customers reached early, and it will not risk another hardship miss.",
     "intel": [
@@ -60,7 +61,7 @@
           "id": "d1",
           "title": "Find the calls and the number",
           "glyph": "chart-line",
-          "setting": "First meeting at Westpac Place in Sydney. Freja asked for it after reading about Banco Caja Social's collections agent. Marisol from customer assistance joins for twenty minutes.",
+          "setting": "First meeting at Westpac Place in Sydney. Freja asked for it after reading about Banco Caja Social's collections agent. Marisol from customer assistance has come to hear it first-hand.",
           "beats": [
             {
               "id": "wp-t1-d1-1",
@@ -614,7 +615,7 @@
       ],
       "capstone": {
         "title": "The collections chief walks in",
-        "setting": "The monthly arrears review. Soren Keller, General Manager of Collections and Recoveries, sits in for the last fifteen minutes.",
+        "setting": "The monthly arrears review. Soren Keller, General Manager of Collections and Recoveries, is in the chair this month.",
         "curveball": "The General Manager joins unannounced and asks why the bank should put AI on collections calls months after a hardship penalty.",
         "beats": [
           {
@@ -793,7 +794,7 @@
           "id": "d1",
           "title": "Teach the insight",
           "glyph": "presentation",
-          "setting": "Zara Mensah, Head of Credit Risk for Consumer, gives you twenty minutes before the monthly provisions review.",
+          "setting": "Zara Mensah, Head of Credit Risk for Consumer, sees you ahead of the monthly provisions review.",
           "beats": [
             {
               "id": "wp-t2-d1-1",
@@ -2355,12 +2356,12 @@
           "id": "d1",
           "title": "Answer first to the executive",
           "glyph": "message-square-text",
-          "setting": "Harriet Aldridge, Chief Executive of Consumer, gives you ten minutes before the half-year results briefing.",
+          "setting": "Harriet Aldridge, Chief Executive of Consumer, sees you the week of the half-year results.",
           "beats": [
             {
               "id": "wp-t4-d1-1",
               "speaker": "kate",
-              "line": "I've read Marisol's report. You have ten minutes. What's the ask?",
+              "line": "Marisol tells me her customers were treated well. So what are you proposing we do?",
               "skill": "answer_first",
               "goal": "Answer first",
               "why": "Answer first: term, scope, proof and price in one breath.",
@@ -2373,7 +2374,7 @@
                 {
                   "kind": "weak",
                   "text": "Can I start with some background on Wonderful and how our AI OS works?",
-                  "reply": "Ten minutes. No.",
+                  "reply": "Marisol covered that. What do you propose?",
                   "failure": "bury_the_answer"
                 },
                 {

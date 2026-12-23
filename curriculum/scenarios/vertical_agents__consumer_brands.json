@@ -13,6 +13,7 @@
     "growth_pct": 25,
     "signing_limit_k": 1500,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Customer Care",
@@ -182,24 +183,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Last December I hired three hundred temps and still made people wait. The CFO wants to know what that cost. What do you want to ask?",
+        "strong": "The same thing, and what a caller wanted. If temps are the cheaper answer, I'll say it in front of your CFO. Fair?",
+        "reply": "Fair. I'd pay to see that."
+      },
       "account_research": {
         "buyer_line": "What do you already know about how we run care here?",
-        "strong": "I saw you moved return status into the app this year. What prompted that?"
+        "strong": "I saw you moved return status into the app this year. What prompted that?",
+        "reply": "Return status was the most common question we had. The app helped, but the people who call twice still call."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how a return question gets handled today, start to finish."
+        "strong": "Walk me through how a return question gets handled today, start to finish.",
+        "reply": "They call, a temp looks up the order, checks the policy, and asks a lead if the refund is odd. Then the customer calls back anyway."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is repeat contacts, not the holiday surge.",
         "strong": "So the real cost is repeat contacts, not the holiday surge. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Our care scores hold up outside the holidays. I can live with December.",
         "strong": "Brands like yours pay more for customers calling twice than for the first call. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, twenty-minute waits in December. After, return status answered in seconds, refunds inside policy."
       },
       "answer_first": {
+        "buyer_line": "The BPO wants my holiday headcount and I haven't answered. What should I tell them?",
         "strong": "My recommendation: start with return status questions before the holidays. Three reasons."
       },
       "identify_pain": {

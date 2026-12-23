@@ -13,6 +13,7 @@
     "growth_pct": 30,
     "signing_limit_k": 400,
     "co_signer": "CIO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "VP Claims Technology",
@@ -181,16 +182,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "An examiner asked me why an agent sent one claim to the slow lane. I couldn't answer. What can you do about that?",
+        "strong": "Find out how many others you couldn't answer. If it was one claim, you don't need me. If it's many, we trace a week of them. OK?",
+        "reply": "OK. I think it's many. Compliance thinks so too."
+      },
       "account_research": {
-        "strong": "I read that claims technology took over the triage agents from the innovation team this year. What prompted that?"
+        "buyer_line": "My engineers run those agents. What do you know about them?",
+        "strong": "I read that claims technology took over the triage agents from the innovation team this year. What prompted that?",
+        "reply": "The innovation team built it and moved on. Someone had to answer the phone when it misrouted a claim."
+      },
+      "discovery_questioning": {
+        "reply": "A first notice comes in, the agent sets severity and picks a queue, and the adjuster either agrees or sends it back. We don't record why it chose."
       },
       "commercial_insight": {
+        "buyer_line": "The agents route claims and the adjusters catch the odd one. It works.",
         "strong": "Insurers like yours spend more re-triaging claims after a bad release than running the agents. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, a week to find a routing regression. After, minutes, proven at an insurer your size."
       },
       "answer_first": {
+        "buyer_line": "Storm season is close and compliance wants an answer first. What's your recommendation?",
         "strong": "My recommendation: trace auto triage first, where examiners look hardest. Three reasons."
       },
       "listening_summarizing": {
@@ -341,7 +354,7 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "VP Claims Technology",
-            "setup": "You have five minutes before the CIO reviews a three-year agent platform contract.",
+            "setup": "The CIO reviews a three-year agent platform contract this week, and my name is on the paper.",
             "partial": "The CIO wants the data lake logging retired in the same decision, not kept alongside.",
             "verbatim": "I bring the contract. The CIO signs it only if retiring the data lake logging is in the same paper."
           },

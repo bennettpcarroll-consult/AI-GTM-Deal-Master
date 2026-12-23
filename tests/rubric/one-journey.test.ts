@@ -88,7 +88,7 @@ describe('one journey: what you carried in comes with you', () => {
 
   it('seats carry Veto and New, and the backchannel shows the team by face', () => {
     expect(room).toContain('tags={tagsFor(briefSeats)}');
-    expect(room).toContain('tags={tagsFor(table)}');
+    expect(room).toContain('tags={tagsFor(atTable)}');
     expect(read('src/components/reveal/wide-table-stage.tsx').match(/<SeatTag /g)?.length).toBe(2);
     expect(read('src/components/reveal/table-strip.tsx')).toContain('<SeatTag ');
     expect(read('src/components/reveal/seat-tag.tsx')).toContain('<VetoBadge />');

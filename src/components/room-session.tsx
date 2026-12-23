@@ -7,7 +7,7 @@ import { ArrowRight, Check, Lightbulb, LightbulbOff, Volume2, VolumeX, X } from 
 import { loadCurriculum, signalDefinitions } from '@/lib/curriculum/load';
 import { seatVendor } from '@/lib/competition';
 import { SIGNAL_IDS, type SignalId, type Tier } from '@/lib/curriculum/ids';
-import { carryFrom, chooseMove, commitmentOf, committeeSeats, currentBeat, meetingSpeakers, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, whoIsNext, type Beat } from '@/lib/deal-room';
+import { carryFrom, chooseMove, commitmentOf, committeeSeats, seated, currentBeat, meetingSpeakers, firstPickScore, missedSkillIds, playedSkillIds, objectionsHeard, postureFor, roomDone, roomProgress, setUpRoom, whoIsNext, type Beat } from '@/lib/deal-room';
 import { REVEAL_BEATS, addedTurns, coachingGoal, enterAdvances, splitSpeaker, type RevealBeat } from '@/lib/reveal';
 import { BEAT_ATTENTION, COLOR, MOTION, type AttentionBeat } from '@/lib/tokens';
 import { PriorWhisper, RevealAnnouncer, StageLine } from './reveal/thinking-bubble';
@@ -147,7 +147,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   // Everyone who speaks in this meeting sits at the table from the start (Round 11, A-013): a joiner keeps one face and
   // name from the last debrief to the huddle and the room, and no face changes when a new voice speaks.
   const castSpeakers = useMemo(() => meetingSpeakers(setup.rc, setup.state), [setup]);
-  const briefSeats = useMemo(() => committeeSeats(scene, payload.personas, castSpeakers), [scene, payload.personas, castSpeakers]);
+  const briefSeats = useMemo(() => committeeSeats(scene, payload.personas, castSpeakers, setup.rc.away), [scene, payload.personas, castSpeakers, setup]);
   // The last meeting, as the huddle remembers it: the signals it set out to win, and who joins today.
   const lastMeeting = useMemo(() => {
     if (isBoss || mode !== 'drill' || drillIndex === 0) return null;
@@ -218,10 +218,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
       tier,
       sessions: trajectory.sessions,
       meeting: { tier, mode, drillId: rubric.drills[drillIndex]?.id ?? null },
-      seats: briefSeats,
+      seats: seated(briefSeats),
       signer: rc.vertical.buyer_reveals.economic_buyer.speaker,
       coSigner: economics.coSigner,
-      overLimit: economics.overLimit,
+      coSigned: economics.coSigned,
       yearOneK: economics.yearOneK,
       lines: rc.vertical.squeezes
     })
@@ -764,8 +764,9 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const teamAnchorShown = useMinWidth(1024);
   const movesUp = phase === 'room' && !reaction && reveal.showOptions && Boolean(beat) && !catching && !roomDone(room);
   const huddleCue = useOnboardingCue(phase === 'huddle' && !isBoss ? 'onb_huddle_strategy' : null);
-  const roomCue = useOnboardingCue(movesUp && room.picks.length === 0 ? 'onb_room_controls' : null);
-  const briefCue = useOnboardingCue(phase === 'room' && meetingNumber === 1 && room.picks.length >= 2 && briefAnchorShown ? 'onb_brief_drawer' : null);
+  // Not on a phone: the strip pushed the buyer's first line off the top.
+  const roomCue = useOnboardingCue(movesUp && room.picks.length === 0 && briefAnchorShown ? 'onb_room_controls' : null);
+  const briefCue = useOnboardingCue(phase === 'room' && meetingNumber === 1 && room.picks.length === 2 && briefAnchorShown ? 'onb_brief_drawer' : null);
   const teamCue = useOnboardingCue(phase === 'room' && meetingNumber === 2 && teamAnchorShown ? 'onb_team_drawer' : null);
   const podNames = { se: pod.members.se.shortName, rvp: pod.members.rvp.shortName };
   const briefTip = briefCue ? (
@@ -889,6 +890,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
         scene={scene}
         personas={payload.personas}
         castSpeakers={castSpeakers}
+        away={rc.away}
         accountSeed={`${trajectory.clusterId}__${trajectory.verticalId}`}
         onRetry={onRetry}
       />
@@ -922,7 +924,8 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
     ? [...reaction.prevRoom.sim.turns, ...reaction.replyTurns]
     : allTurns;
   const spoken = spokenTurns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole);
-  const table = committeeSeats(scene, payload.personas, [...castSpeakers, ...spoken]);
+  const table = committeeSeats(scene, payload.personas, [...castSpeakers, ...spoken], rc.away);
+  const atTable = seated(table);
   // The deal's boardroom: one room for every meeting of this deal, the industry's best fit varied across deals.
   const paintedStage = resolveRoomStage({ dealId: trajectory.id, verticalId: vertical.id });
   const cutInCast = activeCutIn
@@ -1084,7 +1087,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const lastPick = view.picks.at(-1);
   const listening =
     reaction && reactionSettled && lastPick && !view.walkedOut
-      ? listenerCues(curriculum.room.listener_cues, table, replier, lastPick).filter(
+      ? listenerCues(curriculum.room.listener_cues, atTable, replier, lastPick).filter(
           (cue) => !seatMatchesSpeaker(table.find((seat) => seat.key === cue.key)!, reaction.prevRoom.sim.turns.at(-1)?.speakerRole)
         )
       : [];
@@ -1106,10 +1109,10 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
   const verifiedNow = roomSignals.filter((signal) => signalStatuses[signal] === 'verified').length;
   const forecastMove =
     done && !isBoss
-      ? {
-          before: forecastFor(curriculum, trajectory).label,
-          after: forecastWithMeeting(curriculum, trajectory, gradeRoom().record).label
-        }
+      ? (([before, after]) => ({ before: before.label, after: after.label, fell: after.stage < before.stage || Boolean(after.ended) }))([
+          forecastFor(curriculum, trajectory),
+          forecastWithMeeting(curriculum, trajectory, gradeRoom().record)
+        ] as const)
       : null;
   const completion = done
     ? { verified: verifiedNow, total: roomSignals.length, forecast: forecastMove }
@@ -1245,7 +1248,7 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
               state={shownRoom}
               spoken={spoken}
               accountSeed={accountSeed}
-              tags={tagsFor(table)}
+              tags={tagsFor(atTable)}
             />
           </div>
         }
@@ -1274,13 +1277,13 @@ export function RoomSession({ trajectory, tier, mode, drillIndex, update, onReta
           carriedCold={carry?.cold ?? []}
           ended={done && (!reaction || reactionSettled)}
           youLit={youLit}
-          tags={tagsFor(table)}
-          absentNames={table.slice(5).filter((seat) => !activeSpeaker || !seatMatchesSpeaker(seat, activeSpeaker)).map((seat) => roomCast(seat.role)?.firstName ?? seat.name.split(' ')[0])}
+          tags={tagsFor(atTable)}
+          absentNames={table.filter((seat) => seat.away).map((seat) => roomCast(seat.key)?.firstName ?? seat.name.split(' ')[0]!)}
           targetedSeatKeys={
             youLit && beat && hoveredMoveIdx !== null && beat.moves[hoveredMoveIdx]
               ? targetStakeholdersForMove(
                   beat.moves[hoveredMoveIdx]!,
-                  table
+                  atTable
                 )
               : []
           }

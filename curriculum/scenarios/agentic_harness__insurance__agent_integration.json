@@ -13,6 +13,7 @@
     "growth_pct": 50,
     "signing_limit_k": 3000,
     "co_signer": "executive committee",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Integration",

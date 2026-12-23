@@ -13,6 +13,7 @@
     "growth_pct": 10,
     "signing_limit_k": 9000,
     "co_signer": "finance committee",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Director of Member Services",
@@ -183,24 +184,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "One in three of our members hangs up before we answer. Some of them were calling about symptoms. Where do we start?",
+        "strong": "With who gave up and what they needed. If more staff would answer it, that's your answer. If not, we talk. Fair?",
+        "reply": "Fair. Safety first, or this ends early."
+      },
       "account_research": {
         "buyer_line": "What do you already know about our member services?",
-        "strong": "I read your membership passed two million and the average age is rising. How are the phones coping?"
+        "strong": "I read your membership passed two million and the average age is rising. How are the phones coping?",
+        "reply": "They aren't. Older members call more often, and mornings are the worst."
       },
       "discovery_questioning": {
-        "strong": "Walk me through an appointment call today, step by step."
+        "strong": "Walk me through an appointment call today, step by step.",
+        "reply": "They wait, we find the record, look for a slot, and read out dates until one fits. If it's a renewal as well, that's another transfer."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is empty clinic slots, not call costs.",
         "strong": "So the real cost is empty clinic slots, not call costs. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Members can always use the app or come in. The phones are busy everywhere.",
         "strong": "Health plans with ageing members usually lose more to empty slots than to call costs. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, a third of callers give up. After, every call answered, the slot booked, and urgent symptoms sent to a nurse."
       },
       "answer_first": {
+        "buyer_line": "The medical chief has given me a list of things an agent must never do. What's left to start with?",
         "strong": "My recommendation: start with moving and confirming appointments, and leave prescriptions until your medical team signs. Three reasons."
       },
       "identify_pain": {

@@ -13,6 +13,7 @@
     "growth_pct": 40,
     "signing_limit_k": 3200,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Data Platform",
@@ -184,24 +185,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Sales and finance gave the board two different churn numbers in one meeting. They were both ours. What would you like to do with that?",
+        "strong": "Find out where the two numbers came from. If it's one bad report, fix the report. If it's how people get answers, we talk. Fair?",
+        "reply": "Fair. I know which one was wrong. I don't know how many more there are."
+      },
       "account_research": {
         "buyer_line": "What do you already know about our data team?",
-        "strong": "I read you doubled headcount last year while the data team stayed at twelve. How is the queue holding?"
+        "strong": "I read you doubled headcount last year while the data team stayed at twelve. How is the queue holding?",
+        "reply": "It isn't. Simple questions wait behind hard ones, so people build their own spreadsheets."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how a question on churn gets answered today, step by step."
+        "strong": "Walk me through how a question on churn gets answered today, step by step.",
+        "reply": "Someone files a request, an analyst asks what they meant, writes the query, and sends a number days later. By then they've guessed."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is renewals going in without usage data, not the ticket queue.",
         "strong": "So the real cost is renewals going in without usage data, not the ticket queue. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "The team answers every request in the end. A queue means people value the work.",
         "strong": "Software companies past a thousand staff usually find most data requests are repeats. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, a churn question takes four days. After, seconds, from your own warehouse and finance's definitions."
       },
       "answer_first": {
+        "buyer_line": "Finance wants its definitions protected and customer success wants it now. What's the order?",
         "strong": "My recommendation: start with customer success on usage and renewals, and add finance next. Three reasons."
       },
       "identify_pain": {

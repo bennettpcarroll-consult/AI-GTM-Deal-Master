@@ -13,6 +13,7 @@
     "growth_pct": 35,
     "signing_limit_k": 600,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "VP Platform Engineering",
@@ -90,7 +91,7 @@
     "calendar": { "decision_weeks": 6, "paper_weeks": 5 },
     "commitments": {
       "9": { "ask": "Can we time the next incident from first alert to runbook, starting on Monday?", "reply": "The on-call lead starts timing on Monday. We'll have five incidents by month end." },
-      "10": { "line": "I present this, so the board will ask me about the wiki. What do I tell them?", "ask": "Will you give the board the wiki's end date when you present on the 18th?", "reply": "The date's on my last slide for the 18th." },
+      "10": { "line": "I present this, so the CFO will ask me about the wiki. What do I tell them?", "ask": "Will you give the CFO the wiki's end date when you present on the 18th?", "reply": "The date's on my last slide for the 18th." },
       "11": { "line": "We have restricted repositories even I can't open. What would you want my team to do?", "ask": "Could your team try a restricted repository through search on Wednesday?", "reply": "They'll try on Wednesday, with an agent's account too." },
       "12": { "line": "Nobody has ever counted the questions my senior people answer in chat. What's next?", "ask": "Can the fifty engineers start on the 2nd, with their chat questions counted from today?", "reply": "Counting starts today, and all fifty are on it by the 2nd." }
     },
@@ -179,16 +180,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "The CISO is here because someone said the word index. I'm here because the migration is late. Can you handle both of us?",
+        "strong": "I'll try. Security sets the limits first, then we look at the migration. If the two can't meet, we stop. Fair?",
+        "reply": "Fair. That's the right order in this company."
+      },
       "account_research": {
-        "strong": "I saw you announced a data center exit and a four-hundred-service migration this year. What prompted that?"
+        "buyer_line": "I'm the one who says no to things like this. What do you know about us?",
+        "strong": "I saw you announced a data center exit and a four-hundred-service migration this year. What prompted that?",
+        "reply": "The lease ends and we aren't renewing. So the date is real, whatever the plan says."
+      },
+      "discovery_questioning": {
+        "reply": "An engineer searches, finds three versions, and messages whoever wrote it. If that person has left, they read the code for a day."
       },
       "commercial_insight": {
+        "buyer_line": "Engineers complain about search everywhere. Ours still ship.",
         "strong": "Software companies like yours lose more senior engineering time to where-is-it questions than to slow builds. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, a chat thread to find who owns a service. After, the current answer in seconds, inside your account."
       },
       "answer_first": {
+        "buyer_line": "The migration steering group wants my proposal. What would you sign your name to?",
         "strong": "My recommendation: index the services in the migration first. Three reasons."
       },
       "listening_summarizing": {
@@ -287,7 +300,7 @@
             "speaker": "CTO",
             "setup": "Agents and support on the same index is a different budget from engineers.",
             "partial": "Engineers came from R&D. Support sits in customer success, which wants its own credit allocation.",
-            "verbatim": "Each group funds its own credits. I sign the platform agreement, and platform engineering sets the allocation rules."
+            "verbatim": "Each group funds its own credits. The CFO signs the platform agreement, and platform engineering sets the allocation rules."
           },
           "competition": {
             "speaker": "CTO",

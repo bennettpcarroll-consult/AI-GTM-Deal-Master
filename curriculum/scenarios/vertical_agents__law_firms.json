@@ -13,6 +13,7 @@
     "growth_pct": 20,
     "signing_limit_k": 700,
     "co_signer": "management committee",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Legal Operations",
@@ -179,24 +180,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "I sign the diligence report, so my name is on whatever a tool misses. Convince me that's a sensible risk. Or don't. What's your approach?",
+        "strong": "I won't try today. I'd like to know what you'd need to see before you signed. If nothing would do it, we stop. Fair?",
+        "reply": "Fair. There is something. It isn't a demo."
+      },
       "account_research": {
         "buyer_line": "What do you already know about how the firm works?",
-        "strong": "I saw two of your largest clients moved M&A work to fixed fees this year. What prompted that?"
+        "strong": "I saw two of your largest clients moved M&A work to fixed fees this year. What prompted that?",
+        "reply": "They'd had one invoice too many for associates reading leases. Now the overrun is ours."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how diligence on a two-thousand-contract deal gets staffed today, start to finish."
+        "strong": "Walk me through how diligence on a two-thousand-contract deal gets staffed today, start to finish.",
+        "reply": "The provider does a first read, associates check it, and I read the ones that worry me. On a big deal nobody sleeps."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is reading every finding twice, not review speed.",
         "strong": "So the real cost is reading every finding twice, not review speed. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "We get diligence done, and clients come back. That's my measure.",
         "strong": "Firms like yours pay more for associates re-reading provider work than for the provider itself. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, two weeks of diligence on a mid-size deal. After, three days, with every finding beside its clause."
       },
       "answer_first": {
+        "buyer_line": "I have a fixed-fee deal starting and the managing partner is watching the margin. What do you recommend?",
         "strong": "My recommendation: start with M&A diligence on fixed-fee deals. Three reasons."
       },
       "identify_pain": {

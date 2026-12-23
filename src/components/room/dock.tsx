@@ -49,7 +49,7 @@ export function ReactionCard({
   lessonReady: boolean;
   speakerName?: string | null;
   /** Set on the last beat: how the meeting ended, shown before the CTA. */
-  completion: { verified: number; total: number; forecast: { before: string; after: string } | null } | null;
+  completion: { verified: number; total: number; forecast: { before: string; after: string; fell?: boolean } | null } | null;
   done: boolean;
   walkedOut: boolean;
   /** What the last button opens: the debrief, or the plan the champion asks for first. */
@@ -116,7 +116,7 @@ export function ReactionCard({
                   ) : (
                     <>
                       {completion.forecast.before} <ArrowRight className="inline h-3 w-3" aria-hidden="true" />{' '}
-                      <span className="font-medium text-profit-ink">{completion.forecast.after}</span>
+                      <span className={`font-medium ${completion.forecast.fell ? 'text-leak-ink' : 'text-profit-ink'}`}>{completion.forecast.after}</span>
                     </>
                   )}
                 </p>

@@ -13,6 +13,7 @@
     "growth_pct": 18,
     "signing_limit_k": 200,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "CFO",
@@ -179,16 +180,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "January nearly broke us. The payer changed its rules and our agents kept sending the old ones. What do you want to know?",
+        "strong": "How long before anyone noticed, and what it cost. If you'd see it within a day now, you don't need me. Fair?",
+        "reply": "Fair. It took us three weeks. So keep going."
+      },
       "account_research": {
-        "strong": "I saw your largest payer added twenty procedures to prior authorization for January. How is your team preparing?"
+        "buyer_line": "My team wrote those agents. What do you know about them?",
+        "strong": "I saw your largest payer added twenty procedures to prior authorization for January. How is your team preparing?",
+        "reply": "We're reading the new rules by hand again. The agents will need every one of them before January."
+      },
+      "discovery_questioning": {
+        "reply": "The agent reads the chart, picks the payer rule and submits. If it's denied, a person works backwards to find out which rule it used."
       },
       "commercial_insight": {
+        "buyer_line": "Most authorizations go through first time. The rest we appeal.",
         "strong": "Health systems like yours write off more from one bad payer reset than they spend on tracing all year. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, an hour to rebuild one denial. After, the agent's rule and evidence in a minute."
       },
       "answer_first": {
+        "buyer_line": "The CFO wants to know what will be different this January. What do I say?",
         "strong": "My recommendation: trace imaging authorizations before the January reset. Three reasons."
       },
       "listening_summarizing": {
