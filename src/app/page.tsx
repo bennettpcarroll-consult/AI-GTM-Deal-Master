@@ -57,8 +57,9 @@ export default function FrontDoor() {
         <StackBuilding {...stack} floors={floors} />
         <OneSentence
           {...sentence}
-          weak={{ ...sentence.weak, then: sentence.weak.then.replace('{name}', turned) }}
-          strong={{ ...sentence.strong, then: sentence.strong.then.replace('{name}', turned) }}
+          ask={sentence.ask.replace('{name}', turned)}
+          weak={{ ...sentence.weak, does: sentence.weak.does.replace('{name}', turned) }}
+          strong={{ ...sentence.strong, does: sentence.strong.does.replace('{name}', turned) }}
           room={{ src: publicAsset(SOFT_ROOMS.clinic) }}
         />
         <Behaviours {...(behaviours as BehavioursProps)} />
