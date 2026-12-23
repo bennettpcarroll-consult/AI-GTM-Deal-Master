@@ -30,11 +30,14 @@ interface Beat {
 }
 export interface HeroRoomProps {
   headline: string[];
+  /** What you get, in one line under the headline. */
+  promise: string;
   enter: string;
   room: RoomImage;
   people: Record<Seat, { person: number; name: string; role: string; veto?: string }>;
   script: {
     blocker: string;
+    progress: string;
     start_here: string;
     start_with: string;
     beats: Beat[];
@@ -63,7 +66,7 @@ type Step =
  * The front door is a meeting you play (Benney, 2026-12-23): map the room, diagnose it, set the strategy. A demo: it
  * saves nothing and picks no path; the way in is setup.
  */
-export function HeroRoom({ headline, enter, room, people, script }: HeroRoomProps) {
+export function HeroRoom({ headline, promise, enter, room, people, script }: HeroRoomProps) {
   const [beat, setBeat] = useState(0);
   const [step, setStep] = useState<Step>({ kind: 'map' });
   const [mood, setMood] = useState<Record<Seat, FigurePose>>({ elena: 'listening', malcolm: 'checking-out', denise: 'listening', hiroshi: 'speaking' });
@@ -175,10 +178,13 @@ export function HeroRoom({ headline, enter, room, people, script }: HeroRoomProp
       <Camera {...camera}>
         <Backdrop image={room} lazy={false} />
       </Camera>
-      <h1 className="t-display fd-marque">
-        {headline[0]} <br />
-        {headline[1]}
-      </h1>
+      <div className="fd-title">
+        <h1 className="t-display fd-marque">
+          {headline[0]} <br />
+          {headline[1]}
+        </h1>
+        <p className="t-heading fd-promise">{promise}</p>
+      </div>
       <Camera {...camera}>
         {SEATS.map(({ id, x, near }, index) => (
           <Actor
@@ -244,7 +250,7 @@ export function HeroRoom({ headline, enter, room, people, script }: HeroRoomProp
         <p className="fd-task t-body text-slate">
           {(step.kind === 'map' || step.kind === 'moves') && (
             <>
-              <span className="font-medium text-forest">{act.task[0]}</span> {act.task[1]}
+              <span className="font-medium text-forest">{act.task[0]}</span> {act.task[1]} <span className="hidden whitespace-nowrap sm:inline">({script.progress.replace('{n}', String(beat + 1))})</span>
             </>
           )}
           {step.kind === 'reply' && step.lesson && <span className="inline-block animate-rise">{step.answer.lesson}</span>}

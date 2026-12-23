@@ -1,6 +1,7 @@
 {
   "category": "Enterprise AI Deal Simulator",
   "headline": ["Own the room", "where AI gets bought."],
+  "promise": "Practise the deal before you run it. Graded on what buyers say. Free, no login.",
   "enter": "Enter the room",
   "room": {
     "people": {
@@ -10,6 +11,7 @@
       "hiroshi": { "person": 84, "role": "COO" }
     },
     "blocker": "malcolm",
+    "progress": "{n} of 3",
     "start_here": "Start here",
     "start_with": "Let’s start with {name}.",
     "beats": [
@@ -122,7 +124,7 @@
   },
   "stack": {
     "headline": "Evolve as fast as AI does.",
-    "sub": "The full AI stack, from compute to vertical agents.",
+    "sub": "Every layer of the stack is bought differently, from compute to vertical agents.",
     "labels": { "pays": "Buyers pay for", "learn": "You learn to", "companies": "You sell for" },
     "start": "Start on this layer",
     "layers": {
@@ -168,17 +170,18 @@
     "slider": "Move between the two meetings",
     "people": [78, 33, 16],
     "line": "If the agent books a routine slot for someone with urgent symptoms, the harm is ours, not yours.",
-    "weak": { "you": "It’s 98% accurate.", "then": "{name} reaches for the door." },
-    "strong": { "you": "Which symptoms should it never touch?", "then": "{name} starts a list." }
+    "weak": { "you": "It’s 98% accurate.", "then": "{name} reaches for the door. A number doesn’t carry the risk." },
+    "strong": { "you": "Which symptoms should it never touch?", "then": "{name} starts a list. Now you know what a yes needs." }
   },
   "behaviours": {
     "headline": ["Change how you sell.", "Watch them change."],
     "choose": "Choose how you sell",
+    "record": "On your MEDDPICC record:",
     "people": [79, 16, 39, 36, 51],
     "ways": [
-      { "name": "Pitch first", "pose": "checking-out", "then": "They check out. It was about you." },
-      { "name": "Ask first", "pose": "leaning-in", "then": "They lean in. It’s about them." },
-      { "name": "Name the risk", "pose": "speaking", "then": "They open up. You said it first." }
+      { "name": "Pitch first", "pose": "checking-out", "then": "They check out. It was about you.", "earns": "nothing yet" },
+      { "name": "Ask first", "pose": "leaning-in", "then": "They lean in. It’s about them.", "earns": "their pain, in their words", "proven": true },
+      { "name": "Name the risk", "pose": "speaking", "then": "They open up. You said it first.", "earns": "their decision criteria, in their words", "proven": true }
     ]
   },
   "close": {

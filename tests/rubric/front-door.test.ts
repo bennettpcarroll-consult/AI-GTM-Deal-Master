@@ -73,6 +73,17 @@ describe('front door v2', () => {
     }
   });
 
+  it('says what you get, and moves only when the visitor does', () => {
+    expect(page).toContain('promise={copy.promise}');
+    expect(copy.promise).toMatch(/graded/i);
+    expect(copy.promise).toMatch(/free, no login/i);
+    // Nothing opens or slides under a reader: floors wait for a tap, the split line for a press.
+    expect(read('src/components/home/stack-building.tsx')).not.toMatch(/setTimeout|setInterval/);
+    expect(read('src/components/home/one-sentence.tsx')).toContain("event.type === 'pointermove' && !event.buttons");
+    // Only what a buyer said reaches the record, so pitching earns nothing.
+    expect(copy.behaviours.ways.map((way) => Boolean('proven' in way && way.proven))).toEqual([false, true, true]);
+  });
+
   it('seats only people who are painted for the chair they take', () => {
     const wanted: [number, FigureAngle, FigurePose[]][] = [];
     const table = (people: number[], poses: FigurePose[]) => people.forEach((person, chair) => wanted.push([person, chair === 0 || chair === people.length - 1 ? 'side' : 'front', poses]));

@@ -138,13 +138,14 @@ export const RAMP = ['display', 'title', 'heading', 'body', 'small'] as const;
 
 /** The front door's display sizes: width- and height-aware, so each scene keeps its words and its people on one screen. */
 export const HERO = {
-  /** One size for the whole headline (Benney, 2026-12-23: no size mismatch). */
-  marque: { size: heroFluid(40, 7.4, 13.2, 200), leading: '0.98', tracking: '-0.055em' },
-  /** A scene's headline, and both of them on a phone. */
-  scene: { size: heroFluid(40, 6.2, 11.2, 116), leading: '0.98', tracking: '-0.055em' },
-  'scene-phone': { size: heroFluid(30, 10.2, 13.2, 80), leading: '1', tracking: '-0.05em' },
-  /** What this is, in the header. */
-  category: { size: heroFluid(24, 3.1, 6.4, 56), leading: '1', tracking: '-0.04em' },
+  /** One size for the whole headline (Benney, 2026-12-23: no size mismatch), and its phone size. */
+  marque: { size: heroFluid(40, 6.6, 11.8, 176), leading: '0.98', tracking: '-0.05em' },
+  'marque-phone': { size: heroFluid(30, 10.2, 13.2, 80), leading: '1', tracking: '-0.05em' },
+  /** A scene's headline: three quarters of the marque, so the page has one lead. */
+  scene: { size: heroFluid(36, 5, 9, 104), leading: '1', tracking: '-0.045em' },
+  'scene-phone': { size: heroFluid(28, 8.4, 11, 64), leading: '1.04', tracking: '-0.045em' },
+  /** What this is, in the header: the size of the wordmark beside it. */
+  category: { size: heroFluid(20, 2.3, 4.6, 36), leading: '1', tracking: '-0.035em' },
   /** The words said in a front-door scene, and the line that sums one up. */
   line: { size: heroFluid(26, 3.3, 5.2, 58), leading: '1.1', tracking: '-0.015em' }
 } as const;

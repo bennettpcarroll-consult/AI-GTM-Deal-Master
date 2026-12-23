@@ -46,8 +46,9 @@ export function OneSentence({ headline, slider, line, weak, strong, people, room
     return () => cancelAnimationFrame(frame);
   }, [seen, held]);
 
+  // Only a press moves the line: a pointer passing over it while you scroll must not (audit, 2026-12-23).
   const drag = (event: PointerEvent<HTMLElement>) => {
-    if (event.type === 'pointermove' && event.pointerType !== 'mouse' && !event.buttons) return;
+    if (event.type === 'pointermove' && !event.buttons) return;
     const box = event.currentTarget.getBoundingClientRect();
     setHeld(true);
     setCut(Math.max(4, Math.min(96, ((event.clientX - box.left) / box.width) * 100)));
