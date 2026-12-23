@@ -12,6 +12,7 @@
     "year_one_share_pct": 16,
     "growth_pct": 50,
     "co_signer": "management committee",
+    "term_signer": "buyer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Knowledge Management",
@@ -181,24 +182,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Partners keep sending me adverts for AI seats. General counsel sends me reasons not to. What would you do with the two of us?",
+        "strong": "Work out what lawyers would use every day, then what it costs on your cloud. If seats are cheaper, buy seats. Fair?",
+        "reply": "Fair. Nobody selling me either has said that."
+      },
       "account_research": {
         "buyer_line": "What do you know about how our lawyers find precedents?",
-        "strong": "I read that your associates search three systems for firm precedents before they draft. Which practice waits longest?"
+        "strong": "I read that your associates search three systems for firm precedents before they draft. Which practice waits longest?",
+        "reply": "Finance. The precedents are good, but they're spread over three systems and half of them are drafts."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how an associate uses firm knowledge in a first draft today."
+        "strong": "Walk me through how an associate uses firm knowledge in a first draft today.",
+        "reply": "They search, they ask someone, and they start from the last deal they worked on. The better precedent stays where it was."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. A retired precedent worries me more than a slow search.",
         "strong": "So the real risk is a retired precedent, more than a slow search. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Associates find what they need by asking. It's how they learn.",
         "strong": "Firms that build on their own cloud often spend less per lawyer than on seats, once usage is real. Here is the math we see."
       },
       "value_messaging": {
         "strong": "Today, two hours across three systems. After, a current precedent in minutes, inside your tenant, on the commit."
       },
       "answer_first": {
+        "buyer_line": "The practice heads are lobbying me and IT finance wants one plan. Which one?",
         "strong": "My recommendation: start with one practice group on the commit, then add practices each quarter. Three reasons."
       },
       "identify_pain": {

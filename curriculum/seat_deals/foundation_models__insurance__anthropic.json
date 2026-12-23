@@ -292,7 +292,7 @@
         },
         "economic_buyer": {
           "speaker": "Chief Underwriting Officer",
-          "setup": "The Bedrock renewal goes to the executive committee in five minutes.",
+          "setup": "The Bedrock renewal is the next item at the executive committee, and I introduce it.",
           "partial": "The committee wants underwriting results in the renewal, not the AWS drawdown.",
           "verbatim": "I sponsor it. The CFO signs at the committee if hit ratio carries the case and the spend stays inside the AWS commitment."
         }

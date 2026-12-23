@@ -13,6 +13,7 @@
     "growth_pct": 30,
     "signing_limit_k": 800,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Legal Transformation",
@@ -181,24 +182,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "The regulator asked how many of our supplier contracts meet DORA. I gave a number I'm not proud of. What do you suggest?",
+        "strong": "First, what makes a contract slow to check. If it's hard law, consultants earn their fee. If not, we talk. Fair?",
+        "reply": "Fair. I've been asking the consultants that since spring."
+      },
       "account_research": {
         "buyer_line": "What do you know about where we stand on DORA?",
-        "strong": "I read DORA has every insurer checking ICT supplier contracts. How far through yours are you?"
+        "strong": "I read DORA has every insurer checking ICT supplier contracts. How far through yours are you?",
+        "reply": "A little over half, if I'm generous. The ones left are the long ones."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how one ICT supplier contract gets checked against DORA today."
+        "strong": "Walk me through how one ICT supplier contract gets checked against DORA today.",
+        "reply": "A consultant reads it against the checklist, notes the gaps, and one of my lawyers checks the note. Then procurement goes back to the supplier."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is lawyers trusting the flags, not review time.",
         "strong": "So the real issue is lawyers trusting the flags, not review time. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "The consultants are getting through it. It's expensive, but it's moving.",
         "strong": "Insurers clearing DORA backlogs usually spend most consultant hours on first-pass checks, not advice. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, two hours of consultant time per contract. After, a linked review in minutes that your lawyer signs."
       },
       "answer_first": {
+        "buyer_line": "The regulator will ask again, and I want a better answer. What do we do first?",
         "strong": "My recommendation: start with the ICT contracts still on the backlog, then the renewals. Three reasons."
       },
       "identify_pain": {

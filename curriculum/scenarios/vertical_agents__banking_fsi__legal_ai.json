@@ -13,6 +13,7 @@
     "growth_pct": 40,
     "signing_limit_k": 2000,
     "co_signer": "group finance director",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Legal Operations",
@@ -181,24 +182,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "I spent more on outside counsel last year than on my own team in two markets. Do you have an answer to that?",
+        "strong": "Not before I know what you sent out. If it was hard work, it was right to send it. If it was routine, we have a start. Fair?",
+        "reply": "Fair. I signed those invoices, and some of it was routine."
+      },
       "account_research": {
         "buyer_line": "What do you know about how our legal function works?",
-        "strong": "I read your legal team handles regulatory responses in forty markets. Which ones carry the heaviest load?"
+        "strong": "I read your legal team handles regulatory responses in forty markets. Which ones carry the heaviest load?",
+        "reply": "The European ones. Four languages, short deadlines, and the same three lawyers every time."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how an ISDA moves from request to signature today."
+        "strong": "Walk me through how an ISDA moves from request to signature today.",
+        "reply": "The desk asks for it, a lawyer finds the last one, marks it up, and the counterparty sends it back. Overflow goes outside."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is drafting to our own positions, not speed.",
         "strong": "So the real issue is drafting to your own positions, not speed. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "My lawyers know their markets. I've no complaints about the work.",
         "strong": "Bank legal teams usually send more routine drafting outside than complex work. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, routine amendments go out at partner rates. After, your lawyers check a cited first draft in an hour."
       },
       "answer_first": {
+        "buyer_line": "Markets and security have both sent me conditions. What do I take to the risk committee?",
         "strong": "My recommendation: start with ISDA amendments in one market, then add regulatory responses. Three reasons."
       },
       "identify_pain": {

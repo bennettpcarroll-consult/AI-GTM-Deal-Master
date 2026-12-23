@@ -4,6 +4,7 @@
   "vertical": "insurance",
   "seat": "wonderful",
   "account": {
+    "signing": {"limit_k": 250, "co_signer": "CFO", "volume_holder": "Nadia Khoury, Finance Director, Health Insurance", "volume": "about 480,000 cover calls a year", "year_one_share_pct": 100, "growth_pct": 0},
     "name": "Bupa",
     "summary": "A court fined Bupa $35M for telling members they weren't covered when they partly were. Cover questions from members and hospitals still go to consultants, and many end with a written answer days later. Any agent must get the answer right, every time.",
     "intel": [
@@ -60,7 +61,7 @@
           "id": "d1",
           "title": "Find the calls and the number",
           "glyph": "chart-line",
-          "setting": "First meeting at Bupa's Melbourne office. Elena asked for it after reading about a Colombian insurer's authorisation agent. Valeria from benefits integrity joins for twenty minutes.",
+          "setting": "First meeting at Bupa's Melbourne office. Elena asked for it after reading about a Colombian insurer's authorisation agent. Valeria from benefits integrity has asked to sit in.",
           "beats": [
             {
               "id": "bp-t1-d1-1",
@@ -614,7 +615,7 @@
       ],
       "capstone": {
         "title": "The managing director walks in",
-        "setting": "The monthly member experience review. Darius Cole, Managing Director of Health Insurance, sits in for the last fifteen minutes.",
+        "setting": "The monthly member experience review. Darius Cole, Managing Director of Health Insurance, is in the chair this month.",
         "curveball": "The Managing Director joins unannounced and asks why Bupa should let AI answer cover questions a year after a benefits penalty.",
         "beats": [
           {
@@ -793,7 +794,7 @@
           "id": "d1",
           "title": "Teach the insight",
           "glyph": "presentation",
-          "setting": "Anouk de Vries, Head of Claims and Assessment, gives you twenty minutes before the monthly claims review.",
+          "setting": "Anouk de Vries, Head of Claims and Assessment, sees you ahead of the monthly claims review.",
           "beats": [
             {
               "id": "bp-t2-d1-1",
@@ -2355,12 +2356,12 @@
           "id": "d1",
           "title": "Answer first to the executive",
           "glyph": "message-square-text",
-          "setting": "Sofia Castillo, Chief Executive for Australia, gives you ten minutes before the half-year results briefing.",
+          "setting": "Sofia Castillo, Chief Executive for Australia, sees you the week of the half-year results.",
           "beats": [
             {
               "id": "bp-t4-d1-1",
               "speaker": "kate",
-              "line": "I've read Valeria's report. You have ten minutes. What's the ask?",
+              "line": "Valeria wrote that members got the right answer, every time. That's rare here. What's your proposal?",
               "skill": "answer_first",
               "goal": "Answer first",
               "why": "Answer first: term, scope, proof and price in one breath.",
@@ -2373,7 +2374,7 @@
                 {
                   "kind": "weak",
                   "text": "Can I start with some background on Wonderful and how our AI OS works?",
-                  "reply": "Ten minutes. No.",
+                  "reply": "Valeria's report covers that. The proposal, please.",
                   "failure": "bury_the_answer"
                 },
                 {

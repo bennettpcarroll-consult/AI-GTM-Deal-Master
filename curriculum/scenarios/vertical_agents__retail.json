@@ -13,6 +13,7 @@
     "growth_pct": 5,
     "signing_limit_k": 200,
     "co_signer": "Chief Customer Officer",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Finance Director, Customer",

@@ -13,6 +13,7 @@
     "growth_pct": 20,
     "signing_limit_k": 400,
     "co_signer": "management committee",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Knowledge Management Director",
@@ -93,7 +94,7 @@
     "calendar": { "decision_weeks": 7, "paper_weeks": 4 },
     "commitments": {
       "9": { "line": "We write off hours on precedents we've rebuilt before. What do you want from me?", "ask": "Can you send last quarter's rebuilt-precedent write-offs for one group by Monday?", "reply": "Corporate's will be with you Monday. Please don't quote them in the lift." },
-      "10": { "line": "The managing partner thinks the wiki does this already. What do I put in front of them?", "ask": "Will you put the wiki's closing date in the paper for the managing partner by the 13th?", "reply": "It'll be in the paper by the 13th. One decision, as I said." },
+      "10": { "line": "The management committee thinks the wiki does this already. What do I put in front of them?", "ask": "Will you put the wiki's closing date in the management committee paper by the 13th?", "reply": "It'll be in the paper by the 13th. One decision, as I said." },
       "11": { "line": "One partner on the wrong side of a wall is enough. What do you want from my team?", "ask": "Could you test three ethical walls on Thursday, before any partner logs in?", "reply": "I'll pick them Wednesday night. My associates would love to beat you." },
       "12": { "ask": "Which twenty partners go first, and can you ask them before the 1st?", "reply": "I'll ask them this week. Twenty precedents in the system by the 1st." }
     },
@@ -182,16 +183,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Everyone here has rebuilt a document the firm already had. The question is whether search fixes that. How do you want to use this?",
+        "strong": "To find out why the signed version is so hard to find. If it's a filing problem, I'll tell you to fix the filing. Fair?",
+        "reply": "Fair. It might be the filing. I've wondered myself."
+      },
       "account_research": {
-        "strong": "I read that knowledge management moved into the CIO's group this year. What prompted that?"
+        "buyer_line": "The document system reports to me. What do you know about it?",
+        "strong": "I read that knowledge management moved into the CIO's group this year. What prompted that?",
+        "reply": "Lawyers were choosing their own tools and saving work in all of them. The partners wanted one owner for the system and what's in it."
+      },
+      "discovery_questioning": {
+        "reply": "An associate searches, gets forty drafts, and emails a colleague to ask which was signed. The walls mean half of them can't look at all."
       },
       "commercial_insight": {
+        "buyer_line": "Lawyers know who to ask. That's how a firm works.",
         "strong": "Firms like yours lose more to rebuilt precedents than to slow research. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, an hour to find a signed precedent. After, five minutes, proven at a firm your size."
       },
       "answer_first": {
+        "buyer_line": "Every practice head wants to go first on this. What would you tell them?",
         "strong": "My recommendation: start with corporate precedents, where signed versions matter most. Three reasons."
       },
       "listening_summarizing": {
@@ -342,9 +355,9 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "Practice Group Leader",
-            "setup": "You have five minutes before the management committee decides on a three-year knowledge platform.",
+            "setup": "A three-year knowledge platform is on the management committee agenda, and I am the one presenting it.",
             "partial": "The committee wants the old know-how wiki retired in the same decision.",
-            "verbatim": "I sponsor it. The wiki retirement and the platform go to the managing partner as one decision."
+            "verbatim": "I sponsor it. The wiki retirement and the platform go to the management committee as one decision."
           },
           "metrics": {
             "speaker": "Practice Group Leader",

@@ -22,13 +22,13 @@
         "off_move": "Our platform covers that end to end. Let me show you the three features our customers use most every day.",
         "replies": {
           "elite": "That is not how we have looked at it. What is that based on?",
-          "weak": "We read the same analyst reports. Tell me something about us I do not already know.",
+          "weak": "We read the same analyst reports. Tell me something about us I do not know.",
           "trap": "Three features is still a pitch. I do not know why we should change anything."
         }
       },
       "heard": {
         "elite": "Something about us I did not have.",
-        "weak": "Industry trends. I have read those already.",
+        "weak": "Industry trends. I have read those too.",
         "trap": "A feature tour. They have not learned our problem."
       },
       "curveball": {
@@ -108,7 +108,7 @@
         "proof": "Executive engages with the recommendation"
       },
       "rep": {
-        "buyer_line": "I have five minutes. What should I do?",
+        "buyer_line": "I have read the summary. What should I do?",
         "off_move": "There are a few options. Let me walk you through the pros and cons of each.",
         "replies": {
           "elite": "Go ahead. Give me the three.",

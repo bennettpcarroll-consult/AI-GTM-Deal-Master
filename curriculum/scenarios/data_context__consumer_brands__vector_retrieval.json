@@ -13,6 +13,7 @@
     "growth_pct": 35,
     "signing_limit_k": 2400,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Search",
@@ -183,24 +184,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "I typed dinner for four, no nuts, into our own app and got nut butter. What do you make of that?",
+        "strong": "That it isn't the only one. I'd like to see how many searches end that way. If it's rare, leave it. Fair?",
+        "reply": "Fair. It isn't rare. I kept going."
+      },
       "account_research": {
         "buyer_line": "What do you already know about our search?",
-        "strong": "I read you passed twelve million shoppers and added household goods this year. How is search keeping up?"
+        "strong": "I read you passed twelve million shoppers and added household goods this year. How is search keeping up?",
+        "reply": "Badly at dinner time. We added lamps and bin bags, and now they turn up in recipe results."
       },
       "discovery_questioning": {
-        "strong": "Walk me through a dinner search today, step by step."
+        "strong": "Walk me through a dinner search today, step by step.",
+        "reply": "A shopper types a request, we match the words, and if nothing matches they get bestsellers or nothing. Then a lot of them leave."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is shoppers leaving after empty searches, not search costs.",
         "strong": "So the real cost is shoppers leaving after empty searches, not search costs. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Most people search for milk and find milk. The rest is an edge case.",
         "strong": "Grocery apps usually lose more orders to empty searches than to price. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, one search in six finds nothing. After, shoppers find a dinner they can order tonight, in under 100 milliseconds."
       },
       "answer_first": {
+        "buyer_line": "The next release has room for one big change and search wants it. What's your case?",
         "strong": "My recommendation: start with recipe searches, where keyword search fails most, and add groceries next. Three reasons."
       },
       "identify_pain": {

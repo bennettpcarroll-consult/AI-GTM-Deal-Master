@@ -13,6 +13,7 @@
     "growth_pct": 12,
     "signing_limit_k": 7000,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Medical Authorisations",
@@ -181,24 +182,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "A clinic waited two days for us to approve a blood test. We always approve that test. So why did it wait?",
+        "strong": "So would I. If a nurse needed to look, the wait was fair. If the rule was enough, it wasn't. Can we look at a week of those?",
+        "reply": "We can. Medical authorisations won't enjoy it, but we can."
+      },
       "account_research": {
         "buyer_line": "What do you already know about our authorisation line?",
-        "strong": "I read you added three large employer groups this year. How is the authorisation line handling the extra members?"
+        "strong": "I read you added three large employer groups this year. How is the authorisation line handling the extra members?",
+        "reply": "With overtime. My nurses are answering calls that a rule could answer."
       },
       "discovery_questioning": {
-        "strong": "Walk me through a routine authorisation call today, step by step."
+        "strong": "Walk me through a routine authorisation call today, step by step.",
+        "reply": "The clinic calls, we look up the plan, a nurse reads the rule and says yes. For a routine test that can take two days."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is nurses buried in routine requests, not the vendor's rate.",
         "strong": "So the real cost is nurses buried in routine requests, not the vendor's rate. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Every request gets a proper review. I don't want to lose that for speed.",
         "strong": "Insurers usually find most authorisation calls are routine, yet nurses answer them. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, a routine answer takes two days. After, it is given on the call, and anything outside the rules goes to a nurse."
       },
       "answer_first": {
+        "buyer_line": "New members keep arriving and the medical director wants limits in writing. What do we launch with?",
         "strong": "My recommendation: start with member calls on the most common tests, and add clinics later. Three reasons."
       },
       "identify_pain": {

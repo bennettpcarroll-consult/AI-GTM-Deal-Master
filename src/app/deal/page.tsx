@@ -118,7 +118,7 @@ export default function DealPage() {
                 ) : (
                   <p className="t-small text-slate">{words.no_signer}</p>
                 )}
-                {signs && price?.economics.overLimit && <p className="t-small text-slate">{fillBoard(words.cosign, { signer: price.economics.coSigner })}</p>}
+                {signs && price?.economics.coSigned && <p className="t-small text-slate">{fillBoard(words.cosign, { signer: price.economics.coSigner })}</p>}
                 <p className="t-small text-slate">{vetoName ? fillBoard(words.veto, { name: `${vetoName}, ${proof.veto.role},` }) : fillBoard(words.veto_role, { role: proof.veto.role })}.</p>
               </Block>
             </div>

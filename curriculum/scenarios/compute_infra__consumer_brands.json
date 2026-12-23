@@ -13,6 +13,7 @@
     "growth_pct": 30,
     "signing_limit_k": 800,
     "co_signer": "audit committee",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Personalization Engineering",
@@ -91,7 +92,7 @@
     "calendar": { "decision_weeks": 5, "paper_weeks": 4 },
     "commitments": {
       "9": { "ask": "Which sale day do we measure first, and can you freeze today's revenue per session by then?", "reply": "The spring sale, on the 14th. We freeze the baseline the night before." },
-      "10": { "line": "The board wants a smaller cloud commit, not just a new one. How do we handle that?", "ask": "Can the smaller commit be in the board plan when papers close on the 10th?", "reply": "It will be in there by the 10th, next to your three years." },
+      "10": { "line": "The audit committee wants a smaller cloud commit, not just a new one. How do we handle that?", "ask": "Can the smaller commit be in the committee paper when it closes on the 10th?", "reply": "It will be in there by the 10th, next to your three years." },
       "11": { "ask": "Would your team run a fallback drill at Friday's peak, so we see it before Black Friday?", "reply": "We'll run it this Friday at eight. I want to watch it fail over." },
       "12": { "ask": "Which three teams move in month one, and can you confirm them by Wednesday?", "reply": "Home page, search and email. I'll confirm it with their leads by Wednesday." }
     },
@@ -180,16 +181,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "I have engineering, finance and cloud in one room, which never happens. Marketing wants an answer before Black Friday. What are we deciding today?",
+        "strong": "Nothing yet. I'd like to size what slow recommendations cost you that week. If it's small, we leave it. Agreed?",
+        "reply": "Agreed. Finance will hold you to the leaving part."
+      },
       "account_research": {
-        "strong": "I saw personalization moved from marketing to engineering this year. What prompted that?"
+        "buyer_line": "My team built the recommendations. What do you know about them?",
+        "strong": "I saw personalization moved from marketing to engineering this year. What prompted that?",
+        "reply": "Marketing could change the rules but couldn't keep the service up on a sale day. Engineering could, so it moved to us."
+      },
+      "discovery_questioning": {
+        "reply": "A page loads, it asks for recommendations, and if the answer is late the shopper sees bestsellers. On a sale day that happens a lot."
       },
       "commercial_insight": {
+        "buyer_line": "Shoppers see products and shoppers buy. Nobody has ever complained about the recommendations.",
         "strong": "Retailers like yours lose more on fallback nights than they spend on GPUs all year. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, three hours of bestsellers on Black Friday. After, under fifty milliseconds all week."
       },
       "answer_first": {
+        "buyer_line": "The sale plan locks soon and the CFO wants a line from me. What goes in it?",
         "strong": "My recommendation: burst only Black Friday week first. Three reasons."
       },
       "listening_summarizing": {
@@ -340,9 +353,9 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "CFO",
-            "setup": "The board approves the three-year cloud plan next week, and I am presenting it.",
-            "partial": "The board wants the commit renegotiated around this capacity, not two plans side by side.",
-            "verbatim": "I sign it. The board approves three years only if the commit is cut to match, in the same plan."
+            "setup": "The audit committee approves the three-year cloud plan next week, and I am presenting it.",
+            "partial": "The audit committee wants the commit renegotiated around this capacity, not two plans side by side.",
+            "verbatim": "I sign it. The audit committee approves three years only if the commit is cut to match, in the same plan."
           },
           "metrics": {
             "speaker": "VP E-Commerce",

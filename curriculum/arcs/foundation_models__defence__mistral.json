@@ -4,6 +4,7 @@
   "vertical": "defence",
   "seat": "mistral",
   "account": {
+    "signing": {"limit_k": 600, "co_signer": "CFO", "volume_holder": "Jisoo Park, Director, ICT Finance", "volume": "9,000 defect reports a month", "year_one_share_pct": 40, "growth_pct": 8},
     "name": "Defence sustainment group",
     "summary": "A defence sustainment group: engineers search thousands of manual pages on an air-gapped network, defect reports close late, and every model change goes back through accreditation.",
     "intel": [
@@ -59,7 +60,7 @@
           "id": "d1",
           "title": "Find the workload and the number",
           "glyph": "chart-line",
-          "setting": "First meeting in Canberra. Meera asked for it after her enclave team ran Mistral weights on old maintenance manuals. Anders from ICT accreditation joins for twenty minutes.",
+          "setting": "First meeting in Canberra. Meera asked for it after her enclave team ran Mistral weights on old maintenance manuals. Anders from ICT accreditation has asked to sit in.",
           "beats": [
             {
               "id": "da-t1-d1-1",
@@ -612,7 +613,7 @@
       ],
       "capstone": {
         "title": "The CIO walks in",
-        "setting": "The monthly sustainment digital review. Rafael Ortega, Chief Information Officer, sits in for the last fifteen minutes.",
+        "setting": "The monthly sustainment digital review. Rafael Ortega, Chief Information Officer, is in the chair this month.",
         "curveball": "The CIO joins unannounced and asks why the group needs a model company when the integrator already offers an assistant.",
         "beats": [
           {
@@ -790,12 +791,12 @@
           "id": "d1",
           "title": "Teach the insight",
           "glyph": "presentation",
-          "setting": "Katrin Bauer, Chief Risk Officer, gives you twenty minutes before her risk committee.",
+          "setting": "Katrin Bauer, Chief Risk Officer, sees you ahead of her risk committee.",
           "beats": [
             {
               "id": "da-t2-d1-1",
               "speaker": "fiona",
-              "line": "I've sat through a dozen AI pitches this year. Tell me something I don't know.",
+              "line": "Every supplier tells me I am behind. What have you seen here that I have not?",
               "skill": "commercial_insight",
               "goal": "Lead with an insight",
               "why": "Teach a cost the buyer hasn't priced, then ask if they have. An insight beats a catalogue.",
@@ -2354,12 +2355,12 @@
           "id": "d1",
           "title": "Answer first to the deputy secretary",
           "glyph": "message-square-text",
-          "setting": "Valeria Mendoza, Deputy Secretary, Sustainment, gives you ten minutes between briefings for the minister.",
+          "setting": "Valeria Mendoza, Deputy Secretary, Sustainment, sees you between briefings for the minister.",
           "beats": [
             {
               "id": "da-t4-d1-1",
               "speaker": "kate",
-              "line": "I've read the trial summary. Ten minutes. What are you asking for?",
+              "line": "The minister's office will ask me about this trial. Tell me what Defence would be agreeing to.",
               "skill": "answer_first",
               "goal": "Answer first",
               "why": "Give the ask in one breath: term, scope, outcome, control. Background is for questions.",
@@ -2372,7 +2373,7 @@
                 {
                   "kind": "weak",
                   "text": "Let me start with some background on the trial, and how Anders's three gates were set and passed.",
-                  "reply": "I said ten minutes.",
+                  "reply": "I know how the trial ran. Agreeing to what?",
                   "failure": "bury_the_answer"
                 },
                 {

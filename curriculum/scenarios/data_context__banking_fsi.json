@@ -13,6 +13,7 @@
     "growth_pct": 20,
     "signing_limit_k": 2000,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Financial Crime Technology",
@@ -180,16 +181,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Three vendors have asked me to copy our case files into their product this year. I said no three times. What are you going to ask me?",
+        "strong": "What investigators can't find today. If the answer needs another copy of your data, I'll save you another no. Agreed?",
+        "reply": "Agreed. That's the first good question I've had on this."
+      },
       "account_research": {
-        "strong": "I read that the data office took over financial crime platforms last quarter. What prompted that?"
+        "buyer_line": "I look after the systems behind the cases. What do you know about them?",
+        "strong": "I read that the data office took over financial crime platforms last quarter. What prompted that?",
+        "reply": "An examiner asked for one customer's full history and it took us nine days. The data office got the job the week after."
+      },
+      "discovery_questioning": {
+        "reply": "An investigator opens the case system, then the warehouse, then the document store, and keeps notes in a spreadsheet. Then the next one does it again."
       },
       "commercial_insight": {
+        "buyer_line": "Our investigators close their cases. The regulator hasn't said otherwise.",
         "strong": "Banks like yours lose more investigator time to repeat searches than to missing data. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, nine days per case across five systems. After, four days, proven at a bank your size."
       },
       "answer_first": {
+        "buyer_line": "The architecture board wants one recommendation from me, not a list. What is it?",
         "strong": "My recommendation: index the AML case files where they already sit. Three reasons."
       },
       "listening_summarizing": {
@@ -340,7 +353,7 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "Chief Data Officer",
-            "setup": "You have five minutes before the CFO review. The renewal means a rise in total data spend, and I need to know who to ask.",
+            "setup": "The CFO review is next. The renewal means a rise in total data spend, and I need to know who to ask.",
             "partial": "The CFO will ask why data spend rises while we consolidate. Retiring the old case search tool is my answer.",
             "verbatim": "I sign the platform renewal. The CFO signs anything that raises our total data spend, so the case has to show consolidation."
           },

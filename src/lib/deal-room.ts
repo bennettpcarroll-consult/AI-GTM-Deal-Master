@@ -1,4 +1,5 @@
-import { arcFor, scenarioFor, seatDealFor, seatRoomLine, signalDefinitions, type Curriculum } from './curriculum/load';
+import { awayFrom, awayFromScene } from './attendance';
+import { arcFor, arcInterrupts, scenarioFor, seatDealFor, seatRoomLine, signalDefinitions, type Curriculum } from './curriculum/load';
 import { dealEconomics, formatMoneyK } from './deal-economics';
 import { SIGNAL_IDS, type ClusterId, type SignalId, type Tier, type VerticalId } from './curriculum/ids';
 import { dealVertical } from './curriculum/deal-vertical';
@@ -127,6 +128,8 @@ export interface RoomState {
    * reads Guarded until the learner wins them back with a strong move.
    */
   cold?: string[];
+  /** People a strong move won over, or who trust somebody it won. Only they lean in. */
+  warm?: string[];
   /** The dated step a buyer agreed in this meeting, and the turn they said it in (meetings 9 to 12). */
   commitment?: { signal: SignalId; turnId: string };
   /** "Hears" lines already shown in this meeting. Each shows once (QA round 4, A-404). */
@@ -146,6 +149,8 @@ export interface RoomContext {
   /** Who raises each objection and how it can be answered, by its line. */
   answers: Record<string, ObjectionAnswer>;
   roles: string[];
+  /** Committee members who are not in this meeting: they never speak in it and the others talk about them (attendance.ts). */
+  away: string[];
   labelFor: (key: string) => string;
   /** Set when the trajectory has an authored arc. The room then plays these beats instead of the generated plan. */
   arc: ArcScene | null;
@@ -258,13 +263,19 @@ function objectionAnswers(cluster: Cluster, vertical: DealVertical, seat?: SeatD
 /** Who raises an objection: the person it belongs to, else whoever at the table guards that job, else the next in turn. */
 function objector(rc: RoomContext, line: string, index: number): string {
   const { by, asks } = rc.answers[line] ?? {};
-  if (by && rc.roles.includes(by)) return by;
-  return (asks && rc.roles.find((role) => roleDomain(role) === asks)) ?? rc.roles[index % rc.roles.length] ?? 'Buyer';
+  const seated = present(rc);
+  if (by && seated.includes(by)) return by;
+  return (asks && seated.find((role) => roleDomain(role) === asks)) ?? seated[index % seated.length] ?? 'Buyer';
+}
+
+/** The committee members sitting in this meeting. Somebody who is away raises nothing and walks out of nothing. */
+function present(rc: RoomContext): string[] {
+  return rc.roles.filter((role) => !rc.away.includes(role));
 }
 
 /** The people tied to this one, with their link. An authored room names people in full, so a title matches its end. */
 function linkedTo(rc: RoomContext, role: string) {
-  const seats = rc.arc ? Object.values(rc.arc.cast).map((member) => member.role) : rc.roles;
+  const seats = rc.arc ? Object.values(rc.arc.cast).map(castLabel) : rc.roles;
   const holds = (seat: string, title: string) => seat === title || seat.endsWith(`, ${title}`);
   return rc.vertical.buying_committee.flatMap(({ role: title, link }) => {
     const seat = seats.find((candidate) => holds(candidate, title));
@@ -272,9 +283,18 @@ function linkedTo(rc: RoomContext, role: string) {
   });
 }
 
+/** A person as the table seats them. An authored room's replies name some people by title alone; the seat is "Name, Role". */
+function seatOf(rc: RoomContext, speaker: string | undefined): string | undefined {
+  const member = rc.arc && Object.values(rc.arc.cast).find((candidate) => candidate.role === speaker);
+  return member ? castLabel(member) : speaker;
+}
+
 /** The next objection nobody has voiced: from someone whose job a miss touched, else someone left cold, else the next in line. */
 function nextObjection(rc: RoomContext, rs: RoomState): string | undefined {
-  const fresh = rc.objections.filter((line) => !said(rs.sim, line));
+  const unsaid = rc.objections.filter((line) => !said(rs.sim, line));
+  // An objection waits for the person it belongs to: it is only voiced by somebody else when nothing else is left.
+  const theirs = unsaid.filter((line) => !rc.away.includes(rc.answers[line]?.by ?? ''));
+  const fresh = theirs.length > 0 ? theirs : unsaid;
   const pick = rs.picks.at(-1);
   const touched = pick ? moveDomain(pick) : null;
   const by = (line: string) => objector(rc, line, rs.objectionIndex);
@@ -662,10 +682,16 @@ export function postureFor(rs: RoomState, role: string | undefined): Posture {
   return role && rs.cold?.includes(role) && (base === 'open' || base === 'leaning_in') ? 'guarded' : base;
 }
 
-/** A seat at the table: a miss cools the person it answered, never the whole committee (Round 8, A-008). */
+/**
+ * A seat at the table moves for its own reasons (progression audit, 2026-12-23; first said in Round 8, A-008). The room's
+ * trust sets how far; who moves is whoever your own moves answered, and the people who trust them. Someone you have not
+ * touched stays Open while the person beside them checks out or leans in.
+ */
 export function seatPostureFor(rs: RoomState, role: string): Posture {
-  const posture = postureFor(rs, role);
-  return posture === 'guarded' && !rs.cold?.includes(role) ? 'open' : posture;
+  const felt = postureFor(rs, role);
+  if (felt === 'gone') return felt;
+  if (rs.cold?.includes(role)) return felt === 'checking_out' ? felt : 'guarded';
+  return felt === 'leaning_in' && rs.warm?.includes(role) ? felt : 'open';
 }
 
 export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { state: RoomState; outcome: Outcome } {
@@ -679,20 +705,25 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
       : planned?.kind === 'commit' && !rs.objection ? chooseCommitMove(rc, planned, rs, beat, move)
       : chooseGeneratedMove(rc, rs, beat, move);
   // Posture that bites: the person the move answered cools after a miss and warms only after a strong move.
-  const by = outcome.heard?.by ?? [...rs.sim.turns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole;
+  const by = seatOf(rc, outcome.heard?.by ?? [...rs.sim.turns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole);
   const cold = new Set(rs.cold ?? []);
+  // Won over one by one (progression audit, 2026-12-23): the person a strong move answered, and whoever trusts them.
+  const warm = new Set(rs.warm ?? []);
   let cooled: Outcome['cooled'];
   if (by) {
-    if (move.kind === 'elite') cold.delete(by);
-    else cold.add(by);
+    const moved = (who: string, up: boolean) => {
+      (up ? warm : cold).add(who);
+      (up ? cold : warm).delete(who);
+    };
+    moved(by, move.kind === 'elite');
     // Trust travels along the committee's own links. Whoever trusts this person warms and cools with them, and a report
     // follows a boss who is won over. From Pillar 2, proof won here cools whoever stands in this person's way, once.
     for (const { seat, link } of linkedTo(rc, by)) {
-      if (move.kind === 'elite' && link.kind !== 'blocks') cold.delete(seat);
-      if (move.kind === 'trap' && link.kind === 'trusts') cold.add(seat);
-      if (link.kind === 'blocks' && outcome.evidence?.level === 'verbatim' && rc.tier > 1 && rc.mode === 'drill' && !rs.collateral && !cooled && !cold.has(seat)) {
+      if (move.kind === 'elite' && link.kind !== 'blocks') moved(seat, true);
+      if (move.kind === 'trap' && link.kind === 'trusts') moved(seat, false);
+      if (link.kind === 'blocks' && outcome.evidence?.level === 'verbatim' && rc.tier > 1 && rc.mode === 'drill' && !rs.collateral && !cooled && !cold.has(seat) && !rc.away.includes(seat)) {
         cooled = { role: seat, why: link.why };
-        cold.add(seat);
+        moved(seat, false);
       }
     }
   }
@@ -713,7 +744,7 @@ export function chooseMove(rc: RoomContext, rs: RoomState, index: number): { sta
         }
       : pick
   );
-  const next = { ...state, picks, cold: [...cold], ...(cooled ? { collateral: true as const } : {}), heard: thought && !repeat ? [...(rs.heard ?? []), thought] : (rs.heard ?? []) };
+  const next = { ...state, picks, cold: [...cold], warm: [...warm], ...(cooled ? { collateral: true as const } : {}), heard: thought && !repeat ? [...(rs.heard ?? []), thought] : (rs.heard ?? []) };
   const { heard, ...rest } = outcome;
   return { state: next, outcome: { ...rest, ...(cooled ? { cooled } : {}), ...(heard && !repeat ? { heard } : {}), posture: postureFor(next, by) } };
 }
@@ -724,7 +755,8 @@ function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: M
   const before = rs.sim;
   // The buyer answers the exact line the learner chose, and the person who was just speaking answers it.
   const own = beat.kind === 'objection' ? rc.answers[rs.objection!] : undefined;
-  const written = beat.kind === 'objection' ? own!.replies[move.kind] : beat.skillId ? replyTo(skillFor(rc, beat.skillId), beat.kind, move.kind) : undefined;
+  const ownReply = beat.kind === 'rep' && move.kind === 'elite' && beat.skillId ? rc.vertical.rep_overrides?.[beat.skillId]?.reply : undefined;
+  const written = beat.kind === 'objection' ? own!.replies[move.kind] : ownReply ? ownReply : beat.skillId ? replyTo(skillFor(rc, beat.skillId), beat.kind, move.kind) : undefined;
   const reaction = written && !said(before, written) ? written : '';
   const reactionRole = [...before.turns].reverse().find((turn) => turn.speaker === 'buyer')?.speakerRole;
   const planned = rs.plan[rs.cursor];
@@ -805,7 +837,7 @@ function chooseGeneratedMove(rc: RoomContext, rs: RoomState, beat: Beat, move: M
   }
   // A buyer with no trust left ends the meeting, in a drill as in a boss fight.
   if (mood.trust <= rules.mood.walkout_trust) {
-    const role = rc.roles[0] ?? 'Buyer';
+    const role = present(rc)[0] ?? 'Buyer';
     next = { ...next, objection: null, walkedOut: true, sim: addBuyerTurn(next.sim, { speakerRole: role, content: rules.walkout }) };
   }
   next = settle(rc, cutIn(rc, next));
@@ -918,6 +950,16 @@ export function trustLabel(mood: Mood, walkedOut: boolean): string {
   return 'Low';
 }
 
+/** A meeting held again opens on how the last try ended, then goes on as planned: one line, because the table shows one. */
+function reopened(rc: RoomContext, sim: SimState, input: RoomInput): SimState {
+  const kind = input.mode === 'drill' ? input.carry?.repair : undefined;
+  const opener = sim.turns[0];
+  if (!kind || !opener) return sim;
+  const lines = rc.curriculum.room.repair[kind];
+  const line = lines[(shuffleKey(`${input.clusterId}__${input.verticalId}__${input.seatId ?? ''}`, input.tier * 3 + input.drillIndex, 'repair') + (input.attempt ?? 1)) % lines.length]!;
+  return { ...sim, turns: [{ ...opener, content: `${line} ${opener.content}` }, ...sim.turns.slice(1)] };
+}
+
 /** Everything a session needs: the composed scenario, the room context and the opening state. */
 export interface RoomInput {
   clusterId: ClusterId;
@@ -950,6 +992,17 @@ export interface Carry {
   quote?: { content: string; speakerRole: string };
   /** People who ended the previous drill cooled. They open this one Guarded until a strong move wins them back. */
   cold?: string[];
+  /** The meeting these come from, 1 to 12. */
+  meeting?: number;
+  /** This same meeting was held before and not won: how it ended. The buyers open on that. */
+  repair?: 'walked_out' | 'no_step';
+}
+
+/** The start of a long line, cut at a sentence that still says something: "Yes." alone is not what anyone remembers. */
+function openingWords(line: string): string {
+  const parts = splitSentences(line);
+  const enough = parts.findIndex((_, index) => wordCount(parts.slice(0, index + 1).join(' ')) >= 6);
+  return enough < 0 ? line : parts.slice(0, enough + 1).join(' ');
 }
 
 const NUMBERISH = /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand|million|percent)\b/i;
@@ -959,7 +1012,7 @@ const NUMBERISH = /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty
  * first, cut to its first sentence when long) and the people it left cold. None before drill 2.
  */
 export function carryFrom(
-  sessions: { tier: number; mode: string; drillId: string | null; transcript: { speaker: string; speakerRole: string; reveal?: string; content: string }[]; cold?: string[] }[],
+  sessions: { tier: number; mode: string; drillId: string | null; passed?: boolean; walkedOut?: true; transcript: { speaker: string; speakerRole: string; reveal?: string; content: string }[]; cold?: string[] }[],
   tier: number,
   drillIds: string[],
   drillIndex: number
@@ -972,11 +1025,17 @@ export function carryFrom(
     : tier > 1
       ? [...sessions].reverse().find((session) => session.tier === tier - 1 && session.mode === 'drill')
       : undefined;
+  // The latest try at this same meeting, when it was lost: what happened there is what the room remembers now.
+  const again = [...sessions].reverse().find((session) => session.tier === tier && session.mode === 'drill' && session.drillId === drillIds[drillIndex]);
+  const lost = again && again.passed === false ? again : undefined;
+  const here = (tier - 1) * 3 + drillIndex + 1;
+  if (lost) return { meeting: here, repair: lost.walkedOut ? 'walked_out' : 'no_step', ...(lost.cold?.length ? { cold: lost.cold } : {}) };
   if (!last) return undefined;
   const proof = last.transcript.filter((turn) => turn.speaker === 'buyer' && turn.reveal === 'verbatim');
   const turn = proof.find((candidate) => NUMBERISH.test(candidate.content)) ?? proof[0];
-  const content = turn && wordCount(turn.content) > 24 ? (splitSentences(turn.content)[0] ?? turn.content) : turn?.content;
+  const content = turn && wordCount(turn.content) > 24 ? openingWords(turn.content) : turn?.content;
   return {
+    meeting: here - 1,
     ...(turn && content ? { quote: { content, speakerRole: turn.speakerRole } } : {}),
     ...(last.cold?.length ? { cold: last.cold } : {})
   };
@@ -984,13 +1043,24 @@ export function carryFrom(
 
 /** Who speaks in a room played well: the people a learner meets in it, in order. */
 function speakers(rc: RoomContext, state: RoomState): string[] {
+  return [...new Set(playedWell(rc, state).filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))];
+}
+
+/** What a meeting of this deal (1 to 12) is there to win. An authored meeting sets its own targets. */
+export function meetingTargets(curriculum: Curriculum, deal: { clusterId: ClusterId; verticalId: VerticalId; seatId?: string | null }, meeting: number): SignalId[] {
+  const tier = Math.ceil(meeting / 3) as Tier;
+  return setUpRoom(curriculum, { clusterId: deal.clusterId, verticalId: deal.verticalId, ...(deal.seatId ? { seatId: deal.seatId } : {}), tier, mode: 'drill', drillIndex: (meeting - 1) % 3 }).state.sim.targetSignals;
+}
+
+/** Every line of the meeting when each move is the strong one. */
+function playedWell(rc: RoomContext, state: RoomState): Turn[] {
   let rs = state;
   for (let step = 0; step < 60 && !roomDone(rs); step += 1) {
     const beat = currentBeat(rc, rs);
     if (!beat) break;
     rs = chooseMove(rc, rs, Math.max(0, beat.moves.findIndex((move) => move.kind === 'elite'))).state;
   }
-  return [...new Set(rs.sim.turns.filter((turn) => turn.speaker === 'buyer').map((turn) => turn.speakerRole))];
+  return rs.sim.turns;
 }
 
 /** Everyone who speaks in this room when it is played well. The table seats them from the start, so a face never changes mid-meeting. */
@@ -1011,17 +1081,35 @@ export interface CommitteeSeat {
   role: string;
   /** Someone outside the committee who speaks here: drawn after it, so no committee face moves (assignRoomArchetypes). */
   beside?: boolean;
+  /** On the committee, not in this meeting (attendance.ts): they keep their name and face, and hold no chair. */
+  away?: true;
+}
+
+const CHAIRS = 5;
+
+/** The people actually at the table. Names and faces are always assigned over every seat, so nobody changes when one is empty. */
+export function seated<T extends { away?: boolean }>(seats: readonly T[]): T[] {
+  return seats.filter((seat) => !seat.away);
 }
 
 /** The seats at the table: the authored cast (or the path's personas), then anyone else who speaks. */
-export function committeeSeats(scene: ArcScene | null, personas: { role: string }[], spoken: string[]): CommitteeSeat[] {
+export function committeeSeats(scene: ArcScene | null, personas: { role: string }[], spoken: string[], away: readonly string[] = []): CommitteeSeat[] {
   const cast = scene ? Object.values(scene.cast).map((member) => ({ key: `${member.name}, ${member.role}`, name: member.name, role: member.role })) : [];
   const base = cast.length > 0 ? cast : personas.map((persona) => ({ key: persona.role, name: persona.role, role: '' }));
   const extra = [...new Set(spoken)].filter((role) => role && !base.some((seat) => seatSpeaks(seat, role))).map((role) => {
     const comma = role.indexOf(', ');
     return comma > 0 ? { key: role, name: role.slice(0, comma), role: role.slice(comma + 2), beside: true } : { key: role, name: role, role: '', beside: true };
   });
-  return [...base, ...extra];
+  // Whoever has spoken is in the room, whatever was said about them.
+  const speaks = (seat: CommitteeSeat) => spoken.some((role) => seatSpeaks(seat, role));
+  const seats: CommitteeSeat[] = [...base.map((seat) => (away.includes(seat.key) && !speaks(seat) ? { ...seat, away: true as const } : seat)), ...extra];
+  // The table has five chairs. When more people are around it, the ones with nothing to say in this meeting give theirs up.
+  let over = seated(seats).length - CHAIRS;
+  return seats.reduceRight<CommitteeSeat[]>((kept, seat) => {
+    const stands = over > 0 && !seat.away && !speaks(seat);
+    if (stands) over -= 1;
+    return [stands ? { ...seat, away: true } : seat, ...kept];
+  }, []);
 }
 
 /**
@@ -1036,11 +1124,11 @@ export function whoIsNext(curriculum: Curriculum, input: RoomInput): { role: str
   const next = setUpRoom(curriculum, { ...input, drillIndex: input.drillIndex + 1, attempt: 0, carry: undefined });
   const here = speakers(current.rc, current.state);
   const there = speakers(next.rc, next.state);
-  const seated = committeeSeats(current.rc.arc, current.payload.personas, here);
-  const fresh = there.find((role) => !seated.some((seat) => seatSpeaks(seat, role)));
+  const table = seated(committeeSeats(current.rc.arc, current.payload.personas, here, current.rc.away));
+  const fresh = there.find((role) => !table.some((seat) => seatSpeaks(seat, role)));
   // Why it matters: the signals that meeting is about (QA round 5, LU-04: the line named who, never why).
   const signals = next.state.sim.targetSignals;
-  const seats = committeeSeats(next.rc.arc, next.payload.personas, there);
+  const seats = committeeSeats(next.rc.arc, next.payload.personas, there, next.rc.away);
   if (fresh) return { role: fresh, joins: true, signals, seats };
   const opener = there[0];
   return opener ? { role: opener, joins: false, signals, seats } : null;
@@ -1110,6 +1198,7 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
     answers: objectionAnswers(cluster, vertical, seat),
     objections: freshObjections(payload.objection_queue, input.heardObjections ?? []),
     roles,
+    away: arcScene ? awayFromScene(arcScene) : [],
     labelFor,
     arc: arcScene,
     interrupt: interruptFor(curriculum, input),
@@ -1123,18 +1212,23 @@ export function setUpRoom(curriculum: Curriculum, input: RoomInput): { payload: 
     const left = input.mode === 'drill' ? (input.carry?.cold ?? []) : [];
     // In this meeting: seated, cast in its arc, or someone who only speaks (a finance lead who joins for one line).
     const voices = left.length > 0 ? speakers(rc, state) : [];
-    const cold = left.filter((role) => rc.roles.includes(role) || voices.includes(role) || Object.values(rc.arc?.cast ?? {}).some((member) => member.role === role));
+    const cold = left.filter((role) => rc.roles.includes(role) || voices.includes(role) || Object.values(rc.arc?.cast ?? {}).some((member) => member.role === role)).map((role) => seatOf(rc, role)!);
     const mood = hostileInitialMood(state.mood, input.difficulty);
     return {
       ...state,
       mood,
+      sim: reopened(rc, state.sim, input),
       ...(cold.length ? { cold } : {})
     };
   };
   if (arcScene) return { payload, rc, state: carried(startArcRoom(rc, arcScene, input.mode)) };
   // The first beat's buyer line opens the meeting, so the generic simulator opener is dropped.
   const opened = startSimulation(sim, { mode: input.mode, targetSignals: payload.target_signals });
-  const state = carried(startRoom(rc, { ...opened, turns: [] }, plan));
+  const start = startRoom(rc, { ...opened, turns: [] }, plan);
+  // A generated meeting is written by the deal's facts, so who is missing is read from the meeting itself, played well.
+  const turns = playedWell(rc, start);
+  rc.away = awayFrom(roles.map((role) => ({ role })), ({ role }) => turns.some((turn) => turn.speakerRole === role), turns.map((turn) => turn.content)).map(({ role }) => role);
+  const state = carried(start);
   return { payload, rc, state };
 }
 
@@ -1400,13 +1494,14 @@ const CO_SIGN: { tier: Tier; drillIndex: number } = { tier: 4, drillIndex: 0 };
 /** The second signer's one question, when the deal needs their name and no authored line gives them a voice. */
 export function silentCoSigner(curriculum: Curriculum, input: Omit<RoomInput, 'mode' | 'drillIndex' | 'tier' | 'beatIds' | 'fastTrack'>): RoomContext['interrupt'] {
   const { clusterId, verticalId, seatId } = input;
-  const { coSigner, overLimit, threeYearK } = dealEconomics(curriculum, { id: '', clusterId, verticalId, ...(seatId ? { seatId } : {}), createdAt: '', sessions: [], drills: {}, boss: {} });
-  if (!overLimit) return null;
+  const { coSigner, coSigned, threeYearK } = dealEconomics(curriculum, { id: '', clusterId, verticalId, ...(seatId ? { seatId } : {}), createdAt: '', sessions: [], drills: {}, boss: {} });
+  if (!coSigned) return null;
   const scenario = scenarioFor(curriculum, clusterId, verticalId, seatId);
-  const arc = arcFor(curriculum, clusterId, verticalId, seatId);
+  // An authored arc writes its own signers into its own scenes, by name.
+  if (arcFor(curriculum, clusterId, verticalId, seatId)) return null;
   const voices = [
-    ...(arc ? arc.pillars.flatMap((pillar) => pillar.cast.map((member) => member.role)) : scenario.deal.buying_committee.map((member) => member.role)),
-    ...Object.values(curriculum.interrupts[arc?.seat && curriculum.interrupts[arc.id] ? arc.id : scenario.id] ?? {}).map((interrupt) => interrupt.speaker)
+    ...scenario.deal.buying_committee.map((member) => member.role),
+    ...Object.values(curriculum.interrupts[scenario.id] ?? {}).map((interrupt) => interrupt.speaker)
   ];
   const title = (text: string) => text.toLowerCase().replace('chief financial officer', 'cfo').replace('chief information officer', 'cio');
   if (voices.some((voice) => new RegExp(`\\b${title(coSigner)}\\b`).test(title(voice)))) return null;
@@ -1432,9 +1527,9 @@ export function interruptFor(curriculum: Curriculum, input: Omit<RoomInput, 'bea
   }
   if (input.drillIndex !== pressure.interrupt) return null;
   // The interrupt belongs to the account the path plays, so a company on a play scenario meets that account's people.
-  // A company's own arc brings its own interrupts: the people who cut in belong to that account.
+  // An arc brings its own interrupts: the people who cut in belong to that account.
   const arc = arcFor(curriculum, input.clusterId, input.verticalId, input.seatId);
-  const id = arc?.seat && curriculum.interrupts[arc.id] ? arc.id : scenarioFor(curriculum, input.clusterId, input.verticalId, input.seatId).id;
+  const id = arc && curriculum.interrupts[arcInterrupts(arc)] ? arcInterrupts(arc) : scenarioFor(curriculum, input.clusterId, input.verticalId, input.seatId).id;
   return curriculum.interrupts[id]?.[String(input.tier) as '1' | '2' | '3' | '4'] ?? null;
 }
 

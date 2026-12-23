@@ -13,6 +13,7 @@
     "growth_pct": 80,
     "signing_limit_k": 2000,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Director of Integration Architecture",
@@ -181,24 +182,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "We've got eighteen agents, three vendors and one guest who got two different answers about a room. Privacy has questions, and so do I. What's yours?",
+        "strong": "How that guest got lost. If it was one bad agent, fix that agent. If it was how they connect, we talk. Does that work?",
+        "reply": "It works. I'd guess it was the connection, but show me."
+      },
       "account_research": {
         "buyer_line": "So, what do you already know about how our properties run agents?",
-        "strong": "I saw your hotels, dining and loyalty club each launched a guest agent with a different vendor. Who decides how they connect?"
+        "strong": "I saw your hotels, dining and loyalty club each launched a guest agent with a different vendor. Who decides how they connect?",
+        "reply": "Right now, nobody. Each property picked its own, and my architects found out when something broke."
       },
       "discovery_questioning": {
-        "strong": "Walk me through what happens when a guest asks the concierge agent to change a booking."
+        "strong": "Walk me through what happens when a guest asks the concierge agent to change a booking.",
+        "reply": "It asks reservations, and if that's slow it tells the guest it's done anyway. The front desk finds out at check-in."
       },
       "listening_summarizing": {
         "buyer_line": "Hold on. Connection cost is not the issue. The issue is losing control of our own infrastructure.",
         "strong": "So the issue is control of your own infrastructure, more than connection cost. Have I got that right?"
       },
       "commercial_insight": {
+        "buyer_line": "The agents run and guests use them. We patch the connections when they fail.",
         "strong": "Hospitality groups with agents from several vendors usually lose more to outages on event weekends than to the build. Here is the pattern."
       },
       "value_messaging": {
         "strong": "Today, each vendor connects its own way. After, every agent goes through your own governed APIs, inside your own walls."
       },
       "answer_first": {
+        "buyer_line": "Summer bookings open soon and every property wants its agent in. What do I say yes to?",
         "strong": "My recommendation: connect the hotel agents before summer, and hold loyalty until privacy signs off. Three reasons."
       },
       "identify_pain": {

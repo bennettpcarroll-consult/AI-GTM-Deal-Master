@@ -13,6 +13,7 @@
     "growth_pct": 50,
     "signing_limit_k": 500,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Associate General Counsel, Regulatory",
@@ -181,24 +182,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "A pharmacy manager asked us a question about one state. We sent the answer three weeks later. Privacy is here, and so is corporate affairs. What's first?",
+        "strong": "That one question, and where the three weeks went. If outside counsel earned them, fine. If not, we have a start. Agreed?",
+        "reply": "Agreed. I paid for those weeks, so I'm curious too."
+      },
       "account_research": {
         "buyer_line": "What do you know about how our legal and corporate affairs teams work?",
-        "strong": "I read that your regulatory lawyers run state surveys for corporate affairs. Which kind waits longest?"
+        "strong": "I read that your regulatory lawyers run state surveys for corporate affairs. Which kind waits longest?",
+        "reply": "Pharmacy rules. They change most often, and a survey is out of date the month it lands."
       },
       "discovery_questioning": {
-        "strong": "Walk me through a new state rule today, from the rule to an answer for the business."
+        "strong": "Walk me through a new state rule today, from the rule to an answer for the business.",
+        "reply": "The rule comes out, we brief a firm, they send a survey, and my team rewrites it so a pharmacist can use it. That last part is ours."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. Getting the rule right matters more to me than getting it fast.",
         "strong": "So the real issue is getting the rule right before getting it fast. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Outside firms do good surveys. We've never been fined over one.",
         "strong": "Health legal teams usually spend more on outside state surveys than on any single matter. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, three weeks for a state survey. After, a cited draft in three days that your lawyers check."
       },
       "answer_first": {
+        "buyer_line": "The new state rules are coming and corporate affairs wants answers faster. What's the plan?",
         "strong": "My recommendation: start with state surveys for the regulatory group, then corporate affairs. Three reasons."
       },
       "identify_pain": {

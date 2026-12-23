@@ -87,23 +87,23 @@ const MONEY_SEAT = /cfo|financ(?!ial crime)|procurement|vendor management|finops
 /**
  * The price squeeze this meeting can bring, if any (rigor audit, wave 6: one line came back six or seven times a deal).
  * At most one a pillar, so three a deal. None once the pillar has had its own or a discount is already given, and none
- * in the co-signer's name unless the deal is over the signer's limit.
+ * in the co-signer's name unless a second person signs the term.
  */
 export function squeezeFor(
-  { tier, sessions, meeting, seats, signer, coSigner, overLimit, yearOneK, lines }: {
+  { tier, sessions, meeting, seats, signer, coSigner, coSigned, yearOneK, lines }: {
     tier: Tier;
     sessions: PricedSession[];
     meeting: Omit<PricedSession, 'price'>;
     seats: { key: string; role: string }[];
     signer: string;
     coSigner: string;
-    overLimit: boolean;
+    coSigned: boolean;
     yearOneK: number;
     lines: Record<SqueezeKind, string>;
   }
 ): Squeeze | null {
   const kind = SQUEEZES[tier];
-  if (!kind || (kind === 'cosign' && !overLimit) || standingPrice(sessions, meeting)) return null;
+  if (!kind || (kind === 'cosign' && !coSigned) || standingPrice(sessions, meeting)) return null;
   const had = sessions.some((session) => session.price && session.tier === tier && !(session.mode === meeting.mode && session.drillId === meeting.drillId));
   if (had) return null;
   const titled = (seat: { key: string; role: string }) => seat.role || seat.key;

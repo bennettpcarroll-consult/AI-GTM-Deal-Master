@@ -13,6 +13,7 @@
     "growth_pct": 30,
     "signing_limit_k": 8000,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Chief Technology Officer",
@@ -185,24 +186,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "The integrator told me again last week that we're ninety percent done. We were ninety percent done last year. What will you tell me?",
+        "strong": "Nothing about percent. I'd like to see what the last ten changes waited for. If it wasn't code, I can't help. Fair?",
+        "reply": "Fair. I'd like to see that list myself."
+      },
       "account_research": {
         "buyer_line": "What do you already know about the card programme?",
-        "strong": "I read the card rewrite moved from the integrator's phase two into your budget review. What prompted that?"
+        "strong": "I read the card rewrite moved from the integrator's phase two into your budget review. What prompted that?",
+        "reply": "Phase two slipped, and the board asked who was paying for the old platform meanwhile. I am, so it came to me."
       },
       "discovery_questioning": {
-        "strong": "Walk me through the card platform migration today, step by step."
+        "strong": "Walk me through the card platform migration today, step by step.",
+        "reply": "The integrator writes a change, our tests take a night, code owners send it back, and risk signs once a week. A good one takes three weeks."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is the forty engineers keeping the monolith alive, not the integrator's rate.",
         "strong": "So the real cost is the forty engineers on the monolith, not the integrator's rate. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "The old card platform takes payments all day, every day. It's ugly, and it works.",
         "strong": "Banks your size spend more keeping legacy card code alive than rewriting it. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, one card service takes the integrator a quarter. After, weeks, every change through your own review and inside your cloud."
       },
       "answer_first": {
+        "buyer_line": "I have to tell the board whether to keep the integrator. What would you say?",
         "strong": "My recommendation: start with the card services that have the best test coverage. Three reasons."
       },
       "identify_pain": {

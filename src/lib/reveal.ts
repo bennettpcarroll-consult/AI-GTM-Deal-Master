@@ -270,7 +270,7 @@ export function planReveal(input: RevealInput): RevealPlan {
         if (index > 0) spans.push({ beat, motion: 0, dwell: MOTION.beat.handoff });
         const words = countWords(turn.content);
         const proves = input.outcome?.evidence?.level === 'verbatim' && input.outcome.evidence.turnId === turn.id;
-        spans.push({ beat, motion: MOTION.dur.rise, dwell: proves ? proofDwellMs(words) : replyDwellMs(words), full: proves, spot: turn.id });
+        spans.push({ beat, motion: MOTION.dur.rise, dwell: proves || !miss ? proofDwellMs(words) : replyDwellMs(words), full: proves, spot: turn.id });
       });
     }
     if (beat === 'read') spans.push({ beat, motion: MOTION.dur.rise, dwell: replyDwellMs(input.catchWords ?? 0) });

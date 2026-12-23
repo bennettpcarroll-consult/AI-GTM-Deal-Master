@@ -13,6 +13,7 @@
     "growth_pct": 50,
     "signing_limit_k": 1000,
     "co_signer": "CFO",
+    "term_signer": "buyer",
     "reveals": {
       "forecast": {
         "speaker": "Head of AI Product",
@@ -184,24 +185,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Every competitor has an AI summary now. Ours is a slide. Finance won't let it ship at a loss. What do you suggest?",
+        "strong": "Agree what it can cost per account before anyone builds. If the number doesn't work, the slide stays a slide. Fair?",
+        "reply": "Fair. That's the talk we've been avoiding."
+      },
       "account_research": {
         "buyer_line": "What do you know about what our customers do with our reports?",
-        "strong": "I read that your customers export reports and write summaries for their executives by hand. Which customer segment does it most?"
+        "strong": "I read that your customers export reports and write summaries for their executives by hand. Which customer segment does it most?",
+        "reply": "Mid-size accounts. They have the reports and nobody to read them."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how your customers get from a report to a summary today."
+        "strong": "Walk me through how your customers get from a report to a summary today.",
+        "reply": "They export to a spreadsheet, someone writes a page for their boss, and that page is what gets read. Our name isn't on it."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. Margin worries me more than launch speed.",
         "strong": "So the real issue is margin, more than launch speed. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Customers renew without it. I'm not sure a summary changes that.",
         "strong": "Software companies often find AI features pay off only when cost per account is planned before launch. Here is the math we see."
       },
       "value_messaging": {
         "strong": "Today, hours of manual summaries each week. After, summaries in the product, on the commit, at a planned cost per account."
       },
       "answer_first": {
+        "buyer_line": "I have a launch date and a margin target, and they don't agree. What do you recommend?",
         "strong": "My recommendation: launch to early access on the commit, set cost per account from its usage, then release. Three reasons."
       },
       "identify_pain": {

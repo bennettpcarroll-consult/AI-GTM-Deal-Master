@@ -13,6 +13,7 @@
     "growth_pct": 50,
     "signing_limit_k": 4000,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Financial Crime",
@@ -181,24 +182,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "We paid for dashboards and got very good charts of the problem. Forgive me if I'm hard work today. What are you going to show us?",
+        "strong": "Nothing yet. I'd like to follow one alert to a decision. If data isn't the delay, I'll tell you. Is that fair?",
+        "reply": "It's fairer than the last lot. Go on."
+      },
       "account_research": {
         "buyer_line": "What do you already know about how our fraud team works?",
-        "strong": "I read you paid for fraud dashboards two years ago. What changed for investigators after they went live?"
+        "strong": "I read you paid for fraud dashboards two years ago. What changed for investigators after they went live?",
+        "reply": "Nothing. They opened them for a month and went back to their six screens."
       },
       "discovery_questioning": {
-        "strong": "Walk me through one mortgage fraud alert, from the flag to the investigator's decision."
+        "strong": "Walk me through one mortgage fraud alert, from the flag to the investigator's decision.",
+        "reply": "It flags, someone opens six systems, copies what matters into a note, and then decides. The deciding is the short part."
       },
       "listening_summarizing": {
         "buyer_line": "Hold on. Speed is not the real issue. Investigators do not trust what the screens tell them.",
         "strong": "So the issue is investigators not trusting the screens, more than speed. Have I got that?"
       },
       "commercial_insight": {
+        "buyer_line": "Fraud losses are inside our limits. The team copes.",
         "strong": "Banks that put investigators on one operational picture usually find most of each alert is gathering, not deciding. Here is the split."
       },
       "value_messaging": {
         "strong": "Today, investigators gather from six screens. After, they decide in one place, and every decision shows its reason."
       },
       "answer_first": {
+        "buyer_line": "Model risk and mortgage operations both want conditions on this. What do I agree to?",
         "strong": "My recommendation: run the bootcamp on application fraud, on your own data, and let model risk set the bar first. Three reasons."
       },
       "identify_pain": {

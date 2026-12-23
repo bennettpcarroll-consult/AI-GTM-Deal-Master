@@ -13,6 +13,7 @@
     "growth_pct": 10,
     "signing_limit_k": 500,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "VP Demand Planning",
@@ -179,16 +180,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Merchandising blames planning, planning blames the feeds, and the feeds are run by our retailers. All of us are here. Good luck. Where do we start?",
+        "strong": "With one shelf that ran out, and what we each knew that week. If the feed wasn't the cause, I'll say so. Can we try that?",
+        "reply": "Let's try it. Sunscreen, last July. Everyone here remembers it."
+      },
       "account_research": {
-        "strong": "I saw your largest retailer started scoring suppliers on on-shelf availability this year. What prompted that?"
+        "buyer_line": "Those feeds land on my team. What do you know about them?",
+        "strong": "I saw your largest retailer started scoring suppliers on on-shelf availability this year. What prompted that?",
+        "reply": "They were tired of empty shelves they'd advertised. Now a bad score costs us placement."
+      },
+      "discovery_questioning": {
+        "reply": "Feeds arrive in different formats, my planners clean them by hand, and the forecast runs on whatever is in by the deadline. Late ones wait a week."
       },
       "commercial_insight": {
+        "buyer_line": "The forecast has been about as good as anyone's. Weather does the rest.",
         "strong": "Brands like yours lose more to forecasts on late feeds than to weak models. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, forecasts on data up to two weeks old. After, every feed in by Monday morning."
       },
       "answer_first": {
+        "buyer_line": "The summer buy has to be placed and I sign it. What do I change?",
         "strong": "My recommendation: start with beauty before the summer buy. Three reasons."
       },
       "listening_summarizing": {

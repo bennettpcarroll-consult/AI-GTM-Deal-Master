@@ -13,6 +13,7 @@
     "growth_pct": 50,
     "signing_limit_k": 250,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of AI Platform Engineering",
@@ -182,16 +183,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "The assistant offered a customer a promotion that ended in March. Pricing found out from social media. Can you tell us why it happened?",
+        "strong": "Not today. I can find out what you'd need to answer it yourselves. If you already have that, we're done. Agreed?",
+        "reply": "Agreed. We don't have it. That's why pricing came."
+      },
       "account_research": {
-        "strong": "I saw the shopping assistant now handles a fifth of your online orders. What prompted the push?"
+        "buyer_line": "My engineers own the agents. What do you know about how they run?",
+        "strong": "I saw the shopping assistant now handles a fifth of your online orders. What prompted the push?",
+        "reply": "Shoppers liked it, so every team wanted its product in it. It grew faster than the testing did."
+      },
+      "discovery_questioning": {
+        "reply": "A shopper asks, the agent looks up products and promotions, and it answers. When it quotes the wrong price we read the chat and guess."
       },
       "commercial_insight": {
+        "buyer_line": "Sales through the assistant are up. A few odd answers come with that.",
         "strong": "Retailers like yours lose more margin to one bad promo release than they spend on tracing all year. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, a margin report the day after a sale. After, a replay of any quote in minutes."
       },
       "answer_first": {
+        "buyer_line": "Black Friday is on the wall and pricing wants the assistant switched off for it. What would you do?",
         "strong": "My recommendation: trace the shopping assistant before Black Friday. Three reasons."
       },
       "listening_summarizing": {

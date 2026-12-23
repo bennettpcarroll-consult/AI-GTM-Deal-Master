@@ -13,6 +13,7 @@
     "growth_pct": 33,
     "signing_limit_k": 150,
     "co_signer": "Chief Customer and Digital Officer",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Finance Director, Retail",

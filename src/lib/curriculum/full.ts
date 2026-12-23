@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { z } from 'zod';
-import { pickScenario, registerCurriculum, seatArcPlays, type Curriculum } from './load';
+import { arcInterrupts, pickScenario, registerCurriculum, seatArcPlays, type Curriculum } from './load';
 import {
   CLUSTER_IDS,
   FAMILY_IDS,
@@ -181,7 +181,7 @@ export function buildCurriculum(sources: CurriculumSource[] = CURRICULUM_SOURCES
       if (!arc) continue;
       if (arc.id !== stem || arc.id !== `${arc.cluster}__${arc.vertical}${arc.seat ? `__${arc.seat}` : ''}`) issues.push(`${source.file}: id must be <cluster>__<vertical>[__<seat>] and match the file name`);
       arcs[arc.id] = arc;
-      if (arc.interrupts) interruptPack[arc.id] = arc.interrupts;
+      if (arc.interrupts) interruptPack[arcInterrupts(arc)] = arc.interrupts;
     } else {
       issues.push(`${source.file}: unknown curriculum folder "${folder}"`);
     }
@@ -400,8 +400,8 @@ export function buildDealIndex(curriculum: Curriculum) {
       cluster: arc.cluster,
       vertical: arc.vertical,
       ...(arc.seat ? { seat: arc.seat } : {}),
-      account: { name: arc.account.name, summary: arc.account.summary, ...(arc.account.veto ? { veto: arc.account.veto } : {}), ...(arc.account.value ? { value: { amount: arc.account.value.amount } } : {}) },
-      pillars: [{ cast: (arc.pillars[0]?.cast ?? []).filter((member) => member.id === arc.account.veto).map(({ id, name, role }) => ({ id, name, role })) }]
+      account: { name: arc.account.name, summary: arc.account.summary, ...(arc.account.veto ? { veto: arc.account.veto } : {}), ...(arc.account.value ? { value: { amount: arc.account.value.amount } } : {}), signing: { year_one_share_pct: arc.account.signing.year_one_share_pct } },
+      pillars: [{ cast: arc.pillars.flatMap((pillar) => pillar.cast).filter((member, index, all) => member.id === arc.account.veto && all.findIndex((other) => other.id === member.id) === index).map(({ id, name, role }) => ({ id, name, role })) }]
     })),
     seat_deals: Object.values(curriculum.seatDeals).map((seat) => ({ id: seat.id, cluster_id: seat.cluster_id, vertical_id: seat.vertical_id, seat_id: seat.seat_id, rival: seat.rival }))
   };

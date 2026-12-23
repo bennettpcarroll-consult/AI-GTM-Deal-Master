@@ -13,6 +13,7 @@
     "growth_pct": 50,
     "signing_limit_k": 400,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Director of Legal Operations",
@@ -181,24 +182,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "We're trying two of you at once, and my team already has a favourite. I won't say which. How would you like to use this meeting?",
+        "strong": "To agree what the trial has to prove. If the other one proves it better, you should buy it. Can we write that down?",
+        "reply": "We can. Nobody has written it down yet, and we're in week two."
+      },
       "account_research": {
         "buyer_line": "Tell me what you know about how we handle legal work here.",
-        "strong": "I read that your legal team handles acquisitions and open source licence questions in-house. Which waits longest on outside counsel?"
+        "strong": "I read that your legal team handles acquisitions and open source licence questions in-house. Which waits longest on outside counsel?",
+        "reply": "Diligence, always. The deal team needs an answer in days, and the firm needs weeks."
       },
       "discovery_questioning": {
-        "strong": "Walk me through your last acquisition, from the data room to the diligence report."
+        "strong": "Walk me through your last acquisition, from the data room to the diligence report.",
+        "reply": "The data room opened, we sent it all outside, and the report came back after the price was agreed. We got lucky."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. I care more about winning the trial on hard work than on easy questions.",
         "strong": "So the real test is the hard work, not the easy questions. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Outside counsel does our diligence well. I'm testing tools because the board asked me to.",
         "strong": "Software legal teams usually spend more on first-pass diligence than on the negotiation itself. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, weeks of firm hours on each data room. After, first-pass diligence in-house in a week that your lawyers check."
       },
       "answer_first": {
+        "buyer_line": "The trial ends soon and I have to write one page about it. What should it say?",
         "strong": "My recommendation: put acquisition diligence and licence questions at the center of the trial. Three reasons."
       },
       "identify_pain": {

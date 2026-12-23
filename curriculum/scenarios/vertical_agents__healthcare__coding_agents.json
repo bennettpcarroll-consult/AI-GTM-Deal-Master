@@ -13,6 +13,7 @@
     "growth_pct": 35,
     "signing_limit_k": 4000,
     "co_signer": "finance committee",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Chief Technology Officer",
@@ -182,24 +183,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "We changed one label on a consent screen. The code took an hour and the paperwork took nineteen days. Quality defends that. What's your view?",
+        "strong": "That quality is probably right about why. I'd like to see which pages needed a person. If all of them, we stop. Fair?",
+        "reply": "Fair. Quality may even help you."
+      },
       "account_research": {
         "buyer_line": "What do you already know about our trial platforms?",
-        "strong": "I read your unit moved validation work into its own budget this year. What prompted that?"
+        "strong": "I read your unit moved validation work into its own budget this year. What prompted that?",
+        "reply": "Every study was paying for it separately and nobody could see the total. I can see it now, and I don't like it."
       },
       "discovery_questioning": {
-        "strong": "Walk me through one change to a validated trial system today, from request to release."
+        "strong": "Walk me through one change to a validated trial system today, from request to release.",
+        "reply": "A developer writes the change, then the test scripts, then the evidence, and quality reads all of it. If one page is off, it goes round again."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is studies opening late, not the consultancy's rate.",
         "strong": "So the real cost is studies opening late, not the consultancy's rate. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "We pass our inspections. Slow is what validated means.",
         "strong": "In validated software, the documents usually take longer than the code. Here is the split we see across trial platforms."
       },
       "value_messaging": {
         "strong": "Today, a change takes eleven weeks to release. After, the agent drafts it with its evidence, and Quality reviews in days."
       },
       "answer_first": {
+        "buyer_line": "Two trials need changes before they enrol, and quality has set limits. Where would you begin?",
         "strong": "My recommendation: start with the systems that have the cleanest validation history and no patient-facing screens. Three reasons."
       },
       "identify_pain": {
@@ -300,7 +310,7 @@
             "speaker": "Chief Technology Officer",
             "setup": "Three system families on agent credits is a unit-wide agreement, not the patient apps pilot.",
             "partial": "Patient apps came from my budget. Safety and lab systems are funded by their own functions.",
-            "verbatim": "Each function funds its own credits. The unit's CFO signs the overall agreement, and I decide the order."
+            "verbatim": "Each function funds its own credits. The finance committee signs the overall agreement, and I decide the order."
           },
           "competition": {
             "speaker": "Chief Technology Officer",

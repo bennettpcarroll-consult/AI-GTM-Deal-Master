@@ -1,15 +1,21 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { loadCurriculum } from '@/lib/curriculum/load';
 import { allPaths } from '@/lib/paths';
 import { committeeSeats, setUpRoom, currentBeat, chooseMove } from '@/lib/deal-room';
-import { intentTagForMove, isNeutralIntentTag, targetStakeholdersForMove } from '@/lib/option-metadata';
+import { targetStakeholdersForMove } from '@/lib/option-metadata';
 import type { Tier } from '@/lib/curriculum/schema';
 
 describe('option neutrality (PRD v2 N5)', () => {
   const curriculum = loadCurriculum();
   const paths = allPaths(curriculum);
 
-  it('gives every option a neutral <=3-word intentTag, valid targetStakeholderIds, balanced elite slots (25%-42%), and non-predictive Veto targeting', () => {
+  it('never labels a move with a guess about what it does', () => {
+    // The intent tags read keywords, so a volume question said "Timeline check" (progression audit, 2026-12-23).
+    expect(readFileSync('src/components/room/moves.tsx', 'utf8')).not.toMatch(/intentTag/);
+  });
+
+  it('gives every option valid targetStakeholderIds, balanced elite slots (25%-42%), and non-predictive Veto targeting', () => {
     const slotCounts = [0, 0, 0];
     let total3OptionBeats = 0;
 
@@ -52,9 +58,6 @@ describe('option neutrality (PRD v2 N5)', () => {
             }
 
             for (const move of beat.moves) {
-              const tag = intentTagForMove(move, beat);
-              expect(isNeutralIntentTag(tag), `${path.clusterId}/${path.verticalId} T${tier}D${drillIndex + 1}: "${tag}"`).toBe(true);
-
               const targets = targetStakeholdersForMove(move, seats);
               // Only people the move names, never a guess (2026-12-22): most moves name nobody.
               expect(targets.length).toBeLessThanOrEqual(2);

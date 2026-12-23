@@ -428,7 +428,7 @@ export function DealCard({
   const figure = sized ? formatMoneyK(economics.yearOneK) : words.not_sized;
   const threeYear = sized ? formatMoneyK(economics.threeYearK) : words.not_sized;
   const threeYearSub =
-    sized && ebRow?.state === 'proven' && economics.overLimit ? fill(words.over_limit, { signer: economics.coSigner }) : null;
+    sized && ebRow?.state === 'proven' && economics.coSigned ? fill(words.over_limit, { signer: economics.coSigner }) : null;
   const vetoSummary = veto
     ? vetoCold
       ? `${firstWord(vetoName)} · ${curriculum.room.posture.guarded}`
@@ -574,11 +574,11 @@ export function DealCard({
               }
             }}
           />
-          {ebRow?.state === 'proven' && economics.overLimit && economics.signingLimitK !== null && (
+          {ebRow?.state === 'proven' && economics.coSigned && (
             <p className="t-small text-charcoal">
               <span className="font-medium text-ink">{words.signs}</span>
               {' · '}
-              {fill(words.signs_sub, { name: ebRow.by ? nameFor(ebRow.by) : '', limit: formatMoneyK(economics.signingLimitK), amount: formatMoneyK(economics.threeYearK) })}
+              {fill(words.signs_sub, { signer: economics.coSigner, amount: formatMoneyK(economics.threeYearK) })}
             </p>
           )}
         </div>

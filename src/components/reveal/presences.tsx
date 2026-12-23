@@ -42,7 +42,7 @@ export function Presences({
   accountSeed,
   tags = {}
 }: {
-  seats: { key: string; name: string; role: string }[];
+  seats: { key: string; name: string; role: string; away?: boolean }[];
   /** The account's cast seed, so the strip names people as the table does (UX-12: first names, not initials). */
   accountSeed?: string;
   active?: string;
@@ -60,7 +60,7 @@ export function Presences({
   const castOf = accountSeed ? castLookup(seats, accountSeed) : null;
   return (
     <ul className="seat-row max-w-full overflow-x-auto pb-1 pt-1 lg:hidden" aria-label="At the table">
-      {seats.map((seat) => {
+      {seats.filter((seat) => !seat.away).map((seat) => {
         const hasSpoken = spoken.some((role) => role === seat.key || role === seat.role || (seat.role && role.endsWith(`, ${seat.role}`)) || (seat.name && role.startsWith(`${seat.name},`)));
         const mood = presencePosture(state, seat.key, hasSpoken);
         const lit = Boolean(!youLit && litKey && (seat.key === litKey || litKey === seat.role || (seat.role && litKey.endsWith(`, ${seat.role}`)) || (seat.name && litKey.startsWith(`${seat.name},`))));

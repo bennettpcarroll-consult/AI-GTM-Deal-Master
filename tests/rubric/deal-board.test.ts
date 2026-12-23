@@ -155,7 +155,7 @@ describe('never asked twice', () => {
     expect(room).toContain('signals: setup.state.sim.targetSignals.filter((signal) => !provenElsewhere.has(signal))');
     expect(room).not.toMatch(/next: nextSentence/);
     // The RVP names the last meeting by its deal number (pillar 2's first huddle said "meeting 0").
-    expect(room).toContain('memory.breakout, { name: coldName, n: dealMeeting(tier, drillIndex) - 1 }');
+    expect(room).toContain('memory.breakout, { name: coldName, n: carry?.meeting ?? dealMeeting(tier, drillIndex) - 1 }');
     expect(read('src/lib/anti-quiz.ts')).not.toMatch(/through Friday|signature this week/);
   });
 });

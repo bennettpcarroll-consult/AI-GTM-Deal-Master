@@ -132,11 +132,11 @@ describe('deal truth: a price given away is gone', () => {
     for (const [path, records] of won) {
       const economics = dealEconomics(curriculum, deal(path, [{ ...records[3]!, price: priceMoveFor('conceded', BAND) }]));
       for (const sized of [true, false]) {
-        const line = deskLine(economics, { passed: true, sized, signerKnown: true, walkedOutBy: null, price: priceMoveFor('conceded', BAND) }, words);
+        const line = deskLine(economics, { passed: true, sized, stage: 3, signerKnown: true, walkedOutBy: null, price: priceMoveFor('conceded', BAND) }, words);
         expect(line, path.where).toMatch(/^Held · 22%/);
         expect(line, path.where).not.toContain('Approved');
       }
-      expect(deskLine(economics, { passed: true, sized: true, walkedOutBy: null, price: priceMoveFor('traded', BAND) }, words)).toContain('3-year term');
+      expect(deskLine(economics, { passed: true, sized: true, stage: 3, walkedOutBy: null, price: priceMoveFor('traded', BAND) }, words)).toContain('3-year term');
     }
   });
 });
@@ -150,6 +150,6 @@ describe('deal truth: the words match the state', () => {
   it('a lost meeting names its own missed targets, and nothing already proven is called open', () => {
     expect(room).toMatch(/!grade\.passed\s*\? grade\.targetSignals\.filter/);
     expect(room).toMatch(/previousState === 'proven'\s*\? 'Confirmed'/);
-    expect(room).toContain("after.slipped ? 'slipped' : verdictGood ? 'approved' : 'held'");
+    expect(room).toContain("deskStamp(deskVerdict(deskOutcome), Boolean(after.slipped))");
   });
 });

@@ -12,6 +12,7 @@
     "year_one_share_pct": 10,
     "growth_pct": 50,
     "co_signer": "CFO",
+    "term_signer": "buyer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Service Operations",
@@ -182,24 +183,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "We signed a cloud commit for five years and we've used less than half. Finance came to hear what you'd do about that. What would you?",
+        "strong": "Not spend it for the sake of it. I'd look at what branch staff can't find. If that isn't worth money, leave it. Agreed?",
+        "reply": "Agreed. I've had enough ideas that start with the commit."
+      },
       "account_research": {
         "buyer_line": "What do you know about how our branches find answers today?",
-        "strong": "I read that your branch and service staff search a dozen intranets for product and policy answers. Which questions take longest?"
+        "strong": "I read that your branch and service staff search a dozen intranets for product and policy answers. Which questions take longest?",
+        "reply": "Fees and hardship, by a distance. They change most and the old page is always still there."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how branch staff find the answer to a product question today."
+        "strong": "Walk me through how branch staff find the answer to a product question today.",
+        "reply": "They try two or three intranets, then ring a colleague, while the customer sits there. Sometimes the answer is last year's."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. I care less about speed than about staff quoting the current policy.",
         "strong": "So the real issue is staff quoting the current policy, more than speed. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Branch staff find the answer. It takes them a little longer than I'd like.",
         "strong": "Banks often find the undrawn commit is the cheapest AI budget they have. Here is how others have used it."
       },
       "value_messaging": {
         "strong": "Today, eight minutes across a dozen intranets. After, an answer in under a minute that cites the live policy."
       },
       "answer_first": {
+        "buyer_line": "Cloud finance and model risk want different things from me. What do I take to the executive committee?",
         "strong": "My recommendation: start with one region's branch staff on the commit, then add regions each quarter. Three reasons."
       },
       "identify_pain": {

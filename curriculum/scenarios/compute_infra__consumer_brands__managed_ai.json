@@ -13,6 +13,7 @@
     "growth_pct": 50,
     "signing_limit_k": 1000,
     "co_signer": "CFO",
+    "term_signer": "buyer",
     "reveals": {
       "forecast": {
         "speaker": "VP Merchandising",
@@ -183,24 +184,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "I took a shopper's search for a small oak desk to the board. We sell nine and it found two. What do you want to look at?",
+        "strong": "The seven it missed. If the supplier sheets never had the facts, AI can't add them, and I'll say so. Fair?",
+        "reply": "Fair. Product compliance will like you for that."
+      },
       "account_research": {
         "buyer_line": "What do you know about how our product pages get written?",
-        "strong": "I read that your catalog has four hundred thousand products and a third miss key attributes. Which category hurts most?"
+        "strong": "I read that your catalog has four hundred thousand products and a third miss key attributes. Which category hurts most?",
+        "reply": "Furniture. Size and material decide the sale, and half the sheets have them in the wrong place."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how a new product goes from a supplier sheet to a live page today."
+        "strong": "Walk me through how a new product goes from a supplier sheet to a live page today.",
+        "reply": "The supplier sends a sheet, someone copies what they can, a writer adds a paragraph, and it goes live with gaps. Fixing it later never happens."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. A wrong claim on a page worries me more than an empty one.",
         "strong": "So the real risk is a wrong claim, more than an empty page. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Shoppers can always ask us. The catalog is big and it will never be perfect.",
         "strong": "Retailers often lose more sales to products shoppers cannot filter to than to price. Here is the pattern we see."
       },
       "value_messaging": {
         "strong": "Today, a third of pages missing attributes. After, complete pages from supplier sheets, checked, drawn on the commit."
       },
       "answer_first": {
+        "buyer_line": "Spring ranges are arriving with the same bad sheets. What do we do differently?",
         "strong": "My recommendation: start with furniture before the spring ranges, then one category a month. Three reasons."
       },
       "identify_pain": {

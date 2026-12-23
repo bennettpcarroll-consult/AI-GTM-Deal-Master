@@ -13,6 +13,7 @@
     "growth_pct": 50,
     "signing_limit_k": 2000,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "VP Patient Flow",
@@ -179,24 +180,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "There were eleven patients in the corridor this morning and nine empty beds upstairs. I'd rather talk about that than about software. Would you?",
+        "strong": "Yes. I'd like to know what the nine beds were waiting for. If it's staff, I can't fix it. If it's information, maybe. OK?",
+        "reply": "OK. I'd say it was both, but I couldn't tell you how much of each."
+      },
       "account_research": {
         "buyer_line": "What do you know about how we run beds today?",
-        "strong": "I read your morning huddle runs from a whiteboard. What happens to a bed request after it ends?"
+        "strong": "I read your morning huddle runs from a whiteboard. What happens to a bed request after it ends?",
+        "reply": "It goes on the whiteboard, and by ten it's wrong. After that it's phone calls."
       },
       "discovery_questioning": {
-        "strong": "Walk me through one emergency patient waiting for a bed, start to finish."
+        "strong": "Walk me through one emergency patient waiting for a bed, start to finish.",
+        "reply": "They're admitted, we ring round for a bed, and the bed is empty but not marked clean. Someone walks up to look."
       },
       "listening_summarizing": {
         "buyer_line": "Hold on. Speed is not the problem. Nobody trusts the bed count.",
         "strong": "So the problem is trust in the bed count, more than speed. Is that fair?"
       },
       "commercial_insight": {
+        "buyer_line": "Every hospital has corridors in winter. Ours recover by spring.",
         "strong": "Health systems that run capacity from one live picture usually find the bed exists, just across town. Here is the pattern."
       },
       "value_messaging": {
         "strong": "Today, the huddle works from a whiteboard. After, it sees all twelve hospitals, and a clinician approves each move."
       },
       "answer_first": {
+        "buyer_line": "Winter planning starts now and nursing wants to see something real. What do we do?",
         "strong": "My recommendation: run the bootcamp on last winter's placements, and let the CMIO set the rules first. Three reasons."
       },
       "identify_pain": {

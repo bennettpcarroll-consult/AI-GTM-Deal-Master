@@ -13,6 +13,7 @@
     "growth_pct": 50,
     "signing_limit_k": 500,
     "co_signer": "investment board",
+    "term_signer": "buyer",
     "reveals": {
       "forecast": {
         "speaker": "Director of Clinical Operations",
@@ -184,24 +185,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "A regulator asked us one question in the autumn. Answering it took nine people. GxP quality is here to keep us honest. What are you after?",
+        "strong": "Where those nine people spent their time. If it was the writing, I can't help much. If it was the search, I can. Agreed?",
+        "reply": "Agreed. It was the search. But check me on that."
+      },
       "account_research": {
         "buyer_line": "What do you know about how our study teams answer regulators?",
-        "strong": "I read that your study teams search four systems to answer a regulator question. Which therapy area waits longest?"
+        "strong": "I read that your study teams search four systems to answer a regulator question. Which therapy area waits longest?",
+        "reply": "Oncology. More trials, more letters, and the submission next year puts everything in view."
       },
       "discovery_questioning": {
-        "strong": "Walk me through the last regulator question your study team answered."
+        "strong": "Walk me through the last regulator question your study team answered.",
+        "reply": "Someone reads the question, three people search four systems, and we find two versions of the same report. Then quality asks which one is right."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. Citing the wrong document version worries me more than speed.",
         "strong": "So the real risk is the wrong document version, more than speed. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "We answer every regulator on time. It's hard work, but it gets done.",
         "strong": "Drug makers often lose more time finding the right document version than writing the answer. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, eight days and four systems per regulator question. After, a traced answer in two days, drawn on the commit."
       },
       "answer_first": {
+        "buyer_line": "The oncology submission is coming and my teams are already tired. What would you do?",
         "strong": "My recommendation: start with oncology before its submission, then the other therapy areas. Three reasons."
       },
       "identify_pain": {

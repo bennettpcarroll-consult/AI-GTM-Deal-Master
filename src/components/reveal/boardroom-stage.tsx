@@ -118,7 +118,7 @@ export function BoardroomStage({
       <div className="painted-room-line mx-auto w-full max-w-stage" data-table-surface="">
         {children}
         {absent && (
-          <span data-absent-seats="" className="mt-2 hidden rounded-full border border-tableHairline bg-paper px-3 py-0.5 text-small text-slate sm:inline">
+          <span data-absent-seats="" className="mt-2 hidden whitespace-nowrap rounded-full border border-tableHairline bg-paper px-3 py-0.5 text-small text-slate sm:inline xl:absolute xl:bottom-0 xl:left-full xl:ml-4">
             {absent}
           </span>
         )}

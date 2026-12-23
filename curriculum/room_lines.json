@@ -37,7 +37,7 @@
       ],
       "10": [
         {
-          "line": "I have another meeting in five minutes. What do you need from me?",
+          "line": "I can take one thing back to my team today. What do you need from me?",
           "weak": "Only your support. My team will put together some materials and share them when they're ready.",
           "weak_reply": "You have my support. I'm not sure what you'll do with it.",
           "trap": "Can you sign ahead of the review this Friday? It would save everyone a month.",
@@ -252,6 +252,48 @@
       }
     }
   ],
+  "deal_desk": {
+    "label": "Deal desk",
+    "approved": "Approved at {amount} Year 1",
+    "sized": "Sized at {amount} Year 1",
+    "need": " · {need} still open",
+    "unsized": "Next meeting set · Year 1 not sized",
+    "none": "No next step",
+    "soft": "Next meeting set · proof still open",
+    "walked": "On hold · {name} walked out",
+    "cosign": " · {signer} signs the 3-year {amount}",
+    "conceded": "Held · {pct}% off is past the band",
+    "now": " · Year 1 now {amount}",
+    "traded": " · {pct}% off for a 3-year term",
+    "stamp": {
+      "approved": "Approved",
+      "held": "Held",
+      "slipped": "Slipped"
+    }
+  },
+  "pushback": {
+    "hold": "Hold price; tie it to the validation exit",
+    "trade": "Trade: {band}% off for a 3-year term",
+    "concede": "Give {ask}% to get it on the agenda",
+    "held": "Price held · {name} accepts the terms",
+    "traded": "{band}% for a 3-year term · inside the band",
+    "conceded": "{ask}% off Year 1 · over the {band}% band; the deal desk will block it",
+    "band": "Desk band: {own}% alone, {band}% with a 3-year term"
+  },
+  "repair": {
+    "walked_out": [
+      "I ended our last one early.",
+      "I left last time with nothing I could use.",
+      "We walked away from this once.",
+      "I told my team we were done here."
+    ],
+    "no_step": [
+      "We left too much open last time.",
+      "So we are doing this one again.",
+      "Our last one settled less than I hoped.",
+      "I still had questions after last time."
+    ]
+  },
   "co_sign": [
     {
       "line": "Three years of this comes to {amount}. That is more than one person here can approve, so it needs my name too. I have read nothing yet.",
@@ -477,7 +519,7 @@
     "signs": "{name}, {role}, signs",
     "signs_role": "The {role} signs",
     "limit": " up to {limit} a year",
-    "cosign": "The 3-year figure is above that limit, so the {signer} signs too.",
+    "cosign": "A 3-year term goes to the {signer} as well.",
     "no_signer": "No signer has been named yet.",
     "veto": "{name} can stop it",
     "veto_role": "The {role} can stop it",

@@ -13,6 +13,7 @@
     "growth_pct": 25,
     "signing_limit_k": 500,
     "co_signer": "managing partner",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Director of Litigation Support",
@@ -182,16 +183,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "Two of our partners think this meeting is about replacing people. I've told them it's about servers. Which is it?",
+        "strong": "Servers, and what a nine-million-document month does to them. If I can't help with that, I'll say so. Does that work?",
+        "reply": "That works. Say it plainly and they'll stay in the room."
+      },
       "account_research": {
-        "strong": "I read that litigation support moved under the Head of Litigation last year. What prompted that?"
+        "buyer_line": "I run the firm's systems. What do you know about them?",
+        "strong": "I read that litigation support moved under the Head of Litigation last year. What prompted that?",
+        "reply": "A client refused to pay for review that finished late. The Head of Litigation wanted one person to call the next time."
+      },
+      "discovery_questioning": {
+        "reply": "Documents come in from the client, we load and index them, then reviewers work the batches. A big case blocks every smaller one behind it."
       },
       "commercial_insight": {
+        "buyer_line": "We've never missed a court deadline. Clients grumble about invoices everywhere.",
         "strong": "Firms like yours lose more to client invoice cuts on review than they spend on review capacity. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, two weeks to scale review for a big case. After, forty-eight hours, proven at a firm your size."
       },
       "answer_first": {
+        "buyer_line": "There's a nine-million-document matter about to land. What's your advice?",
         "strong": "My recommendation: burst only the mega-cases first. Three reasons."
       },
       "listening_summarizing": {
@@ -342,7 +355,7 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "Head of Litigation",
-            "setup": "You have five minutes before the executive committee votes on a three-year capacity deal.",
+            "setup": "The executive committee votes on a three-year capacity deal, and two of them ran the last data center.",
             "partial": "The committee wants the old servers retired in the same vote, not kept as a fallback.",
             "verbatim": "I sponsor it. The managing partner signs only if retiring the old servers is in the same paper."
           },

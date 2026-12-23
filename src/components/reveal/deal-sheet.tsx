@@ -14,6 +14,8 @@ export interface TableSeat {
   key: string;
   name: string;
   role: string;
+  /** On the committee, not in this meeting: named, never drawn. */
+  away?: boolean;
 }
 
 /**

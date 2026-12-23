@@ -13,6 +13,7 @@
     "growth_pct": 25,
     "signing_limit_k": 1500,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "CTO",
@@ -182,24 +183,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "My staff engineers are betting this meeting is a waste of time. I said I'd let you decide that. How do you want to play it?",
+        "strong": "With your last contractor migration and what review cost. If an agent makes review worse, they win the bet. Fair?",
+        "reply": "Fair. They'll want to see the review numbers too."
+      },
       "account_research": {
         "buyer_line": "What do you already know about how engineering runs here?",
-        "strong": "I saw your old database loses vendor support next year. How are you planning the migration?"
+        "strong": "I saw your old database loses vendor support next year. How are you planning the migration?",
+        "reply": "We've split it into tickets and given most of them to a contractor. My best people now review instead of build."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how a framework migration gets done today, step by step."
+        "strong": "Walk me through how a framework migration gets done today, step by step.",
+        "reply": "A contractor takes the ticket, opens a change, and a staff engineer sends it back twice. Then code owners look. Most of the time is waiting."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is senior review time, not engineer headcount.",
         "strong": "So the real cost is senior review time, not engineer headcount. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Migrations take as long as they take. We've never lost data on one.",
         "strong": "Software companies your size spend more senior time reviewing contractor code than the contractors cost. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, a framework migration takes a contractor team a quarter. After, three weeks, every change through your own review."
       },
       "answer_first": {
+        "buyer_line": "The vendor's support date is fixed and my plan isn't. What would you change first?",
         "strong": "My recommendation: start with the database migration, where the deadline is fixed. Three reasons."
       },
       "identify_pain": {

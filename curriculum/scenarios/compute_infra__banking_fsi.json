@@ -12,6 +12,7 @@
     "year_one_share_pct": 50,
     "growth_pct": 20,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Model Risk (MRM)",
@@ -179,16 +180,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "We survived March on the old grid, just. I've asked FinOps and model risk to hear this with me. What's the plan for today?",
+        "strong": "Work out what the March overrun costs you. If it's real, we agree a next step. If not, we stop. Fair?",
+        "reply": "Fair. If the honest answer is that we keep the grid, say so today."
+      },
       "account_research": {
-        "strong": "I read that risk technology took over the stress-test grid from central IT last year. What prompted that?"
+        "buyer_line": "What have you picked up about how the grid is run?",
+        "strong": "I read that risk technology took over the stress-test grid from central IT last year. What prompted that?",
+        "reply": "The grid missed a stress-test deadline and central IT had other fires. Risk now owns the hardware and the blame."
+      },
+      "discovery_questioning": {
+        "reply": "Quants queue their backtests, the grid takes them in order, and anything late runs over the weekend. In March the queue never clears."
       },
       "commercial_insight": {
+        "buyer_line": "The grid gets through eleven months of the year without a complaint. I'd call that working.",
         "strong": "Banks like yours spend more on idle GPUs nine months a year than on the March peak. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, a full backtest takes two days in March. After, six hours, proven at a bank your size."
       },
       "answer_first": {
+        "buyer_line": "The capital committee paper is due and my name is on it. What do I ask them for?",
         "strong": "My recommendation: move only the March overflow first. Three reasons."
       },
       "listening_summarizing": {
@@ -339,7 +352,7 @@
         "buyer_reveals": {
           "economic_buyer": {
             "speaker": "FinOps Director",
-            "setup": "You have five minutes before the capital committee reviews the multi-year commit.",
+            "setup": "The multi-year commit goes to the capital committee next, and they send back anything vague.",
             "partial": "The committee wants the old grid retired, not a second platform running beside it.",
             "verbatim": "I bring the multi-year commit. The CFO approves it at the capital committee only if grid retirement is in the same paper."
           },

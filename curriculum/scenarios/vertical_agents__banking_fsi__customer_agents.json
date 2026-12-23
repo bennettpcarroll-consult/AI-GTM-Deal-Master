@@ -13,6 +13,7 @@
     "growth_pct": 15,
     "signing_limit_k": 18000,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "Head of Contact Centre",
@@ -183,24 +184,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "I listened to calls for a morning. One man waited eleven minutes to say he'd lost his card. What do you want to do here?",
+        "strong": "Understand why that call waited. If more people would fix it for less, do that. If not, we talk about an agent. Fair?",
+        "reply": "Fair. Mind the collections calls. Compliance will."
+      },
       "account_research": {
         "buyer_line": "What do you already know about our contact centre?",
-        "strong": "I read you closed forty branches this year and calls rose. How is the contact centre absorbing that?"
+        "strong": "I read you closed forty branches this year and calls rose. How is the contact centre absorbing that?",
+        "reply": "It isn't. The people who used a branch now ring us, and their calls run longer."
       },
       "discovery_questioning": {
-        "strong": "Walk me through a card block call today, step by step."
+        "strong": "Walk me through a card block call today, step by step.",
+        "reply": "The caller proves who they are, the agent finds the card, blocks it, and writes it up. The block is the quick bit."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue is collections in January, not the partner's rate.",
         "strong": "So the real cost is collections in January, not the partner's rate. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "The partner answers the phones and the price per minute is fair. I've got bigger problems.",
         "strong": "Banks closing branches usually see calls rise faster than they plan for. Here is the split we see."
       },
       "value_messaging": {
         "strong": "Today, a card block waits eleven minutes. After, under one, and collections calls follow your conduct script every time."
       },
       "answer_first": {
+        "buyer_line": "The outsourced contract needs a decision and collections wants out of it. What do you suggest?",
         "strong": "My recommendation: start with card blocks and balances, and leave collections until compliance signs. Three reasons."
       },
       "identify_pain": {

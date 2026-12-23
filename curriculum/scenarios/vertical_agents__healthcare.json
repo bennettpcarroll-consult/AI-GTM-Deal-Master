@@ -13,6 +13,7 @@
     "growth_pct": 8,
     "signing_limit_k": 2000,
     "co_signer": "finance committee",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "CMIO",
@@ -179,24 +180,33 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "I still see patients one day a week, so I know what charting costs. The CFO knows what scribes cost. What would you like to know?",
+        "strong": "What gets lost between the visit and the note. If scribes get it all, keep them. If not, we compare. Is that fair?",
+        "reply": "It is. They don't catch it all, and neither do I after a full clinic."
+      },
       "account_research": {
         "buyer_line": "What do you already know about how our health system runs?",
-        "strong": "I saw you opened two outpatient sites this year and posted fourteen physician openings. What is driving that?"
+        "strong": "I saw you opened two outpatient sites this year and posted fourteen physician openings. What is driving that?",
+        "reply": "Patients moved out of the city and we followed them. Finding physicians who'll chart all evening is the hard part."
       },
       "discovery_questioning": {
-        "strong": "Walk me through how a visit gets documented today, start to finish."
+        "strong": "Walk me through how a visit gets documented today, start to finish.",
+        "reply": "The scribe types, the physician fixes it after clinic, and coding queries whatever is missing. Some notes close days later."
       },
       "listening_summarizing": {
         "buyer_line": "One thing before we go on. The bigger issue for us is visits coded too low, not charting time.",
         "strong": "So the real cost is visits coded too low, not charting time. Did I get that right?"
       },
       "commercial_insight": {
+        "buyer_line": "Physicians have always charted at home. They grumble, and the notes get done.",
         "strong": "Health systems your size lose more to downgraded visits than they spend on scribes. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, two hours of charting after clinic. After, a signed note before the next patient, every line traced to the visit."
       },
       "answer_first": {
+        "buyer_line": "I've got forty physicians asking to be first and a CFO asking why. What's the answer?",
         "strong": "My recommendation: start in primary care, where the charting burden is heaviest. Three reasons."
       },
       "identify_pain": {

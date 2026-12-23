@@ -81,7 +81,10 @@ const PATHS = allPaths(curriculum);
 
 /** Plain words that are not facts about the account, so a seller may use them first. */
 const COMMON = new Set(['without', 'raising', 'keeps', 'keep', 'while', 'beyond', 'hold', 'staffed', 'handled', 'question', 'start', 'finish', 'improve',
-  'talk', 'either', 'starting', 'past', 'quarters', 'somebody', 'adds', 'finds', 'late', 'worse', 'getting', 'becomes', 'beside', 'cannot', 'rarely', 'helps', 'ended', 'owned', 'technology', 'completed', 'between', 'wide', 'issues', 'holding', 'paying', 'calling', 'reports']);
+  'talk', 'either', 'starting', 'past', 'quarters', 'somebody', 'adds', 'finds', 'late', 'worse', 'getting', 'becomes', 'beside', 'cannot', 'rarely', 'helps', 'ended', 'owned', 'technology', 'completed', 'between', 'wide', 'issues', 'holding', 'paying', 'calling', 'reports',
+  // The openers written for every account (progression audit, 2026-12-23) speak in the first person, so they use more plain verbs.
+  'sake', 'spent', 'waited', 'suggest', 'yourselves', 'safer', 'thinking', 'shown', 'remember', 'known', 'knew', 'guessing', 'happened', 'further', 'friends', 'someone',
+  'smaller', 'gave', 'begin', 'anyone', 'believe', 'lost', 'loses', 'lose', 'wins', 'argued', 'took', 'noticed', 'another', 'decide']);
 const STOP = new Set(
   'the a an and or but if so to of in on at for with by from as is are was were be been it its this that these those you your we our us i my me they them their what who whom which when where why how do does did can could would should will may might must not no than then there here about into over under after before up down out off all any each every some more most less much many few just only also very too again once now today next year years month months week weeks day days time quarter way thing things one two three four five six ten let get got have has had make made take go going see show tell walk give put need want know think help work worth like well back'.split(' ')
 );
@@ -91,7 +94,8 @@ function words(text: string): string[] {
     .replace(/[^a-z0-9' -]/g, ' ')
     .split(/[\s-]+/)
     .map((word) => word.replace(/'s$/, '').replace(/^'|'$/g, ''))
-    .filter((word) => word.length > 3 && !STOP.has(word) && !/^\d+$/.test(word));
+    // A contraction ("can't", "I'll") is grammar, never a fact about an account.
+    .filter((word) => word.length > 3 && !STOP.has(word) && !/^\d+$/.test(word) && !word.includes("'"));
 }
 /** Skills whose strong move is the seller's own prepared research or point of view. */
 const POINT_OF_VIEW = new Set(['account_research', 'commercial_insight', 'value_messaging', 'answer_first', 'business_case']);

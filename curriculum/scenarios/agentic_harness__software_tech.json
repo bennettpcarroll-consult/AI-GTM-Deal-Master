@@ -13,6 +13,7 @@
     "growth_pct": 80,
     "signing_limit_k": 400,
     "co_signer": "CFO",
+    "term_signer": "co_signer",
     "reveals": {
       "forecast": {
         "speaker": "VP Platform Engineering",
@@ -183,16 +184,28 @@
       }
     },
     "rep_overrides": {
+      "upfront_contract": {
+        "buyer_line": "My staff engineers think they can build this in a quarter. I'd like to know by the end. How should we do this?",
+        "strong": "Compare what they'd build with what the last model upgrade cost you. If building wins, build it. Fair?",
+        "reply": "Fair. They'll like you more for saying it."
+      },
       "account_research": {
-        "strong": "I saw you shipped agents into three product lines this year. What prompted the push?"
+        "buyer_line": "My team ships the agents. What do you know about them?",
+        "strong": "I saw you shipped agents into three product lines this year. What prompted the push?",
+        "reply": "Sales promised it in one account, and then the other two product lines wanted it. We never agreed how to test them."
+      },
+      "discovery_questioning": {
+        "reply": "We change the model, run the agents on a few examples, and read the answers. If someone feels it got worse, we argue about it."
       },
       "commercial_insight": {
+        "buyer_line": "Upgrades go out, customers adapt, and we patch what breaks.",
         "strong": "SaaS companies like yours lose more margin staying on old models than they spend on evals. Here is the number."
       },
       "value_messaging": {
         "strong": "Today, nine days to find a broken upgrade. After, a verdict on real traces before it ships."
       },
       "answer_first": {
+        "buyer_line": "The new model is out and every product team is asking when. What's your advice?",
         "strong": "My recommendation: gate the next model upgrade on the support agent first. Three reasons."
       },
       "listening_summarizing": {
